@@ -1,8 +1,9 @@
 {
   "healthyZone": {
-    "activa": true,
+    "activa": false,
     "revisar": "2026-11-05",
-    "retirarSi": "0 solicitudes (leads source healthy_zone) con la tarjeta de portada puesta. Solo quita tarjeta y menú; las guías siguen publicadas."
+    "retirarSi": "0 solicitudes (leads source healthy_zone) con la tarjeta de portada puesta. Solo quita tarjeta y menú; las guías siguen publicadas.",
+    "retirada": "2026-11-29: aparcada, se quita tarjeta de portada y menú. Las guías siguen publicadas."
   },
   "despedidas": {
     "activa": true,

@@ -96,7 +96,7 @@ const CitySearch = ({ value, onChange }: { value: string; onChange: (v: string) 
   );
 };
 import { supabase } from '@/integrations/supabase/client';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { Helmet } from 'react-helmet-async';
 import { motion, useInView, AnimatePresence, useMotionValue, useTransform, useSpring } from 'framer-motion';
@@ -737,6 +737,14 @@ const Landing = () => {
               </motion.button>
             ) : (
               <>
+                {/* Enlace rastreable a Precios en la cabecera: el megamenú no está en el
+                    HTML hasta que se abre y Google elige los sitelinks sobre todo por la
+                    navegación (29 nov 2026). En móvil se oculta para no apretar la barra. */}
+                <Link to="/precios"
+                  className="hidden sm:inline-block text-xs font-semibold px-4 py-2 rounded-lg transition-all hover:bg-black/5"
+                  style={{ color: '#444' }}>
+                  Precios
+                </Link>
                 <button onClick={() => navigate('/auth')}
                   className="text-xs font-semibold px-4 py-2 rounded-lg transition-all hover:bg-black/5"
                   style={{ color: '#444' }}>

@@ -134,10 +134,10 @@ export default function Precios() {
   return (
     <>
       <Helmet>
-        <title>Precios XPEAK: Para profesionales y empresarios de eventos</title>
-        <meta name="description" content={LANZADO ? "Planes de XPEAK para profesionales de eventos: Profesional y Premium con IVA incluido y sin permanencia. Contratos digitales incluidos." : "Precios de XPEAK para DJs, fotógrafos, camareros y staff, y para salas, promotoras y organizadores. Contratos digitales incluidos."} />
+        <title>{LANZADO ? "Precios XPEAK: planes para profesionales de eventos desde 6,99 €/mes" : "Precios XPEAK: Para profesionales y empresarios de eventos"}</title>
+        <meta name="description" content={LANZADO ? "Planes para DJs, fotógrafos, camareros y staff: Profesional 6,99 €/mes y Premium 14,99 €/mes, IVA incluido y sin permanencia. Perfil verificado y contrato digital." : "Precios de XPEAK para DJs, fotógrafos, camareros y staff, y para salas, promotoras y organizadores. Contratos digitales incluidos."} />
         <link rel="canonical" href="https://xpeak.es/precios" />
-        <meta property="og:title" content="Precios XPEAK" />
+        <meta property="og:title" content={LANZADO ? "Precios XPEAK: desde 6,99 €/mes" : "Precios XPEAK"} />
         <meta property="og:description" content="Precios de XPEAK para profesionales y empresarios de eventos. Contratos digitales automáticos." />
         <meta property="og:url" content="https://xpeak.es/precios" />
         <meta property="og:type" content="website" />

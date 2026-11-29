@@ -32,7 +32,7 @@ const LegalFooter = () => {
         <div className="max-w-[1800px] mx-auto">
 
           {/* Top — logo + columnas */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12" style={{ borderBottom: '1px solid rgba(122,98,22,0.16)' }}>
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 pb-12" style={{ borderBottom: '1px solid rgba(122,98,22,0.16)' }}>
 
             {/* Marca */}
             <div className="col-span-2 md:col-span-1">
@@ -65,10 +65,27 @@ const LegalFooter = () => {
               </div>
             </div>
 
+            {/* Contratar: enlaces rastreables a las páginas que queremos como
+                sitelinks en Google. El megamenú de la cabecera no está en el
+                HTML hasta que se abre, así que sin esto la portada no enlazaba
+                a Contratar DJ, bodas ni Precios (29 nov 2026). */}
+            <div>
+              <p className="text-[0.75rem] font-bold uppercase tracking-widest mb-4" style={{ color: '#4b5563' }}>Contratar</p>
+              <ul className="space-y-2.5 text-xs" style={{ color: '#374151' }}>
+                <li><Link to="/contratar-dj" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">Contratar DJ</Link></li>
+                <li><Link to="/boda/contratar-dj" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">DJ para bodas</Link></li>
+                <li><Link to="/contratar-dj/madrid" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">DJ en Madrid</Link></li>
+                <li><Link to="/contratar-fotografo" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">Contratar fotógrafo</Link></li>
+                <li><Link to="/contratar-camareros" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">Contratar camareros</Link></li>
+                <li><Link to="/descubrir" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">Todas las categorías</Link></li>
+              </ul>
+            </div>
+
             {/* Plataforma */}
             <div>
               <p className="text-[0.75rem] font-bold uppercase tracking-widest mb-4" style={{ color: '#4b5563' }}>Plataforma</p>
               <ul className="space-y-2.5 text-xs" style={{ color: '#374151' }}>
+                <li><Link to="/precios" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">Precios para profesionales</Link></li>
                 <li><Link to="/directorio/dj" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">Ver profesionales</Link></li>
                 <li><Link to="/auth?mode=register&role=profesional" rel="nofollow" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">Publicar mi perfil</Link></li>
                 <li><Link to="/dashboard" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">Mi dashboard</Link></li>
