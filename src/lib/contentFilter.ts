@@ -93,11 +93,16 @@ export function containsPhoneNumber(text: string): boolean {
  */
 export function containsPhoneNumberEstricto(text: string): boolean {
   const t = wordToDigits(text.toLowerCase());
-  // Solo separadores simples entre dígitos (espacio, punto, guion), no comas
-  // ni barras ni paréntesis, que sí aparecen en listas de equipo.
-  const collapsed = t.replace(/(\d)[ .\-](?=\d)/g, '$1');
-  if (/(?<![\d.,])[6-9]\d{8}(?![\d])/.test(collapsed)) return true;
-  if (/(?:\+|\b00)\s?\d{7,}/.test(collapsed)) return true;
+  // Entre cifra y cifra se admite un hueco corto de separadores (espacio, punto,
+  // guion, barra, paréntesis, guion bajo, ·) o una coma pegada. Así se pillan
+  // 612/345/678, 612,345,678, (612) 345 678 o 612_345_678 (29 nov 2026, revisión
+  // de seguridad), pero no una lista de equipo como "70-200, 85 1.8": la coma
+  // seguida de espacio corta la secuencia.
+  const G = '(?:[ .\\-·/\\\\_()]{0,2}|,(?! ))';
+  const movil = new RegExp(`(?<![\\d.,])[6-9](?:${G}\\d){8}(?!${G}\\d)`);
+  if (movil.test(t)) return true;
+  const internacional = new RegExp(`(?:\\+|\\b00)\\s?\\d(?:${G}\\d){6,}`);
+  if (internacional.test(t)) return true;
   return false;
 }
 

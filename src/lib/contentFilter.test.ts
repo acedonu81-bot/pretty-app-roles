@@ -182,4 +182,12 @@ describe('sanitizeInput campo equipo', () => {
     expect(sanitizeInput('Equipo seis uno dos tres cuatro cinco seis siete ocho', 'equipo').clean).toBe(false);
     expect(sanitizeInput('escríbeme a foto@gmail.com', 'equipo').clean).toBe(false);
   });
+  it('bloquea teléfonos con barras, comas, paréntesis o guion bajo', () => {
+    for (const t of ['Equipo 612/345/678', 'Equipo 612,345,678', 'Equipo (612) 345 678', 'Equipo 612_345_678', 'Equipo 6-1-2·3-4-5·6-7-8', 'Equipo +34/612/345/678'])
+      expect(sanitizeInput(t, 'equipo').clean, t).toBe(false);
+  });
+  it('no confunde listas de objetivos con un teléfono', () => {
+    for (const t of ['Objetivos 70-200, 85 1.8, 24-70', 'CDJ-3000, DJM-900NXS2, 2x 1200 W', 'Focales 16-35/24-70/70-200 f2.8'])
+      expect(sanitizeInput(t, 'equipo').clean, t).toBe(true);
+  });
 });
