@@ -31,6 +31,7 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
   const [province, setProvince] = useState('');
   const [showMore, setShowMore] = useState(false); // "Más detalles (opcional)" plegado por defecto
   const [rider, setRider] = useState<string | null>(null);
+  const [riderError, setRiderError] = useState<string | null>(null);
   const [bio, setBio] = useState<string | null>(null);
   const [instagram, setInstagram] = useState<string | null>(null);
   const [tiktok, setTiktok] = useState<string | null>(null);
@@ -287,7 +288,14 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
     const fbRuta = facebook !== null && facebook.trim() ? facebookRuta(facebook) : null;
     const fbMal = facebook !== null && !!facebook.trim() && !fbRuta;
     if (fbMal && !silent) { toast.error('Pega el enlace de tu página de Facebook (facebook.com/...) o solo su nombre.'); return; }
-    const toCheck = [localName, bio, rider, instagram?.replace(/^\s*@/, ''),
+    // El equipo técnico lleva cifras (focales, resoluciones, vatios) y es más
+    // largo: tiene su propio filtro, que solo bloquea un teléfono de verdad.
+    if (rider) {
+      const { clean, reason } = sanitizeInput(rider, 'equipo');
+      if (!clean) { setRiderError(reason ?? 'Texto no permitido.'); setShowMore(true); toast.error(reason); return; }
+    }
+    setRiderError(null);
+    const toCheck = [localName, bio, instagram?.replace(/^\s*@/, ''),
       tiktok ? extractTiktokHandle(tiktok) : null,
       fbRuta && !fbRuta.startsWith('profile.php') ? fbRuta : null].filter(Boolean) as string[];
     for (const val of toCheck) {
@@ -379,6 +387,88 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
   };
 
   const initials = displayName ? displayName.charAt(0).toUpperCase() : 'X';
+
+  // El equipo técnico es lo primero que un cliente mira en estos oficios: va
+  // siempre visible, no dentro de "Añadir más detalles" (26 nov 2026: una
+  // fotógrafa no encontraba dónde cambiar su equipo ni en móvil ni en PC).
+  const equipoArriba = ['media', 'dj', 'rookie', 'disco-movil'].includes(profile.role);
+  const equipoBloque = (
+            <div className="mb-3">
+              {(() => {
+                const isMusical = profile.role === 'dj';
+                const label = isMusical ? 'Rider Técnico' : profile.role === 'makeup' ? 'Marcas / Productos' : profile.role === 'peluqueria' ? 'Servicios / Técnicas' : profile.role === 'media' ? 'Equipo técnico' : profile.role === 'event_manager' ? 'Servicios de coordinación' : (profile.role === 'staff' || profile.role === 'camarero') ? 'Servicios y equipamiento' : 'Especialidad';
+                const placeholder = isMusical
+                  ? 'Ej: Pioneer CDJ-3000 + DJM-900NXS2. Mesa propia (si no hay Pioneer). 2 enchufes cerca de la cabina. Monitoreo lateral obligatorio.'
+                  : profile.role === 'media' ? 'Ej: Sony A7 III + DJI Ronin SC. Entrego en 48h. Incluye edición y color grading.'
+                  : profile.role === 'makeup' ? 'Ej: MAC, NARS, Charlotte Tilbury. Traigo maletín completo. Necesito mesa con espejo y luz natural.'
+                  : profile.role === 'peluqueria' ? 'Ej: Peluquería a domicilio. Corte, color, peinados de novia y recogidos. Traigo todo el material necesario.'
+                  : profile.role === 'event_manager' ? 'Ej: Coordinación integral de eventos. Gestión de artistas, catering, montaje y protocolo. Disponible en toda España.'
+                  : (profile.role === 'staff' || profile.role === 'camarero')
+                    ? 'Ej: Camarero de sala y barra. Coctelería básica. Traje propio. Inglés fluido. Experiencia en bodas de 200+ invitados.'
+                  : profile.role === 'catering'
+                    ? 'Ej: Catering para bodas y eventos de empresa. Menú cerrado o buffet. Opciones veganas y sin gluten. Personal de sala incluido.'
+                  : profile.role === 'disco-movil'
+                    ? 'Ej: Disco móvil con equipo propio de sonido y luces, DJ incluido. Montaje en 1 hora, solo necesitamos una toma de corriente. Bodas, comuniones y fiestas de pueblo.'
+                  : profile.role === 'food-truck'
+                    ? 'Ej: Food truck de hamburguesas gourmet. Servimos hasta 200 comensales. Generador propio, solo necesitamos acceso para el camión y 4x3 m de espacio.'
+                  : 'Describe tu especialidad y requisitos...';
+                const PRESETS: Record<string, string[]> = {
+                  dj:     ['CDJ-3000 + DJM-900NXS2', 'Mesa propia', '2 enchufes', 'Monitor lateral', 'Rider estándar Pioneer', 'Necesita backline', 'Acepta Serato', 'Acepta Traktor'],
+                  rookie: ['CDJ-3000 + DJM-900NXS2', 'Mesa propia', '2 enchufes', 'Monitor lateral', 'Controlador propio'],
+                  makeup: ['Traigo maletín', 'Necesita espejo con luz', 'Solo marcas premium', 'Acepta prueba previa', 'Trabaja en equipo'],
+                  peluqueria: ['Peluquería a domicilio', 'Peinado de novia', 'Traigo todo el material', 'Acepta prueba previa', 'Corte y color'],
+                  media:  ['Cámara Sony A7', 'Drone DJI', 'Entrega 48h', 'Incluye edición', 'Raw disponible', 'Drone incluido'],
+                  // 'camarero' es el rol legacy equivalente a staff: sin esta
+                  // entrada, esos perfiles no veian ningun chip ni ejemplo y
+                  // rellenaban el campo con texto libre de motivacion.
+                  staff:         ['Traje propio', 'Acreditación de sala', 'Idiomas: EN/FR', 'Experiencia VIP', 'Uniforme de sala'],
+                  camarero:      ['Traje propio', 'Acreditación de sala', 'Idiomas: EN/FR', 'Experiencia VIP', 'Uniforme de sala', 'Coctelería'],
+                  catering:      ['Menú cerrado', 'Buffet', 'Cocina en directo', 'Opciones veganas', 'Personal incluido'],
+                  'disco-movil': ['Equipo propio completo', 'Luces incluidas', 'DJ incluido', 'Microfonía inalámbrica', 'Necesita toma de corriente', 'Montaje en 1 hora', 'Hasta 200 invitados', 'Más de 300 invitados'],
+                  'food-truck':  ['Hamburguesas', 'Pizza', 'Cocina mexicana', 'Cocina asiática', 'Cocina italiana', 'Brasas y BBQ', 'Postres y helados', 'Bebidas y cócteles', 'Vegano', 'Sin gluten', 'Halal', 'Generador propio', 'Necesita toma de corriente', 'Hasta 100 comensales', 'Más de 200 comensales', 'Registro sanitario al día'],
+                  event_manager: ['Coordinación integral', 'Presupuesto detallado', 'Gestión de proveedores', 'On-site el día del evento', 'Experiencia en bodas', 'Experiencia en festivales'],
+                };
+                const presets = PRESETS[profile.role ?? ''] ?? [];
+                const currentRider = rider ?? profile.specialty ?? '';
+                const addPreset = (chip: string) => {
+                  const cur = rider ?? profile.specialty ?? '';
+                  const sep = cur.trim() ? '. ' : '';
+                  setRider(cur.trim() + sep + chip);
+                };
+                return (
+                  <>
+                    <label className="text-xs text-muted-foreground font-bold uppercase tracking-wider">{label}</label>
+                    <p className="text-xs text-muted-foreground mt-0.5 mb-2">
+                      {profile.role === 'empresario'
+                        ? 'Describe tu tipo de sala, aforo y eventos que organizas. Ayuda a los profesionales a entender tu negocio.'
+                        : 'Los empresarios y técnicos de sonido verán esto. Sé específico: ahorra emails.'}
+                    </p>
+                    {presets.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 mb-2">
+                        {presets.map(chip => (
+                          <button key={chip} type="button" onClick={() => addPreset(chip)}
+                            className="text-xs font-bold px-2 py-1 rounded-lg transition-all hover:scale-105"
+                            style={{ background: 'rgba(212,175,55,0.06)', border: '1px solid rgba(212,175,55,0.2)', color: 'rgba(212,175,55,0.7)' }}>
+                            + {chip}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    <textarea
+                      rows={3}
+                      value={currentRider}
+                      onChange={e => { setRider(e.target.value); setRiderError(null); }}
+                      placeholder={placeholder}
+                      maxLength={1000}
+                      aria-invalid={!!riderError}
+                      className="nightlife-input mt-1 text-base sm:text-sm resize-y w-full"
+                    />
+                    {riderError && <p className="text-xs font-bold mt-1" style={{ color: '#B91C1C' }} role="alert">{riderError}</p>}
+                  </>
+                );
+              })()}
+            </div>
+  );
 
   return (
     <div className="animate-[fadeIn_0.4s_ease]">
@@ -818,6 +908,8 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
               </div>
             )}
 
+            {equipoArriba && <div className="mt-5">{equipoBloque}</div>}
+
             {/* — Más detalles (opcional): todo lo secundario plegado para que la
                 ficha no abrume. Lo esencial (foto, nombre, ciudad, precio, bio)
                 queda siempre visible arriba. — */}
@@ -1135,78 +1227,7 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
                 </div>
               </div>
             )}
-            <div className="mb-3">
-              {(() => {
-                const isMusical = profile.role === 'dj';
-                const label = isMusical ? 'Rider Técnico' : profile.role === 'makeup' ? 'Marcas / Productos' : profile.role === 'peluqueria' ? 'Servicios / Técnicas' : profile.role === 'media' ? 'Equipo técnico' : profile.role === 'event_manager' ? 'Servicios de coordinación' : (profile.role === 'staff' || profile.role === 'camarero') ? 'Servicios y equipamiento' : 'Especialidad';
-                const placeholder = isMusical
-                  ? 'Ej: Pioneer CDJ-3000 + DJM-900NXS2. Mesa propia (si no hay Pioneer). 2 enchufes cerca de la cabina. Monitoreo lateral obligatorio.'
-                  : profile.role === 'media' ? 'Ej: Sony A7 III + DJI Ronin SC. Entrego en 48h. Incluye edición y color grading.'
-                  : profile.role === 'makeup' ? 'Ej: MAC, NARS, Charlotte Tilbury. Traigo maletín completo. Necesito mesa con espejo y luz natural.'
-                  : profile.role === 'peluqueria' ? 'Ej: Peluquería a domicilio. Corte, color, peinados de novia y recogidos. Traigo todo el material necesario.'
-                  : profile.role === 'event_manager' ? 'Ej: Coordinación integral de eventos. Gestión de artistas, catering, montaje y protocolo. Disponible en toda España.'
-                  : (profile.role === 'staff' || profile.role === 'camarero')
-                    ? 'Ej: Camarero de sala y barra. Coctelería básica. Traje propio. Inglés fluido. Experiencia en bodas de 200+ invitados.'
-                  : profile.role === 'catering'
-                    ? 'Ej: Catering para bodas y eventos de empresa. Menú cerrado o buffet. Opciones veganas y sin gluten. Personal de sala incluido.'
-                  : profile.role === 'disco-movil'
-                    ? 'Ej: Disco móvil con equipo propio de sonido y luces, DJ incluido. Montaje en 1 hora, solo necesitamos una toma de corriente. Bodas, comuniones y fiestas de pueblo.'
-                  : profile.role === 'food-truck'
-                    ? 'Ej: Food truck de hamburguesas gourmet. Servimos hasta 200 comensales. Generador propio, solo necesitamos acceso para el camión y 4x3 m de espacio.'
-                  : 'Describe tu especialidad y requisitos...';
-                const PRESETS: Record<string, string[]> = {
-                  dj:     ['CDJ-3000 + DJM-900NXS2', 'Mesa propia', '2 enchufes', 'Monitor lateral', 'Rider estándar Pioneer', 'Necesita backline', 'Acepta Serato', 'Acepta Traktor'],
-                  rookie: ['CDJ-3000 + DJM-900NXS2', 'Mesa propia', '2 enchufes', 'Monitor lateral', 'Controlador propio'],
-                  makeup: ['Traigo maletín', 'Necesita espejo con luz', 'Solo marcas premium', 'Acepta prueba previa', 'Trabaja en equipo'],
-                  peluqueria: ['Peluquería a domicilio', 'Peinado de novia', 'Traigo todo el material', 'Acepta prueba previa', 'Corte y color'],
-                  media:  ['Cámara Sony A7', 'Drone DJI', 'Entrega 48h', 'Incluye edición', 'Raw disponible', 'Drone incluido'],
-                  // 'camarero' es el rol legacy equivalente a staff: sin esta
-                  // entrada, esos perfiles no veian ningun chip ni ejemplo y
-                  // rellenaban el campo con texto libre de motivacion.
-                  staff:         ['Traje propio', 'Acreditación de sala', 'Idiomas: EN/FR', 'Experiencia VIP', 'Uniforme de sala'],
-                  camarero:      ['Traje propio', 'Acreditación de sala', 'Idiomas: EN/FR', 'Experiencia VIP', 'Uniforme de sala', 'Coctelería'],
-                  catering:      ['Menú cerrado', 'Buffet', 'Cocina en directo', 'Opciones veganas', 'Personal incluido'],
-                  'disco-movil': ['Equipo propio completo', 'Luces incluidas', 'DJ incluido', 'Microfonía inalámbrica', 'Necesita toma de corriente', 'Montaje en 1 hora', 'Hasta 200 invitados', 'Más de 300 invitados'],
-                  'food-truck':  ['Hamburguesas', 'Pizza', 'Cocina mexicana', 'Cocina asiática', 'Cocina italiana', 'Brasas y BBQ', 'Postres y helados', 'Bebidas y cócteles', 'Vegano', 'Sin gluten', 'Halal', 'Generador propio', 'Necesita toma de corriente', 'Hasta 100 comensales', 'Más de 200 comensales', 'Registro sanitario al día'],
-                  event_manager: ['Coordinación integral', 'Presupuesto detallado', 'Gestión de proveedores', 'On-site el día del evento', 'Experiencia en bodas', 'Experiencia en festivales'],
-                };
-                const presets = PRESETS[profile.role ?? ''] ?? [];
-                const currentRider = rider ?? profile.specialty ?? '';
-                const addPreset = (chip: string) => {
-                  const cur = rider ?? profile.specialty ?? '';
-                  const sep = cur.trim() ? '. ' : '';
-                  setRider(cur.trim() + sep + chip);
-                };
-                return (
-                  <>
-                    <label className="text-xs text-muted-foreground font-bold uppercase tracking-wider">{label}</label>
-                    <p className="text-xs text-muted-foreground mt-0.5 mb-2">
-                      {profile.role === 'empresario'
-                        ? 'Describe tu tipo de sala, aforo y eventos que organizas. Ayuda a los profesionales a entender tu negocio.'
-                        : 'Los empresarios y técnicos de sonido verán esto. Sé específico: ahorra emails.'}
-                    </p>
-                    {presets.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 mb-2">
-                        {presets.map(chip => (
-                          <button key={chip} type="button" onClick={() => addPreset(chip)}
-                            className="text-xs font-bold px-2 py-1 rounded-lg transition-all hover:scale-105"
-                            style={{ background: 'rgba(212,175,55,0.06)', border: '1px solid rgba(212,175,55,0.2)', color: 'rgba(212,175,55,0.7)' }}>
-                            + {chip}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                    <textarea
-                      rows={3}
-                      value={currentRider}
-                      onChange={e => setRider(e.target.value)}
-                      placeholder={placeholder}
-                      className="nightlife-input mt-1 text-base sm:text-sm resize-y w-full"
-                    />
-                  </>
-                );
-              })()}
-            </div>
+            {!equipoArriba && equipoBloque}
             </div>{/* fin colapsable "Más detalles" */}
             {/* — Sobre ti — */}
             <div className="mt-5 mb-3" style={{ borderTop: '1px solid rgba(0,0,0,0.04)', paddingTop: '1.25rem' }}>

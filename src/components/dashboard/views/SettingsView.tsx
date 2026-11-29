@@ -227,6 +227,37 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
   // Account deletion
   const [showDeleteZone, setShowDeleteZone] = useState(false);
   const [deleteConfirmEmail, setDeleteConfirmEmail] = useState('');
+  const [cambiandoEmail, setCambiandoEmail] = useState(false);
+  const [nuevoEmail, setNuevoEmail] = useState('');
+  const [guardandoEmail, setGuardandoEmail] = useState(false);
+  // Email al que se ha pedido el cambio: mientras no se confirme, se deja a la
+  // vista un recuadro con los pasos (un toast desaparece y la gente se pierde).
+  const [emailPendiente, setEmailPendiente] = useState<string | null>(null);
+  const [errorEmail, setErrorEmail] = useState<string | null>(null);
+  const handleCambiarEmail = async () => {
+    const e = nuevoEmail.trim().toLowerCase();
+    setErrorEmail(null);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { setErrorEmail('Escribe un email válido, por ejemplo nombre@tuempresa.com'); return; }
+    if (e === user?.email?.toLowerCase()) { setErrorEmail('Ese ya es tu email actual.'); return; }
+    setGuardandoEmail(true);
+    // Siempre a xpeak.es: en la app de iPhone window.location.origin no es la
+    // web y el enlace del correo no abriría nada.
+    const site = import.meta.env.VITE_SITE_URL || 'https://xpeak.es';
+    const { error } = await supabase.auth.updateUser({ email: e }, { emailRedirectTo: `${site}/dashboard` });
+    setGuardandoEmail(false);
+    if (error) {
+      const m = error.message || '';
+      setErrorEmail(
+        /already|registered|exists/i.test(m) ? 'Ese email ya está en uso en otra cuenta de XPEAK. Escríbenos a info@xpeak.site y lo resolvemos.'
+        : /rate|seconds|security purposes/i.test(m) ? 'Has pedido el cambio hace muy poco. Espera un minuto y vuelve a intentarlo.'
+        : 'No se ha podido enviar el correo de confirmación. Inténtalo de nuevo en unos minutos o escríbenos a info@xpeak.site.'
+      );
+      return;
+    }
+    setEmailPendiente(e);
+    setCambiandoEmail(false);
+    setNuevoEmail('');
+  };
   const [deleting, setDeleting] = useState(false);
   const [showExitSurvey, setShowExitSurvey] = useState(false);
   const [otpSent, setOtpSent] = useState(false);
@@ -842,7 +873,49 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
           </div>
           <div>
             <label className="block text-xs text-muted-foreground mb-1.5 font-medium">Email</label>
-            <input type="email" defaultValue={user?.email || ''} className="nightlife-input text-base sm:text-sm opacity-60" readOnly />
+            <input type="email" value={user?.email || ''} className="nightlife-input text-base sm:text-sm opacity-60" readOnly />
+            {emailPendiente ? (
+              <div className="mt-2 p-3 rounded-lg text-xs" role="status"
+                style={{ background: 'rgba(5,150,105,0.06)', border: '1px solid rgba(5,150,105,0.3)' }}>
+                <p className="font-bold text-sm mb-1.5" style={{ color: '#047857' }}>Falta un paso: confirma el cambio</p>
+                <ol className="list-decimal pl-4 space-y-1 text-foreground">
+                  <li>Abre el correo que te hemos enviado a <b>{emailPendiente}</b> y pulsa el enlace.</li>
+                  <li>Si también te llega un correo a <b>{user?.email}</b>, pulsa también su enlace.</li>
+                </ol>
+                <p className="text-muted-foreground mt-1.5">Hasta que lo confirmes, tu cuenta sigue con el email de arriba. Si no lo ves en unos minutos, mira en spam o en promociones.</p>
+                <button type="button" onClick={() => { setEmailPendiente(null); setCambiandoEmail(true); setNuevoEmail(emailPendiente); }}
+                  className="font-bold mt-2" style={{ color: '#8A6D0F' }}>
+                  No me ha llegado: enviar otra vez
+                </button>
+              </div>
+            ) : !cambiandoEmail ? (
+              <button type="button" onClick={() => { setCambiandoEmail(true); setErrorEmail(null); }}
+                className="text-xs font-bold mt-1.5" style={{ color: '#8A6D0F' }}>
+                Cambiar email
+              </button>
+            ) : (
+              <div className="mt-2">
+                <label htmlFor="nuevo-email" className="block text-xs text-muted-foreground mb-1 font-medium">Email nuevo</label>
+                <input id="nuevo-email" type="email" value={nuevoEmail}
+                  onChange={e => { setNuevoEmail(e.target.value); setErrorEmail(null); }}
+                  placeholder="nombre@tuempresa.com" autoComplete="email" inputMode="email"
+                  aria-invalid={!!errorEmail}
+                  className="nightlife-input text-base sm:text-sm" />
+                {errorEmail && <p className="text-xs font-bold mt-1" style={{ color: '#B91C1C' }} role="alert">{errorEmail}</p>}
+                <p className="text-xs text-muted-foreground mt-1">Te enviaremos un enlace para confirmarlo. El cambio no se hace hasta que lo abras.</p>
+                <div className="flex gap-2 mt-2">
+                  <button type="button" disabled={guardandoEmail} onClick={handleCambiarEmail}
+                    className="px-3 py-1.5 rounded-lg font-bold text-xs disabled:opacity-60"
+                    style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+                    {guardandoEmail ? 'Enviando...' : 'Enviar enlace de confirmación'}
+                  </button>
+                  <button type="button" onClick={() => { setCambiandoEmail(false); setNuevoEmail(''); setErrorEmail(null); }}
+                    className="px-3 py-1.5 rounded-lg font-bold text-xs" style={{ border: '1px solid rgba(0,0,0,0.15)' }}>
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
           <div>
             <label className="block text-xs text-muted-foreground mb-1.5 font-medium">Ubicación base</label>

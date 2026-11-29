@@ -82,6 +82,25 @@ export function containsPhoneNumber(text: string): boolean {
   return false;
 }
 
+/**
+ * Variante para campos técnicos (equipo, rider, servicios), donde las cifras
+ * son normales: "24-70 f2.8", "4K 60fps", "1200 W", "35 1.4 85 1.8".
+ * La versión general une cualquier cifra separada y bloqueaba esos textos como
+ * si fueran un teléfono (26 nov 2026: una fotógrafa no podía guardar su equipo).
+ * Aquí solo cuenta un móvil/fijo español completo (9 cifras que empiezan por
+ * 6, 7, 8 o 9, con separadores simples) o un prefijo internacional con número.
+ * Los teléfonos dichos con palabras siguen contando.
+ */
+export function containsPhoneNumberEstricto(text: string): boolean {
+  const t = wordToDigits(text.toLowerCase());
+  // Solo separadores simples entre dígitos (espacio, punto, guion), no comas
+  // ni barras ni paréntesis, que sí aparecen en listas de equipo.
+  const collapsed = t.replace(/(\d)[ .\-](?=\d)/g, '$1');
+  if (/(?<![\d.,])[6-9]\d{8}(?![\d])/.test(collapsed)) return true;
+  if (/(?:\+|\b00)\s?\d{7,}/.test(collapsed)) return true;
+  return false;
+}
+
 // ── Hate / discrimination ────────────────────────────────────────────────────
 // \b al final de un patrón exige un límite de palabra exacto ahí — no
 // matchea el plural español regular ("nazis", "maricas"), porque entre la
@@ -172,6 +191,7 @@ const MAX_LENGTHS: Record<string, number> = {
   default: 500,
   bio: 800,
   name: 60,
+  equipo: 1000,
 };
 
 /** Motivo que devuelve sanitizeInput cuando el texto lleva un dato de contacto. */
@@ -182,13 +202,14 @@ export const RAZON_CONTACTO = 'No compartas datos de contacto aquí. Usa el sist
 // (insultos, adultos, XSS) sigue filtrándose.
 export function sanitizeInput(
   text: string,
-  field: 'bio' | 'name' | 'default' = 'default',
+  field: 'bio' | 'name' | 'default' | 'equipo' = 'default',
   opciones: { permitirContacto?: boolean } = {},
 ): { clean: boolean; reason?: string } {
   const maxLen = MAX_LENGTHS[field];
   if (text.length > maxLen) return { clean: false, reason: `Máximo ${maxLen} caracteres.` };
 
-  if (!opciones.permitirContacto && containsPhoneNumber(text)) {
+  const hayTelefono = field === 'equipo' ? containsPhoneNumberEstricto : containsPhoneNumber;
+  if (!opciones.permitirContacto && hayTelefono(text)) {
     return { clean: false, reason: RAZON_CONTACTO };
   }
   for (const p of HATE_PATTERNS) {

@@ -326,7 +326,7 @@
 
     { "src": "^/assets/.+", "status": 404, "headers": { "Cache-Control": "no-store" } },
 
-    { "src": "^/p/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", "dest": "/app-shell.html" },
+    { "src": "^/p/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", "dest": "/app-shell.html", "headers": { "X-Robots-Tag": "noindex, follow" } },
 
     { "src": "^/dashboard$", "dest": "/app-shell.html" },
 

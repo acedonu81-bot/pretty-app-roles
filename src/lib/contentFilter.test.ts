@@ -164,3 +164,22 @@ describe('endurecimiento del 16 oct 2026', () => {
     ['tengo dos horas y tres amigos, cinco personas, ocho euros', 'doscientos cincuenta euros y quinientos de fianza'].forEach(pasa);
   });
 });
+
+describe('sanitizeInput campo equipo', () => {
+  it('permite equipo con cifras (focales, resoluciones, vatios)', () => {
+    const t = 'Sony A7 IV, objetivos 24-70 f2.8, 35 1.4, 85 1.8, DJI Mini 4 Pro 4K 60fps, Ronin RS3, luces 1200 W';
+    expect(sanitizeInput(t).clean).toBe(false); // el filtro general lo confundía con un teléfono
+    expect(sanitizeInput(t, 'equipo').clean).toBe(true);
+  });
+  it('admite hasta 1000 caracteres', () => {
+    expect(sanitizeInput('x'.repeat(900), 'equipo').clean).toBe(true);
+    expect(sanitizeInput('x'.repeat(1001), 'equipo').clean).toBe(false);
+  });
+  it('sigue bloqueando teléfonos reales y contacto', () => {
+    expect(sanitizeInput('Equipo propio, llama al 612345678', 'equipo').clean).toBe(false);
+    expect(sanitizeInput('Equipo 6 12 34 56 78', 'equipo').clean).toBe(false);
+    expect(sanitizeInput('Equipo +34 612 345 678', 'equipo').clean).toBe(false);
+    expect(sanitizeInput('Equipo seis uno dos tres cuatro cinco seis siete ocho', 'equipo').clean).toBe(false);
+    expect(sanitizeInput('escríbeme a foto@gmail.com', 'equipo').clean).toBe(false);
+  });
+});

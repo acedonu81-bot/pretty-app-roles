@@ -104,6 +104,11 @@ export default function BlogDJBodaVsDiscoteca() {
           <p className="text-base sm:text-base mb-8 leading-relaxed" style={{ color: '#333' }}>
             No, no son lo mismo. Un DJ de sala y un DJ de boda tienen habilidades muy distintas, y contratar al perfil equivocado puede arruinar la noche. Esta guía te explica las diferencias clave.
           </p>
+          {/* 26 nov 2026: Google rastrea esta guía y no la indexa; enlaza a la página con DJs reales de Madrid y su precio. */}
+          <p className="text-sm leading-relaxed mb-8" style={{ color: '#333' }}>
+            ¿La boda es en Madrid? Mira los <a href="/boda/contratar-dj" style={{ color: '#8B6A00', fontWeight: 700 }}>DJs para bodas en Madrid</a> con su precio por hora, o el <a href="/contratar-dj/madrid" style={{ color: '#8B6A00', fontWeight: 700 }}>listado completo de DJs de Madrid</a>.
+          </p>
+
           <BlogAnswerBox
             question="¿Es lo mismo un DJ de boda que un DJ de discoteca?"
             answer="No. Un DJ residente de club cobra entre 200€ y 800€ por noche y se centra en mezclar sin hablar por micro. Un DJ de boda cobra entre 400€ y 1.500€ (hasta 3.000€ en versión premium) porque además de pinchar actúa como animador, gestiona peticiones en directo y coordina con catering y protocolo."

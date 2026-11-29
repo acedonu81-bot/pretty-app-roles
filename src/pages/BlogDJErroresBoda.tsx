@@ -156,6 +156,11 @@ export default function BlogDJErroresBoda() {
             El DJ puede ser la diferencia entre una boda que la gente recuerda con una sonrisa o una noche que todo el mundo preferiría olvidar. Estos son los errores más frecuentes y cómo esquivarlos.
           </p>
 
+          {/* 26 nov 2026: Google rastrea esta guía y no la indexa; enlaza a la página con DJs reales de Madrid y su precio. */}
+          <p className="text-sm leading-relaxed mb-8" style={{ color: '#333' }}>
+            ¿La boda es en Madrid? Mira los <a href="/boda/contratar-dj" style={{ color: '#8B6A00', fontWeight: 700 }}>DJs para bodas en Madrid</a> con su precio por hora, o el <a href="/contratar-dj/madrid" style={{ color: '#8B6A00', fontWeight: 700 }}>listado completo de DJs de Madrid</a>.
+          </p>
+
           <div className="space-y-6 mb-12">
             {errores.map(e => (
               <div key={e.num} className="rounded-xl p-5 sm:p-6"

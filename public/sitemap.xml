@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <!-- Core -->
-  <url><loc>https://xpeak.es/</loc><lastmod>2026-11-20</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://xpeak.es/</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://xpeak.es/sobre-nosotros</loc><lastmod>2026-11-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://xpeak.es/autor/daniel</loc><lastmod>2026-09-30</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://xpeak.es/soporte</loc><lastmod>2026-10-15</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -66,7 +66,7 @@
   <url><loc>https://xpeak.es/socials</loc><lastmod>2026-11-25</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
 
   <!-- dj por ciudad -->
-  <url><loc>https://xpeak.es/contratar-dj/madrid</loc><lastmod>2026-11-10</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://xpeak.es/contratar-dj/madrid</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://xpeak.es/contratar-dj/barcelona</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://xpeak.es/contratar-dj/valencia</loc><lastmod>2026-10-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://xpeak.es/contratar-dj/sevilla</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
@@ -87,7 +87,7 @@
   <url><loc>https://xpeak.es/contratar-camareros/palma</loc><lastmod>2026-07-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://xpeak.es/contratar-camareros/zaragoza</loc><lastmod>2026-09-13</lastmod><changefreq>weekly</changefreq><priority>0.80</priority></url>
   <url><loc>https://xpeak.es/contratar-camareros/guadalajara</loc><lastmod>2026-10-15</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
-  <url><loc>https://xpeak.es/contratar-camareros/reus</loc><lastmod>2026-11-01</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://xpeak.es/contratar-camareros/reus</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
 
   <!-- fotografo por ciudad -->
   <url><loc>https://xpeak.es/contratar-fotografo/madrid</loc><lastmod>2026-11-21</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
@@ -98,6 +98,7 @@
   <!-- catering por ciudad -->
   <url><loc>https://xpeak.es/contratar-catering/madrid</loc><lastmod>2026-09-17</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://xpeak.es/contratar-catering/marbella</loc><lastmod>2026-09-28</lastmod><changefreq>weekly</changefreq><priority>0.72</priority></url>
+  <url><loc>https://xpeak.es/contratar-catering/reus</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
 
   <!-- maquillaje por ciudad -->
   <url><loc>https://xpeak.es/contratar-maquillaje/madrid</loc><lastmod>2026-09-28</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
@@ -112,14 +113,14 @@
   <url><loc>https://xpeak.es/contratar-staff/barcelona</loc><lastmod>2026-09-13</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://xpeak.es/contratar-staff/zaragoza</loc><lastmod>2026-09-13</lastmod><changefreq>weekly</changefreq><priority>0.80</priority></url>
   <url><loc>https://xpeak.es/contratar-staff/guadalajara</loc><lastmod>2026-10-15</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
-  <url><loc>https://xpeak.es/contratar-staff/reus</loc><lastmod>2026-11-01</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://xpeak.es/contratar-staff/reus</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
 
   <!-- azafata por ciudad -->
   <url><loc>https://xpeak.es/contratar-azafata/madrid</loc><lastmod>2026-09-04</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://xpeak.es/contratar-azafata/reus</loc><lastmod>2026-11-01</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
 
   <!-- disco-movil por ciudad -->
-  <url><loc>https://xpeak.es/contratar-disco-movil/madrid</loc><lastmod>2026-11-10</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://xpeak.es/contratar-disco-movil/madrid</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://xpeak.es/contratar-disco-movil/barcelona</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://xpeak.es/contratar-disco-movil/valencia</loc><lastmod>2026-10-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://xpeak.es/contratar-disco-movil/sevilla</loc><lastmod>2026-10-29</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
@@ -143,7 +144,7 @@
   <url><loc>https://xpeak.es/contratar-vestuario/barcelona</loc><lastmod>2026-09-13</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://xpeak.es/contratar-vestuario/zaragoza</loc><lastmod>2026-09-13</lastmod><changefreq>weekly</changefreq><priority>0.80</priority></url>
   <url><loc>https://xpeak.es/contratar-vestuario/guadalajara</loc><lastmod>2026-10-15</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
-  <url><loc>https://xpeak.es/contratar-vestuario/reus</loc><lastmod>2026-11-01</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://xpeak.es/contratar-vestuario/reus</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
 
   <!-- mago por ciudad -->
   <url><loc>https://xpeak.es/contratar-mago/madrid</loc><lastmod>2026-11-24</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
@@ -280,7 +281,7 @@
   <url><loc>https://xpeak.es/blog/catering-para-eventos-de-empresa</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://xpeak.es/blog/cuanto-cuesta-un-food-truck-para-evento</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://xpeak.es/blog/donde-publicar-food-truck-eventos</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://xpeak.es/blog/disco-movil-para-comuniones</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://xpeak.es/blog/disco-movil-para-comuniones</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://xpeak.es/blog/promotores-de-eventos-que-hacen</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://xpeak.es/blog/maquillaje-nupcial-precio-guia</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
   <url><loc>https://xpeak.es/blog/dj-para-cumpleanos-precio</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
@@ -439,10 +440,12 @@
   <url><loc>https://xpeak.es/blog/como-organizar-fiesta-de-empresa</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
 
   <!-- Perfiles reales -->
+  <url><loc>https://xpeak.es/p/luceral</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://xpeak.es/p/stephan-rodrigues</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
   <url><loc>https://xpeak.es/p/tu-fiesta-mola-mazo</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
   <url><loc>https://xpeak.es/p/mago-ancos</loc><lastmod>2026-11-24</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
   <url><loc>https://xpeak.es/p/dj-mark</loc><lastmod>2026-11-21</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
-  <url><loc>https://xpeak.es/p/mario-barba</loc><lastmod>2026-11-21</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://xpeak.es/p/barba-films</loc><lastmod>2026-11-21</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
   <url><loc>https://xpeak.es/p/quim-modol-sagrista</loc><lastmod>2026-11-19</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
   <url><loc>https://xpeak.es/p/inusualdj</loc><lastmod>2026-11-17</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
   <url><loc>https://xpeak.es/p/limpiezas-la-trinidad</loc><lastmod>2026-11-16</lastmod><changefreq>weekly</changefreq><priority>0.65</priority></url>
