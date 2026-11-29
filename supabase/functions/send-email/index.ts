@@ -46,7 +46,12 @@ const rolLegible = (r: unknown): string => {
   const k = String(r ?? '').trim();
   return ROL_ES[k] ?? (k ? k.charAt(0).toUpperCase() + k.slice(1) : 'profesional');
 };
-const FROM = 'XPEAK <info@xpeak.site>';
+// Remitente configurable (30 nov 2026). Si existe SMTP_FROM (p. ej. 'XPEAK <info@xpeak.es>'),
+// se envía con la cuenta de xpeak.es (SMTP_ES_USER / SMTP_ES_PASS). Sin SMTP_FROM sigue
+// la cuenta antigua de xpeak.site (SMTP_USER / SMTP_PASS), que NO se toca: volver atrás
+// es borrar SMTP_FROM.
+const USA_XPEAK_ES = !!Deno.env.get('SMTP_FROM');
+const FROM = Deno.env.get('SMTP_FROM') ?? 'XPEAK <info@xpeak.site>';
 
 // Escape user-supplied strings before inserting into HTML to prevent injection
 // Enlace de acción de un email (17 oct 2026): solo se acepta el enlace de entrada
@@ -266,7 +271,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
 
   // 0. Early Adopter — primeros 20 profesionales
   early_adopter: (d) => ({
-    subject: `${esc(d.name)}, eres Early Adopter de XPEAK: posición Elite 6 meses gratis`,
+    subject: `${esc(d.name)}, eres Early Adopter de XPEAK: 6 meses en posición Elite`,
     to: d.email,
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#D4AF37">Eres Early Adopter de XPEAK</h2>
@@ -474,7 +479,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   // reales han empezado, así que un perfil sin cara empieza a perder
   // oportunidades de verdad frente a los que sí tienen foto.
   photo_last_call: (d) => ({
-    subject: `${esc(d.name)}, último aviso: tu perfil sigue sin foto`,
+    subject: `${esc(d.name)}, tu perfil sigue sin foto`,
     to: d.email,
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu perfil sigue sin foto</h2>
@@ -574,7 +579,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
 
   // 1b. Anuncio del programa de referidos — a profesionales ya registrados
   referral_announcement: (d) => ({
-    subject: `${esc(d.name)}, invita a otro profesional y gana 6 meses de prioridad`,
+    subject: `${esc(d.name)}, invita a otro profesional y suma 6 meses de prioridad`,
     to: d.email,
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#2563eb">Invita y gana prioridad</h2>
@@ -810,7 +815,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     const id = /^[0-9a-f-]{36}$/i.test(String(d.request_id ?? '')) ? String(d.request_id) : '';
     const url = `https://xpeak.es/dashboard?view=flashbooking&tab=demanda${id ? `&oferta=${id}` : ''}`;
     return {
-    subject: `¡Te han contratado para ${esc(d.titulo)}!`,
+    subject: `Te han contratado para ${esc(d.titulo)}`,
     to: d.email,
     html: base(`
       <div style="background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.25);border-radius:8px;padding:16px;margin-bottom:20px">
@@ -1103,7 +1108,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       : [];
     const presupuesto = d.budget_max ? `${d.budget_min ? `${d.budget_min} a ` : 'hasta '}${d.budget_max} €` : '';
     return {
-      subject: `${n ? `Avisados ${n}` : 'SIN NADIE AVISADO'} · Oferta nueva: ${esc(d.roles ?? 'profesionales')}${d.city ? ` en ${esc(d.city)}` : ''} · ${esc(fechas)}`,
+      subject: `${n ? `Avisados ${n}` : 'Sin nadie avisado'} · Oferta nueva: ${esc(d.roles ?? 'profesionales')}${d.city ? ` en ${esc(d.city)}` : ''} · ${esc(fechas)}`,
       to: ADMIN,
       html: base(`
         <div style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.2);border-radius:8px;padding:16px;margin-bottom:20px">
@@ -1196,6 +1201,26 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         ['Zona', d.zone],
         ['Fecha registro', new Date().toLocaleDateString('es-ES')],
       ])}
+      <p style="font-size:13px;color:#6b6b6b;margin:18px 0 0">
+        Revisa que el rol y la zona sean correctos: un rol equivocado deja el
+        perfil fuera del directorio donde la gente lo busca.
+      </p>
+      ${btn('Ver en panel admin →', 'https://xpeak.es/dashboard?view=admin')}`),
+  }),
+
+  // Resumen diario de altas para el admin (sustituye a empresario_registered y
+  // profesional_registered sueltos). Solo con clave de servicio o secreto interno.
+  admin_altas_resumen: (d) => ({
+    subject: `Altas del día: ${Number(d.altas?.length ?? 0)}`,
+    to: ADMIN,
+    html: base(`
+      <p style="font-size:18px;font-weight:900;margin:0 0 14px">${Number(d.altas?.length ?? 0)} altas en las últimas 24 horas</p>
+      ${(d.altas ?? []).map((a: { name: string; email: string; role: string; zone: string }) => rows([
+        ['Nombre', a.name],
+        ['Email', a.email],
+        ['Rol', rolLegible(a.role)],
+        ['Zona', a.zone || 'Sin zona'],
+      ])).join('<div style="height:14px"></div>')}
       <p style="font-size:13px;color:#6b6b6b;margin:18px 0 0">
         Revisa que el rol y la zona sean correctos: un rol equivocado deja el
         perfil fuera del directorio donde la gente lo busca.
@@ -1982,7 +2007,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
 
   // 14. Aniversario 6 meses
   six_months_anniversary: (d) => ({
-    subject: `¡Llevas 6 meses en XPEAK, ${esc(d.name)}!`,
+    subject: `Llevas 6 meses en XPEAK, ${esc(d.name)}`,
     to: d.email,
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 6px;color:#0a0908">¡6 meses ya!</h2>
@@ -2332,7 +2357,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
 
   // 14. Badge Respuesta Rápida — notificación al profesional
   fast_responder_badge: (d) => ({
-    subject: '¡Has ganado el badge Respuesta Rápida en XPEAK!',
+    subject: 'Tienes el distintivo Respuesta Rápida en XPEAK',
     to: d.email,
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">¡Badge desbloqueado!</h2>
@@ -2529,7 +2554,7 @@ async function sendMail(to: string, subject: string, html: string, replyTo?: str
   html = minifyHtml(html);
   const content = htmlToPlainText(html);
   subject = clampSubject(subject);
-  const smtpPass = Deno.env.get('SMTP_PASS');
+  const smtpPass = Deno.env.get(USA_XPEAK_ES ? 'SMTP_ES_PASS' : 'SMTP_PASS');
   if (!smtpPass) throw new Error('SMTP_PASS not configured');
   // Hostinger tarda a veces más de 10 s en aceptar la conexión (1-2 fallos al
   // día frente a 50-200 envíos, desde el 13 oct). Un solo reintento con más
@@ -2541,7 +2566,7 @@ async function sendMail(to: string, subject: string, html: string, replyTo?: str
       port: 465,
       tls: true,
       auth: {
-        username: Deno.env.get('SMTP_USER') ?? 'info@xpeak.site',
+        username: (USA_XPEAK_ES ? Deno.env.get('SMTP_ES_USER') : Deno.env.get('SMTP_USER')) ?? 'info@xpeak.site',
         password: smtpPass,
       },
     },
@@ -2662,6 +2687,13 @@ async function atender(req: Request): Promise<Response> {
 
   try {
     const { type, data } = await req.json();
+    // 29 nov 2026: el aviso al admin de cada alta salía uno por registro (hasta
+    // 94 en un día al buzón). Ahora van juntos en admin_altas_resumen, que manda
+    // cada mañana la función admin-altas-resumen. El trigger handle_new_user
+    // sigue llamando con estos tipos: se descartan aquí sin enviar.
+    if (type === 'profesional_registered' || type === 'empresario_registered') {
+      return new Response(JSON.stringify({ skipped: 'resumen_diario' }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    }
     // action_url (enlace de entrada al chat) solo lo puede poner un envío de
     // confianza (clave de servicio o secreto interno, p. ej. reserva-enlace-chat).
     // Desde el navegador se descarta: si no, un usuario con sesión podría mandar

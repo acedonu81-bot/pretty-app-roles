@@ -61,7 +61,9 @@ function completeness(p: Record<string, unknown>): { percent: number; missing: s
 // constraint, ver migración 20260926130000) dejó a un usuario recibiendo
 // este email 13 días seguidos sin parar (ivanperezblanco1992@gmail.com,
 // 12-23 sep 2026). Ahora se cuenta cuántos recordatorios lleva y se corta.
-const MAX_REMINDERS = 3;
+// 29 nov 2026: tope 1. Repetir el recordatorio a quien no completa el perfil
+// generaba correos no abiertos y bajaba la reputación del remitente en Gmail.
+const MAX_REMINDERS = 1;
 // Separación entre recordatorios (14 oct 2026): el tope de 4 se cumplía pero
 // sin espacio entre ellos, así que salían 4 días seguidos (10 personas en un
 // mes). 27 oct 2026: tope 3, días 1, 5 y 14. ESPERA_DIAS[n] = días mínimos desde el
