@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { ROLE_ES } from '@/lib/constants';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { fechaLegible, horarioLegible, servicioCorto } from '@/lib/movimientoReciente';
+import { sonarSiHayNovedad } from '@/lib/sonidoNovedad';
 
 // 16 nov 2026: el Inicio no enseñaba que en XPEAK pasan cosas. Aquí salen las
 // últimas solicitudes y ofertas REALES de los últimos 14 días (servicio, lugar
@@ -118,7 +119,7 @@ const MovimientoReciente = () => {
     (async () => {
       try {
         const { data } = await (supabase.rpc as any)('actividad_reciente_panel_v2');
-        if (vivo && Array.isArray(data)) setFilas(data as Fila[]);
+        if (vivo && Array.isArray(data)) { setFilas(data as Fila[]); sonarSiHayNovedad(data as Fila[]); }
       } catch { /* sin datos no se muestra */ }
     })();
     return () => { vivo = false; };
