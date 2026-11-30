@@ -5,6 +5,7 @@ import { ROLE_ES } from '@/lib/constants';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { fechaLegible, horarioLegible, servicioCorto } from '@/lib/movimientoReciente';
 import { sonarSiHayNovedad } from '@/lib/sonidoNovedad';
+import { logEvent } from '@/lib/track';
 
 // 16 nov 2026: el Inicio no enseñaba que en XPEAK pasan cosas. Aquí salen las
 // últimas solicitudes y ofertas REALES de los últimos 14 días (servicio, lugar
@@ -109,7 +110,7 @@ function TarjetaSolicitud({ fila, onClose }: { fila: Fila; onClose: () => void }
             <p className="mb-3.5 max-w-[400px] text-[13.5px] leading-relaxed" style={{ color: 'rgba(255,253,247,.8)' }}>
               Con Premium tendrás prioridad en cada solicitud de tu zona, por delante del resto de profesionales.
             </p>
-            <Link to="/precios" onClick={onClose}
+            <Link to="/precios" onClick={() => { void logEvent('cta_click', location.pathname, 'movimiento premium_cta'); onClose(); }}
               className="block w-full rounded-[10px] px-[18px] py-[11px] text-center text-sm font-extrabold sm:inline-block sm:w-auto"
               style={{ background: 'linear-gradient(135deg,#E9C766,#C9A227)', color: '#0a0908' }}>
               Hazte Premium · 14,99 €
@@ -131,7 +132,11 @@ const MovimientoReciente = () => {
     (async () => {
       try {
         const { data } = await (supabase.rpc as any)('actividad_reciente_panel_v2');
-        if (vivo && Array.isArray(data)) { setFilas(data as Fila[]); sonarSiHayNovedad(data as Fila[]); }
+        if (vivo && Array.isArray(data)) {
+          setFilas(data as Fila[]); sonarSiHayNovedad(data as Fila[]);
+          // Sin esto no hay línea base para decidir lo del detalle solo Premium (ficha XDS 30 nov).
+          if (data.length) void logEvent('cta_click', location.pathname, 'movimiento vista');
+        }
       } catch { /* sin datos no se muestra */ }
       try {
         const { data } = await (supabase.rpc as any)('actividad_reciente_resumen');
@@ -176,7 +181,7 @@ const MovimientoReciente = () => {
           return (
             <li key={`${f.tipo}-${f.creado}-${i}`}>
               {clicable ? (
-                <button type="button" onClick={() => setAbierta(f)}
+                <button type="button" onClick={() => { void logEvent('cta_click', location.pathname, 'movimiento ver_que_piden'); setAbierta(f); }}
                   className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition hover:brightness-[.98] focus-visible:outline focus-visible:outline-2"
                   style={estilo}>
                   {contenido}
