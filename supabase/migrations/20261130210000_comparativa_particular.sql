@@ -37,8 +37,14 @@ UPDATE public.flash_bookings SET disponible_at = created_at
 
 -- Precio obligatorio en solicitudes de particular. Se exige en la base de datos
 -- y no solo en el panel: hay más de un camino para cambiar el estado.
+-- Además arregla un fallo previo: la función era SECURITY DEFINER y dentro de
+-- ella current_user es el dueño, nunca 'authenticated', así que ninguna de
+-- estas comprobaciones se aplicaba. Ahora va como invoker: current_user es
+-- 'authenticated' cuando el profesional cambia la fila desde el panel, y es el
+-- dueño cuando la cambia una función de confianza (cerrar_acuerdo_chat,
+-- cancelar_acuerdo_chat), que así sigue pudiendo cerrar el acuerdo.
 CREATE OR REPLACE FUNCTION public.guarda_estado_flash_profesional()
-RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+RETURNS trigger LANGUAGE plpgsql SECURITY INVOKER SET search_path = public AS $$
 BEGIN
   IF current_user = 'authenticated'
      AND auth.uid() = OLD.professional_user_id
@@ -66,7 +72,7 @@ END $$;
 -- El aviso "te esperan" se queda para quien contacta a un profesional desde su
 -- ficha; a quien hizo una solicitud de particular le llega la comparativa.
 CREATE OR REPLACE FUNCTION public.avisar_clientas_sin_entrar()
-RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+RETURNS void LANGUAGE plpgsql SECURITY INVOKER SET search_path = public AS $$
 DECLARE
   r record;
   v_hdr jsonb;

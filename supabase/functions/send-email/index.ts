@@ -2396,7 +2396,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       : `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, ${n === 1 ? 'este profesional puede ir' : 'estos profesionales pueden ir'}${d.ciudad ? ` a ${esc(d.ciudad)}` : ''}. Compara y pulsa <strong style="color:#0a0908">Me interesa</strong> en el que te guste: le avisamos y te escribe con los detalles. No tienes que escribir nada.`;
     const tarjeta = (c: Record<string, unknown>) => {
       const t = encodeURIComponent(String(c.t ?? ''));
-      const foto = typeof c.foto === 'string' && /^https:\/\//.test(c.foto)
+      const foto = typeof c.foto === 'string' && /^https:\/\/(ddrqhwravupjzysriblq\.supabase\.co|auth\.xpeak\.es)\/storage\/v1\/object\/public\//.test(c.foto)
         ? `<img src="${esc(c.foto)}" width="56" height="56" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover;display:block;border:1px solid rgba(212,175,55,0.35)">`
         : `<div style="width:56px;height:56px;border-radius:50%;background:#FBF3DD;color:#8B6A00;font-weight:900;font-size:22px;line-height:56px;text-align:center">${esc(String(c.nombre ?? '?').charAt(0).toUpperCase())}</div>`;
       const precio = Number(c.precio);
