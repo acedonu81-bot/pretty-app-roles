@@ -107,6 +107,15 @@ serve(async (req) => {
         .eq('user_id', msg.sender_id)
         .maybeSingle();
 
+      // Particular con solicitud a este profesional: ya tiene la comparativa y su
+      // recordatorio (particular-comparativa); no se le manda otro más.
+      if (recipientAuth.user.user_metadata?.particular === 'true') {
+        const { count: enSolicitud } = await admin.from('flash_bookings').select('id', { count: 'exact', head: true })
+          .eq('created_by', recipientId).eq('professional_user_id', msg.sender_id).eq('source', 'particular')
+          .gte('created_at', new Date(now - 30 * 86_400_000).toISOString());
+        if (enSolicitud) continue;
+      }
+
       // Particular sin contraseña: el botón entra directo a sus mensajes.
       const accion = recipientAuth.user.user_metadata?.particular === 'true'
         ? await firmarAcceso(recipientId, '/dashboard?view=messages') : null;

@@ -2367,6 +2367,82 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     };
   },
 
+  // Comparativa al particular (30 nov 2026, ficha XDS 81,7): un solo correo con
+  // todos los que pueden ir, su precio "desde", qué incluye, lo que le han
+  // escrito y "Me interesa" de un toque. Lo manda particular-comparativa con la
+  // clave de servicio; aquí solo se pinta (todo escapado, enlaces comprobados).
+  particular_comparativa: (d) => {
+    const UUIDP = /^https:\/\/xpeak\.es\/p\/[0-9a-f-]{36}$/;
+    const tarjetas = (Array.isArray(d.tarjetas) ? d.tarjetas : []).slice(0, 10) as Array<Record<string, unknown>>;
+    const n = tarjetas.length;
+    const fecha = /^\d{4}-\d{2}-\d{2}$/.test(String(d.fecha ?? ''))
+      ? new Date(`${d.fecha}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' })
+      : '';
+    const evento = d.evento ? `tu ${String(d.evento).toLowerCase()}` : 'tu evento';
+    const que = [evento, fecha && `del ${fecha}`].filter(Boolean).join(' ');
+    const quien = n === 1 ? 'profesional disponible' : 'profesionales disponibles';
+    const modo = String(d.modo ?? 'primera');
+    const nombres = tarjetas.map(c => String(c.nombre ?? '')).filter(Boolean);
+    const subject = modo === 'recordatorio'
+      ? `${esc(nombres.slice(0, 2).join(' y '))}${n > 2 ? ' y más' : ''} ${n === 1 ? 'sigue' : 'siguen'} esperando tu respuesta`
+      : modo === 'actualizacion'
+        ? `${esc(d.name)}, ya son ${n} ${quien} para ${que}`
+        : `${esc(d.name)}, tienes ${n} ${quien} para ${que}`;
+    const titulo = modo === 'recordatorio'
+      ? (n === 1 ? 'Sigue esperando tu respuesta' : 'Siguen esperando tu respuesta')
+      : `${n} ${quien} para ${esc(que)}`;
+    const intro = modo === 'recordatorio'
+      ? `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, ${n === 1 ? 'este profesional puede ir' : 'estos profesionales pueden ir'} a ${esc(que)} y ${n === 1 ? 'espera' : 'esperan'} saber si te interesa. Dile que sí con un toque y te escribe con los detalles.`
+      : `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, ${n === 1 ? 'este profesional puede ir' : 'estos profesionales pueden ir'}${d.ciudad ? ` a ${esc(d.ciudad)}` : ''}. Compara y pulsa <strong style="color:#0a0908">Me interesa</strong> en el que te guste: le avisamos y te escribe con los detalles. No tienes que escribir nada.`;
+    const tarjeta = (c: Record<string, unknown>) => {
+      const t = encodeURIComponent(String(c.t ?? ''));
+      const foto = typeof c.foto === 'string' && /^https:\/\//.test(c.foto)
+        ? `<img src="${esc(c.foto)}" width="56" height="56" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover;display:block;border:1px solid rgba(212,175,55,0.35)">`
+        : `<div style="width:56px;height:56px;border-radius:50%;background:#FBF3DD;color:#8B6A00;font-weight:900;font-size:22px;line-height:56px;text-align:center">${esc(String(c.nombre ?? '?').charAt(0).toUpperCase())}</div>`;
+      const precio = Number(c.precio);
+      const precioHtml = Number.isFinite(precio) && precio > 0
+        ? `<span style="font-size:12px;color:#6B7280">Desde</span> <strong style="font-size:20px;color:#0a0908">${esc(Math.round(precio).toLocaleString('es-ES'))} €</strong>`
+        : `<span style="font-size:13px;color:#6B7280">Precio a consultar</span>`;
+      const generos = Array.isArray(c.generos) && c.generos.length
+        ? `<p style="margin:6px 0 0;font-size:12px;color:#8B6A00">${(c.generos as unknown[]).slice(0, 4).map(esc).join(' · ')}</p>` : '';
+      const sub = [c.zona, c.verificado ? 'Verificado' : null].filter(Boolean).map(esc).join(' · ');
+      const perfil = typeof c.perfil === 'string' && UUIDP.test(c.perfil) ? c.perfil : null;
+      return `
+      <div style="border:1px solid rgba(212,175,55,0.35);border-radius:14px;padding:16px;margin:0 0 14px;background:#FFFFFF">
+        <table role="presentation" style="width:100%;border-collapse:collapse"><tr>
+          <td style="width:64px;vertical-align:top">${foto}</td>
+          <td style="vertical-align:top">
+            <p style="margin:0;font-size:16px;font-weight:900;color:#0a0908">${esc(c.nombre)}</p>
+            ${sub ? `<p style="margin:2px 0 0;font-size:12px;color:#6B7280">${sub}</p>` : ''}
+            ${generos}
+          </td>
+          <td style="vertical-align:top;text-align:right;white-space:nowrap">${precioHtml}</td>
+        </tr></table>
+        ${c.nota ? `<p style="margin:12px 0 0;font-size:13px;color:#374151;line-height:1.5"><strong>Incluye:</strong> ${esc(c.nota)}</p>` : ''}
+        ${c.mensaje ? `<div style="background:#FBF3DD;border-radius:10px;padding:10px 12px;margin:10px 0 0;color:#1F2937;font-size:13px;line-height:1.5;white-space:pre-line">${esc(c.mensaje)}</div>` : ''}
+        <a href="https://xpeak.es/responder?r=si&t=${t}" style="display:block;text-align:center;background:linear-gradient(135deg,#E0BC4B,#B8941E);color:#0a0908;font-weight:800;font-size:14px;padding:13px;border-radius:10px;text-decoration:none;margin:14px 0 0">Me interesa</a>
+        <p style="text-align:center;margin:10px 0 0;font-size:12px">
+          ${perfil ? `<a href="${esc(perfil)}" style="color:#8B6A00">Ver perfil</a> · ` : ''}<a href="https://xpeak.es/responder?r=no&t=${t}" style="color:#6B7280">No, gracias</a>
+        </p>
+      </div>`;
+    };
+    const pendientes = Number(d.pendientes) || 0;
+    const resuelto = d.resuelto_t ? `https://xpeak.es/responder?r=resuelto&t=${encodeURIComponent(String(d.resuelto_t))}` : null;
+    return {
+      subject,
+      to: d.email,
+      replyTo: 'info@xpeak.site',
+      html: base(`
+        <h2 style="font-size:21px;font-weight:900;margin:0 0 10px;color:#0a0908">${titulo}</h2>
+        <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">${intro}</p>
+        ${tarjetas.map(tarjeta).join('')}
+        ${pendientes && modo !== 'recordatorio' ? `<p style="color:#6B7280;font-size:13px;line-height:1.6;margin:4px 0 0">${pendientes === 1 ? 'Otro profesional aún no ha contestado' : `Otros ${pendientes} profesionales aún no han contestado`}. Si dicen que sí, te los mandamos en un solo correo.</p>` : ''}
+        <p style="text-align:center;margin:22px 0 6px;font-size:13px"><a href="${esc(enlaceSeguro(d.action_url, 'https://xpeak.es/auth?acceso=1'))}" style="color:#8B6A00">Ver mis conversaciones</a></p>
+        ${resuelto ? `<p style="text-align:center;margin:0 0 6px;font-size:12px"><a href="${esc(resuelto)}" style="color:#6B7280">Ya lo tengo resuelto, no necesito más propuestas</a></p>` : ''}`,
+        `${n} ${quien} para ${que}`),
+    };
+  },
+
   unread_message_reminder: (d) => ({
     subject: `Aún no has respondido a ${esc(d.sender_name)} en XPEAK`,
     to: d.email,
@@ -2974,6 +3050,31 @@ async function atender(req: Request): Promise<Response> {
         // Ficha XDS 78,7 (18 nov 2026): el correo enseña quién contesta y lo que
         // ha escrito, con botones para responder sin entrar. Todo lo pone el
         // servidor (perfil y último mensaje del remitente verificado por JWT).
+        // Si este profesional le dijo que puede a una solicitud suya, lo que le
+        // escriba sale en la comparativa (o en su recordatorio): no se manda un
+        // correo suelto por cada mensaje (ficha XDS 81,7, 30 nov 2026).
+        if (type === 'new_message') {
+          const { count: enComparativa } = await adminClient.from('flash_bookings').select('id', { count: 'exact', head: true })
+            .eq('created_by', targetUserId).eq('professional_user_id', callerId).eq('source', 'particular')
+            .eq('status', 'disponible').is('comparativa_recordatorio_at', null)
+            .gte('created_at', new Date(Date.now() - 30 * 86_400_000).toISOString());
+          // Si ella ya le ha contestado (botón o chat), los mensajes le llegan como siempre.
+          let yaHablan = false;
+          if (enComparativa) {
+            const { data: cv } = await adminClient.from('conversations').select('id')
+              .or(`and(participant_a.eq.${callerId},participant_b.eq.${targetUserId}),and(participant_a.eq.${targetUserId},participant_b.eq.${callerId})`)
+              .limit(1).maybeSingle();
+            if (cv) {
+              const { count: suyos } = await adminClient.from('messages').select('id', { count: 'exact', head: true })
+                .eq('conversation_id', cv.id).eq('sender_id', targetUserId);
+              yaHablan = (suyos ?? 0) > 0;
+            }
+          }
+          if (enComparativa && !yaHablan) {
+            return new Response(JSON.stringify({ ok: true, omitido: 'va en la comparativa' }),
+              { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+          }
+        }
         if (type === 'new_message') {
           const { data: pro } = await adminClient.from('profiles').select('photo_url, specialty, zone')
             .eq('user_id', callerId).order('is_primary', { ascending: false }).limit(1).maybeSingle();
@@ -2991,6 +3092,11 @@ async function atender(req: Request): Promise<Response> {
           const t = await firmarRespuesta(targetUserId, callerId);
           if (t) data.respuesta_t = t;
         }
+      }
+
+      // La comparativa solo va a cuentas creadas por el formulario del particular.
+      if (type === 'particular_comparativa' && userData?.user?.user_metadata?.particular !== 'true') {
+        return new Response(JSON.stringify({ error: 'Forbidden', motivo: 'no es particular' }), { status: 403, headers: corsHeaders });
       }
 
       // Aviso a la clienta sin contraseña que no abre sus conversaciones: solo con

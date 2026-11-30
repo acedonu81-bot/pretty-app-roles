@@ -1,0 +1,168 @@
+import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { esLlamadaInterna, noAutorizado } from '../_shared/soloInterno.ts';
+import { firmarAcceso, firmarRespuesta } from '../_shared/accesoParticular.ts';
+import { decidir, generosQueEncajan, leerDescripcion, type FilaComparativa } from '../_shared/comparativa.ts';
+
+// Correo al particular que compara a los profesionales que pueden ir (ficha XDS
+// 81,7, 30 nov 2026). Antes le llegaba un correo suelto por cada "disponible" y
+// por cada mensaje: en 60 días, 33 mensajes a 7 particulares, 5 leídos y 0
+// respuestas, y ningún "disponible" con precio. Ahora: un correo con todos, su
+// precio "desde", lo que incluye, lo que le han escrito y "Me interesa" de un
+// toque; y un único recordatorio. Lo lanza el cron cada 15 min.
+
+const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { 'Content-Type': 'application/json' } });
+
+interface Fila extends FilaComparativa {
+  created_by: string;
+  created_at: string;
+  event_date: string | null;
+  event_location: string | null;
+  event_description: string | null;
+  requester_name: string | null;
+  professional_user_id: string | null;
+  professional_name: string | null;
+  precio_orientativo: number | null;
+  professional_note: string | null;
+}
+
+serve(async (req) => {
+  if (!esLlamadaInterna(req)) return noAutorizado();
+
+  // De 9 a 22 h (Madrid): de noche no se escribe a nadie.
+  const hora = Number(new Intl.DateTimeFormat('es-ES', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Europe/Madrid' }).format(new Date()));
+  if (hora < 9 || hora >= 22) return json({ ok: true, omitido: 'fuera de horario' });
+
+  const url = Deno.env.get('SUPABASE_URL') ?? '';
+  const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+  const admin = createClient(url, key);
+
+  const { data, error } = await admin.from('flash_bookings')
+    .select('id, status, disponible_at, comparativa_at, comparativa_recordatorio_at, created_by, created_at, event_date, event_location, event_description, requester_name, professional_user_id, professional_name, precio_orientativo, professional_note')
+    .eq('source', 'particular').in('status', ['pending', 'disponible'])
+    .not('created_by', 'is', null).not('professional_user_id', 'is', null)
+    .gte('created_at', new Date(Date.now() - 30 * 86_400_000).toISOString());
+  if (error) { console.error('[particular-comparativa] leer', error); return json({ error: error.message }, 500); }
+
+  // Una solicitud = mismo particular y misma fecha (las filas que se añaden a
+  // mano después tienen otra hora de creación).
+  const grupos = new Map<string, Fila[]>();
+  for (const f of (data ?? []) as Fila[]) {
+    const k = `${f.created_by}|${f.event_date ?? ''}`;
+    grupos.set(k, [...(grupos.get(k) ?? []), f]);
+  }
+
+  const resultado: Record<string, string> = {};
+  for (const [k, filas] of grupos) {
+    try {
+      resultado[k] = await procesar(admin, url, key, filas);
+    } catch (e) {
+      console.error('[particular-comparativa]', k, e);
+      resultado[k] = 'error';
+    }
+  }
+  return json({ ok: true, resultado });
+});
+
+// deno-lint-ignore no-explicit-any
+async function procesar(admin: any, url: string, key: string, filas: Fila[]): Promise<string> {
+  const u = filas[0].created_by;
+  const desde = filas.map(f => f.created_at).sort()[0];
+  const pros = [...new Set(filas.map(f => f.professional_user_id!))];
+
+  // ¿Ha contestado ya a alguno (botón del correo o chat)? Entonces no se le insiste.
+  const { data: convs } = await admin.from('conversations').select('id, participant_a, participant_b')
+    .or(`participant_a.eq.${u},participant_b.eq.${u}`);
+  const convDe = new Map<string, string>();
+  for (const c of (convs ?? []) as { id: string; participant_a: string; participant_b: string }[]) {
+    const otro = c.participant_a === u ? c.participant_b : c.participant_a;
+    if (pros.includes(otro)) convDe.set(otro, c.id);
+  }
+  let contesto = false;
+  if (convDe.size) {
+    const { count } = await admin.from('messages').select('id', { count: 'exact', head: true })
+      .in('conversation_id', [...convDe.values()]).eq('sender_id', u).gte('created_at', desde);
+    contesto = (count ?? 0) > 0;
+  }
+
+  const d = decidir(filas, { ahora: Date.now(), contesto, fecha: filas[0].event_date });
+  if (d.tipo === 'nada') return d.motivo;
+
+  // Se marca ANTES de enviar y solo lo que sigue sin marcar: si el cron se
+  // solapa, el segundo no encuentra nada y no duplica el correo.
+  const columna = d.tipo === 'comparativa' ? 'comparativa_at' : 'comparativa_recordatorio_at';
+  const { data: marcadas } = await admin.from('flash_bookings').update({ [columna]: new Date().toISOString() })
+    .in('id', d.ids).is(columna, null).select('id');
+  if (!marcadas?.length) return 'ya marcada';
+
+  const { data: auth } = await admin.auth.admin.getUserById(u);
+  if (auth?.user?.user_metadata?.particular !== 'true' || !auth.user.email) return 'no es particular';
+
+  const disp = filas.filter(f => f.status === 'disponible')
+    .sort((a, b) => (a.disponible_at ?? '').localeCompare(b.disponible_at ?? ''));
+  const { estilos, tipo } = leerDescripcion(filas[0].event_description);
+  const ids = disp.map(f => f.professional_user_id!);
+  const { data: perfiles } = await admin.from('profiles')
+    .select('user_id, display_name, photo_url, zone, genres, is_verified, is_primary')
+    .in('user_id', ids).order('is_primary', { ascending: false });
+  const perfil = new Map<string, { display_name: string | null; photo_url: string | null; zone: string | null; genres: string[] | null; is_verified: boolean | null }>();
+  for (const p of perfiles ?? []) if (!perfil.has(p.user_id)) perfil.set(p.user_id, p);
+
+  const tarjetas = [];
+  let resueltoT: string | null = null;
+  for (const f of disp) {
+    const p = f.professional_user_id!;
+    const pr = perfil.get(p);
+    const conv = convDe.get(p);
+    let mensaje: string | null = null;
+    if (conv) {
+      const { data: ult } = await admin.from('messages').select('content').eq('conversation_id', conv)
+        .eq('sender_id', p).is('deleted_at', null).order('created_at', { ascending: false }).limit(1).maybeSingle();
+      const txt = String(ult?.content ?? '');
+      if (txt && !txt.startsWith('[[')) mensaje = txt.length > 220 ? `${txt.slice(0, 220)}…` : txt;
+    }
+    const t = await firmarRespuesta(u, p);
+    if (!t) continue;
+    resueltoT ??= t;
+    tarjetas.push({
+      nombre: (pr?.display_name ?? f.professional_name ?? 'Profesional').trim(),
+      foto: pr?.photo_url ?? null,
+      zona: pr?.zone ?? null,
+      verificado: !!pr?.is_verified,
+      generos: generosQueEncajan(pr?.genres ?? null, estilos),
+      precio: f.precio_orientativo,
+      nota: f.professional_note,
+      mensaje,
+      perfil: `https://xpeak.es/p/${p}`,
+      t,
+    });
+  }
+  if (!tarjetas.length) return 'sin tarjetas';
+
+  const r = await fetch(`${url}/functions/v1/send-email`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+    body: JSON.stringify({
+      type: 'particular_comparativa',
+      data: {
+        user_id: u,
+        name: (filas[0].requester_name ?? '').trim() || 'Hola',
+        evento: tipo,
+        fecha: filas[0].event_date,
+        ciudad: filas[0].event_location,
+        tarjetas,
+        pendientes: filas.filter(f => f.status === 'pending').length,
+        modo: d.tipo === 'recordatorio' ? 'recordatorio' : d.actualizacion ? 'actualizacion' : 'primera',
+        resuelto_t: resueltoT,
+        action_url: await firmarAcceso(u, '/dashboard?view=messages'),
+      },
+    }),
+  });
+  if (!r.ok) {
+    // Sin correo no cuenta como enviada: se desmarca para el siguiente pase.
+    await admin.from('flash_bookings').update({ [columna]: null }).in('id', marcadas.map((m: { id: string }) => m.id));
+    console.error('[particular-comparativa] send-email', r.status, await r.text());
+    return 'error envío';
+  }
+  return d.tipo === 'recordatorio' ? 'recordatorio' : 'comparativa';
+}

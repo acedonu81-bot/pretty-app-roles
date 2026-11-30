@@ -14,11 +14,21 @@ export default function Responder() {
   const params = new URLSearchParams(window.location.search);
   const t = params.get('t');
   const elegida = params.get('r') === 'no' ? 'no' : 'si';
+  // "Ya lo tengo resuelto" de la comparativa (30 nov 2026): cierra la solicitud.
+  const esResuelto = params.get('r') === 'resuelto';
   const [info, setInfo] = useState<Info | null>(null);
   const [estado, setEstado] = useState<'cargando' | 'listo' | 'enviando' | 'hecho' | 'error'>('cargando');
+  const [resuelto, setResuelto] = useState<'pregunta' | 'enviando' | 'hecho' | 'error'>('pregunta');
+
+  const cerrar = async () => {
+    setResuelto('enviando');
+    const { data, error } = await supabase.functions.invoke('particular-responder', { body: { t, accion: 'resuelto' } });
+    setResuelto(error || !data?.ok ? 'error' : 'hecho');
+  };
 
   useEffect(() => {
     if (!t) { setEstado('error'); return; }
+    if (esResuelto) return;
     supabase.functions.invoke('particular-responder', { body: { t, accion: 'ver' } }).then(({ data, error }) => {
       if (error || !data?.ok) { setEstado('error'); return; }
       setInfo(data as Info);
@@ -48,9 +58,38 @@ export default function Responder() {
         <div className="w-full max-w-sm text-center">
           <a href="/" className="inline-block text-lg font-black tracking-tight mb-10" style={{ color: '#8B6A00' }}>XPEAK</a>
 
-          {estado === 'cargando' && <p className="text-sm" style={{ color: '#374151' }}>Cargando…</p>}
+          {esResuelto && t && (
+            <div>
+              {resuelto === 'hecho' ? (
+                <>
+                  <h1 className="text-xl font-black mb-3">Hecho, solicitud cerrada</h1>
+                  <p className="text-sm" style={{ color: '#374151' }}>
+                    Hemos avisado a los profesionales para que no te esperen. Gracias por usar XPEAK.
+                  </p>
+                </>
+              ) : resuelto === 'error' ? (
+                <>
+                  <h1 className="text-xl font-black mb-3">No se ha podido cerrar</h1>
+                  <p className="text-sm" style={{ color: '#374151' }}>Escríbenos a info@xpeak.site y lo cerramos nosotros.</p>
+                </>
+              ) : (
+                <>
+                  <h1 className="text-xl font-black mb-3">¿Ya lo tienes resuelto?</h1>
+                  <p className="text-sm mb-6" style={{ color: '#374151' }}>
+                    Cerramos tu solicitud y avisamos a los profesionales para que no te esperen. No te llegarán más propuestas.
+                  </p>
+                  <button type="button" disabled={resuelto === 'enviando'} onClick={cerrar}
+                    className="w-full px-6 py-4 rounded-xl text-base font-black disabled:opacity-60" style={primario}>
+                    {resuelto === 'enviando' ? 'Cerrando…' : 'Sí, ya lo tengo'}
+                  </button>
+                </>
+              )}
+            </div>
+          )}
 
-          {(estado === 'listo' || estado === 'enviando') && info && (
+          {!esResuelto && estado === 'cargando' && <p className="text-sm" style={{ color: '#374151' }}>Cargando…</p>}
+
+          {!esResuelto && (estado === 'listo' || estado === 'enviando') && info && (
             <div>
               {info.foto
                 ? <img src={info.foto} alt={info.nombre} className="w-20 h-20 rounded-full object-cover mx-auto mb-4" />
@@ -72,7 +111,7 @@ export default function Responder() {
             </div>
           )}
 
-          {estado === 'hecho' && info && (
+          {!esResuelto && estado === 'hecho' && info && (
             <div>
               <h1 className="text-xl font-black mb-3">{info.ya === 'si' ? `${info.nombre} ya sabe que te interesa` : 'Respuesta enviada'}</h1>
               <p className="text-sm mb-8" style={{ color: '#374151' }}>
@@ -86,7 +125,7 @@ export default function Responder() {
             </div>
           )}
 
-          {estado === 'error' && (
+          {!esResuelto && estado === 'error' && (
             <div>
               <h1 className="text-xl font-black mb-3">Este enlace ya no sirve</h1>
               <p className="text-sm mb-6" style={{ color: '#374151' }}>

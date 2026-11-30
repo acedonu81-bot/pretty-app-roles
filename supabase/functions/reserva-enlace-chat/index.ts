@@ -35,9 +35,12 @@ serve(async (req) => {
 
     const admin = createClient(url, key);
     const { data: b } = await admin.from('flash_bookings')
-      .select('id, requester_contact, requester_name, professional_user_id, professional_name, status, event_date, event_location, created_by, precio_orientativo')
+      .select('id, requester_contact, requester_name, professional_user_id, professional_name, status, event_date, event_location, created_by, precio_orientativo, source')
       .eq('id', booking_id).maybeSingle();
     if (!b || b.professional_user_id !== callerId || !['disponible', 'confirmed'].includes(String(b.status))) return json({ error: 'Sin reserva aceptada' }, 403);
+    // Solicitud de particular: no hay correo suelto por cada "disponible"; le
+    // llega la comparativa con todos (particular-comparativa, ficha XDS 81,7).
+    if (b.source === 'particular') return json({ ok: true, omitido: 'va en la comparativa' });
     const email = String(b.requester_contact ?? '').trim().toLowerCase();
     if (!email.includes('@') || !b.created_by) return json({ ok: false, omitido: 'sin email o sin cuenta' });
 

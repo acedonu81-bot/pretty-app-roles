@@ -20,6 +20,10 @@ interface Solicitud {
   status: string | null;
   created_at: string | null;
   agreed_price?: number | null;
+  // flash_bookings.source ('particular', 'chat'…). En las de particular el
+  // precio es obligatorio (ficha XDS 81,7, 30 nov 2026): el cliente recibe un
+  // correo que compara a los que pueden y, sin precio, no elige a nadie.
+  origen?: string | null;
   // 'request' = viene de event_request_responses (13 sep 2026): esta tabla
   // no tiene pending/reject (la respuesta ya nace "sent" y solo pasa a
   // hired_at o se queda así), así que no tiene sentido mostrarle a este tipo
@@ -109,7 +113,7 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
         // agreed_price hace falta para el contrato: sin él, ContractModal arrancaba
         // con su default de 500 € y el profesional podía firmar un importe que
         // nadie habia pactado.
-        .select('id, requester_name, requester_contact, created_by, event_date, event_location, exact_address, event_description, status, created_at, agreed_price')
+        .select('id, requester_name, requester_contact, created_by, event_date, event_location, exact_address, event_description, status, created_at, agreed_price, origen:source')
         .eq('professional_user_id', user.id)
         .order('created_at', { ascending: false })
         .limit(50),
@@ -189,13 +193,20 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
   // en el chat con ACEPTO y crea su propia reserva confirmada
   // (cerrar_acuerdo_chat). Antes esto disparaba "Bolo aceptado", calendario,
   // email "Trabajo confirmado" y derecho a reseña verificada sin haber nada.
-  const updateStatus = async (id: string, status: 'disponible' | 'rejected', precio?: number) => {
+  const updateStatus = async (id: string, status: 'disponible' | 'rejected', precio?: number, nota?: string) => {
     if (updatingRef.current === id) return;
+    const fila = items.find(i => i.id === id);
+    if (status === 'disponible' && fila?.origen === 'particular' && !precio) {
+      toast.error('Pon tu precio "desde": el cliente compara precios y sin él no te elige.');
+      return;
+    }
     updatingRef.current = id;
     setUpdating(id);
     const { error } = await supabase
       .from('flash_bookings' as any)
-      .update(status === 'disponible' && precio ? { status, precio_orientativo: precio } : { status })
+      .update(status === 'disponible' && precio
+        ? { status, precio_orientativo: precio, ...(nota?.trim() ? { professional_note: nota.trim().slice(0, 140) } : {}) }
+        : { status })
       .eq('id', id)
       .eq('professional_user_id', user!.id);
     updatingRef.current = null;
@@ -207,7 +218,9 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
     }
     setItems(prev => prev.map(i => i.id === id ? { ...i, status } : i));
     toast.success(status === 'disponible'
-      ? 'Le avisamos de que puedes. Ahora escríbele por el chat para cerrar fecha, sitio y precio.'
+      ? (fila?.origen === 'particular'
+        ? 'Hecho. El cliente recibe tu precio junto al de los demás y, si le interesas, te avisamos.'
+        : 'Le avisamos de que puedes. Ahora escríbele por el chat para cerrar fecha, sitio y precio.')
       : 'Solicitud rechazada');
 
     // Badge Respuesta Rápida: si contesta que puede en <1h desde que llegó
@@ -281,6 +294,9 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
 
   // Precio orientativo opcional junto al "Sí, puedo" (31 oct 2026): la clienta lo ve en el correo.
   const [precios, setPrecios] = useState<Record<string, string>>({});
+  const [notas, setNotas] = useState<Record<string, string>>({});
+  // Si tiene precio por evento en su ficha, sale ya puesto.
+  const precioFicha = profile.price_per_event ? String(Math.round(Number(profile.price_per_event))) : '';
 
   const pending = items.filter(i => i.status === 'pending').length;
 
@@ -398,22 +414,37 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
                         style={{ background: 'rgba(255,95,86,0.08)', border: '1px solid rgba(255,95,86,0.2)', color: '#ff5f56' }}>
                         <XCircle size={12} /> No puedo
                       </button>
-                      <label className="flex items-center gap-1 px-2 rounded-lg text-xs" style={{ border: '1px solid rgba(0,0,0,0.15)', background: '#fff', color: '#374151' }}>
+                      <label className="flex items-center gap-1 px-2 rounded-lg text-xs" style={{ border: `1px solid ${s.origen === 'particular' && !precioValido(precios[s.id] ?? precioFicha) ? 'rgba(212,175,55,0.7)' : 'rgba(0,0,0,0.15)'}`, background: '#fff', color: '#374151' }}>
                         <span className="font-bold whitespace-nowrap">Desde</span>
-                        <input type="number" inputMode="numeric" min={1} max={100000} placeholder="€ (opcional)"
-                          value={precios[s.id] ?? ''} onChange={e => setPrecios(p => ({ ...p, [s.id]: e.target.value }))}
-                          aria-label="Precio orientativo en euros, opcional"
-                          className="w-24 py-2 text-xs bg-transparent outline-none" />
+                        <input type="number" inputMode="numeric" min={1} max={100000}
+                          placeholder={s.origen === 'particular' ? '€' : '€ (opcional)'}
+                          value={precios[s.id] ?? precioFicha} onChange={e => setPrecios(p => ({ ...p, [s.id]: e.target.value }))}
+                          aria-label={s.origen === 'particular' ? 'Tu precio desde, en euros' : 'Precio orientativo en euros, opcional'}
+                          className="w-20 py-2 text-xs bg-transparent outline-none" />
                       </label>
                       <button
-                        onClick={() => updateStatus(s.id, 'disponible', precioValido(precios[s.id]))}
-                        disabled={updating === s.id}
+                        onClick={() => updateStatus(s.id, 'disponible', precioValido(precios[s.id] ?? precioFicha), notas[s.id])}
+                        disabled={updating === s.id || (s.origen === 'particular' && !precioValido(precios[s.id] ?? precioFicha))}
                         className="flex items-center gap-1.5 px-5 py-2 rounded-lg text-sm font-black transition-all hover:scale-105 disabled:opacity-50 animate-pulse motion-reduce:animate-none"
                         style={{ background: '#16a34a', color: '#fff', boxShadow: '0 4px 14px rgba(22,163,74,0.45)' }}>
                         <CheckCircle size={14} /> {updating === s.id ? '…' : 'Sí, puedo'}
                       </button>
                     </div>
                   )}
+                </div>
+                {isPending && s.origen === 'particular' && (
+                  <div className="mt-2">
+                    <input type="text" maxLength={140} placeholder="Qué incluye (opcional): equipo, luces, horas…"
+                      value={notas[s.id] ?? ''} onChange={e => setNotas(n => ({ ...n, [s.id]: e.target.value }))}
+                      aria-label="Qué incluye tu precio, opcional"
+                      className="w-full px-3 py-2 rounded-lg text-xs outline-none"
+                      style={{ border: '1px solid rgba(0,0,0,0.15)', background: '#fff', color: '#374151' }} />
+                    <p className="text-[0.7rem] text-muted-foreground mt-1">
+                      El cliente recibe tu precio junto al de los demás y elige con un toque. Sin precio no te puede elegir.
+                    </p>
+                  </div>
+                )}
+                <div className="flex items-center justify-end">
                   {(s.status === 'disponible' || s.status === 'confirmed' || s.status === 'accepted' || s.status === 'completed') && (
                     <div className="flex flex-col items-end gap-1.5">
                       {/* Tras aceptar, el siguiente paso es hablar con quien pidió: un
