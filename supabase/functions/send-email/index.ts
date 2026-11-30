@@ -392,6 +392,33 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     };
   },
 
+  // 30 nov 2026: las solicitudes de clientes se reparten solas por ciudad y,
+  // en música, por estilos. A quien le falta ciudad, estilos o foto, el reparto
+  // no le tiene en cuenta (caso boda en Benicàssim: nadie recibió el aviso).
+  // Solo con la clave de servicio o el secreto interno, uno por profesional.
+  ficha_reparto_solicitudes: (d) => {
+    const faltan = (Array.isArray(d.faltan) ? d.faltan as string[] : []).slice(0, 3);
+    return {
+      subject: `${esc(d.name)}, completa tu ficha para recibir solicitudes de clientes`,
+      to: d.email,
+      replyTo: 'info@xpeak.site',
+      html: base(`
+        <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Hola, ${esc(d.name)}</h2>
+        <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
+          Cuando un cliente pide un profesional en XPEAK, la solicitud llega sola a los que mejor encajan: los más cercanos al evento${d.musica ? ' y, en música, los que pinchan o tocan los estilos que pide' : ''}. Para eso miramos tu ficha.
+        </p>
+        <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 6px">A la tuya le falta:</p>
+        <ul style="color:#0a0908;font-size:14px;line-height:1.8;margin:0 0 16px;padding-left:20px">
+          ${faltan.map(f => `<li><strong>${esc(f)}</strong></li>`).join('')}
+        </ul>
+        <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">
+          Con esos datos puestos, las solicitudes de tu zona te llegan directamente y respondes antes que nadie.
+        </p>
+        ${btn('Completar mi ficha →', 'https://xpeak.es/dashboard')}`,
+        'Las solicitudes de clientes se reparten según tu ficha'),
+    };
+  },
+
   // 1a2a. Aviso puntual (23 sep 2026) a profesionales recientes: ya se
   // cierran contrataciones y un perfil completo recibe más oportunidades.
   // Sin cifras: el volumen real aún es bajo y no se inventan números.
