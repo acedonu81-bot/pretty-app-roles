@@ -16,6 +16,10 @@ import { sonarSiHayNovedad } from '@/lib/sonidoNovedad';
 type Detalle = { fecha?: string; personas?: string; horario?: string; musica?: string; evento?: string };
 type Fila = { tipo: 'solicitud' | 'oferta' | 'contacto'; servicio: string | null; lugar: string | null; creado: string; detalle: Detalle | null };
 
+// El servidor devuelve la ciudad solo si es grande ("Madrid") o "Cerca de Castellón
+// de la Plana" si es un pueblo, para no identificar a nadie. Con "Cerca de" no va "en".
+const enLugar = (lugar: string): string => (/^cerca de /i.test(lugar) ? lugar.charAt(0).toLowerCase() + lugar.slice(1) : `en ${lugar}`);
+
 // 19 nov 2026: pasados dos días el "hace 3 días" resta (parece que no pasa
 // nada), así que no se pone tiempo. La fila sigue saliendo, solo sin la hora.
 function haceCuanto(iso: string): string {
@@ -59,7 +63,7 @@ function TarjetaSolicitud({ fila, onClose }: { fila: Fila; onClose: () => void }
             Solicitud nueva{hace ? ` · ${hace}` : ''}
           </span>
           <DialogTitle className="mt-2 text-[21px] font-extrabold leading-tight sm:mt-2.5 sm:text-[26px]" style={{ color: '#0a0908' }}>
-            {titulo}{fila.lugar ? <><br />en {fila.lugar}</> : null}
+            {titulo}{fila.lugar ? <><br />{enLugar(fila.lugar)}</> : null}
           </DialogTitle>
           <DialogDescription className="mt-1 text-sm" style={{ color: '#6b6458' }}>
             Lo que pide el cliente, tal cual lo ha escrito.
@@ -162,7 +166,7 @@ const MovimientoReciente = () => {
             <>
               <span className="h-2.5 w-2.5 flex-shrink-0 rounded-full motion-safe:[animation:ofertaParpadeo_1.3s_ease-in-out_infinite]" style={{ background: '#16a34a' }} />
               <span className="min-w-0 flex-1 truncate">
-                {texto}{f.lugar ? ` en ${f.lugar}` : ''}
+                {texto}{f.lugar ? ` ${enLugar(f.lugar)}` : ''}
               </span>
               {haceCuanto(f.creado) && <span className="flex-shrink-0 text-xs" style={{ color: 'rgba(10,9,8,0.6)' }}>{haceCuanto(f.creado)}</span>}
               {clicable && <span className="flex-shrink-0 text-[13px] font-bold" style={{ color: DORADO }}>Ver qué piden →</span>}
