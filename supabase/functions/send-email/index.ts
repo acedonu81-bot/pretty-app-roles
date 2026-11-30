@@ -3095,7 +3095,7 @@ async function atender(req: Request): Promise<Response> {
       }
 
       // La comparativa solo va a cuentas creadas por el formulario del particular.
-      if (type === 'particular_comparativa' && userData?.user?.user_metadata?.particular !== 'true') {
+      if (type === 'particular_comparativa' && (!(isInternal || isService) || userData?.user?.user_metadata?.particular !== 'true')) {
         return new Response(JSON.stringify({ error: 'Forbidden', motivo: 'no es particular' }), { status: 403, headers: corsHeaders });
       }
 
