@@ -95,7 +95,7 @@ function TarjetaSolicitud({ fila, onClose }: { fila: Fila; onClose: () => void }
           <div className="relative">
             <div className="mb-1.5 text-[19px] font-extrabold" style={{ fontFamily: 'Syne, sans-serif', color: '#E9C766' }}>Llega antes que nadie</div>
             <p className="mb-3.5 max-w-[400px] text-[13.5px] leading-relaxed" style={{ color: 'rgba(255,253,247,.8)' }}>
-              Con Premium, cada solicitud de tu zona te llega siempre a ti, por delante del resto de profesionales.
+              Con Premium tendrás prioridad en cada solicitud de tu zona, por delante del resto de profesionales.
             </p>
             <Link to="/precios" onClick={onClose}
               className="inline-block rounded-[10px] px-[18px] py-[11px] text-sm font-extrabold"
