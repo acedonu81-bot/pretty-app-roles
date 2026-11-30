@@ -5,6 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAdminActivityAlert } from '@/hooks/useAdminActivityAlert';
 import { UserPlus, CalendarClock, UserMinus, Star, Phone, RefreshCw, AlertTriangle, X, HelpCircle, Mail, CheckCheck, Megaphone, Hand, UserCheck, Handshake } from 'lucide-react';
 import { toast } from 'sonner';
+import AdminSolicitudesColumnas from './AdminSolicitudesColumnas';
 
 // Línea temporal de TODO lo que pasa en XPEAK, en un solo sitio.
 //
@@ -325,7 +326,7 @@ const AdminActivity = () => {
           const n = f.id === 'nuevo' ? nuevos.length
             : f.id === 'todo' ? items.length
             : f.id === 'pendiente' ? pendientes.length
-            : f.id === 'solicitud' ? items.filter(i => i.tipo.startsWith('solicitud')).length
+            : f.id === 'solicitud' ? new Set(items.filter(i => i.tipo.startsWith('solicitud')).map(i => [i.quien, i.contacto ?? '', i.cuando_evento ?? '', i.que_pide ?? ''].join('|'))).size
             : f.id === 'oferta' ? items.filter(i => ['oferta_evento', 'oferta_flash', 'respuesta_oferta', 'eleccion_oferta', 'contratacion'].includes(i.tipo)).length
             : items.filter(i => i.tipo === 'alta').length;
           const activo = filtro === f.id;
@@ -344,7 +345,13 @@ const AdminActivity = () => {
         })}
       </div>
 
-      {visibles.length === 0 ? (
+      {filtro === 'solicitud' ? (
+        <AdminSolicitudesColumnas
+          filas={visibles}
+          cargando={cargando}
+          onBorrar={async f => { await borrar(f as Movimiento); }}
+        />
+      ) : visibles.length === 0 ? (
         <div className="px-4 py-10 text-center rounded-xl" style={{ background: 'rgba(0,0,0,0.02)' }}>
           <p className="text-sm font-bold" style={{ color: '#444' }}>
             {cargando ? 'Cargando…'
