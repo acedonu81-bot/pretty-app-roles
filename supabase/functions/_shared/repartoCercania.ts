@@ -1,0 +1,57 @@
+// Reparto de la solicitud del particular por cercanía (30 nov 2026).
+// Antes solo se comparaba el texto del lugar con la ciudad del profesional y
+// el estilo excluía a los DJs sin géneros: 5 de 11 solicitudes en 60 días no
+// llegaron a nadie (boda en Benicàssim con DJs en Castellón a 15 km).
+
+export const RADIO_MAX_KM = 150;
+
+/** Premium = tier business (y los antiguos premium/agency/elite), como src/lib/ventajasPlan.ts. */
+export const esPremium = (tier: string | null | undefined) => ['business', 'premium', 'agency', 'elite'].includes(tier ?? '');
+
+export type Coords = { lat: number; lng: number };
+
+/** Clave de búsqueda de un lugar: minúsculas, sin tildes ni "(Provincia)". */
+export const claveLugar = (s: string | null | undefined): string =>
+  String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/\(.*?\)/g, '').replace(/[^a-z0-9ñ ]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+export function distanciaKm(a: Coords, b: Coords): number {
+  const R = 6371, rad = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+export type Candidato = {
+  user_id: string;
+  coincideTexto: boolean;    // su ciudad/zona coincide con el lugar escrito
+  coords: Coords | null;     // de su ciudad (o zona, o región)
+  nivelEstilo: number;       // 2 encaja, 1 sin estilos puestos, 0 no encaja
+  premium?: boolean;         // plan Premium: le llega antes que a nadie (dentro del radio)
+  ritmo: number;             // proporción de solicitudes que contesta (0,5 sin historial)
+  azar: number;              // desempate
+};
+
+/**
+ * Elige a quién mandar la solicitud.
+ * - Los que dicen claramente otro estilo (nivel 0) nunca.
+ * - Los de la misma ciudad y los que están a menos de RADIO_MAX_KM del evento.
+ * - Orden: Premium primero; luego encaja el estilo > sin estilos; luego cercanía;
+ *   luego los que contestan.
+ */
+export function elegirDestinatarios(cands: Candidato[], lugar: Coords | null, max: number): { user_id: string; km: number | null }[] {
+  const validos = cands.filter(c => c.nivelEstilo > 0);
+  // Misma ciudad cuenta como 0 km aunque no sepamos sus coordenadas.
+  const km = (c: Candidato) => (c.coincideTexto ? 0 : lugar && c.coords ? distanciaKm(lugar, c.coords) : null);
+  const pool = validos.map(c => ({ c, km: km(c) })).filter(x => x.km !== null && x.km <= RADIO_MAX_KM);
+  // Cercanía por tramos de 25 km: dentro del tramo manda quien contesta.
+  const tramo = (k: number | null) => Math.floor((k ?? 0) / 25);
+  return pool
+    .sort((a, b) => (Number(!!b.c.premium) - Number(!!a.c.premium))
+      || (b.c.nivelEstilo - a.c.nivelEstilo)
+      || (tramo(a.km) - tramo(b.km))
+      || (b.c.ritmo - a.c.ritmo)
+      || (a.c.azar - b.c.azar))
+    .slice(0, max)
+    .map(x => ({ user_id: x.c.user_id, km: x.km === null ? null : Math.round(x.km) }));
+}

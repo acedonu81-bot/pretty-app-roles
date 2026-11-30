@@ -1,0 +1,93 @@
+// @vitest-environment node
+import { describe, it, expect } from 'vitest';
+import { claveLugar, distanciaKm, elegirDestinatarios, esPremium, type Candidato } from './repartoCercania';
+import { nivelEstilo } from './musicaSolicitud';
+
+const BENICASSIM = { lat: 40.055, lng: 0.064 };
+const CASTELLON = { lat: 39.986, lng: -0.051 };
+const VALENCIA = { lat: 39.47, lng: -0.376 };
+const MADRID = { lat: 40.417, lng: -3.704 };
+const ALICANTE = { lat: 38.345, lng: -0.481 };
+
+const c = (user_id: string, coords: Candidato['coords'], extra: Partial<Candidato> = {}): Candidato =>
+  ({ user_id, coincideTexto: false, coords, nivelEstilo: 1, ritmo: 0.5, azar: 0, ...extra });
+
+const BODA = ['Comercial y éxitos actuales', 'Reggaetón y urbano', 'Remember, disco y pachanga'];
+
+describe('claveLugar', () => {
+  it('quita tildes, provincia entre paréntesis y mayúsculas', () => {
+    expect(claveLugar('Benicàssim')).toBe('benicassim');
+    expect(claveLugar('Elda (Alicante)')).toBe('elda');
+    expect(claveLugar('  MADRID ')).toBe('madrid');
+  });
+});
+
+describe('distanciaKm', () => {
+  it('Benicàssim a Castellón ~13 km, a Valencia ~75 km', () => {
+    expect(distanciaKm(BENICASSIM, CASTELLON)).toBeLessThan(20);
+    expect(distanciaKm(BENICASSIM, VALENCIA)).toBeGreaterThan(60);
+    expect(distanciaKm(BENICASSIM, VALENCIA)).toBeLessThan(90);
+  });
+});
+
+describe('nivelEstilo', () => {
+  it('sin estilos puestos no excluye; estilos distintos sí', () => {
+    expect(nivelEstilo(null, BODA)).toBe(1);
+    expect(nivelEstilo(['Remember'], BODA)).toBe(2);
+    expect(nivelEstilo(['Melodic Techno'], BODA)).toBe(0);
+    expect(nivelEstilo(['Melodic Techno'], [])).toBe(2);
+  });
+});
+
+describe('elegirDestinatarios', () => {
+  it('caso Benicàssim: llega a Castellón y Valencia, no a Madrid ni Alicante', () => {
+    const r = elegirDestinatarios([
+      c('ptc', CASTELLON, { nivelEstilo: nivelEstilo(null, BODA) }),
+      c('niehbo', VALENCIA, { nivelEstilo: nivelEstilo(null, BODA) }),
+      c('vsnt', VALENCIA, { nivelEstilo: nivelEstilo(['Remember'], BODA) }),
+      c('madrid', MADRID, { nivelEstilo: 2 }),
+      c('garvil', ALICANTE, { nivelEstilo: 2 }),
+    ], BENICASSIM, 5).map(x => x.user_id);
+    expect(r.sort()).toEqual(['niehbo', 'ptc', 'vsnt']);
+  });
+
+  it('primero el que encaja con el estilo, luego cercanía', () => {
+    const r = elegirDestinatarios([
+      c('cerca_sin_estilos', CASTELLON, { nivelEstilo: 1 }),
+      c('lejos_encaja', VALENCIA, { nivelEstilo: 2 }),
+    ], BENICASSIM, 5).map(x => x.user_id);
+    expect(r).toEqual(['lejos_encaja', 'cerca_sin_estilos']);
+  });
+
+  it('Premium va primero, pero solo dentro del radio', () => {
+    const r = elegirDestinatarios([
+      c('normal_cerca', CASTELLON, { nivelEstilo: 2 }),
+      c('premium_valencia', VALENCIA, { nivelEstilo: 1, premium: true }),
+      c('premium_madrid', MADRID, { nivelEstilo: 2, premium: true }),
+    ], BENICASSIM, 5).map(x => x.user_id);
+    expect(r).toEqual(['premium_valencia', 'normal_cerca']);
+  });
+
+  it('nunca al que pincha otra cosa, aunque esté al lado', () => {
+    expect(elegirDestinatarios([c('techno', CASTELLON, { nivelEstilo: 0 })], BENICASSIM, 5)).toEqual([]);
+  });
+
+  it('misma ciudad cuenta aunque no haya coordenadas del lugar', () => {
+    const r = elegirDestinatarios([c('m1', null, { coincideTexto: true }), c('m2', MADRID)], null, 5);
+    expect(r.map(x => x.user_id)).toEqual(['m1']);
+  });
+
+  it('como mucho 5, y dentro del mismo tramo primero el que contesta', () => {
+    const muchos = Array.from({ length: 8 }, (_, i) => c(`d${i}`, MADRID, { ritmo: i / 10 }));
+    const r = elegirDestinatarios(muchos, MADRID, 5).map(x => x.user_id);
+    expect(r).toEqual(['d7', 'd6', 'd5', 'd4', 'd3']);
+  });
+});
+
+describe('esPremium', () => {
+  it('business es Premium; free y starter no', () => {
+    expect(esPremium('business')).toBe(true);
+    expect(esPremium('free')).toBe(false);
+    expect(esPremium('starter')).toBe(false);
+  });
+});

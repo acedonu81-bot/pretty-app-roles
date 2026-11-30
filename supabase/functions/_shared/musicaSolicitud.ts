@@ -19,6 +19,16 @@ export const ESTILOS_VALIDOS = Object.keys(ESTILOS);
 export const leerEstilos = (crudo: unknown): string[] =>
   [...new Set(String(crudo ?? '').split('|').map(s => s.trim()).filter(s => s in ESTILOS))].slice(0, 3);
 
+/**
+ * 2 = encaja con lo que pide, 1 = no ha puesto estilos (puede que sí),
+ * 0 = sus estilos son otros (solo techno para una boda comercial).
+ */
+export function nivelEstilo(generos: string[] | null | undefined, estilos: string[]): number {
+  if (!estilos.length || estilos.includes(VARIADA)) return 2;
+  if (!(generos ?? []).length) return 1;
+  return encajaConEstilos(generos, estilos) ? 2 : 0;
+}
+
 /** ¿Encaja un DJ con los estilos pedidos? "Variada" encaja con todos. */
 export function encajaConEstilos(generos: string[] | null | undefined, estilos: string[]): boolean {
   if (estilos.includes(VARIADA)) return true;

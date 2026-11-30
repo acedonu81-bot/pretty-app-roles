@@ -1,7 +1,8 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { comprobarEmail } from '../_shared/comprobarEmail.ts';
-import { encajaConEstilos, leerEstilos } from '../_shared/musicaSolicitud.ts';
+import { leerEstilos, nivelEstilo } from '../_shared/musicaSolicitud.ts';
+import { claveLugar, elegirDestinatarios, esPremium, type Coords } from '../_shared/repartoCercania.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -70,6 +71,7 @@ type Perfil = {
   user_id: string; display_name: string; role: string; zone: string | null; region: string | null;
   city_ref: string | null; is_seed: boolean | null; is_seed_profile: boolean | null;
   genres?: string[] | null;
+  subscription_tier?: string | null;
 };
 
 type Datos = {
@@ -138,11 +140,35 @@ async function leerToken(t: string): Promise<Datos | null> {
   } catch { return null; }
 }
 
-const barajar = <T,>(xs: T[]): T[] => {
-  const a = [...xs];
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  return a;
-};
+// Coordenadas por clave de lugar (tabla geo_lugares). Si el lugar del evento no
+// está, se busca una vez en OpenStreetMap (solo el nombre del sitio, nada del
+// cliente) y se guarda, también si no existe (lat NULL) para no repetir.
+// deno-lint-ignore no-explicit-any
+async function coordenadas(admin: any, lugares: (string | null)[]): Promise<Map<string, Coords>> {
+  const claves = [...new Set(lugares.map(claveLugar).filter(c => c.length >= 3))];
+  const out = new Map<string, Coords>();
+  if (!claves.length) return out;
+  const { data } = await admin.from('geo_lugares').select('clave, lat, lng').in('clave', claves);
+  const vistas = new Set<string>();
+  for (const r of (data ?? []) as { clave: string; lat: number | null; lng: number | null }[]) {
+    vistas.add(r.clave);
+    if (r.lat !== null && r.lng !== null) out.set(r.clave, { lat: r.lat, lng: r.lng });
+  }
+  const evento = claveLugar(lugares[0]);
+  if (evento.length >= 3 && !vistas.has(evento)) {
+    try {
+      const url = 'https://nominatim.openstreetmap.org/search?' + new URLSearchParams({ q: `${evento}, España`, format: 'json', limit: '1', countrycodes: 'es' });
+      const r = await fetch(url, { headers: { 'User-Agent': 'xpeak-reparto/1.0' }, signal: AbortSignal.timeout(4000) });
+      const j = r.ok ? await r.json() as { lat: string; lon: string }[] : null;
+      if (j) {
+        const c = j[0] ? { lat: Number(j[0].lat), lng: Number(j[0].lon) } : null;
+        await admin.from('geo_lugares').upsert({ clave: evento, lat: c?.lat ?? null, lng: c?.lng ?? null });
+        if (c) out.set(evento, c);
+      }
+    } catch (e) { console.warn('[particular-solicitud] sin coordenadas de', evento, e); }
+  }
+  return out;
+}
 
 // Teclazos, repeticiones o palabras de prueba (mismo criterio que src/lib/solicitudCompleta.ts).
 const textoBasura = (texto: string): boolean => {
@@ -322,7 +348,7 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
   let destinatarios: { user_id: string; display_name: string; role: string }[] = [];
   if (roles.length && userId) {
     const { data: perfiles } = await admin.from('profiles')
-      .select('user_id, display_name, role, roles, zone, region, city_ref, is_seed, is_seed_profile, genres')
+      .select('user_id, display_name, role, roles, zone, region, city_ref, is_seed, is_seed_profile, genres, subscription_tier')
       .eq('validation_status', 'approved')
       .or(roles.map(r => `role.eq.${r}`).join(','));
     const vistos = new Set<string>();
@@ -332,22 +358,30 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
       return true;
     });
     // Un lugar de 1-2 letras ("r") coincidía por subcadena con casi cualquier zona
-  // y el aviso salía a 10 profesionales: por debajo de 3 letras no cuenta como lugar.
-  const q = location.length >= 3 ? location.toLowerCase() : '';
-    const coinciden = q
-      ? candidatos.filter(p => [p.city_ref, p.zone, p.region].some(c => (c ?? '').toLowerCase().includes(q) || (q.length > 3 && q.includes((c ?? '').toLowerCase()) && (c ?? '').length > 2)))
-      : [];
-    // Al azar entre los que encajan: antes salían siempre los 10 primeros que
-    // devolvía la base de datos (los mismos DJs de Madrid en cada solicitud).
-    // DJ: solo los que tocan lo que pide la clienta, en su ciudad. Si no hay
-    // ninguno, no se manda a quien no encaja: lo reparte el admin a mano.
+    // y el aviso salía a 10 profesionales: por debajo de 3 letras no cuenta como lugar.
+    const q = location.length >= 3 ? location.toLowerCase() : '';
+    const coincide = (p: Perfil) => !!q && [p.city_ref, p.zone].some(c => (c ?? '').toLowerCase().includes(q) || (q.length > 3 && q.includes((c ?? '').toLowerCase()) && (c ?? '').length > 2));
+    // 30 nov 2026: reparto por cercanía. Los de la misma ciudad y los que están a
+    // menos de RADIO_MAX_KM; el estilo ordena (encaja > sin estilos) y solo deja
+    // fuera al que dice otra cosa. Antes 5 de 11 solicitudes no llegaron a nadie.
     const estilos = d.musica ? d.musica.split('|') : [];
-    const porEstilo = estilos.length ? coinciden.filter(p => encajaConEstilos(p.genres, estilos)) : coinciden;
-    const pool = estilos.length ? porEstilo : (coinciden.length ? coinciden : (candidatos.length <= OFERTA_PEQUENA ? candidatos : []));
-    // Primero los que suelen contestar (últimos 90 días), al azar entre iguales.
-    const ritmo = await ritmoDeRespuesta(admin, pool.map(p => p.user_id));
-    const elegidos = barajar(pool).sort((a, b) => (ritmo.get(b.user_id) ?? 0.5) - (ritmo.get(a.user_id) ?? 0.5));
-    destinatarios = elegidos.slice(0, MAX_PROFESIONALES).map(p => ({ user_id: p.user_id, display_name: p.display_name, role: p.role }));
+    const coords = await coordenadas(admin, [location, ...candidatos.flatMap(p => [p.city_ref, p.zone])]);
+    const lugar = coords.get(claveLugar(location)) ?? null;
+    const ritmo = await ritmoDeRespuesta(admin, candidatos.map(p => p.user_id));
+    const elegidos = elegirDestinatarios(candidatos.map(p => ({
+      user_id: p.user_id,
+      coincideTexto: coincide(p),
+      coords: coords.get(claveLugar(p.city_ref)) ?? coords.get(claveLugar(p.zone)) ?? null,
+      nivelEstilo: nivelEstilo(p.genres, estilos),
+      premium: esPremium(p.subscription_tier),
+      ritmo: ritmo.get(p.user_id) ?? 0.5,
+      azar: Math.random(),
+    })), lugar, MAX_PROFESIONALES);
+    // Con muy poca oferta del oficio y sin nadie cerca, a todos: el profesional decide si puede ir.
+    const porId = new Map(candidatos.map(p => [p.user_id, p]));
+    const finales = elegidos.length ? elegidos.map(e => porId.get(e.user_id)!)
+      : (!estilos.length && candidatos.length <= OFERTA_PEQUENA ? candidatos : []);
+    destinatarios = finales.map(p => ({ user_id: p.user_id, display_name: p.display_name, role: p.role }));
   }
 
   const extras = [budget && `Presupuesto: ${budget}`, message].filter(Boolean).join(' · ');
