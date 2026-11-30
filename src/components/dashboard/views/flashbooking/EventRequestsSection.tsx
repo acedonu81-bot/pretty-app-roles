@@ -18,6 +18,7 @@ import { pideDeTodo, noEncajaEnDeTodo, listarEstilos } from '@/lib/estilosOferta
 import { useOfertasMes } from '@/hooks/useOfertasMes';
 import { avisoOfertasMes, sinOfertasEsteMes } from '@/lib/ofertasMes';
 import { track } from '@/lib/track';
+import { isPushSupported, isPushSubscribed, requestPushPermission } from '@/lib/pushNotifications';
 
 interface EventRequest {
   id: string;
@@ -109,6 +110,13 @@ const EventRequestsSection = ({ foco, onMessage }: EventRequestsSectionProps = {
   const [requests, setRequests] = useState<EventRequest[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
+  // Tras publicar, un recuadro fijo (no un toast que se va solo) que le dice al
+  // organizador que esté pendiente: quien antes contesta, antes cierra. Las
+  // respuestas llegan a la OFERTA (Interesados), no a Mensajes: el 13 oct un
+  // organizador fue a Mensajes y no encontró nada. No se promete un tiempo de
+  // respuesta: con 2 ofertas en 90 días no hay dato para prometerlo (30 nov).
+  const [recienPublicada, setRecienPublicada] = useState(false);
+  const [avisosActivados, setAvisosActivados] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
   // Candidato cuyo "Elegir a este profesional" espera confirmación explícita.
   const [confirmando, setConfirmando] = useState<string | null>(null);
@@ -783,7 +791,9 @@ const EventRequestsSection = ({ foco, onMessage }: EventRequestsSectionProps = {
     setSubmitting(false);
     if (slotsError) { toast.error('La oferta se creó pero hubo un problema con las plazas.'); }
 
-    toast.success('Solicitud recibida. Además de publicarla, desde XPEAK te ayudamos a encontrar profesionales disponibles.');
+    setRecienPublicada(true);
+    setExpanded(nuevaOferta.id);
+    track('oferta_publicada_aviso');
     setRequests(prev => [nuevaOferta, ...prev]);
     setShowForm(false);
     setForm({ client_name: '', event_type: '', city: '', exact_address: '', event_dates: [], estilos: [], budget_min: '', budget_max: '', roleCounts: {}, description: '', contact_email: '', contact_phone: '' });
@@ -812,6 +822,33 @@ const EventRequestsSection = ({ foco, onMessage }: EventRequestsSectionProps = {
           </button>
         )}
       </div>
+
+      {recienPublicada && (
+        <div className="relative mb-4 p-4 pr-10 rounded-2xl" style={{ background: '#FBF3DD', border: '1px solid rgba(122,98,22,0.16)' }}>
+          <button type="button" aria-label="Cerrar" onClick={() => setRecienPublicada(false)}
+            className="absolute top-3 right-3 p-1 rounded-lg" style={{ color: '#6b7280' }}>
+            <X size={16} />
+          </button>
+          <p className="text-sm font-black mb-1" style={{ color: '#111' }}>Oferta publicada</p>
+          <p className="text-sm" style={{ color: '#374151' }}>
+            Ya hemos avisado a los profesionales de tu zona. Los que se apunten aparecen aquí, dentro de tu oferta, y te avisamos al momento.
+            Échale un ojo en las próximas horas: quien antes contesta, antes cierra.
+          </p>
+          {user && isPushSupported() && !isPushSubscribed() && !avisosActivados
+            && typeof Notification !== 'undefined' && Notification.permission !== 'denied' && (
+            <button type="button"
+              onClick={async () => {
+                const ok = await requestPushPermission(user.id);
+                track('oferta_publicada_avisos', { ok });
+                if (ok) { setAvisosActivados(true); toast.success('Avisos activados en este dispositivo.'); }
+              }}
+              className="mt-3 px-4 py-2 rounded-xl text-sm font-bold"
+              style={{ background: '#111', color: '#fff' }}>
+              Avisarme en este dispositivo
+            </button>
+          )}
+        </div>
+      )}
 
       {/* List */}
       {loading && (

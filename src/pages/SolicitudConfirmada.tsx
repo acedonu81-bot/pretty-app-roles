@@ -67,8 +67,18 @@ export default function SolicitudConfirmada() {
               <p className="text-sm mb-8" style={{ color: '#374151' }}>
                 {organiza
                   ? 'Te escribimos para entender qué necesitas y contarte el precio antes de empezar. No hay ningún cobro hasta que lo aceptes.'
-                  : 'Cuando uno diga que sí, te escribimos con un botón para hablar con él. No tienes que hacer nada más.'}
+                  : 'Los profesionales suelen contestar por Mensajes, a veces en pocos minutos. Si puedes, quédate pendiente; si no, te avisamos por correo cuando uno diga que sí.'}
               </p>
+              {/* 30 nov 2026: Maria (boda Benicàssim) confirmó a las 15:06 y DjPTC
+                  le escribió por el chat a las 15:08. "No tienes que hacer nada
+                  más" invitaba a cerrar la pestaña justo cuando llega la respuesta. */}
+              {!organiza && (
+                <a href="/dashboard?view=messages" onClick={() => (window as any).gtag?.('event', 'particular_ir_mensajes')}
+                  className="inline-block mb-8 px-6 py-3 rounded-xl text-sm font-bold"
+                  style={{ background: '#111', color: '#fff' }}>
+                  Ir a mis mensajes
+                </a>
+              )}
               <div className="text-left mb-8 p-4 rounded-2xl" style={{ background: '#FBF3DD', border: '1px solid rgba(122,98,22,0.16)' }}>
                 {fbHecho
                   ? <p className="text-sm font-bold text-center" style={{ color: '#111' }}>Gracias, lo leemos todo.</p>
