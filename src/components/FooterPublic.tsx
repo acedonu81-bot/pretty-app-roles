@@ -40,7 +40,7 @@ const FOOTER_LINKS = {
     { label: 'Ver todos los artículos', href: '/blog' },
   ],
   xpeak: [
-    { label: 'Cómo funciona', href: '/' },
+    { label: 'Cómo funciona', href: '/como-funciona' },
     { label: 'Precios', href: '/precios' },
     { label: 'Únete', href: '/auth?mode=register' },
     { label: 'Sobre nosotros', href: '/sobre-nosotros' },

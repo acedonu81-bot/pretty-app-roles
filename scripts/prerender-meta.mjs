@@ -665,6 +665,14 @@ const ROUTES = [
 
   // Static pages
   {
+    path: '/como-funciona',
+    title: 'Cómo funciona XPEAK: verificación, solicitudes y costes',
+    desc: 'Cómo verifica XPEAK a los profesionales de eventos, cómo llegan las solicitudes y presupuestos y cuánto cuesta: sin comisión sobre el precio pactado.',
+    ogTitle: 'Cómo funciona XPEAK',
+    ogDesc: 'Verificación de profesionales, solicitudes y presupuestos, y costes reales en XPEAK.',
+    ogType: 'website',
+  },
+  {
     path: '/sobre-nosotros',
     title: 'Sobre XPEAK: Directorio profesional de ocio nocturno en España',
     desc: 'XPEAK conecta DJs, staff, fotógrafos y profesionales verificados con salas, promotoras y eventos en toda España. Conoce nuestra misión.',

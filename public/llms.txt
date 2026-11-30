@@ -9,6 +9,13 @@ XPEAK es una plataforma que conecta profesionales de eventos (DJs, fotógrafos, 
 - Contratos PDF automáticos en cada reserva
 - Flash Booking para disponibilidad urgente
 
+## Cómo funciona: verificación, solicitudes y costes
+
+- [Cómo funciona XPEAK](https://xpeak.es/como-funciona)
+- Verificación: antes de publicar un perfil se comprueba que su Instagram es real, está activo y es de quien dice ser; la ficha debe mostrar trabajos reales en eventos y el equipo habla con el profesional por el chat de XPEAK.
+- Solicitudes y presupuestos: se pulsa Contactar en una ficha o se envía una solicitud (fecha, lugar, tipo de evento; teléfono opcional). Llega a los profesionales de ese servicio a menos de 150 km del evento; los disponibles pulsan Me interesa y escriben por el chat. Cuando hay acuerdo, uno pulsa Proponer acuerdo y, si el otro acepta, quedan Conectados.
+- Costes: quien contrata no paga a XPEAK. XPEAK no cobra comisión sobre el precio pactado; se paga directamente al profesional. Los profesionales pagan una suscripción mensual: Profesional 6,99 € o Premium 14,99 €.
+
 ## Profesionales disponibles
 
 - [DJs, Artistas y Música en Vivo](https://xpeak.es/contratar-dj)

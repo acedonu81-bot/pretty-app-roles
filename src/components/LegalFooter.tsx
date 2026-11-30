@@ -97,6 +97,7 @@ const LegalFooter = () => {
               <p className="text-[0.75rem] font-bold uppercase tracking-widest mb-4" style={{ color: '#4b5563' }}>Empresa</p>
               <ul className="space-y-2.5 text-xs" style={{ color: '#374151' }}>
                 <li><Link to="/sobre-nosotros" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">Sobre nosotros</Link></li>
+                <li><Link to="/como-funciona" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">Cómo funciona</Link></li>
                 <li>
                   <button onClick={() => setShowContact(true)} className="inline-block py-1 hover:text-[#8B6A00] transition-colors text-left">
                     Contacto

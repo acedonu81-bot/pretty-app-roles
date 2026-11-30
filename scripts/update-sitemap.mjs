@@ -202,6 +202,7 @@ function staticUrls(today, indexableCities, cityContentDates) {
   lines.push('  <!-- Core -->');
   lines.push(url('https://xpeak.es/', landingDate, 'weekly', '1.0'));
   lines.push(url('https://xpeak.es/sobre-nosotros', sobreNosotrosDate, 'monthly', '0.6'));
+  lines.push(url('https://xpeak.es/como-funciona', lastCommitDate('src/pages/ComoFunciona.tsx'), 'monthly', '0.7'));
   lines.push(url('https://xpeak.es/autor/daniel', autorDanielDate, 'monthly', '0.4'));
   lines.push(url('https://xpeak.es/soporte', soporteDate, 'monthly', '0.5'));
   if (ventanas.despedidas.activa) lines.push(url('https://xpeak.es/despedidas-madrid', lastCommitDate('src/pages/DespedidasMadrid.tsx'), 'weekly', '0.6'));

@@ -33,6 +33,7 @@ const Terminos = lazy(() => import("./pages/Terminos"));
 const Cookies = lazy(() => import("./pages/Cookies"));
 const PublicProfile = lazy(() => import("./pages/PublicProfile"));
 const SobreNosotros = lazy(() => import("./pages/SobreNosotros"));
+const ComoFunciona = lazy(() => import("./pages/ComoFunciona"));
 const AutorDaniel = lazy(() => import("./pages/AutorDaniel"));
 const Soporte = lazy(() => import("./pages/Soporte"));
 const AvisoLegal = lazy(() => import("./pages/AvisoLegal"));
@@ -489,6 +490,7 @@ const App = () => (
             {!isNative && (
               <>
             <Route path="/sobre-nosotros" element={<SobreNosotros />} />
+            <Route path="/como-funciona" element={<ComoFunciona />} />
             <Route path="/autor/daniel" element={<AutorDaniel />} />
               </>
             )}

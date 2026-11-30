@@ -167,6 +167,7 @@ async function main() {
   lines.push('');
   lines.push('- Todas las tarifas mostradas son las que el propio profesional ha publicado; XPEAK no fija precios.');
   lines.push('- El contrato se cierra directamente entre organizador y profesional.');
+  lines.push('- Verificación, solicitudes y costes explicados en https://xpeak.es/como-funciona: Instagram comprobado, trabajos reales y contacto por chat antes de publicar; solicitudes a profesionales a menos de 150 km; sin comisión sobre el precio pactado; profesionales pagan 6,99 € (Profesional) o 14,99 € (Premium) al mes.');
   lines.push('- Este archivo se regenera en cada build; una ciudad o profesional puede entrar o salir según el inventario real del momento.');
 
   const content = lines.join('\n') + '\n';
