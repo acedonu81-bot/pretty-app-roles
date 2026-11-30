@@ -120,6 +120,7 @@ function TarjetaSolicitud({ fila, onClose }: { fila: Fila; onClose: () => void }
 const MovimientoReciente = () => {
   const [filas, setFilas] = useState<Fila[]>([]);
   const [abierta, setAbierta] = useState<Fila | null>(null);
+  const [delMes, setDelMes] = useState(0);
 
   useEffect(() => {
     let vivo = true;
@@ -128,6 +129,10 @@ const MovimientoReciente = () => {
         const { data } = await (supabase.rpc as any)('actividad_reciente_panel_v2');
         if (vivo && Array.isArray(data)) { setFilas(data as Fila[]); sonarSiHayNovedad(data as Fila[]); }
       } catch { /* sin datos no se muestra */ }
+      try {
+        const { data } = await (supabase.rpc as any)('actividad_reciente_resumen');
+        if (vivo && typeof data === 'number') setDelMes(data);
+      } catch { /* sin cifra no se muestra */ }
     })();
     return () => { vivo = false; };
   }, []);
@@ -138,6 +143,11 @@ const MovimientoReciente = () => {
     <section className="mb-6" aria-label="Movimiento reciente en XPEAK">
       <h2 className="mb-2 text-xs font-bold tracking-widest uppercase" style={{ color: DORADO }}>
         Movimiento reciente
+        {delMes >= 3 && (
+          <span className="ml-2 font-semibold normal-case tracking-normal" style={{ color: 'rgba(10,9,8,0.6)' }}>
+            · {delMes} solicitudes de clientes en el último mes
+          </span>
+        )}
       </h2>
       <ul className="flex flex-col gap-1.5">
         {filas.map((f, i) => {
