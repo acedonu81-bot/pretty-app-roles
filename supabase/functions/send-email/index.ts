@@ -392,6 +392,34 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     };
   },
 
+  // 30 nov 2026: al profesional que contestó una solicitud y pasó su teléfono,
+  // si el cliente llegó a contactarle (la conversación sigue fuera de XPEAK y
+  // no la vemos). Botones mailto a info@xpeak.site: sin página nueva y sin que
+  // los antivirus del correo "pulsen" la respuesta. Solo con clave de servicio.
+  seguimiento_contacto: (d) => {
+    const asunto = (r: string) => `mailto:info@xpeak.site?subject=${encodeURIComponent(`${r} · ${d.evento ?? 'solicitud'} (${d.name ?? ''})`)}`;
+    const boton = (texto: string, url: string, oscuro: boolean) =>
+      `<a href="${url}" style="display:inline-block;margin:0 6px 10px;padding:12px 26px;border-radius:10px;font-size:15px;font-weight:800;text-decoration:none;${oscuro ? 'background:#0a0908;color:#FFFDF7' : 'background:#ffffff;color:#0a0908;border:1.5px solid #0a0908'}">${texto}</a>`;
+    return {
+      subject: `${esc(d.name)}, una pregunta rápida sobre ${esc(d.evento ?? 'la solicitud')}`,
+      to: d.email,
+      replyTo: 'info@xpeak.site',
+      html: base(`
+        <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Hola, ${esc(d.name)}</h2>
+        <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
+          Gracias por responder tan rápido a la solicitud de <strong style="color:#0a0908">${esc(d.evento ?? '')}</strong>${d.fecha ? ` del ${esc(d.fecha)}` : ''}.
+        </p>
+        <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">
+          Para seguir mejorando el flujo de contactos en XPEAK nos ayuda saber una cosa: <strong style="color:#0a0908">¿la clienta ha contactado contigo?</strong>
+        </p>
+        <div style="text-align:center;margin:0 0 8px">
+          ${boton('Sí', asunto('Sí, me ha contactado'), true)}${boton('No', asunto('No me ha contactado'), false)}
+        </div>
+        <p style="color:#6B7280;font-size:12px;text-align:center;margin:8px 0 0">Es solo para nuestras métricas. Se abre un correo ya escrito: solo tienes que enviarlo.</p>`,
+        '¿La clienta ha contactado contigo?'),
+    };
+  },
+
   // 30 nov 2026: las solicitudes de clientes se reparten solas por ciudad y,
   // en música, por estilos. A quien le falta ciudad, estilos o foto, el reparto
   // no le tiene en cuenta (caso boda en Benicàssim: nadie recibió el aviso).
