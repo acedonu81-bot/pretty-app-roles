@@ -2443,6 +2443,25 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     };
   },
 
+  // Al profesional que dijo que puede a un particular sin poner precio (antes
+  // del 30 nov 2026 era opcional): que lo añada para salir con precio en la
+  // comparativa. Solo envíos internos o con clave de servicio.
+  precio_pendiente: (d) => ({
+    subject: `${esc(d.name)}, añade tu precio para ${esc(d.cliente ?? 'tu cliente')}`,
+    to: d.email,
+    replyTo: 'info@xpeak.site',
+    html: base(`
+      <h2 style="font-size:21px;font-weight:900;margin:0 0 10px;color:#0a0908">Añade tu precio</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
+        Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, dijiste que puedes ir ${d.evento ? `al ${esc(String(d.evento).toLowerCase())} ` : ''}de <strong style="color:#0a0908">${esc(d.cliente ?? 'tu cliente')}</strong>${d.fecha ? ` el ${esc(d.fecha)}` : ''}. Le hemos enviado un correo con todos los que pueden, para que compare y elija con un toque.
+      </p>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">
+        Ahora mismo sales con <strong style="color:#0a0908">"Precio a consultar"</strong>. Pon tu precio "desde" y una línea de qué incluye: lo verá en el próximo correo.
+      </p>
+      ${btn('Añadir mi precio →', 'https://xpeak.es/dashboard?view=flashbooking&tab=solicitudes')}`,
+      'Sin precio, el cliente no puede comparar'),
+  }),
+
   unread_message_reminder: (d) => ({
     subject: `Aún no has respondido a ${esc(d.sender_name)} en XPEAK`,
     to: d.email,
@@ -3095,6 +3114,9 @@ async function atender(req: Request): Promise<Response> {
       }
 
       // La comparativa solo va a cuentas creadas por el formulario del particular.
+      if (type === 'precio_pendiente' && !(isInternal || isService)) {
+        return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403, headers: corsHeaders });
+      }
       if (type === 'particular_comparativa' && (!(isInternal || isService) || userData?.user?.user_metadata?.particular !== 'true')) {
         return new Response(JSON.stringify({ error: 'Forbidden', motivo: 'no es particular' }), { status: 403, headers: corsHeaders });
       }

@@ -24,6 +24,7 @@ interface Solicitud {
   // precio es obligatorio (ficha XDS 81,7, 30 nov 2026): el cliente recibe un
   // correo que compara a los que pueden y, sin precio, no elige a nadie.
   origen?: string | null;
+  precio_orientativo?: number | null;
   // 'request' = viene de event_request_responses (13 sep 2026): esta tabla
   // no tiene pending/reject (la respuesta ya nace "sent" y solo pasa a
   // hired_at o se queda así), así que no tiene sentido mostrarle a este tipo
@@ -113,7 +114,7 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
         // agreed_price hace falta para el contrato: sin él, ContractModal arrancaba
         // con su default de 500 € y el profesional podía firmar un importe que
         // nadie habia pactado.
-        .select('id, requester_name, requester_contact, created_by, event_date, event_location, exact_address, event_description, status, created_at, agreed_price, origen:source')
+        .select('id, requester_name, requester_contact, created_by, event_date, event_location, exact_address, event_description, status, created_at, agreed_price, origen:source, precio_orientativo')
         .eq('professional_user_id', user.id)
         .order('created_at', { ascending: false })
         .limit(50),
@@ -298,6 +299,22 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
   // Si tiene precio por evento en su ficha, sale ya puesto.
   const precioFicha = profile.price_per_event ? String(Math.round(Number(profile.price_per_event))) : '';
 
+  // Los que dijeron que sí antes de que el precio fuera obligatorio (30 nov 2026)
+  // pueden añadirlo después: sale en la comparativa y en su recordatorio.
+  const guardarPrecio = async (id: string) => {
+    const precio = precioValido(precios[id] ?? precioFicha);
+    if (!precio) { toast.error('Pon un precio entre 1 y 100.000 €'); return; }
+    const nota = notas[id]?.trim();
+    setUpdating(id);
+    const { error } = await supabase.from('flash_bookings' as any)
+      .update({ precio_orientativo: precio, ...(nota ? { professional_note: nota.slice(0, 140) } : {}) })
+      .eq('id', id).eq('professional_user_id', user!.id);
+    setUpdating(null);
+    if (error) { toast.error(`No se ha podido guardar: ${error.message}`); return; }
+    setItems(prev => prev.map(i => i.id === id ? { ...i, precio_orientativo: precio } : i));
+    toast.success('Precio guardado. El cliente lo verá junto al de los demás.');
+  };
+
   const pending = items.filter(i => i.status === 'pending').length;
 
   return (
@@ -461,6 +478,30 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
                       )}
                       {/* Con 'disponible' aún no hay trato: sin contrato ni valoración
                           hasta que cerréis fecha, sitio y precio en el chat. */}
+                      {s.status === 'disponible' && s.origen === 'particular' && !s.precio_orientativo && (
+                        <div className="w-full max-w-sm rounded-xl p-3 mt-1" style={{ background: '#FBF3DD', border: '1px solid rgba(212,175,55,0.45)' }}>
+                          <p className="text-xs font-bold mb-2" style={{ color: '#5c4a0c' }}>
+                            Añade tu precio: el cliente compara y sin precio es difícil que te elija.
+                          </p>
+                          <div className="flex gap-2">
+                            <label className="flex items-center gap-1 px-2 rounded-lg text-xs flex-1" style={{ border: '1px solid rgba(0,0,0,0.15)', background: '#fff', color: '#374151' }}>
+                              <span className="font-bold whitespace-nowrap">Desde</span>
+                              <input type="number" inputMode="numeric" min={1} max={100000} placeholder="€"
+                                value={precios[s.id] ?? precioFicha} onChange={e => setPrecios(p => ({ ...p, [s.id]: e.target.value }))}
+                                aria-label="Tu precio desde, en euros" className="w-full py-2 text-xs bg-transparent outline-none" />
+                            </label>
+                            <button onClick={() => guardarPrecio(s.id)} disabled={updating === s.id || !precioValido(precios[s.id] ?? precioFicha)}
+                              className="px-4 py-2 rounded-lg text-xs font-black disabled:opacity-50" style={{ background: '#D4AF37', color: '#111' }}>
+                              {updating === s.id ? '…' : 'Guardar'}
+                            </button>
+                          </div>
+                          <input type="text" maxLength={140} placeholder="Qué incluye (opcional): equipo, luces, horas…"
+                            value={notas[s.id] ?? ''} onChange={e => setNotas(n => ({ ...n, [s.id]: e.target.value }))}
+                            aria-label="Qué incluye tu precio, opcional"
+                            className="w-full mt-2 px-3 py-2 rounded-lg text-xs outline-none"
+                            style={{ border: '1px solid rgba(0,0,0,0.15)', background: '#fff', color: '#374151' }} />
+                        </div>
+                      )}
                       {s.status === 'disponible' ? (
                         <p className="text-[0.75rem] text-muted-foreground text-right max-w-xs">
                           Proponed fecha, sitio y precio en el chat. Cuando el otro pulse ACEPTO, pasa a tu calendario.
