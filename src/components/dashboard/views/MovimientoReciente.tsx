@@ -1,12 +1,19 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { ROLE_ES } from '@/lib/constants';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { fechaLegible, horarioLegible, servicioCorto } from '@/lib/movimientoReciente';
 
 // 16 nov 2026: el Inicio no enseñaba que en XPEAK pasan cosas. Aquí salen las
 // últimas solicitudes y ofertas REALES de los últimos 14 días (servicio, lugar
 // y hace cuánto, nunca nombre ni contacto). Sin datos no se pinta nada: nada
-// inventado. Los datos vienen de la función actividad_reciente_panel.
-type Fila = { tipo: 'solicitud' | 'oferta'; servicio: string | null; lugar: string | null; creado: string };
+// inventado. Los datos vienen de la función actividad_reciente_panel_v2.
+// 30 nov 2026: 'contacto' = cliente y profesional ya se han escrito los dos, y
+// cada solicitud se abre para ver lo que piden (sin datos del cliente) con la
+// invitación a Premium, que recibe las solicitudes de su zona por delante.
+type Detalle = { fecha?: string; personas?: string; horario?: string; musica?: string; evento?: string };
+type Fila = { tipo: 'solicitud' | 'oferta' | 'contacto'; servicio: string | null; lugar: string | null; creado: string; detalle: Detalle | null };
 
 // 19 nov 2026: pasados dos días el "hace 3 días" resta (parece que no pasa
 // nada), así que no se pone tiempo. La fila sigue saliendo, solo sin la hora.
@@ -19,14 +26,98 @@ function haceCuanto(iso: string): string {
   return '';
 }
 
+const DORADO = '#8B6A00';
+
+function TarjetaSolicitud({ fila, onClose }: { fila: Fila; onClose: () => void }) {
+  const d = fila.detalle ?? {};
+  const servicio = servicioCorto(fila.servicio);
+  const titulo = `${servicio}${d.evento ? ` para ${/^[aeiouáéíóú]/i.test(d.evento) ? 'un' : 'una'} ${d.evento.toLowerCase()}` : ''}`;
+  const celdas = [
+    ['Fecha', fechaLegible(d.fecha)],
+    ['Horario', horarioLegible(d.horario)],
+    ['Invitados', d.personas],
+    ['Evento', d.evento],
+  ].filter((c): c is [string, string] => !!c[1]);
+  const musica = (d.musica ?? '').split(/,\s*(?=[A-ZÁÉÍÓÚ])/).map(s => s.trim()).filter(Boolean);
+  const hace = haceCuanto(fila.creado);
+
+  return (
+    <Dialog open onOpenChange={o => { if (!o) onClose(); }}>
+      <DialogContent className="max-w-[520px] gap-0 overflow-hidden rounded-[22px] border-0 p-0"
+        style={{ background: '#FFFDF7', boxShadow: '0 30px 80px rgba(10,9,8,.35), 0 0 0 1px rgba(212,175,55,.35)' }}>
+        <div className="px-7 pb-5 pt-6" style={{ borderBottom: '1px solid rgba(212,175,55,.25)', background: 'linear-gradient(180deg,#FBF3DD 0%,#FFFDF7 100%)' }}>
+          <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[.14em]" style={{ color: DORADO }}>
+            <span className="h-2 w-2 rounded-full" style={{ background: '#16a34a' }} />
+            Solicitud nueva{hace ? ` · ${hace}` : ''}
+          </span>
+          <DialogTitle className="mt-2.5 text-[26px] font-extrabold leading-tight" style={{ color: '#0a0908' }}>
+            {titulo}{fila.lugar ? <><br />en {fila.lugar}</> : null}
+          </DialogTitle>
+          <DialogDescription className="mt-1 text-sm" style={{ color: '#6b6458' }}>
+            Lo que pide el cliente, tal cual lo ha escrito.
+          </DialogDescription>
+        </div>
+
+        {celdas.length > 0 && (
+          <div className="mx-7 mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-2xl"
+            style={{ background: 'rgba(212,175,55,.22)', border: '1px solid rgba(212,175,55,.22)' }}>
+            {celdas.map(([k, v]) => (
+              <div key={k} className="px-4 py-3" style={{ background: '#FFFDF7' }}>
+                <div className="mb-1 text-[11px] font-bold uppercase tracking-[.1em]" style={{ color: '#9a917f' }}>{k}</div>
+                <div className="text-[15px] font-semibold" style={{ color: '#0a0908' }}>{v}</div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {musica.length > 0 && (
+          <div className="mx-7 mt-4">
+            <div className="text-[11px] font-bold uppercase tracking-[.1em]" style={{ color: '#9a917f' }}>Música</div>
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {musica.map(m => (
+                <span key={m} className="rounded-full px-3 py-1 text-[13px] font-semibold"
+                  style={{ background: '#FBF3DD', border: '1px solid rgba(212,175,55,.4)', color: '#5c4700' }}>{m}</span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <p className="mx-7 mt-4 flex items-start gap-2 text-[12.5px] leading-relaxed" style={{ color: '#7a7264' }}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={DORADO} strokeWidth="2" className="mt-0.5 flex-shrink-0" aria-hidden>
+            <rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+          Los datos del cliente son privados. La solicitud ya ha llegado a los profesionales que mejor encajan por cercanía y estilo.
+        </p>
+
+        <div className="relative mx-5 mb-5 mt-5 overflow-hidden rounded-2xl px-6 py-5" style={{ background: '#0a0908', color: '#FFFDF7' }}>
+          <div aria-hidden className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full"
+            style={{ background: 'radial-gradient(circle, rgba(212,175,55,.35), transparent 70%)' }} />
+          <div className="relative">
+            <div className="mb-1.5 text-[19px] font-extrabold" style={{ fontFamily: 'Syne, sans-serif', color: '#E9C766' }}>Llega antes que nadie</div>
+            <p className="mb-3.5 max-w-[400px] text-[13.5px] leading-relaxed" style={{ color: 'rgba(255,253,247,.8)' }}>
+              Con Premium, cada solicitud de tu zona te llega siempre a ti, por delante del resto de profesionales.
+            </p>
+            <Link to="/precios" onClick={onClose}
+              className="inline-block rounded-[10px] px-[18px] py-[11px] text-sm font-extrabold"
+              style={{ background: 'linear-gradient(135deg,#E9C766,#C9A227)', color: '#0a0908' }}>
+              Hazte Premium · 14,99 €
+            </Link>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 const MovimientoReciente = () => {
   const [filas, setFilas] = useState<Fila[]>([]);
+  const [abierta, setAbierta] = useState<Fila | null>(null);
 
   useEffect(() => {
     let vivo = true;
     (async () => {
       try {
-        const { data } = await (supabase.rpc as any)('actividad_reciente_panel');
+        const { data } = await (supabase.rpc as any)('actividad_reciente_panel_v2');
         if (vivo && Array.isArray(data)) setFilas(data as Fila[]);
       } catch { /* sin datos no se muestra */ }
     })();
@@ -37,7 +128,7 @@ const MovimientoReciente = () => {
 
   return (
     <section className="mb-6" aria-label="Movimiento reciente en XPEAK">
-      <h2 className="mb-2 text-xs font-bold tracking-widest uppercase" style={{ color: '#8B6A00' }}>
+      <h2 className="mb-2 text-xs font-bold tracking-widest uppercase" style={{ color: DORADO }}>
         Movimiento reciente
       </h2>
       <ul className="flex flex-col gap-1.5">
@@ -45,19 +136,37 @@ const MovimientoReciente = () => {
           const servicio = f.servicio ? (ROLE_ES as Record<string, string>)[f.servicio] ?? f.servicio : 'un profesional';
           const texto = f.tipo === 'oferta'
             ? `Nueva oferta de organizador: ${servicio}`
-            : `Nueva solicitud de ${servicio}`;
-          return (
-            <li key={`${f.creado}-${i}`} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm"
-              style={{ background: '#FBF3DD', border: '1px solid rgba(212,175,55,0.35)', color: '#0a0908' }}>
+            : f.tipo === 'contacto'
+              ? `Contacto cerrado por ambas partes: ${servicioCorto(f.servicio)}`
+              : `Nueva solicitud de ${servicioCorto(f.servicio)}${f.detalle?.evento ? ` para ${/^[aeiouáéíóú]/i.test(f.detalle.evento) ? 'un' : 'una'} ${f.detalle.evento.toLowerCase()}` : ''}`;
+          const clicable = f.tipo === 'solicitud' && !!f.detalle;
+          const contenido = (
+            <>
               <span className="h-2.5 w-2.5 flex-shrink-0 rounded-full motion-safe:[animation:ofertaParpadeo_1.3s_ease-in-out_infinite]" style={{ background: '#16a34a' }} />
               <span className="min-w-0 flex-1 truncate">
                 {texto}{f.lugar ? ` en ${f.lugar}` : ''}
               </span>
               {haceCuanto(f.creado) && <span className="flex-shrink-0 text-xs" style={{ color: 'rgba(10,9,8,0.6)' }}>{haceCuanto(f.creado)}</span>}
+              {clicable && <span className="flex-shrink-0 text-[13px] font-bold" style={{ color: DORADO }}>Ver qué piden →</span>}
+            </>
+          );
+          const estilo = { background: '#FBF3DD', border: '1px solid rgba(212,175,55,0.35)', color: '#0a0908' };
+          return (
+            <li key={`${f.tipo}-${f.creado}-${i}`}>
+              {clicable ? (
+                <button type="button" onClick={() => setAbierta(f)}
+                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition hover:brightness-[.98] focus-visible:outline focus-visible:outline-2"
+                  style={estilo}>
+                  {contenido}
+                </button>
+              ) : (
+                <div className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm" style={estilo}>{contenido}</div>
+              )}
             </li>
           );
         })}
       </ul>
+      {abierta && <TarjetaSolicitud fila={abierta} onClose={() => setAbierta(null)} />}
     </section>
   );
 };
