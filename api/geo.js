@@ -63,7 +63,8 @@ export default function handler(req, res) {
 
   let visitante = null;
   const sal = process.env.VISITANTE_SAL;
-  const ip = String(req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || '').split(',')[0].trim();
+  // IP puesta por Vercel (sobrescribe la que mande el navegador); x-forwarded-for solo de respaldo.
+    const ip = String(req.headers['x-real-ip'] || req.headers['x-vercel-forwarded-for'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim();
   if (sal && ip) {
     const dia = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
     const ua = String(req.headers['user-agent'] || '');

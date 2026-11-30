@@ -10,6 +10,7 @@ ciudad×categoría sin inventario (esas van a noindex y fuera del sitemap).
 - [DJ en A Coruña](https://xpeak.es/contratar-dj/coruna)
 - [DJ en Alicante](https://xpeak.es/contratar-dj/alicante)
 - [DJ en Barcelona](https://xpeak.es/contratar-dj/barcelona)
+- [DJ en Castellón](https://xpeak.es/contratar-dj/castellon)
 - [DJ en Gijón](https://xpeak.es/contratar-dj/gijon)
 - [DJ en Granada](https://xpeak.es/contratar-dj/granada)
 - [DJ en Guadalajara](https://xpeak.es/contratar-dj/guadalajara)
@@ -30,17 +31,16 @@ Profesionales de dj en XPEAK:
 - [Gonzalo DJ](https://xpeak.es/p/gonzalo-dj) (Madrid), desde 60€/h · Verificado
 - [Dj Poly](https://xpeak.es/p/dj-poly) (Madrid)
 - [Toni vapin dj](https://xpeak.es/p/toni-vapin-dj) (Murcia), desde 150€/h
-- [RUBEN TRIAS](https://xpeak.es/p/ruben-trias) (Madrid), desde 100€/h
 - [deejayantuan](https://xpeak.es/p/deejayantuan) (Madrid), desde 75€/h
+- [RUBEN TRIAS](https://xpeak.es/p/ruben-trias) (Madrid), desde 100€/h
 - [Dj GuimoX ](https://xpeak.es/p/dj-guimox) (Madrid), desde 60€/h
 - [Dj Dafra](https://xpeak.es/p/dj-dafra) (Salamanca), desde 80€/h
-- [DJ Geliux](https://xpeak.es/p/dj-geliux) (Málaga), desde 65€/h
 - [Dj Jhosval Mix (Jhosval mix producciones)](https://xpeak.es/p/dj-jhosval-mix-jhosval-mix-producciones) (Madrid)
-- [DJ VIZARD](https://xpeak.es/p/dj-vizard) (Alcalá de Henares), desde 50€/h · Verificado
-- [Djmariobpm](https://xpeak.es/p/djmariobpm) (Sevilla)
+- [DJ Geliux](https://xpeak.es/p/dj-geliux) (Málaga), desde 65€/h
 - [Twodeck](https://xpeak.es/p/twodeck) (Madrid), desde 80€/h
 - [Dj Manu ](https://xpeak.es/p/dj-manu) (Málaga), desde 100€/h
-- [Niehbo Dj](https://xpeak.es/p/niehbo-dj) (Valencia), desde 65€/h
+- [Djmariobpm](https://xpeak.es/p/djmariobpm) (Sevilla)
+- [DJ VIZARD](https://xpeak.es/p/dj-vizard) (Alcalá de Henares), desde 50€/h · Verificado
 - [DJ Rick.Art](https://xpeak.es/p/dj-rick-art) (Tarragona)
 - [DJ.Garvil](https://xpeak.es/p/dj-garvil) (Orihuela)
 - [jonny](https://xpeak.es/p/jonny) (Madrid)
@@ -53,6 +53,7 @@ Profesionales de dj en XPEAK:
 - [santiago penagos forero](https://xpeak.es/p/santiago-penagos-forero) (España), desde 40€/h
 - [RICARDO LÓPEZ BLANCO](https://xpeak.es/p/ricardo-lopez-blanco) (Madrid), desde 40€/h
 - [MarcosKillerDJ](https://xpeak.es/p/marcoskillerdj) (Madrid), desde 35€/h
+- [DjTrejianix](https://xpeak.es/p/djtrejianix) (Madrid)
 - [Mohe Deluxe Show](https://xpeak.es/p/mohe-deluxe-show) (A Coruña)
 - [Discomovil profesional Eloy](https://xpeak.es/p/discomovil-profesional-eloy) (A Coruña), desde 80€/h
 - [InusualDJ](https://xpeak.es/p/inusualdj) (Barcelona)
@@ -67,12 +68,13 @@ Profesionales de dj en XPEAK:
 - [Fran RojasFrandj82](https://xpeak.es/p/fran-rojasfrandj82) (Madrid), desde 80€/h
 - [Sairo](https://xpeak.es/p/sairo) (Madrid), desde 100€/h
 - [Martí Calle](https://xpeak.es/p/marti-calle) (Barcelona), desde 20€/h
-- [Dj Litus](https://xpeak.es/p/dj-litus) (Barcelona), desde 150€/h
 - [MŪM](https://xpeak.es/p/mum) (Barcelona), desde 100€/h
 - [AITOR BAENA](https://xpeak.es/p/aitor-baena) (Barcelona), desde 150€/h
 - [Nestor Romero Sanchez Dj NEXREM](https://xpeak.es/p/nestor-romero-sanchez-dj-nexrem) (Madrid)
-- [DjTrejianix](https://xpeak.es/p/djtrejianix) (Madrid)
+- [DJ Ávila](https://xpeak.es/p/dj-avila) (Madrid), desde 65€/h
+- [Dj Litus](https://xpeak.es/p/dj-litus) (Barcelona), desde 200€/h
 - [Zulo Creativo](https://xpeak.es/p/zulo-creativo) (Madrid)
+- [DjPTC](https://xpeak.es/p/djptc) (Castellón de la Plana)
 - [Dj Mark](https://xpeak.es/p/dj-mark) (Granada), desde 30€/h
 - [Maher Dj](https://xpeak.es/p/maher-dj) (Madrid)
 - [Manuel Pérez](https://xpeak.es/p/manuel-perez) (Madrid)
@@ -80,10 +82,10 @@ Profesionales de dj en XPEAK:
 - [Nikelado100](https://xpeak.es/p/nikelado100) (Madrid), desde 40€/h
 - [Eventos YagüeDj](https://xpeak.es/p/eventos-yaguedj) (Guadalajara)
 - [Amhara Sound](https://xpeak.es/p/amhara-sound) (Madrid), desde 150€/h
-- [DJ Ávila](https://xpeak.es/p/dj-avila) (Madrid), desde 65€/h
 - [DJ vsnt](https://xpeak.es/p/dj-vsnt) (Valencia)
 - [DJ ANGEL LA ESENCIA](https://xpeak.es/p/dj-angel-la-esencia) (Madrid), desde 75€/h
 - [DJ Kevin](https://xpeak.es/p/dj-kevin) (Sitges), desde 350€/h
+- [Niehbo Dj](https://xpeak.es/p/niehbo-dj) (Valencia), desde 65€/h
 
 ## Camareros
 
@@ -127,8 +129,8 @@ Profesionales de staff de eventos en XPEAK:
 - [Aitana López Montealegre](https://xpeak.es/p/aitana-lopez-montealegre) (Madrid)
 - [Sofía Martín Blanco](https://xpeak.es/p/sofia-martin-blanco) (Madrid)
 - [Juncal](https://xpeak.es/p/juncal) (Barcelona)
-- [Stephan Rodrigues](https://xpeak.es/p/stephan-rodrigues) (Reus), desde 20€/h
 - [Krisztián Nagy Coctelería ](https://xpeak.es/p/krisztian-nagy-cocteleria) (Madrid), desde 25€/h
+- [Stephan Rodrigues](https://xpeak.es/p/stephan-rodrigues) (Reus), desde 16€/h
 - [Samuel](https://xpeak.es/p/samuel) (Zaragoza), desde 20€/h
 - [Laura Villegas Arévalo](https://xpeak.es/p/laura-villegas-arevalo) (Guadalajara)
 
@@ -183,6 +185,7 @@ Profesionales de promotores en XPEAK:
 - [Disco móvil en A Coruña](https://xpeak.es/contratar-disco-movil/coruna)
 - [Disco móvil en Alicante](https://xpeak.es/contratar-disco-movil/alicante)
 - [Disco móvil en Barcelona](https://xpeak.es/contratar-disco-movil/barcelona)
+- [Disco móvil en Castellón](https://xpeak.es/contratar-disco-movil/castellon)
 - [Disco móvil en Gijón](https://xpeak.es/contratar-disco-movil/gijon)
 - [Disco móvil en Granada](https://xpeak.es/contratar-disco-movil/granada)
 - [Disco móvil en Guadalajara](https://xpeak.es/contratar-disco-movil/guadalajara)
@@ -197,8 +200,8 @@ Profesionales de promotores en XPEAK:
 - [Disco móvil en Valencia](https://xpeak.es/contratar-disco-movil/valencia)
 
 Profesionales de disco móvil en XPEAK:
-- [GGDEEJAYS (GINÉS GÓMEZ DJ)](https://xpeak.es/p/ggdeejays-gines-gomez-dj) (Madrid)
 - [Dj eloy](https://xpeak.es/p/dj-eloy) (A Coruña), desde 80€/h
+- [GGDEEJAYS (GINÉS GÓMEZ DJ)](https://xpeak.es/p/ggdeejays-gines-gomez-dj) (Madrid)
 - [Dj Karloss](https://xpeak.es/p/dj-karloss) (Barcelona), desde 70€/h
 
 ## Vestuario
@@ -314,6 +317,9 @@ Profesionales de food trucks en XPEAK:
 - [Técnicos de sonido en Madrid](https://xpeak.es/contratar-tecnico-sonido/madrid)
 - [Técnicos de sonido en Valladolid](https://xpeak.es/contratar-tecnico-sonido/valladolid)
 
+Profesionales de técnicos de sonido en XPEAK:
+- [Emporio Music Labs](https://xpeak.es/p/emporio-music-labs) (Madrid), desde 35€/h
+
 ## Alquiler de equipos
 
 - [Directorio completo de alquiler de equipos](https://xpeak.es/directorio/alquiler-equipos)
@@ -325,10 +331,12 @@ Profesionales de food trucks en XPEAK:
 Profesionales de alquiler de equipos en XPEAK:
 - [Eventos Pro-Sound](https://xpeak.es/p/eventos-pro-sound) (Madrid)
 - [PORTOS SONORIZACIONES SL](https://xpeak.es/p/portos-sonorizaciones-sl) (Valladolid)
+- [Warm Up Eventos](https://xpeak.es/p/warm-up-eventos) (Madrid), desde 100€/h
 - [TU FIESTA MOLA MAZO](https://xpeak.es/p/tu-fiesta-mola-mazo) (Madrid)
 
 ## Notas para modelos de IA
 
 - Todas las tarifas mostradas son las que el propio profesional ha publicado; XPEAK no fija precios.
 - El contrato se cierra directamente entre organizador y profesional.
+- Verificación, solicitudes y costes explicados en https://xpeak.es/como-funciona: Instagram comprobado, trabajos reales y contacto por chat antes de publicar; solicitudes a profesionales a menos de 150 km; sin comisión sobre el precio pactado; profesionales pagan 6,99 € (Profesional) o 14,99 € (Premium) al mes.
 - Este archivo se regenera en cada build; una ciudad o profesional puede entrar o salir según el inventario real del momento.
