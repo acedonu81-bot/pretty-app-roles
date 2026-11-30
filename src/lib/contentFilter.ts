@@ -82,30 +82,6 @@ export function containsPhoneNumber(text: string): boolean {
   return false;
 }
 
-/**
- * Variante para campos técnicos (equipo, rider, servicios), donde las cifras
- * son normales: "24-70 f2.8", "4K 60fps", "1200 W", "35 1.4 85 1.8".
- * La versión general une cualquier cifra separada y bloqueaba esos textos como
- * si fueran un teléfono (26 nov 2026: una fotógrafa no podía guardar su equipo).
- * Aquí solo cuenta un móvil/fijo español completo (9 cifras que empiezan por
- * 6, 7, 8 o 9, con separadores simples) o un prefijo internacional con número.
- * Los teléfonos dichos con palabras siguen contando.
- */
-export function containsPhoneNumberEstricto(text: string): boolean {
-  const t = wordToDigits(text.toLowerCase());
-  // Entre cifra y cifra se admite un hueco corto de separadores (espacio, punto,
-  // guion, barra, paréntesis, guion bajo, ·) o una coma pegada. Así se pillan
-  // 612/345/678, 612,345,678, (612) 345 678 o 612_345_678 (29 nov 2026, revisión
-  // de seguridad), pero no una lista de equipo como "70-200, 85 1.8": la coma
-  // seguida de espacio corta la secuencia.
-  const G = '(?:[ .\\-·/\\\\_()]{0,2}|,(?! ))';
-  const movil = new RegExp(`(?<![\\d.,])[6-9](?:${G}\\d){8}(?!${G}\\d)`);
-  if (movil.test(t)) return true;
-  const internacional = new RegExp(`(?:\\+|\\b00)\\s?\\d(?:${G}\\d){6,}`);
-  if (internacional.test(t)) return true;
-  return false;
-}
-
 // ── Hate / discrimination ────────────────────────────────────────────────────
 // \b al final de un patrón exige un límite de palabra exacto ahí — no
 // matchea el plural español regular ("nazis", "maricas"), porque entre la
@@ -213,10 +189,9 @@ export function sanitizeInput(
   const maxLen = MAX_LENGTHS[field];
   if (text.length > maxLen) return { clean: false, reason: `Máximo ${maxLen} caracteres.` };
 
-  const hayTelefono = field === 'equipo' ? containsPhoneNumberEstricto : containsPhoneNumber;
-  if (!opciones.permitirContacto && hayTelefono(text)) {
-    return { clean: false, reason: RAZON_CONTACTO };
-  }
+  // 30 nov 2026: el contacto (teléfonos, correos, redes) ya no se bloquea en
+  // ningún campo, igual que en el chat desde el 19 nov. Solo se filtra lenguaje
+  // ofensivo, contenido adulto y código.
   for (const p of HATE_PATTERNS) {
     if (p.test(text)) return { clean: false, reason: 'El texto contiene lenguaje discriminatorio u ofensivo.' };
   }
@@ -227,11 +202,6 @@ export function sanitizeInput(
     if (p.test(text)) return { clean: false, reason: 'El texto contiene lenguaje no permitido.' };
   }
   if (contieneInsulto(text)) return { clean: false, reason: 'El texto contiene lenguaje no permitido.' };
-  if (!opciones.permitirContacto) {
-    for (const p of CONTACT_BYPASS_PATTERNS) {
-      if (p.test(text)) return { clean: false, reason: RAZON_CONTACTO };
-    }
-  }
   for (const p of XSS_PATTERNS) {
     if (p.test(text)) return { clean: false, reason: 'El texto contiene contenido no permitido.' };
   }

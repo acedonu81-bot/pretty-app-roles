@@ -1,13 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { sanitizeInput, RAZON_CONTACTO } from './contentFilter';
+import { sanitizeInput } from './contentFilter';
 
-// El chat deja pasar teléfonos, redes y correos (19 nov 2026); el resto de
-// campos (bio, nombre...) los siguen frenando por defecto.
+// El contacto (teléfonos, redes, correos) no se filtra en ningún campo: en el
+// chat desde el 19 nov 2026 y en el resto desde el 30 nov 2026.
 describe('sanitizeInput con permitirContacto', () => {
-  it('por defecto bloquea teléfono, @ y correo con el motivo de contacto', () => {
-    expect(sanitizeInput('llámame al 612 345 678').reason).toBe(RAZON_CONTACTO);
-    expect(sanitizeInput('mi instagram es @daniela').reason).toBe(RAZON_CONTACTO);
-    expect(sanitizeInput('daniela@correo.com').reason).toBe(RAZON_CONTACTO);
+  it('por defecto también deja pasar teléfono, @ y correo', () => {
+    expect(sanitizeInput('llámame al 612 345 678').clean).toBe(true);
+    expect(sanitizeInput('mi instagram es @daniela').clean).toBe(true);
+    expect(sanitizeInput('daniela@correo.com').clean).toBe(true);
   });
   it('en el chat los permite', () => {
     expect(sanitizeInput('llámame al 612 345 678', 'default', { permitirContacto: true }).clean).toBe(true);
