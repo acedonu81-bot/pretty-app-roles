@@ -295,12 +295,14 @@ async function registrarRegionSesion() {
     if (sessionStorage.getItem(REGION_KEY)) return;
     const r = await fetch('/api/geo', { cache: 'no-store' });
     if (!r.ok) return;
-    const { region } = (await r.json()) as { region: string | null };
-    if (!region) return;
+    const { region, visitante } = (await r.json()) as { region: string | null; visitante?: string | null };
     const { supabase } = await import('@/integrations/supabase/client');
     const sb = supabase as unknown as {
       rpc: (fn: string, args: Record<string, unknown>) => Promise<{ error: { message: string } | null }>;
     };
+    // Huella diaria del aparato (sin IP): une las pestañas de una misma persona en "Online ahora".
+    if (visitante) void sb.rpc('registrar_visitante_sesion', { p_session_id: sessionId(), p_visitante: visitante });
+    if (!region) return;
     const res = await sb.rpc('registrar_region_sesion', { p_session_id: sessionId(), p_region: region });
     if (!res.error) sessionStorage.setItem(REGION_KEY, '1');
   } catch {

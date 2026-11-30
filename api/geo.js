@@ -1,6 +1,13 @@
 // Devuelve la comunidad autónoma desde la que se pide la página, sin guardar
 // ni devolver la IP. Vercel pone la ubicación en las cabeceras de cada
 // petición a una función; las páginas estáticas no las reciben.
+//
+// 30 nov 2026: también devuelve `visitante`, una huella que cambia cada día:
+// sha256(sal secreta + fecha + IP + navegador), recortada a 16 caracteres.
+// La IP no se guarda ni se devuelve; con la huella el panel cuenta como una
+// sola persona las varias pestañas del mismo aparato. Sin VISITANTE_SAL no se
+// calcula (null) y cada pestaña sigue contando aparte.
+import { createHash } from 'node:crypto';
 
 // Códigos de provincia (ISO 3166-2:ES) y de comunidad -> nombre de comunidad.
 const REGIONES = {
@@ -54,6 +61,15 @@ export default function handler(req, res) {
   if (pais && pais !== 'ES') region = 'Fuera de España';
   else if (pais === 'ES') region = REGIONES[codigo] || 'España (sin dato)';
 
+  let visitante = null;
+  const sal = process.env.VISITANTE_SAL;
+  const ip = String(req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || '').split(',')[0].trim();
+  if (sal && ip) {
+    const dia = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
+    const ua = String(req.headers['user-agent'] || '');
+    visitante = createHash('sha256').update(`${sal}|${dia}|${ip}|${ua}`).digest('hex').slice(0, 16);
+  }
+
   res.setHeader('Cache-Control', 'no-store');
-  res.status(200).json({ region });
+  res.status(200).json({ region, visitante });
 }
