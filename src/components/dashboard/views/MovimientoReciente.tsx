@@ -29,10 +29,17 @@ function haceCuanto(iso: string): string {
 
 const DORADO = '#8B6A00';
 
+// "una boda", "una comunión", "una fiesta" pero "un cumpleaños", "un bautizo",
+// "un evento". Antes se decidía por la vocal inicial y salía "una cumpleaños".
+export function articulo(evento: string): 'un' | 'una' {
+  const e = evento.trim().toLowerCase().split(/\s+/)[0] ?? '';
+  return /(a|ión|ion|ad)$/.test(e) && e !== 'día' && e !== 'dia' ? 'una' : 'un';
+}
+
 function TarjetaSolicitud({ fila, onClose }: { fila: Fila; onClose: () => void }) {
   const d = fila.detalle ?? {};
   const servicio = servicioCorto(fila.servicio);
-  const titulo = `${servicio}${d.evento ? ` para ${/^[aeiouáéíóú]/i.test(d.evento) ? 'un' : 'una'} ${d.evento.toLowerCase()}` : ''}`;
+  const titulo = `${servicio}${d.evento ? ` para ${articulo(d.evento)} ${d.evento.toLowerCase()}` : ''}`;
   const celdas = [
     ['Fecha', fechaLegible(d.fecha)],
     ['Horario', horarioLegible(d.horario)],
@@ -44,14 +51,14 @@ function TarjetaSolicitud({ fila, onClose }: { fila: Fila; onClose: () => void }
 
   return (
     <Dialog open onOpenChange={o => { if (!o) onClose(); }}>
-      <DialogContent className="max-w-[520px] gap-0 overflow-hidden rounded-[22px] border-0 p-0"
+      <DialogContent className="w-[calc(100%-24px)] max-w-[520px] max-h-[calc(100dvh-24px)] gap-0 overflow-y-auto overscroll-contain rounded-[22px] border-0 p-0"
         style={{ background: '#FFFDF7', boxShadow: '0 30px 80px rgba(10,9,8,.35), 0 0 0 1px rgba(212,175,55,.35)' }}>
-        <div className="px-7 pb-5 pt-6" style={{ borderBottom: '1px solid rgba(212,175,55,.25)', background: 'linear-gradient(180deg,#FBF3DD 0%,#FFFDF7 100%)' }}>
+        <div className="px-5 pb-4 pt-5 pr-14 sm:px-7 sm:pb-5 sm:pt-6 sm:pr-14" style={{ borderBottom: '1px solid rgba(212,175,55,.25)', background: 'linear-gradient(180deg,#FBF3DD 0%,#FFFDF7 100%)' }}>
           <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[.14em]" style={{ color: DORADO }}>
             <span className="h-2 w-2 rounded-full" style={{ background: '#16a34a' }} />
             Solicitud nueva{hace ? ` · ${hace}` : ''}
           </span>
-          <DialogTitle className="mt-2.5 text-[26px] font-extrabold leading-tight" style={{ color: '#0a0908' }}>
+          <DialogTitle className="mt-2 text-[21px] font-extrabold leading-tight sm:mt-2.5 sm:text-[26px]" style={{ color: '#0a0908' }}>
             {titulo}{fila.lugar ? <><br />en {fila.lugar}</> : null}
           </DialogTitle>
           <DialogDescription className="mt-1 text-sm" style={{ color: '#6b6458' }}>
@@ -60,37 +67,37 @@ function TarjetaSolicitud({ fila, onClose }: { fila: Fila; onClose: () => void }
         </div>
 
         {celdas.length > 0 && (
-          <div className="mx-7 mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-2xl"
+          <div className="mx-5 mt-4 grid grid-cols-2 sm:mx-7 sm:mt-5 gap-px overflow-hidden rounded-2xl"
             style={{ background: 'rgba(212,175,55,.22)', border: '1px solid rgba(212,175,55,.22)' }}>
             {celdas.map(([k, v]) => (
-              <div key={k} className="px-4 py-3" style={{ background: '#FFFDF7' }}>
+              <div key={k} className="min-w-0 px-3 py-2.5 sm:px-4 sm:py-3" style={{ background: '#FFFDF7' }}>
                 <div className="mb-1 text-[11px] font-bold uppercase tracking-[.1em]" style={{ color: '#9a917f' }}>{k}</div>
-                <div className="text-[15px] font-semibold" style={{ color: '#0a0908' }}>{v}</div>
+                <div className="break-words text-[14px] font-semibold sm:text-[15px]" style={{ color: '#0a0908' }}>{v}</div>
               </div>
             ))}
           </div>
         )}
 
         {musica.length > 0 && (
-          <div className="mx-7 mt-4">
+          <div className="mx-5 mt-4 sm:mx-7">
             <div className="text-[11px] font-bold uppercase tracking-[.1em]" style={{ color: '#9a917f' }}>Música</div>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {musica.map(m => (
-                <span key={m} className="rounded-full px-3 py-1 text-[13px] font-semibold"
+                <span key={m} className="rounded-full px-2.5 py-1 text-[12.5px] sm:px-3 sm:text-[13px] font-semibold"
                   style={{ background: '#FBF3DD', border: '1px solid rgba(212,175,55,.4)', color: '#5c4700' }}>{m}</span>
               ))}
             </div>
           </div>
         )}
 
-        <p className="mx-7 mt-4 flex items-start gap-2 text-[12.5px] leading-relaxed" style={{ color: '#7a7264' }}>
+        <p className="mx-5 mt-4 flex sm:mx-7 items-start gap-2 text-[12.5px] leading-relaxed" style={{ color: '#7a7264' }}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={DORADO} strokeWidth="2" className="mt-0.5 flex-shrink-0" aria-hidden>
             <rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" />
           </svg>
           Los datos del cliente son privados. La solicitud ya ha llegado a los profesionales que mejor encajan por cercanía y estilo.
         </p>
 
-        <div className="relative mx-5 mb-5 mt-5 overflow-hidden rounded-2xl px-6 py-5" style={{ background: '#0a0908', color: '#FFFDF7' }}>
+        <div className="relative mx-3 mb-3 mt-4 overflow-hidden rounded-2xl px-5 py-4 sm:mx-5 sm:mb-5 sm:mt-5 sm:px-6 sm:py-5" style={{ background: '#0a0908', color: '#FFFDF7' }}>
           <div aria-hidden className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full"
             style={{ background: 'radial-gradient(circle, rgba(212,175,55,.35), transparent 70%)' }} />
           <div className="relative">
@@ -99,7 +106,7 @@ function TarjetaSolicitud({ fila, onClose }: { fila: Fila; onClose: () => void }
               Con Premium tendrás prioridad en cada solicitud de tu zona, por delante del resto de profesionales.
             </p>
             <Link to="/precios" onClick={onClose}
-              className="inline-block rounded-[10px] px-[18px] py-[11px] text-sm font-extrabold"
+              className="block w-full rounded-[10px] px-[18px] py-[11px] text-center text-sm font-extrabold sm:inline-block sm:w-auto"
               style={{ background: 'linear-gradient(135deg,#E9C766,#C9A227)', color: '#0a0908' }}>
               Hazte Premium · 14,99 €
             </Link>
@@ -139,7 +146,7 @@ const MovimientoReciente = () => {
             ? `Nueva oferta de organizador: ${servicio}`
             : f.tipo === 'contacto'
               ? `Contacto cerrado por ambas partes: ${servicioCorto(f.servicio)}`
-              : `Nueva solicitud de ${servicioCorto(f.servicio)}${f.detalle?.evento ? ` para ${/^[aeiouáéíóú]/i.test(f.detalle.evento) ? 'un' : 'una'} ${f.detalle.evento.toLowerCase()}` : ''}`;
+              : `Nueva solicitud de ${servicioCorto(f.servicio)}${f.detalle?.evento ? ` para ${articulo(f.detalle.evento)} ${f.detalle.evento.toLowerCase()}` : ''}`;
           const clicable = f.tipo === 'solicitud' && !!f.detalle;
           const contenido = (
             <>
