@@ -121,7 +121,7 @@ function TarjetaSolicitud({ fila, onClose }: { fila: Fila; onClose: () => void }
             <p className="mb-3.5 max-w-[400px] text-[13.5px] leading-relaxed" style={{ color: 'rgba(255,253,247,.8)' }}>
               Con Premium tendrás prioridad en cada solicitud de tu zona, por delante del resto de profesionales.
             </p>
-            <Link to="/precios" onClick={() => { void logEvent('cta_click', location.pathname, 'movimiento premium_cta'); onClose(); }}
+            <Link to="/dashboard?view=subscription" onClick={() => { void logEvent('cta_click', location.pathname, 'movimiento premium_cta'); onClose(); }}
               className="block w-full rounded-[10px] px-[18px] py-[11px] text-center text-sm font-extrabold sm:inline-block sm:w-auto"
               style={{ background: 'linear-gradient(135deg,#E9C766,#C9A227)', color: '#0a0908' }}>
               Hazte Premium · 14,99 €
@@ -177,7 +177,10 @@ const MovimientoReciente = () => {
             : f.tipo === 'contacto'
               ? textoContacto(f)
               : `Nueva solicitud de ${servicioCorto(f.servicio)}${f.detalle?.evento ? ` para ${articulo(f.detalle.evento)} ${f.detalle.evento.toLowerCase()}` : ''}`;
-          const clicable = f.tipo === 'solicitud' && !!f.detalle;
+          // La fila de contacto lleva los datos de la solicitud de esa clienta (1 dic 2026,
+          // antes salía dos veces): también se abre.
+          const d = f.detalle;
+          const clicable = (f.tipo === 'solicitud' && !!d) || (f.tipo === 'contacto' && !!(d?.personas || d?.horario || d?.musica));
           const contenido = (
             <>
               <span className="h-2.5 w-2.5 flex-shrink-0 rounded-full motion-safe:[animation:ofertaParpadeo_1.3s_ease-in-out_infinite]" style={{ background: '#16a34a' }} />

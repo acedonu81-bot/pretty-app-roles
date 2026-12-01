@@ -27,7 +27,7 @@ describe('MovimientoReciente', () => {
     expect(screen.getByText('80 a 150')).toBeTruthy();
     expect(screen.getByText('Reggaetón y urbano')).toBeTruthy();
     expect(screen.getByText('Remember, disco y pachanga')).toBeTruthy();
-    expect(screen.getByRole('link', { name: /Hazte Premium/ }).getAttribute('href')).toBe('/precios');
+    expect(screen.getByRole('link', { name: /Hazte Premium/ }).getAttribute('href')).toBe('/dashboard?view=subscription');
     expect(document.body.textContent).not.toMatch(/@|Maria/);
   });
 });
