@@ -208,12 +208,21 @@ const EventRequestsSection = ({ foco, onMessage }: EventRequestsSectionProps = {
       )
       .order('created_at', { ascending: false })
       .limit(20)
-      .then(({ data, error }) => {
+      .then(async ({ data, error }) => {
         if (cancelado) return;
         // Sin manejar `error` ni rechazo, un fallo (RLS, tabla ausente) dejaba
         // los skeletons pulsando indefinidamente o fingía "sin solicitudes".
         if (error) console.error('[EventRequestsSection] load failed:', error.message);
         let rows = (data ?? []) as (EventRequest & { event_request_responses?: { hired_at: string | null; professional_user_id: string }[] })[];
+        // Adelanto Premium (1 dic 2026): mientras su aviso espera en la cola, la
+        // oferta no sale en su lista (la BD tampoco le deja apuntarse).
+        if (!isEmpresario && user?.id && rows.length > 0) {
+          const { data: cola } = await supabase.from('avisos_oferta_diferidos' as any)
+            .select('request_id').gt('enviar_en', new Date().toISOString());
+          const ocultas = new Set(((cola ?? []) as unknown as { request_id: string }[]).map(c => c.request_id));
+          if (ocultas.size > 0) rows = rows.filter(r => !ocultas.has(r.id));
+          if (cancelado) return;
+        }
         // Para el profesional, una oferta 'closed' solo debe quedarse si él
         // mismo fue el contratado (hired_at relleno en su respuesta) — nunca
         // las cerradas de otros profesionales.
@@ -589,6 +598,11 @@ const EventRequestsSection = ({ foco, onMessage }: EventRequestsSectionProps = {
         track('plan_base_tope', { origen: 'intento' });
         setOfertasRecarga(n => n + 1);
         toast.info('Ya has usado tu oferta de este mes. Con Profesional te apuntas a todas.');
+        return;
+      }
+      if (String((error as { message?: string }).message ?? '').includes('oferta_adelanto_premium')) {
+        setRequests(prev => prev.filter(r => r.id !== req.id));
+        toast.info('Los profesionales Premium ven esta oferta antes. En unos minutos te llega a ti.');
         return;
       }
       if (String((error as { message?: string }).message ?? '').includes('oferta_cerrada')) {

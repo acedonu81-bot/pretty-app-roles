@@ -732,6 +732,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 16px">
           Hola <strong style="color:#0a0908">${esc(d.name)}</strong>. Un organizador acaba de publicar una oferta que encaja con tu perfil.
         </p>
+        ${d.adelanto === true ? `<p style="background:#FBF3DD;border-radius:8px;padding:10px 14px;color:#8B6A00;font-size:13px;font-weight:700;line-height:1.6;margin:0 0 16px">Eres Premium: la ves antes que nadie. El resto de profesionales recibe el aviso dentro de 30 minutos.</p>` : ''}
         <div style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.25);border-radius:8px;padding:8px 18px;margin:0 0 6px">
           <table style="width:100%;border-collapse:collapse">
             ${dato('Organizador', quien)}
