@@ -58,12 +58,19 @@ describe('qué ve cada oficio', () => {
   });
 
   it('solo los oficios del formulario de ofertas ven Flash Booking, explicado en una línea', () => {
-    const flash = 'Ofertas Flash Booking: trabajos urgentes al momento';
+    const flash = 'Ofertas de trabajo de organizadores: apúntate a todas, sin límite';
     expect(lista(['dj'], 'starter')).toContain(flash);
     expect(lista(['camarero'], 'starter')).toContain(flash);
     for (const r of ['mago', 'bailarin', 'humorista', 'speaker', 'limpieza', 'azafata']) {
       expect(lista([r], 'starter').join('|')).not.toMatch(/Flash Booking/);
     }
+  });
+
+  it('Premium se distingue por prioridad en ofertas y particulares, no por cantidad (1 dic)', () => {
+    const dj = lista(['dj'], 'business');
+    expect(dj).toContain('Sales el primero cuando te apuntas a una oferta de organizador');
+    expect(dj).toContain('Prioridad en las solicitudes de particulares de tu zona');
+    expect(lista(['mago'], 'business').join('|')).not.toMatch(/oferta de organizador/);
   });
 
   it('la frase de redes dice para qué sirve', () => {

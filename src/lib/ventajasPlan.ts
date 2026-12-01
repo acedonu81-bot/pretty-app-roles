@@ -95,13 +95,18 @@ export function listaVentajas(plan: Plan, o: Oficios, opciones: { cobros?: boole
   if (plan === 'starter') {
     // Frases cortas (25 nov 2026): una línea cada ventaja, que la tarjeta se lea de un vistazo.
     out.push('Perfil verificado en el directorio, con mensajes y reseñas');
-    if (o.flash) out.push('Ofertas Flash Booking: trabajos urgentes al momento');
+    // Sin tope de ofertas en Profesional (1 dic 2026): Premium se distingue por prioridad, no por cantidad.
+    if (o.flash) out.push('Ofertas de trabajo de organizadores: apúntate a todas, sin límite');
     out.push('Tu Instagram, TikTok y Facebook en tu ficha', 'Estadísticas de visitas y mensajes');
     out.push(`Portafolio de ${v.fotos} fotos y vídeos`);
     if (o.musica) out.push(`Hasta ${v.sets} sets en tu perfil`);
     out.push(`${v.directosMes} directo al mes en XPEAK`, `${v.publicacionesRedesMes} publicación al mes en las redes de XPEAK`, 'Concursos y sorteos de XPEAK');
   } else {
-    out.push('Todo lo de Profesional, más:', 'Posición destacada en el directorio, con aro dorado', 'Sales destacado en el Inicio de XPEAK', `${v.publicacionesRedesMes} publicaciones al mes en las redes de XPEAK`, `${v.directosMes} directos al mes en XPEAK`);
+    out.push('Todo lo de Profesional, más:');
+    // Prioridad (1 dic 2026): interesados_en_oferta ordena Premium primero y el reparto
+    // de particulares (repartoCercania, máx. 5 por solicitud) también.
+    if (o.flash) out.push('Sales el primero cuando te apuntas a una oferta de organizador', 'Prioridad en las solicitudes de particulares de tu zona');
+    out.push('Posición destacada en el directorio, con aro dorado', 'Sales destacado en el Inicio de XPEAK', `${v.publicacionesRedesMes} publicaciones al mes en las redes de XPEAK`, `${v.directosMes} directos al mes en XPEAK`);
     // Con los cobros apagados nadie puede pedir confirmaciones: no se anuncia.
     if (opciones.cobros !== false) out.push('Sello de eventos confirmados en tu ficha');
     out.push('Estadísticas avanzadas: día a día, de dónde llegan y exportables');
