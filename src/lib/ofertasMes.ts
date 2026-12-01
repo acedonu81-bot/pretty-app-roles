@@ -14,6 +14,7 @@ export const sinOfertasEsteMes = (o: OfertasMes | null): boolean =>
 
 // DJ de Madrid en nivel base (1 dic 2026): ve las ofertas pero no puede apuntarse.
 export const MENSAJE_MADRID_SIN_PLAN = 'En Madrid, para apuntarte a ofertas necesitas un plan. Con Profesional te apuntas a todas las que quieras.';
+export const MENSAJE_SOLICITUDES_SIN_PLAN = 'En Madrid, para contestar a los clientes necesitas un plan. Con Profesional contestas a todas las solicitudes que te lleguen.';
 export const soloConPlan = (o: OfertasMes | null): boolean => !!o && o.limite === 0;
 
 // null = no hay nada que avisar (sin tope o sin datos).

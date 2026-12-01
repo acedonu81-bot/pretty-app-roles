@@ -90,4 +90,14 @@ describe('esPremium', () => {
     expect(esPremium('free')).toBe(false);
     expect(esPremium('starter')).toBe(false);
   });
+
+  it('quien dejó sin contestar sus 2 últimas va al final, aunque sea Premium', () => {
+    const r = elegirDestinatarios([
+      c('premium_calla', MADRID, { premium: true, ignora: true, nivelEstilo: 2 }),
+      c('contesta', MADRID, { nivelEstilo: 2 }),
+      c('calla', MADRID, { ignora: true, nivelEstilo: 2 }),
+      c('sin_estilos', MADRID),
+    ], MADRID, 3).map(x => x.user_id);
+    expect(r).toEqual(['contesta', 'sin_estilos', 'premium_calla']);
+  });
 });

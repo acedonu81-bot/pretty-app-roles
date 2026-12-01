@@ -7,6 +7,9 @@ import { useProfile } from '@/hooks/useProfile';
 import { toast } from 'sonner';
 import ContractModal, { type ContractPrefill } from '@/components/dashboard/ContractModal';
 import type { Profile } from '@/data/profiles';
+import { useOfertasMes } from '@/hooks/useOfertasMes';
+import { soloConPlan, MENSAJE_SOLICITUDES_SIN_PLAN } from '@/lib/ofertasMes';
+import { track } from '@/lib/track';
 
 interface Solicitud {
   id: string;
@@ -78,6 +81,10 @@ const precioValido = (v?: string): number | undefined => {
 
 const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: string) => void } = {}) => {
   const { user } = useAuth();
+  // DJ base de Madrid (1 dic 2026): ve las solicitudes pero solo contesta con plan.
+  // El bloqueo real lo pone la BD (guarda_estado_flash_profesional); esto solo cambia el botón.
+  const sinPlan = soloConPlan(useOfertasMes(user?.id));
+  const vistoSinPlan = useRef(false);
   const profile = useProfile();
   const [items, setItems] = useState<Solicitud[]>([]);
   const [loading, setLoading] = useState(true);
@@ -212,6 +219,11 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
       .eq('professional_user_id', user!.id);
     updatingRef.current = null;
     setUpdating(null);
+    if (error && String(error.message ?? '').includes('solicitudes_madrid_sin_plan')) {
+      track('plan_base_tope', { origen: 'solicitud_madrid' });
+      toast.info(MENSAJE_SOLICITUDES_SIN_PLAN);
+      return;
+    }
     if (error) {
       console.error('[SolicitudesTab] updateStatus error:', error.code, error.message, error.details);
       toast.error(`Error al actualizar: ${error.message}`);
@@ -431,6 +443,15 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
                         style={{ background: 'rgba(255,95,86,0.08)', border: '1px solid rgba(255,95,86,0.2)', color: '#ff5f56' }}>
                         <XCircle size={12} /> No puedo
                       </button>
+                      {sinPlan ? (
+                        <a href="/dashboard?view=subscription"
+                          ref={el => { if (el && !vistoSinPlan.current) { vistoSinPlan.current = true; track('plan_base_aviso_visto', { estado: 'madrid_solicitud' }); } }}
+                          onClick={() => track('plan_base_ver_planes', { origen: 'madrid_solicitud' })}
+                          className="flex items-center gap-1.5 px-5 py-2 rounded-lg text-sm font-black transition-all hover:scale-105"
+                          style={{ background: 'linear-gradient(135deg,#E0BC4B,#B8941E)', color: '#0a0908', boxShadow: '0 4px 14px rgba(212,175,55,0.45)' }}>
+                          <CheckCircle size={14} /> Contestar con un plan
+                        </a>
+                      ) : (<>
                       <label className="flex items-center gap-1 px-2 rounded-lg text-xs" style={{ border: `1px solid ${s.origen === 'particular' && !precioValido(precios[s.id] ?? precioFicha) ? 'rgba(212,175,55,0.7)' : 'rgba(0,0,0,0.15)'}`, background: '#fff', color: '#374151' }}>
                         <span className="font-bold whitespace-nowrap">Desde</span>
                         <input type="number" inputMode="numeric" min={1} max={100000}
@@ -446,10 +467,16 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
                         style={{ background: '#16a34a', color: '#fff', boxShadow: '0 4px 14px rgba(22,163,74,0.45)' }}>
                         <CheckCircle size={14} /> {updating === s.id ? '…' : 'Sí, puedo'}
                       </button>
+                      </>)}
                     </div>
                   )}
                 </div>
-                {isPending && s.origen === 'particular' && (
+                {isPending && sinPlan && (
+                  <p className="mt-2 text-xs leading-snug px-3 py-2 rounded-xl" style={{ background: 'rgba(212,175,55,0.14)', color: '#444', border: '1px solid rgba(212,175,55,0.45)' }}>
+                    {MENSAJE_SOLICITUDES_SIN_PLAN}
+                  </p>
+                )}
+                {isPending && !sinPlan && s.origen === 'particular' && (
                   <div className="mt-2">
                     <input type="text" maxLength={140} placeholder="Qué incluye (opcional): equipo, luces, horas…"
                       value={notas[s.id] ?? ''} onChange={e => setNotas(n => ({ ...n, [s.id]: e.target.value }))}

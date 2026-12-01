@@ -59,6 +59,7 @@ const ULTIMO_DATO: Record<string, string> = {
 };
 
 const MAX_PROFESIONALES = 5;
+const MAX_ESCAPARATE = 3;
 // Con poca oferta se manda a todos aunque no coincida la ciudad: el profesional
 // decide si puede. Con mucha, sin ciudad que coincida, lo reparte el admin.
 const OFERTA_PEQUENA = 5;
@@ -315,6 +316,36 @@ async function ritmoDeRespuesta(admin: any, ids: string[]): Promise<Map<string, 
   return out;
 }
 
+// Los que dejaron sin contestar sus 2 últimas solicitudes (llegadas hace más de
+// 24 h, para darles tiempo): van al final de la cola (1 dic 2026, caso Carmen:
+// su solicitud fue solo a un DJ que no contestó ni con 2 recordatorios).
+// deno-lint-ignore no-explicit-any
+async function ignoranUltimas(admin: any, ids: string[]): Promise<Set<string>> {
+  const out = new Set<string>();
+  if (!ids.length) return out;
+  const { data } = await admin.from('flash_bookings').select('professional_user_id, status, created_at')
+    .in('professional_user_id', ids).lt('created_at', new Date(Date.now() - 86_400_000).toISOString())
+    .gte('created_at', new Date(Date.now() - 90 * 86_400_000).toISOString())
+    .order('created_at', { ascending: false });
+  const ultimas = new Map<string, string[]>();
+  for (const f of (data ?? []) as { professional_user_id: string; status: string }[]) {
+    const l = ultimas.get(f.professional_user_id) ?? [];
+    if (l.length < 2) l.push(f.status);
+    ultimas.set(f.professional_user_id, l);
+  }
+  for (const [id, l] of ultimas) if (l.length === 2 && l.every(st => st === 'pending')) out.add(id);
+  return out;
+}
+
+// DJs de Madrid en nivel base (1 dic 2026): ven la solicitud pero solo contestan con plan.
+// deno-lint-ignore no-explicit-any
+async function soloConPlan(admin: any, ids: string[]): Promise<Set<string>> {
+  if (!ids.length) return new Set();
+  const { data, error } = await admin.rpc('profesionales_solo_con_plan', { p_users: ids });
+  if (error) { console.warn('[particular-solicitud] solo_con_plan', error); return new Set(); }
+  return new Set(((data ?? []) as { user_id: string }[]).map(r => r.user_id));
+}
+
 // deno-lint-ignore no-explicit-any
 async function repartir(admin: any, d: Datos): Promise<Response> {
   const { name, email, eventType, service, date, location, budget, message } = d;
@@ -367,16 +398,26 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
     const estilos = d.musica ? d.musica.split('|') : [];
     const coords = await coordenadas(admin, [location, ...candidatos.flatMap(p => [p.city_ref, p.zone])]);
     const lugar = coords.get(claveLugar(location)) ?? null;
-    const ritmo = await ritmoDeRespuesta(admin, candidatos.map(p => p.user_id));
-    const elegidos = elegirDestinatarios(candidatos.map(p => ({
+    const ids = candidatos.map(p => p.user_id);
+    const [ritmo, ignora, sinPlan] = await Promise.all([
+      ritmoDeRespuesta(admin, ids), ignoranUltimas(admin, ids), soloConPlan(admin, ids),
+    ]);
+    const cands = candidatos.map(p => ({
       user_id: p.user_id,
       coincideTexto: coincide(p),
       coords: coords.get(claveLugar(p.city_ref)) ?? coords.get(claveLugar(p.zone)) ?? null,
       nivelEstilo: nivelEstilo(p.genres, estilos),
       premium: esPremium(p.subscription_tier),
       ritmo: ritmo.get(p.user_id) ?? 0.5,
+      ignora: ignora.has(p.user_id),
       azar: Math.random(),
-    })), lugar, MAX_PROFESIONALES);
+    }));
+    // MAX_PROFESIONALES que pueden contestar + hasta MAX_ESCAPARATE sin plan que la ven
+    // (para que se suscriban) sin quitarle sitio al cliente.
+    const elegidos = [
+      ...elegirDestinatarios(cands.filter(c => !sinPlan.has(c.user_id)), lugar, MAX_PROFESIONALES),
+      ...elegirDestinatarios(cands.filter(c => sinPlan.has(c.user_id)), lugar, MAX_ESCAPARATE),
+    ];
     // Con muy poca oferta del oficio y sin nadie cerca, a todos: el profesional decide si puede ir.
     const porId = new Map(candidatos.map(p => [p.user_id, p]));
     const finales = elegidos.length ? elegidos.map(e => porId.get(e.user_id)!)

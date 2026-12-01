@@ -29,6 +29,7 @@ export type Candidato = {
   nivelEstilo: number;       // 2 encaja, 1 sin estilos puestos, 0 no encaja
   premium?: boolean;         // plan Premium: le llega antes que a nadie (dentro del radio)
   ritmo: number;             // proporción de solicitudes que contesta (0,5 sin historial)
+  ignora?: boolean;          // dejó sin contestar sus 2 últimas solicitudes: al final de la cola
   azar: number;              // desempate
 };
 
@@ -36,8 +37,9 @@ export type Candidato = {
  * Elige a quién mandar la solicitud.
  * - Los que dicen claramente otro estilo (nivel 0) nunca.
  * - Los de la misma ciudad y los que están a menos de RADIO_MAX_KM del evento.
- * - Orden: Premium primero; luego encaja el estilo > sin estilos; luego cercanía;
- *   luego los que contestan.
+ * - Orden: los que dejaron sin contestar sus 2 últimas solicitudes, al final
+ *   (aunque sean Premium); luego Premium primero; luego encaja el estilo >
+ *   sin estilos; luego cercanía; luego los que contestan.
  */
 export function elegirDestinatarios(cands: Candidato[], lugar: Coords | null, max: number): { user_id: string; km: number | null }[] {
   const validos = cands.filter(c => c.nivelEstilo > 0);
@@ -47,7 +49,8 @@ export function elegirDestinatarios(cands: Candidato[], lugar: Coords | null, ma
   // Cercanía por tramos de 25 km: dentro del tramo manda quien contesta.
   const tramo = (k: number | null) => Math.floor((k ?? 0) / 25);
   return pool
-    .sort((a, b) => (Number(!!b.c.premium) - Number(!!a.c.premium))
+    .sort((a, b) => (Number(!!a.c.ignora) - Number(!!b.c.ignora))
+      || (Number(!!b.c.premium) - Number(!!a.c.premium))
       || (b.c.nivelEstilo - a.c.nivelEstilo)
       || (tramo(a.km) - tramo(b.km))
       || (b.c.ritmo - a.c.ritmo)
