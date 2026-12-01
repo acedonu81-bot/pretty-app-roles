@@ -291,6 +291,47 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
     if (error) console.warn('[SettingsView] notif pref not persisted server-side:', error.message);
   };
 
+  // Baja de todo de un solo toque (1 dic 2026): push en todos los dispositivos,
+  // campana/push por categoría, emails opcionales y marketing, en TODOS los
+  // perfiles del usuario (updateField solo toca el perfil activo y los triggers
+  // de email miran la fila de cada perfil). Los comunicados solo mandan push si
+  // hay push_subscriptions, así que borrarlas también los corta.
+  const [bajaEnCurso, setBajaEnCurso] = useState(false);
+  const todoDesactivado = !pushEnabled && !notifMessages && !notifFlash && !notifTopWeekend
+    && !notifBolo24h && !emailFlash && !emailBolo24h && !!profile.email_opt_out && !profile.marketing_consent;
+
+  const darseDeBajaDeTodo = async () => {
+    if (!user) return;
+    if (!window.confirm('Vas a dejar de recibir TODOS los avisos de XPEAK: notificaciones en el móvil y en el navegador, avisos de mensajes, solicitudes, recordatorios, comunicados y todos los emails.\n\nSolo te llegarán los correos imprescindibles de tu cuenta, como el de cambiar la contraseña.\n\n¿Seguro que quieres darte de baja de todo?')) return;
+    setBajaEnCurso(true);
+    try {
+      try { await revokePushPermission(); } catch (err) { console.warn('[SettingsView] revokePush:', err); }
+      const { error: errPush } = await supabase.from('push_subscriptions').delete().eq('user_id', user.id);
+      const { error: errPrefs } = await supabase.from('alert_preferences' as any).upsert({
+        user_id: user.id,
+        notif_messages: false, notif_flash: false, notif_top_weekend: false, bolo_24h: false,
+        email_flash: false, email_bolo_24h: false, nuevos_bolos: false,
+        updated_at: new Date().toISOString(),
+      });
+      const { error: errPerfil } = await supabase.from('profiles')
+        .update({ email_opt_out: true, marketing_consent: false } as any)
+        .eq('user_id', user.id);
+      ['xpeak_notif_messages', 'xpeak_notif_flash', 'xpeak_notif_topweekend', 'xpeak_notif_bolo24h', 'xpeak_email_flash', 'xpeak_email_bolo24h']
+        .forEach(k => localStorage.setItem(k, 'false'));
+      setPushEnabled(false); setNotifMessages(false); setNotifFlash(false); setNotifTopWeekend(false);
+      setNotifBolo24h(false); setEmailFlash(false); setEmailBolo24h(false);
+      await profile.refresh();
+      if (errPush || errPrefs || errPerfil) {
+        console.error('[SettingsView] baja de todo:', errPush, errPrefs, errPerfil);
+        toast.error('No se ha podido completar del todo. Vuelve a pulsar el botón o escríbenos a info@xpeak.site.');
+      } else {
+        toast.success('Hecho. Ya no te enviaremos ningún aviso ni email.');
+      }
+    } finally {
+      setBajaEnCurso(false);
+    }
+  };
+
   const persistViaje = async (nextViajaria: boolean, nextPaises: string[]) => {
     if (!user) return;
     const { error } = await supabase.from('viaje_extranjero' as any).upsert({
@@ -1066,6 +1107,30 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
 
       {/* ── Notifications ── */}
       <Section title="Notificaciones" icon={<Bell size={15} />}>
+        <div className="rounded-xl p-4 mb-4 flex flex-col sm:flex-row sm:items-center gap-3"
+          style={{ background: todoDesactivado ? 'rgba(0,0,0,0.03)' : 'rgba(255,95,86,0.06)', border: `1px solid ${todoDesactivado ? 'rgba(0,0,0,0.08)' : 'rgba(255,95,86,0.25)'}` }}>
+          <BellOff size={20} style={{ color: todoDesactivado ? '#999' : '#d9443a', flexShrink: 0 }} />
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-bold">
+              {todoDesactivado ? 'Estás dado de baja de todos los avisos' : 'Darme de baja de todo'}
+            </p>
+            <p className="text-xs text-muted-foreground leading-snug">
+              {todoDesactivado
+                ? 'No te enviamos notificaciones ni emails. Solo los imprescindibles de tu cuenta, como cambiar la contraseña. Puedes volver a activar lo que quieras aquí abajo.'
+                : 'Un solo botón para dejar de recibir todo: notificaciones, avisos, recordatorios, comunicados y emails.'}
+            </p>
+          </div>
+          {!todoDesactivado && (
+            <button
+              type="button"
+              disabled={bajaEnCurso}
+              onClick={darseDeBajaDeTodo}
+              className="px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap disabled:opacity-60"
+              style={{ background: '#d9443a', color: '#fff' }}>
+              {bajaEnCurso ? 'Dando de baja...' : 'Darme de baja de todo'}
+            </button>
+          )}
+        </div>
         {(() => {
           const supported = isPushSupported();
           const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
