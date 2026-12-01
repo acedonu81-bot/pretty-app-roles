@@ -1269,12 +1269,14 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
         <p className="text-[0.75rem] font-black uppercase tracking-wider mt-5 mb-1.5" style={{ color: '#999' }}>
           Emails
         </p>
-        <ToggleRow label="Emails de mensajes" desc="Recibir email cuando alguien te escribe por chat"
+        {/* email_opt_out lo comprueba send-email para TODOS los emails opcionales
+            (no solo los de chat): por eso se llama así. */}
+        <ToggleRow label="Todos los emails de XPEAK" desc="Mensajes, solicitudes, recordatorios y novedades. Si lo apagas, solo recibirás los imprescindibles de tu cuenta"
           checked={!profile.email_opt_out}
           onChange={async () => {
             const next = !profile.email_opt_out;
             await profile.updateField({ email_opt_out: next });
-            toast.success(next ? 'Emails de mensajes desactivados' : 'Emails de mensajes activados');
+            toast.success(next ? 'Emails de XPEAK desactivados' : 'Emails de XPEAK activados');
           }} />
         <ToggleRow
           label="Emails de Flash Booking"
