@@ -967,10 +967,10 @@ const ROUTES = [
   },
   {
     path: '/directorio/navidad',
-    title: 'Contratar Reyes Magos, Baltasar y Papá Noel para eventos | XPEAK',
-    desc: 'Directorio de Reyes Magos, Baltasar, Papá Noel, pajes y personajes navideños para eventos de empresa, fiestas y colegios. Precio por actuación y contacto directo.',
-    ogTitle: 'Especial Navidad: Reyes Magos y Papá Noel | XPEAK',
-    ogDesc: 'Reyes Magos, Baltasar y Papá Noel para tu evento de Navidad. Contacto directo.',
+    title: 'Reyes Magos y Papá Noel: publica tu perfil | XPEAK',
+    desc: '¿Trabajas de Rey Mago, Baltasar o Papá Noel? Publica tu perfil en XPEAK para que te encuentren empresas, colegios y familias.',
+    ogTitle: 'Reyes Magos y Papá Noel: publica tu perfil | XPEAK',
+    ogDesc: '¿Trabajas de Rey Mago, Baltasar o Papá Noel? Publica tu perfil en XPEAK para que te encuentren empresas, colegios y familias.',
     ogType: 'website',
   },
   {

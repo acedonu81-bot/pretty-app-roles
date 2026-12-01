@@ -259,10 +259,10 @@ export const ROLE_CONFIG: Record<string, {
   },
   navidad: {
     dbRole: 'navidad',
-    title: 'Especial Navidad: Reyes Magos, Baltasar y Papá Noel',
-    subtitle: 'Reyes Magos, Baltasar, Papá Noel, pajes y personajes navideños para cenas de empresa, fiestas, colegios y centros comerciales. Contacto directo con quien actúa.',
-    seoTitle: 'Contratar Reyes Magos, Baltasar y Papá Noel para eventos | XPEAK',
-    seoDesc: 'Directorio de Reyes Magos, Baltasar, Papá Noel y personajes navideños para eventos de empresa, fiestas y colegios. Precio por actuación y contacto directo.',
+    title: 'Reyes Magos, Baltasar y Papá Noel',
+    subtitle: 'Todavía no hay personajes navideños en XPEAK. Si trabajas de Rey Mago, Baltasar o Papá Noel, publica tu perfil y aparecerás aquí cuando te busquen.',
+    seoTitle: 'Reyes Magos y Papá Noel: publica tu perfil | XPEAK',
+    seoDesc: '¿Trabajas de Rey Mago, Baltasar o Papá Noel? Publica tu perfil en XPEAK para que te encuentren empresas, colegios y familias.',
     cta: 'Pedir disponibilidad',
   },
   limpieza: {
