@@ -6,7 +6,7 @@ import { useParams, Navigate, useSearchParams, useLocation } from 'react-router-
 import { usePodioSets } from '@/hooks/usePodioSets';
 import { useQuery } from '@tanstack/react-query';
 import { Helmet } from 'react-helmet-async';
-import { Zap, MapPin, BadgeCheck, ChevronRight, Check, Plus, Users } from 'lucide-react';
+import { Zap, MapPin, BadgeCheck, ChevronRight, Check, Plus, Users, Star } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import FlashBookingRequestModal from '@/components/dashboard/FlashBookingRequestModal';
@@ -16,9 +16,8 @@ import { addToCart, useEventCart, MAX_CART_ITEMS } from '@/lib/eventCart';
 import { useAuth } from '@/hooks/useAuth';
 import GhostProfileCards from '@/components/GhostProfileCards';
 import TruncatedDescription from '@/components/TruncatedDescription';
-import { isNewOnPlatform } from '@/lib/newOnPlatform';
 import { compararDirectorio, esDestacado } from '@/lib/dailyRotation';
-import { ANILLO_DESTACADO, EtiquetaDestacado } from '@/components/Destacado';
+import { ANILLO_DESTACADO, TEXTO_DESTACADO } from '@/components/Destacado';
 import { puestosPorDj, subirPodio, type Puesto } from '@/lib/podio';
 import MedallaTarjeta, { ANILLO_PODIO } from '@/components/MedallaTarjeta';
 import { expandRole, canonicalRole, passesPhotoGate, PHOTO_GATE_OR, DJ_GENRES } from '@/lib/constants';
@@ -988,58 +987,20 @@ function DirectorioPublicoContenido() {
                       )}
                       <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 45%)' }} />
                     </div>
-                    {esDestacado(p as any) && <EtiquetaDestacado className="absolute bottom-2.5 left-2.5 z-10" />}
-                    {/* Badges */}
-                    <div className="absolute top-2.5 left-2.5 flex gap-1.5 flex-wrap z-10">
-                      {(p as any).is_seed && (
-                        <span className="flex items-center gap-1 px-2 py-1 rounded-full text-[0.75rem] font-black"
-                          style={{ background: 'rgba(0,0,0,0.65)', color: '#fff' }}>
-                          Perfil de ejemplo
-                        </span>
-                      )}
-                      {/* Mobile: ONE badge, priority Disponible > Verificado > Pro > Early > Rápida */}
-                      <span className="sm:hidden">
-                        {p.is_flash_active ? (
-                          <span className="flex items-center gap-1 px-2 py-1 rounded-full text-[0.75rem] font-black"
-                            style={{ background: '#15803d', color: '#fff' }}>
-                            <Zap size={10} fill="#fff" /> Disponible
-                          </span>
-                        ) : p.is_verified ? (
-                          <span className="flex items-center gap-1 px-2 py-1 rounded-full text-[0.75rem] font-black"
-                            style={{ background: 'rgba(212,175,55,0.95)', color: '#000' }}>
-                            <BadgeCheck size={10} /> Verificado
-                          </span>
-                        ) : null}
+                    {/* Sobre la foto solo "Disponible" (1 dic 2026, Daniel: un verificado,
+                        disponible, rápido y Premium llegaba a 4-5 etiquetas). Verificado,
+                        Destacado y Responde rápido van junto al nombre. */}
+                    {(p as any).is_seed ? (
+                      <span className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1 px-2 py-1 rounded-full text-[0.75rem] font-black"
+                        style={{ background: 'rgba(0,0,0,0.65)', color: '#fff' }}>
+                        Perfil de ejemplo
                       </span>
-                      {/* Desktop: full set */}
-                      {p.is_verified && (
-                        <span className="hidden sm:flex items-center gap-1 px-2 py-1 rounded-full text-[0.75rem] font-black"
-                          style={{ background: 'rgba(212,175,55,0.95)', color: '#000' }}>
-                          <BadgeCheck size={10} /> Verificado por XPEAK
-                        </span>
-                      )}
-                      {/* Grupos musicales, opt-in — ver src/lib/newOnPlatform.ts.
-                          No es "Nuevo" por fecha de alta: solo se muestra si el
-                          propio grupo lo activó en Ajustes. */}
-                      {isNewOnPlatform(p as any) && (
-                        <span className="hidden sm:flex items-center gap-1 px-2 py-1 rounded-full text-[0.75rem] font-black"
-                          style={{ background: 'rgba(212,175,55,0.9)', color: '#000' }}>
-                          <Users size={10} /> Nuevo en XPEAK
-                        </span>
-                      )}
-                      {p.is_flash_active && (
-                        <span className="hidden sm:flex items-center gap-1 px-2 py-1 rounded-full text-[0.75rem] font-black"
-                          style={{ background: '#15803d', color: '#fff' }}>
-                          <Zap size={10} fill="#fff" /> Disponible ahora
-                        </span>
-                      )}
-                      {(p as any).fast_responder_count >= 1 && (
-                        <span className="hidden sm:flex items-center gap-1 px-2 py-1 rounded-full text-[0.75rem] font-black"
-                          style={{ background: 'rgba(251,146,60,0.9)', color: '#000' }}>
-                          Respuesta rápida
-                        </span>
-                      )}
-                    </div>
+                    ) : p.is_flash_active ? (
+                      <span className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1 px-2 py-1 rounded-full text-[0.75rem] font-black"
+                        style={{ background: '#15803d', color: '#fff' }}>
+                        <Zap size={10} fill="#fff" /> Disponible
+                      </span>
+                    ) : null}
                     {/* Price overlay — desktop only */}
                     <div className="absolute bottom-2.5 right-2.5 z-10 hidden sm:block">
                       <span className="px-2 py-1 rounded-lg text-xs font-black"
@@ -1053,7 +1014,23 @@ function DirectorioPublicoContenido() {
                   <div className="p-3 sm:p-4 flex flex-col flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <a href={profileUrl(p)} className="block flex-1 min-w-0 hover:opacity-70 transition-opacity">
-                        <p className="text-sm sm:text-base font-black leading-tight truncate" style={{ color: '#111' }}>{p.display_name}</p>
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <p className="text-sm sm:text-base font-black leading-tight truncate" style={{ color: '#111' }}>{p.display_name}</p>
+                          {p.is_verified && (
+                            <BadgeCheck size={15} className="shrink-0" style={{ color: '#2563EB' }} aria-label="Verificado por XPEAK" />
+                          )}
+                          {/* Rotular la posición de pago es obligatorio (ver Destacado.tsx). */}
+                          {esDestacado(p as any) && (
+                            <span className="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-black" title={TEXTO_DESTACADO} style={{ color: '#8B6A00' }}>
+                              <Star size={10} fill="#D4AF37" strokeWidth={0} aria-hidden="true" /> Destacado
+                            </span>
+                          )}
+                        </div>
+                        {(p as any).fast_responder_count >= 1 && (
+                          <p className="flex items-center gap-1 text-[11px] font-bold mt-0.5" style={{ color: '#059669' }}>
+                            <Zap size={10} fill="#059669" strokeWidth={0} aria-hidden="true" /> Responde rápido
+                          </p>
+                        )}
                         {/* Zone + specialty inline on mobile — single clean line */}
                         <p className="text-xs truncate mt-0.5 sm:hidden" style={{ color: '#717171' }}>
                           {[p.zone?.split(',')[0], p.specialty?.split(/[·+(]/)[0].trim()].filter(Boolean).join(' · ')}
