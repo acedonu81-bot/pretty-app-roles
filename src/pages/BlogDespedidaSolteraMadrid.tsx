@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 import { PartyPopper } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
@@ -217,6 +218,7 @@ export default function BlogDespedidaSolteraMadrid() {
           <BlogAuthor />
           <BlogShare />
         </article>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 mb-12"><KomvoBanner origen="blog" /></div>
         <BlogRelatedPosts currentSlug={SLUG} tag="Eventos" />
         <FooterPublic />
       </div>

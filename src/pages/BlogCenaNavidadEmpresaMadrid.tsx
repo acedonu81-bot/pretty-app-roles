@@ -1,4 +1,5 @@
 import BlogNavidad, { Seccion, Tarjetas } from '@/components/blog/BlogNavidad';
+import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 
 const NOTA = 'Rangos que publican profesionales, agencias y locales de Madrid (consultados en diciembre de 2026). Diciembre es temporada alta y algunos precios suben. Pide siempre el presupuesto cerrado por escrito.';
 
@@ -40,6 +41,7 @@ export default function BlogCenaNavidadEmpresaMadrid() {
         <p>Pide presupuesto a varios a la vez en lugar de ir uno por uno. En diciembre las agendas se llenan en días, y el que contesta antes suele ser el que tiene hueco.</p>
         <p>Cierra por escrito la hora de llegada, la duración y qué incluye cada servicio. Con eso evitas el clásico "el equipo de sonido iba aparte".</p>
       </Seccion>
+      <div className="my-10"><KomvoBanner origen="blog" /></div>
     </BlogNavidad>
   );
 }

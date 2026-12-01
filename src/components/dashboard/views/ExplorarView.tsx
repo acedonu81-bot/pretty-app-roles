@@ -21,6 +21,7 @@ import { useProfile } from '@/hooks/useProfile';
 import ConcursoFeedBanner from '@/components/dashboard/views/ConcursoFeedBanner';
 import MovimientoReciente from '@/components/dashboard/views/MovimientoReciente';
 import NuevoEnXpeak from '@/components/dashboard/views/NuevoEnXpeak';
+import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 import { supabase } from '@/integrations/supabase/client';
 import { expandRole, PHOTO_GATE_OR } from '@/lib/constants';
 interface Props {
@@ -269,9 +270,12 @@ const ExplorarView = ({ onNavigate }: Props) => {
             <span className="h-4 w-1 flex-shrink-0 rounded-full" style={{ background: 'linear-gradient(180deg,#D4AF37,#B8941E)', boxShadow: '0 0 8px rgba(212,175,55,0.6)' }} />
             {grupo.titulo}
           </h2>
-          {grupo.items.map(item => (
+          {/* Locales para eventos → banner de la colaboración con Komvo (1 dic
+              2026), a todo el ancho al final de su grupo. */}
+          {grupo.items.filter(item => item.id !== 'local_eventos').map(item => (
             <Tarjeta key={item.id + item.view} item={item} onNavigate={onNavigate} />
           ))}
+          {grupo.items.some(item => item.id === 'local_eventos') && <KomvoBanner />}
         </div>
       ))}
     </div>

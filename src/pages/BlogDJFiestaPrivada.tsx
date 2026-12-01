@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 import { Zap, TrendingUp, Star } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
@@ -224,6 +225,7 @@ const faqStructured = {
           <BlogShare />
           <DJResourcesAffiliate role="dj" />
         </article>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 mb-12"><KomvoBanner origen="blog" /></div>
         <BlogRelatedPosts currentSlug='/blog/dj-para-fiesta-privada-precio' tag='DJ' />
         <FooterPublic />
         <BlogScrollCTA role="dj" storageKey="xpeak_scrollcta_dj_fiesta_privada" articlePath="/blog/dj-para-fiesta-privada-precio" />

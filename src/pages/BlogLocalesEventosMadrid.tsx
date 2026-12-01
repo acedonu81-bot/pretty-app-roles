@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 import CtaProfesional from '@/components/CtaProfesional';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
@@ -234,6 +235,7 @@ export default function BlogLocalesEventosMadrid() {
           <BlogShare />
         </main>
 
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 mb-12"><KomvoBanner origen="blog" /></div>
         <BlogRelatedPosts currentSlug='/blog/locales-para-eventos-madrid' tag='Organizadores' />
         <CtaProfesional slug="locales-eventos" origen="blog" />
         <FooterPublic />

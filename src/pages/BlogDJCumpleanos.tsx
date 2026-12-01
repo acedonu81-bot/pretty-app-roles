@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogScrollCTA from '@/components/BlogScrollCTA';
@@ -244,6 +245,7 @@ export default function BlogDJCumpleanos() {
 </main>
       <BlogAuthor />
       <BlogShare />
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 mb-12"><KomvoBanner origen="blog" /></div>
         <BlogRelatedPosts currentSlug='/blog/dj-para-cumpleanos-precio' tag='DJ' />
         <FooterPublic />
         <BlogScrollCTA role="dj" storageKey="xpeak_scrollcta_dj_cumpleanos" articlePath="/blog/dj-para-cumpleanos-precio" />

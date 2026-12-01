@@ -1,4 +1,5 @@
 import BlogNavidad, { Seccion, Tarjetas } from '@/components/blog/BlogNavidad';
+import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 
 // 1 dic 2026. Cifras: tarifas por hora que publican los DJs de Madrid en XPEAK
 // (20 perfiles con tarifa, consulta del 1 dic 2026), media de Cronoshare para
@@ -41,6 +42,7 @@ export default function BlogDjNocheviejaMadrid() {
         <p>Diciembre es temporada alta y la noche del 31 es la más pedida del año. Pide presupuesto a varios DJs a la vez en lugar de ir uno por uno: el que contesta antes suele ser el que tiene la fecha libre.</p>
         <p>Si no encuentras DJ con equipo, otra opción es alquilar el sonido por un lado y contratar al DJ por horas. A veces sale mejor de precio y amplía las opciones.</p>
       </Seccion>
+      <div className="my-10"><KomvoBanner origen="blog" /></div>
     </BlogNavidad>
   );
 }

@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogInlineCTA from '@/components/BlogInlineCTA';
@@ -131,6 +132,7 @@ export default function BlogOrganizarFiestaEmpresa() {
           <BlogAuthor />
           <BlogShare />
         </article>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 mb-12"><KomvoBanner origen="blog" /></div>
         <BlogRelatedPosts currentSlug='/blog/como-organizar-fiesta-de-empresa' tag='Eventos' />
         <FooterPublic />
         <BlogScrollCTA role="dj" storageKey="xpeak_scrollcta_organizar_fiesta_empresa" articlePath="/blog/como-organizar-fiesta-de-empresa" />
