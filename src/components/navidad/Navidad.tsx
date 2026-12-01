@@ -82,7 +82,7 @@ export const FranjaNavidad = ({ onAccion, esOrganizador }: { onAccion: () => voi
   };
   const motas = Array.from({ length: 22 }, (_, i) => ({ l: (i * 41) % 100, t: (i * 29) % 100, s: 1.5 + (i % 3) }));
   return (
-    <div className="relative mx-3 md:mx-6 mt-3 overflow-hidden flex flex-wrap items-center gap-3 md:gap-4 rounded-2xl pl-4 md:pl-5 pr-11 py-3"
+    <div className="relative shrink-0 mx-3 md:mx-6 mt-3 overflow-hidden flex flex-wrap items-center gap-3 md:gap-4 rounded-2xl pl-4 md:pl-5 pr-11 py-3"
       style={{ background: 'radial-gradient(120% 160% at 50% 0%, #1E4634 0%, #0F2A1E 55%, #07140E 100%)', border: '1px solid rgba(212,175,55,0.6)' }}>
       {motas.map((m, i) => <span key={i} aria-hidden className="absolute rounded-full" style={{ left: `${m.l}%`, top: `${m.t}%`, width: m.s, height: m.s, background: '#F3D774', opacity: 0.2 + (i % 5) / 10 }} />)}
       <Estrella ancho={30} className="relative shrink-0" />
