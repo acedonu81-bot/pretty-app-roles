@@ -13,6 +13,17 @@ export const useContadorEscucha = (djUserId: string | undefined, setUrl: string,
   // La barra de abajo cambia de set sin desmontarse: cada set empieza de cero.
   useEffect(() => { acumulado.current = 0; anterior.current = null; enviada.current = false; }, [setUrl, djUserId]);
 
+  // Mientras suena de verdad, el DJ puede ver "te están escuchando ahora mismo"
+  // (1 dic 2026). Los bots no cuentan.
+  useEffect(() => {
+    if (!sonando || !djUserId) return;
+    try { if (navigator.webdriver) return; } catch { /* sin navigator */ }
+    let quitar: (() => void) | null = null;
+    let vivo = true;
+    import('@/lib/oyentesEnVivo').then(m => { if (vivo) quitar = m.marcarEscuchando(djUserId); }, () => {});
+    return () => { vivo = false; quitar?.(); };
+  }, [sonando, djUserId]);
+
   useEffect(() => {
     if (!sonando) { anterior.current = null; return; }
     acumulado.current = sumarEscuchado(acumulado.current, anterior.current, posicion);

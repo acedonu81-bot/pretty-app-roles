@@ -22,6 +22,7 @@ import type { Profile } from '@/data/profiles';
 import { useProfile } from '@/hooks/useProfile';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
+import AvisoOyentes from '@/components/dashboard/AvisoOyentes';
 import PushAskCard from '@/components/PushAskCard';
 import AppIconBadge from '@/components/AppIconBadge';
 import { askForPush } from '@/lib/pushAsk';
@@ -871,6 +872,7 @@ const DashboardPanel = () => {
           className="clay-fondo flex-1 flex flex-col overflow-y-auto overflow-x-hidden relative min-w-0 no-scrollbar"
           style={{ transition: 'width 300ms cubic-bezier(0.32,0.72,0,1)' }}
         >
+          {user?.id && profileRole && profileRole !== 'empresario' && profileRole !== 'particular' && <AvisoOyentes userId={user.id} />}
           <DashboardTopbar onMenuToggle={() => setSidebarOpen(true)} isMobile={isMobile} onSearch={handleSearch} searchQuery={searchText} onHome={() => handleViewChange('dj')} userId={user?.id} isEmpresario={profileRole === 'empresario'} onViewChange={handleViewChange}
             // Las secundarias guardan una entrada en el historial (ver el
             // pushState de arriba): volver es deshacerla, igual que el gesto
