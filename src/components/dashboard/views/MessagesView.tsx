@@ -316,13 +316,21 @@ const MessagesView = ({ initialUserId, initialName }: { initialUserId?: string; 
   // Botón Acepto solo entre organizador y profesional (entre dos profesionales
   // o dos organizadores no hay acuerdo que cerrar).
   const [otroRol, setOtroRol] = useState<string | null>(null);
+  // ¿Tiene mezcla o sesión subida? (1 dic 2026: Alejandra tuvo que pedirla por el chat)
+  const [otroTieneMezcla, setOtroTieneMezcla] = useState(false);
   useEffect(() => {
     setOtroRol(null);
+    setOtroTieneMezcla(false);
     if (!activeOtherUserId) return;
     let vivo = true;
-    supabase.from('profiles').select('role').eq('user_id', activeOtherUserId)
+    supabase.from('profiles').select('role, audio_url, audio_embed_url, audio_session_urls').eq('user_id', activeOtherUserId)
       .order('is_primary', { ascending: false }).limit(1).maybeSingle()
-      .then(({ data }) => { if (vivo) setOtroRol(data?.role ?? null); });
+      .then(({ data }) => {
+        if (!vivo) return;
+        setOtroRol(data?.role ?? null);
+        const d = data as { audio_url?: string | null; audio_embed_url?: string | null; audio_session_urls?: unknown } | null;
+        setOtroTieneMezcla(!!(d?.audio_url || d?.audio_embed_url || (Array.isArray(d?.audio_session_urls) && d.audio_session_urls.length)));
+      });
     return () => { vivo = false; };
   }, [activeOtherUserId]);
   // Lado cliente: organizador o particular. Los particulares entran con rol
@@ -728,6 +736,8 @@ const MessagesView = ({ initialUserId, initialName }: { initialUserId?: string; 
                 messages={messages}
                 userId={user?.id ?? ''}
                 activeOtherName={activeOtherName}
+                perfilOtro={activeOtherUserId && otroRol && !esCliente(otroRol)
+                  ? { url: `/p/${activeOtherUserId}`, tieneMezcla: otroTieneMezcla } : null}
                 solicitud={solicitud}
                 input={input}
                 setInput={setInput}

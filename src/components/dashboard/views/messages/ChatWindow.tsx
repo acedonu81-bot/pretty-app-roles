@@ -8,7 +8,8 @@ import { fechaIso, type Condiciones } from '@/lib/acuerdoChat';
 import type { Profile } from '@/data/profiles';
 
 const ContractModal = lazy(() => import('@/components/dashboard/ContractModal'));
-import { Send, Shield, MessageSquare, CheckCheck, Check, Clock, Image, X, ArrowLeft, Trash2, MoreVertical, Flag } from 'lucide-react';
+import { Send, Shield, MessageSquare, CheckCheck, Check, Clock, Image, X, ArrowLeft, Trash2, MoreVertical, Flag, Headphones, User as UserIcon } from 'lucide-react';
+import { track } from '@/lib/track';
 
 interface Message {
   id: string;
@@ -54,6 +55,8 @@ interface Props {
   onValorarAcuerdo?: () => void;
   /** El profesional acepta el contrato propuesto en el chat. */
   onAceptarAcuerdo?: (ref: string) => void;
+  /** Ficha pública del otro si es profesional: el cliente escucha su mezcla sin pedirla. */
+  perfilOtro?: { url: string; tieneMezcla: boolean } | null;
   /** Datos de la solicitud que originó la conversación, si la hay. */
   solicitud?: SolicitudChat | null;
 }
@@ -67,7 +70,7 @@ const REPORT_REASONS = [
 ];
 
 const ChatWindow = ({
-  messages, userId, activeOtherName, solicitud,
+  messages, userId, activeOtherName, solicitud, perfilOtro,
   input, setInput,
   sending, uploadingPhoto, bottomRef, fileInputRef,
   onSend, onPhotoUpload, onBack,
@@ -131,6 +134,14 @@ const ChatWindow = ({
             <Shield size={11} /> Conversación privada en XPEAK
           </p>
         </div>
+        {perfilOtro && (
+          <a href={perfilOtro.url} target="_blank" rel="noopener noreferrer"
+            onClick={() => track('chat_ver_perfil', { mezcla: perfilOtro.tieneMezcla })}
+            className="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all hover:scale-105"
+            style={{ background: 'linear-gradient(135deg,#E0BC4B,#B8941E)', color: '#0a0908' }}>
+            {perfilOtro.tieneMezcla ? <><Headphones size={13} /> Escuchar mezcla</> : <><UserIcon size={13} /> Ver perfil</>}
+          </a>
+        )}
 
         {(onDeleteConversation || onBlockUser || onReportUser) && (
           <div className="relative flex-shrink-0">
