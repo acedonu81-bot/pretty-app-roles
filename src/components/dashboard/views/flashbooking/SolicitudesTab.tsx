@@ -10,6 +10,7 @@ import type { Profile } from '@/data/profiles';
 import { useOfertasMes } from '@/hooks/useOfertasMes';
 import { soloConPlan, MENSAJE_SOLICITUDES_SIN_PLAN } from '@/lib/ofertasMes';
 import { track } from '@/lib/track';
+import ConsejoRespuesta from './ConsejoRespuesta';
 
 interface Solicitud {
   id: string;
@@ -346,6 +347,8 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
           <RefreshCw size={12} />
         </button>
       </div>
+
+      {!loading && pending > 0 && <ConsejoRespuesta />}
 
       {loading && (
         <div className="flex items-center justify-center py-12">
