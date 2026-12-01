@@ -15,7 +15,7 @@ import { logEvent } from '@/lib/track';
 // texto dice "ya están hablando", no "contacto cerrado", que sonaba a trato hecho), y
 // cada solicitud se abre para ver lo que piden (sin datos del cliente) con la
 // invitación a Premium, que recibe las solicitudes de su zona por delante.
-type Detalle = { fecha?: string; personas?: string; horario?: string; musica?: string; evento?: string };
+type Detalle = { fecha?: string; personas?: string; horario?: string; musica?: string; evento?: string; n?: number; quien?: string };
 type Fila = { tipo: 'solicitud' | 'oferta' | 'contacto'; servicio: string | null; lugar: string | null; creado: string; detalle: Detalle | null };
 
 // El servidor devuelve la ciudad solo si es grande ("Madrid") o "Cerca de Castellón
@@ -34,6 +34,16 @@ function haceCuanto(iso: string): string {
 }
 
 const DORADO = '#8B6A00';
+
+// 1 dic 2026: una fila por cliente. "Un cliente habla con 3 DJ para un cumpleaños
+// (diciembre)" en vez de tres filas iguales de "Cliente y DJ ya están hablando".
+export function textoContacto(f: { servicio: string | null; detalle: { n?: number; evento?: string; fecha?: string } | null }): string {
+  const n = f.detalle?.n ?? 1;
+  const serv = servicioCorto(f.servicio);
+  const ev = f.detalle?.evento ? ` para ${articulo(f.detalle.evento)} ${f.detalle.evento.toLowerCase()}` : '';
+  const mes = f.detalle?.fecha ? ` (${f.detalle.fecha.replace(/ de \d{4}$/, '')})` : '';
+  return n > 1 ? `Un cliente habla con ${n} ${serv === 'DJ' ? 'DJ' : 'profesionales'}${ev}${mes}` : `Cliente y ${serv} ya están hablando${ev}${mes}`;
+}
 
 // "una boda", "una comunión", "una fiesta" pero "un cumpleaños", "un bautizo",
 // "un evento". Antes se decidía por la vocal inicial y salía "una cumpleaños".
@@ -165,14 +175,15 @@ const MovimientoReciente = () => {
           const texto = f.tipo === 'oferta'
             ? `Nueva oferta de organizador: ${servicio}`
             : f.tipo === 'contacto'
-              ? `Cliente y ${servicioCorto(f.servicio)} ya están hablando`
+              ? textoContacto(f)
               : `Nueva solicitud de ${servicioCorto(f.servicio)}${f.detalle?.evento ? ` para ${articulo(f.detalle.evento)} ${f.detalle.evento.toLowerCase()}` : ''}`;
           const clicable = f.tipo === 'solicitud' && !!f.detalle;
           const contenido = (
             <>
               <span className="h-2.5 w-2.5 flex-shrink-0 rounded-full motion-safe:[animation:ofertaParpadeo_1.3s_ease-in-out_infinite]" style={{ background: '#16a34a' }} />
-              <span className="min-w-0 flex-1 truncate">
+              <span className="min-w-0 flex-1 truncate" title={f.detalle?.quien}>
                 {texto}{f.lugar ? ` ${enLugar(f.lugar)}` : ''}
+                {f.detalle?.quien && <span className="ml-2 text-xs" style={{ color: DORADO }}>({f.detalle.quien})</span>}
               </span>
               {haceCuanto(f.creado) && <span className="flex-shrink-0 text-xs" style={{ color: 'rgba(10,9,8,0.6)' }}>{haceCuanto(f.creado)}</span>}
               {clicable && <span className="flex-shrink-0 text-[13px] font-bold" style={{ color: DORADO }}>Ver qué piden →</span>}

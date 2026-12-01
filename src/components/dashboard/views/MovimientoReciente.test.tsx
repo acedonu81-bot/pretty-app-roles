@@ -31,3 +31,15 @@ describe('MovimientoReciente', () => {
     expect(document.body.textContent).not.toMatch(/@|Maria/);
   });
 });
+
+describe('textoContacto (1 dic 2026: una fila por cliente)', () => {
+  it('varios DJ con evento y mes', async () => {
+    const { textoContacto } = await import('./MovimientoReciente');
+    expect(textoContacto({ servicio: 'dj', detalle: { n: 2, evento: 'Cumpleaños', fecha: 'diciembre de 2026' } }))
+      .toBe('Un cliente habla con 2 DJ para un cumpleaños (diciembre)');
+  });
+  it('uno solo y sin datos de evento', async () => {
+    const { textoContacto } = await import('./MovimientoReciente');
+    expect(textoContacto({ servicio: 'dj', detalle: { n: 1 } })).toBe('Cliente y DJ ya están hablando');
+  });
+});
