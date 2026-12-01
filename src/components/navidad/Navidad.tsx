@@ -22,13 +22,13 @@ const medir = (donde: string) => (window as unknown as { gtag?: (...a: unknown[]
 const FASES = {
   papanoel: {
     antetitulo: 'Navidad y Nochevieja',
-    titulo: <>Que Papá Noel llegue <span style={{ color: '#F3D774' }}>a tu evento</span></>,
-    texto: 'Papá Noel, DJ, camareros y animación para cenas de empresa, fiestas y Nochevieja. Cuéntanos fecha y ciudad y te llegan propuestas.',
+    titulo: <>Tu cena de empresa o tu fiesta, <span style={{ color: '#F3D774' }}>con música</span></>,
+    texto: 'DJs, disco móvil, camareros y animación para cenas de empresa, fiestas y Nochevieja. Cuéntanos fecha y ciudad y te llegan propuestas.',
   },
   reyes: {
-    antetitulo: 'Noche de Reyes',
-    titulo: <>Sus Majestades, <span style={{ color: '#F3D774' }}>en tu evento</span></>,
-    texto: 'Reyes Magos con Baltasar, pajes y animación para cabalgatas, colegios, empresas y casas. Cuéntanos fecha y ciudad y te llegan propuestas.',
+    antetitulo: 'Nochevieja y Reyes',
+    titulo: <>Despide el año <span style={{ color: '#F3D774' }}>con buena música</span></>,
+    texto: 'DJs y disco móvil para fiestas de Nochevieja y de Reyes en casas, fincas y locales. Cuéntanos fecha y ciudad y te llegan propuestas.',
   },
 } as const;
 

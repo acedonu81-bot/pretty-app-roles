@@ -7,7 +7,7 @@ export default function BlogCenaNavidadEmpresaMadrid() {
     <BlogNavidad
       slug="/blog/que-contratar-cena-navidad-empresa-madrid"
       title="Qué contratar para la cena de Navidad de empresa en Madrid | XPEAK"
-      metaDesc="DJ, mago, Papá Noel, camareros o show: qué contratar para la cena de Navidad de tu empresa en Madrid, cuánto cuesta cada cosa y cuándo reservar."
+      metaDesc="DJ, mago, camareros o show: qué contratar para la cena de Navidad de tu empresa en Madrid, cuánto cuesta cada cosa y cuándo reservar."
       h1="Qué contratar para la cena de Navidad de empresa en Madrid"
       entradilla="Lo que de verdad anima una cena de empresa, cuánto cuesta en Madrid y cómo organizarlo aunque vayas tarde."
       migas="Cena de Navidad de empresa en Madrid"
@@ -18,7 +18,6 @@ export default function BlogCenaNavidadEmpresaMadrid() {
       precios={{ titulo: 'Cuánto cuesta cada cosa en Madrid', nota: NOTA, filas: [
         { tipo: 'DJ con equipo de sonido', precio: '200-650 €', incluye: 'Música para la cena y el baile, de 3 a 4 horas' },
         { tipo: 'Mago para la sobremesa', precio: '500-750 €', incluye: 'Show de 35 a 45 minutos o magia de cerca por las mesas' },
-        { tipo: 'Papá Noel (2-4 h)', precio: '300-600 €', incluye: 'Entrada sorpresa, amigo invisible y fotos' },
         { tipo: 'Pack de animación temático', precio: '1.500-2.000 €', incluye: 'Show completo con varios artistas y guion' },
         { tipo: 'Restaurante con espectáculo y barra libre', precio: '55-95 €/persona', incluye: 'Cena, copas y animación en el local' },
       ] }}
@@ -33,7 +32,7 @@ export default function BlogCenaNavidadEmpresaMadrid() {
           { t: 'Cena en restaurante y luego baile', d: 'Un DJ es lo esencial. Pregunta al restaurante si tiene equipo de sonido y si deja traer DJ propio, porque algunos solo permiten el suyo.' },
           { t: 'Cena en la oficina o un espacio alquilado', d: 'Catering, camareros y DJ. Es la opción que más controlas y la que mejor sale de precio para grupos medianos.' },
           { t: 'Equipo que no suele bailar', d: 'Un mago en la sobremesa o un show corto rompe el hielo mejor que la música. Funciona muy bien con equipos de oficina.' },
-          { t: 'Cena con familias o niños', d: 'Papá Noel antes del 25 o los Reyes Magos si la celebráis en enero. Los niños lo recuerdan todo el año.' },
+          { t: 'Cena con familias o niños', d: 'Un mago de cerca o un animador para los peques mientras los mayores cenan. Así la sobremesa se alarga sin que nadie se aburra.' },
         ]} />
       </Seccion>
       <Seccion titulo="Si vas tarde">

@@ -5,8 +5,8 @@ import { fetchAllDirectorioProfilesByRole, profileUrl, type DirProfile } from '@
 import { fotoOptimizada } from '@/lib/imagen';
 
 const CANONICAL = 'https://xpeak.es/navidad';
-const TITLE = 'Especial Navidad: Reyes Magos, Papá Noel, DJs, sonido y luces para tu evento | XPEAK';
-const DESC = 'Todo para una cena de empresa o fiesta de Navidad en España: Reyes Magos, Baltasar y Papá Noel, DJs, alquiler de sonido e iluminación, catering, camareros, photo booth y más. Perfiles reales y contacto directo.';
+const TITLE = 'Especial Navidad: DJs, sonido, luces y catering para tu evento | XPEAK';
+const DESC = 'Para una cena de empresa, una fiesta de Navidad o Nochevieja en España: DJs, disco móvil, alquiler de sonido e iluminación, catering, camareros, magos y más. Perfiles reales y contacto directo.';
 
 // DJs para Navidad: solo generalistas (cena de empresa, familias), no un solo
 // estilo de cabina. Decision de Daniel, 5 nov 2026.
@@ -15,12 +15,12 @@ const soloGeneralistas = (p: DirProfile) => (p.genres ?? []).some(g => GENERALIS
 
 type Bloque = { id: string; titulo: string; texto: string; slug: string; roles: string[]; filtro?: (p: DirProfile) => boolean };
 const BLOQUES: Bloque[] = [
-  { id: 'personajes', titulo: 'Reyes Magos, Baltasar y Papá Noel', texto: 'Personajes navideños para cenas de empresa, centros comerciales, colegios y fiestas: Reyes Magos, Baltasar, Papá Noel, pajes y elfos.', slug: 'navidad', roles: ['navidad'] },
   { id: 'sonido', titulo: 'Sonido e iluminación', texto: 'Alquiler de sonido, luces y pantallas, y técnicos para montar el evento.', slug: 'alquiler-equipos', roles: ['alquiler', 'tecnico'] },
   { id: 'musica', titulo: 'DJs y música para la fiesta', texto: 'DJs que pinchan de todo (comercial, remember, latino, hits actuales) y grupos musicales para una cena o fiesta de Navidad.', slug: 'dj', roles: ['dj', 'grupo-musical', 'disco-movil'], filtro: undefined },
   { id: 'cena', titulo: 'Cena, cóctel y barra', texto: 'Catering, camareros y food trucks para la cena de empresa o la fiesta.', slug: 'catering', roles: ['catering', 'staff', 'food-truck'] },
   { id: 'animacion', titulo: 'Animación y espectáculo', texto: 'Magos, humoristas, animadores y bailarines para que la fiesta no se quede en la cena.', slug: 'mago', roles: ['mago', 'humorista', 'animador', 'bailarin'] },
   { id: 'recuerdo', titulo: 'Recuerdo y recepción', texto: 'Photo booth, fotografía, azafatas y presentadores para recibir y recordar el evento.', slug: 'photo-booth', roles: ['photo-booth', 'fotografo', 'media', 'azafata', 'speaker'] },
+  { id: 'personajes', titulo: '¿Eres Rey Mago o Papá Noel?', texto: 'Todavía no hay personajes navideños en XPEAK.', slug: 'navidad', roles: ['navidad'] },
 ];
 
 const Tarjeta = ({ p }: { p: DirProfile }) => (
@@ -75,7 +75,7 @@ export default function NavidadLanding() {
         <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
           <h1 className="text-2xl font-black sm:text-4xl" style={{ color: '#1a1208' }}>Especial Navidad: todo para tu cena de empresa o fiesta navideña</h1>
           <p className="mt-3 max-w-3xl text-sm sm:text-base" style={{ color: '#444' }}>
-            Reyes Magos, Baltasar y Papá Noel, DJs, sonido e iluminación, catering, camareros, photo booth y más, en un solo sitio. Son perfiles de profesionales reales de XPEAK: ves su ficha, su tarifa y contactas directamente con quien contratas, con contrato y factura.
+            DJs, disco móvil, sonido e iluminación, catering, camareros, magos, photo booth y más, en un solo sitio. Son perfiles de profesionales reales de XPEAK: ves su ficha, su tarifa y contactas directamente con quien contratas, con contrato y factura.
           </p>
 
           {BLOQUES.map(b => {
@@ -91,10 +91,10 @@ export default function NavidadLanding() {
                   </div>
                 ) : b.id === 'personajes' ? (
                   <p className="mt-4 rounded-xl p-4 text-sm" style={{ background: 'rgba(212,175,55,0.1)', color: '#5a4400' }}>
-                    Estamos incorporando los primeros Reyes Magos, Baltasar y Papá Noel. Si es tu trabajo, <a className="font-bold underline" href="/auth?mode=register&role=navidad">publica tu perfil</a>; si necesitas uno para tu evento, <a className="font-bold underline" href="/auth?mode=register&role=empresario">cuéntanos fecha y ciudad</a>.
+                    Si trabajas de Rey Mago, Baltasar o Papá Noel, <a className="font-bold underline" href="/auth?mode=register&role=navidad">publica tu perfil</a> para que los clientes te encuentren.
                   </p>
                 ) : null}
-                <p className="mt-3 text-sm"><a className="font-bold underline" style={{ color: '#8B6A00' }} href={`/directorio/${b.slug}`}>Ver todo el directorio: {b.titulo.toLowerCase()}</a></p>
+                {b.id !== 'personajes' && <p className="mt-3 text-sm"><a className="font-bold underline" style={{ color: '#8B6A00' }} href={`/directorio/${b.slug}`}>Ver todo el directorio: {b.titulo.toLowerCase()}</a></p>}
               </section>
             );
           })}
@@ -102,12 +102,11 @@ export default function NavidadLanding() {
           <section className="mt-12 rounded-2xl p-5" style={{ background: 'rgba(212,175,55,0.08)', border: '1px solid rgba(212,175,55,0.25)' }}>
             <h2 className="text-lg font-black" style={{ color: '#1a1208' }}>Cómo organizar tu evento de Navidad</h2>
             <p className="mt-2 text-sm" style={{ color: '#444' }}>
-              Las cenas de empresa y las fiestas de diciembre se cierran con semanas de antelación y las fechas de Reyes se llenan pronto. Pide tu fecha cuanto antes y compara perfiles.
+              Las cenas de empresa y las fiestas de diciembre se cierran con semanas de antelación, y Nochevieja es la noche más pedida del año. Pide tu fecha cuanto antes y compara perfiles.
               Para organizar una cena de empresa, tienes <a className="font-bold underline" href="/blog/como-organizar-fiesta-de-empresa">la guía para organizar una fiesta de empresa</a>.
             </p>
             <ul className="mt-3 space-y-1 text-sm">
-              <li><a className="font-bold underline" style={{ color: '#8B6A00' }} href="/blog/precio-reyes-magos-domicilio">Cuánto cuesta contratar a los Reyes Magos</a></li>
-              <li><a className="font-bold underline" style={{ color: '#8B6A00' }} href="/blog/papa-noel-para-empresas">Papá Noel para empresas: precios e ideas</a></li>
+              <li><a className="font-bold underline" style={{ color: '#8B6A00' }} href="/blog/dj-nochevieja-fiesta-privada-madrid">DJ para una fiesta privada de Nochevieja en Madrid: precio</a></li>
               <li><a className="font-bold underline" style={{ color: '#8B6A00' }} href="/blog/que-contratar-cena-navidad-empresa-madrid">Qué contratar para la cena de Navidad de empresa en Madrid</a></li>
             </ul>
           </section>
