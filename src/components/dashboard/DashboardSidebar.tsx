@@ -86,7 +86,7 @@ const DIRECTORY_IDS = new Set(DIRECTORY_ITEMS.map(i => i.id));
 // literalmente a quien contiene.
 const DIRECTORY_GROUPS: { label: string; ids: string[] }[] = [
   { label: 'Música', ids: ['dj', 'grupo-musical', 'disco-movil', 'emergentes'] },
-  { label: 'Sala, Catering, Locales & Limpieza', ids: ['staff', 'catering', 'food-truck', 'local_eventos', 'limpieza'] },
+  { label: 'Sala, Catering, Locales & Limpieza', ids: ['staff', 'catering', 'food-truck', 'limpieza'] }, // local_eventos fuera (1 dic 2026): los locales van por la colaboración con Komvo
   { label: 'Imagen & Media', ids: ['media', 'photo-booth', 'design'] },
   { label: 'Azafatas & RRPP', ids: ['azafata', 'event_manager', 'promotor', 'speaker'] },
   { label: 'Belleza & Estética', ids: ['makeup', 'vestuario'] },
