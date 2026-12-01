@@ -217,10 +217,14 @@ const EventRequestsSection = ({ foco, onMessage }: EventRequestsSectionProps = {
         // Adelanto Premium (1 dic 2026): mientras su aviso espera en la cola, la
         // oferta no sale en su lista (la BD tampoco le deja apuntarse).
         if (!isEmpresario && user?.id && rows.length > 0) {
-          const { data: cola } = await supabase.from('avisos_oferta_diferidos' as any)
-            .select('request_id').gt('enviar_en', new Date().toISOString());
-          const ocultas = new Set(((cola ?? []) as unknown as { request_id: string }[]).map(c => c.request_id));
-          if (ocultas.size > 0) rows = rows.filter(r => !ocultas.has(r.id));
+          // Si esta consulta falla, se enseña la lista igual: la BD sigue
+          // impidiendo apuntarse antes de su aviso.
+          try {
+            const { data: cola } = await supabase.from('avisos_oferta_diferidos' as any)
+              .select('request_id').gt('enviar_en', new Date().toISOString());
+            const ocultas = new Set(((cola ?? []) as unknown as { request_id: string }[]).map(c => c?.request_id).filter(Boolean));
+            if (ocultas.size > 0) rows = rows.filter(r => !ocultas.has(r.id));
+          } catch { /* lista sin filtrar */ }
           if (cancelado) return;
         }
         // Para el profesional, una oferta 'closed' solo debe quedarse si él
