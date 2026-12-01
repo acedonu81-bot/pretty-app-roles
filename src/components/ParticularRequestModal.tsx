@@ -80,6 +80,9 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
   // La función pide confirmar el email antes de repartir (18 oct 2026).
   const [verificar, setVerificar] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  // Abierto desde una página de un oficio (p. ej. un anuncio de DJ, 1 dic 2026): se
+  // enseña solo ese oficio con "Cambiar"; la lista completa, solo si la pide.
+  const [verOficios, setVerOficios] = useState(!inicial?.service);
 
   const set = (k: string, v: string) => setForm(f => ({ ...f, [k]: v }));
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
@@ -126,6 +129,10 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
     if (typeof window !== 'undefined') {
       (window as any).fbq?.('track', 'Lead', { content_name: 'particular' });
       (window as any).gtag?.('event', 'generate_lead', { lead_type: 'particular', service: form.service });
+      // Conversión de Google Ads (1 dic 2026): se cuenta al enviar, en la misma visita
+      // del clic en el anuncio. La de /solicitud-confirmada llega desde el email, a
+      // menudo en otro navegador, y Ads no la puede atribuir.
+      (window as any).gtag?.('event', 'solicitud_particular_enviada', { service: form.service });
     }
   }
 
@@ -238,6 +245,17 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
             </p>
 
             {/* 1. Qué necesita: botones grandes, un toque. */}
+            {!verOficios && (
+              <div className="flex items-center justify-between gap-3 mb-4 px-3 py-3 rounded-xl"
+                style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', border: '2px solid #8A6D0F' }}>
+                <span className="text-sm font-bold" style={{ color: '#000' }}>Pides: {form.service}</span>
+                <button type="button" onClick={() => setVerOficios(true)}
+                  className="text-xs font-bold underline" style={{ color: '#000' }}>
+                  Cambiar
+                </button>
+              </div>
+            )}
+            {verOficios && (<>
             <div className="grid grid-cols-2 gap-2 mb-4">
               {SERVICES.map(s => {
                 const activo = form.service === s;
@@ -269,6 +287,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
                 <span className="block text-xs mt-0.5">De momento solo en Madrid. Te contamos el precio antes de empezar.</span>
               </span>
             </button>
+            </>)}
 
             <div className="space-y-3">
               <div className="grid grid-cols-2 gap-3">
