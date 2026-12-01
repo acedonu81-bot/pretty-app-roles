@@ -1648,6 +1648,31 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:20px 0 0">Un saludo,<br>El equipo de XPEAK</p>`),
   }),
 
+  // Captación en frío de caterings de la Costa del Sol (1 dic 2026). Gancho real:
+  // solicitud de catering para una boda en Casares (16 may 2027, 30-80 pers.)
+  // que solo pudo ir a caterings lejanos. Lleva el Instagram de XPEAK. Solo con
+  // clave de servicio, uno a uno. d.name = nombre comercial del catering.
+  captacion_catering_costa: (d) => {
+    const enlace = 'https://xpeak.es/auth?mode=register&role=profesional&utm_source=email&utm_medium=directo&utm_campaign=catering_costa_sol';
+    const p = (t: string, mb = 12) => `<p style="color:#4b5563;font-size:15px;line-height:1.7;margin:0 0 ${mb}px">${t}</p>`;
+    return {
+      subject: `${esc(d.name)}, buscan catering para una boda en Casares`,
+      to: d.email,
+      replyTo: 'info@xpeak.site',
+      html: base(`
+      ${p(`Hola, equipo de <strong style="color:#0a0908">${esc(d.name)}</strong>:`)}
+      ${p('Os escribimos desde XPEAK, la plataforma donde particulares, organizadores y locales encuentran profesionales para sus eventos en España.')}
+      ${p('Nos ha llegado una solicitud de catering para una <strong style="color:#0a0908">boda en Casares (Málaga) el 16 de mayo de 2027</strong>, de 30 a 80 invitados, y queremos que la atienda alguien de la zona.')}
+      ${p('En XPEAK cada catering tiene su ficha, con su cocina, sus menús, sus fotos y su zona de trabajo. Las solicitudes de vuestra zona os llegan directamente y habláis con el cliente dentro de la web. No cobramos comisión por los eventos que cerréis.')}
+      ${p('Si os dais de alta, os hacemos llegar esta solicitud. El alta lleva un par de minutos:', 18)}
+      ${btn('Crear la ficha de mi catering →', enlace)}
+      <div style="height:22px"></div>
+      ${p(`Podéis ver lo que hacemos en nuestro Instagram: <a href="https://www.instagram.com/xpeaksite" style="color:#B8962E;font-weight:700;text-decoration:none">@xpeaksite</a>`, 18)}
+      ${p('Un saludo,<br><strong style="color:#0a0908">Equipo XPEAK</strong>', 18)}
+      <p style="color:#9ca3af;font-size:12px;line-height:1.6;margin:0">Os escribimos porque vuestro catering aparece en directorios de bodas de la Costa del Sol. Si no queréis recibir más correos de XPEAK, contestad con la palabra BAJA y no volveremos a escribiros.</p>`),
+    };
+  },
+
   // Recordatorio del Concurso DJ (28 oct 2026) a los DJs que aún no han subido
   // sesión. Tres variantes según lo que les falte para poder inscribirse, porque
   // las bases piden residir en la Comunidad de Madrid y tener foto y bio:
