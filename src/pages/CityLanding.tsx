@@ -310,9 +310,9 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
     keyword: 'DJ',
     unidad: '/hora',
     desc: (c) => {
-      if (c === 'Ibiza') return 'DJ villa Ibiza, DJ fiesta privada Ibiza, DJ pool party Ibiza. DJs verificados disponibles en temporada. Flash Booking en menos de 1h. Contratos digitales..';
-      if (c === 'Palma') return 'DJ villa Mallorca, DJ pool party Palma, DJ fiestas privadas Mallorca. Temporada mayo-octubre. Flash Booking en menos de 1h..';
-      return `DJs verificados en ${c}: Tech House, Techno, Comercial y más. Flash Booking en menos de 1h. Contratos automáticos..`;
+      if (c === 'Ibiza') return 'DJ villa Ibiza, DJ fiesta privada Ibiza, DJ pool party Ibiza. DJs verificados disponibles en temporada. Flash Booking para urgencias. Contratos digitales..';
+      if (c === 'Palma') return 'DJ villa Mallorca, DJ pool party Palma, DJ fiestas privadas Mallorca. Temporada mayo-octubre. Flash Booking para urgencias..';
+      return `DJs verificados en ${c}: Tech House, Techno, Comercial y más. Flash Booking para urgencias. Contrato digital opcional.`;
     },
     intro: (c, venues) => {
       if (c === 'Ibiza') return 'Ibiza es el destino número uno para DJs y eventos privados en Europa. Villas, yates, pool parties y clubs de clase mundial como Amnesia, Pacha o DC-10. XPEAK conecta organizadores con DJs verificados disponibles en Ibiza para fiestas privadas, eventos en villa y clubs. Temporada activa de mayo a octubre.';
@@ -325,9 +325,9 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
         : `El precio de un DJ en ${c} varía entre ${precio}/hora según experiencia y equipo. En XPEAK todos los perfiles muestran su tarifa pública antes de contactar.` },
       { q: c === 'Ibiza' ? '¿Puedo contratar DJ para una fiesta en villa de Ibiza?' : `¿Cómo funciona el Flash Booking en ${c}?`,
         a: c === 'Ibiza'
-          ? 'Sí. XPEAK tiene DJs especializados en eventos privados en villa: conocen la normativa de ruido de Ibiza, trabajan con equipo silencioso o indoor y tienen experiencia con grupos internacionales. Puedes publicar tu oferta de villa y recibir candidaturas en menos de 1 hora.'
+          ? 'Sí. XPEAK tiene DJs especializados en eventos privados en villa: conocen la normativa de ruido de Ibiza, trabajan con equipo silencioso o indoor y tienen experiencia con grupos internacionales. Puedes publicar tu oferta de villa y recibir candidaturas de DJs de la zona.'
           : `Publica una oferta urgente y recibe respuestas de DJs disponibles en ${c} en menos de 60 minutos. Ideal para sustituciones de última hora.` },
-      ...(c === 'Ibiza' ? [{ q: '¿Con cuánta antelación hay que contratar DJ en Ibiza en temporada?', a: 'En temporada alta (junio-septiembre) los mejores DJs de Ibiza se agotan con 2-4 semanas de antelación. Si tu evento es en julio o agosto, reserva con al menos 1 mes. Para urgencias, el Flash Booking de XPEAK puede encontrar disponibilidad en menos de 1 hora.' }] : []),
+      ...(c === 'Ibiza' ? [{ q: '¿Con cuánta antelación hay que contratar DJ en Ibiza en temporada?', a: 'En temporada alta (junio-septiembre) los mejores DJs de Ibiza se agotan con 2-4 semanas de antelación. Si tu evento es en julio o agosto, reserva con al menos 1 mes. Para urgencias, el Flash Booking de XPEAK avisa al momento a los profesionales de tu zona.' }] : []),
     ],
   },
   camareros: {
@@ -337,10 +337,10 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
     desc: (c) => {
       if (c === 'Ibiza') return 'Camareros temporada Ibiza: personal extra hostelería Ibiza para villas, yates y pool parties. Contratación por horas, por noches o por temporada. Flash Booking en <1h.';
       if (c === 'Palma') return 'Camareros temporada Mallorca: personal extra para villas, fincas y resorts. Por horas o por temporada. Flash Booking disponible.';
-      return `Camareros profesionales en ${c} para bodas, eventos de empresa y fiestas privadas. Flash Booking en menos de 1h. Contrato digital automático.`;
+      return `Camareros profesionales en ${c} para bodas, eventos de empresa y fiestas privadas. Flash Booking para urgencias. Contrato digital automático.`;
     },
     intro: (c) => {
-      if (c === 'Ibiza') return 'Ibiza necesita cientos de camareros extra cada temporada (mayo-septiembre). XPEAK conecta villas, clubs, restaurantes y organizadores de eventos con camareros y bartenders verificados disponibles en Ibiza: por horas, por noches o para toda la temporada. Personal extra hostelería disponible en menos de 1 hora con Flash Booking.';
+      if (c === 'Ibiza') return 'Ibiza necesita cientos de camareros extra cada temporada (mayo-septiembre). XPEAK conecta villas, clubs, restaurantes y organizadores de eventos con camareros y bartenders verificados disponibles en Ibiza: por horas, por noches o para toda la temporada. Personal extra de hostelería para urgencias con Flash Booking.';
       if (c === 'Palma') return 'Mallorca concentra una alta demanda de camareros extra en temporada estival. XPEAK conecta hoteles, fincas y organizadores de eventos en Palma con personal de sala verificado disponible para bodas, pool parties y eventos corporativos. Contratación por horas o por temporada.';
       return `Encuentra camareros y personal de sala en ${c} para cualquier tipo de evento: bodas, cenas corporativas, fiestas privadas y catering. XPEAK conecta organizadores con profesionales verificados con experiencia demostrable, disponibles para acuerdos puntuales o de temporada.`;
     },
@@ -351,7 +351,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
       { q: `¿Cuántos camareros necesito para mi evento en ${c}?`, a: 'Depende del formato: un cóctel necesita menos personal que una cena sentada con servicio a mesa. Indica el número de invitados y el formato en la solicitud y los camareros te dirán cuántos hacen falta.' },
       { q: c === 'Ibiza' ? '¿Puedo contratar camareros por temporada en Ibiza?' : '¿Puedo contratar camareros para una sola noche?',
         a: c === 'Ibiza'
-          ? 'Sí. XPEAK permite acuerdos de temporada completa (mayo-octubre) con contrato digital automático. También contrataciones puntuales para una sola noche o evento. El Flash Booking cubre urgencias en menos de 1 hora.'
+          ? 'Sí. XPEAK permite acuerdos de temporada completa (mayo-octubre) con contrato digital automático. También contrataciones puntuales para una sola noche o evento. El Flash Booking avisa al momento para urgencias.'
           : `Sí. XPEAK permite contrataciones puntuales en ${c}. El Flash Booking notifica a los profesionales disponibles en tu zona al instante.` },
     ],
   },
@@ -359,7 +359,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
     label: 'Staff de Eventos',
     keyword: 'Staff',
     unidad: '/hora',
-    desc: (c) => `Staff profesional en ${c} para eventos, discotecas y festivales: hostesses, RRPP, promotores y coordinadores. Flash Booking en menos de 1h..`,
+    desc: (c) => `Staff profesional en ${c} para eventos, discotecas y festivales: hostesses, RRPP, promotores y coordinadores. Flash Booking para urgencias..`,
     intro: (c) => `XPEAK conecta salas, festivales y organizadores con staff profesional verificado en ${c}: hostesses, relaciones públicas, coordinadores de sala, promotores y personal de producción. Contrato digital en minutos, sin intermediarios.`,
     faqs: (c, precio) => [
       { q: `¿Cuánto cuesta el staff de eventos en ${c}?`, a: `El precio del staff profesional en ${c} varía entre ${precio}/hora según el perfil: hostesses desde 15€, coordinadores desde 25€, RRPP con lista propia desde 100€/noche.` },
@@ -371,7 +371,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
     label: 'Azafatas',
     keyword: 'Azafatas',
     unidad: '/hora',
-    desc: (c) => `Azafatas profesionales en ${c} para ferias, congresos y eventos corporativos. Flash Booking en menos de 1h..`,
+    desc: (c) => `Azafatas profesionales en ${c} para ferias, congresos y eventos corporativos. Flash Booking para urgencias..`,
     intro: (c) => `XPEAK conecta empresas, agencias y organizadores con azafatas verificadas en ${c}: recepción, protocolo, stands feriales y presentaciones de producto. Contrato digital en minutos, sin intermediarios.`,
     faqs: (c, precio) => [
       { q: `¿Cuánto cuesta contratar azafatas en ${c}?`, a: `El precio de las azafatas en ${c} varía entre ${precio}/hora según el perfil: recepción desde 15€, stands desde 18€, imagen o protocolo desde 22€.` },
@@ -1089,8 +1089,8 @@ export default function CityLanding() {
               st
                 ? { label: `Precio por hora en ${cityData.ciudad}`, value: valorPrecio(st), icon: <Star size={16} />, tono: '#8B6A00' }
                 : { label: `Precio ${catData.keyword} en ${cityData.ciudad}`, value: valorPrecio(st), icon: <Star size={16} />, tono: '#8B6A00' },
-              { label: 'Flash Booking', value: ['promotores', 'azafata', 'peluqueria'].includes(categorySlug) ? 'Necesidades urgentes' : 'En menos de 1h', icon: <Zap size={16} />, tono: '#2563EB' },
-              { label: 'Contratos', value: 'Automáticos', icon: <Shield size={16} />, tono: '#059669' },
+              { label: 'Flash Booking', value: ['promotores', 'azafata', 'peluqueria'].includes(categorySlug) ? 'Necesidades urgentes' : 'Aviso al momento', icon: <Zap size={16} />, tono: '#2563EB' },
+              { label: 'Contrato', value: 'Opcional', icon: <Shield size={16} />, tono: '#059669' },
             ].map(s => (
               <div key={s.label} className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
@@ -1207,7 +1207,7 @@ export default function CityLanding() {
                 ? `Te contestan DJs de ${cityData.ciudad} y habláis por el chat de XPEAK.`
                 : ['promotores', 'azafata', 'peluqueria'].includes(categorySlug)
                 ? 'Únete: contratos automáticos, Flash Booking para necesidades urgentes.'
-                : 'Únete: contratos automáticos, Flash Booking en menos de 1h.'}
+                : 'Únete: contratos automáticos y Flash Booking.'}
             </p>
             {completa ? (
               <button type="button" onClick={() => setPedir(true)}

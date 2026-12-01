@@ -58,7 +58,7 @@ export default function BlogDJErroresBoda() {
       num: '03',
       titulo: 'Reservar demasiado tarde',
       texto:
-        'Los buenos DJs de boda se reservan con 6 a 12 meses de antelación. Si tu boda es en temporada alta (mayo a octubre), esperar a 3 meses antes significa quedarte sin las primeras opciones. Empieza a buscar en cuanto tengas fecha y finca. Si hay urgencia, el Flash Booking de XPEAK puede conseguirte disponibilidad en menos de 1 hora, pero las opciones son más limitadas.',
+        'Los buenos DJs de boda se reservan con 6 a 12 meses de antelación. Si tu boda es en temporada alta (mayo a octubre), esperar a 3 meses antes significa quedarte sin las primeras opciones. Empieza a buscar en cuanto tengas fecha y finca. Si hay urgencia, el Flash Booking de XPEAK avisa al momento a los profesionales de tu zona, pero las opciones son más limitadas.',
     },
     {
       num: '04',

@@ -917,7 +917,7 @@ export default function PresupuestoBoda() {
           <div className="rounded-2xl p-7 sm:p-10 text-center" style={{ background: 'rgba(212,175,55,0.05)', border: '1px solid rgba(212,175,55,0.15)' }}>
             <h2 className="text-xl sm:text-2xl font-black mb-3" style={{ lineHeight: 1.15, paddingBottom: '0.1em', overflow: 'visible' }}>¿Lista para contratar?</h2>
             <p className="text-sm mb-6" style={{ color: '#374151' }}>
-              XPEAK conecta novios con los mejores profesionales de boda en España. Contratos digitales y Flash Booking en menos de 1h.
+              XPEAK conecta novios con los mejores profesionales de boda en España. Contrato digital opcional y Flash Booking para urgencias.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a href="/auth?mode=register&role=empresario" className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-black text-sm" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>

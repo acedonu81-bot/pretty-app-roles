@@ -23,7 +23,7 @@ const faqLd = {
   "@type": "FAQPage",
   "mainEntity": [
     { "@type": "Question", "name": "¿Qué proveedores necesito para organizar un evento en sala?", "acceptedAnswer": { "@type": "Answer", "text": "Los proveedores esenciales son: DJ o grupo musical, camareros y bartenders, seguridad, técnico de sonido, fotógrafo/videógrafo y, si el local no tiene cocina, catering o barra de cócteles. Para eventos corporativos añade azafatas y producción audiovisual." } },
-    { "@type": "Question", "name": "¿Con cuánta antelación hay que contratar los proveedores para un evento?", "acceptedAnswer": { "@type": "Answer", "text": "DJ y catering: 1-3 meses de antelación para fechas populares. Camareros: pueden contratarse con 1-2 semanas. Con Flash Booking de XPEAK puedes cubrir necesidades urgentes en menos de 1 hora." } },
+    { "@type": "Question", "name": "¿Con cuánta antelación hay que contratar los proveedores para un evento?", "acceptedAnswer": { "@type": "Answer", "text": "DJ y catering: 1-3 meses de antelación para fechas populares. Camareros: pueden contratarse con 1-2 semanas. Con Flash Booking de XPEAK puedes avisar al momento a los profesionales de tu zona." } },
     { "@type": "Question", "name": "¿Cuánto cuesta organizar un evento en sala completo?", "acceptedAnswer": { "@type": "Answer", "text": "Depende del tamaño. Para 100 personas: DJ desde 300€, camareros 4-6 personas × 8h × 15€ = 480-720€, barra y consumición variable. Presupuesto orientativo total desde 1.500€ para un evento sencillo." } },
   ]
 };
@@ -119,7 +119,7 @@ export default function BlogChecklistEventoSala() {
               <li><strong style={{ color: '#6D28D9' }}>3-6 meses antes:</strong> DJ principal y fotógrafo (los más demandados).</li>
               <li><strong style={{ color: '#6D28D9' }}>1-3 meses antes:</strong> Catering, producción audiovisual, artista en vivo.</li>
               <li><strong style={{ color: '#6D28D9' }}>2-4 semanas antes:</strong> Camareros, bartenders, seguridad, RRPP.</li>
-              <li><strong style={{ color: '#6D28D9' }}>Última hora:</strong> Usa <a href="/contratar-dj" style={{ color: '#6D28D9' }}>Flash Booking</a>: respuesta garantizada en menos de 1 hora.</li>
+              <li><strong style={{ color: '#6D28D9' }}>Última hora:</strong> Usa <a href="/contratar-dj" style={{ color: '#6D28D9' }}>Flash Booking</a>: aviso al momento a los profesionales de la zona.</li>
             </ol>
 
             <h2 className="text-xl font-black mt-8 mb-3">Presupuesto orientativo por tamaño de evento</h2>
@@ -151,7 +151,7 @@ export default function BlogChecklistEventoSala() {
             <h2 className="text-xl font-black mt-8 mb-3">Preguntas frecuentes</h2>
             {[
               { q: '¿Qué proveedores necesito para organizar un evento en sala?', a: 'Los esenciales son DJ o música en vivo, camareros y bartenders, seguridad, técnico de sonido y fotógrafo. Para eventos corporativos añade azafatas y producción audiovisual.' },
-              { q: '¿Con cuánta antelación hay que contratar los proveedores?', a: 'DJ y catering con 1-3 meses de antelación para fechas populares. Camareros y seguridad con 1-2 semanas. Con Flash Booking de XPEAK puedes cubrir necesidades urgentes en menos de 1 hora.' },
+              { q: '¿Con cuánta antelación hay que contratar los proveedores?', a: 'DJ y catering con 1-3 meses de antelación para fechas populares. Camareros y seguridad con 1-2 semanas. Con Flash Booking de XPEAK puedes avisar al momento a los profesionales de tu zona.' },
               { q: '¿Cuánto cuesta organizar un evento en sala completo?', a: 'Para 100 personas: DJ desde 300€, 4-6 camareros × 8h × 15€ = 480-720€, más barra. Presupuesto orientativo total desde 1.500€ para un evento sencillo sin artistas headliners.' },
             ].map(({ q, a }) => (
               <div key={q} className="mb-4 p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.08)' }}>
@@ -162,7 +162,7 @@ export default function BlogChecklistEventoSala() {
 
             <div className="mt-8 p-5 rounded-2xl text-center" style={{ background: 'rgba(109,40,217,0.06)', border: '1px solid rgba(109,40,217,0.2)' }}>
               <p className="font-black text-lg mb-2">¿Necesitas contratar proveedores para tu evento?</p>
-              <p style={{ color: '#444', fontSize: '0.9rem', marginBottom: '1rem' }}>En XPEAK encuentras DJ, camareros, catering y más, con contratos digitales automáticos y Flash Booking en menos de 1 hora.</p>
+              <p style={{ color: '#444', fontSize: '0.9rem', marginBottom: '1rem' }}>En XPEAK encuentras DJ, camareros, catering y más, con contrato digital opcional y Flash Booking para urgencias.</p>
               <a href="/auth?mode=register&role=empresario" className="inline-block px-6 py-3 rounded-xl font-black text-sm transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#6D28D9,#B8941E)', color: '#000' }}>Publicar oferta →</a>
             </div>
 

@@ -73,7 +73,7 @@ export const CATEGORY_DATA: Record<string, {
     slug: 'dj',
     h1: 'Contratar DJ para Boda y Eventos en España',
     tagline: 'DJs profesionales verificados para bodas, fiestas y eventos en toda España',
-    desc: 'Contrata DJ para boda, fiesta privada o evento en España. DJ para bodas Madrid, Barcelona e Ibiza. Flash Booking en menos de 1h..',
+    desc: 'Contrata DJ para boda, fiesta privada o evento en España. DJ para bodas Madrid, Barcelona e Ibiza. Flash Booking para urgencias..',
     intro: 'Contratar un DJ para una boda, un cumpleaños, una fiesta privada o un evento de empresa. En XPEAK ves cada DJ con sus fotos, estilos y precio por hora, y hablas con él por el chat antes de decidir. El contrato se firma en digital.',
     keyword: 'DJ',
     keywords: 'contratar dj madrid, contratar dj barcelona, contratar dj ibiza, contratar dj para boda, dj para fiestas madrid, precio dj madrid, dj eventos madrid, dj fiestas privadas barcelona, DJ boda España, contratar DJ profesional',
@@ -131,7 +131,7 @@ export const CATEGORY_DATA: Record<string, {
     faqs: [
       { q: '¿Cuánto cuesta contratar staff para un evento?', a: 'El precio varía según el perfil: hostesses desde 15€/hora, relaciones públicas desde 20€/hora, coordinadores de sala desde 25€/hora. En XPEAK todos los perfiles muestran sus tarifas públicas.' },
       { q: '¿Puedo contratar staff para un evento de un solo día?', a: 'Sí. XPEAK permite contrataciones puntuales para un evento o noches concretas, así como acuerdos de temporada con contratos recurrentes automáticos.' },
-      { q: '¿Cómo funciona el Flash Booking para staff?', a: 'Publica tu necesidad de personal con fecha, ubicación y número de personas. El sistema notifica al instante a todos los perfiles disponibles en tu zona. Respuesta garantizada en menos de 1 hora.' },
+      { q: '¿Cómo funciona el Flash Booking para staff?', a: 'Publica tu necesidad de personal con fecha, ubicación y número de personas. El sistema notifica al instante a todos los perfiles disponibles en tu zona.' },
       { q: '¿El staff de XPEAK tiene experiencia en eventos nocturnos?', a: 'Sí. Los perfiles en XPEAK son profesionales con experiencia demostrable en clubs, festivales y eventos privados. Cada perfil incluye historial de venues y referencias.' },
     ],
     steps: [
@@ -208,7 +208,7 @@ export const CATEGORY_DATA: Record<string, {
     slug: 'camareros',
     h1: 'Contratar Camareros para Eventos y Bodas',
     tagline: 'Camareros por horas, personal extra y servicio completo para bodas, hostelería y eventos de empresa',
-    desc: 'Contrata camareros profesionales para bodas, eventos corporativos y fiestas privadas en España. Perfiles verificados, contrato digital automático, Flash Booking en menos de 1h.',
+    desc: 'Contrata camareros profesionales para bodas, eventos corporativos y fiestas privadas en España. Perfiles verificados, contrato digital automático, Flash Booking para urgencias.',
     intro: 'XPEAK conecta organizadores de bodas, agencias de eventos y empresas con camareros profesionales verificados en toda España. Desde servicios de barra para bodas hasta personal de sala para cenas corporativas de 500 personas, encuentra el personal que necesitas con contrato digital en minutos.',
     keyword: 'Camareros',
     keywords: 'contratar camareros madrid, camareros para eventos madrid, camareros por horas madrid, camareros extra madrid, contratar camareros barcelona, personal de sala barcelona, camareros temporada ibiza, personal extra hostelería, camareros para bodas, catering personal sala',
@@ -385,7 +385,7 @@ export const CATEGORY_DATA: Record<string, {
     faqs: [
       { q: '¿Cuánto cobra un promotor de discoteca en España?', a: 'Los promotores profesionales en España cobran entre 100€ y 400€ por noche según su cartera de clientes y la sala. Los RRPP con lista propia de calidad cobran más, pero generan mayor retorno en taquilla.' },
       { q: '¿Qué diferencia hay entre un promotor y un relaciones públicas?', a: 'El promotor trabaja captando público en calle, redes y grupos. El RRPP gestiona listas de invitados, reservas de mesa VIP y relaciones con clientes premium. En XPEAK puedes encontrar ambos perfiles o profesionales que combinan las dos funciones.' },
-      { q: '¿Puedo contratar promotores para un evento de una sola noche?', a: 'Sí. XPEAK permite contrataciones puntuales para una noche, fines de semana o temporadas completas. El Flash Booking encuentra promotores disponibles en tu zona en menos de 1 hora.' },
+      { q: '¿Puedo contratar promotores para un evento de una sola noche?', a: 'Sí. XPEAK permite contrataciones puntuales para una noche, fines de semana o temporadas completas. El Flash Booking avisa al momento a los promotores de tu zona.' },
       { q: '¿Cómo mido el rendimiento de un promotor?', a: 'Los contratos de XPEAK incluyen métricas acordadas: número de asistentes traídos, ventas de reservas o taquilla atribuida. Puedes añadir cláusulas de incentivo por objetivos directamente en el contrato digital.' },
     ],
     steps: [
@@ -716,11 +716,11 @@ export const CATEGORY_DATA: Record<string, {
       { q: '¿Cuánto cuesta una disco móvil en España?', a: 'Una disco móvil completa en España cuesta entre 400€ y 1.500€ por evento, incluyendo DJ, equipo de sonido profesional, iluminación y efectos. El precio varía según la duración (4h, 6h, 8h) y el nivel del equipo.' },
       { q: '¿Qué diferencia hay entre un DJ y una disco móvil?', a: 'Un DJ de disco móvil trae su propio equipo completo: altavoces, mesa de mezclas, luces LED de colores, máquina de humo y cañón de confeti. No necesitas contratar técnico de sonido ni alquilar equipo aparte. Es la solución completa para bodas y eventos en locales sin instalación.' },
       { q: '¿La disco móvil es adecuada para bodas?', a: 'Sí, es la opción más popular para bodas en fincas rurales y masías. El DJ llega con todo el material, lo monta antes del evento y lo recoge al terminar. Muchos incluyen música en el cóctel y la ceremonia civil.' },
-      { q: '¿Cuánto tiempo antes debo contratar la disco móvil para mi boda?', a: 'Para bodas, recomendamos contratar con al menos 3-6 meses de antelación. Si necesitas disco móvil con poca antelación, el Flash Booking de XPEAK puede encontrarte disponibilidad en menos de 1 hora.' },
+      { q: '¿Cuánto tiempo antes debo contratar la disco móvil para mi boda?', a: 'Para bodas, recomendamos contratar con al menos 3-6 meses de antelación. Si necesitas disco móvil con poca antelación, el Flash Booking de XPEAK avisa al momento a los profesionales de tu zona.' },
     ],
     steps: [
       { title: 'Busca tu DJ con equipo', body: 'Filtra por ciudad, fecha y tipo de evento. Compara portfolios, valoraciones y equipos incluidos.' },
-      { title: 'Flash Booking si es urgente', body: 'Publica tu evento y recibe respuestas de DJs con disco móvil disponibles en tu zona en menos de 1 hora.' },
+      { title: 'Flash Booking si es urgente', body: 'Publica tu evento y avisamos al momento a los DJs con disco móvil de tu zona.' },
       { title: 'Contrato digital incluido', body: 'Cierra el trato con contrato automático: precio, horario, equipo incluido y condiciones de cancelación.' },
     ],
   },
@@ -1014,8 +1014,8 @@ export default function CategoryLanding() {
           <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-8">
             {[
               { label: `Precio ${data.keyword}`, value: valorPrecio(st), icon: <Star size={16} />, tono: '#8B6A00' },
-              { label: 'Flash Booking', value: ['promotores', 'azafata', 'peluqueria'].includes(data.slug) ? 'Necesidades urgentes' : 'En menos de 1h', icon: <Zap size={16} />, tono: '#2563EB' },
-              { label: 'Contratos', value: 'Automáticos', icon: <Shield size={16} />, tono: '#059669' },
+              { label: 'Flash Booking', value: ['promotores', 'azafata', 'peluqueria'].includes(data.slug) ? 'Necesidades urgentes' : 'Aviso al momento', icon: <Zap size={16} />, tono: '#2563EB' },
+              { label: 'Contrato', value: 'Opcional', icon: <Shield size={16} />, tono: '#059669' },
             ].map(s => (
               <div key={s.label} className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"

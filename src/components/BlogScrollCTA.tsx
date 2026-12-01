@@ -88,7 +88,7 @@ const CONFIG = {
   },
   empresario: {
     label: '¿Organizas eventos o bodas?',
-    sub: 'Contrata DJ, camareros y fotógrafo con Flash Booking en menos de 1h.',
+    sub: 'Contrata DJ, camareros y fotógrafo y, si es urgente, con Flash Booking.',
     cta: 'Ver profesionales disponibles →',
     ctaShort: 'Ver profesionales →',
     href: '/auth?mode=register&role=empresario',

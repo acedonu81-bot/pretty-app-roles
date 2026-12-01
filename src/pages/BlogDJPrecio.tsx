@@ -332,7 +332,7 @@ const faqStructured = {
                 Más de 9 DJs ya tienen perfil verificado en XPEAK. Aparece en el directorio, activa Flash Booking para fechas disponibles y genera contratos en segundos.
               </p>
               <div className="flex flex-wrap gap-3 mb-5">
-                {['Tarifas públicas', 'Flash Booking', 'Contratos automáticos'].map(f => (
+                {['Tarifas públicas', 'Flash Booking', 'Contrato opcional'].map(f => (
                   <span key={f} className="flex items-center gap-1.5 text-xs font-bold"
                     style={{ color: 'rgba(212,175,55,0.8)' }}>
                     <Star size={10} style={{ color: '#D4AF37' }} /> {f}

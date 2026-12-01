@@ -262,7 +262,7 @@ export default function BlogMaestroCeremonias() {
           <div className="rounded-2xl p-8 text-center" style={{ background: 'rgba(219,39,119,0.05)', border: '1px solid rgba(219,39,119,0.15)' }}>
             <h2 className="text-xl font-black mb-2">¿Buscas maestro de ceremonias para tu boda?</h2>
             <p className="text-sm mb-5" style={{ color: '#444' }}>
-              Encuentra MCs verificados con portfolio real, tarifas públicas y contratos automáticos en XPEAK.
+              Encuentra MCs verificados con portfolio real, tarifas públicas y contrato digital opcional en XPEAK.
             </p>
             <a href="/directorio/speaker"
               className="inline-flex items-center gap-2 px-7 py-3 rounded-xl font-black text-sm transition-all hover:scale-105"

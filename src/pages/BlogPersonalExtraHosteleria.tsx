@@ -24,7 +24,7 @@ const faqStructured = {
   mainEntity: [
     { '@type': 'Question', name: '¿Cuánto cuesta un camarero extra por horas en hostelería?', acceptedAnswer: { '@type': 'Answer', text: 'En 2026, un camarero de sala cuesta 12€-16€/hora (96€-128€ la jornada de 8h) y un bartender 14€-20€/hora. Perfiles más cualificados como jefe de sala (18€-25€/h) o maitre (20€-30€/h) suben la tarifa. Los precios varían según ciudad, experiencia y convenio colectivo de hostelería.' } },
     { '@type': 'Question', name: '¿Cuáles son los picos de temporada en hostelería?', acceptedAnswer: { '@type': 'Answer', text: 'Son cuatro: el verano en costa e islas (junio-septiembre), las bodas y eventos privados (abril-octubre), la campaña de Navidad y Nochevieja (noviembre-enero) y los eventos corporativos (septiembre-noviembre y febrero-abril). Cada pico demanda un tipo de personal extra distinto.' } },
-    { '@type': 'Question', name: '¿Cómo contrato personal extra para mi negocio?', acceptedAnswer: { '@type': 'Answer', text: 'En XPEAK creas una cuenta de empresario, publicas una oferta con el perfil, número de personas, fecha y ciudad, recibes candidaturas de camareros verificados con disponibilidad confirmada y firmas el contrato digital automático con un clic. Para urgencias, el Flash Booking da respuesta en menos de 1 hora.' } },
+    { '@type': 'Question', name: '¿Cómo contrato personal extra para mi negocio?', acceptedAnswer: { '@type': 'Answer', text: 'En XPEAK creas una cuenta de empresario, publicas una oferta con el perfil, número de personas, fecha y ciudad, recibes candidaturas de camareros verificados con disponibilidad confirmada y firmas el contrato digital automático con un clic. Para urgencias, el Flash Booking avisa al momento a los profesionales de tu zona.' } },
   ],
 };
 
@@ -123,7 +123,7 @@ export default function BlogPersonalExtraHosteleria() {
               <li>Publica una oferta con el perfil, número de personas, fecha y ciudad.</li>
               <li>Recibe candidaturas de camareros verificados con disponibilidad confirmada.</li>
               <li>Firma el contrato digital automático con un clic.</li>
-              <li>Para urgencias: usa <strong style={{ color: '#2563EB' }}>Flash Booking</strong>: respuesta en menos de 1 hora.</li>
+              <li>Para urgencias: usa <strong style={{ color: '#2563EB' }}>Flash Booking</strong>: avisa al momento a los profesionales de tu zona.</li>
             </ol>
 
             <section className="mt-8">

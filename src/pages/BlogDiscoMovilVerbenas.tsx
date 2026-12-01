@@ -142,7 +142,7 @@ export default function BlogDiscoMovilVerbenas() {
 
             <div className="mt-8 p-5 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.06)', border: '1px solid rgba(212,175,55,0.2)' }}>
               <p className="font-black text-lg mb-2">Contrata disco móvil para tu verbena en XPEAK</p>
-              <p style={{ color: '#444', fontSize: '0.9rem', marginBottom: '1rem' }}>DJs con equipo completo verificados en toda España. Contratos automáticos. Flash Booking disponible.</p>
+              <p style={{ color: '#444', fontSize: '0.9rem', marginBottom: '1rem' }}>DJs con equipo completo verificados en toda España. Contrato digital opcional. Flash Booking disponible.</p>
               <a href="/contratar-disco-movil" className="inline-block px-6 py-3 rounded-xl font-black text-sm transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver disco móvil disponible →</a>
             </div>
 

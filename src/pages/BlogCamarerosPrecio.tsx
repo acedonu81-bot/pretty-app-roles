@@ -257,7 +257,7 @@ const faqStructured = {
             <div className="mt-12 rounded-2xl p-7 text-center" style={{ background: 'rgba(37,99,235,0.05)', border: '1px solid rgba(37,99,235,0.15)' }}>
             <h2 className="text-xl font-black mb-2">Encuentra camareros para tu evento</h2>
             <p className="text-sm mb-5" style={{ color: '#444' }}>
-              Flash Booking en menos de 1h · Contrato digital automático
+              Flash Booking para urgencias · Contrato digital automático
             </p>
             <a href="/contratar-camareros"
               className="inline-flex items-center gap-2 px-7 py-3 rounded-xl font-black text-sm transition-all hover:scale-105"

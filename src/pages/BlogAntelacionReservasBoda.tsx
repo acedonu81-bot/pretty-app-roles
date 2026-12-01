@@ -22,7 +22,7 @@ const faqStructured = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: '¿Con cuánta antelación hay que reservar el DJ para una boda?', acceptedAnswer: { '@type': 'Answer', text: 'Los DJs especializados en bodas tienen la agenda muy cargada de abril a octubre, así que conviene contratarlos entre 6 y 12 meses antes. En temporada alta las primeras opciones se agotan pronto; si hay urgencia, el Flash Booking de XPEAK ofrece disponibilidad en menos de 1 hora.' } },
+    { '@type': 'Question', name: '¿Con cuánta antelación hay que reservar el DJ para una boda?', acceptedAnswer: { '@type': 'Answer', text: 'Los DJs especializados en bodas tienen la agenda muy cargada de abril a octubre, así que conviene contratarlos entre 6 y 12 meses antes. En temporada alta las primeras opciones se agotan pronto; si hay urgencia, el Flash Booking de XPEAK avisa al momento a los profesionales de tu zona.' } },
     { '@type': 'Question', name: '¿Cuándo hay que reservar la finca y el catering?', acceptedAnswer: { '@type': 'Answer', text: 'La finca y el catering premium son lo primero que debe cerrarse: entre 12 y 18 meses antes. Las mejores fincas se reservan con 1 o 2 años de antelación en temporada alta y los caterings de gama alta tienen la agenda llena con mucho tiempo.' } },
     { '@type': 'Question', name: '¿Qué pasa si reservo los proveedores tarde?', acceptedAnswer: { '@type': 'Answer', text: 'Si tu boda es en temporada alta (mayo-septiembre) y empiezas a buscar con menos de 3 meses, lo más probable es que los mejores profesionales estén ocupados. Tendrás que elegir entre profesionales menos experimentados o pagar una prima por disponibilidad urgente.' } },
   ],
@@ -74,7 +74,7 @@ export default function BlogAntelacionReservasBoda() {
                 { nombre: 'Personal de apoyo (azafatas, seguridad)', nota: 'Se pueden contratar con 2-4 semanas de antelación.', link: '/contratar-staff' },
               ]},
               { plazo: 'Última hora (Flash Booking)', proveedores: [
-                { nombre: 'DJ de sustitución', nota: 'Si tu DJ cancela, usa Flash Booking. Respuesta garantizada en <1 hora.', link: '/contratar-dj' },
+                { nombre: 'DJ de sustitución', nota: 'Si tu DJ cancela, usa Flash Booking: avisa al momento a otros DJs de la zona.', link: '/contratar-dj' },
                 { nombre: 'Camarero extra de última hora', nota: 'Flash Booking cubre bajas inesperadas en el personal de sala.', link: '/contratar-camareros' },
               ]},
             ].map(section => (
@@ -117,7 +117,7 @@ export default function BlogAntelacionReservasBoda() {
 
             <div className="mt-8 p-5 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.06)', border: '1px solid rgba(212,175,55,0.2)' }}>
               <p className="font-black text-lg mb-2">Contrata tus proveedores de boda en XPEAK</p>
-              <p style={{ color: '#444', fontSize: '0.9rem', marginBottom: '1rem' }}>DJ, fotógrafo, camareros y catering verificados. Contratos digitales automáticos.</p>
+              <p style={{ color: '#444', fontSize: '0.9rem', marginBottom: '1rem' }}>DJ, fotógrafo, camareros y catering verificados. Contrato digital opcional.</p>
               <a href="/auth?mode=register&role=empresario" className="inline-block px-6 py-3 rounded-xl font-black text-sm transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Buscar profesionales →</a>
             </div>
 

@@ -110,7 +110,7 @@ export default function HubComuniones() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(109,40,217,0.04)', border: '1px solid rgba(109,40,217,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Organizas una comunión?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs, fotógrafos, animadores y camareros verificados para comuniones en toda España. Flash Booking en menos de 1h.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs, fotógrafos, animadores y camareros verificados para comuniones en toda España. Flash Booking para urgencias.</p>
               <a href="/auth?mode=register&role=empresario" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#6D28D9,#B8941E)', color: '#000' }}>Buscar profesionales para mi comunión →</a>
             </div>
           </div>

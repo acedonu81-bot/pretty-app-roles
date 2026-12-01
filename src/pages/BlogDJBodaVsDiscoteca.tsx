@@ -233,7 +233,7 @@ export default function BlogDJBodaVsDiscoteca() {
           <div className="mt-12 rounded-2xl p-7 text-center" style={{ background: 'rgba(212,175,55,0.05)', border: '1px solid rgba(212,175,55,0.15)' }}>
             <h2 className="text-xl font-black mb-2">Encuentra el DJ perfecto para tu evento</h2>
             <p className="text-sm mb-5" style={{ color: '#444' }}>
-              Perfiles verificados · Flash Booking en menos de 1h · Contrato automático
+              Perfiles verificados · Flash Booking para urgencias · Contrato opcional
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <a href="/contratar-dj"

@@ -155,7 +155,7 @@ export const rolEnFrase = (rol: string) => (rol === rol.toUpperCase() ? rol : ro
 const buildFaqs = (occLabel: string, occLong: string, antelacion: string) =>
   (rol: string, precio: string) => [
     { q: `¿Cuánto cuesta contratar ${rolEnFrase(rol)} para ${occLong}?`, a: `El precio orientativo de ${rolEnFrase(rol)} para ${occLong} en España es ${precio}, según experiencia, duración y zona. En XPEAK todos los perfiles muestran su tarifa pública antes de contactar, sin sorpresas.` },
-    { q: `¿Con cuánta antelación debo contratar ${rolEnFrase(rol)} para ${occLong}?`, a: `${antelacion} Para reservas urgentes, el Flash Booking de XPEAK encuentra disponibilidad en menos de 1 hora.` },
+    { q: `¿Con cuánta antelación debo contratar ${rolEnFrase(rol)} para ${occLong}?`, a: `${antelacion} Para reservas urgentes, el Flash Booking de XPEAK avisa al momento a los profesionales de tu zona.` },
     { q: `¿Los perfiles de ${rolEnFrase(rol)} en XPEAK están verificados?`, a: 'Sí. Cada semana se verifican perfiles: identidad, experiencia y trabajos previos. Puedes ver valoraciones reales antes de contratar.' },
   ];
 
@@ -164,45 +164,45 @@ export const OCCASIONS: Record<string, OccasionInfo> = {
     label: 'Boda', slug: 'boda', labelLong: 'tu boda',
     precio: PRECIO_BODA,
     answer: (rol) =>
-      `Para contratar ${rolEnFrase(rol)} para una boda en España, publica tu evento en XPEAK y recibe propuestas de profesionales verificados en menos de 1 hora. El precio orientativo es ${PRECIO_BODA[rol] ?? 'variable según el servicio'} y el contrato se firma directamente con el profesional, sin intermediarios.`,
+      `Para contratar ${rolEnFrase(rol)} para una boda en España, publica tu evento en XPEAK y recibe propuestas de profesionales verificados. El precio orientativo es ${PRECIO_BODA[rol] ?? 'variable según el servicio'} y el contrato se firma directamente con el profesional, sin intermediarios.`,
     intro: (rol) =>
-      `Una boda es uno de los eventos donde más importa acertar con cada proveedor. En XPEAK conectas directamente con perfiles verificados de ${rolEnFrase(rol)} con experiencia en bodas de toda España: comparas perfiles, precios públicos y valoraciones, y cierras el contrato directamente. Publica tu boda y recibe propuestas reales en menos de una hora con Flash Booking.`,
+      `Una boda es uno de los eventos donde más importa acertar con cada proveedor. En XPEAK conectas directamente con perfiles verificados de ${rolEnFrase(rol)} con experiencia en bodas de toda España: comparas perfiles, precios públicos y valoraciones, y cierras el contrato directamente. Publica tu boda y recibe propuestas reales con Flash Booking.`,
     faqs: buildFaqs('Boda', 'una boda', 'Los mejores profesionales de boda se reservan con 3-6 meses de antelación, sobre todo en temporada alta (mayo-octubre).'),
   },
   cumpleanos: {
     label: 'Cumpleaños', slug: 'cumpleanos', labelLong: 'tu cumpleaños',
     precio: PRECIO_CUMPLE,
     answer: (rol) =>
-      `Para contratar ${rolEnFrase(rol)} para un cumpleaños en España, publica tu fiesta en XPEAK y recibe propuestas de profesionales verificados en menos de 1 hora. El precio orientativo es ${PRECIO_CUMPLE[rol] ?? 'variable según el servicio'} y contratas directamente al profesional, sin intermediarios.`,
+      `Para contratar ${rolEnFrase(rol)} para un cumpleaños en España, publica tu fiesta en XPEAK y recibe propuestas de profesionales verificados. El precio orientativo es ${PRECIO_CUMPLE[rol] ?? 'variable según el servicio'} y contratas directamente al profesional, sin intermediarios.`,
     intro: (rol) =>
-      `Un cumpleaños memorable empieza por elegir bien a quién contratas. En XPEAK encuentras perfiles verificados de ${rolEnFrase(rol)} para fiestas de cumpleaños de todas las edades en toda España: precios públicos, valoraciones reales y contratación directa. Publica tu fiesta y recibe propuestas en menos de una hora.`,
+      `Un cumpleaños memorable empieza por elegir bien a quién contratas. En XPEAK encuentras perfiles verificados de ${rolEnFrase(rol)} para fiestas de cumpleaños de todas las edades en toda España: precios públicos, valoraciones reales y contratación directa. Publica tu fiesta y recibe propuestas.`,
     faqs: buildFaqs('Cumpleaños', 'un cumpleaños', 'Para cumpleaños suele bastar con 2-4 semanas de antelación, aunque en fechas señaladas conviene reservar antes.'),
   },
   'evento-empresa': {
     label: 'Evento de Empresa', slug: 'evento-empresa', labelLong: 'tu evento de empresa',
     precio: PRECIO_EMPRESA,
     answer: (rol) =>
-      `Para contratar ${rolEnFrase(rol)} para un evento de empresa en España, publica tu evento en XPEAK y recibe propuestas de profesionales verificados con factura en menos de 1 hora. El precio orientativo es ${PRECIO_EMPRESA[rol] ?? 'variable según el servicio'}, con contrato y factura directos.`,
+      `Para contratar ${rolEnFrase(rol)} para un evento de empresa en España, publica tu evento en XPEAK y recibe propuestas de profesionales verificados con factura. El precio orientativo es ${PRECIO_EMPRESA[rol] ?? 'variable según el servicio'}, con contrato y factura directos.`,
     intro: (rol) =>
-      `Los eventos corporativos exigen proveedores fiables y con factura. En XPEAK conectas con perfiles verificados de ${rolEnFrase(rol)} con experiencia en juntas, cenas de empresa, galas y team building por toda España: precios públicos, contrato digital y factura. Publica tu evento y recibe propuestas en menos de una hora.`,
+      `Los eventos corporativos exigen proveedores fiables y con factura. En XPEAK conectas con perfiles verificados de ${rolEnFrase(rol)} con experiencia en juntas, cenas de empresa, galas y team building por toda España: precios públicos, contrato digital y factura. Publica tu evento y recibe propuestas.`,
     faqs: buildFaqs('Evento de Empresa', 'un evento de empresa', 'Para eventos corporativos recomendamos reservar con 3-8 semanas de antelación según el tamaño del evento.'),
   },
   comunion: {
     label: 'Comunión', slug: 'comunion', labelLong: 'tu comunión',
     precio: PRECIO_COMUNION,
     answer: (rol) =>
-      `Para contratar ${rolEnFrase(rol)} para una comunión en España, publica tu celebración en XPEAK y recibe propuestas de profesionales verificados en menos de 1 hora. El precio orientativo es ${PRECIO_COMUNION[rol] ?? 'variable según el servicio'} y contratas directamente al profesional.`,
+      `Para contratar ${rolEnFrase(rol)} para una comunión en España, publica tu celebración en XPEAK y recibe propuestas de profesionales verificados. El precio orientativo es ${PRECIO_COMUNION[rol] ?? 'variable según el servicio'} y contratas directamente al profesional.`,
     intro: (rol) =>
-      `Una comunión reúne a toda la familia y merece acertar con cada proveedor. En XPEAK encuentras perfiles verificados de ${rolEnFrase(rol)} especializados en comuniones por toda España: precios públicos, valoraciones y contratación directa. Publica tu celebración y recibe propuestas en menos de una hora.`,
+      `Una comunión reúne a toda la familia y merece acertar con cada proveedor. En XPEAK encuentras perfiles verificados de ${rolEnFrase(rol)} especializados en comuniones por toda España: precios públicos, valoraciones y contratación directa. Publica tu celebración y recibe propuestas.`,
     faqs: buildFaqs('Comunión', 'una comunión', 'La temporada de comuniones (mayo-junio) concentra mucha demanda: reserva con 2-4 meses de antelación.'),
   },
   'fiesta-privada': {
     label: 'Fiesta Privada', slug: 'fiesta-privada', labelLong: 'tu fiesta privada',
     precio: PRECIO_FIESTA,
     answer: (rol) =>
-      `Para contratar ${rolEnFrase(rol)} para una fiesta privada en España, publica tu evento en XPEAK y recibe propuestas de profesionales verificados en menos de 1 hora. El precio orientativo es ${PRECIO_FIESTA[rol] ?? 'variable según el servicio'} y contratas directamente al profesional, sin intermediarios.`,
+      `Para contratar ${rolEnFrase(rol)} para una fiesta privada en España, publica tu evento en XPEAK y recibe propuestas de profesionales verificados. El precio orientativo es ${PRECIO_FIESTA[rol] ?? 'variable según el servicio'} y contratas directamente al profesional, sin intermediarios.`,
     intro: (rol) =>
-      `Una fiesta privada en villa, ático o local necesita proveedores a la altura. En XPEAK conectas con perfiles verificados de ${rolEnFrase(rol)} con experiencia en eventos privados por toda España, incluidos destinos como Ibiza y Marbella: precios públicos y contrato directo. Publica tu fiesta y recibe propuestas en menos de una hora.`,
+      `Una fiesta privada en villa, ático o local necesita proveedores a la altura. En XPEAK conectas con perfiles verificados de ${rolEnFrase(rol)} con experiencia en eventos privados por toda España, incluidos destinos como Ibiza y Marbella: precios públicos y contrato directo. Publica tu fiesta y recibe propuestas.`,
     faqs: buildFaqs('Fiesta Privada', 'una fiesta privada', 'Para fiestas privadas conviene reservar con 2-4 semanas; en destinos y fechas de temporada alta, con más margen.'),
   },
 };
@@ -340,7 +340,7 @@ export default function OccasionLanding() {
           <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
             {[
               { label: `Precio ${rol} para ${occ.label.toLowerCase()}`, value: precio, icon: <Star size={16} />, tono: '#8B6A00' },
-              { label: 'Flash Booking', value: 'En menos de 1h', icon: <Zap size={16} />, tono: '#2563EB' },
+              { label: 'Flash Booking', value: 'Aviso al momento', icon: <Zap size={16} />, tono: '#2563EB' },
               { label: 'Contratos', value: 'Automáticos', icon: <Shield size={16} />, tono: '#059669' },
             ].map(s => (
               <div key={s.label} className="flex items-center gap-3">
@@ -413,7 +413,7 @@ export default function OccasionLanding() {
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20 text-center">
           <div className="rounded-2xl p-7 sm:p-10" style={{ background: 'linear-gradient(135deg,#FFFDF7,#FBF3DD)', border: '1px solid rgba(212,175,55,0.35)' }}>
             <h2 className="text-xl sm:text-3xl font-black mb-3">¿Buscas {rol} para {occ.labelLong}?</h2>
-            <p className="text-sm mb-6" style={{ color: '#5b6472' }}>Únete: contratos automáticos, Flash Booking en menos de 1h.</p>
+            <p className="text-sm mb-6" style={{ color: '#5b6472' }}>Únete: contratos automáticos y Flash Booking.</p>
             <a href="/auth?mode=register&role=empresario" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
               <Zap size={15} /> Empezar
             </a>

@@ -15,7 +15,7 @@ const CONFIG = {
     upgrade: {
       eyebrow: 'XPEAK · Directorio verificado',
       headline: 'Encuentra DJ verificado para tu evento con Flash Booking',
-      sub: 'DJs con portfolio verificado, tarifas públicas y contrato digital automático. Flash Booking: respuesta en menos de 1 hora.',
+      sub: 'DJs con portfolio verificado, tarifas públicas y contrato digital opcional. Flash Booking para urgencias.',
       cta: 'Ver DJs disponibles →',
       // El botón dice 'Ver DJs': lleva a verlos, no al registro (19 nov 2026).
       href: '/contratar-dj',
@@ -28,7 +28,7 @@ const CONFIG = {
     upgrade: {
       eyebrow: 'XPEAK · Directorio verificado',
       headline: 'Encuentra camareros y staff verificado para tu evento',
-      sub: 'Personal con experiencia comprobada. Flash Booking disponible para urgencias en menos de 1 hora.',
+      sub: 'Personal con experiencia comprobada. Flash Booking para urgencias.',
       cta: 'Ver staff disponible →',
       href: '/auth?mode=register&intent=contratar-staff',
       badge: 'Flash Booking <1h',
@@ -40,7 +40,7 @@ const CONFIG = {
     upgrade: {
       eyebrow: 'XPEAK · Directorio verificado',
       headline: 'Encuentra azafatas verificadas para tu evento',
-      sub: 'Profesionales con experiencia comprobada en ferias, congresos y eventos corporativos. Flash Booking disponible para urgencias en menos de 1 hora.',
+      sub: 'Profesionales con experiencia comprobada en ferias, congresos y eventos corporativos. Flash Booking para urgencias.',
       cta: 'Ver azafatas disponibles →',
       href: '/auth?mode=register&intent=contratar-azafata',
       badge: 'Flash Booking <1h',

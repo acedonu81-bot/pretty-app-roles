@@ -79,7 +79,7 @@ const FAQS = [
   },
   {
     q: '¿Con cuánta antelación debo contratar los proveedores?',
-    a: 'Para bodas en temporada alta (mayo-octubre): 9-12 meses para catering y fotógrafo, 6-9 meses para DJ y camareros. Para bodas en temporada baja o fechas entre semana, 3-6 meses suele ser suficiente. Si necesitas proveedores con poca antelación, el Flash Booking de XPEAK puede conseguirte disponibilidad en menos de 1 hora.',
+    a: 'Para bodas en temporada alta (mayo-octubre): 9-12 meses para catering y fotógrafo, 6-9 meses para DJ y camareros. Para bodas en temporada baja o fechas entre semana, 3-6 meses suele ser suficiente. Si necesitas proveedores con poca antelación, el Flash Booking de XPEAK avisa al momento a los profesionales de tu zona.',
   },
   {
     q: '¿Cuántos camareros necesito para mi boda?',
@@ -107,7 +107,7 @@ export default function BodasLanding() {
     name: 'Proveedores de Boda en España | XPEAK',
     provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     areaServed: { '@type': 'Country', name: 'España' },
-    description: 'Directorio de profesionales para bodas en España: DJs, catering, fotógrafos, camareros, maquillaje y música en vivo. Flash Booking en menos de 1h.',
+    description: 'Directorio de profesionales para bodas en España: DJs, catering, fotógrafos, camareros, maquillaje y música en vivo. Flash Booking para urgencias.',
     url: 'https://xpeak.es/bodas',
     serviceType: 'Contratación de proveedores de boda',
   };
@@ -126,11 +126,11 @@ export default function BodasLanding() {
     <>
       <Helmet>
         <title>Proveedores para Bodas en España 2026: DJ, Catering, Fotógrafo | XPEAK</title>
-        <meta name="description" content="Contrata DJ, catering, fotógrafo, camareros, maquillaje y música en vivo para tu boda en España. Profesionales verificados, Flash Booking en menos de 1h." />
+        <meta name="description" content="Contrata DJ, catering, fotógrafo, camareros, maquillaje y música en vivo para tu boda en España. Profesionales verificados, Flash Booking para urgencias." />
         <meta name="keywords" content="proveedores boda España, contratar DJ boda, catering boda España, fotógrafo boda, camareros boda, maquillaje novia, música en vivo boda, maestro de ceremonias boda" />
         <link rel="canonical" href="https://xpeak.es/bodas" />
         <meta property="og:title" content="Proveedores para Bodas en España 2026 | XPEAK" />
-        <meta property="og:description" content="Directorio de profesionales para bodas: DJ, catering, fotógrafo, camareros, maquillaje y música en vivo. Flash Booking en menos de 1h." />
+        <meta property="og:description" content="Directorio de profesionales para bodas: DJ, catering, fotógrafo, camareros, maquillaje y música en vivo. Flash Booking para urgencias." />
         <meta property="og:url" content="https://xpeak.es/bodas" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
@@ -167,7 +167,7 @@ export default function BodasLanding() {
             Todos los proveedores para tu boda
           </h1>
           <p className="text-sm sm:text-lg mb-8 max-w-2xl leading-relaxed" style={{ color: 'rgba(0,0,0,0.6)' }}>
-            DJ, catering, fotógrafo, camareros, maquillaje y música en vivo. Profesionales verificados en toda España. Flash Booking en menos de 1h.
+            DJ, catering, fotógrafo, camareros, maquillaje y música en vivo. Profesionales verificados en toda España. Flash Booking para urgencias.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a href="/presupuesto-boda"
@@ -187,9 +187,9 @@ export default function BodasLanding() {
         <section className="border-y" style={{ borderColor: 'rgba(0,0,0,0.06)', background: 'rgba(212,175,55,0.05)' }}>
           <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-8">
             {[
-              { label: 'Flash Booking', value: 'En menos de 1h', icon: <Zap size={16} /> },
+              { label: 'Flash Booking', value: 'Aviso al momento', icon: <Zap size={16} /> },
               { label: 'Presupuesto medio boda', value: '20.000-30.000€', icon: <Star size={16} /> },
-              { label: 'Contratos', value: 'Automáticos', icon: <Shield size={16} /> },
+              { label: 'Contrato', value: 'Opcional', icon: <Shield size={16} /> },
             ].map(s => (
               <div key={s.label} className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
@@ -284,7 +284,7 @@ export default function BodasLanding() {
             style={{ background: 'rgba(212,175,55,0.08)', border: '1px solid rgba(212,175,55,0.2)' }}>
             <h2 className="text-xl sm:text-3xl font-black mb-3">¿Organizas una boda en España?</h2>
             <p className="text-sm mb-6" style={{ color: 'rgba(0,0,0,0.55)' }}>
-              Únete: contratos automáticos, Flash Booking en menos de 1h.
+              Únete: contratos automáticos y Flash Booking.
             </p>
             <a href="/auth?mode=register&role=empresario"
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105"

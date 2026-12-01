@@ -24,7 +24,7 @@ const ROUTES = [
     title: 'XPEAK | Contratar DJs, Staff y Profesionales de Eventos',
     desc: 'Encuentra y contrata DJ, fotógrafo, camarero y staff para eventos y bodas en España. Profesionales verificados y Flash Booking.',
     ogTitle: 'XPEAK | Contratar DJs, Staff y Profesionales de Eventos',
-    ogDesc: 'Contrata DJs, fotógrafos, staff de sala y profesionales verificados para tus eventos en España. Flash Booking en menos de 1h.',
+    ogDesc: 'Contrata DJs, fotógrafos, staff de sala y profesionales verificados para tus eventos en España. Flash Booking para urgencias.',
     ogType: 'website',
   },
   // Category landings
@@ -168,7 +168,7 @@ const ROUTES = [
   {
     path: '/contratar-dj/valencia',
     title: 'Contratar DJ en Valencia | XPEAK | DJs verificados',
-    desc: 'Contrata DJs profesionales en Valencia para clubs, festivales, bodas y eventos privados. Flash Booking en menos de 1h.',
+    desc: 'Contrata DJs profesionales en Valencia para clubs, festivales, bodas y eventos privados. Flash Booking para urgencias.',
     ogTitle: 'Contratar DJ en Valencia | XPEAK',
     ogDesc: 'Directorio de DJs verificados en Valencia. Flash Booking, contratos digitales.',
     ogType: 'website',
@@ -176,7 +176,7 @@ const ROUTES = [
   {
     path: '/contratar-dj/sevilla',
     title: 'Contratar DJ en Sevilla | XPEAK | DJs verificados',
-    desc: 'Contrata DJs profesionales en Sevilla para clubs, festivales, bodas y eventos privados. Flash Booking en menos de 1h.',
+    desc: 'Contrata DJs profesionales en Sevilla para clubs, festivales, bodas y eventos privados. Flash Booking para urgencias.',
     ogTitle: 'Contratar DJ en Sevilla | XPEAK',
     ogDesc: 'Directorio de DJs verificados en Sevilla. Flash Booking, contratos digitales.',
     ogType: 'website',
@@ -358,12 +358,12 @@ const ROUTES = [
     ogType: 'article',
   },
   // DJ por ciudad — adicionales
-  { path: '/contratar-dj/malaga',    title: 'Contratar DJ en Málaga | XPEAK | DJs verificados',    desc: 'Contrata DJs profesionales en Málaga para clubs, festivales, bodas y eventos privados. Flash Booking en menos de 1h.',                     ogTitle: 'Contratar DJ en Málaga | XPEAK',    ogDesc: 'Directorio de DJs verificados en Málaga. Flash Booking, contratos digitales.',    ogType: 'website' },
-  { path: '/contratar-dj/bilbao',    title: 'Contratar DJ en Bilbao | XPEAK | DJs verificados',    desc: 'Contrata DJs profesionales en Bilbao para clubs, festivales, bodas y eventos privados. Flash Booking en menos de 1h.',                     ogTitle: 'Contratar DJ en Bilbao | XPEAK',    ogDesc: 'Directorio de DJs verificados en Bilbao. Flash Booking, contratos digitales.',    ogType: 'website' },
-  { path: '/contratar-dj/zaragoza',  title: 'Contratar DJ en Zaragoza | XPEAK | DJs verificados',  desc: 'Contrata DJs profesionales en Zaragoza para clubs, festivales, bodas y eventos privados. Flash Booking en menos de 1h.',                   ogTitle: 'Contratar DJ en Zaragoza | XPEAK',  ogDesc: 'Directorio de DJs verificados en Zaragoza. Flash Booking, contratos digitales.',  ogType: 'website' },
-  { path: '/contratar-dj/murcia',    title: 'Contratar DJ en Murcia | XPEAK | DJs verificados',    desc: 'Contrata DJs profesionales en Murcia para clubs, festivales, bodas y eventos privados. Flash Booking en menos de 1h.',                     ogTitle: 'Contratar DJ en Murcia | XPEAK',    ogDesc: 'Directorio de DJs verificados en Murcia. Flash Booking, contratos digitales.',    ogType: 'website' },
-  { path: '/contratar-dj/palma',     title: 'Contratar DJ en Palma | XPEAK | DJs verificados',     desc: 'Contrata DJs profesionales en Palma de Mallorca para clubs, eventos privados y bodas. Flash Booking en menos de 1h.',                    ogTitle: 'Contratar DJ en Palma | XPEAK',     ogDesc: 'Directorio de DJs verificados en Palma de Mallorca. Flash Booking, contratos digitales.', ogType: 'website' },
-  { path: '/contratar-dj/ibiza',     title: 'Contratar DJ en Ibiza | XPEAK | DJs verificados',     desc: 'Contrata DJs profesionales en Ibiza para clubs internacionales, fiestas privadas y eventos exclusivos. Flash Booking en menos de 1h.',   ogTitle: 'Contratar DJ en Ibiza | XPEAK',     ogDesc: 'Directorio de DJs verificados en Ibiza. Flash Booking para clubs y eventos VIP.',  ogType: 'website' },
+  { path: '/contratar-dj/malaga',    title: 'Contratar DJ en Málaga | XPEAK | DJs verificados',    desc: 'Contrata DJs profesionales en Málaga para clubs, festivales, bodas y eventos privados. Flash Booking para urgencias.',                     ogTitle: 'Contratar DJ en Málaga | XPEAK',    ogDesc: 'Directorio de DJs verificados en Málaga. Flash Booking, contratos digitales.',    ogType: 'website' },
+  { path: '/contratar-dj/bilbao',    title: 'Contratar DJ en Bilbao | XPEAK | DJs verificados',    desc: 'Contrata DJs profesionales en Bilbao para clubs, festivales, bodas y eventos privados. Flash Booking para urgencias.',                     ogTitle: 'Contratar DJ en Bilbao | XPEAK',    ogDesc: 'Directorio de DJs verificados en Bilbao. Flash Booking, contratos digitales.',    ogType: 'website' },
+  { path: '/contratar-dj/zaragoza',  title: 'Contratar DJ en Zaragoza | XPEAK | DJs verificados',  desc: 'Contrata DJs profesionales en Zaragoza para clubs, festivales, bodas y eventos privados. Flash Booking para urgencias.',                   ogTitle: 'Contratar DJ en Zaragoza | XPEAK',  ogDesc: 'Directorio de DJs verificados en Zaragoza. Flash Booking, contratos digitales.',  ogType: 'website' },
+  { path: '/contratar-dj/murcia',    title: 'Contratar DJ en Murcia | XPEAK | DJs verificados',    desc: 'Contrata DJs profesionales en Murcia para clubs, festivales, bodas y eventos privados. Flash Booking para urgencias.',                     ogTitle: 'Contratar DJ en Murcia | XPEAK',    ogDesc: 'Directorio de DJs verificados en Murcia. Flash Booking, contratos digitales.',    ogType: 'website' },
+  { path: '/contratar-dj/palma',     title: 'Contratar DJ en Palma | XPEAK | DJs verificados',     desc: 'Contrata DJs profesionales en Palma de Mallorca para clubs, eventos privados y bodas. Flash Booking para urgencias.',                    ogTitle: 'Contratar DJ en Palma | XPEAK',     ogDesc: 'Directorio de DJs verificados en Palma de Mallorca. Flash Booking, contratos digitales.', ogType: 'website' },
+  { path: '/contratar-dj/ibiza',     title: 'Contratar DJ en Ibiza | XPEAK | DJs verificados',     desc: 'Contrata DJs profesionales en Ibiza para clubs internacionales, fiestas privadas y eventos exclusivos. Flash Booking para urgencias.',   ogTitle: 'Contratar DJ en Ibiza | XPEAK',     ogDesc: 'Directorio de DJs verificados en Ibiza. Flash Booking para clubs y eventos VIP.',  ogType: 'website' },
 
   // Camareros por ciudad — adicionales
   { path: '/contratar-camareros/valencia', title: 'Contratar Camareros en Valencia | XPEAK | Personal de hostelería verificado',  desc: 'Contrata camareros y personal de hostelería en Valencia para bodas, eventos corporativos y hostelería nocturna. Flash Booking disponible.',  ogTitle: 'Contratar Camareros en Valencia | XPEAK',  ogDesc: 'Camareros verificados en Valencia. Flash Booking para cubrir eventos urgentes.',  ogType: 'website' },
@@ -715,12 +715,12 @@ const ROUTES = [
 
   // ── Local SEO — /dj-madrid, /camareros-barcelona, etc. ────────────────────
   // DJs por ciudad
-  { path: '/dj-madrid',    title: 'DJs en Madrid: Contratar DJ para tu evento | XPEAK', desc: 'Encuentra DJs profesionales en Madrid. Tech House, Techno, Comercial, Reggaeton. Tarifas desde 60€/h. Flash Booking en menos de 1h.', ogTitle: 'DJs en Madrid: Contratar DJ | XPEAK', ogDesc: 'DJs verificados en Madrid para clubs, bodas y eventos. Tarifas desde 60€/h. Flash Booking disponible.', ogType: 'website' },
-  { path: '/dj-barcelona', title: 'DJs en Barcelona: Contratar DJ para tu evento | XPEAK', desc: 'Encuentra DJs profesionales en Barcelona. Tech House, Techno, Deep House y más. Tarifas desde 80€/h. Flash Booking en menos de 1h.', ogTitle: 'DJs en Barcelona: Contratar DJ | XPEAK', ogDesc: 'DJs verificados en Barcelona para clubs, bodas y eventos. Tarifas desde 80€/h. Flash Booking disponible.', ogType: 'website' },
-  { path: '/dj-sevilla',   title: 'DJs en Sevilla: Contratar DJ para tu evento | XPEAK', desc: 'Encuentra DJs profesionales en Sevilla. Afro House, Comercial, Reggaeton y más. Tarifas desde 40€/h. Flash Booking en menos de 1h.', ogTitle: 'DJs en Sevilla: Contratar DJ | XPEAK', ogDesc: 'DJs verificados en Sevilla para clubs, bodas y eventos. Tarifas desde 40€/h. Flash Booking disponible.', ogType: 'website' },
-  { path: '/dj-valencia',  title: 'DJs en Valencia: Contratar DJ para tu evento | XPEAK', desc: 'Encuentra DJs profesionales en Valencia. Deep House, Comercial y más. Tarifas desde 50€/h. Flash Booking en menos de 1h.', ogTitle: 'DJs en Valencia: Contratar DJ | XPEAK', ogDesc: 'DJs verificados en Valencia para clubs, bodas y eventos. Tarifas desde 50€/h. Flash Booking disponible.', ogType: 'website' },
-  { path: '/dj-malaga',    title: 'DJs en Málaga: Contratar DJ para tu evento | XPEAK', desc: 'Encuentra DJs profesionales en Málaga y la Costa del Sol. Tarifas desde 35€/h. Flash Booking en menos de 1h.', ogTitle: 'DJs en Málaga: Contratar DJ | XPEAK', ogDesc: 'DJs verificados en Málaga para clubs, bodas y eventos. Flash Booking disponible.', ogType: 'website' },
-  { path: '/dj-bilbao',    title: 'DJs en Bilbao: Contratar DJ para tu evento | XPEAK', desc: 'Encuentra DJs profesionales en Bilbao. Techno, Deep House y más. Tarifas desde 50€/h. Flash Booking en menos de 1h.', ogTitle: 'DJs en Bilbao: Contratar DJ | XPEAK', ogDesc: 'DJs verificados en Bilbao para clubs, bodas y eventos. Flash Booking disponible.', ogType: 'website' },
+  { path: '/dj-madrid',    title: 'DJs en Madrid: Contratar DJ para tu evento | XPEAK', desc: 'Encuentra DJs profesionales en Madrid. Tech House, Techno, Comercial, Reggaeton. Tarifas desde 60€/h. Flash Booking para urgencias.', ogTitle: 'DJs en Madrid: Contratar DJ | XPEAK', ogDesc: 'DJs verificados en Madrid para clubs, bodas y eventos. Tarifas desde 60€/h. Flash Booking disponible.', ogType: 'website' },
+  { path: '/dj-barcelona', title: 'DJs en Barcelona: Contratar DJ para tu evento | XPEAK', desc: 'Encuentra DJs profesionales en Barcelona. Tech House, Techno, Deep House y más. Tarifas desde 80€/h. Flash Booking para urgencias.', ogTitle: 'DJs en Barcelona: Contratar DJ | XPEAK', ogDesc: 'DJs verificados en Barcelona para clubs, bodas y eventos. Tarifas desde 80€/h. Flash Booking disponible.', ogType: 'website' },
+  { path: '/dj-sevilla',   title: 'DJs en Sevilla: Contratar DJ para tu evento | XPEAK', desc: 'Encuentra DJs profesionales en Sevilla. Afro House, Comercial, Reggaeton y más. Tarifas desde 40€/h. Flash Booking para urgencias.', ogTitle: 'DJs en Sevilla: Contratar DJ | XPEAK', ogDesc: 'DJs verificados en Sevilla para clubs, bodas y eventos. Tarifas desde 40€/h. Flash Booking disponible.', ogType: 'website' },
+  { path: '/dj-valencia',  title: 'DJs en Valencia: Contratar DJ para tu evento | XPEAK', desc: 'Encuentra DJs profesionales en Valencia. Deep House, Comercial y más. Tarifas desde 50€/h. Flash Booking para urgencias.', ogTitle: 'DJs en Valencia: Contratar DJ | XPEAK', ogDesc: 'DJs verificados en Valencia para clubs, bodas y eventos. Tarifas desde 50€/h. Flash Booking disponible.', ogType: 'website' },
+  { path: '/dj-malaga',    title: 'DJs en Málaga: Contratar DJ para tu evento | XPEAK', desc: 'Encuentra DJs profesionales en Málaga y la Costa del Sol. Tarifas desde 35€/h. Flash Booking para urgencias.', ogTitle: 'DJs en Málaga: Contratar DJ | XPEAK', ogDesc: 'DJs verificados en Málaga para clubs, bodas y eventos. Flash Booking disponible.', ogType: 'website' },
+  { path: '/dj-bilbao',    title: 'DJs en Bilbao: Contratar DJ para tu evento | XPEAK', desc: 'Encuentra DJs profesionales en Bilbao. Techno, Deep House y más. Tarifas desde 50€/h. Flash Booking para urgencias.', ogTitle: 'DJs en Bilbao: Contratar DJ | XPEAK', ogDesc: 'DJs verificados en Bilbao para clubs, bodas y eventos. Flash Booking disponible.', ogType: 'website' },
 
   // Camareros por ciudad
   { path: '/camareros-madrid',    title: 'Camareros en Madrid: Personal de sala para eventos | XPEAK', desc: 'Camareros y barmans profesionales en Madrid para bodas, eventos de empresa y fiestas privadas. Desde 16€/h. Flash Booking disponible.', ogTitle: 'Camareros en Madrid para eventos | XPEAK', ogDesc: 'Personal de sala verificado en Madrid. Bodas, eventos corporativos y fiestas privadas. Flash Booking.', ogType: 'website' },
@@ -1450,7 +1450,7 @@ const ROUTES = [
   { path: '/blog/dj-techno-madrid',                       title: 'DJ de Techno en Madrid: tarifas y guía 2026 | XPEAK', desc: '¿Cuánto cobra un DJ de techno en Madrid? Precios reales 2026 para clubs, fiestas privadas y eventos. Géneros, perfiles y cómo contratar.', ogTitle: 'DJ Techno Madrid: tarifas 2026 | XPEAK Blog', ogDesc: 'Precios de DJs de techno en Madrid. Para clubs, fiestas privadas y eventos. Guía 2026.', ogType: 'article' },
   { path: '/blog/checklist-organizar-evento-sala',        title: 'Checklist para organizar un evento en sala: guía completa 2026 | XPEAK', desc: 'Lista completa de proveedores y pasos para organizar un evento en sala. Checklist por fases, tiempos y qué contratar primero.', ogTitle: 'Checklist organizar evento en sala 2026 | XPEAK Blog', ogDesc: 'Checklist completo para organizar un evento en sala. Proveedores, tiempos y fases. Guía 2026.', ogType: 'article' },
   { path: '/blog/antelacion-reservar-proveedores-boda',   title: '¿Con cuánta antelación reservar DJ, fotógrafo y catering para tu boda? 2026 | XPEAK', desc: 'Guía completa de plazos: cuándo contratar el DJ, fotógrafo, catering y otros proveedores para una boda en España. Por ciudad y temporada.', ogTitle: 'Cuánta antelación reservar proveedores boda 2026 | XPEAK', ogDesc: 'Plazos reales para reservar DJ, fotógrafo y catering para una boda en España. Guía 2026.', ogType: 'article' },
-  { path: '/blog/como-funciona-flash-booking-xpeak',      title: 'Cómo funciona el Flash Booking de XPEAK: contratar profesionales en menos de 1h | XPEAK', desc: 'Guía completa del Flash Booking de XPEAK. Cómo contratar DJ, camareros o fotógrafo para un evento urgente en menos de 60 minutos.', ogTitle: 'Cómo funciona el Flash Booking de XPEAK: Blog', ogDesc: 'Flash Booking: contrata profesionales para tu evento en menos de 1h. Así funciona.', ogType: 'article' },
+  { path: '/blog/como-funciona-flash-booking-xpeak',      title: 'Cómo funciona el Flash Booking de XPEAK: contratar profesionales con urgencia | XPEAK', desc: 'Guía completa del Flash Booking de XPEAK. Cómo contratar DJ, camareros o fotógrafo para un evento urgente.', ogTitle: 'Cómo funciona el Flash Booking de XPEAK: Blog', ogDesc: 'Flash Booking: contrata profesionales para tu evento con urgencia. Así funciona.', ogType: 'article' },
   { path: '/blog/personal-extra-hosteleria-temporada',    title: 'Personal extra para hostelería: camareros por horas para picos de temporada 2026 | XPEAK', desc: 'Cómo contratar camareros por horas y personal extra para hostelería en temporada alta. Precios, requisitos y plataformas disponibles en España.', ogTitle: 'Personal extra hostelería temporada alta 2026 | XPEAK', ogDesc: 'Cómo contratar camareros por horas para picos de temporada en España. Precios y plataformas.', ogType: 'article' },
   { path: '/blog/disco-movil-verbenas-fiestas-pueblo',    title: 'Disco móvil para verbenas y fiestas de pueblo: precios 2026 | XPEAK', desc: 'Cómo contratar disco móvil u orquesta para fiestas de pueblo y verbenas en España. Precios, diferencias y qué contratar según el evento.', ogTitle: 'Disco móvil verbenas fiestas de pueblo 2026 | XPEAK Blog', ogDesc: 'Precios de disco móvil para verbenas y fiestas de pueblo en España. Guía 2026.', ogType: 'article' },
   { path: '/blog/fiesta-privada-villa-ibiza',             title: 'Fiesta privada en villa de Ibiza: permisos, DJ y proveedores 2026 | XPEAK', desc: 'Cómo organizar una fiesta privada en villa de Ibiza. Normativa de ruido, DJ, catering y personal para eventos en temporada. Guía completa.', ogTitle: 'Fiesta privada villa Ibiza: DJ y proveedores 2026 | XPEAK', ogDesc: 'Guía para organizar fiestas privadas en villas de Ibiza. Permisos, DJ y personal.', ogType: 'article' },
@@ -1607,7 +1607,7 @@ for (const [occSlug, roleSlugs] of Object.entries(OCC_ROLES)) {
     if (existingPaths.has(routePath)) continue;
     // Siglas intactas ("DJ", no "dj"): mismo criterio que rolEnFrase() en OccasionLanding.tsx.
     const rolFrase = rol === rol.toUpperCase() ? rol : rol.toLowerCase();
-    const desc = `Contrata ${rolFrase} para ${occLabel.toLowerCase()} en España. Profesionales verificados, precios públicos y contrato directo. Flash Booking en menos de 1h.`;
+    const desc = `Contrata ${rolFrase} para ${occLabel.toLowerCase()} en España. Profesionales verificados, precios públicos y contrato directo. Flash Booking para urgencias.`;
     // Mismo título que OccasionLanding.tsx (tituloSEO): "DJ para bodas" en plural.
     const tituloOcc = routePath === '/boda/contratar-dj'
       ? 'DJ para bodas: contratar DJ para tu boda | XPEAK'
@@ -1869,7 +1869,7 @@ try {
             (p.bio ? `<p>${escHtml(p.bio)}</p>` : '') +
             portfolioHtml +
             postsHtml +
-            `<p>Contrata a ${escHtml(p.display_name)} directamente en XPEAK: tarifas públicas, contacto directo y contrato digital automático.</p>` +
+            `<p>Contrata a ${escHtml(p.display_name)} directamente en XPEAK: tarifas públicas, contacto directo y contrato digital opcional.</p>` +
             `<p><a href="${categoryLink}">Ver más ${escHtml(roleLabel.toLowerCase())}s${zone ? '' : ' en España'}</a>` +
             (cityLink ? ` · <a href="${cityLink}">${escHtml(roleLabel)} en ${escHtml(zone)}</a>` : '') +
             ` · <a href="https://xpeak.es/directorio/dj">Directorio completo</a></p>` +

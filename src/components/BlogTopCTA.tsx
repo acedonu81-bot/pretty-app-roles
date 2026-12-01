@@ -20,7 +20,7 @@ export default function BlogTopCTA({ label, href, text, highlight, role, article
       }
     >
       <p className="text-xs font-bold" style={{ color: highlight ? '#000' : '#222' }}>
-        {text ?? 'Flash Booking: profesionales verificados en menos de 1h'}
+        {text ?? 'Flash Booking: avisa al momento a profesionales verificados'}
       </p>
       <a href={href}
         onClick={() => trackBlogCtaClick({ component: 'top', role, href, article_path: articlePath })}

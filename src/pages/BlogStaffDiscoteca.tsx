@@ -170,7 +170,7 @@ const faqStructured = {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.05)', border: '1px solid rgba(5,150,105,0.15)' }}>
             <p className="text-sm font-black mb-1">Encuentra staff verificado para tu sala</p>
-            <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Hostesses, RRPPs, camareros y coordinadores. Flash Booking en menos de 1h.</p>
+            <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Hostesses, RRPPs, camareros y coordinadores. Flash Booking para urgencias.</p>
             <a href="/contratar-staff" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black transition-all hover:scale-105"
               style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>
               Ver staff disponible →
