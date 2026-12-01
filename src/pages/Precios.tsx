@@ -69,8 +69,9 @@ const FAQ_ANTES = [
 // fuente que "Mi plan") y los precios de subscriptions.ts: no se repiten a mano.
 const euros = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 const precioMes = (id: 'starter' | 'business') => subscriptionPlans.find(p => p.id === id)!.monthlyPrice;
-// Página general: no depende del oficio (lo propio de música, DJ o Flash va en la nota de abajo).
-const GENERAL = { profesional: true, musica: false, banner: false, flash: false };
+// Página general: no depende del oficio (lo propio de música o DJ va en la nota de abajo).
+// Las ofertas sí se enseñan (1 dic 2026): son lo que más se busca; la nota aclara qué oficios.
+const GENERAL = { profesional: true, musica: false, banner: false, flash: true };
 
 const PLANES_DEFINITIVOS: PlanPublico[] = [
   {
@@ -100,7 +101,7 @@ const PLANES_DEFINITIVOS: PlanPublico[] = [
   },
 ];
 
-const NOTA_PLANES = 'Precios con IVA incluido y sin permanencia. Las ofertas Flash Booking llegan a los oficios que las reciben; los sets (3, 10 o ilimitados) son para música, y el banner de cabecera, para DJ con Premium.';
+const NOTA_PLANES = 'Precios con IVA incluido y sin permanencia. Las ofertas de organizadores (Flash Booking) llegan a los oficios que las reciben; los sets (3, 10 o ilimitados) son para música, y el banner de cabecera, para DJ con Premium.';
 
 const FAQ_DEFINITIVAS = [
   { q: '¿Cuánto cuestan los planes?', a: `Hay dos planes. Profesional cuesta ${euros(precioMes('starter'))} al mes y Premium ${euros(precioMes('business'))} al mes, con IVA incluido. Si pagas por años, ${euros(PRECIOS_ANUALES.starter)} y ${euros(PRECIOS_ANUALES.business)} al año: ahorras 2 meses y recibes un regalo de bienvenida. Sin permanencia.` },

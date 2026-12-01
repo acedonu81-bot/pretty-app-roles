@@ -22,7 +22,8 @@ export function filasComparativa(): Fila[] {
     { etiqueta: 'Precio al mes', profesional: `${euros(mensual('starter'))}`, premium: `${euros(mensual('business'))}`, nota: 'iva' },
     { etiqueta: 'Precio al año', profesional: `${euros(PRECIOS_ANUALES.starter)}`, premium: `${euros(PRECIOS_ANUALES.business)}`, nota: 'anual' },
     { etiqueta: 'Perfil verificado en el directorio, mensajes y reseñas', profesional: true, premium: true },
-    { etiqueta: 'Ofertas Flash Booking', profesional: true, premium: true, nota: 'oficios' },
+    { etiqueta: 'Ofertas de trabajo de organizadores', profesional: 'Todas, sin límite', premium: 'Todas, y sales el primero', nota: 'oficios' },
+    { etiqueta: 'Prioridad en las solicitudes de particulares', profesional: false, premium: true },
     { etiqueta: 'Tu Instagram, TikTok y Facebook en tu ficha', profesional: p.redesVisibles, premium: q.redesVisibles },
     { etiqueta: 'Fotos y vídeos en el portafolio', profesional: `${p.fotos}`, premium: `${q.fotos}` },
     { etiqueta: 'Sets en tu perfil (música)', profesional: sets(p.sets), premium: sets(q.sets), nota: 'oficios' },
@@ -92,7 +93,7 @@ export function NotasPlanes({ ahora = new Date(), className = '', conOficios = t
     iva: <>Precios con IVA incluido y sin permanencia. Puedes cancelar cuando quieras desde Mi plan y conservas el plan hasta el final del periodo ya pagado.</>,
     anual: <>En el plan anual pagas 10 meses de los 12 (ahorras 2 meses) y se renueva cada año a ese mismo precio, salvo que canceles antes. Incluye un regalo de bienvenida de merchandising de XPEAK, que enviamos a la dirección que indicas al pagar.</>,
     bf: <>Oferta de Black Friday: del 25 al 30 de noviembre de 2026 hasta las 23:59 (hora de Madrid), 35 % menos solo el primer año del plan anual: Profesional {euros(PRECIOS_BLACK_FRIDAY.starter)} y Premium {euros(PRECIOS_BLACK_FRIDAY.business)}. Después, la renovación es al precio anual normal ({euros(PRECIOS_ANUALES.starter)} y {euros(PRECIOS_ANUALES.business)}), salvo que canceles antes.</>,
-    oficios: <>Las ofertas Flash Booking llegan a los oficios que las reciben; los sets son para música, y el banner de cabecera, para DJ con Premium.</>,
+    oficios: <>Las ofertas de organizadores (Flash Booking) llegan a los oficios que las reciben; los sets son para música, y el banner de cabecera, para DJ con Premium.</>,
     equipo: <>Las publicaciones y los directos del mes se coordinan con el equipo de XPEAK.</>,
     fundadores: <>Los perfiles de oficio verificados y con foto que ya estaban en XPEAK en el lanzamiento (23 de noviembre de 2026) tienen Profesional sin coste hasta el 23 de noviembre de 2027. Les avisamos por correo 30 días antes de que termine; después pasan al nivel base, salvo que contraten un plan.</>,
   };
