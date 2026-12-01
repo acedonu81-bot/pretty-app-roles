@@ -15,10 +15,10 @@ vi.mock('@/integrations/supabase/client', () => ({
 import MovimientoReciente from './MovimientoReciente';
 
 describe('MovimientoReciente', () => {
-  it('solicitud clicable con lo que piden, sin datos del cliente, y contacto cerrado', async () => {
+  it('solicitud clicable con lo que piden, sin datos del cliente, y contacto en marcha', async () => {
     render(<MemoryRouter><MovimientoReciente /></MemoryRouter>);
     expect(await screen.findByText(/Nueva solicitud de DJ para una boda en Benicassim/)).toBeTruthy();
-    expect(screen.getByText(/Contacto cerrado por ambas partes: DJ en Madrid/)).toBeTruthy();
+    expect(screen.getByText(/Cliente y DJ ya están hablando en Madrid/)).toBeTruthy();
     expect(screen.getAllByText('Ver qué piden →')).toHaveLength(1);
 
     fireEvent.click(screen.getByText('Ver qué piden →'));

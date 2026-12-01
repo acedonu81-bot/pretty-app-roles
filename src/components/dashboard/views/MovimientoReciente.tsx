@@ -11,7 +11,8 @@ import { logEvent } from '@/lib/track';
 // últimas solicitudes y ofertas REALES de los últimos 14 días (servicio, lugar
 // y hace cuánto, nunca nombre ni contacto). Sin datos no se pinta nada: nada
 // inventado. Los datos vienen de la función actividad_reciente_panel_v2.
-// 30 nov 2026: 'contacto' = cliente y profesional ya se han escrito los dos, y
+// 30 nov 2026: 'contacto' = cliente y profesional ya se han escrito los dos (1 dic: el
+// texto dice "ya están hablando", no "contacto cerrado", que sonaba a trato hecho), y
 // cada solicitud se abre para ver lo que piden (sin datos del cliente) con la
 // invitación a Premium, que recibe las solicitudes de su zona por delante.
 type Detalle = { fecha?: string; personas?: string; horario?: string; musica?: string; evento?: string };
@@ -164,7 +165,7 @@ const MovimientoReciente = () => {
           const texto = f.tipo === 'oferta'
             ? `Nueva oferta de organizador: ${servicio}`
             : f.tipo === 'contacto'
-              ? `Contacto cerrado por ambas partes: ${servicioCorto(f.servicio)}`
+              ? `Cliente y ${servicioCorto(f.servicio)} ya están hablando`
               : `Nueva solicitud de ${servicioCorto(f.servicio)}${f.detalle?.evento ? ` para ${articulo(f.detalle.evento)} ${f.detalle.evento.toLowerCase()}` : ''}`;
           const clicable = f.tipo === 'solicitud' && !!f.detalle;
           const contenido = (
