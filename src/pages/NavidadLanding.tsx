@@ -105,6 +105,11 @@ export default function NavidadLanding() {
               Las cenas de empresa y las fiestas de diciembre se cierran con semanas de antelación y las fechas de Reyes se llenan pronto. Pide tu fecha cuanto antes y compara perfiles.
               Para organizar una cena de empresa, tienes <a className="font-bold underline" href="/blog/como-organizar-fiesta-de-empresa">la guía para organizar una fiesta de empresa</a>.
             </p>
+            <ul className="mt-3 space-y-1 text-sm">
+              <li><a className="font-bold underline" style={{ color: '#8B6A00' }} href="/blog/precio-reyes-magos-domicilio">Cuánto cuesta contratar a los Reyes Magos</a></li>
+              <li><a className="font-bold underline" style={{ color: '#8B6A00' }} href="/blog/papa-noel-para-empresas">Papá Noel para empresas: precios e ideas</a></li>
+              <li><a className="font-bold underline" style={{ color: '#8B6A00' }} href="/blog/que-contratar-cena-navidad-empresa-madrid">Qué contratar para la cena de Navidad de empresa en Madrid</a></li>
+            </ul>
           </section>
         </main>
         <FooterPublic />

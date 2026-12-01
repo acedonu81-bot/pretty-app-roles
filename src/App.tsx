@@ -278,6 +278,9 @@ const BlogMaquillajeEventos = lazy(() => import("./pages/BlogMaquillajeEventos")
 const BlogPeluqueriaEventos = lazy(() => import("./pages/BlogPeluqueriaEventos"));
 const BlogSaxofonistaBodas = lazy(() => import("./pages/BlogSaxofonistaBodas"));
 const BlogAnimadoresComunionPrecio = lazy(() => import("./pages/BlogAnimadoresComunionPrecio"));
+const BlogPrecioReyesMagos = lazy(() => import("./pages/BlogPrecioReyesMagos"));
+const BlogPapaNoelEmpresas = lazy(() => import("./pages/BlogPapaNoelEmpresas"));
+const BlogCenaNavidadEmpresaMadrid = lazy(() => import("./pages/BlogCenaNavidadEmpresaMadrid"));
 const BlogCuartetoCuerdaPrecio = lazy(() => import("./pages/BlogCuartetoCuerdaPrecio"));
 const BlogEventoEmpresaIdeas = lazy(() => import("./pages/BlogEventoEmpresaIdeas"));
 const BlogMagoPrecioEventos = lazy(() => import("./pages/BlogMagoPrecioEventos"));
@@ -837,6 +840,9 @@ const App = () => (
             <Route path="/blog/peluqueria-domicilio-eventos-precio" element={<BlogPeluqueriaEventos />} />
             <Route path="/blog/saxofonista-para-bodas-precio" element={<BlogSaxofonistaBodas />} />
             <Route path="/blog/animadores-comunion-precio" element={<BlogAnimadoresComunionPrecio />} />
+            <Route path="/blog/precio-reyes-magos-domicilio" element={<BlogPrecioReyesMagos />} />
+            <Route path="/blog/papa-noel-para-empresas" element={<BlogPapaNoelEmpresas />} />
+            <Route path="/blog/que-contratar-cena-navidad-empresa-madrid" element={<BlogCenaNavidadEmpresaMadrid />} />
             <Route path="/blog/cuarteto-cuerda-boda-precio" element={<BlogCuartetoCuerdaPrecio />} />
             <Route path="/blog/ideas-eventos-empresa-originales" element={<BlogEventoEmpresaIdeas />} />
             <Route path="/blog/mago-precio-eventos-espana" element={<BlogMagoPrecioEventos />} />

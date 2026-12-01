@@ -39,6 +39,8 @@ const ROLES_POR_SERVICIO: Record<string, string[]> = {
   'Camareros / catering': ['catering', 'staff', 'camarero'],
   'Food truck': ['food-truck'],
   'Animación': ['animador'],
+  // Rol 'navidad' (Especial Navidad: Reyes Magos, Baltasar, Papá Noel); 1 dic 2026.
+  'Papá Noel / Reyes Magos': ['navidad', 'animador'],
   'Azafatas': ['azafata'],
   'Limpieza': ['limpieza'],
   'Alquiler de equipo': ['alquiler'],
@@ -55,6 +57,7 @@ const ULTIMO_DATO: Record<string, string> = {
   'Camareros / catering': 'Si es comida, bebida o las dos, y cuántos servicios',
   'Food truck': 'Qué tipo de comida te gustaría',
   'Animación': 'Edad de los asistentes',
+  'Papá Noel / Reyes Magos': 'Si quieres Papá Noel, Reyes Magos o los dos, y cuántos niños habrá',
   'Alquiler de equipo': 'Qué equipo necesitas',
 };
 
