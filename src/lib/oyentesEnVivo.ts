@@ -3,8 +3,6 @@
 // canal del DJ. Si el DJ ya está dentro o entra después, AvisoOyentes lo ve.
 // Sin tabla ni migración: la presencia desaparece sola al pausar o cerrar.
 
-import { idVisitante } from '@/lib/escuchas';
-
 export const canalOyentes = (djUserId: string) => `oyentes:${djUserId}`;
 
 type Canal = { quitar: () => void; usos: number };
@@ -16,10 +14,11 @@ const abrir = async (djUserId: string): Promise<Canal> => {
   // páginas) y el cliente de Supabase no cabe en el chunk principal.
   const { supabase } = await import('@/integrations/supabase/client');
   const { data } = await supabase.auth.getSession();
-  // Clave = usuario si hay sesión (para que el DJ no se avise a sí mismo).
-  const clave = data.session?.user?.id ?? idVisitante();
   // El DJ escuchándose a sí mismo no avisa (y no choca con su propio canal).
-  if (clave === djUserId) return { quitar: () => {}, usos: 0 };
+  if (data.session?.user?.id === djUserId) return { quitar: () => {}, usos: 0 };
+  // Clave aleatoria por escucha: el canal es público y no debe revelar quién
+  // escucha (ni su usuario ni su id de visitante), solo cuántos.
+  const clave = crypto.randomUUID();
   const canal = supabase.channel(canalOyentes(djUserId), { config: { presence: { key: clave } } });
   canal.subscribe(estado => {
     if (estado === 'SUBSCRIBED') canal.track({ desde: new Date().toISOString() });

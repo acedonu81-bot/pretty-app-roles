@@ -11,6 +11,7 @@ import { canalOyentes, contarOyentes } from '@/lib/oyentesEnVivo';
  */
 const AvisoOyentes = ({ userId }: { userId: string }) => {
   const ultimo = useRef(0);
+  const ultimoAviso = useRef(0);
 
   useEffect(() => {
     const canal = supabase.channel(canalOyentes(userId), { config: { presence: { key: userId } } });
@@ -18,9 +19,13 @@ const AvisoOyentes = ({ userId }: { userId: string }) => {
       .on('presence', { event: 'sync' }, () => {
         const n = contarOyentes(canal.presenceState() as Record<string, unknown[]>, userId);
         // Solo cuando aparece alguien nuevo; al irse no se avisa.
-        if (n > ultimo.current) {
+        // Como mucho un aviso cada 2 minutos y cifra tope: el canal es público
+        // y no se fía de lo que llega (solo es un aviso, nunca un dato).
+        if (n > ultimo.current && Date.now() - ultimoAviso.current > 120_000) {
+          ultimoAviso.current = Date.now();
+          const cifra = n > 20 ? 21 : n;
           toast(
-            n === 1 ? 'Alguien está escuchando tu sesión ahora mismo' : `${n} personas están escuchando tus sesiones ahora mismo`,
+            cifra === 1 ? 'Alguien está escuchando tu sesión ahora mismo' : `${cifra > 20 ? 'Más de 20' : cifra} personas están escuchando tus sesiones ahora mismo`,
             { description: 'Lo están oyendo en XPEAK en este momento.', duration: 8000 },
           );
         }
