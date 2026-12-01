@@ -69,6 +69,7 @@ vi.mock('@/components/FuegosArtificiales', () => ({ default: () => null }));
 vi.mock('@/components/halloween/HalloweenPanel', () => ({ default: () => null }));
 vi.mock('@/components/movember/Movember', () => ({ MovemberFranja: () => null }));
 vi.mock('@/components/dia25n/Dia25N', () => ({ Franja25N: () => null }));
+vi.mock('@/components/navidad/Navidad', () => ({ FranjaNavidad: () => null }));
 vi.mock('@/components/dashboard/OnboardingTour', () => ({ default: () => null }));
 vi.mock('@/components/dashboard/ConsejosPanel', () => ({ default: () => null }));
 vi.mock('@/components/dashboard/SupportChat', () => ({ default: () => null }));

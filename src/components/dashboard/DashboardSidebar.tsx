@@ -16,6 +16,8 @@ import { concursoActivo } from '@/lib/concursoMadrid';
 import { halloweenActivo } from '@/lib/halloween';
 import { movemberActivo } from '@/lib/movember';
 import { dia25nActivo } from '@/lib/dia25n';
+import { navidadActiva } from '@/lib/navidad';
+import { Estrella } from '@/components/navidad/Navidad';
 import { Lazo } from '@/components/dia25n/Dia25N';
 import { Bigote } from '@/components/movember/Movember';
 import { SombreroBruja } from '@/components/halloween/HalloweenHero';
@@ -383,9 +385,13 @@ export const DashboardSidebarInner = ({ activeView, onViewChange, forceExpanded,
                 </span>
               ) : dia25nActivo() ? (
                 <><Lazo ancho={13} className="inline-block align-[-3px] mr-1.5" />X</>
+              ) : navidadActiva() ? (
+                <span className="relative inline-block">
+                  <Estrella ancho={14} className="absolute left-1/2 -translate-x-1/2 -top-[10px]" />X
+                </span>
               ) : 'X'}<span className="text-gradient group-data-[collapsible=icon]:hidden">PEAK</span>
             </h2>
-            <p className="text-[0.75rem] mt-1 tracking-[0.14em] uppercase font-extrabold group-data-[collapsible=icon]:hidden" style={{ color: halloweenActivo() ? '#E0650C' : dia25nActivo() ? '#5B2DA8' : movemberActivo() ? '#8B6A00' : 'rgba(10,9,8,0.35)' }}>{halloweenActivo() ? 'Semana de Halloween' : dia25nActivo() ? '25N · Contra la violencia de género' : movemberActivo() ? 'Movember' : 'España · Directorio Profesional'}</p>
+            <p className="text-[0.75rem] mt-1 tracking-[0.14em] uppercase font-extrabold group-data-[collapsible=icon]:hidden" style={{ color: halloweenActivo() ? '#E0650C' : dia25nActivo() ? '#5B2DA8' : navidadActiva() ? '#1E4634' : movemberActivo() ? '#8B6A00' : 'rgba(10,9,8,0.35)' }}>{halloweenActivo() ? 'Semana de Halloween' : dia25nActivo() ? '25N · Contra la violencia de género' : navidadActiva() ? 'Navidad · Nochevieja · Reyes' : movemberActivo() ? 'Movember' : 'España · Directorio Profesional'}</p>
           </a>
           {!forceExpanded && <SidebarCollapseToggle />}
         </div>

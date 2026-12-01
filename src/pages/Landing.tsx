@@ -4,6 +4,8 @@ import { concursoActivo } from '@/lib/concursoMadrid';
 import { halloweenActivo } from '@/lib/halloween';
 import { movemberActivo } from '@/lib/movember';
 import { dia25nActivo } from '@/lib/dia25n';
+import { navidadActiva, faseNavidad } from '@/lib/navidad';
+import { HeroNavidad, Estrella } from '@/components/navidad/Navidad';
 import { Cinta25N, Bloque25N, Lazo } from '@/components/dia25n/Dia25N';
 import { MovemberPastilla, MovemberCinta, Bigote } from '@/components/movember/Movember';
 import HalloweenHero, { SombreroBruja } from '@/components/halloween/HalloweenHero';
@@ -530,6 +532,7 @@ const Landing = () => {
   const halloween = halloweenActivo();
   const movember = movemberActivo();
   const dia25n = dia25nActivo();
+  const navidad = navidadActiva();
   const navigate = useNavigate();
   const [showParticular, setShowParticular] = useState(false);
   const { user, loading: authLoading } = useAuth();
@@ -717,6 +720,10 @@ const Landing = () => {
               </span>
             ) : dia25n ? (
               <><Lazo ancho={13} className="inline-block align-[-3px] mr-1.5" />X</>
+            ) : navidad ? (
+              <span className="relative inline-block">
+                <Estrella ancho={15} className="absolute left-1/2 -translate-x-1/2 -top-[11px]" />X
+              </span>
             ) : 'X'}<span className="text-gradient">PEAK</span>
           </button>
           <LandingMegaMenu onParticular={() => setShowParticular(true)} />
@@ -821,6 +828,7 @@ const Landing = () => {
             hidrata, el navegador tarda de más en marcarlo como "pintado". */}
         {movember && !concursoEnCurso && <MovemberCinta />}
         {dia25n && !concursoEnCurso && <Cinta25N />}
+        {navidad && !concursoEnCurso && <HeroNavidad fase={faseNavidad()} onPedir={() => setShowParticular(true)} />}
         <h1
             aria-label="Los mejores profesionales para tu evento en España: DJ, fotógrafo, camareros y staff verificados"
             className={`${concursoEnCurso ? 'sr-only' : 'text-3xl sm:text-5xl md:text-8xl font-black mb-3 md:mb-7 max-w-5xl mx-auto tracking-tight text-center font-display'}`}

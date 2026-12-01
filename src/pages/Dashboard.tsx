@@ -95,6 +95,8 @@ import { movemberActivo } from '@/lib/movember';
 import { MovemberFranja } from '@/components/movember/Movember';
 import { dia25nActivo } from '@/lib/dia25n';
 import { Franja25N } from '@/components/dia25n/Dia25N';
+import { navidadActiva } from '@/lib/navidad';
+import { FranjaNavidad } from '@/components/navidad/Navidad';
 
 const PROFILE_VIEWS = new Set(['profile', 'ficha', 'stats']);
 
@@ -877,6 +879,7 @@ const DashboardPanel = () => {
           <HalloweenPanel isEmpresario={profileRole === 'empresario'} onViewChange={handleViewChange} />
           {movemberActivo() && <MovemberFranja />}
           {dia25nActivo() && <Franja25N />}
+          {navidadActiva() && <FranjaNavidad esOrganizador={profileRole === 'empresario'} onAccion={profileRole === 'empresario' ? goToOfertasFlashBooking : () => handleViewChange('profile')} />}
           <NuevaOfertaBanner userId={user?.id} isEmpresario={profileRole === 'empresario'} oculto={activeView === 'flashbooking'} onVer={d => (d === 'solicitudes' ? goToSolicitudesFlashBooking() : goToOfertasFlashBooking())} />
           <ProfileIncompleteBanner onNavigate={handleViewChange} activeView={activeView} />
           <BannerPlanes onVer={() => handleViewChange('subscription')} activeView={activeView} />
