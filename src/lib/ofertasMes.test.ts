@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { avisoOfertasMes, ofertasMesDesdeBD, sinOfertasEsteMes } from './ofertasMes';
+import { avisoOfertasMes, ofertasMesDesdeBD, sinOfertasEsteMes, soloConPlan } from './ofertasMes';
 
 describe('Una oferta al mes en el nivel base', () => {
   it('sin fila o sin tope no avisa de nada', () => {
@@ -23,5 +23,13 @@ describe('Una oferta al mes en el nivel base', () => {
 
   it('una fila con campos nulos cuenta como sin gastar y sin tope', () => {
     expect(ofertasMesDesdeBD({ limite: null, usadas: null })).toEqual({ limite: null, usadas: 0 });
+  });
+
+  it('DJ base de Madrid (tope 0): ve la oferta pero no puede apuntarse', () => {
+    const o = ofertasMesDesdeBD({ limite: 0, usadas: 0 });
+    expect(sinOfertasEsteMes(o)).toBe(true);
+    expect(soloConPlan(o)).toBe(true);
+    expect(avisoOfertasMes(o)).toMatch(/En Madrid, para apuntarte a ofertas necesitas un plan/);
+    expect(soloConPlan({ limite: 1, usadas: 1 })).toBe(false);
   });
 });

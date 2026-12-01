@@ -4,7 +4,7 @@
 //
 // Solo figura lo que EXISTE y funciona. Ventajas decididas pero aún sin construir
 // (no se anuncian hasta que existan; al construirlas, se añaden aquí y a "Mi plan"):
-//   avisos por WhatsApp de trabajo y Flash con adelanto (salen como "Próximamente",
+//   avisos por WhatsApp (solo Premium) y Flash con adelanto (salen como "Próximamente",
 //   ver proximamente()), verificación ampliada y sorteos (manuales), referidos.
 // DESCARTADOS (18 nov 2026, Daniel): ficha con vídeo de fondo y links de sesión.
 //
@@ -118,9 +118,12 @@ export function listaVentajas(plan: Plan, o: Oficios, opciones: { cobros?: boole
 // 2026). No se vende ni se anuncia como plan; es lo que tiene sin pagar. Los límites son
 // los de limites_de('free') en la BD: 6 fotos y vídeos, 3 sets.
 export const BASE = { fotos: 6, sets: 3 };
-export function listaBase(o: Oficios): string[] {
+// soloVerOfertas: DJ de Madrid en nivel base (1 dic 2026), ve las ofertas pero no se apunta.
+export function listaBase(o: Oficios, opciones: { soloVerOfertas?: boolean } = {}): string[] {
   const out = ['Perfil verificado en el directorio, con mensajes y reseñas'];
-  if (o.flash) out.push('Ofertas Flash Booking: trabajos urgentes al momento');
+  if (o.flash) out.push(opciones.soloVerOfertas
+    ? 'Ves las ofertas Flash Booking (en Madrid, para apuntarte necesitas un plan)'
+    : 'Ofertas Flash Booking: 1 al mes');
   out.push('Visitas a tu ficha este mes', `Portafolio de ${BASE.fotos} fotos y vídeos`);
   if (o.musica) out.push(`Hasta ${BASE.sets} sets en tu perfil`);
   out.push('Concursos de XPEAK');
@@ -132,10 +135,11 @@ export function listaBase(o: Oficios): string[] {
 export function proximamente(plan: Plan, o: Oficios): string[] {
   const out: string[] = [];
   if (plan === 'starter') {
-    // Comunes a los dos planes: en Premium ya van dentro de "Todo lo de Profesional".
-    out.push('Avisos por WhatsApp de mensajes, solicitudes y ofertas');
     if (o.flash) out.push('Flash Booking con adelanto');
   } else if (plan === 'business') {
+    // WhatsApp solo en Premium (1 dic 2026, Daniel): Profesional recibe Flash en la app;
+    // Premium, además, por WhatsApp.
+    out.push('Avisos por WhatsApp de mensajes, solicitudes y ofertas Flash');
     if (o.flash) out.push('Flash Booking con el mayor adelanto');
     out.push('Tu directo se ve en vídeo en el Inicio de XPEAK, no solo como aviso');
   }

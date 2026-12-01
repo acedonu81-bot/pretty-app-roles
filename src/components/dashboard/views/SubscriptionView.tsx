@@ -7,6 +7,8 @@ import AvisoBlackFriday from '@/components/AvisoBlackFriday';
 import { useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { CheckCircle, Clock, Lock } from 'lucide-react';
 import { useProfile } from '@/hooks/useProfile';
+import { useOfertasMes } from '@/hooks/useOfertasMes';
+import { soloConPlan } from '@/lib/ofertasMes';
 import { isNative } from '@/lib/capacitor';
 import { iniciarPago, abrirPortal, leerMiSuscripcion, cobrosActivos, type Ciclo, type MiSuscripcion, type PlanPago } from '@/lib/pagos';
 import { logEvent } from '@/lib/track';
@@ -144,6 +146,8 @@ const SubscriptionView = () => {
   const efectivo = useMiPlan(profileId);
   const sinPagar = tier !== 'starter' && planDe(tier) !== 'business';
   const esBase = sinPagar && efectivo === 'free';
+  // DJ base de Madrid: ve las ofertas pero no puede apuntarse (1 dic 2026).
+  const ofertasMes = useOfertasMes(esBase ? profileId : null);
   const esFundador = sinPagar && efectivo === 'starter';
   const titulo = !sinPagar ? (NOMBRE[tier] ?? 'Premium') : esBase ? 'Nivel base' : 'Profesional';
 
@@ -204,7 +208,7 @@ const SubscriptionView = () => {
         <div className="max-w-lg mx-auto rounded-2xl p-6 mb-8" style={{ background: 'rgba(212,175,55,0.05)', border: '1px solid rgba(212,175,55,0.2)' }}>
           <p className="text-sm font-bold mb-4" style={{ color: '#222' }}>Incluido en tu cuenta</p>
           {esBase
-            ? <Lista items={listaBase(oficios)} />
+            ? <Lista items={listaBase(oficios, { soloVerOfertas: soloConPlan(ofertasMes) })} />
             : <Lista items={ventajas(tier === 'business' ? 'business' : 'starter')} proximos={proximamente(planDe(tier), oficios)} />}
         </div>
       )}

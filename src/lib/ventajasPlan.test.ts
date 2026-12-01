@@ -89,10 +89,10 @@ describe('qué ve cada oficio', () => {
     expect([ventajasDe('starter').directosMes, ventajasDe('business').directosMes]).toEqual([1, 5]);
   });
 
-  it('próximamente: WhatsApp en Profesional (Premium lo hereda sin repetirlo); Facebook ya existe; el directo en vídeo solo en Premium', () => {
-    const wa = 'Avisos por WhatsApp de mensajes, solicitudes y ofertas';
-    expect(proximamente('starter', oficiosDe(['dj']))).toContain(wa);
-    expect(proximamente('business', oficiosDe(['dj']))).not.toContain(wa);
+  it('próximamente: WhatsApp SOLO en Premium (1 dic); Facebook ya existe; el directo en vídeo solo en Premium', () => {
+    const wa = 'Avisos por WhatsApp de mensajes, solicitudes y ofertas Flash';
+    expect(proximamente('business', oficiosDe(['dj']))).toContain(wa);
+    expect(proximamente('starter', oficiosDe(['dj'])).join('|')).not.toMatch(/WhatsApp/);
     for (const p of ['starter', 'business'] as const) expect(proximamente(p, oficiosDe(['dj'])).join('|')).not.toMatch(/Facebook/);
     expect(proximamente('business', oficiosDe(['dj']))).toContain('Tu directo se ve en vídeo en el Inicio de XPEAK, no solo como aviso');
     expect(proximamente('starter', oficiosDe(['dj'])).join('|')).not.toMatch(/en vídeo/);
@@ -154,10 +154,15 @@ describe('nivel base (sin pagar y sin ser fundador, tras el lanzamiento)', () =>
     const dj = listaBase(oficiosDe(['dj']));
     expect(dj).toContain('Portafolio de 6 fotos y vídeos');
     expect(dj).toContain('Hasta 3 sets en tu perfil');
-    expect(dj).toContain('Ofertas Flash Booking: trabajos urgentes al momento');
+    expect(dj).toContain('Ofertas Flash Booking: 1 al mes');
     expect(dj).toContain('Visitas a tu ficha este mes');
     const mago = listaBase(oficiosDe(['mago'])).join('|');
     expect(mago).not.toMatch(/sets|Flash/);
+  });
+  it('DJ de Madrid en base: ve las ofertas pero se le dice que necesita plan', () => {
+    const dj = listaBase(oficiosDe(['dj']), { soloVerOfertas: true }).join('|');
+    expect(dj).toMatch(/en Madrid, para apuntarte necesitas un plan/);
+    expect(dj).not.toMatch(/1 al mes/);
   });
   it('no promete lo que es de pago', () => {
     expect(listaBase(oficiosDe(['dj'])).join('|')).not.toMatch(/Instagram|TikTok|sorteos|publicaci|directos? al mes|Estadísticas/i);

@@ -991,7 +991,10 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
               tramo. Solo informa de con qué empieza y cuándo se empieza a pagar. */}
           {step === 1 && selectedRole !== 'empresario' && cobrosActivos() && (
             <p className="text-center text-xs leading-snug mt-2" style={{ color: '#4b5563' }}>
-              Empiezas con el nivel base: 1 oferta Flash al mes y 6 fotos. No pagas nada ahora; con Profesional (desde 6,99 €/mes) todo sin tope.{' '}
+              {/* DJ de Madrid (o sin ciudad): sin plan ve las ofertas pero no se apunta (1 dic 2026). */}
+              {selectedRole === 'dj' && (!city || city === 'Otra ciudad' || /madrid/i.test(city))
+                ? 'Empiezas con el nivel base: perfil y 6 fotos. En Madrid, para apuntarte a ofertas Flash necesitas un plan (Profesional, desde 6,99 €/mes).'
+                : 'Empiezas con el nivel base: 1 oferta Flash al mes y 6 fotos. No pagas nada ahora; con Profesional (desde 6,99 €/mes) todo sin tope.'}{' '}
               {esBlackFriday() && !isNative && <strong>Black Friday hasta el 30 nov: 35 % menos el primer año del plan anual.{' '}</strong>}
               <a href="/precios" target="_blank" rel="noopener noreferrer" className="font-bold underline"
                 onClick={() => track('plan_base_alta_ver_planes')}>

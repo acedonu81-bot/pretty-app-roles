@@ -16,7 +16,7 @@ import type { Profile } from '@/data/profiles';
 import { EVENTO_INTERESADOS } from '@/hooks/useInteresadosPendientes';
 import { pideDeTodo, noEncajaEnDeTodo, listarEstilos } from '@/lib/estilosOferta';
 import { useOfertasMes } from '@/hooks/useOfertasMes';
-import { avisoOfertasMes, sinOfertasEsteMes } from '@/lib/ofertasMes';
+import { avisoOfertasMes, sinOfertasEsteMes, soloConPlan, MENSAJE_MADRID_SIN_PLAN } from '@/lib/ofertasMes';
 import { track } from '@/lib/track';
 import { isPushSupported, isPushSubscribed, requestPushPermission } from '@/lib/pushNotifications';
 
@@ -159,7 +159,7 @@ const EventRequestsSection = ({ foco, onMessage }: EventRequestsSectionProps = {
   useEffect(() => {
     if (!avisoOfertas || avisoRegistrado.current) return;
     avisoRegistrado.current = true;
-    track('plan_base_aviso_visto', { estado: sinOfertas ? 'sin_oferta' : 'con_oferta' });
+    track('plan_base_aviso_visto', { estado: soloConPlan(ofertasMes) ? 'madrid' : sinOfertas ? 'sin_oferta' : 'con_oferta' });
   }, [avisoOfertas, sinOfertas]);
 
   const [form, setForm] = useState({
@@ -577,6 +577,12 @@ const EventRequestsSection = ({ foco, onMessage }: EventRequestsSectionProps = {
       if ((error as { code?: string }).code === '23505') {
         setApplied(a => ({ ...a, [req.id]: { responseId: '', chosenAt: null } }));
         toast.info('Ya te habías apuntado a esta oferta.');
+        return;
+      }
+      if (String((error as { message?: string }).message ?? '').includes('limite_ofertas_mes_madrid')) {
+        track('plan_base_tope', { origen: 'intento_madrid' });
+        setOfertasRecarga(n => n + 1);
+        toast.info(MENSAJE_MADRID_SIN_PLAN);
         return;
       }
       if (String((error as { message?: string }).message ?? '').includes('limite_ofertas_mes')) {
@@ -1319,7 +1325,7 @@ const EventRequestsSection = ({ foco, onMessage }: EventRequestsSectionProps = {
                             <p className="text-xs leading-snug px-3 py-2 rounded-xl" style={{ background: sinOfertas ? 'rgba(212,175,55,0.14)' : 'rgba(0,0,0,0.04)', color: '#444', border: sinOfertas ? '1px solid rgba(212,175,55,0.45)' : 'none' }}>
                               {avisoOfertas}{' '}
                               <a href="/dashboard?view=subscription" className="font-bold underline"
-                                onClick={() => track('plan_base_ver_planes', { origen: sinOfertas ? 'tope' : 'aviso' })}>
+                                onClick={() => track('plan_base_ver_planes', { origen: soloConPlan(ofertasMes) ? 'madrid' : sinOfertas ? 'tope' : 'aviso' })}>
                                 Ver planes
                               </a>
                             </p>
@@ -1330,7 +1336,7 @@ const EventRequestsSection = ({ foco, onMessage }: EventRequestsSectionProps = {
                             disabled={applying === req.id || sinOfertas}
                             className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-all hover:scale-105 disabled:opacity-60"
                             style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000' }}>
-                            <Send size={11} /> {applying === req.id ? 'Enviando…' : 'Me interesa esta oferta'}
+                            <Send size={11} /> {applying === req.id ? 'Enviando…' : soloConPlan(ofertasMes) ? 'Necesitas un plan para apuntarte' : 'Me interesa esta oferta'}
                           </button>
                         </div>
                       )}
