@@ -2009,8 +2009,12 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         ['Descripción', d.event_description],
         ['Caché acordado', d.agreed_price ? `${d.agreed_price}€` : '—'],
       ])}
-      ${btn('Ver solicitud en XPEAK →', 'https://xpeak.es/dashboard?view=flashbooking&tab=solicitudes')}
-      <p style="color:#4b5563;font-size:13px;line-height:1.6;text-align:center">Acepta o rechaza la solicitud desde tu panel de Flash Booking. Su teléfono y email se verán cuando aceptes; antes, todo por el chat de XPEAK.</p>`),
+      ${d.solo_con_plan === true
+        // DJ base de Madrid (1 dic 2026): la ve, pero para contestar necesita un plan.
+        ? `<p style="color:#0a0908;font-size:14px;line-height:1.6;text-align:center;background:#FBF3DD;border-radius:10px;padding:12px;margin:0 0 14px">Este cliente está buscando DJ ahora. <strong>En Madrid, para contestar a los clientes necesitas un plan.</strong> Con Profesional contestas a todas las solicitudes que te lleguen.</p>
+      ${btn('Ver planes y contestar →', 'https://xpeak.es/dashboard?view=subscription')}`
+        : `${btn('Ver solicitud en XPEAK →', 'https://xpeak.es/dashboard?view=flashbooking&tab=solicitudes')}
+      <p style="color:#4b5563;font-size:13px;line-height:1.6;text-align:center">Acepta o rechaza la solicitud desde tu panel de Flash Booking. Su teléfono y email se verán cuando aceptes; antes, todo por el chat de XPEAK.</p>`}`),
   }),
 
   // Recordatorio al profesional de una solicitud Flash Booking sin responder
