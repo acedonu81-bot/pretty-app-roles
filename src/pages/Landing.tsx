@@ -894,7 +894,6 @@ const Landing = () => {
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => {
-                  if (typeof window !== 'undefined' && (window as any).fbq) (window as any).fbq('track', 'Lead');
                   navigate('/auth?mode=register&role=empresario');
                 }}
                 className="relative flex flex-col items-start justify-center gap-1 px-5 py-6 rounded-2xl text-left transition-all overflow-hidden"
@@ -912,7 +911,6 @@ const Landing = () => {
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => {
-                  if (typeof window !== 'undefined' && (window as any).fbq) (window as any).fbq('track', 'Lead');
                   navigate('/auth?mode=register&role=profesional');
                 }}
                 className="relative flex flex-col items-start justify-center gap-1 px-5 py-6 rounded-2xl text-left transition-all overflow-hidden"

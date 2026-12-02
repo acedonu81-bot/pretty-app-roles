@@ -7,6 +7,7 @@ import CamposPersonasHorario from '@/components/CamposPersonasHorario';
 import { useEsOrganizador } from '@/hooks/useEsOrganizador';
 import AvisoNecesitaOrganizador from '@/components/AvisoNecesitaOrganizador';
 import { llevaAtraccionConRiesgo } from '@/lib/constants';
+import { metaLead } from '@/lib/metaPixel';
 
 interface Props {
   professionalName: string;
@@ -84,7 +85,7 @@ export default function PublicContactModal({ professionalName, professionalUserI
 
       trackLead('contact_modal', { role: professionalRole ?? 'unknown' });
       logContactClick(professionalRole ?? 'desconocido');
-      if (typeof window !== 'undefined' && (window as any).fbq) (window as any).fbq('track', 'Contact');
+      metaLead('Contactar', professionalRole);
 
       // Aviso a admin (registro interno)
       supabase.functions.invoke('send-email', { body: { type: 'flash_booking', data: payload } })

@@ -9,6 +9,7 @@ import { faltanDatos, mensajeFaltan, hoyMadrid, detalleSolicitud } from '@/lib/s
 import CamposPersonasHorario from '@/components/CamposPersonasHorario';
 import { useEsOrganizador } from '@/hooks/useEsOrganizador';
 import AvisoNecesitaOrganizador from '@/components/AvisoNecesitaOrganizador';
+import { metaLead } from '@/lib/metaPixel';
 
 const EVENT_HOURS: Record<string, number> = {
   'Boda': 6, 'Comunión': 4, 'Evento corporativo': 5, 'Fiesta privada': 4,
@@ -92,7 +93,7 @@ const FlashBookingRequestModal = ({ professionalName, professionalRole, professi
 
     trackLead('flash_booking', { role: professionalRole || 'unknown' });
     void logEvent('flash_request', location.pathname, professionalRole || 'desconocido');
-    if (typeof window !== 'undefined' && (window as any).fbq) (window as any).fbq('track', 'Contact');
+    metaLead('Flash Booking', professionalRole);
 
     // Email a admin
     supabase.functions.invoke('send-email', { body: { type: 'flash_booking', data: payload } })

@@ -9,7 +9,8 @@ import { HelmetProvider } from "react-helmet-async";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import BlogTablaEnlaces from "@/components/BlogTablaEnlaces";
 import { XPeakToastProvider } from "@/lib/xpeak-toast";
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
+import { metaTrack } from "@/lib/metaPixel";
 // Fuera del bundle principal (límite de 300 KB): solo se descarga durante Halloween.
 const GuirnaldaLuces = lazy(() => import("@/components/halloween/GuirnaldaLuces"));
 const MovemberHilo = lazy(() => import("@/components/movember/MovemberHilo"));
@@ -440,6 +441,13 @@ const RastreadorDeRutas = () => {
   useEffect(() => {
     logPageView(location.pathname, location.search);
   }, [location.pathname, location.search]);
+  // PageView de Meta en cada cambio de ruta (SPA). El de la carga inicial ya
+  // lo manda index.html al iniciar el píxel, así que el primero se salta.
+  const primeraRuta = useRef(true);
+  useEffect(() => {
+    if (primeraRuta.current) { primeraRuta.current = false; return; }
+    metaTrack('PageView');
+  }, [location.pathname]);
   useEffect(() => {
     const handler = () => logPwaInstalled();
     window.addEventListener('appinstalled', handler);

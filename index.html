@@ -329,6 +329,8 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
+    // L3G Marketing (campaña Meta Ads, dic 2026) + el antiguo de XPEAK. Ver src/lib/metaPixel.ts
+    fbq('init', '1777331116663366');
     fbq('init', '2436920620126360');
     fbq('track', 'PageView');
     });</script>
@@ -355,9 +357,7 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PHXTFGXK"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=2436920620126360&ev=PageView&noscript=1"
-    /></noscript>
+    <!-- Sin <noscript> del píxel de Meta: se dispararía sin consentimiento de cookies. -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

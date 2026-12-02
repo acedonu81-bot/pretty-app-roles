@@ -5,6 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { faltanDatos, mensajeFaltan, detalleSolicitud, SERVICIO_ORGANIZA } from '@/lib/solicitudCompleta';
 import CamposPersonasHorario from '@/components/CamposPersonasHorario';
 import { normalizarTelefono } from '@/lib/telefonoSolicitud';
+import { metaLead } from '@/lib/metaPixel';
 
 /**
  * "Soy particular" de la landing (Ficha XDS 73,6, aprobada 11 oct 2026; reparto
@@ -127,7 +128,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
     setStatus('done');
     onEnviado?.();
     if (typeof window !== 'undefined') {
-      (window as any).fbq?.('track', 'Lead', { content_name: 'particular' });
+      metaLead('Solicitud particular', form.service);
       (window as any).gtag?.('event', 'generate_lead', { lead_type: 'particular', service: form.service });
       // Conversión de Google Ads (1 dic 2026): se cuenta al enviar, en la misma visita
       // del clic en el anuncio. La de /solicitud-confirmada llega desde el email, a

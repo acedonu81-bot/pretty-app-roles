@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Cookie, ChevronDown, ChevronUp } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { META_PIXEL_IDS } from '@/lib/metaPixel';
 
 const COOKIE_KEY = 'xpeak-cookie-consent';
 // Lo deja Auth.tsx al registrarse sin píxel de Meta cargado.
@@ -83,7 +84,7 @@ const CookieBanner = () => {
     n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
     t = b.createElement(e); t.async = true; t.src = v;
     s = b.getElementsByTagName(e)[0]; s.parentNode?.insertBefore(t, s);
-    n('init', '2436920620126360');
+    META_PIXEL_IDS.forEach(id => n('init', id));
     n('track', 'PageView');
   };
 
@@ -106,8 +107,11 @@ const CookieBanner = () => {
       // El alta se hizo sin píxel (el aviso ya no sale en /auth): se le
       // cuenta a Meta ahora que ha aceptado. Ver REGISTRO_PENDIENTE_META.
       try {
-        if (sessionStorage.getItem(REGISTRO_PENDIENTE_META)) {
-          (window as any).fbq?.('track', 'CompleteRegistration');
+        const pendiente = sessionStorage.getItem(REGISTRO_PENDIENTE_META);
+        if (pendiente) {
+          // Guarda el content_name del alta ('1' en sesiones antiguas).
+          if (pendiente === '1') (window as any).fbq?.('track', 'CompleteRegistration');
+          else (window as any).fbq?.('track', 'CompleteRegistration', { content_name: pendiente });
           sessionStorage.removeItem(REGISTRO_PENDIENTE_META);
         }
       } catch { /* sessionStorage bloqueado: sin efecto */ }
