@@ -120,9 +120,9 @@ function TarjetaSolicitud({ fila, onClose }: { fila: Fila; onClose: () => void }
           <div aria-hidden className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full"
             style={{ background: 'radial-gradient(circle, rgba(212,175,55,.35), transparent 70%)' }} />
           <div className="relative">
-            <div className="mb-1.5 text-[19px] font-extrabold" style={{ fontFamily: 'Syne, sans-serif', color: '#E9C766' }}>Llega antes que nadie</div>
+            <div className="mb-1.5 text-[19px] font-extrabold" style={{ fontFamily: 'Syne, sans-serif', color: '#E9C766' }}>Mira lo que piden de verdad</div>
             <p className="mb-3.5 max-w-[400px] text-[13.5px] leading-relaxed" style={{ color: 'rgba(255,253,247,.8)' }}>
-              Cuando una solicitud es de tu zona, con Premium te llega antes que al resto de profesionales.
+              Con Premium ves la solicitud entera y tienes prioridad en las solicitudes de tu zona.
             </p>
             <Link to="/dashboard?view=subscription" onClick={() => { void logEvent('cta_click', location.pathname, 'movimiento premium_cta'); onClose(); }}
               className="block w-full rounded-[10px] px-[18px] py-[11px] text-center text-sm font-extrabold sm:inline-block sm:w-auto"
@@ -140,6 +140,7 @@ const MovimientoReciente = () => {
   const [filas, setFilas] = useState<Fila[]>([]);
   const [abierta, setAbierta] = useState<Fila | null>(null);
   const [delMes, setDelMes] = useState(0);
+  const [actual, setActual] = useState(0);
 
   useEffect(() => {
     let vivo = true;
@@ -160,10 +161,21 @@ const MovimientoReciente = () => {
     return () => { vivo = false; };
   }, []);
 
+  // 2 dic 2026: en el Inicio, una sola fila que rota entre las últimas; el resto, en la
+  // página Movimiento (?view=movimiento). Con "reducir movimiento" no rota.
+  useEffect(() => {
+    if (filas.length < 2) return;
+    if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = window.setInterval(() => setActual(i => (i + 1) % filas.length), 5000);
+    return () => window.clearInterval(t);
+  }, [filas.length]);
+
   if (!filas.length) return null;
+  const visibles = [filas[actual % filas.length]];
 
   return (
     <section className="mb-6" aria-label="Movimiento reciente en XPEAK">
+      <div className="flex items-baseline justify-between gap-3">
       <h2 className="mb-2 text-xs font-bold tracking-widest uppercase" style={{ color: DORADO }}>
         Movimiento reciente
         {delMes >= 3 && (
@@ -172,8 +184,13 @@ const MovimientoReciente = () => {
           </span>
         )}
       </h2>
+      <Link to="/dashboard?view=movimiento" onClick={() => { void logEvent('cta_click', location.pathname, 'movimiento ver_todo'); }}
+        className="mb-2 inline-flex flex-shrink-0 items-center text-[13px] font-bold hover:underline" style={{ color: DORADO }}>
+        Ver todo →
+      </Link>
+      </div>
       <ul className="flex flex-col gap-1.5">
-        {filas.map((f, i) => {
+        {visibles.map((f, i) => {
           const servicio = f.servicio ? (ROLE_ES as Record<string, string>)[f.servicio] ?? f.servicio : 'un profesional';
           const texto = f.tipo === 'oferta'
             ? `Nueva oferta de organizador: ${servicio}`
@@ -197,7 +214,7 @@ const MovimientoReciente = () => {
           );
           const estilo = { background: '#FBF3DD', border: '1px solid rgba(212,175,55,0.35)', color: '#0a0908' };
           return (
-            <li key={`${f.tipo}-${f.creado}-${i}`}>
+            <li key={`${f.tipo}-${f.creado}-${i}`} className="motion-safe:[animation:nuevoFundido_.35s_ease-out]">
               {clicable ? (
                 <button type="button" onClick={() => { void logEvent('cta_click', location.pathname, 'movimiento ver_que_piden'); setAbierta(f); }}
                   className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition hover:brightness-[.98] focus-visible:outline focus-visible:outline-2"

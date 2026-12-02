@@ -1,5 +1,5 @@
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 const filas = [
@@ -15,11 +15,14 @@ vi.mock('@/integrations/supabase/client', () => ({
 import MovimientoReciente from './MovimientoReciente';
 
 describe('MovimientoReciente', () => {
-  it('solicitud clicable con lo que piden, sin datos del cliente, y contacto en marcha', async () => {
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('una sola fila (la más reciente), clicable, con Ver todo hacia la página', async () => {
     render(<MemoryRouter><MovimientoReciente /></MemoryRouter>);
     expect(await screen.findByText(/Nueva solicitud de DJ para una boda en Benicassim/)).toBeTruthy();
-    expect(screen.getByText(/Cliente y DJ ya están hablando en Madrid/)).toBeTruthy();
-    expect(screen.getAllByText('Ver qué piden →')).toHaveLength(1);
+    expect(document.querySelectorAll('section li')).toHaveLength(1);
+    expect(screen.queryByText(/Cliente y DJ ya están hablando/)).toBeNull();
+    expect(screen.getByRole('link', { name: /Ver todo/ }).getAttribute('href')).toBe('/dashboard?view=movimiento');
 
     fireEvent.click(screen.getByText('Ver qué piden →'));
     expect(await screen.findByText('10 sept 2027')).toBeTruthy();
@@ -27,12 +30,34 @@ describe('MovimientoReciente', () => {
     expect(screen.getByText('80 a 150')).toBeTruthy();
     expect(screen.getByText('Reggaetón y urbano')).toBeTruthy();
     expect(screen.getByText('Remember, disco y pachanga')).toBeTruthy();
-    // 2 dic 2026: que no parezca una solicitud propia con el contacto oculto.
     expect(document.body.textContent).toMatch(/Movimiento en XPEAK/);
     expect(document.body.textContent).not.toMatch(/Solicitud nueva/);
     expect(document.body.textContent).toMatch(/te llegan con aviso a Solicitudes/);
+    // 2 dic 2026: no se promete "te llega antes" (el adelanto aún no existe).
+    expect(document.body.textContent).not.toMatch(/antes que/);
+    expect(document.body.textContent).toMatch(/Mira lo que piden de verdad/);
     expect(screen.getByRole('link', { name: /Hazte Premium/ }).getAttribute('href')).toBe('/dashboard?view=subscription');
     expect(document.body.textContent).not.toMatch(/@|Maria/);
+  });
+
+  it('rota entre las últimas cada 5 s, salvo con reducir movimiento', async () => {
+    const mm = vi.spyOn(window, 'matchMedia').mockImplementation((q: string) => ({ matches: q.includes('reduce'), media: q, onchange: null,
+      addListener: vi.fn(), removeListener: vi.fn(), addEventListener: vi.fn(), removeEventListener: vi.fn(), dispatchEvent: vi.fn() }) as unknown as MediaQueryList);
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    render(<MemoryRouter><MovimientoReciente /></MemoryRouter>);
+    expect(await screen.findByText(/Benicassim/)).toBeTruthy();
+    act(() => { vi.advanceTimersByTime(6000); });
+    expect(screen.getByText(/Benicassim/)).toBeTruthy();
+    mm.mockRestore();
+  });
+
+  it('sin reducir movimiento, a los 5 s pasa a la siguiente', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    render(<MemoryRouter><MovimientoReciente /></MemoryRouter>);
+    expect(await screen.findByText(/Benicassim/)).toBeTruthy();
+    act(() => { vi.advanceTimersByTime(5100); });
+    expect(screen.getByText(/Cliente y DJ ya están hablando en Madrid/)).toBeTruthy();
+    expect(screen.queryByText(/Benicassim/)).toBeNull();
   });
 });
 
