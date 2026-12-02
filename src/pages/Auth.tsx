@@ -27,7 +27,7 @@ import CiudadBuscador from '@/components/CiudadBuscador';
 
 const ParticularRequestModal = lazy(() => import('@/components/ParticularRequestModal'));
 import { REGISTRO_PENDIENTE_META } from '@/components/CookieBanner';
-import { metaTrack, nombreRegistro } from '@/lib/metaPixel';
+import { metaTrack, esRegistroOrganizador } from '@/lib/metaPixel';
 import { Browser } from '@capacitor/browser';
 import { App as CapacitorApp } from '@capacitor/app';
 
@@ -808,9 +808,8 @@ const Auth = () => {
         logSignup(roleParam || 'pending');
         // Sin consentimiento de marketing no hay píxel: se apunta y el aviso
         // de cookies (que en /auth no sale) lo manda a Meta si acepta después.
-        const registroMeta = nombreRegistro(roleParam);
-        if (!metaTrack('CompleteRegistration', { content_name: registroMeta })) {
-          try { sessionStorage.setItem(REGISTRO_PENDIENTE_META, registroMeta); } catch { /* sin efecto */ }
+        if (esRegistroOrganizador(roleParam) && !metaTrack('CompleteRegistration', { content_name: 'Registro organizador' })) {
+          try { sessionStorage.setItem(REGISTRO_PENDIENTE_META, 'Registro organizador'); } catch { /* sin efecto */ }
         }
         if (typeof window !== 'undefined' && (window as any).ttq) {
           (window as any).ttq.identify({ email });

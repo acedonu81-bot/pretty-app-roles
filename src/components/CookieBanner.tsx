@@ -109,9 +109,7 @@ const CookieBanner = () => {
       try {
         const pendiente = sessionStorage.getItem(REGISTRO_PENDIENTE_META);
         if (pendiente) {
-          // Guarda el content_name del alta ('1' en sesiones antiguas).
-          if (pendiente === '1') (window as any).fbq?.('track', 'CompleteRegistration');
-          else (window as any).fbq?.('track', 'CompleteRegistration', { content_name: pendiente });
+          (window as any).fbq?.('track', 'CompleteRegistration', { content_name: 'Registro organizador' });
           sessionStorage.removeItem(REGISTRO_PENDIENTE_META);
         }
       } catch { /* sessionStorage bloqueado: sin efecto */ }

@@ -1,15 +1,15 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import { metaLead, metaTrack, nombreRegistro } from './metaPixel';
+import { metaLead, metaTrack, esRegistroOrganizador } from './metaPixel';
 
 describe('metaPixel', () => {
   afterEach(() => { delete (window as any).fbq; });
 
-  it('separa organizadores de profesionales', () => {
-    expect(nombreRegistro('empresario')).toBe('Registro organizador');
-    expect(nombreRegistro('particular')).toBe('Registro organizador');
-    expect(nombreRegistro('dj')).toBe('Registro profesional');
-    expect(nombreRegistro('profesional')).toBe('Registro profesional');
-    expect(nombreRegistro('')).toBe('Registro sin rol');
+  it('solo cuenta como registro el alta de organizadores', () => {
+    expect(esRegistroOrganizador('empresario')).toBe(true);
+    expect(esRegistroOrganizador('particular')).toBe(true);
+    expect(esRegistroOrganizador('dj')).toBe(false);
+    expect(esRegistroOrganizador('profesional')).toBe(false);
+    expect(esRegistroOrganizador('')).toBe(false);
   });
 
   it('sin píxel (sin consentimiento) no manda nada', () => {

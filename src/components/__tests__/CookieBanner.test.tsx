@@ -41,7 +41,7 @@ describe('CookieBanner', () => {
     act(() => { vi.advanceTimersByTime(2000); });
     fireEvent.click(screen.getByRole('button', { name: 'Aceptar' }));
     const cola = (window as any).fbq.queue.map((args: unknown[]) => Array.from(args));
-    expect(cola).toContainEqual(['track', 'CompleteRegistration']);
+    expect(cola).toContainEqual(['track', 'CompleteRegistration', { content_name: 'Registro organizador' }]);
     expect(sessionStorage.getItem(REGISTRO_PENDIENTE_META)).toBeNull();
   });
 

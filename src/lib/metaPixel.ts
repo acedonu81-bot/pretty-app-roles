@@ -20,15 +20,12 @@ export const metaTrack = (evento: string, params?: Record<string, unknown>): boo
 const ROLES_ORGANIZADOR = new Set(['empresario', 'organizador', 'particular']);
 
 /**
- * content_name del alta. L3G optimiza la campaña con «Registro organizador»;
- * el de profesionales va aparte para no mezclar las dos audiencias.
+ * Instrucciones de L3G: CompleteRegistration solo en el alta de organizadores
+ * (organizador, particular o empresa). Las altas de profesionales y las que
+ * aún no eligieron rol no se mandan, para no mezclar audiencias.
  */
-export const nombreRegistro = (rol: string): string => {
-  if (ROLES_ORGANIZADOR.has(rol)) return 'Registro organizador';
-  if (!rol || rol === 'pending') return 'Registro sin rol';
-  return 'Registro profesional';
-};
+export const esRegistroOrganizador = (rol: string): boolean => ROLES_ORGANIZADOR.has(rol);
 
-/** Solicitud enviada con éxito a un profesional (Flash Booking, «Contactar», particular). */
+/** Solicitud enviada con éxito a un profesional (Flash Booking o «Contactar» desde una ficha). */
 export const metaLead = (origen: string, categoria?: string | null) =>
   metaTrack('Lead', { content_name: origen, content_category: categoria || 'sin categoría' });
