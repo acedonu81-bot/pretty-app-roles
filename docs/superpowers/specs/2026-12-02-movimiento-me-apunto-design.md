@@ -13,7 +13,7 @@ Datos de los últimos 30 días: 8 solicitudes de particular; todas con 2 o menos
 Una solicitud de particular está **abierta a Premium** cuando:
 
 1. Han pasado 2 horas desde que se creó.
-2. Tiene menos de 3 "Sí, puedo" (estados `disponible`, `confirmed`, `accepted`, `completed`).
+2. Tiene menos de 5 "Sí, puedo" (estados `disponible`, `confirmed`, `accepted`, `completed`).
 3. El evento no ha pasado (fecha `YYYY-MM-DD` de hoy o futura; "Por confirmar" cuenta como no pasado).
 4. Quedan plazas: como mucho 3 profesionales apuntados así por solicitud.
 

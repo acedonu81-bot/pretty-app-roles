@@ -1,6 +1,7 @@
 -- 2 dic 2026: "Me apunto" en Movimiento reciente para Premium
 -- (docs/superpowers/specs/2026-12-02-movimiento-me-apunto-design.md).
--- Una solicitud de particular con menos de 3 "Sí, puedo" pasadas 2 horas se abre a los
+-- Una solicitud de particular con menos de 5 "Sí, puedo" pasadas 2 horas (que el cliente acabe
+-- con 5 opciones, como el reparto) se abre a los
 -- Premium de su oficio y su zona (150 km), hasta 3. Apuntarse crea su fila de la
 -- solicitud como si le hubiera llegado en el reparto: desde Solicitudes dice que puede con
 -- precio y el cliente lo recibe en la comparativa de siempre.
@@ -240,7 +241,7 @@ BEGIN
      GROUP BY o.rol
   LOOP
     v_ab := r.desde < now() - interval '2 hours' AND r.desde > now() - interval '30 days'
-            AND r.si < 3 AND r.via < 3 AND v_fecha_ok;
+            AND r.si < 5 AND r.via < 3 AND v_fecha_ok;
     v_alguna := v_alguna OR v_ab;
     IF v_rol IS NULL AND v_uid IS NOT NULL AND EXISTS (
          SELECT 1 FROM public.profiles pf

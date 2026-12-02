@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans. Steps use checkbox (`- [ ]`) syntax.
 
-**Goal:** que un Premium de la zona y del oficio pueda apuntarse desde Movimiento reciente a una solicitud de particular con menos de 3 "Sí, puedo" pasadas 2 horas.
+**Goal:** que un Premium de la zona y del oficio pueda apuntarse desde Movimiento reciente a una solicitud de particular con menos de 5 "Sí, puedo" pasadas 2 horas.
 
 **Architecture:** todo se decide en el servidor. `movimiento_filas` mete una clave opaca (id de la primera fila del grupo) en `detalle`; `movimiento_reciente_pagina` la quita siempre y devuelve una columna nueva `apunte jsonb` calculada por `movimiento_apunte(clave, nivel)`. `movimiento_apuntarme(clave)` revalida con bloqueo e inserta la fila del profesional (estado `pending`, `via_movimiento = true`). Desde ahí sigue el flujo existente: Solicitudes, "Sí, puedo" con precio, comparativa al cliente.
 
@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- 2 horas desde la creación; menos de 3 "Sí, puedo" (`disponible`, `confirmed`, `accepted`, `completed`); máximo 3 `via_movimiento` por solicitud; radio 150 km o misma ciudad; evento hoy o futuro ("Por confirmar" vale).
+- 2 horas desde la creación; menos de 5 "Sí, puedo" (`disponible`, `confirmed`, `accepted`, `completed`); máximo 3 `via_movimiento` por solicitud; radio 150 km o misma ciudad; evento hoy o futuro ("Por confirmar" vale).
 - Grupo de solicitud = `source = 'particular'` y mismo `created_by`, `event_date`, `event_location` (igual que `sol` en `movimiento_filas`).
 - La clave nunca sale en `detalle`; en `apunte` solo sale si `puede`.
 - Insertar con la marca de sesión `xpeak.via_movimiento = '1'`: con ella no saltan `flash_bookings_exige_datos`, `notify_new_flash_booking_trigger`, `trg_flash_booking_reply_notification` ni `trg_push_nueva_reserva_flash` (avisarían al cliente de un mensaje que no existe y exigirían perfil de organizador).
