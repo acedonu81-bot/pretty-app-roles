@@ -72,13 +72,13 @@ function TarjetaSolicitud({ fila, onClose }: { fila: Fila; onClose: () => void }
         <div className="px-5 pb-4 pt-5 pr-14 sm:px-7 sm:pb-5 sm:pt-6 sm:pr-14" style={{ borderBottom: '1px solid rgba(212,175,55,.25)', background: 'linear-gradient(180deg,#FBF3DD 0%,#FFFDF7 100%)' }}>
           <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[.14em]" style={{ color: DORADO }}>
             <span className="h-2 w-2 rounded-full" style={{ background: '#16a34a' }} />
-            Solicitud nueva{hace ? ` · ${hace}` : ''}
+            Movimiento en XPEAK{hace ? ` · ${hace}` : ''}
           </span>
           <DialogTitle className="mt-2 text-[21px] font-extrabold leading-tight sm:mt-2.5 sm:text-[26px]" style={{ color: '#0a0908' }}>
             {titulo}{fila.lugar ? <><br />{enLugar(fila.lugar)}</> : null}
           </DialogTitle>
           <DialogDescription className="mt-1 text-sm" style={{ color: '#6b6458' }}>
-            Lo que pide el cliente, tal cual lo ha escrito.
+            Una solicitud reciente de la plataforma, tal cual la escribió el cliente.
           </DialogDescription>
         </div>
 
@@ -110,7 +110,10 @@ function TarjetaSolicitud({ fila, onClose }: { fila: Fila; onClose: () => void }
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={DORADO} strokeWidth="2" className="mt-0.5 flex-shrink-0" aria-hidden>
             <rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" />
           </svg>
-          Los datos del cliente son privados. La solicitud ya ha llegado a los profesionales que mejor encajan por cercanía y estilo.
+          {/* 2 dic 2026: un DJ de Madrid creyó que la boda de Castellón era suya y que le ocultaban
+              el contacto. El texto explica el reparto (repartoCercania.ts: 150 km y estilo) y dónde
+              están las suyas. Neutro: a quien sí está cerca puede haberle llegado. */}
+          Las solicitudes se reparten por cercanía al evento (hasta unos 150 km) y por estilo, y los datos del cliente solo los ven los profesionales a los que les llega. Las que son para ti te llegan con aviso a Solicitudes.
         </p>
 
         <div className="relative mx-3 mb-3 mt-4 overflow-hidden rounded-2xl px-5 py-4 sm:mx-5 sm:mb-5 sm:mt-5 sm:px-6 sm:py-5" style={{ background: '#0a0908', color: '#FFFDF7' }}>
@@ -119,7 +122,7 @@ function TarjetaSolicitud({ fila, onClose }: { fila: Fila; onClose: () => void }
           <div className="relative">
             <div className="mb-1.5 text-[19px] font-extrabold" style={{ fontFamily: 'Syne, sans-serif', color: '#E9C766' }}>Llega antes que nadie</div>
             <p className="mb-3.5 max-w-[400px] text-[13.5px] leading-relaxed" style={{ color: 'rgba(255,253,247,.8)' }}>
-              Con Premium tendrás prioridad en cada solicitud de tu zona, por delante del resto de profesionales.
+              Cuando una solicitud es de tu zona, con Premium te llega antes que al resto de profesionales.
             </p>
             <Link to="/dashboard?view=subscription" onClick={() => { void logEvent('cta_click', location.pathname, 'movimiento premium_cta'); onClose(); }}
               className="block w-full rounded-[10px] px-[18px] py-[11px] text-center text-sm font-extrabold sm:inline-block sm:w-auto"

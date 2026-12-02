@@ -27,6 +27,10 @@ describe('MovimientoReciente', () => {
     expect(screen.getByText('80 a 150')).toBeTruthy();
     expect(screen.getByText('Reggaetón y urbano')).toBeTruthy();
     expect(screen.getByText('Remember, disco y pachanga')).toBeTruthy();
+    // 2 dic 2026: que no parezca una solicitud propia con el contacto oculto.
+    expect(document.body.textContent).toMatch(/Movimiento en XPEAK/);
+    expect(document.body.textContent).not.toMatch(/Solicitud nueva/);
+    expect(document.body.textContent).toMatch(/te llegan con aviso a Solicitudes/);
     expect(screen.getByRole('link', { name: /Hazte Premium/ }).getAttribute('href')).toBe('/dashboard?view=subscription');
     expect(document.body.textContent).not.toMatch(/@|Maria/);
   });
