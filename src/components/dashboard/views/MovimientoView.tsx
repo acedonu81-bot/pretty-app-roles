@@ -94,7 +94,7 @@ function Tarjeta({ f, nivel }: { f: FilaPagina; nivel: Nivel }) {
     setErrorApunte(null);
     void logEvent('cta_click', location.pathname, 'movimiento apuntarme');
     try {
-      const { data, error } = await rpc('movimiento_apuntarme', { p_clave: apunte.clave });
+      const { data, error } = await rpc('movimiento_apuntarme', { p_clave: apunte.clave, p_servicio: f.servicio });
       const r = (data ?? {}) as { ok?: boolean; motivo?: string };
       if (!error && (r.ok || r.motivo === 'ya_apuntado')) {
         setApunte({ ...apunte, puede: false, apuntado: true, clave: undefined });

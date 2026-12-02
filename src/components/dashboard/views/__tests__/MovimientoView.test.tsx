@@ -106,7 +106,7 @@ describe('MovimientoView', () => {
       expect(await screen.findByText('Te has apuntado')).toBeTruthy();
       expect(screen.getByRole('link', { name: 'Ver en Solicitudes' }).getAttribute('href')).toBe('/dashboard?view=flashbooking&tab=solicitudes');
       const { supabase } = await import('@/integrations/supabase/client');
-      expect((supabase.rpc as unknown as { mock: { calls: unknown[][] } }).mock.calls).toContainEqual(['movimiento_apuntarme', { p_clave: 'clave-1' }]);
+      expect((supabase.rpc as unknown as { mock: { calls: unknown[][] } }).mock.calls).toContainEqual(['movimiento_apuntarme', { p_clave: 'clave-1', p_servicio: 'dj' }]);
     });
 
     it('si el servidor dice que ya no hay plazas: lo explica y no marca apuntado', async () => {
