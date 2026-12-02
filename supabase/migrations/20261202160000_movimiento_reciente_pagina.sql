@@ -219,4 +219,4 @@ GRANT EXECUTE ON FUNCTION public.movimiento_resumen() TO authenticated;
 -- para los usuarios para que no se pueda saltar el recorte llamándola directamente.
 -- Aplicar junto con el despliegue de la web (una pestaña vieja del Inicio dejará de
 -- enseñar la fila hasta recargar; no rompe nada).
-REVOKE EXECUTE ON FUNCTION public.actividad_reciente_panel_v2() FROM authenticated;
+REVOKE ALL ON FUNCTION public.actividad_reciente_panel_v2() FROM PUBLIC, anon, authenticated;

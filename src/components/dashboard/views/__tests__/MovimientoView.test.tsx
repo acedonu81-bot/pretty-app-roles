@@ -2,14 +2,14 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
-const estado: { nivel: string; filas: unknown; error: boolean } = { nivel: 'base', filas: [], error: false };
+const estado: { nivel: string; filas: unknown; error: boolean; filasColgadas?: boolean } = { nivel: 'base', filas: [], error: false };
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     rpc: vi.fn(async (fn: string) => {
       if (estado.error) throw new Error('caída');
       if (fn === 'movimiento_nivel') return { data: estado.nivel };
-      if (fn === 'movimiento_reciente_pagina') return { data: estado.filas };
+      if (fn === 'movimiento_reciente_pagina') return estado.filasColgadas ? new Promise(() => {}) : { data: estado.filas };
       if (fn === 'movimiento_resumen') return { data: { solicitudes: 4, conversaciones: 0, zonas: 2 } };
       return { data: null };
     }),
@@ -28,7 +28,16 @@ const filaBase = {
 const pinta = () => render(<MemoryRouter><MovimientoView /></MemoryRouter>);
 
 describe('MovimientoView', () => {
-  beforeEach(() => { estado.nivel = 'base'; estado.filas = []; estado.error = false; });
+  beforeEach(() => { estado.nivel = 'base'; estado.filas = []; estado.error = false; estado.filasColgadas = false; });
+
+  it('premium mientras cargan las solicitudes: nunca se le ofrece un plan inferior', async () => {
+    estado.nivel = 'premium';
+    estado.filasColgadas = true;
+    pinta();
+    expect(screen.queryByText(/Contesta a clientes con Profesional/)).toBeNull();
+    expect(await screen.findByText('Eres Premium')).toBeTruthy();
+    expect(screen.queryByText(/Contesta a clientes con Profesional/)).toBeNull();
+  });
 
   it('nivel base: botón a Profesional, lo oculto con candado y relleno, cifras sin ceros', async () => {
     estado.filas = [filaBase];

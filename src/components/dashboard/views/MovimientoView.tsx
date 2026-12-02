@@ -196,7 +196,8 @@ const Chip = ({ activo, onClick, children }: { activo: boolean; onClick: () => v
 
 export default function MovimientoView() {
   const { zone } = useProfile() as { zone?: string | null };
-  const [nivel, setNivel] = useState<Nivel>('base');
+  // null mientras no se sabe: no se pinta el bloque del plan (a un Premium no se le ofrece Profesional).
+  const [nivel, setNivel] = useState<Nivel | null>(null);
   const [filas, setFilas] = useState<FilaPagina[] | null>(null);
   const [resumen, setResumen] = useState<Resumen>({});
   const [ambito, setAmbito] = useState<'cerca' | 'todo'>('todo');
@@ -210,6 +211,7 @@ export default function MovimientoView() {
         const { data } = await rpc('movimiento_nivel');
         if (data === 'premium' || data === 'profesional') n = data;
       } catch { /* cerrado por defecto: base */ }
+      if (vivo) setNivel(n);
       try {
         const { data } = await rpc('movimiento_reciente_pagina');
         if (vivo) setFilas(Array.isArray(data) ? (data as FilaPagina[]).map(f => ({ ...f, oculto: f.oculto ?? [], muestra: !!f.muestra })) : []);
@@ -218,7 +220,7 @@ export default function MovimientoView() {
         const { data } = await rpc('movimiento_resumen');
         if (vivo && data && typeof data === 'object') setResumen(data as Resumen);
       } catch { /* sin cifras no se pintan */ }
-      if (vivo) { setNivel(n); void logEvent('cta_click', location.pathname, `movimiento pagina_vista ${n}`); }
+      if (vivo) { void logEvent('cta_click', location.pathname, `movimiento pagina_vista ${n}`); }
     })();
     return () => { vivo = false; };
   }, []);
@@ -288,9 +290,9 @@ export default function MovimientoView() {
             <div className="space-y-4">
               {lista.map((f, i) => (
                 <div key={`${f.tipo}-${f.creado}-${i}`} className="space-y-4">
-                  <Tarjeta f={f} nivel={nivel} />
+                  <Tarjeta f={f} nivel={nivel ?? 'base'} />
                   {/* En móvil el bloque del plan va tras la primera tarjeta: al final no lo vería nadie. */}
-                  {i === 0 && <div className="lg:hidden"><BloquePlan nivel={nivel} /></div>}
+                  {i === 0 && nivel && <div className="lg:hidden"><BloquePlan nivel={nivel} /></div>}
                 </div>
               ))}
             </div>
@@ -298,7 +300,7 @@ export default function MovimientoView() {
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-4 lg:self-start">
-          <div className={lista.length ? 'hidden lg:block' : ''}><BloquePlan nivel={nivel} /></div>
+          {nivel && <div className={lista.length ? 'hidden lg:block' : ''}><BloquePlan nivel={nivel} /></div>}
           <p className="px-1 text-[12.5px] leading-relaxed" style={{ color: '#7a7264' }}>
             Las solicitudes se reparten por cercanía al evento (hasta unos 150 km) y por estilo, y los datos del cliente solo los ven los profesionales a los que les llega. Las que son para ti te llegan con aviso a Solicitudes.
           </p>
