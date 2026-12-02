@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ctaDe, esNuevaHoy, filtrar, oficiosDeFilas, type FilaPagina } from './movimientoPagina';
+import { bloqueApunte, ctaDe, esNuevaHoy, filtrar, oficiosDeFilas, textoPlazas, textoSi, type Apunte, type FilaPagina } from './movimientoPagina';
 
 const fila = (p: Partial<FilaPagina>): FilaPagina => ({
   tipo: 'solicitud', servicio: 'dj', lugar: 'Madrid', creado: '2026-12-02T10:00:00Z', detalle: {}, oculto: [], muestra: false, ...p,
@@ -45,5 +45,43 @@ describe('filtrar', () => {
   });
   it('oficios únicos en orden de aparición', () => {
     expect(oficiosDeFilas(filas)).toEqual(['dj', 'catering']);
+  });
+});
+
+const ap = (p: Partial<Apunte>): Apunte => ({ abierta: true, puede: false, apuntado: false, plazas: 3, si: 1, ...p });
+
+describe('bloqueApunte', () => {
+  it('apuntado gana a todo', () => {
+    expect(bloqueApunte(ap({ apuntado: true, puede: false }), 'premium')).toBe('apuntado');
+  });
+  it('premium que puede: apuntarse', () => {
+    expect(bloqueApunte(ap({ puede: true }), 'premium')).toBe('apuntarse');
+  });
+  it('abierta y no premium: candado', () => {
+    expect(bloqueApunte({ abierta: true } as Apunte, 'profesional')).toBe('candado');
+    expect(bloqueApunte({ abierta: true } as Apunte, 'base')).toBe('candado');
+  });
+  it('premium al que no le toca (lejos, otro oficio, ya la tiene): nada', () => {
+    expect(bloqueApunte(ap({ puede: false }), 'premium')).toBeNull();
+  });
+  it('cerrada o sin datos: nada', () => {
+    expect(bloqueApunte({ abierta: false } as Apunte, 'profesional')).toBeNull();
+    expect(bloqueApunte(null, 'premium')).toBeNull();
+    expect(bloqueApunte(undefined, 'base')).toBeNull();
+  });
+});
+
+describe('textos de Me apunto', () => {
+  it('cuántos han dicho que pueden', () => {
+    expect(textoSi(0)).toBe('Nadie ha dicho que puede todavía');
+    expect(textoSi(1)).toBe('Solo 1 profesional ha dicho que puede');
+    expect(textoSi(2)).toBe('Solo 2 profesionales han dicho que pueden');
+  });
+  it('plazas en singular y plural', () => {
+    expect(textoPlazas(1)).toBe('Queda 1 plaza');
+    expect(textoPlazas(3)).toBe('Quedan 3 plazas');
+  });
+  it('sin rayas ni palabras prohibidas', () => {
+    expect([0, 1, 2].map(textoSi).join(' ') + textoPlazas(2)).not.toMatch(/—|–|gratis/i);
   });
 });

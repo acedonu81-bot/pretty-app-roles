@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Lock, MapPin, Users, Sparkles, Eye } from 'lucide-react';
+import { Lock, MapPin, Users, Sparkles, Eye, Check, Clock } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useProfile } from '@/hooks/useProfile';
 import { useIsAdmin } from '@/hooks/useIsAdmin';
 import { useVerComo } from '@/hooks/useVerComo';
 import { logEvent } from '@/lib/track';
 import { fechaLegible, horarioLegible, servicioCorto } from '@/lib/movimientoReciente';
-import { ctaDe, esNuevaHoy, filtrar, oficiosDeFilas, type FilaPagina, type Nivel } from '@/lib/movimientoPagina';
+import { bloqueApunte, ctaDe, esNuevaHoy, filtrar, oficiosDeFilas, textoPlazas, textoSi, type Apunte, type FilaPagina, type Nivel } from '@/lib/movimientoPagina';
 import { articulo, textoContacto } from './MovimientoReciente';
 
 // Página de Movimiento reciente (2 dic 2026). Lo que el plan no ve NO llega del servidor
@@ -18,7 +18,15 @@ const VERDE = '#16a34a';
 const AZUL = '#2563eb';
 
 // Las RPC nuevas aún no están en types.ts.
-const rpc = (fn: string) => (supabase.rpc as unknown as (f: string) => Promise<{ data: unknown }>)(fn);
+const rpc = (fn: string, args?: Record<string, unknown>) =>
+  (supabase.rpc as unknown as (f: string, a?: Record<string, unknown>) => Promise<{ data: unknown; error?: unknown }>)(fn, args);
+
+// Lo que contesta movimiento_apuntarme cuando no deja apuntarse.
+const MOTIVO_APUNTE: Record<string, string> = {
+  sin_plazas: 'Ya se han apuntado 3 profesionales a esta solicitud.',
+  cerrada: 'Esta solicitud ya tiene suficientes respuestas.',
+};
+const ERROR_APUNTE = 'No se ha podido apuntarte. Inténtalo de nuevo en un momento.';
 
 type Resumen = { solicitudes?: number; conversaciones?: number; zonas?: number };
 
@@ -75,6 +83,31 @@ function Tarjeta({ f, nivel }: { f: FilaPagina; nivel: Nivel }) {
   const nombresOcultos = f.oculto.map(k => NOMBRE_OCULTO[k]).filter(Boolean);
   const nueva = esNuevaHoy(f.creado);
   const hablan = typeof d.n === 'number' ? d.n : null;
+  const [apunte, setApunte] = useState<Apunte | null | undefined>(f.apunte);
+  const [errorApunte, setErrorApunte] = useState<string | null>(null);
+  const [enviando, setEnviando] = useState(false);
+  const bloque = bloqueApunte(apunte, nivel);
+
+  const apuntarme = async () => {
+    if (!apunte?.clave || enviando) return;
+    setEnviando(true);
+    setErrorApunte(null);
+    void logEvent('cta_click', location.pathname, 'movimiento apuntarme');
+    try {
+      const { data, error } = await rpc('movimiento_apuntarme', { p_clave: apunte.clave });
+      const r = (data ?? {}) as { ok?: boolean; motivo?: string };
+      if (!error && (r.ok || r.motivo === 'ya_apuntado')) {
+        setApunte({ ...apunte, puede: false, apuntado: true, clave: undefined });
+        void logEvent('cta_click', location.pathname, 'movimiento apuntarme_ok');
+      } else {
+        setErrorApunte(MOTIVO_APUNTE[r.motivo ?? ''] ?? ERROR_APUNTE);
+      }
+    } catch {
+      setErrorApunte(ERROR_APUNTE);
+    } finally {
+      setEnviando(false);
+    }
+  };
 
   return (
     <article className="overflow-hidden rounded-[20px] transition hover:-translate-y-0.5"
@@ -89,6 +122,12 @@ function Tarjeta({ f, nivel }: { f: FilaPagina; nivel: Nivel }) {
           {nueva && (
             <span className="rounded-full px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[.1em]"
               style={{ background: '#00E85C', color: '#032310', boxShadow: '0 0 12px rgba(0,232,92,.45)' }}>Nueva hoy</span>
+          )}
+          {(bloque === 'apuntarse' || bloque === 'candado') && (
+            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[.1em]"
+              style={{ background: '#0a0908', color: '#E9C766' }}>
+              <Clock size={12} aria-hidden /> Abierta a Premium
+            </span>
           )}
           {f.muestra && (
             <span className="rounded-full px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[.1em]"
@@ -144,11 +183,62 @@ function Tarjeta({ f, nivel }: { f: FilaPagina; nivel: Nivel }) {
       )}
 
       {nombresOcultos.length > 0 ? (
-        <p className="mx-5 mb-4 mt-3.5 flex items-center gap-1.5 text-[12.5px] sm:mx-6" style={{ color: '#7a7264' }}>
+        <p className={`mx-5 mt-3.5 flex items-center gap-1.5 text-[12.5px] sm:mx-6${bloque ? '' : ' mb-4'}`} style={{ color: '#7a7264' }}>
           <Lock size={13} aria-hidden style={{ color: DORADO }} />
           {textoCandado(f.oculto)}
         </p>
-      ) : <div className="h-4" />}
+      ) : !bloque && <div className="h-4" />}
+
+      {bloque === 'apuntarse' && (
+        <div className="mx-5 mb-5 mt-4 rounded-2xl p-4 sm:mx-6" style={{ background: '#0a0908', color: '#FFFDF7' }}>
+          <p className="text-[15px] font-extrabold" style={{ color: '#E9C766' }}>{textoSi(apunte?.si ?? 0)}</p>
+          <p className="mt-1 text-[13px] leading-relaxed" style={{ color: 'rgba(255,253,247,.82)' }}>
+            El cliente aún tiene sitio para más opciones. Como eres Premium y estás en su zona, puedes apuntarte: te llega a Solicitudes y, cuando digas que puedes con tu precio, el cliente lo recibe.
+          </p>
+          {errorApunte ? (
+            <p role="alert" className="mt-3 rounded-[11px] px-3 py-2.5 text-[13px] font-semibold" style={{ background: 'rgba(255,253,247,.1)', color: '#FFFDF7' }}>{errorApunte}</p>
+          ) : (
+            <>
+              <button type="button" onClick={apuntarme} disabled={enviando}
+                className="mt-3 block w-full rounded-[11px] px-4 py-3 text-center text-sm font-extrabold transition hover:brightness-105 disabled:opacity-70"
+                style={{ background: 'linear-gradient(135deg,#E9C766,#C9A227)', color: '#0a0908' }}>
+                {enviando ? 'Apuntándote…' : 'Me apunto'}
+              </button>
+              <p className="mt-2 text-center text-[12px]" style={{ color: 'rgba(255,253,247,.6)' }}>{textoPlazas(apunte?.plazas ?? 0)}</p>
+            </>
+          )}
+        </div>
+      )}
+
+      {bloque === 'apuntado' && (
+        <div className="mx-5 mb-5 mt-4 rounded-2xl p-4 sm:mx-6" style={{ background: 'rgba(22,163,74,.08)', border: '1px solid rgba(22,163,74,.3)' }}>
+          <p className="inline-flex items-center gap-2 text-[15px] font-extrabold" style={{ color: '#14532d' }}><Check size={16} aria-hidden /> Te has apuntado</p>
+          <p className="mt-1 text-[13px] leading-relaxed" style={{ color: '#14532d' }}>
+            La tienes en Solicitudes. Dile que puedes con tu precio desde y el cliente lo recibirá junto a los demás.
+          </p>
+          <Link to="/dashboard?view=flashbooking&tab=solicitudes"
+            className="mt-3 block w-full rounded-[11px] px-4 py-3 text-center text-sm font-extrabold"
+            style={{ background: '#0a0908', color: '#E9C766' }}>
+            Ver en Solicitudes
+          </Link>
+        </div>
+      )}
+
+      {bloque === 'candado' && (
+        <div className="mx-5 mb-5 mt-4 rounded-2xl p-4 sm:mx-6" style={{ background: '#FBF3DD', border: '1px solid rgba(212,175,55,.45)' }}>
+          <p className="text-[15px] font-extrabold" style={{ color: '#0a0908' }}>Esta solicitud tiene pocas respuestas</p>
+          <p className="mt-1 flex items-start gap-1.5 text-[13px] leading-relaxed" style={{ color: '#6b6458' }}>
+            <Lock size={13} aria-hidden className="mt-0.5 shrink-0" style={{ color: DORADO }} />
+            Con Premium podrías apuntarte a esta solicitud y a las de tu zona que tengan pocas respuestas.
+          </p>
+          <Link to="/dashboard?view=subscription"
+            onClick={() => { void logEvent('cta_click', location.pathname, `movimiento apuntarme_premium_cta ${nivel}`); }}
+            className="mt-3 block w-full rounded-[11px] px-4 py-3 text-center text-sm font-extrabold transition hover:brightness-105"
+            style={{ background: 'linear-gradient(135deg,#E9C766,#C9A227)', color: '#0a0908' }}>
+            Sube a Premium · 14,99 €
+          </Link>
+        </div>
+      )}
     </article>
   );
 }
@@ -161,7 +251,7 @@ function BloquePlan({ nivel }: { nivel: Nivel }) {
         <div className="mb-1 flex items-center gap-2 text-[15px] font-extrabold" style={{ color: '#14532d' }}>
           <Sparkles size={16} aria-hidden /> Eres Premium
         </div>
-        <p className="text-[13.5px] leading-relaxed" style={{ color: '#14532d' }}>Ves cada solicitud entera y tienes prioridad en las solicitudes de tu zona.</p>
+        <p className="text-[13.5px] leading-relaxed" style={{ color: '#14532d' }}>Ves cada solicitud entera y tienes prioridad en las solicitudes de tu zona. Si una solicitud de tu zona tiene pocas respuestas, puedes apuntarte.</p>
       </div>
     );
   }

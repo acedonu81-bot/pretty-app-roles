@@ -12,7 +12,31 @@ export type FilaPagina = {
   detalle: Record<string, unknown> | null;
   oculto: string[];
   muestra: boolean;
+  apunte?: Apunte | null;
 };
+
+/**
+ * "Me apunto" (2 dic 2026, docs/superpowers/specs/2026-12-02-movimiento-me-apunto-design.md).
+ * Lo decide el servidor (movimiento_apunte). A profesional y base solo les llega `abierta`;
+ * `clave` solo llega si `puede`.
+ */
+export type Apunte = { abierta: boolean; puede?: boolean; apuntado?: boolean; plazas?: number; si?: number; clave?: string };
+
+export type BloqueApunte = 'apuntarse' | 'apuntado' | 'candado';
+
+export function bloqueApunte(a: Apunte | null | undefined, nivel: Nivel): BloqueApunte | null {
+  if (!a) return null;
+  if (a.apuntado) return 'apuntado';
+  if (nivel === 'premium') return a.puede ? 'apuntarse' : null;
+  return a.abierta ? 'candado' : null;
+}
+
+export function textoSi(si: number): string {
+  if (si <= 0) return 'Nadie ha dicho que puede todavía';
+  return si === 1 ? 'Solo 1 profesional ha dicho que puede' : `Solo ${si} profesionales han dicho que pueden`;
+}
+
+export const textoPlazas = (n: number): string => (n === 1 ? 'Queda 1 plaza' : `Quedan ${n} plazas`);
 
 const CTA: Record<Exclude<Nivel, 'premium'>, { titulo: string; texto: string; boton: string }> = {
   base: {
