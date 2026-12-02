@@ -166,8 +166,10 @@ const MessagesView = ({ initialUserId, initialName }: { initialUserId?: string; 
     setMessages((data ?? []) as Message[]);
 
     if (user) {
+      // Solo los no leídos: reescribir los ya leídos manda un UPDATE en directo
+      // por cada mensaje y el contador del menú se recalcula otras tantas veces.
       await supabase.from('messages').update({ read: true })
-        .eq('conversation_id', convId).neq('sender_id', user.id);
+        .eq('conversation_id', convId).neq('sender_id', user.id).eq('read', false);
       void marcarAvisosMensajesLeidos(user.id, convId);
     }
   }, [user]);
@@ -268,9 +270,18 @@ const MessagesView = ({ initialUserId, initialName }: { initialUserId?: string; 
       void supabase.removeChannel(canal);
     };
   }, [user?.id, loadConversations]);
+  // Una sola vez por enlace. Antes dependía de openConversationWith, que se
+  // recrea cada vez que loadConversations pone un Set nuevo de bloqueados:
+  // abrir → recargar lista → Set nuevo → abrir otra vez, sin fin (1-2 dic
+  // 2026: 70.600 peticiones/hora de un solo navegador con el chat abierto).
+  const abiertoDesdeEnlaceRef = useRef<string | null>(null);
   useEffect(() => {
-    if (initialUserId && initialName) openConversationWith(initialUserId, initialName);
-  }, [initialUserId, initialName, openConversationWith]);
+    if (!initialUserId || !initialName || !user?.id) return;
+    const clave = `${user.id}>${initialUserId}`;
+    if (abiertoDesdeEnlaceRef.current === clave) return;
+    abiertoDesdeEnlaceRef.current = clave;
+    openConversationWith(initialUserId, initialName);
+  }, [initialUserId, initialName, user?.id, openConversationWith]);
   // Realtime subscription — replaces 5s polling
   useEffect(() => {
     if (!activeConvId || !user) return;
