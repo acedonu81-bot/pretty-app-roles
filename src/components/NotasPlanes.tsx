@@ -24,6 +24,7 @@ export function filasComparativa(): Fila[] {
     { etiqueta: 'Perfil verificado en el directorio, mensajes y reseñas', profesional: true, premium: true },
     { etiqueta: 'Ofertas de trabajo de organizadores', profesional: 'Todas, sin límite', premium: 'Todas, y sales el primero', nota: 'oficios' },
     { etiqueta: 'Prioridad en las solicitudes de particulares', profesional: false, premium: true },
+    { etiqueta: 'Apuntarte después a solicitudes con pocas respuestas (máx. 3 Premium)', profesional: false, premium: true },
     { etiqueta: 'Tu Instagram, TikTok y Facebook en tu ficha', profesional: p.redesVisibles, premium: q.redesVisibles },
     { etiqueta: 'Fotos y vídeos en el portafolio', profesional: `${p.fotos}`, premium: `${q.fotos}` },
     { etiqueta: 'Sets en tu perfil (música)', profesional: sets(p.sets), premium: sets(q.sets), nota: 'oficios' },

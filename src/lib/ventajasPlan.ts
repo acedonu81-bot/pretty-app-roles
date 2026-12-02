@@ -106,6 +106,8 @@ export function listaVentajas(plan: Plan, o: Oficios, opciones: { cobros?: boole
     // Prioridad (1 dic 2026): interesados_en_oferta ordena Premium primero y el reparto
     // de particulares (repartoCercania, máx. 5 por solicitud) también.
     if (o.flash) out.push('Sales el primero cuando te apuntas a una oferta de organizador', 'Prioridad en las solicitudes de particulares de tu zona');
+    // Me apunto (2 dic 2026): pasadas 2 h con menos de 3 "Sí, puedo", hasta 3 Premium de la zona (movimiento_apunte).
+    if (o.flash) out.push('Te apuntas después a solicitudes de tu zona con pocas respuestas (máx. 3 Premium)');
     out.push('Posición destacada en el directorio, con aro dorado', 'Sales destacado en el Inicio de XPEAK', `${v.publicacionesRedesMes} publicaciones al mes en las redes de XPEAK`, `${v.directosMes} directos al mes en XPEAK`);
     // Con los cobros apagados nadie puede pedir confirmaciones: no se anuncia.
     if (opciones.cobros !== false) out.push('Sello de eventos confirmados en tu ficha');

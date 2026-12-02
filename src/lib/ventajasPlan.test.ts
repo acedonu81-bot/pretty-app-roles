@@ -70,6 +70,8 @@ describe('qué ve cada oficio', () => {
     const dj = lista(['dj'], 'business');
     expect(dj).toContain('Sales el primero cuando te apuntas a una oferta de organizador');
     expect(dj).toContain('Prioridad en las solicitudes de particulares de tu zona');
+    expect(dj).toContain('Te apuntas después a solicitudes de tu zona con pocas respuestas (máx. 3 Premium)');
+    expect(lista(['dj'], 'starter').join('|')).not.toMatch(/pocas respuestas/);
     expect(lista(['mago'], 'business').join('|')).not.toMatch(/oferta de organizador/);
   });
 

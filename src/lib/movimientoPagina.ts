@@ -46,7 +46,7 @@ const CTA: Record<Exclude<Nivel, 'premium'>, { titulo: string; texto: string; bo
   },
   profesional: {
     titulo: 'Mira lo que piden de verdad',
-    texto: 'Con Premium ves la solicitud entera (horario, música y cuántos ya están hablando) y tienes prioridad en las solicitudes de tu zona.',
+    texto: 'Con Premium ves la solicitud entera (horario, música y cuántos ya están hablando), tienes prioridad en las solicitudes de tu zona y te apuntas después a las que tienen pocas respuestas.',
     boton: 'Sube a Premium · 14,99 €',
   },
 };
