@@ -2021,13 +2021,19 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   }),
 
   booking_received: (d) => ({
-    subject: `Nueva solicitud Flash Booking: ${esc(d.event_date ?? 'Fecha por confirmar')}`,
+    subject: d.premium === true
+      ? `Te llega primero por ser Premium: ${esc(d.event_date ?? 'Fecha por confirmar')}`
+      : `Nueva solicitud Flash Booking: ${esc(d.event_date ?? 'Fecha por confirmar')}`,
     to: d.email ?? ADMIN,
     html: base(`
       <div style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.2);border-radius:8px;padding:16px;margin-bottom:20px;box-shadow:0 6px 16px rgba(212,175,55,0.16)">
         <p style="margin:0 0 4px">${badge('Flash Booking: Nueva solicitud')}</p>
         <p style="font-size:20px;font-weight:900;margin:6px 0 0">De: ${esc(d.requester_name ?? 'Empresario')}</p>
       </div>
+      ${d.premium === true
+        // Solicitudes de particulares (2 dic 2026): Premium va primero en el reparto.
+        ? `<p style="background:#FBF3DD;border-radius:8px;padding:10px 14px;color:#8B6A00;font-size:13px;font-weight:700;line-height:1.6;margin:0 0 16px">Eres Premium: tienes prioridad en las solicitudes de tu zona, así que eres de los primeros profesionales a los que les llega.</p>`
+        : ''}
       ${rows([
         ['Solicitante', d.requester_name],
         ['Fecha', d.event_date],

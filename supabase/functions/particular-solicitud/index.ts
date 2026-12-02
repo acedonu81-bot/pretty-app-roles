@@ -378,6 +378,8 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
   const roles = ROLES_POR_SERVICIO[service] ?? [];
   let destinatarios: { user_id: string; display_name: string; role: string }[] = [];
   let escaparate = new Set<string>();
+  // Premium va primero en el reparto: su email se lo dice (2 dic 2026).
+  let premiumIds = new Set<string>();
   if (roles.length && userId) {
     const { data: perfiles } = await admin.from('profiles')
       .select('user_id, display_name, role, roles, zone, region, city_ref, is_seed, is_seed_profile, genres, subscription_tier')
@@ -425,6 +427,7 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
       : (!estilos.length && candidatos.length <= OFERTA_PEQUENA ? candidatos : []);
     destinatarios = finales.map(p => ({ user_id: p.user_id, display_name: p.display_name, role: p.role }));
     escaparate = sinPlan;
+    premiumIds = new Set(finales.filter(p => esPremium(p.subscription_tier)).map(p => p.user_id));
   }
 
   const extras = [budget && `Presupuesto: ${budget}`, message].filter(Boolean).join(' · ');
@@ -486,6 +489,7 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
       event_date: date || 'Por confirmar', event_location: location || 'Por confirmar',
       event_description: descripcion, agreed_price: null,
       solo_con_plan: escaparate.has(d.user_id),
+      premium: premiumIds.has(d.user_id) && !escaparate.has(d.user_id),
     }));
   }
   await Promise.all(envios);
