@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Lock, MapPin, Users, Sparkles } from 'lucide-react';
+import { Lock, MapPin, Users, Sparkles, Eye } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useProfile } from '@/hooks/useProfile';
+import { useIsAdmin } from '@/hooks/useIsAdmin';
+import { useVerComo } from '@/hooks/useVerComo';
 import { logEvent } from '@/lib/track';
 import { fechaLegible, horarioLegible, servicioCorto } from '@/lib/movimientoReciente';
 import { ctaDe, esNuevaHoy, filtrar, oficiosDeFilas, type FilaPagina, type Nivel } from '@/lib/movimientoPagina';
@@ -202,6 +204,10 @@ export default function MovimientoView() {
   const [resumen, setResumen] = useState<Resumen>({});
   const [ambito, setAmbito] = useState<'cerca' | 'todo'>('todo');
   const [oficio, setOficio] = useState<string | null>(null);
+  const [recarga, setRecarga] = useState(0);
+  // Solo admin: si está simulando otro nivel (Panel admin > Ver como), un aviso fijo lo recuerda.
+  const { isAdmin } = useIsAdmin();
+  const { nivel: simulado, cambiar: cambiarSimulado } = useVerComo(isAdmin);
 
   useEffect(() => {
     let vivo = true;
@@ -223,7 +229,7 @@ export default function MovimientoView() {
       if (vivo) { void logEvent('cta_click', location.pathname, `movimiento pagina_vista ${n}`); }
     })();
     return () => { vivo = false; };
-  }, []);
+  }, [recarga]);
 
   const lista = useMemo(() => filtrar(filas ?? [], { ambito, ciudad: zone ?? null, oficio }), [filas, ambito, zone, oficio]);
   const oficios = useMemo(() => oficiosDeFilas(filas ?? []), [filas]);
@@ -235,6 +241,16 @@ export default function MovimientoView() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-1 pb-10 sm:px-2">
+      {simulado && (
+        <div role="status" className="sticky top-0 z-20 mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-[13px] font-bold"
+          style={{ background: '#1d4ed8', color: '#fff', boxShadow: '0 8px 24px rgba(29,78,216,.3)' }}>
+          <span className="inline-flex items-center gap-2"><Eye size={15} aria-hidden /> Estás viendo como: {simulado === 'base' ? 'Nivel base' : 'Profesional'}</span>
+          <button type="button" className="rounded-lg bg-white px-3 py-1 text-[12.5px] font-extrabold" style={{ color: '#1d4ed8' }}
+            onClick={async () => { if (await cambiarSimulado('premium')) { setFilas(null); setRecarga(n => n + 1); } }}>
+            Volver a Premium
+          </button>
+        </div>
+      )}
       <header className="relative mb-6 overflow-hidden rounded-[24px] px-6 py-7 sm:px-8 sm:py-9"
         style={{ background: 'linear-gradient(135deg,#FFFDF7 0%,#FBF3DD 60%,#F5E6BC 100%)', boxShadow: '0 0 0 1px rgba(212,175,55,.35), 0 20px 60px rgba(10,9,8,.06)' }}>
         <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full"

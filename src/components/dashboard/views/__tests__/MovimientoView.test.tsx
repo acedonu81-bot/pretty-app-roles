@@ -1,14 +1,16 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
-const estado: { nivel: string; filas: unknown; error: boolean; filasColgadas?: boolean } = { nivel: 'base', filas: [], error: false };
+const estado: { nivel: string; filas: unknown; error: boolean; filasColgadas?: boolean; admin: boolean; sim: string | null } = { nivel: 'base', filas: [], error: false, admin: false, sim: null };
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     rpc: vi.fn(async (fn: string) => {
       if (estado.error) throw new Error('caída');
       if (fn === 'movimiento_nivel') return { data: estado.nivel };
+      if (fn === 'admin_ver_como_get') return { data: estado.sim, error: null };
+      if (fn === 'admin_ver_como_set') { estado.sim = null; estado.nivel = 'premium'; return { data: null, error: null }; }
       if (fn === 'movimiento_reciente_pagina') return estado.filasColgadas ? new Promise(() => {}) : { data: estado.filas };
       if (fn === 'movimiento_resumen') return { data: { solicitudes: 4, conversaciones: 0, zonas: 2 } };
       return { data: null };
@@ -16,6 +18,7 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 vi.mock('@/hooks/useProfile', () => ({ useProfile: () => ({ zone: 'Madrid' }) }));
+vi.mock('@/hooks/useIsAdmin', () => ({ useIsAdmin: () => ({ isAdmin: estado.admin, loading: false }) }));
 vi.mock('@/lib/track', () => ({ logEvent: vi.fn() }));
 
 import MovimientoView from '../MovimientoView';
@@ -28,7 +31,7 @@ const filaBase = {
 const pinta = () => render(<MemoryRouter><MovimientoView /></MemoryRouter>);
 
 describe('MovimientoView', () => {
-  beforeEach(() => { estado.nivel = 'base'; estado.filas = []; estado.error = false; estado.filasColgadas = false; });
+  beforeEach(() => { vi.clearAllMocks(); estado.nivel = 'base'; estado.filas = []; estado.error = false; estado.filasColgadas = false; estado.admin = false; estado.sim = null; });
 
   it('premium mientras cargan las solicitudes: nunca se le ofrece un plan inferior', async () => {
     estado.nivel = 'premium';
@@ -68,5 +71,23 @@ describe('MovimientoView', () => {
     estado.error = true;
     pinta();
     expect(await screen.findByText('Ahora mismo no hay solicitudes nuevas')).toBeTruthy();
+  });
+
+  it('admin simulando: aviso fijo con el nivel y botón para volver a Premium', async () => {
+    estado.admin = true; estado.sim = 'base'; estado.filas = [filaBase];
+    pinta();
+    expect(await screen.findByText(/Estás viendo como: Nivel base/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /Volver a Premium/ }));
+    await waitFor(() => expect(screen.queryByText(/Estás viendo como/)).toBeNull());
+    expect((await screen.findAllByText('Eres Premium')).length).toBeGreaterThan(0);
+  });
+
+  it('un usuario que no es admin nunca ve el aviso ni consulta el "ver como"', async () => {
+    estado.admin = false; estado.sim = 'base'; estado.filas = [filaBase];
+    pinta();
+    expect(await screen.findByText(/DJ para una boda/)).toBeTruthy();
+    expect(screen.queryByText(/Estás viendo como/)).toBeNull();
+    const { supabase } = await import('@/integrations/supabase/client');
+    expect((supabase.rpc as unknown as { mock: { calls: string[][] } }).mock.calls.some(c => c[0] === 'admin_ver_como_get')).toBe(false);
   });
 });

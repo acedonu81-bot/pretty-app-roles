@@ -27,6 +27,7 @@ import AdminAvisos from './admin/AdminAvisos';
 import AdminBandejaXpeak from './admin/AdminBandejaXpeak';
 import AdminComunicados from './admin/AdminComunicados';
 import AdminCobros from './admin/AdminCobros';
+import AdminVerComo from './admin/AdminVerComo';
 
 const TABS = [
   { id: 'activity', label: 'Actividad', icon: Activity },
@@ -112,6 +113,8 @@ const AdminView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {})
         </h2>
         <p className="text-sm text-muted-foreground">Control total del sistema XPEAK.</p>
       </div>
+
+      <AdminVerComo onAbrirMovimiento={() => onNavigate?.('movimiento')} />
 
       <div className="flex gap-2 mb-6 overflow-x-auto pb-1">
         {TABS.map(t => (
