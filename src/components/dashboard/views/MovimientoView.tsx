@@ -253,8 +253,8 @@ export default function MovimientoView() {
         {cifras.length > 0 && (
           <div className="relative mt-5 flex flex-wrap gap-2.5">
             {cifras.map(([v, plural, singular]) => (
-              <div key={plural} className="rounded-2xl px-4 py-2.5" style={{ background: 'rgba(255,253,247,.85)', border: '1px solid rgba(212,175,55,.35)' }}>
-                <span className="text-[22px] font-extrabold" style={{ fontFamily: 'Syne, sans-serif', color: '#0a0908' }}>{v}</span>
+              <div key={plural} className="rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5" style={{ background: 'rgba(255,253,247,.85)', border: '1px solid rgba(212,175,55,.35)' }}>
+                <span className="text-[18px] font-extrabold sm:text-[22px]" style={{ fontFamily: 'Syne, sans-serif', color: '#0a0908' }}>{v}</span>
                 <span className="ml-1.5 text-[13px] font-semibold" style={{ color: DORADO }}>{v === 1 ? singular : plural}</span>
               </div>
             ))}
@@ -285,12 +285,20 @@ export default function MovimientoView() {
               </p>
             </div>
           ) : (
-            <div className="space-y-4">{lista.map((f, i) => <Tarjeta key={`${f.tipo}-${f.creado}-${i}`} f={f} nivel={nivel} />)}</div>
+            <div className="space-y-4">
+              {lista.map((f, i) => (
+                <div key={`${f.tipo}-${f.creado}-${i}`} className="space-y-4">
+                  <Tarjeta f={f} nivel={nivel} />
+                  {/* En móvil el bloque del plan va tras la primera tarjeta: al final no lo vería nadie. */}
+                  {i === 0 && <div className="lg:hidden"><BloquePlan nivel={nivel} /></div>}
+                </div>
+              ))}
+            </div>
           )}
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-4 lg:self-start">
-          <BloquePlan nivel={nivel} />
+          <div className={lista.length ? 'hidden lg:block' : ''}><BloquePlan nivel={nivel} /></div>
           <p className="px-1 text-[12.5px] leading-relaxed" style={{ color: '#7a7264' }}>
             Las solicitudes se reparten por cercanía al evento (hasta unos 150 km) y por estilo, y los datos del cliente solo los ven los profesionales a los que les llega. Las que son para ti te llegan con aviso a Solicitudes.
           </p>

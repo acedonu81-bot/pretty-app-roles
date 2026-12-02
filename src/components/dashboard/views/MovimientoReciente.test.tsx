@@ -4,12 +4,11 @@ import { MemoryRouter } from 'react-router-dom';
 
 const filas = [
   { tipo: 'solicitud', servicio: 'dj', lugar: 'Benicassim', creado: new Date().toISOString(),
-    detalle: { fecha: '2027-09-10', evento: 'Boda', personas: '80 a 150', horario: '23-3',
-      musica: 'Comercial y éxitos actuales, Reggaetón y urbano, Remember, disco y pachanga' } },
-  { tipo: 'contacto', servicio: 'dj', lugar: 'Madrid', creado: '2026-11-25T19:03:53Z', detalle: null },
+    detalle: { fecha: '2027-09-10', evento: 'Boda' }, oculto: ['personas', 'horario', 'musica'], muestra: false },
+  { tipo: 'contacto', servicio: 'dj', lugar: 'Madrid', creado: '2026-11-25T19:03:53Z', detalle: null, oculto: [], muestra: false },
 ];
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { rpc: vi.fn(async (fn: string) => ({ data: fn === 'actividad_reciente_panel_v2' ? filas : null })) },
+  supabase: { rpc: vi.fn(async (fn: string) => ({ data: fn === 'movimiento_reciente_pagina' ? filas : null })) },
 }));
 
 import MovimientoReciente from './MovimientoReciente';
@@ -17,27 +16,15 @@ import MovimientoReciente from './MovimientoReciente';
 describe('MovimientoReciente', () => {
   afterEach(() => { vi.useRealTimers(); });
 
-  it('una sola fila (la más reciente), clicable, con Ver todo hacia la página', async () => {
+  it('una sola fila, Ver qué piden y Ver todo llevan a la página (los datos ya vienen recortados)', async () => {
     render(<MemoryRouter><MovimientoReciente /></MemoryRouter>);
     expect(await screen.findByText(/Nueva solicitud de DJ para una boda en Benicassim/)).toBeTruthy();
     expect(document.querySelectorAll('section li')).toHaveLength(1);
     expect(screen.queryByText(/Cliente y DJ ya están hablando/)).toBeNull();
     expect(screen.getByRole('link', { name: /Ver todo/ }).getAttribute('href')).toBe('/dashboard?view=movimiento');
-
-    fireEvent.click(screen.getByText('Ver qué piden →'));
-    expect(await screen.findByText('10 sept 2027')).toBeTruthy();
-    expect(screen.getByText('23:00 a 03:00')).toBeTruthy();
-    expect(screen.getByText('80 a 150')).toBeTruthy();
-    expect(screen.getByText('Reggaetón y urbano')).toBeTruthy();
-    expect(screen.getByText('Remember, disco y pachanga')).toBeTruthy();
-    expect(document.body.textContent).toMatch(/Movimiento en XPEAK/);
-    expect(document.body.textContent).not.toMatch(/Solicitud nueva/);
-    expect(document.body.textContent).toMatch(/te llegan con aviso a Solicitudes/);
-    // 2 dic 2026: no se promete "te llega antes" (el adelanto aún no existe).
-    expect(document.body.textContent).not.toMatch(/antes que/);
-    expect(document.body.textContent).toMatch(/Mira lo que piden de verdad/);
-    expect(screen.getByRole('link', { name: /Hazte Premium/ }).getAttribute('href')).toBe('/dashboard?view=subscription');
-    expect(document.body.textContent).not.toMatch(/@|Maria/);
+    expect(screen.getByRole('link', { name: /Ver qué piden/ }).getAttribute('href')).toBe('/dashboard?view=movimiento');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.body.textContent).not.toMatch(/antes que|@|Maria/);
   });
 
   it('rota entre las últimas cada 5 s, salvo con reducir movimiento', async () => {

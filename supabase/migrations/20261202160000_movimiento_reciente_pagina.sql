@@ -213,3 +213,10 @@ END;
 $$;
 REVOKE ALL ON FUNCTION public.movimiento_resumen() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.movimiento_resumen() TO authenticated;
+
+-- La web ya no usa actividad_reciente_panel_v2 (el Inicio lee movimiento_reciente_pagina,
+-- que recorta por plan). v2 manda horario, música y cuántos hablan a todos: se cierra
+-- para los usuarios para que no se pueda saltar el recorte llamándola directamente.
+-- Aplicar junto con el despliegue de la web (una pestaña vieja del Inicio dejará de
+-- enseñar la fila hasta recargar; no rompe nada).
+REVOKE EXECUTE ON FUNCTION public.actividad_reciente_panel_v2() FROM authenticated;
