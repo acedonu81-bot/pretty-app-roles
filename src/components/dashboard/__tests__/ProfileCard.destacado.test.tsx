@@ -20,7 +20,8 @@ const base: any = {
 describe('ProfileCard: posición destacada', () => {
   it('Premium real con foto lleva la etiqueta Destacado', () => {
     render(<ProfileCard profile={{ ...base, userId: 'u1', subscriptionTier: 'business' }} />);
-    expect(screen.getByText('Destacado')).toBeTruthy();
+    // Una en la foto (escritorio) y otra junto al nombre (móvil).
+    expect(screen.getAllByText('Destacado')).toHaveLength(2);
   });
   it('Profesional y sin suscripción no la llevan', () => {
     const { unmount } = render(<ProfileCard profile={{ ...base, userId: 'u1', subscriptionTier: 'starter' }} />);

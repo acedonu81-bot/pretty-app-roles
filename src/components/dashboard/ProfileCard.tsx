@@ -177,7 +177,10 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
           </div>
         )}
 
-        {destacado && <EtiquetaDestacado className="absolute top-12 right-2.5 z-10" />}
+        {/* En móvil la etiqueta no va sobre la foto: el Seguir es un círculo
+            de 28px y la píldora quedaba colgando debajo, tapando la cara.
+            Ahí va junto al nombre (más abajo); aquí solo en escritorio. */}
+        {destacado && <EtiquetaDestacado className="max-sm:!hidden absolute top-12 right-2.5 z-10" />}
         {!!eventosConfirmados && eventosConfirmados > 0 && cobrosActivos() && (
           <span className="absolute bottom-2.5 left-2.5 z-10 text-[11px] font-bold px-2 py-1 rounded-full"
             style={{ background: 'rgba(255,253,247,.92)', color: '#8B6A00', border: '1px solid rgba(212,175,55,.45)' }}>
@@ -190,22 +193,22 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
           {/* Mobile: only ONE badge, priority Disponible > Pro > Nuevo */}
           <span className="sm:hidden">
             {p.isFlashActive ? (
-              <span className="flex items-center gap-0.5 px-2 py-1 rounded-full text-[0.75rem] font-black"
+              <span className="flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[0.6875rem] font-black"
                 style={{ background: 'rgba(34,197,94,0.95)', color: '#fff' }}>
                 <Zap size={9} fill="#fff" /> Disponible
               </span>
             ) : (p as any).hasPriorityBadge ? (
-              <span className="flex items-center gap-0.5 px-2 py-1 rounded-full text-[0.75rem] font-black"
+              <span className="flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[0.6875rem] font-black"
                 style={{ background: 'rgba(37,99,235,0.95)', color: '#fff' }}>
                 <BadgeCheck size={9} /> Prioridad
               </span>
             ) : showNewBadge ? (
-              <span className="flex items-center gap-0.5 px-2 py-1 rounded-full text-[0.75rem] font-black"
+              <span className="flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[0.6875rem] font-black"
                 style={{ background: 'rgba(212,175,55,0.95)', color: '#000' }}>
                 <Users size={9} /> Nuevo en XPEAK
               </span>
             ) : isNew ? (
-              <span className="flex items-center gap-0.5 px-2 py-1 rounded-full text-[0.75rem] font-black"
+              <span className="flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[0.6875rem] font-black"
                 style={{ background: 'rgba(212,175,55,0.95)', color: '#000' }}>
                 Nuevo
               </span>
@@ -290,6 +293,7 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
             </button>
           )}
         </div>
+        {destacado && <EtiquetaDestacado className="mt-1 !px-1.5 !py-0.5 !text-[0.6875rem]" />}
         <p className="text-xs truncate mt-0.5" style={{ color: '#717171' }}>
           {[p.location, p.badges?.[0] || p.specialty].filter(Boolean).join(' · ')}
         </p>
