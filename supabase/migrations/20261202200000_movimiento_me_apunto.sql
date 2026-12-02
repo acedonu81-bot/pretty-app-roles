@@ -279,12 +279,17 @@ DECLARE
   v_nivel text;
   v_quitar text[];
   v_sim text[];
+  v_simulado text;
 BEGIN
   IF auth.uid() IS NULL OR COALESCE((auth.jwt()->>'is_anonymous')::boolean, false) THEN
     RAISE EXCEPTION 'Solo con sesión';
   END IF;
   v_nivel := public.movimiento_nivel();
-  v_sim := CASE WHEN public.admin_ver_como_get() IS NOT NULL THEN ARRAY['quien'] ELSE ARRAY[]::text[] END;
+  -- "Ver como" del admin (20261202180000) solo si esa migración está aplicada.
+  IF to_regprocedure('public.admin_ver_como_get()') IS NOT NULL THEN
+    EXECUTE 'SELECT public.admin_ver_como_get()' INTO v_simulado;
+  END IF;
+  v_sim := CASE WHEN v_simulado IS NOT NULL THEN ARRAY['quien'] ELSE ARRAY[]::text[] END;
   v_quitar := v_sim || CASE v_nivel
                 WHEN 'premium' THEN ARRAY[]::text[]
                 WHEN 'profesional' THEN ARRAY['horario', 'musica', 'n']
