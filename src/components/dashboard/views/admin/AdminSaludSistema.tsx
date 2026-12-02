@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { toast } from 'sonner';
 import { ShieldCheck, AlertTriangle, AlertOctagon, Info, RefreshCw, X, CheckCheck } from 'lucide-react';
 
 /**
@@ -60,7 +61,11 @@ const AdminSaludSistema = () => {
   // Descartar = "esto ya lo sé, no me lo vuelvas a enseñar". Sin esto el panel
   // acumula lo mismo para siempre, se convierte en ruido y se deja de mirar —
   // que es justo lo contrario de para lo que sirve.
-  const descartar = async (claves: string[]) => {
+  const descartar = async (todas: string[]) => {
+    // Sin repetidas: un usuario con varios perfiles sale una vez por perfil con
+    // la misma clave, y Postgres rechaza entero un upsert que repite la clave
+    // (21000 → 500). Así "Descartar todas" fallaba siempre (1-2 dic 2026).
+    const claves = [...new Set(todas)];
     if (claves.length === 0) return;
     const { data: { user } } = await supabase.auth.getUser();
     // perfil_invisible es el único tipo donde "ya lo sé" no debe ser para
@@ -69,7 +74,7 @@ const AdminSaludSistema = () => {
     // durante más de una semana sin que nadie se enterara de que seguían sin
     // foto (caso real, 4-12 sep 2026). Los demás tipos (crash, alta sin
     // volver) sí quedan descartados para siempre, como hasta ahora.
-    await (supabase.from('admin_alertas_descartadas' as any) as any).upsert(
+    const { error } = await (supabase.from('admin_alertas_descartadas' as any) as any).upsert(
       claves.map(clave => ({
         clave,
         descartada_por: user?.id ?? null,
@@ -79,6 +84,8 @@ const AdminSaludSistema = () => {
       })),
       { onConflict: 'clave' },
     );
+    // Antes se quitaban de la pantalla aunque fallara y volvían al recargar.
+    if (error) { toast.error('No se pudo descartar. Inténtalo de nuevo.'); return; }
     setAlertas(prev => prev.filter(a => !claves.includes(a.clave)));
   };
 
