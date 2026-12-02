@@ -26,6 +26,16 @@ function listaY(xs: string[]): string {
   return xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}`;
 }
 
+const cap = (t: string) => t.replace(/^./, c => c.toUpperCase());
+
+// Cada dato oculto dice qué plan lo desbloquea: invitados con Profesional; el resto, con Premium.
+function textoCandado(oculto: string[]): string {
+  const pro = oculto.filter(k => k === 'personas').map(k => NOMBRE_OCULTO[k]);
+  const prem = oculto.filter(k => k !== 'personas').map(k => NOMBRE_OCULTO[k]).filter(Boolean);
+  return [pro.length ? `${cap(listaY(pro))}: con Profesional.` : '', prem.length ? `${cap(listaY(prem))}: con Premium` : '']
+    .filter(Boolean).join(' ');
+}
+
 function haceCuanto(iso: string): string {
   const min = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 60000));
   if (min < 60) return 'hace un momento';
@@ -94,8 +104,8 @@ function Tarjeta({ f, nivel }: { f: FilaPagina; nivel: Nivel }) {
       {visibles.length > 0 && (
         <div className="mx-5 mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-2xl sm:mx-6"
           style={{ background: 'rgba(212,175,55,.22)', border: '1px solid rgba(212,175,55,.22)' }}>
-          {visibles.map(([k, v, clave]) => (
-            <div key={k} className="min-w-0 px-3.5 py-2.5" style={{ background: '#FFFDF7' }}>
+          {visibles.map(([k, v, clave], i) => (
+            <div key={k} className={`min-w-0 px-3.5 py-2.5${i === visibles.length - 1 && visibles.length % 2 ? ' col-span-2' : ''}`} style={{ background: '#FFFDF7' }}>
               <div className="mb-1 text-[10.5px] font-bold uppercase tracking-[.1em]" style={{ color: '#9a917f' }}>{k}</div>
               <div className="break-words text-[14px] font-semibold" style={{ color: '#0a0908' }}>
                 {oculto.has(clave) ? <Relleno ancho={clave === 'horario' ? 96 : 60} /> : v}
@@ -134,7 +144,7 @@ function Tarjeta({ f, nivel }: { f: FilaPagina; nivel: Nivel }) {
       {nombresOcultos.length > 0 ? (
         <p className="mx-5 mb-4 mt-3.5 flex items-center gap-1.5 text-[12.5px] sm:mx-6" style={{ color: '#7a7264' }}>
           <Lock size={13} aria-hidden style={{ color: DORADO }} />
-          {listaY(nombresOcultos).replace(/^./, c => c.toUpperCase())}: {nivel === 'base' ? 'con un plan' : 'con Premium'}
+          {textoCandado(f.oculto)}
         </p>
       ) : <div className="h-4" />}
     </article>

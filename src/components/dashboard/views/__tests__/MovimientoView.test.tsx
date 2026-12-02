@@ -35,7 +35,7 @@ describe('MovimientoView', () => {
     pinta();
     expect(await screen.findByText(/DJ para una boda/)).toBeTruthy();
     expect(screen.getAllByText('Contesta a clientes con Profesional · 6,99 €').length).toBeGreaterThan(0);
-    expect(document.body.textContent).toMatch(/Invitados, horario y música: con un plan/);
+    expect(document.body.textContent).toMatch(/Invitados: con Profesional\. Horario y música: con Premium/);
     expect(document.body.textContent).toMatch(/4\s*solicitudes/);
     expect(document.body.textContent).not.toMatch(/0\s*clientes ya hablando/);
   });
