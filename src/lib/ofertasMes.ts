@@ -1,4 +1,4 @@
-// Nivel base: una oferta Flash al mes (24 nov 2026, decisión de Daniel). El tope lo
+// Nivel base: sin ofertas desde el 2 dic 2026 (antes 1 al mes, 24 nov). El tope lo
 // pone la BD (trigger limitar_ofertas_mes_nivel_base); aquí solo se decide qué texto
 // ver. limite null = sin tope (Profesional, Premium, fundadores).
 
@@ -12,9 +12,9 @@ export function ofertasMesDesdeBD(fila: { limite: number | null; usadas: number 
 export const sinOfertasEsteMes = (o: OfertasMes | null): boolean =>
   !!o && o.limite !== null && o.usadas >= o.limite;
 
-// DJ de Madrid en nivel base (1 dic 2026): ve las ofertas pero no puede apuntarse.
-export const MENSAJE_MADRID_SIN_PLAN = 'En Madrid, para apuntarte a ofertas necesitas un plan. Con Profesional te apuntas a todas las que quieras.';
-export const MENSAJE_SOLICITUDES_SIN_PLAN = 'En Madrid, para contestar a los clientes necesitas un plan. Con Profesional contestas a todas las solicitudes que te lleguen.';
+// Nivel base (1 dic 2026 DJ de Madrid; 2 dic 2026 todo el base): ve las ofertas pero no puede apuntarse.
+export const MENSAJE_MADRID_SIN_PLAN = 'Para apuntarte a ofertas necesitas un plan. Con Profesional te apuntas a todas las que quieras.';
+export const MENSAJE_SOLICITUDES_SIN_PLAN = 'Para contestar a los clientes necesitas un plan. Con Profesional contestas a todas las solicitudes que te lleguen.';
 export const soloConPlan = (o: OfertasMes | null): boolean => !!o && o.limite === 0;
 
 // null = no hay nada que avisar (sin tope o sin datos).

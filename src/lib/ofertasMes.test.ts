@@ -25,11 +25,11 @@ describe('Una oferta al mes en el nivel base', () => {
     expect(ofertasMesDesdeBD({ limite: null, usadas: null })).toEqual({ limite: null, usadas: 0 });
   });
 
-  it('DJ base de Madrid (tope 0): ve la oferta pero no puede apuntarse', () => {
+  it('nivel base (tope 0, desde el 2 dic en todas partes): ve la oferta pero no puede apuntarse', () => {
     const o = ofertasMesDesdeBD({ limite: 0, usadas: 0 });
     expect(sinOfertasEsteMes(o)).toBe(true);
     expect(soloConPlan(o)).toBe(true);
-    expect(avisoOfertasMes(o)).toMatch(/En Madrid, para apuntarte a ofertas necesitas un plan/);
+    expect(avisoOfertasMes(o)).toMatch(/Para apuntarte a ofertas necesitas un plan/);
     expect(soloConPlan({ limite: 1, usadas: 1 })).toBe(false);
   });
 });

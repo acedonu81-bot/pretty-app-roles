@@ -161,14 +161,14 @@ describe('nivel base (sin pagar y sin ser fundador, tras el lanzamiento)', () =>
     const dj = listaBase(oficiosDe(['dj']));
     expect(dj).toContain('Portafolio de 6 fotos y vídeos');
     expect(dj).toContain('Hasta 3 sets en tu perfil');
-    expect(dj).toContain('Ofertas Flash Booking: 1 al mes');
+    expect(dj).toContain('Ves las ofertas Flash Booking (para apuntarte necesitas un plan)');
     expect(dj).toContain('Visitas a tu ficha este mes');
     const mago = listaBase(oficiosDe(['mago'])).join('|');
     expect(mago).not.toMatch(/sets|Flash/);
   });
-  it('DJ de Madrid en base: ve las ofertas pero se le dice que necesita plan', () => {
-    const dj = listaBase(oficiosDe(['dj']), { soloVerOfertas: true }).join('|');
-    expect(dj).toMatch(/en Madrid, para apuntarte necesitas un plan/);
+  it('nivel base (cualquier ciudad): ve las ofertas pero se le dice que necesita plan', () => {
+    const dj = listaBase(oficiosDe(['dj'])).join('|');
+    expect(dj).toMatch(/para apuntarte necesitas un plan/);
     expect(dj).not.toMatch(/1 al mes/);
   });
   it('no promete lo que es de pago', () => {

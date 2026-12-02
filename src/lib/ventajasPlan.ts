@@ -123,12 +123,11 @@ export function listaVentajas(plan: Plan, o: Oficios, opciones: { cobros?: boole
 // 2026). No se vende ni se anuncia como plan; es lo que tiene sin pagar. Los límites son
 // los de limites_de('free') en la BD: 6 fotos y vídeos, 3 sets.
 export const BASE = { fotos: 6, sets: 3 };
-// soloVerOfertas: DJ de Madrid en nivel base (1 dic 2026), ve las ofertas pero no se apunta.
-export function listaBase(o: Oficios, opciones: { soloVerOfertas?: boolean } = {}): string[] {
+// Nivel base sin ofertas (2 dic 2026): las ve pero no se apunta. soloVerOfertas se mantiene
+// por compatibilidad; el texto es el mismo con o sin él.
+export function listaBase(o: Oficios, _opciones: { soloVerOfertas?: boolean } = {}): string[] {
   const out = ['Perfil verificado en el directorio, con mensajes y reseñas'];
-  if (o.flash) out.push(opciones.soloVerOfertas
-    ? 'Ves las ofertas Flash Booking (en Madrid, para apuntarte necesitas un plan)'
-    : 'Ofertas Flash Booking: 1 al mes');
+  if (o.flash) out.push('Ves las ofertas Flash Booking (para apuntarte necesitas un plan)');
   out.push('Visitas a tu ficha este mes', `Portafolio de ${BASE.fotos} fotos y vídeos`);
   if (o.musica) out.push(`Hasta ${BASE.sets} sets en tu perfil`);
   out.push('Concursos de XPEAK');
