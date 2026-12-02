@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Lock, MapPin, Users, Sparkles, Eye, Check, Clock } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -299,8 +299,26 @@ export default function MovimientoView() {
   const { isAdmin } = useIsAdmin();
   const { nivel: simulado, cambiar: cambiarSimulado } = useVerComo(isAdmin);
 
+  // Al día sin recargar (3 dic 2026): al volver a la pestaña y cada 2 minutos
+  // con ella delante. Antes solo cargaba al abrirla y un cliente que empezaba a
+  // hablar con otro DJ no subía el "ya están hablando" hasta recargar a mano.
+  // La visita a la página se cuenta solo en la primera carga.
+  const autoRef = useRef(false);
+  useEffect(() => {
+    const refrescar = () => {
+      if (document.visibilityState !== 'visible') return;
+      autoRef.current = true;
+      setRecarga(n => n + 1);
+    };
+    const id = window.setInterval(refrescar, 120_000);
+    document.addEventListener('visibilitychange', refrescar);
+    return () => { window.clearInterval(id); document.removeEventListener('visibilitychange', refrescar); };
+  }, []);
+
   useEffect(() => {
     let vivo = true;
+    const automatica = autoRef.current;
+    autoRef.current = false;
     (async () => {
       let n: Nivel = 'base';
       try {
@@ -316,7 +334,7 @@ export default function MovimientoView() {
         const { data } = await rpc('movimiento_resumen');
         if (vivo && data && typeof data === 'object') setResumen(data as Resumen);
       } catch { /* sin cifras no se pintan */ }
-      if (vivo) { void logEvent('cta_click', location.pathname, `movimiento pagina_vista ${n}`); }
+      if (vivo && !automatica) { void logEvent('cta_click', location.pathname, `movimiento pagina_vista ${n}`); }
     })();
     return () => { vivo = false; };
   }, [recarga]);

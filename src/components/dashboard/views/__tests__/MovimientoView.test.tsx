@@ -142,4 +142,21 @@ describe('MovimientoView', () => {
       expect(await screen.findByText(/Si una solicitud de tu zona tiene pocas respuestas, puedes apuntarte/)).toBeTruthy();
     });
   });
+
+  // 2-3 dic 2026: la página solo cargaba al abrirla; un cliente que empezaba a
+  // hablar con otro DJ no se veía hasta recargar a mano.
+  describe('se refresca sola', () => {
+    it('al volver a la pestaña vuelve a pedir las solicitudes, sin contar otra visita', async () => {
+      const { supabase } = await import('@/integrations/supabase/client');
+      const { logEvent } = await import('@/lib/track');
+      const pedidas = () => (supabase.rpc as unknown as { mock: { calls: string[][] } }).mock.calls.filter(c => c[0] === 'movimiento_reciente_pagina').length;
+      pinta();
+      await waitFor(() => expect(pedidas()).toBe(1));
+      await waitFor(() => expect(logEvent).toHaveBeenCalledTimes(1));
+      fireEvent(document, new Event('visibilitychange'));
+      await waitFor(() => expect(pedidas()).toBe(2));
+      await new Promise(r => setTimeout(r, 20));
+      expect(logEvent).toHaveBeenCalledTimes(1);
+    });
+  });
 });
