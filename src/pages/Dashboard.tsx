@@ -50,6 +50,7 @@ const AnimadorView = lazy(() => import('@/components/dashboard/views/AnimadorVie
 const SpeakerView = lazy(() => import('@/components/dashboard/views/SpeakerView'));
 const SettingsView = lazy(() => import('@/components/dashboard/views/SettingsView'));
 const SubscriptionView = lazy(() => import('@/components/dashboard/views/SubscriptionView'));
+const MovimientoView = lazy(() => import('@/components/dashboard/views/MovimientoView'));
 const MessagesView = lazy(() => import('@/components/dashboard/views/MessagesView'));
 const FeedView = lazy(() => import('@/components/dashboard/views/FeedView'));
 const CalendarView = lazy(() => import('@/components/dashboard/views/CalendarView'));
@@ -773,6 +774,7 @@ const DashboardPanel = () => {
       case 'local_eventos': return <LocalEventosView onNavigate={nav} onMessage={handleMessage} searchQuery={searchQuery} onViewProfile={setSelectedProfile} />;
       case 'settings': return <SettingsView onNavigate={nav} />;
       case 'subscription': return <SubscriptionView />;
+      case 'movimiento': return <MovimientoView />;
       // Páginas legales/soporte como pantallas internas: mismo texto que las
       // rutas web /privacidad, /terminos, etc. (que se mantienen intactas),
       // aquí dentro del shell del dashboard para quien navega sin salir de
