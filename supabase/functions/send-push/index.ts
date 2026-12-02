@@ -1,6 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import webpush from 'https://esm.sh/web-push@3';
+import { enviarWhatsApp } from '../_shared/whatsapp.ts';
 
 const ALLOWED_ORIGIN = 'https://xpeak.es';
 
@@ -144,6 +145,10 @@ serve(async (req) => {
       Deno.env.get('SUPABASE_URL') ?? '',
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
     );
+
+    // WhatsApp (solo Premium con opt-in). Va antes del return de "sin push":
+    // un Premium puede querer WhatsApp sin tener push activado. Nunca lanza.
+    await enviarWhatsApp(adminClient, { user_id, title, body, url, tag });
 
     const { data: subs, error: subsError } = await adminClient
       .from('push_subscriptions')

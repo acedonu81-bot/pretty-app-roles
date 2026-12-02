@@ -12,6 +12,7 @@ import { sanitizeInput, containsPhoneNumber } from '@/lib/contentFilter';
 import { requestPushPermission, revokePushPermission, isPushSubscribed, showLocalNotification, isPushSupported } from '@/lib/pushNotifications';
 import { esAppNativa, registrarPushNativo } from '@/lib/pushNative';
 import { isEligibleForNewBadge } from '@/lib/newOnPlatform';
+import WhatsAppAvisos from '@/components/dashboard/WhatsAppAvisos';
 
 const euLanguages = [
   '🇪🇸 Español', '🇬🇧 English', '🇩🇪 Deutsch', '🇫🇷 Français', '🇮🇹 Italiano',
@@ -313,6 +314,11 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
         email_flash: false, email_bolo_24h: false, nuevos_bolos: false,
         updated_at: new Date().toISOString(),
       });
+      // WhatsApp aparte y sin bloquear: si la columna aún no existe en la BD,
+      // el upsert de arriba no debe fallar por ella.
+      const { error: errWa } = await supabase.from('alert_preferences' as any)
+        .update({ whatsapp_activo: false }).eq('user_id', user.id);
+      if (errWa) console.warn('[SettingsView] baja WhatsApp:', errWa.message);
       const { error: errPerfil } = await supabase.from('profiles')
         .update({ email_opt_out: true, marketing_consent: false } as any)
         .eq('user_id', user.id);
@@ -1265,6 +1271,15 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
         )}
         <ToggleRow label="Recordatorio de bolo (24h antes)" desc="Aviso el día antes de un evento en tu calendario" checked={notifBolo24h}
           onChange={() => { const v = !notifBolo24h; setNotifBolo24h(v); persistNotifPref('bolo_24h', 'xpeak_notif_bolo24h', v); }} />
+
+        {!isEmpresario && user && (
+          <>
+            <p className="text-[0.75rem] font-black uppercase tracking-wider mt-5 mb-1.5" style={{ color: '#999' }}>
+              WhatsApp
+            </p>
+            <WhatsAppAvisos key={bajaEnCurso ? 'baja' : 'normal'} userId={user.id} tier={profile.subscription_tier} />
+          </>
+        )}
 
         <p className="text-[0.75rem] font-black uppercase tracking-wider mt-5 mb-1.5" style={{ color: '#999' }}>
           Emails
