@@ -1,8 +1,7 @@
-// Píxel de Meta (dic 2026). Dos píxeles a la vez: el de L3G Marketing
-// (campaña de Meta Ads, «Xpeak - Web») y el antiguo de XPEAK, que se mantiene
-// para no perder su histórico. Con dos `init`, cada `track` va a los dos.
-// Los IDs están repetidos en index.html (no puede importar este archivo).
-export const META_PIXEL_IDS = ['1777331116663366', '2436920620126360'] as const;
+// Píxel de Meta de L3G Marketing (campaña de Meta Ads, «Xpeak - Web», dic 2026).
+// Sustituye al antiguo «XPEAK Main» (2436920620126360), retirado.
+// El ID está repetido en index.html (no puede importar este archivo).
+export const META_PIXEL_IDS = ['1777331116663366'] as const;
 
 type Fbq = (...args: unknown[]) => void;
 const fbq = (): Fbq | undefined =>
