@@ -3,6 +3,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { comprobarEmail } from '../_shared/comprobarEmail.ts';
 import { leerEstilos, nivelEstilo } from '../_shared/musicaSolicitud.ts';
 import { claveLugar, elegirDestinatarios, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, type Coords } from '../_shared/repartoCercania.ts';
+import { firmarAcceso } from '../_shared/accesoParticular.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -225,7 +226,12 @@ serve(async (req) => {
       // Pulsar dos veces no reparte dos veces.
       const { count: ya } = await admin.from('flash_bookings').select('id', { count: 'exact', head: true })
         .eq('requester_contact', d.email).eq('source', 'particular').gte('created_at', new Date(d.iat).toISOString());
-      if (ya) return json({ ok: true, ya: true, servicio: d.service });
+      if (ya) {
+        const { data: fila } = await admin.from('flash_bookings').select('created_by')
+          .eq('requester_contact', d.email).eq('source', 'particular').gte('created_at', new Date(d.iat).toISOString())
+          .not('created_by', 'is', null).limit(1).maybeSingle();
+        return json({ ok: true, ya: true, servicio: d.service, acceso: await accesoMensajes(admin, fila?.created_by ?? null) });
+      }
       const tope = await limites(admin, d.email);
       if (tope) return tope;
       return await repartir(admin, d);
@@ -536,5 +542,23 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
   for (const uid of sinPrioridad) envios.push(avisarSinPrioridad(admin, uid, service, location, recibida.has(uid)));
   await Promise.all(envios);
 
-  return json({ ok: true, enviadas: destinatarios.length, manual: destinatarios.length === 0, servicio: service });
+  return json({ ok: true, enviadas: destinatarios.length, manual: destinatarios.length === 0, servicio: service, acceso: await accesoMensajes(admin, userId) });
+}
+
+// 3 dic 2026: "Ir a mis mensajes" de /solicitud-confirmada llevaba al login: el
+// particular no tiene contraseña y confirmar no le dejaba dentro. La confirmación
+// devuelve el mismo enlace firmado de sus correos (/acceso, 7 días) para entrar al
+// chat con un toque. Quien confirma ya ha probado que el correo es suyo. Solo para
+// cuentas creadas por este formulario: acceso-particular rechaza las demás, que
+// entran con su contraseña o con Google.
+async function accesoMensajes(admin: any, userId: string | null): Promise<string | null> {
+  if (!userId) return null;
+  try {
+    const { data } = await admin.auth.admin.getUserById(userId);
+    if (data?.user?.user_metadata?.particular !== 'true') return null;
+    return await firmarAcceso(userId, '/dashboard?view=messages');
+  } catch (e) {
+    console.warn('[particular-solicitud] acceso no firmado', e);
+    return null;
+  }
 }

@@ -448,9 +448,14 @@ const ROUTES = [
   // prerender caía en el catch-all 404 de vercel.json, restando puntos de
   // SpamAssassin en cada email enviado (detectado el 21 sep vía mail-tester).
   { path: '/baja-emails', title: 'Baja de emails | XPEAK', desc: 'Cancela la suscripción a los correos de XPEAK.', ogTitle: 'Baja de emails | XPEAK', ogDesc: 'Cancela la suscripción a los correos de XPEAK.', ogType: 'website' },
-  { path: '/solicitud-confirmada', title: 'Solicitud confirmada | XPEAK', desc: 'Confirma tu solicitud a los profesionales de XPEAK.', ogTitle: 'Solicitud confirmada | XPEAK', ogDesc: 'Confirma tu solicitud a los profesionales de XPEAK.', ogType: 'website' },
-  { path: '/acceso', title: 'Entrar a mis conversaciones | XPEAK', desc: 'Entra a tus conversaciones con los profesionales de XPEAK.', ogTitle: 'Entrar a mis conversaciones | XPEAK', ogDesc: 'Entra a tus conversaciones con los profesionales de XPEAK.', ogType: 'website' },
-  { path: '/responder', title: 'Responder | XPEAK', desc: 'Responde al profesional que ha contestado a tu solicitud en XPEAK.', ogTitle: 'Responder | XPEAK', ogDesc: 'Responde al profesional que ha contestado a tu solicitud en XPEAK.', ogType: 'website' },
+  { path: '/solicitud-confirmada', title: 'Solicitud confirmada | XPEAK', desc: 'Confirma tu solicitud a los profesionales de XPEAK.', ogTitle: 'Solicitud confirmada | XPEAK', ogDesc: 'Confirma tu solicitud a los profesionales de XPEAK.', ogType: 'website',
+    bodyHtml: cuerpoPaginaCorreo('<p style="margin:0;font-size:0.875rem;line-height:1.25rem;color:#374151">Enviando tu solicitud…</p>') },
+  { path: '/acceso', title: 'Entrar a mis conversaciones | XPEAK', desc: 'Entra a tus conversaciones con los profesionales de XPEAK.', ogTitle: 'Entrar a mis conversaciones | XPEAK', ogDesc: 'Entra a tus conversaciones con los profesionales de XPEAK.', ogType: 'website',
+    bodyHtml: cuerpoPaginaCorreo('<h1 style="margin:0 0 0.75rem;font-size:1.25rem;line-height:1.75rem;font-weight:900">Tus conversaciones te esperan</h1>'
+      + '<p style="margin:0 0 2rem;font-size:0.875rem;line-height:1.25rem;color:#374151">Pulsa para entrar. No necesitas contraseña.</p>'
+      + '<button type="button" disabled style="width:100%;padding:1rem 1.5rem;border:0;border-radius:0.75rem;font:inherit;font-size:1rem;line-height:1.5rem;font-weight:900;background:#D4AF37;color:#111;opacity:0.6">Cargando…</button>') },
+  { path: '/responder', title: 'Responder | XPEAK', desc: 'Responde al profesional que ha contestado a tu solicitud en XPEAK.', ogTitle: 'Responder | XPEAK', ogDesc: 'Responde al profesional que ha contestado a tu solicitud en XPEAK.', ogType: 'website',
+    bodyHtml: cuerpoPaginaCorreo('<p style="margin:0;font-size:0.875rem;line-height:1.25rem;color:#374151">Cargando…</p>') },
   { path: '/confirmar-evento', title: 'Confirmar evento | XPEAK', desc: 'Confirma que un profesional trabajó en tu evento.', ogTitle: 'Confirmar evento | XPEAK', ogDesc: 'Confirma que un profesional trabajó en tu evento.', ogType: 'website' },
   { path: '/acuerdo-cerrado', title: '¿Se cerró el acuerdo? | XPEAK', desc: 'Cuéntanos si se cerró el acuerdo de tu evento.', ogTitle: '¿Se cerró el acuerdo? | XPEAK', ogDesc: 'Cuéntanos si se cerró el acuerdo de tu evento.', ogType: 'website' },
 
@@ -2050,6 +2055,43 @@ try {
   console.warn(`  ⚠ Prerender de novedades omitido: ${e.message}`);
 }
 
+// Páginas a las que se llega desde un correo del particular (/solicitud-confirmada,
+// /acceso, /responder), 3 dic 2026: llegaban con #root vacío y en 4G lento se veía
+// la pantalla en blanco ~4 s hasta que cargaba React. Mismo marco que la página de
+// React (fondo blanco, XPEAK, texto de "cargando"); main.tsx lo cambia por la de
+// verdad en cuanto React pinta. Función (no const) para poder usarla en ROUTES.
+function cuerpoPaginaCorreo(interior) {
+  return '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:0 16px;background:#FFFFFF;color:#111">'
+    + '<div style="width:100%;max-width:24rem;text-align:center">'
+    + '<a href="/" style="display:inline-block;margin-bottom:2.5rem;font-size:1.125rem;line-height:1.75rem;font-weight:900;letter-spacing:-0.025em;color:#8B6A00;text-decoration:none">XPEAK</a>'
+    + interior + '</div></div>';
+}
+
+// /solicitud-confirmada (3 dic 2026): la confirmación sale con el propio HTML, sin
+// esperar a que cargue React (unos 4 s en 4G lento). SolicitudConfirmada.tsx recoge
+// esta misma petición (window.__xpeakConfirmar) y no manda otra, así nunca se
+// reparte dos veces. Sin URL o clave en .env no se pone: confirma React, como antes.
+const scriptConfirmar = (() => {
+  // .env.production manda (como en el build de Vite): así usa el mismo dominio que la app.
+  const env = { ...loadEnv() };
+  const prod = path.join(__dirname, '..', '.env.production');
+  if (fs.existsSync(prod)) for (const line of fs.readFileSync(prod, 'utf-8').split('\n')) {
+    const m = line.match(/^([A-Z_]+)="?([^"]*)"?$/);
+    if (m) env[m[1]] = m[2];
+  }
+  const url = env.VITE_SUPABASE_URL || env.SUPABASE_URL;
+  const key = env.VITE_SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key || !/^https:\/\/[a-z0-9.-]+$/i.test(url) || !/^[A-Za-z0-9._-]+$/.test(key)) {
+    console.warn('  ⚠ Sin URL o clave de Supabase en .env: /solicitud-confirmada confirmará al cargar React');
+    return null;
+  }
+  return '<script>(function(){try{var t=new URLSearchParams(location.search).get("t");if(!t||!window.fetch)return;'
+    + `var k="${key}";window.__xpeakConfirmar={t:t,p:fetch("${url}/functions/v1/particular-solicitud",{method:"POST",`
+    + 'headers:{"Content-Type":"application/json",apikey:k,Authorization:"Bearer "+k},body:JSON.stringify({confirmar:t})})'
+    + '.then(function(r){return r.json().then(function(j){return{status:r.status,j:j}},function(){return{status:r.status,j:null}})},'
+    + 'function(){return{status:0,j:null}})}}catch(e){}})();</script>';
+})();
+
 // ─── Main ──────────────────────────────────────────────────────────────────
 const shell = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 let count = 0;
@@ -2086,6 +2128,9 @@ for (const route of ROUTES) {
   if (route.preloadImg && /^https:\/\//i.test(route.preloadImg)) {
     const href = escHtml(route.preloadImg);
     html = html.replace('</head>', () => `  <link rel="preload" href="${href}" as="image" fetchpriority="high" />\n  </head>`);
+  }
+  if (route.path === '/solicitud-confirmada' && scriptConfirmar) {
+    html = html.replace('</head>', () => `  ${scriptConfirmar}\n  </head>`);
   }
   if (route.bodyHtml) {
     html = html.replace(/<div id="root">[\s\S]*?<\/div>\s*(?=<script|\n\s*<script|<\/body>|\n\s*<\/body>)/, `<div id="root">${route.bodyHtml}</div>\n  `);

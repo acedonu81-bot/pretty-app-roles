@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { supabase } from '@/integrations/supabase/client';
+import { useNavigate } from 'react-router-dom';
+import { entrarParticular } from '@/lib/entrarParticular';
 
 /**
  * Botón de los correos para particulares sin contraseña (31 oct 2026). El
@@ -11,13 +12,16 @@ import { supabase } from '@/integrations/supabase/client';
 export default function Acceso() {
   const [estado, setEstado] = useState<'listo' | 'entrando' | 'error'>('listo');
   const t = new URLSearchParams(window.location.search).get('t');
+  const navigate = useNavigate();
 
+  // 3 dic 2026: se entra aquí mismo (ver lib/entrarParticular.ts). Antes el enlace
+  // pasaba por auth.xpeak.es y volvía al panel sin sesión: acababa en el login.
   const entrar = async () => {
     if (!t) { setEstado('error'); return; }
     setEstado('entrando');
-    const { data, error } = await supabase.functions.invoke('acceso-particular', { body: { t } });
-    if (error || !data?.ok || typeof data.url !== 'string') { setEstado('error'); return; }
-    window.location.href = data.url;
+    const r = await entrarParticular(t);
+    if (r.tipo === 'dentro') navigate(r.destino, { replace: true });
+    else if (r.tipo === 'error') setEstado('error');
   };
 
   return (

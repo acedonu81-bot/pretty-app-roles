@@ -29,7 +29,11 @@ serve(async (req) => {
     const enlace = await admin.auth.admin.generateLink({ type: 'magiclink', email, options: { redirectTo: `https://xpeak.es${d.d}` } });
     const url = enlace.data?.properties?.action_link;
     if (!url) { console.error('[acceso-particular] generateLink', enlace.error); return json({ error: 'No se pudo generar el acceso' }, 500); }
-    return json({ ok: true, url });
+    // 3 dic 2026: además del enlace, el token para entrar sin salir de la página
+    // (verifyOtp en el navegador). El enlace pasaba por auth.xpeak.es y volvía con
+    // la sesión en el fragmento (#access_token), que el cliente PKCE rechazaba:
+    // 3 de 4 visitas a /acceso acabaron en el login. El enlace queda para webs en caché.
+    return json({ ok: true, url, token_hash: enlace.data?.properties?.hashed_token ?? null, destino: d.d });
   } catch (err) {
     console.error('[acceso-particular]', err);
     return json({ error: 'Error' }, 500);
