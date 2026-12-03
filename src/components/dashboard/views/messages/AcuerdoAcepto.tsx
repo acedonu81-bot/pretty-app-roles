@@ -24,7 +24,7 @@ export const FormCondiciones = ({ inicial, otroNombre, onEnviar, onCancelar, env
   return (
     <div className="mx-2 mb-2 p-3 rounded-2xl" style={{ background: '#FBF3DD', border: '1px solid rgba(212,175,55,0.45)' }}>
       <p className="text-xs font-black mb-2" style={{ color: '#5c4a12' }}>
-        Condiciones del acuerdo. {otroNombre || 'La otra parte'} solo tendrá que pulsar ACEPTO.
+        Condiciones del acuerdo. {otroNombre || 'La otra parte'} solo tendrá que pulsar ACEPTO PREACUERDO.
       </p>
       <div className="grid grid-cols-2 gap-2">
         <label className="text-[0.75rem] font-bold" style={{ color: '#5c4a12' }}>Fecha
@@ -92,8 +92,8 @@ export const TarjetaAcepto = ({ resumen, isMe, otroNombre, cerrado, aceptada = f
     <div className="px-4 py-3 rounded-2xl text-sm max-w-[290px]"
       style={{ background: cancelado ? '#F3F4F6' : cerrado ? '#ECFDF5' : '#FBF3DD', border: `1px solid ${cancelado ? 'rgba(0,0,0,0.12)' : cerrado ? 'rgba(5,150,105,0.4)' : 'rgba(212,175,55,0.5)'}`, color: '#3d300a' }}>
       <p className="font-black">
-        {cerrado ? (isMe ? 'Has aceptado la propuesta' : `${quien} ha aceptado`)
-          : (isMe ? 'Tu propuesta de acuerdo' : `Propuesta de ${quien}`)}
+        {cerrado ? (isMe ? 'Has aceptado el preacuerdo' : `${quien} ha aceptado el preacuerdo`)
+          : (isMe ? 'Tu propuesta de preacuerdo' : `Preacuerdo que propone ${quien}`)}
       </p>
       {texto && <p className="text-xs mt-0.5 font-semibold">{texto}</p>}
       {cancelado ? (
@@ -102,7 +102,7 @@ export const TarjetaAcepto = ({ resumen, isMe, otroNombre, cerrado, aceptada = f
         </p>
       ) : cerrado ? (
         <>
-          <p className="text-xs mt-1.5 font-bold" style={{ color: '#059669' }}>Los dos queréis seguir adelante: ya estáis conectados</p>
+          <p className="text-xs mt-1.5 font-bold" style={{ color: '#059669' }}>Preacuerdo cerrado entre los dos. Los detalles, por aquí o como queráis.</p>
           <p className="flex items-center gap-1 text-[0.75rem] mt-0.5" style={{ color: 'rgba(0,0,0,0.6)' }}>
             <CalendarCheck size={12} />
             {dias === null ? 'Guardado en reservas y en el calendario'
@@ -157,7 +157,7 @@ export const TarjetaAcepto = ({ resumen, isMe, otroNombre, cerrado, aceptada = f
           <p className="text-xs mt-1" style={{ color: 'rgba(0,0,0,0.55)' }}>Falta que {quien} la acepte</p>
         ) : (
           <>
-            <p className="text-xs mt-1" style={{ color: 'rgba(0,0,0,0.55)' }}>Si te encaja, pulsa ACEPTO abajo y quedáis conectados.</p>
+            <p className="text-xs mt-1" style={{ color: 'rgba(0,0,0,0.55)' }}>Si te encaja, pulsa el botón verde de preacuerdo abajo. Los detalles los cerráis como queráis.</p>
             {onProponerOtras && (
               <button type="button" onClick={() => onProponerOtras(cond)} className="mt-1 text-xs font-bold underline" style={{ color: '#8B6A00' }}>
                 Proponer otras condiciones

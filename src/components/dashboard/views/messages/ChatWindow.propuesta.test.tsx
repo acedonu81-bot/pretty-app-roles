@@ -21,20 +21,20 @@ describe('Proponer y aceptar en el chat', () => {
   });
   it('la propuesta del otro se ve como propuesta y el botón es ACEPTO', () => {
     pinta([msg('1', 'ana', mensajeAcepto(cond))]);
-    expect(screen.getByText('Propuesta de Ana')).toBeTruthy();
-    expect(screen.getByText('ACEPTO')).toBeTruthy();
+    expect(screen.getByText('Preacuerdo que propone Ana')).toBeTruthy();
+    expect(screen.getByText('ACEPTO PREACUERDO')).toBeTruthy();
   });
   it('mi propuesta espera a la otra parte', () => {
     pinta([msg('1', 'yo', mensajeAcepto(cond))]);
-    expect(screen.getByText('Tu propuesta de acuerdo')).toBeTruthy();
+    expect(screen.getByText('Tu propuesta de preacuerdo')).toBeTruthy();
     expect(screen.getByText('Falta que Ana la acepte')).toBeTruthy();
     expect(screen.getByText('Enviada')).toBeTruthy();
   });
   it('cerrado: la propuesta sale aceptada, no sustituida', () => {
     pinta([msg('1', 'ana', mensajeAcepto(cond)), msg('2', 'yo', mensajeAcepto(cond))]);
     expect(screen.getByText('Aceptada por ti')).toBeTruthy();
-    expect(screen.getByText('Has aceptado la propuesta')).toBeTruthy();
+    expect(screen.getByText('Has aceptado el preacuerdo')).toBeTruthy();
     expect(screen.queryByText('Sustituida por otra propuesta')).toBeNull();
-    expect(screen.getByText('Conectados')).toBeTruthy();
+    expect(screen.getByText('Preacuerdo cerrado')).toBeTruthy();
   });
 });

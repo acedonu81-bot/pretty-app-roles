@@ -256,10 +256,10 @@ const ChatWindow = ({
         {/* 3 dic 2026 (Daniel): pasarse el contacto está permitido si los dos
             quieren; lo que importa es que el trato se cierre con Acepto para
             saber que salió de XPEAK. Anclado arriba, lo ven los dos. */}
-        <p role="note" className="sticky top-0 z-10 self-center max-w-[92%] text-center text-[12px] leading-relaxed rounded-xl px-3 py-2"
+        <p role="note" className="sticky top-0 z-10 self-center max-w-[92%] text-center text-[11.5px] leading-snug rounded-full px-3 py-1.5"
           style={{ background: '#F6EBC8', color: '#5C4A12', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
           <span className="font-black" style={{ color: '#8B6A00' }}>XPEAK · </span>
-          Podéis pasaros teléfono, WhatsApp o Instagram si los dos estáis de acuerdo. Cuando cerréis el trato, pulsad Acepto aquí: queda registrado y luego os podéis dejar reseña.
+          Podéis pasaros el contacto si los dos queréis. Al cerrar el trato, pulsad el botón verde de preacuerdo.
         </p>
         {solicitud && (solicitud.fecha || solicitud.lugar || solicitud.personas || solicitud.horario || solicitud.tipo || solicitud.musica) && (
           <div className="rounded-xl px-4 py-3 text-xs" style={{ background: '#FFFFFF', border: '1px solid rgba(122,98,22,0.25)', color: '#2A2412' }}>
@@ -461,15 +461,15 @@ const ChatWindow = ({
 
           {onAcepto && (
             <button type="button" onClick={pulsarAcepto} disabled={sending || yaAcepte || recienCerrado}
-              title={recienCerrado ? 'Conectados' : yaAcepte ? `Propuesta enviada. Falta que ${activeOtherName || 'la otra parte'} la acepte`
-                : otroEsperando ? `Aceptar la propuesta de ${activeOtherName || 'la otra parte'}` : 'Proponer fecha, ciudad y precio'}
+              title={recienCerrado ? 'Preacuerdo cerrado' : yaAcepte ? `Propuesta enviada. Falta que ${activeOtherName || 'la otra parte'} la acepte`
+                : otroEsperando ? `Aceptar el preacuerdo de ${activeOtherName || 'la otra parte'}` : 'Proponer fecha, ciudad y precio'}
               className="flex-shrink-0 h-10 rounded-full px-3 text-xs font-black transition-all active:scale-95"
               style={yaAcepte || recienCerrado
                 ? { background: '#ECFDF5', border: '1px solid rgba(5,150,105,0.4)', color: '#059669' }
                 : otroEsperando ? { background: '#059669', color: '#fff' }
                 : { background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#2A2412' }}>
-              {recienCerrado ? 'Conectados' : yaAcepte ? 'Enviada' : otroEsperando ? 'ACEPTO'
-                : <><span className="sm:hidden">Proponer</span><span className="hidden sm:inline">Proponer acuerdo</span></>}
+              {recienCerrado ? <><span className="sm:hidden">Cerrado</span><span className="hidden sm:inline">Preacuerdo cerrado</span></> : yaAcepte ? 'Enviada' : otroEsperando ? <><span className="sm:hidden">PREACUERDO</span><span className="hidden sm:inline">ACEPTO PREACUERDO</span></>
+                : <><span className="sm:hidden">Proponer</span><span className="hidden sm:inline">Proponer preacuerdo</span></>}
             </button>
           )}
 
