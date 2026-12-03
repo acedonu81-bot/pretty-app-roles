@@ -83,7 +83,7 @@ Deno.serve(async (req) => {
           await db.from('notifications').insert({
             user_id: profesionalId, type: 'pedir_valoracion',
             title: 'Ya puedes valorar al organizador',
-            body: `Los dos habéis confirmado que se hizo ${titulo}. ¿Qué tal fue trabajar con él?`,
+            body: `Los dos habéis confirmado que se hizo ${titulo}. Cuéntanos qué tal fue la experiencia.`,
             link: '/dashboard?view=flashbooking&tab=solicitudes&valorar=1',
           });
         }
