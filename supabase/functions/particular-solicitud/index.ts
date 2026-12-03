@@ -2,7 +2,7 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { comprobarEmail } from '../_shared/comprobarEmail.ts';
 import { leerEstilos, nivelEstilo } from '../_shared/musicaSolicitud.ts';
-import { claveLugar, elegirDestinatarios, esPremium, type Coords } from '../_shared/repartoCercania.ts';
+import { claveLugar, elegirDestinatarios, esPremium, filtroOficios, oficioPedido, type Coords } from '../_shared/repartoCercania.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -69,7 +69,7 @@ const MAX_FILAS_GLOBAL_HORA = 150;
 const limpio = (v: unknown, max: number) => String(v ?? '').replace(/<[^>]*>/g, '').trim().slice(0, max);
 
 type Perfil = {
-  user_id: string; display_name: string; role: string; zone: string | null; region: string | null;
+  user_id: string; display_name: string; role: string; roles?: string[] | null; zone: string | null; region: string | null;
   city_ref: string | null; is_seed: boolean | null; is_seed_profile: boolean | null;
   genres?: string[] | null;
   subscription_tier?: string | null;
@@ -384,7 +384,8 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
     const { data: perfiles } = await admin.from('profiles')
       .select('user_id, display_name, role, roles, zone, region, city_ref, is_seed, is_seed_profile, genres, subscription_tier')
       .eq('validation_status', 'approved')
-      .or(roles.map(r => `role.eq.${r}`).join(','));
+      // Oficio principal o cualquiera de su lista (antes solo el principal, 3 dic 2026).
+      .or(filtroOficios(roles));
     const vistos = new Set<string>();
     const candidatos = ((perfiles ?? []) as Perfil[]).filter(p => {
       if (p.is_seed || p.is_seed_profile || vistos.has(p.user_id)) return false;
@@ -425,7 +426,9 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
     const porId = new Map(candidatos.map(p => [p.user_id, p]));
     const finales = elegidos.length ? elegidos.map(e => porId.get(e.user_id)!)
       : (!estilos.length && candidatos.length <= OFERTA_PEQUENA ? candidatos : []);
-    destinatarios = finales.map(p => ({ user_id: p.user_id, display_name: p.display_name, role: p.role }));
+    // Con el oficio pedido: un DJ que también es disco móvil recibe la fila como
+    // disco-movil, que es lo que cuentan Movimiento y "Me apunto" por oficio.
+    destinatarios = finales.map(p => ({ user_id: p.user_id, display_name: p.display_name, role: oficioPedido(p, roles) ?? p.role }));
     escaparate = sinPlan;
     premiumIds = new Set(finales.filter(p => esPremium(p.subscription_tier)).map(p => p.user_id));
   }

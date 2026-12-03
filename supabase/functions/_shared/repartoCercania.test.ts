@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-import { claveLugar, distanciaKm, elegirDestinatarios, esPremium, type Candidato } from './repartoCercania';
+import { claveLugar, distanciaKm, elegirDestinatarios, esPremium, filtroOficios, oficioPedido, type Candidato } from './repartoCercania';
 import { nivelEstilo } from './musicaSolicitud';
 
 const BENICASSIM = { lat: 40.055, lng: 0.064 };
@@ -99,5 +99,21 @@ describe('esPremium', () => {
       c('sin_estilos', MADRID),
     ], MADRID, 3).map(x => x.user_id);
     expect(r).toEqual(['contesta', 'sin_estilos', 'premium_calla']);
+  });
+});
+
+// 3 dic 2026: el reparto solo miraba el oficio principal. Djjaf (DJ con
+// disco móvil en su lista de oficios, Madrid) no recibió una solicitud de disco
+// móvil en Madrid que solo llegó a 2. 22 perfiles tenían oficios extra sin uso.
+describe('oficios extra del perfil', () => {
+  it('el filtro busca el oficio principal y la lista de oficios', () => {
+    expect(filtroOficios(['disco-movil'])).toBe('role.eq.disco-movil,roles.cs.{disco-movil}');
+    expect(filtroOficios(['staff', 'camarero'])).toBe('role.eq.staff,roles.cs.{staff},role.eq.camarero,roles.cs.{camarero}');
+  });
+  it('la solicitud le llega con el oficio pedido, no con su principal', () => {
+    expect(oficioPedido({ role: 'dj', roles: ['dj', 'disco-movil'] }, ['disco-movil'])).toBe('disco-movil');
+    expect(oficioPedido({ role: 'disco-movil', roles: [] }, ['disco-movil'])).toBe('disco-movil');
+    expect(oficioPedido({ role: 'camarero', roles: null }, ['staff', 'camarero'])).toBe('camarero');
+    expect(oficioPedido({ role: 'dj', roles: ['dj'] }, ['disco-movil'])).toBeNull();
   });
 });

@@ -8,6 +8,18 @@ export const RADIO_MAX_KM = 150;
 /** Premium = tier business (y los antiguos premium/agency/elite), como src/lib/ventajasPlan.ts. */
 export const esPremium = (tier: string | null | undefined) => ['business', 'premium', 'agency', 'elite'].includes(tier ?? '');
 
+/**
+ * Filtro PostgREST de perfiles que ofrecen alguno de los oficios: el principal
+ * (role) o cualquiera de su lista (roles). Hasta el 3 dic 2026 solo se miraba
+ * role y los oficios extra nunca recibían solicitudes (Djjaf, disco móvil).
+ */
+export const filtroOficios = (oficios: string[]): string =>
+  oficios.flatMap(r => [`role.eq.${r}`, `roles.cs.{${r}}`]).join(',');
+
+/** Oficio con el que le llega la solicitud: su principal si es de los pedidos; si no, el primero de su lista que lo sea. */
+export const oficioPedido = (p: { role: string; roles?: string[] | null }, pedidos: string[]): string | null =>
+  pedidos.includes(p.role) ? p.role : (pedidos.find(r => (p.roles ?? []).includes(r)) ?? null);
+
 export type Coords = { lat: number; lng: number };
 
 /** Clave de búsqueda de un lugar: minúsculas, sin tildes ni "(Provincia)". */
