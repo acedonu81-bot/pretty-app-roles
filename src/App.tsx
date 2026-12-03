@@ -28,6 +28,7 @@ import { ventanaActiva } from "./config/ventanasPrueba";
 // Code-split heavy routes — loaded on demand
 const Auth = lazy(() => import("./pages/Auth"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
+const UltraDJPreview = lazy(() => import("@/components/dashboard/ultradj/UltraDJView")); // PROTOTIPO Gold, solo en desarrollo
 const Privacidad = lazy(() => import("./pages/Privacidad"));
 const EliminarCuenta = lazy(() => import("./pages/EliminarCuenta"));
 const Terminos = lazy(() => import("./pages/Terminos"));
@@ -487,6 +488,7 @@ const App = () => (
             <Route path="/navidad" element={<NavidadLanding />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/dashboard" element={<Dashboard />} />
+            {import.meta.env.DEV && <Route path="/ultradj-preview" element={<UltraDJPreview />} />}
             <Route path="/privacidad" element={<Privacidad />} />
             <Route path="/eliminar-cuenta" element={<EliminarCuenta />} />
             <Route path="/terminos" element={<Terminos />} />

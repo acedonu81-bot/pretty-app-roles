@@ -76,6 +76,7 @@ import PerfilTabs from '@/components/dashboard/PerfilTabs';
 const FichaView = lazy(() => import('@/components/dashboard/views/FichaView'));
 const OrganizadoresView = lazy(() => import('@/components/dashboard/views/OrganizadoresView'));
 const AgencyView = lazy(() => import('@/components/dashboard/views/AgencyView'));
+const UltraDJView = lazy(() => import('@/components/dashboard/ultradj/UltraDJView'));
 const ResourcesView = lazy(() => import('@/components/dashboard/views/ResourcesView'));
 const DirectoView = lazy(() => import('@/components/dashboard/views/DirectoView'));
 const ComunicadosView = lazy(() => import('@/components/dashboard/views/ComunicadosView'));
@@ -802,6 +803,7 @@ const DashboardPanel = () => {
       case 'stats': return <StatsView onNavigate={nav} />;
       case 'agency': return <AgencyView />;
       case 'resources': return <ResourcesView />;
+      case 'ultradj': return import.meta.env.DEV ? <UltraDJView /> : null; // PROTOTIPO Gold: solo en desarrollo
       case 'directo': return <DirectoView />;
       case 'comunicados': return <ComunicadosView onNavigate={handleViewChange} />;
       case 'resenas': return <ResenasView />;

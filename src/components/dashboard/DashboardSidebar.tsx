@@ -1,7 +1,7 @@
 import {
   LayoutGrid, Home, Search, MessageSquare, Megaphone, Settings,
   BarChart3, FileText, CalendarDays, Sparkles, Rss, Newspaper,
-  ChevronDown, ChevronLeft, ChevronRight, Plus, User, Briefcase, Building2, Shield, ThumbsUp, Crown, Radio,
+  ChevronDown, ChevronLeft, ChevronRight, Plus, User, Briefcase, Building2, Shield, ThumbsUp, Crown, Radio, Disc3,
   type LucideIcon,
 } from 'lucide-react';
 import { cobrosActivos } from '@/lib/pagos';
@@ -554,6 +554,19 @@ export const DashboardSidebarInner = ({ activeView, onViewChange, forceExpanded,
         </div>
 
         <hr className="my-2.5 mx-1" style={{ border: 'none', borderTop: '1px solid rgba(10,9,8,0.05)' }} />
+
+        {/* GOLD · UltraDJ (PROTOTIPO: solo se ve en desarrollo y para DJs) */}
+        {import.meta.env.DEV && role === 'dj' && (
+          <>
+            <div className="mb-1">
+              <p className="px-2.5 mb-1.5 text-[0.75rem] font-extrabold uppercase tracking-[0.12em] group-data-[collapsible=icon]:hidden" style={{ color: '#B8941E' }}>Gold</p>
+              <SidebarMenu>
+                <NavItem icon={Disc3} label="UltraDJ" isActive={activeView === 'ultradj'} onClick={() => onViewChange('ultradj')} navId="ultradj" etiqueta="Gold" />
+              </SidebarMenu>
+            </div>
+            <hr className="my-2.5 mx-1" style={{ border: 'none', borderTop: '1px solid rgba(10,9,8,0.05)' }} />
+          </>
+        )}
 
         {/* HERRAMIENTAS */}
         <div className="mb-1">
