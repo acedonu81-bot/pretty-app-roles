@@ -8,8 +8,8 @@ const base: EstadoUsuario = {
 };
 
 describe('tipoDeAviso', () => {
-  it('reconoce recordatorios, solicitudes y mensajes', () => {
-    expect(tipoDeAviso('flash-rem-abc-24h', '/dashboard?view=flashbooking')).toBe('recordatorio');
+  it('reconoce solicitudes y mensajes; los recordatorios no van por WhatsApp', () => {
+    expect(tipoDeAviso('flash-rem-abc-24h', '/dashboard?view=flashbooking')).toBeNull();
     expect(tipoDeAviso('oferta-123', '/dashboard?view=flashbooking')).toBe('solicitud');
     expect(tipoDeAviso('elegido-9', null)).toBe('solicitud');
     expect(tipoDeAviso(null, '/dashboard?view=messages&c=1')).toBe('mensaje');

@@ -6,13 +6,12 @@
 // opt-in explícito, respeta "Darme de baja de todo" y tiene tope diario.
 import { esPremium } from './repartoCercania.ts';
 
-export type TipoAviso = 'mensaje' | 'solicitud' | 'recordatorio';
+export type TipoAviso = 'mensaje' | 'solicitud';
 
 /** Nombres de plantilla tal y como se registran en Meta (minúsculas y guion bajo). */
 export const PLANTILLAS: Record<TipoAviso, string> = {
   mensaje: 'xpeak_mensaje_nuevo',
   solicitud: 'xpeak_solicitud_nueva',
-  recordatorio: 'xpeak_recordatorio_contratacion',
 };
 
 export const TOPE_DIARIO = 6;
@@ -24,7 +23,9 @@ export const TOPE_DIARIO = 6;
 export function tipoDeAviso(tag?: string | null, url?: string | null): TipoAviso | null {
   const t = String(tag ?? '');
   const u = String(url ?? '');
-  if (/(^|-)rem(-|$)/.test(t)) return 'recordatorio';
+  // Recordatorios: descartados por Daniel (3 dic). No sabemos si hubo acuerdo,
+  // así que no se mandan por WhatsApp. Lo que importa va tras la fecha del evento.
+  if (/(^|-)rem(-|$)/.test(t)) return null;
   if (/^(oferta|flash|elegido|respuesta)-/.test(t)) return 'solicitud';
   if (/view=messages/.test(u)) return 'mensaje';
   if (/view=flashbooking/.test(u)) return 'solicitud';
