@@ -97,6 +97,12 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
   // solo el sello "Valorado" — pedido por el usuario el 5 oct 2026 al ver que
   // no podía recordar qué había puesto) + booking abierto en el modal.
   const [reviewedById, setReviewedById] = useState<Map<string, { rating: number; comment: string | null }>>(new Map());
+  // Organizadores de ofertas "disponible" con los que el DJ y el organizador
+  // contestaron los dos "Sí, se hizo" tras el evento (3 dic 2026): se pueden
+  // valorar aunque no pulsaran ACEPTO. La BD lo permite (reviews_insert_acuerdo_doble_si).
+  const [dobleSi, setDobleSi] = useState<Set<string>>(new Set());
+  const puedeValorar = (s: Solicitud) => ['confirmed', 'accepted', 'completed'].includes(s.status ?? '')
+    || (s.status === 'disponible' && !!s.created_by && dobleSi.has(s.created_by));
   const [reviewing, setReviewing] = useState<Solicitud | null>(null);
 
   // El banner "Valorar" del panel llega con ?valorar=1: abre el formulario de la
@@ -107,11 +113,11 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
   const [reseniasListas, setReseniasListas] = useState(false);
   useEffect(() => {
     if (loading || !reseniasListas || !new URLSearchParams(location.search).get('valorar')) return;
-    const objetivo = items.find(s => ['confirmed', 'accepted', 'completed'].includes(s.status ?? '')
+    const objetivo = items.find(s => puedeValorar(s)
       && s.created_by && s.created_by !== user?.id && !reviewedById.has(s.created_by));
     if (objetivo) setReviewing(objetivo);
     navigate('/dashboard?view=flashbooking&tab=solicitudes', { replace: true });
-  }, [loading, reseniasListas, items, reviewedById, location.search, user?.id, navigate]);
+  }, [loading, reseniasListas, items, reviewedById, location.search, user?.id, navigate, dobleSi]);
 
   const fetch = useCallback(async () => {
     if (!user) return;
@@ -176,6 +182,15 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
       }
       setReviewedById(map);
     }
+    const organizadoresDisponibles = [...new Set(all
+      .filter(b => b.status === 'disponible' && b.created_by && b.created_by !== user.id)
+      .map(b => b.created_by as string))];
+    const conDobleSi = new Set<string>();
+    await Promise.all(organizadoresDisponibles.map(async (id) => {
+      const { data: ok } = await supabase.rpc('acuerdo_doble_si' as any, { p_otro: id });
+      if (ok === true) conDobleSi.add(id);
+    }));
+    setDobleSi(conDobleSi);
     setReseniasListas(true);
   }, [user]);
 
@@ -532,7 +547,16 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
                             style={{ border: '1px solid rgba(0,0,0,0.15)', background: '#fff', color: '#374151' }} />
                         </div>
                       )}
-                      {s.status === 'disponible' ? (
+                      {s.status === 'disponible' && puedeValorar(s) ? (
+                        s.created_by && !reviewedById.has(s.created_by) ? (
+                          <button
+                            onClick={() => setReviewing(s)}
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-black transition-all hover:scale-105"
+                            style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+                            <Star size={11} /> Valorar
+                          </button>
+                        ) : null
+                      ) : s.status === 'disponible' ? (
                         <p className="text-[0.75rem] text-muted-foreground text-right max-w-xs">
                           Proponed fecha, sitio y precio en el chat. Cuando el otro pulse ACEPTO, pasa a tu calendario.
                         </p>

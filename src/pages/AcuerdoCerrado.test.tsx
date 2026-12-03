@@ -64,6 +64,13 @@ describe('AcuerdoCerrado', () => {
     expect(screen.queryByRole('link', { name: 'Valorar el servicio' })).toBeNull();
   });
 
+  it('con doble Sí, el DJ ve el botón de valorar al organizador', async () => {
+    invoke.mockResolvedValueOnce({ data: { ...ver, respuesta: 'si', esProfesional: true, anadido: true, valorarOrganizador: true }, error: null });
+    pintar('?t=abc');
+    const enlace = await screen.findByRole('link', { name: 'Valorar al organizador' });
+    expect(enlace.getAttribute('href')).toBe('/dashboard?view=flashbooking&tab=solicitudes&valorar=1');
+  });
+
   it('quien dice No no ve nada de valorar', async () => {
     invoke.mockResolvedValueOnce({ data: { ...ver, respuesta: 'no', valorarA: null }, error: null });
     pintar('?t=abc');

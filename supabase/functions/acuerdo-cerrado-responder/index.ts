@@ -47,8 +47,13 @@ Deno.serve(async (req) => {
     // valorarlo en su ficha (/p/<id>#resenas). La BD lo permite con
     // reviews_insert_acuerdo_doble_si; aquí solo se enseña el botón.
     const valorarA = (dobleSi: boolean) => (dobleSi && !esProfesional && profesionalId) ? profesionalId : null;
+    // El DJ valora al organizador desde Solicitudes (solo existe para ofertas flash).
+    const valorarOrganizador = (dobleSi: boolean) => dobleSi && esProfesional && d.o === 'flash';
     const respuestas = (filas ?? []).map(f => f.respuesta as 'si' | 'no' | null);
-    const base = { ok: true, titulo, fecha, respuesta: mia.respuesta, esProfesional, anadido: !!mia.evento_id, valorarA: valorarA(acuerdoCerrado(respuestas)) };
+    const base = {
+      ok: true, titulo, fecha, respuesta: mia.respuesta, esProfesional, anadido: !!mia.evento_id,
+      valorarA: valorarA(acuerdoCerrado(respuestas)), valorarOrganizador: valorarOrganizador(acuerdoCerrado(respuestas)),
+    };
 
     if (accion === 'ver') return json(base);
 
@@ -74,6 +79,14 @@ Deno.serve(async (req) => {
             link: `/p/${profesionalId}#resenas`,
           });
         }
+        if (profesionalId && d.o === 'flash') {
+          await db.from('notifications').insert({
+            user_id: profesionalId, type: 'pedir_valoracion',
+            title: 'Ya puedes valorar al organizador',
+            body: `Los dos habéis confirmado que se hizo ${titulo}. ¿Qué tal fue trabajar con él?`,
+            link: '/dashboard?view=flashbooking&tab=solicitudes&valorar=1',
+          });
+        }
         const eventoId = (filas ?? []).find(f => f.evento_id)?.evento_id;
         if (eventoId) {
           // Solo sube si el evento no se editó después de añadirlo desde el acuerdo.
@@ -83,7 +96,7 @@ Deno.serve(async (req) => {
           }
         }
       }
-      return json({ ...base, respuesta: r, valorarA: valorarA(acuerdoCerrado(todas)) });
+      return json({ ...base, respuesta: r, valorarA: valorarA(acuerdoCerrado(todas)), valorarOrganizador: valorarOrganizador(acuerdoCerrado(todas)) });
     }
 
     if (accion === 'anadir') {
