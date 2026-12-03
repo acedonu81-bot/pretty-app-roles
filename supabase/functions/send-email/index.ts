@@ -1142,6 +1142,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         reparto.length
           ? `Se ha enviado a ${reparto.length}. Si en unas horas nadie contesta, muévela tú.</p><p style="font-size:14px;line-height:1.9;margin:-8px 0 16px">${listaAvisados(reparto, d.reparto_redes)}`
           : 'No ha ido a ningún profesional: no hay nadie que encaje. Búscale tú a alguien.'}</p>`}
+      ${d.whatsapp ? `<p style="font-size:15px;font-weight:800;margin:0 0 16px;padding:12px 14px;border-radius:10px;background:#E7F8EE;color:#065F46">Quiere los presupuestos por WhatsApp: <a href="https://wa.me/${esc(String(d.whatsapp).replace(/\D/g, ''))}" style="color:#065F46">${esc(d.whatsapp)}</a>. Escríbele tú.</p>` : ''}
       ${rows([
         ['Solicitante', d.requester_name],
         ['Contacto', d.requester_contact],
@@ -2937,7 +2938,7 @@ async function atender(req: Request): Promise<Response> {
     if (data && typeof data === 'object' && !isInternal && !isService) delete data.action_url;
     // reparto (a quién se mandó una solicitud de particular) solo lo pone
     // particular-solicitud con la clave de servicio: cambia el asunto del aviso al admin.
-    if (data && typeof data === 'object' && !isInternal && !isService) { delete data.reparto; delete data.reparto_redes; delete data.lista; }
+    if (data && typeof data === 'object' && !isInternal && !isService) { delete data.reparto; delete data.reparto_redes; delete data.lista; delete data.whatsapp; }
 
     // Quien llama. El gateway ya verifica la firma del JWT (verify_jwt por
     // defecto), asi que el claim role es fiable: anon = visitante sin sesion

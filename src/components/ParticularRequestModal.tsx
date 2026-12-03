@@ -64,7 +64,7 @@ const BUDGETS = ['Menos de 300 €', '300 a 600 €', '600 a 1.000 €', 'Más d
 // "Falta…" corto para la barra fija del botón: con 9 datos obligatorios la frase
 // entera ocupaba media pantalla. Y si no falta ningún dato pero el email o el
 // teléfono no valen, lo dice (antes el botón seguía gris sin explicar por qué).
-export function avisoPendiente(faltan: string[], ok: { email: boolean; ciudad: boolean; telefono: boolean }): string {
+export function avisoPendiente(faltan: string[], ok: { email: boolean; ciudad: boolean; telefono: boolean; whatsapp?: boolean }): string {
   if (faltan.length > 2) {
     const resto = faltan.length - 2;
     return `Falta ${faltan.slice(0, 2).join(', ')} y ${resto} ${resto === 1 ? 'dato' : 'datos'} más.`;
@@ -72,7 +72,7 @@ export function avisoPendiente(faltan: string[], ok: { email: boolean; ciudad: b
   if (faltan.length) return mensajeFaltan(faltan);
   if (!ok.email) return 'Revisa tu email: falta algo (por ejemplo, @gmail.com).';
   if (!ok.ciudad) return 'Escribe la ciudad del evento.';
-  if (!ok.telefono) return 'Revisa el teléfono o déjalo en blanco.';
+  if (!ok.telefono) return ok.whatsapp ? 'Pon tu WhatsApp (9 cifras) o elige Correo.' : 'Revisa el teléfono o déjalo en blanco.';
   return '';
 }
 
@@ -88,6 +88,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
   const [form, setForm] = useState({
     name: '', email: '', eventType: inicial?.eventType ?? '', service: inicial?.service ?? '', date: '', location: inicial?.location ?? '',
     personas: '', horario: '', budget: '', message: '', website: '', phone: '',
+    // Dónde quiere los presupuestos (4 dic 2026, opción A elegida por Daniel).
+    canal: 'whatsapp' as 'whatsapp' | 'email',
   });
   // Estilos de música que pide (obligatorio para el DJ: se reparte por estilo y ciudad).
   const [musica, setMusica] = useState<string[]>([]);
@@ -103,8 +105,9 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
   const set = (k: string, v: string) => setForm(f => ({ ...f, [k]: v }));
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
   const ciudadOk = /\p{L}{3}/u.test(form.location.trim());
-  // Teléfono opcional (20 nov 2026): vacío vale; si lo rellena, tiene que ser un número real.
-  const phoneOk = !form.phone.trim() || normalizarTelefono(form.phone) !== null;
+  // Con WhatsApp el teléfono es obligatorio; con Correo no se pide.
+  const porWhatsapp = form.canal === 'whatsapp';
+  const phoneOk = porWhatsapp ? normalizarTelefono(form.phone) !== null : true;
   // Sin todos los datos no se manda nada a nadie (20 oct 2026): oficio, tipo de evento, fecha
   // futura, ciudad, nombre real y email válido.
   const faltan = [
@@ -125,7 +128,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
 
     const tipo = form.eventType;
     const { data: res, error: fnError } = await supabase.functions.invoke('particular-solicitud', {
-      body: { ...form, eventType: tipo, musica: musica.join('|') },
+      body: { ...form, phone: porWhatsapp ? form.phone : '', eventType: tipo, musica: musica.join('|') },
     });
 
     if (fnError || !res?.ok) {
@@ -337,15 +340,33 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
                 </div>
               </div>
               <div>
-                <label className={labelCls} style={{ color: '#222' }}>Tu teléfono (opcional)</label>
-                <input type="tel" value={form.phone} onChange={e => set('phone', e.target.value)}
-                  placeholder="600 000 000" autoComplete="tel" inputMode="tel" className={inputCls} />
-                <p className="text-[0.75rem] mt-1" style={{ color: phoneOk ? '#555' : '#B45309' }}>
-                  {phoneOk
-                    ? 'Solo lo usa XPEAK para avisarte si un profesional te espera y no has visto su mensaje. No se lo damos a los profesionales.'
-                    : 'Escribe un teléfono válido, por ejemplo 600 000 000, o déjalo en blanco.'}
-                </p>
+                <span className={labelCls} style={{ color: '#222' }}>¿Dónde quieres recibir los presupuestos?</span>
+                <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="¿Dónde quieres recibir los presupuestos?">
+                  {([['whatsapp', 'WhatsApp', 'Más rápido'], ['email', 'Correo', null]] as const).map(([v, txt, sub]) => {
+                    const on = form.canal === v;
+                    return (
+                      <button key={v} type="button" role="radio" aria-checked={on} onClick={() => set('canal', v)}
+                        className="rounded-xl py-2.5 px-2 text-center font-extrabold text-sm min-h-[44px]"
+                        style={{ border: `1.5px solid ${on ? '#D4AF37' : '#ddd3b5'}`, background: on ? '#FBF3DD' : '#fff', color: on ? '#5c4600' : '#222' }}>
+                        {txt}
+                        {sub && <span className="block text-[0.7rem] font-semibold" style={{ color: '#8B6A00' }}>{sub}</span>}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
+              {porWhatsapp && (
+                <div>
+                  <label className={labelCls} style={{ color: '#222' }}>Tu WhatsApp *</label>
+                  <input type="tel" value={form.phone} onChange={e => set('phone', e.target.value)}
+                    placeholder="600 000 000" autoComplete="tel" inputMode="tel" className={inputCls} required />
+                  <p className="text-[0.75rem] mt-1" style={{ color: phoneOk || !form.phone.trim() ? '#555' : '#B45309' }}>
+                    {phoneOk || !form.phone.trim()
+                      ? 'Solo lo usa XPEAK para mandarte los presupuestos. No se lo damos a los profesionales.'
+                      : 'Escribe un número válido, por ejemplo 600 000 000, o elige Correo.'}
+                  </p>
+                </div>
+              )}
 
               {/* Tipo de evento, presupuesto y notas son opcionales: plegados para
                   que el formulario no se vea largo (quien lo ve largo se va). */}
@@ -410,7 +431,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
             </p>
 
             <p className="text-[0.75rem] mt-3 text-center" style={{ color: '#555' }}>
-              Usamos tu email (y tu teléfono, si lo das) solo para esta solicitud y para que hables con el profesional.{' '}
+              Usamos tu email (y tu WhatsApp, si lo das) solo para esta solicitud y para que hables con el profesional.{' '}
               <a href="/privacidad" className="underline">Privacidad</a>
             </p>
             {/* Barra fija abajo (3 dic 2026): con DJ el botón quedaba a 1.510 px, a dos
@@ -425,7 +446,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
               )}
               {!listo && (form.name || form.email || form.location || form.date || form.eventType) && (
                 <p className="text-xs mb-2 text-center font-bold" style={{ color: '#B45309' }}>
-                  {avisoPendiente(faltan, { email: emailOk, ciudad: ciudadOk, telefono: phoneOk })}
+                  {avisoPendiente(faltan, { email: emailOk, ciudad: ciudadOk, telefono: phoneOk, whatsapp: porWhatsapp })}
                 </p>
               )}
               <button type="submit" disabled={status === 'sending' || !listo}

@@ -31,9 +31,8 @@ interface Fila extends FilaComparativa {
 serve(async (req) => {
   if (!esLlamadaInterna(req)) return noAutorizado();
 
-  // De 9 a 22 h (Madrid): de noche no se escribe a nadie.
-  const hora = Number(new Intl.DateTimeFormat('es-ES', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Europe/Madrid' }).format(new Date()));
-  if (hora < 9 || hora >= 22) return json({ ok: true, omitido: 'fuera de horario' });
+  // A cualquier hora (Daniel, 4 dic 2026: "como hacen todas las empresas").
+  // Antes solo de 9 a 22 h, y el Premium que contestaba de noche perdía su ventaja.
 
   const url = Deno.env.get('SUPABASE_URL') ?? '';
   const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';

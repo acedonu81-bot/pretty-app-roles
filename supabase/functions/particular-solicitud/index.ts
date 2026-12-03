@@ -86,6 +86,9 @@ type Datos = {
   // Teléfono opcional (20 nov 2026), normalizado y CIFRADO (AES-GCM): el enlace del email no lleva
   // el número legible. Solo lo usa XPEAK; al confirmar se descifra y va a profile_private_data.
   telefono?: string;
+  // Dónde quiere los presupuestos (4 dic 2026). Con WhatsApp el teléfono es
+  // obligatorio; mientras Meta no apruebe la plantilla, Daniel le escribe a mano.
+  canal?: 'whatsapp' | 'email';
 };
 
 // Misma regla que src/lib/telefonoSolicitud.ts (Deno no importa de src/).
@@ -270,7 +273,10 @@ serve(async (req) => {
     if (d.location.length < 3 || !/\p{L}{3}/u.test(d.location)) return json({ error: 'Pon la ciudad del evento' }, 400);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return json({ error: 'Email no válido' }, 400);
     // Teléfono opcional: vacío vale; si viene, tiene que ser un número real.
+    // Si pide los presupuestos por WhatsApp, es obligatorio.
     const telRaw = limpio(body.phone, 30);
+    d.canal = body.canal === 'whatsapp' ? 'whatsapp' : 'email';
+    if (d.canal === 'whatsapp' && !telRaw) return json({ error: 'Pon tu WhatsApp o elige recibir los presupuestos por correo' }, 400);
     if (telRaw) {
       const tel = normalizarTelefono(telRaw);
       if (!tel) return json({ error: 'El teléfono no es válido. Escríbelo con 9 cifras o déjalo en blanco' }, 400);
@@ -546,7 +552,8 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
   }
   const reparto_redes = [...destinatarios.map(p => redesPorUsuario.get(p.user_id) ?? null),
     ...cola.filter(c => c.tipo === 'diferido').map(() => null)];
-  const envios: Promise<unknown>[] = [enviar('flash_booking', { ...payload, reparto, reparto_redes }), enviar('flash_booking_confirm', payload)];
+  const whatsapp = d.canal === 'whatsapp' && telefono ? telefono : undefined;
+  const envios: Promise<unknown>[] = [enviar('flash_booking', { ...payload, reparto, reparto_redes, whatsapp }), enviar('flash_booking_confirm', payload)];
   // Faltan fecha o lugar (o el lugar es basura): le pedimos los datos por email
   // para que los profesionales puedan contestar con precio.
   if (faltan || location.length < 3) {
