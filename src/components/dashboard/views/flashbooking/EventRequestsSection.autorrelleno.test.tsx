@@ -46,13 +46,15 @@ describe('Publicar oferta: autorrelleno con los datos del organizador', () => {
     expect(screen.getByDisplayValue('Seseña')).toBeTruthy();
     expect(screen.getByDisplayValue('Recinto ferial')).toBeTruthy();
     expect((screen.getByDisplayValue('Festival') as HTMLSelectElement).value).toBe('Festival');
-    expect(screen.getByText(/Hemos puesto tus datos de la última vez/)).toBeTruthy();
+    // El aviso se pinta en un render posterior a los campos: esperarlo (fallaba
+    // a veces con toda la batería en paralelo y paraba deploy:prod, 3 dic 2026).
+    expect(await screen.findByText(/Hemos puesto tus datos de la última vez/)).toBeTruthy();
   });
 
   it('sin ofertas previas usa el nombre y la zona del perfil', async () => {
     render(<EventRequestsSection />);
     await publicar();
     await waitFor(() => expect(screen.getByDisplayValue('Sala Sol')).toBeTruthy());
-    expect(screen.getByDisplayValue('Getafe')).toBeTruthy();
+    expect(await screen.findByDisplayValue('Getafe')).toBeTruthy();
   });
 });
