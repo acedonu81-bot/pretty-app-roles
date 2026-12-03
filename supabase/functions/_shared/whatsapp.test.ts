@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-import { construirMensaje, decidirEnvio, normalizarTelefono, tipoDeAviso, TOPE_DIARIO, type EstadoUsuario } from './whatsapp';
+import { construirMensaje, decidirEnvio, normalizarTelefono, sufijoEnlace, tipoDeAviso, TOPE_DIARIO, type EstadoUsuario } from './whatsapp';
 
 const base: EstadoUsuario = {
   tier: 'business', activo: true, optinAt: '2026-12-02T10:00:00Z',
@@ -65,5 +65,24 @@ describe('construirMensaje', () => {
   it('variables vacías no rompen la plantilla (Meta rechaza texto vacío)', () => {
     const m = construirMensaje('34612345678', 'mensaje', '', '   ');
     expect(m.template.components[0].parameters.map((p) => p.text)).toEqual(['-', '-']);
+  });
+  it('lleva el botón con el enlace del aviso', () => {
+    const m = construirMensaje('34612345678', 'mensaje', 'DJ', 'hola', '/dashboard?view=messages');
+    expect(m.template.components[1]).toEqual({
+      type: 'button', sub_type: 'url', index: '0', parameters: [{ type: 'text', text: 'dashboard?view=messages' }],
+    });
+  });
+});
+
+describe('sufijoEnlace', () => {
+  it('rutas internas sin la barra inicial', () => {
+    expect(sufijoEnlace('/dashboard?view=flashbooking&tab=solicitudes')).toBe('dashboard?view=flashbooking&tab=solicitudes');
+    expect(sufijoEnlace('https://xpeak.es/dashboard?view=messages')).toBe('dashboard?view=messages');
+  });
+  it('sin enlace o externo: al panel', () => {
+    expect(sufijoEnlace(undefined)).toBe('dashboard');
+    expect(sufijoEnlace('/')).toBe('dashboard');
+    expect(sufijoEnlace('https://otra-web.com/x')).toBe('dashboard');
+    expect(sufijoEnlace('//otra-web.com')).toBe('dashboard');
   });
 });

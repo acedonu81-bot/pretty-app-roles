@@ -65,8 +65,18 @@ export function decidirEnvio(u: EstadoUsuario): Decision {
   return { enviar: true, telefono };
 }
 
-/** Cuerpo de la petición a la Cloud API de Meta. {{1}} = nombre, {{2}} = resumen corto. */
-export function construirMensaje(telefono: string, tipo: TipoAviso, nombre: string, resumen: string) {
+/**
+ * Sufijo del botón "Abrir XPEAK" (URL dinámica https://xpeak.es/{{1}} en las
+ * tres plantillas). Solo rutas internas: si llega otra cosa, al panel.
+ */
+export function sufijoEnlace(url?: string | null): string {
+  const u = String(url ?? '').trim().replace(/^https?:\/\/(www\.)?xpeak\.(es|site)/i, '');
+  if (!u.startsWith('/') || u.startsWith('//')) return 'dashboard';
+  return u.slice(1) || 'dashboard';
+}
+
+/** Cuerpo de la petición a la Cloud API de Meta. {{1}} = nombre, {{2}} = resumen corto, botón = enlace. */
+export function construirMensaje(telefono: string, tipo: TipoAviso, nombre: string, resumen: string, url?: string | null) {
   const corto = (s: string, n: number) => s.replace(/\s+/g, ' ').trim().slice(0, n) || '-';
   return {
     messaging_product: 'whatsapp',
@@ -81,6 +91,11 @@ export function construirMensaje(telefono: string, tipo: TipoAviso, nombre: stri
           { type: 'text', text: corto(nombre, 40) },
           { type: 'text', text: corto(resumen, 120) },
         ],
+      }, {
+        type: 'button',
+        sub_type: 'url',
+        index: '0',
+        parameters: [{ type: 'text', text: sufijoEnlace(url) }],
       }],
     },
   };
@@ -127,7 +142,7 @@ export async function enviarWhatsApp(
     const res = await fetch(`https://graph.facebook.com/v21.0/${phoneId}/messages`, {
       method: 'POST',
       headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
-      body: JSON.stringify(construirMensaje(d.telefono, tipo, perfil.display_name ?? '', aviso.body)),
+      body: JSON.stringify(construirMensaje(d.telefono, tipo, perfil.display_name ?? '', aviso.body, aviso.url)),
     });
     const ok = res.ok;
     const detalle = ok ? null : (await res.text().catch(() => '')).slice(0, 500);
