@@ -72,3 +72,21 @@ SELECT cron.schedule('xpeak-particular-reparto', '*/5 * * * *', $cron$
     );
 $cron$);
 SELECT cron.alter_job(jobid, schedule := '*/5 * * * *') FROM cron.job WHERE jobname = 'xpeak-particular-comparativa';
+
+-- flash_bookings tiene UPDATE para authenticated (lo filtra RLS). Estas tres
+-- columnas solo las cambian las funciones del reparto: un profesional que se
+-- marcara 'escaparate' se libraría del relevo para siempre.
+CREATE OR REPLACE FUNCTION public.flash_bookings_protege_reparto()
+RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $$
+BEGIN
+  IF current_user = 'authenticated' AND NOT public.es_admin() THEN
+    NEW.relevada_at := OLD.relevada_at;
+    NEW.aviso_premium_at := OLD.aviso_premium_at;
+    NEW.escaparate := OLD.escaparate;
+  END IF;
+  RETURN NEW;
+END $$;
+DROP TRIGGER IF EXISTS trg_flash_bookings_protege_reparto ON public.flash_bookings;
+CREATE TRIGGER trg_flash_bookings_protege_reparto
+  BEFORE UPDATE ON public.flash_bookings
+  FOR EACH ROW EXECUTE FUNCTION public.flash_bookings_protege_reparto();
