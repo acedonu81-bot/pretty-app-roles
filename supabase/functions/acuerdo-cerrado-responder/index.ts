@@ -43,7 +43,12 @@ Deno.serve(async (req) => {
       if (x && q) { titulo = ([q.event_type, q.city].filter(Boolean).join(' en ') || 'Evento').slice(0, 80); fecha = q.event_date; profesionalId = x.professional_user_id; }
     }
     const esProfesional = !!profesionalId && profesionalId === d.u;
-    const base = { ok: true, titulo, fecha, respuesta: mia.respuesta, esProfesional, anadido: !!mia.evento_id };
+    // Valorar (3 dic 2026): con doble Sí, quien no es el profesional puede
+    // valorarlo en su ficha (/p/<id>#resenas). La BD lo permite con
+    // reviews_insert_acuerdo_doble_si; aquí solo se enseña el botón.
+    const valorarA = (dobleSi: boolean) => (dobleSi && !esProfesional && profesionalId) ? profesionalId : null;
+    const respuestas = (filas ?? []).map(f => f.respuesta as 'si' | 'no' | null);
+    const base = { ok: true, titulo, fecha, respuesta: mia.respuesta, esProfesional, anadido: !!mia.evento_id, valorarA: valorarA(acuerdoCerrado(respuestas)) };
 
     if (accion === 'ver') return json(base);
 
@@ -59,6 +64,16 @@ Deno.serve(async (req) => {
       // ¿Las dos partes dicen Sí? Si el profesional ya tiene el evento en su trayectoria, sube a "Contrato XPEAK".
       const todas = (filas ?? []).map(f => (f.user_id === d.u ? r : f.respuesta) as 'si' | 'no' | null);
       if (acuerdoCerrado(todas)) {
+        // Aviso en la campana a quien puede valorar (el que no es el profesional).
+        const cliente = (filas ?? []).map(f => f.user_id).find(u => u !== profesionalId);
+        if (cliente && profesionalId) {
+          await db.from('notifications').insert({
+            user_id: cliente, type: 'pedir_valoracion',
+            title: 'Ya puedes valorar el servicio',
+            body: `Los dos habéis confirmado que se hizo ${titulo}. Cuéntanos qué tal fue.`,
+            link: `/p/${profesionalId}#resenas`,
+          });
+        }
         const eventoId = (filas ?? []).find(f => f.evento_id)?.evento_id;
         if (eventoId) {
           // Solo sube si el evento no se editó después de añadirlo desde el acuerdo.
@@ -68,7 +83,7 @@ Deno.serve(async (req) => {
           }
         }
       }
-      return json({ ...base, respuesta: r });
+      return json({ ...base, respuesta: r, valorarA: valorarA(acuerdoCerrado(todas)) });
     }
 
     if (accion === 'anadir') {

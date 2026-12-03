@@ -50,6 +50,27 @@ describe('AcuerdoCerrado', () => {
     expect(screen.queryByRole('button', { name: 'Añadir a mi trayectoria' })).toBeNull();
   });
 
+  it('con doble Sí, quien contrató ve el botón de valorar a la ficha del profesional', async () => {
+    invoke.mockResolvedValueOnce({ data: { ...ver, respuesta: 'si', valorarA: 'u-dj' }, error: null });
+    pintar('?t=abc');
+    const enlace = await screen.findByRole('link', { name: 'Valorar el servicio' });
+    expect(enlace.getAttribute('href')).toBe('/p/u-dj#resenas');
+  });
+
+  it('si solo ha dicho Sí una parte, avisa de que falta la otra', async () => {
+    invoke.mockResolvedValueOnce({ data: { ...ver, respuesta: 'si', valorarA: null }, error: null });
+    pintar('?t=abc');
+    expect(await screen.findByText('Cuando la otra parte también lo confirme, podrás valorar el servicio.')).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Valorar el servicio' })).toBeNull();
+  });
+
+  it('quien dice No no ve nada de valorar', async () => {
+    invoke.mockResolvedValueOnce({ data: { ...ver, respuesta: 'no', valorarA: null }, error: null });
+    pintar('?t=abc');
+    await screen.findByText('Gracias por contestar');
+    expect(screen.queryByText(/valorar/i)).toBeNull();
+  });
+
   it('quita el token de la barra de direcciones', async () => {
     invoke.mockResolvedValueOnce({ data: ver, error: null });
     pintar('?t=secreto');

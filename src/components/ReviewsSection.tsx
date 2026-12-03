@@ -130,7 +130,20 @@ export const ReviewsSection = ({ professionalUserId, professionalName, googleRev
         .maybeSingle();
       if (cancelled) return;
       const requesterName = (hiredResponse as any)?.event_requests?.client_name;
-      setEligibleBooking(requesterName ? { requester_name: requesterName } : null);
+      if (requesterName) { setEligibleBooking({ requester_name: requesterName }); return; }
+
+      // Tercera vía (3 dic 2026): sin contratación formal, pero los dos
+      // contestaron "Sí" a "¿se hizo el servicio?" tras la fecha del evento.
+      const { data: dobleSi } = await supabase.rpc('acuerdo_doble_si' as any, { p_otro: professionalUserId });
+      if (cancelled) return;
+      if (dobleSi === true) {
+        const { data: yo } = await supabase.from('profiles').select('display_name')
+          .eq('user_id', user.id).order('is_primary', { ascending: false }).limit(1).maybeSingle();
+        if (cancelled) return;
+        setEligibleBooking({ requester_name: (yo as any)?.display_name || 'Cliente de XPEAK' });
+        return;
+      }
+      setEligibleBooking(null);
     })();
     return () => { cancelled = true; };
   }, [professionalUserId, user]);
@@ -242,12 +255,12 @@ export const ReviewsSection = ({ professionalUserId, professionalName, googleRev
           juntos subraya la falta de tracción en vez de ocultarla. */}
       {reviews.length > 0 && !user && (
         <p className="text-xs mb-3" style={{ color: '#666' }}>
-          Solo pueden valorar organizadores que hayan completado un booking con {professionalName}.
+          Solo pueden valorar quienes hayan trabajado con {professionalName} a través de XPEAK.
         </p>
       )}
       {reviews.length > 0 && user && eligibleBooking === null && (
         <p className="text-xs mb-3" style={{ color: '#666' }}>
-          Solo pueden valorar organizadores que hayan completado un booking con {professionalName}.
+          Solo pueden valorar quienes hayan trabajado con {professionalName} a través de XPEAK.
         </p>
       )}
 

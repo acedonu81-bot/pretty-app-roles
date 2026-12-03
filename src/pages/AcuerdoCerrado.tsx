@@ -8,7 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
  * Como en /responder, abrir el enlace solo enseña la pregunta: se responde al
  * pulsar (POST). El token se quita de la barra de direcciones y queda en memoria.
  */
-type Info = { titulo: string; fecha: string; respuesta: 'si' | 'no' | null; esProfesional: boolean; anadido: boolean };
+type Info = { titulo: string; fecha: string; respuesta: 'si' | 'no' | null; esProfesional: boolean; anadido: boolean; valorarA?: string | null };
 
 export default function AcuerdoCerrado() {
   const [t] = useState(() => {
@@ -71,6 +71,15 @@ export default function AcuerdoCerrado() {
                 </>
               )}
               {info.anadido && <p className="text-sm" style={{ color: '#374151' }}>Añadido a tu trayectoria</p>}
+              {info.respuesta === 'si' && info.valorarA && (
+                <a href={`/p/${info.valorarA}#resenas`}
+                  className="block w-full rounded-xl py-3 font-bold mt-3" style={{ background: '#D4AF37', color: '#111' }}>
+                  Valorar el servicio
+                </a>
+              )}
+              {info.respuesta === 'si' && !info.valorarA && !info.esProfesional && (
+                <p className="text-sm mt-3" style={{ color: '#6B7280' }}>Cuando la otra parte también lo confirme, podrás valorar el servicio.</p>
+              )}
             </div>
           )}
 

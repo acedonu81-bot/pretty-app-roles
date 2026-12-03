@@ -55,6 +55,49 @@ Deno.serve(async (req) => {
       partes: [q.client_user_id, r.professional_user_id],
     });
   }
+  // Conversaciones con fecha pero sin contratación formal (3 dic 2026): el DJ
+  // se puso "disponible" a una oferta, o respondió a una solicitud sin que lo
+  // contrataran, y hablaron por chat. No sabemos si se cerró: se pregunta igual
+  // y, si los DOS dicen Sí, pueden valorarse (política reviews_insert_acuerdo_doble_si).
+  const hayChat = async (a: string, b: string) => {
+    const { data } = await db.from('conversations').select('id')
+      .or(`and(participant_a.eq.${a},participant_b.eq.${b}),and(participant_a.eq.${b},participant_b.eq.${a})`)
+      .limit(1);
+    return (data ?? []).length > 0;
+  };
+
+  const { data: disp, error: errDisp } = await db.from('flash_bookings')
+    .select('id, created_by, professional_user_id, professional_name, event_description, event_date, es_autorregistro')
+    .eq('status', 'disponible')
+    .gte('event_date', desde).lte('event_date', hasta)
+    .not('professional_user_id', 'is', null).not('created_by', 'is', null);
+  if (errDisp) { console.error('[acuerdo-cerrado-reminder] disponibles', errDisp); return json({ error: errDisp.message }, 500); }
+  for (const b of disp ?? []) {
+    if (b.es_autorregistro || b.created_by === b.professional_user_id) continue;
+    if (!(await hayChat(b.created_by, b.professional_user_id))) continue;
+    contrataciones.push({
+      origen: 'flash', origen_id: b.id, fecha: b.event_date,
+      titulo: (b.event_description || `Evento con ${b.professional_name}`).slice(0, 80),
+      partes: [b.created_by, b.professional_user_id],
+    });
+  }
+
+  const { data: sinContratar, error: errSin } = await db.from('event_request_responses')
+    .select('id, professional_user_id, event_requests!inner(client_user_id, event_type, city, event_date)')
+    .is('hired_at', null)
+    .gte('event_requests.event_date', desde).lte('event_requests.event_date', hasta);
+  if (errSin) { console.error('[acuerdo-cerrado-reminder] sin contratar', errSin); return json({ error: errSin.message }, 500); }
+  for (const r of (sinContratar ?? []) as any[]) {
+    const q = Array.isArray(r.event_requests) ? r.event_requests[0] : r.event_requests;
+    if (!q || !UUID.test(q.client_user_id ?? '') || q.client_user_id === r.professional_user_id) continue;
+    if (!(await hayChat(q.client_user_id, r.professional_user_id))) continue;
+    contrataciones.push({
+      origen: 'solicitud', origen_id: r.id, fecha: q.event_date,
+      titulo: [q.event_type, q.city].filter(Boolean).join(' en ').slice(0, 80) || 'Evento',
+      partes: [q.client_user_id, r.professional_user_id],
+    });
+  }
+
   if (!contrataciones.length) return json({ ok: true, preguntadas: 0 });
 
   const { data: hechas } = await db.from('acuerdo_respuestas').select('origen, origen_id, user_id')
