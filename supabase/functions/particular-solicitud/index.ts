@@ -411,11 +411,23 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
       // Oficio principal o cualquiera de su lista (antes solo el principal, 3 dic 2026).
       .or(filtroOficios(roles));
     const vistos = new Set<string>();
-    const candidatos = ((perfiles ?? []) as Perfil[]).filter(p => {
+    const todos = ((perfiles ?? []) as Perfil[]).filter(p => {
       if (p.is_seed || p.is_seed_profile || vistos.has(p.user_id)) return false;
       vistos.add(p.user_id);
       return true;
     });
+    // 3 dic 2026: quien ya está en este evento con este cliente (pidió, por ejemplo,
+    // DJ y disco móvil para el mismo día) no la recibe otra vez y su sitio va a otro.
+    // Con los oficios extra ya cuenta un mismo DJ para las dos.
+    const ya = new Set<string>();
+    if (todos.length) {
+      const { data: yaEstan } = await admin.from('flash_bookings').select('professional_user_id')
+        .eq('created_by', userId).eq('source', 'particular')
+        .eq('event_date', date || 'Por confirmar').eq('event_location', location)
+        .in('professional_user_id', todos.map(p => p.user_id));
+      for (const r of (yaEstan ?? []) as { professional_user_id: string }[]) ya.add(r.professional_user_id);
+    }
+    const candidatos = todos.filter(p => !ya.has(p.user_id));
     // Un lugar de 1-2 letras ("r") coincidía por subcadena con casi cualquier zona
     // y el aviso salía a 10 profesionales: por debajo de 3 letras no cuenta como lugar.
     const q = location.length >= 3 ? location.toLowerCase() : '';

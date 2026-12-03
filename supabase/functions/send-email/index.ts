@@ -2093,6 +2093,25 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       ${btn('Contestar mis solicitudes →', 'https://xpeak.es/dashboard?view=flashbooking&tab=solicitudes')}`),
   }),
 
+  // Aviso de "Me apunto" (prototipo XDS, 3 dic 2026): una solicitud de su oficio y su
+  // zona se ha abierto a Premium. Solo lo manda avisar_me_apunto() desde la BD. Sin
+  // datos del cliente: servicio, evento, lugar y mes con la privacidad de Movimiento.
+  me_apunto_abierta: (d) => ({
+    subject: `Solicitud abierta a Premium: ${esc(d.servicio ?? 'una solicitud')}${d.lugar ? ` en ${esc(d.lugar)}` : ''}`,
+    to: d.email,
+    html: base(`
+      <div style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.2);border-radius:8px;padding:16px;margin-bottom:20px;box-shadow:0 6px 16px rgba(212,175,55,0.16)">
+        <p style="margin:0 0 4px">${badge('Abierta a Premium')}</p>
+        <p style="font-size:20px;font-weight:900;margin:6px 0 0">Puedes apuntarte</p>
+      </div>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 16px">
+        Una solicitud de <strong style="color:#0a0908">${esc(d.servicio ?? '')}</strong>${d.evento ? ` para ${esc(String(d.evento).toLowerCase())}` : ''}${d.lugar ? ` en <strong style="color:#0a0908">${esc(d.lugar)}</strong>` : ''}${d.mes ? ` (${esc(d.mes)})` : ''} tiene pocas respuestas.
+        ${Number(d.si) > 0 ? `Solo ${Number(d.si) === 1 ? 'un profesional ha dicho que puede' : `${Number(d.si)} profesionales han dicho que pueden`}.` : 'Nadie ha dicho que puede todavía.'}
+      </p>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">Como eres Premium y estás en su zona, puedes apuntarte desde Movimiento reciente${Number(d.plazas) > 0 ? ` (${Number(d.plazas) === 1 ? 'queda 1 plaza' : `quedan ${Number(d.plazas)} plazas`})` : ''}. Te llega a Solicitudes y, cuando digas que puedes con tu precio, el cliente lo recibe junto a los demás.</p>
+      ${btn('Ver la solicitud y apuntarme →', 'https://xpeak.es/dashboard?view=movimiento')}`),
+  }),
+
   // 13b. Contrato generado — avisa al profesional de que existe un contrato con su nombre
   contract_generated: (d) => ({
     subject: `Se ha generado un contrato contigo: ${esc(d.event_type ?? 'evento')}`,
