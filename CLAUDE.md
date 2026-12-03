@@ -56,6 +56,7 @@ Datos 5 sep–5 oct 2026: el 100% de la demanda real (conversaciones con empresa
 - **Todas las categorías y subcategorías se muestran SIEMPRE** en la home y el dashboard (bento de `Landing.tsx`, `ExplorarView.tsx`, sidebar, `/descubrir`), **aunque tengan 0 perfiles**. Nunca ocultar una tarjeta por falta de perfiles: transmite que XPEAK cubre todos los oficios del mundo de los eventos y da buena imagen. Se propuso ocultar las vacías (y un mínimo de 3, luego de 1) y el usuario lo rechazó.
 - Recomendado (no innegociable): que el directorio vacío de una categoría no sea un callejón sin salida (captar lead, ofrecer Flash Booking o roles relacionados).
 - EN CUARENTENA (no es regla todavía, revisar ~5 nov 2026): medir las categorías por demanda real (conversaciones empresario→profesional, Flash sin autocontrato, leads). Con 8 señales al mes no da para decidir; mientras tanto NO se usa para quitar ni reordenar categorías.
+- **Excepción decidida por el usuario (4 dic 2026):** se retira Vestuario & Moda (0 perfiles) y Entretenimiento/Animación sube al 2º puesto en todas las listas, porque la demanda real es de particulares (cumpleaños y fiestas pequeñas), no de empresas ni bodas.
 - **Ningún oficio o categoría nueva sin ficha XDS** del XPEAK Book (Gate de confianza, problema y valor ≥4/5) que pruebe oferta y demanda.
 - Interés sin oferta (clics o búsquedas sin resultado) = objetivo de captación, no de tarjeta.
 
