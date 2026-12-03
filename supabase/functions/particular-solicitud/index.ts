@@ -2,7 +2,7 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { comprobarEmail } from '../_shared/comprobarEmail.ts';
 import { leerEstilos, nivelEstilo } from '../_shared/musicaSolicitud.ts';
-import { claveLugar, elegirDestinatarios, esPremium, filtroOficios, oficioPedido, type Coords } from '../_shared/repartoCercania.ts';
+import { claveLugar, elegirDestinatarios, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, type Coords } from '../_shared/repartoCercania.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -346,6 +346,28 @@ async function soloConPlan(admin: any, ids: string[]): Promise<Set<string>> {
   return new Set(((data ?? []) as { user_id: string }[]).map(r => r.user_id));
 }
 
+// Premium que ha perdido la prioridad por dejar sin contestar sus 2 últimas
+// solicitudes (3 dic 2026): campana y correo, como mucho uno al día.
+const TITULO_SIN_PRIORIDAD = 'Estás perdiendo tu prioridad Premium';
+// deno-lint-ignore no-explicit-any
+async function avisarSinPrioridad(admin: any, uid: string, servicio: string, lugar: string, recibida: boolean): Promise<void> {
+  try {
+    const { count } = await admin.from('notifications').select('id', { count: 'exact', head: true })
+      .eq('user_id', uid).eq('title', TITULO_SIN_PRIORIDAD).gte('created_at', new Date(Date.now() - 86_400_000).toISOString());
+    if (count) return;
+    const sitio = lugar ? ` en ${lugar}` : '';
+    const hoy = recibida
+      ? `Te ha llegado una solicitud de ${servicio.toLowerCase()}${sitio}, pero después que al resto.`
+      : `Hoy se te ha escapado una solicitud de ${servicio.toLowerCase()}${sitio}.`;
+    await admin.from('notifications').insert({
+      user_id: uid, type: 'booking', title: TITULO_SIN_PRIORIDAD,
+      body: `${hoy} Tienes 2 solicitudes sin contestar. Contéstalas, aunque sea para decir que no puedes, y vuelves a ir por delante.`,
+      link: '/dashboard?view=flashbooking&tab=solicitudes',
+    });
+    await enviar('premium_sin_prioridad', { user_id: uid, servicio, lugar, recibida });
+  } catch (e) { console.warn('[particular-solicitud] aviso de prioridad', uid, e); }
+}
+
 // deno-lint-ignore no-explicit-any
 async function repartir(admin: any, d: Datos): Promise<Response> {
   const { name, email, eventType, service, date, location, budget, message } = d;
@@ -380,6 +402,8 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
   let escaparate = new Set<string>();
   // Premium va primero en el reparto: su email se lo dice (2 dic 2026).
   let premiumIds = new Set<string>();
+  // Premium de la zona que va al final por no contestar: se le avisa (3 dic 2026).
+  let sinPrioridad: string[] = [];
   if (roles.length && userId) {
     const { data: perfiles } = await admin.from('profiles')
       .select('user_id, display_name, role, roles, zone, region, city_ref, is_seed, is_seed_profile, genres, subscription_tier')
@@ -430,6 +454,7 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
     // disco-movil, que es lo que cuentan Movimiento y "Me apunto" por oficio.
     destinatarios = finales.map(p => ({ user_id: p.user_id, display_name: p.display_name, role: oficioPedido(p, roles) ?? p.role }));
     escaparate = sinPlan;
+    sinPrioridad = premiumSinPrioridad(cands.filter(c => !sinPlan.has(c.user_id)), lugar);
     premiumIds = new Set(finales.filter(p => esPremium(p.subscription_tier)).map(p => p.user_id));
   }
 
@@ -495,6 +520,8 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
       premium: premiumIds.has(d.user_id) && !escaparate.has(d.user_id),
     }));
   }
+  const recibida = new Set(destinatarios.map(p => p.user_id));
+  for (const uid of sinPrioridad) envios.push(avisarSinPrioridad(admin, uid, service, location, recibida.has(uid)));
   await Promise.all(envios);
 
   return json({ ok: true, enviadas: destinatarios.length, manual: destinatarios.length === 0, servicio: service });

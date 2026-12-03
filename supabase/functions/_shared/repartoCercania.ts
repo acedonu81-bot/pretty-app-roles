@@ -46,18 +46,35 @@ export type Candidato = {
 };
 
 /**
- * Elige a quién mandar la solicitud.
- * - Los que dicen claramente otro estilo (nivel 0) nunca.
- * - Los de la misma ciudad y los que están a menos de RADIO_MAX_KM del evento.
- * - Orden: los que dejaron sin contestar sus 2 últimas solicitudes, al final
- *   (aunque sean Premium); luego Premium primero; luego encaja el estilo >
- *   sin estilos; luego cercanía; luego los que contestan.
+ * Candidatos dentro de la zona: misma ciudad o a menos de RADIO_MAX_KM.
+ * Fuera los que dicen claramente otro estilo (nivel 0), salvo Premium: desde el
+ * 3 dic 2026 a Premium le llega "sí o sí" (decisión de Daniel).
  */
-export function elegirDestinatarios(cands: Candidato[], lugar: Coords | null, max: number): { user_id: string; km: number | null }[] {
-  const validos = cands.filter(c => c.nivelEstilo > 0);
+function enZona(cands: Candidato[], lugar: Coords | null): { c: Candidato; km: number | null }[] {
+  const validos = cands.filter(c => c.nivelEstilo > 0 || !!c.premium);
   // Misma ciudad cuenta como 0 km aunque no sepamos sus coordenadas.
   const km = (c: Candidato) => (c.coincideTexto ? 0 : lugar && c.coords ? distanciaKm(lugar, c.coords) : null);
-  const pool = validos.map(c => ({ c, km: km(c) })).filter(x => x.km !== null && x.km <= RADIO_MAX_KM);
+  return validos.map(c => ({ c, km: km(c) })).filter(x => x.km !== null && x.km <= RADIO_MAX_KM);
+}
+
+/**
+ * Premium de la zona que va al final de la cola por dejar sin contestar sus 2
+ * últimas solicitudes. Se les avisa de que han perdido la prioridad y de cómo
+ * recuperarla (3 dic 2026): pagan por ir primero y tienen que saberlo.
+ */
+export const premiumSinPrioridad = (cands: Candidato[], lugar: Coords | null): string[] =>
+  enZona(cands, lugar).filter(x => x.c.premium && x.c.ignora).map(x => x.c.user_id);
+
+/**
+ * Elige a quién mandar la solicitud.
+ * - Los de la misma ciudad y los que están a menos de RADIO_MAX_KM del evento.
+ * - Los que dicen claramente otro estilo (nivel 0) nunca, salvo Premium.
+ * - Orden: los que dejaron sin contestar sus 2 últimas solicitudes, al final
+ *   (aunque sean Premium, y se les avisa); luego Premium primero; luego encaja
+ *   el estilo > sin estilos > otro estilo; luego cercanía; luego los que contestan.
+ */
+export function elegirDestinatarios(cands: Candidato[], lugar: Coords | null, max: number): { user_id: string; km: number | null }[] {
+  const pool = enZona(cands, lugar);
   // Cercanía por tramos de 25 km: dentro del tramo manda quien contesta.
   const tramo = (k: number | null) => Math.floor((k ?? 0) / 25);
   return pool

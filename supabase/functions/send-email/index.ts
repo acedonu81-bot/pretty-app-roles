@@ -2073,6 +2073,26 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       <p style="color:#4b5563;font-size:13px;line-height:1.6;text-align:center">Pulsa Sí, puedo o No puedo. Quien responde rápido recibe más encargos, y el cliente no espera.</p>`),
   }),
 
+  // Premium que va al final del reparto por dejar sin contestar sus 2 últimas
+  // solicitudes (3 dic 2026). Solo lo manda particular-solicitud, como mucho uno al día.
+  premium_sin_prioridad: (d) => ({
+    subject: 'Estás perdiendo tu prioridad Premium',
+    to: d.email,
+    html: base(`
+      <div style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.2);border-radius:8px;padding:16px;margin-bottom:20px;box-shadow:0 6px 16px rgba(212,175,55,0.16)">
+        <p style="margin:0 0 4px">${badge('Tu prioridad Premium')}</p>
+        <p style="font-size:20px;font-weight:900;margin:6px 0 0">Tienes 2 solicitudes sin contestar</p>
+      </div>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 16px">
+        ${d.recibida === true
+          ? `Te ha llegado una solicitud de <strong style="color:#0a0908">${esc(String(d.servicio ?? '').toLowerCase())}</strong>${d.lugar ? ` en <strong style="color:#0a0908">${esc(d.lugar)}</strong>` : ''}, pero después que al resto de profesionales.`
+          : `Hoy se te ha escapado una solicitud de <strong style="color:#0a0908">${esc(String(d.servicio ?? '').toLowerCase())}</strong>${d.lugar ? ` en <strong style="color:#0a0908">${esc(d.lugar)}</strong>` : ''}.`}
+        Como Premium, las solicitudes de tu zona te llegan antes que a nadie, pero mientras tengas las 2 últimas sin contestar, las nuevas van primero a otros.
+      </p>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">Contéstalas, aunque sea para decir que no puedes, y vuelves a ir por delante.</p>
+      ${btn('Contestar mis solicitudes →', 'https://xpeak.es/dashboard?view=flashbooking&tab=solicitudes')}`),
+  }),
+
   // 13b. Contrato generado — avisa al profesional de que existe un contrato con su nombre
   contract_generated: (d) => ({
     subject: `Se ha generado un contrato contigo: ${esc(d.event_type ?? 'evento')}`,

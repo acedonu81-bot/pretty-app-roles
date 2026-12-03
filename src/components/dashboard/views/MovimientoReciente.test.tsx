@@ -42,9 +42,13 @@ describe('MovimientoReciente', () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     render(<MemoryRouter><MovimientoReciente /></MemoryRouter>);
     expect(await screen.findByText(/Benicassim/)).toBeTruthy();
-    act(() => { vi.advanceTimersByTime(5100); });
-    expect(screen.getByText(/Cliente y DJ ya están hablando en Madrid/)).toBeTruthy();
-    expect(screen.queryByText(/Benicassim/)).toBeNull();
+    // Una rotación exacta: con el reloj que avanza también en tiempo real, con
+    // toda la batería en paralelo a veces pasaban casi 5 s antes de avanzar a
+    // mano, rotaba dos veces y volvía a Benicassim (3 dic 2026).
+    const antesBenicassim = !!screen.queryByText(/Benicassim/);
+    act(() => { vi.advanceTimersToNextTimer(); });
+    expect(!!screen.queryByText(/Benicassim/)).toBe(!antesBenicassim);
+    expect(!!screen.queryByText(/Cliente y DJ ya están hablando en Madrid/)).toBe(antesBenicassim);
   });
 });
 

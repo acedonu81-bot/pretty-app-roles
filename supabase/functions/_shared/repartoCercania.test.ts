@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-import { claveLugar, distanciaKm, elegirDestinatarios, esPremium, filtroOficios, oficioPedido, type Candidato } from './repartoCercania';
+import { claveLugar, distanciaKm, elegirDestinatarios, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, type Candidato } from './repartoCercania';
 import { nivelEstilo } from './musicaSolicitud';
 
 const BENICASSIM = { lat: 40.055, lng: 0.064 };
@@ -115,5 +115,27 @@ describe('oficios extra del perfil', () => {
     expect(oficioPedido({ role: 'disco-movil', roles: [] }, ['disco-movil'])).toBe('disco-movil');
     expect(oficioPedido({ role: 'camarero', roles: null }, ['staff', 'camarero'])).toBe('camarero');
     expect(oficioPedido({ role: 'dj', roles: ['dj'] }, ['disco-movil'])).toBeNull();
+  });
+});
+
+// 3 dic 2026 (Daniel): Premium primero "sí o sí". El estilo ya no le deja fuera;
+// no contestar sí le quita la prioridad, pero se le avisa.
+describe('Premium en el reparto', () => {
+  it('un Premium con otros estilos entra igual (y va antes que el resto)', () => {
+    const r = elegirDestinatarios([
+      c('normal', MADRID, { coincideTexto: true, nivelEstilo: 2 }),
+      c('premium', MADRID, { coincideTexto: true, nivelEstilo: 0, premium: true }),
+      c('otro-estilo', MADRID, { coincideTexto: true, nivelEstilo: 0 }),
+    ], MADRID, 5).map(x => x.user_id);
+    expect(r).toEqual(['premium', 'normal']);
+  });
+  it('detecta al Premium de la zona que ha perdido la prioridad por no contestar', () => {
+    const cands = [
+      c('premium-ignora', MADRID, { coincideTexto: true, premium: true, ignora: true }),
+      c('premium-contesta', MADRID, { coincideTexto: true, premium: true }),
+      c('normal-ignora', MADRID, { coincideTexto: true, ignora: true }),
+      c('premium-lejos', ALICANTE, { premium: true, ignora: true }),
+    ];
+    expect(premiumSinPrioridad(cands, MADRID)).toEqual(['premium-ignora']);
   });
 });
