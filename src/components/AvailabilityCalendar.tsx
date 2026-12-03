@@ -23,12 +23,22 @@ interface AvailabilityCalendarProps {
   onRequestDate?: (date: string) => void;
 }
 
-function buildNext14Days(today: Date) {
-  const days: { date: Date; dateStr: string }[] = [];
+// Fecha local AAAA-MM-DD (toISOString da la de UTC: de 0 a 1 h en España salía el día anterior).
+const fechaLocal = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+// Dos semanas empezando en el lunes de esta semana, como un calendario español
+// (4 dic 2026: antes empezaba por el día de hoy y la primera columna podía ser un viernes).
+// Los días ya pasados de esta semana se ven apagados y no se pueden pedir.
+export function buildTwoWeeks(today: Date) {
+  const lunes = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  lunes.setDate(lunes.getDate() - ((lunes.getDay() + 6) % 7));
+  const hoy = fechaLocal(today);
+  const days: { date: Date; dateStr: string; past: boolean }[] = [];
   for (let i = 0; i < 14; i++) {
-    const d = new Date(today);
-    d.setDate(d.getDate() + i);
-    days.push({ date: d, dateStr: d.toISOString().slice(0, 10) });
+    const d = new Date(lunes);
+    d.setDate(lunes.getDate() + i);
+    const dateStr = fechaLocal(d);
+    days.push({ date: d, dateStr, past: dateStr < hoy });
   }
   return days;
 }
@@ -73,10 +83,10 @@ const AvailabilityCalendar = ({ userId, mode = 'edit', onRequestDate }: Availabi
   const next = () => { if (month === 11) { setMonth(0); setYear(y => y + 1); } else setMonth(m => m + 1); };
 
   const cells = buildGrid(year, month);
-  const todayStr = today.toISOString().slice(0, 10);
+  const todayStr = fechaLocal(today);
 
   if (!showFullMonth) {
-    const next14 = buildNext14Days(today);
+    const next14 = buildTwoWeeks(today);
     return (
       <div className="mt-6">
         <h3 className="text-base font-black mb-3 flex items-center gap-2" style={{ color: '#222', fontFamily: 'Syne, sans-serif' }}>
@@ -89,10 +99,10 @@ const AvailabilityCalendar = ({ userId, mode = 'edit', onRequestDate }: Availabi
           boxShadow: '0 12px 28px -14px rgba(20,16,8,0.16), 0 3px 8px -2px rgba(20,16,8,0.08)',
         }}>
           <div className="grid grid-cols-7 gap-1.5">
-            {next14.map(({ date, dateStr }) => {
-              const isBlocked = blocked.has(dateStr);
+            {next14.map(({ date, dateStr, past }) => {
+              const isBlocked = !past && blocked.has(dateStr);
               const isToday = dateStr === todayStr;
-              const isAvailable = !isBlocked;
+              const isAvailable = !isBlocked && !past;
               const isClickable = mode === 'view-request' && isAvailable;
               return (
                 <button key={dateStr}
@@ -102,9 +112,9 @@ const AvailabilityCalendar = ({ userId, mode = 'edit', onRequestDate }: Availabi
                   className="flex flex-col items-center justify-center rounded-lg py-2 gap-0.5"
                   style={{
                     cursor: isClickable ? 'pointer' : 'default',
-                    color: isBlocked ? '#fff' : isToday ? '#33270a' : '#fff',
-                    background: isBlocked ? '#d94848' : isToday ? '#D4AF37' : '#2fa561',
-                    boxShadow: isBlocked
+                    color: past ? '#a8a294' : isBlocked ? '#fff' : isToday ? '#33270a' : '#fff',
+                    background: past ? '#efece4' : isBlocked ? '#d94848' : isToday ? '#D4AF37' : '#2fa561',
+                    boxShadow: past ? 'none' : isBlocked
                       ? '0 4px 10px -3px rgba(196,45,45,0.35)'
                       : isToday ? '0 5px 12px -3px rgba(212,175,55,0.45)'
                       : '0 4px 10px -3px rgba(21,140,74,0.4)',

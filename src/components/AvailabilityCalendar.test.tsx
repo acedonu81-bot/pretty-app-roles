@@ -12,8 +12,28 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc: (...a: unkno
 
 import AvailabilityCalendar from './AvailabilityCalendar';
 
-const iso = (d: Date) => d.toISOString().slice(0, 10);
+const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const diasBoton = () => screen.getAllByRole('button').filter(b => /^[LMXJVSD]\d{1,2}$/.test((b.textContent ?? '').trim()));
+
+import { buildTwoWeeks } from './AvailabilityCalendar';
+
+describe('las dos semanas del perfil empiezan en lunes', () => {
+  it('un viernes enseña desde el lunes de esa semana, con los días pasados apagados', () => {
+    const dias = buildTwoWeeks(new Date(2026, 11, 4, 0, 30)); // viernes 4 dic, 00:30
+    expect(dias).toHaveLength(14);
+    expect(dias[0].dateStr).toBe('2026-11-30');
+    expect(dias[0].date.getDay()).toBe(1);
+    expect(dias[13].dateStr).toBe('2026-12-13');
+    expect(dias.filter(d => d.past).map(d => d.dateStr)).toEqual(['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03']);
+    expect(dias[4]).toMatchObject({ dateStr: '2026-12-04', past: false });
+  });
+
+  it('un domingo sigue empezando en el lunes de esa semana', () => {
+    const dias = buildTwoWeeks(new Date(2026, 11, 6));
+    expect(dias[0].dateStr).toBe('2026-11-30');
+    expect(dias.filter(d => !d.past)[0].dateStr).toBe('2026-12-06');
+  });
+});
 
 describe('AvailabilityCalendar visto por un visitante', () => {
   beforeEach(() => { rpc.mockClear(); from.mockClear(); estado.respuesta = { fechas: [], ultima_marca: null }; });
@@ -30,7 +50,7 @@ describe('AvailabilityCalendar visto por un visitante', () => {
     estado.respuesta = { fechas: [iso(manana)], ultima_marca: new Date().toISOString() };
     render(<AvailabilityCalendar userId="u1" mode="view-request" />);
     await waitFor(() => expect(screen.getByText(/Última fecha marcada por el profesional: hoy\./)).toBeTruthy());
-    const bloqueados = diasBoton().filter(b => (b as HTMLButtonElement).disabled);
+    const bloqueados = diasBoton().filter(b => (b as HTMLElement).style.textDecoration === 'line-through');
     expect(bloqueados).toHaveLength(1);
     expect(bloqueados[0].textContent).toContain(String(manana.getDate()));
     expect(diasBoton().length).toBe(14);
@@ -39,7 +59,10 @@ describe('AvailabilityCalendar visto por un visitante', () => {
   it('si nunca ha marcado nada lo dice y todo queda libre', async () => {
     render(<AvailabilityCalendar userId="u1" mode="view-request" />);
     expect(await screen.findByText(/aún no ha marcado fechas ocupadas/)).toBeTruthy();
-    expect(diasBoton().filter(b => (b as HTMLButtonElement).disabled)).toHaveLength(0);
+    // Solo quedan sin poder pedir los días ya pasados de esta semana.
+    const pasados = (new Date().getDay() + 6) % 7;
+    expect(diasBoton().filter(b => (b as HTMLButtonElement).disabled)).toHaveLength(pasados);
+    expect(diasBoton().filter(b => (b as HTMLElement).style.textDecoration === 'line-through')).toHaveLength(0);
   });
 
   it('si la función falla, no rompe y deja el aviso de confirmar por mensaje', async () => {
