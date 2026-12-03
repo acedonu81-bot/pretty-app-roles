@@ -18,6 +18,7 @@ import MediaTab from './empresario/MediaTab';
 const StatsTab = lazy(() => import('./empresario/StatsTab'));
 import SmartMatchWidget from '../SmartMatchWidget';
 import OfertasRelanzarBanner from '../OfertasRelanzarBanner';
+import KomvoBanner from './KomvoBanner';
 
 /* ── Feed público "Empresas que contratan" ── */
 const WhoIsHiringFeed = () => {
@@ -292,6 +293,12 @@ const EmpresarioView = ({ onMessage }: EmpresarioViewProps) => {
           </div>
         ))}
       </div>
+
+      {/* Colaboración XPEAK × Komvo (3 dic 2026): el organizador es quien más
+          necesita local y en su panel no aparecía Komvo. La web de Komvo no se
+          puede incrustar (X-Frame-Options: SAMEORIGIN), así que va el banner,
+          que abre Komvo en otra pestaña y se mide aparte con su origen. */}
+      <KomvoBanner origen="panel_empresario" className="mb-5" />
 
       {/* Private hiring — coming soon */}
       <div className="glass-panel p-4 mb-5 flex items-center justify-between" style={{ border: '1px solid rgba(212,175,55,0.15)' }}>
