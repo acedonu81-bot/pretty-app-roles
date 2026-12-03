@@ -466,7 +466,7 @@ const CATEGORY_ROLES: Record<string, string[]> = {
   // en las dos categorías lo duplicaría en el ranking del bento.
   staff: ['promotor', 'azafata', 'event_manager', 'speaker'],
   imagen: ['media', 'photo-booth', 'design'],
-  belleza: ['makeup', 'peluqueria', 'vestuario'],
+  belleza: ['makeup', 'peluqueria'],
   // 'camarero' es el rol legacy equivalente a 'staff' (ver ROLE_ALIASES).
   // Contando solo 'catering' esta categoría daba 0 con 7 camareros dados de
   // alta: quedaba la última del bento y sin marca de "nuevo", como si estuviera
@@ -547,7 +547,7 @@ const Landing = () => {
   const [freshRoles, setFreshRoles] = useState<Set<string>>(new Set());
   // Orden de las 6 categorías del bento, de más a menos profesionales inscritos.
   // Se recalcula en cada carga — nunca hardcodear un orden fijo aquí.
-  const [categoryOrder, setCategoryOrder] = useState<string[]>(['musica', 'staff', 'imagen', 'belleza', 'gastro', 'animacion']);
+  const [categoryOrder, setCategoryOrder] = useState<string[]>(['musica', 'animacion', 'staff', 'imagen', 'belleza', 'gastro']);
 
   // App instalada (PWA o nativa) con sesión: la portada pública no pinta nada.
   // El logo de XPEAK y los "Volver" de las páginas públicas llevan a "/", y
@@ -626,7 +626,11 @@ const Landing = () => {
         count: roles.reduce((sum, r) => sum + (roleCounts[r] ?? 0), 0),
       }));
       categoryCounts.sort((a, b) => b.count - a.count);
-      setCategoryOrder(categoryCounts.map(c => c.category));
+      // Animación va fija en 2º lugar, detrás de la más poblada (4 dic 2026):
+      // la demanda de particulares es de cumpleaños y fiestas pequeñas.
+      const orden = categoryCounts.map(c => c.category).filter(c => c !== 'animacion');
+      orden.splice(1, 0, 'animacion');
+      setCategoryOrder(orden);
     });
   }, []);
 

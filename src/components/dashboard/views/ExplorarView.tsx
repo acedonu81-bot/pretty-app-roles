@@ -67,6 +67,18 @@ const GRUPOS: { titulo: string; items: { id: string; view: string; nombre: strin
       { id: 'disco-movil', view: 'disco-movil', nombre: 'Disco Móvil', gancho: 'Sonido, luces y DJ para tu fiesta' },
     ],
   },
+  // Entretenimiento sube justo detrás de Música (4 dic 2026): la demanda de
+  // particulares es sobre todo de cumpleaños y fiestas pequeñas.
+  {
+    titulo: 'Entretenimiento',
+    items: [
+      { id: 'mago', view: 'mago', nombre: 'Magos & Ilusionistas', gancho: 'Magia de cerca para cumpleaños y fiestas' },
+      { id: 'animador', view: 'animador', nombre: 'Payasos & Animadores', gancho: 'Animación de cumpleaños infantiles' },
+      { id: 'bailarin', view: 'bailarin', nombre: 'Bailarines & Danza', gancho: 'Shows y coreografías para tu fiesta' },
+      { id: 'navidad', view: 'navidad', nombre: 'Especial Navidad', gancho: 'Reyes Magos, Baltasar y Papá Noel' },
+      { id: 'humorista', view: 'humorista', nombre: 'Humor & Monólogos', gancho: 'Cómicos y stand-up' },
+    ],
+  },
   {
     titulo: 'Sala, Catering, Locales & Limpieza',
     items: [
@@ -98,17 +110,6 @@ const GRUPOS: { titulo: string; items: { id: string; view: string; nombre: strin
     titulo: 'Belleza & Estética',
     items: [
       { id: 'makeup', view: 'makeup', nombre: 'Maquillaje & Peluquería', gancho: 'Novias, eventos y caracterización' },
-      { id: 'vestuario', view: 'vestuario', nombre: 'Vestuario & Moda', gancho: 'Estilismo y personal shopper' },
-    ],
-  },
-  {
-    titulo: 'Entretenimiento',
-    items: [
-      { id: 'mago', view: 'mago', nombre: 'Magos & Ilusionistas', gancho: 'Close-up, escenario y mentalismo' },
-      { id: 'bailarin', view: 'bailarin', nombre: 'Bailarines & Danza', gancho: 'Shows, coreografías e instructores' },
-      { id: 'animador', view: 'animador', nombre: 'Payasos & Animadores', gancho: 'Animación infantil y familiar' },
-      { id: 'navidad', view: 'navidad', nombre: 'Especial Navidad', gancho: 'Reyes Magos, Baltasar y Papá Noel' },
-      { id: 'humorista', view: 'humorista', nombre: 'Humor & Monólogos', gancho: 'Cómicos y stand-up' },
     ],
   },
   {

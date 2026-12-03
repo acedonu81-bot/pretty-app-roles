@@ -67,7 +67,6 @@ const DIRECTORY_ITEMS: { id: string; label: string }[] = [
   { id: 'animador', label: 'Payasos & Animadores' },
   { id: 'catering', label: 'Catering & Chef' },
   { id: 'food-truck', label: 'Food Trucks' },
-  { id: 'vestuario', label: 'Vestuario & Moda' },
   { id: 'promotor', label: 'Promotor & RRPP' },
   { id: 'speaker', label: 'Speakers & Presentadores' },
   { id: 'design', label: 'Diseño & Visuales' },
@@ -86,11 +85,11 @@ const DIRECTORY_IDS = new Set(DIRECTORY_ITEMS.map(i => i.id));
 // literalmente a quien contiene.
 const DIRECTORY_GROUPS: { label: string; ids: string[] }[] = [
   { label: 'Música', ids: ['dj', 'grupo-musical', 'disco-movil', 'emergentes'] },
+  { label: 'Entretenimiento', ids: ['mago', 'animador', 'bailarin', 'navidad', 'humorista'] }, // sube al 2º puesto (4 dic 2026): cumpleaños
   { label: 'Sala, Catering, Locales & Limpieza', ids: ['staff', 'catering', 'food-truck', 'limpieza'] }, // local_eventos fuera (1 dic 2026): los locales van por la colaboración con Komvo
   { label: 'Imagen & Media', ids: ['media', 'photo-booth', 'design'] },
   { label: 'Azafatas & RRPP', ids: ['azafata', 'event_manager', 'promotor', 'speaker'] },
-  { label: 'Belleza & Estética', ids: ['makeup', 'vestuario'] },
-  { label: 'Entretenimiento', ids: ['bailarin', 'mago', 'humorista', 'animador', 'navidad'] },
+  { label: 'Belleza & Estética', ids: ['makeup'] }, // vestuario fuera (4 dic 2026)
   { label: 'Técnica & Producción', ids: ['tecnico', 'alquiler'] },
 ];
 

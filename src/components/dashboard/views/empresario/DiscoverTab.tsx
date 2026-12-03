@@ -146,7 +146,6 @@ const DiscoverTab = ({ pros, favorites, onToggleFavorite, onExportCSV, onMessage
                 { value: 'animador', label: 'Animador / Payaso' },
                 { value: 'speaker', label: 'Speaker / Presentador' },
                 { value: 'photo-booth', label: 'Photo Booth' },
-                { value: 'vestuario', label: 'Estilista / Vestuario' },
                 { value: 'tecnico', label: 'Técnico de Sonido y Montaje' },
                 { value: 'alquiler', label: 'Alquiler de Equipos' },
                 { value: 'limpieza', label: 'Servicio de Limpieza' },

@@ -48,11 +48,11 @@ const ROLE_ICON: Record<string, LucideIcon> = {
 // agrupación, difícil de escanear de un vistazo.
 const ROLE_GROUPS: { label: string; slugs: string[] }[] = [
   { label: 'Música', slugs: ['grupo-musical', 'disco-movil', 'dj'] },
+  { label: 'Entretenimiento', slugs: ['mago', 'animador', 'bailarin', 'navidad', 'humorista'] },
   { label: 'Camareros & Catering', slugs: ['staff', 'catering', 'food-truck'] },
   { label: 'Imagen & Media', slugs: ['fotografo', 'photo-booth', 'diseno-grafico'] },
   { label: 'Azafatas & RRPP', slugs: ['azafata', 'promotores', 'speaker', 'wedding-planner'] },
-  { label: 'Belleza & Estética', slugs: ['maquillaje', 'vestuario'] },
-  { label: 'Entretenimiento', slugs: ['animador', 'mago', 'humorista', 'bailarin', 'navidad'] },
+  { label: 'Belleza & Estética', slugs: ['maquillaje'] },
   { label: 'Técnica & Producción', slugs: ['tecnico-sonido', 'alquiler-equipos'] },
   { label: 'Locales para eventos', slugs: ['locales-eventos'] },
 ];
