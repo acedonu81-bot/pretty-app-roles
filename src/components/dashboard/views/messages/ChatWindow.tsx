@@ -253,6 +253,14 @@ const ChatWindow = ({
       {/* Messages */}
       <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 flex flex-col gap-2.5"
         style={{ background: '#FBF8EE' }}>
+        {/* 3 dic 2026 (Daniel): pasarse el contacto está permitido si los dos
+            quieren; lo que importa es que el trato se cierre con Acepto para
+            saber que salió de XPEAK. Anclado arriba, lo ven los dos. */}
+        <p role="note" className="sticky top-0 z-10 self-center max-w-[92%] text-center text-[12px] leading-relaxed rounded-xl px-3 py-2"
+          style={{ background: '#F6EBC8', color: '#5C4A12', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
+          <span className="font-black" style={{ color: '#8B6A00' }}>XPEAK · </span>
+          Podéis pasaros teléfono, WhatsApp o Instagram si los dos estáis de acuerdo. Cuando cerréis el trato, pulsad Acepto aquí: queda registrado y luego os podéis dejar reseña.
+        </p>
         {solicitud && (solicitud.fecha || solicitud.lugar || solicitud.personas || solicitud.horario || solicitud.tipo || solicitud.musica) && (
           <div className="rounded-xl px-4 py-3 text-xs" style={{ background: '#FFFFFF', border: '1px solid rgba(122,98,22,0.25)', color: '#2A2412' }}>
             <p className="font-black mb-1.5" style={{ color: '#8B6A00' }}>Lo que pidió en su solicitud</p>
