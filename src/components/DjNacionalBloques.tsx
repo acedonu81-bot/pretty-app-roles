@@ -8,7 +8,7 @@ import { ROLE_MAP } from '@/lib/rolesPorCategoria';
 import { precioValido, type EstadPrecio } from '@/lib/precioReal';
 import { ProfGrid, contar, TIPOS_EVENTO, type Prof } from '@/pages/CityLanding';
 
-const ParticularRequestModal = lazy(() => import('@/components/ParticularRequestModal'));
+import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 
 // /contratar-dj (8 nov 2026): la página nacional de DJ deja de ser la plantilla
 // común (estilos de club + "desde 40 €/hora" fijo) y pasa a usar los DJs reales,

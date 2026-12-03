@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import FooterPublic from '@/components/FooterPublic';
 import { track } from '@/lib/track';
 
-const ParticularRequestModal = lazy(() => import('@/components/ParticularRequestModal'));
+import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 
 // Ventana de prueba (Ficha XDS despedidas, 31 oct 2026). Sin oficio nuevo: usa la
 // solicitud del particular con el tipo "Despedida" ya puesto. Se retira desde

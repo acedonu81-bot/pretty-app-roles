@@ -3,7 +3,7 @@ import { Send, Scale } from 'lucide-react';
 import { logEvent, track } from '@/lib/track';
 import { usePrecioReal } from '@/lib/precioReal';
 
-const ParticularRequestModal = lazy(() => import('@/components/ParticularRequestModal'));
+import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 
 /**
  * Primer paso por rol en los blogs de precio (Ficha XDS 74,9, aprobada 26 oct

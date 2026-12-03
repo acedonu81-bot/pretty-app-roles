@@ -61,7 +61,22 @@ const hoy = () => new Date().toISOString().slice(0, 10);
 
 const BUDGETS = ['Menos de 300 €', '300 a 600 €', '600 a 1.000 €', 'Más de 1.000 €', 'No lo sé'];
 
-interface Props {
+// "Falta…" corto para la barra fija del botón: con 9 datos obligatorios la frase
+// entera ocupaba media pantalla. Y si no falta ningún dato pero el email o el
+// teléfono no valen, lo dice (antes el botón seguía gris sin explicar por qué).
+export function avisoPendiente(faltan: string[], ok: { email: boolean; ciudad: boolean; telefono: boolean }): string {
+  if (faltan.length > 2) {
+    const resto = faltan.length - 2;
+    return `Falta ${faltan.slice(0, 2).join(', ')} y ${resto} ${resto === 1 ? 'dato' : 'datos'} más.`;
+  }
+  if (faltan.length) return mensajeFaltan(faltan);
+  if (!ok.email) return 'Revisa tu email: falta algo (por ejemplo, @gmail.com).';
+  if (!ok.ciudad) return 'Escribe la ciudad del evento.';
+  if (!ok.telefono) return 'Revisa el teléfono o déjalo en blanco.';
+  return '';
+}
+
+export interface ParticularRequestProps {
   onClose: () => void;
   // Para medir desde dónde llega la solicitud (p. ej. /auth) sin tocar la fila.
   onEnviado?: () => void;
@@ -69,7 +84,7 @@ interface Props {
   inicial?: { service?: string; location?: string; eventType?: string };
 }
 
-export default function ParticularRequestModal({ onClose, onEnviado, inicial }: Props) {
+export default function ParticularRequestModal({ onClose, onEnviado, inicial }: ParticularRequestProps) {
   const [form, setForm] = useState({
     name: '', email: '', eventType: inicial?.eventType ?? '', service: inicial?.service ?? '', date: '', location: inicial?.location ?? '',
     personas: '', horario: '', budget: '', message: '', website: '', phone: '',
@@ -182,16 +197,17 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
     <div className="fixed inset-0 z-[10000] flex items-end sm:items-center justify-center px-4 pb-4 sm:pb-0"
       style={{ background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(6px)' }}
       onClick={onClose}>
-      <div className="w-full max-w-md rounded-2xl p-6 relative max-h-[92vh] overflow-y-auto"
+      <div className="w-full max-w-md rounded-2xl px-6 pt-6 pb-0 relative max-h-[92vh] overflow-y-auto"
         style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.1)', boxShadow: '0 20px 60px rgba(0,0,0,0.2)' }}
         onClick={e => e.stopPropagation()}>
 
-        <button onClick={onClose} aria-label="Cerrar" className="absolute top-4 right-4 p-1 rounded-lg hover:bg-black/5">
-          <X size={16} style={{ color: '#333' }} />
+        {/* 44x44: con 24 px costaba acertar con el dedo (auditoría móvil, 3 dic 2026). */}
+        <button onClick={onClose} aria-label="Cerrar" className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center rounded-full hover:bg-black/5 z-10">
+          <X size={20} style={{ color: '#333' }} />
         </button>
 
         {status === 'done' ? (
-          <div className="text-center py-6">
+          <div className="text-center pt-6 pb-12">
             <CheckCircle size={44} className="mx-auto mb-4" style={{ color: '#22c55e' }} />
             {verificar ? (
               <>
@@ -291,7 +307,9 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
             </>)}
 
             <div className="space-y-3">
-              <div className="grid grid-cols-2 gap-3">
+              {/* Una columna en el móvil (3 dic 2026): a media anchura (148 px) no se
+                  veía un email entero ni la fecha en Android. */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className={labelCls} style={{ color: '#222' }}>Ciudad del evento *</label>
                   <input value={form.location} onChange={e => set('location', e.target.value)} list="ciudades-particular"
@@ -306,7 +324,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
                     className={inputCls} required />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className={labelCls} style={{ color: '#222' }}>Tu nombre *</label>
                   <input value={form.name} onChange={e => set('name', e.target.value)}
@@ -391,24 +409,31 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
                 : 'Elige qué necesitas y se lo enviamos directamente a los profesionales de ese oficio. Te avisamos por email cuando uno diga que sí.'}
             </p>
 
-            {status === 'error' && (
-              <p className="text-xs mt-3" style={{ color: '#b91c1c' }}>
-                {errorMsg ?? 'No se ha podido enviar. Prueba otra vez en un momento.'}
-              </p>
-            )}
-
-            {!listo && (form.name || form.email || form.location || form.date || form.eventType) && (
-              <p className="text-xs mt-3 text-center font-bold" style={{ color: '#B45309' }}>{mensajeFaltan(faltan)}</p>
-            )}
-            <button type="submit" disabled={status === 'sending' || !listo}
-              className="w-full mt-4 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-black text-base transition-all disabled:opacity-50"
-              style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000' }}>
-              <Send size={16} /> {status === 'sending' ? 'Enviando...' : 'Enviar'}
-            </button>
             <p className="text-[0.75rem] mt-3 text-center" style={{ color: '#555' }}>
               Usamos tu email (y tu teléfono, si lo das) solo para esta solicitud y para que hables con el profesional.{' '}
               <a href="/privacidad" className="underline">Privacidad</a>
             </p>
+            {/* Barra fija abajo (3 dic 2026): con DJ el botón quedaba a 1.510 px, a dos
+                pantallas de scroll, gris y sin decir qué faltaba. Ahora se ve siempre y
+                dice lo que queda por rellenar. */}
+            <div className="sticky bottom-0 z-10 -mx-6 px-6 pt-3 pb-5 mt-3"
+              style={{ background: '#fff', boxShadow: '0 -10px 14px -12px rgba(0,0,0,0.35)' }}>
+              {status === 'error' && (
+                <p className="text-xs mb-2" style={{ color: '#b91c1c' }}>
+                  {errorMsg ?? 'No se ha podido enviar. Prueba otra vez en un momento.'}
+                </p>
+              )}
+              {!listo && (form.name || form.email || form.location || form.date || form.eventType) && (
+                <p className="text-xs mb-2 text-center font-bold" style={{ color: '#B45309' }}>
+                  {avisoPendiente(faltan, { email: emailOk, ciudad: ciudadOk, telefono: phoneOk })}
+                </p>
+              )}
+              <button type="submit" disabled={status === 'sending' || !listo}
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-black text-base transition-all disabled:opacity-50"
+                style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000' }}>
+                <Send size={16} /> {status === 'sending' ? 'Enviando...' : 'Enviar'}
+              </button>
+            </div>
           </form>
         )}
       </div>

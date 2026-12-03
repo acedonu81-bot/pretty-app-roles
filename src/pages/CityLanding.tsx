@@ -13,7 +13,7 @@ import { fotoOptimizada } from '@/lib/imagen';
 import { ROLE_MAP } from '@/lib/rolesPorCategoria';
 import { precioValido, usePrecioReal, esPreguntaPrecio, respuestaPrecio, valorPrecio, type EstadPrecio } from '@/lib/precioReal';
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
-const ParticularRequestModal = lazy(() => import('@/components/ParticularRequestModal'));
+import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 // Sin foto no se publica, retroactivo desde el 16 sep 2026 (ver
 // DirectorioPublico.tsx para el motivo).
 const gateNoPhoto = <T extends { photo_url: string | null }>(rows: T[]): T[] =>

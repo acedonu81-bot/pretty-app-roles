@@ -2,7 +2,7 @@ import { lazy, Suspense, useState } from 'react';
 import { Calculator, Zap } from 'lucide-react';
 import { logEvent, track } from '@/lib/track';
 
-const ParticularRequestModal = lazy(() => import('@/components/ParticularRequestModal'));
+import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 
 /**
  * Calculadora del precio de un DJ (Ficha XDS 74,9, aprobada 24 oct 2026).

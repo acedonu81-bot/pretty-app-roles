@@ -21,7 +21,7 @@ import FooterPublic from '@/components/FooterPublic';
 import { ProfGrid, useCityProfessionals } from '@/pages/CityLanding';
 import { estadisticasPrecio, precioValido, usePrecioReal } from '@/lib/precioReal';
 
-const ParticularRequestModal = lazy(() => import('@/components/ParticularRequestModal'));
+import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 

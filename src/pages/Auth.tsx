@@ -25,7 +25,7 @@ import { useMedirPermanencia } from '@/hooks/useMedirPermanencia';
 import FichasRealesTira from '@/components/FichasRealesTira';
 import CiudadBuscador from '@/components/CiudadBuscador';
 
-const ParticularRequestModal = lazy(() => import('@/components/ParticularRequestModal'));
+import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 import { REGISTRO_PENDIENTE_META } from '@/components/CookieBanner';
 import { metaTrack, esRegistroOrganizador } from '@/lib/metaPixel';
 import { Browser } from '@capacitor/browser';

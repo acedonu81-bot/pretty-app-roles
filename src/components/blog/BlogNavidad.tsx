@@ -7,7 +7,7 @@ import BlogShare from '@/components/BlogShare';
 import { logEvent } from '@/lib/track';
 import { Estrella } from '@/components/navidad/Navidad';
 
-const ParticularRequestModal = lazy(() => import('@/components/ParticularRequestModal'));
+import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 
 // Plantilla de los blogs de la campaña de Navidad 2026 (1 dic): misma línea que
 // la portada (verde abeto y dorado). Precios: solo rangos que publican agencias
