@@ -2458,15 +2458,23 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     const quien = n === 1 ? 'profesional disponible' : 'profesionales disponibles';
     const modo = String(d.modo ?? 'primera');
     const nombres = tarjetas.map(c => String(c.nombre ?? '')).filter(Boolean);
-    const subject = modo === 'recordatorio'
+    // 'premium' (4 dic 2026, ficha XDS 77,0): el precio del Premium en cuanto lo
+    // da, en un correo solo para él; los demás llegan después en la comparativa.
+    const subject = modo === 'premium'
+      ? `${esc(d.name)}, ${esc(nombres[0] ?? 'un profesional')} ya te ha dado precio para ${que}`
+      : modo === 'recordatorio'
       ? `${esc(nombres.slice(0, 2).join(' y '))}${n > 2 ? ' y más' : ''} ${n === 1 ? 'sigue' : 'siguen'} esperando tu respuesta`
       : modo === 'actualizacion'
         ? `${esc(d.name)}, ya son ${n} ${quien} para ${que}`
         : `${esc(d.name)}, tienes ${n} ${quien} para ${que}`;
-    const titulo = modo === 'recordatorio'
+    const titulo = modo === 'premium'
+      ? `${esc(nombres[0] ?? 'Un profesional')} puede ir a ${esc(que)}`
+      : modo === 'recordatorio'
       ? (n === 1 ? 'Sigue esperando tu respuesta' : 'Siguen esperando tu respuesta')
       : `${n} ${quien} para ${esc(que)}`;
-    const intro = modo === 'recordatorio'
+    const intro = modo === 'premium'
+      ? `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, es el primero en contestarte. Si te encaja, pulsa <strong style="color:#0a0908">Me interesa</strong> y te escribe con los detalles. Si prefieres comparar, en unas horas te mandamos el resto de propuestas en un solo correo.`
+      : modo === 'recordatorio'
       ? `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, ${n === 1 ? 'este profesional puede ir' : 'estos profesionales pueden ir'} a ${esc(que)} y ${n === 1 ? 'espera' : 'esperan'} saber si te interesa. Dile que sí con un toque y te escribe con los detalles.`
       : `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, ${n === 1 ? 'este profesional puede ir' : 'estos profesionales pueden ir'}${d.ciudad ? ` a ${esc(d.ciudad)}` : ''}. Compara y pulsa <strong style="color:#0a0908">Me interesa</strong> en el que te guste: le avisamos y te escribe con los detalles. No tienes que escribir nada.`;
     const tarjeta = (c: Record<string, unknown>) => {
@@ -2481,12 +2489,15 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       const generos = Array.isArray(c.generos) && c.generos.length
         ? `<p style="margin:6px 0 0;font-size:12px;color:#8B6A00">${(c.generos as unknown[]).slice(0, 4).map(esc).join(' · ')}</p>` : '';
       const sub = [c.zona, c.verificado ? 'Verificado' : null].filter(Boolean).map(esc).join(' · ');
+      const destacado = c.premium === true
+        ? `<span style="display:inline-block;margin:0 0 4px;padding:2px 8px;border-radius:999px;background:#FBF3DD;color:#8B6A00;font-size:11px;font-weight:800">Destacado</span>` : '';
       const perfil = typeof c.perfil === 'string' && UUIDP.test(c.perfil) ? c.perfil : null;
       return `
       <div style="border:1px solid rgba(212,175,55,0.35);border-radius:14px;padding:16px;margin:0 0 14px;background:#FFFFFF">
         <table role="presentation" style="width:100%;border-collapse:collapse"><tr>
           <td style="width:64px;vertical-align:top">${foto}</td>
           <td style="vertical-align:top">
+            ${destacado}
             <p style="margin:0;font-size:16px;font-weight:900;color:#0a0908">${esc(c.nombre)}</p>
             ${sub ? `<p style="margin:2px 0 0;font-size:12px;color:#6B7280">${sub}</p>` : ''}
             ${generos}
@@ -2511,10 +2522,10 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         <h2 style="font-size:21px;font-weight:900;margin:0 0 10px;color:#0a0908">${titulo}</h2>
         <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">${intro}</p>
         ${tarjetas.map(tarjeta).join('')}
-        ${pendientes && modo !== 'recordatorio' ? `<p style="color:#6B7280;font-size:13px;line-height:1.6;margin:4px 0 0">${pendientes === 1 ? 'Otro profesional aún no ha contestado' : `Otros ${pendientes} profesionales aún no han contestado`}. Si dicen que sí, te los mandamos en un solo correo.</p>` : ''}
+        ${pendientes && modo !== 'recordatorio' && modo !== 'premium' ? `<p style="color:#6B7280;font-size:13px;line-height:1.6;margin:4px 0 0">${pendientes === 1 ? 'Otro profesional aún no ha contestado' : `Otros ${pendientes} profesionales aún no han contestado`}. Si dicen que sí, te los mandamos en un solo correo.</p>` : ''}
         <p style="text-align:center;margin:22px 0 6px;font-size:13px"><a href="${esc(enlaceSeguro(d.action_url, 'https://xpeak.es/auth?acceso=1'))}" style="color:#8B6A00">Ver mis conversaciones</a></p>
         ${resuelto ? `<p style="text-align:center;margin:0 0 6px;font-size:12px"><a href="${esc(resuelto)}" style="color:#6B7280">Ya lo tengo resuelto, no necesito más propuestas</a></p>` : ''}`,
-        `${n} ${quien} para ${que}`),
+        modo === 'premium' ? `Ya tienes precio para ${que}` : `${n} ${quien} para ${que}`),
     };
   },
 
@@ -3030,6 +3041,18 @@ async function atender(req: Request): Promise<Response> {
             .in('status', ['pending', 'disponible', 'confirmed']).neq('professional_user_id', callerId ?? '')
             .gte('created_at', new Date(Date.now() - 7 * 86_400_000).toISOString());
           if (otros) return new Response(JSON.stringify({ ok: true, omitido: 'quedan otros profesionales' }),
+            { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+        }
+        // Reparto escalonado (4 dic 2026, ficha XDS 77,0): el "puede ir" de una
+        // solicitud de particular ya le llega en el correo del Premium o en la
+        // comparativa, con precio y botones. Este correo suelto sobraba.
+        if (data.status === 'disponible') {
+          const { data: sw } = await sb.from('interruptores').select('activo').eq('clave', 'reparto_premium_relevo').maybeSingle();
+          const { count: deParticular } = sw?.activo === true
+            ? await sb.from('flash_bookings').select('id', { count: 'exact', head: true })
+              .eq('professional_user_id', callerId ?? '').eq('requester_contact', String(data.email ?? '')).eq('source', 'particular')
+            : { count: 0 };
+          if (deParticular) return new Response(JSON.stringify({ ok: true, omitido: 'va en la comparativa' }),
             { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
         }
       } else if (type === 'flash_booking_confirm') {

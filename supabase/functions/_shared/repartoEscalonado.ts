@@ -1,0 +1,84 @@
+// Reparto escalonado de las solicitudes de particulares (4 dic 2026, ficha XDS
+// 77,0, decisión de Daniel). Lógica pura para poder probarla; la usan
+// particular-solicitud (al crear) y particular-reparto (cron).
+//
+// - Máximo 5 profesionales que pueden contestar.
+// - Minuto 0: solo el Premium. A los 30 min, los demás hasta completar 5.
+// - Si el cliente pulsa "Me interesa" al Premium antes de esos 30 min, a los
+//   demás no les llega.
+// - Relevo: el que no contesta en 2 h pierde el hueco y entra el siguiente.
+//   El reloj corre también de noche (Daniel, 4 dic).
+// Con el interruptor 'reparto_premium_relevo' apagado, todo sale a la vez y
+// sin relevo, como antes.
+
+export const MAX_ACTIVOS = 5;
+export const VENTAJA_PREMIUM_MS = 30 * 60_000;
+export const PLAZO_RELEVO_MS = 2 * 3_600_000;
+/** Pasado esto ya no se buscan relevos: el cliente ya tiene la comparativa o se ha ido. */
+export const FIN_RELEVOS_MS = 48 * 3_600_000;
+/** Cuántos suplentes se guardan por solicitud. */
+export const MAX_SUPLENTES = 10;
+
+export interface Elegido { user_id: string; premium: boolean }
+
+export interface Plan {
+  ahora: string[];     // se le manda ya
+  diferidos: string[]; // a los 30 min (solo si hay Premium)
+  suplentes: string[]; // por orden, para los relevos
+}
+
+/**
+ * elegidos: ordenados como los devuelve elegirDestinatarios (Premium primero),
+ * con hasta MAX_ACTIVOS + MAX_SUPLENTES. premium = Premium que no ha perdido
+ * la prioridad (el que deja sin contestar sus 2 últimas va al final y no tiene ventaja).
+ */
+export function planReparto(elegidos: Elegido[], activo: boolean): Plan {
+  const titulares = elegidos.slice(0, MAX_ACTIVOS);
+  if (!activo) return { ahora: titulares.map(e => e.user_id), diferidos: [], suplentes: [] };
+  const suplentes = elegidos.slice(MAX_ACTIVOS, MAX_ACTIVOS + MAX_SUPLENTES).map(e => e.user_id);
+  const premium = titulares.filter(e => e.premium);
+  if (!premium.length) return { ahora: titulares.map(e => e.user_id), diferidos: [], suplentes };
+  return {
+    ahora: premium.map(e => e.user_id),
+    diferidos: titulares.filter(e => !e.premium).map(e => e.user_id),
+    suplentes,
+  };
+}
+
+export interface FilaSolicitud {
+  id: string;
+  professional_user_id: string | null;
+  status: string;
+  created_at: string;
+}
+
+export interface EstadoSolicitud {
+  filas: FilaSolicitud[];  // filas de profesionales de la solicitud
+  creada: number;          // ms de la primera fila
+  ahora: number;
+  contesto: boolean;       // el cliente ya escribió o pulsó un botón a alguien
+  cerrada: boolean;        // "ya lo tengo resuelto" o acuerdo cerrado
+  diferidosPendientes: number; // los que aún esperan su turno de los 30 min
+  quedanSuplentes: number;
+}
+
+export type Relevo = { relevar: string[]; entran: number } | { relevar: []; entran: 0; motivo: string };
+
+/** Quién pierde el hueco por no contestar en 2 h y cuántos suplentes entran. */
+export function decidirRelevo(e: EstadoSolicitud): Relevo {
+  if (e.cerrada) return { relevar: [], entran: 0, motivo: 'cerrada' };
+  if (e.contesto) return { relevar: [], entran: 0, motivo: 'el cliente ya contestó' };
+  if (e.ahora - e.creada > FIN_RELEVOS_MS) return { relevar: [], entran: 0, motivo: 'pasadas 48 h' };
+  const conPro = e.filas.filter(f => f.professional_user_id);
+  const caducadas = conPro.filter(f => f.status === 'pending' && e.ahora - new Date(f.created_at).getTime() >= PLAZO_RELEVO_MS);
+  const vivas = conPro.filter(f => f.status === 'pending' || f.status === 'disponible').length;
+  // Huecos libres (alguien dijo que no) contando los que aún esperan su turno de los 30 min.
+  const libres = Math.max(0, MAX_ACTIVOS - vivas - e.diferidosPendientes);
+  const porLibres = Math.min(libres, e.quedanSuplentes);
+  // Al que no contesta solo se le quita si hay quien le sustituya: mejor tarde
+  // que dejar al cliente con menos opciones.
+  const relevar = caducadas.slice(0, e.quedanSuplentes - porLibres).map(f => f.id);
+  const entran = porLibres + relevar.length;
+  if (!entran) return { relevar: [], entran: 0, motivo: 'nada que relevar' };
+  return { relevar, entran };
+}

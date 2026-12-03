@@ -7,6 +7,10 @@
 // - Un único recordatorio 24 h después de la última comparativa (12 h si el
 //   evento es en menos de 7 días).
 // - Nada si el particular ya contestó a alguno o el evento ya pasó.
+//
+// Reparto escalonado (4 dic 2026, ficha XDS 77,0), con su interruptor: la
+// primera comparativa sale con 3 precios o, como tarde, 4 h 30 min después de
+// crear la solicitud (el Premium ya ha recibido antes su correo propio).
 
 export interface FilaComparativa {
   id: string;
@@ -23,6 +27,8 @@ export type Decision = { tipo: 'comparativa'; actualizacion: boolean; ids: strin
 const MIN = 60_000;
 const HORA = 60 * MIN;
 export const ESPERA_PRIMERO_MS = 90 * MIN;
+export const PRECIOS_ESCALONADO = 3;
+export const ESPERA_MAX_ESCALONADO_MS = 4.5 * HORA;
 
 const t = (s: string | null) => (s ? new Date(s).getTime() : NaN);
 
@@ -33,8 +39,8 @@ export function msEvento(fecha: string | null): number | null {
   return Number.isFinite(ms) ? ms : null;
 }
 
-export function decidir(filas: FilaComparativa[], opts: { ahora: number; contesto: boolean; fecha: string | null }): Decision {
-  const { ahora, contesto, fecha } = opts;
+export function decidir(filas: FilaComparativa[], opts: { ahora: number; contesto: boolean; fecha: string | null; escalonado?: { creada: number } }): Decision {
+  const { ahora, contesto, fecha, escalonado } = opts;
   if (contesto) return { tipo: 'nada', motivo: 'ya contestó' };
   const evento = msEvento(fecha);
   if (evento !== null && evento < ahora) return { tipo: 'nada', motivo: 'evento pasado' };
@@ -49,7 +55,10 @@ export function decidir(filas: FilaComparativa[], opts: { ahora: number; contest
   if (nuevos.length) {
     if (ultima === null) {
       const primero = Math.min(...nuevos.map(f => t(f.disponible_at)).filter(Number.isFinite));
-      if (disp.length >= 2 || (Number.isFinite(primero) && ahora - primero >= ESPERA_PRIMERO_MS)) {
+      const listo = escalonado
+        ? disp.length >= PRECIOS_ESCALONADO || ahora - escalonado.creada >= ESPERA_MAX_ESCALONADO_MS
+        : disp.length >= 2 || (Number.isFinite(primero) && ahora - primero >= ESPERA_PRIMERO_MS);
+      if (listo) {
         return { tipo: 'comparativa', actualizacion: false, ids: nuevos.map(f => f.id) };
       }
       return { tipo: 'nada', motivo: 'esperando a más disponibles' };

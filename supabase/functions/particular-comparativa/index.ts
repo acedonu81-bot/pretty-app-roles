@@ -3,6 +3,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { esLlamadaInterna, noAutorizado } from '../_shared/soloInterno.ts';
 import { firmarAcceso, firmarRespuesta } from '../_shared/accesoParticular.ts';
 import { decidir, generosQueEncajan, leerDescripcion, type FilaComparativa } from '../_shared/comparativa.ts';
+import { esPremium } from '../_shared/repartoCercania.ts';
 
 // Correo al particular que compara a los profesionales que pueden ir (ficha XDS
 // 81,7, 30 nov 2026). Antes le llegaba un correo suelto por cada "disponible" y
@@ -24,6 +25,7 @@ interface Fila extends FilaComparativa {
   professional_name: string | null;
   precio_orientativo: number | null;
   professional_note: string | null;
+  aviso_premium_at: string | null;
 }
 
 serve(async (req) => {
@@ -36,9 +38,13 @@ serve(async (req) => {
   const url = Deno.env.get('SUPABASE_URL') ?? '';
   const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
   const admin = createClient(url, key);
+  // Reparto escalonado (4 dic 2026, ficha XDS 77,0): precio del Premium al
+  // momento y comparativa con 3 precios o a las 4 h 30 min.
+  const { data: sw } = await admin.from('interruptores').select('activo').eq('clave', 'reparto_premium_relevo').maybeSingle();
+  const escalonado = sw?.activo === true;
 
   const { data, error } = await admin.from('flash_bookings')
-    .select('id, status, disponible_at, comparativa_at, comparativa_recordatorio_at, created_by, created_at, event_date, event_location, event_description, requester_name, professional_user_id, professional_name, precio_orientativo, professional_note')
+    .select('id, status, disponible_at, comparativa_at, comparativa_recordatorio_at, aviso_premium_at, created_by, created_at, event_date, event_location, event_description, requester_name, professional_user_id, professional_name, precio_orientativo, professional_note')
     .eq('source', 'particular').in('status', ['pending', 'disponible'])
     .not('created_by', 'is', null).not('professional_user_id', 'is', null)
     .gte('created_at', new Date(Date.now() - 30 * 86_400_000).toISOString());
@@ -55,7 +61,7 @@ serve(async (req) => {
   const resultado: Record<string, string> = {};
   for (const [k, filas] of grupos) {
     try {
-      resultado[k] = await procesar(admin, url, key, filas);
+      resultado[k] = await procesar(admin, url, key, filas, escalonado);
     } catch (e) {
       console.error('[particular-comparativa]', k, e);
       resultado[k] = 'error';
@@ -65,7 +71,7 @@ serve(async (req) => {
 });
 
 // deno-lint-ignore no-explicit-any
-async function procesar(admin: any, url: string, key: string, filas: Fila[]): Promise<string> {
+async function procesar(admin: any, url: string, key: string, filas: Fila[], escalonado: boolean): Promise<string> {
   const u = filas[0].created_by;
   const desde = filas.map(f => f.created_at).sort()[0];
   const pros = [...new Set(filas.map(f => f.professional_user_id!))];
@@ -85,8 +91,30 @@ async function procesar(admin: any, url: string, key: string, filas: Fila[]): Pr
     contesto = (count ?? 0) > 0;
   }
 
-  const d = decidir(filas, { ahora: Date.now(), contesto, fecha: filas[0].event_date });
-  if (d.tipo === 'nada') return d.motivo;
+  const creada = new Date(desde).getTime();
+  // El precio del Premium, en cuanto lo da y en un correo solo para él: así es
+  // el primero (y un rato el único) que ve el cliente.
+  let premiumEnviado = false;
+  if (escalonado && !contesto) {
+    const candidatas = filas.filter(f => f.status === 'disponible' && !f.aviso_premium_at && !f.comparativa_at);
+    if (candidatas.length) {
+      const { data: tiers } = await admin.from('profiles').select('user_id, subscription_tier')
+        .in('user_id', candidatas.map(f => f.professional_user_id!));
+      const premium = new Set(((tiers ?? []) as { user_id: string; subscription_tier: string | null }[])
+        .filter(t => esPremium(t.subscription_tier)).map(t => t.user_id));
+      for (const f of candidatas.filter(c => premium.has(c.professional_user_id!))) {
+        const { data: marcada } = await admin.from('flash_bookings').update({ aviso_premium_at: new Date().toISOString() })
+          .eq('id', f.id).is('aviso_premium_at', null).select('id');
+        if (!marcada?.length) continue;
+        const ok = await enviarCorreo(admin, url, key, filas, [f], convDe, 'premium', premium);
+        if (!ok) await admin.from('flash_bookings').update({ aviso_premium_at: null }).eq('id', f.id);
+        else premiumEnviado = true;
+      }
+    }
+  }
+
+  const d = decidir(filas, { ahora: Date.now(), contesto, fecha: filas[0].event_date, escalonado: escalonado ? { creada } : undefined });
+  if (d.tipo === 'nada') return premiumEnviado ? 'precio premium' : d.motivo;
 
   // Se marca ANTES de enviar y solo lo que sigue sin marcar: si el cron se
   // solapa, el segundo no encuentra nada y no duplica el correo.
@@ -95,18 +123,39 @@ async function procesar(admin: any, url: string, key: string, filas: Fila[]): Pr
     .in('id', d.ids).is(columna, null).select('id');
   if (!marcadas?.length) return 'ya marcada';
 
-  const { data: auth } = await admin.auth.admin.getUserById(u);
-  if (auth?.user?.user_metadata?.particular !== 'true' || !auth.user.email) return 'no es particular';
+  const disp = filas.filter(f => f.status === 'disponible');
+  const modo = d.tipo === 'recordatorio' ? 'recordatorio' : d.actualizacion ? 'actualizacion' : 'primera';
+  const ok = await enviarCorreo(admin, url, key, filas, disp, convDe, modo, null);
+  if (!ok) {
+    // Sin correo no cuenta como enviada: se desmarca para el siguiente pase.
+    await admin.from('flash_bookings').update({ [columna]: null }).in('id', marcadas.map((m: { id: string }) => m.id));
+    return 'error envío';
+  }
+  return d.tipo === 'recordatorio' ? 'recordatorio' : 'comparativa';
+}
 
-  const disp = filas.filter(f => f.status === 'disponible')
-    .sort((a, b) => (a.disponible_at ?? '').localeCompare(b.disponible_at ?? ''));
+// Correo al particular con las tarjetas de los que pueden ir. Premium arriba.
+// premiumIds: si ya se sabe quién es Premium; si no, se mira aquí.
+async function enviarCorreo(
+  // deno-lint-ignore no-explicit-any
+  admin: any, url: string, key: string, filas: Fila[], disponibles: Fila[], convDe: Map<string, string>,
+  modo: 'primera' | 'actualizacion' | 'recordatorio' | 'premium', premiumIds: Set<string> | null,
+): Promise<boolean> {
+  const u = filas[0].created_by;
+  const { data: auth } = await admin.auth.admin.getUserById(u);
+  if (auth?.user?.user_metadata?.particular !== 'true' || !auth.user.email) return false;
+
   const { estilos, tipo } = leerDescripcion(filas[0].event_description);
-  const ids = disp.map(f => f.professional_user_id!);
+  const ids = disponibles.map(f => f.professional_user_id!);
   const { data: perfiles } = await admin.from('profiles')
-    .select('user_id, display_name, photo_url, zone, genres, is_verified, is_primary')
+    .select('user_id, display_name, photo_url, zone, genres, is_verified, is_primary, subscription_tier')
     .in('user_id', ids).order('is_primary', { ascending: false });
-  const perfil = new Map<string, { display_name: string | null; photo_url: string | null; zone: string | null; genres: string[] | null; is_verified: boolean | null }>();
+  const perfil = new Map<string, { display_name: string | null; photo_url: string | null; zone: string | null; genres: string[] | null; is_verified: boolean | null; subscription_tier: string | null }>();
   for (const p of perfiles ?? []) if (!perfil.has(p.user_id)) perfil.set(p.user_id, p);
+  const esPrem = (id: string) => premiumIds ? premiumIds.has(id) : esPremium(perfil.get(id)?.subscription_tier);
+  const disp = [...disponibles].sort((a, b) =>
+    (Number(esPrem(b.professional_user_id!)) - Number(esPrem(a.professional_user_id!)))
+    || (a.disponible_at ?? '').localeCompare(b.disponible_at ?? ''));
 
   const tarjetas = [];
   let resueltoT: string | null = null;
@@ -129,6 +178,7 @@ async function procesar(admin: any, url: string, key: string, filas: Fila[]): Pr
       foto: pr?.photo_url ?? null,
       zona: pr?.zone ?? null,
       verificado: !!pr?.is_verified,
+      premium: esPrem(p),
       generos: generosQueEncajan(pr?.genres ?? null, estilos),
       precio: f.precio_orientativo,
       nota: f.professional_note,
@@ -137,7 +187,7 @@ async function procesar(admin: any, url: string, key: string, filas: Fila[]): Pr
       t,
     });
   }
-  if (!tarjetas.length) return 'sin tarjetas';
+  if (!tarjetas.length) return false;
 
   const r = await fetch(`${url}/functions/v1/send-email`, {
     method: 'POST',
@@ -152,17 +202,12 @@ async function procesar(admin: any, url: string, key: string, filas: Fila[]): Pr
         ciudad: filas[0].event_location,
         tarjetas,
         pendientes: filas.filter(f => f.status === 'pending').length,
-        modo: d.tipo === 'recordatorio' ? 'recordatorio' : d.actualizacion ? 'actualizacion' : 'primera',
+        modo,
         resuelto_t: resueltoT,
         action_url: await firmarAcceso(u, '/dashboard?view=messages'),
       },
     }),
   });
-  if (!r.ok) {
-    // Sin correo no cuenta como enviada: se desmarca para el siguiente pase.
-    await admin.from('flash_bookings').update({ [columna]: null }).in('id', marcadas.map((m: { id: string }) => m.id));
-    console.error('[particular-comparativa] send-email', r.status, await r.text());
-    return 'error envío';
-  }
-  return d.tipo === 'recordatorio' ? 'recordatorio' : 'comparativa';
+  if (!r.ok) console.error('[particular-comparativa] send-email', r.status, await r.text());
+  return r.ok;
 }

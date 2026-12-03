@@ -4,6 +4,7 @@ import { comprobarEmail } from '../_shared/comprobarEmail.ts';
 import { leerEstilos, nivelEstilo } from '../_shared/musicaSolicitud.ts';
 import { claveLugar, elegirDestinatarios, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, type Coords } from '../_shared/repartoCercania.ts';
 import { firmarAcceso } from '../_shared/accesoParticular.ts';
+import { MAX_ACTIVOS, MAX_SUPLENTES, VENTAJA_PREMIUM_MS, planReparto } from '../_shared/repartoEscalonado.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -59,7 +60,6 @@ const ULTIMO_DATO: Record<string, string> = {
   'Alquiler de equipo': 'Qué equipo necesitas',
 };
 
-const MAX_PROFESIONALES = 5;
 const MAX_ESCAPARATE = 3;
 // Con poca oferta se manda a todos aunque no coincida la ciudad: el profesional
 // decide si puede. Con mucha, sin ciudad que coincida, lo reparte el admin.
@@ -410,6 +410,11 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
   let premiumIds = new Set<string>();
   // Premium de la zona que va al final por no contestar: se le avisa (3 dic 2026).
   let sinPrioridad: string[] = [];
+  // Reparto escalonado (4 dic 2026, ficha XDS 77,0): los que esperan su turno de
+  // los 30 min y los suplentes del relevo van a reparto_cola.
+  type EnCola = { user_id: string; display_name: string; role: string; tipo: 'diferido' | 'suplente'; orden: number; escaparate: boolean };
+  let cola: EnCola[] = [];
+  const escalonado = await interruptor(admin, 'reparto_premium_relevo');
   if (roles.length && userId) {
     const { data: perfiles } = await admin.from('profiles')
       .select('user_id, display_name, role, roles, zone, region, city_ref, is_seed, is_seed_profile, genres, subscription_tier')
@@ -458,19 +463,30 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
       ignora: ignora.has(p.user_id),
       azar: Math.random(),
     }));
-    // MAX_PROFESIONALES que pueden contestar + hasta MAX_ESCAPARATE sin plan que la ven
+    // MAX_ACTIVOS que pueden contestar (+ suplentes) + hasta MAX_ESCAPARATE sin plan que la ven
     // (para que se suscriban) sin quitarle sitio al cliente.
-    const elegidos = [
-      ...elegirDestinatarios(cands.filter(c => !sinPlan.has(c.user_id)), lugar, MAX_PROFESIONALES),
-      ...elegirDestinatarios(cands.filter(c => sinPlan.has(c.user_id)), lugar, MAX_ESCAPARATE),
-    ];
+    const conPlan = elegirDestinatarios(cands.filter(c => !sinPlan.has(c.user_id)), lugar, MAX_ACTIVOS + MAX_SUPLENTES);
+    const vitrina = elegirDestinatarios(cands.filter(c => sinPlan.has(c.user_id)), lugar, MAX_ESCAPARATE);
+    // Premium con ventaja = Premium que no ha perdido la prioridad por no contestar.
+    const conVentaja = new Set(cands.filter(c => c.premium && !c.ignora).map(c => c.user_id));
+    const plan = planReparto(conPlan.map(e => ({ user_id: e.user_id, premium: conVentaja.has(e.user_id) })), escalonado);
+    const elegidos = [...plan.ahora.map(user_id => ({ user_id })), ...(plan.diferidos.length ? [] : vitrina)];
     // Con muy poca oferta del oficio y sin nadie cerca, a todos: el profesional decide si puede ir.
     const porId = new Map(candidatos.map(p => [p.user_id, p]));
     const finales = elegidos.length ? elegidos.map(e => porId.get(e.user_id)!)
       : (!estilos.length && candidatos.length <= OFERTA_PEQUENA ? candidatos : []);
     // Con el oficio pedido: un DJ que también es disco móvil recibe la fila como
     // disco-movil, que es lo que cuentan Movimiento y "Me apunto" por oficio.
-    destinatarios = finales.map(p => ({ user_id: p.user_id, display_name: p.display_name, role: oficioPedido(p, roles) ?? p.role }));
+    const comoDest = (p: Perfil) => ({ user_id: p.user_id, display_name: p.display_name, role: oficioPedido(p, roles) ?? p.role });
+    destinatarios = finales.map(comoDest);
+    if (elegidos.length) {
+      // Con Premium, los sin plan (que solo la ven) también esperan los 30 min.
+      const diferidos = plan.diferidos.length ? [...plan.diferidos, ...vitrina.map(v => v.user_id)] : [];
+      cola = [
+        ...diferidos.map((id, i) => ({ ...comoDest(porId.get(id)!), tipo: 'diferido' as const, orden: i, escaparate: sinPlan.has(id) })),
+        ...plan.suplentes.map((id, i) => ({ ...comoDest(porId.get(id)!), tipo: 'suplente' as const, orden: i, escaparate: false })),
+      ];
+    }
     escaparate = sinPlan;
     sinPrioridad = premiumSinPrioridad(cands.filter(c => !sinPlan.has(c.user_id)), lugar);
     premiumIds = new Set(finales.filter(p => esPremium(p.subscription_tier)).map(p => p.user_id));
@@ -490,13 +506,24 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
     status: 'pending', created_by: userId, source: 'particular',
   };
   const filas = destinatarios.length
-    ? destinatarios.map(d => ({ ...base, professional_name: d.display_name, professional_role: d.role, professional_user_id: d.user_id, event_description: descripcion }))
+    ? destinatarios.map(d => ({ ...base, professional_name: d.display_name, professional_role: d.role, professional_user_id: d.user_id, event_description: descripcion, escaparate: escaparate.has(d.user_id) }))
     // Sin a quién mandarla: lead general para repartir a mano (como antes).
     : [{ ...base, professional_name: `Solicitud particular: ${service}`, professional_role: 'general', professional_user_id: null,
          event_description: `${detalle}[Particular] [${eventType}] [${service}] ${extras}`.trim() }];
 
   const { error: errIns } = await admin.from('flash_bookings').insert(filas);
   if (errIns) { console.error('[particular-solicitud] insert:', errIns); return json({ error: 'No se pudo registrar la solicitud' }, 500); }
+  if (cola.length) {
+    const enviarEn = new Date(Date.now() + VENTAJA_PREMIUM_MS).toISOString();
+    const { error: errCola } = await admin.from('reparto_cola').insert(cola.map(c => ({
+      created_by: userId, event_date: base.event_date, event_location: location,
+      professional_user_id: c.user_id, professional_name: c.display_name, professional_role: c.role,
+      tipo: c.tipo, orden: c.orden, escaparate: c.escaparate, enviar_en: c.tipo === 'diferido' ? enviarEn : null,
+      fila: { ...base, event_description: descripcion },
+    })));
+    // Sin cola el reparto sigue funcionando (solo el Premium): el admin lo ve en su aviso.
+    if (errCola) console.error('[particular-solicitud] cola:', errCola);
+  }
 
   // Avisos por email (admin y confirmación al particular) con la clave de servicio.
   const payload = {
@@ -507,7 +534,8 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
     agreed_price: null, status: 'pending',
   };
   // Al admin le decimos a quién ha ido (o que a nadie) para saber si moverla.
-  const reparto = destinatarios.map(p => p.display_name || 'profesional');
+  const reparto = [...destinatarios.map(p => p.display_name || 'profesional'),
+    ...cola.filter(c => c.tipo === 'diferido').map(c => `${c.display_name || 'profesional'} (a los 30 min)`)];
   // Su Instagram real (tabla privada redes_profesional, clave de servicio) para pincharlo desde el aviso.
   const redesPorUsuario = new Map<string, string | null>();
   if (destinatarios.length) {
@@ -516,7 +544,8 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
       for (const r of (redes ?? []) as { user_id: string; instagram: string | null }[]) redesPorUsuario.set(r.user_id, r.instagram);
     } catch (e) { console.warn('[particular-solicitud] instagram del reparto no leído', e); }
   }
-  const reparto_redes = destinatarios.map(p => redesPorUsuario.get(p.user_id) ?? null);
+  const reparto_redes = [...destinatarios.map(p => redesPorUsuario.get(p.user_id) ?? null),
+    ...cola.filter(c => c.tipo === 'diferido').map(() => null)];
   const envios: Promise<unknown>[] = [enviar('flash_booking', { ...payload, reparto, reparto_redes }), enviar('flash_booking_confirm', payload)];
   // Faltan fecha o lugar (o el lugar es basura): le pedimos los datos por email
   // para que los profesionales puedan contestar con precio.
@@ -551,6 +580,12 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
 // chat con un toque. Quien confirma ya ha probado que el correo es suyo. Solo para
 // cuentas creadas por este formulario: acceso-particular rechaza las demás, que
 // entran con su contraseña o con Google.
+// deno-lint-ignore no-explicit-any
+async function interruptor(admin: any, clave: string): Promise<boolean> {
+  const { data } = await admin.from('interruptores').select('activo').eq('clave', clave).maybeSingle();
+  return data?.activo === true;
+}
+
 async function accesoMensajes(admin: any, userId: string | null): Promise<string | null> {
   if (!userId) return null;
   try {

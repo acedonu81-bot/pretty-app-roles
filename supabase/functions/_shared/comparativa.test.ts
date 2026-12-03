@@ -43,6 +43,27 @@ describe('decidir', () => {
   });
 });
 
+describe('decidir con el reparto escalonado (4 dic 2026)', () => {
+  const esc = (horas: number) => ({ ...base, escalonado: { creada: AHORA - horas * H } });
+
+  it('con 2 precios a la hora aún espera: hacen falta 3', () => {
+    expect(decidir([fila({}), fila({})], esc(1)).tipo).toBe('nada');
+  });
+
+  it('con 3 precios sale ya', () => {
+    expect(decidir([fila({}), fila({}), fila({})], esc(1))).toMatchObject({ tipo: 'comparativa', actualizacion: false });
+  });
+
+  it('a las 4 h 30 min sale con los que haya, aunque sea uno', () => {
+    expect(decidir([fila({}), fila({ status: 'pending', disponible_at: null })], esc(4.4)).tipo).toBe('nada');
+    expect(decidir([fila({}), fila({ status: 'pending', disponible_at: null })], esc(4.5))).toMatchObject({ tipo: 'comparativa' });
+  });
+
+  it('sin ningún precio no sale nada', () => {
+    expect(decidir([fila({ status: 'pending', disponible_at: null })], esc(6)).tipo).toBe('nada');
+  });
+});
+
 describe('descripción y géneros', () => {
   const desc = '[Personas: 80 a 150] [Horario: 22:30 - 02:30] [Música: Reggaetón y urbano, Remember, disco y pachanga, House y tech house] Cliente particular que busca dj para un evento de tipo Cumpleaños.';
   it('lee estilos y tipo', () => {
