@@ -39,9 +39,12 @@ describe('MovimientoReciente', () => {
   });
 
   it('sin reducir movimiento, a los 5 s pasa a la siguiente', async () => {
-    vi.useFakeTimers({ shouldAdvanceTime: true });
+    // Reloj falso SIN avance real (4 dic 2026): con shouldAdvanceTime el
+    // tiempo real seguía corriendo bajo carga y rotaba dos veces.
+    vi.useFakeTimers();
     render(<MemoryRouter><MovimientoReciente /></MemoryRouter>);
-    expect(await screen.findByText(/Benicassim/)).toBeTruthy();
+    await act(async () => { await vi.advanceTimersByTimeAsync(0); });
+    expect(screen.getByText(/Benicassim/)).toBeTruthy();
     // Una rotación exacta: con el reloj que avanza también en tiempo real, con
     // toda la batería en paralelo a veces pasaban casi 5 s antes de avanzar a
     // mano, rotaba dos veces y volvía a Benicassim (3 dic 2026).
