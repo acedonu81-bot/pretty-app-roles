@@ -5,6 +5,7 @@ import { HZ, TONES, clay, clayButton, BLUE_RGB, GREEN_RGB } from '@/components/h
 import HZNav from '@/components/healthy-zone/HZNav';
 import HZIcon from '@/components/healthy-zone/HZIcon';
 import HZLeadForm from '@/components/healthy-zone/HZLeadForm';
+import { logEvent } from '@/lib/track';
 
 const URL = `https://xpeak.es${HZ_PATH}`;
 const TITLE = 'Healthy Zone: tardeos, afterworks y eventos sin alcohol | XPEAK';
@@ -116,6 +117,32 @@ export default function HealthyZone() {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* Amigos de la Healthy Zone: COWOD (competición de CrossTraining entre
+            BOXes), colaboración acordada el 4 dic 2026. Ellos mencionan a XPEAK
+            en su web; aquí va la mención de vuelta. Clic medido en cta_click. */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-10 pb-12">
+          <p className="m-0 mb-4 text-xs sm:text-[13px] uppercase" style={{ color: HZ.green, fontWeight: 800, letterSpacing: '2px' }}>Amigos de la Healthy Zone</p>
+          <a
+            href="https://www.cowod.es/?utm_source=xpeak&utm_medium=healthy_zone&utm_campaign=colaboracion"
+            target="_blank"
+            rel="noopener"
+            onClick={() => void logEvent('cta_click', HZ_PATH, 'cowod clic origen=healthy_zone')}
+            className="rounded-[36px] sm:rounded-[48px] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-8 transition-transform hover:-translate-y-1"
+            style={{ background: HZ.surface, color: HZ.ink, textDecoration: 'none', boxShadow: clay(GREEN_RGB, 'md') }}
+          >
+            <img src="/images/colaboraciones/cowod-logo.png" alt="Logo de COWOD" width={88} height={88} loading="lazy" className="rounded-[24px] shrink-0" style={{ boxShadow: clay(GREEN_RGB, 'sm') }} />
+            <div className="flex flex-col gap-2">
+              <span className="text-2xl sm:text-[30px]" style={{ fontFamily: HZ.display, fontWeight: 800 }}>COWOD</span>
+              <span className="text-base leading-normal max-w-[620px]" style={{ color: HZ.inkSoft }}>
+                Competición de CrossTraining entre BOXes, con WODs periódicos y ranking en tiempo real. Si tu plan es moverte con tu gente, empieza por aquí.
+              </span>
+            </div>
+            <span className="sm:ml-auto shrink-0 rounded-full px-6 py-3 text-[15px]" style={{ background: HZ.green, color: '#fff', fontWeight: 800, boxShadow: clayButton(GREEN_RGB) }}>
+              Conocer COWOD
+            </span>
+          </a>
         </section>
 
         <div className="max-w-6xl mx-auto px-4 sm:px-10 pb-20">
