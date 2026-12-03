@@ -6,12 +6,14 @@
 // opt-in explícito, respeta "Darme de baja de todo" y tiene tope diario.
 import { esPremium } from './repartoCercania.ts';
 
-export type TipoAviso = 'mensaje' | 'solicitud';
+// 'servicio' no sale de un push: lo manda acuerdo-cerrado-reminder tras la fecha del evento.
+export type TipoAviso = 'mensaje' | 'solicitud' | 'servicio';
 
 /** Nombres de plantilla tal y como se registran en Meta (minúsculas y guion bajo). */
 export const PLANTILLAS: Record<TipoAviso, string> = {
   mensaje: 'xpeak_mensaje_nuevo',
   solicitud: 'xpeak_solicitud_nueva',
+  servicio: 'xpeak_servicio_realizado',
 };
 
 export const TOPE_DIARIO = 6;
@@ -114,13 +116,14 @@ type Cliente = {
 export async function enviarWhatsApp(
   admin: Cliente,
   aviso: { user_id: string; title: string; body: string; url?: string; tag?: string },
+  tipoForzado?: TipoAviso,
 ): Promise<{ enviado: boolean; motivo?: string }> {
   try {
     const token = Deno.env.get('WHATSAPP_TOKEN');
     const phoneId = Deno.env.get('WHATSAPP_PHONE_ID');
     if (!token || !phoneId) return { enviado: false, motivo: 'sin_config' };
 
-    const tipo = tipoDeAviso(aviso.tag, aviso.url);
+    const tipo = tipoForzado ?? tipoDeAviso(aviso.tag, aviso.url);
     if (!tipo) return { enviado: false, motivo: 'tipo_no_reconocido' };
 
     const { data: perfil } = await admin.from('profiles')

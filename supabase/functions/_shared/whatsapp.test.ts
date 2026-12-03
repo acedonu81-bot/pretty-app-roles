@@ -66,6 +66,11 @@ describe('construirMensaje', () => {
     const m = construirMensaje('34612345678', 'mensaje', '', '   ');
     expect(m.template.components[0].parameters.map((p) => p.text)).toEqual(['-', '-']);
   });
+  it('servicio realizado: su plantilla y el enlace firmado sin el dominio', () => {
+    const m = construirMensaje('34612345678', 'servicio', 'DJ', 'Boda en Madrid', 'https://xpeak.es/acuerdo-cerrado?t=abc.def');
+    expect(m.template.name).toBe('xpeak_servicio_realizado');
+    expect(m.template.components[1].parameters[0].text).toBe('acuerdo-cerrado?t=abc.def');
+  });
   it('lleva el botón con el enlace del aviso', () => {
     const m = construirMensaje('34612345678', 'mensaje', 'DJ', 'hola', '/dashboard?view=messages');
     expect(m.template.components[1]).toEqual({

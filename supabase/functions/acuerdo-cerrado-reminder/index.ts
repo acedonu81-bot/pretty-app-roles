@@ -6,6 +6,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { esLlamadaInterna, noAutorizado } from '../_shared/soloInterno.ts';
 import { contratacionesParaPreguntar, firmarAcuerdo, type Contratacion } from '../_shared/trayectoria.ts';
+import { enviarWhatsApp } from '../_shared/whatsapp.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -122,6 +123,7 @@ Deno.serve(async (req) => {
     }
     const { data: perfil } = await db.from('profiles').select('display_name')
       .eq('user_id', p.user_id).order('is_primary', { ascending: false }).limit(1).maybeSingle();
+    const enlace = await firmarAcuerdo(p.origen, p.origen_id, p.user_id);
     let res: Response;
     try {
       res = await fetch(`${url}/functions/v1/send-email`, {
@@ -129,7 +131,7 @@ Deno.serve(async (req) => {
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${service}`, 'x-internal-secret': Deno.env.get('INTERNAL_SECRET') ?? '' },
         body: JSON.stringify({
           type: 'acuerdo_cerrado',
-          data: { email, name: perfil?.display_name || 'Hola', titulo: p.titulo, fecha: p.fecha, enlace: await firmarAcuerdo(p.origen, p.origen_id, p.user_id) },
+          data: { email, name: perfil?.display_name || 'Hola', titulo: p.titulo, fecha: p.fecha, enlace },
         }),
       });
     } catch (e) {
@@ -139,7 +141,13 @@ Deno.serve(async (req) => {
       errores.push(p.user_id);
       continue;
     }
-    if (res.ok) { enviadas++; continue; }
+    if (res.ok) {
+      enviadas++;
+      // Premium con WhatsApp activado: la misma pregunta por WhatsApp, con el
+      // botón a la página donde responde y valora. Sin claves de Meta no hace nada.
+      await enviarWhatsApp(db, { user_id: p.user_id, title: '', body: p.titulo, url: enlace }, 'servicio');
+      continue;
+    }
     // send-email contestó con un error: el correo no salió. Se libera la fila para
     // reintentar mañana y no contar como "sin respuesta".
     errores.push(p.user_id);
