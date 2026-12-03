@@ -144,25 +144,63 @@ const FadeIn = ({ children, delay = 0, className = '' }: { children: React.React
 };
 
 /* ── Rotating word ── */
-const ROTATING_WORDS = ['tu fiesta', 'tu festival', 'tu evento', 'tu club', 'tu comunión', 'tu boda'];
+/* Contenido de la portada con enfoque cumpleaños (4 dic 2026). */
+type TipoEvento = { label: string; color: string; border: string; img: string; href: string };
+const pxImg = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=400`;
+const EV = {
+  boda: { label: 'Boda', color: '#c084fc', border: 'rgba(192,132,252,0.3)', img: pxImg(1024993), href: '/bodas' },
+  cumple: { label: 'Cumpleaños', color: '#fb923c', border: 'rgba(251,146,60,0.3)', img: pxImg(1405528), href: '/directorio/animador' },
+  cumpleInfantil: { label: 'Cumple infantil', color: '#fb923c', border: 'rgba(251,146,60,0.3)', img: pxImg(1857157), href: '/cumpleanos/contratar-animador' },
+  cumpleAdulto: { label: 'Cumpleaños', color: '#f472b6', border: 'rgba(244,114,182,0.3)', img: pxImg(7180617), href: '/cumpleanos/contratar-dj' },
+  fiestaCasa: { label: 'Fiesta en casa', color: '#D4AF37', border: 'rgba(212,175,55,0.3)', img: pxImg(5778899), href: '/fiesta-privada/contratar-dj' },
+  corporativo: { label: 'Corporativo', color: '#60a5fa', border: 'rgba(96,165,250,0.3)', img: pxImg(3184418), href: '/directorio/staff' },
+  comunion: { label: 'Comunión', color: '#34d399', border: 'rgba(52,211,153,0.3)', img: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&q=80&auto=format&fit=crop', href: '/directorio/fotografo' },
+  festival: { label: 'Festival', color: '#f472b6', border: 'rgba(244,114,182,0.3)', img: pxImg(1190297), href: '/directorio/dj' },
+  fiestaPrivada: { label: 'Fiesta privada', color: '#D4AF37', border: 'rgba(212,175,55,0.3)', img: pxImg(1763075), href: '/directorio/promotores' },
+} satisfies Record<string, TipoEvento>;
+type Guia = { href: string; label: string; title: string; color: string; bg: string };
+const G = {
+  djPrecio: { href: '/blog/cuanto-cobra-un-dj-en-espana', label: 'DJ', title: '¿Cuánto cobra un DJ en España?', color: '#8a6a00', bg: 'rgba(212,175,55,0.14)' },
+  fotoBoda: { href: '/blog/fotografo-boda', label: 'Fotografía', title: 'Fotógrafo de boda: precios y qué mirar', color: '#1d5fc9', bg: 'rgba(96,165,250,0.16)' },
+  camarerosBoda: { href: '/blog/cuantos-camareros-necesito-para-mi-boda', label: 'Staff', title: '¿Cuántos camareros necesitas en tu boda?', color: '#0f7a52', bg: 'rgba(52,211,153,0.16)' },
+  maquillajeNupcial: { href: '/blog/maquillaje-nupcial-precio-guia', label: 'Belleza', title: 'Maquillaje nupcial: guía de precios', color: '#c22a72', bg: 'rgba(244,114,182,0.16)' },
+  djCumple: { href: '/blog/dj-para-cumpleanos-precio', label: 'DJ', title: 'DJ para un cumpleaños: cuánto cuesta', color: '#8a6a00', bg: 'rgba(212,175,55,0.14)' },
+  animadores: { href: '/blog/animadores-infantiles-comuniones-cumpleanos', label: 'Animación', title: 'Animadores infantiles para cumpleaños', color: '#c2410c', bg: 'rgba(251,146,60,0.16)' },
+  magoPrecio: { href: '/blog/mago-precio-eventos-espana', label: 'Magia', title: '¿Cuánto cuesta un mago para tu fiesta?', color: '#6d28d9', bg: 'rgba(139,92,246,0.14)' },
+  elegirMago: { href: '/blog/como-elegir-mago-para-tu-evento', label: 'Magia', title: 'Cómo elegir mago sin equivocarte', color: '#1d5fc9', bg: 'rgba(96,165,250,0.16)' },
+  djFiestaPrivada: { href: '/blog/dj-para-fiesta-privada-precio', label: 'Fiesta', title: 'DJ para una fiesta privada: precios', color: '#0f7a52', bg: 'rgba(52,211,153,0.16)' },
+} satisfies Record<string, Guia>;
+type VarPortada = { palabras: string[]; subtitulo: string; particular: string; eventos: TipoEvento[]; guias: Guia[] };
+// Opción B elegida por Daniel el 4 dic 2026: todo cumpleaños y fiestas
+// pequeñas, la boda sale de la portada (la demanda real es de particulares).
+const PORTADA: VarPortada = {
+  palabras: ['tu cumpleaños', 'el cumple de tu hijo', 'tu fiesta en casa', 'tus 40', 'tu comunión'],
+  subtitulo: 'Magos, animadores y DJs para cumpleaños y fiestas pequeñas',
+  particular: 'Cumpleaños y fiestas. Sin registro',
+  eventos: [EV.cumpleInfantil, EV.cumpleAdulto, EV.fiestaCasa, EV.comunion, EV.fiestaPrivada, EV.corporativo],
+  guias: [G.animadores, G.magoPrecio, G.djCumple, G.elegirMago],
+};
+
 const RotatingWord = () => {
+  const ROTATING_WORDS = PORTADA.palabras;
   const [index, setIndex] = useState(0);
   const containerRef = useRef<HTMLSpanElement>(null);
-  const textRef = useRef<HTMLSpanElement>(null);
+  // Se mide cada frase al montarse (callback ref): con AnimatePresence
+  // mode="wait" un useEffect sobre [index] medía la frase que salía, no la
+  // que entraba, y las largas se cortaban. Si no cabe, baja el tamaño de
+  // letra en proporción (antes estrechaba las letras con scaleX).
+  const ajustar = (el: HTMLSpanElement | null) => {
+    const parent = containerRef.current;
+    if (!el || !parent) return;
+    el.style.fontSize = '';
+    const ratio = parent.offsetWidth / el.scrollWidth;
+    if (ratio < 1) el.style.fontSize = `${(ratio * 0.96).toFixed(3)}em`;
+  };
 
   useEffect(() => {
     const iv = setInterval(() => setIndex(i => (i + 1) % ROTATING_WORDS.length), 2200);
     return () => clearInterval(iv);
   }, []);
-
-  useEffect(() => {
-    const el = textRef.current;
-    const parent = containerRef.current;
-    if (!el || !parent) return;
-    el.style.transform = '';
-    const ratio = parent.offsetWidth / el.scrollWidth;
-    if (ratio < 1) el.style.transform = `scaleX(${ratio})`;
-  }, [index]);
 
   return (
     <span ref={containerRef} className="relative block w-full overflow-visible" style={{ height: '1.3em' }}>
@@ -176,7 +214,7 @@ const RotatingWord = () => {
           className="text-gradient absolute inset-x-0 top-0 bottom-0 flex items-center justify-center overflow-visible"
           style={{ transformOrigin: 'center' }}
         >
-          <span ref={textRef} style={{ whiteSpace: 'nowrap', display: 'inline-block' }}>
+          <span ref={ajustar} style={{ whiteSpace: 'nowrap', display: 'inline-block' }}>
           {ROTATING_WORDS[index]}
           </span>
         </motion.span>
@@ -835,7 +873,7 @@ const Landing = () => {
         {navidad && !concursoEnCurso && <HeroNavidad fase={faseNavidad()} onPedir={() => setShowParticular(true)} />}
         <h1
             aria-label="Los mejores profesionales para tu evento en España: DJ, fotógrafo, camareros y staff verificados"
-            className={`${concursoEnCurso ? 'sr-only' : 'text-3xl sm:text-5xl md:text-8xl font-black mb-3 md:mb-7 max-w-5xl mx-auto tracking-tight text-center font-display'}`}
+            className={`${concursoEnCurso ? 'sr-only' : 'text-3xl sm:text-5xl md:text-7xl font-black mb-3 md:mb-7 max-w-5xl mx-auto tracking-tight text-center font-display'}`}
             style={{ lineHeight: 1.1, paddingBottom: '0.15em', overflow: 'visible' }}
           >
             <span className="block" style={{ color: 'rgba(255,255,255,0.95)' }}>Los mejores profesionales</span>{" "}
@@ -845,7 +883,7 @@ const Landing = () => {
             aria-label): auditorías SEO/GEO del 13 sep 2026. Oculto en móvil
             para no empujar el selector "¿Qué quieres hacer?" fuera de la vista. */}
         <p className={concursoEnCurso ? 'sr-only' : 'hidden md:block text-lg font-medium mb-8 max-w-2xl mx-auto'} style={{ color: 'rgba(255,255,255,0.75)' }}>
-          DJs, fotógrafos, camareros y staff verificados en toda España
+          {PORTADA.subtitulo}
         </p>
         {/* Selector de las dos vías reales de tráfico: quien quiere
             CONTRATAR (organizador) y quien quiere ANUNCIARSE (profesional).
@@ -892,7 +930,7 @@ const Landing = () => {
                 }}
               >
                 <span className="flex items-center gap-2 text-lg font-black tracking-tight"><PartyPopper size={20} /> Soy particular</span>
-                <span className="text-xs font-bold" style={{ color: '#333' }}>Boda, cumple, fiesta. Sin registro</span>
+                <span className="text-xs font-bold" style={{ color: '#333' }}>{PORTADA.particular}</span>
               </motion.button>
               <motion.button
                 whileHover={{ scale: 1.04 }}
@@ -1010,14 +1048,7 @@ const Landing = () => {
             <h2 className="text-2xl md:text-3xl font-black tracking-tight" style={{ lineHeight: 1.2 }}>¿Qué estás organizando?</h2>
           </div>
           <div className={`grid grid-cols-2 sm:grid-cols-3 gap-3 ${{ 6: 'lg:grid-cols-6', 7: 'lg:grid-cols-7', 8: 'lg:grid-cols-8' }[6 + Number(ventanaActiva('healthyZone')) + Number(ventanaActiva('despedidas'))]}`}>
-            {[
-              { label: 'Boda', color: '#c084fc', border: 'rgba(192,132,252,0.3)', img: 'https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=400', href: '/bodas' },
-              { label: 'Cumpleaños', color: '#fb923c', border: 'rgba(251,146,60,0.3)', img: 'https://images.pexels.com/photos/1405528/pexels-photo-1405528.jpeg?auto=compress&cs=tinysrgb&w=400', href: '/directorio/animador' },
-              { label: 'Corporativo', color: '#60a5fa', border: 'rgba(96,165,250,0.3)', img: 'https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=400', href: '/directorio/staff' },
-              { label: 'Comunión', color: '#34d399', border: 'rgba(52,211,153,0.3)', img: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&q=80&auto=format&fit=crop', href: '/directorio/fotografo' },
-              { label: 'Festival', color: '#f472b6', border: 'rgba(244,114,182,0.3)', img: 'https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg?auto=compress&cs=tinysrgb&w=400', href: '/directorio/dj' },
-              { label: 'Fiesta privada', color: '#D4AF37', border: 'rgba(212,175,55,0.3)', img: 'https://images.pexels.com/photos/1763075/pexels-photo-1763075.jpeg?auto=compress&cs=tinysrgb&w=400', href: '/directorio/promotores' },
-            ].map(ev => (
+            {PORTADA.eventos.map(ev => (
               <a key={ev.label} href={ev.href}
                 className="group relative rounded-2xl overflow-hidden flex flex-col items-center justify-end text-center transition-all hover:scale-105"
                 style={{ aspectRatio: '3/4', border: `1px solid ${ev.border}` }}>
@@ -1232,12 +1263,7 @@ const Landing = () => {
           </div>
         </FadeIn>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[
-            { href: '/blog/cuanto-cobra-un-dj-en-espana', label: 'DJ', title: '¿Cuánto cobra un DJ en España?', color: '#8a6a00', bg: 'rgba(212,175,55,0.14)' },
-            { href: '/blog/fotografo-boda', label: 'Fotografía', title: 'Fotógrafo de boda: precios y qué mirar', color: '#1d5fc9', bg: 'rgba(96,165,250,0.16)' },
-            { href: '/blog/cuantos-camareros-necesito-para-mi-boda', label: 'Staff', title: '¿Cuántos camareros necesitas en tu boda?', color: '#0f7a52', bg: 'rgba(52,211,153,0.16)' },
-            { href: '/blog/maquillaje-nupcial-precio-guia', label: 'Belleza', title: 'Maquillaje nupcial: guía de precios', color: '#c22a72', bg: 'rgba(244,114,182,0.16)' },
-          ].map(g => (
+          {PORTADA.guias.map(g => (
             <a key={g.href} href={g.href}
               className="group block p-5 rounded-2xl transition-all hover:scale-[1.02]"
               style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.08)', boxShadow: '0 2px 12px rgba(0,0,0,0.05)' }}>
