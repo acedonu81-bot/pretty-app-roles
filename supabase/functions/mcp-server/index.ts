@@ -212,8 +212,8 @@ function textoSeguro(v: unknown, max = 80): string {
     .replace(/[\p{Cc}\p{Cf}\p{Co}\p{Cs}]/gu, ' ')
     // Fuera marcas de formato y los separadores que usa el listado, para que
     // un texto de perfil no pueda imitar otro campo (user_id, perfil...).
+    .replace(/user[\s_-]*id|perfil|https?/gi, ' ')
     .replace(/[`#*_>\[\]{}<:·|=\\/]/g, ' ')
-    .replace(/\b(user_id|perfil|https?)\b/gi, ' ')
     .replace(/\s+/g, ' ').trim().slice(0, max);
 }
 
@@ -391,7 +391,7 @@ async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: st
   if (voz) {
     const rolTxt = ROL_LEGIBLE[payload.professional_role] ?? payload.professional_role;
     await avisarAdmin('Nueva solicitud por el asistente de voz',
-      `${payload.requester_name} pide ${rolTxt} (${payload.professional_name}) para el ${payload.event_date}${payload.event_location ? ` en ${payload.event_location}` : ''}.`);
+      `${textoSeguro(payload.requester_name, 40)} pide ${rolTxt} (${textoSeguro(payload.professional_name, 40)}) para el ${textoSeguro(payload.event_date, 30)}${payload.event_location ? ` en ${textoSeguro(payload.event_location, 40)}` : ''}.`);
   }
   if (payload.requester_contact.includes('@')) {
     supabase.functions.invoke('send-email', { body: { type: 'flash_booking_confirm', data: payload } })
@@ -400,7 +400,7 @@ async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: st
   supabase.functions.invoke('send-email', { body: { type: 'booking_received', data: payload } })
     .catch((err: unknown) => console.warn('[mcp-server] professional email failed:', err));
 
-  return { content: [{ type: 'text', text: `Solicitud enviada a ${payload.professional_name}. Le llegará por email y contactará directamente a ${payload.requester_contact} para confirmar disponibilidad y precio final.` }] };
+  return { content: [{ type: 'text', text: `Solicitud enviada a ${textoSeguro(payload.professional_name, 60)}. Le llegará por email y contactará directamente a ${payload.requester_contact} para confirmar disponibilidad y precio final.` }] };
 }
 
 // SEC-06: rate-limit por IP para la operación con efectos secundarios
