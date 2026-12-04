@@ -196,6 +196,15 @@ Deno.serve(async (req) => {
       }
     }
     if (!opciones.length) continue;
+    // Solo a quien llegó a escribir a alguno (4 dic 2026, caso Patricia): si
+    // nunca contestó a nadie, "¿con quién lo cerraste?" no tiene sentido.
+    const { data: convs } = await db.from('conversations').select('id')
+      .or(opciones.map(o => `and(participant_a.eq.${g.user_id},participant_b.eq.${o.pro}),and(participant_a.eq.${o.pro},participant_b.eq.${g.user_id})`).join(','));
+    const convIds = (convs ?? []).map((c: { id: string }) => c.id);
+    const { count: escritos } = convIds.length
+      ? await db.from('messages').select('id', { count: 'exact', head: true }).in('conversation_id', convIds).eq('sender_id', g.user_id)
+      : { count: 0 };
+    if (!escritos) continue;
     const { data: perfiles } = await db.from('profiles').select('user_id, display_name, specialty, zone, photo_url, is_primary')
       .in('user_id', opciones.map(o => o.pro)).order('is_primary', { ascending: false });
     const perfilDe = (id: string) => (perfiles ?? []).find(p => p.user_id === id);
