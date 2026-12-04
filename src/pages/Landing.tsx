@@ -168,6 +168,7 @@ const G = {
   djCumple: { href: '/blog/dj-para-cumpleanos-precio', label: 'DJ', title: 'DJ para un cumpleaños: cuánto cuesta', color: '#8a6a00', bg: 'rgba(212,175,55,0.14)' },
   animadores: { href: '/blog/animadores-infantiles-comuniones-cumpleanos', label: 'Animación', title: 'Animadores infantiles para cumpleaños', color: '#c2410c', bg: 'rgba(251,146,60,0.16)' },
   magoPrecio: { href: '/blog/mago-precio-eventos-espana', label: 'Magia', title: '¿Cuánto cuesta un mago para tu fiesta?', color: '#6d28d9', bg: 'rgba(139,92,246,0.14)' },
+  dondeAnimador: { href: '/blog/donde-contratar-animador-mago-cumpleanos', label: 'Cumpleaños', title: 'Dónde contratar animador o mago', color: '#c2410c', bg: 'rgba(251,146,60,0.16)' },
   elegirMago: { href: '/blog/como-elegir-mago-para-tu-evento', label: 'Magia', title: 'Cómo elegir mago sin equivocarte', color: '#1d5fc9', bg: 'rgba(96,165,250,0.16)' },
   djFiestaPrivada: { href: '/blog/dj-para-fiesta-privada-precio', label: 'Fiesta', title: 'DJ para una fiesta privada: precios', color: '#0f7a52', bg: 'rgba(52,211,153,0.16)' },
 } satisfies Record<string, Guia>;
@@ -179,7 +180,7 @@ const PORTADA: VarPortada = {
   subtitulo: 'Magos, animadores y DJs para cumpleaños y fiestas pequeñas',
   particular: 'Cumpleaños y fiestas. Sin registro',
   eventos: [EV.cumpleInfantil, EV.cumpleAdulto, EV.fiestaCasa, EV.comunion, EV.fiestaPrivada, EV.corporativo],
-  guias: [G.animadores, G.magoPrecio, G.djCumple, G.elegirMago],
+  guias: [G.animadores, G.dondeAnimador, G.magoPrecio, G.djCumple],
 };
 
 const RotatingWord = () => {

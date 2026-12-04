@@ -11,8 +11,18 @@ import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
 
 const BLOG_LINKS: Record<string, { href: string; title: string; desc: string }[]> = {
   dj: [
+    { href: '/blog/mejores-plataformas-contratar-dj-espana', title: 'Dónde contratar un DJ para tu fiesta', desc: 'Plataformas, agencias, redes o recomendaciones: qué opción encaja y qué dejar claro.' },
     { href: '/blog/cuanto-cobra-un-dj-en-espana', title: '¿Cuánto cobra un DJ en España? Precios 2026', desc: 'Tarifas reales por tipo de evento, duración y ciudad.' },
     { href: '/blog/dj-para-bodas-vs-discoteca', title: 'DJ de boda vs DJ de discoteca', desc: 'Diferencias clave, habilidades y cómo elegir el perfil correcto para tu evento.' },
+  ],
+  animador: [
+    { href: '/blog/donde-contratar-animador-mago-cumpleanos', title: 'Dónde contratar un animador para un cumpleaños', desc: 'Las 5 opciones, precios y qué pedir antes de contratar.' },
+    { href: '/blog/animadores-infantiles-comuniones-cumpleanos', title: 'Animadores infantiles: precios 2026', desc: 'Cuánto cuesta cada formato de animación para cumpleaños y comuniones.' },
+  ],
+  mago: [
+    { href: '/blog/donde-contratar-animador-mago-cumpleanos', title: 'Dónde contratar un mago para un cumpleaños', desc: 'Las 5 opciones, precios y qué pedir antes de contratar.' },
+    { href: '/blog/mago-precio-eventos-espana', title: '¿Cuánto cuesta un mago?', desc: 'Precios por tipo de espectáculo y duración.' },
+    { href: '/blog/como-elegir-mago-para-tu-evento', title: 'Cómo elegir mago para tu evento', desc: 'Tipos de magia y qué preguntar antes de contratar.' },
   ],
   camareros: [
     { href: '/blog/cuanto-cobra-un-camarero-de-eventos', title: '¿Cuánto cobra un camarero de eventos?', desc: 'Precios por hora, por evento y ratios boda vs corporativo.' },

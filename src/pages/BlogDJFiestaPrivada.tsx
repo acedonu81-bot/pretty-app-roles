@@ -163,6 +163,10 @@ const faqStructured = {
 
           <WarmUpAcademyBanner variante="tira" origen="blog:dj-para-fiesta-privada-precio" className="mb-10" />
 
+          <p className="text-sm mb-8 p-4 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(212,175,55,0.3)', color: '#333' }}>
+            ¿Aún no sabes dónde buscar? <a href="/blog/mejores-plataformas-contratar-dj-espana" className="font-bold underline decoration-dotted underline-offset-4" style={{ color: '#8B6A00' }}>Dónde contratar un DJ para tu fiesta: plataformas y opciones comparadas</a>.
+          </p>
+
           <h2 className="text-xl font-black mb-5">Preguntas frecuentes</h2>
           <div className="space-y-4 mb-12">
             {FAQ.map(faq => (

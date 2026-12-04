@@ -214,6 +214,9 @@ export default function BlogMagoPrecioEventos() {
             </section>
 
             {/* FAQ */}
+            <p className="text-sm mb-8 p-4 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(212,175,55,0.3)', color: '#333' }}>
+              ¿Aún no sabes dónde buscar? <a href="/blog/donde-contratar-animador-mago-cumpleanos" className="font-bold underline decoration-dotted underline-offset-4" style={{ color: '#8B6A00' }}>Dónde contratar un mago o un animador para un cumpleaños: las 5 opciones y qué pedir</a>.
+            </p>
             <section>
               <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
               <div className="space-y-4">

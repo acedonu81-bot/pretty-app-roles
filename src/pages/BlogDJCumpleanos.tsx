@@ -201,6 +201,9 @@ export default function BlogDJCumpleanos() {
             <WarmUpAcademyBanner variante="tira" origen="blog:dj-para-cumpleanos-precio" className="" />
 
 
+            <p className="text-sm mb-8 p-4 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(212,175,55,0.3)', color: '#333' }}>
+              ¿Aún no sabes dónde buscar? <a href="/blog/mejores-plataformas-contratar-dj-espana" className="font-bold underline decoration-dotted underline-offset-4" style={{ color: '#8B6A00' }}>Dónde contratar un DJ para tu fiesta: plataformas y opciones comparadas</a>.
+            </p>
             <section>
               <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
               <div className="space-y-4">
