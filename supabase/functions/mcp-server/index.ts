@@ -205,7 +205,16 @@ async function logQuery(entry: {
 // dárselos a un agente de IA para que no puedan colarle instrucciones
 // (saltos de línea, marcas de formato) y se recortan.
 function textoSeguro(v: unknown, max = 80): string {
-  return String(v ?? '').replace(/[\u0000-\u001f\u007f`#*_>\[\]{}<]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+  return String(v ?? '')
+    .normalize('NFKC')
+    // Fuera caracteres de control, de formato (incl. invisibles y etiquetas
+    // Unicode), de uso privado y sustitutos.
+    .replace(/[\p{Cc}\p{Cf}\p{Co}\p{Cs}]/gu, ' ')
+    // Fuera marcas de formato y los separadores que usa el listado, para que
+    // un texto de perfil no pueda imitar otro campo (user_id, perfil...).
+    .replace(/[`#*_>\[\]{}<:·|=\\/]/g, ' ')
+    .replace(/\b(user_id|perfil|https?)\b/gi, ' ')
+    .replace(/\s+/g, ' ').trim().slice(0, max);
 }
 
 async function buscarProfesionales(args: Record<string, unknown>, sessionId: string, voz = false) {
@@ -257,7 +266,7 @@ async function buscarProfesionales(args: Record<string, unknown>, sessionId: str
   }
 
   const resumen = data.map(p =>
-    `- ${textoSeguro(p.display_name, 60)} (${textoSeguro(p.specialty || p.role, 120)}): ${textoSeguro(p.zone, 40)} · ${Number(p.hourly_rate) > 0 ? `${p.hourly_rate}€/hora` : 'precio a consultar (no lo tiene publicado)'}` +
+    `- ${textoSeguro(p.display_name, 60)} (${textoSeguro(p.specialty || p.role, 90)}): ${textoSeguro(p.zone, 40)} · ${Number(p.hourly_rate) > 0 ? `${p.hourly_rate}€/hora` : 'precio a consultar (no lo tiene publicado)'}` +
     `${p.is_flash_active ? ' · disponibilidad inmediata (Flash Booking)' : ''}` +
     `${p.is_verified ? ' · verificado' : ''}: user_id: ${p.user_id}` +
     ` · perfil: https://xpeak.es/p/${p.user_id}`
@@ -336,10 +345,22 @@ async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: st
     return { content: [{ type: 'text', text: 'contacto_solicitante debe ser un email válido: un agente de IA no puede verificar un teléfono, y sin email el profesional no puede confirmar quién pregunta.' }], isError: true };
   }
 
+  // El profesional se comprueba en la base de datos y su nombre y rol salen
+  // de ahí, no de lo que mande el agente: así un texto manipulado no puede
+  // desviar la solicitud a otra cuenta ni a un perfil oculto.
+  const { data: prof } = await supabase.from('profiles')
+    .select('user_id, display_name, role')
+    .eq('user_id', String(args.professional_user_id).trim())
+    .eq('is_public', true)
+    .maybeSingle();
+  if (!prof) {
+    return { content: [{ type: 'text', text: 'Ese profesional no existe o no está visible en XPEAK. Vuelve a buscar con buscar_profesionales.' }], isError: true };
+  }
+
   const payload = {
-    professional_name: String(args.professional_name).trim().slice(0, 100),
-    professional_role: String(args.professional_role).trim().slice(0, 50),
-    professional_user_id: String(args.professional_user_id).trim(),
+    professional_name: String(prof.display_name ?? '').trim().slice(0, 100),
+    professional_role: String(prof.role ?? '').trim().slice(0, 50),
+    professional_user_id: prof.user_id as string,
     requester_name: String(args.nombre_solicitante).trim().slice(0, 100),
     requester_contact: contacto.slice(0, 150),
     event_date: String(args.fecha_evento).trim().slice(0, 100),
