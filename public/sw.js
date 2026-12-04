@@ -23,7 +23,9 @@ self.addEventListener('push', e => {
   e.waitUntil(self.registration.showNotification(p.title ?? 'XPEAK', {
     body: p.body ?? '',
     icon: '/favicon.png',
-    badge: '/favicon.png',
+    // Android pinta el badge como silueta: tiene que ser blanco sobre
+    // transparente o sale un cuadrado blanco en la barra de estado.
+    badge: '/badge-x.png',
     tag: p.tag ?? 'xpeak-default',
     data: { url: p.url ?? '/dashboard' },
     requireInteraction: p.requireInteraction ?? false,
