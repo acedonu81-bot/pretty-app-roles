@@ -119,8 +119,6 @@ const TOOLS = [
 // como cualquier otro agente de IA: nadie puede hacerse pasar por el
 // asistente para mandar avisos a Daniel ni saltarse el límite por IP.
 const VOZ_SECRET = Deno.env.get('VOZ_AGENT_SECRET') ?? '';
-// Admin que recibe los avisos en directo (Daniel). Push web/iOS vía send-push.
-const ADMIN_AVISOS_USER_ID = '8570ba10-5e38-4a4a-a934-849bbe30924b';
 const ROL_LEGIBLE: Record<string, string> = {
   mago: 'mago', animador: 'animador', dj: 'DJ', bailarin: 'bailarín', humorista: 'humorista',
   'disco-movil': 'disco móvil', 'photo-booth': 'photo booth', catering: 'catering', 'food-truck': 'food truck',
@@ -150,10 +148,29 @@ function argsLimpios(raw: unknown): Record<string, unknown> {
   return out;
 }
 
-function avisarAdmin(title: string, body: string, url = 'https://xpeak.es/dashboard') {
-  supabase.functions.invoke('send-push', {
-    body: { user_id: ADMIN_AVISOS_USER_ID, title, body, url, tag: `agente-voz-${Date.now()}` },
-  }).catch((err: unknown) => console.warn('[mcp-server] aviso admin falló:', err));
+// Avisos en directo a todos los admins (push web/iOS vía send-push). Se
+// autentica con INTERNAL_SECRET, igual que bolo-reminder-24h: con solo la
+// clave de servicio send-push devolvía 401 (visto el 4 dic 2026). Se espera
+// a que salga: en una edge function un fetch suelto puede cortarse al
+// devolver la respuesta.
+async function avisarAdmin(title: string, body: string, url = 'https://xpeak.es/dashboard') {
+  try {
+    const { data: admins } = await supabase.from('user_roles').select('user_id').eq('role', 'admin');
+    const tag = `agente-voz-${Date.now()}`;
+    await Promise.all((admins ?? []).map((a: { user_id: string }) =>
+      fetch(`${SUPABASE_URL}/functions/v1/send-push`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${SERVICE_ROLE_KEY}`,
+          'x-internal-secret': Deno.env.get('INTERNAL_SECRET') ?? '',
+        },
+        body: JSON.stringify({ user_id: a.user_id, title, body, url, tag }),
+      }).then((r) => { if (!r.ok) console.warn('[mcp-server] send-push', r.status); })
+        .catch((err: unknown) => console.warn('[mcp-server] aviso admin falló:', err))));
+  } catch (err) {
+    console.warn('[mcp-server] aviso admin falló:', err);
+  }
 }
 
 // Un aviso de "alguien está hablando" por conversación. ElevenLabs no
@@ -169,7 +186,7 @@ async function avisarConversacionVoz(sessionId: string, rol: string, ciudad: str
     .eq('session_id', sessionId);
   if ((count ?? 0) > 0 || (deSesion ?? 0) > 0) return;
   const que = ROL_LEGIBLE[rol] ?? rol;
-  avisarAdmin('Alguien habla con el asistente de voz', `Busca ${que}${ciudad ? ` en ${ciudad}` : ''}. Mira la conversación en ElevenLabs.`,
+  await avisarAdmin('Alguien habla con el asistente de voz', `Busca ${que}${ciudad ? ` en ${ciudad}` : ''}. Mira la conversación en ElevenLabs.`,
     'https://elevenlabs.io/app/agents/history');
 }
 
@@ -352,7 +369,7 @@ async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: st
     .catch((err: unknown) => console.warn('[mcp-server] admin email failed:', err));
   if (voz) {
     const rolTxt = ROL_LEGIBLE[payload.professional_role] ?? payload.professional_role;
-    avisarAdmin('Nueva solicitud por el asistente de voz',
+    await avisarAdmin('Nueva solicitud por el asistente de voz',
       `${payload.requester_name} pide ${rolTxt} (${payload.professional_name}) para el ${payload.event_date}${payload.event_location ? ` en ${payload.event_location}` : ''}.`);
   }
   if (payload.requester_contact.includes('@')) {
