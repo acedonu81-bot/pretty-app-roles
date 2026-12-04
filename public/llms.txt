@@ -1,13 +1,14 @@
-# XPEAK: Directorio Profesional de Eventos en España
+# XPEAK: magos, animadores y DJs para cumpleaños y fiestas pequeñas en Madrid
 
-XPEAK es una plataforma que conecta profesionales de eventos (DJs, fotógrafos, camareros, maquilladores, maestros de ceremonias, estilistas y catering) con organizadores de bodas, comuniones, eventos corporativos y festivales en España.
+XPEAK es un directorio de profesionales verificados para celebraciones de particulares: cumpleaños infantiles y de adultos, fiestas en casa, comuniones y fiestas privadas. Lo más contratado son magos, animadores infantiles y DJs en Madrid y alrededores, con trato directo con el profesional y sin comisión para quien contrata.
 
 ## Qué es XPEAK
 
-- Directorio verificado de profesionales para eventos en España
-- Contratación directa con el profesional
-- Contratos PDF automáticos en cada reserva
-- Flash Booking para disponibilidad urgente
+- Directorio de magos, animadores y DJs con perfil verificado, fotos de trabajos reales y precio visible
+- Pensado para quien organiza un cumpleaños o una fiesta pequeña y no quiere pedir presupuesto a ciegas
+- Contratación directa con el profesional, sin comisión para el cliente
+- Contrato PDF automático en cada reserva
+- También cubre otros servicios para eventos (fotógrafos, catering, sonido, bodas y empresa)
 
 ## Cómo funciona: verificación, solicitudes y costes
 
@@ -16,33 +17,57 @@ XPEAK es una plataforma que conecta profesionales de eventos (DJs, fotógrafos, 
 - Solicitudes y presupuestos: se pulsa Contactar en una ficha o se envía una solicitud (fecha, lugar, tipo de evento; teléfono opcional). Llega a los profesionales de ese servicio a menos de 150 km del evento; los disponibles pulsan Me interesa y escriben por el chat. Cuando hay acuerdo, uno pulsa Proponer acuerdo y, si el otro acepta, quedan Conectados.
 - Costes: quien contrata no paga a XPEAK. XPEAK no cobra comisión sobre el precio pactado; se paga directamente al profesional. Los profesionales pagan una suscripción mensual: Profesional 6,99 € o Premium 14,99 €.
 
-## Profesionales disponibles
+## Para cumpleaños y fiestas (lo más buscado)
 
+- [Mago para cumpleaños](https://xpeak.es/cumpleanos/contratar-mago)
+- [Animador infantil para cumpleaños](https://xpeak.es/cumpleanos/contratar-animador)
+- [DJ para cumpleaños](https://xpeak.es/cumpleanos/contratar-dj)
+- [Disco móvil para cumpleaños](https://xpeak.es/cumpleanos/contratar-disco-movil)
+- [DJ para fiesta privada o fiesta en casa](https://xpeak.es/fiesta-privada/contratar-dj)
+- [Animador para fiesta privada](https://xpeak.es/fiesta-privada/contratar-animador)
+- [Mago para comunión](https://xpeak.es/comunion/contratar-mago)
+- [Animador para comunión](https://xpeak.es/comunion/contratar-animador)
+
+## En Madrid
+
+- [Magos en Madrid](https://xpeak.es/contratar-mago/madrid)
+- [Animadores en Madrid](https://xpeak.es/contratar-animador/madrid)
+- [DJs en Madrid](https://xpeak.es/contratar-dj/madrid)
+- [Disco móvil en Madrid](https://xpeak.es/contratar-disco-movil/madrid)
+
+## Precios orientativos para cumpleaños (España, dic 2026)
+
+Rangos de nuestras guías. El precio exacto de cada profesional está en su perfil.
+
+- Animador infantil, monitor + juegos (2 h, hasta 20 niños): 150-220 € ([guía](https://xpeak.es/blog/animadores-infantiles-comuniones-cumpleanos))
+- Espectáculo de magia infantil (45-60 min): 200-400 € ([guía](https://xpeak.es/blog/animadores-infantiles-comuniones-cumpleanos))
+- Show de magia de 30 minutos: 300-600 € ([guía del mago](https://xpeak.es/blog/mago-precio-eventos-espana))
+- DJ para cumpleaños: 200-350 € (2 h), 350-650 € (4 h, lo más habitual) ([guía](https://xpeak.es/blog/dj-para-cumpleanos-precio))
+
+## Todos los servicios
+
+- [Magos](https://xpeak.es/contratar-mago)
+- [Animadores y entertainers](https://xpeak.es/contratar-animador)
+- [Humoristas y monologuistas](https://xpeak.es/contratar-humorista)
+- [Bailarines e instructores de baile](https://xpeak.es/contratar-bailarin)
 - [DJs, Artistas y Música en Vivo](https://xpeak.es/contratar-dj)
 - [Disco móvil](https://xpeak.es/contratar-disco-movil)
 - [Grupos musicales y música en vivo](https://xpeak.es/contratar-grupo-musical)
-- [Fotógrafos de bodas y eventos](https://xpeak.es/contratar-fotografo)
-- [Camareros para bodas y eventos](https://xpeak.es/contratar-camareros)
-- [Staff y personal de sala](https://xpeak.es/contratar-staff)
-- [Maquillaje y peluquería nupcial](https://xpeak.es/contratar-maquillaje)
-- [Catering y chefs para eventos](https://xpeak.es/contratar-catering)
-- [Food trucks para bodas y eventos](https://xpeak.es/contratar-food-truck)
-- [Promotores y RRPP](https://xpeak.es/contratar-promotores)
-- [Animadores y entertainers](https://xpeak.es/contratar-animador)
-- [Magos](https://xpeak.es/contratar-mago)
-- [Especial Navidad: DJs, sonido, luces y catering para cenas de empresa, fiestas y Nochevieja](https://xpeak.es/navidad)
-- [Humoristas y monologuistas](https://xpeak.es/contratar-humorista)
-- [Bailarines e instructores de baile](https://xpeak.es/contratar-bailarin)
-- [Speakers y maestros de ceremonias](https://xpeak.es/contratar-speaker)
-- [Estilistas y vestuario](https://xpeak.es/contratar-vestuario)
+- [Fotógrafos](https://xpeak.es/contratar-fotografo)
 - [Photo Booth](https://xpeak.es/contratar-photo-booth)
+- [Catering y chefs para eventos](https://xpeak.es/contratar-catering)
+- [Food trucks](https://xpeak.es/contratar-food-truck)
+- [Camareros](https://xpeak.es/contratar-camareros)
+- [Staff y personal de sala](https://xpeak.es/contratar-staff)
+- [Maquillaje y peluquería](https://xpeak.es/contratar-maquillaje)
 - [Técnicos de sonido y montaje](https://xpeak.es/contratar-tecnico-sonido)
 - [Alquiler de equipos para eventos: sonido, DJ, backline, luces, fotomatón, escenarios](https://xpeak.es/contratar-alquiler-equipos)
 - [Locales para eventos](https://xpeak.es/contratar-locales-eventos)
-- [Wedding planners](https://xpeak.es/contratar-wedding-planner)
-- [Diseño gráfico e invitaciones](https://xpeak.es/contratar-diseno-grafico)
+- [Speakers y maestros de ceremonias](https://xpeak.es/contratar-speaker)
+- [Promotores y RRPP](https://xpeak.es/contratar-promotores)
+- [Especial Navidad: DJs, sonido, luces y catering para cenas de empresa, fiestas y Nochevieja](https://xpeak.es/navidad)
 
-## Páginas de categoría especiales
+## Bodas
 
 - [Proveedores para bodas en España](https://xpeak.es/bodas)
 - [Precios de boda en España: calculadora](https://xpeak.es/presupuesto-boda)
@@ -54,6 +79,11 @@ XPEAK es una plataforma que conecta profesionales de eventos (DJs, fotógrafos, 
 
 ## Blog y guías
 
+- [DJ para cumpleaños: precio](https://xpeak.es/blog/dj-para-cumpleanos-precio)
+- [Animadores infantiles para cumpleaños y comuniones: precios](https://xpeak.es/blog/animadores-infantiles-comuniones-cumpleanos)
+- [Cuánto cobra un mago: precios 2026](https://xpeak.es/blog/mago-precio-eventos-espana)
+- [Cómo elegir mago para tu evento](https://xpeak.es/blog/como-elegir-mago-para-tu-evento)
+- [DJ para fiesta privada: precio](https://xpeak.es/blog/dj-para-fiesta-privada-precio)
 - [Los 10 errores al contratar un DJ para una boda](https://xpeak.es/blog/10-errores-contratar-dj-boda)
 - [Cuánto cobra un DJ en España: Tarifas 2026](https://xpeak.es/blog/cuanto-cobra-un-dj-en-espana)
 - [Mejores plataformas para contratar DJ en España: comparativa 2026](https://xpeak.es/blog/mejores-plataformas-contratar-dj-espana)
@@ -63,10 +93,9 @@ XPEAK es una plataforma que conecta profesionales de eventos (DJs, fotógrafos, 
 - [Catering de boda: precio por persona](https://xpeak.es/blog/catering-boda-precio-por-persona)
 - [Wedding Planner en España: precio y qué hace](https://xpeak.es/blog/wedding-planner-precio-espana)
 - [Cuántos camareros necesito para mi boda](https://xpeak.es/blog/cuantos-camareros-necesito-para-mi-boda)
-- [DJ para cumpleaños: precio](https://xpeak.es/blog/dj-para-cumpleanos-precio)
 - [Todos los artículos del blog](https://xpeak.es/blog)
 
-## Precios orientativos en España (actualizado 7 nov 2026)
+## Otros precios orientativos: bodas y eventos (actualizado 7 nov 2026)
 
 Rangos tomados de nuestras guías de precios. El precio exacto de cada profesional está en su perfil.
 
