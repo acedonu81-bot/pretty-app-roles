@@ -184,6 +184,13 @@ async function logQuery(entry: {
   }
 }
 
+// Los textos de perfil los escribe cada profesional: se limpian antes de
+// dárselos a un agente de IA para que no puedan colarle instrucciones
+// (saltos de línea, marcas de formato) y se recortan.
+function textoSeguro(v: unknown, max = 80): string {
+  return String(v ?? '').replace(/[\u0000-\u001f\u007f`#*_>\[\]{}<]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+}
+
 async function buscarProfesionales(args: Record<string, unknown>, sessionId: string, voz = false) {
   const rol = typeof args.rol === 'string' ? args.rol.toLowerCase().trim() : '';
   const ciudad = typeof args.ciudad === 'string' ? args.ciudad.trim() : '';
@@ -233,7 +240,7 @@ async function buscarProfesionales(args: Record<string, unknown>, sessionId: str
   }
 
   const resumen = data.map(p =>
-    `- ${p.display_name} (${p.specialty || p.role}): ${p.zone} · ${Number(p.hourly_rate) > 0 ? `${p.hourly_rate}€/hora` : 'precio a consultar (no lo tiene publicado)'}` +
+    `- ${textoSeguro(p.display_name, 60)} (${textoSeguro(p.specialty || p.role, 120)}): ${textoSeguro(p.zone, 40)} · ${Number(p.hourly_rate) > 0 ? `${p.hourly_rate}€/hora` : 'precio a consultar (no lo tiene publicado)'}` +
     `${p.is_flash_active ? ' · disponibilidad inmediata (Flash Booking)' : ''}` +
     `${p.is_verified ? ' · verificado' : ''}: user_id: ${p.user_id}` +
     ` · perfil: https://xpeak.es/p/${p.user_id}`
