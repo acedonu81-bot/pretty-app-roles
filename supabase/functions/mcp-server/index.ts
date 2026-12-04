@@ -370,18 +370,18 @@ async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: st
 const MCP_RATE_LIMIT_MAX = 4;
 const MCP_RATE_LIMIT_WINDOW_MIN = 10;
 
-async function isRateLimited(clientIp: string): Promise<boolean> {
+async function isRateLimited(clientIp: string, endpoint = 'mcp-solicitar'): Promise<boolean> {
   const since = new Date(Date.now() - MCP_RATE_LIMIT_WINDOW_MIN * 60 * 1000).toISOString();
   const { count } = await supabase
     .from('edge_function_rate_limit_log' as any)
     .select('id', { count: 'exact', head: true })
-    .eq('endpoint', 'mcp-solicitar')
+    .eq('endpoint', endpoint)
     .eq('client_ip', clientIp)
     .gte('created_at', since);
   // Registrar el intento ANTES de cualquier corte, para que fallos repetidos
   // no impidan que el contador suba (mismo criterio que chat-ai).
   try {
-    await supabase.from('edge_function_rate_limit_log' as any).insert({ endpoint: 'mcp-solicitar', client_ip: clientIp });
+    await supabase.from('edge_function_rate_limit_log' as any).insert({ endpoint, client_ip: clientIp });
   } catch { /* no crítico */ }
   return typeof count === 'number' && count >= MCP_RATE_LIMIT_MAX;
 }
@@ -427,12 +427,19 @@ serve(async (req) => {
           // ElevenLabs: para él el límite se cuenta por email de contacto y,
           // además, un techo global del asistente (para que rotar emails no
           // sirva para saltárselo).
+          // Cada contador vive en su propio endpoint, para que un valor puesto
+          // por el llamante (p. ej. una cabecera X-Forwarded-For falsa) no pueda
+          // agotar los contadores internos del asistente. El límite por email
+          // se aplica a todos los llamantes, no solo al asistente, porque la
+          // IP de X-Forwarded-For se puede falsear.
+          const email = String(args.contacto_solicitante ?? '').trim().toLowerCase();
           const limitado = voz
-            ? (await isRateLimited(`voz:${String(args.contacto_solicitante ?? '').trim().toLowerCase()}`))
-              || (await isRateLimited('voz:global'))
-            : await isRateLimited(req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
-              ?? req.headers.get('x-real-ip')
-              ?? 'unknown');
+            ? (await isRateLimited(email, 'mcp-solicitar-voz-email'))
+              || (await isRateLimited('global', 'mcp-solicitar-voz-global'))
+            : (await isRateLimited(req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
+                ?? req.headers.get('x-real-ip')
+                ?? 'unknown'))
+              || (await isRateLimited(email, 'mcp-solicitar-email'));
           if (limitado) {
             return respond({ content: [{ type: 'text', text: 'Se ha alcanzado el límite de solicitudes recientes. Espera unos minutos antes de volver a intentarlo.' }], isError: true });
           }
