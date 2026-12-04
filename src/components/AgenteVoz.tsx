@@ -10,7 +10,7 @@ import { useLocation } from 'react-router-dom';
  * Sin AGENT_ID no hace nada, así que es seguro desplegarlo antes de tener el
  * agente creado.
  */
-const AGENT_ID = '';
+const AGENT_ID = 'agent_6901m90kcsyaebq881rz1c2r6avp';
 
 const RUTAS: Record<string, string> = {
   '/': 'general',
