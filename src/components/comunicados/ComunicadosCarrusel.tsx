@@ -59,7 +59,7 @@ export default function ComunicadosCarrusel() {
 
   return (
     <section className="px-3 md:px-6 pt-4" aria-label="Novedades">
-      <div className="mx-auto w-full max-w-6xl sm:px-4">
+      <div className="mx-auto w-full max-w-6xl xl:max-w-7xl sm:px-4">
         <div className="flex items-center justify-between mb-2.5">
           <p role="heading" aria-level={2} className="inline-flex items-center gap-2 text-[0.8rem] font-bold uppercase tracking-wider" style={{ color: '#8B6A00' }}>
             <Megaphone size={14} /> Novedades

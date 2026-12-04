@@ -239,7 +239,7 @@ const ExplorarView = ({ onNavigate }: Props) => {
     : GRUPOS;
 
   return (
-  <div className="mx-auto w-full max-w-6xl px-3 py-4 sm:px-4 sm:py-6">
+  <div className="mx-auto w-full max-w-6xl xl:max-w-7xl px-3 py-4 sm:px-4 sm:py-6">
     <header className="mb-5 sm:mb-7">
       <h1 className="text-xl sm:text-2xl font-bold" style={{ color: '#0a0908' }}>Explorar XPEAK</h1>
       <p className="mt-1 text-sm" style={{ color: 'rgba(10,9,8,0.6)' }}>
