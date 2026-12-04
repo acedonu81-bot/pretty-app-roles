@@ -341,7 +341,7 @@ async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: st
   // de contacto verificable en forma, y se etiqueta el origen sin ambigüedad
   // en el email al profesional/admin (ver event_description más abajo).
   const contacto = String(args.contacto_solicitante).trim();
-  if (!contacto.includes('@') || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contacto)) {
+  if (!/^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,180}\.[A-Za-z]{2,24}$/.test(contacto)) {
     return { content: [{ type: 'text', text: 'contacto_solicitante debe ser un email válido: un agente de IA no puede verificar un teléfono, y sin email el profesional no puede confirmar quién pregunta.' }], isError: true };
   }
 
@@ -389,7 +389,7 @@ async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: st
   supabase.functions.invoke('send-email', { body: { type: 'flash_booking', data: payload } })
     .catch((err: unknown) => console.warn('[mcp-server] admin email failed:', err));
   if (voz) {
-    const rolTxt = ROL_LEGIBLE[payload.professional_role] ?? payload.professional_role;
+    const rolTxt = ROL_LEGIBLE[payload.professional_role] ?? textoSeguro(payload.professional_role, 30);
     await avisarAdmin('Nueva solicitud por el asistente de voz',
       `${textoSeguro(payload.requester_name, 40)} pide ${rolTxt} (${textoSeguro(payload.professional_name, 40)}) para el ${textoSeguro(payload.event_date, 30)}${payload.event_location ? ` en ${textoSeguro(payload.event_location, 40)}` : ''}.`);
   }
