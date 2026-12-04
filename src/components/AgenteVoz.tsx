@@ -1,14 +1,18 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { Mic, MicOff, PhoneOff, Loader2 } from 'lucide-react';
+import type { Conversation } from '@elevenlabs/client';
 
 /**
- * Asistente de voz y texto de XPEAK (ElevenLabs), piloto aprobado el 4 dic 2026
+ * Asistente de voz de XPEAK (ElevenLabs), piloto aprobado el 4 dic 2026
  * (ficha XDS en 07-documentos/agente-voz-elevenlabs-dic-2026.md).
  *
- * Solo en las páginas del piloto y en todos los blogs. El script del widget se inyecta tarde (tras
- * unos segundos o el primer scroll) para no penalizar la carga ni el SEO.
- * Sin AGENT_ID no hace nada, así que es seguro desplegarlo antes de tener el
- * agente creado.
+ * Botón propio en vez del widget de ElevenLabs (5 dic 2026): con el widget,
+ * al pulsar salía un aviso, un chat y un enlace a ElevenLabs; el usuario lo
+ * quería directo. Un toque pide el micrófono y el asistente empieza a hablar.
+ *
+ * El SDK (@elevenlabs/client) se importa solo al pulsar, y los worklets de
+ * audio se sirven desde /voz/ para no depender de CDNs ni abrir la CSP.
  */
 const AGENT_ID = 'agent_6901m90kcsyaebq881rz1c2r6avp';
 
@@ -28,6 +32,13 @@ const PRIMER_MENSAJE: Record<string, string> = {
   blog: '¡Hola! Soy el asistente de XPEAK. ¿Estás organizando una fiesta o un evento? Dime qué necesitas, la fecha y la zona y te digo quién está disponible y cuánto cuesta.',
 };
 
+const BOTON: Record<string, string> = {
+  mago: '¿Te busco un mago?',
+  animador: '¿Te busco animador?',
+  cumple: '¿Te ayudo con el cumple?',
+  dj: '¿Te busco un DJ?',
+};
+
 /** Tema de la página: rutas fijas del piloto y, desde el 4 dic 2026, todos los blogs. */
 function temaDe(ruta: string): string | undefined {
   if (RUTAS[ruta]) return RUTAS[ruta];
@@ -37,28 +48,10 @@ function temaDe(ruta: string): string | undefined {
   return 'blog';
 }
 
-// Versión fijada + SRI: si el archivo del CDN cambia, el navegador no lo ejecuta.
-// Para actualizar: nueva versión aquí, recalcular el hash (openssl dgst -sha384 -binary | base64)
-// y cambiar la URL exacta en la CSP de vercel.json.
-const SCRIPT_SRC = 'https://unpkg.com/@elevenlabs/convai-widget-embed@0.29.1/dist/index.js';
-const SCRIPT_SRI = 'sha384-DF3jQQXRlW/O/hK6YF4XwjTaaN8TIQv6YxJGnL0n9yp4jJApzYshshWYtz8zTwBp';
-const ESPERA_MS = 4000;
-
 function fechaHoy(): string {
   return new Date().toLocaleDateString('es-ES', {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid',
   });
-}
-
-function cargarScript() {
-  if (document.querySelector(`script[src="${SCRIPT_SRC}"]`)) return;
-  const s = document.createElement('script');
-  s.src = SCRIPT_SRC;
-  s.integrity = SCRIPT_SRI;
-  s.crossOrigin = 'anonymous';
-  s.async = true;
-  s.type = 'text/javascript';
-  document.body.appendChild(s);
 }
 
 function evento(nombre: string, params: Record<string, string>) {
@@ -66,41 +59,159 @@ function evento(nombre: string, params: Record<string, string>) {
   w.gtag?.('event', nombre, params);
 }
 
+type Estado = 'reposo' | 'conectando' | 'escuchando' | 'hablando' | 'error';
+
 const AgenteVoz = () => {
   const { pathname } = useLocation();
   const ruta = pathname.replace(/\/+$/, '') || '/';
   const tema = temaDe(ruta);
 
-  useEffect(() => {
-    if (!AGENT_ID || !tema) return;
+  const [estado, setEstado] = useState<Estado>('reposo');
+  const [error, setError] = useState('');
+  const [ultimo, setUltimo] = useState('');
+  const [silenciado, setSilenciado] = useState(false);
+  const conv = useRef<Conversation | null>(null);
+  const arrancando = useRef(false);
 
-    let widget: HTMLElement | null = null;
-    let montado = false;
+  const colgar = useCallback(async () => {
+    const c = conv.current;
+    conv.current = null;
+    setEstado('reposo');
+    setUltimo('');
+    setSilenciado(false);
+    if (c) await c.endSession().catch(() => {});
+  }, []);
 
-    const montar = () => {
-      if (montado) return;
-      montado = true;
-      window.removeEventListener('scroll', montar);
-      cargarScript();
-      widget = document.createElement('elevenlabs-convai');
-      widget.setAttribute('agent-id', AGENT_ID);
-      widget.setAttribute('dynamic-variables', JSON.stringify({ pagina: ruta, tema, fecha_hoy: fechaHoy() }));
-      widget.setAttribute('override-first-message', PRIMER_MENSAJE[tema] ?? PRIMER_MENSAJE.general);
-      widget.addEventListener('elevenlabs-convai:call', () => evento('agente_voz_abierto', { pagina: ruta, tema }));
-      document.body.appendChild(widget);
-    };
+  // Al cambiar de página o desmontar, se cuelga.
+  useEffect(() => () => { void colgar(); }, [ruta, colgar]);
 
-    const t = window.setTimeout(montar, ESPERA_MS);
-    window.addEventListener('scroll', montar, { once: true, passive: true });
+  const empezar = useCallback(async () => {
+    if (!tema || conv.current || arrancando.current) return;
+    arrancando.current = true;
+    setEstado('conectando');
+    setError('');
+    try {
+      const { Conversation } = await import('@elevenlabs/client');
+      const c = await Conversation.startSession({
+        agentId: AGENT_ID,
+        connectionType: 'websocket',
+        workletPaths: {
+          rawAudioProcessor: '/voz/rawAudioProcessor.js',
+          audioConcatProcessor: '/voz/audioConcatProcessor.js',
+        },
+        libsampleratePath: '/voz/libsamplerate.worklet.js',
+        dynamicVariables: { pagina: ruta, tema, fecha_hoy: fechaHoy() },
+        overrides: { agent: { firstMessage: PRIMER_MENSAJE[tema] ?? PRIMER_MENSAJE.general } },
+        onConnect: () => {
+          setEstado('hablando');
+          evento('agente_voz_abierto', { pagina: ruta, tema });
+        },
+        onModeChange: ({ mode }) => setEstado(mode === 'speaking' ? 'hablando' : 'escuchando'),
+        onMessage: ({ source, message }) => { if (source === 'ai') setUltimo(message); },
+        onDisconnect: () => { conv.current = null; setEstado('reposo'); setUltimo(''); setSilenciado(false); },
+        onError: () => { setError('Se ha cortado la conexión. Vuelve a intentarlo.'); },
+      });
+      conv.current = c;
+    } catch (e) {
+      conv.current = null;
+      const msg = e instanceof Error ? `${e.name} ${e.message}` : String(e);
+      setError(/permission|notallowed|denied/i.test(msg)
+        ? 'Necesito permiso para usar el micrófono. Actívalo en tu navegador y vuelve a pulsar.'
+        : 'No he podido conectar. Vuelve a intentarlo en un momento.');
+      setEstado('error');
+    } finally {
+      arrancando.current = false;
+    }
+  }, [tema, ruta]);
 
-    return () => {
-      window.clearTimeout(t);
-      window.removeEventListener('scroll', montar);
-      widget?.remove();
-    };
-  }, [ruta, tema]);
+  const alternarMicro = () => {
+    const c = conv.current;
+    if (!c) return;
+    c.setMicMuted(!silenciado);
+    setSilenciado(!silenciado);
+  };
 
-  return null;
+  if (!AGENT_ID || !tema) return null;
+
+  const enLlamada = estado === 'escuchando' || estado === 'hablando';
+
+  return (
+    <div
+      className="fixed z-[60] left-3 sm:left-5 flex flex-col items-start gap-2"
+      style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 16px)', maxWidth: 'min(340px, calc(100vw - 24px))' }}
+      data-agente-voz
+    >
+      {(enLlamada || estado === 'conectando') && (
+        <div
+          className="rounded-2xl border shadow-lg p-4 w-full"
+          style={{ background: '#FFFDF7', borderColor: '#EADFC0' }}
+          role="status"
+          aria-live="polite"
+        >
+          <div className="flex items-center gap-3">
+            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full" style={{ background: 'linear-gradient(135deg,#F3D77A,#D4AF37)' }}>
+              {estado === 'hablando' && <span className="absolute inset-0 rounded-full animate-ping opacity-40" style={{ background: '#D4AF37' }} />}
+              {estado === 'conectando'
+                ? <Loader2 className="h-5 w-5 animate-spin" style={{ color: '#141414' }} />
+                : <Mic className="h-5 w-5" style={{ color: '#141414' }} />}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-bold" style={{ color: '#141414' }}>
+                {estado === 'conectando' ? 'Conectando…' : estado === 'hablando' ? 'Te está hablando' : silenciado ? 'Micrófono silenciado' : 'Te escucho…'}
+              </p>
+              <p className="text-[11px] leading-tight" style={{ color: '#6B5A2A' }}>
+                Asistente de IA de XPEAK. Se transcribe la conversación. <a href="/privacidad" className="underline">Privacidad</a>
+              </p>
+            </div>
+          </div>
+          {ultimo && (
+            <p className="mt-3 text-sm leading-snug line-clamp-4" style={{ color: '#333' }}>{ultimo}</p>
+          )}
+          <div className="mt-3 flex gap-2">
+            <button
+              type="button"
+              onClick={alternarMicro}
+              disabled={!enLlamada}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full border px-3 py-2 text-sm font-semibold disabled:opacity-50"
+              style={{ borderColor: '#D4AF37', color: '#8B6A00', background: '#FFFFFF' }}
+            >
+              {silenciado ? <Mic className="h-4 w-4" /> : <MicOff className="h-4 w-4" />}
+              {silenciado ? 'Activar micro' : 'Silenciar'}
+            </button>
+            <button
+              type="button"
+              onClick={() => { void colgar(); }}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-white"
+              style={{ background: '#B42318' }}
+            >
+              <PhoneOff className="h-4 w-4" /> Colgar
+            </button>
+          </div>
+        </div>
+      )}
+
+      {estado === 'error' && error && (
+        <div className="rounded-xl border px-3 py-2 text-xs shadow" style={{ background: '#FFFDF7', borderColor: '#EADFC0', color: '#141414' }} role="alert">
+          {error}
+        </div>
+      )}
+
+      {!enLlamada && estado !== 'conectando' && (
+        <button
+          type="button"
+          onClick={() => { void empezar(); }}
+          className="inline-flex items-center gap-2 rounded-full pl-2 pr-4 py-2 shadow-lg transition-transform hover:scale-[1.03] active:scale-95"
+          style={{ background: 'linear-gradient(135deg,#F3D77A,#D4AF37)', color: '#141414' }}
+          aria-label="Hablar con el asistente de voz de XPEAK"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-full" style={{ background: '#FFFDF7' }}>
+            <Mic className="h-5 w-5" style={{ color: '#8B6A00' }} />
+          </span>
+          <span className="text-sm font-bold whitespace-nowrap">{BOTON[tema] ?? '¿Te ayudo con tu fiesta?'}</span>
+        </button>
+      )}
+    </div>
+  );
 };
 
 export default AgenteVoz;

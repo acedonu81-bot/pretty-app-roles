@@ -20,7 +20,7 @@ const LIMIT_KB = 315;
 // Chunks ya auditados: son pesados porque la librería lo es, pero se cargan
 // vía import() dinámico (verificado con grep antes de añadirlos aquí), así
 // que su peso nunca entra en la carga inicial de ninguna vista.
-const ALLOWLIST_PREFIXES = ['html2pdf-', 'exceljs.min-', 'BarChart-'];
+const ALLOWLIST_PREFIXES = ['html2pdf-', 'exceljs.min-', 'BarChart-', 'voz-elevenlabs-'];
 
 let files;
 try {

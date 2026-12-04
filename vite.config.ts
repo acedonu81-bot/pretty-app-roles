@@ -46,6 +46,10 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
           // own content could paint. Leaving them unbundled lets each one
           // fall into the chunk of whichever page actually imports it
           // (ContractView already lazy-loads html2pdf.js itself).
+          // SDK de voz de ElevenLabs: solo se descarga al pulsar el botón del asistente.
+          if (id.includes('@elevenlabs/') || id.includes('livekit-client')) {
+            return 'voz-elevenlabs';
+          }
           if (id.includes('lucide-react')) {
             return 'icons-vendor';
           }
