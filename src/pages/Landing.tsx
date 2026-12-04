@@ -115,6 +115,7 @@ import DemoVideoModal from '@/components/DemoVideoModal';
 import GigWonPopup from '@/components/GigWonPopup';
 import BlackFridayPortada from '@/components/BlackFridayPortada';
 import BarraDirecto from '@/components/directo/BarraDirecto';
+import { NAV_LABELS } from '@/design/brand';
 import { ventanaActiva } from '@/config/ventanasPrueba';
 
 const ConcursoFeedBanner = lazy(() => import('@/components/dashboard/views/ConcursoFeedBanner'));
@@ -409,7 +410,7 @@ const FAQ_ITEMS = [
   { q: '¿Cómo funciona el Flash Booking?', a: 'Un organizador publica una necesidad urgente con la fecha, el lugar y el presupuesto. Los profesionales que pueden atenderla reciben la oferta y pueden responder; después, el organizador revisa las candidaturas y elige con quién contactar.' },
   { q: '¿Cómo contacto con profesionales para mi evento?', a: 'Crea una cuenta de organizador, busca por tipo de servicio y zona, compara la información de los perfiles y contacta directamente con los profesionales disponibles. Antes de reservar, confirma con ellos el precio, el alcance del servicio y las condiciones.' },
   { q: '¿En qué ciudades puedo encontrar profesionales?', a: 'XPEAK publica profesionales de distintas ciudades de España, incluidas Madrid, Barcelona, Valencia, Sevilla, Málaga e Ibiza. La disponibilidad depende del servicio y de cada perfil; consulta la ficha y confirma la fecha directamente con el profesional.' },
-  { q: '¿Qué significa que un perfil está verificado?', a: 'El equipo de XPEAK comprueba a mano el Instagram del profesional y que esa cuenta corresponde de verdad a la persona del perfil antes de activar esa indicación. La verificación no sustituye a que el organizador confirme referencias, disponibilidad, precio y condiciones para su evento.' },
+  { q: '¿Qué significa que un perfil está verificado?', a: 'Antes de publicar un perfil, el equipo de XPEAK comprueba a mano que su Instagram es real, está activo y es de quien dice ser, que la ficha muestra trabajos reales en eventos y habla con el profesional por el chat de XPEAK. Los criterios completos están en xpeak.es/como-funciona. La verificación no sustituye a que el organizador confirme referencias, disponibilidad, precio y condiciones para su evento.', enlace: { href: '/como-funciona#verificacion', texto: 'Ver los criterios de verificación' } },
   { q: '¿Puedo cancelar mi suscripción?', a: 'Las condiciones dependen del plan contratado. Revisa el apartado «Plan» de tu perfil para consultar el ciclo de facturación, la fecha efectiva de cancelación y el acceso que conservarás; si necesitas ayuda, contacta con soporte antes de renovar.' },
 ];
 
@@ -440,7 +441,12 @@ const FaqSection = () => {
                   +
                 </span>
               </summary>
-              <p className="px-5 pb-5 text-sm leading-relaxed text-[#444]">{item.a}</p>
+              <p className="px-5 pb-5 text-sm leading-relaxed text-[#444]">
+                {item.a}
+                {'enlace' in item && item.enlace && (
+                  <>{' '}<a href={item.enlace.href} className="font-bold underline decoration-dotted underline-offset-4" style={{ color: '#8B6A00' }}>{item.enlace.texto}</a></>
+                )}
+              </p>
             </details>
           </FadeIn>
         ))}
@@ -1188,6 +1194,14 @@ const Landing = () => {
             <h2 className="text-3xl md:text-4xl font-black tracking-tight font-display" style={{ color: '#111' }}>
               La comunidad <span className="text-gradient">habla</span>
             </h2>
+            {/* Auditoría GEO 4 dic 2026: "no explica cómo se recogen las reseñas
+                ni si van ligadas a reservas". Reglas reales: ReviewsSection.tsx
+                (organizador → profesional) y SolicitudesTab.tsx (profesional →
+                organizador); todas entran con approved:false. */}
+            <p className="mt-4 max-w-[640px] mx-auto text-sm leading-relaxed" style={{ color: 'rgba(0,0,0,0.65)' }}>
+              Solo se puede valorar después de un trabajo cerrado en XPEAK: el organizador valora al profesional que contrató y el profesional, al organizador que le contrató. El equipo revisa cada reseña antes de publicarla.{' '}
+              <a href="/como-funciona#verificacion" className="font-bold underline decoration-dotted underline-offset-4" style={{ color: '#8B6A00' }}>Cómo verificamos perfiles y reseñas</a>
+            </p>
           </FadeIn>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {communityReviews.slice(0, reviewsVisible).map((r) => ({
@@ -1198,7 +1212,8 @@ const Landing = () => {
               // Sin event_type real todavía no se inventa uno: se cae a la
               // referencia genérica "trabajo contratado en XPEAK" para que la
               // tarjeta nunca quede en el aire sin decir a qué se refiere.
-              contexto: r.event_type?.trim() || 'trabajo contratado en XPEAK',
+              // event_type guarda el rol ("makeup"): se muestra su nombre.
+              contexto: (r.event_type?.trim() && (NAV_LABELS[r.event_type.trim()] ?? r.event_type.trim())) || 'trabajo contratado en XPEAK',
               fecha: fechaEvento(r.event_date),
             })).map((t, i) => (
               <FadeIn key={t.id} delay={(i % 3) * 0.08}>
@@ -1261,10 +1276,15 @@ const Landing = () => {
       <section className="max-w-[1200px] mx-auto px-6 md:px-8 pb-16 md:pb-20">
         <FadeIn>
           <div className="text-center mb-10">
-            <p className="uppercase tracking-[0.3em] text-xs font-semibold mb-3" style={{ color: '#8b5cf6' }}>Precios reales, con fuentes citadas</p>
+            <p className="uppercase tracking-[0.3em] text-xs font-semibold mb-3" style={{ color: '#8b5cf6' }}>Precios orientativos antes de contratar</p>
             <h2 className="text-2xl md:text-4xl font-black tracking-tight font-display" style={{ color: '#111' }}>
               Antes de contratar, infórmate
             </h2>
+            {/* Auditoría GEO 4 dic 2026: el antetítulo prometía "fuentes citadas"
+                y estas guías no citan ninguna. Se dice lo que de verdad son. */}
+            <p className="mt-4 max-w-[640px] mx-auto text-sm leading-relaxed" style={{ color: 'rgba(0,0,0,0.65)' }}>
+              Rangos habituales en España en 2026, escritos por el equipo de XPEAK. Son una referencia: cada profesional fija su tarifa, así que confírmala en su ficha o pídele presupuesto.
+            </p>
           </div>
         </FadeIn>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
