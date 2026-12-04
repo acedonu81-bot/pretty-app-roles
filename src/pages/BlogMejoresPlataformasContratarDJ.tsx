@@ -1,65 +1,97 @@
 import { Helmet } from 'react-helmet-async';
-import { Zap, TrendingUp, Check, X, Star } from 'lucide-react';
+import { TrendingUp, Check } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
 import BlogScrollCTA from '@/components/BlogScrollCTA';
 import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogTopCTA from '@/components/BlogTopCTA';
+import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 
-const PLATFORMS = [
+/* Reescrita el 4 dic 2026 tras el buscador de prompts de Geoptie ("¿Qué
+   plataformas recomiendas para contratar un DJ para una fiesta?").
+   La versión anterior decía que XPEAK costaba 0 € al profesional y que no
+   tenía "cuota de visibilidad": ya no es cierto (Profesional 6,99 € /
+   Premium 14,99 €, y Premium sale primero). También daba cifras de otras
+   plataformas que no podíamos comprobar; ahora se comparan tipos de opción.
+   Los datos de XPEAK salen de /como-funciona (confirmados por Daniel) y los
+   precios, de /blog/dj-para-cumpleanos-precio. Si cambian allí, cambiar aquí. */
+
+const PATH = '/blog/mejores-plataformas-contratar-dj-espana';
+const URL_ART = `https://xpeak.es${PATH}`;
+
+const OPCIONES = [
   {
-    name: 'XPEAK',
-    cuotaProfesional: '0€',
-    contacto: 'Directo, sin intermediación',
-    cobertura: 'DJs, fotógrafos, staff, catering, animación y más (13 categorías)',
-    destacado: true,
+    nombre: 'Directorio de profesionales (como XPEAK)',
+    pros: 'Ves el precio orientativo, sus trabajos y las reseñas antes de escribir. Una sola solicitud llega a varios DJs de tu zona.',
+    contras: 'La elección depende de cuántos DJs haya cerca de tu fiesta. El acuerdo y el pago se cierran directamente con el DJ.',
+    encaja: 'Cumpleaños, fiestas en casa o en un local, cuando quieres comparar rápido.',
   },
   {
-    name: 'Gigstarter',
-    cuotaProfesional: 'No especificada públicamente',
-    contacto: 'Directo con el artista',
-    cobertura: 'DJs, bandas y solistas (música en vivo)',
-    destacado: false,
+    nombre: 'Portales de bodas',
+    pros: 'Muchos proveedores y muchas opiniones.',
+    contras: 'Están pensados para bodas: muchos DJs ofrecen paquetes largos de boda que sobran para un cumpleaños.',
+    encaja: 'Si lo que organizas es una boda.',
   },
   {
-    name: 'Bodas.net',
-    cuotaProfesional: 'Suscripción Premium (~106€/6 meses) para no quedar relegado',
-    contacto: 'A través de la plataforma, leads pueden ser poco cualificados',
-    cobertura: 'Solo proveedores de boda, no eventos corporativos',
-    destacado: false,
+    nombre: 'Agencias de DJs y animación',
+    pros: 'Se encargan de todo y, si el DJ falla, suelen mandar a otro.',
+    contras: 'Añaden su margen al precio y no siempre eliges al DJ concreto.',
+    encaja: 'Eventos grandes o si no quieres gestionar nada.',
   },
   {
-    name: 'Agencia de contratación tradicional',
-    cuotaProfesional: 'Comisión por reserva',
-    contacto: 'Intermediado por la agencia',
-    cobertura: 'Depende de la cartera propia de la agencia',
-    destacado: false,
+    nombre: 'Instagram y TikTok',
+    pros: 'Ves cómo pincha de verdad, con vídeos de sus sesiones.',
+    contras: 'Comparar precios lleva tiempo (hay que escribir a cada uno) y las reseñas no se pueden comprobar.',
+    encaja: 'Si ya tienes a alguien en mente y quieres ver su estilo.',
+  },
+  {
+    nombre: 'Recomendaciones y el propio local',
+    pros: 'Confianza: alguien que conoces ya lo ha probado. Algunos locales tienen DJ propio.',
+    contras: 'Poca elección y dependes de que esté libre esa fecha.',
+    encaja: 'Si el local ya incluye DJ o alguien de confianza te lo recomienda.',
   },
 ];
 
+const CHECKLIST = [
+  { t: 'Horas y precio cerrados', d: 'Pide el precio por las horas reales de la fiesta y qué pasa si se alarga.' },
+  { t: 'Qué equipo lleva', d: 'Altavoces, luces y micrófono: confirma qué incluye y si el local ya tiene equipo.' },
+  { t: 'El local', d: 'Pregunta al local por el horario de música y si hay limitador de sonido. El DJ tiene que saberlo antes.' },
+  { t: 'Música según el público', d: 'No es lo mismo un cumpleaños infantil que unos 40. Pide una sesión o un vídeo de una fiesta parecida.' },
+  { t: 'Desplazamiento y montaje', d: 'Si la fiesta está fuera de su ciudad, pregunta si el desplazamiento va aparte y cuánto tarda en montar.' },
+  { t: 'Señal y cancelación por escrito', d: 'Deja por escrito cuánto se adelanta y qué pasa si alguno cancela.' },
+];
+
+const PRECIOS = [
+  { horas: '2 horas', precio: '200-350 €', uso: 'Aperitivo o cierre de fiesta' },
+  { horas: '3 horas', precio: '280-500 €', uso: 'Cumpleaños informal, terraza' },
+  { horas: '4 horas', precio: '350-650 €', uso: 'Lo más habitual en cumpleaños' },
+  { horas: '5 horas', precio: '450-800 €', uso: 'Fiesta larga con cena y baile' },
+];
+
 const FAQ = [
-  { q: '¿Cuál es la plataforma más barata para contratar un DJ en España?', a: 'La diferencia principal está en lo que paga el profesional: en XPEAK el perfil no tiene cuota de visibilidad, mientras que en portales tipo Bodas.net el profesional suele pagar una suscripción Premium para no quedar relegado frente a otros perfiles.' },
-  { q: '¿Qué plataforma tiene más categorías de profesionales, no solo DJs?', a: 'XPEAK cubre 13 categorías (DJs, fotógrafos, staff, camareros, catering, animación, magos, humoristas, bailarines, speakers, estilistas, photo booth, wedding planners), útil si necesitas varios perfiles para el mismo evento. Gigstarter y Bodas.net están más centrados en música en vivo o bodas respectivamente.' },
-  { q: '¿Es mejor contratar directo o por agencia?', a: 'Contratar directamente con el profesional evita la comisión del 20-40% que cobran las agencias tradicionales sobre el caché del profesional. La agencia tiene sentido si necesitas gestión completa del evento, no solo un proveedor puntual.' },
-  { q: '¿Bodas.net cobra a los novios o a los proveedores?', a: 'A los novios/organizadores no les cobra por buscar o contactar. El coste está en el lado del proveedor: para aparecer bien posicionado suele requerir una suscripción Premium de pago, lo que puede sesgar qué perfiles ves primero.' },
+  { q: '¿Qué plataforma recomiendas para contratar un DJ para una fiesta?', a: 'Para un cumpleaños o una fiesta privada lo más práctico es un directorio de profesionales como XPEAK: ves el precio orientativo y los trabajos de cada DJ antes de escribir, y una sola solicitud llega a los DJs que están a menos de 150 km de tu fiesta. Si organizas una boda, los portales de bodas tienen más proveedores especializados; si no quieres gestionar nada, una agencia se encarga de todo a cambio de su margen.' },
+  { q: '¿Cuánto cuesta un DJ para un cumpleaños o una fiesta?', a: 'En España, entre 200 y 350 € por 2 horas y entre 350 y 650 € por 4 horas, que es lo más habitual en un cumpleaños. Son rangos orientativos: cada DJ fija su tarifa según las horas, el equipo y el desplazamiento.' },
+  { q: '¿XPEAK cobra al que contrata un DJ?', a: 'No. Buscar, enviar solicitudes y hablar con los DJs es gratis, y XPEAK no se queda con ningún porcentaje del precio: lo que pactas se lo pagas directamente al DJ. Quien paga es el profesional, con una suscripción mensual de 6,99 € (Profesional) o 14,99 € (Premium); los perfiles Premium salen primero y reciben antes las solicitudes.' },
+  { q: '¿Es mejor contratar un DJ directamente o por agencia?', a: 'Directamente sueles pagar menos y eliges a la persona concreta. La agencia compensa en eventos grandes o si quieres que alguien responda si el DJ falla. Para un cumpleaños, contratar directamente suele ser suficiente si dejas por escrito horas, precio, equipo y cancelación.' },
+  { q: '¿Cómo sé si un DJ es de fiar?', a: 'Mira vídeos de sesiones reales, pide referencias de fiestas parecidas y fíjate en reseñas ligadas a trabajos hechos. En XPEAK solo puede dejar reseña quien ha cerrado un trabajo con ese DJ en la plataforma, y el equipo revisa cada perfil y cada reseña antes de publicarlos.' },
 ];
 
 export default function BlogMejoresPlataformasContratarDJ() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Mejores plataformas para contratar DJ en España (2026): comparativa',
-    description: 'Comparativa de XPEAK, Gigstarter, Bodas.net y agencias tradicionales para contratar DJ en España: coste para el profesional, contacto y cobertura de categorías.',
+    headline: 'Mejores plataformas para contratar un DJ para tu fiesta o cumpleaños (2026)',
+    description: 'Dónde contratar un DJ para un cumpleaños o una fiesta privada: directorios, portales de bodas, agencias, redes y recomendaciones. Ventajas, precios y en qué fijarte.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
+    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
     datePublished: '2026-08-18',
-    dateModified: '2026-09-24',
-    url: 'https://xpeak.es/blog/mejores-plataformas-contratar-dj-espana',
-    mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/mejores-plataformas-contratar-dj-espana' },
+    dateModified: '2026-12-04',
+    image: 'https://xpeak.es/og-image.jpg',
+    url: URL_ART,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': URL_ART },
   };
 
   const breadcrumb = {
@@ -68,46 +100,40 @@ export default function BlogMejoresPlataformasContratarDJ() {
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
       { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: 'Mejores plataformas para contratar DJ en España', item: 'https://xpeak.es/blog/mejores-plataformas-contratar-dj-espana' },
+      { '@type': 'ListItem', position: 3, name: 'Plataformas para contratar un DJ para tu fiesta', item: URL_ART },
     ],
   };
 
   const faqStructured = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: FAQ.map(f => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
+    mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   };
 
   const itemListStructured = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    itemListElement: PLATFORMS.map((p, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: p.name,
-    })),
+    name: 'Opciones para contratar un DJ para una fiesta',
+    itemListElement: OPCIONES.map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: o.nombre })),
   };
+
+  const celda = { borderBottom: '1px solid rgba(0,0,0,0.05)' };
 
   return (
     <>
       <Helmet>
-        <title>Mejores Plataformas para Contratar DJ en España (2026) | XPEAK</title>
-        <meta name="description" content="Comparativa 2026 de XPEAK, Gigstarter, Bodas.net y agencias tradicionales para contratar DJ en España: coste real, contacto y cobertura de categorías." />
-        <meta name="keywords" content="mejores plataformas contratar DJ, comparativa contratar DJ España, XPEAK vs Gigstarter, XPEAK vs Bodas.net" />
-        <link rel="canonical" href="https://xpeak.es/blog/mejores-plataformas-contratar-dj-espana" />
-        <meta property="og:title" content="Mejores Plataformas para Contratar DJ en España (2026)" />
-        <meta property="og:description" content="Comparativa de XPEAK, Gigstarter, Bodas.net y agencias tradicionales: coste real, contacto y cobertura." />
-        <meta property="og:url" content="https://xpeak.es/blog/mejores-plataformas-contratar-dj-espana" />
+        <title>Plataformas para contratar un DJ para tu fiesta o cumpleaños (2026) | XPEAK</title>
+        <meta name="description" content="Dónde contratar un DJ para un cumpleaños o una fiesta: directorios, portales de bodas, agencias, redes y recomendaciones. Precios de 2026 y en qué fijarte." />
+        <link rel="canonical" href={URL_ART} />
+        <meta property="og:title" content="Plataformas para contratar un DJ para tu fiesta (2026)" />
+        <meta property="og:description" content="Directorios, agencias, redes o recomendaciones: qué opción encaja con tu cumpleaños y cuánto cuesta." />
+        <meta property="og:url" content={URL_ART} />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Mejores Plataformas para Contratar DJ en España (2026)" />
-        <meta name="twitter:description" content="Comparativa de XPEAK, Gigstarter, Bodas.net y agencias tradicionales: coste real, contacto y cobertura." />
+        <meta name="twitter:title" content="Plataformas para contratar un DJ para tu fiesta (2026)" />
+        <meta name="twitter:description" content="Directorios, agencias, redes o recomendaciones: qué opción encaja con tu cumpleaños y cuánto cuesta." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
         <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
@@ -116,102 +142,128 @@ export default function BlogMejoresPlataformasContratarDJ() {
       </Helmet>
 
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-
         <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#D4AF37' }}>XPEAK</a>
-          <a href="/auth?mode=register"
-            className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
+          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
+          <a href="/contratar-dj" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
             style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-            Unirse
+            Ver DJs
           </a>
         </nav>
 
         <a href="/blog" className="block px-4 sm:px-6 pb-2 max-w-5xl mx-auto text-xs" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
         <article className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-20 sm:pb-24">
-          <BlogTopCTA href="/auth?mode=register&intent=contratar-dj" label="Ver DJs →" articlePath="/blog/mejores-plataformas-contratar-dj-espana" />
+          <BlogTopCTA href="/contratar-dj" label="Ver DJs →" articlePath={PATH} />
 
           <p className="text-xs mb-6 font-bold" style={{ color: '#666' }}>
             <a href="/" className="hover:text-[#8A6D0F] transition-colors">XPEAK</a>
             {' '}›{' '}
             <a href="/contratar-dj" className="hover:text-[#8A6D0F] transition-colors">Contratar DJ</a>
             {' '}›{' '}
-            <span>Comparativa plataformas 2026</span>
+            <span>Dónde contratar un DJ</span>
           </p>
 
           <div className="flex items-center gap-2 mb-4">
-            <TrendingUp size={14} style={{ color: '#D4AF37' }} />
-            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#D4AF37' }}>Blog · Comparativa</span>
+            <TrendingUp size={14} style={{ color: '#8B6A00' }} />
+            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#8B6A00' }}>Blog · Comparativa</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            Mejores plataformas para contratar DJ en España (2026)
+            Mejores plataformas para contratar un DJ para tu fiesta o cumpleaños (2026)
           </h1>
           <p className="text-sm mb-8" style={{ color: '#555' }}>
-            XPEAK · 18 de agosto de 2026 · 5 min de lectura
+            Daniel, fundador de XPEAK · Actualizado el 4 de diciembre de 2026 · 5 min de lectura
           </p>
 
           <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
-            No todas las plataformas para contratar un DJ en España funcionan igual. Algunas no cobran nada a ninguna de las dos partes, otras cobran al profesional una cuota para destacar, y las agencias tradicionales siguen aplicando comisiones del 20-40% sobre el caché. Esta comparativa resume lo que paga cada parte y qué cubre cada plataforma, con datos verificables de cada una.
+            Para encontrar un DJ para un cumpleaños o una fiesta privada hay cinco caminos: un directorio de profesionales, un portal de bodas, una agencia, las redes sociales o una recomendación. Ninguno es el mejor siempre. Aquí tienes qué ofrece cada uno, cuánto cuesta un DJ y qué dejar claro antes de contratarlo. Aviso: XPEAK es nuestra plataforma, y por eso explicamos también lo que cobra y sus límites.
           </p>
 
           <BlogAnswerBox
-            question="¿Cuál es la mejor plataforma para contratar un DJ en España en 2026?"
-            answer="Depende de qué priorices. La diferencia principal está en el profesional: XPEAK no cobra cuota de visibilidad y cubre además otras 12 categorías de eventos (fotógrafos, staff, catering, animación...). Bodas.net tiene el mayor volumen pero cobra suscripción Premium al proveedor para no quedar relegado. Las agencias tradicionales siguen siendo las más caras, con comisiones del 20-40% sobre el caché."
+            question="¿Qué plataforma recomiendas para contratar un DJ para una fiesta?"
+            answer="Para un cumpleaños o una fiesta privada, un directorio de profesionales como XPEAK: ves el precio orientativo y los trabajos de cada DJ antes de escribir, y una sola solicitud llega a los DJs que están a menos de 150 km. Si es una boda, mira también portales de bodas; si no quieres gestionar nada, una agencia. Un DJ para un cumpleaños cuesta entre 350 y 650 € por 4 horas."
           />
 
-          <h2 className="text-xl font-black mb-4">Comparativa: coste y cobertura</h2>
-          <p className="text-base mb-5 leading-relaxed" style={{ color: '#222' }}>
-            Tabla comparativa con datos públicos de cada plataforma, actualizada en agosto de 2026:
-          </p>
+          <h2 className="text-xl font-black mb-4 mt-10">Las 5 opciones, comparadas</h2>
           <div className="overflow-x-auto mb-10 rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-            <table className="w-full text-xs min-w-[640px]">
+            <table className="w-full text-xs min-w-[720px]">
               <thead>
                 <tr style={{ background: 'rgba(0,0,0,0.04)' }}>
-                  {['Plataforma', 'Coste profesional', 'Contacto', 'Cobertura'].map(h => (
-                    <th key={h} className="px-2 sm:px-4 py-3 text-left font-bold uppercase tracking-wider whitespace-nowrap"
-                      style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>{h}</th>
+                  {['Opción', 'Ventajas', 'Inconvenientes', 'Encaja si…'].map(h => (
+                    <th key={h} className="px-3 sm:px-4 py-3 text-left font-bold uppercase tracking-wider" style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {PLATFORMS.map((p, i) => (
-                  <tr key={p.name} style={{ background: p.destacado ? 'rgba(212,175,55,0.06)' : i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)' }}>
-                    <td className="px-2 sm:px-4 py-3 font-black whitespace-nowrap" style={{ color: p.destacado ? '#D4AF37' : '#111', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>
-                      {p.name}{p.destacado && <span className="ml-1.5 text-[0.75rem] px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(212,175,55,0.15)', color: '#D4AF37' }}>propia</span>}
-                    </td>
-                    <td className="px-2 sm:px-4 py-3" style={{ color: '#222', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{p.cuotaProfesional}</td>
-                    <td className="px-2 sm:px-4 py-3" style={{ color: '#444', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{p.contacto}</td>
-                    <td className="px-2 sm:px-4 py-3" style={{ color: '#444', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{p.cobertura}</td>
+                {OPCIONES.map((o, i) => (
+                  <tr key={o.nombre} style={{ background: i === 0 ? 'rgba(212,175,55,0.06)' : i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)' }}>
+                    <td className="px-3 sm:px-4 py-3 font-black align-top" style={celda}>{o.nombre}</td>
+                    <td className="px-3 sm:px-4 py-3 align-top" style={{ ...celda, color: '#222' }}>{o.pros}</td>
+                    <td className="px-3 sm:px-4 py-3 align-top" style={{ ...celda, color: '#444' }}>{o.contras}</td>
+                    <td className="px-3 sm:px-4 py-3 align-top" style={{ ...celda, color: '#444' }}>{o.encaja}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="text-[0.75rem] mb-10" style={{ color: '#666' }}>
-            Datos de coste y cobertura recogidos de la información pública de cada plataforma en agosto de 2026. Las condiciones pueden cambiar: consulta siempre la fuente oficial antes de decidir.
+
+          <h2 className="text-xl font-black mb-4">Cuánto cuesta un DJ para un cumpleaños</h2>
+          <p className="text-base mb-4 leading-relaxed" style={{ color: '#222' }}>
+            Rangos habituales en España en 2026. Cada DJ fija su tarifa según las horas, el equipo y el desplazamiento.
+          </p>
+          <div className="overflow-x-auto mb-3 rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
+            <table className="w-full text-sm">
+              <thead>
+                <tr style={{ background: 'rgba(0,0,0,0.04)' }}>
+                  {['Duración', 'Precio', 'Para qué'].map(h => (
+                    <th key={h} className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider" style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {PRECIOS.map(p => (
+                  <tr key={p.horas}>
+                    <td className="px-4 py-3 font-bold" style={celda}>{p.horas}</td>
+                    <td className="px-4 py-3 font-black" style={{ ...celda, color: '#8B6A00' }}>{p.precio}</td>
+                    <td className="px-4 py-3" style={{ ...celda, color: '#444' }}>{p.uso}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm mb-10" style={{ color: '#444' }}>
+            Más detalle en la guía <a href="/blog/dj-para-cumpleanos-precio" className="font-bold underline decoration-dotted underline-offset-4" style={{ color: '#8B6A00' }}>DJ para un cumpleaños: cuánto cuesta</a>.
           </p>
 
-          <BlogEmailCapture variant="presupuestos" intent="contratar-dj" articlePath="/blog/mejores-plataformas-contratar-dj-espana" />
-          <BlogInlineCTA role="dj" variant="upgrade" articlePath="/blog/mejores-plataformas-contratar-dj-espana" />
-
-          <h2 className="text-xl font-black mb-4">Qué mirar antes de elegir plataforma</h2>
+          <h2 className="text-xl font-black mb-4">Qué dejar claro antes de contratar</h2>
           <ul className="space-y-3 mb-10">
-            {[
-              { label: 'Quién paga la comisión', text: 'Si no cobran al organizador, revisa si cobran al profesional: esa cuota suele acabar reflejada en el precio final que te pasan.' },
-              { label: 'Contacto directo o intermediado', text: 'El contacto directo con el profesional (sin pasar por un centro de leads) suele dar respuestas más rápidas y presupuestos más ajustados.' },
-              { label: 'Cobertura real de categorías', text: 'Si necesitas varios perfiles para el mismo evento (DJ + catering + staff), una plataforma multi-categoría evita gestionar 3-4 herramientas distintas.' },
-              { label: 'Transparencia de precios', text: 'Los directorios con tarifas públicas por perfil evitan el ida-y-vuelta de "mándame presupuesto" antes de saber si encaja en tu rango.' },
-            ].map(item => (
-              <li key={item.label} className="flex gap-3">
-                <Star size={13} className="flex-shrink-0 mt-0.5" style={{ color: '#D4AF37' }} />
-                <div>
-                  <span className="text-xs font-bold">{item.label}: </span>
-                  <span className="text-xs" style={{ color: '#222' }}>{item.text}</span>
-                </div>
+            {CHECKLIST.map(c => (
+              <li key={c.t} className="flex gap-3">
+                <Check size={14} className="flex-shrink-0 mt-1" style={{ color: '#059669' }} />
+                <p className="text-sm leading-relaxed" style={{ color: '#222' }}><strong>{c.t}:</strong> {c.d}</p>
               </li>
             ))}
           </ul>
 
-          <h2 className="text-xl font-black mb-5">Preguntas frecuentes</h2>
+          <h2 className="text-xl font-black mb-4">Cómo funciona en XPEAK</h2>
+          <ol className="list-decimal pl-5 space-y-2 mb-4 text-sm leading-relaxed" style={{ color: '#222' }}>
+            <li>Eliges un DJ y pulsas <strong>Contactar</strong>, o envías una solicitud con la fecha, el lugar y el tipo de fiesta. El teléfono es opcional.</li>
+            <li>La solicitud llega a los DJs que están a menos de 150 km de tu fiesta.</li>
+            <li>Los que están libres pulsan <strong>Me interesa</strong> y te escriben por el chat.</li>
+            <li>Habláis de precio y detalles, y cuando os ponéis de acuerdo uno propone el acuerdo y el otro lo acepta.</li>
+          </ol>
+          <p className="text-sm leading-relaxed mb-3" style={{ color: '#222' }}>
+            <strong>Lo que cuesta:</strong> para ti, nada. XPEAK no se queda con ningún porcentaje: lo que pactas se lo pagas directamente al DJ. Quien paga es el profesional, con una suscripción de 6,99 € al mes (Profesional) o 14,99 € (Premium). Los perfiles Premium salen primero y reciben antes las solicitudes, así que los primeros resultados pueden ser Premium.
+          </p>
+          <p className="text-sm leading-relaxed mb-10" style={{ color: '#222' }}>
+            <strong>Lo que revisamos:</strong> antes de publicar un perfil comprobamos su Instagram, que muestra trabajos reales y hablamos con el DJ por el chat. Solo puede dejar reseña quien ha cerrado un trabajo con él en XPEAK. <a href="/como-funciona#verificacion" className="font-bold underline decoration-dotted underline-offset-4" style={{ color: '#8B6A00' }}>Ver los criterios</a>.
+          </p>
+
+          <p className="text-base font-black mb-2">¿Aún no tienes sitio para la fiesta en Madrid?</p>
+          <p className="text-sm mb-2" style={{ color: '#444' }}>XPEAK colabora con Komvo, que reserva locales para fiestas de grupo en Madrid.</p>
+          <div className="mb-10"><KomvoBanner origen="blog" /></div>
+
+          <BlogEmailCapture variant="presupuestos" intent="contratar-dj" articlePath={PATH} />
+
+          <h2 className="text-xl font-black mb-5 mt-10">Preguntas frecuentes</h2>
           <div className="space-y-4 mb-12">
             {FAQ.map(faq => (
               <div key={faq.q} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
@@ -221,64 +273,30 @@ export default function BlogMejoresPlataformasContratarDJ() {
             ))}
           </div>
 
-          <div className="rounded-2xl overflow-hidden mb-2" style={{ border: '1px solid rgba(212,175,55,0.2)' }}>
-            <div className="p-8" style={{ background: 'linear-gradient(135deg,#0e0e14 0%,#181410 100%)', color: '#fff', borderBottom: '1px solid rgba(212,175,55,0.15)' }}>
-              <div className="flex items-center gap-2 mb-3">
-                <span className="text-[0.75rem] font-black uppercase tracking-widest px-2.5 py-1 rounded-full"
-                  style={{ background: 'rgba(212,175,55,0.12)', color: '#D4AF37', border: '1px solid rgba(212,175,55,0.25)' }}>
-                  ¿Eres DJ?
-                </span>
-              </div>
-              <h2 className="text-xl font-black mb-2 leading-snug">
-                Sin cuota de visibilidad
-              </h2>
-              <p className="text-base mb-5 leading-relaxed" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                A diferencia de otras plataformas, en XPEAK no pagas para aparecer bien posicionado. Tarifas públicas y Flash Booking para fechas urgentes.
-              </p>
-              <div className="flex flex-wrap gap-3 mb-5">
-                {['Sin cuota de visibilidad', 'Contacto directo', 'Contratos automáticos'].map(f => (
-                  <span key={f} className="flex items-center gap-1.5 text-xs font-bold"
-                    style={{ color: 'rgba(212,175,55,0.8)' }}>
-                    <Check size={10} style={{ color: '#D4AF37' }} /> {f}
-                  </span>
-                ))}
-              </div>
-              <a href="/auth?mode=register&role=dj"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105 hover:shadow-lg"
-                style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-                <Zap size={15} /> Crear mi perfil DJ
-              </a>
-            </div>
-
-            <div className="p-6 flex flex-col sm:flex-row items-center justify-between gap-4"
-              style={{ background: 'rgba(0,0,0,0.02)' }}>
-              <div>
-                <p className="text-sm font-black mb-0.5">¿Buscas DJ para tu sala o evento?</p>
-                <p className="text-xs" style={{ color: '#333' }}>
-                  Directorio con tarifas públicas · Flash Booking para esta noche
-                </p>
-              </div>
-              <a href="/contratar-dj"
-                className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-xs transition-all hover:scale-105"
-                style={{ background: 'rgba(212,175,55,0.1)', color: '#D4AF37', border: '1px solid rgba(212,175,55,0.25)', whiteSpace: 'nowrap' }}>
-                Ver DJs disponibles →
-              </a>
-            </div>
+          <div className="p-6 rounded-2xl text-center mb-12" style={{ background: '#FBF3DD', border: '1px solid rgba(212,175,55,0.35)' }}>
+            <p className="text-base font-black mb-2">¿Buscas DJ para tu fiesta?</p>
+            <p className="text-sm mb-4" style={{ color: '#444' }}>Mira precios orientativos y sesiones reales, o envía una solicitud a los DJs de tu zona.</p>
+            <a href="/contratar-dj" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-black transition-all hover:scale-105"
+              style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+              Ver DJs →
+            </a>
+            <p className="text-xs mt-4" style={{ color: '#555' }}>
+              ¿Eres DJ? <a href="/auth?mode=register&role=dj" className="font-bold underline" style={{ color: '#8B6A00' }}>Crea tu perfil</a>
+            </p>
           </div>
 
-          <div className="mt-12">
+          <div>
             <h2 className="text-lg font-black mb-5" style={{ color: '#111' }}>Artículos relacionados</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
-                { href: '/blog/cuanto-cobra-un-dj-en-espana', tag: 'DJ', title: '¿Cuánto cobra un DJ en España? Tarifas 2026', desc: 'Precios reales por experiencia y ciudad.' },
-                { href: '/blog/dj-para-eventos', tag: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2026', desc: 'Precios, perfiles y cómo contratar DJ para cada tipo de evento.' },
-                { href: '/blog/comparar-presupuestos-proveedores-eventos', tag: 'Organizadores', title: 'Cómo comparar presupuestos de proveedores', desc: 'Método práctico sin perder días en llamadas cruzadas.' },
+                { href: '/blog/dj-para-cumpleanos-precio', tag: 'DJ', title: 'DJ para un cumpleaños: cuánto cuesta', desc: 'Precios por horas y qué incluye.' },
+                { href: '/blog/dj-para-fiesta-privada-precio', tag: 'Fiesta', title: 'DJ para una fiesta privada: precios', desc: 'Fiestas en casa, terrazas y locales.' },
+                { href: '/blog/donde-contratar-animador-mago-cumpleanos', tag: 'Animación', title: 'Dónde contratar animadores y magos para un cumpleaños', desc: 'Opciones, precios y qué pedir.' },
               ].map(p => (
-                <a key={p.href} href={p.href}
-                  className="block p-5 rounded-2xl transition-all hover:scale-[1.02]"
+                <a key={p.href} href={p.href} className="block p-5 rounded-2xl transition-all hover:scale-[1.02]"
                   style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.08)' }}>
                   <span className="inline-block text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded mb-2"
-                    style={{ background: 'rgba(212,175,55,0.1)', color: '#D4AF37', border: '1px solid rgba(212,175,55,0.18)' }}>{p.tag}</span>
+                    style={{ background: 'rgba(212,175,55,0.12)', color: '#8B6A00' }}>{p.tag}</span>
                   <p className="text-sm font-black leading-snug mb-1">{p.title}</p>
                   <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{p.desc}</p>
                 </a>
@@ -288,9 +306,9 @@ export default function BlogMejoresPlataformasContratarDJ() {
           <BlogAuthor />
           <BlogShare />
         </article>
-        <BlogRelatedPosts currentSlug='/blog/mejores-plataformas-contratar-dj-espana' tag='DJ' />
+        <BlogRelatedPosts currentSlug={PATH} tag='DJ' />
         <FooterPublic />
-        <BlogScrollCTA role="dj" storageKey="xpeak_scrollcta_comparativa_dj" articlePath="/blog/mejores-plataformas-contratar-dj-espana" />
+        <BlogScrollCTA role="general" storageKey="xpeak_scrollcta_comparativa_dj" articlePath={PATH} />
       </div>
     </>
   );

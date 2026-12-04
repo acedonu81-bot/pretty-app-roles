@@ -308,6 +308,7 @@ const BlogCuantoCobraPromotorRRPP = lazy(() => import("./pages/BlogCuantoCobraPr
 const BlogQueHacePromotorEventos = lazy(() => import("./pages/BlogQueHacePromotorEventos"));
 const BlogComoContratarPromotoresDiscoteca = lazy(() => import("./pages/BlogComoContratarPromotoresDiscoteca"));
 const BlogComoElegirMagoEventos = lazy(() => import("./pages/BlogComoElegirMagoEventos"));
+const BlogDondeContratarAnimadorMagoCumpleanos = lazy(() => import("./pages/BlogDondeContratarAnimadorMagoCumpleanos"));
 const BlogTiposAnimacionEventos = lazy(() => import("./pages/BlogTiposAnimacionEventos"));
 const HealthyZone = lazy(() => import("./pages/HealthyZone"));
 const DespedidasMadrid = lazy(() => import("./pages/DespedidasMadrid"));
@@ -994,6 +995,7 @@ const App = () => (
             <Route path="/blog/que-hace-un-promotor-de-eventos" element={<BlogQueHacePromotorEventos />} />
             <Route path="/blog/como-contratar-promotores-discoteca" element={<BlogComoContratarPromotoresDiscoteca />} />
             <Route path="/blog/como-elegir-mago-para-tu-evento" element={<BlogComoElegirMagoEventos />} />
+            <Route path="/blog/donde-contratar-animador-mago-cumpleanos" element={<BlogDondeContratarAnimadorMagoCumpleanos />} />
             <Route path="/blog/tipos-de-animacion-para-eventos" element={<BlogTiposAnimacionEventos />} />
             <Route path="/healthy-zone" element={<HealthyZone />} />
             {ventanaActiva("despedidas") && <Route path="/despedidas-madrid" element={<DespedidasMadrid />} />}

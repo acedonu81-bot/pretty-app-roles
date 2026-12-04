@@ -311,10 +311,10 @@ const ROUTES = [
   },
   {
     path: '/blog/mejores-plataformas-contratar-dj-espana',
-    title: 'Mejores Plataformas para Contratar DJ en España (2026) | XPEAK',
-    desc: 'Comparativa 2026 de XPEAK, Gigstarter, Bodas.net y agencias tradicionales para contratar DJ en España: coste real, contacto y cobertura de categorías.',
-    ogTitle: 'Mejores Plataformas para Contratar DJ en España (2026)',
-    ogDesc: 'Comparativa de XPEAK, Gigstarter, Bodas.net y agencias tradicionales: coste real, contacto y cobertura.',
+    title: 'Plataformas para contratar un DJ para tu fiesta o cumpleaños (2026) | XPEAK',
+    desc: 'Dónde contratar un DJ para un cumpleaños o una fiesta: directorios, portales de bodas, agencias, redes y recomendaciones. Precios de 2026 y en qué fijarte.',
+    ogTitle: 'Plataformas para contratar un DJ para tu fiesta (2026)',
+    ogDesc: 'Directorios, agencias, redes o recomendaciones: qué opción encaja con tu cumpleaños y cuánto cuesta.',
     ogType: 'article',
   },
   {
@@ -1477,6 +1477,7 @@ const ROUTES = [
   { path: '/blog/cuanto-cobra-un-promotor-rrpp', title: 'Cuánto cobra un promotor o RRPP en España (2026) | XPEAK', desc: 'Precios reales de promotores y RRPP en España: tarifa por noche, comisión por entrada vendida y diferencias entre ciudades y tipo de sala.', ogTitle: 'Cuánto cobra un promotor o RRPP | XPEAK Blog', ogDesc: 'Tarifas reales: fijo por noche, comisión por entrada y factores que cambian el precio.', ogType: 'article' },
   { path: '/blog/que-hace-un-promotor-de-eventos', title: 'Qué hace exactamente un promotor de eventos (2026) | XPEAK', desc: 'Funciones reales de un promotor o RRPP: captación de público, gestión de listas VIP, coordinación de puerta y diferencias con el RRPP de marca.', ogTitle: 'Qué hace un promotor de eventos | XPEAK Blog', ogDesc: 'Funciones reales de un promotor o RRPP en clubs y eventos.', ogType: 'article' },
   { path: '/blog/como-contratar-promotores-discoteca', title: 'Cómo contratar promotores para tu discoteca (2026) | XPEAK', desc: 'Guía práctica para salas: cómo elegir promotores, qué modelo de pago conviene y errores comunes al gestionar un equipo de promotores.', ogTitle: 'Cómo contratar promotores para tu discoteca | XPEAK Blog', ogDesc: 'Guía práctica para salas: cómo elegir promotores y qué modelo de pago conviene.', ogType: 'article' },
+  { path: '/blog/donde-contratar-animador-mago-cumpleanos', title: 'Dónde contratar un animador o un mago para un cumpleaños (2026) | XPEAK', desc: 'Dónde encontrar animadores y magos para un cumpleaños infantil: directorios, empresas de animación, ludotecas, redes y recomendaciones. Precios y qué pedir.', ogTitle: 'Dónde contratar un animador o un mago para un cumpleaños', ogDesc: 'Las 5 opciones, cuánto cuesta y qué pedirle antes de contratar.', ogType: 'article' },
   { path: '/blog/como-elegir-mago-para-tu-evento', title: 'Cómo elegir mago para tu evento (2026) | XPEAK', desc: 'Guía para elegir mago de eventos: diferencias entre magia de cerca, de escenario e infantil, y qué preguntar antes de contratar.', ogTitle: 'Cómo elegir mago para tu evento | XPEAK Blog', ogDesc: 'Tipos de magia y qué preguntar antes de contratar un mago para tu evento.', ogType: 'article' },
   { path: '/blog/tipos-de-animacion-para-eventos', title: 'Tipos de animación para eventos: cuál elegir (2026) | XPEAK', desc: 'Animación infantil, de circo, mimo o team building: qué tipo de animador encaja mejor según el evento y el público.', ogTitle: 'Tipos de animación para eventos | XPEAK Blog', ogDesc: 'Qué tipo de animador elegir según el evento y el público objetivo.', ogType: 'article' },
   { path: '/blog/bailarines-para-eventos', title: 'Bailarines para eventos: cuándo contratarlos (2026) | XPEAK', desc: 'Show de baile, animación de pista o clase exprés: qué formato de bailarín encaja mejor en cada tipo de evento.', ogTitle: 'Bailarines para eventos | XPEAK Blog', ogDesc: 'Qué formato de bailarín elegir según el tipo de evento.', ogType: 'article' },
