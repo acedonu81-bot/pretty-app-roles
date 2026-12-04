@@ -5,7 +5,7 @@ import { useLocation } from 'react-router-dom';
  * Asistente de voz y texto de XPEAK (ElevenLabs), piloto aprobado el 4 dic 2026
  * (ficha XDS en 07-documentos/agente-voz-elevenlabs-dic-2026.md).
  *
- * Solo en las páginas del piloto. El script del widget se inyecta tarde (tras
+ * Solo en las páginas del piloto y en todos los blogs. El script del widget se inyecta tarde (tras
  * unos segundos o el primer scroll) para no penalizar la carga ni el SEO.
  * Sin AGENT_ID no hace nada, así que es seguro desplegarlo antes de tener el
  * agente creado.
@@ -24,7 +24,18 @@ const PRIMER_MENSAJE: Record<string, string> = {
   mago: '¡Hola! ¿Buscas un mago para un cumpleaños? Dime la fecha y la zona y te enseño magos reales con su precio.',
   animador: '¡Hola! ¿Buscas animador para un cumple? Dime la fecha, la zona y la edad de los niños y te digo quién puede.',
   cumple: '¡Hola! ¿Dudas entre mago o animador para el cumple? Dime la edad de los niños, la fecha y la zona y te digo quién encaja y cuánto cuesta.',
+  dj: '¡Hola! ¿Buscas DJ para tu fiesta? Dime la fecha, la zona y el tipo de fiesta y te enseño DJs reales con su precio.',
+  blog: '¡Hola! Soy el asistente de XPEAK. ¿Estás organizando una fiesta o un evento? Dime qué necesitas, la fecha y la zona y te digo quién está disponible y cuánto cuesta.',
 };
+
+/** Tema de la página: rutas fijas del piloto y, desde el 4 dic 2026, todos los blogs. */
+function temaDe(ruta: string): string | undefined {
+  if (RUTAS[ruta]) return RUTAS[ruta];
+  if (!ruta.startsWith('/blog/')) return undefined;
+  if (/mago|animador|cumple/.test(ruta)) return 'cumple';
+  if (/dj|disco-movil|musica/.test(ruta)) return 'dj';
+  return 'blog';
+}
 
 const SCRIPT_SRC = 'https://unpkg.com/@elevenlabs/convai-widget-embed';
 const ESPERA_MS = 4000;
@@ -52,7 +63,7 @@ function evento(nombre: string, params: Record<string, string>) {
 const AgenteVoz = () => {
   const { pathname } = useLocation();
   const ruta = pathname.replace(/\/+$/, '') || '/';
-  const tema = RUTAS[ruta];
+  const tema = temaDe(ruta);
 
   useEffect(() => {
     if (!AGENT_ID || !tema) return;
