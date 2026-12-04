@@ -145,7 +145,7 @@ ${preview ? preheader(preview) : ''}
 </div>`;
 
 const badge = (text: string, color = '#7a6216') =>
-  `<span style="background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;color:${color};text-transform:uppercase;letter-spacing:1px;box-shadow:0 1px 2px rgba(212,175,55,0.15)">${esc(text)}</span>`;
+  `<span style="display:inline-block;line-height:1.5;max-width:100%;box-sizing:border-box;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;color:${color};text-transform:uppercase;letter-spacing:1px;box-shadow:0 1px 2px rgba(212,175,55,0.15)">${esc(text)}</span>`;
 
 const btn = (text: string, url: string) =>
   `<a href="${esc(url)}" style="display:block;text-align:center;background:linear-gradient(135deg,#E0BC4B,#B8941E);color:#0a0908;font-weight:700;font-size:14px;padding:15px;border-radius:10px;text-decoration:none;margin:24px 0 4px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),0 6px 14px rgba(212,175,55,0.35),0 16px 32px rgba(184,148,30,0.28)">${esc(text)}</a>`;
@@ -3239,6 +3239,21 @@ async function atender(req: Request): Promise<Response> {
     }
     const tmpl = TEMPLATES[type];
     if (!tmpl) return new Response(JSON.stringify({ error: `Unknown type: ${type}` }), { status: 400, headers: corsHeaders });
+
+    // Fecha del evento legible (4 dic 2026): "2027-01-09" o "09/01/2027" salían
+    // tal cual en el correo; ahora "sábado 9 de enero de 2027".
+    if (data && typeof data.event_date === 'string') {
+      const iso = data.event_date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const es = data.event_date.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      const ymd = iso ? [iso[1], iso[2], iso[3]] : es ? [es[3], es[2], es[1]] : null;
+      if (ymd) {
+        const [y, mo, d] = ymd;
+        const f = new Date(`${y}-${mo}-${d}T12:00:00Z`);
+        if (!isNaN(f.getTime())) {
+          data.event_date = f.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' }).replace(',', '');
+        }
+      }
+    }
 
     const { subject, html: rawHtml, to, replyTo } = tmpl(data);
 
