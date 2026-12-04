@@ -37,7 +37,11 @@ function temaDe(ruta: string): string | undefined {
   return 'blog';
 }
 
-const SCRIPT_SRC = 'https://unpkg.com/@elevenlabs/convai-widget-embed';
+// Versión fijada + SRI: si el archivo del CDN cambia, el navegador no lo ejecuta.
+// Para actualizar: nueva versión aquí, recalcular el hash (openssl dgst -sha384 -binary | base64)
+// y cambiar la URL exacta en la CSP de vercel.json.
+const SCRIPT_SRC = 'https://unpkg.com/@elevenlabs/convai-widget-embed@0.29.1/dist/index.js';
+const SCRIPT_SRI = 'sha384-DF3jQQXRlW/O/hK6YF4XwjTaaN8TIQv6YxJGnL0n9yp4jJApzYshshWYtz8zTwBp';
 const ESPERA_MS = 4000;
 
 function fechaHoy(): string {
@@ -50,6 +54,8 @@ function cargarScript() {
   if (document.querySelector(`script[src="${SCRIPT_SRC}"]`)) return;
   const s = document.createElement('script');
   s.src = SCRIPT_SRC;
+  s.integrity = SCRIPT_SRI;
+  s.crossOrigin = 'anonymous';
   s.async = true;
   s.type = 'text/javascript';
   document.body.appendChild(s);
