@@ -1213,7 +1213,12 @@ const Landing = () => {
               // referencia genérica "trabajo contratado en XPEAK" para que la
               // tarjeta nunca quede en el aire sin decir a qué se refiere.
               // event_type guarda el rol ("makeup"): se muestra su nombre.
-              contexto: (r.event_type?.trim() && (NAV_LABELS[r.event_type.trim()] ?? r.event_type.trim())) || 'trabajo contratado en XPEAK',
+              // Solo claves propias del mapa: un event_type como "constructor"
+              // devolvería una función del prototipo y rompería la portada.
+              contexto: (() => {
+                const k = typeof r.event_type === 'string' ? r.event_type.trim() : '';
+                return (k && (Object.prototype.hasOwnProperty.call(NAV_LABELS, k) ? NAV_LABELS[k] : k)) || 'trabajo contratado en XPEAK';
+              })(),
               fecha: fechaEvento(r.event_date),
             })).map((t, i) => (
               <FadeIn key={t.id} delay={(i % 3) * 0.08}>
