@@ -235,9 +235,9 @@ export async function leerGrupo(t: string): Promise<{ o: 'flash' | 'solicitud'; 
  * dejó, al cliente se le pregunta aunque nunca escribiera en XPEAK.
  */
 export function dejoContacto(texto: string | null | undefined): boolean {
-  const t = String(texto ?? '');
-  if (t.startsWith('[[')) return false; // tarjetas del chat (acuerdos), no contacto
-  const digitos = t.replace(/[\s.\-()‪‬]/g, '');
-  if (/(?:\+34|0034)?[6789]\d{8}(?!\d)/.test(digitos)) return true;
-  return /instagram|insta\b|\big\b|whats ?app|wa\.me|(^|\s)@[a-z0-9_.]{3,}/i.test(t);
+  // Las tarjetas del chat ([[acuerdo:...]]) no son contacto, estén donde estén.
+  const t = String(texto ?? '').replace(/\[\[[^\]]*\]\]/g, ' ').replace(/[\u202a-\u202e]/g, '');
+  // Un número seguido (separadores de una sola cifra a otra), no cifras sueltas del mensaje.
+  if (/(?:^|[^\d])(?:\+34|0034)?[\s.-]?[6789](?:[\s.-]?\d){8}(?![\d])/.test(t)) return true;
+  return /instagram|\binsta\b|whats ?app|wa\.me|(^|\s)@[a-z0-9_.]{3,}/i.test(t);
 }

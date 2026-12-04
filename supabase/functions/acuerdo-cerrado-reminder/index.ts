@@ -203,13 +203,26 @@ Deno.serve(async (req) => {
       .or(opciones.map(o => `and(participant_a.eq.${g.user_id},participant_b.eq.${o.pro}),and(participant_a.eq.${o.pro},participant_b.eq.${g.user_id})`).join(','));
     const convIds = (convs ?? []).map((c: { id: string }) => c.id);
     const { count: escritos } = convIds.length
-      ? await db.from('messages').select('id', { count: 'exact', head: true }).in('conversation_id', convIds).eq('sender_id', g.user_id)
+      ? await db.from('messages').select('id', { count: 'exact', head: true }).in('conversation_id', convIds).eq('sender_id', g.user_id).is('deleted_at', null)
       : { count: 0 };
     let huboTrato = !!escritos;
     if (!huboTrato && convIds.length) {
-      const { data: suyos } = await db.from('messages').select('content')
-        .in('conversation_id', convIds).in('sender_id', opciones.map(o => o.pro)).limit(200);
+      const { data: suyos } = await db.from('messages').select('content, photo_url')
+        .in('conversation_id', convIds).in('sender_id', opciones.map(o => o.pro)).is('deleted_at', null).limit(200);
       huboTrato = (suyos ?? []).some((m: { content: string | null }) => dejoContacto(m.content));
+      // Teléfono dentro de una foto: la lee el modelo de visión (solo leer, no oculta ni registra).
+      const fotos = (suyos ?? []).map((m: { photo_url: string | null }) => m.photo_url).filter((x: string | null): x is string => !!x).slice(0, 5);
+      for (const name of fotos) {
+        if (huboTrato) break;
+        try {
+          const r = await fetch(`${url}/functions/v1/scan-image-contact`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-internal-secret': Deno.env.get('INTERNAL_SECRET') ?? '' },
+            body: JSON.stringify({ action: 'solo_leer', bucket: 'message-attachments', name }),
+          });
+          huboTrato = r.ok && (await r.json())?.contacto === true;
+        } catch (e) { console.error('[acuerdo-cerrado-reminder] foto', e); }
+      }
     }
     if (!huboTrato) continue;
     const { data: perfiles } = await db.from('profiles').select('user_id, display_name, specialty, zone, photo_url, is_primary')

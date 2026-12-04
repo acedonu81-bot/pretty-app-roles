@@ -32,6 +32,31 @@ function b64(bytes: Uint8Array): string {
   return btoa(s);
 }
 
+type Lectura = { alto?: boolean; bajo?: boolean; tipos?: string[]; texto?: string };
+
+/** El modelo de visión lee la imagen. null si falla la API o la respuesta no se entiende. */
+async function leerImagen(apiKey: string, bytes: Uint8Array, mediaType: string): Promise<Lectura | null> {
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+    body: JSON.stringify({
+      model: MODEL,
+      max_tokens: 400,
+      messages: [{ role: 'user', content: [
+        { type: 'image', source: { type: 'base64', media_type: mediaType, data: b64(bytes) } },
+        { type: 'text', text: PROMPT },
+      ] }],
+    }),
+  });
+  if (!res.ok) {
+    console.error('[scan-image-contact] API', res.status, (await res.text()).slice(0, 200));
+    return null;
+  }
+  const out = await res.json();
+  const raw: string = out?.content?.[0]?.text ?? '';
+  try { return JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1)); } catch { return null; }
+}
+
 serve(async (req) => {
   const internal = Deno.env.get('INTERNAL_SECRET');
   if (!internal || req.headers.get('x-internal-secret') !== internal) return json({ error: 'forbidden' }, 403);
@@ -53,6 +78,24 @@ serve(async (req) => {
 
   const { bucket, name } = body as { bucket?: string; name?: string };
   if (!bucket || !name) return json({ error: 'bucket y name requeridos' }, 400);
+
+  // ---- Solo leer (4 dic 2026): ¿una foto del chat lleva contacto? ----
+  // Lo usa acuerdo-cerrado-reminder para saber si el profesional le pasó al
+  // cliente su teléfono en una imagen. No registra, no oculta, no avisa: en el
+  // chat pasarse el contacto está permitido si los dos quieren.
+  if (body.action === 'solo_leer') {
+    if (bucket !== 'message-attachments' || !/\.(jpe?g|png|webp)$/i.test(name)) return json({ error: 'solo fotos del chat' }, 400);
+    const clave = (Deno.env.get('ANTHROPIC_API_KEY') ?? '').trim();
+    if (!/^sk-ant-[\x21-\x7e]+$/.test(clave)) return json({ skipped: 'clave no válida' });
+    const { data: f, error: e } = await admin.storage.from(bucket).download(name);
+    if (e || !f) return json({ error: 'no se pudo descargar' }, 404);
+    const bs = new Uint8Array(await f.arrayBuffer());
+    if (bs.length > MAX_BYTES) return json({ skipped: 'grande' });
+    const tipo = /\.png$/i.test(name) ? 'image/png' : /\.webp$/i.test(name) ? 'image/webp' : 'image/jpeg';
+    const r = await leerImagen(clave, bs, tipo);
+    if (!r) return json({ error: 'fallo del modelo' }, 502);
+    return json({ ok: true, contacto: !!(r.alto || r.bajo) });
+  }
 
   const { data: cfg } = await admin.from('image_contact_config').select('modo').eq('id', true).maybeSingle();
   const modo = cfg?.modo ?? 'sombra';
@@ -77,26 +120,8 @@ serve(async (req) => {
   }
   const mediaType = /\.png$/i.test(name) ? 'image/png' : /\.webp$/i.test(name) ? 'image/webp' : 'image/jpeg';
 
-  const res = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-    body: JSON.stringify({
-      model: MODEL,
-      max_tokens: 400,
-      messages: [{ role: 'user', content: [
-        { type: 'image', source: { type: 'base64', media_type: mediaType, data: b64(bytes) } },
-        { type: 'text', text: PROMPT },
-      ] }],
-    }),
-  });
-  if (!res.ok) {
-    console.error('[scan-image-contact] API', res.status, (await res.text()).slice(0, 200));
-    return json({ error: 'fallo del modelo' }, 502);
-  }
-  const out = await res.json();
-  const raw: string = out?.content?.[0]?.text ?? '';
-  let r: { alto?: boolean; bajo?: boolean; tipos?: string[]; texto?: string } = {};
-  try { r = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1)); } catch { return json({ error: 'respuesta ilegible' }, 502); }
+  const r = await leerImagen(apiKey, bytes, mediaType);
+  if (!r) return json({ error: 'fallo del modelo' }, 502);
 
   if (!r.alto && !r.bajo) return json({ ok: true, contacto: false });
 

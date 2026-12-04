@@ -273,5 +273,7 @@ describe('dejoContacto', () => {
     expect(dejoContacto('Precio desde 250€, 4 horas de 22:30 a 02:30')).toBe(false);
     expect(dejoContacto('[[acuerdo:aceptado|ACUERDO|f=20/11/2026;c=Madrid;p=400]]')).toBe(false);
     expect(dejoContacto('escríbeme a info@xpeak.site')).toBe(false);
+    expect(dejoContacto('Hola [[acuerdo:aceptado|ACUERDO|p=600123456]] gracias')).toBe(false);
+    expect(dejoContacto('Son 6 horas, 300 personas y 400 euros, a las 22 30')).toBe(false);
   });
 });
