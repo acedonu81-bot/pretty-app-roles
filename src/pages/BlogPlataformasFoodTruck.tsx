@@ -12,7 +12,7 @@ import BlogTopCTA from '@/components/BlogTopCTA';
 const PLATFORMS = [
   {
     name: 'XPEAK',
-    coste: '0€, sin cuota de visibilidad',
+    coste: 'Suscripción mensual: 6,99 € (Profesional) o 14,99 € (Premium, sale primero). Sin comisión ni pago por lead',
     contacto: 'Directo, sin intermediación',
     cobertura: 'Food truck dentro de Catering + 12 categorías más (DJ, fotógrafo, staff...)',
     destacado: true,
@@ -238,7 +238,7 @@ export default function BlogPlataformasFoodTruck() {
                 En XPEAK tienes un perfil con tarifa pública, dentro de Catering, visible también para organizadores que buscan otros proveedores para el mismo evento.
               </p>
               <div className="flex flex-wrap gap-3 mb-5">
-                {['Sin cuota de visibilidad', 'Sin pago por lead', 'Contacto directo'].map(f => (
+                {['Sin comisión sobre tu precio', 'Sin pago por lead', 'Contacto directo'].map(f => (
                   <span key={f} className="flex items-center gap-1.5 text-xs font-bold"
                     style={{ color: 'rgba(212,175,55,0.8)' }}>
                     <Check size={10} style={{ color: '#D4AF37' }} /> {f}
