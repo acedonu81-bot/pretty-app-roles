@@ -115,7 +115,7 @@ const TOOLS = [
 
 // --- Asistente de voz de XPEAK (ElevenLabs, piloto 4 dic 2026) ----------
 // El agente de voz llama a este mismo servidor con la cabecera
-// x-xpeak-voz (o ?k=) = VOZ_AGENT_SECRET. Sin la clave correcta se trata
+// x-xpeak-voz = VOZ_AGENT_SECRET (solo cabecera, nunca en la URL). Sin la clave correcta se trata
 // como cualquier otro agente de IA: nadie puede hacerse pasar por el
 // asistente para mandar avisos a Daniel ni saltarse el límite por IP.
 const VOZ_SECRET = Deno.env.get('VOZ_AGENT_SECRET') ?? '';
@@ -128,8 +128,26 @@ const ROL_LEGIBLE: Record<string, string> = {
 
 function esAgenteVoz(req: Request): boolean {
   if (!VOZ_SECRET) return false;
-  const k = req.headers.get('x-xpeak-voz') ?? new URL(req.url).searchParams.get('k') ?? '';
-  return k === VOZ_SECRET;
+  const k = req.headers.get('x-xpeak-voz') ?? '';
+  // Comparación en tiempo constante.
+  const a = new TextEncoder().encode(k);
+  const b = new TextEncoder().encode(VOZ_SECRET);
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
+// Las claves que empiezan por "_" son internas (p. ej. _origen): nunca se
+// aceptan del llamante, o cualquiera podría falsear el origen en el log.
+function argsLimpios(raw: unknown): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  if (raw && typeof raw === 'object') {
+    for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+      if (!k.startsWith('_')) out[k] = v;
+    }
+  }
+  return out;
 }
 
 function avisarAdmin(title: string, body: string, url = 'https://xpeak.es/dashboard') {
@@ -401,18 +419,21 @@ serve(async (req) => {
       case 'tools/call': {
         const toolName = params?.name;
         const voz = esAgenteVoz(req);
-        const args = { ...(params?.arguments ?? {}), ...(voz ? { _origen: 'agente-voz' } : {}) };
+        const args: Record<string, unknown> = { ...argsLimpios(params?.arguments), ...(voz ? { _origen: 'agente-voz' } : {}) };
         if (toolName === 'buscar_profesionales') return respond(await buscarProfesionales(args, sessionId, voz));
         if (toolName === 'consultar_precio_medio') return respond(await consultarPrecioMedio(args, sessionId));
         if (toolName === 'solicitar_presupuesto') {
           // Todas las llamadas del asistente de voz salen de las mismas IPs de
-          // ElevenLabs: para él el límite se cuenta por email de contacto.
-          const clientIp = voz
-            ? `voz:${String(args.contacto_solicitante ?? '').trim().toLowerCase()}`
-            : req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
+          // ElevenLabs: para él el límite se cuenta por email de contacto y,
+          // además, un techo global del asistente (para que rotar emails no
+          // sirva para saltárselo).
+          const limitado = voz
+            ? (await isRateLimited(`voz:${String(args.contacto_solicitante ?? '').trim().toLowerCase()}`))
+              || (await isRateLimited('voz:global'))
+            : await isRateLimited(req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
               ?? req.headers.get('x-real-ip')
-              ?? 'unknown';
-          if (await isRateLimited(clientIp)) {
+              ?? 'unknown');
+          if (limitado) {
             return respond({ content: [{ type: 'text', text: 'Se ha alcanzado el límite de solicitudes recientes. Espera unos minutos antes de volver a intentarlo.' }], isError: true });
           }
           return respond(await solicitarPresupuesto(args, sessionId, voz));
