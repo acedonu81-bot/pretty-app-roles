@@ -1032,6 +1032,52 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     `, `¿Se cerró el acuerdo para ${esc(d.titulo)}?`),
   }),
 
+  // 2e-bis. "¿Con quién lo cerraste?" al cliente (4 dic 2026, opción A elegida
+  // por Daniel). Antes le llegaba un acuerdo_cerrado idéntico por cada
+  // profesional con el que habló. Ahora un solo correo con un botón por
+  // profesional: abre /acuerdo-cerrado con él marcado y se confirma allí (POST),
+  // así que abrir el correo o el enlace no contesta por él. Solo lo manda
+  // acuerdo-cerrado-reminder (tipo interno: no está en las listas de arriba).
+  acuerdo_cliente: (d) => {
+    const ENLACE = /^https:\/\/xpeak\.es\/acuerdo-cerrado\?t=[A-Za-z0-9_.-]+&e=[A-Za-z0-9-]+$/;
+    const tarjetas = (Array.isArray(d.tarjetas) ? d.tarjetas : []).slice(0, 8) as Array<Record<string, unknown>>;
+    const fecha = /^\d{4}-\d{2}-\d{2}$/.test(String(d.fecha ?? ''))
+      ? new Date(`${d.fecha}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' })
+      : '';
+    const evento = d.evento ? `Tu ${String(d.evento).toLowerCase()}` : 'Tu evento';
+    const que = [evento, fecha && `del ${fecha}`].filter(Boolean).join(' ');
+    const n = tarjetas.length;
+    const subject = `${que}: ¿con quién lo cerraste?`;
+    const fila = (c: Record<string, unknown>) => {
+      const enlace = String(c.enlace ?? '');
+      if (!ENLACE.test(enlace)) return '';
+      const nombre = String(c.nombre ?? 'Profesional');
+      const foto = typeof c.foto === 'string' && /^https:\/\//.test(c.foto)
+        ? `<img src="${esc(c.foto)}" width="44" height="44" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;display:block;border:1px solid rgba(212,175,55,0.35)">`
+        : `<div style="width:44px;height:44px;border-radius:50%;background:rgba(212,175,55,0.15);border:1px solid rgba(212,175,55,0.35);text-align:center;line-height:44px;font-weight:800;color:#7a6216">${esc(nombre.charAt(0).toUpperCase())}</div>`;
+      const sub = [c.oficio, c.zona].filter(Boolean).map(x => esc(String(x))).join(' · ');
+      return `<a href="${esc(enlace)}" style="display:block;text-decoration:none;color:#0a0908;margin:0 0 10px">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid rgba(212,175,55,0.35);border-radius:12px;background:#FFFDF7"><tr>
+          <td width="56" style="padding:10px 0 10px 12px">${foto}</td>
+          <td style="padding:10px 8px"><div style="font-weight:700;font-size:14px;color:#0a0908">${esc(nombre)}</div>${sub ? `<div style="font-size:12px;color:#6B7280">${sub}</div>` : ''}</td>
+          <td align="right" style="padding:10px 12px 10px 0;white-space:nowrap"><span style="display:inline-block;background:linear-gradient(135deg,#E0BC4B,#B8941E);color:#0a0908;font-weight:700;font-size:13px;padding:8px 12px;border-radius:8px">Con este</span></td>
+        </tr></table></a>`;
+    };
+    const ninguno = String(d.enlace_ninguno ?? '');
+    return {
+      subject,
+      to: d.email,
+      html: base(`
+        <p style="color:#0a0908;font-size:14px;line-height:1.7;margin:0 0 16px">
+          Hola <strong>${esc(d.name)}</strong>, ${esc(que.charAt(0).toLowerCase() + que.slice(1))} ya pasó. ¿Con quién lo cerraste?
+        </p>
+        ${tarjetas.map(fila).join('')}
+        ${ENLACE.test(ninguno) ? `<a href="${esc(ninguno)}" style="display:block;text-align:center;background:#FFFFFF;color:#374151;font-weight:700;font-size:14px;padding:13px;border-radius:10px;text-decoration:none;margin:10px 0 4px;border:1px solid #E5E7EB">Con ninguno de XPEAK</a>` : ''}
+        <p style="color:#6B7280;font-size:12px;text-align:center;margin:16px 0 0">Solo lo usamos para saber si XPEAK sirve para cerrar eventos. Si prefieres no contestar, ignora este correo.</p>
+      `, `Hablaste con ${n} ${n === 1 ? 'profesional' : 'profesionales'}. Es un toque.`),
+    };
+  },
+
   // 2f. Reseña antigua sin las 3 preguntas nuevas: invitar a completarla.
   //
   // Reseñas aprobadas antes de añadir llego_puntual / cumplio_acordado /

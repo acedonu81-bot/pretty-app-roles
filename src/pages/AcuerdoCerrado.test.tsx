@@ -91,4 +91,43 @@ describe('AcuerdoCerrado', () => {
     await screen.findByText('¿Se cerró el acuerdo para Boda en Casares?');
     expect(container.textContent).not.toMatch(/No se lo contamos a la otra parte/);
   });
+
+  describe('cliente: ¿con quién lo cerraste?', () => {
+    const grupo = {
+      ok: true, grupo: true, tipo: 'Cumpleaños', lugar: 'Madrid', fecha: '2026-12-19', elegido: null, valorarA: null,
+      opciones: [
+        { id: 'f1', nombre: 'deejayantuan', oficio: 'DJ', zona: 'Madrid', foto: '' },
+        { id: 'f2', nombre: 'Dj Poly', oficio: 'DJ', zona: 'Madrid', foto: '' },
+      ],
+    };
+
+    it('llega con el DJ del correo marcado y no contesta hasta pulsar Confirmar', async () => {
+      invoke.mockResolvedValueOnce({ data: grupo, error: null });
+      pintar('?t=abc&e=f2');
+      expect(await screen.findByText('¿Con quién cerraste tu cumpleaños?')).toBeTruthy();
+      expect(screen.getByRole('button', { name: /Dj Poly/ }).getAttribute('aria-pressed')).toBe('true');
+      expect(invoke).toHaveBeenCalledTimes(1);
+      invoke.mockResolvedValueOnce({ data: { ...grupo, elegido: 'f2' }, error: null });
+      fireEvent.click(screen.getByRole('button', { name: 'Confirmar' }));
+      await waitFor(() => expect(invoke).toHaveBeenLastCalledWith('acuerdo-cerrado-responder', { body: { t: 'abc', accion: 'responder', eleccion: 'f2' } }));
+      expect(await screen.findByText('Lo cerraste con Dj Poly.')).toBeTruthy();
+      expect(screen.getByText('Cuando Dj Poly también lo confirme, podrás valorar el servicio.')).toBeTruthy();
+    });
+
+    it('sin marcar nada, Confirmar está apagado; se puede elegir ninguno', async () => {
+      invoke.mockResolvedValueOnce({ data: grupo, error: null });
+      pintar('?t=abc');
+      const confirmar = await screen.findByRole('button', { name: 'Confirmar' }) as HTMLButtonElement;
+      expect(confirmar.disabled).toBe(true);
+      fireEvent.click(screen.getByRole('button', { name: 'Con ninguno de XPEAK' }));
+      expect(confirmar.disabled).toBe(false);
+    });
+
+    it('si el DJ elegido también dijo Sí, puede valorarlo', async () => {
+      invoke.mockResolvedValueOnce({ data: { ...grupo, elegido: 'f1', valorarA: 'u-dj' }, error: null });
+      pintar('?t=abc');
+      const enlace = await screen.findByRole('link', { name: 'Valorar a deejayantuan' });
+      expect(enlace.getAttribute('href')).toBe('/p/u-dj#resenas');
+    });
+  });
 });

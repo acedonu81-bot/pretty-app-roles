@@ -5,7 +5,8 @@
 // recibe UNA sola pregunta por contratación. Todo sale como XPEAK.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { esLlamadaInterna, noAutorizado } from '../_shared/soloInterno.ts';
-import { contratacionesParaPreguntar, firmarAcuerdo, type Contratacion } from '../_shared/trayectoria.ts';
+import { contratacionesParaPreguntar, firmarAcuerdo, firmarGrupo, gruposClienteParaPreguntar, type Contratacion, type ItemCliente } from '../_shared/trayectoria.ts';
+import { leerDescripcion } from '../_shared/comparativa.ts';
 import { enviarWhatsApp } from '../_shared/whatsapp.ts';
 
 const json = (body: unknown, status = 200) =>
@@ -24,6 +25,9 @@ Deno.serve(async (req) => {
   const desde = dia(60), hasta = dia(3);
 
   const contrataciones: Contratacion[] = [];
+  // Lado del cliente de las conversaciones sin contratación formal: un solo
+  // correo por solicitud con todos los profesionales (4 dic 2026).
+  const itemsCliente: ItemCliente[] = [];
 
   // Contrataciones por Flash Booking (sin los autorregistros: son pruebas propias).
   const { data: flash, error: errFlash } = await db.from('flash_bookings')
@@ -79,12 +83,15 @@ Deno.serve(async (req) => {
     contrataciones.push({
       origen: 'flash', origen_id: b.id, fecha: b.event_date,
       titulo: (b.event_description || `Evento con ${b.professional_name}`).slice(0, 80),
-      partes: [b.created_by, b.professional_user_id],
+      // Al cliente se le pregunta aparte, una sola vez con la lista (itemsCliente):
+      // antes le llegaba un correo idéntico por cada profesional.
+      partes: [b.professional_user_id],
     });
+    itemsCliente.push({ origen: 'flash', origen_id: b.id, fecha: b.event_date, cliente: b.created_by, clave: b.event_description ?? '' });
   }
 
   const { data: sinContratar, error: errSin } = await db.from('event_request_responses')
-    .select('id, professional_user_id, event_requests!inner(client_user_id, event_type, city, event_date)')
+    .select('id, request_id, professional_user_id, event_requests!inner(client_user_id, event_type, city, event_date)')
     .is('hired_at', null)
     .gte('event_requests.event_date', desde).lte('event_requests.event_date', hasta);
   if (errSin) { console.error('[acuerdo-cerrado-reminder] sin contratar', errSin); return json({ error: errSin.message }, 500); }
@@ -95,14 +102,17 @@ Deno.serve(async (req) => {
     contrataciones.push({
       origen: 'solicitud', origen_id: r.id, fecha: q.event_date,
       titulo: [q.event_type, q.city].filter(Boolean).join(' en ').slice(0, 80) || 'Evento',
-      partes: [q.client_user_id, r.professional_user_id],
+      partes: [r.professional_user_id], // al cliente, en un solo correo (ver arriba)
     });
+    itemsCliente.push({ origen: 'solicitud', origen_id: r.id, fecha: q.event_date, cliente: q.client_user_id, clave: String(r.request_id ?? '') });
   }
 
-  if (!contrataciones.length) return json({ ok: true, preguntadas: 0 });
+  if (!contrataciones.length && !itemsCliente.length) return json({ ok: true, preguntadas: 0 });
 
-  const { data: hechas } = await db.from('acuerdo_respuestas').select('origen, origen_id, user_id')
-    .in('origen_id', contrataciones.map(c => c.origen_id));
+  const todosIds = [...new Set([...contrataciones.map(c => c.origen_id), ...itemsCliente.map(c => c.origen_id)])];
+  const { data: hechas } = todosIds.length
+    ? await db.from('acuerdo_respuestas').select('origen, origen_id, user_id').in('origen_id', todosIds)
+    : { data: [] as { origen: string; origen_id: string; user_id: string }[] };
   const ya = new Set((hechas ?? []).map(h => `${h.origen}:${h.origen_id}:${h.user_id}`));
 
   let enviadas = 0;
@@ -154,5 +164,78 @@ Deno.serve(async (req) => {
     await db.from('acuerdo_respuestas').delete()
       .eq('origen', p.origen).eq('origen_id', p.origen_id).eq('user_id', p.user_id).is('respuesta', null);
   }
+  // ── Cliente: "¿con quién lo cerraste?", un correo por solicitud ──
+  for (const g of gruposClienteParaPreguntar(ahora, itemsCliente, ya)) {
+    const { data: u } = await db.auth.admin.getUserById(g.user_id);
+    const email = u?.user?.email;
+    if (!email || esDemo(email)) continue;
+
+    // Profesionales de cada fila, en el orden del grupo.
+    const opciones: { id: string; pro: string; nombre: string }[] = [];
+    let evento: string | null = null, lugar = '';
+    if (g.origen === 'flash') {
+      const { data: fs } = await db.from('flash_bookings')
+        .select('id, professional_user_id, professional_name, event_description, event_location').in('id', g.ids);
+      for (const id of g.ids) {
+        const f = (fs ?? []).find(x => x.id === id);
+        if (f?.professional_user_id) opciones.push({ id, pro: f.professional_user_id, nombre: (f.professional_name ?? '').trim() });
+        if (f && !evento) { evento = leerDescripcion(f.event_description).tipo; lugar = f.event_location ?? ''; }
+      }
+    } else {
+      const { data: rs } = await db.from('event_request_responses')
+        .select('id, professional_user_id, event_requests!inner(event_type, city)').in('id', g.ids);
+      for (const id of g.ids) {
+        const r = (rs ?? []).find((x: any) => x.id === id) as any;
+        const q = r && (Array.isArray(r.event_requests) ? r.event_requests[0] : r.event_requests);
+        if (r?.professional_user_id) opciones.push({ id, pro: r.professional_user_id, nombre: '' });
+        if (q && !evento) { evento = q.event_type ?? null; lugar = q.city ?? ''; }
+      }
+    }
+    if (!opciones.length) continue;
+    const { data: perfiles } = await db.from('profiles').select('user_id, display_name, specialty, zone, photo_url, is_primary')
+      .in('user_id', opciones.map(o => o.pro)).order('is_primary', { ascending: false });
+    const perfilDe = (id: string) => (perfiles ?? []).find(p => p.user_id === id);
+    const { data: cli } = await db.from('profiles').select('display_name')
+      .eq('user_id', g.user_id).order('is_primary', { ascending: false }).limit(1).maybeSingle();
+
+    const ids = opciones.map(o => o.id);
+    const { error: errIns } = await db.from('acuerdo_respuestas')
+      .insert(ids.map(id => ({ origen: g.origen, origen_id: id, user_id: g.user_id })));
+    if (errIns) {
+      if (errIns.code !== '23505') { console.error('[acuerdo-cerrado-reminder] reserva cliente', errIns); errores.push(g.user_id); }
+      continue;
+    }
+    const enlace = await firmarGrupo(g.origen, ids, g.user_id);
+    const tarjetas = opciones.map(o => {
+      const p = perfilDe(o.pro);
+      return {
+        nombre: (p?.display_name ?? o.nombre ?? '').trim() || 'Profesional',
+        oficio: p?.specialty ?? '', zona: p?.zone ?? '', foto: p?.photo_url ?? '',
+        enlace: `${enlace}&e=${o.id}`,
+      };
+    });
+    let ok = false;
+    try {
+      const res = await fetch(`${url}/functions/v1/send-email`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${service}`, 'x-internal-secret': Deno.env.get('INTERNAL_SECRET') ?? '' },
+        body: JSON.stringify({
+          type: 'acuerdo_cliente',
+          data: { email, name: cli?.display_name?.trim() || 'Hola', evento, lugar, fecha: g.fecha, tarjetas, enlace_ninguno: `${enlace}&e=ninguno` },
+        }),
+      });
+      ok = res.ok;
+      if (!ok) console.error('[acuerdo-cerrado-reminder] send-email cliente', res.status, await res.text());
+    } catch (e) {
+      console.error('[acuerdo-cerrado-reminder] envío ambiguo cliente', e);
+      errores.push(g.user_id);
+      continue; // no sabemos si salió: la reserva se queda (mejor perder una que repetirla)
+    }
+    if (ok) { enviadas++; continue; }
+    errores.push(g.user_id);
+    await db.from('acuerdo_respuestas').delete()
+      .eq('origen', g.origen).in('origen_id', ids).eq('user_id', g.user_id).is('respuesta', null);
+  }
+
   return json({ ok: errores.length === 0, preguntadas: enviadas, errores: errores.length });
 });

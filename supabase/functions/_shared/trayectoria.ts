@@ -170,3 +170,61 @@ export function eventoCoincide(
 // solicitud no se cerró porque el profesional lo editó, y no estaba ya confirmado.
 export const puedeConfirmarse = (x: { estado: string; cerrada_at: string | null; confirmado_at: string | null }): boolean =>
   x.estado === 'pendiente' && !x.cerrada_at && !x.confirmado_at;
+
+// ── Pregunta al cliente "¿con quién lo cerraste?" (4 dic 2026) ──
+// Cuando el cliente habló con varios profesionales sin contratar a ninguno por
+// XPEAK, antes le llegaba un correo idéntico por cada uno. Ahora recibe uno
+// solo con la lista; su elección se guarda como Sí en ese y No en los demás,
+// así que el doble Sí (y valorar) sigue funcionando igual.
+
+export type ItemCliente = { origen: 'flash' | 'solicitud'; origen_id: string; fecha: string; cliente: string; clave: string };
+export type PreguntaCliente = { origen: 'flash' | 'solicitud'; user_id: string; fecha: string; ids: string[] };
+export const MAX_OPCIONES_CLIENTE = 8;
+
+/**
+ * Agrupa por cliente y evento (misma solicitud: `clave`) lo que aún no se le ha
+ * preguntado y cuyo evento pasó hace 3 a 60 días. Un grupo = un correo.
+ */
+export function gruposClienteParaPreguntar(ahora: Date, items: ItemCliente[], yaPreguntados: Set<string>): PreguntaCliente[] {
+  const hoy = new Date(`${ahora.toISOString().slice(0, 10)}T00:00:00Z`).getTime();
+  const grupos = new Map<string, PreguntaCliente>();
+  for (const it of items) {
+    if (!FECHA.test(it.fecha) || !it.cliente) continue;
+    const t = new Date(`${it.fecha}T00:00:00Z`).getTime();
+    if (Number.isNaN(t)) continue;
+    const pasados = (hoy - t) / DIA;
+    if (pasados < 3 || pasados > 60) continue;
+    if (yaPreguntados.has(`${it.origen}:${it.origen_id}:${it.cliente}`)) continue;
+    const k = `${it.origen}|${it.cliente}|${it.fecha}|${it.clave}`;
+    const g = grupos.get(k) ?? { origen: it.origen, user_id: it.cliente, fecha: it.fecha, ids: [] };
+    if (!g.ids.includes(it.origen_id) && g.ids.length < MAX_OPCIONES_CLIENTE) g.ids.push(it.origen_id);
+    grupos.set(k, g);
+  }
+  return [...grupos.values()];
+}
+
+/** Lo que el cliente eligió → respuesta de cada fila: Sí al elegido, No al resto. */
+export function respuestasDeEleccion(ids: string[], eleccion: string): Record<string, 'si' | 'no'> | null {
+  if (eleccion !== 'ninguno' && !ids.includes(eleccion)) return null;
+  return Object.fromEntries(ids.map(i => [i, i === eleccion ? 'si' : 'no']));
+}
+
+export async function firmarGrupo(origen: 'flash' | 'solicitud', ids: string[], userId: string): Promise<string> {
+  const datos = enc.encode(JSON.stringify({ o: origen, g: ids, u: userId, iat: Date.now() }));
+  const firma = new Uint8Array(await crypto.subtle.sign('HMAC', await clave('xpeak-acuerdo-grupo-v1'), datos));
+  return `https://xpeak.es/acuerdo-cerrado?t=${b64url(datos)}.${b64url(firma)}`;
+}
+
+export async function leerGrupo(t: string): Promise<{ o: 'flash' | 'solicitud'; g: string[]; u: string } | null> {
+  try {
+    const [a, b] = t.split('.');
+    if (!a || !b) return null;
+    const datos = deB64url(a);
+    if (!(await crypto.subtle.verify('HMAC', await clave('xpeak-acuerdo-grupo-v1'), deB64url(b), datos))) return null;
+    const d = JSON.parse(new TextDecoder().decode(datos));
+    if ((d?.o !== 'flash' && d?.o !== 'solicitud') || typeof d?.u !== 'string' || typeof d?.iat !== 'number') return null;
+    if (!Array.isArray(d.g) || !d.g.length || d.g.length > MAX_OPCIONES_CLIENTE || !d.g.every((x: unknown) => typeof x === 'string')) return null;
+    if (Date.now() - d.iat > CADUCA_MS) return null;
+    return { o: d.o, g: d.g, u: d.u };
+  } catch { return null; }
+}

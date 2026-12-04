@@ -217,3 +217,43 @@ describe('revisión final: no se confirma un evento que no ha ocurrido', () => {
     expect(decidirSolicitud({ ...base, fechaEvento: '2026-06-01', hoy: '2026-12-10' })).toBe('ok');
   });
 });
+
+describe('pregunta al cliente: un solo correo', () => {
+  const ahora = new Date('2026-12-22T09:00:00Z');
+  const item = (id: string, extra: Partial<Record<string, string>> = {}) => ({
+    origen: 'flash' as const, origen_id: id, fecha: '2026-12-19', cliente: 'ale', clave: 'cumple', ...extra,
+  });
+
+  it('junta en un grupo a todos los profesionales de la misma solicitud', async () => {
+    const { gruposClienteParaPreguntar } = await cargar();
+    const g = gruposClienteParaPreguntar(ahora, [item('a'), item('b'), item('c')], new Set());
+    expect(g).toEqual([{ origen: 'flash', user_id: 'ale', fecha: '2026-12-19', ids: ['a', 'b', 'c'] }]);
+  });
+  it('separa clientes y solicitudes distintas', async () => {
+    const { gruposClienteParaPreguntar } = await cargar();
+    const g = gruposClienteParaPreguntar(ahora, [item('a'), item('b', { cliente: 'pat' }), item('c', { clave: 'otra' })], new Set());
+    expect(g).toHaveLength(3);
+  });
+  it('no pregunta antes de 3 días, después de 60, sin fecha ni dos veces', async () => {
+    const { gruposClienteParaPreguntar } = await cargar();
+    expect(gruposClienteParaPreguntar(ahora, [item('a', { fecha: '2026-12-20' })], new Set())).toEqual([]);
+    expect(gruposClienteParaPreguntar(ahora, [item('a', { fecha: '2026-10-01' })], new Set())).toEqual([]);
+    expect(gruposClienteParaPreguntar(ahora, [item('a', { fecha: 'Por confirmar' })], new Set())).toEqual([]);
+    const g = gruposClienteParaPreguntar(ahora, [item('a'), item('b')], new Set(['flash:a:ale']));
+    expect(g[0].ids).toEqual(['b']);
+  });
+  it('la elección es Sí al elegido y No al resto; ninguno es todo No', async () => {
+    const { respuestasDeEleccion } = await cargar();
+    expect(respuestasDeEleccion(['a', 'b'], 'b')).toEqual({ a: 'no', b: 'si' });
+    expect(respuestasDeEleccion(['a', 'b'], 'ninguno')).toEqual({ a: 'no', b: 'no' });
+    expect(respuestasDeEleccion(['a', 'b'], 'x')).toBeNull();
+  });
+  it('el enlace del grupo no vale como enlace de una sola pregunta ni al revés', async () => {
+    const { firmarGrupo, leerGrupo, firmarAcuerdo, leerAcuerdo } = await cargar();
+    const g = new URL(await firmarGrupo('flash', ['a', 'b'], 'ale')).searchParams.get('t')!;
+    expect(await leerGrupo(g)).toEqual({ o: 'flash', g: ['a', 'b'], u: 'ale' });
+    expect(await leerAcuerdo(g)).toBeNull();
+    const s = new URL(await firmarAcuerdo('flash', 'a', 'ale')).searchParams.get('t')!;
+    expect(await leerGrupo(s)).toBeNull();
+  });
+});
