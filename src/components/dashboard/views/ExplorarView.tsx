@@ -67,16 +67,17 @@ const GRUPOS: { titulo: string; items: { id: string; view: string; nombre: strin
       { id: 'disco-movil', view: 'disco-movil', nombre: 'Disco Móvil', gancho: 'Sonido, luces y DJ para tu fiesta' },
     ],
   },
+  // 4 dic 2026: Humor & Monólogos se integra en Animación; Diseño & Visuales
+  // (video mapping) fuera; Maquillaje & Peluquería pasa a Imagen & Media.
   // Entretenimiento sube justo detrás de Música (4 dic 2026): la demanda de
   // particulares es sobre todo de cumpleaños y fiestas pequeñas.
   {
     titulo: 'Entretenimiento',
     items: [
       { id: 'mago', view: 'mago', nombre: 'Magos & Ilusionistas', gancho: 'Magia de cerca para cumpleaños y fiestas' },
-      { id: 'animador', view: 'animador', nombre: 'Payasos & Animadores', gancho: 'Animación de cumpleaños infantiles' },
+      { id: 'animador', view: 'animador', nombre: 'Payasos, Animadores & Humor', gancho: 'Animación de cumpleaños, humor y monólogos' },
       { id: 'bailarin', view: 'bailarin', nombre: 'Bailarines & Danza', gancho: 'Shows y coreografías para tu fiesta' },
       { id: 'navidad', view: 'navidad', nombre: 'Especial Navidad', gancho: 'Reyes Magos, Baltasar y Papá Noel' },
-      { id: 'humorista', view: 'humorista', nombre: 'Humor & Monólogos', gancho: 'Cómicos y stand-up' },
     ],
   },
   {
@@ -94,7 +95,7 @@ const GRUPOS: { titulo: string; items: { id: string; view: string; nombre: strin
     items: [
       { id: 'media', view: 'media', nombre: 'Media & Contenido', gancho: 'Fotografía, vídeo y creadores' },
       { id: 'photo-booth', view: 'photo-booth', nombre: 'Photo Booth', gancho: 'Cabinas de fotos y espejos 360' },
-      { id: 'design', view: 'design', nombre: 'Diseño & Visuales', gancho: 'Cartelería, VJing y mapping' },
+      { id: 'makeup', view: 'makeup', nombre: 'Maquillaje & Peluquería', gancho: 'Novias, eventos y caracterización' },
     ],
   },
   {
@@ -104,12 +105,6 @@ const GRUPOS: { titulo: string; items: { id: string; view: string; nombre: strin
       { id: 'promotor', view: 'promotor', nombre: 'Promotor & RRPP', gancho: 'Relaciones públicas y listas' },
       { id: 'azafata', view: 'azafata', nombre: 'Azafatas', gancho: 'Congresos, ferias y protocolo' },
       { id: 'event_manager', view: 'event_manager', nombre: 'Coordinación de eventos', gancho: 'Coordinación y producción' },
-    ],
-  },
-  {
-    titulo: 'Belleza & Estética',
-    items: [
-      { id: 'makeup', view: 'makeup', nombre: 'Maquillaje & Peluquería', gancho: 'Novias, eventos y caracterización' },
     ],
   },
   {

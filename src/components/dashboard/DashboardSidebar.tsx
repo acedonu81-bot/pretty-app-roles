@@ -63,13 +63,11 @@ const DIRECTORY_ITEMS: { id: string; label: string }[] = [
   { id: 'media', label: 'Media & Contenido' },
   { id: 'photo-booth', label: 'Photo Booth' },
   { id: 'mago', label: 'Magos & Ilusionistas' },
-  { id: 'humorista', label: 'Humor, Monólogos & Stand-Up' },
-  { id: 'animador', label: 'Payasos & Animadores' },
+  { id: 'animador', label: 'Payasos, Animadores & Humor' },
   { id: 'catering', label: 'Catering & Chef' },
   { id: 'food-truck', label: 'Food Trucks' },
   { id: 'promotor', label: 'Promotor & RRPP' },
   { id: 'speaker', label: 'Speakers & Presentadores' },
-  { id: 'design', label: 'Diseño & Visuales' },
   { id: 'tecnico', label: 'Técnicos de Sonido y Montaje' },
   { id: 'alquiler', label: 'Alquiler de Equipos' },
   { id: 'limpieza', label: 'Servicio de Limpieza' },
@@ -85,11 +83,10 @@ const DIRECTORY_IDS = new Set(DIRECTORY_ITEMS.map(i => i.id));
 // literalmente a quien contiene.
 const DIRECTORY_GROUPS: { label: string; ids: string[] }[] = [
   { label: 'Música', ids: ['dj', 'grupo-musical', 'disco-movil', 'emergentes'] },
-  { label: 'Entretenimiento', ids: ['mago', 'animador', 'bailarin', 'navidad', 'humorista'] }, // sube al 2º puesto (4 dic 2026): cumpleaños
+  { label: 'Entretenimiento', ids: ['mago', 'animador', 'bailarin', 'navidad'] }, // sube al 2º puesto (4 dic 2026): cumpleaños
   { label: 'Sala, Catering, Locales & Limpieza', ids: ['staff', 'catering', 'food-truck', 'limpieza'] }, // local_eventos fuera (1 dic 2026): los locales van por la colaboración con Komvo
-  { label: 'Imagen & Media', ids: ['media', 'photo-booth', 'design'] },
+  { label: 'Imagen & Media', ids: ['media', 'photo-booth', 'makeup'] }, // 4 dic 2026: diseño/mapping fuera, maquillaje entra; humor va dentro de Animación
   { label: 'Azafatas & RRPP', ids: ['azafata', 'event_manager', 'promotor', 'speaker'] },
-  { label: 'Belleza & Estética', ids: ['makeup'] }, // vestuario fuera (4 dic 2026)
   { label: 'Técnica & Producción', ids: ['tecnico', 'alquiler'] },
 ];
 

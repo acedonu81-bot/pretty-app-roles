@@ -12,8 +12,9 @@ export default function AnimadorView({ onNavigate, onMessage, searchQuery, onVie
   return (
     <DirectoryView
       role="animador"
-      title="Payasos & Animadores"
-      subtitle="Animadores, payasos y artistas de calle para cumpleaños, bodas, eventos corporativos y festivales en toda España."
+      roles={['animador', 'humorista', 'monologo']}
+      title="Payasos, Animadores & Humor"
+      subtitle="Animadores, payasos, humoristas y artistas de calle para cumpleaños, bodas, eventos corporativos y festivales en toda España."
       onNavigate={onNavigate}
       onMessage={onMessage}
       searchQuery={searchQuery}
