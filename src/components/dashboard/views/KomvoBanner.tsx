@@ -25,7 +25,10 @@ const komvoUrl = (origen: string) =>
  * evento, así se separan los clics del panel de los de cada artículo.
  */
 const KomvoBanner = ({ origen = 'explorar', className = '' }: { origen?: string; className?: string }) => {
-  const VISTO_KEY = `xpeak_komvo_banner_visto_${origen}_${location.pathname}`;
+  // En el prerender (Node) no hay `location`: leerlo aquí tiraba el render
+  // y los artículos con el banner salían sin texto en el HTML estático.
+  const ruta = typeof window === 'undefined' ? '' : window.location.pathname;
+  const VISTO_KEY = `xpeak_komvo_banner_visto_${origen}_${ruta}`;
   const ref = useRef<HTMLAnchorElement>(null);
 
   // Poppins solo cuando hace falta.
