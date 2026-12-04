@@ -217,10 +217,11 @@ Deno.serve(async (req) => {
         try {
           const r = await fetch(`${url}/functions/v1/scan-image-contact`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'x-internal-secret': Deno.env.get('INTERNAL_SECRET') ?? '' },
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${service}`, 'x-internal-secret': Deno.env.get('INTERNAL_SECRET') ?? '' },
             body: JSON.stringify({ action: 'solo_leer', bucket: 'message-attachments', name }),
           });
-          huboTrato = r.ok && (await r.json())?.contacto === true;
+          if (!r.ok) console.error('[acuerdo-cerrado-reminder] foto', r.status, (await r.text()).slice(0, 200));
+          else huboTrato = (await r.json())?.contacto === true;
         } catch (e) { console.error('[acuerdo-cerrado-reminder] foto', e); }
       }
     }
