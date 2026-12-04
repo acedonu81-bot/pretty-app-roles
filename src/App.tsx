@@ -14,6 +14,7 @@ import { metaTrack } from "@/lib/metaPixel";
 // Fuera del bundle principal (límite de 300 KB): solo se descarga durante Halloween.
 const GuirnaldaLuces = lazy(() => import("@/components/halloween/GuirnaldaLuces"));
 const MovemberHilo = lazy(() => import("@/components/movember/MovemberHilo"));
+const AgenteVoz = lazy(() => import("@/components/AgenteVoz"));
 const Landing = lazy(() => import("./pages/Landing"));
 import NotFound from "./pages/NotFound";
 import CookieBanner from "./components/CookieBanner";
@@ -472,6 +473,7 @@ const App = () => (
         <InstallAppBar />
         <BarraVolver />
         <RastreadorDeRutas />
+        <Suspense fallback={null}><AgenteVoz /></Suspense>
         <BlogTablaEnlaces />
         {halloweenActivo() && <Suspense fallback={null}><GuirnaldaLuces /></Suspense>}
         {(movemberActivo() || dia25nActivo()) && <Suspense fallback={null}><MovemberHilo /></Suspense>}

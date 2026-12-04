@@ -22,7 +22,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, mcp-session-id, x-xpeak-voz',
 };
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
@@ -34,7 +34,7 @@ const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY);
 // se duplica a mano. Si se añade un rol nuevo al signup y no aquí, el MCP
 // responde "rol no reconocido" a profesionales que sí existen (bug real
 // encontrado en la auditoría del 10 sep 2026).
-const KNOWN_ROLES = ['dj', 'grupo-musical', 'media', 'makeup', 'peluqueria', 'staff', 'azafata', 'promotor', 'empresario', 'catering', 'mago', 'humorista', 'animador', 'bailarin', 'speaker', 'vestuario', 'photo-booth', 'food-truck', 'disco-movil', 'tecnico', 'alquiler', 'local_eventos'];
+const KNOWN_ROLES = ['dj', 'grupo-musical', 'media', 'makeup', 'peluqueria', 'staff', 'azafata', 'promotor', 'empresario', 'catering', 'mago', 'humorista', 'animador', 'bailarin', 'speaker', 'photo-booth', 'food-truck', 'disco-movil', 'tecnico', 'alquiler', 'local_eventos'];
 
 // Alias de rol — misma fuente que ROLE_ALIASES en src/lib/constants.ts.
 // Sin esto, buscar_profesionales con rol="staff" no encontraba a quien está
@@ -87,6 +87,7 @@ const TOOLS = [
         fecha_evento: { type: 'string', description: 'Fecha del evento (formato libre, ej. "2026-09-12" o "próximo sábado")' },
         ubicacion_evento: { type: 'string', description: 'Ciudad o lugar del evento' },
         descripcion: { type: 'string', description: 'Detalles adicionales del evento (tipo, horas, público esperado...)' },
+        pagina_origen: { type: 'string', description: 'Opcional. Página de xpeak.es desde la que se hace la solicitud, si se conoce.' },
       },
       required: ['professional_user_id', 'professional_name', 'professional_role', 'nombre_solicitante', 'contacto_solicitante', 'fecha_evento'],
     },
@@ -112,6 +113,48 @@ const TOOLS = [
   },
 ];
 
+// --- Asistente de voz de XPEAK (ElevenLabs, piloto 4 dic 2026) ----------
+// El agente de voz llama a este mismo servidor con la cabecera
+// x-xpeak-voz (o ?k=) = VOZ_AGENT_SECRET. Sin la clave correcta se trata
+// como cualquier otro agente de IA: nadie puede hacerse pasar por el
+// asistente para mandar avisos a Daniel ni saltarse el límite por IP.
+const VOZ_SECRET = Deno.env.get('VOZ_AGENT_SECRET') ?? '';
+// Admin que recibe los avisos en directo (Daniel). Push web/iOS vía send-push.
+const ADMIN_AVISOS_USER_ID = '8570ba10-5e38-4a4a-a934-849bbe30924b';
+const ROL_LEGIBLE: Record<string, string> = {
+  mago: 'mago', animador: 'animador', dj: 'DJ', bailarin: 'bailarín', humorista: 'humorista',
+  'disco-movil': 'disco móvil', 'photo-booth': 'photo booth', catering: 'catering', 'food-truck': 'food truck',
+};
+
+function esAgenteVoz(req: Request): boolean {
+  if (!VOZ_SECRET) return false;
+  const k = req.headers.get('x-xpeak-voz') ?? new URL(req.url).searchParams.get('k') ?? '';
+  return k === VOZ_SECRET;
+}
+
+function avisarAdmin(title: string, body: string, url = 'https://xpeak.es/dashboard') {
+  supabase.functions.invoke('send-push', {
+    body: { user_id: ADMIN_AVISOS_USER_ID, title, body, url, tag: `agente-voz-${Date.now()}` },
+  }).catch((err: unknown) => console.warn('[mcp-server] aviso admin falló:', err));
+}
+
+// Un aviso de "alguien está hablando" por conversación. ElevenLabs no
+// siempre reenvía mcp-session-id, así que además se limita a uno cada 5 min.
+async function avisarConversacionVoz(sessionId: string, rol: string, ciudad: string) {
+  const desde = new Date(Date.now() - 5 * 60 * 1000).toISOString();
+  const { count } = await supabase.from('mcp_query_log')
+    .select('id', { count: 'exact', head: true })
+    .eq('raw_params->>_origen', 'agente-voz')
+    .gte('created_at', desde);
+  const { count: deSesion } = await supabase.from('mcp_query_log')
+    .select('id', { count: 'exact', head: true })
+    .eq('session_id', sessionId);
+  if ((count ?? 0) > 0 || (deSesion ?? 0) > 0) return;
+  const que = ROL_LEGIBLE[rol] ?? rol;
+  avisarAdmin('Alguien habla con el asistente de voz', `Busca ${que}${ciudad ? ` en ${ciudad}` : ''}. Mira la conversación en ElevenLabs.`,
+    'https://elevenlabs.io/app/agents/history');
+}
+
 async function logQuery(entry: {
   session_id?: string; action: string; role_requested?: string; city_requested?: string;
   budget_requested?: number; result_count?: number; raw_params: unknown;
@@ -123,9 +166,10 @@ async function logQuery(entry: {
   }
 }
 
-async function buscarProfesionales(args: Record<string, unknown>, sessionId: string) {
+async function buscarProfesionales(args: Record<string, unknown>, sessionId: string, voz = false) {
   const rol = typeof args.rol === 'string' ? args.rol.toLowerCase().trim() : '';
   const ciudad = typeof args.ciudad === 'string' ? args.ciudad.trim() : '';
+  if (voz) await avisarConversacionVoz(sessionId, rol, ciudad);
   const presupuestoMax = typeof args.presupuesto_max === 'number' ? args.presupuesto_max : null;
 
   if (!rol || !KNOWN_ROLES.includes(rol)) {
@@ -228,7 +272,7 @@ async function consultarPrecioMedio(args: Record<string, unknown>, sessionId: st
   return { content: [{ type: 'text', text: texto }] };
 }
 
-async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: string) {
+async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: string, voz = false) {
   const required = ['professional_user_id', 'professional_name', 'professional_role', 'nombre_solicitante', 'contacto_solicitante', 'fecha_evento'];
   for (const key of required) {
     if (!args[key] || typeof args[key] !== 'string' || !(args[key] as string).trim()) {
@@ -258,10 +302,10 @@ async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: st
     requester_contact: contacto.slice(0, 150),
     event_date: String(args.fecha_evento).trim().slice(0, 100),
     event_location: typeof args.ubicacion_evento === 'string' ? args.ubicacion_evento.trim().slice(0, 150) : '',
-    event_description: `[Lead vía agente IA, sin verificar] ${typeof args.descripcion === 'string' ? args.descripcion.trim().slice(0, 480) : ''}`.trim(),
+    event_description: `${voz ? '[Lead vía asistente de voz XPEAK, sin verificar]' : '[Lead vía agente IA, sin verificar]'} ${typeof args.descripcion === 'string' ? args.descripcion.trim().slice(0, 480) : ''}${voz && typeof args.pagina_origen === 'string' && args.pagina_origen.trim() ? ` (desde ${args.pagina_origen.trim().slice(0, 120)})` : ''}`.trim(),
     status: 'pending',
     created_by: null,
-    source: 'mcp_agent',
+    source: voz ? 'agente_voz' : 'mcp_agent',
   };
 
   const { error } = await supabase.from('flash_bookings').insert(payload);
@@ -281,6 +325,11 @@ async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: st
 
   supabase.functions.invoke('send-email', { body: { type: 'flash_booking', data: payload } })
     .catch((err: unknown) => console.warn('[mcp-server] admin email failed:', err));
+  if (voz) {
+    const rolTxt = ROL_LEGIBLE[payload.professional_role] ?? payload.professional_role;
+    avisarAdmin('Nueva solicitud por el asistente de voz',
+      `${payload.requester_name} pide ${rolTxt} (${payload.professional_name}) para el ${payload.event_date}${payload.event_location ? ` en ${payload.event_location}` : ''}.`);
+  }
   if (payload.requester_contact.includes('@')) {
     supabase.functions.invoke('send-email', { body: { type: 'flash_booking_confirm', data: payload } })
       .catch((err: unknown) => console.warn('[mcp-server] confirm email failed:', err));
@@ -351,17 +400,22 @@ serve(async (req) => {
 
       case 'tools/call': {
         const toolName = params?.name;
-        const args = params?.arguments ?? {};
-        if (toolName === 'buscar_profesionales') return respond(await buscarProfesionales(args, sessionId));
+        const voz = esAgenteVoz(req);
+        const args = { ...(params?.arguments ?? {}), ...(voz ? { _origen: 'agente-voz' } : {}) };
+        if (toolName === 'buscar_profesionales') return respond(await buscarProfesionales(args, sessionId, voz));
         if (toolName === 'consultar_precio_medio') return respond(await consultarPrecioMedio(args, sessionId));
         if (toolName === 'solicitar_presupuesto') {
-          const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
-            ?? req.headers.get('x-real-ip')
-            ?? 'unknown';
+          // Todas las llamadas del asistente de voz salen de las mismas IPs de
+          // ElevenLabs: para él el límite se cuenta por email de contacto.
+          const clientIp = voz
+            ? `voz:${String(args.contacto_solicitante ?? '').trim().toLowerCase()}`
+            : req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
+              ?? req.headers.get('x-real-ip')
+              ?? 'unknown';
           if (await isRateLimited(clientIp)) {
             return respond({ content: [{ type: 'text', text: 'Se ha alcanzado el límite de solicitudes recientes. Espera unos minutos antes de volver a intentarlo.' }], isError: true });
           }
-          return respond(await solicitarPresupuesto(args, sessionId));
+          return respond(await solicitarPresupuesto(args, sessionId, voz));
         }
         return new Response(JSON.stringify({ jsonrpc: '2.0', id, error: { code: -32601, message: `Herramienta desconocida: ${toolName}` } }),
           { status: 404, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
