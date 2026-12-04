@@ -257,3 +257,21 @@ describe('pregunta al cliente: un solo correo', () => {
     expect(await leerGrupo(s)).toBeNull();
   });
 });
+
+describe('dejoContacto', () => {
+  it('reconoce teléfonos, Instagram y WhatsApp como los que dejan los DJs', async () => {
+    const { dejoContacto } = await cargar();
+    expect(dejoContacto('616 316 325')).toBe(true);
+    expect(dejoContacto('Te dejo mi WhatsApp \n‪+34 684 40 53 38‬')).toBe(true);
+    expect(dejoContacto('Si prefieres puedes llamarme al 722662759')).toBe(true);
+    expect(dejoContacto('mi instagram es el mismo que mi nombre de perfil')).toBe(true);
+    expect(dejoContacto('búscame en @deejayantuan')).toBe(true);
+  });
+  it('no confunde saludos, precios ni tarjetas de acuerdo', async () => {
+    const { dejoContacto } = await cargar();
+    expect(dejoContacto('Hola patricia, buscabas un espectáculo hablamos?')).toBe(false);
+    expect(dejoContacto('Precio desde 250€, 4 horas de 22:30 a 02:30')).toBe(false);
+    expect(dejoContacto('[[acuerdo:aceptado|ACUERDO|f=20/11/2026;c=Madrid;p=400]]')).toBe(false);
+    expect(dejoContacto('escríbeme a info@xpeak.site')).toBe(false);
+  });
+});

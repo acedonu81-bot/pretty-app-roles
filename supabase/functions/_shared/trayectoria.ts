@@ -228,3 +228,16 @@ export async function leerGrupo(t: string): Promise<{ o: 'flash' | 'solicitud'; 
     return { o: d.o, g: d.g, u: d.u };
   } catch { return null; }
 }
+
+/**
+ * ¿El profesional dejó un contacto para seguir por fuera? (4 dic 2026) Teléfono
+ * español (con espacios, puntos o +34), Instagram, @usuario o WhatsApp. Si lo
+ * dejó, al cliente se le pregunta aunque nunca escribiera en XPEAK.
+ */
+export function dejoContacto(texto: string | null | undefined): boolean {
+  const t = String(texto ?? '');
+  if (t.startsWith('[[')) return false; // tarjetas del chat (acuerdos), no contacto
+  const digitos = t.replace(/[\s.\-()‪‬]/g, '');
+  if (/(?:\+34|0034)?[6789]\d{8}(?!\d)/.test(digitos)) return true;
+  return /instagram|insta\b|\big\b|whats ?app|wa\.me|(^|\s)@[a-z0-9_.]{3,}/i.test(t);
+}

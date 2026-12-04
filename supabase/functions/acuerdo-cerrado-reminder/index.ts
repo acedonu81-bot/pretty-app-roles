@@ -5,7 +5,7 @@
 // recibe UNA sola pregunta por contratación. Todo sale como XPEAK.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { esLlamadaInterna, noAutorizado } from '../_shared/soloInterno.ts';
-import { contratacionesParaPreguntar, firmarAcuerdo, firmarGrupo, gruposClienteParaPreguntar, type Contratacion, type ItemCliente } from '../_shared/trayectoria.ts';
+import { contratacionesParaPreguntar, dejoContacto, firmarAcuerdo, firmarGrupo, gruposClienteParaPreguntar, type Contratacion, type ItemCliente } from '../_shared/trayectoria.ts';
 import { leerDescripcion } from '../_shared/comparativa.ts';
 import { enviarWhatsApp } from '../_shared/whatsapp.ts';
 
@@ -196,15 +196,22 @@ Deno.serve(async (req) => {
       }
     }
     if (!opciones.length) continue;
-    // Solo a quien llegó a escribir a alguno (4 dic 2026, caso Patricia): si
-    // nunca contestó a nadie, "¿con quién lo cerraste?" no tiene sentido.
+    // Solo si hubo trato (4 dic 2026, caso Patricia): el cliente escribió a alguno
+    // o algún profesional le dejó teléfono, Instagram o WhatsApp (pudieron seguir
+    // por fuera). Si nadie pasó de saludar, "¿con quién lo cerraste?" no tiene sentido.
     const { data: convs } = await db.from('conversations').select('id')
       .or(opciones.map(o => `and(participant_a.eq.${g.user_id},participant_b.eq.${o.pro}),and(participant_a.eq.${o.pro},participant_b.eq.${g.user_id})`).join(','));
     const convIds = (convs ?? []).map((c: { id: string }) => c.id);
     const { count: escritos } = convIds.length
       ? await db.from('messages').select('id', { count: 'exact', head: true }).in('conversation_id', convIds).eq('sender_id', g.user_id)
       : { count: 0 };
-    if (!escritos) continue;
+    let huboTrato = !!escritos;
+    if (!huboTrato && convIds.length) {
+      const { data: suyos } = await db.from('messages').select('content')
+        .in('conversation_id', convIds).in('sender_id', opciones.map(o => o.pro)).limit(200);
+      huboTrato = (suyos ?? []).some((m: { content: string | null }) => dejoContacto(m.content));
+    }
+    if (!huboTrato) continue;
     const { data: perfiles } = await db.from('profiles').select('user_id, display_name, specialty, zone, photo_url, is_primary')
       .in('user_id', opciones.map(o => o.pro)).order('is_primary', { ascending: false });
     const perfilDe = (id: string) => (perfiles ?? []).find(p => p.user_id === id);
