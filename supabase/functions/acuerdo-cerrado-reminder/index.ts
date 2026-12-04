@@ -165,7 +165,11 @@ Deno.serve(async (req) => {
       .eq('origen', p.origen).eq('origen_id', p.origen_id).eq('user_id', p.user_id).is('respuesta', null);
   }
   // ── Cliente: "¿con quién lo cerraste?", un correo por solicitud ──
-  for (const g of gruposClienteParaPreguntar(ahora, itemsCliente, ya)) {
+  // Interruptor 'pregunta_cliente_grupo' (sin fila = apagado): no se manda
+  // hasta que la página /acuerdo-cerrado que entiende el enlace esté publicada.
+  const { data: sw } = await db.from('interruptores').select('activo').eq('clave', 'pregunta_cliente_grupo').maybeSingle();
+  const gruposCliente = sw?.activo ? gruposClienteParaPreguntar(ahora, itemsCliente, ya) : [];
+  for (const g of gruposCliente) {
     const { data: u } = await db.auth.admin.getUserById(g.user_id);
     const email = u?.user?.email;
     if (!email || esDemo(email)) continue;
