@@ -822,7 +822,12 @@ const Landing = () => {
             solo admite un poster y no negocia formato. El vídeo conserva el
             poster JPG como red de seguridad si WebP no está disponible. */}
         <picture aria-hidden="true">
-          <source srcSet="/videos/hero-poster.webp" type="image/webp" />
+          {/* Móvil (≤767 px): versión de 720 px y 22 KB. Con la de 1280 px
+              (50 KB) el LCP en móvil 4G de PageSpeed salía en 7,1 s (auditoría
+              GEO 4 dic 2026). Va oscurecida al 50 %, no se nota la calidad.
+              El preload de scripts/prerender-meta.mjs usa los mismos media. */}
+          <source media="(max-width: 767px)" srcSet="/videos/hero-poster-720.webp" type="image/webp" />
+          <source media="(min-width: 768px)" srcSet="/videos/hero-poster.webp" type="image/webp" />
           <img
             src="/videos/hero-poster.jpg"
             alt=""
@@ -849,7 +854,7 @@ const Landing = () => {
             muted
             playsInline
             preload="none"
-            poster="/videos/hero-poster.jpg"
+            poster="/videos/hero-poster.webp"
             aria-hidden="true"
             className="absolute inset-0 w-full h-full object-cover pointer-events-none"
             style={{ filter: 'saturate(1.2) brightness(0.5)', opacity: 0.9, objectPosition: 'center 30%' }}
