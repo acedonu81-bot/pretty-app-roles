@@ -233,7 +233,7 @@ async function buscarProfesionales(args: Record<string, unknown>, sessionId: str
   }
 
   const resumen = data.map(p =>
-    `- ${p.display_name} (${p.specialty || p.role}): ${p.zone} · ${p.hourly_rate}€/hora` +
+    `- ${p.display_name} (${p.specialty || p.role}): ${p.zone} · ${Number(p.hourly_rate) > 0 ? `${p.hourly_rate}€/hora` : 'precio a consultar (no lo tiene publicado)'}` +
     `${p.is_flash_active ? ' · disponibilidad inmediata (Flash Booking)' : ''}` +
     `${p.is_verified ? ' · verificado' : ''}: user_id: ${p.user_id}` +
     ` · perfil: https://xpeak.es/p/${p.user_id}`
