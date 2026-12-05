@@ -103,7 +103,10 @@ const AgenteVoz = () => {
       const { Conversation } = await import('@elevenlabs/client');
       const c = await Conversation.startSession({
         agentId: AGENT_ID,
-        connectionType: 'websocket',
+        // Android (5 dic 2026): por websocket el servidor oía al usuario y el
+        // agente respondía, pero en el móvil no sonaba nada. WebRTC reproduce
+        // la voz como una llamada (LiveKit), que es lo que Android sí suena.
+        connectionType: /android/i.test(navigator.userAgent) ? 'webrtc' : 'websocket',
         workletPaths: {
           rawAudioProcessor: '/voz/rawAudioProcessor.js',
           audioConcatProcessor: '/voz/audioConcatProcessor.js',
@@ -124,7 +127,8 @@ const AgenteVoz = () => {
     } catch (e) {
       conv.current = null;
       const msg = e instanceof Error ? `${e.name} ${e.message}` : String(e);
-      setError(/permission|notallowed|denied/i.test(msg)
+      // "Access denied" de dominio no autorizado no es un problema de micro.
+      setError(/NotAllowedError|Permission denied|permission/i.test(msg) && !/not authorized/i.test(msg)
         ? 'Necesito permiso para usar el micrófono. Actívalo en tu navegador y vuelve a pulsar.'
         : 'No he podido conectar. Vuelve a intentarlo en un momento.');
       setEstado('error');
