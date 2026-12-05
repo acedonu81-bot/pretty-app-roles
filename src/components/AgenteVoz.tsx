@@ -31,12 +31,12 @@ const RUTAS: Record<string, string> = {
 };
 
 const PRIMER_MENSAJE: Record<string, string> = {
-  general: '¡Hola! Soy el asistente de XPEAK. ¿Estás organizando un cumpleaños o una fiesta? Dime qué día y en qué zona y te digo quién está disponible y cuánto cuesta.',
-  mago: '¡Hola! ¿Buscas un mago para un cumpleaños? Dime la fecha y la zona y te enseño magos reales con su precio.',
-  animador: '¡Hola! ¿Buscas animador para un cumple? Dime la fecha, la zona y la edad de los niños y te digo quién puede.',
-  cumple: '¡Hola! ¿Dudas entre mago o animador para el cumple? Dime la edad de los niños, la fecha y la zona y te digo quién encaja y cuánto cuesta.',
-  dj: '¡Hola! ¿Buscas DJ para tu fiesta? Dime la fecha, la zona y el tipo de fiesta y te enseño DJs reales con su precio.',
-  blog: '¡Hola! Soy el asistente de XPEAK. ¿Estás organizando una fiesta o un evento? Dime qué necesitas, la fecha y la zona y te digo quién está disponible y cuánto cuesta.',
+  general: '¡Hola! Soy Xpeaky, el asistente de XPEAK. ¿Estás organizando un cumpleaños o una fiesta? Dime qué día y en qué zona y te digo quién está disponible y cuánto cuesta.',
+  mago: '¡Hola, soy Xpeaky! ¿Buscas un mago para un cumpleaños? Dime la fecha y la zona y te enseño magos reales con su precio.',
+  animador: '¡Hola, soy Xpeaky! ¿Buscas animador para un cumple? Dime la fecha, la zona y la edad de los niños y te digo quién puede.',
+  cumple: '¡Hola, soy Xpeaky! ¿Dudas entre mago o animador para el cumple? Dime la edad de los niños, la fecha y la zona y te digo quién encaja y cuánto cuesta.',
+  dj: '¡Hola, soy Xpeaky! ¿Buscas DJ para tu fiesta? Dime la fecha, la zona y el tipo de fiesta y te enseño DJs reales con su precio.',
+  blog: '¡Hola! Soy Xpeaky, el asistente de XPEAK. ¿Estás organizando una fiesta o un evento? Dime qué necesitas, la fecha y la zona y te digo quién está disponible y cuánto cuesta.',
 };
 
 const BOTON: Record<string, string> = {
