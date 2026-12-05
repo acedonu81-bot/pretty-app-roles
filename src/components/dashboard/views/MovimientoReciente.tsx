@@ -15,7 +15,7 @@ import { logEvent } from '@/lib/track';
 // texto dice "ya están hablando", no "contacto cerrado", que sonaba a trato hecho), y
 // cada solicitud se abre para ver lo que piden (sin datos del cliente) con la
 // invitación a Premium, que recibe las solicitudes de su zona por delante.
-type Detalle = { fecha?: string; personas?: string; horario?: string; musica?: string; evento?: string; n?: number; quien?: string };
+type Detalle = { actualizado?: string; fecha?: string; personas?: string; horario?: string; musica?: string; evento?: string; n?: number; quien?: string };
 type Fila = { tipo: 'solicitud' | 'oferta' | 'contacto'; servicio: string | null; lugar: string | null; creado: string; detalle: Detalle | null };
 
 // El servidor devuelve la ciudad solo si es grande ("Madrid") o "Cerca de Castellón
@@ -123,7 +123,10 @@ const MovimientoReciente = () => {
                 {texto}{f.lugar ? ` ${enLugar(f.lugar)}` : ''}
                 {f.detalle?.quien && <span className="ml-2 text-xs" style={{ color: DORADO }}>({f.detalle.quien})</span>}
               </span>
-              {haceCuanto(f.creado) && <span className="flex-shrink-0 text-xs" style={{ color: 'rgba(10,9,8,0.6)' }}>{haceCuanto(f.creado)}</span>}
+              {/* 5 dic 2026: en un contacto manda la última novedad, dicha como actualización, no como oferta nueva. */}
+              {f.tipo === 'contacto' && f.detalle?.actualizado && haceCuanto(f.detalle.actualizado)
+                ? <span className="flex-shrink-0 text-xs" style={{ color: '#1d4ed8' }}>actualizado {haceCuanto(f.detalle.actualizado)}</span>
+                : haceCuanto(f.creado) && <span className="flex-shrink-0 text-xs" style={{ color: 'rgba(10,9,8,0.6)' }}>{haceCuanto(f.creado)}</span>}
               {clicable && <span className="flex-shrink-0 text-[13px] font-bold" style={{ color: DORADO }}>Ver qué piden →</span>}
             </>
           );

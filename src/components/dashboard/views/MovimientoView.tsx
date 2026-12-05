@@ -82,6 +82,8 @@ function Tarjeta({ f, nivel }: { f: FilaPagina; nivel: Nivel }) {
   const musica = String(d.musica ?? '').split(/,\s*(?=[A-ZÁÉÍÓÚ])/).map(s => s.trim()).filter(Boolean);
   const nombresOcultos = f.oculto.map(k => NOMBRE_OCULTO[k]).filter(Boolean);
   const nueva = esNuevaHoy(f.creado);
+  // 5 dic 2026: la conversación que avanza no es una oferta nueva; se marca como actualizada.
+  const actualizado = f.tipo === 'contacto' && typeof d.actualizado === 'string' && new Date(d.actualizado).getTime() > new Date(f.creado).getTime() ? d.actualizado : null;
   const hablan = typeof d.n === 'number' ? d.n : null;
   const [apunte, setApunte] = useState<Apunte | null | undefined>(f.apunte);
   const [errorApunte, setErrorApunte] = useState<string | null>(null);
@@ -122,6 +124,10 @@ function Tarjeta({ f, nivel }: { f: FilaPagina; nivel: Nivel }) {
           {nueva && (
             <span className="rounded-full px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[.1em]"
               style={{ background: '#00E85C', color: '#032310', boxShadow: '0 0 12px rgba(0,232,92,.45)' }}>Nueva hoy</span>
+          )}
+          {actualizado && (
+            <span className="rounded-full px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[.1em]"
+              style={{ color: '#1d4ed8', background: 'rgba(37,99,235,.08)' }}>Actualizado {haceCuanto(actualizado)}</span>
           )}
           {(bloque === 'apuntarse' || bloque === 'candado') && (
             <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[.1em]"
