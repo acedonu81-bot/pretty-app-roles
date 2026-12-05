@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Heart, Search, Lock, BarChart3, Euro, CheckCircle, Image, X, Building2, Clock } from 'lucide-react';
+import { Heart, Search, BarChart3, Euro, CheckCircle, Image, Building2, Clock } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
@@ -19,6 +19,7 @@ const StatsTab = lazy(() => import('./empresario/StatsTab'));
 import SmartMatchWidget from '../SmartMatchWidget';
 import OfertasRelanzarBanner from '../OfertasRelanzarBanner';
 import KomvoBanner from './KomvoBanner';
+import { Tarjeta, GRUPOS_EXPLORAR } from './ExplorarView';
 
 /* ── Feed público "Empresas que contratan" ── */
 const WhoIsHiringFeed = () => {
@@ -109,9 +110,10 @@ const WhoIsHiringFeed = () => {
 
 interface EmpresarioViewProps {
   onMessage?: (userId: string, name: string) => void;
+  onNavigate?: (view: string) => void;
 }
 
-const EmpresarioView = ({ onMessage }: EmpresarioViewProps) => {
+const EmpresarioView = ({ onMessage, onNavigate }: EmpresarioViewProps) => {
   const { user } = useAuth();
   const { role, loading: profileLoading } = useProfile();
 
@@ -137,7 +139,6 @@ const EmpresarioView = ({ onMessage }: EmpresarioViewProps) => {
   }, [tabFromQuery]);
   const [pros, setPros] = useState<Pro[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
-  const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
 
   const fetchPros = useCallback(async () => {
@@ -242,7 +243,7 @@ const EmpresarioView = ({ onMessage }: EmpresarioViewProps) => {
   }
 
   const TABS = [
-    { id: 'discover'  as const, label: 'Descubrir',    icon: Search       },
+    { id: 'discover'  as const, label: 'Buscar',       icon: Search       },
     { id: 'favorites' as const, label: 'Favoritos',    icon: Heart        },
     { id: 'historial' as const, label: 'Historial',    icon: CheckCircle  },
     { id: 'gastos'    as const, label: 'Gastos',       icon: Euro         },
@@ -250,12 +251,6 @@ const EmpresarioView = ({ onMessage }: EmpresarioViewProps) => {
     { id: 'stats'     as const, label: 'Estadísticas', icon: BarChart3    },
     { id: 'benchmark' as const, label: 'Cómo pagan',   icon: Clock        },
   ];
-
-  // El filtro por is_flash_active estaba aquí además de en la query: quitarlo
-  // solo de un sitio no habría cambiado nada.
-  const filteredPros = pros.filter(p =>
-    !searchQuery || (p.display_name ?? '').toLowerCase().includes(searchQuery.toLowerCase())
-  );
 
   return (
     <div className="animate-[fadeIn_0.4s_ease]">
@@ -268,76 +263,15 @@ const EmpresarioView = ({ onMessage }: EmpresarioViewProps) => {
 
       <TarjetaMostrarMarca />
 
-      {/* Guía rápida — antes había una cifra hardcodeada ("47+ profesionales
-          activos") que no era real; sustituida por 3 pasos concretos que
-          orientan a quien entra por primera vez sin depender de ningún
-          número que pueda ser bajo o falso.
-          En móvil se apilan en vertical (sm:flex-row en desktop): en fila
-          horizontal el contenido no cabe en 390px y no había ninguna pista
-          de que hiciera falta deslizar — la mitad de los pasos quedaban
-          invisibles para quien entra desde un anuncio de TikTok/Instagram. */}
-      <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-4 px-4 py-3 rounded-xl text-xs"
-        style={{ background: 'rgba(212,175,55,0.05)', border: '1px solid rgba(212,175,55,0.12)' }}>
-        {[
-          { n: '1', t: 'Busca profesionales por zona y presupuesto' },
-          { n: '2', t: 'Contacta directamente' },
-          { n: '3', t: 'Cierra el trato directamente con él' },
-        ].map((step, i) => (
-          <div key={step.n} className="flex items-center gap-3 sm:flex-shrink-0">
-            <div className="flex items-center gap-2">
-              <span className="w-5 h-5 rounded-full flex items-center justify-center font-black text-[0.65rem] flex-shrink-0"
-                style={{ background: 'rgba(212,175,55,0.15)', color: '#8A6D0F' }}>{step.n}</span>
-              <span style={{ color: '#333', fontWeight: 600 }}>{step.t}</span>
-            </div>
-            {i < 2 && <span className="hidden sm:inline" style={{ color: 'rgba(0,0,0,0.15)' }}>→</span>}
-          </div>
-        ))}
-      </div>
-
-      {/* Colaboración XPEAK × Komvo (3 dic 2026): el organizador es quien más
-          necesita local y en su panel no aparecía Komvo. La web de Komvo no se
-          puede incrustar (X-Frame-Options: SAMEORIGIN), así que va el banner,
-          que abre Komvo en otra pestaña y se mide aparte con su origen. */}
-      <KomvoBanner origen="panel_empresario" className="mb-5" />
-
-      {/* Private hiring — coming soon */}
-      <div className="glass-panel p-4 mb-5 flex items-center justify-between" style={{ border: '1px solid rgba(212,175,55,0.15)' }}>
-        <div className="flex items-center gap-3">
-          <Lock size={16} style={{ color: '#3d3d4e' }} />
-          <div>
-            <div className="flex items-center gap-2">
-              <p className="text-xs font-bold">Contrataciones Privadas</p>
-              <span className="flex items-center gap-1 text-[0.75rem] font-bold px-1.5 py-0.5 rounded-full"
-                style={{ background: 'rgba(212,175,55,0.08)', border: '1px solid rgba(212,175,55,0.2)', color: '#8A6D0F' }}>
-                <Clock size={9} /> Próximamente
-              </span>
-            </div>
-            <p className="text-[0.75rem] text-muted-foreground">Tus contrataciones no serán visibles para otros usuarios.</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Search bar */}
-      <div className="relative mb-4">
-        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: '#3d3d4e' }} />
-        <input
-          value={searchQuery}
-          onChange={e => setSearchQuery(e.target.value)}
-          placeholder="Buscar profesional por nombre..."
-          className="nightlife-input w-full text-base sm:text-sm"
-          style={{ paddingLeft: '2.25rem' }}
-        />
-        {searchQuery && (
-          <button onClick={() => setSearchQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2">
-            <X size={14} style={{ color: '#3d3d4e' }} />
-          </button>
-        )}
-      </div>
-
-      {/* Tabs — en móvil una sola fila deslizable (antes flex-wrap apilaba los 8
-          tabs en 3-4 filas y comía media pantalla en 390px); en sm+ vuelven a
-          envolverse porque ahí sí caben. scrollbar-hide + scroll-px para que el
-          tab activo no quede pegado al borde al deslizar. */}
+      {/* Rediseño 5 dic 2026 (pedido de Daniel): el panel se ve como el
+          dashboard normal. Arriba el filtro de siempre ("Encontrar profesional
+          ideal"), abierto; si lo aplica, las tarjetas de profesionales salen
+          justo debajo del filtro y encima de las fichas. Debajo, las fichas de
+          categoría de Explorar. Las herramientas del organizador (favoritos,
+          historial, gastos...) quedan en una fila de pestañas compacta.
+          Fuera: la guía de 3 pasos, el aviso "Contrataciones privadas
+          (próximamente)" y el listado largo de Descubrir, que eran lo que
+          hacía el panel desordenado. */}
       <div className="flex gap-2 mb-5 flex-nowrap overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible"
         style={{ scrollPaddingInline: '1rem', WebkitOverflowScrolling: 'touch' }}>
         {TABS.map(t => (
@@ -346,7 +280,7 @@ const EmpresarioView = ({ onMessage }: EmpresarioViewProps) => {
             style={{
               background: tab === t.id ? 'rgba(212,175,55,0.12)' : 'rgba(0,0,0,0.03)',
               border: `1px solid ${tab === t.id ? 'rgba(212,175,55,0.3)' : 'var(--nightlife-border)'}`,
-              color: tab === t.id ? '#D4AF37' : '#3d3d4e',
+              color: tab === t.id ? '#8A6D0F' : '#3d3d4e',
             }}>
             <t.icon size={13} /> {t.label}
             {t.id === 'favorites' && favorites.length > 0 && (
@@ -356,20 +290,38 @@ const EmpresarioView = ({ onMessage }: EmpresarioViewProps) => {
         ))}
       </div>
 
+      {tab === 'discover' && (
+        <>
+          <SmartMatchWidget onMessage={onMessage} defaultExpanded />
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3 lg:grid-cols-4">
+            {GRUPOS_EXPLORAR.map(grupo => (
+              <div key={grupo.titulo} className="contents">
+                <h3 className="col-span-full mb-1 mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider first:mt-0" style={{ color: 'var(--gold-on-light, #7a6216)' }}>
+                  <span className="h-4 w-1 flex-shrink-0 rounded-full" style={{ background: 'linear-gradient(180deg,#D4AF37,#B8941E)' }} />
+                  {grupo.titulo}
+                </h3>
+                {grupo.items.filter(item => item.id !== 'local_eventos').map(item => (
+                  <Tarjeta key={item.id + item.view} item={item} onNavigate={onNavigate} />
+                ))}
+                {grupo.items.some(item => item.id === 'local_eventos') && <KomvoBanner origen="panel_empresario" />}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
       {tab === 'stats'     && <Suspense fallback={<p className="text-sm text-muted-foreground animate-pulse">Cargando estadísticas…</p>}><StatsTab pros={pros} favorites={favorites} /></Suspense>}
       {tab === 'media'     && <MediaTab />}
       {tab === 'benchmark' && <BenchmarkTab />}
       {tab === 'historial' && <HistorialTab />}
       {tab === 'gastos'    && <GastosTab />}
-      {tab === 'discover' && <SmartMatchWidget onMessage={onMessage} />}
-      {(tab === 'discover' || tab === 'favorites') && (
+      {tab === 'favorites' && (
         <DiscoverTab
-          pros={filteredPros}
+          pros={pros}
           favorites={favorites}
           onToggleFavorite={toggleFavorite}
           onExportCSV={exportCSV}
           onMessage={onMessage}
-          showFavoritesOnly={tab === 'favorites'}
+          showFavoritesOnly
           loading={loading}
         />
       )}

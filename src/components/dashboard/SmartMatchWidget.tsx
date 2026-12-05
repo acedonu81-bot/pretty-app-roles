@@ -68,10 +68,12 @@ const MatchCard = ({ m, onContact }: { m: MatchedProfessional; onContact: (userI
 interface Props {
   onViewProfile?: (userId: string) => void;
   onMessage?: (userId: string, name: string) => void;
+  /** Panel empresario (5 dic 2026): el filtro es la puerta de entrada, va abierto. */
+  defaultExpanded?: boolean;
 }
 
-const SmartMatchWidget = ({ onViewProfile, onMessage }: Props) => {
-  const [expanded, setExpanded] = useState(false);
+const SmartMatchWidget = ({ onViewProfile, onMessage, defaultExpanded = false }: Props) => {
+  const [expanded, setExpanded] = useState(defaultExpanded);
   const [role, setRole] = useState('dj');
   const [city, setCity] = useState('');
   const [eventDate, setEventDate] = useState('');
@@ -158,13 +160,22 @@ const SmartMatchWidget = ({ onViewProfile, onMessage }: Props) => {
           )}
 
           {!loading && results.length > 0 && (
-            <div className="flex flex-col gap-2">
-              <p className="text-xs font-bold mb-1" style={{ color: '#333' }}>
-                {results.length} profesionales recomendados
-              </p>
-              {results.map(m => (
-                <MatchCard key={m.user_id} m={m} onContact={handleContact} />
-              ))}
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <p className="text-xs font-bold" style={{ color: '#333' }}>
+                  {results.length} profesionales recomendados
+                </p>
+                <button onClick={() => setQuery(null)} className="text-xs font-bold underline" style={{ color: '#8A6D0F' }}>
+                  Limpiar búsqueda
+                </button>
+              </div>
+              {/* En rejilla: en escritorio la lista de una columna dejaba
+                  media pantalla vacía (ver feedback de ancho en escritorio). */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                {results.map(m => (
+                  <MatchCard key={m.user_id} m={m} onContact={handleContact} />
+                ))}
+              </div>
             </div>
           )}
         </div>

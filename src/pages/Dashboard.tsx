@@ -785,7 +785,7 @@ const DashboardPanel = () => {
       case 'legal-cookies': return <LegalView document="cookies" />;
       case 'legal-eliminar-cuenta': return <LegalView document="eliminar-cuenta" />;
       case 'legal-soporte': return <LegalView document="soporte" />;
-      case 'empresario': return <EmpresarioView onMessage={handleMessage} />;
+      case 'empresario': return <EmpresarioView onMessage={handleMessage} onNavigate={nav} />;
       case 'messages': return <MessagesView initialUserId={messagesTarget?.userId} initialName={messagesTarget?.name} />;
       case 'feed': return <ComunicadosView onNavigate={handleViewChange} filtroInicial="siguiendo" />;
       case 'calendar':   return <CalendarView />;
