@@ -77,6 +77,8 @@ const AgenteVoz = () => {
   const [error, setError] = useState('');
   const [ultimo, setUltimo] = useState('');
   const [silenciado, setSilenciado] = useState(false);
+  const [conVideo, setConVideo] = useState(false);
+  const [saludo, setSaludo] = useState(false);
   const conv = useRef<Conversation | null>(null);
   const arrancando = useRef(false);
 
@@ -88,6 +90,30 @@ const AgenteVoz = () => {
     setSilenciado(false);
     if (c) await c.endSession().catch(() => {});
   }, []);
+
+  // Xpeaky (6 dic 2026): primero la foto (6 KB); el vídeo del saludo llega a
+  // los 3 s para no tocar la carga, y nunca con "reducir movimiento". El
+  // bocadillo sale una vez por visita y se va solo a los 8 s.
+  useEffect(() => {
+    if (!tema) return;
+    const quieto = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const t1 = window.setTimeout(() => { if (!quieto) setConVideo(true); }, 3000);
+    // El banner de cookies tapa esta esquina: el bocadillo espera a que se
+    // haya elegido (xpeak-cookie-consent) y sale 1,5 s después.
+    let t3 = 0;
+    let vueltas = 0;
+    const iv = window.setInterval(() => {
+      try {
+        if (sessionStorage.getItem('xpeaky_saludo') || ++vueltas > 90) { window.clearInterval(iv); return; }
+        if (vueltas < 3 || !localStorage.getItem('xpeak-cookie-consent')) return;
+        window.clearInterval(iv);
+        sessionStorage.setItem('xpeaky_saludo', '1');
+        setSaludo(true);
+        t3 = window.setTimeout(() => setSaludo(false), 8000);
+      } catch { window.clearInterval(iv); }
+    }, 1000);
+    return () => { window.clearTimeout(t1); window.clearInterval(iv); window.clearTimeout(t3); };
+  }, [tema]);
 
   // Al cambiar de página o desmontar, se cuelga.
   useEffect(() => () => { void colgar(); }, [ruta, colgar]);
@@ -162,15 +188,15 @@ const AgenteVoz = () => {
           aria-live="polite"
         >
           <div className="flex items-center gap-3">
-            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full" style={{ background: 'linear-gradient(135deg,#F3D77A,#D4AF37)' }}>
-              {estado === 'hablando' && <span className="absolute inset-0 rounded-full animate-ping opacity-40" style={{ background: '#D4AF37' }} />}
+            <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full" style={{ background: '#FFFDF7', border: '2px solid #D4AF37' }}>
+              {estado === 'hablando' && <span className="absolute inset-0 rounded-full animate-ping opacity-30" style={{ background: '#D4AF37' }} />}
               {estado === 'conectando'
-                ? <Loader2 className="h-5 w-5 animate-spin" style={{ color: '#141414' }} />
-                : <Mic className="h-5 w-5" style={{ color: '#141414' }} />}
+                ? <Loader2 className="h-5 w-5 animate-spin" style={{ color: '#8B6A00' }} />
+                : <img src="/xpeaky/xpeaky.jpg" alt="Xpeaky" width={48} height={48} className="relative h-full w-full rounded-full object-cover" />}
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-bold" style={{ color: '#141414' }}>
-                {estado === 'conectando' ? 'Conectando…' : estado === 'hablando' ? 'Te está hablando' : silenciado ? 'Micrófono silenciado' : 'Te escucho…'}
+                {estado === 'conectando' ? 'Conectando…' : estado === 'hablando' ? 'Xpeaky te está hablando' : silenciado ? 'Micrófono silenciado' : 'Te escucho…'}
               </p>
               <p className="text-[11px] leading-tight" style={{ color: '#6B5A2A' }}>
                 Asistente de IA de XPEAK. Se transcribe la conversación. <a href="/privacidad" className="underline">Privacidad</a>
@@ -209,6 +235,17 @@ const AgenteVoz = () => {
         </div>
       )}
 
+      {!enLlamada && estado !== 'conectando' && saludo && (
+        <button
+          type="button"
+          onClick={() => { setSaludo(false); void empezar(); }}
+          className="ml-1 rounded-2xl rounded-bl-sm border px-3 py-2 text-left text-sm leading-snug shadow-lg animate-in fade-in slide-in-from-bottom-2"
+          style={{ background: '#FFFFFF', borderColor: '#EADFC0', color: '#141414', maxWidth: 240 }}
+        >
+          ¡Hola! Soy <b style={{ color: '#8B6A00' }}>Xpeaky</b>. ¿Me cuentas tu fiesta? Toca y habla, sin escribir nada.
+        </button>
+      )}
+
       {!enLlamada && estado !== 'conectando' && (
         <button
           type="button"
@@ -217,8 +254,17 @@ const AgenteVoz = () => {
           style={{ background: 'linear-gradient(135deg,#F3D77A,#D4AF37)', color: '#141414' }}
           aria-label="Hablar con el asistente de voz de XPEAK"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full" style={{ background: '#FFFDF7' }}>
-            <Mic className="h-5 w-5" style={{ color: '#8B6A00' }} />
+          <span className="relative -my-3 -ml-1 flex h-14 w-14 shrink-0 overflow-hidden rounded-full shadow-md" style={{ background: '#FFFDF7', border: '2px solid #FFFDF7' }}>
+            <img src="/xpeaky/xpeaky.jpg" alt="" width={56} height={56} className="h-full w-full object-cover" />
+            {conVideo && (
+              <video
+                src="/xpeaky/xpeaky-saludo.mp4"
+                poster="/xpeaky/xpeaky.jpg"
+                autoPlay muted loop playsInline preload="auto"
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            )}
           </span>
           <span className="text-sm font-bold whitespace-nowrap">{BOTON[tema] ?? '¿Te ayudo con tu fiesta?'}</span>
         </button>
