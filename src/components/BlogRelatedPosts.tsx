@@ -1,4 +1,33 @@
 import { BLOG_POSTS } from '@/data/blogPosts';
+import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
+
+// Banner XPEAK × Komvo en el blog (5 dic 2026): sale en todos los artículos
+// que cargan este bloque, salvo:
+//  - los que ya lo llevan dentro del propio artículo (no duplicar);
+//  - los de otras ciudades: el banner dice "locales en Madrid";
+//  - los de "cómo trabajar de…" o "conseguir clientes" de oficios que no
+//    montan fiestas (sí se queda en los de DJ, RRPP y promotores).
+const KOMVO_YA_INCLUIDO = new Set([
+  '/blog/dj-para-comunion-precio',
+  '/blog/dj-para-fiesta-privada-precio',
+  '/blog/dj-para-cumpleanos-precio',
+  '/blog/locales-para-eventos-madrid',
+  '/blog/como-organizar-fiesta-de-empresa',
+  '/blog/despedida-de-soltera-madrid-cuanto-cuesta',
+  '/blog/mejores-plataformas-contratar-dj-espana',
+  '/blog/donde-contratar-animador-mago-cumpleanos',
+]);
+const OTRAS_CIUDADES = new Set(('albacete alicante avila badalona benalmadena benidorm bilbao castellon cordoba coruna ' +
+  'elche denia estepona gandia barcelona caceres granada girona cuenca ibiza jerez fuengirola hospitalet lleida ' +
+  'logrono palmas gijon manresa marbella huesca murcia oviedo mataro sabadell palma malaga santander santiago ' +
+  'salamanca sitges tarragona segovia pamplona toledo torremolinos tenerife sebastian valladolid vigo torrevieja ' +
+  'sevilla vitoria terrassa valencia zaragoza almeria badajoz burgos cadiz huelva jaen leon mallorca').split(' '));
+const SIN_KOMVO = /como-trabajar-de-(?!rrpp)|conseguir-clientes|conseguir-eventos-(food-truck|catering)|llenar-local/;
+
+export function muestraKomvo(slug: string): boolean {
+  if (KOMVO_YA_INCLUIDO.has(slug) || SIN_KOMVO.test(slug)) return false;
+  return !slug.replace(/^\/blog\//, '').split('-').some(t => OTRAS_CIUDADES.has(t));
+}
 
 interface BlogRelatedPostsProps {
   currentSlug: string;
@@ -12,9 +41,13 @@ export default function BlogRelatedPosts({ currentSlug, tag }: BlogRelatedPostsP
 
   // Páginas de boda (DJ por ciudad, coste, música): empujan la landing "DJ para bodas".
   const esBoda = currentSlug.includes('boda') || tag === 'Bodas';
-  if (related.length === 0 && !esBoda) return null;
+  const komvo = muestraKomvo(currentSlug);
+  if (related.length === 0 && !esBoda && !komvo) return null;
 
   return (
+    <>
+    {komvo && <div className="my-10"><KomvoBanner origen="blog" /></div>}
+    {(related.length > 0 || esBoda) && (
     <section className="my-10">
       <h2 className="text-lg font-black mb-4" style={{ color: '#161412' }}>También te puede interesar</h2>
       {esBoda && (
@@ -36,5 +69,7 @@ export default function BlogRelatedPosts({ currentSlug, tag }: BlogRelatedPostsP
         ))}
       </div>
     </section>
+    )}
+    </>
   );
 }

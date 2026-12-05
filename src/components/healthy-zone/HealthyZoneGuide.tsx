@@ -6,6 +6,8 @@ import HZNav from './HZNav';
 import HZIcon from './HZIcon';
 import HZLeadForm from './HZLeadForm';
 import HZMatchCard from './HZMatchCard';
+import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
+import { muestraKomvo } from '@/components/BlogRelatedPosts';
 
 // Plantilla común de las guías de la Healthy Zone (datos en src/data/healthyZone.ts).
 export default function HealthyZoneGuide({ slug }: { slug: string }) {
@@ -135,6 +137,8 @@ export default function HealthyZoneGuide({ slug }: { slug: string }) {
               ))}
             </div>
           </section>
+
+          {muestraKomvo(g.slug) && <KomvoBanner origen="blog" />}
         </main>
 
         <section className="max-w-6xl mx-auto px-4 sm:px-10 pb-16 flex flex-col gap-6">

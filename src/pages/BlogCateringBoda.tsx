@@ -5,6 +5,7 @@ import BlogScrollCTA from '@/components/BlogScrollCTA';
 import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
+import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
 const article = { '@context': 'https://schema.org', '@type': 'Article', headline: '¿Cuánto cuesta el catering de una boda? Precio por persona en España (2026)', description: 'Guía de precios del catering para bodas en España. Coste por persona según menú, formato y número de invitados. Todo lo que incluye y cómo negociar.', datePublished: '2026-05-04',
@@ -119,6 +120,7 @@ export default function BlogCateringBoda() {
                   <BlogEmailCapture variant="presupuestos" intent="contratar-staff" articlePath="/blog/catering-boda-precio-por-persona" />
 </main>
         <DJResourcesAffiliate role="catering" />
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 my-10"><KomvoBanner origen="blog" /></div>
         <BlogAuthor />
         <BlogShare />
         <CtaProfesional slug="catering" origen="blog" />
