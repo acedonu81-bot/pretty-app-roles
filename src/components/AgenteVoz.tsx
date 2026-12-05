@@ -188,11 +188,26 @@ const AgenteVoz = () => {
           aria-live="polite"
         >
           <div className="flex items-center gap-3">
-            <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full" style={{ background: '#FFFDF7', border: '2px solid #D4AF37' }}>
-              {estado === 'hablando' && <span className="absolute inset-0 rounded-full animate-ping opacity-30" style={{ background: '#D4AF37' }} />}
-              {estado === 'conectando'
-                ? <Loader2 className="h-5 w-5 animate-spin" style={{ color: '#8B6A00' }} />
-                : <img src="/xpeaky/xpeaky.jpg" alt="Xpeaky" width={48} height={48} className="relative h-full w-full rounded-full object-cover" />}
+            {/* Xpeaky en bucle (6 dic 2026): mueve boca y manos mientras el
+                agente habla y escucha atento mientras habla el usuario. Los dos
+                vídeos se cargan a la vez y se cambia con fundido. */}
+            <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full" style={{ background: '#FFFDF7', border: '2px solid #D4AF37' }}>
+              <img src="/xpeaky/xpeaky.jpg" alt="Xpeaky" width={80} height={80} className="absolute inset-0 h-full w-full object-cover" />
+              {(['hablando', 'escuchando'] as const).map((modo) => (
+                <video
+                  key={modo}
+                  src={`/xpeaky/xpeaky-${modo}.mp4`}
+                  autoPlay muted loop playsInline preload="auto"
+                  aria-hidden="true"
+                  className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300"
+                  style={{ opacity: (estado === modo || (modo === 'escuchando' && estado === 'conectando')) ? 1 : 0 }}
+                />
+              ))}
+              {estado === 'conectando' && (
+                <span className="absolute inset-0 flex items-center justify-center" style={{ background: 'rgba(255,253,247,.45)' }}>
+                  <Loader2 className="h-6 w-6 animate-spin" style={{ color: '#8B6A00' }} />
+                </span>
+              )}
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-bold" style={{ color: '#141414' }}>
