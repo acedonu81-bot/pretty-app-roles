@@ -19,6 +19,9 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "elevenlabs-audio-unlock": [
+        "./node_modules/@elevenlabs/client/dist/platform/web/audioUnlock"
       ]
     },
     "skipLibCheck": true,

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Mic, MicOff, PhoneOff, Loader2 } from 'lucide-react';
 import type { Conversation } from '@elevenlabs/client';
+import { unlockIosAudioForSession } from 'elevenlabs-audio-unlock';
 
 /**
  * Asistente de voz de XPEAK (ElevenLabs), piloto aprobado el 4 dic 2026
@@ -13,6 +14,12 @@ import type { Conversation } from '@elevenlabs/client';
  *
  * El SDK (@elevenlabs/client) se importa solo al pulsar, y los worklets de
  * audio se sirven desde /voz/ para no depender de CDNs ni abrir la CSP.
+ *
+ * iPhone (5 dic 2026): en móvil no se oía. iOS solo deja sonar el audio si se
+ * desbloquea dentro del toque, y el SDK lo hace al cargarse; como lo cargamos
+ * al pulsar, llegaba tarde y el AudioContext se quedaba en pausa. Ahora se
+ * desbloquea antes del primer await con el mismo módulo del SDK, que luego
+ * reutiliza ese AudioContext.
  */
 const AGENT_ID = 'agent_6901m90kcsyaebq881rz1c2r6avp';
 
@@ -88,6 +95,8 @@ const AgenteVoz = () => {
   const empezar = useCallback(async () => {
     if (!tema || conv.current || arrancando.current) return;
     arrancando.current = true;
+    // Antes de cualquier await: tiene que ocurrir dentro del toque.
+    unlockIosAudioForSession();
     setEstado('conectando');
     setError('');
     try {

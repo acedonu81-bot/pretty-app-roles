@@ -46,6 +46,13 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
           // own content could paint. Leaving them unbundled lets each one
           // fall into the chunk of whichever page actually imports it
           // (ContractView already lazy-loads html2pdf.js itself).
+          // Desbloqueo de audio de iPhone (5 dic 2026): módulo diminuto que el
+          // botón del asistente llama en el mismo toque. Fuera del paquete
+          // grande, y compartido con el SDK para que reutilice el audio ya
+          // desbloqueado.
+          if (/@elevenlabs\/client\/dist\/platform\/web\/(audioUnlock|compatibility)\.js$/.test(id)) {
+            return 'voz-desbloqueo';
+          }
           // SDK de voz de ElevenLabs: solo se descarga al pulsar el botón del asistente.
           if (id.includes('@elevenlabs/') || id.includes('livekit-client')) {
             return 'voz-elevenlabs';
@@ -73,6 +80,8 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      // Ver manualChunks y src/components/AgenteVoz.tsx.
+      "elevenlabs-audio-unlock": path.resolve(__dirname, "./node_modules/@elevenlabs/client/dist/platform/web/audioUnlock.js"),
       "sonner": path.resolve(__dirname, "./src/lib/sonner-shim.ts"),
     },
     dedupe: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime"],
