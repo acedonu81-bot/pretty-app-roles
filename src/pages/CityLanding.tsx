@@ -14,6 +14,8 @@ import { ROLE_MAP } from '@/lib/rolesPorCategoria';
 import { precioValido, usePrecioReal, esPreguntaPrecio, respuestaPrecio, valorPrecio, type EstadPrecio } from '@/lib/precioReal';
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
+import BarraPedirMovil from '@/components/BarraPedirMovil';
+import { esTraficoAds } from '@/lib/traficoAds';
 // Sin foto no se publica, retroactivo desde el 16 sep 2026 (ver
 // DirectorioPublico.tsx para el motivo).
 const gateNoPhoto = <T extends { photo_url: string | null }>(rows: T[]): T[] =>
@@ -891,6 +893,12 @@ export default function CityLanding() {
   const dirPropio = pathname.split('/')[1]?.replace('contratar-', '') ?? 'dj';
   const dirSlug = useDirectorioConInventario(dirPropio === 'peluqueria' ? 'maquillaje' : dirPropio);
   const [pedir, setPedir] = useState(false);
+  // Auditoría de Ads (5 dic 2026): con tráfico de pago no se ofrecen salidas que no
+  // sean pedir; y de los 34 DJs se enseñan 9 hasta que la persona pide ver más
+  // (con todos, entre el botón de arriba y el siguiente había 17.000 px en el móvil).
+  const [ads] = useState(esTraficoAds);
+  const [verTodos, setVerTodos] = useState(false);
+  const DJS_VISIBLES = 9;
 
   const cityData = ciudad ? CITIES[ciudad.toLowerCase()] : null;
   if (!cityData) {
@@ -994,18 +1002,28 @@ export default function CityLanding() {
         <script type="application/ld+json">{JSON.stringify(breadcrumbData)}</script>
       </Helmet>
 
-      <div className="min-h-screen" style={{ background: '#FFFFFF', color: '#111' }}>
+      <div className={`min-h-screen ${completa ? 'pb-24 sm:pb-0' : ''}`} style={{ background: '#FFFFFF', color: '#111' }}>
 
         <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
           <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
           <div className="flex items-center gap-3 sm:gap-4">
             <a href="/blog" className="text-xs font-bold hidden sm:block transition-opacity hover:opacity-70" style={{ color: '#374151' }}>Blog</a>
             <a href="/precios" className="text-xs font-bold hidden sm:block transition-opacity hover:opacity-70" style={{ color: '#374151' }}>Precios</a>
+            {/* En las páginas donde se puede pedir (DJ), el botón de arriba es pedir:
+                "Unirse" es para profesionales y competía con el objetivo de la página. */}
+            {completa ? (
+              <button type="button" onClick={() => setPedir(true)}
+                className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
+                style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+                Pedir DJ
+              </button>
+            ) : (
             <a href="/auth?mode=register"
               className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
               style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
               Unirse
             </a>
+            )}
           </div>
         </nav>
 
@@ -1037,9 +1055,13 @@ export default function CityLanding() {
             </div>
           )}
           {completa ? (
+            ads ? (
+              <p className="text-xs" style={{ color: '#4b5563' }}>Gratis y sin compromiso: te contestan los DJs que tienen la fecha libre.</p>
+            ) : (
             <p className="text-xs" style={{ color: '#4b5563' }}>
               ¿Eres sala o empresa? <a href="/auth?mode=register&role=empresario" style={{ color: '#8B6A00', fontWeight: 700 }}>Publica una oferta</a>
             </p>
+            )
           ) : (
           <div className="flex flex-col sm:flex-row gap-3">
             <a href="/auth?mode=register&role=empresario"
@@ -1089,7 +1111,10 @@ export default function CityLanding() {
               st
                 ? { label: `Precio por hora en ${cityData.ciudad}`, value: valorPrecio(st), icon: <Star size={16} />, tono: '#8B6A00' }
                 : { label: `Precio ${catData.keyword} en ${cityData.ciudad}`, value: valorPrecio(st), icon: <Star size={16} />, tono: '#8B6A00' },
-              { label: 'Flash Booking', value: ['promotores', 'azafata', 'peluqueria'].includes(categorySlug) ? 'Necesidades urgentes' : 'Aviso al momento', icon: <Zap size={16} />, tono: '#2563EB' },
+              // "Flash Booking" no le dice nada a quien busca un DJ para su fiesta.
+              completa
+                ? { label: 'Cómo funciona', value: 'Te contestan los DJs libres', icon: <Zap size={16} />, tono: '#2563EB' }
+                : { label: 'Flash Booking', value: ['promotores', 'azafata', 'peluqueria'].includes(categorySlug) ? 'Necesidades urgentes' : 'Aviso al momento', icon: <Zap size={16} />, tono: '#2563EB' },
               { label: 'Contrato', value: 'Opcional', icon: <Shield size={16} />, tono: '#059669' },
             ].map(s => (
               <div key={s.label} className="flex items-center gap-3">
@@ -1120,7 +1145,16 @@ export default function CityLanding() {
                 <p className="text-sm mb-6" style={{ color: '#5b6472' }}>
                   Profesionales verificados activos en XPEAK. Contacto directo, sin intermediarios.
                 </p>
-                <ProfGrid profs={professionals} detalle={completa} />
+                <ProfGrid profs={completa && !verTodos ? professionals.slice(0, DJS_VISIBLES) : professionals} detalle={completa} />
+                {completa && !verTodos && professionals.length > DJS_VISIBLES && (
+                  <div className="text-center mt-6">
+                    <button type="button" onClick={() => setVerTodos(true)}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm"
+                      style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)', color: '#111' }}>
+                      Ver los {professionals.length - DJS_VISIBLES} DJs restantes <ArrowRight size={14} />
+                    </button>
+                  </div>
+                )}
               </>
             ) : (
               <>
@@ -1227,6 +1261,7 @@ export default function CityLanding() {
 
         <FooterPublic />
       </div>
+      {completa && !pedir && <BarraPedirMovil texto={`Pide DJ en ${cityData.ciudad}`} onPedir={() => setPedir(true)} />}
       {pedir && (
         <Suspense fallback={null}>
           <ParticularRequestModal onClose={() => setPedir(false)} inicial={{ service: 'DJ', location: cityData.ciudad }} />

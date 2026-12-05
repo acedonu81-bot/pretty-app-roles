@@ -1,6 +1,7 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { esTraficoAds } from '@/lib/traficoAds';
 
 /**
  * Botón "Volver" global (14 oct 2026: el usuario vio que las bases del
@@ -23,6 +24,8 @@ export default function BarraVolver() {
   const { user } = useAuth();
   if (SIN_BARRA.includes(pathname.replace(/\/+$/, '') || '/')) return null;
   if (CON_VOLVER_PROPIO.some(prefijo => pathname.startsWith(prefijo))) return null;
+  // Quien llega de un anuncio no viene de ninguna página nuestra: "Volver" lo saca.
+  if (esTraficoAds()) return null;
 
   const volver = () => {
     const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;

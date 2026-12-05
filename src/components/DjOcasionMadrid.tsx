@@ -22,6 +22,18 @@ import { ProfGrid, useCityProfessionals } from '@/pages/CityLanding';
 import { estadisticasPrecio, precioValido, usePrecioReal } from '@/lib/precioReal';
 
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
+import BarraPedirMovil from '@/components/BarraPedirMovil';
+
+// Estilos que piden las fiestas particulares (cumpleaños, bodas, comuniones): los DJs
+// que los ponen van primero. Antes salían en orden al azar DJs de club (afro house a
+// 150 €/h) delante de los de comercial y remember (auditoría de Ads, 5 dic 2026).
+const ESTILOS_FIESTA = /comercial|top 40|hits|remember|pachanga|reggaet|latino|salsa|bachata|pop|80|90|disco/i;
+// Solo los 3 primeros estilos, que son los que se ven en la tarjeta.
+const encajaFiesta = (estilos?: string[] | null) => (estilos ?? []).slice(0, 3).filter(e => ESTILOS_FIESTA.test(e)).length;
+// En la página se ven estos; el resto, en /contratar-dj/madrid. Con 24 tarjetas el
+// segundo botón de pedir quedaba a 12.600 px en el móvil.
+const DJS_VISIBLES = 6;
+const hoyYmd = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
 
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
@@ -210,6 +222,9 @@ const caja = { background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }
 export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
   const o = DJ_OCASIONES[ocasion];
   const [pedir, setPedir] = useState(false);
+  // "¿Qué día es?" en la cabecera: elegir la fecha es un primer paso que cuesta poco
+  // y abre el formulario con ella ya puesta.
+  const [fecha, setFecha] = useState('');
   const { profs, loaded } = useCityProfessionals('Madrid', 'dj');
   // Las tarifas salen de la función tarifas_publicas (sin cuentas propias ni demo).
   // En el prerender esa llamada no corre, así que el HTML lleva la cuenta hecha con
@@ -219,9 +234,10 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
   const precio = st ? `${st.p25 * o.horas}-${st.p75 * o.horas} €` : null;
   const faqs = o.faqs(precio);
   // Primero los que tienen precio y estilos: es lo que vino a ver quien contrata.
+  const completo = (p: typeof profs[number]) => Number(precioValido(p.precioHora) && !!p.estilos?.length);
   const djs = [...profs]
-    .sort((a, b) => Number(precioValido(b.precioHora) && !!b.estilos?.length) - Number(precioValido(a.precioHora) && !!a.estilos?.length))
-    .slice(0, 24);
+    .sort((a, b) => completo(b) - completo(a) || encajaFiesta(b.estilos) - encajaFiesta(a.estilos))
+    .slice(0, DJS_VISIBLES);
   const canonical = `https://xpeak.es/${o.slug}/contratar-dj`;
   const titulo = `${o.titulo} | XPEAK`;
   const otras = Object.values(DJ_OCASIONES).filter(x => x.slug !== o.slug);
@@ -262,7 +278,7 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
         <script type="application/ld+json">{JSON.stringify(migas)}</script>
       </Helmet>
 
-      <div className="min-h-screen" style={{ background: '#FFFFFF', color: '#111' }}>
+      <div className="min-h-screen pb-24 sm:pb-0" style={{ background: '#FFFFFF', color: '#111' }}>
         <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
           <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
           <div className="flex items-center gap-3 sm:gap-4">
@@ -281,6 +297,15 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8">
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">{o.h1}</h1>
           <p className="text-base sm:text-lg mb-7 max-w-3xl leading-relaxed" style={{ color: '#374151' }}>{o.intro}</p>
+          <label className="block max-w-sm mb-3">
+            <span className="text-xs font-bold uppercase tracking-wide block mb-1" style={{ color: '#222' }}>¿Qué día es?</span>
+            <input type="date" value={fecha} min={hoyYmd()}
+              // Se abre al soltar el campo, no en cada cambio: en el iPhone la rueda de
+              // la fecha dispara cambios mientras se gira.
+              onChange={e => setFecha(e.target.value)}
+              onBlur={() => { if (fecha) setPedir(true); }}
+              className="w-full px-3 py-3 rounded-xl text-base outline-none" style={{ ...caja, color: '#111' }} />
+          </label>
           <div className="flex flex-col sm:flex-row gap-3">
             <button type="button" onClick={() => setPedir(true)} className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-black text-sm" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
               <Zap size={15} /> {o.cta}
@@ -289,7 +314,7 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
               Ver DJs y precios <ArrowRight size={14} />
             </a>
           </div>
-          <p className="text-xs mt-3" style={{ color: '#6b7280' }}>Pedirlo no te compromete a nada: te contestan los DJs que tienen la fecha libre.</p>
+          <p className="text-xs mt-3" style={{ color: '#6b7280' }}>Gratis y sin compromiso: te contestan los DJs que tienen la fecha libre.</p>
         </section>
 
         <section className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
@@ -329,7 +354,7 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
           {djs.length > 0 ? <ProfGrid profs={djs} detalle /> : <p className="text-sm" style={{ color: '#6b7280' }}>Cargando DJs…</p>}
           <div className="text-center mt-6">
             <a href="/contratar-dj/madrid" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>
-              Ver todos los DJs de Madrid <ArrowRight size={14} />
+              Ver los {profs.length} DJs de Madrid <ArrowRight size={14} />
             </a>
           </div>
         </section>
@@ -389,9 +414,11 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
         <FooterPublic />
       </div>
 
+      {!pedir && <BarraPedirMovil texto={o.cta} onPedir={() => setPedir(true)} />}
+
       {pedir && (
         <Suspense fallback={null}>
-          <ParticularRequestModal onClose={() => setPedir(false)} inicial={{ service: 'DJ', location: 'Madrid', eventType: o.tipoEvento }} />
+          <ParticularRequestModal onClose={() => setPedir(false)} inicial={{ service: 'DJ', location: 'Madrid', eventType: o.tipoEvento, date: fecha || undefined }} />
         </Suspense>
       )}
     </>
