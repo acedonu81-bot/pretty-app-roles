@@ -81,12 +81,12 @@ export interface ParticularRequestProps {
   // Para medir desde dónde llega la solicitud (p. ej. /auth) sin tocar la fila.
   onEnviado?: () => void;
   // Para abrirlo ya rellenado desde una página concreta (p. ej. /contratar-dj/madrid).
-  inicial?: { service?: string; location?: string; eventType?: string };
+  inicial?: { service?: string; location?: string; eventType?: string; date?: string };
 }
 
 export default function ParticularRequestModal({ onClose, onEnviado, inicial }: ParticularRequestProps) {
   const [form, setForm] = useState({
-    name: '', email: '', eventType: inicial?.eventType ?? '', service: inicial?.service ?? '', date: '', location: inicial?.location ?? '',
+    name: '', email: '', eventType: inicial?.eventType ?? '', service: inicial?.service ?? '', date: inicial?.date ?? '', location: inicial?.location ?? '',
     personas: '', horario: '', budget: '', message: '', website: '', phone: '',
     // Dónde quiere los presupuestos (4 dic 2026, opción A elegida por Daniel).
     canal: 'whatsapp' as 'whatsapp' | 'email',
@@ -101,8 +101,18 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
   // Abierto desde una página de un oficio (p. ej. un anuncio de DJ, 1 dic 2026): se
   // enseña solo ese oficio con "Cambiar"; la lista completa, solo si la pide.
   const [verOficios, setVerOficios] = useState(!inicial?.service);
+  // Dos pasos (5 dic 2026, auditoría de las páginas de Google Ads): primero la fiesta,
+  // luego los datos de contacto. Con los 9 campos en una sola pantalla nadie de Ads
+  // llegó a enviar. El tipo de evento que viene de la página (p. ej. cumpleaños) no se
+  // vuelve a preguntar.
+  const [paso, setPaso] = useState<1 | 2>(1);
+  // 'Otro' (p. ej. eventos de empresa) no cuenta como fijo: ahí se deja elegir.
+  const tipoFijo = !!inicial?.eventType && inicial.eventType !== 'Otro';
+  // El aviso de "Falta…" solo sale cuando la persona ya ha tocado algo: antes salía
+  // nada más abrir, porque la ciudad viene rellena desde la página.
+  const [tocado, setTocado] = useState(false);
 
-  const set = (k: string, v: string) => setForm(f => ({ ...f, [k]: v }));
+  const set = (k: string, v: string) => { setTocado(true); setForm(f => ({ ...f, [k]: v })); };
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
   const ciudadOk = /\p{L}{3}/u.test(form.location.trim());
   // Con WhatsApp el teléfono es obligatorio; con Correo no se pide.
@@ -118,9 +128,15 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
   const organiza = form.service === SERVICIO_ORGANIZA;
   if (organiza && ciudadOk && !/madrid/i.test(form.location)) faltan.push('que el evento sea en Madrid (de momento)');
   const listo = faltan.length === 0 && ciudadOk && emailOk && phoneOk;
+  const DE_CONTACTO = ['tu nombre', 'un email o teléfono válido'];
+  const faltan1 = faltan.filter(f => !DE_CONTACTO.includes(f));
+  const faltan2 = faltan.filter(f => DE_CONTACTO.includes(f));
+  const paso1Listo = faltan1.length === 0 && ciudadOk;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    // Al pasar al 2 el aviso vuelve a esperar a que escriba: si no, salía "Falta tu nombre" nada más llegar.
+    if (paso === 1) { if (paso1Listo) { setPaso(2); setTocado(false); } return; }
     if (!listo) return;
     // Honeypot: campo oculto que un humano nunca rellena, pero un bot sí.
     if (form.website.trim()) { onClose(); return; }
@@ -152,6 +168,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
       // del clic en el anuncio. La de /solicitud-confirmada llega desde el email, a
       // menudo en otro navegador, y Ads no la puede atribuir.
       (window as any).gtag?.('event', 'solicitud_particular_enviada', { service: form.service });
+      // Conversión propia de Google Ads (5 dic 2026), la principal de la campaña.
+      (window as any).gtag?.('event', 'conversion', { send_to: 'AW-18308337697/QIu_CKfawcUdEKGgjJpE', value: 20, currency: 'EUR' });
     }
   }
 
@@ -261,21 +279,21 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
               <h3 className="text-lg font-black" style={{ color: '#111' }}>¿Qué necesitas?</h3>
             </div>
             <p className="text-xs mb-4" style={{ color: '#333' }}>
-              Sin registro ni contraseña.
+              Paso {paso} de 2 · Gratis, sin registro ni compromiso.
             </p>
 
             {/* 1. Qué necesita: botones grandes, un toque. */}
-            {!verOficios && (
+            {paso === 1 && !verOficios && (
               <div className="flex items-center justify-between gap-3 mb-4 px-3 py-3 rounded-xl"
                 style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', border: '2px solid #8A6D0F' }}>
-                <span className="text-sm font-bold" style={{ color: '#000' }}>Pides: {form.service}</span>
+                <span className="text-sm font-bold" style={{ color: '#000' }}>Pides: {form.service}{tipoFijo && form.eventType ? ` · ${form.eventType}` : ''}</span>
                 <button type="button" onClick={() => setVerOficios(true)}
                   className="text-xs font-bold underline" style={{ color: '#000' }}>
                   Cambiar
                 </button>
               </div>
             )}
-            {verOficios && (<>
+            {paso === 1 && verOficios && (<>
             <div className="grid grid-cols-2 gap-2 mb-4">
               {SERVICES.map(s => {
                 const activo = form.service === s;
@@ -309,6 +327,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
             </button>
             </>)}
 
+            {paso === 1 && (
             <div className="space-y-3">
               {/* Una columna en el móvil (3 dic 2026): a media anchura (148 px) no se
                   veía un email entero ni la fecha en Android. */}
@@ -327,6 +346,67 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
                     className={inputCls} required />
                 </div>
               </div>
+              {/* Tipo de evento, presupuesto y notas son opcionales: plegados para
+                  que el formulario no se vea largo (quien lo ve largo se va). */}
+              {!tipoFijo && (
+              <div>
+                <label className={labelCls} style={{ color: '#222' }}>Tipo de evento *</label>
+                <select value={form.eventType} onChange={e => set('eventType', e.target.value)}
+                  className={`${inputCls} appearance-none`} required>
+                  <option value="">Elige el tipo de evento</option>
+                  {EVENT_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
+                </select>
+              </div>
+              )}
+              {PIDE_MUSICA(form.service) && (
+                <div>
+                  <label className={labelCls} style={{ color: '#222' }}>¿Qué música quieres? * <span className="normal-case font-medium" style={{ color: '#555' }}>(hasta 3)</span></label>
+                  <div className="flex flex-wrap gap-2">
+                    {ESTILOS_MUSICA.map(e => {
+                      const activo = musica.includes(e);
+                      return (
+                        <button key={e} type="button" aria-pressed={activo} onClick={() => { setTocado(true); setMusica(m => alternarEstilo(m, e)); }}
+                          className="px-3 py-2 rounded-full text-xs font-bold"
+                          style={{ background: activo ? '#D4AF37' : '#FFFFFF', color: '#111', border: `1.5px solid ${activo ? '#8B6A00' : 'rgba(0,0,0,0.15)'}` }}>
+                          {e}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="text-xs mt-1.5" style={{ color: '#555' }}>Se lo mandamos a los DJs de tu ciudad que ponen ese estilo.</p>
+                </div>
+              )}
+              <CamposPersonasHorario personas={form.personas} horario={form.horario}
+                onPersonas={v => set('personas', v)} onHorario={v => set('horario', v)} />
+              <details className="rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.1)' }}>
+                <summary className="px-3 py-2.5 text-xs font-bold cursor-pointer select-none" style={{ color: '#222' }}>
+                  Añadir más detalles (opcional)
+                </summary>
+                <div className="px-3 pb-3 space-y-3">
+                  <div>
+                    <label className={labelCls} style={{ color: '#222' }}>Presupuesto aproximado</label>
+                    <select value={form.budget} onChange={e => set('budget', e.target.value)}
+                      className={`${inputCls} appearance-none`}>
+                      <option value="">Sin indicar</option>
+                      {BUDGETS.map(b => <option key={b} value={b}>{b}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label className={labelCls} style={{ color: '#222' }}>Algo más</label>
+                    <textarea value={form.message} onChange={e => set('message', e.target.value.slice(0, 600))}
+                      rows={3} placeholder="Número de invitados, horario, estilo de música..."
+                      className={`${inputCls} resize-none`} />
+                  </div>
+                </div>
+              </details>
+            </div>
+            )}
+
+            {paso === 2 && (
+            <div className="space-y-3">
+              <button type="button" onClick={() => setPaso(1)} className="text-xs font-bold underline" style={{ color: '#8B6A00' }}>
+                ← Cambiar los datos de la fiesta
+              </button>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className={labelCls} style={{ color: '#222' }}>Tu nombre *</label>
@@ -368,58 +448,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
                 </div>
               )}
 
-              {/* Tipo de evento, presupuesto y notas son opcionales: plegados para
-                  que el formulario no se vea largo (quien lo ve largo se va). */}
-              <div>
-                <label className={labelCls} style={{ color: '#222' }}>Tipo de evento *</label>
-                <select value={form.eventType} onChange={e => set('eventType', e.target.value)}
-                  className={`${inputCls} appearance-none`} required>
-                  <option value="">Elige el tipo de evento</option>
-                  {EVENT_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
-                </select>
-              </div>
-              {PIDE_MUSICA(form.service) && (
-                <div>
-                  <label className={labelCls} style={{ color: '#222' }}>¿Qué música quieres? * <span className="normal-case font-medium" style={{ color: '#555' }}>(hasta 3)</span></label>
-                  <div className="flex flex-wrap gap-2">
-                    {ESTILOS_MUSICA.map(e => {
-                      const activo = musica.includes(e);
-                      return (
-                        <button key={e} type="button" aria-pressed={activo} onClick={() => setMusica(m => alternarEstilo(m, e))}
-                          className="px-3 py-2 rounded-full text-xs font-bold"
-                          style={{ background: activo ? '#D4AF37' : '#FFFFFF', color: '#111', border: `1.5px solid ${activo ? '#8B6A00' : 'rgba(0,0,0,0.15)'}` }}>
-                          {e}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <p className="text-xs mt-1.5" style={{ color: '#555' }}>Se lo mandamos a los DJs de tu ciudad que ponen ese estilo.</p>
-                </div>
-              )}
-              <CamposPersonasHorario personas={form.personas} horario={form.horario}
-                onPersonas={v => set('personas', v)} onHorario={v => set('horario', v)} />
-              <details className="rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.1)' }}>
-                <summary className="px-3 py-2.5 text-xs font-bold cursor-pointer select-none" style={{ color: '#222' }}>
-                  Añadir más detalles (opcional)
-                </summary>
-                <div className="px-3 pb-3 space-y-3">
-                  <div>
-                    <label className={labelCls} style={{ color: '#222' }}>Presupuesto aproximado</label>
-                    <select value={form.budget} onChange={e => set('budget', e.target.value)}
-                      className={`${inputCls} appearance-none`}>
-                      <option value="">Sin indicar</option>
-                      {BUDGETS.map(b => <option key={b} value={b}>{b}</option>)}
-                    </select>
-                  </div>
-                  <div>
-                    <label className={labelCls} style={{ color: '#222' }}>Algo más</label>
-                    <textarea value={form.message} onChange={e => set('message', e.target.value.slice(0, 600))}
-                      rows={3} placeholder="Número de invitados, horario, estilo de música..."
-                      className={`${inputCls} resize-none`} />
-                  </div>
-                </div>
-              </details>
             </div>
+            )}
 
             {/* A dónde va lo que se manda: cambia según lo que elige. */}
             <p className="text-xs mt-4 rounded-lg px-3 py-2" style={{ background: 'rgba(22,163,74,0.08)', color: '#14532d' }}>
@@ -444,15 +474,19 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
                   {errorMsg ?? 'No se ha podido enviar. Prueba otra vez en un momento.'}
                 </p>
               )}
-              {!listo && (form.name || form.email || form.location || form.date || form.eventType) && (
+              {tocado && (paso === 1 ? !paso1Listo : !listo) && (
                 <p className="text-xs mb-2 text-center font-bold" style={{ color: '#B45309' }}>
-                  {avisoPendiente(faltan, { email: emailOk, ciudad: ciudadOk, telefono: phoneOk, whatsapp: porWhatsapp })}
+                  {paso === 1
+                    ? avisoPendiente(faltan1, { email: true, ciudad: ciudadOk, telefono: true })
+                    : avisoPendiente(faltan2, { email: emailOk, ciudad: true, telefono: phoneOk, whatsapp: porWhatsapp })}
                 </p>
               )}
-              <button type="submit" disabled={status === 'sending' || !listo}
+              <button type="submit" disabled={status === 'sending' || (paso === 1 ? !paso1Listo : !listo)}
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-black text-base transition-all disabled:opacity-50"
                 style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000' }}>
-                <Send size={16} /> {status === 'sending' ? 'Enviando...' : 'Enviar'}
+                {paso === 1
+                  ? 'Continuar'
+                  : <><Send size={16} /> {status === 'sending' ? 'Enviando...' : 'Enviar'}</>}
               </button>
             </div>
           </form>
