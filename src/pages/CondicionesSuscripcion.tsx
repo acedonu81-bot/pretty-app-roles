@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import AmbientBackground from '@/components/AmbientBackground';
 import { PRECIOS_ANUALES, PRECIOS_BLACK_FRIDAY } from '@/lib/subscriptions';
-import { DOMICILIO_TITULAR } from '@/lib/titular';
 
 const euros = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 
@@ -35,7 +34,6 @@ const CondicionesSuscripcion = () => (
       <Section title="1. Quién vende">
         <p><B>Titular:</B> Daniel Acedo Núñez</p>
         <p><B>NIF:</B> 53022503M</p>
-        <p><B>Domicilio:</B> {DOMICILIO_TITULAR}</p>
         <p><B>Contacto:</B> info@xpeak.site</p>
         <p>Más datos del titular en el <Link to="/aviso-legal" className="underline">Aviso Legal</Link>.</p>
       </Section>
@@ -69,7 +67,7 @@ const CondicionesSuscripcion = () => (
         <p>Quien contrata como consumidor tiene derecho a desistir en 14 días naturales desde la contratación, sin dar explicaciones (texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios).</p>
         <p>Al pagar, la persona solicita que el servicio empiece de inmediato y reconoce que, una vez prestado por completo, pierde el derecho de desistimiento. Si desiste dentro de los 14 días con el servicio ya iniciado, se descuenta la parte proporcional ya disfrutada y se devuelve el resto. Para desistir basta con escribir a info@xpeak.site.</p>
         <p>Esta renuncia se acepta marcando de forma expresa la casilla del pago, que enlaza con esta página.</p>
-        <p>Modelo de formulario de desistimiento (solo hay que enviarlo si se quiere desistir): "A la atención de Daniel Acedo Núñez (XPEAK), {DOMICILIO_TITULAR}, info@xpeak.site. Por la presente le comunico que desisto de mi contrato de suscripción al plan [Profesional o Premium] de XPEAK, contratado el [fecha]. Nombre: [nombre]. Correo de la cuenta: [correo]. Domicilio: [domicilio]. Fecha: [fecha]."</p>
+        <p>Modelo de formulario de desistimiento (solo hay que enviarlo si se quiere desistir): "A la atención de Daniel Acedo Núñez (XPEAK), info@xpeak.site. Por la presente le comunico que desisto de mi contrato de suscripción al plan [Profesional o Premium] de XPEAK, contratado el [fecha]. Nombre: [nombre]. Correo de la cuenta: [correo]. Domicilio: [domicilio]. Fecha: [fecha]."</p>
       </Section>
 
       <Section title="7. Cambios de precio">

@@ -3,4 +3,5 @@
 // ha dado permiso para usar la suya.
 export const TITULAR = 'Daniel Acedo Núñez';
 export const NIF_TITULAR = '53022503M';
-export const DOMICILIO_TITULAR = 'Carretera de la Base, 8, 28850 Torrejón de Ardoz (Madrid)';
+// 6 dic 2026: Daniel decide quitar su domicilio de las páginas públicas y asume el riesgo
+// (la LSSI art. 10 pide domicilio en el aviso legal). No volver a publicarlo sin preguntar.

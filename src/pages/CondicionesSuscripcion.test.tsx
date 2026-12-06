@@ -13,7 +13,7 @@ describe('CondicionesSuscripcion', () => {
     pintar();
     expect(screen.getAllByText(/Daniel Acedo Núñez/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/53022503M/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Carretera de la Base, 8, 28850 Torrejón de Ardoz \(Madrid\)/).length).toBeGreaterThan(0);
+    expect(screen.queryAllByText(/Carretera de la Base/).length).toBe(0);
   });
 
   it('explica el desistimiento de 14 días y la renuncia al empezar', () => {
