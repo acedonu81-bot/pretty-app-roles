@@ -50,6 +50,13 @@ function temaDe(ruta: string): string | undefined {
   return 'blog';
 }
 
+/** Safari de escritorio o cualquier navegador de iPhone/iPad (todos son WebKit). */
+function esWebKit(): boolean {
+  const ua = navigator.userAgent;
+  const ios = /iPad|iPhone|iPod/.test(ua) || (ua.includes('Mac') && 'ontouchend' in document);
+  return ios || /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(ua);
+}
+
 function fechaHoy(): string {
   return new Date().toLocaleDateString('es-ES', {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid',
@@ -73,6 +80,7 @@ const AgenteVoz = () => {
   const [ultimo, setUltimo] = useState('');
   const [silenciado, setSilenciado] = useState(false);
   const [conVideo, setConVideo] = useState(false);
+  const [videoEnMarcha, setVideoEnMarcha] = useState(false);
   const [saludo, setSaludo] = useState(false);
   const conv = useRef<Conversation | null>(null);
   const arrancando = useRef(false);
@@ -260,20 +268,26 @@ const AgenteVoz = () => {
         <button
           type="button"
           onClick={() => { void empezar(); }}
-          className="relative h-28 w-28 overflow-hidden rounded-full shadow-xl transition-transform hover:scale-[1.04] active:scale-95"
-          style={{ background: '#FFFDF7', border: '3px solid #D4AF37' }}
+          className="relative h-28 w-28 transition-transform hover:scale-[1.05] active:scale-95"
+          style={{ filter: 'drop-shadow(0 6px 10px rgba(0,0,0,.22))' }}
           aria-label={`${BOTON[tema] ?? '¿Te ayudo con tu fiesta?'} Habla con Xpeaky, el asistente de voz de XPEAK`}
           title={BOTON[tema] ?? '¿Te ayudo con tu fiesta?'}
         >
-          {/* Solo Xpeaky, sin texto, a 112 px (decisión de Daniel, 6 dic 2026). */}
-          <img src="/xpeaky/xpeaky.jpg" alt="" width={112} height={112} className="h-full w-full object-cover" />
+          {/* Solo el muñeco, sin círculo (decisión de Daniel, 6 dic 2026).
+              Vídeo con transparencia: Safari/iPhone solo la entiende en HEVC
+              (.mov) y Chrome/Android en VP9 (.webm); Chrome con HEVC por
+              hardware lo pintaría con fondo negro, por eso se elige por UA. */}
+          <img src="/xpeaky/xpeaky.png" alt="" width={112} height={112} className="h-full w-full object-contain" />
           {conVideo && (
             <video
-              src="/xpeaky/xpeaky-saludo.mp4"
-              poster="/xpeaky/xpeaky.jpg"
+              src={esWebKit() ? '/xpeaky/xpeaky-saludo-hevc.mov' : '/xpeaky/xpeaky-saludo.webm'}
               autoPlay muted loop playsInline preload="auto"
               aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover"
+              // Invisible hasta que de verdad se reproduce: con ahorro de
+              // batería iOS no arranca vídeos solos y pondría su botón de play.
+              onPlaying={() => setVideoEnMarcha(true)}
+              className="absolute inset-0 h-full w-full object-contain transition-opacity duration-200"
+              style={{ opacity: videoEnMarcha ? 1 : 0 }}
             />
           )}
         </button>
