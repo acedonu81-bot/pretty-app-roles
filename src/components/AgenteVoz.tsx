@@ -260,23 +260,22 @@ const AgenteVoz = () => {
         <button
           type="button"
           onClick={() => { void empezar(); }}
-          className="inline-flex items-center gap-2 rounded-full pl-2 pr-4 py-2 shadow-lg transition-transform hover:scale-[1.03] active:scale-95"
-          style={{ background: 'linear-gradient(135deg,#F3D77A,#D4AF37)', color: '#141414' }}
-          aria-label="Hablar con el asistente de voz de XPEAK"
+          className="relative h-28 w-28 overflow-hidden rounded-full shadow-xl transition-transform hover:scale-[1.04] active:scale-95"
+          style={{ background: '#FFFDF7', border: '3px solid #D4AF37' }}
+          aria-label={`${BOTON[tema] ?? '¿Te ayudo con tu fiesta?'} Habla con Xpeaky, el asistente de voz de XPEAK`}
+          title={BOTON[tema] ?? '¿Te ayudo con tu fiesta?'}
         >
-          <span className="relative -my-3 -ml-1 flex h-14 w-14 shrink-0 overflow-hidden rounded-full shadow-md" style={{ background: '#FFFDF7', border: '2px solid #FFFDF7' }}>
-            <img src="/xpeaky/xpeaky.jpg" alt="" width={56} height={56} className="h-full w-full object-cover" />
-            {conVideo && (
-              <video
-                src="/xpeaky/xpeaky-saludo.mp4"
-                poster="/xpeaky/xpeaky.jpg"
-                autoPlay muted loop playsInline preload="auto"
-                aria-hidden="true"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-            )}
-          </span>
-          <span className="text-sm font-bold whitespace-nowrap">{BOTON[tema] ?? '¿Te ayudo con tu fiesta?'}</span>
+          {/* Solo Xpeaky, sin texto, a 112 px (decisión de Daniel, 6 dic 2026). */}
+          <img src="/xpeaky/xpeaky.jpg" alt="" width={112} height={112} className="h-full w-full object-cover" />
+          {conVideo && (
+            <video
+              src="/xpeaky/xpeaky-saludo.mp4"
+              poster="/xpeaky/xpeaky.jpg"
+              autoPlay muted loop playsInline preload="auto"
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          )}
         </button>
       )}
     </div>
