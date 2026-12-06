@@ -277,7 +277,13 @@ const AgenteVoz = () => {
               Vídeo con transparencia: Safari/iPhone solo la entiende en HEVC
               (.mov) y Chrome/Android en VP9 (.webm); Chrome con HEVC por
               hardware lo pintaría con fondo negro, por eso se elige por UA. */}
-          <img src="/xpeaky/xpeaky.png" alt="" width={112} height={112} className="h-full w-full object-contain" />
+          {/* La foto se oculta cuando el vídeo arranca: con fondo transparente
+              se verían los dos a la vez (Xpeaky doble). */}
+          <img
+            src="/xpeaky/xpeaky.png" alt="" width={112} height={112}
+            className="h-full w-full object-contain"
+            style={{ opacity: videoEnMarcha ? 0 : 1 }}
+          />
           {conVideo && (
             <video
               src={esWebKit() ? '/xpeaky/xpeaky-saludo-hevc.mov' : '/xpeaky/xpeaky-saludo.webm'}
