@@ -1,6 +1,5 @@
 import { PrivacidadDatosPago, PrivacidadFinalidadPago, PrivacidadBasePago, PrivacidadConservacionPago, PrivacidadDestinatarioStripe } from '@/components/legal/TextosCobros';
 import { Link } from 'react-router-dom';
-import { TITULAR, NIF_TITULAR, DOMICILIO_TITULAR } from '@/lib/titular';
 
 // Política de privacidad (texto nuevo, 6 dic 2026). Fuente ÚNICA: la usan la
 // página pública /privacidad (src/pages/Privacidad.tsx) y la vista del panel.
@@ -24,7 +23,7 @@ export function PrivacidadContent() {
       <section className="rounded-xl p-4" style={{ background: 'rgba(212,175,55,0.08)', border: '1px solid rgba(212,175,55,0.35)' }}>
         <h2 className={h2} style={oro}>Lo básico, en corto</h2>
         <ul className="space-y-1" style={fuerte}>
-          <Item t="Quién trata tus datos">{TITULAR}, titular de XPEAK. Contacto: info@xpeak.site.</Item>
+          <Item t="Quién trata tus datos">XPEAK. Contacto: info@xpeak.site.</Item>
           <Item t="Para qué">Para que puedas crear tu perfil, pedir o ofrecer servicios para eventos, hablar con otros usuarios y recibir avisos.</Item>
           <Item t="Por qué podemos">Porque usas el servicio (contrato) y, para lo opcional, porque tú lo aceptas.</Item>
           <Item t="Quién más los ve">Los usuarios con los que hablas, lo que publicas en tu perfil y los proveedores técnicos que nos ayudan a funcionar. No vendemos tus datos a nadie.</Item>
@@ -35,7 +34,7 @@ export function PrivacidadContent() {
 
       <section>
         <h2 className={h2} style={oro}>1. Quién es el responsable</h2>
-        <p>{TITULAR} (NIF {NIF_TITULAR}), con domicilio en {DOMICILIO_TITULAR}, titular de XPEAK. Para cualquier cosa sobre tus datos escribe a <span style={oro}>info@xpeak.site</span>.</p>
+        <p>El titular de XPEAK. Para cualquier cosa sobre tus datos escribe a <span style={oro}>info@xpeak.site</span>. Los datos del titular están en el <Link to="/aviso-legal" className="underline font-bold" style={oro}>Aviso legal</Link>.</p>
       </section>
 
       <section>
