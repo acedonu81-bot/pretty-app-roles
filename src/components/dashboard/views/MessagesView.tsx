@@ -564,7 +564,7 @@ const MessagesView = ({ initialUserId, initialName }: { initialUserId?: string; 
     try {
       if (!sessionStorage.getItem('xpeak_aviso_adjuntos')) {
         sessionStorage.setItem('xpeak_aviso_adjuntos', '1');
-        toast.info('No envíes teléfonos ni redes en fotos o vídeos: se retiran y la cuenta puede bloquearse.');
+        toast.info('Antes de enviar una foto o un vídeo, asegúrate de que quien sale en él está de acuerdo.');
       }
     } catch { /* sin almacenamiento */ }
 

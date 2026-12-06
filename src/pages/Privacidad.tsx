@@ -22,7 +22,7 @@ const Privacidad = () => {
         <h1 className="text-3xl font-bold mb-2">
           🔐 Política de <span className="text-gradient">Privacidad</span>
         </h1>
-        <p className="text-xs mb-8" style={{ color: '#333' }}>Última actualización: 4 de diciembre de 2026</p>
+        <p className="text-xs mb-8" style={{ color: '#333' }}>Última actualización: 6 de diciembre de 2026</p>
 
         <div className="glass-panel p-6 md:p-8 space-y-6 text-sm leading-relaxed" style={{ color: 'rgba(22,20,18,0.78)' }}>
           <section>
@@ -38,8 +38,10 @@ const Privacidad = () => {
               <li><strong style={{ color: '#222' }}>Datos Profesionales:</strong> Categoría u oficio (DJ, camarero, fotógrafo/vídeo, maquillaje, peluquería, azafata, promotor, catering, mago, humorista, animador, bailarín, speaker, estilista/vestuario, técnico de sonido y montaje, entre otros), experiencia, tarifas y zona de trabajo en España.</li>
               <li><strong style={{ color: '#222' }}>Contenido Multimedia:</strong> Audios de sesiones (vía SoundCloud/Mixcloud), fotografías de perfil y de trabajos realizados.</li>
               <li><strong style={{ color: '#222' }}>Datos de Ubicación:</strong> Localización aproximada para filtrar eventos y profesionales cercanos en España.</li>
+              <li><strong style={{ color: '#222' }}>Mensajes del chat:</strong> lo que escribes y envías (texto, fotos y vídeos) a otros usuarios. Si decides compartir en el chat tu teléfono, tu correo, tus redes u otros datos de contacto, lo haces por tu propia voluntad: XPEAK no los pide ni los facilita por ti, y solo los guarda para mostrar la conversación a las personas que participan en ella.</li>
               <PrivacidadDatosPago />
             </ul>
+            <p className="mt-2" style={{ color: '#222' }}>Si publicas en tu perfil fotos o vídeos en los que aparecen menores (por ejemplo, de un cumpleaños), necesitas el consentimiento de sus padres o tutores, o del propio menor si tiene más de 14 años (arts. 7 y 92 LOPDGDD). Comparte solo tus propios datos, o los de otras personas si están de acuerdo.</p>
           </section>
 
           <section>
@@ -68,6 +70,7 @@ const Privacidad = () => {
           <section>
             <h2 className="text-base font-bold mb-2" style={{ color: '#8B6A00' }}>6. Destinatarios y Transferencias Internacionales</h2>
             <ul className="list-disc list-inside space-y-1" style={{ color: '#222' }}>
+              <li><strong style={{ color: '#222' }}>Usuarios con los que hablas:</strong> los mensajes del chat, y los datos de contacto que tú decidas incluir en ellos, solo los ven las personas de esa conversación. XPEAK no cede a terceros los datos que dejas en los formularios.</li>
               <li><strong style={{ color: '#222' }}>Empresas del Sector:</strong> Tus datos profesionales y multimedia son públicos para los usuarios registrados como "Empresa" con el fin de facilitar tu contratación.</li>
               <li><strong style={{ color: '#222' }}>Supabase (infraestructura):</strong> Los datos se almacenan en servidores de Supabase Inc. ubicados en la Unión Europea (Irlanda, AWS eu-west-1). La transferencia está amparada por las Cláusulas Contractuales Estándar de la Comisión Europea conforme al art. 46.2.c del RGPD.</li>
               <li><strong style={{ color: '#222' }}>Google Ireland Ltd. (Google Analytics 4 / Google Tag Manager):</strong> datos de navegación anónimos (páginas vistas, origen del tráfico), solo si aceptas la categoría "Analítica" en el banner de cookies. Más información en nuestra <Link to="/cookies" className="underline font-bold" style={{ color: '#8B6A00' }}>Política de Cookies</Link>.</li>
@@ -93,6 +96,7 @@ const Privacidad = () => {
               <li><strong style={{ color: '#222' }}>Rectificación (Art. 16)</strong>: corregir datos inexactos o incompletos.</li>
               <li><strong style={{ color: '#222' }}>Supresión (Art. 17)</strong>: solicitar el borrado de tus datos cuando ya no sean necesarios o retires el consentimiento. En la plataforma puedes ejercerlo desde <em>Ajustes → Eliminar cuenta</em>.</li>
               <li><strong style={{ color: '#222' }}>Portabilidad (Art. 20)</strong>: recibir tus datos en formato estructurado (JSON/CSV) desde <em>Ajustes → Exportar datos</em>.</li>
+              <li><strong style={{ color: '#222' }}>Olvido (Art. 94 LOPDGDD)</strong>: pedir que borremos lo que tú publicaste en XPEAK, sin dar motivos, y los datos tuyos que otra persona haya publicado si son inexactos, excesivos o ya no vienen a cuento. Si los publicaste siendo menor de edad, los borramos sin más.</li>
               <li><strong style={{ color: '#222' }}>Limitación del tratamiento (Art. 18)</strong>: solicitar que suspendamos el tratamiento mientras se resuelve una impugnación.</li>
               <li><strong style={{ color: '#222' }}>Oposición (Art. 21)</strong>: oponerte al tratamiento basado en interés legítimo, incluyendo elaboración de perfiles con fines de marketing directo.</li>
             </ul>
