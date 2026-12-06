@@ -72,6 +72,21 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
   // con la copia server-side de profile-incomplete-reminder.
   const completenessSteps = computeProfileCompleteness(profile);
 
+  // Cada paso pendiente de "Perfil completo" lleva al campo donde se resuelve
+  // (7 dic 2026: en Clarity un DJ tocaba "Mix / Audio" y no pasaba nada).
+  const irAPaso = (label: string) => {
+    const destino: Record<string, string> = {
+      'Bio': 'ps-bio', 'Ciudad': 'ps-ciudad', 'Instagram': 'ps-instagram',
+      'Mix / Audio': 'ps-audio', 'Portfolio': 'ps-portfolio', 'Especialidad': 'ps-mas',
+    };
+    if (label === 'Especialidad') setShowMore(true);
+    const id = destino[label];
+    window.setTimeout(() => {
+      if (!id) { window.scrollTo({ top: 0, behavior: 'smooth' }); photoRef.current?.click?.(); return; }
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, label === 'Especialidad' ? 60 : 0);
+  };
+
   const EU_LANGS = ['Español','Inglés','Francés','Italiano','Alemán','Portugués','Neerlandés','Polaco','Catalán','Euskera','Gallego'];
   // Provincia → ciudades. Flujo de 2 pasos (más ordenado que una lista larga).
   // Incluye Galicia completa (A Coruña, Lugo, Ourense, Pontevedra).
@@ -506,7 +521,12 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
             </div>
             <input ref={photoRef} type="file" accept="image/*" onChange={handlePhotoChange} className="hidden" />
 
-            <p className="font-bold text-base">{displayName || 'Sin nombre'}</p>
+            <button type="button" className="font-bold text-base hover:underline cursor-pointer"
+              title="Cambiar el nombre"
+              onClick={() => {
+                document.getElementById('ps-nombre')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                window.setTimeout(() => document.getElementById('ps-nombre-input')?.focus({ preventScroll: true }), 350);
+              }}>{displayName || 'Sin nombre'}</button>
             <p className="text-xs text-muted-foreground mt-2 mb-1">Sin valoraciones aún</p>
           </div>
           {/* — Completitud del perfil — */}
@@ -544,7 +564,9 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
               </div>
               <div className="flex flex-col gap-1.5">
                 {completenessSteps.steps.filter(s => !s.done).slice(0, 3).map(s => (
-                  <div key={s.label} className="flex items-start gap-2">
+                  <button key={s.label} type="button" onClick={() => irAPaso(s.label)}
+                    className="flex items-start gap-2 text-left w-full rounded-md -mx-1 px-1 py-0.5 hover:bg-black/5 cursor-pointer"
+                    aria-label={`${s.label}: ir a completarlo`}>
                     <div className="w-3.5 h-3.5 rounded-full flex-shrink-0 mt-0.5 flex items-center justify-center"
                       style={s.bloqueante
                         ? { background: 'rgba(220,38,38,0.1)', border: '1px solid rgba(220,38,38,0.35)' }
@@ -555,7 +577,7 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
                       <p className="text-[0.75rem] font-bold leading-tight" style={s.bloqueante ? { color: '#dc2626' } : undefined}>{s.label}</p>
                       <p className="text-[0.75rem] text-muted-foreground leading-tight">{s.hint}</p>
                     </div>
-                  </div>
+                  </button>
                 ))}
               </div>
               <p className="text-[0.75rem] font-bold mt-3 pt-2.5" style={{ color: '#8A6D0F', borderTop: '1px solid rgba(212,175,55,0.15)' }}>
@@ -750,12 +772,12 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
 
             {/* — Identidad — */}
             <p className="text-[0.75rem] font-bold uppercase tracking-widest mb-3" style={{ color: 'rgba(212,175,55,0.4)' }}>Identidad</p>
-            <div className="mb-3">
+            <div className="mb-3" id="ps-nombre">
               <label className="text-xs text-muted-foreground font-bold uppercase tracking-wider">
                 {profile.role === 'empresario' ? 'Nombre de la empresa o sala'
                   : (profile.role === 'dj') ? 'Nombre artístico' : 'Nombre profesional'}
               </label>
-              <input type="text" value={displayName} onChange={e => setLocalName(e.target.value)} className="nightlife-input mt-1 text-base" />
+              <input id="ps-nombre-input" type="text" value={displayName} onChange={e => setLocalName(e.target.value)} className="nightlife-input mt-1 text-base" />
             </div>
             <div className="mb-3">
               <label className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"
@@ -849,7 +871,7 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
               )}
             </div>
             <div className="mb-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
+              <div id="ps-ciudad">
                 <label className="text-xs text-muted-foreground font-bold uppercase tracking-wider">Provincia</label>
                 <NightlifeSelect
                   className="mt-1"
@@ -928,7 +950,7 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
                   : 'Géneros, clases, rider técnico y más. Opcional: puedes completarlo luego.'}
               </p>
             )}
-            <div style={{ display: showMore ? 'block' : 'none' }}>
+            <div id="ps-mas" style={{ display: showMore ? 'block' : 'none' }}>
             {/* — Habilidades — */}
             <div className="mt-2 mb-3">
               <p className="text-[0.75rem] font-bold uppercase tracking-widest mb-3" style={{ color: 'rgba(212,175,55,0.4)' }}>Habilidades</p>
@@ -1233,14 +1255,14 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
             <div className="mt-5 mb-3" style={{ borderTop: '1px solid rgba(0,0,0,0.04)', paddingTop: '1.25rem' }}>
               <p className="text-[0.75rem] font-bold uppercase tracking-widest mb-3" style={{ color: 'rgba(212,175,55,0.4)' }}>Sobre ti</p>
             </div>
-            <div className="mb-3">
+            <div className="mb-3" id="ps-bio">
               <label className="text-xs text-muted-foreground font-bold uppercase tracking-wider">Bio</label>
               <textarea rows={2} value={bio ?? profile.bio ?? ''}
                 onChange={e => setBio(e.target.value)}
                 placeholder={profile.role === 'empresario' ? 'Describe tu sala, el tipo de eventos que organizas y tu ambiente...' : 'Describe tu experiencia y estilo...'}
                 className="nightlife-input mt-1 text-base resize-y" />
             </div>
-            <div className="mb-3">
+            <div className="mb-3" id="ps-instagram">
               <label className="text-xs text-muted-foreground font-bold uppercase tracking-wider">Instagram</label>
               <p className="text-xs text-muted-foreground mb-1">Ayuda a validar que eres real y da más confianza a quien te contrate.</p>
               <input value={instagram ?? profile.instagram ?? ''}
@@ -1374,9 +1396,9 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
               />
             )}
           </div>
-          {(profile.role === 'dj') && <AudioUpload legacyEmbedUrl={profile.audio_embed_url} onMigrated={() => profile.updateField({ audio_embed_url: null })} />}
+          {(profile.role === 'dj') && <div id="ps-audio"><AudioUpload legacyEmbedUrl={profile.audio_embed_url} onMigrated={() => profile.updateField({ audio_embed_url: null })} /></div>}
           {(profile.role === 'dj') && <ProductionsUpload />}
-          {profile.role !== 'dj' && profile.role !== 'empresario' && <PortfolioUpload />}
+          {profile.role !== 'dj' && profile.role !== 'empresario' && <div id="ps-portfolio"><PortfolioUpload /></div>}
           {profile.role !== 'empresario' && <TrayectoriaEditor />}
 
           {/* Export ZIP - GDPR */}
