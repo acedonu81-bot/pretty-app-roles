@@ -113,7 +113,7 @@ describe('qué ve cada oficio', () => {
 
   it('nunca se anuncia lo que aún no existe', () => {
     const todo = ['starter', 'business'].flatMap(p => lista(['dj'], p as 'starter')).join('|');
-    expect(todo).not.toMatch(/WhatsApp|ampliada|comunicados|vídeo de fondo|Sello Premium|adelanto|y web/i);
+    expect(todo).not.toMatch(/WhatsApp|ampliada|comunicados|vídeo de fondo|Sello Premium|y web/i);
   });
 
   it('no usa rayas largas ni "gratis"', () => {

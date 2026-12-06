@@ -4,8 +4,8 @@
 //
 // Solo figura lo que EXISTE y funciona. Ventajas decididas pero aún sin construir
 // (no se anuncian hasta que existan; al construirlas, se añaden aquí y a "Mi plan"):
-//   avisos por WhatsApp (solo Premium) y Flash con adelanto (salen como "Próximamente",
-//   ver proximamente()), verificación ampliada y sorteos (manuales), referidos.
+//   avisos por WhatsApp (solo Premium; sale como "Próximamente", ver proximamente()),
+//   verificación ampliada y sorteos (manuales), referidos.
 // DESCARTADOS (18 nov 2026, Daniel): ficha con vídeo de fondo y links de sesión.
 //
 // Solo hay DOS planes: Profesional (starter) y Premium (business). No existe plan
@@ -97,12 +97,16 @@ export function listaVentajas(plan: Plan, o: Oficios, opciones: { cobros?: boole
     out.push('Perfil verificado en el directorio, con mensajes y reseñas');
     // Sin tope de ofertas en Profesional (1 dic 2026): Premium se distingue por prioridad, no por cantidad.
     if (o.flash) out.push('Ofertas de trabajo de organizadores: apúntate a todas, sin límite');
+    // Construido (6 dic 2026, Daniel): sale con el tick verde, ya no es "Próximamente".
+    if (o.flash) out.push('Flash Booking con adelanto');
     out.push('Tu Instagram, TikTok y Facebook en tu ficha', 'Estadísticas de visitas y mensajes');
     out.push(`Portafolio de ${v.fotos} fotos y vídeos`);
     if (o.musica) out.push(`Hasta ${v.sets} sets en tu perfil`);
     out.push(`${v.directosMes} directo al mes en XPEAK`, `${v.publicacionesRedesMes} publicación al mes en las redes de XPEAK`, 'Concursos y sorteos de XPEAK');
   } else {
     out.push('Todo lo de Profesional, más:');
+    // Construido (6 dic 2026, Daniel): primero de la lista, con el tick verde.
+    if (o.flash) out.push('Flash Booking con el mayor adelanto');
     // Prioridad (1 dic 2026): interesados_en_oferta ordena Premium primero y el reparto
     // de particulares (repartoCercania, máx. 5 por solicitud) también.
     if (o.flash) out.push('Sales el primero cuando te apuntas a una oferta de organizador', 'Prioridad en las solicitudes de particulares de tu zona');
@@ -140,13 +144,10 @@ export function listaBase(o: Oficios, _opciones: { soloVerOfertas?: boolean } = 
 // (18 nov 2026, decisión de Daniel). Al construirlas, pasan a listaVentajas.
 export function proximamente(plan: Plan, o: Oficios): string[] {
   const out: string[] = [];
-  if (plan === 'starter') {
-    if (o.flash) out.push('Flash Booking con adelanto');
-  } else if (plan === 'business') {
+  if (plan === 'business') {
     // WhatsApp solo en Premium (1 dic 2026, Daniel): Profesional recibe Flash en la app;
     // Premium, además, por WhatsApp.
     out.push('Avisos por WhatsApp de mensajes, solicitudes y ofertas Flash');
-    if (o.flash) out.push('Flash Booking con el mayor adelanto');
     out.push('Tu directo se ve en vídeo en el Inicio de XPEAK, no solo como aviso');
   }
   return out;
