@@ -48,3 +48,14 @@ export function ajustarFotoCaptura(img: HTMLImageElement | null): void {
   const pos = posicionFotoCaptura(img.naturalWidth, img.naturalHeight, img.clientWidth, img.clientHeight);
   if (pos) img.style.objectPosition = pos;
 }
+
+/**
+ * Foto o cartel vertical en un hueco apaisado (cabecera de la ficha en escritorio): con
+ * "cover" solo se veía una franja ampliada (7 dic 2026, Ria hoop). Se enseña entera.
+ * Las capturas de móvil (>= RATIO_CAPTURA) siguen con su recorte propio.
+ */
+export function fotoVerticalEnHuecoAncho(w: number, h: number, boxW: number, boxH: number): boolean {
+  if (!(w > 0 && h > 0 && boxW > 0 && boxH > 0)) return false;
+  const alto = h / w;
+  return boxW / boxH >= 1.2 && alto >= 1.2 && alto < RATIO_CAPTURA;
+}

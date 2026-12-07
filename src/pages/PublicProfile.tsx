@@ -47,7 +47,7 @@ import PostCard from '@/components/PostCard';
 import ReviewsSection from '@/components/ReviewsSection';
 import TrayectoriaSection from '@/components/profile/TrayectoriaSection';
 import { trayectoriaPublica, type EventoTrayectoria } from '@/lib/trayectoria';
-import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
+import { ajustarFotoCaptura, fotoVerticalEnHuecoAncho } from '@/lib/fotoCaptura';
 import { logContactClick } from '@/lib/track';
 // Se reexporta para los tests que lo importan desde aquí.
 export { reviewQuestionStats } from '@/components/ReviewsSection';
@@ -257,6 +257,14 @@ const PublicProfile = () => {
     setShowContact(true);
   };
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
+  // Cartel o foto vertical en cabecera apaisada: se enseña entera sobre su propio fondo borroso.
+  const [fotoEntera, setFotoEntera] = useState(false);
+  const medirFotoCabecera = useCallback((img: HTMLImageElement | null) => {
+    if (!img || !img.complete || !img.naturalWidth) return;
+    const entera = fotoVerticalEnHuecoAncho(img.naturalWidth, img.naturalHeight, img.clientWidth, img.clientHeight);
+    setFotoEntera(entera);
+    if (!entera) ajustarFotoCaptura(img);
+  }, []);
   const [audioEmbed, setAudioEmbed] = useState<ReturnType<typeof parseStreamUrl>>(null);
   const [seoReviews, setSeoReviews] = useState<{ rating: number }[]>([]);
   const [weeklyViews, setWeeklyViews] = useState<number | null>(null);
@@ -915,9 +923,14 @@ const PublicProfile = () => {
                   baja prioridad hasta medir el layout, igual que ya corrige
                   el HTML del prerender (prerender-meta.mjs) — aquí faltaba en
                   el componente React real que monta después. */}
-              <img src={fotoOptimizada(profile.photo, 1200)} alt={profile.name} className="w-full h-full object-cover"
-                style={{ objectPosition: '50% 15%' }} loading="eager" fetchPriority="high"
-                ref={ajustarFotoCaptura} onLoad={e => ajustarFotoCaptura(e.currentTarget)} />
+              {fotoEntera && (
+                <img src={fotoOptimizada(profile.photo, 400)} alt="" aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover scale-110" style={{ filter: 'blur(32px) brightness(0.55)' }} />
+              )}
+              <img src={fotoOptimizada(profile.photo, 1200)} alt={profile.name}
+                className={`relative w-full h-full ${fotoEntera ? 'object-contain' : 'object-cover'}`}
+                style={{ objectPosition: fotoEntera ? '78% 50%' : '50% 15%' }} loading="eager" fetchPriority="high"
+                ref={medirFotoCabecera} onLoad={e => medirFotoCabecera(e.currentTarget)} />
             </div>
           ) : (
             <div className="absolute inset-0 z-0" style={{ background: 'linear-gradient(135deg, #C8820A 0%, #D4511A 35%, #C23460 65%, #8B1A6B 100%)' }}>

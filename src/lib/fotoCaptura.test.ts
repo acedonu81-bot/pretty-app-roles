@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-import { posicionFotoCaptura } from './fotoCaptura';
+import { posicionFotoCaptura, fotoVerticalEnHuecoAncho } from './fotoCaptura';
 
 // Franjas de una captura de móvil: ~20 % de barra arriba y ~16 % abajo.
 const ventana = (w: number, h: number, boxW: number, boxH: number) => {
@@ -62,5 +62,20 @@ describe('posicionFotoCaptura', () => {
 
   it('si el hueco es tan alto que se ve toda la imagen, no hace nada', () => {
     expect(posicionFotoCaptura(500, 1000, 100, 1000)).toBeNull();
+  });
+});
+
+describe('fotoVerticalEnHuecoAncho', () => {
+  it('un cartel vertical en la cabecera de escritorio se enseña entero', () => {
+    expect(fotoVerticalEnHuecoAncho(1080, 1529, 1900, 900)).toBe(true);
+  });
+  it('en el móvil (hueco casi cuadrado) se sigue recortando', () => {
+    expect(fotoVerticalEnHuecoAncho(1080, 1529, 390, 400)).toBe(false);
+  });
+  it('una foto horizontal no cambia', () => {
+    expect(fotoVerticalEnHuecoAncho(1600, 900, 1900, 900)).toBe(false);
+  });
+  it('las capturas de móvil siguen con su recorte', () => {
+    expect(fotoVerticalEnHuecoAncho(1080, 2340, 1900, 900)).toBe(false);
   });
 });
