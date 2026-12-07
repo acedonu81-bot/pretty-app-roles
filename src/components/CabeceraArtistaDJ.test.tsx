@@ -37,4 +37,13 @@ describe('CabeceraArtistaDJ', () => {
     rerender(<CabeceraArtistaDJ {...base} />);
     expect(screen.queryByText(/Ganador del 1er Concurso/)).toBeNull();
   });
+
+  it('en directo, el vídeo sale dentro de la cabecera y arranca solo; sin directo no hay vídeo', () => {
+    const directo = { url: 'https://www.youtube.com/watch?v=abcdefghijk', titulo: 'Sesión en vivo', userId: 'u1' };
+    const { container, rerender } = render(<CabeceraArtistaDJ {...base} directo={directo} />);
+    expect(screen.getByLabelText('DJ Prueba está en directo')).toBeTruthy();
+    expect(container.querySelector('header iframe')).toBeTruthy();
+    rerender(<CabeceraArtistaDJ {...base} />);
+    expect(container.querySelector('iframe')).toBeNull();
+  });
 });

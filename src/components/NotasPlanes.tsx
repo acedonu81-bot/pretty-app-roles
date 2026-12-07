@@ -11,7 +11,7 @@ const euros = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 
 const mensual = (id: 'starter' | 'business') => subscriptionPlans.find(p => p.id === id)!.monthlyPrice;
 
 type Celda = string | boolean;
-type Clave = 'iva' | 'anual' | 'bf' | 'oficios' | 'equipo' | 'fundadores';
+type Clave = 'iva' | 'anual' | 'bf' | 'oficios' | 'equipo';
 type Fila = { etiqueta: string; profesional: Celda; premium: Celda; nota?: Clave };
 
 export function filasComparativa(): Fila[] {
@@ -82,7 +82,6 @@ function clavesVisibles(ahora: Date, conOficios: boolean): Clave[] {
   const out: Clave[] = ['iva', 'anual'];
   if (esBlackFriday(ahora)) out.push('bf');
   if (conOficios) out.push('oficios', 'equipo');
-  out.push('fundadores');
   return out;
 }
 function numerosNotas(ahora: Date, conOficios: boolean): Partial<Record<Clave, number>> {
@@ -96,7 +95,6 @@ export function NotasPlanes({ ahora = new Date(), className = '', conOficios = t
     bf: <>Oferta de Black Friday: del 25 al 30 de noviembre de 2026 hasta las 23:59 (hora de Madrid), 35 % menos solo el primer año del plan anual: Profesional {euros(PRECIOS_BLACK_FRIDAY.starter)} y Premium {euros(PRECIOS_BLACK_FRIDAY.business)}. Después, la renovación es al precio anual normal ({euros(PRECIOS_ANUALES.starter)} y {euros(PRECIOS_ANUALES.business)}), salvo que canceles antes.</>,
     oficios: <>Las ofertas de organizadores (Flash Booking) llegan a los oficios que las reciben; los sets son para música, y el banner de cabecera, para DJ con Premium.</>,
     equipo: <>Las publicaciones y los directos del mes se coordinan con el equipo de XPEAK.</>,
-    fundadores: <>Si dejas de pagar, vuelves al nivel base y no se borra nada: lo que tu plan no incluía (tus redes y lo que pase del límite de tu portafolio) se oculta y vuelve a verse si contratas un plan otra vez.</>,
   };
   const claves = clavesVisibles(ahora, conOficios);
   return (

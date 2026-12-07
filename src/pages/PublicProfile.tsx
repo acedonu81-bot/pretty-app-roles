@@ -14,6 +14,7 @@ import { parseStreamUrl, resolveHearthisProfile, resolveHearthisTrack } from '@/
 import SetCard from '@/components/SetCard';
 import SetFilaArtista from '@/components/SetFilaArtista';
 import BloqueDirectoFicha, { PildoraHeroDirecto } from '@/components/directo/BloqueDirectoFicha';
+import { useDirectoAhora } from '@/hooks/useDirectoAhora';
 import PestanasPerfilDJ, { ContadoresDJ, PanelPerfilDJ, type PestanaDJ } from '@/components/PestanasPerfilDJ';
 import CabeceraArtistaDJ from '@/components/CabeceraArtistaDJ';
 import LateralArtistaDJ from '@/components/LateralArtistaDJ';
@@ -418,6 +419,8 @@ const PublicProfile = () => {
   // solo para DJs; el resto de roles se ve igual que antes. Las fichas de set
   // se cargan para cualquier rol con sesiones (sin ficha, el set se ve igual).
   const esDJ = sbProfile?.role === 'dj';
+  const { directos: directosDJ } = useDirectoAhora(esDJ ? sbProfile?.user_id : undefined);
+  const directoCabecera = esDJ && directosDJ[0] ? { url: directosDJ[0].stream_url, titulo: directosDJ[0].stream_title?.trim() || `Directo de ${profile?.name ?? 'DJ'}`, userId: sbProfile?.user_id } : null;
   const { fichas: fichasSet, recargar: recargarFichas } = useSetFichas(sbProfile?.user_id);
   const ondasSet = useSetOndas(esDJ ? sbProfile?.user_id : undefined);
   const { banner: bannerDJ, recargar: recargarBanner } = useDjBanner(esDJ ? sbProfile?.user_id : undefined);
@@ -867,6 +870,7 @@ const PublicProfile = () => {
 
         {esDJ ? (
           <CabeceraArtistaDJ
+            directo={directoCabecera}
             nombre={profile.name}
             foto={profile.photo || null}
             banner={bannerDJ ?? sesiones.map(u => fichasSet[u]?.portada_url).find(Boolean) ?? (profile.photo || null)}
@@ -1072,7 +1076,7 @@ const PublicProfile = () => {
         <div className={esDJ ? 'max-w-6xl mx-auto px-4 sm:px-5 pb-24 pt-4 md:pt-6 md:grid md:grid-cols-[minmax(0,1fr)_18.5rem] md:gap-10' : 'max-w-3xl mx-auto px-5 pb-24 pt-8'}>
           <div className="flex flex-col gap-8">
 
-          <BloqueDirectoFicha userId={sbProfile?.user_id} nombre={profile.name} onContactar={handleContactClick} />
+          {!esDJ && <BloqueDirectoFicha userId={sbProfile?.user_id} nombre={profile.name} onContactar={handleContactClick} />}
 
           {esDJ && (
             <>

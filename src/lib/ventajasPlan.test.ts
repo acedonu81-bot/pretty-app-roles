@@ -103,8 +103,12 @@ describe('qué ve cada oficio', () => {
     expect(proximamente('business', oficiosDe(['dj']))).toContain(wa);
     expect(proximamente('starter', oficiosDe(['dj'])).join('|')).not.toMatch(/WhatsApp/);
     for (const p of ['starter', 'business'] as const) expect(proximamente(p, oficiosDe(['dj'])).join('|')).not.toMatch(/Facebook/);
-    expect(proximamente('business', oficiosDe(['dj']))).toContain('Tu directo se ve en vídeo en la cabecera de tu ficha, no como enlace');
-    expect(proximamente('starter', oficiosDe(['dj'])).join('|')).not.toMatch(/en vídeo/);
+    // El directo en vídeo en la cabecera ya existe (7 dic): sale con tick, solo en Premium y solo a DJ.
+    const dirVideo = 'Tu directo se ve en vídeo en la cabecera de tu ficha, no como enlace';
+    expect(proximamente('business', oficiosDe(['dj'])).join('|')).not.toMatch(/en vídeo/);
+    expect(listaVentajas('business', oficiosDe(['dj']))).toContain(dirVideo);
+    expect(listaVentajas('business', oficiosDe(['makeup']))).not.toContain(dirVideo);
+    expect(listaVentajas('starter', oficiosDe(['dj']))).not.toContain(dirVideo);
   });
 
   it('el anual trae regalo de bienvenida', () => {

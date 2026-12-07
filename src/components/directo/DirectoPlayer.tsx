@@ -9,8 +9,9 @@ import { medirDirecto } from '@/lib/track';
  * alguien pulsa: así la ficha no baja de velocidad (mismo criterio que
  * EmbedDiferido con Mixcloud y hearthis). La CSP ya permite player.twitch.tv.
  */
-export default function DirectoPlayer({ url, titulo, userId, origen = 'ficha' }: { url: string; titulo: string; userId?: string | null; origen?: string }) {
-  const [cargado, setCargado] = useState(false);
+export default function DirectoPlayer({ url, titulo, userId, origen = 'ficha', autoCargar = false }: { url: string; titulo: string; userId?: string | null; origen?: string; autoCargar?: boolean }) {
+  // autoCargar: el vídeo arranca solo (cabecera de la ficha de DJ). Silenciado, como exigen los navegadores.
+  const [cargado, setCargado] = useState(autoCargar);
   // parseStreamUrl acepta cualquier host que "contenga" twitch.tv; aquí se exige el dominio anclado
   // antes de incrustar o enlazar nada que venga de un campo que escribe el usuario.
   const parsed = useMemo(() => (enlaceDirectoValido(url) ? parseStreamUrl(url) : null), [url]);
@@ -39,7 +40,7 @@ export default function DirectoPlayer({ url, titulo, userId, origen = 'ficha' }:
       <div className="relative w-full overflow-hidden rounded-2xl" style={{ aspectRatio: '16 / 9', background: 'radial-gradient(circle at 30% 30%, #3b2a14, #120c05 70%)' }}>
         {cargado ? (
           <iframe
-            src={parsed.embedUrl}
+            src={autoCargar && parsed.type === 'Twitch' ? `${parsed.embedUrl}&muted=true&autoplay=true` : parsed.embedUrl}
             title={titulo}
             allow="autoplay; fullscreen; encrypted-media"
             allowFullScreen

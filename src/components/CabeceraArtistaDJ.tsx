@@ -3,13 +3,15 @@ import { BadgeCheck, MapPin, Trophy } from 'lucide-react';
 import BotonCamara from '@/components/BotonCamara';
 import Medalla from '@/components/Medalla';
 import { fotoOptimizada } from '@/lib/imagen';
+import DirectoPlayer from '@/components/directo/DirectoPlayer';
+import PildoraDirecto from '@/components/directo/PildoraDirecto';
 
 // Cabecera de artista del perfil de DJ, al estilo Hearthis (1 nov 2026):
 // banner en tarjeta redondeada con el avatar, el nombre, la ciudad y los
 // botones encima. Solo para DJs; el resto de roles mantiene su portada.
 // Banner: el que suba el DJ; si no, la portada de su primer set o su foto.
 // El velo es marrón dorado y no negro (sin fondos negros en páginas públicas).
-const CabeceraArtistaDJ = ({ nombre, foto, banner, zona, estilos, verificado, acciones, onCambiarBanner, onCambiarFoto, subiendo = null, podio = null, premio = null, titulo: Titulo = 'h1' }: {
+const CabeceraArtistaDJ = ({ nombre, foto, banner, zona, estilos, verificado, acciones, onCambiarBanner, onCambiarFoto, subiendo = null, podio = null, premio = null, directo = null, titulo: Titulo = 'h1' }: {
   nombre: string;
   foto: string | null;
   /** Imagen del banner ya elegida (banner del DJ, portada o foto), o null. */
@@ -27,6 +29,8 @@ const CabeceraArtistaDJ = ({ nombre, foto, banner, zona, estilos, verificado, ac
   podio?: 1 | 2 | 3 | null;
   /** Premio ganado en un concurso de XPEAK (sello permanente en la ficha). */
   premio?: string | null;
+  /** Si el DJ está en directo: el vídeo sale dentro de la cabecera, no como enlace. */
+  directo?: { url: string; titulo: string; userId?: string | null } | null;
   /** h2 cuando la cabecera va dentro de otra página que ya tiene su h1 (portada). */
   titulo?: 'h1' | 'h2';
 }) => {
@@ -38,7 +42,7 @@ const CabeceraArtistaDJ = ({ nombre, foto, banner, zona, estilos, verificado, ac
 
   return (
     <header className="max-w-6xl mx-auto px-3 sm:px-5 pt-3 sm:pt-5">
-      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl min-h-[14rem] sm:min-h-[14.5rem] flex items-end"
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl min-h-[14rem] sm:min-h-[14.5rem] flex flex-col justify-end"
         style={{ background: 'linear-gradient(120deg,#E3B54F 0%,#B8941E 55%,#8B6A00 100%)' }}>
         {banner && (
           <img src={fotoOptimizada(banner, 1600)} alt="" aria-hidden="true"
@@ -52,6 +56,14 @@ const CabeceraArtistaDJ = ({ nombre, foto, banner, zona, estilos, verificado, ac
           background: 'linear-gradient(90deg, rgba(46,32,6,0.78) 0%, rgba(46,32,6,0.45) 45%, rgba(46,32,6,0.12) 100%), linear-gradient(0deg, rgba(46,32,6,0.55) 0%, rgba(46,32,6,0) 55%)',
         }} />
 
+        {directo && (
+          <div className="relative w-full px-3 sm:px-6 pt-3 sm:pt-6" aria-label={`${nombre} está en directo`}>
+            <div className="flex items-center gap-2 mb-2"><PildoraDirecto texto="En directo ahora" /><span className="text-sm font-bold truncate" style={{ color: '#fff' }}>{directo.titulo}</span></div>
+            <div className="mx-auto w-full max-w-3xl">
+              <DirectoPlayer url={directo.url} titulo={directo.titulo} userId={directo.userId} origen="cabecera_dj" autoCargar />
+            </div>
+          </div>
+        )}
         <div className="relative w-full flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 p-5 sm:p-6">
           <div className="relative flex-shrink-0 self-start sm:self-auto">
           {tieneFoto ? (
