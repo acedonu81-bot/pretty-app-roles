@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { Star, MapPin, BadgeCheck, MessageCircle, FileText, Zap, Users, Building2, Moon } from 'lucide-react';
+import { Star, MapPin, BadgeCheck, MessageCircle, FileText, Zap, Users, Building2, Moon, Trophy } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Profile } from '@/data/profiles';
 import GeometricAvatar from './GeometricAvatar';
@@ -15,6 +15,7 @@ import { fotoOptimizada } from '@/lib/imagen';
 import FollowButton from '@/components/FollowButton';
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 import { esDestacado } from '@/lib/dailyRotation';
+import { premioConcursoDe } from '@/lib/concursoMadrid';
 import { cobrosActivos } from '@/lib/pagos';
 import { ANILLO_DESTACADO, EtiquetaDestacado } from '@/components/Destacado';
 
@@ -106,6 +107,7 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
   const showNewBadge = p.showNewBadge ?? false;
   // Posición destacada de Premium (18 nov 2026): solo perfiles reales de la BD; los de
   // demostración de data/profiles.ts llevan tiers de ejemplo y no deben llevar aro.
+  const premio = premioConcursoDe(realProfileId);
   const destacado = !!realProfileId && esDestacado({ subscription_tier: p.subscriptionTier, photo_url: p.photo });
 
   // Locales para eventos: aforo + precio orientativo (precio/evento si lo
@@ -303,6 +305,13 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
 
       {/* ── CUERPO ── */}
       <div className="px-3 pb-3 pt-1 sm:p-3 flex flex-col flex-1 gap-2">
+
+        {premio && (
+          <span className="flex items-center gap-1.5 self-start px-2.5 py-1 rounded-xl text-[0.75rem] font-black leading-tight mt-1 sm:mt-0"
+            style={{ background: 'linear-gradient(90deg,#F5D77A,#D4AF37)', color: '#1a1208' }}>
+            <Trophy size={13} className="flex-shrink-0" aria-hidden="true" /> {premio}
+          </span>
+        )}
 
         {/* Rating + zona — desktop only (mobile shows it below photo) */}
         <div className="hidden sm:flex items-center gap-2 text-xs" style={{ color: '#3d3d4e' }}>

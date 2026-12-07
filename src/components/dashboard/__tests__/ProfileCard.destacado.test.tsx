@@ -39,3 +39,13 @@ describe('ProfileCard: posición destacada', () => {
     expect(screen.queryByText('Destacado')).toBeNull();
   });
 });
+
+describe('ProfileCard: sello de ganador del concurso', () => {
+  it('solo lo lleva el ganador', () => {
+    const { unmount } = render(<ProfileCard profile={{ ...base, userId: 'ab1f4291-68d7-40e7-bde4-9b652151f061' }} />);
+    expect(screen.getByText('Ganador del 1er Concurso DJ XPEAK Madrid')).toBeTruthy();
+    unmount();
+    render(<ProfileCard profile={{ ...base, userId: 'u1' }} />);
+    expect(screen.queryByText(/Ganador del 1er Concurso/)).toBeNull();
+  });
+});
