@@ -198,7 +198,8 @@ const SubscriptionView = () => {
 
   return (
     <Fondo activo={!!venta}>
-    <div className="max-w-5xl mx-auto py-10 px-4">
+    {/* Con las tarjetas de venta se usa casi todo el ancho: con max-w-5xl la columna de apoyo las dejaba estrechas. */}
+    <div className={`${venta && tier === 'free' ? 'max-w-[92rem]' : 'max-w-5xl'} mx-auto py-10 px-4`}>
       <style>{ESTILOS}</style>
       <div className="text-center mb-8">
         <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#8A6D0F' }}>Tu plan</p>
@@ -291,7 +292,7 @@ const SubscriptionView = () => {
               </span>
             </div>
           </div>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_20rem] md:items-stretch max-w-3xl lg:max-w-6xl mx-auto">
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_20rem] md:items-stretch max-w-3xl lg:max-w-none mx-auto">
             {(['starter', 'business'] as PlanPago[]).map((p, i) => {
               const plan = subscriptionPlans.find(x => x.id === p)!;
               const t = TEMA[p];
@@ -345,7 +346,7 @@ const SubscriptionView = () => {
               );
             })}
             {/* Columna de apoyo, solo escritorio (8 dic 2026, opción C): lo que ayuda a decidir. */}
-            <aside className="hidden lg:flex flex-col gap-4 self-start" aria-label="Antes de elegir">
+            <aside className="hidden xl:flex flex-col gap-4 self-start" aria-label="Antes de elegir">
               {[
                 { t: 'Sin permanencia', c: <>Cancelas cuando quieras desde Mi plan y conservas el plan hasta el final del periodo ya pagado. Si dejas de pagar no se borra nada: lo que tu plan no incluye se oculta y vuelve si contratas otra vez.</> },
                 { t: 'Pagando por años', c: (
@@ -371,7 +372,7 @@ const SubscriptionView = () => {
               ))}
             </aside>
           </div>
-          <NotasPlanes conOficios={false} className="max-w-3xl lg:max-w-6xl mx-auto mt-8" />
+          <NotasPlanes conOficios={false} className="max-w-3xl lg:max-w-none mx-auto mt-8" />
           <p className="text-center text-xs mt-8" style={{ color: '#6b5a1e' }}>
             Al pagar aceptas las <a href="/condiciones-suscripcion" className="underline">condiciones de contratación</a>.
           </p>
