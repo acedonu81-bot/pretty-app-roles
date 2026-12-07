@@ -150,10 +150,10 @@ const ROUTES = [
   {
     path: '/contratar-dj/madrid',
     // Mismo título y descripción que tituloCompleto/descCompleta de CityLanding.tsx (19 oct 2026).
-    title: 'DJ en Madrid para bodas, fiestas y empresas: precios y disponibilidad | XPEAK',
-    desc: 'DJs en Madrid con su precio por hora, estilos y fotos. Pide presupuesto para tu boda, cumpleaños, fiesta de empresa o evento privado.',
-    ogTitle: 'DJ en Madrid para bodas, fiestas y empresas: precios y disponibilidad',
-    ogDesc: 'DJs en Madrid con su precio por hora, estilos y fotos. Pide presupuesto para tu boda, cumpleaños, fiesta de empresa o evento privado.',
+    title: 'DJ en Madrid para cumpleaños, fiestas y bodas: precios y disponibilidad | XPEAK',
+    desc: 'DJs en Madrid con su precio por hora, estilos y fotos. Pide presupuesto para tu cumpleaños, fiesta privada, boda o fiesta de empresa.',
+    ogTitle: 'DJ en Madrid para cumpleaños, fiestas y bodas: precios y disponibilidad',
+    ogDesc: 'DJs en Madrid con su precio por hora, estilos y fotos. Pide presupuesto para tu cumpleaños, fiesta privada, boda o fiesta de empresa.',
     ogType: 'website',
   },
   {

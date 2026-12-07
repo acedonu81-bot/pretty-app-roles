@@ -756,8 +756,11 @@ export function contar(valores: string[]): [string, number][] {
   return [...m.values()].sort((a, b) => b.n - a.n).map(e => [e.nombre, e.n]);
 }
 
-const tituloCompleto = (ciudad: string) => `DJ en ${ciudad} para bodas, fiestas y empresas: precios y disponibilidad`;
-const descCompleta = (ciudad: string) => `DJs en ${ciudad} con su precio por hora, estilos y fotos. Pide presupuesto para tu boda, cumpleaños, fiesta de empresa o evento privado.`;
+// Madrid es la página de Google Ads y lo que se pide son cumpleaños y fiestas (7 dic 2026).
+const esMadrid = (ciudad: string) => ciudad === 'Madrid';
+const paraQue = (ciudad: string) => esMadrid(ciudad) ? 'tu cumpleaños, fiesta privada, boda o fiesta de empresa' : 'tu boda, cumpleaños, fiesta de empresa o evento privado';
+const tituloCompleto = (ciudad: string) => esMadrid(ciudad) ? 'DJ en Madrid para cumpleaños, fiestas y bodas: precios y disponibilidad' : `DJ en ${ciudad} para bodas, fiestas y empresas: precios y disponibilidad`;
+const descCompleta = (ciudad: string) => `DJs en ${ciudad} con su precio por hora, estilos y fotos. Pide presupuesto para ${paraQue(ciudad)}.`;
 
 function faqsCompletas(ciudad: string, st: EstadPrecio | null) {
   return [
@@ -1037,7 +1040,7 @@ export default function CityLanding() {
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">{h1}</h1>
           <p className="text-sm sm:text-lg mb-8 max-w-2xl leading-relaxed" style={{ color: '#4b5563' }}>
             {completa
-              ? `Encuentra DJ en ${cityData.ciudad} para tu boda, cumpleaños, fiesta de empresa o evento privado. ${professionals.length ? `${professionals.length} ${professionals.length === 1 ? 'DJ' : 'DJs'} de ${cityData.ciudad} ` : 'DJs de la zona '}con su precio por hora, estilos y fotos. Pides presupuesto y habláis por el chat de XPEAK.`
+              ? `Encuentra DJ en ${cityData.ciudad} para ${paraQue(cityData.ciudad)}. ${professionals.length ? `${professionals.length} ${professionals.length === 1 ? 'DJ' : 'DJs'} de ${cityData.ciudad} ` : 'DJs de la zona '}con su precio por hora, estilos y fotos. Pides presupuesto y habláis por el chat de XPEAK.`
               : catData.intro(cityData.ciudad, cityData.venues)}
           </p>
           {completa && (
