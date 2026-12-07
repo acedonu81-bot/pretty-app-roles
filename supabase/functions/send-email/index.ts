@@ -1885,6 +1885,55 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       ${d.action_url ? btn(String(d.boton ?? 'Entrar a mis conversaciones →'), enlaceSeguro(d.action_url, 'https://xpeak.es')) : ''}`),
   }),
 
+  // 8 dic 2026: aviso único de la campaña del 15 dic a perfiles sin terminar. Dos variantes:
+  // A = sin oficio elegido (texto neutro: puede venir a contratar o a ofrecerse),
+  // B = con oficio pero sin foto o bio. La cifra (clientes de las últimas 10 semanas,
+  // sin pruebas) llega en `data.clientes`: no se escribe a mano aquí. Solo con la clave
+  // de servicio (no está en PUBLIC/LOGGED/ADMIN_TYPES); siempre sale como XPEAK, uno a uno.
+  campana_15dic: (d) => {
+    const esB = d.variante === 'B';
+    const n = Number(d.clientes);
+    const pasos = esB
+      ? ['Sube una foto tuya, clara y de cerca', 'Confirma tu ciudad', 'Escribe una frase sobre ti: sube tu posición en el directorio']
+      : ['Elige cómo quieres usar XPEAK: buscar profesionales u ofrecer tus servicios', 'Añade tu ciudad', 'Si ofreces servicios, sube una foto'];
+    const paso = (i: number, t: string) => `
+      <tr>
+        <td width="44" valign="top" style="padding:0 0 14px">
+          <div style="width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:linear-gradient(135deg,#E0BC4B,#B8941E);color:#0a0908;font-weight:800;font-size:14px;box-shadow:0 4px 10px rgba(184,148,30,0.35)">${i}</div>
+        </td>
+        <td valign="top" style="padding:4px 0 14px;color:#374151;font-size:15px;line-height:1.5">${esc(t)}</td>
+      </tr>`;
+    const saludo = esc(d.name ? `Hola ${d.name},` : 'Hola,');
+    const titulo = esB ? 'Tu ficha, lista antes del 15' : 'Termina tu cuenta antes del 15';
+    return {
+      subject: esB ? 'Tu ficha de XPEAK, lista antes del 15' : 'Termina tu cuenta de XPEAK',
+      to: d.email,
+      replyTo: 'info@xpeak.site',
+      html: base(`
+        <div style="background:linear-gradient(135deg,#0a0908 0%,#2a2108 100%);border-radius:14px;padding:28px 24px;text-align:center;box-shadow:0 2px 4px rgba(10,9,8,0.12),0 14px 30px rgba(10,9,8,0.28)">
+          <span style="display:inline-block;background:rgba(212,175,55,0.16);border:1px solid rgba(212,175,55,0.5);border-radius:99px;padding:4px 14px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#F3D77A">15 de diciembre</span>
+          <h2 style="font-size:26px;line-height:1.2;font-weight:900;margin:14px 0 6px;color:#FFFFFF">${esc(titulo)}</h2>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#E8DFC2">Ese día empezamos a anunciar XPEAK para que lleguen muchos más clientes.</p>
+        </div>
+        <p style="color:#4b5563;font-size:15px;line-height:1.7;margin:24px 0 16px">${saludo}</p>
+        ${Number.isFinite(n) && n > 0 ? `
+        <div style="background:#FBF3DD;border:1px solid rgba(212,175,55,0.45);border-radius:14px;padding:18px 20px;margin:0 0 22px;box-shadow:0 1px 2px rgba(122,98,22,0.1),0 10px 24px rgba(122,98,22,0.16)">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>
+            <td width="74" valign="middle" style="font-size:50px;line-height:1;font-weight:900;color:#8B6A00">${esc(n)}</td>
+            <td valign="middle" style="color:#3a2c06;font-size:14px;line-height:1.55">personas han pedido un profesional en XPEAK en las últimas 10 semanas. <strong>Todas recibieron respuesta de al menos uno.</strong></td>
+          </tr></table>
+        </div>` : ''}
+        <p style="color:#4b5563;font-size:15px;line-height:1.7;margin:0 0 18px">${esB
+          ? 'Para salir en el directorio hace falta una foto y tu ciudad. Está a tres pasos:'
+          : 'Tu cuenta todavía no tiene el último paso. Te lleva dos minutos:'}</p>
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 6px">
+          ${pasos.map((t, i) => paso(i + 1, t)).join('')}
+        </table>
+        ${btn(esB ? 'Completar mi ficha' : 'Terminar mi cuenta', enlaceSeguro(d.action_url, 'https://xpeak.es/dashboard'))}`,
+      esB ? 'Con foto y ciudad sales en el directorio. El 15 empezamos a anunciar XPEAK.' : 'Elige cómo quieres usar XPEAK. El 15 empezamos a anunciar XPEAK.'),
+    };
+  },
+
   // 25 oct 2026: particular que pidió profesional, le contestaron por el chat
   // y nunca abrió los mensajes; la fecha ya pasó (caso DJ DERRE: 2 DJs le
   // escribieron en menos de un día). Es para que vuelva la próxima vez. Solo
