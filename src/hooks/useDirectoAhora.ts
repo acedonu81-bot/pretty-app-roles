@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { directoCaducaDesde, directoVigente } from '@/lib/directo';
+import { directoVigente } from '@/lib/directo';
 
 export interface DirectoActivo {
   id: string;
@@ -12,9 +12,10 @@ export interface DirectoActivo {
   stream_title: string | null;
   stream_url: string;
   live_started_at: string;
+  live_ends_at: string;
 }
 
-const COLS = 'id, user_id, display_name, role, zone, photo_url, stream_title, stream_url, is_live, live_started_at';
+const COLS = 'id, user_id, display_name, role, zone, photo_url, stream_title, stream_url, is_live, live_started_at, live_ends_at';
 
 /**
  * Profesionales en directo ahora mismo (datos reales, sin ejemplos).
@@ -25,15 +26,18 @@ export function useDirectoAhora(userId?: string | null, refrescoMs = 60_000) {
   const [directos, setDirectos] = useState<DirectoActivo[]>([]);
   const [cargado, setCargado] = useState(false);
 
+  const cargarRef = useRef<() => Promise<void>>(async () => {});
+  const recargar = useCallback(() => cargarRef.current(), []);
+
   useEffect(() => {
     let vivo = true;
     const cargar = async () => {
-      // live_started_at es nueva y no está en los tipos generados.
+      // live_started_at y live_ends_at no están en los tipos generados.
       let q = (supabase.from('profiles') as any)
         .select(COLS)
         .eq('is_live', true)
         .not('stream_url', 'is', null)
-        .gt('live_started_at', directoCaducaDesde())
+        .gt('live_ends_at', new Date().toISOString())
         .order('live_started_at', { ascending: false })
         .limit(12);
       if (userId) q = q.eq('user_id', userId);
@@ -42,10 +46,11 @@ export function useDirectoAhora(userId?: string | null, refrescoMs = 60_000) {
       setDirectos(error ? [] : ((data ?? []) as DirectoActivo[]).filter(d => directoVigente({ ...d, is_live: true })));
       setCargado(true);
     };
+    cargarRef.current = cargar;
     void cargar();
     const t = window.setInterval(() => { if (!document.hidden) void cargar(); }, refrescoMs);
     return () => { vivo = false; window.clearInterval(t); };
   }, [userId, refrescoMs]);
 
-  return { directos, cargado };
+  return { directos, cargado, recargar };
 }

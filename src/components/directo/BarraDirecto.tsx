@@ -8,7 +8,7 @@ import { medirDirecto } from '@/lib/track';
 
 /**
  * Barra fina sobre la cabecera de la landing. Solo aparece si hay alguien en
- * directo de verdad (la consulta lleva la caducidad de 8 h); si no, no pinta nada.
+ * directo de verdad (la consulta descarta los que ya han cumplido su hora de fin); si no, no pinta nada.
  * Con una persona enlaza a su ficha; con dos o más muestra la lista desplegable.
  */
 export default function BarraDirecto() {

@@ -2,24 +2,30 @@
 // Twitch (o YouTube) y XPEAK incrusta el reproductor. Hearthis (21 nov) no se puede
 // incrustar (X-Frame-Options), así que su ficha muestra un botón que abre el directo allí. No hay API de Twitch:
 // el profesional pulsa "Empezar directo" y la hora de inicio queda en
-// profiles.live_started_at. Si olvida terminarlo, caduca a las 8 h.
-export const DIRECTO_HORAS_MAX = 8;
+// profiles.live_started_at. Al empezar elige cuánto dura (8 dic) y a esa hora
+// (profiles.live_ends_at) se apaga solo. El servidor no deja pasar de 4 h.
+export const DIRECTO_HORAS = [1, 2, 3, 4] as const;
+export const DIRECTO_HORAS_DEFECTO = 2;
 
 export interface DirectoPerfil {
   is_live?: boolean | null;
   stream_url?: string | null;
-  live_started_at?: string | null;
+  live_ends_at?: string | null;
 }
 
-export const directoCaducaDesde = (ahora: number = Date.now()): string =>
-  new Date(ahora - DIRECTO_HORAS_MAX * 3_600_000).toISOString();
+/** Suma horas a un momento (ISO o milisegundos), topado a 4 h desde ahora como en el servidor. */
+export const finDirecto = (horas: number, desde: string | number = Date.now(), ahora: number = Date.now()): string => {
+  const base = typeof desde === 'number' ? desde : Date.parse(desde);
+  return new Date(Math.min(base + horas * 3_600_000, ahora + Math.max(...DIRECTO_HORAS) * 3_600_000)).toISOString();
+};
 
-/** Un directo cuenta solo si está marcado, tiene enlace y empezó hace menos de 8 h. */
+export const horaDirecto = (iso: string): string =>
+  new Date(iso).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+
+/** Un directo cuenta solo si está marcado, tiene enlace y no ha llegado su hora de fin. */
 export const directoVigente = (p: DirectoPerfil, ahora: number = Date.now()): boolean => {
-  if (!p.is_live || !p.stream_url || !p.live_started_at) return false;
-  const inicio = Date.parse(p.live_started_at);
-  if (Number.isNaN(inicio)) return false;
-  return ahora - inicio < DIRECTO_HORAS_MAX * 3_600_000;
+  if (!p.is_live || !p.stream_url || !p.live_ends_at) return false;
+  return Date.parse(p.live_ends_at) > ahora;
 };
 
 /** El empresario contrata, no emite. El resto de roles puede hacer directos. */

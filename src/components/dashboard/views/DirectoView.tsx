@@ -6,7 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useProfile } from '@/hooks/useProfile';
 import { useDirectoAhora } from '@/hooks/useDirectoAhora';
 import { ROLE_LABELS } from '@/hooks/useActivityFeed';
-import { DIRECTO_HORAS_MAX, directoVigente, enlaceDirectoValido, normalizarEnlaceDirecto, puedeHacerDirecto } from '@/lib/directo';
+import { DIRECTO_HORAS, DIRECTO_HORAS_DEFECTO, directoVigente, enlaceDirectoValido, finDirecto, horaDirecto, normalizarEnlaceDirecto, puedeHacerDirecto } from '@/lib/directo';
 import DirectoPlayer from '@/components/directo/DirectoPlayer';
 import { medirDirecto } from '@/lib/track';
 import PildoraDirecto from '@/components/directo/PildoraDirecto';
@@ -28,16 +28,17 @@ const IDEA_GENERICA = 'Muestra cómo trabajas: es lo que más ayuda a que te eli
 
 export default function DirectoView() {
   const profile = useProfile();
-  const { directos } = useDirectoAhora(undefined, 30_000);
+  const { directos, recargar } = useDirectoAhora(undefined, 30_000);
   const puede = puedeHacerDirecto(profile.role);
 
   const [enlace, setEnlace] = useState(profile.stream_url ?? '');
   const [titulo, setTitulo] = useState(profile.stream_title ?? '');
+  const [horas, setHoras] = useState<number>(DIRECTO_HORAS_DEFECTO);
   const [guardando, setGuardando] = useState(false);
   const enlaceOk = useMemo(() => enlaceDirectoValido(enlace), [enlace]);
 
   const propio = directos.find(d => d.user_id === profile.user_id && d.id === profile.profileId);
-  const enDirecto = !!propio && directoVigente({ is_live: true, stream_url: propio.stream_url, live_started_at: propio.live_started_at });
+  const enDirecto = !!propio && directoVigente({ is_live: true, stream_url: propio.stream_url, live_ends_at: propio.live_ends_at });
   const ajenos = directos.filter(d => d.id !== profile.profileId);
 
   const empezar = async () => {
@@ -45,11 +46,11 @@ export default function DirectoView() {
     if (!enlaceOk) { toast.error('Pega el enlace de tu canal de Twitch (twitch.tv/tunombre), el de tu directo de YouTube o el de tu perfil de Hearthis (hearthis.at/tunombre).'); return; }
     setGuardando(true);
     const { error } = await (supabase.from('profiles') as any)
-      .update({ stream_url: normalizarEnlaceDirecto(enlace.trim()), stream_title: titulo.trim() || null, is_live: true, live_started_at: new Date().toISOString() })
+      .update({ stream_url: normalizarEnlaceDirecto(enlace.trim()), stream_title: titulo.trim() || null, is_live: true, live_started_at: new Date().toISOString(), live_ends_at: finDirecto(horas) })
       .eq('id', profile.profileId);
     setGuardando(false);
     if (error) { toast.error('No se pudo empezar el directo: ' + error.message); return; }
-    await profile.refresh();
+    await Promise.all([profile.refresh(), recargar()]);
     medirDirecto('empezar', 'panel', profile.user_id);
     toast.success('Ya apareces en directo en XPEAK. Empieza a emitir.');
   };
@@ -62,9 +63,21 @@ export default function DirectoView() {
       .eq('id', profile.profileId);
     setGuardando(false);
     if (error) { toast.error('No se pudo terminar el directo: ' + error.message); return; }
-    await profile.refresh();
+    await Promise.all([profile.refresh(), recargar()]);
     medirDirecto('terminar', 'panel', profile.user_id);
     toast.success('Directo terminado.');
+  };
+
+  const alargar = async () => {
+    if (!propio) return;
+    setGuardando(true);
+    const { error } = await (supabase.from('profiles') as any)
+      .update({ live_ends_at: finDirecto(1, propio.live_ends_at) })
+      .eq('id', propio.id);
+    setGuardando(false);
+    if (error) { toast.error('No se pudo alargar el directo: ' + error.message); return; }
+    await recargar();
+    toast.success('Directo alargado.');
   };
 
   return (
@@ -91,12 +104,16 @@ export default function DirectoView() {
           {enDirecto ? (
             <>
               <p className="text-sm" style={{ color: '#4a3f2a' }}>
-                Estás visible como "en directo" en XPEAK. Se apaga solo a las {DIRECTO_HORAS_MAX} horas si te olvidas de terminarlo.
+                Estás visible como "en directo" en XPEAK. Se apaga solo a las <b>{horaDirecto(propio.live_ends_at)}</b>.
               </p>
               <div className="flex gap-2.5 flex-wrap">
                 <button type="button" onClick={terminar} disabled={guardando}
                   className="font-black text-sm px-5 py-2.5 rounded-xl disabled:opacity-60" style={{ background: '#1a1208', color: '#fff' }}>
                   Terminar directo
+                </button>
+                <button type="button" onClick={alargar} disabled={guardando}
+                  className="font-bold text-sm px-4 py-2.5 rounded-xl disabled:opacity-60" style={botonOro}>
+                  Alargar 1 hora
                 </button>
                 <Link to={`/p/${profile.user_id}`} target="_blank"
                   className="inline-flex items-center gap-1.5 font-bold text-sm px-4 py-2.5 rounded-xl" style={{ border: '1px solid rgba(212,175,55,0.6)', color: '#7a6216' }}>
@@ -123,6 +140,18 @@ export default function DirectoView() {
                   <input id="directo-titulo" value={titulo} onChange={e => setTitulo(e.target.value)} maxLength={80} placeholder="Sesión de viernes, cómo preparo mi barra..."
                     className="rounded-xl px-3 py-2.5 text-sm font-normal" style={{ border: '1px solid rgba(10,9,8,0.15)', background: '#fff' }} />
                 </label>
+                <fieldset className="flex flex-col gap-1.5">
+                  <legend className="text-sm font-semibold mb-1">¿Cuánto va a durar?</legend>
+                  <div className="grid grid-cols-4 gap-2 max-w-sm">
+                    {DIRECTO_HORAS.map(h => (
+                      <button key={h} type="button" aria-pressed={horas === h} onClick={() => setHoras(h)}
+                        className="font-bold text-sm py-2.5 rounded-xl" style={horas === h ? { ...botonOro, border: '1px solid #B8941E' } : { background: '#fff', border: '1px solid rgba(10,9,8,0.15)', color: '#4a3f2a' }}>
+                        {h} h
+                      </button>
+                    ))}
+                  </div>
+                  <span className="text-xs" style={{ color: '#6b7280' }}>Se apaga solo a esa hora. Si sigues emitiendo, podrás alargarlo.</span>
+                </fieldset>
                 <div>
                   <button type="button" onClick={empezar} disabled={guardando || !enlaceOk}
                     className="font-black text-sm px-6 py-3 rounded-xl disabled:opacity-50" style={botonOro}>

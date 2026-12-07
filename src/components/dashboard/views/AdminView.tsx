@@ -26,6 +26,7 @@ import AdminFeedbackWeb from './admin/AdminFeedbackWeb';
 import AdminAvisos from './admin/AdminAvisos';
 import AdminBandejaXpeak from './admin/AdminBandejaXpeak';
 import AdminComunicados from './admin/AdminComunicados';
+import AdminDirectos from './admin/AdminDirectos';
 import AdminCobros from './admin/AdminCobros';
 import AdminVerComo from './admin/AdminVerComo';
 import { useAvisoCobros } from '@/hooks/useAvisoCobros';
@@ -124,6 +125,8 @@ const AdminView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {})
         </h2>
         <p className="text-sm text-muted-foreground">Control total del sistema XPEAK.</p>
       </div>
+
+      <AdminDirectos />
 
       <AdminVerComo onAbrirMovimiento={() => onNavigate?.('movimiento')} />
 

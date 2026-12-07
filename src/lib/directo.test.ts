@@ -1,22 +1,34 @@
 import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import { directoVigente, enlaceDirectoValido, normalizarEnlaceDirecto, puedeHacerDirecto, DIRECTO_HORAS_MAX } from './directo';
+import { directoVigente, enlaceDirectoValido, normalizarEnlaceDirecto, puedeHacerDirecto, finDirecto } from './directo';
 
 const ahora = Date.parse('2026-11-20T20:00:00Z');
 const hace = (h: number) => new Date(ahora - h * 3_600_000).toISOString();
 
 describe('directoVigente', () => {
-  it('cuenta si está marcado, con enlace y reciente', () => {
-    expect(directoVigente({ is_live: true, stream_url: 'https://twitch.tv/x', live_started_at: hace(1) }, ahora)).toBe(true);
+  const p = { is_live: true, stream_url: 'https://twitch.tv/x', live_ends_at: hace(-1) };
+  it('cuenta si está marcado, con enlace y sin cumplir su hora', () => {
+    expect(directoVigente(p, ahora)).toBe(true);
   });
-  it('caduca pasadas 8 horas', () => {
-    expect(directoVigente({ is_live: true, stream_url: 'https://twitch.tv/x', live_started_at: hace(DIRECTO_HORAS_MAX + 0.1) }, ahora)).toBe(false);
+  it('se apaga al llegar la hora de fin', () => {
+    expect(directoVigente({ ...p, live_ends_at: hace(0) }, ahora)).toBe(false);
+    expect(directoVigente({ ...p, live_ends_at: hace(1) }, ahora)).toBe(false);
   });
-  it('no cuenta sin marca, sin enlace o sin hora de inicio', () => {
-    expect(directoVigente({ is_live: false, stream_url: 'https://twitch.tv/x', live_started_at: hace(1) }, ahora)).toBe(false);
-    expect(directoVigente({ is_live: true, stream_url: '', live_started_at: hace(1) }, ahora)).toBe(false);
-    expect(directoVigente({ is_live: true, stream_url: 'https://twitch.tv/x', live_started_at: null }, ahora)).toBe(false);
-    expect(directoVigente({ is_live: true, stream_url: 'https://twitch.tv/x', live_started_at: 'no-fecha' }, ahora)).toBe(false);
+  it('no cuenta sin marca, sin enlace o sin hora de fin', () => {
+    expect(directoVigente({ ...p, is_live: false }, ahora)).toBe(false);
+    expect(directoVigente({ ...p, stream_url: '' }, ahora)).toBe(false);
+    expect(directoVigente({ ...p, live_ends_at: null }, ahora)).toBe(false);
+    expect(directoVigente({ ...p, live_ends_at: 'no-fecha' }, ahora)).toBe(false);
+  });
+});
+
+describe('finDirecto', () => {
+  it('suma las horas elegidas y alarga desde la hora de fin', () => {
+    expect(finDirecto(2, ahora, ahora)).toBe(hace(-2));
+    expect(finDirecto(1, hace(-0.5), ahora)).toBe(hace(-1.5));
+  });
+  it('nunca pasa de 4 horas desde ahora', () => {
+    expect(finDirecto(1, hace(-3.5), ahora)).toBe(hace(-4));
   });
 });
 

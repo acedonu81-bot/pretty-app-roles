@@ -341,7 +341,7 @@ export const DashboardSidebarInner = ({ activeView, onViewChange, forceExpanded,
   // el rail de iconos se ven siempre (no hay texto que plegar).
   const TOOL_VIEWS = ['calendar', 'contracts', 'resources', 'resenas'];
   const [toolsOpen, setToolsOpen] = useState(() => TOOL_VIEWS.includes(activeView));
-  // Directos: hay alguien emitiendo ahora (consulta real, caduca a las 8 h).
+  // Directos: hay alguien emitiendo ahora (consulta real, caduca a su hora de fin).
   const { directos: directosAhora } = useDirectoAhora();
   useEffect(() => { if (TOOL_VIEWS.includes(activeView)) setToolsOpen(true); }, [activeView]);
 
