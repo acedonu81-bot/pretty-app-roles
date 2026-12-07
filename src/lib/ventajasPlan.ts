@@ -148,7 +148,9 @@ export function proximamente(plan: Plan, o: Oficios): string[] {
     // WhatsApp solo en Premium (1 dic 2026, Daniel): Profesional recibe Flash en la app;
     // Premium, además, por WhatsApp.
     out.push('Avisos por WhatsApp de mensajes, solicitudes y ofertas Flash');
-    out.push('Tu directo se ve en vídeo en el Inicio de XPEAK, no solo como aviso');
+    // 7 dic 2026 (Daniel): de momento solo DJ. Quien esté en directo sale en vídeo (no con enlace)
+    // en la cabecera de su ficha. Hoy el vídeo va en un bloque bajo la cabecera y en el Inicio solo hay aviso.
+    if (o.banner) out.push('Tu directo se ve en vídeo en la cabecera de tu ficha, no como enlace');
   }
   return out;
 }

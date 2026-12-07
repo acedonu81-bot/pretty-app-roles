@@ -103,7 +103,7 @@ describe('qué ve cada oficio', () => {
     expect(proximamente('business', oficiosDe(['dj']))).toContain(wa);
     expect(proximamente('starter', oficiosDe(['dj'])).join('|')).not.toMatch(/WhatsApp/);
     for (const p of ['starter', 'business'] as const) expect(proximamente(p, oficiosDe(['dj'])).join('|')).not.toMatch(/Facebook/);
-    expect(proximamente('business', oficiosDe(['dj']))).toContain('Tu directo se ve en vídeo en el Inicio de XPEAK, no solo como aviso');
+    expect(proximamente('business', oficiosDe(['dj']))).toContain('Tu directo se ve en vídeo en la cabecera de tu ficha, no como enlace');
     expect(proximamente('starter', oficiosDe(['dj'])).join('|')).not.toMatch(/en vídeo/);
   });
 
