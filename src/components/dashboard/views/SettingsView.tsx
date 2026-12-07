@@ -1,3 +1,4 @@
+import { COLUMNAS_FLASH, conContacto } from '@/lib/flashBookings';
 import { useState, useRef, useEffect } from 'react';
 import { compressImage, MAX_RAW_IMAGE_MB } from '@/lib/image';
 import { Camera, Bell, Shield, LogOut, ChevronRight, Trash2, AlertTriangle, Download, FileText, QrCode, Archive, BellOff, Users, Plus, Check, X, Scale, Cookie, UserX, LifeBuoy } from 'lucide-react';
@@ -421,7 +422,8 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
         // Un booking pertenece al usuario tanto si lo creó (empresario) como si es
         // el profesional contratado — filtrar solo por created_by dejaba vacíos
         // los datos exportados de cualquier profesional (el caso de uso principal).
-        supabase.from('flash_bookings').select('*').or(`created_by.eq.${user.id},professional_user_id.eq.${user.id}`),
+        supabase.from('flash_bookings').select(COLUMNAS_FLASH).or(`created_by.eq.${user.id},professional_user_id.eq.${user.id}`)
+        .then(async r => ({ ...r, data: r.data && await conContacto(r.data as any[]) })),
         supabase.from('conversations').select('*').or(`participant_a.eq.${user.id},participant_b.eq.${user.id}`),
         // Faltaban: se exportaban las conversaciones pero no los MENSAJES (el
         // dato personal más relevante), ni las reseñas escritas ni las ofertas
@@ -488,7 +490,8 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
         (supabase.rpc as any)('my_profile'),
         // Igual que en el export ZIP: un booking es del usuario tanto si lo creó
         // (empresario) como si es el profesional contratado.
-        supabase.from('flash_bookings').select('*').or(`created_by.eq.${user.id},professional_user_id.eq.${user.id}`),
+        supabase.from('flash_bookings').select(COLUMNAS_FLASH).or(`created_by.eq.${user.id},professional_user_id.eq.${user.id}`)
+        .then(async r => ({ ...r, data: r.data && await conContacto(r.data as any[]) })),
       ]);
       const p = profileRes.data as Record<string, unknown> | null ?? {};
       const bookings = ((bookingsRes.data ?? []) as Record<string, unknown>[])

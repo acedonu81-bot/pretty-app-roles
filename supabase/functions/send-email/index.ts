@@ -3125,6 +3125,17 @@ async function atender(req: Request): Promise<Response> {
       } else if (type === 'booking_status_update') {
         // El profesional avisa a quien le pidió la reserva: tiene que existir
         // una reserva suya con ese contacto.
+        // Desde el 7 dic 2026 el navegador manda booking_id y el correo sale de
+        // la BD. data.email se sigue aceptando por las pestañas sin recargar.
+        if (!data.email && data.booking_id) {
+          const { data: r } = await sb.from('flash_bookings').select('requester_contact')
+            .eq('id', String(data.booking_id)).eq('professional_user_id', callerId ?? '').maybeSingle();
+          if (!r) return prohibido('sin reserva que lo respalde');
+          if (!String(r.requester_contact ?? '').includes('@')) {
+            return new Response(JSON.stringify({ ok: true, skipped: 'sin correo' }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+          }
+          data.email = r.requester_contact;
+        }
         const { count } = await sb.from('flash_bookings').select('id', { count: 'exact', head: true })
           .eq('professional_user_id', callerId ?? '').eq('requester_contact', String(data.email ?? ''));
         if (!count) return prohibido('sin reserva que lo respalde');

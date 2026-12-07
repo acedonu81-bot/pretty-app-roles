@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { conContacto } from '@/lib/flashBookings';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { CheckCircle, XCircle, Clock, Calendar, MapPin, User, RefreshCw, Phone, FileText, Star, MessageCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -128,7 +129,7 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
         // agreed_price hace falta para el contrato: sin él, ContractModal arrancaba
         // con su default de 500 € y el profesional podía firmar un importe que
         // nadie habia pactado.
-        .select('id, requester_name, requester_contact, created_by, event_date, event_location, exact_address, event_description, status, created_at, agreed_price, origen:source, precio_orientativo')
+        .select('id, requester_name, created_by, event_date, event_location, exact_address, event_description, status, created_at, agreed_price, origen:source, precio_orientativo')
         .eq('professional_user_id', user.id)
         .order('created_at', { ascending: false })
         .limit(50),
@@ -149,7 +150,7 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
     if (error) { toast.error('Error al cargar solicitudes'); return; }
     if (hiredError) console.warn('[SolicitudesTab] event_request_responses fetch error:', hiredError);
 
-    const flashItems: Solicitud[] = ((data ?? []) as any[]).map(b => ({ ...b, source: 'flash' as const }));
+    const flashItems: Solicitud[] = (await conContacto((data ?? []) as any[])).map(b => ({ ...b, source: 'flash' as const }));
     const requestItems: Solicitud[] = ((hiredResponses ?? []) as any[]).map(r => ({
       id: r.id,
       requester_name: r.event_requests?.client_name ?? null,
@@ -246,6 +247,11 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
       return;
     }
     setItems(prev => prev.map(i => i.id === id ? { ...i, status } : i));
+    // Al decir que puede ya tiene derecho a ver el contacto: se trae ahora.
+    if (status === 'disponible') {
+      const [conDato] = await conContacto([{ id }]);
+      setItems(prev => prev.map(i => i.id === id ? { ...i, requester_contact: conDato.requester_contact } : i));
+    }
     toast.success(status === 'disponible'
       ? (fila?.origen === 'particular'
         ? 'Hecho. El cliente recibe tu precio junto al de los demás y, si le interesas, te avisamos.'
@@ -292,12 +298,14 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
 
     // Email al solicitante si dejó email como contacto
     const booking = items.find(i => i.id === id);
-    if (booking?.requester_contact?.includes('@')) {
+    // El destinatario lo pone el servidor a partir de la reserva: el navegador
+    // del profesional no necesita el correo del cliente.
+    if (booking) {
       const emailSencillo = () => supabase.functions.invoke('send-email', {
         body: {
           type: 'booking_status_update',
           data: {
-            email: booking.requester_contact,
+            booking_id: id,
             requester_name: booking.requester_name,
             professional_user_id: user!.id,
             status,

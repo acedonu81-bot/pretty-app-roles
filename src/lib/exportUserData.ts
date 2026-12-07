@@ -1,3 +1,4 @@
+import { COLUMNAS_FLASH, conContacto } from '@/lib/flashBookings';
 import JSZip from 'jszip';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -17,7 +18,8 @@ export const exportUserDataZip = async (user: User) => {
       // Un booking pertenece al usuario tanto si lo creó (empresario) como si es
       // el profesional contratado — filtrar solo por created_by dejaba vacío
       // este export para cualquier profesional (el caso de uso principal).
-      supabase.from('flash_bookings').select('*').or(`created_by.eq.${user.id},professional_user_id.eq.${user.id}`),
+      supabase.from('flash_bookings').select(COLUMNAS_FLASH).or(`created_by.eq.${user.id},professional_user_id.eq.${user.id}`)
+        .then(async r => ({ ...r, data: r.data && await conContacto(r.data as any[]) })),
       supabase.from('conversations').select('*').or(`participant_a.eq.${user.id},participant_b.eq.${user.id}`),
       // Instagram y TikTok reales (en profiles solo está la copia publicada).
       supabase.from('redes_profesional' as any).select('profile_id, instagram, tiktok, facebook').eq('user_id', user.id),
