@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react';
 import { ExternalLink, RefreshCw } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import AdminEntregasPremium from './AdminEntregasPremium';
 
 type Tipo = 'cobro' | 'devolucion' | 'fallido' | 'disputa';
 interface Persona { user_id: string; nombre: string | null; email: string | null }
@@ -178,6 +179,8 @@ const AdminCobros = ({ cargar = leerCobros }: { cargar?: () => Promise<DatosCobr
         )}
         <p className="text-xs text-muted-foreground mt-3">Últimos 100 cobros y devoluciones de Stripe. Para devolver o cancelar, abre el movimiento en Stripe.</p>
       </section>
+
+      <AdminEntregasPremium />
     </div>
   );
 };
