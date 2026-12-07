@@ -39,7 +39,7 @@ export function PrivacidadContent() {
 
       <section>
         <h2 className={h2} style={oro}>2. Libertad, siempre con consentimiento</h2>
-        <p>En XPEAK todo está abierto: puedes hablar directamente con quien organiza un evento o con el profesional que te interesa, y seguir la conversación por donde queráis. Creemos en la libertad, siempre con consentimiento. Tú decides qué compartes y con quién. Nosotros no pasamos tus datos de contacto a nadie por ti.</p>
+        <p>En XPEAK todo está abierto: puedes hablar directamente con quien organiza un evento o con el profesional que te interesa, y seguir la conversación por donde queráis. Creemos en la libertad, siempre con consentimiento. Tú decides qué compartes y con quién. La excepción es cuando pides un profesional: quien te responde que está disponible puede ver el contacto que dejaste, para contestarte.</p>
       </section>
 
       <section>
