@@ -23,8 +23,9 @@ const komvoUrl = (origen: string) =>
 /**
  * origen: 'explorar' o 'blog'. Va en la utm_campaign y en el detalle del
  * evento, así se separan los clics del panel de los de cada artículo.
+ * compacto: versión baja para el panel del organizador (7 dic 2026).
  */
-const KomvoBanner = ({ origen = 'explorar', className = '' }: { origen?: string; className?: string }) => {
+const KomvoBanner = ({ origen = 'explorar', className = '', compacto = false }: { origen?: string; className?: string; compacto?: boolean }) => {
   // En el prerender (Node) no hay `location`: leerlo aquí tiraba el render
   // y los artículos con el banner salían sin texto en el HTML estático.
   const ruta = typeof window === 'undefined' ? '' : window.location.pathname;
@@ -73,7 +74,7 @@ const KomvoBanner = ({ origen = 'explorar', className = '' }: { origen?: string;
       rel="noopener"
       onClick={() => void logEvent('cta_click', location.pathname, `komvo_banner clic origen=${origen}`)}
       aria-label="¿Te falta el local para cerrar la fiesta? Reserva local con Komvo, colaborador de XPEAK"
-      className={`group col-span-full relative flex min-h-[330px] sm:min-h-[230px] items-end overflow-hidden rounded-[20px] text-white transition-all duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E2FF00] focus-visible:ring-offset-2 ${className}`}
+      className={`group col-span-full relative flex ${compacto ? 'items-center' : 'min-h-[330px] sm:min-h-[230px] items-end'} overflow-hidden rounded-[20px] text-white transition-all duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E2FF00] focus-visible:ring-offset-2 ${className}`}
       style={{ ...poppins, boxShadow: '0 1px 2px rgba(0,0,0,0.06), 0 12px 32px rgba(16,14,47,0.18)' }}
     >
       <img
@@ -93,6 +94,24 @@ const KomvoBanner = ({ origen = 'explorar', className = '' }: { origen?: string;
         style={{ background: 'linear-gradient(90deg, rgba(16,14,47,0.95) 0%, rgba(16,14,47,0.78) 45%, rgba(16,14,47,0.15) 100%)' }}
       />
 
+      {compacto ? (
+        <div className="relative z-10 flex w-full items-center justify-between gap-3 px-4 py-4 sm:px-7 sm:py-5">
+          <div className="min-w-0">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-white px-2.5 py-1">
+              <span className="text-[12px] font-extrabold tracking-wider text-[#0a0908]" style={{ fontFamily: "'Syne', sans-serif" }}>XPEAK</span>
+              <span className="text-[12px] font-semibold text-[#100E2F]">×</span>
+              <img src="/images/colaboraciones/komvo-logo.webp" alt="Komvo" className="h-[12px] w-auto" />
+            </div>
+            <h2 style={poppins} className="text-[17px] sm:text-[22px] font-extrabold leading-[1.15] tracking-[-0.02em]">
+              ¿Te falta <span className="rounded bg-[#E2FF00] px-1.5 text-[#100E2F]">el local</span>?
+            </h2>
+            <p className="mt-1 text-[12px] sm:text-[14px] leading-snug text-white/85">Locales para grupos en Madrid</p>
+          </div>
+          <span className="flex-shrink-0 whitespace-nowrap rounded-full bg-[#E2FF00] px-4 py-3 sm:px-6 text-[13px] sm:text-[15px] font-bold text-[#100E2F] transition-transform duration-300 group-hover:scale-105">
+            Reservar <span className="hidden sm:inline">local </span>→
+          </span>
+        </div>
+      ) : (<>
       {/* Sello XPEAK × komvo */}
       <div className="absolute left-4 top-4 sm:left-10 sm:top-6 z-10 flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-3.5 pr-4">
         <span className="font-display text-[13px] font-extrabold tracking-wider text-[#0a0908]" style={{ fontFamily: "'Syne', sans-serif" }}>XPEAK</span>
@@ -118,6 +137,7 @@ const KomvoBanner = ({ origen = 'explorar', className = '' }: { origen?: string;
           Reservar local →
         </span>
       </div>
+      </>)}
     </a>
   );
 };

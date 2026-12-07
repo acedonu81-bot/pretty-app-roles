@@ -303,7 +303,8 @@ const EmpresarioView = ({ onMessage, onNavigate }: EmpresarioViewProps) => {
                 {grupo.items.filter(item => item.id !== 'local_eventos').map(item => (
                   <Tarjeta key={item.id + item.view} item={item} onNavigate={onNavigate} />
                 ))}
-                {grupo.items.some(item => item.id === 'local_eventos') && <KomvoBanner origen="panel_empresario" />}
+                {/* Komvo, tras Entretenimiento y en versión baja (7 dic 2026): se ve antes sin tapar DJs, magos ni animadores. */}
+                {grupo.titulo === 'Entretenimiento' && <KomvoBanner origen="panel_empresario" compacto className="mt-1" />}
               </div>
             ))}
           </div>
