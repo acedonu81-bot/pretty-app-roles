@@ -96,7 +96,7 @@ export function NotasPlanes({ ahora = new Date(), className = '', conOficios = t
     bf: <>Oferta de Black Friday: del 25 al 30 de noviembre de 2026 hasta las 23:59 (hora de Madrid), 35 % menos solo el primer año del plan anual: Profesional {euros(PRECIOS_BLACK_FRIDAY.starter)} y Premium {euros(PRECIOS_BLACK_FRIDAY.business)}. Después, la renovación es al precio anual normal ({euros(PRECIOS_ANUALES.starter)} y {euros(PRECIOS_ANUALES.business)}), salvo que canceles antes.</>,
     oficios: <>Las ofertas de organizadores (Flash Booking) llegan a los oficios que las reciben; los sets son para música, y el banner de cabecera, para DJ con Premium.</>,
     equipo: <>Las publicaciones y los directos del mes se coordinan con el equipo de XPEAK.</>,
-    fundadores: <>Los perfiles de oficio verificados y con foto que ya estaban en XPEAK en el lanzamiento (23 de noviembre de 2026) tienen Profesional sin coste hasta el 23 de noviembre de 2027. Les avisamos por correo 30 días antes de que termine; después pasan al nivel base, salvo que contraten un plan.</>,
+    fundadores: <>Si dejas de pagar, vuelves al nivel base y no se borra nada: lo que tu plan no incluía (tus redes y lo que pase del límite de tu portafolio) se oculta y vuelve a verse si contratas un plan otra vez.</>,
   };
   const claves = clavesVisibles(ahora, conOficios);
   return (
