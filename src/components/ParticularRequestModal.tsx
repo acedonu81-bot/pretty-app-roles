@@ -1,11 +1,13 @@
 import { ESTILOS_MUSICA, PIDE_MUSICA, alternarEstilo } from '@/lib/musicaSolicitud';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X, Send, CheckCircle, PartyPopper, Sparkles } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { faltanDatos, mensajeFaltan, detalleSolicitud, SERVICIO_ORGANIZA } from '@/lib/solicitudCompleta';
 import CamposPersonasHorario from '@/components/CamposPersonasHorario';
 import { normalizarTelefono } from '@/lib/telefonoSolicitud';
 import { metaLead } from '@/lib/metaPixel';
+import { logEvent } from '@/lib/track';
+import { esTraficoAds } from '@/lib/traficoAds';
 
 /**
  * "Soy particular" de la landing (Ficha XDS 73,6, aprobada 11 oct 2026; reparto
@@ -42,7 +44,8 @@ const DESTINO: Record<string, string> = {
 };
 
 const EVENT_TYPES = [
-  'Boda', 'Cumpleaños', 'Comunión', 'Bautizo', 'Fiesta privada',
+  // Primero lo que más se pide (cumpleaños y fiestas pequeñas).
+  'Cumpleaños', 'Fiesta privada', 'Boda', 'Comunión', 'Bautizo',
   'Despedida', 'Aniversario', 'Navidad / Nochevieja', 'Cena de empresa', 'Otro',
 ];
 
@@ -76,6 +79,13 @@ export function avisoPendiente(faltan: string[], ok: { email: boolean; ciudad: b
   return '';
 }
 
+// Dónde se queda quien abre el formulario (7 dic 2026): solo se medía desde /auth. Va como
+// cta_click porque log_analytics_event tiene una lista cerrada de nombres. Solo el nombre
+// del campo, nunca lo que se escribe. Consulta: detalle like 'formulario %'.
+function medir(detalle: string) {
+  void logEvent('cta_click', location.pathname, `formulario ${detalle} ads=${esTraficoAds() ? 'si' : 'no'}`);
+}
+
 export interface ParticularRequestProps {
   onClose: () => void;
   // Para medir desde dónde llega la solicitud (p. ej. /auth) sin tocar la fila.
@@ -102,7 +112,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
   // enseña solo ese oficio con "Cambiar"; la lista completa, solo si la pide.
   const [verOficios, setVerOficios] = useState(!inicial?.service);
   // Dos pasos (5 dic 2026, auditoría de las páginas de Google Ads): primero la fiesta,
-  // luego los datos de contacto. Con los 9 campos en una sola pantalla nadie de Ads
+  // luego los detalles y el contacto. Con los 9 campos en una sola pantalla nadie de Ads
   // llegó a enviar. El tipo de evento que viene de la página (p. ej. cumpleaños) no se
   // vuelve a preguntar.
   const [paso, setPaso] = useState<1 | 2>(1);
@@ -112,7 +122,15 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
   // nada más abrir, porque la ciudad viene rellena desde la página.
   const [tocado, setTocado] = useState(false);
 
-  const set = (k: string, v: string) => { setTocado(true); setForm(f => ({ ...f, [k]: v })); };
+  const medidos = useRef(new Set<string>());
+  const medirUna = (d: string) => { if (!medidos.current.has(d)) { medidos.current.add(d); medir(d); } };
+  useEffect(() => { medirUna(`abre servicio=${inicial?.service ?? 'ninguno'}`); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Al cambiar de paso, arriba del todo: si no, el 2 se abría por la mitad.
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (panel.current) panel.current.scrollTop = 0; }, [paso]);
+  const cerrar = () => { if (status !== 'done') medir(`cierra paso=${paso}`); onClose(); };
+
+  const set = (k: string, v: string) => { if (k !== 'website') medirUna(`campo=${k}`); setTocado(true); setForm(f => ({ ...f, [k]: v })); };
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
   const ciudadOk = /\p{L}{3}/u.test(form.location.trim());
   // Con WhatsApp el teléfono es obligatorio; con Correo no se pide.
@@ -128,15 +146,17 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
   const organiza = form.service === SERVICIO_ORGANIZA;
   if (organiza && ciudadOk && !/madrid/i.test(form.location)) faltan.push('que el evento sea en Madrid (de momento)');
   const listo = faltan.length === 0 && ciudadOk && emailOk && phoneOk;
-  const DE_CONTACTO = ['tu nombre', 'un email o teléfono válido'];
-  const faltan1 = faltan.filter(f => !DE_CONTACTO.includes(f));
-  const faltan2 = faltan.filter(f => DE_CONTACTO.includes(f));
+  // Paso 1 corto (7 dic 2026): oficio, fecha, tipo y ciudad. Música, personas y horario
+  // siguen siendo obligatorios, pero se piden en el 2.
+  const DEL_PASO_2 = ['tu nombre', 'un email o teléfono válido', 'el número aproximado de personas', 'el horario', 'qué música quieres'];
+  const faltan1 = faltan.filter(f => !DEL_PASO_2.includes(f));
+  const faltan2 = faltan.filter(f => DEL_PASO_2.includes(f));
   const paso1Listo = faltan1.length === 0 && ciudadOk;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     // Al pasar al 2 el aviso vuelve a esperar a que escriba: si no, salía "Falta tu nombre" nada más llegar.
-    if (paso === 1) { if (paso1Listo) { setPaso(2); setTocado(false); } return; }
+    if (paso === 1) { if (paso1Listo) { medirUna('paso2'); setPaso(2); setTocado(false); } return; }
     if (!listo) return;
     // Honeypot: campo oculto que un humano nunca rellena, pero un bot sí.
     if (form.website.trim()) { onClose(); return; }
@@ -151,15 +171,16 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
       // La función puede rechazar con un motivo claro (email falso, demasiadas
       // solicitudes): se enseña. Un fallo técnico cae al lead genérico de antes.
       const motivo = await motivoDeError(fnError, res);
-      if (motivo) { setStatus('error'); setErrorMsg(motivo); return; }
+      if (motivo) { medir('error'); setStatus('error'); setErrorMsg(motivo); return; }
       const ok = await enviarComoLeadGenerico(tipo);
-      if (!ok) { setStatus('error'); return; }
+      if (!ok) { medir('error'); setStatus('error'); return; }
     } else {
       setVerificar(!!res.verificar);
       setEnviadas(typeof res.enviadas === 'number' ? res.enviadas : null);
     }
 
     setStatus('done');
+    medir('enviado');
     onEnviado?.();
     if (typeof window !== 'undefined') {
       metaLead('Solicitud particular', form.service);
@@ -217,13 +238,13 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
   return (
     <div className="fixed inset-0 z-[10000] flex items-end sm:items-center justify-center px-4 pb-4 sm:pb-0"
       style={{ background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(6px)' }}
-      onClick={onClose}>
-      <div className="w-full max-w-md rounded-2xl px-6 pt-6 pb-0 relative max-h-[92vh] overflow-y-auto"
+      onClick={cerrar}>
+      <div ref={panel} className="w-full max-w-md rounded-2xl px-6 pt-6 pb-0 relative max-h-[92vh] overflow-y-auto"
         style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.1)', boxShadow: '0 20px 60px rgba(0,0,0,0.2)' }}
         onClick={e => e.stopPropagation()}>
 
         {/* 44x44: con 24 px costaba acertar con el dedo (auditoría móvil, 3 dic 2026). */}
-        <button onClick={onClose} aria-label="Cerrar" className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center rounded-full hover:bg-black/5 z-10">
+        <button onClick={cerrar} aria-label="Cerrar" className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center rounded-full hover:bg-black/5 z-10">
           <X size={20} style={{ color: '#333' }} />
         </button>
 
@@ -346,8 +367,6 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
                     className={inputCls} required />
                 </div>
               </div>
-              {/* Tipo de evento, presupuesto y notas son opcionales: plegados para
-                  que el formulario no se vea largo (quien lo ve largo se va). */}
               {!tipoFijo && (
               <div>
                 <label className={labelCls} style={{ color: '#222' }}>Tipo de evento *</label>
@@ -358,6 +377,14 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
                 </select>
               </div>
               )}
+            </div>
+            )}
+
+            {paso === 2 && (
+            <div className="space-y-3">
+              <button type="button" onClick={() => setPaso(1)} className="text-xs font-bold underline" style={{ color: '#8B6A00' }}>
+                ← Cambiar la fecha o la ciudad
+              </button>
               {PIDE_MUSICA(form.service) && (
                 <div>
                   <label className={labelCls} style={{ color: '#222' }}>¿Qué música quieres? * <span className="normal-case font-medium" style={{ color: '#555' }}>(hasta 3)</span></label>
@@ -365,7 +392,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
                     {ESTILOS_MUSICA.map(e => {
                       const activo = musica.includes(e);
                       return (
-                        <button key={e} type="button" aria-pressed={activo} onClick={() => { setTocado(true); setMusica(m => alternarEstilo(m, e)); }}
+                        <button key={e} type="button" aria-pressed={activo} onClick={() => { medirUna('campo=musica'); setTocado(true); setMusica(m => alternarEstilo(m, e)); }}
                           className="px-3 py-2 rounded-full text-xs font-bold"
                           style={{ background: activo ? '#D4AF37' : '#FFFFFF', color: '#111', border: `1.5px solid ${activo ? '#8B6A00' : 'rgba(0,0,0,0.15)'}` }}>
                           {e}
@@ -378,6 +405,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
               )}
               <CamposPersonasHorario personas={form.personas} horario={form.horario}
                 onPersonas={v => set('personas', v)} onHorario={v => set('horario', v)} />
+              {/* Presupuesto y notas son opcionales: plegados para que no se vea largo. */}
               <details className="rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.1)' }}>
                 <summary className="px-3 py-2.5 text-xs font-bold cursor-pointer select-none" style={{ color: '#222' }}>
                   Añadir más detalles (opcional)
@@ -399,14 +427,6 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
                   </div>
                 </div>
               </details>
-            </div>
-            )}
-
-            {paso === 2 && (
-            <div className="space-y-3">
-              <button type="button" onClick={() => setPaso(1)} className="text-xs font-bold underline" style={{ color: '#8B6A00' }}>
-                ← Cambiar los datos de la fiesta
-              </button>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className={labelCls} style={{ color: '#222' }}>Tu nombre *</label>
