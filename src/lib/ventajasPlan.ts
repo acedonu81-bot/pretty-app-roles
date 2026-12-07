@@ -154,6 +154,18 @@ export function proximamente(plan: Plan, o: Oficios): string[] {
   return out;
 }
 
+// Lo que Premium añade y Profesional no tiene (8 dic 2026): en escritorio la tarjeta de
+// Profesional lo enseña en gris para que las dos listas midan lo mismo y se vea qué falta.
+export function noIncluye(plan: Plan, o: Oficios): string[] {
+  if (plan !== 'starter') return [];
+  const out: string[] = [];
+  if (o.flash) out.push('Sales el primero cuando te apuntas a una oferta');
+  out.push('Posición destacada en el directorio, con aro dorado');
+  out.push('Estadísticas avanzadas y exportables');
+  out.push('Soporte prioritario con el equipo');
+  return out;
+}
+
 // Solo en los planes anuales (23 nov 2026): el envío necesita la dirección, que pide el pago.
 export function ventajasAnual(): string[] {
   return ['Regalo de bienvenida: te enviamos un detalle de merchandising de XPEAK'];

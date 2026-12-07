@@ -1,11 +1,11 @@
 import { NotasPlanes } from '@/components/NotasPlanes';
-import { listaVentajas, listaBase, proximamente, oficiosDe, planDe, ventajasAnual, CUENTA_XPEAK_ID } from '@/lib/ventajasPlan';
+import { listaVentajas, listaBase, proximamente, noIncluye, oficiosDe, planDe, ventajasAnual, CUENTA_XPEAK_ID } from '@/lib/ventajasPlan';
 import { useMiPlan } from '@/hooks/useMiPlan';
 import { useNavigate } from 'react-router-dom';
 import TarjetaReferidos from '@/components/dashboard/TarjetaReferidos';
 import AvisoBlackFriday from '@/components/AvisoBlackFriday';
 import { useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
-import { CheckCircle, Clock, Lock } from 'lucide-react';
+import { CheckCircle, Clock, Lock, Minus } from 'lucide-react';
 import { useProfile } from '@/hooks/useProfile';
 import { useOfertasMes } from '@/hooks/useOfertasMes';
 import { soloConPlan } from '@/lib/ofertasMes';
@@ -43,7 +43,7 @@ const Fondo = ({ activo, children }: { activo: boolean; children: ReactNode }) =
   );
 };
 
-const Lista = ({ items, proximos = [] }: { items: string[]; proximos?: string[] }) => (
+const Lista = ({ items, proximos = [], noIncluidos = [] }: { items: string[]; proximos?: string[]; noIncluidos?: string[] }) => (
   <div className="flex flex-col gap-2">
     {items.map(f => /^Todo lo de /.test(f) ? (
       // "Todo lo de Profesional, más:" en dorado: separa lo heredado de lo propio de Premium.
@@ -61,6 +61,13 @@ const Lista = ({ items, proximos = [] }: { items: string[]; proximos?: string[] 
           {f}{' '}
           <span className="inline-block align-middle rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider" style={{ background: '#F3E6B8', color: '#7a5c00' }}>Próximamente</span>
         </span>
+      </div>
+    ))}
+    {/* Solo en escritorio (lg): lo que sube Premium, en gris, para igualar la altura de las tarjetas. */}
+    {noIncluidos.map(f => (
+      <div key={f} className="hidden lg:flex items-center gap-2" style={{ opacity: 0.6 }}>
+        <Minus size={15} style={{ color: '#a39a85', flexShrink: 0 }} />
+        <span className="text-sm" style={{ color: '#7a7260' }}>{f}</span>
       </div>
     ))}
   </div>
@@ -284,7 +291,7 @@ const SubscriptionView = () => {
               </span>
             </div>
           </div>
-          <div className="grid gap-6 md:grid-cols-2 md:items-stretch max-w-3xl mx-auto">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_20rem] md:items-stretch max-w-3xl lg:max-w-6xl mx-auto">
             {(['starter', 'business'] as PlanPago[]).map((p, i) => {
               const plan = subscriptionPlans.find(x => x.id === p)!;
               const t = TEMA[p];
@@ -332,13 +339,39 @@ const SubscriptionView = () => {
                   </p>
                   <p className="text-xs font-bold" style={{ color: '#059669' }}>Sin permanencia. Cancela cuando quieras.</p>
                   <div className="pt-3" style={{ borderTop: '1px dashed rgba(122,98,22,.3)' }}>
-                    <Lista items={[...ventajas(p), ...(anual ? ventajasAnual() : [])]} proximos={proximamente(planDe(p), oficios)} />
+                    <Lista items={[...ventajas(p), ...(anual ? ventajasAnual() : [])]} proximos={proximamente(planDe(p), oficios)} noIncluidos={noIncluye(planDe(p), oficios)} />
                   </div>
                 </Tarjeta>
               );
             })}
+            {/* Columna de apoyo, solo escritorio (8 dic 2026, opción C): lo que ayuda a decidir. */}
+            <aside className="hidden lg:flex flex-col gap-4 self-start" aria-label="Antes de elegir">
+              {[
+                { t: 'Sin permanencia', c: <>Cancelas cuando quieras desde Mi plan y conservas el plan hasta el final del periodo ya pagado. Si dejas de pagar no se borra nada: lo que tu plan no incluye se oculta y vuelve si contratas otra vez.</> },
+                { t: 'Pagando por años', c: (
+                  <>
+                    <span className="grid grid-cols-2 gap-2 mb-2">
+                      {(['starter', 'business'] as PlanPago[]).map(p => (
+                        <span key={p} className="rounded-xl p-3 block" style={{ background: '#FBF3DD' }}>
+                          <span className="block text-xs">{NOMBRE[p]}</span>
+                          <span className="block text-xl font-black" style={{ color: '#1d1a12' }}>{euros(PRECIOS_ANUALES[p])}</span>
+                          <span className="block text-xs">al año</span>
+                        </span>
+                      ))}
+                    </span>
+                    Pagas 10 meses de 12 y recibes un regalo de bienvenida de XPEAK.
+                  </>
+                ) },
+                { t: '¿Dudas?', c: <>Escribe al equipo desde el chat y te ayudamos a elegir. Precios con IVA incluido.</> },
+              ].map(x => (
+                <div key={x.t} className="rounded-2xl p-5" style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,.25)' }}>
+                  <h3 className="font-black text-base mb-2">{x.t}</h3>
+                  <div className="text-sm" style={{ color: '#6b6454' }}>{x.c}</div>
+                </div>
+              ))}
+            </aside>
           </div>
-          <NotasPlanes conOficios={false} className="max-w-3xl mx-auto mt-8" />
+          <NotasPlanes conOficios={false} className="max-w-3xl lg:max-w-6xl mx-auto mt-8" />
           <p className="text-center text-xs mt-8" style={{ color: '#6b5a1e' }}>
             Al pagar aceptas las <a href="/condiciones-suscripcion" className="underline">condiciones de contratación</a>.
           </p>
