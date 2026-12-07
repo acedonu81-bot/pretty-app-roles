@@ -22,6 +22,9 @@ import { Lazo } from '@/components/dia25n/Dia25N';
 import { Bigote } from '@/components/movember/Movember';
 import { SombreroBruja } from '@/components/halloween/HalloweenHero';
 import { useAdminActivityAlert } from '@/hooks/useAdminActivityAlert';
+import { useAvisoCobros } from '@/hooks/useAvisoCobros';
+import { useAvisoCantera } from '@/hooks/useAvisoCantera';
+import BilletesEuro from './BilletesEuro';
 import { useFeedAlert } from '@/hooks/useFeedAlert';
 import { useNovedadesSinLeer } from '@/hooks/useComunicados';
 import { useOrganizadoresNuevos } from '@/hooks/useOrganizadoresNuevos';
@@ -178,9 +181,11 @@ const ProfileSwitcher = ({ onViewChange }: { onViewChange: (v: string) => void }
   );
 };
 
-const NavItem = ({ icon: Icon, label, isActive, onClick, badge, badgeColor, iconAlert, alertTono = 'green', iconColor, navId, etiqueta, iconRing }: {
+const NavItem = ({ icon: Icon, label, isActive, onClick, badge, badgeColor, iconAlert, alertTono = 'green', iconColor, navId, etiqueta, iconRing, extra }: {
   icon: LucideIcon;
   label: string;
+  /** Adorno a la derecha del texto (p. ej. los billetes de un cobro sin ver). */
+  extra?: React.ReactNode;
   isActive: boolean;
   onClick: () => void;
   badge?: number;
@@ -233,6 +238,7 @@ const NavItem = ({ icon: Icon, label, isActive, onClick, badge, badgeColor, icon
         <Icon size={iconAlert ? 15 : (iconColor && !isActive ? 14 : iconRing ? 14 : 17)} strokeWidth={iconColor && !isActive ? 2.5 : 2} />
       </span>
       <span className="flex-1" style={iconAlert ? { color: alertTono === 'blue' ? '#1d4ed8' : '#166534', fontWeight: 800 } : undefined}>{label}</span>
+      {extra}
       {etiqueta && (
         <>
           <span className="flex-shrink-0 text-[0.75rem] font-black uppercase tracking-wide px-1.5 py-1 rounded-full leading-none group-data-[collapsible=icon]:hidden"
@@ -304,6 +310,8 @@ export const DashboardSidebarInner = ({ activeView, onViewChange, forceExpanded,
   // Verde solo si ha entrado algo NUEVO desde el último repaso. Sin número: un
   // contador fijo se convierte en ruido y deja de mirarse.
   const { hayNuevo } = useAdminActivityAlert(isAdmin);
+  const { hayCobro } = useAvisoCobros(isAdmin);
+  const { avisos: canteraNuevas } = useAvisoCantera(isAdmin);
   const { hayNuevo: hayNuevoFeed } = useFeedAlert(user?.id);
   const hayNovedades = useNovedadesSinLeer();
   const organizadoresNuevos = useOrganizadoresNuevos(user?.id, role !== 'empresario' && role !== 'pending');
@@ -601,7 +609,8 @@ export const DashboardSidebarInner = ({ activeView, onViewChange, forceExpanded,
                 label="Panel Admin"
                 isActive={activeView === 'admin'}
                 onClick={() => onViewChange('admin')}
-                iconAlert={hayNuevo}
+                iconAlert={hayNuevo || canteraNuevas.length > 0}
+                extra={hayCobro ? <BilletesEuro /> : undefined}
               />
             )}
           </SidebarMenu>

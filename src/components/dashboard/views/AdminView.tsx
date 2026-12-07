@@ -28,6 +28,9 @@ import AdminBandejaXpeak from './admin/AdminBandejaXpeak';
 import AdminComunicados from './admin/AdminComunicados';
 import AdminCobros from './admin/AdminCobros';
 import AdminVerComo from './admin/AdminVerComo';
+import { useAvisoCobros } from '@/hooks/useAvisoCobros';
+import { useAvisoCantera, type AvisoCantera } from '@/hooks/useAvisoCantera';
+import BilletesEuro from '../BilletesEuro';
 
 const TABS = [
   { id: 'activity', label: 'Actividad', icon: Activity },
@@ -73,6 +76,14 @@ const AdminView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {})
       setXpeakBadge((data ?? []).reduce((s, c) => s + Number(c.sin_leer), 0));
     });
   }, []);
+  // Al Panel Admin solo entran admins. Abrir la pestaña es "visto".
+  const { hayCobro, marcarVisto: cobrosVistos } = useAvisoCobros(true);
+  const { avisos: cantera, marcarVisto: canteraVista } = useAvisoCantera(true);
+  const [recienSubido, setRecienSubido] = useState<AvisoCantera[]>([]);
+  useEffect(() => { if (tab === 'cobros' && hayCobro) void cobrosVistos(); }, [tab, hayCobro, cobrosVistos]);
+  useEffect(() => {
+    if (tab === 'emergentes' && cantera.length > 0) { setRecienSubido(cantera); void canteraVista(); }
+  }, [tab, cantera, canteraVista]);
   const panelRef = useRef<HTMLDivElement>(null);
   const instanceId = useRef(Math.random().toString(36).slice(2)).current;
 
@@ -130,6 +141,13 @@ const AdminView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {})
           >
             <t.icon size={13} />
             {t.label}
+            {t.id === 'cobros' && hayCobro && <BilletesEuro ancho={30} />}
+            {t.id === 'emergentes' && cantera.length > 0 && (
+              <span className="flex items-center justify-center rounded-full text-[0.75rem] font-black"
+                style={{ minWidth: 16, height: 16, padding: '0 4px', background: '#dc2626', color: '#fff' }}>
+                {cantera.length}
+              </span>
+            )}
             {t.id === 'concurso' && concursoBadge > 0 && (
               <span className="flex items-center justify-center rounded-full text-[0.75rem] font-black"
                 style={{ minWidth: 16, height: 16, padding: '0 4px', background: '#dc2626', color: '#fff' }}>
@@ -170,7 +188,21 @@ const AdminView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {})
       {tab === 'users' && <AdminUserManagement />}
       {tab === 'deletions' && <AdminDeletions />}
       {tab === 'empresarios' && <AdminBusinesses />}
-      {tab === 'emergentes' && <AdminEmergentes />}
+      {tab === 'emergentes' && (
+        <>
+          {recienSubido.length > 0 && (
+            <div role="status" className="mb-4 rounded-xl p-4 text-sm" style={{ background: '#FBF3DD', border: '1px solid rgba(212,175,55,.45)', color: '#1a1a1a' }}>
+              <p className="mb-1 font-bold">Nuevo desde la última vez</p>
+              <ul className="space-y-0.5">
+                {recienSubido.map(a => (
+                  <li key={a.id}>{new Date(a.created_at).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}: {a.body}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <AdminEmergentes />
+        </>
+      )}
       {tab === 'estilos' && <AdminEstilosDJ />}
       {tab === 'concurso' && <><AdminConcurso /><AdminConcursoVotantes /></>}
       {tab === 'content' && <AdminReviews />}

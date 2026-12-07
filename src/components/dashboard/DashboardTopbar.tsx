@@ -7,6 +7,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { isNative } from '@/lib/capacitor';
 import { useDashboardBadges, EVENTO_AVISOS_MENSAJES } from '@/hooks/useDashboardBadges';
 import GigWonPopup from '@/components/GigWonPopup';
+import { useIsAdmin } from '@/hooks/useIsAdmin';
+import { useAvisoCobros } from '@/hooks/useAvisoCobros';
+import BilletesEuro from './BilletesEuro';
 
 interface RealNotif { id: string; type: string; title: string; body: string | null; link: string | null; is_read: boolean; created_at: string; }
 
@@ -38,6 +41,9 @@ interface TopbarProps {
 
 const DashboardTopbar = ({ onMenuToggle, isMobile, onSearch, searchQuery = '', onHome, userId, isEmpresario = false, onViewChange, onBack }: TopbarProps) => {
   const navigate = useNavigate();
+  // En móvil el menú va plegado: los billetes del admin se ven en la barra de arriba.
+  const { isAdmin } = useIsAdmin();
+  const { hayCobro } = useAvisoCobros(isAdmin);
   // En móvil el campo de texto competía por ancho con logo, menú, campana y
   // avatar y el placeholder se cortaba a mitad de palabra ("Q" + letra suelta
   // reportado por el usuario). En vez de seguir acortando texto: solo lupa
@@ -288,6 +294,11 @@ const DashboardTopbar = ({ onMenuToggle, isMobile, onSearch, searchQuery = '', o
       </div>
 
       <div className="flex items-center gap-3 sm:gap-5 relative flex-shrink-0">
+        {isMobile && !mobileSearchOpen && hayCobro && (
+          <button type="button" onClick={() => onViewChange?.('admin')} aria-label="Ver cobros" className="flex-shrink-0 py-1">
+            <BilletesEuro ancho={36} />
+          </button>
+        )}
         {/* Notification trigger — animated pulse orb. The ping rings are meant
             to expand past the button's own box (that's the pulse effect), so
             the fix for overlap with the avatar is extra gap on the flex
