@@ -6,7 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useProfile } from '@/hooks/useProfile';
 import { useDirectoAhora } from '@/hooks/useDirectoAhora';
 import { ROLE_LABELS } from '@/hooks/useActivityFeed';
-import { DIRECTO_HORAS_MAX, directoVigente, enlaceDirectoValido, puedeHacerDirecto } from '@/lib/directo';
+import { DIRECTO_HORAS_MAX, directoVigente, enlaceDirectoValido, normalizarEnlaceDirecto, puedeHacerDirecto } from '@/lib/directo';
 import DirectoPlayer from '@/components/directo/DirectoPlayer';
 import { medirDirecto } from '@/lib/track';
 import PildoraDirecto from '@/components/directo/PildoraDirecto';
@@ -45,7 +45,7 @@ export default function DirectoView() {
     if (!enlaceOk) { toast.error('Pega el enlace de tu canal de Twitch (twitch.tv/tunombre), el de tu directo de YouTube o el de tu perfil de Hearthis (hearthis.at/tunombre).'); return; }
     setGuardando(true);
     const { error } = await (supabase.from('profiles') as any)
-      .update({ stream_url: enlace.trim(), stream_title: titulo.trim() || null, is_live: true, live_started_at: new Date().toISOString() })
+      .update({ stream_url: normalizarEnlaceDirecto(enlace.trim()), stream_title: titulo.trim() || null, is_live: true, live_started_at: new Date().toISOString() })
       .eq('id', profile.profileId);
     setGuardando(false);
     if (error) { toast.error('No se pudo empezar el directo: ' + error.message); return; }

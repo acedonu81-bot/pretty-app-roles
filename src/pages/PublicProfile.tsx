@@ -428,7 +428,7 @@ const PublicProfile = () => {
   // se cargan para cualquier rol con sesiones (sin ficha, el set se ve igual).
   const esDJ = sbProfile?.role === 'dj';
   const { directos: directosDJ } = useDirectoAhora(esDJ ? sbProfile?.user_id : undefined);
-  const directoCabecera = esDJ && directosDJ[0] ? { url: directosDJ[0].stream_url, titulo: directosDJ[0].stream_title?.trim() || `Directo de ${profile?.name ?? 'DJ'}`, userId: sbProfile?.user_id } : null;
+  const directoCabecera = esDJ && directosDJ[0] ? { url: directosDJ[0].stream_url, titulo: directosDJ[0].stream_title?.trim() || `Directo de ${sbProfile?.display_name || 'DJ'}`, userId: sbProfile?.user_id } : null;
   const { fichas: fichasSet, recargar: recargarFichas } = useSetFichas(sbProfile?.user_id);
   const ondasSet = useSetOndas(esDJ ? sbProfile?.user_id : undefined);
   const { banner: bannerDJ, recargar: recargarBanner } = useDjBanner(esDJ ? sbProfile?.user_id : undefined);

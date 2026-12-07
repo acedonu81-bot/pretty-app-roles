@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Play } from 'lucide-react';
 import { parseStreamUrl, normalizeStreamUrl } from '@/lib/streaming';
-import { enlaceDirectoValido } from '@/lib/directo';
+import { enlaceDirectoValido, normalizarEnlaceDirecto } from '@/lib/directo';
 import { medirDirecto } from '@/lib/track';
 
 /**
@@ -9,7 +9,8 @@ import { medirDirecto } from '@/lib/track';
  * alguien pulsa: así la ficha no baja de velocidad (mismo criterio que
  * EmbedDiferido con Mixcloud y hearthis). La CSP ya permite player.twitch.tv.
  */
-export default function DirectoPlayer({ url, titulo, userId, origen = 'ficha', autoCargar = false }: { url: string; titulo: string; userId?: string | null; origen?: string; autoCargar?: boolean }) {
+export default function DirectoPlayer({ url: urlOriginal, titulo, userId, origen = 'ficha', autoCargar = false }: { url: string; titulo: string; userId?: string | null; origen?: string; autoCargar?: boolean }) {
+  const url = normalizarEnlaceDirecto(urlOriginal);
   // autoCargar: el vídeo arranca solo (cabecera de la ficha de DJ). Silenciado, como exigen los navegadores.
   const [cargado, setCargado] = useState(autoCargar);
   // parseStreamUrl acepta cualquier host que "contenga" twitch.tv; aquí se exige el dominio anclado

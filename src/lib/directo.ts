@@ -52,3 +52,9 @@ export const enlaceDirectoValido = (url: string): boolean => {
     return false;
   }
 };
+
+/** Quien copia el enlace de su panel de Twitch (dashboard.twitch.tv/u/canal/...) quiere decir su canal público. */
+export const normalizarEnlaceDirecto = (url: string): string => {
+  const canal = url.trim().match(/^(?:https?:\/\/)?dashboard\.twitch\.tv\/u\/(\w+)(?:[/?#]|$)/i)?.[1];
+  return canal ? `https://www.twitch.tv/${canal}` : url;
+};

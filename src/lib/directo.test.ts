@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import { directoVigente, enlaceDirectoValido, puedeHacerDirecto, DIRECTO_HORAS_MAX } from './directo';
+import { directoVigente, enlaceDirectoValido, normalizarEnlaceDirecto, puedeHacerDirecto, DIRECTO_HORAS_MAX } from './directo';
 
 const ahora = Date.parse('2026-11-20T20:00:00Z');
 const hace = (h: number) => new Date(ahora - h * 3_600_000).toISOString();
@@ -58,5 +59,24 @@ describe('enlaceDirectoValido: dominios falsos', () => {
     expect(enlaceDirectoValido('https://twitch.tv@evil.com/x')).toBe(false);
     expect(enlaceDirectoValido('https://evil.com/twitch.tv/x')).toBe(false);
     expect(enlaceDirectoValido('https://nottwitch.tv/x')).toBe(false);
+  });
+});
+
+describe('normalizarEnlaceDirecto', () => {
+  it('el panel de emisión de Twitch se convierte en el canal público', () => {
+    expect(normalizarEnlaceDirecto('https://dashboard.twitch.tv/u/djkevin/stream-manager')).toBe('https://www.twitch.tv/djkevin');
+    expect(normalizarEnlaceDirecto('dashboard.twitch.tv/u/djkevin')).toBe('https://www.twitch.tv/djkevin');
+  });
+  it('deja igual el resto de enlaces', () => {
+    for (const u of ['https://twitch.tv/djkevin', 'hearthis.at/djkevin', 'https://dashboard.twitch.tv/', 'https://dashboard.twitch.tv.evil.com/u/x', '']) expect(normalizarEnlaceDirecto(u)).toBe(u);
+  });
+});
+
+describe('ficha pública', () => {
+  it('el título del directo no usa `profile` antes de declararlo (rompía la ficha, 7 dic 2026)', () => {
+    const src = readFileSync('src/pages/PublicProfile.tsx', 'utf8');
+    const linea = src.split('\n').find(l => l.includes('const directoCabecera ='));
+    expect(linea).toBeTruthy();
+    expect(linea).not.toMatch(/\bprofile\b/);
   });
 });
