@@ -7,7 +7,7 @@ import { fotoOptimizada } from '@/lib/imagen';
 import { etiquetaAlta, imagenSegura, siguienteIndice, combinarDestacados, type Destacado, type NuevoProfesional } from '@/lib/nuevosEnXpeak';
 
 // 16 nov 2026: tarjeta compacta en el Inicio con los profesionales que acaban
-// de entrar (últimos 7 días, hasta 5) y tienen el perfil completo. Los datos
+// de entrar (últimos 7 días, hasta 5) y tienen foto y nombre (sin exigir bio, 7 dic). Los datos
 // vienen de nuevos_profesionales_panel, que ya filtra calidad y privacidad.
 // Sin nadie nuevo no se pinta nada. Rota con fundido suave; se pausa con el
 // ratón o el foco, y con "reducir movimiento" solo se cambia con los puntos.
