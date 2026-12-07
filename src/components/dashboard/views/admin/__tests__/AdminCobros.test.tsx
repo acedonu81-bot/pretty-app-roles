@@ -39,6 +39,13 @@ describe('AdminCobros', () => {
     expect(screen.getByText('Cancelada')).toBeTruthy();
   });
 
+  it('quien abrió el pago y no lo terminó no sale como suscripción', async () => {
+    const aMedias = { user_id: 'u3', plan: null, ciclo: null, estado: null, periodo_fin: null, cancela_al_final: false, updated_at: '2026-12-02', persona: { user_id: 'u3', nombre: 'Gonzalo', email: 'g@x.es' } };
+    render(<AdminCobros cargar={async () => ({ ...datos, suscripciones: [...datos.suscripciones, aMedias] })} />);
+    expect(await screen.findByText(/Abrieron el pago y no lo terminaron: Gonzalo/)).toBeTruthy();
+    expect(screen.queryByText('Gonzalo')).toBeNull();
+  });
+
   it('si Stripe falla lo dice y deja reintentar', async () => {
     render(<AdminCobros cargar={async () => { throw new Error('x'); }} />);
     expect(await screen.findByText(/No se han podido leer los cobros/)).toBeTruthy();

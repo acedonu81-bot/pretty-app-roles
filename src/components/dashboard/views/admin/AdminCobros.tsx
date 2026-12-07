@@ -82,7 +82,9 @@ const AdminCobros = ({ cargar = leerCobros }: { cargar?: () => Promise<DatosCobr
   const r = datos.resumen;
   const a = r.activas;
   const totalActivas = a.starter_mensual + a.starter_anual + a.business_mensual + a.business_anual;
-  const subs = datos.suscripciones.filter(s => verCanceladas || (s.estado !== 'canceled' && s.estado !== 'incomplete_expired'));
+  const subs = datos.suscripciones.filter(s => s.estado && (verCanceladas || (s.estado !== 'canceled' && s.estado !== 'incomplete_expired')));
+  // Sin estado: se creó el cliente al abrir el pago, pero Stripe nunca llegó a crear la suscripción.
+  const aMedias = datos.suscripciones.filter(s => !s.estado);
   const movs = datos.movimientos.filter(m => filtro === 'todos' || m.tipo === filtro);
   const nombreMes = new Date(`${r.mes}-15`).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
 
@@ -139,6 +141,9 @@ const AdminCobros = ({ cargar = leerCobros }: { cargar?: () => Promise<DatosCobr
               </tbody>
             </table>
           </div>
+        )}
+        {aMedias.length > 0 && (
+          <p className="text-xs text-muted-foreground mt-3">Abrieron el pago y no lo terminaron: {aMedias.map(s => `${quien(s.persona)} (${fecha(s.updated_at)})`).join(', ')}</p>
         )}
       </section>
 

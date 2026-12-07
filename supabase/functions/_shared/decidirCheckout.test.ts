@@ -23,6 +23,11 @@ describe('decidirCheckout', () => {
   it('manda al portal a quien ya paga, para no crear otra suscripción', () => {
     for (const estado of ['active', 'past_due', 'trialing']) expect(decidirCheckout({ ...base, suscripcion: { estado } })).toEqual({ tipo: 'portal' });
   });
+  it('un fundador no paga Profesional, que ya lo tiene, pero sí puede contratar Premium', () => {
+    expect(decidirCheckout({ ...base, fundador: true })).toEqual({ tipo: 'error', codigo: 'ya_fundador' });
+    expect(decidirCheckout({ ...base, fundador: true, plan: 'business' })).toEqual({ tipo: 'checkout' });
+    expect(decidirCheckout({ ...base, fundador: true, suscripcion: { estado: 'active' } })).toEqual({ tipo: 'portal' });
+  });
   it('acepta cualquier rol profesional, no solo DJ', () => {
     expect(decidirCheckout({ ...base, perfiles: [{ role: 'mago', roles: null }] })).toEqual({ tipo: 'checkout' });
   });

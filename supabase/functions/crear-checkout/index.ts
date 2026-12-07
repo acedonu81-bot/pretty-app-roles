@@ -1,7 +1,7 @@
 // Abre el pago de Stripe para un plan, o el portal si ya tiene uno vivo.
 import Stripe from 'npm:stripe@17';
 import { decidirCheckout } from '../_shared/decidirCheckout.ts';
-import { priceIdDe, cuponDe, extrasCheckout, type PlanPago, type Ciclo } from '../_shared/stripePlanes.ts';
+import { priceIdDe, cuponDe, extrasCheckout, esProfesional, type PlanPago, type Ciclo } from '../_shared/stripePlanes.ts';
 import { admin, respuesta, usuarioDe, cabeceras, URL_WEB, webDe, vueltaMiPlan } from '../_shared/cobrosHttp.ts';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? '');
@@ -14,14 +14,24 @@ Deno.serve(async (req) => {
   const { plan, ciclo } = await req.json().catch(() => ({}));
   const db = admin();
   const [{ data: perfiles }, { data: suscripcion }] = await Promise.all([
-    db.from('profiles').select('role, roles').eq('user_id', user.id),
+    db.from('profiles').select('id, role, roles').eq('user_id', user.id),
     db.from('suscripciones').select('estado, stripe_customer_id, stripe_subscription_id').eq('user_id', user.id).maybeSingle(),
   ]);
+
+  // Fundador: todos sus perfiles profesionales tienen el año de Profesional en vigor.
+  const pros = (perfiles ?? []).filter(esProfesional).map(p => p.id);
+  let fundador = false;
+  if (pros.length) {
+    const { count } = await db.from('redes_fundadores').select('profile_id', { count: 'exact', head: true })
+      .in('profile_id', pros).gt('hasta', new Date().toISOString());
+    fundador = count === pros.length;
+  }
 
   const decision = decidirCheckout({
     cobrosActivos: Deno.env.get('COBROS_ACTIVOS') === 'true',
     perfiles: perfiles ?? [],
     suscripcion,
+    fundador,
     plan,
     ciclo,
   });
@@ -38,7 +48,13 @@ Deno.serve(async (req) => {
       const c = await stripe.customers.create({ email: user.email, metadata: { user_id: user.id } });
       customer = c.id;
       const { error } = await db.from('suscripciones').insert({ user_id: user.id, stripe_customer_id: customer });
-      if (error) throw error;
+      if (error?.code === '23505') {
+        // Doble toque: otra petición ya guardó su cliente. Se usa ese y se borra el repetido.
+        await stripe.customers.del(c.id).catch(() => {});
+        const { data: ya, error: e2 } = await db.from('suscripciones').select('stripe_customer_id').eq('user_id', user.id).single();
+        if (e2) throw new Error(e2.message);
+        customer = ya.stripe_customer_id;
+      } else if (error) throw new Error(error.message);
     }
 
     const env = Deno.env.toObject();

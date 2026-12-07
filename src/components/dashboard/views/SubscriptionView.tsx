@@ -4,7 +4,7 @@ import { useMiPlan } from '@/hooks/useMiPlan';
 import { useNavigate } from 'react-router-dom';
 import TarjetaReferidos from '@/components/dashboard/TarjetaReferidos';
 import AvisoBlackFriday from '@/components/AvisoBlackFriday';
-import { useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { CheckCircle, Clock, Lock, Minus } from 'lucide-react';
 import { useProfile } from '@/hooks/useProfile';
 import { useOfertasMes } from '@/hooks/useOfertasMes';
@@ -193,6 +193,17 @@ const SubscriptionView = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [venta, refresh]);
 
+  // Un solo pago a la vez: dos toques seguidos hacían fallar el segundo (2 dic 2026).
+  const [abriendo, setAbriendo] = useState<PlanPago | null>(null);
+  const bloqueo = useRef(false);
+  const elegir = async (p: PlanPago) => {
+    if (bloqueo.current) return;
+    bloqueo.current = true;
+    setAbriendo(p);
+    void logEvent('cta_click', '/dashboard', `mi_plan elegir plan=${p} ciclo=${ciclo}`);
+    try { await iniciarPago(p, ciclo); } finally { bloqueo.current = false; setAbriendo(null); }
+  };
+
   const pagoOk = venta && vuelta === 'ok';
   const pagoCancelado = venta && vuelta === 'cancelado';
 
@@ -300,7 +311,7 @@ const SubscriptionView = () => {
               const bf = anual && bfAplica;
               const primerAno = bf ? PRECIOS_BLACK_FRIDAY[p] : PRECIOS_ANUALES[p];
               const precio = anual ? primerAno / 12 : plan.monthlyPrice;
-              const destacado = p === 'starter';
+              const destacado = p === 'starter' && !esFundador;
               return (
                 <Tarjeta key={p} retraso={130 * i} plan={p} destacada={destacado}
                   cabecera={<>
@@ -327,11 +338,17 @@ const SubscriptionView = () => {
                       </div>
                     </div>
                     <p className="text-sm font-semibold" style={{ color: t.suave }}>{LEMA[p]}</p>
-                    <button type="button" onClick={() => { void logEvent('cta_click', '/dashboard', `mi_plan elegir plan=${p} ciclo=${ciclo}`); iniciarPago(p, ciclo); }}
-                      className="mt-1 rounded-full py-3 font-bold transition-all duration-150 hover:brightness-110 active:translate-y-px"
-                      style={t.boton}>
-                      Elegir {NOMBRE[p]}
-                    </button>
+                    {esFundador && p === 'starter' ? (
+                      <p className="mt-1 rounded-full py-3 px-4 font-bold text-center" style={{ border: '1.5px solid currentColor' }}>
+                        Ya lo tienes por ser fundador
+                      </p>
+                    ) : (
+                      <button type="button" disabled={!!abriendo} onClick={() => elegir(p)}
+                        className="mt-1 rounded-full py-3 font-bold transition-all duration-150 hover:brightness-110 active:translate-y-px disabled:opacity-60"
+                        style={t.boton}>
+                        {abriendo === p ? 'Abriendo el pago…' : `Elegir ${NOMBRE[p]}`}
+                      </button>
+                    )}
                   </>}>
                   <p className="text-xs" style={{ color: '#6b6454' }}>
                     IVA incluido · {!anual ? 'Facturación mensual'

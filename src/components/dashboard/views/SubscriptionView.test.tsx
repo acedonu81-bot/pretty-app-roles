@@ -87,6 +87,18 @@ describe('SubscriptionView', () => {
     expect(iniciarPago).toHaveBeenCalledWith('business', 'anual');
   });
 
+  it('dos toques seguidos abren un solo pago y, si falla, se puede reintentar', async () => {
+    let acabar = () => {};
+    iniciarPago.mockImplementation(() => new Promise<void>(r => { acabar = r; }));
+    render(<MemoryRouter><SubscriptionView /></MemoryRouter>);
+    const boton = screen.getByRole('button', { name: 'Elegir Profesional' });
+    fireEvent.click(boton); fireEvent.click(boton);
+    expect(iniciarPago).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('Abriendo el pago…')).toBeTruthy();
+    acabar();
+    expect(await screen.findByRole('button', { name: 'Elegir Profesional' })).toBeTruthy();
+  });
+
   it('a quien ya paga le ofrece gestionar su plan', () => {
     perfil.subscription_tier = 'business';
     render(<MemoryRouter><SubscriptionView /></MemoryRouter>);
@@ -132,6 +144,8 @@ describe('SubscriptionView', () => {
       expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Profesional');
       expect(screen.getByText(/Eres fundador: tienes Profesional sin pagar durante tu primer año/)).toBeTruthy();
       expect(screen.getByRole('button', { name: 'Elegir Premium' })).toBeTruthy();
+      expect(screen.queryByRole('button', { name: 'Elegir Profesional' })).toBeNull();
+      expect(screen.getByText('Ya lo tienes por ser fundador')).toBeTruthy();
     });
 
     it('no fundador tras el lanzamiento: Nivel base con su lista real y los planes para subir', () => {

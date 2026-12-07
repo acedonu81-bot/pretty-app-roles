@@ -10,10 +10,15 @@ export const cobrosActivos = () => import.meta.env.VITE_COBROS_ACTIVOS === 'true
 async function abrir(funcion: string, cuerpo?: Record<string, string>) {
   const { data, error } = await supabase.functions.invoke(funcion, { body: cuerpo ?? {} });
   if (error || !data?.url) {
-    toast.error('No se ha podido abrir el pago. Inténtalo de nuevo en un momento.');
+    const cuerpoError = await (error as any)?.context?.json?.().catch(() => null);
+    toast.error(cuerpoError?.error === 'ya_fundador'
+      ? 'Ya tienes Profesional por ser fundador: no tienes que pagarlo.'
+      : 'No se ha podido abrir el pago. Inténtalo de nuevo en un momento.');
     return;
   }
   window.location.assign(data.url);
+  // Mientras carga Stripe el botón sigue bloqueado; luego se libera por si se vuelve atrás.
+  await new Promise(r => setTimeout(r, 5000));
 }
 
 export const iniciarPago = (plan: PlanPago, ciclo: Ciclo) => abrir('crear-checkout', { plan, ciclo });
