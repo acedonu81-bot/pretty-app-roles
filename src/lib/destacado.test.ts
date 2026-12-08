@@ -58,3 +58,19 @@ describe('compararDirectorio con posición destacada', () => {
     expect(COMPLETENESS_MAX).toBe(7);
   });
 });
+
+describe('DJ sin bio', () => {
+  const dj = (id: string, extra: Record<string, unknown> = {}) => perfil(id, { role: 'dj', ...extra });
+  it('va debajo de los DJ con bio, aunque sea Premium o verificado', () => {
+    const l = [dj('premium-sin', { bio: '  ', subscription_tier: 'business' }), dj('verif-sin', { bio: null, is_verified: true }), dj('con-bio', { audio_session_urls: [] })];
+    expect(orden(l)[0]).toBe('con-bio');
+  });
+  it('cuenta también quien tiene DJ como segundo oficio', () => {
+    const l = [perfil('sin', { role: 'bailarin', roles: ['dj'], bio: '' }), dj('con')];
+    expect(orden(l)).toEqual(['con', 'sin']);
+  });
+  it('en otros oficios no cambia nada: Premium sin bio sigue delante', () => {
+    const l = [perfil('mago', { role: 'mago' }), perfil('premium', { role: 'mago', bio: '', subscription_tier: 'business' })];
+    expect(orden(l)[0]).toBe('premium');
+  });
+});

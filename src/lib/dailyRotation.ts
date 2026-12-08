@@ -54,6 +54,14 @@ interface PerfilOrden {
   is_verified?: boolean | null;
   priority_badge_until?: string | null;
   score?: number | null;
+  role?: string | null;
+  roles?: string[] | null;
+}
+
+// 8 dic 2026 (decisión de Daniel): un DJ sin bio va debajo de los que la tienen,
+// aunque sea Premium, verificado o tenga más score. Solo DJs.
+export function djSinBio(p: Pick<PerfilOrden, 'role' | 'roles' | 'bio'>): boolean {
+  return (p.role === 'dj' || !!p.roles?.includes('dj')) && !p.bio?.trim();
 }
 
 // Perfil completo sube: media (sesión/portfolio) > foto > bio (modelo GigSalad).
@@ -87,6 +95,8 @@ export function compararDirectorio(a: PerfilOrden, b: PerfilOrden, date = new Da
   // cuanto sube una.
   const foto = Number(!!b.photo_url) - Number(!!a.photo_url);
   if (foto) return foto;
+  const bio = Number(djSinBio(a)) - Number(djSinBio(b));
+  if (bio) return bio;
   // Premium con foto: por delante del resto (rotulado "Destacado" en la tarjeta).
   // Dentro del grupo siguen las reglas de abajo, así que también rotan cada día.
   const dest = Number(esDestacado(b)) - Number(esDestacado(a));

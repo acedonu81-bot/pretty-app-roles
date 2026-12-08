@@ -1,3 +1,4 @@
+import { djSinBio } from '@/lib/dailyRotation';
 import { useParams, useLocation, Link, Navigate } from 'react-router-dom';
 import { apareceEnRol } from '@/lib/rolesVisibles';
 import { useDirectorioConInventario } from '@/hooks/useDirectorioConInventario';
@@ -108,6 +109,8 @@ export function useCityProfessionals(ciudad: string, categorySlug: string) {
         // Rol principal o, como mucho con 2 oficios marcados, uno adicional (lib/rolesVisibles).
         const gated = gateNoPhoto((data ?? []).filter(p => apareceEnRol(p as { role?: string | null; roles?: string[] | null }, roles))).filter(p => !completa || (!vistos.has(p.user_id) && !!vistos.add(p.user_id)));
         if (gated.length) {
+          // Los DJ sin bio, al final (el resto del orden no cambia: sort estable).
+          gated.sort((a, b) => Number(djSinBio(a)) - Number(djSinBio(b)));
           setProfs(gated.map(map));
           setLoaded(true);
         } else {
