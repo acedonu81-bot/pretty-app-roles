@@ -12,6 +12,7 @@ import { soloConPlan } from '@/lib/ofertasMes';
 import { isNative } from '@/lib/capacitor';
 import { iniciarPago, abrirPortal, leerMiSuscripcion, cobrosActivos, type Ciclo, type MiSuscripcion, type PlanPago } from '@/lib/pagos';
 import { logEvent } from '@/lib/track';
+import { supabase } from '@/integrations/supabase/client';
 import { subscriptionPlans, PRECIOS_ANUALES, PRECIOS_BLACK_FRIDAY, esBlackFriday, ahorroAnual } from '@/lib/subscriptions';
 
 const euros = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
@@ -156,6 +157,14 @@ const SubscriptionView = () => {
   // DJ base de Madrid: ve las ofertas pero no puede apuntarse (1 dic 2026).
   const ofertasMes = useOfertasMes(esBase ? profileId : null);
   const esFundador = sinPagar && efectivo === 'starter';
+  // El periodo gratis no dura igual para todos (fundadores 1 año, cupo de Barcelona
+  // 3 meses): se dice la fecha real en vez de la duración.
+  const [gratisHasta, setGratisHasta] = useState<string | null>(null);
+  useEffect(() => {
+    if (!esFundador || !profileId) return;
+    void (supabase as any).rpc('mis_redes_estado', { p_profile: profileId })
+      .then(({ data }: { data: { fundador_hasta: string | null }[] | null }) => setGratisHasta(data?.[0]?.fundador_hasta ?? null));
+  }, [esFundador, profileId]);
   const titulo = !sinPagar ? (NOMBRE[tier] ?? 'Premium') : esBase ? 'Nivel base' : 'Profesional';
 
   // Medición (25 nov 2026): dentro del panel todo se guardaba como "/dashboard"
@@ -215,7 +224,7 @@ const SubscriptionView = () => {
       <div className="text-center mb-8">
         <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#8A6D0F' }}>Tu plan</p>
         <h2 className="text-3xl font-black mb-2">{titulo}</h2>
-        {esFundador && <p className="text-sm font-bold" style={{ color: '#8B6A00' }}>Eres fundador: tienes Profesional sin pagar durante tu primer año.</p>}
+        {esFundador && <p className="text-sm font-bold" style={{ color: '#8B6A00' }}>Eres fundador: tienes Profesional sin pagar{gratisHasta ? ` hasta el ${new Date(gratisHasta).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' })}` : ''}.</p>}
         {pagoOk && <p className="text-sm font-bold" style={{ color: '#059669' }}>Pago recibido. Tu plan se activa en unos segundos.</p>}
         {pagoCancelado && <p className="text-sm font-bold" style={{ color: '#8B6A00' }}>No has completado el pago. No se te ha cobrado nada.</p>}
         {sus?.cancela_al_final && sus.periodo_fin && (

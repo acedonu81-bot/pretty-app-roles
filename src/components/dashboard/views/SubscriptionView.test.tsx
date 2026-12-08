@@ -4,6 +4,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 
 const perfil = { id: 'perfil-1', role: 'dj', roles: ['dj'], subscription_tier: 'free', refresh: vi.fn() };
 const efectivo: { plan: string | null | undefined } = { plan: 'pre' };
+vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc: async () => ({ data: [{ fundador_hasta: '2027-03-09T10:00:00Z' }] }), from: () => ({}) } }));
 vi.mock('@/hooks/useMiPlan', () => ({ useMiPlan: () => efectivo.plan }));
 vi.mock('@/hooks/useProfile', () => ({ useProfile: () => perfil }));
 const iniciarPago = vi.fn();
@@ -138,11 +139,11 @@ describe('SubscriptionView', () => {
       expect(screen.queryByText(/fundador/i)).toBeNull();
     });
 
-    it('fundador: Profesional sin pagar el primer año, y puede elegir plan', () => {
+    it('fundador: Profesional sin pagar hasta su fecha, y puede elegir plan', async () => {
       efectivo.plan = 'starter';
       render(<MemoryRouter><SubscriptionView /></MemoryRouter>);
       expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Profesional');
-      expect(screen.getByText(/Eres fundador: tienes Profesional sin pagar durante tu primer año/)).toBeTruthy();
+      expect(await screen.findByText(/Eres fundador: tienes Profesional sin pagar hasta el 9 de marzo de 2027/)).toBeTruthy();
       expect(screen.getByRole('button', { name: 'Elegir Premium' })).toBeTruthy();
       expect(screen.queryByRole('button', { name: 'Elegir Profesional' })).toBeNull();
       expect(screen.getByText('Ya lo tienes por ser fundador')).toBeTruthy();
