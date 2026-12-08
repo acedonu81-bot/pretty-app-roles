@@ -2,6 +2,7 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { esLlamadaInterna, noAutorizado } from '../_shared/soloInterno.ts';
 import { isDemoAccount } from './isDemoAccount.ts';
+import { ayerEnMadrid, destinatariosPostFiesta, mensajePostFiesta } from '../_shared/postFiesta.ts';
 
 // El sistema de reseñas está construido y verificado (RLS exige un
 // flash_booking real) pero nadie lo usa: 0 filas en 6+ meses de producción,
@@ -29,6 +30,9 @@ serve(async (req) => {
   const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
   const admin = createClient(supabaseUrl, serviceKey);
+
+  // Antes que las reseñas: esas salen pronto si no hubo eventos hace 3 días.
+  const postFiesta = await preguntarDiaDespues(admin, supabaseUrl, serviceKey);
 
   const targetDate = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000);
   const targetStr = targetDate.toISOString().slice(0, 10); // YYYY-MM-DD
@@ -63,7 +67,7 @@ serve(async (req) => {
   }
 
   if (!bookings?.length && !hiredResponses?.length) {
-    return new Response(JSON.stringify({ sent: 0, message: 'No bookings 3 days ago' }), { headers: corsHeaders });
+    return new Response(JSON.stringify({ sent: 0, postFiesta, message: 'No bookings 3 days ago' }), { headers: corsHeaders });
   }
 
   let sent = 0;
@@ -226,3 +230,40 @@ serve(async (req) => {
     { headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
   );
 });
+
+// Un correo al particular el día después de su fiesta (ver _shared/postFiesta.ts).
+async function preguntarDiaDespues(admin: ReturnType<typeof createClient>, supabaseUrl: string, serviceKey: string) {
+  const ayer = ayerEnMadrid(new Date());
+  const { data: filas, error } = await admin
+    .from('flash_bookings')
+    .select('created_by, requester_name, requester_contact, status')
+    .eq('event_date', ayer)
+    .eq('source', 'particular')
+    .not('es_autorregistro', 'is', true);
+  if (error) {
+    console.error('[review-reminder] post-fiesta fetch error', error);
+    return 0;
+  }
+
+  let enviados = 0;
+  for (const d of destinatariosPostFiesta((filas ?? []) as any[])) {
+    try {
+      const email = d.email ?? (await admin.auth.admin.getUserById(d.userId)).data?.user?.email;
+      if (!email || isDemoAccount(email)) continue;
+      // Reserva antes de enviar: UNIQUE(user_id, type, sent_day) evita duplicados.
+      const { error: yaReservado } = await admin.from('email_logs' as any)
+        .insert({ user_id: d.userId, type: `particular_post_fiesta_${ayer}`, sent_at: new Date().toISOString() } as any);
+      if (yaReservado) continue;
+      const res = await fetch(`${supabaseUrl}/functions/v1/send-email`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${serviceKey}`, 'x-internal-secret': Deno.env.get('INTERNAL_SECRET') ?? '' },
+        body: JSON.stringify({ type: 'particular_mensaje', data: { email, user_id: d.userId, ...mensajePostFiesta(d.nombre) } }),
+      });
+      if (res.ok) enviados++;
+      else console.error('[review-reminder] post-fiesta send failed', d.userId, await res.text());
+    } catch (e) {
+      console.error('[review-reminder] post-fiesta error', d.userId, e);
+    }
+  }
+  return enviados;
+}
