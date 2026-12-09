@@ -812,7 +812,7 @@ const Landing = () => {
                   onClick={() => navigate('/descubrir')}
                   className="text-xs font-bold px-3 sm:px-5 py-2.5 rounded-xl flex items-center gap-1.5"
                   style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-                  <Sparkles size={13} /><span className="hidden sm:inline">Descubrir</span><span className="sm:hidden">Ver</span>
+                  <Sparkles size={13} /><span>Descubrir</span>
                 </motion.button>
               </>
             )}
@@ -934,15 +934,17 @@ const Landing = () => {
                   setShowParticular(true);
                 }}
                 className="relative flex flex-col items-start justify-center gap-1 px-5 py-6 rounded-2xl text-left transition-all overflow-hidden"
+                // 9 dic 2026: la demanda es de particulares (0 empresarios desde el
+                // 4 dic): su tarjeta lleva el dorado macizo y la de empresario, la crema.
                 style={{
-                  background: 'linear-gradient(135deg,#fff8e1,#f6ecd0 55%,#efe0b8)',
-                  color: '#111',
-                  border: '1px solid rgba(212,175,55,0.7)',
-                  boxShadow: '0 0 0 1px rgba(255,224,130,0.35), 0 0 18px rgba(212,175,55,0.35), 0 12px 28px rgba(0,0,0,0.45)',
+                  background: 'linear-gradient(135deg,#F4D35E,#D4AF37 45%,#B8941E)',
+                  color: '#000',
+                  border: '1px solid rgba(0,0,0,0.5)',
+                  boxShadow: '0 0 0 1px rgba(255,224,130,0.5), 0 0 18px rgba(0,0,0,0.55), 0 0 36px rgba(0,0,0,0.35), 0 12px 28px rgba(0,0,0,0.5)',
                 }}
               >
                 <span className="flex items-center gap-2 text-lg font-black tracking-tight"><PartyPopper size={20} /> Soy particular</span>
-                <span className="text-xs font-bold" style={{ color: '#333' }}>{PORTADA.particular}</span>
+                <span className="text-xs font-bold" style={{ color: '#1a1208' }}>{PORTADA.particular}</span>
               </motion.button>
               <motion.button
                 whileHover={{ scale: 1.04 }}
@@ -952,14 +954,14 @@ const Landing = () => {
                 }}
                 className="relative flex flex-col items-start justify-center gap-1 px-5 py-6 rounded-2xl text-left transition-all overflow-hidden"
                 style={{
-                  background: 'linear-gradient(135deg,#F4D35E,#D4AF37 45%,#B8941E)',
-                  color: '#000',
-                  border: '1px solid rgba(0,0,0,0.5)',
-                  boxShadow: '0 0 0 1px rgba(255,224,130,0.5), 0 0 18px rgba(0,0,0,0.55), 0 0 36px rgba(0,0,0,0.35), 0 12px 28px rgba(0,0,0,0.5)',
+                  background: 'linear-gradient(135deg,#fff8e1,#f6ecd0 55%,#efe0b8)',
+                  color: '#111',
+                  border: '1px solid rgba(212,175,55,0.7)',
+                  boxShadow: '0 0 0 1px rgba(255,224,130,0.35), 0 0 18px rgba(212,175,55,0.35), 0 12px 28px rgba(0,0,0,0.45)',
                 }}
               >
                 <span className="flex items-center gap-2 text-lg font-black tracking-tight"><Building2 size={20} /> Soy empresario</span>
-                <span className="text-xs font-bold opacity-80">Local, empresa u organizador</span>
+                <span className="text-xs font-bold" style={{ color: '#333' }}>Local, empresa u organizador</span>
               </motion.button>
               <motion.button
                 whileHover={{ scale: 1.04 }}
