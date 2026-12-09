@@ -16,6 +16,7 @@ import { addToCart, useEventCart, MAX_CART_ITEMS } from '@/lib/eventCart';
 import { useAuth } from '@/hooks/useAuth';
 import GhostProfileCards from '@/components/GhostProfileCards';
 import TruncatedDescription from '@/components/TruncatedDescription';
+import { ocultarContacto } from '@/lib/ocultarContacto';
 import { compararDirectorio, esDestacado } from '@/lib/dailyRotation';
 import { ANILLO_DESTACADO, TEXTO_DESTACADO } from '@/components/Destacado';
 import { puestosPorDj, subirPodio, type Puesto } from '@/lib/podio';
@@ -1081,7 +1082,7 @@ function DirectorioPublicoContenido() {
                     {/* Bio — desktop only */}
                     {p.bio && (
                       <TruncatedDescription
-                        text={p.bio}
+                        text={ocultarContacto(p.bio)}
                         className="hidden sm:block text-xs leading-relaxed mb-3"
                         style={{ color: '#333' }}
                       />

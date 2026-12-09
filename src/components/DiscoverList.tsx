@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ocultarContacto } from '@/lib/ocultarContacto';
 import { MapPin, Zap, BadgeCheck, Star, Plus, Check, MessageCircle } from 'lucide-react';
 import InstallPwaBanner from '@/components/InstallPwaBanner';
 import { fotoOptimizada } from '@/lib/imagen';
@@ -94,9 +95,9 @@ function ProfileCard({ p, imgError, onImgError, cardRef }: {
             : <span className="font-black" style={{ color: '#111' }}>Precio a consultar</span>}
         </div>
 
-        {p.bio && (
+        {p.bio && ocultarContacto(p.bio) && (
           <p className="text-xs leading-relaxed line-clamp-2" style={{ color: '#4b5563' }}>
-            {p.bio.slice(0, 130)}{p.bio.length > 130 ? '…' : ''}
+            {ocultarContacto(p.bio).slice(0, 130)}{ocultarContacto(p.bio).length > 130 ? '…' : ''}
           </p>
         )}
       </div>

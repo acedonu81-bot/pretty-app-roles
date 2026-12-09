@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Profile } from '@/data/profiles';
 import GeometricAvatar from './GeometricAvatar';
 import TruncatedDescription from '@/components/TruncatedDescription';
+import { ocultarContacto } from '@/lib/ocultarContacto';
 import VoteButton from './VoteButton';
 import LegalModal from '@/components/LegalModal';
 import ContractModal from './ContractModal';
@@ -335,7 +336,7 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
         {/* Descripción — desktop only */}
         {!compact && p.description && (
           <TruncatedDescription
-            text={p.description}
+            text={ocultarContacto(p.description)}
             className="hidden sm:block text-xs leading-relaxed"
             style={{ color: '#333' }}
           />
