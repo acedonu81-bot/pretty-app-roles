@@ -11,6 +11,7 @@ import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import FlashBookingRequestModal from '@/components/dashboard/FlashBookingRequestModal';
 import MultiRequestModal from '@/components/MultiRequestModal';
+import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 import FooterPublic from '@/components/FooterPublic';
 import { addToCart, useEventCart, MAX_CART_ITEMS } from '@/lib/eventCart';
 import { useAuth } from '@/hooks/useAuth';
@@ -74,7 +75,7 @@ export const ROLE_CONFIG: Record<string, {
   dj: {
     dbRole: 'dj',
     title: 'DJs para eventos en España',
-    subtitle: 'Contrata DJs para bodas, comuniones, fiestas privadas y eventos corporativos. Sin intermediarios.',
+    subtitle: 'DJs para cumpleaños, fiestas en casa, bodas y eventos de empresa. Ves su precio y hablas directamente con ellos.',
     seoTitle: 'Contratar DJ para eventos en España: Directorio XPEAK',
     seoDesc: 'Directorio de DJs para bodas, comuniones y eventos en España. Perfiles verificados, precios reales y contacto directo.',
     cta: 'Contratar este DJ',
@@ -156,7 +157,7 @@ export const ROLE_CONFIG: Record<string, {
   animador: {
     dbRole: 'animador',
     title: 'Animadores y entertainer para eventos',
-    subtitle: 'Animadores infantiles, animadores de adultos y entertainers para bodas, comuniones y eventos de empresa.',
+    subtitle: 'Animadores infantiles y de adultos para cumpleaños, comuniones, bodas y eventos de empresa.',
     seoTitle: 'Contratar animador para eventos en España | XPEAK',
     seoDesc: 'Directorio de animadores para bodas, comuniones y fiestas en España. Perfiles verificados, precios reales y contacto directo.',
     cta: 'Contratar animador',
@@ -164,7 +165,7 @@ export const ROLE_CONFIG: Record<string, {
   mago: {
     dbRole: 'mago',
     title: 'Magos para eventos y bodas en España',
-    subtitle: 'Magos de close-up, shows de magia escénica y magia para eventos de empresa en toda España.',
+    subtitle: 'Magos para cumpleaños, comuniones, bodas y eventos de empresa: magia de cerca y shows en escenario.',
     seoTitle: 'Contratar mago para eventos y bodas en España | XPEAK',
     seoDesc: 'Directorio de magos para bodas, comuniones y eventos en España. Magia close-up y shows escénicos. Precios reales.',
     cta: 'Contratar mago',
@@ -327,6 +328,17 @@ export const ALL_ROLES = [
 // Pontevedra, Salamanca, Guadalajara, Murcia, Palma o Benidorm no era ni
 // seleccionable en el filtro. Se usa la lista compartida de regions.ts.
 const CITIES = ['Todas', ...ALL_CITIES];
+// 9 dic 2026: en el móvil eran ~125 botones de ciudad en una fila. A la vista
+// quedan las grandes; el resto, en un desplegable.
+const CIUDADES_VISIBLES = ['Todas', 'Madrid', 'Barcelona', 'Valencia', 'Sevilla', 'Málaga', 'Bilbao'];
+// Oficio del directorio → servicio del formulario del particular.
+const SERVICIO_PARTICULAR: Record<string, string> = {
+  dj: 'DJ', fotografo: 'Fotógrafo / vídeo', staff: 'Camareros', azafata: 'Azafatas', catering: 'Catering',
+  'food-truck': 'Food truck', 'grupo-musical': 'Música en directo', 'disco-movil': 'Disco móvil',
+  animador: 'Animación', mago: 'Animación', 'alquiler-equipos': 'Alquiler de equipo', limpieza: 'Limpieza',
+};
+// En el móvil cada tarjeta mide ~700 px: se enseñan de 12 en 12.
+const POR_TANDA_MOVIL = 12;
 
 // El filtro de ciudad se leía solo del estado local, así que un enlace directo
 // a ?ciudad=madrid (o un crawler, que no hace clic) veía SIEMPRE 'Todas' y se
@@ -609,9 +621,18 @@ function DirectorioPublicoContenido() {
   };
   const [bookingPro, setBookingPro] = useState<DirProfile | null>(null);
   const [showMultiRequest, setShowMultiRequest] = useState(false);
+  const [pedirParticular, setPedirParticular] = useState(false);
+  const [visiblesMovil, setVisiblesMovil] = useState(POR_TANDA_MOVIL);
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
   const { items: cartItems } = useEventCart();
   const { user, loading: authLoading } = useAuth();
+
+  // Pedir presupuesto: con cuenta, a varios de golpe; sin cuenta, el formulario
+  // del particular (antes mandaba al registro de empresa).
+  const pedirPresupuesto = () => {
+    if (user) { setShowMultiRequest(true); return; }
+    setPedirParticular(true);
+  };
 
   const requireAuthThen = (action: () => void) => {
     if (!user) {
@@ -740,8 +761,10 @@ function DirectorioPublicoContenido() {
             <a href="/" className="text-xs font-semibold hidden sm:flex items-center gap-1 transition-all hover:opacity-70" style={{ color: '#444' }}>← Inicio</a>
             <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#444' }}>Blog</a>
             <a href="/auth?role=profesional" className="text-xs font-bold hidden sm:block" style={{ color: '#444' }}>Soy profesional</a>
-            <a href="/auth?mode=register&role=empresario" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
-              style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Contratar ahora</a>
+            {/* 9 dic 2026: era "Contratar ahora" y llevaba al registro de empresa.
+                Sin cuenta se pide con el formulario del particular. */}
+            <button type="button" onClick={pedirPresupuesto} className="px-3 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
+              style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Pedir presupuesto</button>
           </div>
         </nav>
 
@@ -767,13 +790,12 @@ function DirectorioPublicoContenido() {
 
             <div className="flex flex-wrap gap-2.5 min-h-[46px]">
               {realPros.length >= 2 && (
-                <button onClick={() => requireAuthThen(() => setShowMultiRequest(true))}
+                <button onClick={pedirPresupuesto}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-black text-sm transition-all hover:scale-[1.02] active:scale-95"
                   style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000', boxShadow: '0 6px 20px rgba(212,175,55,0.3)' }}>
+                  {/* Decía "1 formulario · N respuestas" con N = número de perfiles,
+                      no de respuestas (9 dic 2026). */}
                   <Users size={16} /> Pide presupuesto a varios de golpe
-                  <span className="text-[0.75rem] font-bold px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(0,0,0,0.15)' }}>
-                    1 formulario · {realPros.length} respuestas
-                  </span>
                 </button>
               )}
             </div>
@@ -782,7 +804,7 @@ function DirectorioPublicoContenido() {
           {/* Tabs por rol */}
           <div className="relative mb-6">
             <div className="flex overflow-x-auto no-scrollbar gap-2 pb-1">
-              {ALL_ROLES.map(r => (
+              {ALL_ROLES.filter(r => r.slug !== 'vestuario' || rol === 'vestuario').map(r => (
                 <a key={r.slug} href={`/directorio/${r.slug}`}
                   className="px-3.5 min-h-[40px] inline-flex items-center rounded-full text-xs font-bold transition-all whitespace-nowrap flex-shrink-0"
                   style={r.slug === (rol ?? 'dj')
@@ -801,7 +823,7 @@ function DirectorioPublicoContenido() {
           <div className="relative mb-8">
             <div className="flex overflow-x-auto no-scrollbar gap-2 pb-1">
               <span className="text-xs font-bold self-center flex-shrink-0" style={{ color: '#333' }}>Ciudad:</span>
-              {CITIES.map(c => (
+              {[...CIUDADES_VISIBLES, ...(CIUDADES_VISIBLES.includes(city) ? [] : [city])].map(c => (
                 <button key={c} onClick={() => setCity(c)}
                   className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg text-xs font-medium transition-all whitespace-nowrap flex-shrink-0"
                   style={c === city
@@ -809,6 +831,12 @@ function DirectorioPublicoContenido() {
                     : { background: '#ffffff', color: '#222', border: '1px solid rgba(0,0,0,0.1)' }
                   }>{c}</button>
               ))}
+              <select aria-label="Otra ciudad" value="" onChange={e => { if (e.target.value) setCity(e.target.value); }}
+                className="px-3 min-h-[40px] rounded-lg text-xs font-medium flex-shrink-0"
+                style={{ background: '#ffffff', color: '#222', border: '1px solid rgba(0,0,0,0.1)' }}>
+                <option value="">Otra ciudad…</option>
+                {CITIES.filter(c => !CIUDADES_VISIBLES.includes(c)).map(c => <option key={c} value={c}>{c}</option>)}
+              </select>
             </div>
             <div className="sm:hidden pointer-events-none absolute right-0 top-0 bottom-1 w-10 flex items-center justify-end"
               style={{ background: 'linear-gradient(to right, transparent, #FFFFFF 70%)' }}>
@@ -954,7 +982,7 @@ function DirectorioPublicoContenido() {
           {!fetchError && !loading && profiles.length > 0 && (
             <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ${puestos.size ? 'gap-y-12 pt-10' : ''}`}>
               {profiles.map((p, i) => (
-                <div key={p.user_id} className="relative flex flex-col">
+                <div key={p.user_id} className={`relative flex flex-col ${i >= visiblesMovil ? 'max-sm:hidden' : ''}`}>
                 {puestos.get(p.user_id) && <MedallaTarjeta puesto={puestos.get(p.user_id)!} />}
                 <div className="rounded-2xl overflow-hidden flex flex-col flex-1 bg-white"
                   style={{
@@ -1147,13 +1175,20 @@ function DirectorioPublicoContenido() {
               ))}
             </div>
           )}
+          {!fetchError && !loading && profiles.length > visiblesMovil && (
+            <button type="button" onClick={() => setVisiblesMovil(v => v + POR_TANDA_MOVIL)}
+              className="sm:hidden w-full mt-5 py-3.5 rounded-xl text-sm font-bold"
+              style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.25)', color: '#111' }}>
+              Ver más ({profiles.length - visiblesMovil})
+            </button>
+          )}
 
           {/* Tarjetas fantasma: solo sin sesión, dan sensación de "hay más
               contenido" para empujar el registro. No son perfiles reales.
               Nunca con la categoría vacía: dirían "hay más profesionales"
               donde no hay ninguno. */}
           {!authLoading && !user && !loading && !fetchError && profiles.length > 0 && (
-            <GhostProfileCards role={config.dbRole} className="mt-6" />
+            <GhostProfileCards role={config.dbRole} className={`mt-6 ${profiles.length > visiblesMovil ? 'max-sm:hidden' : ''}`} />
           )}
 
 
@@ -1181,6 +1216,11 @@ function DirectorioPublicoContenido() {
           professionalUserId={bookingPro.user_id}
           onClose={() => setBookingPro(null)}
         />
+      )}
+
+      {pedirParticular && (
+        <ParticularRequestModal onClose={() => setPedirParticular(false)}
+          inicial={{ service: SERVICIO_PARTICULAR[rol ?? 'dj'], location: city !== 'Todas' ? city : undefined }} />
       )}
 
       {showMultiRequest && (
