@@ -59,6 +59,7 @@
         "npm:@capacitor/push-notifications@^8.0.3",
         "npm:@capacitor/splash-screen@^8.0.1",
         "npm:@capacitor/status-bar@^8.0.2",
+        "npm:@elevenlabs/client@^1.39.1",
         "npm:@eslint/js@^9.32.0",
         "npm:@hookform/resolvers@^3.10.0",
         "npm:@playwright/test@^1.57.0",
