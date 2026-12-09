@@ -41,7 +41,7 @@ function Abriendo({ onClose }: { onClose: () => void }) {
 
 export default function ParticularRequestModalLazy(props: ParticularRequestProps) {
   return (
-    <Suspense fallback={<Abriendo onClose={props.onClose} />}>
+    <Suspense fallback={props.enLinea ? <div className="w-full max-w-md min-h-[420px]" aria-busy="true" /> : <Abriendo onClose={props.onClose} />}>
       <Modal {...props} />
     </Suspense>
   );

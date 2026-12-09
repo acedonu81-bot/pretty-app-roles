@@ -1047,14 +1047,10 @@ export default function CityLanding() {
               : catData.intro(cityData.ciudad, cityData.venues)}
           </p>
           {completa && (
-            <div className="flex flex-col sm:flex-row gap-3 mb-3">
-              <button type="button" onClick={() => setPedir(true)}
-                className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-black text-sm transition-all hover:scale-105"
-                style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-                <Zap size={15} /> Pide DJ en {cityData.ciudad}
-              </button>
+            <div className="mb-3">
+              <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: cityData.ciudad, eventType: 'Otro' }} />
               <a href="#djs"
-                className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105"
+                className="inline-flex items-center gap-2 mt-4 px-6 py-3 rounded-xl font-bold text-sm"
                 style={{ background: '#FFFFFF', border: '1.5px solid #2563EB', color: '#2563EB' }}>
                 Ver los DJs y sus precios <ArrowRight size={14} />
               </a>
@@ -1062,7 +1058,7 @@ export default function CityLanding() {
           )}
           {completa ? (
             ads ? (
-              <p className="text-xs" style={{ color: '#4b5563' }}>Gratis y sin compromiso: te contestan los DJs que tienen la fecha libre.</p>
+              null
             ) : (
             <p className="text-xs" style={{ color: '#4b5563' }}>
               ¿Eres sala o empresa? <a href="/auth?mode=register&role=empresario" style={{ color: '#8B6A00', fontWeight: 700 }}>Publica una oferta</a>

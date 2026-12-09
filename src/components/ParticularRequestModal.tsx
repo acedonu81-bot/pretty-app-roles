@@ -87,6 +87,8 @@ function medir(detalle: string) {
 }
 
 export interface ParticularRequestProps {
+  /** Dibujado dentro de la página (cabecera de las landings de Ads), sin ventana ni pasos. */
+  enLinea?: boolean;
   onClose: () => void;
   // Para medir desde dónde llega la solicitud (p. ej. /auth) sin tocar la fila.
   onEnviado?: () => void;
@@ -94,7 +96,7 @@ export interface ParticularRequestProps {
   inicial?: { service?: string; location?: string; eventType?: string; date?: string };
 }
 
-export default function ParticularRequestModal({ onClose, onEnviado, inicial }: ParticularRequestProps) {
+export default function ParticularRequestModal({ onClose, onEnviado, inicial, enLinea }: ParticularRequestProps) {
   const [form, setForm] = useState({
     name: '', email: '', eventType: inicial?.eventType ?? '', service: inicial?.service ?? '', date: inicial?.date ?? '', location: inicial?.location ?? '',
     personas: '', horario: '', budget: '', message: '', website: '', phone: '',
@@ -118,6 +120,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
   // 9 dic 2026: si la página ya trae oficio, tipo, fecha y ciudad (anuncio de cumpleaños),
   // se salta el paso 1: antes pedía la fecha otra vez aunque ya la hubiera puesto arriba.
   const [paso, setPaso] = useState<1 | 2>(() => {
+    if (enLinea) return 2;
     if (!inicial?.service) return 1;
     const f = faltanDatos({ name: '', contact: '', date: inicial.date ?? '', location: inicial.location ?? '', eventType: inicial.eventType ?? '', personas: '', horario: '' }, { pideTipo: true });
     return f.every(x => x === 'tu nombre' || x === 'un email o teléfono válido') ? 2 : 1;
@@ -130,7 +133,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
 
   const medidos = useRef(new Set<string>());
   const medirUna = (d: string) => { if (!medidos.current.has(d)) { medidos.current.add(d); medir(d); } };
-  useEffect(() => { medirUna(`abre servicio=${inicial?.service ?? 'ninguno'}`); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!enLinea) medirUna(`abre servicio=${inicial?.service ?? 'ninguno'}`); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Al cambiar de paso, arriba del todo: si no, el 2 se abría por la mitad.
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => { if (panel.current) panel.current.scrollTop = 0; }, [paso]);
@@ -154,7 +157,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
   // siguen siendo obligatorios, pero se piden en el 2.
   const DEL_PASO_2 = ['tu nombre', 'un email o teléfono válido'];
   const faltan1 = faltan.filter(f => !DEL_PASO_2.includes(f));
-  const faltan2 = faltan.filter(f => DEL_PASO_2.includes(f));
+  // En la página todo se ve a la vez: el aviso incluye también la fecha.
+  const faltan2 = enLinea ? faltan : faltan.filter(f => DEL_PASO_2.includes(f));
   const paso1Listo = faltan1.length === 0 && ciudadOk;
 
   async function handleSubmit(e: React.FormEvent) {
@@ -237,21 +241,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
   const destino = DESTINO[form.service];
   const ciudad = form.location.trim();
 
-  // z por encima del CookieBanner (z-[9999]): en la primera visita tapaba
-  // "Enviar solicitud" en móvil.
-  return (
-    <div className="fixed inset-0 z-[10000] flex items-end sm:items-center justify-center px-4 pb-4 sm:pb-0"
-      style={{ background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(6px)' }}
-      onClick={cerrar}>
-      <div ref={panel} className="w-full max-w-md rounded-2xl px-6 pt-6 pb-0 relative max-h-[92vh] overflow-y-auto"
-        style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.1)', boxShadow: '0 20px 60px rgba(0,0,0,0.2)' }}
-        onClick={e => e.stopPropagation()}>
-
-        {/* 44x44: con 24 px costaba acertar con el dedo (auditoría móvil, 3 dic 2026). */}
-        <button onClick={cerrar} aria-label="Cerrar" className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center rounded-full hover:bg-black/5 z-10">
-          <X size={20} style={{ color: '#333' }} />
-        </button>
-
+  const contenido = (
+      <>
         {status === 'done' ? (
           <div className="text-center pt-6 pb-12">
             <CheckCircle size={44} className="mx-auto mb-4" style={{ color: '#22c55e' }} />
@@ -285,10 +276,12 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
                 </p>
               </>
             )}
+            {!enLinea && (
             <button onClick={onClose} className="px-6 py-2.5 rounded-xl text-sm font-bold"
               style={{ background: '#f5f4f0', border: '1px solid rgba(0,0,0,0.08)', color: '#222' }}>
               Cerrar
             </button>
+            )}
           </div>
         ) : (
           <form onSubmit={handleSubmit}>
@@ -301,10 +294,10 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
                 style={{ background: 'rgba(212,175,55,0.12)', border: '1px solid rgba(212,175,55,0.25)', color: '#8A6D0F' }}>
                 <PartyPopper size={15} />
               </div>
-              <h3 className="text-lg font-black" style={{ color: '#111' }}>¿Qué necesitas?</h3>
+              <h3 className="text-lg font-black" style={{ color: '#111' }}>{enLinea ? 'Pide tu DJ gratis' : '¿Qué necesitas?'}</h3>
             </div>
             <p className="text-xs mb-4" style={{ color: '#333' }}>
-              Paso {paso} de 2 · Gratis, sin registro ni compromiso.
+              {enLinea ? 'Te contestan los DJs que tienen la fecha libre.' : `Paso ${paso} de 2 · Gratis, sin registro ni compromiso.`}
             </p>
 
             {/* 1. Qué necesita: botones grandes, un toque. */}
@@ -386,9 +379,17 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
 
             {paso === 2 && (
             <div className="space-y-3">
+              {enLinea ? (
+                <div>
+                  <label className={labelCls} style={{ color: '#222' }}>¿Qué día es? *</label>
+                  <input type="date" value={form.date} min={hoy()} onChange={e => set('date', e.target.value)}
+                    className={inputCls} required />
+                </div>
+              ) : (
               <button type="button" onClick={() => setPaso(1)} className="text-xs font-bold underline" style={{ color: '#8B6A00' }}>
                 ← Cambiar la fecha o la ciudad
               </button>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className={labelCls} style={{ color: '#222' }}>Tu nombre *</label>
@@ -468,8 +469,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
             {/* Barra fija abajo (3 dic 2026): con DJ el botón quedaba a 1.510 px, a dos
                 pantallas de scroll, gris y sin decir qué faltaba. Ahora se ve siempre y
                 dice lo que queda por rellenar. */}
-            <div className="sticky bottom-0 z-10 -mx-6 px-6 pt-3 pb-5 mt-3"
-              style={{ background: '#fff', boxShadow: '0 -10px 14px -12px rgba(0,0,0,0.35)' }}>
+            <div className={`${enLinea ? '' : 'sticky bottom-0 z-10 '}-mx-6 px-6 pt-3 pb-5 mt-3 rounded-b-2xl`}
+              style={{ background: '#fff', boxShadow: enLinea ? 'none' : '0 -10px 14px -12px rgba(0,0,0,0.35)' }}>
               {status === 'error' && (
                 <p className="text-xs mb-2" style={{ color: '#b91c1c' }}>
                   {errorMsg ?? 'No se ha podido enviar. Prueba otra vez en un momento.'}
@@ -492,6 +493,34 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
             </div>
           </form>
         )}
+      </>
+  );
+
+  if (enLinea) {
+    return (
+      <div className="w-full max-w-md rounded-2xl px-6 pt-5 relative text-left"
+        style={{ background: '#fff', border: '1.5px solid #D4AF37', boxShadow: '0 12px 36px rgba(122,98,22,0.14)' }}>
+        {contenido}
+      </div>
+    );
+  }
+
+  // z por encima del CookieBanner (z-[9999]): en la primera visita tapaba
+  // "Enviar solicitud" en móvil.
+  return (
+    <div className="fixed inset-0 z-[10000] flex items-end sm:items-center justify-center px-4 pb-4 sm:pb-0"
+      style={{ background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(6px)' }}
+      onClick={cerrar}>
+      <div ref={panel} className="w-full max-w-md rounded-2xl px-6 pt-6 pb-0 relative max-h-[92vh] overflow-y-auto"
+        style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.1)', boxShadow: '0 20px 60px rgba(0,0,0,0.2)' }}
+        onClick={e => e.stopPropagation()}>
+
+        {/* 44x44: con 24 px costaba acertar con el dedo (auditoría móvil, 3 dic 2026). */}
+        <button onClick={cerrar} aria-label="Cerrar" className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center rounded-full hover:bg-black/5 z-10">
+          <X size={20} style={{ color: '#333' }} />
+        </button>
+
+        {contenido}
       </div>
     </div>
   );
