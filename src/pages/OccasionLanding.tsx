@@ -9,6 +9,18 @@ import { CATEGORIES } from '@/pages/CityLanding';
 import { toSlug } from '@/data/profiles';
 import { passesPhotoGate } from '@/lib/constants';
 import DjOcasionMadrid, { esDjOcasion } from '@/components/DjOcasionMadrid';
+import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
+
+// Oficio de la página → servicio del formulario del particular. Lo que no está
+// aquí abre el formulario sin oficio y la persona lo elige.
+const SERVICIO_FORM: Record<string, string> = {
+  'disco-movil': 'Disco móvil', fotografo: 'Fotógrafo / vídeo', catering: 'Catering',
+  'food-truck': 'Food truck', camareros: 'Camareros', 'grupo-musical': 'Música en directo',
+  animador: 'Animación', mago: 'Animación',
+};
+const TIPO_FORM: Record<string, string> = {
+  boda: 'Boda', cumpleanos: 'Cumpleaños', comunion: 'Comunión', 'fiesta-privada': 'Fiesta privada',
+};
 
 /**
  * OccasionLanding — eje ocasión × rol (ej: /boda/contratar-dj).
@@ -155,7 +167,7 @@ export const rolEnFrase = (rol: string) => (rol === rol.toUpperCase() ? rol : ro
 const buildFaqs = (occLabel: string, occLong: string, antelacion: string) =>
   (rol: string, precio: string) => [
     { q: `¿Cuánto cuesta contratar ${rolEnFrase(rol)} para ${occLong}?`, a: `El precio orientativo de ${rolEnFrase(rol)} para ${occLong} en España es ${precio}, según experiencia, duración y zona. En XPEAK todos los perfiles muestran su tarifa pública antes de contactar, sin sorpresas.` },
-    { q: `¿Con cuánta antelación debo contratar ${rolEnFrase(rol)} para ${occLong}?`, a: `${antelacion} Para reservas urgentes, el Flash Booking de XPEAK avisa al momento a los profesionales de tu zona.` },
+    { q: `¿Con cuánta antelación debo contratar ${rolEnFrase(rol)} para ${occLong}?`, a: `${antelacion} Si es urgente, pide presupuesto en XPEAK: avisamos al momento a los profesionales de tu zona.` },
     { q: `¿Los perfiles de ${rolEnFrase(rol)} en XPEAK están verificados?`, a: 'Sí. Cada semana se verifican perfiles: identidad, experiencia y trabajos previos. Puedes ver valoraciones reales antes de contratar.' },
   ];
 
@@ -221,6 +233,10 @@ export const ROLES_POR_OCASION: Record<string, string[]> = {
 
 export default function OccasionLanding() {
   const { pathname } = useLocation();
+  // 9 dic 2026: los botones abrían el registro de empresa. Quien llega aquí es
+  // un particular que quiere un mago o un animador para una fiesta: pide con el
+  // mismo formulario que las páginas de DJ, sin registrarse.
+  const [pedir, setPedir] = useState(false);
   // /boda/contratar-dj → occasion='boda', rol='dj'
   const parts = pathname.split('/').filter(Boolean);
   const occasionSlug = parts[0] ?? '';
@@ -307,7 +323,7 @@ export default function OccasionLanding() {
           <div className="flex items-center gap-3 sm:gap-4">
             <a href="/blog" className="text-xs font-bold hidden sm:block transition-opacity hover:opacity-70" style={{ color: '#374151' }}>Blog</a>
             <a href="/precios" className="text-xs font-bold hidden sm:block transition-opacity hover:opacity-70" style={{ color: '#374151' }}>Precios</a>
-            <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Unirse</a>
+            <button type="button" onClick={() => setPedir(true)} className="px-3 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Pedir presupuesto</button>
           </div>
         </nav>
 
@@ -319,13 +335,14 @@ export default function OccasionLanding() {
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">{h1}</h1>
           <p className="text-sm sm:text-lg mb-8 max-w-2xl leading-relaxed" style={{ color: '#4b5563' }}>{occ.intro(rol)}</p>
           <div className="flex flex-col sm:flex-row gap-3">
-            <a href="/auth?mode=register&role=empresario" className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-              <Zap size={15} /> Publicar {occ.label.toLowerCase()}
-            </a>
+            <button type="button" onClick={() => setPedir(true)} className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+              <Zap size={15} /> Pedir presupuesto
+            </button>
             <a href={`/directorio/${categorySlug}`} className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105" style={{ background: '#FFFFFF', border: '1.5px solid #2563EB', color: '#2563EB' }}>
-              Ver directorio <ArrowRight size={14} />
+              Ver perfiles <ArrowRight size={14} />
             </a>
           </div>
+          <p className="text-xs mt-3" style={{ color: '#6b7280' }}>Sin registrarte: te contestan los profesionales que tienen la fecha libre.</p>
         </section>
 
         {/* Answer box extraíble — la señal que Perplexity/AI Overviews copian */}
@@ -339,9 +356,10 @@ export default function OccasionLanding() {
         <section className="border-y" style={{ borderColor: 'rgba(122,98,22,0.14)', background: '#FBF6E8' }}>
           <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
             {[
-              { label: `Precio ${rol} para ${occ.label.toLowerCase()}`, value: precio, icon: <Star size={16} />, tono: '#8B6A00' },
-              { label: 'Flash Booking', value: 'Aviso al momento', icon: <Zap size={16} />, tono: '#2563EB' },
-              { label: 'Contratos', value: 'Automáticos', icon: <Shield size={16} />, tono: '#059669' },
+              // "Precio: variable" no dice nada: solo sale si hay un rango orientativo.
+              ...(precio !== 'variable' ? [{ label: 'Precio orientativo', value: precio, icon: <Star size={16} />, tono: '#8B6A00' }] : []),
+              { label: 'Para pedir', value: 'Sin registrarte', icon: <Zap size={16} />, tono: '#2563EB' },
+              { label: 'Para hablar', value: 'Chat directo con el profesional', icon: <Shield size={16} />, tono: '#059669' },
             ].map(s => (
               <div key={s.label} className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: `${s.tono}1A`, color: s.tono }}>{s.icon}</div>
@@ -371,9 +389,9 @@ export default function OccasionLanding() {
           <h2 className="text-xl sm:text-2xl font-black mb-6 sm:mb-8">Cómo contratar {rol} para {occ.labelLong} con XPEAK</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {[
-              { step: '01', title: 'Crea tu cuenta', body: 'Regístrate como organizador en menos de 2 minutos. Sin tarjeta.' },
-              { step: '02', title: 'Publica tu evento', body: `Describe ${occ.labelLong}, fecha, horario y presupuesto. Flash Booking lo distribuye al instante.` },
-              { step: '03', title: 'Cierra el contrato', body: 'Elige al profesional y firma el contrato digital con un clic. PDF listo para facturación.' },
+              { step: '01', title: 'Cuéntanos tu fiesta', body: `Fecha, ciudad y qué buscas para ${occ.labelLong}. Solo con tu nombre y tu email, sin crear cuenta.` },
+              { step: '02', title: 'Te escriben', body: 'Les llega a los profesionales de tu zona y te contestan los que tienen la fecha libre.' },
+              { step: '03', title: 'Elige y cerrad el trato', body: 'Habláis por el chat de XPEAK y acordáis precio y detalles directamente.' },
             ].map(s => (
               <div key={s.step} className="p-5 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
                 <p className="text-3xl font-black mb-3" style={{ color: 'rgba(184,148,30,0.45)' }}>{s.step}</p>
@@ -413,15 +431,20 @@ export default function OccasionLanding() {
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20 text-center">
           <div className="rounded-2xl p-7 sm:p-10" style={{ background: 'linear-gradient(135deg,#FFFDF7,#FBF3DD)', border: '1px solid rgba(212,175,55,0.35)' }}>
             <h2 className="text-xl sm:text-3xl font-black mb-3">¿Buscas {rol} para {occ.labelLong}?</h2>
-            <p className="text-sm mb-6" style={{ color: '#5b6472' }}>Únete: contratos automáticos y Flash Booking.</p>
-            <a href="/auth?mode=register&role=empresario" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-              <Zap size={15} /> Empezar
-            </a>
+            <p className="text-sm mb-6" style={{ color: '#5b6472' }}>Dinos la fecha y la ciudad y te escriben los que la tienen libre.</p>
+            <button type="button" onClick={() => setPedir(true)} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+              <Zap size={15} /> Pedir presupuesto
+            </button>
           </div>
         </section>
 
         <FooterPublic />
       </div>
+
+      {pedir && (
+        <ParticularRequestModal onClose={() => setPedir(false)}
+          inicial={{ service: SERVICIO_FORM[categorySlug], eventType: TIPO_FORM[occ.slug] }} />
+      )}
     </>
   );
 }
