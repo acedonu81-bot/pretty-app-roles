@@ -892,15 +892,28 @@ const PublicProfile = () => {
             podio={mejorPuestoDJ}
             premio={premioConcursoDe(sbProfile?.user_id)}
             acciones={<>
+              {/* 9 dic 2026: el botón dorado grande era "Seguir" y quien venía a
+                  contratar no veía cómo escribirle. Escribir va primero y en
+                  dorado; seguir queda al lado, en blanco. */}
+              {sbProfile && authUser?.id !== sbProfile.user_id && (
+                <button type="button"
+                  onClick={() => {
+                    if (authUser && sbProfile.user_id) navigate('/dashboard', { state: { view: 'messages', messageUserId: sbProfile.user_id, messageName: profile.name } });
+                    else handleContactClick();
+                  }}
+                  className="inline-flex items-center gap-1.5 text-sm font-black px-5 py-2.5 rounded-full transition-all hover:scale-105"
+                  style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000' }}>
+                  <MessageCircle size={15} /> Escríbele
+                </button>
+              )}
               {sbProfile && authUser?.id !== sbProfile.user_id && (authUser ? (
-                <FollowButton viewerId={authUser.id} followedUserId={sbProfile.user_id} />
+                <FollowButton viewerId={authUser.id} followedUserId={sbProfile.user_id} claro />
               ) : (
-                // Sin sesión FollowButton no se pinta: aquí sí, porque seguir es
-                // la acción principal de una cuenta de artista.
+                // Sin sesión FollowButton no se pinta: aquí sí, para la cuenta de artista.
                 <button type="button"
                   onClick={() => navigate(`/auth?mode=register&redirect=${encodeURIComponent(window.location.pathname)}`)}
-                  className="inline-flex items-center gap-1.5 text-sm font-black px-5 py-2 rounded-full transition-all hover:scale-105"
-                  style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000' }}>
+                  className="inline-flex items-center gap-1.5 text-sm font-bold px-5 py-2.5 rounded-full transition-all hover:scale-105"
+                  style={{ background: '#fff', border: '1.5px solid rgba(212,175,55,0.6)', color: '#8B6A00' }}>
                   <UserPlus size={15} /> Seguir
                 </button>
               ))}
