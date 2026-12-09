@@ -40,7 +40,9 @@ const ROLES_POR_SERVICIO: Record<string, string[]> = {
   // Solicitudes antiguas o formularios en caché.
   'Camareros / catering': ['catering', 'staff', 'camarero'],
   'Food truck': ['food-truck'],
-  'Animación': ['animador'],
+  // En el formulario sale como "Mago o animador" (9 dic 2026). Antes solo llegaba
+  // a los animadores (2-3) y nunca a los magos.
+  'Animación': ['animador', 'mago'],
   'Azafatas': ['azafata'],
   'Limpieza': ['limpieza'],
   'Alquiler de equipo': ['alquiler'],

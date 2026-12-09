@@ -28,10 +28,14 @@ import { esTraficoAds } from '@/lib/traficoAds';
  * death line de la ficha (menos de 10 en 30 días = no se construye el cobro).
  */
 
-const SERVICES = [
-  'DJ', 'Disco móvil', 'Música en directo', 'Fotógrafo / vídeo',
-  'Camareros', 'Catering', 'Food truck', 'Animación', 'Azafatas', 'Alquiler de equipo', 'Limpieza',
-];
+// 9 dic 2026: a la vista solo lo que se pide para una fiesta, con el mago y el
+// animador en 2º lugar; el resto detrás de "Más". El valor sigue siendo
+// 'Animación' (lo usa particular-solicitud), pero se enseña "Mago o animador":
+// antes nadie encontraba al mago.
+const SERVICIOS_FIESTA = ['DJ', 'Animación', 'Fotógrafo / vídeo', 'Música en directo', 'Catering'];
+const SERVICIOS_MAS = ['Disco móvil', 'Camareros', 'Food truck', 'Azafatas', 'Alquiler de equipo', 'Limpieza'];
+const ETIQUETA_SERVICIO: Record<string, string> = { 'Animación': 'Mago o animador' };
+const etiquetaServicio = (s: string) => ETIQUETA_SERVICIO[s] ?? s;
 // "Varios / no lo sé" fuera (30 oct 2026): dejaba entrar solicitudes sin saber
 // a quién mandarlas (caso Patricia). Quien no lo tiene claro tiene
 // "organizadlo vosotros" (Madrid) o elige uno y lo explica en las notas.
@@ -40,7 +44,7 @@ const SERVICES = [
 const DESTINO: Record<string, string> = {
   'DJ': 'DJs', 'Disco móvil': 'discos móviles', 'Música en directo': 'grupos de música en directo',
   'Fotógrafo / vídeo': 'fotógrafos y videógrafos', 'Camareros': 'camareros', 'Catering': 'empresas de catering',
-  'Food truck': 'food trucks', 'Animación': 'animadores', 'Azafatas': 'azafatas', 'Alquiler de equipo': 'empresas de alquiler de equipo', 'Limpieza': 'empresas de limpieza',
+  'Food truck': 'food trucks', 'Animación': 'magos y animadores', 'Azafatas': 'azafatas', 'Alquiler de equipo': 'empresas de alquiler de equipo', 'Limpieza': 'empresas de limpieza',
 };
 
 const EVENT_TYPES = [
@@ -113,6 +117,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
   // Abierto desde una página de un oficio (p. ej. un anuncio de DJ, 1 dic 2026): se
   // enseña solo ese oficio con "Cambiar"; la lista completa, solo si la pide.
   const [verOficios, setVerOficios] = useState(!inicial?.service);
+  const [verMas, setVerMas] = useState(!!inicial?.service && SERVICIOS_MAS.includes(inicial.service));
   // Dos pasos (5 dic 2026, auditoría de las páginas de Google Ads): primero la fiesta,
   // luego los detalles y el contacto. Con los 9 campos en una sola pantalla nadie de Ads
   // llegó a enviar. El tipo de evento que viene de la página (p. ej. cumpleaños) no se
@@ -304,7 +309,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
             {paso === 1 && !verOficios && (
               <div className="flex items-center justify-between gap-3 mb-4 px-3 py-3 rounded-xl"
                 style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', border: '2px solid #8A6D0F' }}>
-                <span className="text-sm font-bold" style={{ color: '#000' }}>Pides: {form.service}{tipoFijo && form.eventType ? ` · ${form.eventType}` : ''}</span>
+                <span className="text-sm font-bold" style={{ color: '#000' }}>Pides: {etiquetaServicio(form.service)}{tipoFijo && form.eventType ? ` · ${form.eventType}` : ''}</span>
                 <button type="button" onClick={() => setVerOficios(true)}
                   className="text-xs font-bold underline" style={{ color: '#000' }}>
                   Cambiar
@@ -313,7 +318,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
             )}
             {paso === 1 && verOficios && (<>
             <div className="grid grid-cols-2 gap-2 mb-4">
-              {SERVICES.map(s => {
+              {(verMas ? [...SERVICIOS_FIESTA, ...SERVICIOS_MAS] : SERVICIOS_FIESTA).map(s => {
                 const activo = form.service === s;
                 return (
                   <button key={s} type="button" onClick={() => set('service', s)} aria-pressed={activo}
@@ -323,10 +328,17 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                       color: activo ? '#000' : '#222',
                       border: activo ? '2px solid #8A6D0F' : '1px solid rgba(0,0,0,0.12)',
                     }}>
-                    {s}
+                    {etiquetaServicio(s)}
                   </button>
                 );
               })}
+              {!verMas && (
+                <button type="button" onClick={() => setVerMas(true)}
+                  className="px-3 py-3 rounded-xl text-sm font-bold text-left"
+                  style={{ background: '#fff', color: '#6b5300', border: '1px solid rgba(0,0,0,0.12)' }}>
+                  Más: camareros, disco móvil…
+                </button>
+              )}
             </div>
 
             {/* Prueba real: si no sabe qué necesita, lo organizamos nosotros (solo Madrid). */}
