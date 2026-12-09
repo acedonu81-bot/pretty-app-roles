@@ -98,11 +98,14 @@ export interface ParticularRequestProps {
   onEnviado?: () => void;
   // Para abrirlo ya rellenado desde una página concreta (p. ej. /contratar-dj/madrid).
   inicial?: { service?: string; location?: string; eventType?: string; date?: string };
+  // Solicitud directa (10 dic 2026): desde el perfil público o una tarjeta del
+  // directorio, sin cuenta. Le llega solo a este profesional, por el chat.
+  profesional?: { userId: string; nombre: string; servicio: string };
 }
 
-export default function ParticularRequestModal({ onClose, onEnviado, inicial, enLinea }: ParticularRequestProps) {
+export default function ParticularRequestModal({ onClose, onEnviado, inicial, enLinea, profesional }: ParticularRequestProps) {
   const [form, setForm] = useState({
-    name: '', email: '', eventType: inicial?.eventType ?? '', service: inicial?.service ?? '', date: inicial?.date ?? '', location: inicial?.location ?? '',
+    name: '', email: '', eventType: inicial?.eventType ?? '', service: profesional?.servicio ?? inicial?.service ?? '', date: inicial?.date ?? '', location: inicial?.location ?? '',
     personas: '', horario: '', budget: '', message: '', website: '', phone: '',
     // Dónde quiere los presupuestos (4 dic 2026, opción A elegida por Daniel).
     canal: 'whatsapp' as 'whatsapp' | 'email',
@@ -116,7 +119,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   // Abierto desde una página de un oficio (p. ej. un anuncio de DJ, 1 dic 2026): se
   // enseña solo ese oficio con "Cambiar"; la lista completa, solo si la pide.
-  const [verOficios, setVerOficios] = useState(!inicial?.service);
+  const [verOficios, setVerOficios] = useState(!inicial?.service && !profesional);
   const [verMas, setVerMas] = useState(!!inicial?.service && SERVICIOS_MAS.includes(inicial.service));
   // Dos pasos (5 dic 2026, auditoría de las páginas de Google Ads): primero la fiesta,
   // luego los detalles y el contacto. Con los 9 campos en una sola pantalla nadie de Ads
@@ -126,7 +129,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
   // se salta el paso 1: antes pedía la fecha otra vez aunque ya la hubiera puesto arriba.
   const [paso, setPaso] = useState<1 | 2>(() => {
     if (enLinea) return 2;
-    if (!inicial?.service) return 1;
+    if (!inicial?.service || profesional) return 1;
     const f = faltanDatos({ name: '', contact: '', date: inicial.date ?? '', location: inicial.location ?? '', eventType: inicial.eventType ?? '', personas: '', horario: '' }, { pideTipo: true });
     return f.every(x => x === 'tu nombre' || x === 'un email o teléfono válido') ? 2 : 1;
   });
@@ -138,7 +141,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
 
   const medidos = useRef(new Set<string>());
   const medirUna = (d: string) => { if (!medidos.current.has(d)) { medidos.current.add(d); medir(d); } };
-  useEffect(() => { if (!enLinea) medirUna(`abre servicio=${inicial?.service ?? 'ninguno'}`); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!enLinea) medirUna(profesional ? `abre directa servicio=${profesional.servicio}` : `abre servicio=${inicial?.service ?? 'ninguno'}`); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Al cambiar de paso, arriba del todo: si no, el 2 se abría por la mitad.
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => { if (panel.current) panel.current.scrollTop = 0; }, [paso]);
@@ -177,7 +180,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
 
     const tipo = form.eventType;
     const { data: res, error: fnError } = await supabase.functions.invoke('particular-solicitud', {
-      body: { ...form, canal: form.phone.trim() ? 'whatsapp' : 'email', eventType: tipo, musica: musica.join('|') },
+      body: { ...form, canal: form.phone.trim() ? 'whatsapp' : 'email', eventType: tipo, musica: musica.join('|'), profesional_id: profesional?.userId },
     });
 
     if (fnError || !res?.ok) {
@@ -197,7 +200,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
     onEnviado?.();
     if (typeof window !== 'undefined') {
       metaLead('Solicitud particular', form.service);
-      (window as any).gtag?.('event', 'generate_lead', { lead_type: 'particular', service: form.service });
+      (window as any).gtag?.('event', 'generate_lead', { lead_type: profesional ? 'particular_directa' : 'particular', service: form.service });
       // Conversión de Google Ads (1 dic 2026): se cuenta al enviar, en la misma visita
       // del clic en el anuncio. La de /solicitud-confirmada llega desde el email, a
       // menudo en otro navegador, y Ads no la puede atribuir.
@@ -218,7 +221,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
   }
 
   async function enviarComoLeadGenerico(tipo: string): Promise<boolean> {
-    const extras = [form.budget && `Presupuesto: ${form.budget}`, form.message.trim()].filter(Boolean).join(' · ');
+    // Si falla la directa, el aviso al admin dice a quién iba para pasársela a mano.
+    const extras = [profesional && `Directa a ${profesional.nombre}`, form.budget && `Presupuesto: ${form.budget}`, form.message.trim()].filter(Boolean).join(' · ');
     const payload = {
       professional_name: `Solicitud particular: ${form.service}`,
       professional_role: 'general',
@@ -258,7 +262,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                   Te hemos mandado un email a <strong>{form.email.trim()}</strong>.
                 </p>
                 <p className="text-sm mb-6" style={{ color: '#333' }}>
-                  Pulsa <strong>Confirmar y enviar</strong> en ese correo y {organiza ? 'se lo pasamos a nuestro equipo' : 'se lo mandamos a los profesionales'}. Si no lo ves, mira en spam.
+                  Pulsa <strong>Confirmar y enviar</strong> en ese correo y {organiza ? 'se lo pasamos a nuestro equipo' : profesional ? <>se lo mandamos a <strong>{profesional.nombre}</strong></> : 'se lo mandamos a los profesionales'}. Si no lo ves, mira en spam.
                 </p>
               </>
             ) : organiza ? (
@@ -302,14 +306,14 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 style={{ background: 'rgba(212,175,55,0.12)', border: '1px solid rgba(212,175,55,0.25)', color: '#8A6D0F' }}>
                 <PartyPopper size={15} />
               </div>
-              <h3 className="text-lg font-black" style={{ color: '#111' }}>{enLinea ? 'Pide tu DJ gratis' : '¿Qué necesitas?'}</h3>
+              <h3 className="text-lg font-black" style={{ color: '#111' }}>{enLinea ? 'Pide tu DJ gratis' : profesional ? `Escríbele a ${profesional.nombre}` : '¿Qué necesitas?'}</h3>
             </div>
             <p className="text-xs mb-4" style={{ color: '#333' }}>
-              {enLinea ? 'Te contestan los DJs que tienen la fecha libre.' : `Paso ${paso} de 2 · Gratis, sin registro ni compromiso.`}
+              {enLinea ? 'Te contestan los DJs que tienen la fecha libre.' : profesional ? `Paso ${paso} de 2 · Sin registrarte. Cuéntale tu fiesta y te contesta por el chat.` : `Paso ${paso} de 2 · Gratis, sin registro ni compromiso.`}
             </p>
 
             {/* 1. Qué necesita: botones grandes, un toque. */}
-            {paso === 1 && !verOficios && (
+            {paso === 1 && !verOficios && !profesional && (
               <div className="flex items-center justify-between gap-3 mb-4 px-3 py-3 rounded-xl"
                 style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', border: '2px solid #8A6D0F' }}>
                 <span className="text-sm font-bold" style={{ color: '#000' }}>Pides: {etiquetaServicio(form.service)}{tipoFijo && form.eventType ? ` · ${form.eventType}` : ''}</span>
@@ -444,7 +448,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                       );
                     })}
                   </div>
-                  <p className="text-xs mt-1.5" style={{ color: '#555' }}>Se lo mandamos a los DJs de tu ciudad que ponen ese estilo.</p>
+                  {!profesional && <p className="text-xs mt-1.5" style={{ color: '#555' }}>Se lo mandamos a los DJs de tu ciudad que ponen ese estilo.</p>}
                 </div>
               )}
               <CamposPersonasHorario personas={form.personas} horario={form.horario} opcional
@@ -470,7 +474,9 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
 
             {/* A dónde va lo que se manda: cambia según lo que elige. */}
             <p className="text-xs mt-4 rounded-lg px-3 py-2" style={{ background: 'rgba(22,163,74,0.08)', color: '#14532d' }}>
-              {organiza
+              {profesional
+                ? <>Solo le llega a <strong>{profesional.nombre}</strong>. Confirmas tu email y te contesta por el chat de XPEAK.</>
+                : organiza
                 ? 'Lo recibe nuestro equipo. Confirmas tu email y te escribimos para entender qué quieres y contarte el precio antes de empezar. No hay ningún cobro hasta que lo aceptes.'
                 : destino
                 ? <>Se lo enviamos directamente a los <strong>{destino}</strong>{ciudad ? <> de <strong>{ciudad}</strong></> : ''}. Confirmas tu email y, cuando uno diga que sí, habláis por el chat de XPEAK.</>

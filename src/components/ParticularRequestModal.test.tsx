@@ -109,3 +109,35 @@ describe('Enviar de verdad con solo nombre y email', () => {
     expect(document.querySelectorAll('details [required]').length).toBe(0);
   });
 });
+
+// 10 dic 2026: "Escríbele" desde un perfil sin cuenta. Le llega solo a ese profesional.
+describe('Solicitud directa a un profesional', () => {
+  const pro = { userId: '11111111-2222-3333-4444-555555555555', nombre: 'Saad', servicio: 'DJ' };
+
+  it('dice a quién va y no deja cambiar de oficio', () => {
+    render(<ParticularRequestModal onClose={() => {}} profesional={pro} inicial={{ location: 'Madrid' }} />);
+    expect(screen.getByText('Escríbele a Saad')).toBeTruthy();
+    expect(screen.getByText(/Solo le llega a/)).toBeTruthy();
+    expect(screen.queryByText(/^Pides:/)).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Cambiar' })).toBeNull();
+    expect(screen.queryByText('No lo tengo claro: organizadlo vosotros')).toBeNull();
+    // Fecha y tipo de evento sí se piden.
+    expect(screen.getByText('Tipo de evento *')).toBeTruthy();
+  });
+
+  it('manda el id del profesional a la función', async () => {
+    const { supabase } = await import('@/integrations/supabase/client');
+    const invoke = supabase.functions.invoke as unknown as ReturnType<typeof vi.fn>;
+    invoke.mockResolvedValue({ data: { ok: true, verificar: true }, error: null });
+    render(<ParticularRequestModal onClose={() => {}} profesional={pro} inicial={{ location: 'Madrid', eventType: 'Cumpleaños', date: '2099-01-10' }} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }));
+    fireEvent.change(screen.getByPlaceholderText('Nombre'), { target: { value: 'Carmen' } });
+    fireEvent.change(screen.getByPlaceholderText('tu@email.com'), { target: { value: 'carmen@gmail.com' } });
+    fireEvent.click(screen.getByRole('button', { name: /Enviar/ }));
+    await screen.findByText(/Último paso/);
+    const body = invoke.mock.calls.at(-1)![1].body;
+    expect(body.profesional_id).toBe(pro.userId);
+    expect(body.service).toBe('DJ');
+    expect(screen.getByText('Saad')).toBeTruthy();
+  });
+});

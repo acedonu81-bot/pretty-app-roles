@@ -12,6 +12,7 @@ import { supabase } from '@/integrations/supabase/client';
 import FlashBookingRequestModal from '@/components/dashboard/FlashBookingRequestModal';
 import MultiRequestModal from '@/components/MultiRequestModal';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
+import { servicioDeRol } from '@/lib/servicioDeRol';
 import FooterPublic from '@/components/FooterPublic';
 import { addToCart, useEventCart, MAX_CART_ITEMS } from '@/lib/eventCart';
 import { useAuth } from '@/hooks/useAuth';
@@ -622,6 +623,8 @@ function DirectorioPublicoContenido() {
   const [bookingPro, setBookingPro] = useState<DirProfile | null>(null);
   const [showMultiRequest, setShowMultiRequest] = useState(false);
   const [pedirParticular, setPedirParticular] = useState(false);
+  // "Solicitar presupuesto" de una tarjeta sin cuenta (10 dic 2026): solo a ese profesional.
+  const [pedirDirecto, setPedirDirecto] = useState<DirProfile | null>(null);
   const [visiblesMovil, setVisiblesMovil] = useState(POR_TANDA_MOVIL);
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
   const { items: cartItems } = useEventCart();
@@ -632,14 +635,6 @@ function DirectorioPublicoContenido() {
   const pedirPresupuesto = () => {
     if (user) { setShowMultiRequest(true); return; }
     setPedirParticular(true);
-  };
-
-  const requireAuthThen = (action: () => void) => {
-    if (!user) {
-      window.location.href = `/auth?mode=register&role=empresario&redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`;
-      return;
-    }
-    action();
   };
 
   // Durante el prerender de build, __PRERENDER_DIRECTORIO__ trae los perfiles
@@ -1143,7 +1138,7 @@ function DirectorioPublicoContenido() {
                           Contactar por mensaje
                         </a>
                       ) : (
-                        <button onClick={() => requireAuthThen(() => setBookingPro(p))}
+                        <button onClick={() => { if (authLoading) return; if (user) setBookingPro(p); else setPedirDirecto(p); }}
                           className="flex-1 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105"
                           style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000', boxShadow: '0 2px 10px rgba(212,175,55,0.25)' }}>
                           Solicitar presupuesto
@@ -1216,6 +1211,12 @@ function DirectorioPublicoContenido() {
           professionalUserId={bookingPro.user_id}
           onClose={() => setBookingPro(null)}
         />
+      )}
+
+      {pedirDirecto && (
+        <ParticularRequestModal onClose={() => setPedirDirecto(null)}
+          inicial={{ location: city !== 'Todas' ? city : undefined }}
+          profesional={{ userId: pedirDirecto.user_id, nombre: pedirDirecto.display_name || 'el profesional', servicio: servicioDeRol(pedirDirecto.role) }} />
       )}
 
       {pedirParticular && (

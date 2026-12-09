@@ -36,6 +36,8 @@ import GeometricAvatar from '@/components/dashboard/GeometricAvatar';
 import AvailabilityCalendar from '@/components/AvailabilityCalendar';
 import { premioConcursoDe } from '@/lib/concursoMadrid';
 import FlashBookingRequestModal from '@/components/dashboard/FlashBookingRequestModal';
+import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
+import { servicioDeRol } from '@/lib/servicioDeRol';
 import CalendarHowItWorksModal from '@/components/CalendarHowItWorksModal';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { supabase } from '@/integrations/supabase/client';
@@ -229,6 +231,10 @@ const PublicProfile = () => {
   const { user: authUser } = useAuth();
   const { items: cartItems } = useEventCart();
   const [showContact, setShowContact] = useState(false);
+  // Visitante sin cuenta que pulsa "Escríbele" (10 dic 2026): deja nombre, correo y
+  // fecha y le llega solo a este profesional, por el chat. Antes iba al registro de
+  // empresa: 6 sesiones en 30 días, 0 registros.
+  const [pedirDirecto, setPedirDirecto] = useState(false);
 
   const handleContactClick = () => {
     // Paso "Pulsan Contactar" del embudo del panel (28 oct): hasta ahora no se
@@ -243,6 +249,7 @@ const PublicProfile = () => {
       return;
     }
     if (!authUser) {
+      if (sbProfile?.user_id) { setPedirDirecto(true); return; }
       navigate(`/auth?mode=register&role=empresario&redirect=${encodeURIComponent(window.location.pathname)}`);
       return;
     }
@@ -1628,9 +1635,14 @@ const PublicProfile = () => {
           />
         )}
 
+        {pedirDirecto && sbProfile && profile && (
+          <ParticularRequestModal onClose={() => setPedirDirecto(false)}
+            profesional={{ userId: sbProfile.user_id, nombre: profile.name, servicio: servicioDeRol(sbProfile.role) }} />
+        )}
+
         {/* Sticky CTA mobile */}
         {/* Con un modal abierto la barra se pintaba encima (mismo z-50) y tapaba el texto y el botón */}
-        <div className={`fixed bottom-0 left-0 right-0 z-50 p-4 md:hidden gap-2 ${showContact || flashBookingDate ? 'hidden' : 'flex'}`}
+        <div className={`fixed bottom-0 left-0 right-0 z-50 p-4 md:hidden gap-2 ${showContact || flashBookingDate || pedirDirecto ? 'hidden' : 'flex'}`}
           style={{ background: 'rgba(255,255,255,0.95)', backdropFilter: 'blur(10px)', borderTop: '1px solid rgba(0,0,0,0.07)', paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}>
           {sbProfile && (
             <button

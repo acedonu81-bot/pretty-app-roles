@@ -1788,21 +1788,54 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   // este botón, así no llegan pruebas ni emails falsos a los profesionales.
   // Solo con clave de servicio y solo con enlaces a xpeak.es.
   particular_confirmar: (d) => ({
-    subject: `${esc(d.name)}, confirma tu solicitud de ${esc(d.oficio ?? 'profesional')}`,
+    subject: d.profesional
+      ? `${esc(d.name)}, confirma tu solicitud a ${esc(d.profesional)}`
+      : `${esc(d.name)}, confirma tu solicitud de ${esc(d.oficio ?? 'profesional')}`,
     to: d.email,
     replyTo: 'info@xpeak.site',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Confirma y se la mandamos</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
-        Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, has pedido <strong style="color:#0a0908">${esc(d.oficio ?? '')}</strong> para el <strong style="color:#0a0908">${esc(d.fecha ?? '')}</strong> en <strong style="color:#0a0908">${esc(d.ciudad ?? '')}</strong>.
+        Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, has pedido <strong style="color:#0a0908">${esc(d.oficio ?? '')}</strong>${d.profesional ? ` a <strong style="color:#0a0908">${esc(d.profesional)}</strong>` : ''} para el <strong style="color:#0a0908">${esc(d.fecha ?? '')}</strong> en <strong style="color:#0a0908">${esc(d.ciudad ?? '')}</strong>.
       </p>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">
-        Pulsa el botón y se la enviamos a los profesionales. Cuando uno diga que sí, te escribimos para que habléis por el chat de XPEAK.
+        ${d.profesional
+          // Solicitud directa desde su perfil (10 dic 2026): solo le llega a esa persona.
+          ? `Pulsa el botón y se la enviamos solo a ${esc(d.profesional)}. Te contestará por el chat de XPEAK y te avisamos por correo.`
+          : 'Pulsa el botón y se la enviamos a los profesionales. Cuando uno diga que sí, te escribimos para que habléis por el chat de XPEAK.'}
       </p>
       ${String(d.url ?? '').startsWith('https://xpeak.es/') ? btn('Confirmar y enviar →', String(d.url)) : ''}
       <p style="color:#6B7280;font-size:13px;line-height:1.6;margin:20px 0 0;text-align:center">
         El botón vale 48 horas. Si no has sido tú, ignora este correo.
       </p>`, 'Pulsa el botón para enviar tu solicitud'),
+  }),
+
+  // Solicitud directa de un particular sin cuenta desde el perfil o el directorio
+  // (10 dic 2026): le llega solo a este profesional, como primer mensaje del chat.
+  // Solo la manda particular-solicitud con la clave de servicio.
+  particular_directa: (d) => ({
+    subject: `${esc(d.name)} te pide presupuesto desde tu perfil${d.fecha ? `: ${esc(d.fecha)}` : ''}`,
+    to: d.email,
+    html: base(`
+      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">${esc(d.name)} te ha escrito</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 16px">
+        Ha entrado en tu perfil de XPEAK y te pide presupuesto <strong style="color:#0a0908">solo a ti</strong>. Te espera en el chat.
+      </p>
+      <div style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.2);border-radius:10px;padding:16px;margin:0 0 20px">
+        ${rows([
+          ['Busca', d.oficio],
+          ['Evento', d.evento],
+          ['Fecha', d.fecha || 'Por confirmar'],
+          ['Lugar', d.lugar || 'Por confirmar'],
+          ...(d.personas ? [['Personas', d.personas] as [string, string]] : []),
+          ...(d.horario ? [['Horario', d.horario] as [string, string]] : []),
+          ...(d.musica ? [['Música', d.musica] as [string, string]] : []),
+        ])}
+      </div>
+      ${btn('Contestar por el chat →', enlaceSeguro(d.action_url, 'https://xpeak.es/dashboard?view=messages'))}
+      <p style="color:#6B7280;font-size:13px;line-height:1.6;text-align:center;margin:0">
+        Aunque no puedas ese día, contéstale: le ayuda a buscar a otro.
+      </p>`, `${String(d.name ?? '')} te pide presupuesto`),
   }),
 
   // Particular con solicitud sin datos (17 oct 2026, Kesia, food truck): le

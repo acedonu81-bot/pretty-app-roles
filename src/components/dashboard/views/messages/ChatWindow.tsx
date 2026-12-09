@@ -402,6 +402,8 @@ const ChatWindow = ({
                         fontWeight: 400,
                         lineHeight: '1.55',
                         overflowWrap: 'anywhere',
+                        // Saltos de línea como se escribieron (la solicitud directa llega en varias líneas).
+                        whiteSpace: 'pre-line',
                       }}>
                       {msg.content}
                     </div>
