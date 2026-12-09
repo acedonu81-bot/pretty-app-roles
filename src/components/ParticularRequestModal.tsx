@@ -67,7 +67,7 @@ const BUDGETS = ['Menos de 300 €', '300 a 600 €', '600 a 1.000 €', 'Más d
 // "Falta…" corto para la barra fija del botón: con 9 datos obligatorios la frase
 // entera ocupaba media pantalla. Y si no falta ningún dato pero el email o el
 // teléfono no valen, lo dice (antes el botón seguía gris sin explicar por qué).
-export function avisoPendiente(faltan: string[], ok: { email: boolean; ciudad: boolean; telefono: boolean; whatsapp?: boolean }): string {
+export function avisoPendiente(faltan: string[], ok: { email: boolean; ciudad: boolean; telefono: boolean }): string {
   if (faltan.length > 2) {
     const resto = faltan.length - 2;
     return `Falta ${faltan.slice(0, 2).join(', ')} y ${resto} ${resto === 1 ? 'dato' : 'datos'} más.`;
@@ -75,7 +75,7 @@ export function avisoPendiente(faltan: string[], ok: { email: boolean; ciudad: b
   if (faltan.length) return mensajeFaltan(faltan);
   if (!ok.email) return 'Revisa tu email: falta algo (por ejemplo, @gmail.com).';
   if (!ok.ciudad) return 'Escribe la ciudad del evento.';
-  if (!ok.telefono) return ok.whatsapp ? 'Pon tu WhatsApp (9 cifras) o elige Correo.' : 'Revisa el teléfono o déjalo en blanco.';
+  if (!ok.telefono) return 'Revisa el WhatsApp (9 cifras) o déjalo en blanco.';
   return '';
 }
 
@@ -115,7 +115,13 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
   // luego los detalles y el contacto. Con los 9 campos en una sola pantalla nadie de Ads
   // llegó a enviar. El tipo de evento que viene de la página (p. ej. cumpleaños) no se
   // vuelve a preguntar.
-  const [paso, setPaso] = useState<1 | 2>(1);
+  // 9 dic 2026: si la página ya trae oficio, tipo, fecha y ciudad (anuncio de cumpleaños),
+  // se salta el paso 1: antes pedía la fecha otra vez aunque ya la hubiera puesto arriba.
+  const [paso, setPaso] = useState<1 | 2>(() => {
+    if (!inicial?.service) return 1;
+    const f = faltanDatos({ name: '', contact: '', date: inicial.date ?? '', location: inicial.location ?? '', eventType: inicial.eventType ?? '', personas: '', horario: '' }, { pideTipo: true });
+    return f.every(x => x === 'tu nombre' || x === 'un email o teléfono válido') ? 2 : 1;
+  });
   // 'Otro' (p. ej. eventos de empresa) no cuenta como fijo: ahí se deja elegir.
   const tipoFijo = !!inicial?.eventType && inicial.eventType !== 'Otro';
   // El aviso de "Falta…" solo sale cuando la persona ya ha tocado algo: antes salía
@@ -133,22 +139,20 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
   const set = (k: string, v: string) => { if (k !== 'website') medirUna(`campo=${k}`); setTocado(true); setForm(f => ({ ...f, [k]: v })); };
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
   const ciudadOk = /\p{L}{3}/u.test(form.location.trim());
-  // Con WhatsApp el teléfono es obligatorio; con Correo no se pide.
-  const porWhatsapp = form.canal === 'whatsapp';
-  const phoneOk = porWhatsapp ? normalizarTelefono(form.phone) !== null : true;
+  // El WhatsApp es opcional (9 dic 2026): vacío vale; si lo escribe, tiene que ser válido.
+  const phoneOk = form.phone.trim() === '' || normalizarTelefono(form.phone) !== null;
   // Sin todos los datos no se manda nada a nadie (20 oct 2026): oficio, tipo de evento, fecha
   // futura, ciudad, nombre real y email válido.
   const faltan = [
     ...(form.service ? [] : ['qué profesional necesitas']),
-    ...faltanDatos({ name: form.name, contact: form.email, date: form.date, location: form.location, eventType: form.eventType, personas: form.personas, horario: form.horario }, { pideTipo: true, pideDetalle: true }),
+    ...faltanDatos({ name: form.name, contact: form.email, date: form.date, location: form.location, eventType: form.eventType, personas: form.personas, horario: form.horario }, { pideTipo: true }),
   ];
-  if (PIDE_MUSICA(form.service) && musica.length === 0) faltan.push('qué música quieres');
   const organiza = form.service === SERVICIO_ORGANIZA;
   if (organiza && ciudadOk && !/madrid/i.test(form.location)) faltan.push('que el evento sea en Madrid (de momento)');
   const listo = faltan.length === 0 && ciudadOk && emailOk && phoneOk;
   // Paso 1 corto (7 dic 2026): oficio, fecha, tipo y ciudad. Música, personas y horario
   // siguen siendo obligatorios, pero se piden en el 2.
-  const DEL_PASO_2 = ['tu nombre', 'un email o teléfono válido', 'el número aproximado de personas', 'el horario', 'qué música quieres'];
+  const DEL_PASO_2 = ['tu nombre', 'un email o teléfono válido'];
   const faltan1 = faltan.filter(f => !DEL_PASO_2.includes(f));
   const faltan2 = faltan.filter(f => DEL_PASO_2.includes(f));
   const paso1Listo = faltan1.length === 0 && ciudadOk;
@@ -164,7 +168,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
 
     const tipo = form.eventType;
     const { data: res, error: fnError } = await supabase.functions.invoke('particular-solicitud', {
-      body: { ...form, phone: porWhatsapp ? form.phone : '', eventType: tipo, musica: musica.join('|') },
+      body: { ...form, canal: form.phone.trim() ? 'whatsapp' : 'email', eventType: tipo, musica: musica.join('|') },
     });
 
     if (fnError || !res?.ok) {
@@ -385,6 +389,30 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
               <button type="button" onClick={() => setPaso(1)} className="text-xs font-bold underline" style={{ color: '#8B6A00' }}>
                 ← Cambiar la fecha o la ciudad
               </button>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className={labelCls} style={{ color: '#222' }}>Tu nombre *</label>
+                  <input value={form.name} onChange={e => set('name', e.target.value)}
+                    placeholder="Nombre" autoComplete="given-name" className={inputCls} required />
+                </div>
+                <div>
+                  <label className={labelCls} style={{ color: '#222' }}>Tu email *</label>
+                  <input type="email" value={form.email} onChange={e => set('email', e.target.value)}
+                    placeholder="tu@email.com" autoComplete="email" inputMode="email" className={inputCls} required />
+                </div>
+              </div>
+              <div>
+                <label className={labelCls} style={{ color: '#222' }}>Tu WhatsApp <span className="normal-case font-medium" style={{ color: '#555' }}>(opcional, para recibir los presupuestos más rápido)</span></label>
+                <input type="tel" value={form.phone} onChange={e => set('phone', e.target.value)}
+                  placeholder="600 000 000" autoComplete="tel" inputMode="tel" className={inputCls} />
+                {!phoneOk && <p className="text-[0.75rem] mt-1" style={{ color: '#B45309' }}>Escribe un número válido, por ejemplo 600 000 000, o déjalo en blanco.</p>}
+              </div>
+              {/* Presupuesto y notas son opcionales: plegados para que no se vea largo. */}
+              <details className="rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.1)' }}>
+                <summary className="px-3 py-2.5 text-xs font-bold cursor-pointer select-none" style={{ color: '#222' }}>
+                  Más detalles: música, invitados, horario (opcional)
+                </summary>
+                <div className="px-3 pb-3 space-y-3">
               {PIDE_MUSICA(form.service) && (
                 <div>
                   <label className={labelCls} style={{ color: '#222' }}>¿Qué música quieres? * <span className="normal-case font-medium" style={{ color: '#555' }}>(hasta 3)</span></label>
@@ -405,12 +433,6 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
               )}
               <CamposPersonasHorario personas={form.personas} horario={form.horario}
                 onPersonas={v => set('personas', v)} onHorario={v => set('horario', v)} />
-              {/* Presupuesto y notas son opcionales: plegados para que no se vea largo. */}
-              <details className="rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.1)' }}>
-                <summary className="px-3 py-2.5 text-xs font-bold cursor-pointer select-none" style={{ color: '#222' }}>
-                  Añadir más detalles (opcional)
-                </summary>
-                <div className="px-3 pb-3 space-y-3">
                   <div>
                     <label className={labelCls} style={{ color: '#222' }}>Presupuesto aproximado</label>
                     <select value={form.budget} onChange={e => set('budget', e.target.value)}
@@ -427,47 +449,6 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
                   </div>
                 </div>
               </details>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className={labelCls} style={{ color: '#222' }}>Tu nombre *</label>
-                  <input value={form.name} onChange={e => set('name', e.target.value)}
-                    placeholder="Nombre" autoComplete="given-name" className={inputCls} required />
-                </div>
-                <div>
-                  <label className={labelCls} style={{ color: '#222' }}>Tu email *</label>
-                  <input type="email" value={form.email} onChange={e => set('email', e.target.value)}
-                    placeholder="tu@email.com" autoComplete="email" inputMode="email" className={inputCls} required />
-                </div>
-              </div>
-              <div>
-                <span className={labelCls} style={{ color: '#222' }}>¿Dónde quieres recibir los presupuestos?</span>
-                <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="¿Dónde quieres recibir los presupuestos?">
-                  {([['whatsapp', 'WhatsApp', 'Más rápido'], ['email', 'Correo', null]] as const).map(([v, txt, sub]) => {
-                    const on = form.canal === v;
-                    return (
-                      <button key={v} type="button" role="radio" aria-checked={on} onClick={() => set('canal', v)}
-                        className="rounded-xl py-2.5 px-2 text-center font-extrabold text-sm min-h-[44px]"
-                        style={{ border: `1.5px solid ${on ? '#D4AF37' : '#ddd3b5'}`, background: on ? '#FBF3DD' : '#fff', color: on ? '#5c4600' : '#222' }}>
-                        {txt}
-                        {sub && <span className="block text-[0.7rem] font-semibold" style={{ color: '#8B6A00' }}>{sub}</span>}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-              {porWhatsapp && (
-                <div>
-                  <label className={labelCls} style={{ color: '#222' }}>Tu WhatsApp *</label>
-                  <input type="tel" value={form.phone} onChange={e => set('phone', e.target.value)}
-                    placeholder="600 000 000" autoComplete="tel" inputMode="tel" className={inputCls} required />
-                  <p className="text-[0.75rem] mt-1" style={{ color: phoneOk || !form.phone.trim() ? '#555' : '#B45309' }}>
-                    {phoneOk || !form.phone.trim()
-                      ? 'Solo lo usa XPEAK para mandarte los presupuestos. No se lo damos a los profesionales.'
-                      : 'Escribe un número válido, por ejemplo 600 000 000, o elige Correo.'}
-                  </p>
-                </div>
-              )}
-
             </div>
             )}
 
@@ -498,7 +479,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial }: 
                 <p className="text-xs mb-2 text-center font-bold" style={{ color: '#B45309' }}>
                   {paso === 1
                     ? avisoPendiente(faltan1, { email: true, ciudad: ciudadOk, telefono: true })
-                    : avisoPendiente(faltan2, { email: emailOk, ciudad: true, telefono: phoneOk, whatsapp: porWhatsapp })}
+                    : avisoPendiente(faltan2, { email: emailOk, ciudad: true, telefono: phoneOk })}
                 </p>
               )}
               <button type="submit" disabled={status === 'sending' || (paso === 1 ? !paso1Listo : !listo)}

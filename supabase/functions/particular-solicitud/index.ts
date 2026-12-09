@@ -1,7 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { comprobarEmail } from '../_shared/comprobarEmail.ts';
-import { leerEstilos, nivelEstilo } from '../_shared/musicaSolicitud.ts';
+import { leerEstilos, nivelEstilo, VARIADA } from '../_shared/musicaSolicitud.ts';
 import { claveLugar, elegirDestinatarios, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, type Coords } from '../_shared/repartoCercania.ts';
 import { firmarAcceso } from '../_shared/accesoParticular.ts';
 import { MAX_ACTIVOS, MAX_SUPLENTES, VENTAJA_PREMIUM_MS, planReparto } from '../_shared/repartoEscalonado.ts';
@@ -263,10 +263,10 @@ serve(async (req) => {
     // Sin todos los datos no se manda nada a nadie (20 oct 2026): tampoco con texto de
     // prueba ("r", "jajaja", "test"...), que avisaba a profesionales reales.
     if (!limpio(body.eventType, 40)) return json({ error: 'Elige el tipo de evento' }, 400);
-    if (!d.personas) return json({ error: 'Pon el número aproximado de personas' }, 400);
-    if (!d.horario || d.horario.length < 4 || !/\d/.test(d.horario)) return json({ error: 'Pon el horario del evento (por ejemplo, de 22:00 a 03:00)' }, 400);
-    // El DJ se reparte por estilo de música y ciudad: sin estilo no se manda nada.
-    if (d.service === 'DJ' && !d.musica) return json({ error: 'Elige qué música quieres (hasta 3 estilos, o variada)' }, 400);
+    // 9 dic 2026: personas, horario y música ya no son obligatorios (0 solicitudes desde
+    // Ads con 9 campos). Sin estilo, el DJ entra como "variada" y se concreta por el chat.
+    if (d.horario && (d.horario.length < 4 || !/\d/.test(d.horario))) d.horario = '';
+    if (d.service === 'DJ' && !d.musica) d.musica = VARIADA;
     if (textoBasura(d.name)) return json({ error: 'Pon tu nombre real para que los profesionales sepan con quién hablan' }, 400);
     if (textoBasura(d.location)) return json({ error: 'Pon la ciudad o el lugar del evento' }, 400);
     if (!fechaValida(d.date)) return json({ error: 'Pon la fecha del evento' }, 400);
@@ -275,8 +275,8 @@ serve(async (req) => {
     // Teléfono opcional: vacío vale; si viene, tiene que ser un número real.
     // Si pide los presupuestos por WhatsApp, es obligatorio.
     const telRaw = limpio(body.phone, 30);
-    d.canal = body.canal === 'whatsapp' ? 'whatsapp' : 'email';
-    if (d.canal === 'whatsapp' && !telRaw) return json({ error: 'Pon tu WhatsApp o elige recibir los presupuestos por correo' }, 400);
+    // Con teléfono, los presupuestos van por WhatsApp; sin él, por correo.
+    d.canal = telRaw ? 'whatsapp' : 'email';
     if (telRaw) {
       const tel = normalizarTelefono(telRaw);
       if (!tel) return json({ error: 'El teléfono no es válido. Escríbelo con 9 cifras o déjalo en blanco' }, 400);

@@ -52,7 +52,7 @@ describe('avisoPendiente', () => {
   });
   it('dice por qué sigue gris aunque no falte ningún dato', () => {
     expect(avisoPendiente([], { ...ok, email: false })).toMatch(/email/);
-    expect(avisoPendiente([], { ...ok, telefono: false })).toMatch(/teléfono/);
+    expect(avisoPendiente([], { ...ok, telefono: false })).toMatch(/WhatsApp/);
     expect(avisoPendiente([], ok)).toBe('');
   });
 });

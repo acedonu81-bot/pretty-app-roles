@@ -18,7 +18,7 @@ function irAlPaso2() {
 }
 
 describe('Dos pasos', () => {
-  it('empieza por la fiesta, sin aviso de "Falta" ni datos de contacto', () => {
+  it('sin fecha empieza por la fiesta, sin aviso de "Falta" ni datos de contacto', () => {
     render(<ParticularRequestModal onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: 'Cumpleaños' }} />);
     expect(screen.getByText(/Paso 1 de 2/)).toBeTruthy();
     expect(screen.queryByText('Tu nombre *')).toBeNull();
@@ -33,66 +33,62 @@ describe('Dos pasos', () => {
     expect(screen.getByText(/Paso 2 de 2/)).toBeTruthy();
     expect(screen.getByText('Tu nombre *')).toBeTruthy();
   });
+
+  // 9 dic 2026: la página de Ads ya trae fecha y ciudad; no se piden otra vez.
+  it('si la página ya trae fecha y ciudad, abre directamente en el paso 2', () => {
+    render(<ParticularRequestModal onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: 'Cumpleaños', date: '2099-01-10' }} />);
+    expect(screen.getByText(/Paso 2 de 2/)).toBeTruthy();
+    expect(screen.getByText('Tu nombre *')).toBeTruthy();
+  });
 });
 
-// 7 dic 2026: el paso 1 solo pide fecha, tipo y ciudad; lo demás sigue siendo obligatorio en el 2.
-describe('Paso 1 corto', () => {
-  it('no pide música, personas ni horario hasta el paso 2', () => {
-    render(<ParticularRequestModal onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: 'Cumpleaños', date: '2099-01-10' }} />);
-    expect(screen.queryByText(/Qué música quieres/)).toBeNull();
-    expect(screen.queryByText(/Personas \(aprox/)).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }));
-    expect(screen.getByText(/Qué música quieres/)).toBeTruthy();
-    expect(screen.getByText(/Personas \(aprox/)).toBeTruthy();
-  });
+// 9 dic 2026: 0 solicitudes desde Ads con 9 campos. Solo nombre y email son obligatorios;
+// música, invitados, horario y WhatsApp son opcionales.
+describe('Paso 2 corto', () => {
+  const abre = () => render(<ParticularRequestModal onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: 'Cumpleaños', date: '2099-01-10' }} />);
+  const enviar = () => screen.getByRole('button', { name: /Enviar/ }) as HTMLButtonElement;
 
-  it('en el paso 2 no deja enviar sin música, personas y horario', () => {
-    render(<ParticularRequestModal onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: 'Cumpleaños', date: '2099-01-10' }} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }));
+  it('se envía con solo nombre y email', () => {
+    abre();
+    expect(enviar().disabled).toBe(true);
     fireEvent.change(screen.getByPlaceholderText('Nombre'), { target: { value: 'Carmen' } });
     fireEvent.change(screen.getByPlaceholderText('tu@email.com'), { target: { value: 'carmen@gmail.com' } });
-    fireEvent.click(screen.getByRole('radio', { name: 'Correo' }));
-    const enviar = () => screen.getByRole('button', { name: /Enviar/ }) as HTMLButtonElement;
+    expect(enviar().disabled).toBe(false);
+  });
+
+  it('música, invitados y horario están plegados como opcionales', () => {
+    abre();
+    expect(screen.getByText(/Más detalles/)).toBeTruthy();
+    expect(screen.queryByText(/Qué música quieres \*/)).toBeNull();
+  });
+
+  it('un WhatsApp escrito tiene que ser válido; vacío vale', () => {
+    abre();
+    fireEvent.change(screen.getByPlaceholderText('Nombre'), { target: { value: 'Carmen' } });
+    fireEvent.change(screen.getByPlaceholderText('tu@email.com'), { target: { value: 'carmen@gmail.com' } });
+    fireEvent.change(screen.getByPlaceholderText('600 000 000'), { target: { value: '123' } });
     expect(enviar().disabled).toBe(true);
-    fireEvent.click(screen.getByRole('button', { name: 'Reggaetón y urbano' }));
-    fireEvent.change(screen.getByDisplayValue('Elige'), { target: { value: 'Hasta 30' } });
-    expect(enviar().disabled).toBe(true);
-    fireEvent.change(screen.getByPlaceholderText('De 22:00 a 03:00'), { target: { value: 'De 20:00 a 23:00' } });
+    fireEvent.change(screen.getByPlaceholderText('600 000 000'), { target: { value: '600 123 456' } });
     expect(enviar().disabled).toBe(false);
   });
 });
 
 describe('Medición', () => {
-  it('registra apertura, campo tocado (una vez, sin su valor), paso 2 y cierre', () => {
+  it('registra apertura, campo tocado (una vez, sin su valor) y cierre', () => {
     logEvent.mockClear();
     render(<ParticularRequestModal onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: 'Cumpleaños', date: '2099-01-10' }} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }));
     const nombre = screen.getByPlaceholderText('Nombre');
     fireEvent.change(nombre, { target: { value: 'Car' } });
     fireEvent.change(nombre, { target: { value: 'Carmen' } });
     fireEvent.click(screen.getByRole('button', { name: 'Cerrar' }));
     const d = logEvent.mock.calls.map(c => c[2] as string);
-    expect(d).toEqual(['formulario abre servicio=DJ ads=no', 'formulario paso2 ads=no', 'formulario campo=name ads=no', 'formulario cierra paso=2 ads=no']);
+    expect(d).toEqual(['formulario abre servicio=DJ ads=no', 'formulario campo=name ads=no', 'formulario cierra paso=2 ads=no']);
     expect(d.join()).not.toContain('Carmen');
   });
 });
 
-// 4 dic 2026: "¿Dónde quieres recibir los presupuestos?" (opción A de Daniel).
-describe('WhatsApp o correo', () => {
-  it('por defecto WhatsApp, con el número obligatorio', () => {
-    irAlPaso2();
-    expect(screen.getByRole('radio', { name: /WhatsApp/ }).getAttribute('aria-checked')).toBe('true');
-    expect(screen.getByText('Tu WhatsApp *')).toBeTruthy();
-  });
-
-  it('con Correo no se pide el teléfono', () => {
-    irAlPaso2();
-    fireEvent.click(screen.getByRole('radio', { name: 'Correo' }));
-    expect(screen.queryByText('Tu WhatsApp *')).toBeNull();
-  });
-
+describe('avisoPendiente', () => {
   it('el aviso del botón dice qué falta del WhatsApp', () => {
-    expect(avisoPendiente([], { email: true, ciudad: true, telefono: false, whatsapp: true })).toBe('Pon tu WhatsApp (9 cifras) o elige Correo.');
-    expect(avisoPendiente([], { email: true, ciudad: true, telefono: false })).toBe('Revisa el teléfono o déjalo en blanco.');
+    expect(avisoPendiente([], { email: true, ciudad: true, telefono: false })).toBe('Revisa el WhatsApp (9 cifras) o déjalo en blanco.');
   });
 });
