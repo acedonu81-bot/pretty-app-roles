@@ -882,6 +882,11 @@ const DashboardPanel = () => {
             // pushState de arriba): volver es deshacerla, igual que el gesto
             // o el botón atrás de Android.
             onBack={!ROOT_VIEWS.has(activeView) ? () => window.history.back() : undefined} />
+          {/* Franjas y avisos del panel. Con una conversación abierta en el
+              móvil se esconden (index.css, data-chat-abierto): en diciembre la
+              de Navidad y los avisos apilados empujaban la caja de escribir
+              fuera de la pantalla en un iPhone SE (9 dic 2026). */}
+          <div data-avisos-panel className="flex flex-col shrink-0">
           <HalloweenPanel isEmpresario={profileRole === 'empresario'} onViewChange={handleViewChange} />
           {movemberActivo() && <MovemberFranja />}
           {dia25nActivo() && <Franja25N />}
@@ -893,6 +898,7 @@ const DashboardPanel = () => {
           <MarketingConsentBanner />
           <RecentBusinessViewLine />
           <TodaysRequestsLine onNavigate={goToSolicitudesFlashBooking} />
+          </div>
           {/* Comunicados XPEAK: en la portada del panel. Explorar y Feed, y 'empresario'
               porque los organizadores aterrizan ahí (SIN_EXPLORAR) y nunca pasan por Explorar. */}
           {(activeView === 'explorar' || activeView === 'empresario') && <ComunicadosCarrusel />}

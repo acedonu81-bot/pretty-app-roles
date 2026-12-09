@@ -24,6 +24,8 @@ interface Message {
 
 // Dentro del chat la fecha ya la ponen los separadores: aquí solo la hora.
 const esTactil = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
+// Móvil (por debajo de sm, donde la lista y el chat ya no van lado a lado).
+const estrecho = typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 639px)').matches;
 
 const formatTime = (iso: string) =>
   new Date(iso).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' });
@@ -103,6 +105,10 @@ const ChatWindow = ({
   // línea y un mensaje largo no se veía entero en el móvil).
   const ajustarAlto = (el: HTMLTextAreaElement | null) => {
     if (!el) return;
+    // Vacía, una línea: Safari y Chrome cuentan el texto de ejemplo en el
+    // scrollHeight y, partido en la caja estrecha del móvil, la estiraban a
+    // 4 líneas (9 dic 2026).
+    if (!el.value) { el.style.height = ''; return; }
     el.style.height = 'auto';
     el.style.height = `${Math.min(el.scrollHeight, 128)}px`;
   };
@@ -118,26 +124,38 @@ const ChatWindow = ({
   return (
     <div className="flex flex-col h-full overflow-hidden">
       {/* Chat header */}
-      <div className="px-4 sm:px-5 py-3.5 flex items-center gap-3.5 flex-shrink-0"
+      {/* En el móvil el botón del perfil va debajo del nombre, en el sitio del
+          subtítulo: a su lado tapaba "Conversación privada en XPEAK", dejaba el
+          nombre en "Dj…" y en un iPhone SE sacaba de la pantalla el menú de
+          reportar y bloquear (9 dic 2026). */}
+      <div className="px-3 sm:px-5 py-3 sm:py-3.5 flex items-center gap-2.5 sm:gap-3.5 flex-shrink-0"
         style={{ borderBottom: '1px solid rgba(139,106,0,0.14)', background: '#FFFDF9' }}>
         <button onClick={onBack}
           aria-label="Volver a conversaciones"
           title="Volver a conversaciones"
-          className="p-1.5 -ml-1 rounded-full transition-colors hover:bg-[rgba(139,106,0,0.08)]"
+          className="flex-shrink-0 p-1.5 -ml-1 rounded-full transition-colors hover:bg-[rgba(139,106,0,0.08)]"
           style={{ color: '#5B5238' }}>
           <ArrowLeft size={18} />
         </button>
-        <AvatarChat name={activeOtherName} size={42} />
+        <div className="flex-shrink-0"><AvatarChat name={activeOtherName} size={42} /></div>
         <div className="flex-1 min-w-0">
           <p className="font-display text-[1rem] font-bold truncate" style={{ color: '#2A2412' }}>{activeOtherName}</p>
-          <p className="text-[0.72rem] flex items-center gap-1.5" style={{ color: '#8B6A00' }}>
-            <Shield size={11} /> Conversación privada en XPEAK
+          {perfilOtro && (
+            <a href={perfilOtro.url} target="_blank" rel="noopener noreferrer"
+              onClick={() => track('chat_ver_perfil', { mezcla: perfilOtro.tieneMezcla })}
+              className="sm:hidden mt-1 inline-flex max-w-full items-center gap-1 px-2.5 py-1 rounded-full text-[0.72rem] font-bold whitespace-nowrap"
+              style={{ background: 'linear-gradient(135deg,#E0BC4B,#B8941E)', color: '#0a0908' }}>
+              {perfilOtro.tieneMezcla ? <><Headphones size={12} /> Escuchar mezcla</> : <><UserIcon size={12} /> Ver perfil</>}
+            </a>
+          )}
+          <p className={`${perfilOtro ? 'hidden sm:flex' : 'flex'} text-[0.72rem] items-center gap-1.5 min-w-0`} style={{ color: '#8B6A00' }}>
+            <Shield size={11} className="flex-shrink-0" /> <span className="truncate">Conversación privada en XPEAK</span>
           </p>
         </div>
         {perfilOtro && (
           <a href={perfilOtro.url} target="_blank" rel="noopener noreferrer"
             onClick={() => track('chat_ver_perfil', { mezcla: perfilOtro.tieneMezcla })}
-            className="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all hover:scale-105"
+            className="hidden sm:flex flex-shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all hover:scale-105"
             style={{ background: 'linear-gradient(135deg,#E0BC4B,#B8941E)', color: '#0a0908' }}>
             {perfilOtro.tieneMezcla ? <><Headphones size={13} /> Escuchar mezcla</> : <><UserIcon size={13} /> Ver perfil</>}
           </a>
@@ -250,17 +268,21 @@ const ChatWindow = ({
         </div>
       )}
 
+      {/* 3 dic 2026 (Daniel): pasarse el contacto está permitido si los dos
+          quieren; lo que importa es que el trato se cierre con Acepto para
+          saber que salió de XPEAK. Anclado arriba, lo ven los dos. Va fuera de
+          la lista de mensajes, como franja fija bajo la cabecera: flotando
+          encima (sticky) tapaba los mensajes al subir y, con la propuesta
+          abierta, la tarjeta entera en el móvil (9 dic 2026). */}
+      <p role="note" className="flex-shrink-0 text-center text-[11.5px] leading-snug px-4 py-1.5"
+        style={{ background: '#F6EBC8', color: '#5C4A12', borderBottom: '1px solid rgba(139,106,0,0.14)' }}>
+        <span className="font-black" style={{ color: '#8B6A00' }}>XPEAK · </span>
+        Podéis pasaros el contacto si los dos queréis. Al cerrar el trato, pulsad el botón verde de preacuerdo.
+      </p>
+
       {/* Messages */}
       <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 flex flex-col gap-2.5"
         style={{ background: '#FBF8EE' }}>
-        {/* 3 dic 2026 (Daniel): pasarse el contacto está permitido si los dos
-            quieren; lo que importa es que el trato se cierre con Acepto para
-            saber que salió de XPEAK. Anclado arriba, lo ven los dos. */}
-        <p role="note" className="sticky top-0 z-10 self-center max-w-[92%] text-center text-[11.5px] leading-snug rounded-full px-3 py-1.5"
-          style={{ background: '#F6EBC8', color: '#5C4A12', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
-          <span className="font-black" style={{ color: '#8B6A00' }}>XPEAK · </span>
-          Podéis pasaros el contacto si los dos queréis. Al cerrar el trato, pulsad el botón verde de preacuerdo.
-        </p>
         {solicitud && (solicitud.fecha || solicitud.lugar || solicitud.personas || solicitud.horario || solicitud.tipo || solicitud.musica) && (
           <div className="rounded-xl px-4 py-3 text-xs" style={{ background: '#FFFFFF', border: '1px solid rgba(122,98,22,0.25)', color: '#2A2412' }}>
             <p className="font-black mb-1.5" style={{ color: '#8B6A00' }}>Lo que pidió en su solicitud</p>
@@ -448,7 +470,10 @@ const ChatWindow = ({
               onClose={() => setContrato(false)} onSaved={() => setContrato(false)} />
           </Suspense>
         )}
-        <div className="flex items-end gap-1">
+        {/* Con el formulario de la propuesta abierto, en el móvil sobra la fila
+            de escribir (el formulario trae Cancelar y Enviar): en un iPhone SE
+            no cabían los dos y la fila salía cortada (9 dic 2026). */}
+        <div className={`items-end gap-1 ${formAcepto && onAcepto ? 'hidden sm:flex' : 'flex'}`}>
           <button type="button" onClick={() => fileInputRef.current?.click()} disabled={uploadingPhoto}
             aria-label="Enviar foto o vídeo" title="Enviar foto o vídeo"
             className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-all active:scale-90 disabled:opacity-40"
@@ -463,7 +488,7 @@ const ChatWindow = ({
             <button type="button" onClick={pulsarAcepto} disabled={sending || yaAcepte || recienCerrado}
               title={recienCerrado ? 'Preacuerdo cerrado' : yaAcepte ? `Propuesta enviada. Falta que ${activeOtherName || 'la otra parte'} la acepte`
                 : otroEsperando ? `Aceptar el preacuerdo de ${activeOtherName || 'la otra parte'}` : 'Proponer fecha, ciudad y precio'}
-              className="flex-shrink-0 h-10 rounded-full px-3 text-xs font-black transition-all active:scale-95"
+              className="flex-shrink-0 h-10 rounded-full px-2.5 sm:px-3 text-[0.68rem] sm:text-xs font-black transition-all active:scale-95"
               style={yaAcepte || recienCerrado
                 ? { background: '#ECFDF5', border: '1px solid rgba(5,150,105,0.4)', color: '#059669' }
                 : otroEsperando ? { background: '#059669', color: '#fff' }
@@ -473,16 +498,19 @@ const ChatWindow = ({
             </button>
           )}
 
-          <div className="flex-1 relative">
+          <div className="flex-1 min-w-0 relative">
             <textarea ref={inputRef} rows={1} value={input}
               onChange={e => { setInput(e.target.value); ajustarAlto(e.target); }}
               onKeyDown={e => {
                 // En el móvil Intro hace salto de línea (como WhatsApp); se envía con el botón.
                 if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing && !esTactil) { e.preventDefault(); onSend(); }
               }}
-              placeholder="Escribe un mensaje"
+              // Con el botón de preacuerdo al lado, en el móvil no cabe la frase
+              // entera y se partía en trozos ("Escri / be un / mens / aje").
+              placeholder={onAcepto && estrecho ? 'Mensaje' : 'Escribe un mensaje'}
+              aria-label="Escribe un mensaje"
               maxLength={1000}
-              className="block w-full px-4 py-2 rounded-[20px] text-base sm:text-sm outline-none transition-all resize-none leading-6"
+              className="block w-full px-3 sm:px-4 py-2 rounded-[20px] text-base sm:text-sm outline-none transition-all resize-none leading-6 placeholder:whitespace-nowrap"
               style={{ background: '#FFFFFF', border: '1px solid rgba(139,106,0,0.25)', color: '#2A2412' }}
               onFocus={e => (e.target.style.borderColor = '#B8941E')}
               onBlur={e => (e.target.style.borderColor = 'rgba(139,106,0,0.25)')}

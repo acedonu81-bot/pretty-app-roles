@@ -288,6 +288,9 @@ body.is-native-app .clay-btn-primary {
   @media (max-width: 639px) {
     html[data-chat-abierto] { --mobile-nav-space: 0px; }
     html[data-chat-abierto] .mobile-bottom-nav { display: none; }
+    /* Y las franjas y avisos del panel (Navidad, reseñas, planes...): vuelven
+       al cerrar el chat (9 dic 2026). */
+    html[data-chat-abierto] [data-avisos-panel] { display: none; }
   }
 
   .glass-panel {
