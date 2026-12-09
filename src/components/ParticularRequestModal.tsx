@@ -289,7 +289,10 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
             )}
           </div>
         ) : (
-          <form onSubmit={handleSubmit}>
+          // noValidate: lo que falta lo dice el aviso de abajo («Falta…») y el botón no se
+          // activa sin ello. La validación del navegador no puede señalar un campo que
+          // está dentro del desplegable cerrado y bloqueaba el envío sin avisar (10 dic 2026).
+          <form onSubmit={handleSubmit} noValidate>
             {/* Honeypot anti-bot: invisible para humanos, los bots lo rellenan */}
             <input type="text" name="website" value={form.website} onChange={e => set('website', e.target.value)}
               tabIndex={-1} autoComplete="off" aria-hidden="true"
@@ -428,7 +431,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 <div className="px-3 pb-3 space-y-3">
               {PIDE_MUSICA(form.service) && (
                 <div>
-                  <label className={labelCls} style={{ color: '#222' }}>¿Qué música quieres? * <span className="normal-case font-medium" style={{ color: '#555' }}>(hasta 3)</span></label>
+                  <label className={labelCls} style={{ color: '#222' }}>¿Qué música quieres? <span className="normal-case font-medium" style={{ color: '#555' }}>(hasta 3)</span></label>
                   <div className="flex flex-wrap gap-2">
                     {ESTILOS_MUSICA.map(e => {
                       const activo = musica.includes(e);
@@ -444,7 +447,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                   <p className="text-xs mt-1.5" style={{ color: '#555' }}>Se lo mandamos a los DJs de tu ciudad que ponen ese estilo.</p>
                 </div>
               )}
-              <CamposPersonasHorario personas={form.personas} horario={form.horario}
+              <CamposPersonasHorario personas={form.personas} horario={form.horario} opcional
                 onPersonas={v => set('personas', v)} onHorario={v => set('horario', v)} />
                   <div>
                     <label className={labelCls} style={{ color: '#222' }}>Presupuesto aproximado</label>

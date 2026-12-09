@@ -92,3 +92,20 @@ describe('avisoPendiente', () => {
     expect(avisoPendiente([], { email: true, ciudad: true, telefono: false })).toBe('Revisa el WhatsApp (9 cifras) o déjalo en blanco.');
   });
 });
+
+// 10 dic 2026: invitados y horario iban plegados en «Más detalles (opcional)» pero con
+// `required`: el navegador bloqueaba el envío sin avisar. Pulsar Enviar no hacía nada.
+describe('Enviar de verdad con solo nombre y email', () => {
+  it('llama a la función aunque invitados y horario estén vacíos', async () => {
+    const { supabase } = await import('@/integrations/supabase/client');
+    const invoke = supabase.functions.invoke as unknown as ReturnType<typeof vi.fn>;
+    invoke.mockResolvedValue({ data: { ok: true, verificar: true }, error: null });
+    render(<ParticularRequestModal onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: 'Cumpleaños', date: '2099-01-10' }} />);
+    fireEvent.change(screen.getByPlaceholderText('Nombre'), { target: { value: 'Carmen' } });
+    fireEvent.change(screen.getByPlaceholderText('tu@email.com'), { target: { value: 'carmen@gmail.com' } });
+    fireEvent.click(screen.getByRole('button', { name: /Enviar/ }));
+    await screen.findByText(/Último paso/);
+    expect(invoke).toHaveBeenCalledWith('particular-solicitud', expect.anything());
+    expect(document.querySelectorAll('details [required]').length).toBe(0);
+  });
+});
