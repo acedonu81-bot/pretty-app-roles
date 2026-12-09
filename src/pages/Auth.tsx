@@ -262,6 +262,22 @@ const Auth = () => {
   const [correoYaExiste, setCorreoYaExiste] = useState(false);
   const [forgotCaptchaToken, setForgotCaptchaToken] = useState<string | null>(null);
   const [turnstileStalled, setTurnstileStalled] = useState(false);
+  // 9 dic 2026: el botón salía bloqueado en "Verificando seguridad…" hasta que
+  // llegaba el token (124 de 434 sesiones lo vieron atascado). Ahora se puede
+  // pulsar siempre: si el token aún no ha llegado, se espera y se envía solo.
+  const [esperandoCaptcha, setEsperandoCaptcha] = useState(false);
+  const formAuthRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (!esperandoCaptcha) return;
+    if (captchaToken) {
+      setEsperandoCaptcha(false);
+      const f = formAuthRef.current;
+      // requestSubmit no existe en Safari < 16.
+      if (f?.requestSubmit) f.requestSubmit();
+      else f?.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+    }
+    else if (turnstileStalled) setEsperandoCaptcha(false);
+  }, [esperandoCaptcha, captchaToken, turnstileStalled]);
 
   // Al crear cuenta la contraseña se ve por defecto: se escribía a ciegas en el
   // móvil, una errata dejaba la cuenta inaccesible y la persona acababa creando
@@ -657,7 +673,8 @@ const Auth = () => {
         return;
       }
       if (!captchaToken && !inAppSignup) {
-        authAlert('Espera a que termine la verificación de seguridad e inténtalo de nuevo.');
+        if (turnstileStalled) authAlert('La verificación de seguridad no responde. Prueba a continuar con Google.');
+        else setEsperandoCaptcha(true);
         return;
       }
       await submitAuth();
@@ -1099,7 +1116,7 @@ const Auth = () => {
                     <PartyPopper size={17} className="shrink-0" style={{ color: 'rgba(0,0,0,0.4)' }} />
                     <span className="flex-1 min-w-0">
                       <span className="block text-[0.8rem] font-black leading-tight" style={{ color: '#111' }}>Soy particular</span>
-                      <span className="block text-[0.75rem] mt-0.5" style={{ color: 'rgba(0,0,0,0.5)' }}>Boda, cumpleaños, fiesta… Pide presupuesto sin registrarte</span>
+                      <span className="block text-[0.75rem] mt-0.5" style={{ color: 'rgba(0,0,0,0.5)' }}>Cumpleaños, fiesta en casa… Pide presupuesto sin registrarte</span>
                     </span>
                     <span className="shrink-0 text-xs font-black" style={{ color: '#8B6A00' }}>→</span>
                   </button>
@@ -1159,7 +1176,7 @@ const Auth = () => {
               </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-3">
+              <form ref={formAuthRef} onSubmit={handleSubmit} className="space-y-3">
 
                 {/* Nombre — solo en registro */}
                 {!isLogin && (
@@ -1446,13 +1463,13 @@ const Auth = () => {
                 {!(isInAppBrowser && turnstileStalled) && (
                   <button
                     type="submit"
-                    disabled={loading || (!captchaToken && !inAppSignup)}
+                    disabled={loading || esperandoCaptcha}
                     className="w-full py-3.5 rounded-xl font-black text-sm transition-all hover:scale-[1.01] disabled:opacity-50"
                     style={{ background: 'linear-gradient(90deg, #D4AF37, #B8941E)', color: '#000' }}>
                     {loading
                       ? 'Procesando...'
-                      : !captchaToken && !inAppSignup
-                        ? 'Verificando seguridad…'
+                      : esperandoCaptcha
+                        ? 'Comprobando seguridad…'
                         : isLogin
                           ? 'Entrar'
                           : roleParam === 'empresario'
