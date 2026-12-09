@@ -1,4 +1,5 @@
 import { fuenteVisita } from '@/lib/fuenteVisita';
+import { ocultarContacto } from '@/lib/ocultarContacto';
 import { useLimitesPlan } from '@/hooks/useLimitesPlan';
 import { setsVisibles, portafolioVisible } from '@/lib/limitesPlan';
 import { unidadTarifa } from '@/lib/constants';
@@ -526,7 +527,7 @@ const PublicProfile = () => {
     specialty: sbProfile.specialty ?? '',
     zone: sbProfile.zone ?? 'España',
     location: sbProfile.zone ?? 'España',
-    description: sbProfile.bio ?? '',
+    description: ocultarContacto(sbProfile.bio ?? ''),
     photo: sbProfile.photo_url ?? '',
     audioUrl: sbProfile.audio_embed_url ?? '',
     badges: sbProfile.genres ?? [],
