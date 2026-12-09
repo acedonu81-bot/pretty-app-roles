@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Users, MessageSquare, TrendingDown, Tag, LayoutGrid, Building2, UserMinus, Activity, ShieldCheck, LineChart, Sparkles, Trophy, MessageCircleQuestion, Inbox, Megaphone, Music, CreditCard } from 'lucide-react';
+import { Users, MessageSquare, Tag, LayoutGrid, Building2, UserMinus, Activity, ShieldCheck, LineChart, Sparkles, Trophy, MessageCircleQuestion, Inbox, Megaphone, Music, CreditCard } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import AdminMetrics from './admin/AdminMetrics';
 import AdminContactosProfesional from './admin/AdminContactosProfesional';
@@ -9,7 +9,6 @@ import AdminHiredContracts from './admin/AdminHiredContracts';
 import AdminUserManagement from './admin/AdminUserManagement';
 import AdminBusinesses from './admin/AdminBusinesses';
 import AdminFeatureRequests from './admin/AdminFeatureRequests';
-import AdminCancellations from './admin/AdminCancellations';
 import AdminReviews from './admin/AdminReviews';
 import AdminPromoCodes from './admin/AdminPromoCodes';
 import AdminActivity from './admin/AdminActivity';
@@ -35,12 +34,13 @@ import BilletesEuro from '../BilletesEuro';
 
 const TABS = [
   { id: 'activity', label: 'Actividad', icon: Activity },
+  // Cobros y Negocio fusionados (9 dic 2026) y más a la izquierda: es lo que se mira a diario.
+  { id: 'cobros', label: 'Cobros y negocio', icon: CreditCard },
   { id: 'xpeak', label: 'Mensajes XPEAK', icon: Inbox },
   { id: 'comunicados', label: 'Comunicados', icon: Megaphone },
   { id: 'salud',    label: 'Salud',     icon: ShieldCheck },
   { id: 'analytics', label: 'Tráfico', icon: LineChart },
   { id: 'overview', label: 'General', icon: LayoutGrid },
-  { id: 'cobros', label: 'Cobros', icon: CreditCard },
   { id: 'users', label: 'Usuarios', icon: Users },
   { id: 'empresarios', label: 'Empresarios', icon: Building2 },
   { id: 'emergentes', label: 'Cantera XPEAK', icon: Sparkles },
@@ -48,7 +48,6 @@ const TABS = [
   { id: 'concurso', label: 'Concurso DJ', icon: Trophy },
   { id: 'content', label: 'Reseñas', icon: MessageSquare },
   { id: 'feedback', label: 'Feedback', icon: MessageCircleQuestion },
-  { id: 'business', label: 'Negocio', icon: TrendingDown },
   { id: 'deletions', label: 'Bajas', icon: UserMinus },
   { id: 'promos', label: 'Códigos Promo', icon: Tag },
 ] as const;
@@ -58,7 +57,8 @@ const AdminView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {})
   // ?tab=<id> en la URL abre esa pestaña (11 nov 2026): los avisos de la
   // campana (p. ej. sesión nueva de un DJ de la Cantera) llevan directo a ella.
   const [tab, setTab] = useState<TabId>(() => {
-    const t = new URLSearchParams(window.location.search).get('tab');
+    const t0 = new URLSearchParams(window.location.search).get('tab');
+    const t = t0 === 'business' ? 'cobros' : t0; // 'Negocio' ya no es pestaña propia
     return (TABS.some(x => x.id === t) ? t : 'activity') as TabId;
   });
 
@@ -187,7 +187,13 @@ const AdminView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {})
           <AdminCharts />
         </>
       )}
-      {tab === 'cobros' && <AdminCobros />}
+      {tab === 'cobros' && (
+        <>
+          <AdminCobros />
+          <AdminFeatureRequests />
+          <AdminConversations />
+        </>
+      )}
       {tab === 'users' && <AdminUserManagement />}
       {tab === 'deletions' && <AdminDeletions />}
       {tab === 'empresarios' && <AdminBusinesses />}
@@ -210,13 +216,6 @@ const AdminView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {})
       {tab === 'concurso' && <><AdminConcurso /><AdminConcursoVotantes /></>}
       {tab === 'content' && <AdminReviews />}
       {tab === 'feedback' && <AdminFeedbackWeb />}
-      {tab === 'business' && (
-        <>
-          <AdminFeatureRequests />
-          <AdminCancellations />
-          <AdminConversations />
-        </>
-      )}
       {tab === 'promos' && <AdminPromoCodes />}
     </div>
   );
