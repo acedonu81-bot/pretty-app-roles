@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Users, MessageSquare, Tag, LayoutGrid, Building2, UserMinus, Activity, ShieldCheck, LineChart, Sparkles, Trophy, MessageCircleQuestion, Inbox, Megaphone, Music, CreditCard } from 'lucide-react';
+import { Users, MessageSquare, LayoutGrid, Building2, UserMinus, Activity, ShieldCheck, LineChart, Sparkles, Trophy, MessageCircleQuestion, Inbox, Megaphone, Music, CreditCard } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import AdminMetrics from './admin/AdminMetrics';
 import AdminContactosProfesional from './admin/AdminContactosProfesional';
@@ -10,7 +10,6 @@ import AdminUserManagement from './admin/AdminUserManagement';
 import AdminBusinesses from './admin/AdminBusinesses';
 import AdminFeatureRequests from './admin/AdminFeatureRequests';
 import AdminReviews from './admin/AdminReviews';
-import AdminPromoCodes from './admin/AdminPromoCodes';
 import AdminActivity from './admin/AdminActivity';
 import AdminSaludSistema from './admin/AdminSaludSistema';
 import AdminDeletions from './admin/AdminDeletions';
@@ -49,7 +48,6 @@ const TABS = [
   { id: 'content', label: 'Reseñas', icon: MessageSquare },
   { id: 'feedback', label: 'Feedback', icon: MessageCircleQuestion },
   { id: 'deletions', label: 'Bajas', icon: UserMinus },
-  { id: 'promos', label: 'Códigos Promo', icon: Tag },
 ] as const;
 type TabId = typeof TABS[number]['id'];
 
@@ -216,7 +214,6 @@ const AdminView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {})
       {tab === 'concurso' && <><AdminConcurso /><AdminConcursoVotantes /></>}
       {tab === 'content' && <AdminReviews />}
       {tab === 'feedback' && <AdminFeedbackWeb />}
-      {tab === 'promos' && <AdminPromoCodes />}
     </div>
   );
 };
