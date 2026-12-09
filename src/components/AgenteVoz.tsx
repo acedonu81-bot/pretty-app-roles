@@ -82,6 +82,21 @@ const AgenteVoz = () => {
   const [conVideo, setConVideo] = useState(false);
   const [videoEnMarcha, setVideoEnMarcha] = useState(false);
   const [saludo, setSaludo] = useState(false);
+  // 9 dic 2026: en el móvil el muñeco salía encima del aviso de cookies, que ya
+  // ocupa el pie de la pantalla. Espera a que se elija, como el bocadillo.
+  const [cookiesElegidas, setCookiesElegidas] = useState(() => {
+    try { return !!localStorage.getItem('xpeak-cookie-consent'); } catch { return true; }
+  });
+  useEffect(() => {
+    if (cookiesElegidas) return;
+    let vueltas = 0;
+    const iv = window.setInterval(() => {
+      try {
+        if (localStorage.getItem('xpeak-cookie-consent') || ++vueltas > 300) { setCookiesElegidas(true); window.clearInterval(iv); }
+      } catch { setCookiesElegidas(true); window.clearInterval(iv); }
+    }, 1000);
+    return () => window.clearInterval(iv);
+  }, [cookiesElegidas]);
   const conv = useRef<Conversation | null>(null);
   const arrancando = useRef(false);
 
@@ -173,7 +188,7 @@ const AgenteVoz = () => {
     setSilenciado(!silenciado);
   };
 
-  if (!AGENT_ID || !tema) return null;
+  if (!AGENT_ID || !tema || !cookiesElegidas) return null;
 
   const enLlamada = estado === 'escuchando' || estado === 'hablando';
 
@@ -268,7 +283,8 @@ const AgenteVoz = () => {
         <button
           type="button"
           onClick={() => { void empezar(); }}
-          className="relative h-28 w-28 transition-transform hover:scale-[1.05] active:scale-95"
+          // 80 px en el móvil (antes 112): tapaba botones del contenido.
+          className="relative h-20 w-20 sm:h-28 sm:w-28 transition-transform hover:scale-[1.05] active:scale-95"
           style={{ filter: 'drop-shadow(0 6px 10px rgba(0,0,0,.22))' }}
           aria-label={`${BOTON[tema] ?? '¿Te ayudo con tu fiesta?'} Habla con Xpeaky, el asistente de voz de XPEAK`}
           title={BOTON[tema] ?? '¿Te ayudo con tu fiesta?'}
