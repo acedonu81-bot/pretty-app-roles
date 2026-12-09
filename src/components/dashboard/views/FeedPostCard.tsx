@@ -163,7 +163,12 @@ const FeedPostCard = ({ group, viewerId }: { group: FeedGroup; viewerId: string 
                 style={{ background: tone.bubble, color: '#fff' }}>
                 <Music size={13} />
               </span>
-              <SessionAudioPlayer url={a.media_url!} />
+              {/* min-w-0 flex-1: el reproductor es w-full y, junto al icono, sin
+                  poder encogerse se salía de la tarjeta (recortada por su
+                  overflow-hidden) en móvil. */}
+              <div className="min-w-0 flex-1">
+                <SessionAudioPlayer url={a.media_url!} />
+              </div>
             </div>
             <LikeButton viewerId={viewerId} contentKey={a.id} />
           </div>
