@@ -89,7 +89,17 @@ export function esDestacado(p: Pick<PerfilOrden, 'subscription_tier' | 'photo_ur
 // sin bio ni sesiones quedaba fija en el 3.º por encima de 14 perfiles
 // completos. Ahora el verificado solo desempata por debajo del máximo, y todos
 // los perfiles completos entran en la rotación diaria.
-export function compararDirectorio(a: PerfilOrden, b: PerfilOrden, date = new Date()): number {
+//
+// 9 dic 2026 (Daniel): en el directorio de DJs del panel ya no rota nada; los
+// DJs van por escuchas. Quien pasa `escuchasDe` ordena por escuchas (más
+// arriba quien más tiene) justo después de las posiciones de pago, y el
+// desempate es fijo (perfil completo → verificado → score), sin hashDaily.
+export function compararDirectorio(
+  a: PerfilOrden,
+  b: PerfilOrden,
+  date = new Date(),
+  escuchasDe?: (p: PerfilOrden) => number,
+): number {
   // Sin foto siempre al final, sin excepción: en el directorio se ve como una
   // tarjeta vacía y el feed swipe no puede mostrarla. Recupera posición en
   // cuanto sube una.
@@ -105,10 +115,14 @@ export function compararDirectorio(a: PerfilOrden, b: PerfilOrden, date = new Da
   const prioridad = (p: PerfilOrden) => Number(!!p.priority_badge_until && new Date(p.priority_badge_until) > date);
   const prio = prioridad(b) - prioridad(a);
   if (prio) return prio;
+  if (escuchasDe) {
+    const esc = escuchasDe(b) - escuchasDe(a);
+    if (esc) return esc;
+  }
   const ca = completeness(a);
   const cb = completeness(b);
   if (cb !== ca) return cb - ca;
-  if (ca === COMPLETENESS_MAX) {
+  if (ca === COMPLETENESS_MAX && !escuchasDe) {
     return hashDaily(a.user_id ?? a.id ?? '', date) - hashDaily(b.user_id ?? b.id ?? '', date);
   }
   return (Number(!!b.is_verified) - Number(!!a.is_verified)) || ((b.score ?? 0) - (a.score ?? 0));

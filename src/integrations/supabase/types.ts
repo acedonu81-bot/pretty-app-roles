@@ -2637,6 +2637,10 @@ export type Database = {
         Args: { p_dj: string }
         Returns: { escuchas: number; set_url: string }[]
       }
+      escuchas_por_dj: {
+        Args: { p_user_ids: string[] }
+        Returns: { dj_user_id: string; escuchas: number }[]
+      }
       podio_sets: {
         Args: Record<PropertyKey, never>
         Returns: { dj_user_id: string; escuchas: number; foto: string | null; nombre: string | null; puesto: number; set_url: string }[]

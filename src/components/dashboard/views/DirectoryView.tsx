@@ -163,19 +163,32 @@ export async function fetchDirectoryProfiles(role: string, roles: string[] | und
   // del listado (solo si fue en las últimas 48h — si no, se omite del
   // resultado, no se expone "nunca visto" ni fechas viejas).
   const userIds = data.map(row => row.user_id).filter(Boolean);
-  const { data: lastViewedRows } = userIds.length > 0
-    ? await supabase.rpc('last_viewed_batch', { p_user_ids: userIds })
-    : { data: [] as { user_id: string; last_viewed_at: string }[] };
+  // DJs (9 dic 2026, Daniel): sin rotación diaria, por escuchas totales.
+  // Si la función falla, todos cuentan 0 y queda el orden fijo de desempate.
+  const esDJ = role === 'dj';
+  const [{ data: lastViewedRows }, { data: escuchasRows }] = await Promise.all([
+    userIds.length > 0
+      ? supabase.rpc('last_viewed_batch', { p_user_ids: userIds })
+      : Promise.resolve({ data: [] as { user_id: string; last_viewed_at: string }[] }),
+    esDJ && userIds.length > 0
+      ? supabase.rpc('escuchas_por_dj', { p_user_ids: userIds })
+      : Promise.resolve({ data: [] as { dj_user_id: string; escuchas: number }[] }),
+  ]);
   const lastViewedMap = new Map<string, string>(
     (lastViewedRows ?? []).map((r: { user_id: string; last_viewed_at: string }) => [r.user_id, r.last_viewed_at]),
   );
+  const escuchasMap = new Map<string, number>(
+    (escuchasRows ?? []).map((r: { dj_user_id: string; escuchas: number }) => [r.dj_user_id, r.escuchas]),
+  );
+  const escuchasDe = esDJ ? (p: { user_id?: string | null }) => escuchasMap.get(p.user_id ?? '') ?? 0 : undefined;
 
   return data
     .filter(row => row.display_name && row.display_name.trim().length > 1)
     // Foto → prioridad → perfil completo → rotación diaria entre los completos
     // (verificado y score solo desempatan por debajo del máximo). Mismo orden
     // que /directorio y /descubrir: ver compararDirectorio en dailyRotation.ts.
-    .sort((a, b) => compararDirectorio(a, b))
+    // En DJs, por escuchas y sin rotación (escuchasDe).
+    .sort((a, b) => compararDirectorio(a, b, undefined, escuchasDe))
     // Una tarjeta por cuenta: quien crea varios perfiles del mismo oficio
     // salía repetido (caso real: Dj eloy, 14 oct 2026, 4 perfiles en la misma
     // cuenta y 3+ tarjetas en el listado). Se queda la primera tras ordenar,

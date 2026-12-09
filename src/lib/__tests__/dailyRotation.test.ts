@@ -71,3 +71,27 @@ describe('compararDirectorio', () => {
     expect(orden[0].user_id).toBe('prioridad');
   });
 });
+
+describe('compararDirectorio con escuchas (DJs del panel, 9 dic 2026)', () => {
+  const escuchas: Record<string, number> = { mucho: 40, poco: 3 };
+  const escuchasDe = (p: { user_id?: string | null }) => escuchas[p.user_id ?? ''] ?? 0;
+  const djs = [
+    completo('cero-a', { score: 9 }),
+    completo('poco'),
+    completo('cero-b', { score: 1, is_verified: true }),
+    completo('mucho'),
+  ];
+
+  it('ordena por escuchas y no rota de un día a otro', () => {
+    const ordenes = Array.from({ length: 30 }, (_, n) =>
+      [...djs].sort((a, b) => compararDirectorio(a, b, dia(n), escuchasDe)).map(p => p.user_id));
+    expect(ordenes[0]).toEqual(['mucho', 'poco', 'cero-b', 'cero-a']);
+    for (const o of ordenes) expect(o).toEqual(ordenes[0]);
+  });
+
+  it('un DJ sin bio sigue debajo aunque tenga más escuchas', () => {
+    const sinBio = { ...completo('mucho'), role: 'dj', bio: '' };
+    const orden = [sinBio, completo('poco', { role: 'dj' })].sort((a, b) => compararDirectorio(a, b, dia(0), escuchasDe));
+    expect(orden.map(p => p.user_id)).toEqual(['poco', 'mucho']);
+  });
+});
