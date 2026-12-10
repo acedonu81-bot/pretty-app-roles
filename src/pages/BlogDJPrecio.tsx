@@ -177,7 +177,7 @@ const faqStructured = {
             <p className="text-sm font-bold" style={{ color: '#161412' }}>Por Daniel, fundador de XPEAK · 10 de diciembre de 2026 · 5 min</p>
           </div>
           <img src="/images/pexels/1763075.jpg" alt="Público con las manos en alto durante una sesión de música"
-            className="w-full h-64 lg:h-[30rem] object-cover order-first lg:order-none" />
+            className="w-full h-64 lg:h-full lg:min-h-[30rem] object-cover order-first lg:order-none" />
         </header>
 
         <GanchoPrecio />
