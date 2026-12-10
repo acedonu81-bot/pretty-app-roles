@@ -8,7 +8,7 @@ import BlogShare from '@/components/BlogShare';
 import FichasRealesTira from '@/components/FichasRealesTira';
 import { trackBlogCtaClick } from '@/lib/blogAnalytics';
 import { DatoCurioso, FotoAncha, Subrayado } from '@/components/blog-dj/Piezas';
-import { GraficoMagia, ReelMago, TrucoCartas, RUTA_MAGOS as RUTA, medirBlogMagos, type Reel } from '@/components/blog-magos/Piezas';
+import { GraficoMagia, ReelMago, TrucoMental, RUTA_MAGOS as RUTA, medirBlogMagos, type Reel } from '@/components/blog-magos/Piezas';
 
 const URL_ARTICULO = `https://xpeak.es${RUTA}`;
 const TITULO = 'Cuánto cobra un mago para eventos y fiestas en España 2026';
@@ -145,7 +145,7 @@ export default function BlogMagoPrecioEventos() {
             className="w-full h-80 lg:h-[34rem] object-cover order-first lg:order-none" style={{ objectPosition: '50% 22%' }} />
         </header>
 
-        <TrucoCartas />
+        <TrucoMental />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
           <article className="min-w-0 pt-10 pb-20">

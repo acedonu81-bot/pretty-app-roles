@@ -1,30 +1,26 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { logEvent } from '@/lib/track';
 
 export const RUTA_MAGOS = '/blog/mago-precio-eventos-espana';
 export const medirBlogMagos = (que: string) => void logEvent('cta_click', RUTA_MAGOS, `blog_magos ${que}`);
 
 /**
- * Truco de las cinco cartas: el lector piensa una y en la segunda tanda no está.
- * (No está ninguna: las cuatro son distintas, pero se parecen.) El secreto no
- * se cuenta en la página a propósito.
+ * Truco del número: se piensa uno de dos cifras y se le resta la suma de sus
+ * cifras. El resultado siempre es múltiplo de 9, y en la tabla todos los
+ * múltiplos de 9 llevan la misma carita. En cada ronda cambia la carita
+ * ganadora. El secreto no se cuenta en la página a propósito.
  */
-const ANTES = ['K♠', 'Q♥', 'J♣', 'K♦', 'J♠'];
-const DESPUES = ['Q♠', 'K♣', 'J♥', 'Q♦'];
+const GANADORAS = ['😊', '😎', '🥳', '🤩'];
+const RELLENO = ['😂', '😍', '🤔', '😴', '😱', '🤓', '😜', '🥶', '🤠', '👻', ...GANADORAS];
 
-const Carta = ({ v }: { v: string }) => {
-  const roja = v.endsWith('♥') || v.endsWith('♦');
-  return (
-    <span className="flex flex-col items-center justify-center w-[3.6rem] h-[5.2rem] sm:w-24 sm:h-36 rounded-lg sm:rounded-xl font-black"
-      style={{ background: '#fff', color: roja ? '#DC2626' : '#161412', boxShadow: '0 10px 24px rgba(0,0,0,0.25)' }}>
-      <span className="text-xl sm:text-3xl leading-none">{v.slice(0, -1)}</span>
-      <span className="text-2xl sm:text-5xl leading-none">{v.slice(-1)}</span>
-    </span>
-  );
-};
+const crearTabla = (ganadora: string) =>
+  Array.from({ length: 100 }, (_, n) => (n % 9 === 0 ? ganadora : RELLENO[Math.floor(Math.random() * RELLENO.length)]));
 
-export function TrucoCartas() {
+export function TrucoMental() {
+  const [ronda, setRonda] = useState(0);
   const [fase, setFase] = useState<'elige' | 'concentra' | 'final'>('elige');
+  const ganadora = GANADORAS[ronda % GANADORAS.length];
+  const tabla = useMemo(() => crearTabla(ganadora), [ganadora, ronda]);
 
   useEffect(() => {
     if (fase !== 'concentra') return;
@@ -32,32 +28,48 @@ export function TrucoCartas() {
     return () => clearTimeout(t);
   }, [fase]);
 
-  const cartas = fase === 'final' ? DESPUES : ANTES;
-
   return (
-    <section className="px-4 py-10 text-center" style={{ background: '#5B21B6', color: '#fff' }} aria-live="polite">
-      <p className="text-2xl sm:text-4xl font-black mb-2">
-        {fase === 'elige' && 'Antes de seguir: piensa en una de estas cartas'}
-        {fase === 'concentra' && 'No dejes de pensar en ella…'}
-        {fase === 'final' && 'He hecho desaparecer tu carta'}
+    <section id="truco" className="px-3 py-10 text-center" style={{ background: '#5B21B6', color: '#fff' }}>
+      <p className="text-2xl sm:text-4xl font-black mb-4" aria-live="polite">
+        {fase === 'elige' && 'Antes de seguir: voy a leerte la mente'}
+        {fase === 'concentra' && 'No dejes de pensar en tu carita…'}
+        {fase === 'final' && '¡Es esta!'}
       </p>
-      <p className="text-base font-bold mb-6" style={{ color: '#FDE68A' }}>
-        {fase === 'elige' && 'No la toques. Solo mírala y recuérdala.'}
-        {fase === 'concentra' && 'Estoy leyendo tu mente.'}
-        {fase === 'final' && 'Búscala. No está, ¿verdad?'}
-      </p>
-      <div className={`flex justify-center gap-2 sm:gap-4 mb-6 transition-all duration-700 ${fase === 'concentra' ? 'opacity-0 scale-75 blur-md' : ''}`}>
-        {cartas.map(c => <Carta key={c} v={c} />)}
+
+      {fase === 'elige' && <>
+        <ol className="max-w-xl mx-auto text-left list-decimal pl-6 space-y-1 text-base sm:text-lg mb-6">
+          <li>Piensa un número de dos cifras. <span style={{ color: '#FDE68A' }}>Por ejemplo, 47.</span></li>
+          <li>Réstale la suma de sus cifras. <span style={{ color: '#FDE68A' }}>47 − 4 − 7 = 36.</span></li>
+          <li>Busca tu resultado en la tabla y <strong>memoriza su carita</strong>.</li>
+        </ol>
+        <div className="grid grid-cols-5 min-[420px]:grid-cols-10 gap-1 max-w-2xl mx-auto mb-6">
+          {tabla.map((c, n) => (
+            <span key={n} className="flex items-center justify-center gap-1 rounded-md py-1" style={{ background: 'rgba(255,255,255,0.12)' }}>
+              <span className="text-xs font-bold" style={{ color: '#DDD6FE' }}>{n}</span>
+              <span className="text-base">{c}</span>
+            </span>
+          ))}
+        </div>
+      </>}
+
+      {fase === 'concentra' && <p className="text-8xl my-10 animate-spin inline-block" aria-hidden="true">🔮</p>}
+
+      {fase === 'final' && <>
+        <p className="leading-none my-6 animate-bounce" style={{ fontSize: 'clamp(8rem, 30vw, 14rem)' }}>{ganadora}</p>
+        <p className="text-lg mb-6">Si esto te pasa en una pantalla, imagínalo con un mago a un palmo de ti.</p>
+      </>}
+
+      <div>
+        <button type="button" disabled={fase === 'concentra'}
+          onClick={() => {
+            if (fase === 'elige') { medirBlogMagos('truco'); setFase('concentra'); }
+            else { setRonda(r => r + 1); setFase('elige'); }
+          }}
+          className="px-8 py-3 rounded-full text-lg font-black transition-transform hover:scale-105 disabled:opacity-40"
+          style={{ background: '#FDE68A', color: '#3B0764' }}>
+          {fase === 'final' ? 'Otra vez, que no me lo creo' : 'Ya tengo mi carita: léeme la mente'}
+        </button>
       </div>
-      <button type="button" disabled={fase === 'concentra'}
-        onClick={() => {
-          if (fase === 'elige') { medirBlogMagos('truco'); setFase('concentra'); } else setFase('elige');
-        }}
-        className="px-8 py-3 rounded-full text-lg font-black transition-transform hover:scale-105 disabled:opacity-40"
-        style={{ background: '#FDE68A', color: '#3B0764' }}>
-        {fase === 'final' ? 'Otra vez, que no me lo creo' : 'Ya la tengo'}
-      </button>
-      {fase === 'final' && <p className="mt-5 text-base">Si esto te pasa en una pantalla, imagínalo con un mago a un palmo de ti.</p>}
     </section>
   );
 }
