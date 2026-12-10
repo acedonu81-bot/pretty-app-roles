@@ -64,7 +64,7 @@ export default function TurnstileWidget({ onVerify, onExpire, onStall, onStallCl
       if (cancelled) return;
       setStalled(true);
       onStall?.();
-      track('turnstile_stalled', { retry: retryKey });
+      track('auth_turnstile_stalled', { reason: 'timeout', retry: retryKey });
     }, STALL_MS);
 
     loadTurnstileScript().then(() => {
@@ -75,9 +75,9 @@ export default function TurnstileWidget({ onVerify, onExpire, onStall, onStallCl
         sitekey: SITE_KEY,
         callback: (token: string) => { clearTimeout(stallTimer); setStalled(false); onVerify(token); },
         'expired-callback': onExpire,
-        'error-callback': () => { if (!cancelled) { setStalled(true); onStall?.(); track('turnstile_stalled', { retry: retryKey, reason: 'error-callback' }); } },
+        'error-callback': (code?: unknown) => { if (!cancelled) { setStalled(true); onStall?.(); track('auth_turnstile_stalled', { reason: 'error', code: String(code ?? '?'), retry: retryKey }); } },
       });
-    }).catch(() => { if (!cancelled) { setStalled(true); onStall?.(); track('turnstile_stalled', { retry: retryKey, reason: 'script-load-failed' }); } });
+    }).catch(() => { if (!cancelled) { setStalled(true); onStall?.(); track('auth_turnstile_stalled', { reason: 'script-load-failed', retry: retryKey }); } });
 
     return () => {
       cancelled = true;
