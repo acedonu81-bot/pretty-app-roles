@@ -13,7 +13,7 @@ import { REGIONS, ALL_REGIONS_LABEL, getPresetRegion, setPresetRegion } from '@/
 import { expandRole, PHOTO_GATE_OR } from '@/lib/constants';
 import { compararDirectorio } from '@/lib/dailyRotation';
 import { usePodioSets } from '@/hooks/usePodioSets';
-import { puestosPorDj, subirPodio, asegurarPuesto, type Puesto } from '@/lib/podio';
+import { puestosPorDj, subirPodio, asegurarPuesto, LUCERAL_ID, type Puesto } from '@/lib/podio';
 import { GANADOR_CONCURSO_ID } from '@/lib/concursoMadrid';
 import MedallaTarjeta, { ANILLO_PODIO } from '@/components/MedallaTarjeta';
 import { isNewOnPlatform } from '@/lib/newOnPlatform';
@@ -324,9 +324,9 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
     }
     return true;
   }), p => p.userId, puestos);
-  // El ganador del concurso no baja del 4.º (10 dic 2026); por escuchas sí puede subir.
+  // El ganador del concurso no baja del 4.º y Luceral del 5.º (10 dic 2026); pueden subir.
   const filteredProfiles = role === 'dj'
-    ? asegurarPuesto(ordenados, p => p.userId, GANADOR_CONCURSO_ID, 4)
+    ? asegurarPuesto(asegurarPuesto(ordenados, p => p.userId, GANADOR_CONCURSO_ID, 4), p => p.userId, LUCERAL_ID, 5)
     : ordenados;
 
   // Se registra la búsqueda 900 ms después de la última tecla: sin esperar,

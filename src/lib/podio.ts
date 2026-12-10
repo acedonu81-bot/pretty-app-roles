@@ -34,3 +34,6 @@ export function asegurarPuesto<T>(lista: T[], idDe: (x: T) => string | null | un
   copia.splice(minimo - 1, 0, x);
   return copia;
 }
+
+/** Luceral no baja del 5.º en DJs (decisión comercial, 10 dic 2026). */
+export const LUCERAL_ID = '2bb17165-6215-4502-8a08-535270b47258';
