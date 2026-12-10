@@ -27,16 +27,22 @@ export const Subrayado = ({ children }: { children: ReactNode }) => (
   <mark style={{ background: 'linear-gradient(transparent 55%, #FFE27A 55%)', color: 'inherit', fontWeight: 700 }}>{children}</mark>
 );
 
-export const DatoCurioso = ({ titulo = 'Dato curioso', color = '#7C3AED', fondo = '#F5F0FF', children }: {
-  titulo?: string; color?: string; fondo?: string; children: ReactNode;
+export const DatoCurioso = ({ titulo = 'Dato curioso', color = '#7C3AED', children }: {
+  titulo?: string; color?: string; children: ReactNode;
 }) => (
-  <aside className="my-6 rounded-2xl p-5 flex gap-3" style={{ background: fondo, borderLeft: `6px solid ${color}` }}>
-    <Lightbulb size={22} className="flex-shrink-0 mt-0.5" style={{ color }} />
-    <div>
-      <p className="text-xs font-black uppercase tracking-widest mb-1" style={{ color }}>{titulo}</p>
-      <p className="text-base leading-relaxed" style={{ color: '#1f2937' }}>{children}</p>
-    </div>
+  <aside className="my-10 sm:px-8">
+    <p className="flex items-center gap-2 text-xs font-black uppercase tracking-widest mb-2" style={{ color }}>
+      <Lightbulb size={16} /> {titulo}
+    </p>
+    <p className="text-2xl sm:text-3xl font-black leading-snug" style={{ color: '#161412' }}>{children}</p>
   </aside>
+);
+
+export const FotoAncha = ({ src, alt, pie }: { src: string; alt: string; pie: string }) => (
+  <figure className="my-10">
+    <img src={src} alt={alt} loading="lazy" className="w-full h-60 sm:h-[26rem] object-cover" />
+    <figcaption className="text-sm italic mt-2" style={{ color: '#4b5563' }}>{pie}</figcaption>
+  </figure>
 );
 
 const SEIS_HORAS = 6 * TARIFAS.mediana;
@@ -45,15 +51,14 @@ const APUESTAS = [200, SEIS_HORAS, 900];
 export function GanchoPrecio() {
   const [voto, setVoto] = useState<number | null>(null);
   return (
-    <section className="my-8 rounded-3xl p-6 sm:p-8 text-center"
-      style={{ background: 'linear-gradient(135deg,#FFF1B8,#FFE0EC 55%,#DCE8FF)' }}>
-      <p className="text-xl sm:text-2xl font-black mb-1" style={{ color: '#111' }}>Antes de seguir: ¿cuánto crees que cuestan 6 horas de DJ?</p>
-      <p className="text-sm mb-5" style={{ color: '#3d3d4e' }}>Toca tu apuesta.</p>
+    <section className="px-4 py-10 text-center" style={{ background: '#F4511E' }}>
+      <p className="text-2xl sm:text-4xl font-black mb-2" style={{ color: '#fff' }}>Antes de seguir: ¿cuánto crees que cuestan 6 horas de DJ?</p>
+      <p className="text-base font-bold mb-5" style={{ color: '#161412' }}>Toca tu apuesta.</p>
       <div className="flex justify-center gap-3 flex-wrap">
         {APUESTAS.map(a => (
           <button key={a} type="button" aria-pressed={voto === a}
             onClick={() => { if (voto === null) medirBlogDJ(`gancho ${a}`); setVoto(a); }}
-            className="px-6 py-3 rounded-2xl text-lg font-black transition-transform hover:scale-105"
+            className="px-8 py-3 rounded-full text-2xl font-black transition-transform hover:scale-105"
             style={voto !== null && a === SEIS_HORAS
               ? { background: '#059669', color: '#fff' }
               : { background: '#fff', color: '#111', boxShadow: '0 2px 8px rgba(0,0,0,0.08)', opacity: voto !== null && voto !== a ? 0.55 : 1 }}>
@@ -61,10 +66,10 @@ export function GanchoPrecio() {
           </button>
         ))}
       </div>
-      <p className="text-base font-bold mt-5 min-h-[3rem]" aria-live="polite" style={{ color: '#111' }}>
+      <p className="text-lg font-bold mt-5 min-h-[2rem]" aria-live="polite" style={{ color: '#fff' }}>
         {voto !== null && <>
           {voto === SEIS_HORAS ? '¡Clavado! ' : voto < SEIS_HORAS ? 'Te has quedado corto. ' : 'Menos de lo que pensabas. '}
-          Lo habitual son unos <Subrayado>{SEIS_HORAS} €</Subrayado>, según las tarifas de {TARIFAS.djs} DJs de XPEAK.
+          Lo habitual son unos <span style={{ background: '#FFD84D', color: '#161412', padding: '0 .35em' }}>{SEIS_HORAS} €</span>, según las tarifas de {TARIFAS.djs} DJs de XPEAK.
         </>}
       </p>
     </section>
@@ -76,9 +81,9 @@ const COLORES = ['#60A5FA', '#2563EB', '#7C3AED', '#DB2777', '#D4AF37'];
 export function GraficoTarifas() {
   const mayor = Math.max(...TRAMOS.map(t => t.djs));
   return (
-    <figure id="precios" className="my-8 rounded-2xl p-5 sm:p-6 scroll-mt-4" style={{ background: '#FFFDF7', border: '1px solid #F1E3B0' }}>
+    <figure id="precios" className="my-10 scroll-mt-4">
       <figcaption className="mb-4">
-        <span className="block text-lg font-black" style={{ color: '#111' }}>Lo que cobran por hora los DJs de XPEAK</span>
+        <span className="block text-2xl sm:text-3xl font-black" style={{ color: '#111' }}>Lo que cobran por hora los DJs de XPEAK</span>
         <span className="text-sm" style={{ color: '#4b5563' }}>Número de DJs en cada tramo</span>
       </figcaption>
       <ul className="space-y-2.5">

@@ -4,14 +4,13 @@ import { Headphones, Search, Zap } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import FichasRealesTira from '@/components/FichasRealesTira';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import { urlWarmUp, clicWarmUp } from '@/components/WarmUpAcademyBanner';
 import BlogDJEquipoPrecio from '@/components/BlogDJEquipoPrecio';
 import { trackBlogCtaClick } from '@/lib/blogAnalytics';
 import CalculadoraPrecioDJ, { TARIFAS } from '@/components/CalculadoraPrecioDJ';
-import { ComparaTuTarifa, DatoCurioso, GanchoPrecio, GraficoTarifas, Subrayado, VideoLigero, medirBlogDJ } from '@/components/blog-dj/Piezas';
+import { ComparaTuTarifa, DatoCurioso, FotoAncha, GanchoPrecio, GraficoTarifas, Subrayado, VideoLigero, medirBlogDJ } from '@/components/blog-dj/Piezas';
 
 // DJs de la tira con precio: solo fotos buenas, elegidas a mano el 4 nov 2026
 // sobre el recorte real de la tira (fuera selfies, fotos sin persona, logos y
@@ -116,6 +115,19 @@ const faqStructured = {
     })),
   };
 
+  const indice = (
+    <nav aria-label="Índice del artículo" className="my-10 lg:my-0 py-1 pl-5" style={{ borderLeft: '4px solid #F4511E' }}>
+      <p className="text-xs font-black uppercase tracking-widest mb-3" style={{ color: '#C2410C' }}>En este artículo</p>
+      <ul className="space-y-2.5">
+        {INDICE.map(i => (
+          <li key={i.id}>
+            <a href={`#${i.id}`} onClick={e => { e.preventDefault(); irA(i.id, i.camino); }} className="text-base lg:text-sm font-bold hover:underline underline-offset-4" style={{ color: '#161412' }}>{i.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+
   return (
     <>
       <Helmet>
@@ -141,7 +153,7 @@ const faqStructured = {
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
 
         {/* Nav */}
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
+        <nav className="flex items-center justify-between px-4 sm:px-6 lg:px-8 py-4 max-w-7xl mx-auto">
           <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#D4AF37' }}>XPEAK</a>
           <a href="/auth?mode=register&utm_source=blog&utm_medium=cta&utm_campaign=registro-dj-precio&utm_content=cabecera_unirse"
             className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
@@ -150,61 +162,56 @@ const faqStructured = {
           </a>
         </nav>
 
-        <a href="/blog" className="block px-4 sm:px-6 pb-2 max-w-5xl mx-auto text-xs" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-        <article className="max-w-3xl mx-auto px-4 sm:px-6 pt-4 pb-20">
-          <p className="text-xs mb-4 font-bold" style={{ color: '#666' }}>
-            <a href="/">XPEAK</a> › <a href="/contratar-dj">Contratar DJ</a> › <span>Precios 2026</span>
+        <a href="/blog" className="block px-4 sm:px-6 lg:px-8 pb-2 max-w-7xl mx-auto text-xs" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
+        <header className="grid lg:grid-cols-2" style={{ background: '#FFD84D' }}>
+          <div className="flex flex-col justify-center px-5 sm:px-10 py-10 lg:py-8 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+            <p className="text-xs font-bold mb-5" style={{ color: '#161412' }}>
+              <a href="/">XPEAK</a> › <a href="/contratar-dj">Contratar DJ</a> › <span>Precios 2026</span>
+            </p>
+            <h1 className="text-3xl sm:text-4xl xl:text-5xl font-black tracking-tight leading-[1.1] mb-5" style={{ color: '#161412' }}>
+              ¿Cuánto cobra un DJ en España? Tarifas y precios 2026
+            </h1>
+            <p className="text-lg sm:text-xl leading-snug mb-6 max-w-xl" style={{ color: '#161412' }}>
+              Hay quien cobra 15 € la hora y quien cobra 350 €. Hemos mirado lo que de verdad piden {djs} DJs.
+            </p>
+            <p className="text-sm font-bold" style={{ color: '#161412' }}>Por Daniel, fundador de XPEAK · 10 de diciembre de 2026 · 5 min</p>
+          </div>
+          <img src="/images/pexels/1763075.jpg" alt="Público con las manos en alto durante una sesión de música"
+            className="w-full h-64 lg:h-[30rem] object-cover order-first lg:order-none" />
+        </header>
+
+        <GanchoPrecio />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
+        <article className="min-w-0 pt-10 pb-20">
+          <p className="text-xl leading-relaxed mb-10 first-letter:float-left first-letter:text-7xl first-letter:font-black first-letter:leading-[0.85] first-letter:mr-3 first-letter:mt-1 first-letter:text-[#F4511E]" style={{ color: '#222' }}>
+            Pregunta a tres amigos cuánto cuesta un DJ y te darán tres cifras que no se parecen en nada. Normal: no es lo mismo alguien que empieza y pincha con su portátil que quien lleva años llenando bodas con su equipo, sus luces y su furgoneta. Así que en vez de opinar hemos mirado las tarifas que <Subrayado>{djs} DJs han publicado en XPEAK</Subrayado>.
           </p>
 
-          <span className="inline-block text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full mb-3" style={{ background: '#FBF3DD', color: '#8B6A00' }}>Guía de precios</span>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-3 leading-tight">
-            ¿Cuánto cobra un DJ en España? Tarifas y precios 2026
-          </h1>
-          <p className="text-sm mb-5" style={{ color: '#555' }}>Por Daniel, fundador de XPEAK · Actualizado el 10 de diciembre de 2026 · 5 min</p>
-
-          <p className="text-lg leading-relaxed mb-2" style={{ color: '#222' }}>
-            Pregunta a tres amigos cuánto cuesta un DJ y te darán tres cifras que no se parecen en nada. Así que hemos mirado lo que de verdad piden <Subrayado>{djs} DJs en XPEAK</Subrayado>. Hay quien cobra 15 € la hora y quien cobra 350 €.
-          </p>
-
-          <GanchoPrecio />
-
-          <BlogAnswerBox question="¿Cuánto cobra un DJ en España en 2026?">
-            La mitad de los DJs de XPEAK cobra <Subrayado>entre {p25} € y {p75} € la hora</Subrayado>. Una fiesta de 6 horas sale entre {6 * p25} € y {6 * p75} €.
-          </BlogAnswerBox>
-
-          <picture>
-            <source srcSet="/images/blog/dj-boda-precio.webp" type="image/webp" />
-            <img src="/images/blog/dj-boda-precio.jpg" alt="DJ pinchando en el banquete de una boda, con la novia y los invitados junto a las mesas"
-              className="w-full rounded-2xl my-6 object-cover" style={{ maxHeight: 340 }} loading="lazy" width={1280} height={512} />
-          </picture>
+          <div className="sm:flex items-center gap-8 py-8 mb-12" style={{ borderTop: '4px solid #161412', borderBottom: '4px solid #161412' }}>
+            <p className="text-5xl sm:text-6xl font-black whitespace-nowrap mb-3 sm:mb-0" style={{ color: '#F4511E' }}>{p25}-{p75} €</p>
+            <div>
+              <p className="text-sm font-black mb-1 xpeak-speakable-question">¿Cuánto cobra un DJ en España en 2026?</p>
+              <p className="text-lg leading-snug xpeak-speakable-answer">La mitad de los DJs de XPEAK cobra <Subrayado>entre {p25} € y {p75} € la hora</Subrayado>. Una fiesta de 6 horas sale entre {6 * p25} € y {6 * p75} €.</p>
+            </div>
+          </div>
 
           <GraficoTarifas />
 
-          <nav aria-label="Índice del artículo" className="my-8 rounded-2xl p-5" style={{ background: '#EEF4FF' }}>
-            <p className="text-xs font-black uppercase tracking-widest mb-2" style={{ color: '#1D4ED8' }}>En este artículo</p>
-            <ol className="list-decimal pl-5 space-y-1.5">
-              {INDICE.map(i => (
-                <li key={i.id}>
-                  <a href={`#${i.id}`} onClick={e => { e.preventDefault(); irA(i.id, i.camino); }} className="text-base font-bold underline underline-offset-4" style={{ color: '#1E3A8A' }}>{i.label}</a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+          <FotoAncha src="/images/blog/dj-boda-precio.jpg" alt="DJ pinchando en el banquete de una boda, con la novia y los invitados junto a las mesas" pie="Una boda suele ser el encargo más largo: ceremonia, cóctel y fiesta." />
 
-          <h2 className="text-2xl font-black mb-3 text-center">¿Y tú quién eres?</h2>
-          <div className="grid grid-cols-2 gap-3 mb-6" role="tablist">
+          <div className="lg:hidden">{indice}</div>
+
+          <h2 className="text-3xl sm:text-4xl font-black mt-14 mb-4">¿Y tú quién eres?</h2>
+          <div className="flex gap-6 sm:gap-10 mb-8" role="tablist" style={{ borderBottom: '2px solid #E7E2D6' }}>
             {([
-              { id: 'busco', titulo: 'Busco un DJ', sub: 'Quiero saber cuánto me costaría', Icon: Search, color: '#2563EB' },
-              { id: 'dj', titulo: 'Soy DJ', sub: 'Quiero saber cuánto cobrar', Icon: Headphones, color: '#047857' },
-            ] as const).map(({ id, titulo, sub, Icon, color }) => (
+              { id: 'busco', titulo: 'Busco un DJ', Icon: Search, color: '#2563EB' },
+              { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#047857' },
+            ] as const).map(({ id, titulo, Icon, color }) => (
               <button key={id} type="button" role="tab" aria-selected={camino === id} aria-controls={`camino-${id}`}
-                onClick={() => elegir(id)} className="rounded-2xl p-4 text-center transition-all"
-                style={camino === id
-                  ? { background: color, color: '#fff', border: `2px solid ${color}`, boxShadow: '0 8px 20px rgba(0,0,0,0.12)' }
-                  : { background: '#fff', color, border: `2px solid ${color}` }}>
-                <Icon size={26} className="mx-auto mb-1" />
-                <span className="block text-lg font-black">{titulo}</span>
-                <span className="block text-xs">{sub}</span>
+                onClick={() => elegir(id)} className="flex items-center gap-2 pb-3 -mb-[2px] text-xl sm:text-2xl font-black"
+                style={{ color: camino === id ? color : '#6B7280', borderBottom: `6px solid ${camino === id ? color : 'transparent'}` }}>
+                <Icon size={24} /> {titulo}
               </button>
             ))}
           </div>
@@ -229,12 +236,14 @@ const faqStructured = {
             </div>
             <p className="text-xs mb-8" style={{ color: '#4b5563' }}>Horas por la tarifa de los DJs de XPEAK. Sin IVA, desplazamiento ni extras.</p>
 
+            <FotoAncha src="/images/pexels/544961.jpg" alt="Amigos brindando con copas en una fiesta" pie="La música es lo que hace que la gente se quede después del brindis." />
+
             <h2 id="elegir" className="text-2xl font-black mb-3 scroll-mt-4">Cómo elegir bien (y no llevarte un susto)</h2>
             <p className="text-base leading-relaxed mb-2" style={{ color: '#222' }}>
               El precio por hora es solo la mitad de la historia. Antes de decir que sí, <Subrayado>escúchale pinchar</Subrayado>, pregunta qué equipo lleva y <Subrayado>deja por escrito horario, precio y qué pasa si se cancela</Subrayado>.
             </p>
             <VideoLigero id="c03BdTKJhaM" titulo="Cómo elegir al dj para tu boda (5 tips)" canal="WhiteLion Events" />
-            <DatoCurioso titulo="Truco" color="#2563EB" fondo="#EFF6FF">Pídele que te cuente qué haría si la pista se vacía. Quien ha pinchado en muchas fiestas contesta sin pensarlo.</DatoCurioso>
+            <DatoCurioso titulo="Truco" color="#2563EB">Pídele que te cuente qué haría si la pista se vacía. Quien ha pinchado en muchas fiestas contesta sin pensarlo.</DatoCurioso>
 
             <BlogDJEquipoPrecio />
 
@@ -256,12 +265,14 @@ const faqStructured = {
           <div id="camino-dj" role="tabpanel" hidden={camino !== 'dj'}>
             <ComparaTuTarifa />
 
+            <FotoAncha src="/images/pexels/164745.jpg" alt="Controladora de DJ iluminada en azul y rosa" pie="El equipo también se paga: súmalo a tu tarifa." />
+
             <h2 className="text-2xl font-black mb-3">Antes de poner precio, suma lo que te cuesta</h2>
             <p className="text-base leading-relaxed mb-2" style={{ color: '#222' }}>
               Una sesión de 4 horas no son 4 horas de trabajo: hay que preparar la música, cargar, montar, desmontar y volver. <Subrayado>Si llevas tu equipo, cóbralo</Subrayado>, y di en el presupuesto qué incluye.
             </p>
             <VideoLigero id="kgo_U6gDYUY" titulo="¿CUÁNTO DEBES COBRAR COMO DJ?" canal="Elite Store Dj" />
-            <DatoCurioso color="#047857" fondo="#ECFDF5">Entre el DJ más barato y el más caro de XPEAK hay una diferencia de más de 20 veces: de 15 € a 350 € la hora.</DatoCurioso>
+            <DatoCurioso color="#047857">Entre el DJ más barato y el más caro de XPEAK hay una diferencia de más de 20 veces: de 15 € a 350 € la hora.</DatoCurioso>
 
             <h2 id="impuestos" className="text-2xl font-black mb-3 scroll-mt-4">IVA e IRPF, en cristiano</h2>
             <ul className="space-y-3 mb-3 list-disc pl-5 text-base leading-relaxed" style={{ color: '#222' }}>
@@ -285,10 +296,10 @@ const faqStructured = {
           </div>
 
           <h2 id="preguntas" className="text-2xl font-black mb-4 mt-10 scroll-mt-4">Preguntas frecuentes</h2>
-          <div className="space-y-3 mb-8">
+          <div className="mb-8" style={{ borderTop: '1px solid #E7E2D6' }}>
             {FAQ.map(f => (
-              <details key={f.q} className="rounded-xl p-4" style={{ background: '#FFFDF7', border: '1px solid #F1E3B0' }}>
-                <summary className="text-base font-bold cursor-pointer">{f.q}</summary>
+              <details key={f.q} className="py-4" style={{ borderBottom: '1px solid #E7E2D6' }}>
+                <summary className="text-lg font-bold cursor-pointer">{f.q}</summary>
                 <p className="text-base leading-relaxed mt-2" style={{ color: '#374151' }}>{f.a}</p>
               </details>
             ))}
@@ -302,7 +313,11 @@ const faqStructured = {
           <BlogAuthor />
           <BlogShare />
         </article>
-        <div className="max-w-3xl mx-auto px-4 sm:px-6"><BlogRelatedPosts currentSlug={RUTA} tag="DJ" /></div>
+        <aside className="hidden lg:block pt-4">
+          <div className="sticky top-20">{indice}</div>
+        </aside>
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><BlogRelatedPosts currentSlug={RUTA} tag="DJ" /></div>
         <FooterPublic />
       </div>
     </>
