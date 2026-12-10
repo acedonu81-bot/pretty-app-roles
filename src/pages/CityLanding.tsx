@@ -6,6 +6,7 @@ import { Helmet } from 'react-helmet-async';
 import { Zap, Star, Shield, ArrowRight, MapPin, CheckCircle } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
 import BloqueDesplazan from '@/components/BloqueDesplazan';
+import { AtardecerIbiza, PortadaIbiza, TiraCalas } from '@/components/ciudades/Ibiza';
 import { useState, useEffect, lazy, Suspense } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toSlug } from '@/data/profiles';
@@ -982,6 +983,7 @@ export default function CityLanding() {
   // profesional de la ciudad, la página vuelve a ser indexable sola.
   // Durante el prerender de build, __PRERENDER_PROFILES__ ya trae los datos
   // resueltos, así que el HTML servido al crawler lleva el robots correcto.
+  const esIbiza = cityData.slug === 'ibiza';
   const hasInventory = professionals.length > 0;
   const shouldNoindex = profsLoaded && !hasInventory;
 
@@ -1008,7 +1010,7 @@ export default function CityLanding() {
         <script type="application/ld+json">{JSON.stringify(breadcrumbData)}</script>
       </Helmet>
 
-      <div className={`min-h-screen ${completa ? 'pb-24 sm:pb-0' : ''}`} style={{ background: '#FFFFFF', color: '#111' }}>
+      <div className={`min-h-screen ${completa ? 'pb-24 sm:pb-0' : ''}`} style={{ background: esIbiza ? 'linear-gradient(180deg,#E3F8FA 0,#E3F8FA 900px,#FFF6E3 1800px,#FFFFFF 2800px)' : '#FFFFFF', color: '#111' }}>
 
         <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
           <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
@@ -1033,7 +1035,10 @@ export default function CityLanding() {
           </div>
         </nav>
 
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-12 sm:pb-16">
+        {esIbiza && <PortadaIbiza titulo={h1} />}
+
+        <section className={`max-w-5xl mx-auto px-4 sm:px-6 ${esIbiza ? 'pt-4 pb-6' : 'pt-10 sm:pt-14 pb-12 sm:pb-16'}`}>
+          {!esIbiza && (<>
           <div className="flex items-center gap-2 mb-4">
             <MapPin size={14} style={{ color: '#8B6A00' }} />
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#8B6A00' }}>
@@ -1041,6 +1046,7 @@ export default function CityLanding() {
             </span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">{h1}</h1>
+          </>)}
           <p className="text-sm sm:text-lg mb-8 max-w-2xl leading-relaxed" style={{ color: '#4b5563' }}>
             {completa
               ? `Encuentra DJ en ${cityData.ciudad} para ${paraQue(cityData.ciudad)}. ${professionals.length ? `${professionals.length} ${professionals.length === 1 ? 'DJ' : 'DJs'} de ${cityData.ciudad} ` : 'DJs de la zona '}con su precio por hora, estilos y fotos. Pides presupuesto y habláis por el chat de XPEAK.`
@@ -1079,6 +1085,8 @@ export default function CityLanding() {
           </div>
           )}
         </section>
+
+        {esIbiza && <TiraCalas />}
 
         {/* Seasonal banner — only for cities with seasonal data */}
         {cityData.seasonal && (
@@ -1183,6 +1191,8 @@ export default function CityLanding() {
             </div>
           </section>
         )}
+
+        {esIbiza && <AtardecerIbiza />}
 
         <BloqueDesplazan slug={categorySlug} ciudad={cityData.ciudad} />
 
