@@ -125,7 +125,7 @@ export function ComparaTuTarifa() {
 }
 
 /** YouTube solo se carga al pulsar: la página no pesa ni mete cookies antes. */
-export function VideoLigero({ id, titulo, canal }: { id: string; titulo: string; canal: string }) {
+export function VideoLigero({ id, titulo, canal, alVer = () => medirBlogDJ(`video ${id}`) }: { id: string; titulo: string; canal: string; alVer?: () => void }) {
   const [activo, setActivo] = useState(false);
   return (
     <figure className="my-8">
@@ -134,7 +134,7 @@ export function VideoLigero({ id, titulo, canal }: { id: string; titulo: string;
           <iframe className="absolute inset-0 w-full h-full" src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`}
             title={titulo} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
         ) : (
-          <button type="button" onClick={() => { medirBlogDJ(`video ${id}`); setActivo(true); }}
+          <button type="button" onClick={() => { alVer(); setActivo(true); }}
             className="absolute inset-0 w-full h-full group" aria-label={`Ver vídeo: ${titulo}`}>
             <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" className="w-full h-full object-cover" />
             <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full flex items-center justify-center transition-transform group-hover:scale-110"
