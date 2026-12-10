@@ -11,6 +11,7 @@ import BlogDJEquipoPrecio from '@/components/BlogDJEquipoPrecio';
 import { trackBlogCtaClick } from '@/lib/blogAnalytics';
 import CalculadoraPrecioDJ, { TARIFAS } from '@/components/CalculadoraPrecioDJ';
 import { ComparaTuTarifa, DatoCurioso, FotoAncha, GanchoPrecio, GraficoTarifas, Subrayado, VideoLigero, medirBlogDJ } from '@/components/blog-dj/Piezas';
+import Platos from '@/components/blog-dj/Platos';
 
 // DJs de la tira con precio: solo fotos buenas, elegidas a mano el 4 nov 2026
 // sobre el recorte real de la tira (fuera selfies, fotos sin persona, logos y
@@ -58,6 +59,7 @@ const EVENTOS_PRECIO = [
 type Camino = 'busco' | 'dj';
 
 const INDICE: { id: string; label: string; camino?: Camino }[] = [
+  { id: 'platos', label: 'Pincha tú' },
   { id: 'precios', label: 'Lo que cobran, en un gráfico' },
   { id: 'calculadora', label: 'Calcula tu fiesta', camino: 'busco' },
   { id: 'elegir', label: 'Cómo elegir bien', camino: 'busco' },
@@ -181,6 +183,8 @@ const faqStructured = {
         </header>
 
         <GanchoPrecio />
+
+        <Platos />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
         <article className="min-w-0 pt-10 pb-20">
