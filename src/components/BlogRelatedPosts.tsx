@@ -8,6 +8,7 @@ import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 //  - los de "cómo trabajar de…" o "conseguir clientes" de oficios que no
 //    montan fiestas (sí se queda en los de DJ, RRPP y promotores).
 const KOMVO_YA_INCLUIDO = new Set([
+  '/blog/cuanto-cobra-un-dj-en-espana', // sin banner: una sola invitación por lector (10 dic 2026)
   '/blog/dj-para-comunion-precio',
   '/blog/dj-para-fiesta-privada-precio',
   '/blog/dj-para-cumpleanos-precio',

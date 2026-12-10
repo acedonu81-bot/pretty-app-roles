@@ -10,7 +10,7 @@ import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
  * El rango sale de las tarifas por hora que han puesto los propios DJs de
  * XPEAK, no de multiplicadores inventados (la calculadora anterior, de junio,
  * usaba "boda = 1.000 €" fijo y tuvo 4 visitas en 4 meses). Foto fija de la
- * base del 24 oct 2026: 25 DJs con tarifa real; se quitan los perfiles a 0 y
+ * base del 10 dic 2026: 39 DJs con tarifa real; se quitan los perfiles a 0 y
  * los 40 €/h, que es el valor por defecto del alta (handle_new_user) y no una
  * tarifa elegida. Al actualizar, rehacer la consulta y cambiar TARIFAS.
  *
@@ -18,7 +18,7 @@ import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
  * aquí, se quita. Se mide en analytics_events (event_name 'cta_click', detalle
  * 'calculadora_dj uso|pedir|enviada ...'): GA4 no recibe los eventos propios.
  */
-export const TARIFAS = { p25: 60, mediana: 80, p75: 100, djs: 25, fecha: 'octubre de 2026' };
+export const TARIFAS = { p25: 55, mediana: 75, p75: 100, djs: 39, fecha: 'diciembre de 2026' };
 
 // Horas habituales por tipo de evento, solo para el valor inicial del selector.
 const EVENTOS = [
