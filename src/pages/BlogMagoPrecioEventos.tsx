@@ -1,291 +1,296 @@
+import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { Search, Wand2 } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
+import FichasRealesTira from '@/components/FichasRealesTira';
+import { trackBlogCtaClick } from '@/lib/blogAnalytics';
+import { DatoCurioso, FotoAncha, Subrayado } from '@/components/blog-dj/Piezas';
+import { GraficoMagia, ReelMago, TrucoCartas, RUTA_MAGOS as RUTA, medirBlogMagos, type Reel } from '@/components/blog-magos/Piezas';
 
-const article = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Cuánto cobra un mago para eventos y fiestas en España 2026',
-  description: 'Precios reales de magos para eventos corporativos, bodas y fiestas en España 2026. Tarifas por tipo de magia y qué buscar antes de contratar.',
-  datePublished: '2026-06-01',
-  dateModified: '2026-10-24',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: {
-    '@type': 'Organization',
-    name: 'XPEAK',
-    url: 'https://xpeak.es',
-    logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' },
-  },
-  image: 'https://xpeak.es/og-image.jpg',
-  url: 'https://xpeak.es/blog/mago-precio-eventos-espana',
-};
+const URL_ARTICULO = `https://xpeak.es${RUTA}`;
+const TITULO = 'Cuánto cobra un mago para eventos y fiestas en España 2026';
+const DESCRIPCION = 'Cuánto cuesta un mago para un cumpleaños, una boda o un evento de empresa, con precios y fuentes, vídeos de magos reales y qué preguntar antes de contratar.';
 
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: '¿Cuánto cuesta contratar un mago para un evento de empresa?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Un mago para evento corporativo en España cuesta entre 500€ y 1.500€ dependiendo del formato. La magia de mesa o close-up durante un cóctel (2-3h mezclado con los asistentes) ronda los 500-900€. Un show de escenario de 30-45 minutos para una gala cuesta entre 700€ y 1.500€. Los magos con mayor trayectoria en el circuito corporativo pueden superar los 2.000€.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: '¿Cuánto cuesta un mago para una boda?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Para bodas en España el rango habitual es 400-800€. La opción más frecuente es magia de cerca durante el cóctel (60-90 minutos pasando entre los invitados). Si además se quiere un momento de show ante todos los asistentes (gag o número especial), el precio sube entre 100 y 300€ adicionales.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: '¿Qué diferencia hay entre magia close-up y magia de escenario?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'La magia close-up o de cerca se realiza a pocos centímetros del espectador, con cartas, monedas y objetos cotidianos. Es perfecta para cócteles y cenas donde los invitados están en pequeños grupos. La magia de escenario se ejecuta ante una audiencia sentada y requiere micrófono, iluminación y espacio escénico. Cada formato tiene requisitos técnicos y precios distintos.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: '¿Con cuánta antelación hay que contratar un mago?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Para bodas y eventos en temporada alta (mayo, junio, septiembre, octubre), reserva con 3-6 meses de antelación. Los mejores perfiles se agotan antes en esas fechas. Para eventos corporativos sin fecha fija o en semana, 4-6 semanas suelen ser suficientes. Confirma siempre con señal de reserva (30% del total) para asegurar la fecha.',
-      },
-    },
-  ],
-};
+const CRONOSHARE = 'https://www.cronoshare.com/cuanto-cuesta/contratar-mago';
+const FISM = 'https://fism.org';
+const HACIENDA = 'https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/7-otras-obligaciones-fiscales-retenciones.html';
 
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Mago precio eventos España', item: 'https://xpeak.es/blog/mago-precio-eventos-espana' },
-  ],
-};
+// Lo que piden distintas webs por un cumpleaños de alrededor de una hora (consultado el 10 dic 2026).
+const CUMPLES = [
+  { quien: 'Cronoshare', que: 'Portal de presupuestos', precio: '120 a 250 €', href: CRONOSHARE },
+  { quien: 'Más que Magos', que: 'Empresa de magia', precio: '195 €', href: 'https://www.masquemagos.com/blog/cuanto-cuesta-mago-cumpleanos-infantil' },
+  { quien: 'Magia y Danza', que: 'Empresa de magia', precio: 'desde 200 €', href: 'https://magiaydanza.com/precios-cuanto-cuesta-contratar-un-mago/' },
+  { quien: 'TUMAGO', que: 'Agencia', precio: '350 € (premium, 500 €)', href: 'https://tumago.com/eventos-fiestas/mago-a-domicilio/' },
+];
 
-const PRECIOS = [
-  { tipo: 'Magia de mesa / close-up (2-3h cóctel)', precio: '150-350€/hora · 400-700€ pack' },
-  { tipo: 'Show completo 30 minutos (escenario)', precio: '300-600€' },
-  { tipo: 'Show 60 minutos (gala o cena empresa)', precio: '500-1.000€' },
-  { tipo: 'Gala corporativa premium o evento grande', precio: '800-2.000€' },
-  { tipo: 'Boda: cóctel + momento show', precio: '400-800€' },
-  { tipo: 'Magia virtual / evento online', precio: '200-500€' },
+// Vídeos publicados por magos de XPEAK en su Instagram.
+const REELS: Reel[] = [
+  { id: 'Dfb3URKTq7L', poster: '/images/blog/magos/reel-cerca.jpg', titulo: 'Magia de cerca con cartas', mago: 'Mago Ancos', usuario: 'magoancos' },
+  { id: 'De7MybZouUP', poster: '/images/blog/magos/reel-calle.jpg', titulo: 'Magia en la calle', mago: 'Guille Magic', usuario: 'guille.magic' },
+  { id: 'DXrx3JZjMjh', poster: '/images/blog/magos/reel-empresa.jpg', titulo: 'En un evento de empresa', mago: 'Mago Ancos', usuario: 'magoancos' },
+  { id: 'DZj9nXRsbHC', poster: '/images/blog/magos/reel-escenario.jpg', titulo: 'Sobre un escenario', mago: 'Mago Ancos', usuario: 'magoancos' },
+];
+
+const TIPOS = [
+  { nombre: 'Magia de cerca', para: 'Cócteles, bodas, cenas', desc: 'El mago pasa mesa por mesa y todo ocurre a un palmo de tus ojos: cartas, monedas, tu propio anillo. No necesita escenario.' },
+  { nombre: 'Magia de salón o escenario', para: 'Galas, teatros, banquetes', desc: 'Un show para todos a la vez, con números más grandes. Pide algo de espacio, micrófono y que la gente esté sentada.' },
+  { nombre: 'Mentalismo', para: 'Empresas y público adulto', desc: 'Adivina lo que estás pensando. Es el que más conversación deja después.' },
+  { nombre: 'Magia cómica', para: 'Fiestas con edades mezcladas', desc: 'Mitad truco, mitad risa, con la gente saliendo a ayudar.' },
+  { nombre: 'Magia infantil', para: 'Cumpleaños y comuniones', desc: 'Ritmo rápido, mucho color y los niños como ayudantes.' },
+];
+
+const FAQ = [
+  { q: '¿Cuánto cuesta contratar un mago para un cumpleaños?', a: 'Para un cumpleaños infantil de 45 a 60 minutos, la guía de Cronoshare (enero de 2026) da entre 120 y 250 euros. Algunas empresas y agencias piden entre 195 y 350 euros por una hora.' },
+  { q: '¿Cuánto cuesta un mago para una boda?', a: 'Según Cronoshare, magia de cerca durante el cóctel (1 a 2 horas) sale entre 200 y 450 euros, y un show en el banquete (30 a 60 minutos) entre 300 y 700 euros.' },
+  { q: '¿Cuánto cuesta un mago para un evento de empresa?', a: 'Cronoshare da entre 350 y 1.500 euros o más para actuaciones de 1 a 3 horas. La diferencia es grande porque depende del formato y de la trayectoria del mago.' },
+  { q: '¿Qué diferencia hay entre magia de cerca y de escenario?', a: 'La magia de cerca se hace a pocos centímetros, en grupos pequeños y sin montaje. La de escenario es un show para todo el público a la vez y suele pedir espacio y micrófono.' },
+  { q: '¿Con cuánta antelación hay que contratar un mago?', a: 'En temporada de bodas y comuniones o en Navidad conviene reservar con uno o varios meses. Para una fecha entre semana suele bastar con unas semanas.' },
+];
+
+const CONTRATAR = [
+  { label: 'Para un cumpleaños', href: '/cumpleanos/contratar-mago' },
+  { label: 'Para una comunión', href: '/comunion/contratar-mago' },
+  { label: 'Ver todos los magos', href: '/directorio/mago' },
+];
+
+type Camino = 'busco' | 'mago';
+
+const INDICE: { id: string; label: string; camino?: Camino }[] = [
+  { id: 'precios', label: 'Precios por tipo de magia' },
+  { id: 'videos', label: 'Míralos en acción' },
+  { id: 'tipos', label: 'Qué magia encaja con tu fiesta', camino: 'busco' },
+  { id: 'preguntar', label: 'Qué preguntar antes de contratar', camino: 'busco' },
+  { id: 'cobrar', label: 'Si eres mago: cuánto cobrar', camino: 'mago' },
+  { id: 'preguntas', label: 'Preguntas frecuentes' },
 ];
 
 export default function BlogMagoPrecioEventos() {
+  const [camino, setCamino] = useState<Camino>('busco');
+
+  useEffect(() => {
+    const destino = INDICE.find(i => `#${i.id}` === window.location.hash);
+    if (destino?.camino) setCamino(destino.camino);
+  }, []);
+
+  const irA = (id: string, c?: Camino) => {
+    if (c) setCamino(c);
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }));
+  };
+
+  const article = {
+    '@context': 'https://schema.org', '@type': 'Article', headline: TITULO, description: DESCRIPCION,
+    datePublished: '2026-06-01', dateModified: '2026-12-10',
+    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
+    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
+    image: 'https://xpeak.es/images/blog/magos/ancos-cartas.jpg', url: URL_ARTICULO,
+  };
+  const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+  const breadcrumb = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
+      { '@type': 'ListItem', position: 3, name: 'Mago precio eventos España', item: URL_ARTICULO },
+    ],
+  };
+
+  const indice = (
+    <nav aria-label="Índice del artículo" className="my-10 lg:my-0 py-1 pl-5" style={{ borderLeft: '4px solid #5B21B6' }}>
+      <p className="text-xs font-black uppercase tracking-widest mb-3" style={{ color: '#5B21B6' }}>En este artículo</p>
+      <ul className="space-y-2.5">
+        {INDICE.map(i => (
+          <li key={i.id}>
+            <a href={`#${i.id}`} onClick={e => { e.preventDefault(); irA(i.id, i.camino); }} className="text-base lg:text-sm font-bold hover:underline underline-offset-4" style={{ color: '#161412' }}>{i.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+
   return (
     <>
       <Helmet>
-        <title>Cuánto cobra un mago para eventos y fiestas en España 2026 | XPEAK</title>
-        <meta
-          name="description"
-          content="Precios reales de magos para eventos de empresa, bodas y fiestas en España 2026. Magia close-up, shows de escenario y galas corporativas."
-        />
-        <link rel="canonical" href="https://xpeak.es/blog/mago-precio-eventos-espana" />
-        <meta property="og:title" content="Cuánto cobra un mago para eventos y fiestas en España 2026 | XPEAK Blog" />
-        <meta property="og:description" content="Tarifas reales de magos en España. Close-up, escenario, boda y empresa. Precios 2026." />
-        <meta property="og:url" content="https://xpeak.es/blog/mago-precio-eventos-espana" />
+        <title>{`${TITULO} | XPEAK`}</title>
+        <meta name="description" content={DESCRIPCION} />
+        <link rel="canonical" href={URL_ARTICULO} />
+        <meta property="og:title" content={`${TITULO} | XPEAK Blog`} />
+        <meta property="og:description" content={DESCRIPCION} />
+        <meta property="og:url" content={URL_ARTICULO} />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
+        <meta property="og:image" content="https://xpeak.es/images/blog/magos/ancos-cartas.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
       </Helmet>
 
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#7C3AED' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a
-              href="/auth?mode=register"
-              className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
-              style={{ background: 'linear-gradient(90deg,#7C3AED,#B8941E)', color: '#000' }}
-            >
-              Unirse
-            </a>
-          </div>
+        <nav className="flex items-center justify-between px-4 sm:px-6 lg:px-8 py-4 max-w-7xl mx-auto">
+          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#D4AF37' }}>XPEAK</a>
+          <a href="/blog" className="text-sm font-bold" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
         </nav>
 
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>
-            ← Todos los artículos
-          </a>
-
-          <div className="mb-8">
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#7C3AED' }}>Entretenimiento · Eventos · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">
-              Cuánto cobra un mago para eventos y fiestas en España 2026
-            </h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
-              La magia sigue siendo uno de los recursos de entretenimiento más efectivos para romper el hielo en bodas, cenas de empresa y fiestas privadas. En esta guía encontrarás los precios reales de 2026 según el tipo de actuación y los criterios clave para elegir al mago correcto.
-            </p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>24 octubre 2026</time>
+        <header className="grid lg:grid-cols-2" style={{ background: '#FFD84D' }}>
+          <div className="flex flex-col justify-center px-5 sm:px-10 py-10 lg:py-8 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+            <p className="text-xs font-bold mb-5"><a href="/">XPEAK</a> › <a href="/directorio/mago">Magos</a> › <span>Precios 2026</span></p>
+            <h1 className="text-3xl sm:text-4xl xl:text-5xl font-black tracking-tight leading-[1.1] mb-5" style={{ color: '#161412' }}>{TITULO}</h1>
+            <p className="text-lg sm:text-xl leading-snug mb-6 max-w-xl">Desde un cumpleaños en casa hasta la cena de tu empresa: lo que cuesta, cómo elegir y vídeos para verlo antes.</p>
+            <p className="text-sm font-bold">Por Daniel, fundador de XPEAK · 10 de diciembre de 2026 · 5 min</p>
           </div>
+          <img src="/images/blog/magos/ancos-cartas.jpg" alt="Mago Ancos haciendo un juego de cartas entre los invitados de un cóctel"
+            className="w-full h-80 lg:h-[34rem] object-cover order-first lg:order-none" style={{ objectPosition: '50% 22%' }} />
+        </header>
 
-          <div className="space-y-10">
-            {/* TIPOS DE MAGIA */}
-            <section>
-              <h2 className="text-lg font-black mb-4">Tipos de magia para eventos</h2>
-              <p className="text-base leading-relaxed mb-4" style={{ color: '#222' }}>
-                No todos los magos hacen lo mismo. El tipo de actuación determina tanto el precio como la experiencia que vivirán tus invitados. Estos son los formatos más habituales en España:
-              </p>
-              <div className="space-y-3">
-                {[
-                  {
-                    tipo: 'Magia de cerca o close-up',
-                    desc: 'El mago circula entre los grupos durante el cóctel o la cena realizando juegos a pocos centímetros. Cartas, monedas y objetos cotidianos. Muy impactante a nivel individual, ideal para eventos de 20-150 personas.',
-                  },
-                  {
-                    tipo: 'Magia de salón o macromagia',
-                    desc: 'Show preparado frente a toda la audiencia. Números más grandes con trucos de mayor escala. Requiere micrófono y espacio escénico mínimo de 3x3m. Funciona bien en cenas de gala y galas corporativas.',
-                  },
-                  {
-                    tipo: 'Mentalismo',
-                    desc: 'El mago "lee la mente", adivina números y nombres sin truco aparente. Muy demandado en eventos de empresa por su formato más sofisticado e intelectual. A veces se combina con close-up.',
-                  },
-                  {
-                    tipo: 'Magia cómica o humor',
-                    desc: 'Actuación que mezcla magia con humor y participación del público. Muy efectiva para teambuilding, comuniones y bodas con invitados de distintas edades.',
-                  },
-                ].map((item, i) => (
-                  <div
-                    key={item.tipo}
-                    className="p-4 rounded-xl"
-                    style={{
-                      background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)',
-                      border: '1px solid rgba(0,0,0,0.04)',
-                    }}
-                  >
-                    <p className="text-xs font-black mb-1">{item.tipo}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{item.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
+        <TrucoCartas />
 
-            {/* PRECIOS */}
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios de mago por tipo de evento (España 2026)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div
-                    key={row.tipo}
-                    className="flex items-center justify-between p-4 rounded-xl"
-                    style={{
-                      background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)',
-                      border: '1px solid rgba(0,0,0,0.04)',
-                    }}
-                  >
-                    <p className="text-xs font-medium">{row.tipo}</p>
-                    <span className="text-xs font-black ml-4 shrink-0" style={{ color: '#7C3AED' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>
-                Precios orientativos sin IVA para España 2026. Madrid y Barcelona pueden ser un 20-30% más caros.
-              </p>
-            </section>
-
-            {/* QUÉ BUSCAR */}
-            <section>
-              <h2 className="text-lg font-black mb-4">Qué buscar en un mago profesional</h2>
-              <p className="text-base leading-relaxed mb-3" style={{ color: '#222' }}>
-                El criterio más importante no es el precio, sino el historial de actuaciones similares. Un mago que ha trabajado en muchas bodas sabe gestionar la dinámica del cóctel, no interrumpir conversaciones y adaptarse al ritmo del evento. Pide referencias de eventos reales, no solo valoraciones genéricas.
-              </p>
-              <p className="text-base leading-relaxed mb-3" style={{ color: '#222' }}>
-                Revisa vídeos de actuación en directo, preferiblemente grabados por los asistentes al evento (no producción profesional). Las reacciones del público son el mejor indicador de calidad real.
-              </p>
-              <p className="text-base leading-relaxed" style={{ color: '#222' }}>
-                Para eventos de empresa, asegúrate de que el mago tiene experiencia con público adulto y entorno profesional. El humor y el nivel de participación que funciona en una boda no siempre encaja en un evento corporativo formal.
-              </p>
-            </section>
-
-            {/* FAQ */}
-            <p className="text-sm mb-8 p-4 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(212,175,55,0.3)', color: '#333' }}>
-              ¿Aún no sabes dónde buscar? <a href="/blog/donde-contratar-animador-mago-cumpleanos" className="font-bold underline decoration-dotted underline-offset-4" style={{ color: '#8B6A00' }}>Dónde contratar un mago o un animador para un cumpleaños: las 5 opciones y qué pedir</a>.
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
+          <article className="min-w-0 pt-10 pb-20">
+            <p className="text-xl leading-relaxed mb-10 first-letter:float-left first-letter:text-7xl first-letter:font-black first-letter:leading-[0.85] first-letter:mr-3 first-letter:mt-1 first-letter:text-[#5B21B6]" style={{ color: '#222' }}>
+              Un mago es de las pocas cosas que consiguen que un salón entero deje el móvil. La pregunta es cuánto cuesta, y la respuesta cambia mucho: <Subrayado>no es lo mismo una hora en un cumpleaños que animar la cena de una empresa</Subrayado>. Hemos juntado precios publicados, cada uno con su fuente, y vídeos de magos que están en XPEAK.
             </p>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map((f) => (
-                  <div
-                    key={f.name}
-                    className="p-5 rounded-xl"
-                    style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}
-                  >
-                    <p className="text-sm font-black mb-2">{f.name}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
 
-            {/* ARTÍCULOS RELACIONADOS */}
-            <section>
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/organizar-eventos', cat: 'Hub', title: 'Contratar profesionales para eventos de empresa' },
-                  { href: '/blog/saxofonista-precio-espana', cat: 'Música', title: 'Cuánto cobra un saxofonista en España 2026' },
-                  { href: '/blog/photobooth-precio-boda-evento', cat: 'Photo Booth', title: 'Cuánto cuesta un photo booth para boda 2026' },
-                  { href: '/blog/profesionales-bodas', cat: 'Bodas', title: 'Profesionales para bodas: guía completa 2026' },
-                ].map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80"
-                    style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}
-                  >
-                    <span
-                      className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0"
-                      style={{ background: 'rgba(124,58,237,0.1)', color: '#7C3AED', border: '1px solid rgba(124,58,237,0.15)' }}
-                    >
-                      {link.cat}
-                    </span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
+            <div className="sm:flex items-center gap-8 py-8 mb-12" style={{ borderTop: '4px solid #161412', borderBottom: '4px solid #161412' }}>
+              <p className="text-5xl sm:text-6xl font-black whitespace-nowrap mb-3 sm:mb-0" style={{ color: '#5B21B6' }}>150-250 €</p>
+              <div>
+                <p className="text-sm font-black mb-1">¿Cuánto cobra un mago en España en 2026?</p>
+                <p className="text-lg leading-snug">Es el <Subrayado>precio medio de un mago</Subrayado> según <a href={CRONOSHARE} target="_blank" rel="noopener" className="underline">Cronoshare</a>. Bodas y empresas suelen pagar más.</p>
               </div>
-            </section>
-
-            {/* CTA FINAL */}
-            <div
-              className="p-6 rounded-2xl text-center"
-              style={{ background: 'rgba(124,58,237,0.04)', border: '1px solid rgba(124,58,237,0.12)' }}
-            >
-              <p className="text-sm font-black mb-2">Contrata un mago verificado para tu evento</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>
-                XPEAK tiene magos con vídeos reales de actuación, reseñas verificadas y contrato digital incluido. Solicita presupuesto.
-              </p>
-              <a
-                href="/contratar-mago"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105"
-                style={{ background: 'linear-gradient(90deg,#7C3AED,#B8941E)', color: '#000' }}
-              >
-                Ver magos disponibles →
-              </a>
             </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </main>
 
-        <BlogRelatedPosts currentSlug='/blog/mago-precio-eventos-espana' tag='Mago' />
+            <div className="lg:hidden">{indice}</div>
+
+            <GraficoMagia fuente={CRONOSHARE} />
+
+            <h2 id="videos" className="text-3xl sm:text-4xl font-black mt-14 mb-2 scroll-mt-4">Míralos en acción</h2>
+            <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>Magos de XPEAK, grabados en sus propias actuaciones. Dale al play.</p>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 items-start">
+              {REELS.map(r => <ReelMago key={r.id} {...r} />)}
+            </div>
+
+            <DatoCurioso color="#5B21B6">
+              La magia tiene su mundial. Lo organiza la <a href={FISM} target="_blank" rel="noopener" className="underline">federación internacional (FISM)</a>, en marcha desde 1948, y entre sus ganadores hay españoles como Héctor Mancha y Miguel Muñoz.
+            </DatoCurioso>
+
+            <h2 className="text-3xl sm:text-4xl font-black mt-14 mb-4">¿Y tú quién eres?</h2>
+            <div className="flex gap-6 sm:gap-10 mb-8" role="tablist" style={{ borderBottom: '2px solid #E7E2D6' }}>
+              {([
+                { id: 'busco', titulo: 'Busco un mago', Icon: Search, color: '#2563EB' },
+                { id: 'mago', titulo: 'Soy mago', Icon: Wand2, color: '#5B21B6' },
+              ] as const).map(({ id, titulo, Icon, color }) => (
+                <button key={id} type="button" role="tab" aria-selected={camino === id} aria-controls={`camino-${id}`}
+                  onClick={() => { setCamino(id); medirBlogMagos(`camino ${id}`); }}
+                  className="flex items-center gap-2 pb-3 -mb-[2px] text-xl sm:text-2xl font-black"
+                  style={{ color: camino === id ? color : '#6B7280', borderBottom: `6px solid ${camino === id ? color : 'transparent'}` }}>
+                  <Icon size={24} /> {titulo}
+                </button>
+              ))}
+            </div>
+
+            <div id="camino-busco" role="tabpanel" hidden={camino !== 'busco'}>
+              <h2 id="tipos" className="text-2xl sm:text-3xl font-black mb-4 scroll-mt-4">Qué magia encaja con tu fiesta</h2>
+              <div style={{ borderTop: '1px solid #E7E2D6' }}>
+                {TIPOS.map(t => (
+                  <div key={t.nombre} className="py-4 sm:grid sm:grid-cols-[14rem_1fr] sm:gap-6" style={{ borderBottom: '1px solid #E7E2D6' }}>
+                    <div>
+                      <h3 className="text-lg font-black">{t.nombre}</h3>
+                      <p className="text-sm font-bold" style={{ color: '#5B21B6' }}>{t.para}</p>
+                    </div>
+                    <p className="text-base leading-relaxed mt-1 sm:mt-0" style={{ color: '#222' }}>{t.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              <FotoAncha src="/images/blog/magos/ancos-restaurante.jpg" alt="Mago Ancos mostrando una carta a una mesa en un restaurante" pie="Magia de cerca en una cena. Foto: Mago Ancos." />
+
+              <h2 className="text-2xl sm:text-3xl font-black mb-3">Un cumpleaños, cuatro precios</h2>
+              <p className="text-base leading-relaxed mb-4" style={{ color: '#222' }}>Esto es lo que publican cuatro webs por un cumpleaños de alrededor de una hora:</p>
+              <table className="w-full text-sm sm:text-base mb-3">
+                <tbody>{CUMPLES.map(c => (
+                  <tr key={c.quien} style={{ borderBottom: '1px solid #E7E2D6' }}>
+                    <td className="py-3 pr-2"><a href={c.href} target="_blank" rel="noopener" className="font-black underline">{c.quien}</a><span className="block text-xs" style={{ color: '#4b5563' }}>{c.que}</span></td>
+                    <td className="py-3 text-right font-black" style={{ color: '#5B21B6' }}>{c.precio}</td>
+                  </tr>
+                ))}</tbody>
+              </table>
+              <p className="text-xs mb-8" style={{ color: '#4b5563' }}>Consultado el 10 de diciembre de 2026. Pregunta siempre si el desplazamiento y el IVA van incluidos.</p>
+
+              <h2 id="preguntar" className="text-2xl sm:text-3xl font-black mb-3 scroll-mt-4">Qué preguntar antes de contratar</h2>
+              <ol className="list-decimal pl-5 space-y-2 text-lg leading-relaxed" style={{ color: '#222' }}>
+                <li><Subrayado>¿Puedo ver un vídeo tuyo actuando ante público?</Subrayado> Las reacciones lo dicen todo.</li>
+                <li>¿Has actuado para gente de esta edad y en un sitio como este?</li>
+                <li>¿Cuánto dura y qué necesitas: mesa, sonido, espacio?</li>
+                <li><Subrayado>¿El precio incluye desplazamiento e IVA?</Subrayado></li>
+                <li>¿Qué pasa si hay que cancelar? Déjalo por escrito.</li>
+              </ol>
+
+              <DatoCurioso titulo="Truco" color="#2563EB">Si es una boda, pon al mago en el cóctel: es cuando la gente espera, no se conoce y más lo agradece.</DatoCurioso>
+
+              <FichasRealesTira roles={['mago']} titulo="Magos en XPEAK" articlePath={RUTA} verTodosHref="/directorio/mago" />
+
+              <div className="p-8 my-8 text-center" style={{ background: '#2563EB', color: '#fff' }}>
+                <p className="text-2xl sm:text-3xl font-black mb-4">¿Ya sabes qué magia quieres?</p>
+                <div className="flex flex-wrap justify-center gap-3">
+                  {CONTRATAR.map(c => (
+                    <a key={c.href} href={c.href}
+                      onClick={() => trackBlogCtaClick({ component: 'inline', role: 'dj_org', href: c.href, article_path: RUTA })}
+                      className="px-5 py-3 rounded-full text-base font-black" style={{ background: '#fff', color: '#1D4ED8' }}>{c.label}</a>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div id="camino-mago" role="tabpanel" hidden={camino !== 'mago'}>
+              <FotoAncha src="/images/blog/magos/ancos-escenario.jpg" alt="Mago Ancos actuando en un escenario ante el público de una sala" pie="El escenario se cobra distinto que la mesa. Foto: Mago Ancos." />
+              <h2 id="cobrar" className="text-2xl sm:text-3xl font-black mb-3 scroll-mt-4">Cuánto cobrar sin regalar tu trabajo</h2>
+              <p className="text-lg leading-relaxed mb-4" style={{ color: '#222' }}>
+                Usa el gráfico de arriba como referencia y luego suma lo tuyo: el viaje, la preparación y el material que gastas. <Subrayado>Pon un precio distinto para cada formato</Subrayado>, porque media hora de escenario no es lo mismo que dos horas de mesa en mesa.
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-black mt-10 mb-3">Cómo conseguir más actuaciones</h2>
+              <ol className="list-decimal pl-5 space-y-2 text-lg leading-relaxed" style={{ color: '#222' }}>
+                <li><Subrayado>Graba reacciones</Subrayado>, no solo trucos. Es lo que vende.</li>
+                <li>Di claramente para qué eventos actúas y en qué ciudades.</li>
+                <li>Enseña un precio de partida. Quien pregunta ya sabe si le encaja.</li>
+                <li>Después de cada actuación, pide una opinión.</li>
+              </ol>
+              <h2 className="text-2xl sm:text-3xl font-black mt-10 mb-3">IVA e IRPF, en cristiano</h2>
+              <p className="text-lg leading-relaxed mb-2" style={{ color: '#222' }}>
+                Si te paga una empresa o un autónomo, con carácter general <Subrayado>te retiene un 15 % de IRPF</Subrayado> (un 7 % el año en que empiezas y los dos siguientes). Si te paga un particular, no retiene nada.
+              </p>
+              <p className="text-xs mb-6" style={{ color: '#4b5563' }}>Fuente: <a href={HACIENDA} target="_blank" rel="noopener" className="underline">Agencia Tributaria</a>. Confirma tu caso, y el IVA que te toca, con tu gestor.</p>
+
+              <div className="p-8 my-8 text-center" style={{ background: '#5B21B6', color: '#fff' }}>
+                <p className="text-2xl sm:text-3xl font-black mb-2">Que te vean haciendo magia</p>
+                <p className="text-base mb-4">Crea tu perfil en XPEAK con tus fotos, tus vídeos y tu precio.</p>
+                <a href="/auth?mode=register&role=mago&utm_source=blog&utm_medium=cta&utm_campaign=registro-mago-precio&utm_content=final_crear_perfil"
+                  onClick={() => trackBlogCtaClick({ component: 'inline', role: 'dj_pro', href: '/auth', article_path: RUTA })}
+                  className="inline-block px-7 py-3.5 rounded-full text-base font-black" style={{ background: '#FDE68A', color: '#3B0764' }}>Crear mi perfil de mago</a>
+              </div>
+            </div>
+
+            <FotoAncha src="/images/blog/magos/ancos-terraza.jpg" alt="Mago Ancos con un grupo en una terraza enseñando sus móviles" pie="Después del truco siempre hay foto. Foto: Mago Ancos." />
+
+            <h2 id="preguntas" className="text-2xl sm:text-3xl font-black mb-4 mt-10 scroll-mt-4">Preguntas frecuentes</h2>
+            <div className="mb-8" style={{ borderTop: '1px solid #E7E2D6' }}>
+              {FAQ.map(f => (
+                <details key={f.q} className="py-4" style={{ borderBottom: '1px solid #E7E2D6' }}>
+                  <summary className="text-lg font-bold cursor-pointer">{f.q}</summary>
+                  <p className="text-base leading-relaxed mt-2" style={{ color: '#374151' }}>{f.a}</p>
+                </details>
+              ))}
+            </div>
+            <BlogAuthor />
+            <BlogShare />
+          </article>
+          <aside className="hidden lg:block pt-10">
+            <div className="sticky top-20">{indice}</div>
+          </aside>
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><BlogRelatedPosts currentSlug={RUTA} tag="Mago" /></div>
         <FooterPublic />
-        <BlogScrollCTA role="mago_pro" storageKey="xpeak_scrollcta_mago_precio_eventos_v2" articlePath="/blog/mago-precio-eventos-espana" />
       </div>
     </>
   );
