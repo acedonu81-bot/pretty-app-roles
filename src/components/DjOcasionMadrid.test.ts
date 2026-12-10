@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { DJ_OCASIONES, esDjOcasion, TarjetaEjemplo } from './DjOcasionMadrid';
+import { DJ_OCASIONES, esDjOcasion } from './DjOcasionMadrid';
+import { TarjetaEjemplo } from './CumpleVivo';
 
 const textos = (o: (typeof DJ_OCASIONES)[string]) => [
   o.titulo, o.desc, o.h1, o.intro, o.cta, o.tituloMomentos,

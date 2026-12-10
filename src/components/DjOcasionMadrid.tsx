@@ -23,6 +23,7 @@ import { estadisticasPrecio, precioValido, usePrecioReal } from '@/lib/precioRea
 
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 import BarraPedirMovil from '@/components/BarraPedirMovil';
+import { Marca, Subrayado, TarjetaEjemplo } from '@/components/CumpleVivo';
 
 // Estilos que piden las fiestas particulares (cumpleaños, bodas, comuniones): los DJs
 // que los ponen van primero. Antes salían en orden al azar DJs de club (afro house a
@@ -218,29 +219,6 @@ export const esDjOcasion = (ocasion: string, rol: string) => rol === 'dj' && !!D
 
 const caja = { background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' };
 
-// Ejemplo de lo que se recibe al pedir, con forma de entrada de fiesta (10 dic 2026,
-// idea vista en showon.es). El total sale de la tarifa más habitual; la tarjeta se
-// pinta siempre, haya cifra o no, para que el formulario no salte al cargar.
-export function TarjetaEjemplo({ total, horas }: { total: number | null; horas: number }) {
-  const muesca = 'absolute -left-[10px] w-[18px] h-[18px] rounded-full bg-white';
-  return (
-    <div className="max-w-md mb-5">
-      <div className="flex rounded-2xl overflow-hidden" style={{ background: '#FBF3DD' }}>
-        <div className="flex-1 p-4">
-          <p className="text-[15px] font-black leading-snug" style={{ fontFamily: 'Syne, Inter, sans-serif' }}>Tu cumpleaños, el sábado</p>
-          <p className="text-sm mt-1.5 leading-normal" style={{ color: '#374151' }}>DJ libre ese día<br />Música comercial y reguetón<br />Con equipo propio</p>
-        </div>
-        <div className="relative w-32 shrink-0 flex flex-col items-center justify-center text-center border-l-2 border-dashed border-white" style={{ background: 'linear-gradient(160deg,#D4AF37,#B8941E)', color: '#000' }}>
-          <span className={`${muesca} -top-[9px]`} />
-          <span className={`${muesca} -bottom-[9px]`} />
-          <p className="text-xl font-black whitespace-nowrap" style={{ fontFamily: 'Syne, Inter, sans-serif' }}>{total ? `${total} €` : 'Su precio'}</p>
-          <p className="text-xs font-bold">{horas} horas</p>
-        </div>
-      </div>
-      <p className="text-[13px] mt-2.5 leading-snug" style={{ color: '#4b5563' }}>Es un ejemplo. Cada DJ te da su precio y habláis por el chat de XPEAK.</p>
-    </div>
-  );
-}
 
 export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
   const o = DJ_OCASIONES[ocasion];
@@ -315,8 +293,14 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
         </p>
 
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8">
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">{o.h1}</h1>
-          <p className="text-base sm:text-lg mb-7 max-w-3xl leading-relaxed" style={{ color: '#374151' }}>{o.intro}</p>
+          <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">
+            {o.slug === 'cumpleanos' ? <>DJ para <Subrayado>cumpleaños</Subrayado> en Madrid</> : o.h1}
+          </h1>
+          <p className="text-base sm:text-lg mb-7 max-w-3xl leading-relaxed" style={{ color: '#374151' }}>
+            {o.slug === 'cumpleanos'
+              ? <>Un 18, un 30, un 40 o un cumpleaños familiar. Compara DJs de Madrid por su <Marca>precio por hora</Marca> y por la <Marca>música que pinchan</Marca>, y pide presupuesto para tu fiesta.</>
+              : o.intro}
+          </p>
           {o.slug === 'cumpleanos' && <TarjetaEjemplo total={st ? st.tipico * o.horas : null} horas={o.horas} />}
           <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: o.tipoEvento }} />
           <a href="#djs" className="inline-flex items-center gap-2 mt-4 px-6 py-3 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>
