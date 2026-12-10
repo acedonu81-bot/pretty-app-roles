@@ -21,11 +21,13 @@ export const ANILLO_PODIO: Record<Puesto, string> = {
 // hueco encima de la tarjeta (gap-y / mt en la rejilla).
 // En móvil la pestaña ocupa justo el ancho del aro: anclada solo a la derecha
 // era más ancha que la tarjeta y se salía por la izquierda (11 dic 2026).
+// Va pegada al aro y, en móvil, la ficha pierde las esquinas redondeadas de
+// arriba para que sean una sola pieza, sin muescas.
 const MedallaTarjeta = ({ puesto }: { puesto: Puesto }) => {
   const m = METAL_FUERTE[puesto];
   return (
     <div className="absolute -inset-x-[3px] sm:left-auto sm:right-5 z-30 pointer-events-none select-none"
-      style={{ bottom: 'calc(100% + 4px)' }}>
+      style={{ bottom: 'calc(100% + 2px)' }}>
       <div className="flex items-center justify-center gap-1 sm:gap-1.5 px-1 sm:pr-3 rounded-t-xl"
         style={{
           background: `linear-gradient(180deg, ${m.luz} 0%, ${m.claro} 100%)`,

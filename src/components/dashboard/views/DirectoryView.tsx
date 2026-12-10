@@ -794,7 +794,7 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
                         eventosConfirmados={p.userId ? confirmados[p.userId] : undefined} />
           );
           return puesto ? (
-            <div key={p.id} className="relative rounded-2xl flex flex-col [&>*:last-child]:flex-1" style={{ boxShadow: ANILLO_PODIO[puesto] }}>
+            <div key={p.id} className="relative rounded-2xl max-sm:rounded-t-none flex flex-col [&>*:last-child]:flex-1 max-sm:[&>*:last-child]:!rounded-t-none max-sm:[&_.rounded-t-2xl]:!rounded-t-none" style={{ boxShadow: ANILLO_PODIO[puesto] }}>
               <MedallaTarjeta puesto={puesto} />
               {tarjeta}
             </div>

@@ -986,7 +986,7 @@ function DirectorioPublicoContenido() {
               {profiles.map((p, i) => (
                 <div key={p.user_id} className={`relative flex flex-col ${i >= visiblesMovil ? 'max-sm:hidden' : ''}`}>
                 {puestos.get(p.user_id) && <MedallaTarjeta puesto={puestos.get(p.user_id)!} />}
-                <div className="rounded-2xl overflow-hidden flex flex-col flex-1 bg-white"
+                <div className={`rounded-2xl overflow-hidden flex flex-col flex-1 bg-white ${puestos.get(p.user_id) ? 'max-sm:rounded-t-none' : ''}`}
                   style={{
                     border: '1px solid rgba(0,0,0,0.12)',
                     boxShadow: puestos.get(p.user_id) ? ANILLO_PODIO[puestos.get(p.user_id)!] : esDestacado(p as any) ? ANILLO_DESTACADO : '0 2px 12px rgba(0,0,0,0.1)',
