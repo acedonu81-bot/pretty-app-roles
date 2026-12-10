@@ -3,94 +3,76 @@ import { logEvent } from '@/lib/track';
 
 /**
  * Batería que se toca en el artículo de grupos (idea de Daniel, 10 dic 2026).
- * Los sonidos se generan con Web Audio: no hay archivos que descargar. El audio
- * solo arranca al primer toque, que es lo que exigen los navegadores.
+ * Foto real de una batería (vista desde el taburete) y sonidos grabados:
+ * - Foto: Pravito, Wikimedia Commons, CC BY-SA 4.0.
+ * - Sonidos: Virtuosity Drums (sfzinstruments/virtuosity_drums), CC0.
  */
-type Pieza = 'crash' | 'hihat' | 'tom1' | 'tom2' | 'caja' | 'base' | 'ride' | 'bombo';
+type Pieza = 'crash' | 'crash2' | 'ride' | 'charles' | 'tom' | 'tom2' | 'caja' | 'base' | 'bombo';
 
-function ruido(ctx: AudioContext, t: number, dur: number, tipo: BiquadFilterType, freq: number, vol: number, salida: AudioNode) {
-  const n = Math.floor(ctx.sampleRate * dur);
-  const buf = ctx.createBuffer(1, n, ctx.sampleRate);
-  const d = buf.getChannelData(0);
-  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-  const src = ctx.createBufferSource();
-  src.buffer = buf;
-  const filtro = ctx.createBiquadFilter();
-  filtro.type = tipo;
-  filtro.frequency.value = freq;
-  const g = ctx.createGain();
-  g.gain.setValueAtTime(vol, t);
-  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  src.connect(filtro).connect(g).connect(salida);
-  src.start(t);
-}
-
-function golpe(ctx: AudioContext, t: number, desde: number, hasta: number, dur: number, vol: number, salida: AudioNode, forma: OscillatorType = 'sine') {
-  const o = ctx.createOscillator();
-  const g = ctx.createGain();
-  o.type = forma;
-  o.frequency.setValueAtTime(desde, t);
-  o.frequency.exponentialRampToValueAtTime(hasta, t + dur * 0.6);
-  g.gain.setValueAtTime(vol, t);
-  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  o.connect(g).connect(salida);
-  o.start(t);
-  o.stop(t + dur);
-}
-
-const SONIDOS: Record<Pieza, (c: AudioContext, t: number, s: AudioNode) => void> = {
-  bombo: (c, t, s) => { golpe(c, t, 160, 42, 0.45, 1.2, s); ruido(c, t, 0.03, 'lowpass', 900, 0.5, s); },
-  caja: (c, t, s) => { golpe(c, t, 230, 160, 0.13, 0.55, s, 'triangle'); ruido(c, t, 0.2, 'highpass', 1400, 0.75, s); },
-  tom1: (c, t, s) => { golpe(c, t, 260, 140, 0.32, 0.9, s); ruido(c, t, 0.04, 'bandpass', 900, 0.25, s); },
-  tom2: (c, t, s) => { golpe(c, t, 200, 105, 0.38, 0.9, s); ruido(c, t, 0.04, 'bandpass', 700, 0.25, s); },
-  base: (c, t, s) => { golpe(c, t, 125, 62, 0.55, 1, s); ruido(c, t, 0.05, 'bandpass', 450, 0.25, s); },
-  hihat: (c, t, s) => ruido(c, t, 0.07, 'highpass', 7500, 0.45, s),
-  crash: (c, t, s) => { ruido(c, t, 1.5, 'highpass', 4200, 0.55, s); ruido(c, t, 0.7, 'bandpass', 9000, 0.3, s); },
-  ride: (c, t, s) => { ruido(c, t, 0.7, 'highpass', 8500, 0.2, s); golpe(c, t, 3100, 3000, 0.6, 0.09, s, 'square'); },
-};
-
-// Posición de cada pieza en el dibujo (viewBox 800 × 520), vista desde el público.
-const PIEZAS: { id: Pieza; nombre: string; tecla: string; x: number; y: number; rx: number; ry: number; plato?: boolean }[] = [
-  { id: 'crash', nombre: 'Crash', tecla: 'Q', x: 140, y: 110, rx: 105, ry: 38, plato: true },
-  { id: 'ride', nombre: 'Ride', tecla: 'P', x: 665, y: 125, rx: 110, ry: 40, plato: true },
-  { id: 'tom1', nombre: 'Tom', tecla: 'E', x: 305, y: 185, rx: 72, ry: 60 },
-  { id: 'tom2', nombre: 'Tom 2', tecla: 'R', x: 485, y: 185, rx: 72, ry: 60 },
-  { id: 'hihat', nombre: 'Charles', tecla: 'A', x: 95, y: 275, rx: 82, ry: 28, plato: true },
-  { id: 'bombo', nombre: 'Bombo', tecla: 'Espacio', x: 395, y: 375, rx: 122, ry: 122 },
-  { id: 'caja', nombre: 'Caja', tecla: 'S', x: 195, y: 370, rx: 86, ry: 56 },
-  { id: 'base', nombre: 'Tom base', tecla: 'L', x: 615, y: 380, rx: 92, ry: 66 },
+// Zonas sobre la foto, en un lienzo de 1920 × 1238. El orden importa: lo último queda encima.
+type Zona = { x: number; y: number; rx: number; ry: number; giro?: number };
+const PIEZAS: { id: Pieza; nombre: string; tecla: string; sonido: string; tono?: number; plato?: boolean; zonas: Zona[] }[] = [
+  { id: 'bombo', nombre: 'Bombo', tecla: 'Espacio', sonido: 'bombo', zonas: [{ x: 935, y: 790, rx: 135, ry: 135 }, { x: 900, y: 1075, rx: 75, ry: 130 }] },
+  { id: 'tom', nombre: 'Tom', tecla: 'E', sonido: 'tom', zonas: [{ x: 743, y: 445, rx: 142, ry: 165 }] },
+  { id: 'tom2', nombre: 'Tom 2', tecla: 'R', sonido: 'tom', tono: 0.82, zonas: [{ x: 1047, y: 455, rx: 160, ry: 180 }] },
+  { id: 'caja', nombre: 'Caja', tecla: 'S', sonido: 'caja', zonas: [{ x: 645, y: 865, rx: 208, ry: 185 }] },
+  { id: 'base', nombre: 'Tom base', tecla: 'L', sonido: 'base', zonas: [{ x: 1293, y: 855, rx: 218, ry: 200, giro: 15 }] },
+  { id: 'crash', nombre: 'Crash', tecla: 'Q', sonido: 'crash', plato: true, zonas: [{ x: 434, y: 278, rx: 273, ry: 134, giro: 5 }] },
+  { id: 'crash2', nombre: 'Crash 2', tecla: 'O', sonido: 'crash2', plato: true, zonas: [{ x: 1376, y: 267, rx: 268, ry: 190, giro: 28 }] },
+  { id: 'ride', nombre: 'Ride', tecla: 'P', sonido: 'ride', plato: true, zonas: [{ x: 1700, y: 730, rx: 255, ry: 200, giro: 24 }] },
+  { id: 'charles', nombre: 'Charles', tecla: 'A', sonido: 'charles', plato: true, zonas: [{ x: 250, y: 788, rx: 258, ry: 188, giro: -10 }] },
 ];
+const SONIDOS = [...new Set(PIEZAS.map(p => p.sonido))];
+const FOTO = '/images/blog/grupos/bateria.jpg';
 
 // Un compás de rock, en corcheas.
 const RITMO: Pieza[][] = [
-  ['bombo', 'hihat'], ['hihat'], ['caja', 'hihat'], ['hihat'],
-  ['bombo', 'hihat'], ['bombo', 'hihat'], ['caja', 'hihat'], ['hihat'],
+  ['bombo', 'charles'], ['charles'], ['caja', 'charles'], ['charles'],
+  ['bombo', 'charles'], ['bombo', 'charles'], ['caja', 'charles'], ['charles'],
 ];
 
 export default function Bateria({ articlePath }: { articlePath: string }) {
-  const audio = useRef<{ ctx: AudioContext; salida: AudioNode } | null>(null);
+  const descargas = useRef<Record<string, Promise<ArrayBuffer>>>({});
+  const audio = useRef<{ ctx: AudioContext; salida: AudioNode; buffers: Record<string, Promise<AudioBuffer>> } | null>(null);
   const [sonando, setSonando] = useState<Partial<Record<Pieza, number>>>({});
   const [golpes, setGolpes] = useState(0);
   const [ritmo, setRitmo] = useState(false);
   const medido = useRef(false);
 
-  const preparar = () => {
+  const descargar = useCallback((nombre: string) => {
+    descargas.current[nombre] ??= fetch(`/sounds/bateria/${nombre}.mp3`).then(r => r.arrayBuffer());
+    return descargas.current[nombre];
+  }, []);
+
+  // Se descargan al cargar (200 KB) para que el primer golpe no llegue tarde.
+  useEffect(() => { SONIDOS.forEach(s => void descargar(s).catch(() => delete descargas.current[s])); }, [descargar]);
+
+  // El audio solo arranca al primer toque, que es lo que exigen los navegadores.
+  const preparar = useCallback(() => {
     if (!audio.current) {
       const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       const ctx = new Ctx();
       const comp = ctx.createDynamicsCompressor();
       comp.connect(ctx.destination);
-      audio.current = { ctx, salida: comp };
+      const buffers = Object.fromEntries(SONIDOS.map(s => [s, descargar(s).then(b => new Promise<AudioBuffer>((ok, mal) => { void ctx.decodeAudioData(b.slice(0), ok, mal); }))]));
+      audio.current = { ctx, salida: comp, buffers };
     }
     if (audio.current.ctx.state === 'suspended') void audio.current.ctx.resume();
     return audio.current;
-  };
+  }, [descargar]);
 
   const sonar = useCallback((id: Pieza) => {
-    const { ctx, salida } = preparar();
-    SONIDOS[id](ctx, ctx.currentTime, salida);
+    const p = PIEZAS.find(x => x.id === id)!;
+    const { ctx, salida, buffers } = preparar();
+    void buffers[p.sonido].then(buffer => {
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.playbackRate.value = p.tono ?? 1;
+      src.connect(salida);
+      src.start();
+    }).catch(() => {});
     setSonando(s => ({ ...s, [id]: (s[id] ?? 0) + 1 }));
-  }, []);
+  }, [preparar]);
 
   const tocar = useCallback((id: Pieza) => {
     sonar(id);
@@ -119,61 +101,69 @@ export default function Bateria({ articlePath }: { articlePath: string }) {
     return () => clearInterval(t);
   }, [ritmo, sonar]);
 
-  useEffect(() => () => { void audio.current?.ctx.close(); }, []);
+  useEffect(() => () => { void audio.current?.ctx.close(); audio.current = null; }, []);
+
+  const elipse = (z: Zona) => ({ cx: z.x, cy: z.y, rx: z.rx, ry: z.ry, transform: z.giro ? `rotate(${z.giro} ${z.x} ${z.y})` : undefined });
 
   return (
-    <section id="bateria" className="px-3 py-10 text-center select-none" style={{ background: 'radial-gradient(ellipse at 50% 20%,#FF7A45,#E8430F 70%)' }}>
+    <section id="bateria" className="sm:px-4 py-10 text-center select-none" style={{ background: 'radial-gradient(ellipse at 50% 20%,#FF7A45,#E8430F 70%)' }}>
       <style>{`
-        @keyframes pegar { 0% { transform: scale(.9) } 55% { transform: scale(1.05) } 100% { transform: scale(1) } }
-        @keyframes vibrar { 0% { transform: rotate(-7deg) } 35% { transform: rotate(5deg) } 70% { transform: rotate(-2deg) } 100% { transform: none } }
-        @keyframes onda { from { opacity: .9; transform: scale(1) } to { opacity: 0; transform: scale(1.45) } }
-        #bateria g.pieza { cursor: pointer; outline: none }
-        #bateria g.pieza:focus-visible .aro { stroke: #fff; stroke-width: 10 }
-        #bateria g.anima { transform-box: fill-box; transform-origin: center }
+        @keyframes pegar { 0% { transform: scale(.955) } 55% { transform: scale(1.025) } 100% { transform: scale(1) } }
+        @keyframes vibrar { 0% { transform: rotate(-5deg) } 30% { transform: rotate(3.5deg) } 60% { transform: rotate(-1.8deg) } 85% { transform: rotate(.8deg) } 100% { transform: none } }
+        @keyframes destello { from { opacity: .45 } to { opacity: 0 } }
+        @keyframes onda { from { opacity: .95; transform: scale(.55) } to { opacity: 0; transform: scale(1.15) } }
+        @keyframes latido { 0%, 100% { opacity: .95; transform: scale(1) } 50% { opacity: .45; transform: scale(1.5) } }
+        #bateria g.pieza { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent }
+        #bateria g.pieza:focus-visible .zona { stroke: #FFD84D; stroke-width: 10 }
+        #bateria g.pieza:hover .zona { fill: rgba(255,216,77,.12) }
+        #bateria .centrado { transform-box: fill-box; transform-origin: center }
       `}</style>
-      <h2 className="text-3xl sm:text-4xl font-black mb-2" style={{ color: '#fff' }}>Toca la batería</h2>
-      <p className="text-base sm:text-lg font-bold mb-4" style={{ color: '#161412' }}>Sube el volumen y dale a los tambores.</p>
+      <h2 className="text-3xl sm:text-4xl font-black mb-2 px-3" style={{ color: '#fff' }}>Toca la batería</h2>
+      <p className="text-base sm:text-lg font-bold mb-5 px-3" style={{ color: '#161412' }}>Es de verdad. Sube el volumen y dale.</p>
 
-      <svg viewBox="0 0 800 520" className="w-full max-w-3xl mx-auto" style={{ touchAction: 'manipulation' }} aria-label="Batería para tocar">
-        {/* Soportes */}
-        <g stroke="#E5E7EB" strokeWidth="7" strokeLinecap="round" fill="none">
-          <path d="M140 110 L165 500 M165 440 L120 500 M165 440 L210 500" />
-          <path d="M665 125 L645 500 M645 440 L600 500 M645 440 L690 500" />
-          <path d="M95 275 L105 500 M105 450 L65 500 M105 450 L140 500" />
-          <path d="M305 220 L370 290 M485 220 L420 290" />
-        </g>
-        {PIEZAS.map(p => {
-          const n = sonando[p.id] ?? 0;
-          return (
-            <g key={p.id} className="pieza" role="button" tabIndex={0} aria-label={`${p.nombre} (tecla ${p.tecla})`}
-              onPointerDown={() => tocar(p.id)}
-              onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tocar(p.id); } }}>
-              <g key={n} className="anima" style={{ animation: n ? `${p.plato ? 'vibrar .45s' : 'pegar .18s'} ease-out` : undefined }}>
-                {p.plato ? <>
-                  <ellipse className="aro" cx={p.x} cy={p.y} rx={p.rx} ry={p.ry} fill="#F2C14E" stroke="#A87412" strokeWidth="4" />
-                  <ellipse cx={p.x} cy={p.y} rx={p.rx * 0.66} ry={p.ry * 0.66} fill="none" stroke="#C9921F" strokeWidth="2" />
-                  <ellipse cx={p.x} cy={p.y} rx={p.rx * 0.18} ry={p.ry * 0.24} fill="#FFE29A" />
-                </> : p.id === 'bombo' ? <>
-                  <circle className="aro" cx={p.x} cy={p.y} r={p.rx} fill="#5B21B6" stroke="#E5E7EB" strokeWidth="12" />
-                  <circle cx={p.x} cy={p.y} r={p.rx - 24} fill="#FFF8E7" />
-                  <text x={p.x} y={p.y + 2} textAnchor="middle" fontSize="44" fontWeight="900" fill="#161412">XPEAK</text>
-                </> : <>
-                  <path d={`M${p.x - p.rx} ${p.y} v${p.ry * 0.85} a${p.rx} ${p.ry * 0.6} 0 0 0 ${p.rx * 2} 0 v${-p.ry * 0.85}`} fill="#5B21B6" stroke="#3B0764" strokeWidth="3" />
-                  {[-0.6, 0, 0.6].map(k => <rect key={k} x={p.x + p.rx * k - 4} y={p.y + p.ry * 0.45} width="8" height={p.ry * 0.6} rx="3" fill="#E5E7EB" />)}
-                  <ellipse className="aro" cx={p.x} cy={p.y} rx={p.rx} ry={p.ry * 0.62} fill="#FFF8E7" stroke="#E5E7EB" strokeWidth="9" />
-                </>}
+      <figure className="max-w-5xl mx-auto">
+        <svg viewBox="0 0 1920 1238" className="block w-full h-auto sm:rounded-2xl overflow-hidden" style={{ touchAction: 'manipulation', boxShadow: '0 24px 60px rgba(60,15,0,.45)' }} aria-label="Batería para tocar">
+          <defs>
+            {PIEZAS.map(p => (
+              <clipPath key={p.id} id={`recorte-${p.id}`}>{p.zonas.map((z, i) => <ellipse key={i} {...elipse(z)} />)}</clipPath>
+            ))}
+          </defs>
+          <image href={FOTO} width="1920" height="1238" />
+          {PIEZAS.map(p => {
+            const n = sonando[p.id] ?? 0;
+            const z = p.zonas[0];
+            return (
+              <g key={p.id} className="pieza" role="button" tabIndex={0} aria-label={`${p.nombre} (tecla ${p.tecla})`}
+                onPointerDown={() => tocar(p.id)}
+                onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tocar(p.id); } }}>
+                {n > 0 && (
+                  // El trozo de foto de esa pieza se mueve al golpearla.
+                  <g key={n} style={{ animation: `${p.plato ? 'vibrar .6s' : 'pegar .16s'} ease-out`, transformOrigin: `${z.x}px ${z.y}px`, pointerEvents: 'none' }}>
+                    <image href={FOTO} width="1920" height="1238" clipPath={`url(#recorte-${p.id})`} />
+                  </g>
+                )}
+                {p.zonas.map((zona, i) => <ellipse key={i} className="zona" {...elipse(zona)} fill="transparent" />)}
+                {n > 0 && (
+                  <g key={`luz${n}`} style={{ pointerEvents: 'none' }}>
+                    <ellipse {...elipse(z)} fill="#fff" style={{ animation: 'destello .25s ease-out forwards', opacity: 0 }} />
+                    <g className="centrado" style={{ animation: 'onda .4s ease-out forwards' }}>
+                      <ellipse {...elipse(z)} fill="none" stroke="#FFD84D" strokeWidth="9" />
+                    </g>
+                  </g>
+                )}
+                {golpes === 0 && !ritmo && (
+                  <circle className="centrado" cx={z.x} cy={z.y} r="22" fill="#FFD84D" stroke="#fff" strokeWidth="7" style={{ animation: 'latido 1.4s ease-in-out infinite', pointerEvents: 'none' }} />
+                )}
               </g>
-              {n > 0 && (
-                <ellipse key={`onda${n}`} cx={p.x} cy={p.y} rx={p.rx} ry={p.id === 'bombo' || p.plato ? p.ry : p.ry * 0.62} fill="none" stroke="#fff" strokeWidth="5"
-                  style={{ animation: 'onda .45s ease-out forwards', transformOrigin: `${p.x}px ${p.y}px`, pointerEvents: 'none' }} />
-              )}
-              <text x={p.x} y={p.id === 'bombo' ? p.y + 46 : p.y + 7} textAnchor="middle" fontSize="20" fontWeight="800" fill="#161412" style={{ pointerEvents: 'none' }}>{p.nombre}</text>
-            </g>
-          );
-        })}
-      </svg>
+            );
+          })}
+        </svg>
+        <figcaption className="text-[11px] mt-2 px-3" style={{ color: '#fff' }}>
+          Foto: <a href="https://commons.wikimedia.org/wiki/File:5-piece_drum_kit_with_two_crash_cymbals.jpg" target="_blank" rel="noopener" className="underline">Pravito</a> (CC BY-SA 4.0) · Sonidos: <a href="https://github.com/sfzinstruments/virtuosity_drums" target="_blank" rel="noopener" className="underline">Virtuosity Drums</a> (CC0)
+        </figcaption>
+      </figure>
 
-      <p className="hidden sm:block text-sm font-bold mt-2 mb-4" style={{ color: '#fff' }}>
+      <p className="hidden sm:block text-sm font-bold mt-3 mb-4 px-3" style={{ color: '#fff' }}>
         Con teclado: {PIEZAS.map(p => `${p.tecla} ${p.nombre.toLowerCase()}`).join(' · ')}
       </p>
       <button type="button" onClick={() => { preparar(); setRitmo(r => !r); }} aria-pressed={ritmo}
@@ -182,7 +172,7 @@ export default function Bateria({ articlePath }: { articlePath: string }) {
         {ritmo ? '■ Parar el ritmo' : '▶ Ponme un ritmo y toco encima'}
       </button>
       {golpes >= 12 && (
-        <p className="mt-4 text-lg font-black" style={{ color: '#fff' }}>
+        <p className="mt-4 text-lg font-black px-3" style={{ color: '#fff' }}>
           Suenas bien. Pero un grupo de verdad en tu fiesta suena mejor. <a href="#escucha" className="underline">Escúchalos ↓</a>
         </p>
       )}
