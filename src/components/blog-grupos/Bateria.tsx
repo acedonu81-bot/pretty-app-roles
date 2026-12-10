@@ -49,6 +49,9 @@ export default function Bateria({ articlePath }: { articlePath: string }) {
 
   // El audio solo arranca al primer toque, que es lo que exigen los navegadores.
   const preparar = useCallback(() => {
+    // En iPhone, sin esto el interruptor de silencio apaga el sonido.
+    const sesion = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
+    if (sesion) sesion.type = 'playback';
     if (!audio.current) {
       const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       const ctx = new Ctx();
@@ -135,6 +138,7 @@ export default function Bateria({ articlePath }: { articlePath: string }) {
             return (
               <g key={p.id} className="pieza" role="button" tabIndex={0} aria-label={`${p.nombre} (tecla ${p.tecla})`}
                 onPointerDown={() => tocar(p.id)}
+                onPointerUp={() => { preparar(); }}
                 onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tocar(p.id); } }}>
                 {n > 0 && (
                   // El trozo de foto de esa pieza se mueve al golpearla.
