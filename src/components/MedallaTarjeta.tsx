@@ -19,12 +19,14 @@ export const ANILLO_PODIO: Record<Puesto, string> = {
 // (Nuevo, Disponible, Seguir). Ahora es una pestaña fina de una sola línea,
 // apoyada sobre el aro del podio, fuera de la foto. Hay que dejar ~38 px de
 // hueco encima de la tarjeta (gap-y / mt en la rejilla).
+// En móvil la pestaña ocupa justo el ancho del aro: anclada solo a la derecha
+// era más ancha que la tarjeta y se salía por la izquierda (11 dic 2026).
 const MedallaTarjeta = ({ puesto }: { puesto: Puesto }) => {
   const m = METAL_FUERTE[puesto];
   return (
-    <div className="absolute right-4 sm:right-5 z-30 pointer-events-none select-none"
+    <div className="absolute -inset-x-[3px] sm:left-auto sm:right-5 z-30 pointer-events-none select-none"
       style={{ bottom: 'calc(100% + 4px)' }}>
-      <div className="flex items-center gap-1.5 pl-1 pr-3 rounded-t-xl"
+      <div className="flex items-center justify-center gap-1 sm:gap-1.5 px-1 sm:pr-3 rounded-t-xl"
         style={{
           background: `linear-gradient(180deg, ${m.luz} 0%, ${m.claro} 100%)`,
           border: `1px solid ${m.borde}`,
@@ -34,7 +36,7 @@ const MedallaTarjeta = ({ puesto }: { puesto: Puesto }) => {
         <div className="-my-0.5" style={{ filter: 'drop-shadow(0 2px 3px rgba(46,32,6,0.3))' }}>
           <Medalla puesto={puesto} tam={30} brillante />
         </div>
-        <span className="text-[0.68rem] font-black whitespace-nowrap" style={{ color: m.hundido }}>
+        <span className="text-[0.64rem] sm:text-[0.68rem] font-black whitespace-nowrap" style={{ color: m.hundido }}>
           {TEXTO[puesto]}
         </span>
       </div>
