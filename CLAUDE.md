@@ -69,6 +69,14 @@ Modelos publicados: `BlogDJPrecio.tsx`, `BlogMagoPrecioEventos.tsx`, `BlogGrupoM
 - Fotos, sonidos y música solo con licencia libre y su crédito visible.
 - Comprobar en escritorio y móvil, y enseñarlo abierto en local antes de publicar.
 
+## Así se hacen las páginas por ciudad (decisión del usuario, 10 dic 2026)
+Modelo publicado: Ibiza (`src/components/ciudades/Ibiza.tsx`). "Esa es la idea, para todas": cada ciudad que se rehaga sigue este molde, con lo propio de ese sitio (en Ibiza calas, aguas cristalinas y chiringuitos).
+- Portada a todo el ancho con una foto grande y reconocible, el titular encima y algo que se mueva.
+- Tira de fotos en movimiento con el nombre de cada lugar, y una banda final con otra foto.
+- Color y fondo propios de la ciudad, subrayados y movimiento: nada de páginas blancas y sosas. Sin fondos negros y respetando "reducir movimiento".
+- Solo fotos reales con licencia libre (Wikimedia Commons) y su crédito visible. Comprobar que son de ese sitio.
+- Enseñarlo abierto en local, en móvil y escritorio, antes de publicar.
+
 ## MCP
 - `.mcp.json` en la raíz declara `chrome-devtools` (npx chrome-devtools-mcp) para que `verify-flows` funcione en cualquier sesión/máquina sin depender de config global
 
