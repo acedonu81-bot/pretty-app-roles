@@ -23,8 +23,8 @@ export function ReelMago({ id, poster, titulo, mago, usuario }: Reel) {
         )}
       </div>
       <figcaption className="mt-2">
-        <span className="block text-base font-black" style={{ color: '#161412' }}>{titulo}</span>
-        <a href={`https://www.instagram.com/${usuario}/`} target="_blank" rel="noopener" className="text-sm underline" style={{ color: '#5B21B6' }}>
+        <span className="block text-base font-black" style={{ color: '#fff' }}>{titulo}</span>
+        <a href={`https://www.instagram.com/${usuario}/`} target="_blank" rel="noopener" className="text-sm underline" style={{ color: '#E9D5FF' }}>
           {mago} · @{usuario}
         </a>
       </figcaption>

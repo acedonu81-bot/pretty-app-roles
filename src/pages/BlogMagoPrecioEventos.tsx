@@ -8,7 +8,6 @@ import BlogShare from '@/components/BlogShare';
 import FichasRealesTira from '@/components/FichasRealesTira';
 import { trackBlogCtaClick } from '@/lib/blogAnalytics';
 import { DatoCurioso, FotoAncha, Subrayado } from '@/components/blog-dj/Piezas';
-import TrucoCarta from '@/components/blog-magos/TrucoCarta';
 import { GraficoMagia, ReelMago, RUTA_MAGOS as RUTA, medirBlogMagos, type Reel } from '@/components/blog-magos/Piezas';
 
 const URL_ARTICULO = `https://xpeak.es${RUTA}`;
@@ -60,8 +59,8 @@ const CONTRATAR = [
 type Camino = 'busco' | 'mago';
 
 const INDICE: { id: string; label: string; camino?: Camino }[] = [
-  { id: 'precios', label: 'Precios por tipo de magia' },
   { id: 'videos', label: 'Míralos en acción' },
+  { id: 'precios', label: 'Precios por tipo de magia' },
   { id: 'tipos', label: 'Qué magia encaja con tu fiesta', camino: 'busco' },
   { id: 'preguntar', label: 'Qué preguntar antes de contratar', camino: 'busco' },
   { id: 'cobrar', label: 'Si eres mago: cuánto cobrar', camino: 'mago' },
@@ -146,7 +145,15 @@ export default function BlogMagoPrecioEventos() {
             className="w-full h-80 lg:h-[34rem] object-cover order-first lg:order-none" style={{ objectPosition: '50% 22%' }} />
         </header>
 
-        <TrucoCarta />
+        <section id="videos" className="py-10 scroll-mt-0" style={{ background: '#5B21B6' }}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-3xl sm:text-4xl font-black mb-1" style={{ color: '#fff' }}>Míralos en acción</h2>
+            <p className="text-base mb-6" style={{ color: '#FDE68A' }}>Magos de XPEAK, grabados en sus propias actuaciones. Dale al play.</p>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-6 items-start">
+              {REELS.map(r => <ReelMago key={r.id} {...r} />)}
+            </div>
+          </div>
+        </section>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
           <article className="min-w-0 pt-10 pb-20">
@@ -165,12 +172,6 @@ export default function BlogMagoPrecioEventos() {
             <div className="lg:hidden">{indice}</div>
 
             <GraficoMagia fuente={CRONOSHARE} />
-
-            <h2 id="videos" className="text-3xl sm:text-4xl font-black mt-14 mb-2 scroll-mt-4">Míralos en acción</h2>
-            <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>Magos de XPEAK, grabados en sus propias actuaciones. Dale al play.</p>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 items-start">
-              {REELS.map(r => <ReelMago key={r.id} {...r} />)}
-            </div>
 
             <DatoCurioso color="#5B21B6">
               La magia tiene su mundial. Lo organiza la <a href={FISM} target="_blank" rel="noopener" className="underline">federación internacional (FISM)</a>, en marcha desde 1948, y entre sus ganadores hay españoles como Héctor Mancha y Miguel Muñoz.
