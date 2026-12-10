@@ -23,3 +23,14 @@ export function subirPodio<T>(lista: T[], idDe: (x: T) => string | null | undefi
     .sort((a, b) => a.p - b.p || a.i - b.i)
     .map(e => e.x);
 }
+
+/** Puesto mínimo garantizado: si `id` está por debajo, sube a `minimo`; si ya
+ *  está más arriba (por escuchas), se queda donde está. */
+export function asegurarPuesto<T>(lista: T[], idDe: (x: T) => string | null | undefined, id: string, minimo: number): T[] {
+  const i = lista.findIndex(x => idDe(x) === id);
+  if (i < minimo) return lista; // incluye -1: no está
+  const copia = [...lista];
+  const [x] = copia.splice(i, 1);
+  copia.splice(minimo - 1, 0, x);
+  return copia;
+}

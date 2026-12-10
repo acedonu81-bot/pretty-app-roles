@@ -8,7 +8,6 @@ import AdminAcuerdos from './admin/AdminAcuerdos';
 import AdminHiredContracts from './admin/AdminHiredContracts';
 import AdminUserManagement from './admin/AdminUserManagement';
 import AdminBusinesses from './admin/AdminBusinesses';
-import AdminFeatureRequests from './admin/AdminFeatureRequests';
 import AdminReviews from './admin/AdminReviews';
 import AdminActivity from './admin/AdminActivity';
 import AdminSaludSistema from './admin/AdminSaludSistema';
@@ -188,7 +187,6 @@ const AdminView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {})
       {tab === 'cobros' && (
         <>
           <AdminCobros />
-          <AdminFeatureRequests />
           <AdminConversations />
         </>
       )}

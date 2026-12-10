@@ -13,7 +13,8 @@ import { REGIONS, ALL_REGIONS_LABEL, getPresetRegion, setPresetRegion } from '@/
 import { expandRole, PHOTO_GATE_OR } from '@/lib/constants';
 import { compararDirectorio } from '@/lib/dailyRotation';
 import { usePodioSets } from '@/hooks/usePodioSets';
-import { puestosPorDj, subirPodio, type Puesto } from '@/lib/podio';
+import { puestosPorDj, subirPodio, asegurarPuesto, type Puesto } from '@/lib/podio';
+import { GANADOR_CONCURSO_ID } from '@/lib/concursoMadrid';
 import MedallaTarjeta, { ANILLO_PODIO } from '@/components/MedallaTarjeta';
 import { isNewOnPlatform } from '@/lib/newOnPlatform';
 import ResourcesBanner from '@/components/dashboard/ResourcesBanner';
@@ -302,7 +303,7 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
   const podio = usePodioSets();
   const puestos = role === 'dj' ? puestosPorDj(podio) : new Map<string, Puesto>();
 
-  const filteredProfiles = subirPodio(realProfiles.filter(p => {
+  const ordenados = subirPodio(realProfiles.filter(p => {
     if (searchQuery?.trim()) {
       // Incluye los estilos (badges) y no depende del orden ni de las tildes:
       // "house flamenco" encuentra a quien tiene "Flamenco House" (20 oct 2026).
@@ -323,6 +324,10 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
     }
     return true;
   }), p => p.userId, puestos);
+  // El ganador del concurso no baja del 4.º (10 dic 2026); por escuchas sí puede subir.
+  const filteredProfiles = role === 'dj'
+    ? asegurarPuesto(ordenados, p => p.userId, GANADOR_CONCURSO_ID, 4)
+    : ordenados;
 
   // Se registra la búsqueda 900 ms después de la última tecla: sin esperar,
   // "camarero" generaría 8 eventos (uno por letra) y el informe de términos

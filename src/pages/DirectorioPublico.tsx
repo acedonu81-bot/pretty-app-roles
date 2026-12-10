@@ -20,7 +20,8 @@ import TruncatedDescription from '@/components/TruncatedDescription';
 import { ocultarContacto } from '@/lib/ocultarContacto';
 import { compararDirectorio, esDestacado } from '@/lib/dailyRotation';
 import { ANILLO_DESTACADO, TEXTO_DESTACADO } from '@/components/Destacado';
-import { puestosPorDj, subirPodio, type Puesto } from '@/lib/podio';
+import { puestosPorDj, subirPodio, asegurarPuesto, type Puesto } from '@/lib/podio';
+import { GANADOR_CONCURSO_ID } from '@/lib/concursoMadrid';
 import MedallaTarjeta, { ANILLO_PODIO } from '@/components/MedallaTarjeta';
 import { expandRole, canonicalRole, passesPhotoGate, PHOTO_GATE_OR, DJ_GENRES } from '@/lib/constants';
 import { fotoOptimizada } from '@/lib/imagen';
@@ -688,13 +689,19 @@ function DirectorioPublicoContenido() {
   const puestos = useMemo(() => (config.dbRole === 'dj' ? puestosPorDj(podio) : new Map<string, Puesto>()), [podio, config.dbRole]);
 
   const profiles = useMemo(
-    () => subirPodio(ratings
-      ? baseProfiles.map((p: any) => {
-          const r = ratings[p.user_id];
-          return r ? { ...p, avgRating: r.avg, reviewCount: r.count } : p;
-        })
-      : baseProfiles, (p: any) => p.user_id, puestos),
-    [baseProfiles, ratings, puestos],
+    () => {
+      const ordenados = subirPodio(ratings
+        ? baseProfiles.map((p: any) => {
+            const r = ratings[p.user_id];
+            return r ? { ...p, avgRating: r.avg, reviewCount: r.count } : p;
+          })
+        : baseProfiles, (p: any) => p.user_id, puestos);
+      // El ganador del concurso no baja del 4.º (10 dic 2026).
+      return config.dbRole === 'dj'
+        ? asegurarPuesto(ordenados, (p: any) => p.user_id, GANADOR_CONCURSO_ID, 4)
+        : ordenados;
+    },
+    [baseProfiles, ratings, puestos, config.dbRole],
   );
 
   const canonical = `https://xpeak.es/directorio/${rol ?? 'dj'}`;
