@@ -60,6 +60,15 @@ Datos 5 sep–5 oct 2026: el 100% de la demanda real (conversaciones con empresa
 - **Ningún oficio o categoría nueva sin ficha XDS** del XPEAK Book (Gate de confianza, problema y valor ≥4/5) que pruebe oferta y demanda.
 - Interés sin oferta (clics o búsquedas sin resultado) = objetivo de captación, no de tarjeta.
 
+## Así se hacen los blogs (decisión del usuario, 10 dic 2026)
+Modelos publicados: `BlogDJPrecio.tsx`, `BlogMagoPrecioEventos.tsx`, `BlogGrupoMusicalBoda.tsx`. Cada artículo nuevo o rehecho sigue este molde:
+- Revista a todo el ancho con índice lateral, nunca cajas apiladas ni columna estrecha ("parece de IA"). Portada amarilla `#FFD84D` con foto grande.
+- Algo que tocar, propio del oficio y **con material real** (foto real + sonido grabado): batería en grupos (`blog-grupos/Bateria.tsx`), platos con scratch en DJs (`blog-dj/Platos.tsx`). Un dibujo se queda corto. Los trucos de magia interactivos no gustaron.
+- Cifra clave gigante, gráfico, subrayados, vídeos y fotos reales de profesionales de XPEAK, fuentes externas fiables enlazadas (nunca precios sin fuente).
+- Dos caminos con pestañas: "Busco un X" / "Soy X", cada uno con una sola invitación. Sin banners, afiliados ni captura de correo.
+- Fotos, sonidos y música solo con licencia libre y su crédito visible.
+- Comprobar en escritorio y móvil, y enseñarlo abierto en local antes de publicar.
+
 ## MCP
 - `.mcp.json` en la raíz declara `chrome-devtools` (npx chrome-devtools-mcp) para que `verify-flows` funcione en cualquier sesión/máquina sin depender de config global
 
