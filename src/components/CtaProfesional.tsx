@@ -39,6 +39,8 @@ const OFICIOS: Record<string, [string, string]> = {
   'locales-eventos': ['¿Tienes un local para eventos', 'local_eventos'],
 };
 
+export const rolDeOficio = (slug: string) => OFICIOS[slug]?.[1] ?? '';
+
 export default function CtaProfesional({ slug, ciudad, origen }: { slug: string; ciudad?: string; origen?: 'blog' }) {
   const [pregunta, rol] = OFICIOS[slug] ?? ['¿Trabajas en eventos', ''];
   const href = `/auth?mode=register${rol ? `&role=${rol}` : ''}`;

@@ -1,4 +1,5 @@
 import { Instagram, Linkedin, Facebook } from 'lucide-react';
+import BloqueDesplazan, { esArticuloDeBlog } from '@/components/BloqueDesplazan';
 
 export function TikTokIcon({ className }: { className?: string }) {
   return (
@@ -54,7 +55,10 @@ const FOOTER_LINKS = {
 };
 
 export default function FooterPublic() {
+  const enArticulo = typeof window !== 'undefined' && esArticuloDeBlog(window.location.pathname);
   return (
+    <>
+    {enArticulo && <BloqueDesplazan />}
     <footer style={{ background: '#ffffff', borderTop: '1px solid rgba(0,0,0,0.09)' }}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
 
@@ -144,5 +148,6 @@ export default function FooterPublic() {
         </div>
       </div>
     </footer>
+    </>
   );
 }
