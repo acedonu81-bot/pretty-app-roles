@@ -5,7 +5,8 @@
  */
 
 export type ResultadoConfirmar =
-  | { estado: 'ok'; enviadas: number | null; servicio: string | null; acceso: string | null; ya: boolean }
+  // profesional: nombre del único destinatario de una solicitud directa (10 dic 2026).
+  | { estado: 'ok'; enviadas: number | null; servicio: string | null; acceso: string | null; ya: boolean; profesional: string | null }
   | { estado: 'error'; motivo: string | null }
   // Fallo de red o del servidor: se puede volver a pedir. Si el reparto sí se hizo,
   // la función lo detecta ("ya") y no reparte dos veces.
@@ -23,6 +24,7 @@ export function leerRespuestaConfirmar(status: number, cuerpo: unknown): Resulta
       servicio: typeof o.servicio === 'string' ? o.servicio : null,
       acceso: typeof o.acceso === 'string' ? o.acceso : null,
       ya: o.ya === true,
+      profesional: typeof o.profesional === 'string' && o.profesional.trim() ? o.profesional.trim().slice(0, 60) : null,
     };
   }
   if (status >= 400 && status < 500) return { estado: 'error', motivo };
