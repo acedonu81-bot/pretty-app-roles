@@ -60,20 +60,19 @@ export function TarjetaEjemplo({ total, horas }: { total: number | null; horas: 
       <style>{CSS}</style>
       <div className="relative">
         <div className="cv-entrada flex rounded-2xl overflow-hidden" style={{ background: '#FFD84D', color: '#111', boxShadow: '0 10px 24px -10px rgba(37,99,235,.45)' }}>
-          <div className="flex-1 p-4">
+          <div className="flex-1 px-4 py-3">
             <p className="text-[15px] font-black leading-snug" style={titular}>Tu cumpleaños, el sábado</p>
             <p className="flex items-center gap-2 text-sm font-bold mt-2">
               <span className="cv-libre w-2.5 h-2.5 rounded-full shrink-0" style={{ background: '#059669' }} />
               DJ libre ese día
             </p>
-            <p className="text-sm mt-1 leading-normal">Música comercial y reguetón<br />Con equipo propio</p>
-            <div aria-hidden="true" className="flex items-end gap-[3px] h-4 mt-2">
+            <div aria-hidden="true" className="flex items-end gap-[3px] h-3 mt-2">
               {[0, .35, .15, .5, .25, .6, .05, .45, .2, .55, .1, .4].map((d, i) => (
                 <span key={i} className="cv-eq w-[5px] h-full rounded-sm" style={{ background: ['#FF4F81', '#2563EB', '#059669'][i % 3], animationDelay: `${d}s` }} />
               ))}
             </div>
           </div>
-          <div className="relative w-32 shrink-0 flex flex-col items-center justify-center text-center border-l-2 border-dashed border-white text-white" style={{ background: 'linear-gradient(160deg,#2563EB,#7C3AED)' }}>
+          <div className="relative w-28 shrink-0 flex flex-col items-center justify-center text-center border-l-2 border-dashed border-white text-white" style={{ background: 'linear-gradient(160deg,#2563EB,#7C3AED)' }}>
             <span className={`${muesca} -top-[9px]`} />
             <span className={`${muesca} -bottom-[9px]`} />
             <p className="cv-precio text-xl font-black whitespace-nowrap" style={titular}>{total ? `${total} €` : 'Su precio'}</p>

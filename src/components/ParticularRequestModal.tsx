@@ -253,6 +253,64 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
   const destino = DESTINO[form.service];
   const ciudad = form.location.trim();
 
+  const campoWhatsApp = (
+              <div>
+                <label className={labelCls} style={{ color: '#222' }}>Tu WhatsApp <span className="normal-case font-medium" style={{ color: '#555' }}>(opcional, para recibir los presupuestos más rápido)</span></label>
+                <input type="tel" value={form.phone} onChange={e => set('phone', e.target.value)}
+                  placeholder="600 000 000" autoComplete="tel" inputMode="tel" className={inputCls} />
+                {!phoneOk && <p className="text-[0.75rem] mt-1" style={{ color: '#B45309' }}>Escribe un número válido, por ejemplo 600 000 000, o déjalo en blanco.</p>}
+              </div>
+  );
+
+  const avisos = (
+    <>
+            {(form.service === 'DJ' || form.service === 'Disco móvil') && (paso === 1 || enLinea) && (
+              <NotaDesplazamiento nombre={profesional?.nombre} />
+            )}
+
+            {/* A dónde va lo que se manda: cambia según lo que elige. */}
+            <p className="text-xs mt-4 rounded-lg px-3 py-2" style={{ background: 'rgba(22,163,74,0.08)', color: '#14532d' }}>
+              {profesional
+                ? <>Solo le llega a <strong>{profesional.nombre}</strong>. Confirmas tu email y te contesta por el chat de XPEAK.</>
+                : organiza
+                ? 'Lo recibe nuestro equipo. Confirmas tu email y te escribimos para entender qué quieres y contarte el precio antes de empezar. No hay ningún cobro hasta que lo aceptes.'
+                : destino
+                ? <>Se lo enviamos directamente a los <strong>{destino}</strong>{ciudad ? <> de <strong>{ciudad}</strong></> : ''}. Confirmas tu email y, cuando uno diga que sí, habláis por el chat de XPEAK.</>
+                : 'Elige qué necesitas y se lo enviamos directamente a los profesionales de ese oficio. Te avisamos por email cuando uno diga que sí.'}
+            </p>
+
+            <p className="text-[0.75rem] mt-3 text-center" style={{ color: '#555' }}>
+              Usamos tu email (y tu WhatsApp, si lo das) solo para esta solicitud y para que hables con el profesional.{' '}
+              <a href="/privacidad" className="underline">Privacidad</a>
+            </p>
+    </>
+  );
+
+  const barraEnviar = (
+            <div className={`${enLinea ? '' : 'sticky bottom-0 z-10 '}-mx-6 px-6 pt-3 pb-5 mt-3 rounded-b-2xl`}
+              style={{ background: '#fff', boxShadow: enLinea ? 'none' : '0 -10px 14px -12px rgba(0,0,0,0.35)' }}>
+              {status === 'error' && (
+                <p className="text-xs mb-2" style={{ color: '#b91c1c' }}>
+                  {errorMsg ?? 'No se ha podido enviar. Prueba otra vez en un momento.'}
+                </p>
+              )}
+              {tocado && (paso === 1 ? !paso1Listo : !listo) && (
+                <p className="text-xs mb-2 text-center font-bold" style={{ color: '#B45309' }}>
+                  {paso === 1
+                    ? avisoPendiente(faltan1, { email: true, ciudad: ciudadOk, telefono: true })
+                    : avisoPendiente(faltan2, { email: emailOk, ciudad: true, telefono: phoneOk })}
+                </p>
+              )}
+              <button type="submit" disabled={status === 'sending' || (paso === 1 ? !paso1Listo : !listo)}
+                className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-black text-base transition-all ${enLinea ? 'disabled:opacity-80' : 'disabled:opacity-50'}`}
+                style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000' }}>
+                {paso === 1
+                  ? 'Continuar'
+                  : <><Send size={16} /> {status === 'sending' ? 'Enviando...' : enLinea ? 'Pedir mi DJ gratis' : 'Enviar'}</>}
+              </button>
+            </div>
+  );
+
   const contenido = (
       <>
         {status === 'done' ? (
@@ -424,18 +482,14 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                     placeholder="tu@email.com" autoComplete="email" inputMode="email" className={inputCls} required />
                 </div>
               </div>
-              <div>
-                <label className={labelCls} style={{ color: '#222' }}>Tu WhatsApp <span className="normal-case font-medium" style={{ color: '#555' }}>(opcional, para recibir los presupuestos más rápido)</span></label>
-                <input type="tel" value={form.phone} onChange={e => set('phone', e.target.value)}
-                  placeholder="600 000 000" autoComplete="tel" inputMode="tel" className={inputCls} />
-                {!phoneOk && <p className="text-[0.75rem] mt-1" style={{ color: '#B45309' }}>Escribe un número válido, por ejemplo 600 000 000, o déjalo en blanco.</p>}
-              </div>
+              {!enLinea && campoWhatsApp}
               {/* Presupuesto y notas son opcionales: plegados para que no se vea largo. */}
               <details className="rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.1)' }}>
                 <summary className="px-3 py-2.5 text-xs font-bold cursor-pointer select-none" style={{ color: '#222' }}>
-                  Más detalles: música, invitados, horario (opcional)
+                  Más detalles: {enLinea ? 'WhatsApp, ' : ''}música, invitados, horario (opcional)
                 </summary>
                 <div className="px-3 pb-3 space-y-3">
+              {enLinea && campoWhatsApp}
               {PIDE_MUSICA(form.service) && (
                 <div>
                   <label className={labelCls} style={{ color: '#222' }}>¿Qué música quieres? <span className="normal-case font-medium" style={{ color: '#555' }}>(hasta 3)</span></label>
@@ -475,50 +529,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
             </div>
             )}
 
-            {(form.service === 'DJ' || form.service === 'Disco móvil') && (paso === 1 || enLinea) && (
-              <NotaDesplazamiento nombre={profesional?.nombre} />
-            )}
-
-            {/* A dónde va lo que se manda: cambia según lo que elige. */}
-            <p className="text-xs mt-4 rounded-lg px-3 py-2" style={{ background: 'rgba(22,163,74,0.08)', color: '#14532d' }}>
-              {profesional
-                ? <>Solo le llega a <strong>{profesional.nombre}</strong>. Confirmas tu email y te contesta por el chat de XPEAK.</>
-                : organiza
-                ? 'Lo recibe nuestro equipo. Confirmas tu email y te escribimos para entender qué quieres y contarte el precio antes de empezar. No hay ningún cobro hasta que lo aceptes.'
-                : destino
-                ? <>Se lo enviamos directamente a los <strong>{destino}</strong>{ciudad ? <> de <strong>{ciudad}</strong></> : ''}. Confirmas tu email y, cuando uno diga que sí, habláis por el chat de XPEAK.</>
-                : 'Elige qué necesitas y se lo enviamos directamente a los profesionales de ese oficio. Te avisamos por email cuando uno diga que sí.'}
-            </p>
-
-            <p className="text-[0.75rem] mt-3 text-center" style={{ color: '#555' }}>
-              Usamos tu email (y tu WhatsApp, si lo das) solo para esta solicitud y para que hables con el profesional.{' '}
-              <a href="/privacidad" className="underline">Privacidad</a>
-            </p>
-            {/* Barra fija abajo (3 dic 2026): con DJ el botón quedaba a 1.510 px, a dos
-                pantallas de scroll, gris y sin decir qué faltaba. Ahora se ve siempre y
-                dice lo que queda por rellenar. */}
-            <div className={`${enLinea ? '' : 'sticky bottom-0 z-10 '}-mx-6 px-6 pt-3 pb-5 mt-3 rounded-b-2xl`}
-              style={{ background: '#fff', boxShadow: enLinea ? 'none' : '0 -10px 14px -12px rgba(0,0,0,0.35)' }}>
-              {status === 'error' && (
-                <p className="text-xs mb-2" style={{ color: '#b91c1c' }}>
-                  {errorMsg ?? 'No se ha podido enviar. Prueba otra vez en un momento.'}
-                </p>
-              )}
-              {tocado && (paso === 1 ? !paso1Listo : !listo) && (
-                <p className="text-xs mb-2 text-center font-bold" style={{ color: '#B45309' }}>
-                  {paso === 1
-                    ? avisoPendiente(faltan1, { email: true, ciudad: ciudadOk, telefono: true })
-                    : avisoPendiente(faltan2, { email: emailOk, ciudad: true, telefono: phoneOk })}
-                </p>
-              )}
-              <button type="submit" disabled={status === 'sending' || (paso === 1 ? !paso1Listo : !listo)}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-black text-base transition-all disabled:opacity-50"
-                style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000' }}>
-                {paso === 1
-                  ? 'Continuar'
-                  : <><Send size={16} /> {status === 'sending' ? 'Enviando...' : 'Enviar'}</>}
-              </button>
-            </div>
+            {/* En la página el botón va primero, para que se vea sin deslizar (11 dic 2026). */}
+            {enLinea ? <>{barraEnviar}{avisos}</> : <>{avisos}{barraEnviar}</>}
           </form>
         )}
       </>

@@ -1,3 +1,4 @@
+import PortadaFiesta from '@/components/PortadaFiesta';
 import { djSinBio } from '@/lib/dailyRotation';
 import { useParams, useLocation, Link, Navigate } from 'react-router-dom';
 import { apareceEnRol } from '@/lib/rolesVisibles';
@@ -985,7 +986,15 @@ export default function CityLanding() {
   // Durante el prerender de build, __PRERENDER_PROFILES__ ya trae los datos
   // resueltos, así que el HTML servido al crawler lleva el robots correcto.
   const esIbiza = cityData.slug === 'ibiza';
+  const conFoto = completa && cityData.slug === 'madrid';
   const hasInventory = professionals.length > 0;
+  const intro = (
+          <p className="text-sm sm:text-lg mb-8 max-w-2xl leading-relaxed" style={{ color: '#4b5563' }}>
+            {completa
+              ? `Encuentra DJ en ${cityData.ciudad} para ${paraQue(cityData.ciudad)}. ${professionals.length ? `${professionals.length} ${professionals.length === 1 ? 'DJ' : 'DJs'} de ${cityData.ciudad} ` : 'DJs de la zona '}con su precio por hora, estilos y fotos. Pides presupuesto y habláis por el chat de XPEAK.`
+              : catData.intro(cityData.ciudad, cityData.venues)}
+          </p>
+  );
   const shouldNoindex = profsLoaded && !hasInventory;
 
   return (
@@ -1037,9 +1046,10 @@ export default function CityLanding() {
         </nav>
 
         {esIbiza && <PortadaIbiza titulo={h1} />}
+        {conFoto && <PortadaFiesta>{h1}</PortadaFiesta>}
 
-        <section className={`max-w-5xl mx-auto px-4 sm:px-6 ${esIbiza ? 'pt-4 pb-6' : 'pt-10 sm:pt-14 pb-12 sm:pb-16'}`}>
-          {!esIbiza && (<>
+        <section className={`max-w-5xl mx-auto px-4 sm:px-6 ${esIbiza ? 'pt-4 pb-6' : conFoto ? 'relative z-10 -mt-5 pb-12 sm:pb-16' : 'pt-10 sm:pt-14 pb-12 sm:pb-16'}`}>
+          {!esIbiza && !conFoto && (<>
           <div className="flex items-center gap-2 mb-4">
             <MapPin size={14} style={{ color: '#8B6A00' }} />
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#8B6A00' }}>
@@ -1048,14 +1058,11 @@ export default function CityLanding() {
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">{h1}</h1>
           </>)}
-          <p className="text-sm sm:text-lg mb-8 max-w-2xl leading-relaxed" style={{ color: '#4b5563' }}>
-            {completa
-              ? `Encuentra DJ en ${cityData.ciudad} para ${paraQue(cityData.ciudad)}. ${professionals.length ? `${professionals.length} ${professionals.length === 1 ? 'DJ' : 'DJs'} de ${cityData.ciudad} ` : 'DJs de la zona '}con su precio por hora, estilos y fotos. Pides presupuesto y habláis por el chat de XPEAK.`
-              : catData.intro(cityData.ciudad, cityData.venues)}
-          </p>
+          {!conFoto && intro}
           {completa && (
             <div className="mb-3">
               <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: cityData.ciudad, eventType: 'Otro' }} />
+              {conFoto && <div className="mt-6">{intro}</div>}
               <a href="#djs"
                 className="inline-flex items-center gap-2 mt-4 px-6 py-3 rounded-xl font-bold text-sm"
                 style={{ background: '#FFFFFF', border: '1.5px solid #2563EB', color: '#2563EB' }}>

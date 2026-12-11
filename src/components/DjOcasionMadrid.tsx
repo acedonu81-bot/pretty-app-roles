@@ -1,3 +1,4 @@
+import PortadaFiesta from '@/components/PortadaFiesta';
 // Páginas de DJ por ocasión para organizadores (25 nov 2026): /boda/contratar-dj,
 // /evento-empresa/contratar-dj, /fiesta-privada/contratar-dj y /cumpleanos/contratar-dj.
 //
@@ -257,6 +258,12 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
     ],
   };
 
+  const migasVisibles = (
+    <p className={`text-xs font-bold ${o.slug === 'cumpleanos' ? 'mt-6' : 'max-w-5xl mx-auto px-4 sm:px-6'}`} style={{ color: '#666' }}>
+      <a href="/">XPEAK</a> › <a href="/contratar-dj">Contratar DJ</a> › <a href="/contratar-dj/madrid">Madrid</a> › <span>{o.h1.replace(' en Madrid', '')}</span>
+    </p>
+  );
+
   return (
     <>
       <Helmet>
@@ -288,25 +295,36 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
           </div>
         </nav>
 
-        <p className="max-w-5xl mx-auto px-4 sm:px-6 text-xs font-bold" style={{ color: '#666' }}>
-          <a href="/">XPEAK</a> › <a href="/contratar-dj">Contratar DJ</a> › <a href="/contratar-dj/madrid">Madrid</a> › <span>{o.h1.replace(' en Madrid', '')}</span>
-        </p>
-
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8">
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">
-            {o.slug === 'cumpleanos' ? <>DJ para <Subrayado>cumpleaños</Subrayado> en Madrid</> : o.h1}
-          </h1>
-          <p className="text-base sm:text-lg mb-7 max-w-3xl leading-relaxed" style={{ color: '#374151' }}>
-            {o.slug === 'cumpleanos'
-              ? <>Un 18, un 30, un 40 o un cumpleaños familiar. Compara DJs de Madrid por su <Marca>precio por hora</Marca> y por la <Marca>música que pinchan</Marca>, y pide presupuesto para tu fiesta.</>
-              : o.intro}
-          </p>
-          {o.slug === 'cumpleanos' && <TarjetaEjemplo total={st ? st.tipico * o.horas : null} horas={o.horas} />}
-          <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: o.tipoEvento }} />
-          <a href="#djs" className="inline-flex items-center gap-2 mt-4 px-6 py-3 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>
-            Ver DJs y precios <ArrowRight size={14} />
-          </a>
-        </section>
+        {o.slug === 'cumpleanos' ? (
+          <>
+            <PortadaFiesta>Tu cumple en Madrid, <Subrayado>con DJ</Subrayado></PortadaFiesta>
+            <section className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 -mt-5 pb-8">
+              <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: o.tipoEvento }} />
+              <div className="mt-6">
+                <TarjetaEjemplo total={st ? st.tipico * o.horas : null} horas={o.horas} />
+              </div>
+              <p className="text-base sm:text-lg mb-2 max-w-3xl leading-relaxed" style={{ color: '#374151' }}>
+                Un 18, un 30, un 40 o un cumpleaños familiar. Compara DJs de Madrid por su <Marca>precio por hora</Marca> y por la <Marca>música que pinchan</Marca>, y pide presupuesto para tu fiesta.
+              </p>
+              <a href="#djs" className="inline-flex items-center gap-2 mt-3 px-6 py-3 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>
+                Ver DJs y precios <ArrowRight size={14} />
+              </a>
+              {migasVisibles}
+            </section>
+          </>
+        ) : (
+          <>
+            {migasVisibles}
+            <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8">
+              <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">{o.h1}</h1>
+              <p className="text-base sm:text-lg mb-7 max-w-3xl leading-relaxed" style={{ color: '#374151' }}>{o.intro}</p>
+              <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: o.tipoEvento }} />
+              <a href="#djs" className="inline-flex items-center gap-2 mt-4 px-6 py-3 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>
+                Ver DJs y precios <ArrowRight size={14} />
+              </a>
+            </section>
+          </>
+        )}
 
         <section className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
           <h2 className="text-xl sm:text-2xl font-black mb-3">Cuánto cuesta un {o.h1.replace(' en Madrid', '')} en Madrid</h2>
