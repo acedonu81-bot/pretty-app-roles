@@ -129,26 +129,26 @@ const ChatWindow = ({
           nombre en "Dj…" y en un iPhone SE sacaba de la pantalla el menú de
           reportar y bloquear (9 dic 2026). */}
       <div className="px-3 sm:px-5 py-3 sm:py-3.5 flex items-center gap-2.5 sm:gap-3.5 flex-shrink-0"
-        style={{ borderBottom: '1px solid rgba(139,106,0,0.14)', background: '#FFFDF9' }}>
+        style={{ borderBottom: '1px solid #C4E7EA', background: 'linear-gradient(100deg,#CDEFF1,#DCF4EC)' }}>
         <button onClick={onBack}
           aria-label="Volver a conversaciones"
           title="Volver a conversaciones"
-          className="flex-shrink-0 p-1.5 -ml-1 rounded-full transition-colors hover:bg-[rgba(139,106,0,0.08)]"
-          style={{ color: '#5B5238' }}>
+          className="flex-shrink-0 p-1.5 -ml-1 rounded-full transition-colors hover:bg-white/60"
+          style={{ color: '#12474E' }}>
           <ArrowLeft size={18} />
         </button>
         <div className="flex-shrink-0"><AvatarChat name={activeOtherName} size={42} /></div>
         <div className="flex-1 min-w-0">
-          <p className="font-display text-[1rem] font-bold truncate" style={{ color: '#2A2412' }}>{activeOtherName}</p>
+          <p className="font-display text-[1rem] font-bold truncate" style={{ color: '#12363B' }}>{activeOtherName}</p>
           {perfilOtro && (
             <a href={perfilOtro.url} target="_blank" rel="noopener noreferrer"
               onClick={() => track('chat_ver_perfil', { mezcla: perfilOtro.tieneMezcla })}
               className="sm:hidden mt-1 inline-flex max-w-full items-center gap-1 px-2.5 py-1 rounded-full text-[0.72rem] font-bold whitespace-nowrap"
-              style={{ background: 'linear-gradient(135deg,#E0BC4B,#B8941E)', color: '#0a0908' }}>
+              style={{ background: '#FFFFFF', color: '#0B5F69', border: '1px solid #9ED8DE' }}>
               {perfilOtro.tieneMezcla ? <><Headphones size={12} /> Escuchar mezcla</> : <><UserIcon size={12} /> Ver perfil</>}
             </a>
           )}
-          <p className={`${perfilOtro ? 'hidden sm:flex' : 'flex'} text-[0.72rem] items-center gap-1.5 min-w-0`} style={{ color: '#8B6A00' }}>
+          <p className={`${perfilOtro ? 'hidden sm:flex' : 'flex'} text-[0.72rem] items-center gap-1.5 min-w-0`} style={{ color: '#0B5F69' }}>
             <Shield size={11} className="flex-shrink-0" /> <span className="truncate">Conversación privada en XPEAK</span>
           </p>
         </div>
@@ -156,7 +156,7 @@ const ChatWindow = ({
           <a href={perfilOtro.url} target="_blank" rel="noopener noreferrer"
             onClick={() => track('chat_ver_perfil', { mezcla: perfilOtro.tieneMezcla })}
             className="hidden sm:flex flex-shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all hover:scale-105"
-            style={{ background: 'linear-gradient(135deg,#E0BC4B,#B8941E)', color: '#0a0908' }}>
+            style={{ background: '#FFFFFF', color: '#0B5F69', border: '1px solid #9ED8DE' }}>
             {perfilOtro.tieneMezcla ? <><Headphones size={13} /> Escuchar mezcla</> : <><UserIcon size={13} /> Ver perfil</>}
           </a>
         )}
@@ -166,8 +166,8 @@ const ChatWindow = ({
             <button onClick={() => setShowHeaderMenu(v => !v)}
               aria-label="Más opciones"
               title="Más opciones"
-              className="p-2 rounded-full transition-colors hover:bg-[rgba(139,106,0,0.08)]"
-              style={{ color: '#5B5238' }}>
+              className="p-2 rounded-full transition-colors hover:bg-white/60"
+              style={{ color: '#12474E' }}>
               <MoreVertical size={18} />
             </button>
             {showHeaderMenu && (
@@ -275,14 +275,14 @@ const ChatWindow = ({
           encima (sticky) tapaba los mensajes al subir y, con la propuesta
           abierta, la tarjeta entera en el móvil (9 dic 2026). */}
       <p role="note" className="flex-shrink-0 text-center text-[11.5px] leading-snug px-4 py-1.5"
-        style={{ background: '#F6EBC8', color: '#5C4A12', borderBottom: '1px solid rgba(139,106,0,0.14)' }}>
+        style={{ background: '#FFF6DE', color: '#5C4A12', borderBottom: '1px solid #F6E7BC' }}>
         <span className="font-black" style={{ color: '#8B6A00' }}>XPEAK · </span>
         Podéis pasaros el contacto si los dos queréis. Al cerrar el trato, pulsad el botón verde de preacuerdo.
       </p>
 
       {/* Messages */}
       <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 flex flex-col gap-2.5"
-        style={{ background: '#FBF8EE' }}>
+        style={{ background: 'linear-gradient(180deg,#EAF8F9 0%,#F5FBF8 50%,#FFF7E8 100%)' }}>
         {solicitud && (solicitud.fecha || solicitud.lugar || solicitud.personas || solicitud.horario || solicitud.tipo || solicitud.musica) && (
           <div className="rounded-xl px-4 py-3 text-xs" style={{ background: '#FFFFFF', border: '1px solid rgba(122,98,22,0.25)', color: '#2A2412' }}>
             <p className="font-black mb-1.5" style={{ color: '#8B6A00' }}>Lo que pidió en su solicitud</p>
@@ -314,11 +314,11 @@ const ChatWindow = ({
             <div key={msg.id}>
               {showDateSep && (
                 <div className="flex items-center gap-4 my-3">
-                  <div className="flex-1 h-px" style={{ background: 'rgba(139,106,0,0.16)' }} />
-                  <span className="text-[0.68rem] font-semibold uppercase" style={{ color: '#8B6A00', letterSpacing: '0.16em' }}>
+                  <div className="flex-1 h-px" style={{ background: '#CBE6E8' }} />
+                  <span className="text-[0.68rem] font-semibold uppercase" style={{ color: '#0B5F69', letterSpacing: '0.16em' }}>
                     {new Date(msg.created_at).toLocaleDateString('es', { weekday: 'short', day: 'numeric', month: 'short' })}
                   </span>
-                  <div className="flex-1 h-px" style={{ background: 'rgba(139,106,0,0.16)' }} />
+                  <div className="flex-1 h-px" style={{ background: '#CBE6E8' }} />
                 </div>
               )}
               {/* En el móvil no hay hover: tocar tu mensaje muestra la papelera
@@ -383,17 +383,17 @@ const ChatWindow = ({
                   ) : adjunto ? (
                     <div className="rounded-2xl overflow-hidden"
                       style={{
-                        border: `1px solid ${isMe ? 'rgba(139,106,0,0.3)' : 'rgba(139,106,0,0.16)'}`,
+                        border: `1px solid ${isMe ? '#FFC9BA' : '#BFE6EA'}`,
                         borderBottomRightRadius: isMe ? 4 : undefined,
                         borderBottomLeftRadius: !isMe ? 4 : undefined,
                       }}>
                       <AdjuntoChat ruta={adjunto.ruta} tipo={adjunto.tipo} />
                     </div>
                   ) : (
-                    <div className="px-4 py-2.5 text-[0.92rem]"
+                    <div className="px-4 py-2.5 text-[0.92rem] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-300"
                       style={{
-                        background: isMe ? '#F1E2B5' : '#FFFFFF',
-                        border: `1px solid ${isMe ? 'rgba(139,106,0,0.3)' : 'rgba(139,106,0,0.16)'}`,
+                        background: isMe ? '#FFDDD3' : '#FFFFFF',
+                        border: `1.5px solid ${isMe ? '#FFC9BA' : '#BFE6EA'}`,
                         borderRadius: 18,
                         borderBottomRightRadius: isMe ? 5 : 18,
                         borderBottomLeftRadius: !isMe ? 5 : 18,
@@ -416,7 +416,7 @@ const ChatWindow = ({
                     {isMe && (msg.id.startsWith('tmp-')
                       ? <Clock size={10} style={{ color: '#888' }} aria-label="Enviando" />
                       : msg.read
-                      ? <CheckCheck size={10} style={{ color: '#8A6D0F' }} />
+                      ? <CheckCheck size={10} style={{ color: '#0E7490' }} />
                       : <Check size={10} style={{ color: '#333' }} />)}
                   </div>
                 </div>
@@ -452,7 +452,7 @@ const ChatWindow = ({
           blanca enorme encima de la barra inferior (16 oct 2026). Sin botón
           de emoticonos: el teclado del móvil ya los trae. */}
       <div className="px-2 sm:px-4 py-2 flex-shrink-0 relative"
-        style={{ borderTop: '1px solid rgba(139,106,0,0.14)', background: '#FFFDF9' }}>
+        style={{ borderTop: '1px solid #D6EEF0', background: '#FFFFFF' }}>
         {formAcepto && onAcepto && (
           <FormCondiciones inicial={formAcepto.inicial ?? (solicitud ? { fecha: solicitud.fecha, ciudad: solicitud.lugar, precio: '', evento: solicitud.tipo } : null)} otroNombre={activeOtherName} enviando={sending}
             onCancelar={() => setFormAcepto(null)}
@@ -479,9 +479,9 @@ const ChatWindow = ({
           <button type="button" onClick={() => fileInputRef.current?.click()} disabled={uploadingPhoto}
             aria-label="Enviar foto o vídeo" title="Enviar foto o vídeo"
             className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-all active:scale-90 disabled:opacity-40"
-            style={{ background: 'transparent', color: '#8B6A00' }}>
+            style={{ background: 'transparent', color: '#0E7490' }}>
             {uploadingPhoto
-              ? <div className="w-4 h-4 rounded-full border border-t-transparent animate-spin" style={{ borderColor: '#D4AF37', borderTopColor: 'transparent' }} />
+              ? <div className="w-4 h-4 rounded-full border border-t-transparent animate-spin" style={{ borderColor: '#5BBFC9', borderTopColor: 'transparent' }} />
               : <Image size={22} />}
           </button>
           <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm" className="hidden" onChange={onPhotoUpload} />
@@ -494,7 +494,7 @@ const ChatWindow = ({
               style={yaAcepte || recienCerrado
                 ? { background: '#ECFDF5', border: '1px solid rgba(5,150,105,0.4)', color: '#059669' }
                 : otroEsperando ? { background: '#059669', color: '#fff' }
-                : { background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#2A2412' }}>
+                : { background: '#BFEBD3', color: '#0B5239' }}>
               {recienCerrado ? <><span className="sm:hidden">Cerrado</span><span className="hidden sm:inline">Preacuerdo cerrado</span></> : yaAcepte ? 'Enviada' : otroEsperando ? <><span className="sm:hidden">PREACUERDO</span><span className="hidden sm:inline">ACEPTO PREACUERDO</span></>
                 : <><span className="sm:hidden">Proponer</span><span className="hidden sm:inline">Proponer preacuerdo</span></>}
             </button>
@@ -513,16 +513,16 @@ const ChatWindow = ({
               aria-label="Escribe un mensaje"
               maxLength={1000}
               className="block w-full px-3 sm:px-4 py-2 rounded-[20px] text-base sm:text-sm outline-none transition-all resize-none leading-6 placeholder:whitespace-nowrap"
-              style={{ background: '#FFFFFF', border: '1px solid rgba(139,106,0,0.25)', color: '#2A2412' }}
-              onFocus={e => (e.target.style.borderColor = '#B8941E')}
-              onBlur={e => (e.target.style.borderColor = 'rgba(139,106,0,0.25)')}
+              style={{ background: '#FFFFFF', border: '1.5px solid #9ED8DE', color: '#2A2412' }}
+              onFocus={e => (e.target.style.borderColor = '#3AA9B5')}
+              onBlur={e => (e.target.style.borderColor = '#9ED8DE')}
             />
           </div>
 
           <button type="button" onClick={() => onSend()} disabled={sending || !input.trim()}
             aria-label="Enviar"
             className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-all active:scale-90 disabled:opacity-40"
-            style={{ background: input.trim() ? 'linear-gradient(135deg,#D4AF37,#B8941E)' : 'rgba(139,106,0,0.08)', color: input.trim() ? '#2A2412' : '#8B6A00' }}>
+            style={{ background: input.trim() ? '#FF9C87' : '#FFEDE8', color: input.trim() ? '#3A0F06' : '#B4432E' }}>
             <Send size={18} />
           </button>
         </div>
@@ -532,11 +532,8 @@ const ChatWindow = ({
 };
 
 export const EmptyChatPlaceholder = () => (
-  <div className="flex-1 flex flex-col items-center justify-center text-center p-8 gap-5" style={{ background: '#FBF8EE' }}>
-    <div className="w-20 h-20 rounded-full flex items-center justify-center"
-      style={{ background: '#FBF3DD', boxShadow: '0 0 0 1px rgba(139,106,0,0.3)' }}>
-      <MessageSquare size={30} style={{ color: '#8B6A00' }} />
-    </div>
+  <div className="flex-1 flex flex-col items-center justify-center text-center p-8 gap-5" style={{ background: 'linear-gradient(180deg,#EAF8F9 0%,#F5FBF8 50%,#FFF7E8 100%)' }}>
+    <img src="/xpeaky/xpeaky.png" alt="" className="h-28 w-28 object-contain motion-safe:animate-[bounce_2.4s_ease-in-out_infinite]" />
     <div>
       <p className="font-display text-lg font-bold mb-1" style={{ color: '#2A2412' }}>Selecciona una conversación</p>
       <p className="text-xs" style={{ color: '#5B5238' }}>O inicia contacto desde el perfil de un profesional.</p>

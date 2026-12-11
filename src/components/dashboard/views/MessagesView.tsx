@@ -713,7 +713,7 @@ const MessagesView = ({ initialUserId, initialName }: { initialUserId?: string; 
       </div>
 
       <div className="flex-1 overflow-hidden rounded-2xl sm:rounded-2xl relative"
-        style={{ border: '1px solid rgba(139,106,0,0.22)', background: '#FFFDF9', boxShadow: '0 12px 40px -18px rgba(42,36,18,0.25)' }}>
+        style={{ border: '2px solid #BDE8EC', background: '#FFFFFF', boxShadow: '0 16px 40px -20px rgba(58,169,181,0.45)' }}>
         <div className="flex flex-col sm:grid h-full" style={{ gridTemplateColumns: 'minmax(0,330px) 1fr' }}>
 
           {/* Lista de conversaciones — siempre visible en desktop; en móvil oculta al abrir un chat */}
