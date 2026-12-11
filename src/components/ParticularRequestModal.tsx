@@ -197,6 +197,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
 
     setStatus('done');
     medir('enviado');
+    // Paso "Envían la solicitud" del embudo del panel (11 dic 2026).
+    void logEvent('flash_request', location.pathname, form.service);
     onEnviado?.();
     if (typeof window !== 'undefined') {
       metaLead('Solicitud particular', form.service);

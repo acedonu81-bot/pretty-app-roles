@@ -264,6 +264,12 @@ const PublicProfile = () => {
     }
     setShowContact(true);
   };
+  // Con sesión se va directo al chat. También cuenta como "Pulsan Contactar" en el
+  // embudo (11 dic 2026): antes estos botones no lo medían y salía 0.
+  const abrirChat = (userId: string) => {
+    if (authUser?.id !== userId) logContactClick('perfil_publico_chat');
+    navigate('/dashboard', { state: { view: 'messages', messageUserId: userId, messageName: profile?.name } });
+  };
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
   // Cartel o foto vertical en cabecera apaisada: se enseña entera sobre su propio fondo borroso.
   const [fotoEntera, setFotoEntera] = useState(false);
@@ -905,7 +911,7 @@ const PublicProfile = () => {
               {sbProfile && authUser?.id !== sbProfile.user_id && (
                 <button type="button"
                   onClick={() => {
-                    if (authUser && sbProfile.user_id) navigate('/dashboard', { state: { view: 'messages', messageUserId: sbProfile.user_id, messageName: profile.name } });
+                    if (authUser && sbProfile.user_id) abrirChat(sbProfile.user_id);
                     else handleContactClick();
                   }}
                   className="inline-flex items-center gap-1.5 text-sm font-black px-5 py-2.5 rounded-full transition-all hover:scale-105"
@@ -1073,7 +1079,7 @@ const PublicProfile = () => {
                 <button
                   onClick={() => {
                     if (authUser && sbProfile?.user_id) {
-                      navigate('/dashboard', { state: { view: 'messages', messageUserId: sbProfile.user_id, messageName: profile.name } });
+                      abrirChat(sbProfile.user_id);
                     } else {
                       handleContactClick();
                     }
@@ -1596,7 +1602,7 @@ const PublicProfile = () => {
                     <button
                       onClick={() => {
                         if (authUser && sbProfile?.user_id) {
-                          navigate('/dashboard', { state: { view: 'messages', messageUserId: sbProfile.user_id, messageName: profile.name } });
+                          abrirChat(sbProfile.user_id);
                         } else {
                           handleContactClick();
                         }
@@ -1660,7 +1666,7 @@ const PublicProfile = () => {
           <button
             onClick={() => {
               if (authUser && sbProfile?.user_id) {
-                navigate('/dashboard', { state: { view: 'messages', messageUserId: sbProfile.user_id, messageName: profile.name } });
+                abrirChat(sbProfile.user_id);
               } else {
                 handleContactClick();
               }
