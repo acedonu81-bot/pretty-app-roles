@@ -366,14 +366,18 @@ const BUSQUEDA_POR_VISTA: Record<string, string[]> = {
   ambassador: ['ambassador', 'embajador', 'embajadora'],
 };
 
+// Palabras de enlace: no dicen nada del oficio. "Espíritus del Sol" saltaba a
+// Presentadores porque "del" casaba con el "de" de "maestro de ceremonias" (10 dic 2026).
+const PALABRAS_DE_ENLACE = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'y', 'e', 'en', 'con', 'para', 'por', 'un', 'una', 'al', 'a', 'o']);
+
 /** Rol al que apunta un término escrito en el buscador, o null si no matchea ninguno. */
 export function resolverVistaDeBusqueda(q: string): string | null {
   const texto = q.trim().toLowerCase();
-  if (!texto) return null;
+  if (!texto || PALABRAS_DE_ENLACE.has(texto)) return null;
   // Comparar también palabra a palabra: sinónimos de varias palabras ("sala y
   // barra", "maestro de ceremonias") deben reconocerse aunque el usuario solo
   // escriba una de ellas ("barra", "ceremonias"), no solo el principio.
-  const palabras = texto.split(/\s+/);
+  const palabras = texto.split(/\s+/).filter(p => !PALABRAS_DE_ENLACE.has(p));
   // Con 1-2 letras solo vale una coincidencia exacta ("dj"). El buscador del panel
   // navega mientras se teclea: con prefijos, "m" llevaba a Disco móvil y "ma" a
   // Maquillaje antes de terminar "Madrid", y el resto de la palabra se filtraba
@@ -387,7 +391,9 @@ export function resolverVistaDeBusqueda(q: string): string | null {
   for (const [vista, terminos] of Object.entries(BUSQUEDA_POR_VISTA)) {
     const matchea = terminos.some(t =>
       t.startsWith(texto) || texto.startsWith(t) ||
-      t.split(/\s+/).some(palabraTermino => palabras.some(p => palabraTermino.startsWith(p) || p.startsWith(palabraTermino)))
+      // Palabra a palabra: las de 1-2 letras solo si son idénticas ("busco dj").
+      t.split(/\s+/).filter(w => !PALABRAS_DE_ENLACE.has(w)).some(palabraTermino => palabras.some(p =>
+        p === palabraTermino || (p.length >= 3 && palabraTermino.length >= 3 && (palabraTermino.startsWith(p) || p.startsWith(palabraTermino)))))
     );
     if (matchea) return vista;
   }
