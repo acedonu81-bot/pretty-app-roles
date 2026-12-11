@@ -35,6 +35,89 @@ function haceCuanto(iso: string): string {
 
 const DORADO = '#8B6A00';
 
+// 11 dic 2026: la fila plana pasa a banner azul (subrayado, círculo a mano y Xpeaky).
+const MUSICA = ['dj', 'grupo-musical', 'disco-movil'];
+
+/** Lo que dice Xpeaky en el bocadillo según lo que pidan. */
+export function fraseXpeaky(f: { tipo: string; servicio: string | null; creado: string; detalle: { evento?: string } | null }): string {
+  if (f.tipo === 'contacto') return '¡Ya están hablando!';
+  if (!haceCuanto(f.creado)) return 'Mira lo que andan pidiendo.';
+  if (f.tipo === 'oferta') return '¡Hay oferta nueva!';
+  const s = (f.servicio ?? '').toLowerCase();
+  if (s === 'mago') return '¡Se busca magia! ¿Quién saca el as?';
+  if (s === 'animador') return '¡Hace falta alguien que anime esto!';
+  const e = (f.detalle?.evento ?? '').toLowerCase();
+  const musica = MUSICA.includes(s);
+  if (e.includes('cumple')) return musica ? '¡Que alguien cumple años y quiere bailar!' : '¡Que alguien cumple años!';
+  if (e.includes('boda')) return musica ? '¡Que se casan! ¿Quién pone la música?' : '¡Que se casan!';
+  if (e.includes('comuni')) return '¡Hay comunión a la vista!';
+  if (e.includes('en casa')) return '¡Fiesta en casa! ¿Quién se apunta?';
+  return '¡Eh, mira! Un cliente buscando.';
+}
+
+/** "Alguien en Madrid busca"; pasadas 48 h, "pidió": no se da por abierta una solicitud vieja. */
+export function quienBusca(lugar: string | null, creado: string): string {
+  return `Alguien${lugar ? ` ${enLugar(lugar)}` : ''} ${haceCuanto(creado) ? 'busca' : 'pidió'}`;
+}
+
+// Safari e iPhone necesitan el vídeo HEVC para respetar la transparencia.
+function esWebKit(): boolean {
+  const ua = navigator.userAgent;
+  const ios = /iPad|iPhone|iPod/.test(ua) || (ua.includes('Mac') && 'ontouchend' in document);
+  return ios || /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(ua);
+}
+
+const reducirMovimiento = () => typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const Xpeaky = ({ frase, rota }: { frase: string; rota: boolean }) => {
+  const [enMarcha, setEnMarcha] = useState(false);
+  return (
+    <div className="mov-x" aria-hidden="true">
+      <div key={frase} className={`mov-globo${rota ? ' mov-cambia' : ''}`}>{frase}</div>
+      <div className="mov-muneco">
+        <img src="/xpeaky/xpeaky.png" alt="" width={120} height={120} style={{ opacity: enMarcha ? 0 : 1 }} />
+        {!reducirMovimiento() && (
+          <video src={esWebKit() ? '/xpeaky/xpeaky-saludo-hevc.mov' : '/xpeaky/xpeaky-saludo.webm'}
+            autoPlay muted loop playsInline onPlaying={() => setEnMarcha(true)} style={{ opacity: enMarcha ? 1 : 0 }} />
+        )}
+      </div>
+    </div>
+  );
+};
+
+const CSS = `
+.mov-banner{position:relative;display:flex;align-items:center;gap:16px;background:#024aee;color:#fff;border-radius:20px;padding:14px 16px 14px 26px;min-height:148px;overflow:hidden}
+.mov-lista{flex:1;min-width:0}
+.mov-fila{display:block;color:inherit;border-radius:10px}
+.mov-fila:focus-visible{outline:3px solid #FFD84D;outline-offset:3px}
+.mov-titular{display:block;font:800 22px/1.65 'Syne',sans-serif}
+.mov-marca{background:linear-gradient(#FFD84D,#FFD84D) no-repeat 0 50%/100% 100%;color:#0a0908;padding:0 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:movMarca .6s ease-out}
+.mov-aro{position:relative;display:inline-block;font:italic 400 33px/1 'Instrument Serif',serif;color:#FFD84D;padding:2px 13px;margin:0 2px;white-space:nowrap}
+.mov-aro svg{position:absolute;left:-4px;top:-4px;width:calc(100% + 8px);height:calc(100% + 8px);overflow:visible}
+.mov-aro path{fill:none;stroke:#FF6FA5;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:700;animation:movTraza .9s .35s ease-out backwards}
+.mov-pie{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px;font-size:13px;font-weight:600}
+.mov-boton{background:#fff;color:#024aee;border-radius:999px;padding:7px 17px;font-size:14px;font-weight:800}
+.mov-punto{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;margin-right:8px}
+.mov-x{display:flex;flex:none;align-items:center;gap:10px}
+.mov-globo{position:relative;display:flex;align-items:center;justify-content:center;width:210px;min-height:62px;padding:9px 14px;background:#fff;color:#0a0908;border-radius:18px;text-align:center;font:700 22px/1.1 'Caveat',cursive;animation:movGlobo .6s ease-out}
+.mov-globo.mov-cambia{animation:movCambia 5s ease-in-out both}
+.mov-pasa{animation:movPasa 5s ease-in-out both}
+.mov-globo::after{content:"";position:absolute;right:-10px;top:50%;margin-top:-10px;border:10px solid transparent;border-right:0;border-left-color:#fff}
+.mov-muneco{position:relative;width:120px;height:120px}
+.mov-muneco img,.mov-muneco video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@keyframes movMarca{from{background-size:0 100%}}
+@keyframes movTraza{from{stroke-dashoffset:700}}
+@keyframes movGlobo{from{opacity:0;transform:scale(.85)}}
+@keyframes movPasa{0%{opacity:0;transform:translateX(36px)}14%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-36px)}}
+@keyframes movCambia{0%{opacity:0;transform:scale(.85)}14%,86%{opacity:1;transform:none}100%{opacity:0;transform:scale(.85)}}
+@media(max-width:760px){
+.mov-banner{flex-direction:column;align-items:stretch;gap:6px;padding:16px}
+.mov-titular{font-size:18px}.mov-aro{font-size:27px}
+.mov-x{justify-content:flex-end}.mov-muneco{width:80px;height:80px}.mov-globo{font-size:19px;min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){.mov-marca,.mov-aro path,.mov-globo,.mov-globo.mov-cambia,.mov-pasa{animation:none}}
+`;
+
 // 11 dic 2026: pasadas 48 h la fila sigue, pero ya no se llama "Nueva".
 export function titulo(que: 'solicitud' | 'oferta', creado: string): string {
   if (!haceCuanto(creado)) return que === 'oferta' ? 'Oferta' : 'Solicitud';
@@ -95,63 +178,79 @@ const MovimientoReciente = () => {
   if (!filas.length) return null;
   const visibles = [filas[actual % filas.length]];
 
+  const f = visibles[0];
+  const servicio = f.servicio ? (ROLE_ES as Record<string, string>)[f.servicio] ?? f.servicio : 'un profesional';
+  const evento = f.detalle?.evento?.toLowerCase();
+  const lugar = f.lugar ? ` ${enLugar(f.lugar)}` : '';
+  const texto = f.tipo === 'oferta'
+    ? `${titulo('oferta', f.creado)} de organizador: ${servicio}${lugar}`
+    : f.tipo === 'contacto'
+      ? `${textoContacto(f)}${lugar}`
+      : `${quienBusca(f.lugar, f.creado)} ${servicioCorto(f.servicio)}${evento ? ` para ${articulo(evento)} ${evento}` : ''}`;
+  // La fila de contacto lleva los datos de la solicitud de esa clienta (1 dic 2026,
+  // antes salía dos veces): también se abre.
+  const clicable = f.tipo !== 'oferta';
+  // 5 dic 2026: en un contacto manda la última novedad, dicha como actualización, no como oferta nueva.
+  const cuando = f.tipo === 'contacto' && f.detalle?.actualizado && haceCuanto(f.detalle.actualizado)
+    ? `actualizado ${haceCuanto(f.detalle.actualizado)}`
+    : haceCuanto(f.creado);
+
+  const contenido = (
+    <>
+      <span className="mov-titular" title={f.detalle?.quien}>
+        {f.tipo === 'solicitud' ? (
+          <>
+            {quienBusca(f.lugar, f.creado)}{' '}
+            <span className="mov-marca">{servicioCorto(f.servicio)}</span>
+            {evento && (
+              <>
+                {` para ${articulo(evento)} `}
+                <span className="mov-aro">
+                  {evento}
+                  <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M178 12C140-2 40 0 12 18-8 36 30 57 108 56c70-1 100-18 84-36C182 8 130 3 70 7" />
+                  </svg>
+                </span>
+              </>
+            )}
+          </>
+        ) : texto}
+      </span>
+      <span className="mov-pie">
+        {clicable && <span className="mov-boton">Ver qué piden</span>}
+        {delMes >= 3 && <span><span className="mov-punto" />{delMes} solicitudes de clientes en el último mes</span>}
+        {cuando && <span style={{ opacity: 0.85 }}>{cuando}</span>}
+        {f.detalle?.quien && <span style={{ color: '#FFD84D' }}>({f.detalle.quien})</span>}
+      </span>
+    </>
+  );
+
   return (
     <section className="mb-6" aria-label="Movimiento reciente en XPEAK">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Instrument+Serif:ital@1&display=swap" />
+      <style>{CSS}</style>
       <div className="flex items-baseline justify-between gap-3">
-      <h2 className="mb-2 text-xs font-bold tracking-widest uppercase" style={{ color: DORADO }}>
-        Movimiento reciente
-        {delMes >= 3 && (
-          <span className="ml-2 font-semibold normal-case tracking-normal" style={{ color: 'rgba(10,9,8,0.6)' }}>
-            · {delMes} solicitudes de clientes en el último mes
-          </span>
-        )}
-      </h2>
-      <Link to="/dashboard?view=movimiento" onClick={() => { void logEvent('cta_click', location.pathname, 'movimiento ver_todo'); }}
-        className="mb-2 inline-flex flex-shrink-0 items-center text-[13px] font-bold hover:underline" style={{ color: DORADO }}>
-        Ver todo →
-      </Link>
+        <h2 className="mb-2 text-xs font-bold tracking-widest uppercase" style={{ color: DORADO }}>Movimiento reciente</h2>
+        <Link to="/dashboard?view=movimiento" onClick={() => { void logEvent('cta_click', location.pathname, 'movimiento ver_todo'); }}
+          className="mb-2 inline-flex flex-shrink-0 items-center text-[13px] font-bold hover:underline" style={{ color: DORADO }}>
+          Ver todo →
+        </Link>
       </div>
-      <ul className="flex flex-col gap-1.5">
-        {visibles.map((f, i) => {
-          const servicio = f.servicio ? (ROLE_ES as Record<string, string>)[f.servicio] ?? f.servicio : 'un profesional';
-          const texto = f.tipo === 'oferta'
-            ? `${titulo('oferta', f.creado)} de organizador: ${servicio}`
-            : f.tipo === 'contacto'
-              ? textoContacto(f)
-              : `${titulo('solicitud', f.creado)} de ${servicioCorto(f.servicio)}${f.detalle?.evento ? ` para ${articulo(f.detalle.evento)} ${f.detalle.evento.toLowerCase()}` : ''}`;
-          // La fila de contacto lleva los datos de la solicitud de esa clienta (1 dic 2026,
-          // antes salía dos veces): también se abre.
-          const clicable = f.tipo !== 'oferta';
-          const contenido = (
-            <>
-              <span className="h-2.5 w-2.5 flex-shrink-0 rounded-full motion-safe:[animation:ofertaParpadeo_1.3s_ease-in-out_infinite]" style={{ background: '#16a34a' }} />
-              <span className="min-w-0 flex-1 truncate" title={f.detalle?.quien}>
-                {texto}{f.lugar ? ` ${enLugar(f.lugar)}` : ''}
-                {f.detalle?.quien && <span className="ml-2 text-xs" style={{ color: DORADO }}>({f.detalle.quien})</span>}
-              </span>
-              {/* 5 dic 2026: en un contacto manda la última novedad, dicha como actualización, no como oferta nueva. */}
-              {f.tipo === 'contacto' && f.detalle?.actualizado && haceCuanto(f.detalle.actualizado)
-                ? <span className="flex-shrink-0 text-xs" style={{ color: '#1d4ed8' }}>actualizado {haceCuanto(f.detalle.actualizado)}</span>
-                : haceCuanto(f.creado) && <span className="flex-shrink-0 text-xs" style={{ color: 'rgba(10,9,8,0.6)' }}>{haceCuanto(f.creado)}</span>}
-              {clicable && <span className="flex-shrink-0 text-[13px] font-bold" style={{ color: DORADO }}>Ver qué piden →</span>}
-            </>
-          );
-          const estilo = { background: '#FBF3DD', border: '1px solid rgba(212,175,55,0.35)', color: '#0a0908' };
-          return (
-            <li key={`${f.tipo}-${f.creado}-${i}`} className="motion-safe:[animation:nuevoFundido_.35s_ease-out]">
-              {clicable ? (
-                <Link to="/dashboard?view=movimiento" onClick={() => { void logEvent('cta_click', location.pathname, 'movimiento ver_que_piden'); }}
-                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition hover:brightness-[.98] focus-visible:outline focus-visible:outline-2"
-                  style={estilo} aria-label={`Ver qué piden: ${texto}`}>
-                  {contenido}
-                </Link>
-              ) : (
-                <div className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm" style={estilo}>{contenido}</div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      <div className="mov-banner">
+        <ul className="mov-lista">
+          <li key={`${f.tipo}-${f.creado}-${actual}`} className={filas.length > 1 ? 'mov-pasa' : undefined}>
+            {clicable ? (
+              <Link to="/dashboard?view=movimiento" onClick={() => { void logEvent('cta_click', location.pathname, 'movimiento ver_que_piden'); }}
+                className="mov-fila" aria-label={`Ver qué piden: ${texto}`}>
+                {contenido}
+              </Link>
+            ) : (
+              <div className="mov-fila">{contenido}</div>
+            )}
+          </li>
+        </ul>
+        <Xpeaky frase={fraseXpeaky(f)} rota={filas.length > 1} />
+      </div>
     </section>
   );
 };

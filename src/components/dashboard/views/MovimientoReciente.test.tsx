@@ -18,13 +18,16 @@ describe('MovimientoReciente', () => {
 
   it('una sola fila, Ver qué piden y Ver todo llevan a la página (los datos ya vienen recortados)', async () => {
     render(<MemoryRouter><MovimientoReciente /></MemoryRouter>);
-    expect(await screen.findByText(/Nueva solicitud de DJ para una boda en Benicassim/)).toBeTruthy();
+    expect(await screen.findByRole('link', { name: 'Ver qué piden: Alguien en Benicassim busca DJ para una boda' })).toBeTruthy();
+    expect(screen.getByText('¡Que se casan! ¿Quién pone la música?')).toBeTruthy();
     expect(document.querySelectorAll('section li')).toHaveLength(1);
     expect(screen.queryByText(/Cliente y DJ ya están hablando/)).toBeNull();
     expect(screen.getByRole('link', { name: /Ver todo/ }).getAttribute('href')).toBe('/dashboard?view=movimiento');
     expect(screen.getByRole('link', { name: /Ver qué piden/ }).getAttribute('href')).toBe('/dashboard?view=movimiento');
     expect(screen.queryByRole('dialog')).toBeNull();
-    expect(document.body.textContent).not.toMatch(/antes que|@|Maria/);
+    const visible = document.body.cloneNode(true) as HTMLElement;
+    visible.querySelectorAll('style').forEach(e => e.remove());
+    expect(visible.textContent).not.toMatch(/antes que|@|Maria/);
   });
 
   it('rota entre las últimas cada 5 s, salvo con reducir movimiento', async () => {
@@ -78,5 +81,24 @@ describe('titulo (11 dic 2026: "Nueva" solo 48 h)', () => {
     const { titulo } = await import('./MovimientoReciente');
     expect(titulo('solicitud', hace(49))).toBe('Solicitud');
     expect(titulo('oferta', hace(200))).toBe('Oferta');
+  });
+});
+
+describe('banner (11 dic 2026)', () => {
+  const ahora = new Date().toISOString();
+  const vieja = new Date(Date.now() - 49 * 3_600_000).toISOString();
+  it('"busca" mientras es reciente y "pidió" pasadas 48 h', async () => {
+    const { quienBusca } = await import('./MovimientoReciente');
+    expect(quienBusca('Madrid', ahora)).toBe('Alguien en Madrid busca');
+    expect(quienBusca('Cerca de Getafe', vieja)).toBe('Alguien cerca de Getafe pidió');
+    expect(quienBusca(null, ahora)).toBe('Alguien busca');
+  });
+  it('Xpeaky no da por hecho que haya niños ni que se quiera música', async () => {
+    const { fraseXpeaky } = await import('./MovimientoReciente');
+    const f = (servicio: string, evento: string, creado = ahora) => fraseXpeaky({ tipo: 'solicitud', servicio, creado, detalle: { evento } });
+    expect(f('mago', 'Cumpleaños')).toBe('¡Se busca magia! ¿Quién saca el as?');
+    expect(f('catering', 'Boda')).toBe('¡Que se casan!');
+    expect(f('disco-movil', 'Cumpleaños')).toBe('¡Que alguien cumple años y quiere bailar!');
+    expect(f('dj', 'Boda', vieja)).toBe('Mira lo que andan pidiendo.');
   });
 });
