@@ -13,6 +13,11 @@ describe('apareceEnRol', () => {
     expect(apareceEnRol({ role: 'staff', roles: ['staff', 'azafata'] }, ['azafata'])).toBe(true);
     expect(apareceEnRol({ role: 'dj', roles: ['dj', 'disco-movil'] }, ['disco-movil'])).toBe(true);
   });
+  it('disco móvil que además marca DJ sale como DJ aunque tenga muchos oficios', () => {
+    const p = { role: 'disco-movil', roles: ['disco-movil', 'dj', 'speaker', 'animador', 'event_manager', 'staff'] };
+    expect(apareceEnRol(p, ['dj'])).toBe(true);
+    expect(apareceEnRol(p, ['animador'])).toBe(false);
+  });
   it('sin roles adicionales solo cuenta el principal', () => {
     expect(apareceEnRol({ role: 'dj', roles: [] }, ['makeup'])).toBe(false);
     expect(apareceEnRol({ role: 'makeup', roles: null }, ['makeup'])).toBe(true);

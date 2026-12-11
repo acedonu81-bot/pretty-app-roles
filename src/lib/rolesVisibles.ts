@@ -15,6 +15,9 @@ export function apareceEnRol(
 ): boolean {
   if (p.role && rolesBuscados.includes(p.role)) return true;
   const roles = p.roles ?? [];
+  // Disco móvil que además marca DJ es un DJ, tenga los oficios que tenga (11 dic
+  // 2026: DJ Hich, GGDEEJAYS y Misterdj.es no salían en la página de DJs de Madrid).
+  if (p.role === 'disco-movil' && roles.includes('dj') && rolesBuscados.includes('dj')) return true;
   if (roles.length > MAX_ROLES_CON_ADICIONALES) return false;
   return roles.some(r => rolesBuscados.includes(r));
 }
