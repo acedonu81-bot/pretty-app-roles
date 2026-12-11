@@ -63,7 +63,7 @@ export default function AdminBandejaXpeak({ onSinLeer }: { onSinLeer?: (n: numbe
   const [buscando, setBuscando] = useState(false);
   const [q, setQ] = useState('');
   const [resultados, setResultados] = useState<Destino[]>([]);
-  const finRef = useRef<HTMLDivElement>(null);
+  const hiloRef = useRef<HTMLDivElement>(null);
 
   const cargarConvs = useCallback(async () => {
     const { data, error: e } = await rpc('admin_xpeak_conversaciones');
@@ -91,7 +91,13 @@ export default function AdminBandejaXpeak({ onSinLeer }: { onSinLeer?: (n: numbe
     return () => clearInterval(t);
   }, [activa, cargarHilo, cargarConvs]);
 
-  useEffect(() => { finRef.current?.scrollIntoView({ block: 'end' }); }, [mensajes]);
+  // Solo baja el hilo, y solo si hay mensaje nuevo. scrollIntoView movía la página
+  // entera en cada recarga (20 s) y te sacaba de la caja mientras escribías.
+  const ultimoId = mensajes[mensajes.length - 1]?.id;
+  useEffect(() => {
+    const hilo = hiloRef.current;
+    if (hilo) hilo.scrollTop = hilo.scrollHeight;
+  }, [ultimoId]);
 
   useEffect(() => {
     if (!buscando || q.trim().length < 2) { setResultados([]); return; }
@@ -212,7 +218,7 @@ export default function AdminBandejaXpeak({ onSinLeer }: { onSinLeer?: (n: numbe
               <b className="text-sm" style={{ color: '#111' }}>{nombreDestino || 'Sin nombre'}</b>
               <span className="text-xs" style={{ color: '#6b7280' }}>{activa?.rol ?? nuevo?.role ?? ''}</span>
             </div>
-            <div className="flex-1 overflow-y-auto px-4 py-3 space-y-2" style={{ maxHeight: 480, background: '#FFFDF7' }}>
+            <div ref={hiloRef} className="flex-1 overflow-y-auto px-4 py-3 space-y-2" style={{ maxHeight: 480, background: '#FFFDF7' }}>
               {nuevo && <p className="text-xs text-center" style={{ color: '#6b7280' }}>Conversación nueva. El primer mensaje la abre.</p>}
               {mensajes.map(m => (
                 <div key={m.id} className={`flex ${m.de_xpeak ? 'justify-end' : 'justify-start'}`}>
@@ -233,14 +239,16 @@ export default function AdminBandejaXpeak({ onSinLeer }: { onSinLeer?: (n: numbe
                   </div>
                 </div>
               ))}
-              <div ref={finRef} />
             </div>
             <div className="flex items-end gap-2 px-3 py-3 border-t" style={{ borderColor: 'rgba(0,0,0,0.06)' }}>
-              <textarea value={texto} onChange={e => setTexto(e.target.value)} rows={2} maxLength={4000}
-                placeholder="Escribe como XPEAK…"
-                onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) enviar(); }}
-                className="flex-1 resize-none rounded-xl border px-3 py-2 text-sm outline-none"
-                style={{ borderColor: 'rgba(0,0,0,0.12)' }} />
+              {/* La caja crece con el texto: una copia invisible marca la altura. */}
+              <div className="grid flex-1 min-w-0 max-h-60 overflow-y-auto rounded-xl border bg-white" style={{ borderColor: 'rgba(0,0,0,0.12)' }}>
+                <div aria-hidden className="invisible whitespace-pre-wrap break-words px-3 py-2 text-sm [grid-area:1/1] min-h-[4.75rem]">{texto + ' '}</div>
+                <textarea value={texto} onChange={e => setTexto(e.target.value)} rows={1} maxLength={4000}
+                  placeholder="Escribe como XPEAK…"
+                  onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) enviar(); }}
+                  className="resize-none overflow-hidden bg-transparent px-3 py-2 text-sm outline-none [grid-area:1/1]" />
+              </div>
               <button onClick={enviar} disabled={!texto.trim() || enviando}
                 className="flex items-center gap-1 rounded-xl px-3 py-2 text-sm font-bold disabled:opacity-40"
                 style={{ background: '#D4AF37', color: '#1f2937' }}>
