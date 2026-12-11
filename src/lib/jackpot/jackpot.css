@@ -1,0 +1,67 @@
+/* Tragaperras de cobros nuevos para los admin (11 dic 2026). Todo colgado de
+   .xpk-jackpot para que nada se cuele en el resto de la app. */
+.xpk-jackpot { position:fixed; inset:0; z-index:2147483000; overflow:hidden; background:rgba(10,6,20,0); transition:background .4s; font-family:Inter, system-ui, -apple-system, sans-serif; }
+.xpk-jackpot * { box-sizing:border-box; }
+.xpk-jackpot.oscura { background:rgba(10,6,20,.55); }
+.xpk-jackpot .escala { position:absolute; left:50%; top:50%; width:0; height:0; }
+.xpk-jackpot button { font:inherit; font-weight:700; border:0; border-radius:10px; padding:10px 14px; cursor:pointer; background:#111; color:#fff; }
+.xpk-jackpot button.sec { background:#e5e7eb; color:#111; }
+.xpk-jackpot button.cerrar { position:absolute; right:14px; top:calc(14px + env(safe-area-inset-top, 0px)); width:40px; height:40px; border-radius:50%; padding:0; background:#fff; color:#111; font-size:22px; line-height:40px; z-index:30; }
+.xpk-jackpot .maquina { position:absolute; left:50%; top:50%; width:300px; margin-left:-150px; margin-top:-262px; cursor:pointer; user-select:none; }
+.xpk-jackpot .marquesina { position:relative; height:78px; border-radius:46px 46px 10px 10px; background:linear-gradient(#7f1d1d,#450a0a); border:4px solid #e5e7eb; box-shadow:inset 0 0 0 3px #9ca3af, 0 6px 0 #1f2937; display:grid; place-items:center; overflow:hidden; }
+.xpk-jackpot .marquesina .rotulo-m { font-weight:900; font-size:30px; letter-spacing:4px; background:linear-gradient(#fef9c3,#facc15 50%,#b45309); -webkit-background-clip:text; color:transparent; filter:drop-shadow(0 2px 0 #451a03); line-height:1; text-align:center; }
+.xpk-jackpot .marquesina .sub { display:block; font-size:10px; letter-spacing:3px; color:#fde68a; -webkit-text-fill-color:#fde68a; margin-top:4px; }
+.xpk-jackpot .bombillas { position:absolute; left:14px; right:14px; display:flex; justify-content:space-between; }
+.xpk-jackpot .bombillas.arriba { top:5px; }
+.xpk-jackpot .bombillas.abajo { bottom:5px; }
+.xpk-jackpot .bombilla { width:7px; height:7px; border-radius:50%; background:#78350f; }
+.xpk-jackpot .bombilla.on { background:#fef08a; box-shadow:0 0 6px 2px #facc15; }
+.xpk-jackpot .maquina.premio .bombilla.on { background:#fff; box-shadow:0 0 8px 3px #f472b6; }
+.xpk-jackpot .cuerpo { position:relative; margin-top:6px; padding:16px 17px 14px; border-radius:14px; background:linear-gradient(100deg,#991b1b 0%,#dc2626 35%,#ef4444 48%,#b91c1c 70%,#7f1d1d 100%); border:4px solid #d1d5db; box-shadow:inset 0 2px 0 rgba(255,255,255,.35), 0 10px 0 #1f2937, 0 24px 40px rgba(0,0,0,.35); }
+.xpk-jackpot .ventana { position:relative; display:flex; gap:6px; padding:8px; border-radius:12px; background:#111; box-shadow:inset 0 0 0 3px #9ca3af, inset 0 0 0 6px #374151; }
+.xpk-jackpot .rodillo { position:relative; flex:1; height:150px; background:#fff; border-radius:6px; overflow:hidden; }
+.xpk-jackpot .rodillo::after { content:""; position:absolute; inset:0; background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0) 32%,rgba(0,0,0,0) 68%,rgba(0,0,0,.6)); pointer-events:none; }
+.xpk-jackpot .rodillo.gira .tira { filter:blur(2.2px); }
+.xpk-jackpot .tira { position:absolute; left:0; right:0; top:0; will-change:transform; }
+.xpk-jackpot .celda { height:80px; display:grid; place-items:center; }
+.xpk-jackpot .cristal { position:absolute; inset:8px; border-radius:6px; background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,0) 38%); pointer-events:none; }
+.xpk-jackpot .linea { position:absolute; left:2px; right:2px; top:50%; height:2px; background:rgba(239,68,68,.85); box-shadow:0 0 6px #ef4444; pointer-events:none; }
+.xpk-jackpot .linea::before, .xpk-jackpot .linea::after { content:""; position:absolute; top:-6px; border:7px solid transparent; }
+.xpk-jackpot .linea::before { left:-6px; border-left-color:#facc15; }
+.xpk-jackpot .linea::after { right:-6px; border-right-color:#facc15; }
+.xpk-jackpot .s-x { position:relative; width:62px; height:62px; }
+.xpk-jackpot .s-x img { width:100%; height:100%; }
+.xpk-jackpot .gafas { position:absolute; left:22%; top:30%; width:56%; }
+.xpk-jackpot .s-7 { font-size:58px; font-weight:900; color:#dc2626; -webkit-text-stroke:2px #facc15; font-style:italic; line-height:1; }
+.xpk-jackpot .s-bar { background:#111; color:#fff; font-weight:900; font-size:18px; padding:8px 8px; border-radius:6px; border:3px solid #facc15; letter-spacing:1px; }
+.xpk-jackpot .s-euro { width:56px; height:56px; border-radius:50%; display:grid; place-items:center; font-weight:900; font-size:30px; color:#78350f; background:radial-gradient(circle at 35% 30%,#fffbeb,#facc15 45%,#b45309); border:3px solid #92400e; }
+.xpk-jackpot .celda.gana { animation:xpk-late .35s ease-in-out infinite alternate; }
+@keyframes xpk-late { to { transform:scale(1.15); filter:drop-shadow(0 0 10px #facc15); } }
+.xpk-jackpot .led { margin-top:12px; height:44px; border-radius:8px; background:#0a0a0a; border:3px solid #4b5563; display:grid; place-items:center; font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:22px; font-weight:800; letter-spacing:2px; color:#ff4d2e; text-shadow:0 0 8px rgba(255,77,46,.8); overflow:hidden; white-space:nowrap; }
+.xpk-jackpot .led.verde { color:#4ade80; text-shadow:0 0 8px rgba(74,222,128,.8); }
+.xpk-jackpot .placa { margin-top:8px; text-align:center; font-size:11px; font-weight:800; letter-spacing:1.5px; color:#fde68a; min-height:28px; }
+.xpk-jackpot .boca { margin:6px auto 0; width:96px; height:18px; border-radius:9px; background:#0a0a0a; box-shadow:0 0 0 4px #9ca3af, inset 0 4px 6px rgba(0,0,0,.8); }
+.xpk-jackpot .bandeja { position:relative; margin:-2px auto 0; width:252px; height:44px; border-radius:0 0 22px 22px; background:linear-gradient(#e5e7eb,#6b7280); box-shadow:0 8px 16px rgba(0,0,0,.35); }
+.xpk-jackpot .bandeja .hueco { position:absolute; left:10px; right:10px; top:4px; bottom:8px; border-radius:0 0 16px 16px; background:linear-gradient(#111,#374151); }
+.xpk-jackpot .palanca { position:absolute; left:calc(100% + 22px); top:200px; width:0; height:0; }
+.xpk-jackpot .soporte { position:absolute; left:-28px; top:-18px; width:28px; height:36px; border-radius:0 8px 8px 0; background:linear-gradient(#e5e7eb,#6b7280); }
+.xpk-jackpot .pivote { position:absolute; left:-15px; top:-15px; width:30px; height:30px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#fff,#9ca3af 60%,#374151); z-index:2; }
+.xpk-jackpot .palo { position:absolute; left:-5px; bottom:0; width:10px; height:118px; transform-origin:50% 100%; border-radius:5px; background:linear-gradient(90deg,#6b7280,#f9fafb 45%,#9ca3af); }
+.xpk-jackpot .bola { position:absolute; left:-19px; top:-137px; width:38px; height:38px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fecaca,#ef4444 45%,#7f1d1d); box-shadow:0 4px 8px rgba(0,0,0,.35); z-index:3; }
+.xpk-jackpot .bola.invita { animation:xpk-invita .6s ease-in-out infinite alternate; }
+@keyframes xpk-invita { to { transform:translateY(10px); } }
+.xpk-jackpot .pista { position:absolute; left:26px; top:-150px; background:#facc15; color:#111; font-weight:900; font-size:13px; padding:6px 10px; border-radius:10px; white-space:nowrap; animation:xpk-invita .6s ease-in-out infinite alternate; box-shadow:0 4px 10px rgba(0,0,0,.25); }
+.xpk-jackpot .pista::before { content:""; position:absolute; left:-12px; top:8px; border:7px solid transparent; border-right-color:#facc15; }
+.xpk-jackpot .acciones { display:flex; gap:10px; justify-content:center; margin-top:16px; opacity:0; transition:opacity .3s; pointer-events:none; }
+.xpk-jackpot .acciones.ver { opacity:1; pointer-events:auto; }
+.xpk-jackpot .acciones .oro { background:linear-gradient(#fde047,#f59e0b); color:#451a03; box-shadow:0 4px 0 #92400e; font-size:16px; padding:12px 22px; }
+.xpk-jackpot .moneda { position:absolute; left:0; top:0; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-weight:900; font-size:12px; color:#78350f; background:radial-gradient(circle at 35% 30%,#fffbeb,#facc15 45%,#b45309); border:2px solid #92400e; box-shadow:inset 0 0 0 2px rgba(255,255,255,.35); will-change:transform; z-index:20; }
+.xpk-jackpot .billete { position:absolute; width:86px; height:44px; z-index:19; }
+
+@media (max-width:500px) {
+  .xpk-jackpot .pista { left:-62px; top:-182px; }
+  .xpk-jackpot .pista::before { display:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xpk-jackpot .bola.invita, .xpk-jackpot .pista, .xpk-jackpot .celda.gana { animation:none; }
+}

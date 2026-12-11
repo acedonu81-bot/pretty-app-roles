@@ -8,7 +8,7 @@ import { isNative } from '@/lib/capacitor';
 import { useDashboardBadges, EVENTO_AVISOS_MENSAJES } from '@/hooks/useDashboardBadges';
 import GigWonPopup from '@/components/GigWonPopup';
 import { useIsAdmin } from '@/hooks/useIsAdmin';
-import { useAvisoCobros } from '@/hooks/useAvisoCobros';
+import { useAvisoCobros, useJackpotCobro } from '@/hooks/useAvisoCobros';
 import BilletesEuro from './BilletesEuro';
 
 interface RealNotif { id: string; type: string; title: string; body: string | null; link: string | null; is_read: boolean; created_at: string; }
@@ -44,6 +44,7 @@ const DashboardTopbar = ({ onMenuToggle, isMobile, onSearch, searchQuery = '', o
   // En móvil el menú va plegado: los billetes del admin se ven en la barra de arriba.
   const { isAdmin } = useIsAdmin();
   const { hayCobro } = useAvisoCobros(isAdmin);
+  useJackpotCobro(isAdmin);
   // En móvil el campo de texto competía por ancho con logo, menú, campana y
   // avatar y el placeholder se cortaba a mitad de palabra ("Q" + letra suelta
   // reportado por el usuario). En vez de seguir acortando texto: solo lupa
