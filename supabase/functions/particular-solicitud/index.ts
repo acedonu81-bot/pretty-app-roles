@@ -440,7 +440,7 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
   // Premium de la zona que va al final por no contestar: se le avisa (3 dic 2026).
   let sinPrioridad: string[] = [];
   // Reparto escalonado (4 dic 2026, ficha XDS 77,0): los que esperan su turno de
-  // los 30 min y los suplentes del relevo van a reparto_cola.
+  // detrás del Premium y los suplentes del relevo van a reparto_cola.
   type EnCola = { user_id: string; display_name: string; role: string; tipo: 'diferido' | 'suplente'; orden: number; escaparate: boolean };
   let cola: EnCola[] = [];
   const escalonado = await interruptor(admin, 'reparto_premium_relevo');
@@ -509,7 +509,7 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
     const comoDest = (p: Perfil) => ({ user_id: p.user_id, display_name: p.display_name, role: oficioPedido(p, roles) ?? p.role });
     destinatarios = finales.map(comoDest);
     if (elegidos.length) {
-      // Con Premium, los sin plan (que solo la ven) también esperan los 30 min.
+      // Con Premium, los sin plan (que solo la ven) también esperan.
       const diferidos = plan.diferidos.length ? [...plan.diferidos, ...vitrina.map(v => v.user_id)] : [];
       cola = [
         ...diferidos.map((id, i) => ({ ...comoDest(porId.get(id)!), tipo: 'diferido' as const, orden: i, escaparate: sinPlan.has(id) })),
@@ -564,7 +564,7 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
   };
   // Al admin le decimos a quién ha ido (o que a nadie) para saber si moverla.
   const reparto = [...destinatarios.map(p => p.display_name || 'profesional'),
-    ...cola.filter(c => c.tipo === 'diferido').map(c => `${c.display_name || 'profesional'} (a los 30 min)`)];
+    ...cola.filter(c => c.tipo === 'diferido').map(c => `${c.display_name || 'profesional'} (a las 2 h)`)];
   // Su Instagram real (tabla privada redes_profesional, clave de servicio) para pincharlo desde el aviso.
   const redesPorUsuario = new Map<string, string | null>();
   if (destinatarios.length) {

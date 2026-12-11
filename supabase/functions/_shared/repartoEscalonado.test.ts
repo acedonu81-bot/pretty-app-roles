@@ -1,11 +1,11 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-import { decidirRelevo, planReparto, PLAZO_RELEVO_MS, FIN_RELEVOS_MS, type EstadoSolicitud, type FilaSolicitud } from './repartoEscalonado';
+import { decidirRelevo, planReparto, todosHanDichoQueNo, VENTAJA_PREMIUM_MS, PLAZO_RELEVO_MS, FIN_RELEVOS_MS, type EstadoSolicitud, type FilaSolicitud } from './repartoEscalonado';
 
 const e = (id: string, premium = false) => ({ user_id: id, premium });
 
 describe('planReparto', () => {
-  it('con Premium: él ahora, el resto de los 5 a los 30 min y los demás de suplentes', () => {
+  it('con Premium: él ahora, el resto de los 5 después y los demás de suplentes', () => {
     const p = planReparto([e('P', true), e('a'), e('b'), e('c'), e('d'), e('s1'), e('s2')], true);
     expect(p).toEqual({ ahora: ['P'], diferidos: ['a', 'b', 'c', 'd'], suplentes: ['s1', 's2'] });
   });
@@ -69,7 +69,7 @@ describe('decidirRelevo', () => {
     expect(r).toEqual({ relevar: ['3', '4'], entran: 2 });
   });
 
-  it('los que esperan su turno de los 30 min cuentan como hueco ocupado', () => {
+  it('los que van detrás del Premium cuentan como hueco ocupado', () => {
     const r = decidirRelevo(estado([fila('P', 'disponible')], { diferidosPendientes: 4, ahora: T0 + 10 * 60_000 }));
     expect(r).toMatchObject({ relevar: [], entran: 0 });
   });
@@ -79,5 +79,18 @@ describe('decidirRelevo', () => {
     expect(decidirRelevo(estado(f, { contesto: true })).entran).toBe(0);
     expect(decidirRelevo(estado(f, { cerrada: true })).entran).toBe(0);
     expect(decidirRelevo(estado(f, { ahora: T0 + FIN_RELEVOS_MS + 1 })).entran).toBe(0);
+  });
+});
+
+describe('ventaja Premium', () => {
+  it('dura 2 horas', () => {
+    expect(VENTAJA_PREMIUM_MS).toBe(2 * 3_600_000);
+  });
+
+  it('si el Premium dice que no puede, los demás no esperan', () => {
+    expect(todosHanDichoQueNo([fila('P', 'rejected')])).toBe(true);
+    expect(todosHanDichoQueNo([fila('P', 'pending')])).toBe(false);
+    expect(todosHanDichoQueNo([fila('P', 'rejected'), fila('Q', 'disponible')])).toBe(false);
+    expect(todosHanDichoQueNo([])).toBe(false);
   });
 });

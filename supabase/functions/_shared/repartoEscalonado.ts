@@ -3,16 +3,18 @@
 // particular-solicitud (al crear) y particular-reparto (cron).
 //
 // - Máximo 5 profesionales que pueden contestar.
-// - Minuto 0: solo el Premium. A los 30 min, los demás hasta completar 5.
-// - Si el cliente pulsa "Me interesa" al Premium antes de esos 30 min, a los
-//   demás no les llega.
+// - Minuto 0: solo el Premium. A las 2 h (antes 30 min; 11 dic 2026), los demás
+//   hasta completar 5, y su correo les dice que un Premium la recibió antes.
+// - Si el cliente pulsa "Me interesa" al Premium antes de esas 2 h, a los
+//   demás no les llega. Si el Premium dice que no puede, salen ya.
+// - El plazo no se escribe en textos para usuarios: así se puede cambiar.
 // - Relevo: el que no contesta en 2 h pierde el hueco y entra el siguiente.
 //   El reloj corre también de noche (Daniel, 4 dic).
 // Con el interruptor 'reparto_premium_relevo' apagado, todo sale a la vez y
 // sin relevo, como antes.
 
 export const MAX_ACTIVOS = 5;
-export const VENTAJA_PREMIUM_MS = 30 * 60_000;
+export const VENTAJA_PREMIUM_MS = 2 * 3_600_000;
 export const PLAZO_RELEVO_MS = 2 * 3_600_000;
 /** Pasado esto ya no se buscan relevos: el cliente ya tiene la comparativa o se ha ido. */
 export const FIN_RELEVOS_MS = 48 * 3_600_000;
@@ -23,7 +25,7 @@ export interface Elegido { user_id: string; premium: boolean }
 
 export interface Plan {
   ahora: string[];     // se le manda ya
-  diferidos: string[]; // a los 30 min (solo si hay Premium)
+  diferidos: string[]; // pasada la ventaja (solo si hay Premium)
   suplentes: string[]; // por orden, para los relevos
 }
 
@@ -58,11 +60,17 @@ export interface EstadoSolicitud {
   ahora: number;
   contesto: boolean;       // el cliente ya escribió o pulsó un botón a alguien
   cerrada: boolean;        // "ya lo tengo resuelto" o acuerdo cerrado
-  diferidosPendientes: number; // los que aún esperan su turno de los 30 min
+  diferidosPendientes: number; // los que esperan detrás del Premium o acaban de entrar
   quedanSuplentes: number;
 }
 
 export type Relevo = { relevar: string[]; entran: number } | { relevar: []; entran: 0; motivo: string };
+
+/** Todos los que podían contestar han dicho que no: no tiene sentido que el resto siga esperando. */
+export function todosHanDichoQueNo(filas: { status: string; escaparate?: boolean }[]): boolean {
+  const pueden = filas.filter(f => !f.escaparate);
+  return pueden.length > 0 && pueden.every(f => f.status === 'rejected');
+}
 
 /** Quién pierde el hueco por no contestar en 2 h y cuántos suplentes entran. */
 export function decidirRelevo(e: EstadoSolicitud): Relevo {
@@ -72,7 +80,7 @@ export function decidirRelevo(e: EstadoSolicitud): Relevo {
   const conPro = e.filas.filter(f => f.professional_user_id);
   const caducadas = conPro.filter(f => f.status === 'pending' && e.ahora - new Date(f.created_at).getTime() >= PLAZO_RELEVO_MS);
   const vivas = conPro.filter(f => f.status === 'pending' || f.status === 'disponible').length;
-  // Huecos libres (alguien dijo que no) contando los que aún esperan su turno de los 30 min.
+  // Huecos libres (alguien dijo que no) contando los que van detrás del Premium.
   const libres = Math.max(0, MAX_ACTIVOS - vivas - e.diferidosPendientes);
   const porLibres = Math.min(libres, e.quedanSuplentes);
   // Al que no contesta solo se le quita si hay quien le sustituya: mejor tarde

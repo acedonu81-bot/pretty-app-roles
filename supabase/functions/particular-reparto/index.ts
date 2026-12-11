@@ -1,11 +1,11 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { esLlamadaInterna, noAutorizado } from '../_shared/soloInterno.ts';
-import { decidirRelevo, FIN_RELEVOS_MS } from '../_shared/repartoEscalonado.ts';
+import { decidirRelevo, todosHanDichoQueNo, FIN_RELEVOS_MS } from '../_shared/repartoEscalonado.ts';
 
 // Reparto escalonado de solicitudes de particulares (4 dic 2026, ficha XDS 77,0).
 // Lo lanza el cron cada 5 min, de día y de noche:
-//   1. A los 30 min manda la solicitud a los que esperaban detrás del Premium,
+//   1. A las 2 h (o antes si el Premium dice que no) manda la solicitud a los que esperaban detrás del Premium,
 //      salvo que el cliente ya le haya dicho algo al Premium (botón o chat).
 //   2. Relevo: quien no contesta en 2 h deja el hueco al siguiente suplente, y
 //      el hueco de quien dice que no se llena sin esperar.
@@ -78,12 +78,13 @@ async function procesar(admin: any, url: string, key: string, filas: Fila[], col
   const contesto = await clienteContesto(admin, cliente, pros, new Date(creada).toISOString());
   const pasos: string[] = [];
 
-  // 1. Los que esperaban los 30 min detrás del Premium.
+  // 1. Los que esperaban detrás del Premium.
   const diferidos = cola.filter(c => c.tipo === 'diferido');
-  const tocan = diferidos.filter(c => !activo || !c.enviar_en || new Date(c.enviar_en).getTime() <= ahora);
+  const premiumNoPuede = todosHanDichoQueNo(filas);
+  const tocan = diferidos.filter(c => !activo || premiumNoPuede || !c.enviar_en || new Date(c.enviar_en).getTime() <= ahora);
   if (tocan.length) {
     if (cerrada || (activo && contesto)) {
-      // "Me interesa" al Premium (o lo cerró) antes de los 30 min: a los demás no les llega.
+      // "Me interesa" al Premium (o lo cerró) antes de que salieran: a los demás no les llega.
       await admin.from('reparto_cola').delete().in('id', tocan.map(c => c.id));
       pasos.push(`diferidos descartados ${tocan.length} (${cerrada ? 'cerrada' : 'ya habla con el Premium'})`);
     } else {
@@ -104,7 +105,9 @@ async function procesar(admin: any, url: string, key: string, filas: Fila[], col
   const r = decidirRelevo({
     filas: filas.filter(f => !f.escaparate),
     creada, ahora, contesto, cerrada,
-    diferidosPendientes: diferidos.filter(c => !c.escaparate).length - tocan.filter(c => !c.escaparate).length,
+    // También los que acaban de entrar en este pase: aún no están en `filas` y, sin
+    // contarlos, se metían además suplentes y la solicitud pasaba de 5.
+    diferidosPendientes: diferidos.filter(c => !c.escaparate).length,
     quedanSuplentes: suplentes.length,
   });
   if ('motivo' in r) {
@@ -193,6 +196,7 @@ async function entrar(admin: any, url: string, key: string, quienes: EnCola[]): 
         agreed_price: null,
         solo_con_plan: c.escaparate,
         premium: false,
+        tras_premium: c.tipo === 'diferido',
       },
     }),
   }).catch(err => console.warn('[particular-reparto] email', err))));

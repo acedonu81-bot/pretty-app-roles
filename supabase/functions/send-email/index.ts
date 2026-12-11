@@ -2163,6 +2163,10 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         // Solicitudes de particulares (2 dic 2026): Premium va primero en el reparto.
         ? `<p style="background:#FBF3DD;border-radius:8px;padding:10px 14px;color:#8B6A00;font-size:13px;font-weight:700;line-height:1.6;margin:0 0 16px">Eres Premium: tienes prioridad en las solicitudes de tu zona, así que eres de los primeros profesionales a los que les llega.</p>`
         : ''}
+      ${d.tras_premium === true
+        // 11 dic 2026: que se vea lo que se gana con Premium. Sin decir cuánto antes.
+        ? `<p style="background:#FBF3DD;border-radius:8px;padding:10px 14px;color:#8B6A00;font-size:13px;font-weight:700;line-height:1.6;margin:0 0 16px">Un profesional Premium ha recibido esta solicitud antes que tú. <a href="https://xpeak.es/dashboard?view=subscription" style="color:#8B6A00;text-decoration:underline">Con Premium te llegan primero</a>.</p>`
+        : ''}
       ${rows([
         ['Solicitante', d.requester_name],
         ['Fecha', d.event_date],
