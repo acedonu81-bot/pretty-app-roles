@@ -49,6 +49,20 @@ const hora = (iso: string) => {
     : d.toLocaleString('es-ES', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
 };
 
+// Cada persona con su color, siempre el mismo.
+const COLORES = ['#0891B2', '#F43F5E', '#0D9488', '#EA580C', '#0284C7', '#D97706'];
+const colorDe = (id: string) => COLORES[[...id].reduce((s, c) => s + c.charCodeAt(0), 0) % COLORES.length];
+
+function Avatar({ id, nombre, foto }: { id: string; nombre: string; foto?: string | null }) {
+  const color = colorDe(id);
+  return (
+    <span aria-hidden className="grid h-10 w-10 flex-shrink-0 place-items-center overflow-hidden rounded-full text-base font-black text-white"
+      style={{ background: color, boxShadow: `0 0 0 2px #fff, 0 0 0 4px ${color}55` }}>
+      {foto ? <img src={foto} alt="" className="h-full w-full object-cover" /> : (nombre.trim()[0] ?? '?').toUpperCase()}
+    </span>
+  );
+}
+
 // bind: sin él, rpc pierde su `this` y cada llamada revienta antes de salir.
 const rpc = supabase.rpc.bind(supabase) as any;
 
@@ -145,13 +159,16 @@ export default function AdminBandejaXpeak({ onSinLeer }: { onSinLeer?: (n: numbe
   const enHilo = !!(activa || nuevo);
 
   return (
-    <div className="rounded-2xl bg-white border overflow-hidden grid md:grid-cols-[300px_1fr]" style={{ borderColor: 'rgba(0,0,0,0.08)', minHeight: 480 }}>
+    <div className="rounded-3xl bg-white border-2 overflow-hidden grid md:grid-cols-[300px_1fr]" style={{ borderColor: '#67D3DF', minHeight: 480, boxShadow: '0 18px 40px -18px rgba(8,145,178,0.5)' }}>
       {/* Lista */}
       <div className={`${enHilo ? 'hidden md:flex' : 'flex'} flex-col border-r`} style={{ borderColor: 'rgba(0,0,0,0.08)' }}>
-        <div className="flex items-center justify-between px-4 py-3 border-b" style={{ borderColor: 'rgba(0,0,0,0.06)' }}>
-          <p className="text-sm font-extrabold" style={{ color: '#1f2937' }}>Chats de XPEAK</p>
-          <button onClick={() => { setBuscando(b => !b); setQ(''); }} className="flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-lg"
-            style={{ color: '#8A6D0F', background: 'rgba(212,175,55,0.1)' }}>
+        <div className="flex items-center justify-between px-4 py-3" style={{ background: 'linear-gradient(100deg, #FFE3A3, #FFC9B5)' }}>
+          <p className="flex items-center gap-2 text-sm font-extrabold" style={{ color: '#1f2937' }}>
+            <img src="/xpeaky/xpeaky.png" alt="" className="h-9 w-9 object-contain motion-safe:animate-[bounce_2.4s_ease-in-out_infinite]" />
+            Chats de XPEAK
+          </p>
+          <button onClick={() => { setBuscando(b => !b); setQ(''); }} className="flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-full transition-transform hover:scale-105"
+            style={{ color: '#fff', background: '#0E7490' }}>
             <PenSquare size={13} /> Nuevo
           </button>
         </div>
@@ -182,8 +199,9 @@ export default function AdminBandejaXpeak({ onSinLeer }: { onSinLeer?: (n: numbe
             return (
               <li key={c.conversation_id}>
                 <button onClick={() => { setNuevo(null); setActiva(c); }}
-                  className="w-full text-left px-4 py-3 border-b flex gap-3 items-start"
-                  style={{ borderColor: 'rgba(0,0,0,0.05)', background: sel ? 'rgba(212,175,55,0.08)' : undefined }}>
+                  className="w-full text-left px-4 py-3 border-b flex gap-3 items-center transition-colors hover:bg-blue-50"
+                  style={{ borderColor: 'rgba(0,0,0,0.05)', background: sel ? '#D5F5F6' : undefined, boxShadow: sel ? `inset 5px 0 0 ${colorDe(c.otro_id)}` : undefined }}>
+                  <Avatar id={c.otro_id} nombre={c.nombre} foto={c.foto} />
                   <span className="flex-1 min-w-0">
                     <span className="flex items-center justify-between gap-2">
                       <b className="text-sm truncate" style={{ color: '#111' }}>{c.nombre}</b>
@@ -194,7 +212,7 @@ export default function AdminBandejaXpeak({ onSinLeer }: { onSinLeer?: (n: numbe
                         {c.ultimo_de_xpeak ? 'Tú: ' : ''}{textoVisible(c.ultimo_texto) || 'Foto o vídeo'}
                       </span>
                       {n > 0 && (
-                        <span className="rounded-full text-[0.7rem] font-black px-1.5" style={{ background: '#dc2626', color: '#fff' }}>{n}</span>
+                        <span className="rounded-full text-[0.7rem] font-black px-1.5" style={{ background: '#DB2777', color: '#fff' }}>{n}</span>
                       )}
                     </span>
                   </span>
@@ -208,33 +226,39 @@ export default function AdminBandejaXpeak({ onSinLeer }: { onSinLeer?: (n: numbe
       {/* Hilo */}
       <div className={`${enHilo ? 'flex' : 'hidden md:flex'} flex-col`}>
         {!enHilo ? (
-          <p className="m-auto text-sm px-6 text-center" style={{ color: '#6b7280' }}>
-            Elige una conversación o pulsa "Nuevo". Lo que escribas aquí le llega como XPEAK.
-          </p>
+          <div className="m-auto flex flex-col items-center gap-3 px-6 text-center">
+            <img src="/xpeaky/xpeaky.png" alt="" className="h-32 w-32 object-contain motion-safe:animate-[bounce_2.4s_ease-in-out_infinite]" />
+            <p className="text-sm font-semibold" style={{ color: '#374151' }}>
+              Elige una conversación o pulsa "Nuevo". Lo que escribas aquí le llega como XPEAK.
+            </p>
+          </div>
         ) : (
           <>
-            <div className="flex items-center gap-2 px-4 py-3 border-b" style={{ borderColor: 'rgba(0,0,0,0.06)' }}>
+            <div className="flex items-center gap-3 px-4 py-2.5 text-white" style={{ background: 'linear-gradient(100deg, #0E7490, #0891B2 55%, #0D9488)' }}>
               <button onClick={cerrar} className="md:hidden p-1 -ml-1" aria-label="Volver"><ArrowLeft size={16} /></button>
-              <b className="text-sm" style={{ color: '#111' }}>{nombreDestino || 'Sin nombre'}</b>
-              <span className="text-xs" style={{ color: '#6b7280' }}>{activa?.rol ?? nuevo?.role ?? ''}</span>
+              <Avatar id={destinatario ?? ''} nombre={nombreDestino || '?'} foto={activa?.foto} />
+              <b className="text-base">{nombreDestino || 'Sin nombre'}</b>
+              {(activa?.rol ?? nuevo?.role) && (
+                <span className="rounded-full px-2 py-0.5 text-xs font-bold" style={{ background: '#FFD84D', color: '#1f2937' }}>{activa?.rol ?? nuevo?.role}</span>
+              )}
             </div>
-            <div ref={hiloRef} className="flex-1 overflow-y-auto px-4 py-3 space-y-2" style={{ maxHeight: 480, background: '#FFFDF7' }}>
+            <div ref={hiloRef} className="flex-1 overflow-y-auto px-4 py-3 space-y-2" style={{ maxHeight: 480, background: 'linear-gradient(180deg, #CFF4F7 0%, #E8FAF6 45%, #FFF1D6 100%)' }}>
               {nuevo && <p className="text-xs text-center" style={{ color: '#6b7280' }}>Conversación nueva. El primer mensaje la abre.</p>}
               {mensajes.map(m => (
                 <div key={m.id} className={`flex ${m.de_xpeak ? 'justify-end' : 'justify-start'}`}>
-                  <div className="max-w-[80%] rounded-2xl px-3 py-2 text-sm"
+                  <div className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-300 ${m.de_xpeak ? 'rounded-br-md' : 'rounded-bl-md'}`}
                     style={m.de_xpeak
-                      ? { background: 'rgba(212,175,55,0.16)', color: '#1f2937' }
-                      : { background: '#fff', border: '1px solid rgba(0,0,0,0.08)', color: '#111' }}>
+                      ? { background: '#FF6B57', color: '#2B0A05', boxShadow: '0 6px 14px -8px rgba(255,107,87,0.9)' }
+                      : { background: '#fff', border: `2px solid ${colorDe(activa?.otro_id ?? '')}`, color: '#111' }}>
                     {m.content && <p className="whitespace-pre-wrap break-words">{textoVisible(m.content)}</p>}
                     {m.photo_url && <a href={m.photo_url} target="_blank" rel="noreferrer" className="text-xs underline">Ver foto</a>}
                     {m.video_url && <a href={m.video_url} target="_blank" rel="noreferrer" className="text-xs underline ml-2">Ver vídeo</a>}
-                    <p className="text-[0.7rem] mt-1 flex items-center justify-end gap-1" style={{ color: '#6b7280' }}>
+                    <p className="text-[0.7rem] mt-1 flex items-center justify-end gap-1" style={{ color: m.de_xpeak ? '#4A1208' : '#6b7280' }}>
                       {hora(m.created_at)}
-                      {/* Como WhatsApp: un tick enviado, doble azul leído. */}
+                      {/* Como WhatsApp: un tick enviado, doble de color leído. */}
                       {m.de_xpeak && (m.leido
-                        ? <CheckCheck size={14} style={{ color: '#2563EB' }} aria-label="Leído" />
-                        : <Check size={14} style={{ color: '#9ca3af' }} aria-label="Enviado" />)}
+                        ? <CheckCheck size={14} style={{ color: '#075985' }} aria-label="Leído" />
+                        : <Check size={14} style={{ color: '#7C2D12' }} aria-label="Enviado" />)}
                     </p>
                   </div>
                 </div>
@@ -242,7 +266,7 @@ export default function AdminBandejaXpeak({ onSinLeer }: { onSinLeer?: (n: numbe
             </div>
             <div className="flex items-end gap-2 px-3 py-3 border-t" style={{ borderColor: 'rgba(0,0,0,0.06)' }}>
               {/* La caja crece con el texto: una copia invisible marca la altura. */}
-              <div className="grid flex-1 min-w-0 max-h-60 overflow-y-auto rounded-xl border bg-white" style={{ borderColor: 'rgba(0,0,0,0.12)' }}>
+              <div className="grid flex-1 min-w-0 max-h-60 overflow-y-auto rounded-2xl border-2 bg-white transition-shadow focus-within:shadow-[0_0_0_4px_rgba(37,99,235,0.2)]" style={{ borderColor: '#0891B2' }}>
                 <div aria-hidden className="invisible whitespace-pre-wrap break-words px-3 py-2 text-sm [grid-area:1/1] min-h-[4.75rem]">{texto + ' '}</div>
                 <textarea value={texto} onChange={e => setTexto(e.target.value)} rows={1} maxLength={4000}
                   placeholder="Escribe como XPEAK…"
@@ -250,8 +274,8 @@ export default function AdminBandejaXpeak({ onSinLeer }: { onSinLeer?: (n: numbe
                   className="resize-none overflow-hidden bg-transparent px-3 py-2 text-sm outline-none [grid-area:1/1]" />
               </div>
               <button onClick={enviar} disabled={!texto.trim() || enviando}
-                className="flex items-center gap-1 rounded-xl px-3 py-2 text-sm font-bold disabled:opacity-40"
-                style={{ background: '#D4AF37', color: '#1f2937' }}>
+                className="flex items-center gap-1 rounded-full px-5 py-2.5 text-sm font-bold text-white transition-transform enabled:hover:scale-105 disabled:opacity-40"
+                style={{ background: 'linear-gradient(100deg, #C2410C, #E11D48)' }}>
                 <Send size={14} /> Enviar
               </button>
             </div>
