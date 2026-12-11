@@ -2,7 +2,7 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { comprobarEmail } from '../_shared/comprobarEmail.ts';
 import { leerEstilos, nivelEstilo, VARIADA } from '../_shared/musicaSolicitud.ts';
-import { claveLugar, elegirDestinatarios, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, type Coords } from '../_shared/repartoCercania.ts';
+import { claveLugar, elegirDestinatarios, esDeLaZona, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, type Coords } from '../_shared/repartoCercania.ts';
 import { firmarAcceso } from '../_shared/accesoParticular.ts';
 import { MAX_ACTIVOS, MAX_SUPLENTES, VENTAJA_PREMIUM_MS, planReparto } from '../_shared/repartoEscalonado.ts';
 
@@ -73,7 +73,7 @@ const limpio = (v: unknown, max: number) => String(v ?? '').replace(/<[^>]*>/g, 
 
 type Perfil = {
   user_id: string; display_name: string; role: string; roles?: string[] | null; zone: string | null; region: string | null;
-  city_ref: string | null; is_seed: boolean | null; is_seed_profile: boolean | null;
+  city_ref: string | null; is_seed: boolean | null; is_seed_profile: boolean | null; viaja_fuera?: boolean | null;
   genres?: string[] | null;
   subscription_tier?: string | null;
 };
@@ -446,7 +446,7 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
   const escalonado = await interruptor(admin, 'reparto_premium_relevo');
   if (roles.length && userId) {
     const { data: perfiles } = await admin.from('profiles')
-      .select('user_id, display_name, role, roles, zone, region, city_ref, is_seed, is_seed_profile, genres, subscription_tier')
+      .select('user_id, display_name, role, roles, zone, region, city_ref, is_seed, is_seed_profile, genres, subscription_tier, viaja_fuera')
       .eq('validation_status', 'approved')
       // Oficio principal o cualquiera de su lista (antes solo el principal, 3 dic 2026).
       .or(filtroOficios(roles));
@@ -491,13 +491,14 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
       ritmo: ritmo.get(p.user_id) ?? 0.5,
       ignora: ignora.has(p.user_id),
       azar: Math.random(),
+      viajaFuera: !!p.viaja_fuera,
     }));
     // MAX_ACTIVOS que pueden contestar (+ suplentes) + hasta MAX_ESCAPARATE sin plan que la ven
     // (para que se suscriban) sin quitarle sitio al cliente.
     const conPlan = elegirDestinatarios(cands.filter(c => !sinPlan.has(c.user_id)), lugar, MAX_ACTIVOS + MAX_SUPLENTES);
     const vitrina = elegirDestinatarios(cands.filter(c => sinPlan.has(c.user_id)), lugar, MAX_ESCAPARATE);
     // Premium con ventaja = Premium que no ha perdido la prioridad por no contestar.
-    const conVentaja = new Set(cands.filter(c => c.premium && !c.ignora).map(c => c.user_id));
+    const conVentaja = new Set(cands.filter(c => c.premium && !c.ignora && esDeLaZona(c, lugar)).map(c => c.user_id));
     const plan = planReparto(conPlan.map(e => ({ user_id: e.user_id, premium: conVentaja.has(e.user_id) })), escalonado);
     const elegidos = [...plan.ahora.map(user_id => ({ user_id })), ...(plan.diferidos.length ? [] : vitrina)];
     // Con muy poca oferta del oficio y sin nadie cerca, a todos: el profesional decide si puede ir.
@@ -518,7 +519,7 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
     }
     escaparate = sinPlan;
     sinPrioridad = premiumSinPrioridad(cands.filter(c => !sinPlan.has(c.user_id)), lugar);
-    premiumIds = new Set(finales.filter(p => esPremium(p.subscription_tier)).map(p => p.user_id));
+    premiumIds = new Set(finales.filter(p => esPremium(p.subscription_tier) && cands.some(c => c.user_id === p.user_id && esDeLaZona(c, lugar))).map(p => p.user_id));
   }
 
   const extras = [budget && `Presupuesto: ${budget}`, message].filter(Boolean).join(' · ');

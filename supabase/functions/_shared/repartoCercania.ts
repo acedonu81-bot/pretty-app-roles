@@ -43,6 +43,17 @@ export type Candidato = {
   ritmo: number;             // proporción de solicitudes que contesta (0,5 sin historial)
   ignora?: boolean;          // dejó sin contestar sus 2 últimas solicitudes: al final de la cola
   azar: number;              // desempate
+  viajaFuera?: boolean;      // marcó en Ajustes que se desplaza fuera de su comunidad
+};
+
+const kmAlEvento = (c: Candidato, lugar: Coords | null): number | null =>
+  // Misma ciudad cuenta como 0 km aunque no sepamos sus coordenadas.
+  c.coincideTexto ? 0 : lugar && c.coords ? distanciaKm(lugar, c.coords) : null;
+
+/** Misma ciudad o a menos de RADIO_MAX_KM del evento. */
+export const esDeLaZona = (c: Candidato, lugar: Coords | null): boolean => {
+  const km = kmAlEvento(c, lugar);
+  return km !== null && km <= RADIO_MAX_KM;
 };
 
 /**
@@ -51,10 +62,8 @@ export type Candidato = {
  * 3 dic 2026 a Premium le llega "sí o sí" (decisión de Daniel).
  */
 function enZona(cands: Candidato[], lugar: Coords | null): { c: Candidato; km: number | null }[] {
-  const validos = cands.filter(c => c.nivelEstilo > 0 || !!c.premium);
-  // Misma ciudad cuenta como 0 km aunque no sepamos sus coordenadas.
-  const km = (c: Candidato) => (c.coincideTexto ? 0 : lugar && c.coords ? distanciaKm(lugar, c.coords) : null);
-  return validos.map(c => ({ c, km: km(c) })).filter(x => x.km !== null && x.km <= RADIO_MAX_KM);
+  return cands.filter(c => (c.nivelEstilo > 0 || !!c.premium) && esDeLaZona(c, lugar))
+    .map(c => ({ c, km: kmAlEvento(c, lugar) }));
 }
 
 /**
@@ -68,17 +77,23 @@ export const premiumSinPrioridad = (cands: Candidato[], lugar: Coords | null): s
 /**
  * Elige a quién mandar la solicitud.
  * - Los de la misma ciudad y los que están a menos de RADIO_MAX_KM del evento.
+ * - Después, en los huecos que queden, los de más lejos que se desplazan fuera
+ *   de su comunidad (11 dic 2026). Nunca por delante de uno de la zona.
  * - Los que dicen claramente otro estilo (nivel 0) nunca, salvo Premium.
  * - Orden: los que dejaron sin contestar sus 2 últimas solicitudes, al final
  *   (aunque sean Premium, y se les avisa); luego Premium primero; luego encaja
  *   el estilo > sin estilos > otro estilo; luego cercanía; luego los que contestan.
  */
 export function elegirDestinatarios(cands: Candidato[], lugar: Coords | null, max: number): { user_id: string; km: number | null }[] {
-  const pool = enZona(cands, lugar);
+  const locales = enZona(cands, lugar);
+  const deFuera = cands.filter(c => c.viajaFuera && c.nivelEstilo > 0 && !esDeLaZona(c, lugar))
+    .map(c => ({ c, km: kmAlEvento(c, lugar), fuera: true }));
+  const pool = [...locales.map(x => ({ ...x, fuera: false })), ...deFuera];
   // Cercanía por tramos de 25 km: dentro del tramo manda quien contesta.
   const tramo = (k: number | null) => Math.floor((k ?? 0) / 25);
   return pool
-    .sort((a, b) => (Number(!!a.c.ignora) - Number(!!b.c.ignora))
+    .sort((a, b) => (Number(a.fuera) - Number(b.fuera))
+      || (Number(!!a.c.ignora) - Number(!!b.c.ignora))
       || (Number(!!b.c.premium) - Number(!!a.c.premium))
       || (b.c.nivelEstilo - a.c.nivelEstilo)
       || (tramo(a.km) - tramo(b.km))

@@ -210,6 +210,8 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
   const [localPhone, setLocalPhone] = useState<string | null>(null);
   const [localExperienceLevel, setLocalExperienceLevel] = useState<string | null>(null);
   const [localEmergenteAnios, setLocalEmergenteAnios] = useState<string | null>(null);
+  // ¿Se desplaza fuera de su comunidad? Marcado, entra en solicitudes de lejos.
+  const [viajaFuera, setViajaFuera] = useState<boolean | null>(null);
   // Sondeo interno: ¿viajaría al extranjero? (tabla viaje_extranjero, solo DJs)
   const [viajaria, setViajaria] = useState<boolean | null>(null);
   const [paisesViaje, setPaisesViaje] = useState<string[]>([]);
@@ -338,6 +340,23 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
       setBajaEnCurso(false);
     }
   };
+
+  const persistViajaFuera = async (next: boolean) => {
+    if (!user) return;
+    const antes = viajaFuera;
+    setViajaFuera(next);
+    const { error } = await supabase.from('profiles').update({ viaja_fuera: next } as any).eq('user_id', user.id);
+    if (error) { setViajaFuera(antes); toast.error('No se pudo guardar. Inténtalo de nuevo.'); return; }
+    toast.success(next ? 'Guardado. Ya pueden llegarte solicitudes de fuera.' : 'Guardado.');
+  };
+
+  useEffect(() => {
+    if (!user) return;
+    supabase.from('profiles').select('viaja_fuera' as any).eq('user_id', user.id).limit(1)
+      .then(({ data, error }) => {
+        if (!error && data?.[0]) setViajaFuera((data[0] as any).viaja_fuera === true);
+      });
+  }, [user]);
 
   const persistViaje = async (nextViajaria: boolean, nextPaises: string[]) => {
     if (!user) return;
@@ -1020,6 +1039,26 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
                 </p>
               </>
             )}
+          </div>
+        )}
+
+        {!isEmpresario && (
+          <div id="desplazamiento" className="mb-4 p-4 rounded-xl" style={{ background: '#E6F6F8', border: '1.5px solid #9BD5DD' }}>
+            <p className="text-sm font-black mb-2" style={{ color: '#0B4F5E' }}>¿Te desplazas fuera de tu comunidad?</p>
+            <div className="flex gap-2">
+              {([[true, 'Sí, me desplazo'], [false, 'No']] as const).map(([valor, texto]) => (
+                <button key={texto} type="button" aria-pressed={viajaFuera === valor} onClick={() => persistViajaFuera(valor)}
+                  className="px-4 py-2 rounded-full text-sm font-bold transition-all active:scale-95"
+                  style={viajaFuera === valor
+                    ? { background: '#0E7490', color: '#fff', border: '1.5px solid #0E7490' }
+                    : { background: '#fff', color: '#0B4F5E', border: '1.5px solid #9BD5DD' }}>
+                  {texto}
+                </button>
+              ))}
+            </div>
+            <p className="text-[0.75rem] mt-2 leading-snug" style={{ color: '#0B4F5E' }}>
+              Si marcas que sí, también pueden llegarte solicitudes de otras comunidades. Los de la zona van primero. El desplazamiento lo acuerdas tú con el cliente.
+            </p>
           </div>
         )}
 
