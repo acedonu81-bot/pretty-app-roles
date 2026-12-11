@@ -58,7 +58,7 @@ function Avatar({ id, nombre, foto }: { id: string; nombre: string; foto?: strin
   return (
     <span aria-hidden className="grid h-10 w-10 flex-shrink-0 place-items-center overflow-hidden rounded-full text-base font-black text-white"
       style={{ background: color, boxShadow: `0 0 0 2px #fff, 0 0 0 4px ${color}55` }}>
-      {foto ? <img src={foto} alt="" className="h-full w-full object-cover" /> : (nombre.trim()[0] ?? '?').toUpperCase()}
+      {foto ? <img src={foto} alt="" referrerPolicy="no-referrer" loading="lazy" className="h-full w-full object-cover" /> : (nombre.trim()[0] ?? '?').toUpperCase()}
     </span>
   );
 }
