@@ -35,6 +35,12 @@ function haceCuanto(iso: string): string {
 
 const DORADO = '#8B6A00';
 
+// 11 dic 2026: pasadas 48 h la fila sigue, pero ya no se llama "Nueva".
+export function titulo(que: 'solicitud' | 'oferta', creado: string): string {
+  if (!haceCuanto(creado)) return que === 'oferta' ? 'Oferta' : 'Solicitud';
+  return `Nueva ${que}`;
+}
+
 // 1 dic 2026: una fila por cliente. "Un cliente habla con 3 DJ para un cumpleaños
 // (diciembre)" en vez de tres filas iguales de "Cliente y DJ ya están hablando".
 export function textoContacto(f: { servicio: string | null; detalle: { n?: number; evento?: string; fecha?: string } | null }): string {
@@ -109,10 +115,10 @@ const MovimientoReciente = () => {
         {visibles.map((f, i) => {
           const servicio = f.servicio ? (ROLE_ES as Record<string, string>)[f.servicio] ?? f.servicio : 'un profesional';
           const texto = f.tipo === 'oferta'
-            ? `Nueva oferta de organizador: ${servicio}`
+            ? `${titulo('oferta', f.creado)} de organizador: ${servicio}`
             : f.tipo === 'contacto'
               ? textoContacto(f)
-              : `Nueva solicitud de ${servicioCorto(f.servicio)}${f.detalle?.evento ? ` para ${articulo(f.detalle.evento)} ${f.detalle.evento.toLowerCase()}` : ''}`;
+              : `${titulo('solicitud', f.creado)} de ${servicioCorto(f.servicio)}${f.detalle?.evento ? ` para ${articulo(f.detalle.evento)} ${f.detalle.evento.toLowerCase()}` : ''}`;
           // La fila de contacto lleva los datos de la solicitud de esa clienta (1 dic 2026,
           // antes salía dos veces): también se abre.
           const clicable = f.tipo !== 'oferta';

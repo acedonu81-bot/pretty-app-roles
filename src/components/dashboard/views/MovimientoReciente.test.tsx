@@ -66,3 +66,17 @@ describe('textoContacto (1 dic 2026: una fila por cliente)', () => {
     expect(textoContacto({ servicio: 'dj', detalle: { n: 1 } })).toBe('Cliente y DJ ya están hablando');
   });
 });
+
+describe('titulo (11 dic 2026: "Nueva" solo 48 h)', () => {
+  const hace = (h: number) => new Date(Date.now() - h * 3_600_000).toISOString();
+  it('antes de las 48 h es nueva', async () => {
+    const { titulo } = await import('./MovimientoReciente');
+    expect(titulo('solicitud', hace(47))).toBe('Nueva solicitud');
+    expect(titulo('oferta', hace(1))).toBe('Nueva oferta');
+  });
+  it('pasadas las 48 h se queda sin "Nueva"', async () => {
+    const { titulo } = await import('./MovimientoReciente');
+    expect(titulo('solicitud', hace(49))).toBe('Solicitud');
+    expect(titulo('oferta', hace(200))).toBe('Oferta');
+  });
+});
