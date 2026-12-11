@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { CalendarCheck, FileText, Star, XCircle } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { ArrowLeftRight, CalendarCheck, FileText, Star, XCircle } from 'lucide-react';
 import { codificarCondiciones, fechaIso, leerCondiciones, textoCondiciones, type Condiciones } from '@/lib/acuerdoChat';
 
 // Piezas del ACEPTO del chat (16 oct 2026, ver lib/acuerdoChat.ts):
@@ -7,7 +8,9 @@ import { codificarCondiciones, fechaIso, leerCondiciones, textoCondiciones, type
 
 const hoyIso = () => new Date().toISOString().slice(0, 10);
 
-/** Formulario de 3 datos (y el evento opcional) encima de la caja de escribir. */
+/** Formulario de 3 datos (y el evento opcional). En ventana propia (11 dic 2026):
+ *  metido encima de la caja de escribir aplastaba los mensajes y se quedaba
+ *  encajonado, en ordenador y en móvil. En móvil sale desde abajo. */
 export const FormCondiciones = ({ inicial, otroNombre, onEnviar, onCancelar, enviando }: {
   inicial?: Condiciones | null; otroNombre: string; enviando: boolean;
   onEnviar: (codificado: string) => void; onCancelar: () => void;
@@ -21,12 +24,15 @@ export const FormCondiciones = ({ inicial, otroNombre, onEnviar, onCancelar, env
   const campo = 'w-full px-3 py-2 rounded-lg text-base sm:text-sm outline-none';
   const estilo = { background: '#fff', border: '1px solid rgba(0,0,0,0.12)', color: '#111' };
 
-  return (
-    <div className="mx-2 mb-2 p-3 rounded-2xl" style={{ background: '#FBF3DD', border: '1px solid rgba(212,175,55,0.45)' }}>
-      <p className="text-xs font-black mb-2" style={{ color: '#5c4a12' }}>
+  return createPortal(
+    <div className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center sm:p-4" style={{ background: 'rgba(0,0,0,0.45)' }}>
+    <div role="dialog" aria-modal="true" aria-label="Proponer preacuerdo"
+      className="w-full sm:max-w-md max-h-[92dvh] overflow-y-auto p-5 rounded-t-3xl sm:rounded-3xl shadow-2xl"
+      style={{ background: '#FBF3DD', border: '1px solid rgba(212,175,55,0.45)', paddingBottom: 'max(1.25rem, env(safe-area-inset-bottom))' }}>
+      <p className="text-sm font-black mb-3" style={{ color: '#5c4a12' }}>
         Condiciones del acuerdo. {otroNombre || 'La otra parte'} solo tendrá que pulsar ACEPTO PREACUERDO.
       </p>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-3">
         <label className="text-[0.75rem] font-bold" style={{ color: '#5c4a12' }}>Fecha
           <input type="date" min={hoyIso()} value={fecha} onChange={e => setFecha(e.target.value)} className={campo} style={estilo} />
         </label>
@@ -50,6 +56,8 @@ export const FormCondiciones = ({ inicial, otroNombre, onEnviar, onCancelar, env
         </button>
       </div>
     </div>
+    </div>,
+    document.body,
   );
 };
 
@@ -157,10 +165,12 @@ export const TarjetaAcepto = ({ resumen, isMe, otroNombre, cerrado, aceptada = f
           <p className="text-xs mt-1" style={{ color: 'rgba(0,0,0,0.55)' }}>Falta que {quien} la acepte</p>
         ) : (
           <>
-            <p className="text-xs mt-1" style={{ color: 'rgba(0,0,0,0.55)' }}>Si te encaja, pulsa el botón verde de preacuerdo abajo. Los detalles los cerráis como queráis.</p>
+            <p className="text-xs mt-1" style={{ color: 'rgba(0,0,0,0.55)' }}>Si te encaja, pulsa el botón verde de preacuerdo abajo. Si no, haz una contraoferta.</p>
             {onProponerOtras && (
-              <button type="button" onClick={() => onProponerOtras(cond)} className="mt-1 text-xs font-bold underline" style={{ color: '#8B6A00' }}>
-                Proponer otras condiciones
+              <button type="button" onClick={() => onProponerOtras(cond)}
+                className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-black transition-all active:scale-95"
+                style={{ background: '#fff', border: '1.5px solid #8B6A00', color: '#8B6A00' }}>
+                <ArrowLeftRight size={13} /> Hacer contraoferta
               </button>
             )}
           </>

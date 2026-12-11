@@ -7,6 +7,7 @@ import CamposPersonasHorario from '@/components/CamposPersonasHorario';
 import { normalizarTelefono } from '@/lib/telefonoSolicitud';
 import { metaLead } from '@/lib/metaPixel';
 import { logEvent } from '@/lib/track';
+import NotaDesplazamiento from '@/components/NotaDesplazamiento';
 import { esTraficoAds } from '@/lib/traficoAds';
 
 /**
@@ -472,6 +473,10 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 </div>
               </details>
             </div>
+            )}
+
+            {(form.service === 'DJ' || form.service === 'Disco móvil') && (paso === 1 || enLinea) && (
+              <NotaDesplazamiento nombre={profesional?.nombre} />
             )}
 
             {/* A dónde va lo que se manda: cambia según lo que elige. */}

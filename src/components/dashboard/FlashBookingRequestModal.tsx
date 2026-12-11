@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import NotaDesplazamiento from '@/components/NotaDesplazamiento';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Zap, Calendar, MapPin, MessageSquare, Euro, Sparkles } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -203,6 +204,7 @@ const FlashBookingRequestModal = ({ professionalName, professionalRole, professi
                   placeholder="Sala / Ciudad" className="nightlife-input text-base !py-2 w-full" />
               </div>
             </div>
+            {/dj|disco/i.test(professionalRole) && <NotaDesplazamiento nombre={professionalName} />}
             <CamposPersonasHorario personas={form.personas} horario={form.horario}
               onPersonas={v => set('personas', v)} onHorario={v => set('horario', v)} />
             <div>

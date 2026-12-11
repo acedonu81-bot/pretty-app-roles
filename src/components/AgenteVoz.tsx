@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { logEvent } from '@/lib/track';
 import { useLocation } from 'react-router-dom';
 import { Mic, MicOff, PhoneOff, Loader2 } from 'lucide-react';
 import type { Conversation } from '@elevenlabs/client';
@@ -161,6 +162,8 @@ const AgenteVoz = () => {
         onConnect: () => {
           setEstado('hablando');
           evento('agente_voz_abierto', { pagina: ruta, tema });
+          // También en la analítica propia (11 dic 2026): en GA4 no aparecía ningún uso.
+          void logEvent('cta_click', ruta, `voz abierta tema=${tema}`);
         },
         onModeChange: ({ mode }) => setEstado(mode === 'speaking' ? 'hablando' : 'escuchando'),
         onMessage: ({ source, message }) => { if (source === 'ai') setUltimo(message); },

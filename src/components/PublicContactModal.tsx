@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import NotaDesplazamiento from '@/components/NotaDesplazamiento';
 import { X, Send, CheckCircle, Zap } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { trackLead, logContactClick } from '@/lib/track';
@@ -227,6 +228,7 @@ export default function PublicContactModal({ professionalName, professionalUserI
                 <input value={form.location} onChange={e => set('location', e.target.value)} placeholder="Ciudad, sala o pueblo"
                   className="w-full px-3 py-2.5 rounded-xl text-sm outline-none"
                   style={{ background: '#f9f8f6', border: '1px solid rgba(0,0,0,0.1)', color: '#222' }} />
+                {/dj|disco/i.test(professionalRole ?? '') && <NotaDesplazamiento nombre={professionalName} />}
               </div>
               <CamposPersonasHorario personas={form.personas} horario={form.horario}
                 onPersonas={v => set('personas', v)} onHorario={v => set('horario', v)} />

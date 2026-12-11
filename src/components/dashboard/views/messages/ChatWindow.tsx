@@ -472,10 +472,7 @@ const ChatWindow = ({
               onClose={() => setContrato(false)} onSaved={() => setContrato(false)} />
           </Suspense>
         )}
-        {/* Con el formulario de la propuesta abierto, en el móvil sobra la fila
-            de escribir (el formulario trae Cancelar y Enviar): en un iPhone SE
-            no cabían los dos y la fila salía cortada (9 dic 2026). */}
-        <div className={`items-end gap-1 ${formAcepto && onAcepto ? 'hidden sm:flex' : 'flex'}`}>
+        <div className="flex items-end gap-1">
           <button type="button" onClick={() => fileInputRef.current?.click()} disabled={uploadingPhoto}
             aria-label="Enviar foto o vídeo" title="Enviar foto o vídeo"
             className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-all active:scale-90 disabled:opacity-40"
