@@ -745,3 +745,16 @@ html.app-instalada .clay-tab-alerta {
   50% { box-shadow: 0 0 0 8px rgba(0,232,92,0), 0 0 24px rgba(0,232,92,0.9); }
 }
 @keyframes directoAnillo { 0% { transform: scale(.6); opacity: .9; } 80%, 100% { transform: scale(2.1); opacity: 0; } }
+
+/* Botón llamativo dentro de una novedad (enlace con #boton, 12 dic 2026). */
+.boton-vivo {
+  color: #111;
+  background: linear-gradient(100deg, #FFD84D, #FF9F45, #FF5C8A, #FFD84D);
+  background-size: 300% 100%;
+  box-shadow: 0 10px 26px rgba(255, 92, 138, 0.45);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .boton-vivo { animation: boton-color 3s linear infinite, boton-late 1.8s ease-in-out infinite; }
+}
+@keyframes boton-color { to { background-position: 300% 0; } }
+@keyframes boton-late { 50% { transform: scale(1.04); } }

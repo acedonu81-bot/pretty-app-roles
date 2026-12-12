@@ -8,7 +8,7 @@ describe('enlace con #boton en el cuerpo de una novedad', () => {
     const a = screen.getByRole('link', { name: 'Hazte Premium' });
     expect(a.getAttribute('href')).toBe('https://xpeak.es/dashboard?view=subscription');
     expect(a.getAttribute('target')).toBeNull();
-    expect(a.className).toContain('rounded-xl');
+    expect(a.className).toContain('boton-vivo');
   });
   it('un enlace normal sigue igual', () => {
     render(<CuerpoConMenciones cuerpo="[Fuente](https://example.com/a)" />);

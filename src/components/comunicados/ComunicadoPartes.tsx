@@ -74,7 +74,7 @@ export function CuerpoConMenciones({ cuerpo, grande = false, colapsable = false 
             if (t.url.endsWith('#boton')) {
               return (
                 <a key={i} href={t.url.slice(0, -'#boton'.length)}
-                  className="block w-fit my-1 px-5 py-2.5 rounded-xl text-sm font-extrabold whitespace-normal" style={{ border: `2px solid ${ORO}`, color: '#1f2937' }}>
+                  className="boton-vivo block w-fit my-2 px-6 py-3.5 rounded-2xl text-base font-black whitespace-normal">
                   {t.texto ?? dominioDeUrl(t.url)}
                 </a>
               );
