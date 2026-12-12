@@ -1,5 +1,6 @@
 import PortadaFiesta from '@/components/PortadaFiesta';
 import { djSinBio } from '@/lib/dailyRotation';
+import { fijarDestacadosDj } from '@/lib/podio';
 import { useParams, useLocation, Link, Navigate } from 'react-router-dom';
 import { apareceEnRol } from '@/lib/rolesVisibles';
 import { useDirectorioConInventario } from '@/hooks/useDirectorioConInventario';
@@ -926,7 +927,9 @@ export default function CityLanding() {
   const catData = CATEGORIES[categorySlug] ?? CATEGORIES['dj'];
 
   const canonicalBase = `/contratar-${categorySlug}/${cityData.slug}`;
-  const { profs: professionals, suggestions: profSuggestions, loaded: profsLoaded } = useCityProfessionals(cityData.ciudad, categorySlug);
+  const { profs: profsCiudad, suggestions: profSuggestions, loaded: profsLoaded } = useCityProfessionals(cityData.ciudad, categorySlug);
+  // En DJs, orden comercial: Alvany 1.ª, Luceral 5.º y los de mejores fotos repartidos (lib/podio.ts).
+  const professionals = categorySlug === 'dj' ? fijarDestacadosDj(profsCiudad, p => p.id) : profsCiudad;
   const completa = esPaginaCompleta(categorySlug, cityData.ciudad);
   // Solo tarifas reales de los perfiles de esta página (sin cuentas propias ni
   // demo): ver src/lib/precioReal.ts. Sin perfiles cargados no se pide nada.

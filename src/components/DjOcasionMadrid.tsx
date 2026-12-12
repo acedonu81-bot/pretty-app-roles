@@ -21,6 +21,7 @@ import { Zap, ArrowRight, CheckCircle, Clock } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
 import { ProfGrid, useCityProfessionals } from '@/pages/CityLanding';
 import { estadisticasPrecio, precioValido, usePrecioReal } from '@/lib/precioReal';
+import { fijarDestacadosDj } from '@/lib/podio';
 
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 import BarraPedirMovil from '@/components/BarraPedirMovil';
@@ -37,6 +38,16 @@ const encajaFiesta = (estilos?: string[] | null) => (estilos ?? []).slice(0, 3).
 const DJS_VISIBLES = 6;
 
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
+
+// Primero los que tienen precio y estilos: es lo que vino a ver quien contrata. Luego
+// el orden comercial (Alvany 1.ª, Luceral 5.º y los de mejores fotos, ver lib/podio.ts)
+// y solo se enseñan DJS_VISIBLES. El prerender pasa la lista y esto la ordena igual en
+// el servidor y en el navegador.
+export function elegirDjs<T extends { id: string; precioHora?: number | null; estilos?: string[] | null }>(profs: T[]): T[] {
+  const completo = (p: T) => Number(precioValido(p.precioHora) && !!p.estilos?.length);
+  const ordenados = [...profs].sort((a, b) => completo(b) - completo(a) || encajaFiesta(b.estilos) - encajaFiesta(a.estilos));
+  return fijarDestacadosDj(ordenados, p => p.id).slice(0, DJS_VISIBLES);
+}
 
 type Faq = { q: string; a: string };
 export type DjOcasion = {
@@ -232,11 +243,7 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
   const st = stBd ?? estadisticasPrecio(profs.map(p => p.precioHora));
   const precio = st ? `${st.p25 * o.horas}-${st.p75 * o.horas} €` : null;
   const faqs = o.faqs(precio);
-  // Primero los que tienen precio y estilos: es lo que vino a ver quien contrata.
-  const completo = (p: typeof profs[number]) => Number(precioValido(p.precioHora) && !!p.estilos?.length);
-  const djs = [...profs]
-    .sort((a, b) => completo(b) - completo(a) || encajaFiesta(b.estilos) - encajaFiesta(a.estilos))
-    .slice(0, DJS_VISIBLES);
+  const djs = elegirDjs(profs);
   const canonical = `https://xpeak.es/${o.slug}/contratar-dj`;
   const titulo = `${o.titulo} | XPEAK`;
   const otras = Object.values(DJ_OCASIONES).filter(x => x.slug !== o.slug);
