@@ -331,6 +331,7 @@ const PresupuestoBoda = lazy(() => import("./pages/PresupuestoBoda"));
 const ChecklistEventoEmpresa = lazy(() => import("./pages/ChecklistEventoEmpresa"));
 const HubFotografia = lazy(() => import("./pages/HubFotografia"));
 const HubComuniones = lazy(() => import("./pages/HubComuniones"));
+const Comunidad = lazy(() => import("./pages/Comunidad"));
 const BlogDJBodaMadrid = lazy(() => import("./pages/BlogDJBodaMadrid"));
 const BlogDJBodaBarcelona = lazy(() => import("./pages/BlogDJBodaBarcelona"));
 const BlogDJBodaValencia = lazy(() => import("./pages/BlogDJBodaValencia"));
@@ -908,6 +909,7 @@ const App = () => (
             )}
             <Route path="/socials" element={<Socials />} />
             <Route path="/socials/:slug" element={<SocialEvent />} />
+            <Route path="/comunidad" element={<Comunidad />} />
             <Route path="/novedades" element={<Novedades />} />
             <Route path="/novedades/:slug" element={<Novedades />} />
             {!isNative && (
