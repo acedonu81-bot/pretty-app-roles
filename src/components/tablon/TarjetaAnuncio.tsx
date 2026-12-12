@@ -100,7 +100,7 @@ export default function TarjetaAnuncio({ anuncio: a, conSesion, onContactar, onV
         {a.estado === 'rechazado' && <span className="text-[10px] font-extrabold uppercase rounded-full px-2.5 py-1" style={{ background: '#FEE2E2', color: '#B91C1C' }}>No aprobado</span>}
       </div>
 
-      {a.titulo && <h3 className="text-base font-extrabold mt-3 mb-1" style={{ color: '#111' }}>{a.titulo}</h3>}
+      {a.titulo && <h3 className="text-base font-extrabold mt-3 mb-1" style={{ color: '#111', fontFamily: 'Inter, system-ui, sans-serif' }}>{a.titulo}</h3>}
       <p className="text-[13.5px] leading-relaxed whitespace-pre-line" style={{ color: '#4b5563', marginTop: a.titulo ? 0 : 10 }}>{a.texto}</p>
 
       {(a.precio || a.fecha_evento) && a.tipo !== 'publicacion' && (
