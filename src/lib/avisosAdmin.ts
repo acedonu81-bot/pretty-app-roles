@@ -10,13 +10,16 @@ type Cobro = { tipo: string; fecha: string; importe: number; persona: { user_id:
 const PLAN: Record<string, string> = { starter: 'Plan Profesional', business: 'Plan Premium' };
 
 // Lo que la tragaperras tiene que celebrar: cobros posteriores a todas las marcas
-// (celebrado en la máquina o ya mirado en Cobros). Importe en euros; Stripe da céntimos.
+// (celebrado en la máquina o ya mirado en Cobros) Y de las últimas 48 h: el 12 dic 2026 la
+// máquina celebró como nuevos dos cobros de noviembre y del 1 de diciembre. Con la ventana,
+// un cobro antiguo no puede volver a salir aunque falle cualquier marca. Importe en euros.
 export function premioPendiente(
   movimientos: Cobro[],
   suscripciones: { user_id: string; plan: string }[],
   marcas: (string | null)[],
+  ahora: Date = new Date(),
 ): Premio | null {
-  const desde = Math.max(0, ...marcas.map(m => (m ? Date.parse(m) : 0)));
+  const desde = Math.max(ahora.getTime() - 48 * 3_600_000, ...marcas.map(m => (m ? Date.parse(m) : 0)));
   const nuevos = movimientos
     .filter(m => m.tipo === 'cobro' && Date.parse(m.fecha) > desde)
     .sort((a, b) => Date.parse(b.fecha) - Date.parse(a.fecha));
