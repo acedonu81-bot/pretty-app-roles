@@ -1,0 +1,33 @@
+import { describe, it, expect } from 'vitest';
+import { fijarDestacadosDj, ALVANY_ID, LUCERAL_ID, DESTACADOS_DJ } from './podio';
+import { GANADOR_CONCURSO_ID } from './concursoMadrid';
+
+const id = (x: string) => x;
+const relleno = (n: number) => Array.from({ length: n }, (_, i) => `p${i + 1}`);
+// Todos los fijados al final, como el peor caso: ninguno sube por escuchas.
+const lista = () => [...relleno(40), GANADOR_CONCURSO_ID, LUCERAL_ID, ...DESTACADOS_DJ, ALVANY_ID];
+
+describe('fijarDestacadosDj', () => {
+  it('Alvany primera, ganador 4º y Luceral 5º', () => {
+    const r = fijarDestacadosDj(lista(), id);
+    expect(r[0]).toBe(ALVANY_ID);
+    expect(r[3]).toBe(GANADOR_CONCURSO_ID);
+    expect(r[4]).toBe(LUCERAL_ID);
+  });
+  it('reparte a los destacados cada 5 puestos desde el 6º', () => {
+    const r = fijarDestacadosDj(lista(), id);
+    DESTACADOS_DJ.forEach((d, k) => expect(r.indexOf(d)).toBe(5 + k * 5));
+  });
+  it('el resto conserva su orden relativo', () => {
+    const r = fijarDestacadosDj(lista(), id).filter(x => x.startsWith('p'));
+    expect(r).toEqual(relleno(40));
+  });
+  it('no baja a quien ya estaba por encima de su sitio', () => {
+    const base = [DESTACADOS_DJ[3], ...relleno(40)];
+    const r = fijarDestacadosDj(base, id);
+    expect(r.indexOf(DESTACADOS_DJ[3])).toBeLessThanOrEqual(5 + 3 * 5);
+  });
+  it('si no están en la lista (filtrada), no inventa a nadie', () => {
+    expect(fijarDestacadosDj(relleno(8), id)).toEqual(relleno(8));
+  });
+});

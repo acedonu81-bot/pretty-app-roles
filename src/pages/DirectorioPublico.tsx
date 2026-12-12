@@ -21,8 +21,7 @@ import TruncatedDescription from '@/components/TruncatedDescription';
 import { ocultarContacto } from '@/lib/ocultarContacto';
 import { compararDirectorio, esDestacado } from '@/lib/dailyRotation';
 import { ANILLO_DESTACADO, TEXTO_DESTACADO } from '@/components/Destacado';
-import { puestosPorDj, subirPodio, asegurarPuesto, LUCERAL_ID, type Puesto } from '@/lib/podio';
-import { GANADOR_CONCURSO_ID } from '@/lib/concursoMadrid';
+import { puestosPorDj, subirPodio, fijarDestacadosDj, type Puesto } from '@/lib/podio';
 import MedallaTarjeta, { ANILLO_PODIO } from '@/components/MedallaTarjeta';
 import { expandRole, canonicalRole, passesPhotoGate, PHOTO_GATE_OR, DJ_GENRES } from '@/lib/constants';
 import { fotoOptimizada } from '@/lib/imagen';
@@ -691,10 +690,8 @@ function DirectorioPublicoContenido() {
             return r ? { ...p, avgRating: r.avg, reviewCount: r.count } : p;
           })
         : baseProfiles, (p: any) => p.user_id, puestos);
-      // El ganador del concurso no baja del 4.º y Luceral del 5.º (10 dic 2026).
-      return config.dbRole === 'dj'
-        ? asegurarPuesto(asegurarPuesto(ordenados, (p: any) => p.user_id, GANADOR_CONCURSO_ID, 4), (p: any) => p.user_id, LUCERAL_ID, 5)
-        : ordenados;
+      // Alvany 1.ª, ganador del concurso 4.º, Luceral 5.º y los de mejores fotos repartidos (ver podio.ts).
+      return config.dbRole === 'dj' ? fijarDestacadosDj(ordenados, (p: any) => p.user_id) : ordenados;
     },
     [baseProfiles, ratings, puestos, config.dbRole],
   );
