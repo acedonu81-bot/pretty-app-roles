@@ -28,6 +28,8 @@ export interface Anuncio {
   autor_nombre: string | null;
   autor_foto: string | null;
   bloqueado: boolean;
+  /** Trabajo en la ventaja Premium: con Profesional, aún no se puede contestar. */
+  pronto: boolean;
   megusta: number;
   yo_megusta: boolean;
   voy: number;
