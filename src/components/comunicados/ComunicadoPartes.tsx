@@ -69,6 +69,16 @@ export function CuerpoConMenciones({ cuerpo, grande = false, colapsable = false 
         {trozos.map((t, i) => {
           if (t.tipo === 'texto') return <span key={i}>{t.valor}</span>;
           if (t.tipo === 'enlace') {
+            // "#boton" al final del enlace lo pinta como botón (12 dic 2026): la
+            // novedad solo tiene un botón propio y a veces hace falta un segundo.
+            if (t.url.endsWith('#boton')) {
+              return (
+                <a key={i} href={t.url.slice(0, -'#boton'.length)}
+                  className="block w-fit my-1 px-5 py-2.5 rounded-xl text-sm font-extrabold whitespace-normal" style={{ border: `2px solid ${ORO}`, color: '#1f2937' }}>
+                  {t.texto ?? dominioDeUrl(t.url)}
+                </a>
+              );
+            }
             return (
               <a key={i} href={t.url} target="_blank" rel="noopener noreferrer" title={t.url}
                 className="font-semibold underline underline-offset-2" style={{ color: '#8B6A00' }}>
