@@ -204,8 +204,11 @@ $$;
 CREATE OR REPLACE FUNCTION public.tablon_nuevos(p_desde timestamptz)
 RETURNS int LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
   SELECT count(*)::int FROM public.tablon_anuncios a
-   WHERE a.estado = 'publicado' AND a.caduca_at > now() AND a.publicado_at > p_desde
-     AND a.user_id IS DISTINCT FROM auth.uid();
+   WHERE a.estado = 'publicado' AND a.caduca_at > now() AND a.publicado_at > greatest(p_desde, now() - interval '14 days')
+     AND a.user_id IS DISTINCT FROM auth.uid()
+     -- Los trabajos en ventaja Premium no cuentan para quien aún no los ve.
+     AND NOT (a.tipo = 'trabajo' AND a.publicado_at > now() - public.tablon_ventaja_premium()
+              AND NOT (public.is_admin() OR public.es_premium(auth.uid())));
 $$;
 
 CREATE OR REPLACE FUNCTION public.tablon_pendientes()
@@ -228,7 +231,8 @@ REVOKE ALL ON FUNCTION public.tablon_puede_bolos(), public.tablon_nuevos(timesta
   public.tablon_publicar(text, text, text, text, text, date, time, text), public.tablon_alternar(uuid, text),
   public.tablon_moderar(uuid, text, text, text), public.tablon_pendientes() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.tablon_muro(text, text, boolean) TO anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.tablon_puede_bolos(), public.tablon_nuevos(timestamptz) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.tablon_puede_bolos() TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.tablon_nuevos(timestamptz) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.tablon_publicar(text, text, text, text, text, date, time, text),
   public.tablon_alternar(uuid, text), public.tablon_moderar(uuid, text, text, text), public.tablon_pendientes()
   TO authenticated;
