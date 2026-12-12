@@ -39,7 +39,8 @@ describe('/precios', () => {
 
   it('no anuncia lo que no existe ni usa rayas largas o "gratis"', () => {
     const t = pagina('true');
-    expect(t).not.toMatch(/WhatsApp|ampliada|comunicados|vídeo de fondo/i);
+    expect(t).not.toMatch(/ampliada|comunicados|vídeo de fondo/i);
+    expect(t).toMatch(/Avisos por WhatsApp de mensajes/);
     expect(t).not.toMatch(/[—–]/);
     expect(t).not.toMatch(/gratis/i);
   });

@@ -100,7 +100,10 @@ describe('qué ve cada oficio', () => {
 
   it('próximamente: WhatsApp SOLO en Premium (1 dic); Facebook ya existe; el directo en vídeo solo en Premium', () => {
     const wa = 'Avisos por WhatsApp de mensajes, solicitudes y ofertas Flash';
-    expect(proximamente('business', oficiosDe(['dj']))).toContain(wa);
+    // Construido y probado (12 dic): sale con tick solo en Premium, ya no en "Próximamente".
+    expect(listaVentajas('business', oficiosDe(['dj']))).toContain(wa);
+    expect(listaVentajas('starter', oficiosDe(['dj']))).not.toContain(wa);
+    expect(proximamente('business', oficiosDe(['dj']))).not.toContain(wa);
     expect(proximamente('starter', oficiosDe(['dj'])).join('|')).not.toMatch(/WhatsApp/);
     for (const p of ['starter', 'business'] as const) expect(proximamente(p, oficiosDe(['dj'])).join('|')).not.toMatch(/Facebook/);
     // El directo en vídeo en la cabecera ya existe (7 dic): sale con tick, solo en Premium y solo a DJ.
@@ -117,7 +120,7 @@ describe('qué ve cada oficio', () => {
 
   it('nunca se anuncia lo que aún no existe', () => {
     const todo = ['starter', 'business'].flatMap(p => lista(['dj'], p as 'starter')).join('|');
-    expect(todo).not.toMatch(/WhatsApp|ampliada|comunicados|vídeo de fondo|Sello Premium|y web/i);
+    expect(todo).not.toMatch(/ampliada|comunicados|vídeo de fondo|Sello Premium|y web/i);
   });
 
   it('no usa rayas largas ni "gratis"', () => {
