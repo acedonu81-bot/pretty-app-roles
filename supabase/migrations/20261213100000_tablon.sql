@@ -17,6 +17,7 @@ CREATE TABLE public.tablon_anuncios (
   foto_path    text,
   estado       text NOT NULL DEFAULT 'pendiente' CHECK (estado IN ('pendiente', 'publicado', 'rechazado', 'retirado')),
   caduca_at    timestamptz NOT NULL,
+  publicado_at timestamptz,
   created_at   timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX tablon_anuncios_muro_idx ON public.tablon_anuncios (estado, caduca_at DESC);
@@ -44,20 +45,31 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
   SELECT auth.uid() IS NOT NULL AND (public.is_admin() OR NOT public.solo_con_plan(auth.uid()));
 $$;
 
+-- Ventaja Premium (misma que en las ofertas, 11 dic 2026): un trabajo recién
+-- publicado solo lo contesta Premium durante 2 h; Profesional lo ve "pronto".
+-- El plazo no se anuncia en público.
+CREATE OR REPLACE FUNCTION public.tablon_ventaja_premium()
+RETURNS interval LANGUAGE sql IMMUTABLE AS $$ SELECT interval '2 hours' $$;
+
 CREATE OR REPLACE FUNCTION public.tablon_muro(p_tipo text DEFAULT NULL, p_ciudad text DEFAULT NULL, p_solo_sigo boolean DEFAULT false)
 RETURNS TABLE (
   id uuid, tipo text, titulo text, texto text, ciudad text, precio text, fecha_evento date, hora time,
   foto_path text, created_at timestamptz, autor_id uuid, autor_nombre text, autor_foto text,
-  bloqueado boolean, megusta int, yo_megusta boolean, voy int, yo_voy boolean, mio boolean, estado text
+  bloqueado boolean, pronto boolean, megusta int, yo_megusta boolean, voy int, yo_voy boolean, mio boolean, estado text
 )
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = '' AS $$
 DECLARE
   v_uid uuid := auth.uid();
   v_puede boolean := public.tablon_puede_bolos();
+  v_premium boolean := v_uid IS NOT NULL AND (public.is_admin() OR public.es_premium(v_uid));
 BEGIN
   RETURN QUERY
   WITH base AS (
-    SELECT a.*, (a.tipo = 'trabajo' AND a.user_id IS DISTINCT FROM v_uid AND NOT v_puede) AS oculto
+    SELECT a.*,
+           (a.tipo = 'trabajo' AND a.user_id IS DISTINCT FROM v_uid AND (NOT v_puede OR
+              (NOT v_premium AND coalesce(a.publicado_at, a.created_at) > now() - public.tablon_ventaja_premium()))) AS oculto,
+           (a.tipo = 'trabajo' AND a.user_id IS DISTINCT FROM v_uid AND v_puede AND NOT v_premium
+              AND coalesce(a.publicado_at, a.created_at) > now() - public.tablon_ventaja_premium()) AS pronto
       FROM public.tablon_anuncios a
      WHERE ((a.estado = 'publicado' AND a.caduca_at > now())
             OR (a.user_id = v_uid AND a.estado IN ('pendiente', 'publicado', 'rechazado') AND a.caduca_at > now()))
@@ -71,6 +83,7 @@ BEGIN
          CASE WHEN b.oculto THEN NULL ELSE pr.display_name END,
          CASE WHEN b.oculto THEN NULL ELSE pr.photo_url END,
          b.oculto,
+         b.pronto,
          (SELECT count(*)::int FROM public.tablon_megusta m WHERE m.anuncio_id = b.id),
          EXISTS (SELECT 1 FROM public.tablon_megusta m WHERE m.anuncio_id = b.id AND m.user_id = v_uid),
          (SELECT count(*)::int FROM public.tablon_voy v WHERE v.anuncio_id = b.id),
@@ -89,7 +102,7 @@ BEGIN
   -- Publicaciones de perfil (el antiguo "Siguiendo"): nunca bloqueadas.
   SELECT pp.id, 'publicacion'::text, NULL::text, pp.content, pr.zone, NULL::text, NULL::date, NULL::time,
          pp.media_url, pp.created_at, pp.user_id, pr.display_name, pr.photo_url,
-         false, 0, false, 0, false, pp.user_id = v_uid, 'publicado'::text
+         false, false, 0, false, 0, false, pp.user_id = v_uid, 'publicado'::text
     FROM public.profile_posts pp
     LEFT JOIN LATERAL (
       SELECT p.display_name, p.photo_url, p.zone FROM public.profiles p
@@ -180,10 +193,19 @@ BEGIN
   IF p_estado NOT IN ('publicado', 'rechazado', 'retirado') THEN RAISE EXCEPTION 'estado'; END IF;
   UPDATE public.tablon_anuncios
      SET estado = p_estado,
+         publicado_at = CASE WHEN p_estado = 'publicado' THEN coalesce(publicado_at, now()) ELSE publicado_at END,
          titulo = coalesce(nullif(btrim(p_titulo), ''), titulo),
          texto  = coalesce(nullif(btrim(p_texto), ''), texto)
    WHERE id = p_anuncio;
 END;
+$$;
+
+-- Brillo verde de "hay anuncios nuevos" (cada navegador guarda su última visita).
+CREATE OR REPLACE FUNCTION public.tablon_nuevos(p_desde timestamptz)
+RETURNS int LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+  SELECT count(*)::int FROM public.tablon_anuncios a
+   WHERE a.estado = 'publicado' AND a.caduca_at > now() AND a.publicado_at > p_desde
+     AND a.user_id IS DISTINCT FROM auth.uid();
 $$;
 
 CREATE OR REPLACE FUNCTION public.tablon_pendientes()
@@ -202,11 +224,11 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.tablon_puede_bolos(), public.tablon_muro(text, text, boolean),
+REVOKE ALL ON FUNCTION public.tablon_puede_bolos(), public.tablon_nuevos(timestamptz), public.tablon_muro(text, text, boolean),
   public.tablon_publicar(text, text, text, text, text, date, time, text), public.tablon_alternar(uuid, text),
   public.tablon_moderar(uuid, text, text, text), public.tablon_pendientes() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.tablon_muro(text, text, boolean) TO anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.tablon_puede_bolos() TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.tablon_puede_bolos(), public.tablon_nuevos(timestamptz) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.tablon_publicar(text, text, text, text, text, date, time, text),
   public.tablon_alternar(uuid, text), public.tablon_moderar(uuid, text, text, text), public.tablon_pendientes()
   TO authenticated;

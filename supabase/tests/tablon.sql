@@ -7,6 +7,8 @@ DO $$
 DECLARE
   autor uuid := gen_random_uuid();     -- DJ con plan, autor del bolo
   libre uuid := gen_random_uuid();     -- DJ sin plan
+  prof  uuid := gen_random_uuid();     -- DJ Profesional (no Premium)
+  b_nuevo uuid;
   emp   uuid := gen_random_uuid();     -- empresario
   pend  uuid := gen_random_uuid();     -- cuenta sin rol
   admin uuid := gen_random_uuid();
@@ -15,10 +17,10 @@ DECLARE
 BEGIN
   INSERT INTO auth.users (id, email) VALUES
     (autor, autor || '@example.invalid'), (libre, libre || '@example.invalid'),
-    (emp, emp || '@example.invalid'), (pend, pend || '@example.invalid'), (admin, admin || '@example.invalid');
+    (emp, emp || '@example.invalid'), (prof, prof || '@example.invalid'), (pend, pend || '@example.invalid'), (admin, admin || '@example.invalid');
   INSERT INTO public.profiles (user_id, display_name, role, is_primary, subscription_tier) VALUES
     (autor, 'DJ Autor', 'dj', true, 'business'), (libre, 'DJ Libre', 'dj', true, 'free'),
-    (emp, 'Empresa', 'empresario', true, 'free'), (pend, 'Nadie', 'pending', true, 'free'),
+    (emp, 'Empresa', 'empresario', true, 'free'), (prof, 'DJ Pro', 'dj', true, 'starter'), (pend, 'Nadie', 'pending', true, 'free'),
     (admin, 'Admin', 'dj', true, 'free');
   INSERT INTO public.user_roles (user_id, role) VALUES (admin, 'admin');
 
@@ -26,8 +28,8 @@ BEGIN
   ASSERT NOT has_table_privilege('authenticated', 'public.tablon_anuncios', 'SELECT'), 'a: authenticated no debe leer la tabla';
   ASSERT NOT has_table_privilege('anon', 'public.tablon_anuncios', 'SELECT'), 'a: anon no debe leer la tabla';
 
-  INSERT INTO public.tablon_anuncios (user_id, tipo, titulo, texto, ciudad, fecha_evento, estado, caduca_at)
-  VALUES (autor, 'trabajo', 'Busco DJ hoy', 'De 23 a 3 h', 'Madrid', hoy, 'publicado', ((hoy + 1)::timestamp AT TIME ZONE 'Europe/Madrid'))
+  INSERT INTO public.tablon_anuncios (user_id, tipo, titulo, texto, ciudad, fecha_evento, estado, caduca_at, publicado_at)
+  VALUES (autor, 'trabajo', 'Busco DJ hoy', 'De 23 a 3 h', 'Madrid', hoy, 'publicado', ((hoy + 1)::timestamp AT TIME ZONE 'Europe/Madrid'), now() - interval '3 hours')
   RETURNING id INTO b_hoy;
   INSERT INTO public.tablon_anuncios (user_id, tipo, titulo, texto, ciudad, fecha_evento, estado, caduca_at)
   VALUES (autor, 'trabajo', 'Busco DJ ayer', 'De 23 a 3 h', 'Madrid', hoy - 1, 'publicado', ((hoy)::timestamp AT TIME ZONE 'Europe/Madrid'))
@@ -87,6 +89,21 @@ BEGIN
     PERFORM public.tablon_publicar('equipo', 'Vendo sexta', 'x', 'Madrid', NULL, NULL, NULL, NULL);
     RAISE EXCEPTION 'i: debía fallar';
   EXCEPTION WHEN OTHERS THEN ASSERT SQLERRM = 'demasiados_pendientes', 'i: ' || SQLERRM; END;
+
+  -- ventaja Premium: trabajo publicado hace 10 min
+  INSERT INTO public.tablon_anuncios (user_id, tipo, titulo, texto, ciudad, fecha_evento, estado, caduca_at, publicado_at)
+  VALUES (autor, 'trabajo', 'Busco DJ mañana', 'De 22 a 2 h', 'Madrid', hoy + 1, 'publicado', ((hoy + 2)::timestamp AT TIME ZONE 'Europe/Madrid'), now() - interval '10 minutes')
+  RETURNING id INTO b_nuevo;
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', prof, 'role', 'authenticated')::text, true);
+  SELECT * INTO r FROM public.tablon_muro() WHERE id = b_nuevo;
+  ASSERT r.bloqueado AND r.pronto AND r.autor_id IS NULL, 'premium: Profesional lo ve pronto y sin autor';
+  SELECT * INTO r FROM public.tablon_muro() WHERE id = b_hoy;
+  ASSERT NOT r.bloqueado AND r.autor_id = autor, 'premium: pasadas 2 h Profesional lo ve';
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', autor, 'role', 'authenticated')::text, true);
+  -- (autor es business = Premium; además es suyo) se comprueba con libre->sin plan arriba
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', libre, 'role', 'authenticated')::text, true);
+  SELECT * INTO r FROM public.tablon_muro() WHERE id = b_nuevo;
+  ASSERT r.bloqueado AND NOT r.pronto, 'sin plan: bloqueado, no pronto';
 
   -- (j) solo admin modera
   BEGIN
