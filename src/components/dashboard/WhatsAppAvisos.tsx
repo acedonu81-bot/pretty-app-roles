@@ -43,7 +43,8 @@ export default function WhatsAppAvisos({ userId, tier }: Props) {
   if (!premium) {
     return (
       <p className="text-[0.8rem] text-muted-foreground py-2">
-        Avisos por WhatsApp de solicitudes y mensajes: disponibles en el plan Premium.
+        Avisos por WhatsApp de solicitudes y mensajes: disponibles en el plan Premium.{' '}
+        <a href="/precios" className="font-bold underline" style={{ color: '#8B6A00' }}>Ver el plan Premium</a>
       </p>
     );
   }
@@ -70,7 +71,7 @@ export default function WhatsAppAvisos({ userId, tier }: Props) {
     <div className="rounded-xl p-4 mt-2" style={{ background: 'rgba(5,150,105,0.05)', border: '1px solid rgba(5,150,105,0.2)' }}>
       <p className="text-sm font-bold">Avisos por WhatsApp</p>
       <p className="text-[0.8rem] text-muted-foreground mt-0.5 mb-3">
-        Solicitudes nuevas, mensajes sin leer y recordatorios de tus contrataciones. Máximo unos pocos al día.
+        Solicitudes nuevas, mensajes y, tras cada evento, la pregunta de si se hizo. Máximo 6 al día.
       </p>
       {activo ? (
         <div className="flex flex-col sm:flex-row sm:items-center gap-2">

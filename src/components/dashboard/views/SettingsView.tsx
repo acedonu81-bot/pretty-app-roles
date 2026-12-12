@@ -416,6 +416,13 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
   // Persist audio quality when it changes
 
   const isEmpresario = profile.role === 'empresario';
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('seccion') !== 'whatsapp') return;
+    // Las secciones de arriba crecen al llegar sus datos: se espera un momento.
+    const t = setTimeout(() => document.getElementById('whatsapp-avisos')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 600);
+    return () => clearTimeout(t);
+  }, [profile.role]);
   const isDj = profile.role === 'dj' || (profile.roles ?? []).includes('dj');
   const experienceLevel = localExperienceLevel ?? profile.experience_level ?? null;
   const emergenteAnios = localEmergenteAnios ?? (profile.emergente_anios != null ? String(profile.emergente_anios) : '');
@@ -1319,7 +1326,10 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
             <p className="text-[0.75rem] font-black uppercase tracking-wider mt-5 mb-1.5" style={{ color: '#999' }}>
               WhatsApp
             </p>
-            <WhatsAppAvisos key={bajaEnCurso ? 'baja' : 'normal'} userId={user.id} tier={profile.subscription_tier} />
+            {/* Destino del botón de la novedad (?view=settings&seccion=whatsapp). */}
+            <div id="whatsapp-avisos" className="scroll-mt-24">
+              <WhatsAppAvisos key={bajaEnCurso ? 'baja' : 'normal'} userId={user.id} tier={profile.subscription_tier} />
+            </div>
           </>
         )}
 
