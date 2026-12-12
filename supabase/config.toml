@@ -63,3 +63,8 @@ verify_jwt = false
 [functions.acuerdo-cerrado-reminder]
 # Lo lanza el cron con el secreto interno (esLlamadaInterna), sin sesión.
 verify_jwt = false
+
+[functions.whatsapp-estados]
+# Webhook de Meta, sin sesión: el alta exige WHATSAPP_VERIFY_TOKEN y después
+# solo actualiza envíos por su id de mensaje.
+verify_jwt = false

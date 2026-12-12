@@ -150,8 +150,10 @@ export async function enviarWhatsApp(
     });
     const ok = res.ok;
     const detalle = ok ? null : (await res.text().catch(() => '')).slice(0, 500);
+    // El id permite cruzar después el estado de entrega (función whatsapp-estados).
+    const waId = ok ? (await res.json().catch(() => null))?.messages?.[0]?.id ?? null : null;
     await admin.from('whatsapp_envios').insert({
-      user_id: aviso.user_id, tipo, estado: ok ? 'enviado' : 'error', detalle,
+      user_id: aviso.user_id, tipo, estado: ok ? 'enviado' : 'error', detalle, wa_message_id: waId,
     });
     return ok ? { enviado: true } : { enviado: false, motivo: 'meta_error' };
   } catch (err) {
