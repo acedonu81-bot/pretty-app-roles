@@ -5,6 +5,7 @@ import { compressImage } from '@/lib/image';
 import { TIPOS_ANUNCIO, CON_FECHA, validarBorrador, mensajeError, type TipoAnuncio } from '@/lib/tablon';
 
 const ICONOS: Record<TipoAnuncio, typeof Briefcase> = { trabajo: Briefcase, colaboracion: Handshake, equipo: Speaker, evento: PartyPopper };
+const FORMATOS: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 const hoyMadrid = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
 
 export interface PublicarAnuncioProps {
@@ -60,8 +61,10 @@ export default function PublicarAnuncio({ abierto, usuarioId, tipoInicial, puede
     let fotoPath: string | null = null;
     if (foto && tipo !== 'trabajo') {
       const f = await compressImage(foto, 1600);
-      fotoPath = `${usuarioId}/${crypto.randomUUID()}.jpg`;
-      const { error: e } = await supabase.storage.from('tablon').upload(fotoPath, f, { contentType: 'image/jpeg' });
+      const ext = FORMATOS[f.type];
+      if (!ext) { setEnviando(false); setError('La foto tiene que ser JPG, PNG o WebP.'); return; }
+      fotoPath = `${usuarioId}/${crypto.randomUUID()}.${ext}`;
+      const { error: e } = await supabase.storage.from('tablon').upload(fotoPath, f, { contentType: f.type });
       if (e) { setEnviando(false); setError('No se pudo subir la foto. Prueba con otra o envíalo sin foto.'); return; }
     }
     const { error: e } = await (supabase.rpc as any)('tablon_publicar', {

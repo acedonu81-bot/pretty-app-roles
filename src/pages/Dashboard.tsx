@@ -793,7 +793,8 @@ const DashboardPanel = () => {
       case 'legal-soporte': return <LegalView document="soporte" />;
       case 'empresario': return <EmpresarioView onMessage={handleMessage} onNavigate={nav} />;
       case 'messages': return <MessagesView initialUserId={messagesTarget?.userId} initialName={messagesTarget?.name} />;
-      case 'feed': return <ComunicadosView onNavigate={handleViewChange} filtroInicial="siguiendo" />;
+      case 'feed': return <ComunicadosView onNavigate={handleViewChange} onMessage={handleMessage} filtroInicial="siguiendo" />;
+      case 'comunidad': return <ComunicadosView onNavigate={handleViewChange} onMessage={handleMessage} filtroInicial="comunidad" />;
       case 'calendar':   return <CalendarView />;
       case 'contracts':  return <ContractView />;
       case 'profile': return <><PerfilTabs active="profile" onNavigate={handleViewChange} esEmpresario={profileRole === 'empresario'} /><ProfileView onNavigate={nav} /></>;
@@ -811,7 +812,7 @@ const DashboardPanel = () => {
       case 'resources': return <ResourcesView />;
       case 'ultradj': return import.meta.env.DEV ? <UltraDJView /> : null; // PROTOTIPO Gold: solo en desarrollo
       case 'directo': return <DirectoView />;
-      case 'comunicados': return <ComunicadosView onNavigate={handleViewChange} />;
+      case 'comunicados': return <ComunicadosView onNavigate={handleViewChange} onMessage={handleMessage} />;
       case 'resenas': return <ResenasView />;
       case 'admin': return (
         <AdminGuard>

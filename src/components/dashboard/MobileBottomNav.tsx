@@ -1,7 +1,8 @@
-import { Zap, MessageSquare, User, Home, type LucideIcon } from 'lucide-react';
+import { Zap, MessageSquare, User, Home, Users, type LucideIcon } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
 import { useDashboardBadges } from '@/hooks/useDashboardBadges';
+import { useTablonNuevos } from '@/hooks/useTablonNuevos';
 
 interface MobileBottomNavProps {
   activeView: string;
@@ -60,7 +61,7 @@ const TabButton = ({ tab, onClick }: { tab: Tab; onClick: () => void }) => (
     </div>
     <span className="text-[0.75rem] leading-none"
       style={{ color: tab.alerta ? '#166534' : tab.isActive ? '#8B6A00' : '#555', fontWeight: tab.alerta || tab.isActive ? 800 : 600 }}>
-      {tab.alerta && tab.id === 'flashbooking' ? 'Nuevo' : tab.label}
+      {tab.alerta && (tab.id === 'flashbooking' || tab.id === 'comunidad') ? 'Nuevo' : tab.label}
     </span>
   </button>
 );
@@ -73,6 +74,8 @@ const MobileBottomNav = ({ activeView, onViewChange, onMenuToggle, unreadCount =
   const { role } = useProfile();
   const { flashBadge, msgBadge, demandaBadge } = useDashboardBadges(user?.id, role === 'empresario');
   const flashTotal = flashBadge + demandaBadge;
+  // Comunidad (13 dic 2026): 5.º tab, en verde con el número de anuncios nuevos.
+  const { nuevos: tablonNuevos } = useTablonNuevos(user?.id);
   // "Inicio" lleva al mapa de gremios, que es donde aterriza el dashboard.
   // Antes iba al listado del propio gremio; se queda marcado como activo
   // también en esos listados porque se llega a ellos desde aquí — sin eso,
@@ -85,6 +88,7 @@ const MobileBottomNav = ({ activeView, onViewChange, onMenuToggle, unreadCount =
   const tabs: Tab[] = [
     { id: 'explorar', icon: Home, label: 'Inicio', isActive: activeView === 'explorar' || dirViews.has(activeView) },
     { id: 'flashbooking', icon: Zap, label: 'Flash', isActive: activeView === 'flashbooking' || activeView === 'flash', badge: flashTotal, alerta: flashTotal > 0 },
+    { id: 'comunidad', icon: Users, label: 'Comunidad', isActive: activeView === 'comunidad' || activeView === 'comunicados' || activeView === 'feed', badge: tablonNuevos, alerta: tablonNuevos > 0 },
     { id: 'messages', icon: MessageSquare, label: 'Chat', isActive: activeView === 'messages', badge: Math.max(unreadCount, msgBadge) },
     { id: 'profile', icon: User, label: 'Perfil', isActive: activeView === 'profile' || activeView === 'ficha' || activeView === 'settings' },
   ];

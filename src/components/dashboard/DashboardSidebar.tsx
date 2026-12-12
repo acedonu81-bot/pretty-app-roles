@@ -25,6 +25,7 @@ import { useAdminActivityAlert } from '@/hooks/useAdminActivityAlert';
 import { useAvisoCobros } from '@/hooks/useAvisoCobros';
 import { useAvisoCantera } from '@/hooks/useAvisoCantera';
 import BilletesEuro from './BilletesEuro';
+import { useTablonNuevos } from '@/hooks/useTablonNuevos';
 import { useFeedAlert } from '@/hooks/useFeedAlert';
 import { useNovedadesSinLeer } from '@/hooks/useComunicados';
 import { useOrganizadoresNuevos } from '@/hooks/useOrganizadoresNuevos';
@@ -314,6 +315,7 @@ export const DashboardSidebarInner = ({ activeView, onViewChange, forceExpanded,
   const { avisos: canteraNuevas } = useAvisoCantera(isAdmin);
   const { hayNuevo: hayNuevoFeed } = useFeedAlert(user?.id);
   const hayNovedades = useNovedadesSinLeer();
+  const { nuevos: tablonNuevos } = useTablonNuevos(user?.id);
   const organizadoresNuevos = useOrganizadoresNuevos(user?.id, role !== 'empresario' && role !== 'pending');
   const { state, setOpen } = useSidebar();
   const collapsed = state === 'collapsed';
@@ -415,7 +417,7 @@ export const DashboardSidebarInner = ({ activeView, onViewChange, forceExpanded,
               <NavItem icon={Briefcase} label="Organizadores" isActive={activeView === 'organizadores'} onClick={() => onViewChange('organizadores')} iconAlert={organizadoresNuevos > 0} alertTono="blue" badge={organizadoresNuevos} badgeColor="blue" navId="organizadores" />
             )}
             <NavItem icon={MessageSquare} label="Mensajes" isActive={activeView === 'messages'} onClick={() => onViewChange('messages')} iconAlert={msgBadge > 0} navId="messages" />
-            <NavItem icon={Newspaper} label="Novedades" isActive={activeView === 'comunicados' || activeView === 'feed'} onClick={() => onViewChange('comunicados')} iconAlert={hayNuevoFeed || hayNovedades} navId="comunicados" etiqueta={concursoActivo() ? 'Concurso DJ' : undefined} />
+            <NavItem icon={Newspaper} label="Novedades" isActive={activeView === 'comunicados' || activeView === 'feed' || activeView === 'comunidad'} onClick={() => onViewChange(tablonNuevos > 0 ? 'comunidad' : 'comunicados')} iconAlert={hayNuevoFeed || hayNovedades || tablonNuevos > 0} badge={tablonNuevos > 0 ? tablonNuevos : undefined} badgeColor="green" navId="comunicados" etiqueta={concursoActivo() ? 'Concurso DJ' : undefined} />
             <NavItem icon={Radio} label="En directo" isActive={activeView === 'directo'} onClick={() => onViewChange('directo')} iconAlert={directosAhora.length > 0} badge={directosAhora.length > 1 ? directosAhora.length : undefined} badgeColor="green" navId="directo" />
           </SidebarMenu>
         </div>

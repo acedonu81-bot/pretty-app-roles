@@ -79,6 +79,16 @@ describe('PublicarAnuncio', () => {
     expect(ruta).not.toMatch(/maria/);
   });
 
+  it('rechaza una foto que no es JPG, PNG ni WebP', async () => {
+    render(<PublicarAnuncio {...props()} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Equipo y material/ }));
+    rellenar();
+    fireEvent.change(screen.getByLabelText(/Añadir foto/), { target: { files: [new File(['x'], 'a.gif', { type: 'image/gif' })] } });
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar' }));
+    expect(await screen.findByText(/JPG, PNG o WebP/)).toBeTruthy();
+    expect(upload).not.toHaveBeenCalled();
+  });
+
   it('en Trabajo no hay foto', () => {
     render(<PublicarAnuncio {...props()} />);
     fireEvent.click(screen.getByRole('button', { name: /^Trabajo/ }));
