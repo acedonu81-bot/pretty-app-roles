@@ -443,6 +443,8 @@ const ROUTES = [
   // el navegador.
   { path: '/navidad', title: 'Especial Navidad: DJs, sonido, luces y catering para tu evento | XPEAK', desc: 'Para una cena de empresa, una fiesta de Navidad o Nochevieja en España: DJs, disco móvil, alquiler de sonido e iluminación, catering, camareros, magos y más. Perfiles reales y contacto directo.', ogTitle: 'Especial Navidad: personal y servicios para tu evento | XPEAK', ogDesc: 'DJs, sonido, luces y catering para tu cena de empresa, fiesta de Navidad o Nochevieja.', ogType: 'website' },
   { path: '/descubrir', title: 'Descubre profesionales para tu evento | XPEAK', desc: 'Directorio de DJs, camareros, fotógrafos y más profesionales para eventos en España. Compara perfiles verificados y contrata desde un mismo carrito.', ogTitle: 'Descubre profesionales para tu evento | XPEAK', ogDesc: 'Directorio de profesionales para eventos en España: DJs, camareros, fotógrafos y más.', ogType: 'website' },
+  // Tablón público de la Comunidad. Sin esta entrada responde 404 (ver /descubrir).
+  { path: '/comunidad', title: 'Comunidad XPEAK: trabajos, colaboraciones, equipo y eventos', desc: 'El tablón de la gente de los eventos: trabajos, colaboraciones entre profesionales, equipo y material en venta o alquiler, y eventos de este finde.', ogTitle: 'Comunidad XPEAK: trabajos, colaboraciones, equipo y eventos', ogDesc: 'El tablón de la gente de los eventos en España.', ogType: 'website' },
   // Página pública de baja de emails, enlazada desde el footer de TODOS los
   // correos del sistema (List-Unsubscribe). Mismo bug que /descubrir: sin
   // prerender caía en el catch-all 404 de vercel.json, restando puntos de
