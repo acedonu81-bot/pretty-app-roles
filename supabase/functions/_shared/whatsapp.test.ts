@@ -1,10 +1,10 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-import { construirMensaje, decidirEnvio, normalizarTelefono, sufijoEnlace, tipoDeAviso, TOPE_DIARIO, type EstadoUsuario } from './whatsapp';
+import { construirMensaje, decidirEnvio, normalizarTelefono, sufijoEnlace, tipoDeAviso, type EstadoUsuario } from './whatsapp';
 
 const base: EstadoUsuario = {
   tier: 'business', activo: true, optinAt: '2026-12-02T10:00:00Z',
-  telefono: '612 345 678', enviadosHoy: 0,
+  telefono: '612 345 678',
 };
 
 describe('tipoDeAviso', () => {
@@ -48,10 +48,6 @@ describe('decidirEnvio', () => {
   it('sin opt-in explícito: no', () => {
     expect(decidirEnvio({ ...base, activo: false }).enviar).toBe(false);
     expect(decidirEnvio({ ...base, optinAt: null }).enviar).toBe(false);
-  });
-  it('tope diario', () => {
-    expect(decidirEnvio({ ...base, enviadosHoy: TOPE_DIARIO - 1 }).enviar).toBe(true);
-    expect(decidirEnvio({ ...base, enviadosHoy: TOPE_DIARIO })).toEqual({ enviar: false, motivo: 'tope' });
   });
 });
 

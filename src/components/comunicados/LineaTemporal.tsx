@@ -1,6 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Pin } from 'lucide-react';
 import { timeAgo } from '@/lib/timeAgo';
 import { type Comunicado, type Interaccion, TIPOS_COMUNICADO, infoTipo, resumenSinTitulo, tipoDe } from '@/lib/comunicados';
 import { Portada, StatsComunicado, TituloComunicado, ORO } from './ComunicadoPartes';
@@ -94,7 +93,7 @@ export default function LineaTemporal({ lista, hrefDe, inter = {}, leidos, filtr
                       {nuevo && <span className="lt-badge">Nuevo</span>}
                       {c.fijado && (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.65rem]" style={{ background: '#FBF3DD', color: '#8B6A00' }}>
-                          <Pin size={10} /> Fijado
+                          Fijado
                         </span>
                       )}
                     </div>

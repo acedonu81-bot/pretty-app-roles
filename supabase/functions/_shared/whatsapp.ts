@@ -3,7 +3,8 @@
 // enviarWhatsApp() y send-push la llama antes de mirar las suscripciones push.
 //
 // Reglas: solo plantillas de UTILIDAD (nunca marketing), solo Premium con
-// opt-in explícito, respeta "Darme de baja de todo" y tiene tope diario.
+// opt-in explícito y respeta "Darme de baja de todo". Sin tope diario (12 dic,
+// Daniel: que no se pierda ningún bolo).
 import { esPremium } from './repartoCercania.ts';
 
 // 'servicio' no sale de un push: lo manda acuerdo-cerrado-reminder tras la fecha del evento.
@@ -15,8 +16,6 @@ export const PLANTILLAS: Record<TipoAviso, string> = {
   solicitud: 'xpeak_solicitud_nueva',
   servicio: 'xpeak_servicio_realizado',
 };
-
-export const TOPE_DIARIO = 6;
 
 /**
  * Qué plantilla corresponde a un push. Conservador: si no se reconoce, null
@@ -50,12 +49,11 @@ export type EstadoUsuario = {
   activo: boolean | null;
   optinAt: string | null;
   telefono: string | null;
-  enviadosHoy: number;
 };
 
 export type Decision =
   | { enviar: true; telefono: string }
-  | { enviar: false; motivo: 'no_premium' | 'sin_optin' | 'sin_telefono' | 'tope' };
+  | { enviar: false; motivo: 'no_premium' | 'sin_optin' | 'sin_telefono' };
 
 export function decidirEnvio(u: EstadoUsuario): Decision {
   if (!esPremium(u.tier)) return { enviar: false, motivo: 'no_premium' };
@@ -64,7 +62,6 @@ export function decidirEnvio(u: EstadoUsuario): Decision {
   if (!u.activo || !u.optinAt) return { enviar: false, motivo: 'sin_optin' };
   const telefono = normalizarTelefono(u.telefono);
   if (!telefono) return { enviar: false, motivo: 'sin_telefono' };
-  if (u.enviadosHoy >= TOPE_DIARIO) return { enviar: false, motivo: 'tope' };
   return { enviar: true, telefono };
 }
 
@@ -132,14 +129,9 @@ export async function enviarWhatsApp(
       .select('whatsapp_activo, whatsapp_optin_at, whatsapp_phone').eq('user_id', aviso.user_id).maybeSingle();
     if (!perfil || !pref) return { enviado: false, motivo: 'sin_datos' };
 
-    const desde = new Date(); desde.setHours(0, 0, 0, 0);
-    const { count } = await admin.from('whatsapp_envios')
-      .select('id', { count: 'exact', head: true })
-      .eq('user_id', aviso.user_id).eq('estado', 'enviado').gte('created_at', desde.toISOString());
-
     const d = decidirEnvio({
       tier: perfil.subscription_tier, activo: pref.whatsapp_activo, optinAt: pref.whatsapp_optin_at,
-      telefono: pref.whatsapp_phone, enviadosHoy: count ?? 0,
+      telefono: pref.whatsapp_phone,
     });
     if (!d.enviar) return { enviado: false, motivo: d.motivo };
 
