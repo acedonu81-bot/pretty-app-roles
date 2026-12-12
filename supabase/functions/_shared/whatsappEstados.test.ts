@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-import { extraerEstados, anterioresValidos } from './whatsappEstados';
+import { createHmac } from 'node:crypto';
+import { extraerEstados, anterioresValidos, firmaValida } from './whatsappEstados';
 
 const aviso = (statuses: unknown[]) => ({ entry: [{ changes: [{ field: 'messages', value: { statuses } }] }] });
 
@@ -29,5 +30,19 @@ describe('anterioresValidos', () => {
     expect(anterioresValidos('delivered')).toEqual(['sent']);
     expect(anterioresValidos('read')).toEqual(['sent', 'delivered']);
     expect(anterioresValidos('failed')).toEqual(['sent']);
+  });
+});
+
+describe('firmaValida', () => {
+  const cuerpo = '{"entry":[],"nota":"señal"}';
+  const firma = 'sha256=' + createHmac('sha256', 'secreto').update(cuerpo).digest('hex');
+  it('acepta la firma de Meta sobre el cuerpo exacto', async () => {
+    expect(await firmaValida(cuerpo, firma, 'secreto')).toBe(true);
+  });
+  it('rechaza firma ajena, cuerpo cambiado, sin firma o sin secreto', async () => {
+    expect(await firmaValida(cuerpo, firma, 'otro')).toBe(false);
+    expect(await firmaValida(cuerpo + ' ', firma, 'secreto')).toBe(false);
+    expect(await firmaValida(cuerpo, null, 'secreto')).toBe(false);
+    expect(await firmaValida(cuerpo, firma, undefined)).toBe(false);
   });
 });

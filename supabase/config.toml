@@ -65,6 +65,6 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.whatsapp-estados]
-# Webhook de Meta, sin sesión: el alta exige WHATSAPP_VERIFY_TOKEN y después
-# solo actualiza envíos por su id de mensaje.
+# Webhook de Meta, sin sesión: el alta exige WHATSAPP_VERIFY_TOKEN y cada aviso
+# la firma X-Hub-Signature-256 con WHATSAPP_APP_SECRET.
 verify_jwt = false

@@ -28,3 +28,16 @@ export function extraerEstados(payload: unknown): EstadoMeta[] {
       return { id: s.id, entrega: s.status as Entrega, error, en: new Date(seg > 0 ? seg * 1000 : Date.now()).toISOString() };
     });
 }
+
+/** Cabecera X-Hub-Signature-256 de Meta: HMAC del cuerpo tal cual llegó, con la clave secreta de la app. */
+export async function firmaValida(cuerpo: string, firma: string | null, secreto: string | undefined): Promise<boolean> {
+  if (!secreto || !firma?.startsWith('sha256=')) return false;
+  const enc = new TextEncoder();
+  const clave = await crypto.subtle.importKey('raw', enc.encode(secreto), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = new Uint8Array(await crypto.subtle.sign('HMAC', clave, enc.encode(cuerpo)));
+  const esperada = 'sha256=' + [...mac].map((b) => b.toString(16).padStart(2, '0')).join('');
+  if (esperada.length !== firma.length) return false;
+  let dif = 0;
+  for (let i = 0; i < esperada.length; i++) dif |= esperada.charCodeAt(i) ^ firma.charCodeAt(i);
+  return dif === 0;
+}

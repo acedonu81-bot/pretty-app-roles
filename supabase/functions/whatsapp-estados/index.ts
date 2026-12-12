@@ -1,9 +1,9 @@
 // Webhook de Meta: anota en whatsapp_envios si cada aviso salió, se entregó,
-// se leyó o falló. Sin JWT (lo llama Meta). Solo puede actualizar filas por el
-// id de mensaje de Meta, que es imposible de adivinar; no crea nada.
+// se leyó o falló. Sin JWT (lo llama Meta): cada aviso debe venir firmado con la
+// clave secreta de la app (WHATSAPP_APP_SECRET). Sin ella no se acepta nada.
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { anterioresValidos, extraerEstados } from '../_shared/whatsappEstados.ts';
+import { anterioresValidos, extraerEstados, firmaValida } from '../_shared/whatsappEstados.ts';
 
 serve(async (req) => {
   // Alta del webhook: Meta manda el token de verificación y espera el reto de vuelta.
@@ -14,7 +14,13 @@ serve(async (req) => {
     return new Response(ok ? q.get('hub.challenge') ?? '' : 'forbidden', { status: ok ? 200 : 403 });
   }
 
-  const estados = extraerEstados(await req.json().catch(() => null));
+  const cuerpo = await req.text();
+  if (!(await firmaValida(cuerpo, req.headers.get('x-hub-signature-256'), Deno.env.get('WHATSAPP_APP_SECRET')))) {
+    return new Response('forbidden', { status: 403 });
+  }
+  let payload: unknown = null;
+  try { payload = JSON.parse(cuerpo); } catch { /* cuerpo vacío o roto */ }
+  const estados = extraerEstados(payload);
   if (estados.length) {
     const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
     for (const s of estados) {
