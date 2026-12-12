@@ -62,7 +62,7 @@ export function PrivacidadContent() {
         <h2 className={h2} style={oro}>4. Para qué los usamos y con qué base legal</h2>
         <ul className="list-disc list-inside space-y-1" style={fuerte}>
           <Item t="Darte el servicio">tu cuenta, tu perfil en el directorio, las solicitudes, el chat, los contratos y las valoraciones. Base: el contrato que aceptas al usar XPEAK (art. 6.1.b RGPD).</Item>
-          <Item t="Avisarte">por correo de lo que pasa en tu cuenta (mensajes, solicitudes, recordatorios). Base: el contrato. Las notificaciones push y los avisos por WhatsApp (solo Premium) solo si los activas tú (art. 6.1.a).</Item>
+          <Item t="Avisarte">por correo de lo que pasa en tu cuenta (mensajes, solicitudes, recordatorios). Base: el contrato. Las notificaciones push y los avisos por WhatsApp (solo Premium) solo si los activas tú (art. 6.1.a). Si dejas tu número sin ser Premium, lo guardamos para enviarte esos avisos cuando lo seas, hasta que lo borres.</Item>
           <Item t="Teléfono de la solicitud">solo para avisarte si un profesional te espera y no has visto su mensaje. No se lo damos a los profesionales. Base: tu consentimiento al dejarlo.</Item>
           <Item t="Seguridad y normas">evitar bots, spam y abusos, y revisar de forma automática las fotos del perfil y del portfolio. Base: interés legítimo (art. 6.1.f). Si una revisión automática te afecta, puedes pedir que la mire una persona.</Item>
           <Item t="Mejorar la web y medir campañas">solo si aceptas la analítica o el marketing en el banner de cookies (art. 6.1.a).</Item>
