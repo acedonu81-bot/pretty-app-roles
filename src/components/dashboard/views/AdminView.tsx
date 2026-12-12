@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Users, MessageSquare, LayoutGrid, Building2, UserMinus, Activity, ShieldCheck, LineChart, Sparkles, Trophy, MessageCircleQuestion, Inbox, Megaphone, Music, CreditCard } from 'lucide-react';
+import { Users, MessageSquare, LayoutGrid, Building2, UserMinus, Activity, ShieldCheck, LineChart, Sparkles, Trophy, MessageCircleQuestion, Inbox, Megaphone, Music, CreditCard, ClipboardList } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import AdminMetrics from './admin/AdminMetrics';
 import AdminContactosProfesional from './admin/AdminContactosProfesional';
@@ -23,6 +23,7 @@ import AdminFeedbackWeb from './admin/AdminFeedbackWeb';
 import AdminAvisos from './admin/AdminAvisos';
 import AdminBandejaXpeak from './admin/AdminBandejaXpeak';
 import AdminComunicados from './admin/AdminComunicados';
+import AdminTablon from './admin/AdminTablon';
 import AdminDirectos from './admin/AdminDirectos';
 import AdminCobros from './admin/AdminCobros';
 import AdminVerComo from './admin/AdminVerComo';
@@ -36,6 +37,7 @@ const TABS = [
   { id: 'cobros', label: 'Cobros y negocio', icon: CreditCard },
   { id: 'xpeak', label: 'Mensajes XPEAK', icon: Inbox },
   { id: 'comunicados', label: 'Comunicados', icon: Megaphone },
+  { id: 'tablon', label: 'Tablón', icon: ClipboardList },
   { id: 'salud',    label: 'Salud',     icon: ShieldCheck },
   { id: 'analytics', label: 'Tráfico', icon: LineChart },
   { id: 'overview', label: 'General', icon: LayoutGrid },
@@ -173,6 +175,7 @@ const AdminView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {})
       {tab === 'activity' && <AdminActivity />}
       {tab === 'xpeak' && <AdminBandejaXpeak onSinLeer={setXpeakBadge} />}
       {tab === 'comunicados' && <AdminComunicados />}
+      {tab === 'tablon' && <AdminTablon />}
       {tab === 'salud' && <AdminSaludSistema />}
       {tab === 'analytics' && <AdminAnalytics />}
       {tab === 'overview' && (
