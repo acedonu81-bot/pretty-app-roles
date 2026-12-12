@@ -929,7 +929,7 @@ export default function CityLanding() {
   const canonicalBase = `/contratar-${categorySlug}/${cityData.slug}`;
   const { profs: profsCiudad, suggestions: profSuggestions, loaded: profsLoaded } = useCityProfessionals(cityData.ciudad, categorySlug);
   // En DJs, orden comercial: Alvany 1.ª, Luceral 5.º y los de mejores fotos repartidos (lib/podio.ts).
-  const professionals = categorySlug === 'dj' ? fijarDestacadosDj(profsCiudad, p => p.id) : profsCiudad;
+  const professionals = categorySlug === 'dj' ? fijarDestacadosDj(profsCiudad, p => p.id, { alvanyPrimera: true }) : profsCiudad;
   const completa = esPaginaCompleta(categorySlug, cityData.ciudad);
   // Solo tarifas reales de los perfiles de esta página (sin cuentas propias ni
   // demo): ver src/lib/precioReal.ts. Sin perfiles cargados no se pide nada.

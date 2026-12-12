@@ -8,8 +8,12 @@ const relleno = (n: number) => Array.from({ length: n }, (_, i) => `p${i + 1}`);
 const lista = () => [...relleno(40), GANADOR_CONCURSO_ID, LUCERAL_ID, ...DESTACADOS_DJ, ALVANY_ID];
 
 describe('fijarDestacadosDj', () => {
-  it('Alvany primera, ganador 4º y Luceral 5º', () => {
-    const r = fijarDestacadosDj(lista(), id);
+  it('en el directorio no mueve a Alvany: manda el podio de escuchas', () => {
+    const podio = ['v', 's', ALVANY_ID, ...relleno(10), GANADOR_CONCURSO_ID, LUCERAL_ID];
+    expect(fijarDestacadosDj(podio, id).slice(0, 5)).toEqual(['v', 's', ALVANY_ID, GANADOR_CONCURSO_ID, LUCERAL_ID]);
+  });
+  it('en las páginas sin medallas: Alvany primera, ganador 4º y Luceral 5º', () => {
+    const r = fijarDestacadosDj(lista(), id, { alvanyPrimera: true });
     expect(r[0]).toBe(ALVANY_ID);
     expect(r[3]).toBe(GANADOR_CONCURSO_ID);
     expect(r[4]).toBe(LUCERAL_ID);

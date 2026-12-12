@@ -323,7 +323,7 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
     }
     return true;
   }), p => p.userId, puestos);
-  // Alvany 1.ª, ganador del concurso 4.º, Luceral 5.º y los de mejores fotos repartidos (ver podio.ts).
+  // Tras el podio: ganador del concurso 4.º, Luceral 5.º y los de mejores fotos repartidos (ver podio.ts).
   const filteredProfiles = role === 'dj' ? fijarDestacadosDj(ordenados, p => p.userId) : ordenados;
 
   // Se registra la búsqueda 900 ms después de la última tecla: sin esperar,

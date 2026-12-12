@@ -40,7 +40,9 @@ export function asegurarPuesto<T>(lista: T[], idDe: (x: T) => string | null | un
 /** Luceral no baja del 5.º en DJs (decisión comercial, 10 dic 2026). */
 export const LUCERAL_ID = '2bb17165-6215-4502-8a08-535270b47258';
 
-/** Alvany Music: primera del directorio de DJs (decisión de Daniel, 12 dic 2026). */
+/** Alvany Music: primera en las páginas de DJ de Madrid, que no llevan medallas. En el
+ *  directorio manda el podio de escuchas: verla 1.ª con la etiqueta «Nº3» quedaba raro
+ *  (decisión de Daniel, 12 dic 2026). */
 export const ALVANY_ID = 'f131e147-b001-47d6-b2ca-7ad28badac20';
 
 /** DJs con muy buenas fotos que Daniel quiere ver repartidos al bajar por la lista
@@ -55,11 +57,15 @@ export const DESTACADOS_DJ = [
   '1440f39d-bd72-46b8-8761-2b3b192a5875',
 ];
 
-/** Orden comercial del directorio de DJs: Alvany 1.ª, el ganador del concurso no baja del
- *  4.º, Luceral del 5.º y los destacados repartidos desde el 6.º, uno cada 5 puestos.
+/** Orden comercial de DJs: el ganador del concurso no baja del 4.º, Luceral del 5.º y los
+ *  destacados repartidos desde el 6.º, uno cada 5 puestos.
  *  Solo suben: quien ya esté por encima de su sitio se queda donde está. */
-export function fijarDestacadosDj<T>(lista: T[], idDe: (x: T) => string | null | undefined): T[] {
-  let r = asegurarPuesto(lista, idDe, ALVANY_ID, 1);
+export function fijarDestacadosDj<T>(
+  lista: T[],
+  idDe: (x: T) => string | null | undefined,
+  { alvanyPrimera = false } = {},
+): T[] {
+  let r = alvanyPrimera ? asegurarPuesto(lista, idDe, ALVANY_ID, 1) : lista;
   r = asegurarPuesto(r, idDe, GANADOR_CONCURSO_ID, 4);
   r = asegurarPuesto(r, idDe, LUCERAL_ID, 5);
   DESTACADOS_DJ.forEach((d, k) => { r = asegurarPuesto(r, idDe, d, 6 + k * 5); });

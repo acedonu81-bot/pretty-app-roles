@@ -46,7 +46,7 @@ const BUILD_DATE = new Date().toISOString().slice(0, 10);
 export function elegirDjs<T extends { id: string; precioHora?: number | null; estilos?: string[] | null }>(profs: T[]): T[] {
   const completo = (p: T) => Number(precioValido(p.precioHora) && !!p.estilos?.length);
   const ordenados = [...profs].sort((a, b) => completo(b) - completo(a) || encajaFiesta(b.estilos) - encajaFiesta(a.estilos));
-  return fijarDestacadosDj(ordenados, p => p.id).slice(0, DJS_VISIBLES);
+  return fijarDestacadosDj(ordenados, p => p.id, { alvanyPrimera: true }).slice(0, DJS_VISIBLES);
 }
 
 type Faq = { q: string; a: string };

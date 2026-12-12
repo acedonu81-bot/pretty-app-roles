@@ -690,7 +690,7 @@ function DirectorioPublicoContenido() {
             return r ? { ...p, avgRating: r.avg, reviewCount: r.count } : p;
           })
         : baseProfiles, (p: any) => p.user_id, puestos);
-      // Alvany 1.ª, ganador del concurso 4.º, Luceral 5.º y los de mejores fotos repartidos (ver podio.ts).
+      // Tras el podio: ganador del concurso 4.º, Luceral 5.º y los de mejores fotos repartidos (ver podio.ts).
       return config.dbRole === 'dj' ? fijarDestacadosDj(ordenados, (p: any) => p.user_id) : ordenados;
     },
     [baseProfiles, ratings, puestos, config.dbRole],
