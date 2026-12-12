@@ -1,13 +1,13 @@
--- Tablón de la Comunidad (13 dic 2026): Bolos, Equipo y Fiestas.
+-- Tablón de la Comunidad (13 dic 2026): Trabajo, Colaboración, Equipo y material, Evento.
 -- Nadie lee la tabla directamente: todo pasa por funciones que deciden qué ve
--- cada uno. En los bolos, quien no tiene plan (misma regla que las ofertas:
+-- cada uno. En Trabajo, quien no tiene plan (misma regla que las ofertas:
 -- solo_con_plan) no recibe ni el nombre, ni la foto, ni el id del autor.
 -- Todo anuncio nace pendiente y solo un admin lo publica.
 
 CREATE TABLE public.tablon_anuncios (
   id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id      uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-  tipo         text NOT NULL CHECK (tipo IN ('bolo', 'equipo', 'fiesta')),
+  tipo         text NOT NULL CHECK (tipo IN ('trabajo', 'colaboracion', 'equipo', 'evento')),
   titulo       text NOT NULL CHECK (char_length(titulo) BETWEEN 5 AND 80),
   texto        text NOT NULL CHECK (char_length(texto) BETWEEN 1 AND 500),
   ciudad       text NOT NULL CHECK (char_length(ciudad) BETWEEN 2 AND 60),
@@ -38,7 +38,7 @@ ALTER TABLE public.tablon_megusta ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.tablon_voy ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.tablon_anuncios, public.tablon_megusta, public.tablon_voy FROM anon, authenticated;
 
--- ¿Puede ver y contestar bolos? Admin o con plan.
+-- ¿Puede ver y contestar trabajos? Admin o con plan.
 CREATE OR REPLACE FUNCTION public.tablon_puede_bolos()
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
   SELECT auth.uid() IS NOT NULL AND (public.is_admin() OR NOT public.solo_con_plan(auth.uid()));
@@ -57,7 +57,7 @@ DECLARE
 BEGIN
   RETURN QUERY
   WITH base AS (
-    SELECT a.*, (a.tipo = 'bolo' AND a.user_id IS DISTINCT FROM v_uid AND NOT v_puede) AS oculto
+    SELECT a.*, (a.tipo = 'trabajo' AND a.user_id IS DISTINCT FROM v_uid AND NOT v_puede) AS oculto
       FROM public.tablon_anuncios a
      WHERE ((a.estado = 'publicado' AND a.caduca_at > now())
             OR (a.user_id = v_uid AND a.estado IN ('pendiente', 'publicado', 'rechazado') AND a.caduca_at > now()))
@@ -82,7 +82,7 @@ BEGIN
       SELECT p.display_name, p.photo_url FROM public.profiles p
        WHERE p.user_id = b.user_id ORDER BY p.is_primary DESC NULLS LAST, p.created_at LIMIT 1
     ) pr ON true
-   -- "Solo a quien sigo" con un bolo oculto delataría que el autor es alguien a quien sigues.
+   -- "Solo a quien sigo" con un trabajo oculto delataría que el autor es alguien a quien sigues.
    WHERE NOT p_solo_sigo OR (NOT b.oculto AND EXISTS (
      SELECT 1 FROM public.follows f WHERE f.follower_id = v_uid AND f.followed_user_id = b.user_id))
   UNION ALL
@@ -121,22 +121,22 @@ BEGIN
   SELECT p.role INTO v_rol FROM public.profiles p
    WHERE p.user_id = v_uid ORDER BY p.is_primary DESC NULLS LAST, p.created_at LIMIT 1;
   IF v_rol IS NULL OR v_rol = 'pending' THEN RAISE EXCEPTION 'sin_rol'; END IF;
-  IF p_tipo NOT IN ('bolo', 'equipo', 'fiesta') THEN RAISE EXCEPTION 'tipo'; END IF;
-  IF p_tipo = 'bolo' AND v_rol IN ('empresario', 'particular') THEN RAISE EXCEPTION 'solo_profesionales'; END IF;
-  IF p_tipo = 'bolo' AND NOT public.tablon_puede_bolos() THEN RAISE EXCEPTION 'requiere_plan'; END IF;
-  IF p_tipo IN ('bolo', 'fiesta') AND p_fecha IS NULL THEN RAISE EXCEPTION 'falta_fecha'; END IF;
+  IF p_tipo NOT IN ('trabajo', 'colaboracion', 'equipo', 'evento') THEN RAISE EXCEPTION 'tipo'; END IF;
+  IF p_tipo = 'trabajo' AND v_rol IN ('empresario', 'particular') THEN RAISE EXCEPTION 'solo_profesionales'; END IF;
+  IF p_tipo = 'trabajo' AND NOT public.tablon_puede_bolos() THEN RAISE EXCEPTION 'requiere_plan'; END IF;
+  IF p_tipo IN ('trabajo', 'evento') AND p_fecha IS NULL THEN RAISE EXCEPTION 'falta_fecha'; END IF;
   IF p_fecha IS NOT NULL AND p_fecha < v_hoy THEN RAISE EXCEPTION 'fecha_pasada'; END IF;
-  -- En los bolos no puede ir el contacto: es lo que se paga.
-  IF p_tipo = 'bolo' AND (coalesce(p_titulo, '') || ' ' || coalesce(p_texto, '') || ' ' || coalesce(p_precio, ''))
+  -- En Trabajo no puede ir el contacto: es lo que se paga.
+  IF p_tipo = 'trabajo' AND (coalesce(p_titulo, '') || ' ' || coalesce(p_texto, '') || ' ' || coalesce(p_precio, ''))
        ~ '(\d[\s.\-]?){9,}|@\w{3,}' THEN
     RAISE EXCEPTION 'contacto';
   END IF;
   IF (SELECT count(*) FROM public.tablon_anuncios a WHERE a.user_id = v_uid AND a.estado = 'pendiente') >= 5 THEN
     RAISE EXCEPTION 'demasiados_pendientes';
   END IF;
-  -- Solo fotos subidas a su propia carpeta. Los bolos no llevan foto: su ruta
+  -- Solo fotos subidas a su propia carpeta. Los trabajos no llevan foto: su ruta
   -- (<uid>/…) delataría al autor.
-  v_foto := CASE WHEN p_tipo <> 'bolo' AND p_foto_path LIKE v_uid::text || '/%' THEN p_foto_path END;
+  v_foto := CASE WHEN p_tipo <> 'trabajo' AND p_foto_path LIKE v_uid::text || '/%' THEN p_foto_path END;
 
   INSERT INTO public.tablon_anuncios (user_id, tipo, titulo, texto, ciudad, precio, fecha_evento, hora, foto_path, caduca_at)
   VALUES (v_uid, p_tipo, btrim(p_titulo), btrim(p_texto), btrim(p_ciudad), nullif(btrim(coalesce(p_precio, '')), ''),
@@ -163,7 +163,7 @@ BEGIN
     IF FOUND THEN RETURN false; END IF;
     INSERT INTO public.tablon_megusta (anuncio_id, user_id) VALUES (p_anuncio, v_uid);
     RETURN true;
-  ELSIF p_que = 'voy' AND v_tipo = 'fiesta' THEN
+  ELSIF p_que = 'voy' AND v_tipo = 'evento' THEN
     DELETE FROM public.tablon_voy WHERE anuncio_id = p_anuncio AND user_id = v_uid;
     IF FOUND THEN RETURN false; END IF;
     INSERT INTO public.tablon_voy (anuncio_id, user_id) VALUES (p_anuncio, v_uid);

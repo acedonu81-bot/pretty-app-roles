@@ -27,10 +27,10 @@ BEGIN
   ASSERT NOT has_table_privilege('anon', 'public.tablon_anuncios', 'SELECT'), 'a: anon no debe leer la tabla';
 
   INSERT INTO public.tablon_anuncios (user_id, tipo, titulo, texto, ciudad, fecha_evento, estado, caduca_at)
-  VALUES (autor, 'bolo', 'Busco DJ hoy', 'De 23 a 3 h', 'Madrid', hoy, 'publicado', ((hoy + 1)::timestamp AT TIME ZONE 'Europe/Madrid'))
+  VALUES (autor, 'trabajo', 'Busco DJ hoy', 'De 23 a 3 h', 'Madrid', hoy, 'publicado', ((hoy + 1)::timestamp AT TIME ZONE 'Europe/Madrid'))
   RETURNING id INTO b_hoy;
   INSERT INTO public.tablon_anuncios (user_id, tipo, titulo, texto, ciudad, fecha_evento, estado, caduca_at)
-  VALUES (autor, 'bolo', 'Busco DJ ayer', 'De 23 a 3 h', 'Madrid', hoy - 1, 'publicado', ((hoy)::timestamp AT TIME ZONE 'Europe/Madrid'))
+  VALUES (autor, 'trabajo', 'Busco DJ ayer', 'De 23 a 3 h', 'Madrid', hoy - 1, 'publicado', ((hoy)::timestamp AT TIME ZONE 'Europe/Madrid'))
   RETURNING id INTO b_ayer;
 
   -- (b) sin plan: autor oculto
@@ -46,16 +46,19 @@ BEGIN
 
   -- (d) sin plan no publica bolos
   BEGIN
-    PERFORM public.tablon_publicar('bolo', 'Busco DJ sábado', 'De 23 a 3', 'Madrid', '150 €', hoy + 3, NULL, NULL);
+    PERFORM public.tablon_publicar('trabajo', 'Busco DJ sábado', 'De 23 a 3', 'Madrid', '150 €', hoy + 3, NULL, NULL);
     RAISE EXCEPTION 'd: debía fallar';
   EXCEPTION WHEN OTHERS THEN ASSERT SQLERRM = 'requiere_plan', 'd: ' || SQLERRM; END;
   -- (e) sin plan sí publica equipo, queda pendiente
   PERFORM public.tablon_publicar('equipo', 'Vendo altavoces', 'Dos de 12"', 'Madrid', '420 €', NULL, NULL, NULL);
   ASSERT (SELECT estado FROM public.tablon_anuncios WHERE user_id = libre ORDER BY created_at DESC LIMIT 1) = 'pendiente', 'e: nace pendiente';
-  -- teléfono en un bolo se rechaza (con plan)
+  -- colaboración: gratis sin plan
+  PERFORM public.tablon_publicar('colaboracion', 'Grupo busca batería', 'Ensayos en Getafe', 'Madrid', NULL, NULL, NULL, NULL);
+  ASSERT EXISTS (SELECT 1 FROM public.tablon_anuncios WHERE user_id = libre AND tipo = 'colaboracion'), 'colaboración sin plan';
+  -- teléfono en un trabajo se rechaza (con plan)
   PERFORM set_config('request.jwt.claims', json_build_object('sub', autor, 'role', 'authenticated')::text, true);
   BEGIN
-    PERFORM public.tablon_publicar('bolo', 'Busco DJ sábado', 'llama al 612 345 678', 'Madrid', NULL, hoy + 3, NULL, NULL);
+    PERFORM public.tablon_publicar('trabajo', 'Busco DJ sábado', 'llama al 612 345 678', 'Madrid', NULL, hoy + 3, NULL, NULL);
     RAISE EXCEPTION 'tel: debía fallar';
   EXCEPTION WHEN OTHERS THEN ASSERT SQLERRM = 'contacto', 'tel: ' || SQLERRM; END;
   -- (c) con plan se ve el autor
@@ -65,7 +68,7 @@ BEGIN
   -- (f) empresario no publica bolos
   PERFORM set_config('request.jwt.claims', json_build_object('sub', emp, 'role', 'authenticated')::text, true);
   BEGIN
-    PERFORM public.tablon_publicar('bolo', 'Busco DJ sábado', 'x', 'Madrid', NULL, hoy + 3, NULL, NULL);
+    PERFORM public.tablon_publicar('trabajo', 'Busco DJ sábado', 'x', 'Madrid', NULL, hoy + 3, NULL, NULL);
     RAISE EXCEPTION 'f: debía fallar';
   EXCEPTION WHEN OTHERS THEN ASSERT SQLERRM = 'solo_profesionales', 'f: ' || SQLERRM; END;
   -- (g) sin rol no publica
@@ -77,7 +80,7 @@ BEGIN
 
   -- (i) tope de 5 pendientes
   PERFORM set_config('request.jwt.claims', json_build_object('sub', libre, 'role', 'authenticated')::text, true);
-  FOR n IN 1..4 LOOP
+  FOR n IN 1..3 LOOP
     PERFORM public.tablon_publicar('equipo', 'Vendo cosa ' || n, 'x', 'Madrid', NULL, NULL, NULL, NULL);
   END LOOP;
   BEGIN
