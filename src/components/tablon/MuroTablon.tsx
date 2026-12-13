@@ -8,6 +8,7 @@ import CirculosFiestas from './CirculosFiestas';
 import EnDirecto from './EnDirecto';
 import FiestasFinde from './FiestasFinde';
 import PodioCompacto from './PodioCompacto';
+import UltimosTrabajos from './UltimosTrabajos';
 
 const ICONOS: Record<TipoAnuncio, typeof Briefcase> = { trabajo: Briefcase, colaboracion: Handshake, equipo: Speaker, evento: PartyPopper };
 const CIUDADES = ['Madrid', 'Barcelona', 'Valencia', 'Sevilla', 'Málaga'];
@@ -51,6 +52,7 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
 
   const fiestas = <FiestasFinde fiestas={finde} tira={!ancho} onVoy={voy} onPublicar={() => publicar('evento')} />;
   const podio = <PodioCompacto viewerId={usuarioId ?? undefined} onRegistro={onRegistro} />;
+  const trabajos = <UltimosTrabajos conSesion={!!usuarioId} onRegistro={onRegistro} />;
   const tarjetas = anuncios.map(a => (
     <TarjetaAnuncio key={a.id} anuncio={a} conSesion={!!usuarioId}
       onContactar={onContactar} onVerPlan={onVerPlan} onRegistro={onRegistro} onAlternar={alternar}
@@ -60,6 +62,7 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
   if (!ancho) {
     tarjetas.splice(Math.min(3, tarjetas.length), 0, <div key="podio">{podio}</div>);
     tarjetas.splice(Math.min(1, anuncios.length), 0, <div key="finde">{fiestas}</div>);
+    tarjetas.unshift(<div key="trabajos" className="empty:hidden">{trabajos}</div>);
   }
 
   return (
@@ -163,6 +166,7 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
       {ancho && (
         <aside className="space-y-3.5">
           <EnDirecto />
+          {trabajos}
           {fiestas}
         </aside>
       )}
