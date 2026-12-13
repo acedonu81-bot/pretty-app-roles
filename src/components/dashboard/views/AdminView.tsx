@@ -10,7 +10,6 @@ import AdminUserManagement from './admin/AdminUserManagement';
 import AdminBusinesses from './admin/AdminBusinesses';
 import AdminReviews from './admin/AdminReviews';
 import AdminActivity from './admin/AdminActivity';
-import AdminSaludSistema from './admin/AdminSaludSistema';
 import AdminDeletions from './admin/AdminDeletions';
 import AdminAnalytics from './admin/AdminAnalytics';
 import AdminConversations from './admin/AdminConversations';
@@ -38,7 +37,6 @@ const TABS = [
   { id: 'xpeak', label: 'Mensajes XPEAK', icon: Inbox },
   { id: 'comunicados', label: 'Comunicados', icon: Megaphone },
   { id: 'tablon', label: 'Tablón', icon: ClipboardList },
-  { id: 'salud',    label: 'Salud',     icon: ShieldCheck },
   { id: 'analytics', label: 'Tráfico', icon: LineChart },
   { id: 'overview', label: 'General', icon: LayoutGrid },
   { id: 'users', label: 'Usuarios', icon: Users },
@@ -176,7 +174,6 @@ const AdminView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {})
       {tab === 'xpeak' && <AdminBandejaXpeak onSinLeer={setXpeakBadge} />}
       {tab === 'comunicados' && <AdminComunicados />}
       {tab === 'tablon' && <AdminTablon />}
-      {tab === 'salud' && <AdminSaludSistema />}
       {tab === 'analytics' && <AdminAnalytics />}
       {tab === 'overview' && (
         <>
