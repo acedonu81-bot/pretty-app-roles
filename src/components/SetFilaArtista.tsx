@@ -11,6 +11,7 @@ import { etiquetaMood, formatTiempo, tituloPorDefecto, type SetFicha } from '@/l
 import { fotoOptimizada } from '@/lib/imagen';
 import BotonCamara from '@/components/BotonCamara';
 import Medalla from '@/components/Medalla';
+import PortadaSet from '@/components/PortadaSet';
 import { useContadorEscucha } from '@/hooks/useContadorEscucha';
 import { useMixcloudWidget } from '@/hooks/useMixcloudWidget';
 import { useHearthisWidget } from '@/hooks/useHearthisWidget';
@@ -245,24 +246,10 @@ const SetFilaArtista = ({ url, autor, ficha, numero, destacado, estiloPorDefecto
             <Medalla puesto={puesto} tam={destacado ? 56 : 46} />
           </div>
         )}
-        {ficha?.portada_url ? (
-          // Carátulas que no son cuadradas (cartel vertical, etc.): entera y
-          // contenida sobre su copia desenfocada, en vez de recortada.
-          <div className={`${destacado ? 'w-20 h-20 sm:w-24 sm:h-24' : 'w-16 h-16 sm:w-[4.5rem] sm:h-[4.5rem]'} rounded-xl overflow-hidden relative flex-shrink-0`}
-            style={destacado ? { boxShadow: '0 8px 24px rgba(46,32,6,0.35)' } : undefined}>
-            <img src={fotoOptimizada(ficha.portada_url, 320)} alt="" aria-hidden="true" loading="lazy"
-              className="absolute inset-0 w-full h-full object-cover scale-125" style={{ filter: 'blur(14px)' }} />
-            <img src={fotoOptimizada(ficha.portada_url, 320)} alt={`Portada de ${titulo}`} loading="lazy"
-              className="absolute inset-0 w-full h-full object-contain" />
-          </div>
-        ) : (
-          <div className={`${destacado ? 'w-20 h-20 sm:w-24 sm:h-24' : 'w-16 h-16 sm:w-[4.5rem] sm:h-[4.5rem]'} rounded-xl flex items-center justify-center flex-shrink-0`}
-            style={oscuro
-              ? { background: 'rgba(255,255,255,0.16)' }
-              : { background: '#FBF3DD', border: '1px solid rgba(212,175,55,0.3)' }} aria-hidden="true">
-            <ListMusic size={destacado ? 34 : 26} color={oscuro ? '#fff' : '#B8941E'} />
-          </div>
-        )}
+        <div className={`${destacado ? 'w-20 h-20 sm:w-24 sm:h-24' : 'w-16 h-16 sm:w-[4.5rem] sm:h-[4.5rem]'} rounded-xl overflow-hidden flex-shrink-0`}
+          style={destacado ? { boxShadow: '0 8px 24px rgba(46,32,6,0.35)' } : undefined}>
+          <PortadaSet url={url} titulo={titulo} numero={numero} portada={ficha?.portada_url} sonando={sonando} />
+        </div>
         {editable && (
           <BotonCamara etiqueta="Cambiar la carátula de este set" onArchivo={f => cambiarImagen('portada', f)}
             subiendo={subiendo === 'portada'} className="bottom-1.5 right-1.5" />

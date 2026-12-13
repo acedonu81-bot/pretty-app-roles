@@ -3,7 +3,7 @@ import { ChevronDown, ListMusic } from 'lucide-react';
 import SessionAudioPlayer, { type SaltoAudio } from '@/components/SessionAudioPlayer';
 import { parseStreamUrl } from '@/lib/streaming';
 import { etiquetaMood, fichaTieneContenido, formatTiempo, type SetFicha } from '@/lib/setFicha';
-import { fotoOptimizada } from '@/lib/imagen';
+import PortadaSet from '@/components/PortadaSet';
 
 // Tarjeta de un set en el perfil público (perfil de DJ tipo Hearthis, fase 1,
 // 1 nov 2026). Sin ficha rellena se ve exactamente igual que antes: solo el
@@ -24,15 +24,9 @@ const SetCard = ({ url, autor, ficha }: { url: string; autor?: string; ficha?: S
   return (
     <article className="rounded-2xl p-3 sm:p-4" style={{ background: '#ffffff', border: '1px solid rgba(212,175,55,0.22)' }}>
       <div className="flex items-center gap-3 mb-3">
-        {ficha.portada_url ? (
-          <img src={fotoOptimizada(ficha.portada_url, 200)} alt={ficha.titulo ? `Portada de ${ficha.titulo}` : 'Portada del set'}
-            loading="lazy" className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover flex-shrink-0" />
-        ) : (
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl flex items-center justify-center flex-shrink-0"
-            style={{ background: 'linear-gradient(135deg,#E3B54F,#B8941E)' }} aria-hidden="true">
-            <ListMusic size={22} color="#fff" />
-          </div>
-        )}
+        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden flex-shrink-0">
+          <PortadaSet url={url} titulo={ficha.titulo ?? 'el set'} numero={1} portada={ficha.portada_url} />
+        </div>
         <div className="min-w-0">
           {ficha.titulo && (
             <h3 className="text-base font-black leading-tight line-clamp-2 break-words" style={{ color: '#111' }}>{ficha.titulo}</h3>
