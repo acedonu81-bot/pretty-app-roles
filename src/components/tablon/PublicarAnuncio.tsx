@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Briefcase, Handshake, Speaker, PartyPopper, ImagePlus, X, Check, Lock } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { compressImage } from '@/lib/image';
+import { DIRECTO_HORAS, DIRECTO_HORAS_DEFECTO, enlaceDirectoValido, normalizarEnlaceDirecto } from '@/lib/directo';
 import { TIPOS_ANUNCIO, CON_FECHA, validarBorrador, mensajeError, type TipoAnuncio } from '@/lib/tablon';
 
 const ICONOS: Record<TipoAnuncio, typeof Briefcase> = { trabajo: Briefcase, colaboracion: Handshake, equipo: Speaker, evento: PartyPopper };
@@ -31,6 +32,10 @@ export default function PublicarAnuncio({ abierto, usuarioId, tipoInicial, puede
   const [fecha, setFecha] = useState('');
   const [hora, setHora] = useState('');
   const [precio, setPrecio] = useState('');
+  const [enlace, setEnlace] = useState('');
+  const [horas, setHoras] = useState<number>(DIRECTO_HORAS_DEFECTO);
+  /** Cómo quedó el directo tras enviar: programado o no. */
+  const [directo, setDirecto] = useState<'no' | 'programado' | 'fallo'>('no');
   const [foto, setFoto] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
@@ -46,7 +51,7 @@ export default function PublicarAnuncio({ abierto, usuarioId, tipoInicial, puede
   useEffect(() => {
     if (!abierto) return;
     setHecho(false); setError(null); setAviso(null); setTipo(null);
-    setTitulo(''); setTexto(''); setFecha(''); setHora(''); setPrecio(''); setFoto(null); setCiudad(ciudadInicial);
+    setTitulo(''); setTexto(''); setFecha(''); setHora(''); setPrecio(''); setFoto(null); setEnlace(''); setHoras(DIRECTO_HORAS_DEFECTO); setDirecto('no'); setCiudad(ciudadInicial);
     if (tipoInicial) elegir(tipoInicial);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [abierto]);
@@ -57,6 +62,13 @@ export default function PublicarAnuncio({ abierto, usuarioId, tipoInicial, puede
     if (!tipo) return;
     const motivo = validarBorrador({ tipo, titulo, texto, ciudad, fecha, precio }, hoyMadrid());
     if (motivo) { setError(motivo); return; }
+    let url: string | null = null;
+    if (tipo === 'evento' && !esCliente && enlace.trim()) {
+      const limpio = normalizarEnlaceDirecto(enlace).trim();
+      url = /^https?:\/\//i.test(limpio) ? limpio : `https://${limpio}`;
+      if (!enlaceDirectoValido(url)) { setError('El enlace del directo tiene que ser de Twitch, YouTube o Hearthis (en YouTube, el del vídeo en directo).'); return; }
+      if (!hora) { setError('Para que el directo se encienda solo, pon la hora.'); return; }
+    }
     setEnviando(true); setError(null);
     let fotoPath: string | null = null;
     if (foto && tipo !== 'trabajo') {
@@ -67,12 +79,16 @@ export default function PublicarAnuncio({ abierto, usuarioId, tipoInicial, puede
       const { error: e } = await supabase.storage.from('tablon').upload(fotoPath, f, { contentType: f.type });
       if (e) { setEnviando(false); setError('No se pudo subir la foto. Prueba con otra o envíalo sin foto.'); return; }
     }
-    const { error: e } = await (supabase.rpc as any)('tablon_publicar', {
+    const { data: id, error: e } = await (supabase.rpc as any)('tablon_publicar', {
       p_tipo: tipo, p_titulo: titulo.trim(), p_texto: texto.trim(), p_ciudad: ciudad.trim(),
       p_precio: precio.trim() || null, p_fecha: fecha || null, p_hora: hora || null, p_foto_path: fotoPath,
     });
+    if (e) { setEnviando(false); setError(mensajeError(e.message ?? '')); return; }
+    if (url) {
+      const { error: ed } = await (supabase.rpc as any)('tablon_programar_directo', { p_anuncio: id, p_url: url, p_horas: horas });
+      setDirecto(ed ? 'fallo' : 'programado');
+    }
     setEnviando(false);
-    if (e) { setError(mensajeError(e.message ?? '')); return; }
     setHecho(true);
     onEnviado();
   };
@@ -93,6 +109,8 @@ export default function PublicarAnuncio({ abierto, usuarioId, tipoInicial, puede
             <span className="mx-auto grid place-items-center w-14 h-14 rounded-full" style={{ background: '#059669', color: '#fff' }}><Check size={28} /></span>
             <p className="mt-3 text-lg font-extrabold" style={{ color: '#111' }}>¡Enviado!</p>
             <p className="text-sm mt-1" style={{ color: '#4b5563' }}>Sale en cuanto lo aprobemos. Mientras, lo ves tú en el muro como «En revisión».</p>
+            {directo === 'programado' && <p className="text-sm mt-2 font-bold" style={{ color: '#059669' }}>El directo se enciende solo el {fecha.split('-').reverse().join('/')} a las {hora}. No tienes que hacer nada más.</p>}
+            {directo === 'fallo' && <p role="alert" className="text-sm mt-2 font-bold" style={{ color: '#B91C1C' }}>El anuncio se envió, pero el directo no quedó programado. Enciéndelo a mano desde «En directo».</p>}
             <button type="button" onClick={onCerrar} className="mt-5 rounded-full px-6 py-2.5 text-sm font-extrabold" style={{ background: '#D4AF37', color: '#111' }}>Listo</button>
           </div>
         ) : (
@@ -147,6 +165,22 @@ export default function PublicarAnuncio({ abierto, usuarioId, tipoInicial, puede
                     <label className="block text-xs font-bold" style={{ color: '#374151' }}>Hora (opcional)
                       <input aria-label="Hora" type="time" className={`${campo} mt-1`} style={borde} value={hora} onChange={e => setHora(e.target.value)} />
                     </label>
+                  </div>
+                )}
+                {tipo === 'evento' && !esCliente && (
+                  <div className="rounded-xl p-3 space-y-2" style={{ background: '#FEF2F2', border: '1px solid rgba(220,38,38,0.25)' }}>
+                    <label className="block text-xs font-bold" style={{ color: '#991B1B' }}>Enlace del directo (opcional)
+                      <input aria-label="Enlace del directo" type="url" inputMode="url" className={`${campo} mt-1`} style={borde} maxLength={300} value={enlace}
+                        onChange={e => setEnlace(e.target.value)} placeholder="https://www.twitch.tv/tucanal" />
+                    </label>
+                    <p className="text-[11.5px]" style={{ color: '#7f1d1d' }}>Twitch, YouTube o Hearthis. A la hora que pongas, XPEAK te marca «En directo» solo.</p>
+                    {enlace.trim() && (
+                      <label className="flex items-center gap-2 text-xs font-bold" style={{ color: '#991B1B' }}>Dura
+                        <select aria-label="Duración del directo" className="rounded-lg bg-white px-2 py-1.5" style={borde} value={horas} onChange={e => setHoras(Number(e.target.value))}>
+                          {DIRECTO_HORAS.map(h => <option key={h} value={h}>{h} h</option>)}
+                        </select>
+                      </label>
+                    )}
                   </div>
                 )}
                 {tipo !== 'trabajo' && (
