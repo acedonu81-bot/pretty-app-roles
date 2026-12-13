@@ -33,6 +33,8 @@ const ROLES_SIN_DIRECTO = new Set(['empresario', 'particular']);
 export const puedeHacerDirecto = (role?: string | null): boolean =>
   !!role && !ROLES_SIN_DIRECTO.has(role);
 
+const TWITCH_RESERVADOS = new Set(['videos', 'directory', 'settings', 'popout', 'moderator', 'downloads', 'p', 'search', 'subscriptions', 'inventory', 'wallet', 'drops', 'friends', 'jobs', 'turbo', 'store']);
+
 // Páginas de hearthis.at que NO son un canal (el panel de emisión es hearthis.at/live/).
 const HEARTHIS_RESERVADOS = new Set(['live', 'explore', 'popular', 'featured', 'news', 'maps', 'groups', 'upload', 'settings', 'search', 'login', 'register', 'premium']);
 
@@ -41,7 +43,11 @@ export const enlaceDirectoValido = (url: string): boolean => {
   try {
     const u = new URL(/^https?:\/\//i.test(url.trim()) ? url.trim() : `https://${url.trim()}`);
     const h = u.hostname.replace(/^www\./, '').toLowerCase();
-    if (h === 'twitch.tv' || h.endsWith('.twitch.tv')) return u.pathname.split('/').filter(Boolean).length > 0;
+    if (h === 'twitch.tv' || h === 'm.twitch.tv') {
+      // Solo el canal: un vídeo grabado, un clip o una página de Twitch no son un directo.
+      const seg = u.pathname.split('/').filter(Boolean);
+      return seg.length === 1 && /^\w+$/.test(seg[0]) && !TWITCH_RESERVADOS.has(seg[0].toLowerCase());
+    }
     if (h === 'hearthis.at') {
       const seg = u.pathname.split('/').filter(Boolean);
       return seg.length > 0 && !HEARTHIS_RESERVADOS.has(seg[0].toLowerCase());
@@ -59,8 +65,13 @@ export const enlaceDirectoValido = (url: string): boolean => {
   }
 };
 
-/** Quien copia el enlace de su panel de Twitch (dashboard.twitch.tv/u/canal/...) quiere decir su canal público. */
+/** Quien copia el enlace de su panel o de la ventana aparte quiere decir su canal o su vídeo. */
 export const normalizarEnlaceDirecto = (url: string): string => {
-  const canal = url.trim().match(/^(?:https?:\/\/)?dashboard\.twitch\.tv\/u\/(\w+)(?:[/?#]|$)/i)?.[1];
-  return canal ? `https://www.twitch.tv/${canal}` : url;
+  const t = url.trim();
+  const canal = t.match(/^(?:https?:\/\/)?dashboard\.twitch\.tv\/u\/(\w+)(?:[/?#]|$)/i)?.[1]
+    ?? t.match(/^(?:https?:\/\/)?(?:www\.)?twitch\.tv\/(?:popout|moderator)\/(\w+)(?:[/?#]|$)/i)?.[1]
+    ?? t.match(/^(?:https?:\/\/)?player\.twitch\.tv\/\?(?:[^#]*&)?channel=(\w+)/i)?.[1];
+  if (canal) return `https://www.twitch.tv/${canal}`;
+  const video = t.match(/^(?:https?:\/\/)?studio\.youtube\.com\/video\/([\w-]{11})(?:[/?#]|$)/i)?.[1];
+  return video ? `https://www.youtube.com/watch?v=${video}` : url;
 };

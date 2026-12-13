@@ -92,3 +92,18 @@ describe('ficha pública', () => {
     expect(linea).not.toMatch(/\bprofile\b/);
   });
 });
+
+describe('enlaces que se copian del sitio equivocado', () => {
+  it('del panel o la ventana aparte se saca el canal o el vídeo', () => {
+    expect(normalizarEnlaceDirecto('https://www.twitch.tv/popout/alvany/chat')).toBe('https://www.twitch.tv/alvany');
+    expect(normalizarEnlaceDirecto('https://www.twitch.tv/moderator/alvany')).toBe('https://www.twitch.tv/alvany');
+    expect(normalizarEnlaceDirecto('https://player.twitch.tv/?channel=alvany&parent=x')).toBe('https://www.twitch.tv/alvany');
+    expect(normalizarEnlaceDirecto('https://studio.youtube.com/video/dQw4w9WgXcQ/livestreaming')).toBe('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+  });
+  it('rechaza páginas de Twitch que no son un canal en directo', () => {
+    for (const u of ['https://www.twitch.tv/videos/123456789', 'https://twitch.tv/directory', 'https://www.twitch.tv/settings/profile', 'https://clips.twitch.tv/AlgoRaro', 'https://www.twitch.tv/alvany/clip/Raro']) {
+      expect(enlaceDirectoValido(u), u).toBe(false);
+    }
+    expect(enlaceDirectoValido('https://m.twitch.tv/alvany?sr=a')).toBe(true);
+  });
+});
