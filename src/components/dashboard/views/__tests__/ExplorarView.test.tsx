@@ -4,6 +4,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 let filas: { role: string; roles: string[] | null; experience_level: string | null }[] = [];
 
 // Cadena from().select().neq().not().or().limit() que resuelve con las filas simuladas.
+vi.mock('@/components/tablon/BotonComunidad', () => ({ default: () => null }));
 vi.mock('@/integrations/supabase/client', () => {
   const cadena: Record<string, unknown> = {};
   for (const m of ['from', 'select', 'neq', 'not', 'or', 'limit']) cadena[m] = () => cadena;
