@@ -114,9 +114,11 @@ export default function TarjetaAnuncio({ anuncio: a, conSesion, onContactar, onV
         </div>
       )}
 
+      {/* La foto se ve entera: con altura fija, un retrato o un cartel vertical salían sin cabeza. */}
       {foto && (
-        <div className="relative mt-3 overflow-hidden rounded-2xl" style={{ height: a.tipo === 'evento' ? 220 : 170 }}>
-          <img src={foto} alt="" loading="lazy" className="w-full h-full object-cover motion-safe:animate-[tablon-zoom_14s_ease-in-out_infinite_alternate]" />
+        <div className="relative mt-3 overflow-hidden rounded-2xl" style={{ background: '#111' }}>
+          <img src={foto} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-60" />
+          <img src={foto} alt="" loading="lazy" className="relative block w-full h-auto max-h-[480px] object-contain" />
           {a.tipo === 'evento' && a.ciudad && (
             <em className="absolute left-2.5 bottom-2.5 not-italic inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-extrabold" style={{ background: '#D4AF37', color: '#111' }}>
               <MapPin size={12} /> {a.ciudad}

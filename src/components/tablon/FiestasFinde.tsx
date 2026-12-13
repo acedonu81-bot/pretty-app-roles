@@ -21,7 +21,7 @@ export default function FiestasFinde({ fiestas, onVoy, onPublicar, tira = false 
             const d = new Date(`${f.fecha_evento}T12:00:00`);
             return (
               <div key={f.id} className={`relative overflow-hidden rounded-2xl snap-start flex-none ${tira ? 'w-60 h-36' : 'h-28'}`} style={{ background: 'rgba(0,0,0,0.25)' }}>
-                {foto && <img src={foto} alt="" className="absolute inset-0 w-full h-full object-cover" />}
+                {foto && <img src={foto} alt="" className="absolute inset-0 w-full h-full object-cover object-[50%_18%]" />}
                 <span aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(0deg,rgba(0,0,0,0.85),rgba(0,0,0,0.05))' }} />
                 <span className="absolute top-2 left-2 rounded-xl bg-white px-2 py-1 text-center text-[10px] font-extrabold uppercase" style={{ color: '#db2777' }}>
                   <b className="block text-base leading-none">{d.getDate()}</b>{d.toLocaleDateString('es-ES', { weekday: 'short' }).replace('.', '')}
