@@ -148,7 +148,7 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
           cabeza o el cuerpo — no había object-position que lo salvara. En
           cuadrado entra el 67%: cara y torso, que es lo que se quiere ver.
           Móvil ya iba bien porque su hueco es vertical. */}
-      <div className="relative pb-[125%] sm:pb-[100%]">
+      <div className="relative pb-[100%]">
         <div className="absolute inset-0 rounded-t-2xl sm:rounded-b-none" style={{ overflow: 'hidden' }}>
           {hasPhoto ? (
             <img src={fotoOptimizada(p.photo, 600)} alt={p.name} loading="lazy" className="w-full h-full object-cover"
@@ -188,6 +188,15 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
           <span className="absolute bottom-2.5 left-2.5 z-10 text-[11px] font-bold px-2 py-1 rounded-full"
             style={{ background: 'rgba(255,253,247,.92)', color: '#8B6A00', border: '1px solid rgba(212,175,55,.45)' }}>
             {`${eventosConfirmados} ${eventosConfirmados === 1 ? 'evento confirmado' : 'eventos confirmados'}`}
+          </span>
+        )}
+
+        {/* Móvil: "Visto" va sobre la foto para no alargar la ficha (13 dic 2026,
+            deben caber 4 en pantalla). Si hay eventos confirmados, manda ese. */}
+        {p.lastViewedAt && !(eventosConfirmados && cobrosActivos()) && (
+          <span className="sm:hidden absolute bottom-2 right-2 z-10 text-[0.6875rem] font-semibold px-2 py-0.5 rounded-full"
+            style={{ background: 'rgba(255,253,247,.92)', color: '#5c554a' }}>
+            Visto {timeAgo(p.lastViewedAt)}
           </span>
         )}
 
@@ -283,9 +292,9 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
       </div>
 
       {/* Name + info below photo — mobile only */}
-      <div className="px-3 pt-2.5 sm:hidden">
+      <div className="px-3 pt-2 sm:hidden">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-[0.95rem] font-bold leading-snug line-clamp-2 break-words min-w-0" style={{ fontFamily: 'Inter, sans-serif', color: '#111', letterSpacing: '-0.01em' }}>{p.name}</h3>
+          <h3 className="text-[0.95rem] font-bold leading-snug line-clamp-1 break-all min-w-0" style={{ fontFamily: 'Inter, sans-serif', color: '#111', letterSpacing: '-0.01em' }}>{p.name}</h3>
           {p.rating > 0 && (
             <button type="button" disabled={!onViewProfile}
               onClick={e => { e.stopPropagation(); onViewProfile?.(p, 'resenas'); }}
@@ -300,12 +309,12 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
         <p className="text-xs truncate mt-0.5" style={{ color: '#717171' }}>
           {[p.location, p.badges?.[0] || p.specialty].filter(Boolean).join(' · ')}
         </p>
-        {priceLabel && <p className="text-sm mt-1" style={{ color: '#111' }}><span className="font-bold">{priceLabel.split('€')[0]}€</span><span style={{ color: '#717171' }}>{priceLabel.includes('/') ? priceLabel.slice(priceLabel.indexOf('/')) : ''}</span></p>}
-        {priceOnRequest && <p className="text-sm mt-1 font-bold" style={{ color: '#111' }}>A consultar</p>}
+        {priceLabel && <p className="text-sm mt-0.5" style={{ color: '#111' }}><span className="font-bold">{priceLabel.split('€')[0]}€</span><span style={{ color: '#717171' }}>{priceLabel.includes('/') ? priceLabel.slice(priceLabel.indexOf('/')) : ''}</span></p>}
+        {priceOnRequest && <p className="text-sm mt-0.5 font-bold" style={{ color: '#111' }}>A consultar</p>}
       </div>
 
       {/* ── CUERPO ── */}
-      <div className="px-3 pb-3 pt-1 sm:p-3 flex flex-col flex-1 gap-2">
+      <div className="px-3 pb-2 sm:p-3 flex flex-col flex-1 gap-2">
 
         {premio && (
           <span className="flex items-center gap-1.5 self-start px-2.5 py-1 rounded-xl text-[0.75rem] font-black leading-tight mt-1 sm:mt-0"
@@ -424,7 +433,7 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
           {/* Mobile: single primary CTA → opens profile (Airbnb-style card→detail) */}
           {onViewProfile && (
             <button type="button" onClick={() => onViewProfile(p)}
-              className={`sm:hidden w-full py-2.5 rounded-xl text-[0.8rem] font-bold transition-all active:scale-[0.98]${isNative ? ' clay-btn-primary' : ''}`}
+              className={`sm:hidden w-full py-1.5 rounded-xl text-[0.8rem] font-bold transition-all active:scale-[0.98]${isNative ? ' clay-btn-primary' : ''}`}
               style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
               Ver perfil
             </button>
@@ -471,7 +480,7 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
           Umbral de 3 (igual que el badge de PublicProfile.tsx): "1 vista
           esta semana" desanima más de lo que motiva. */}
       {weeklyViews && weeklyViews.count >= 3 && (
-        <div className="flex items-center justify-between px-3.5 py-2 text-xs"
+        <div className="hidden sm:flex items-center justify-between px-3.5 py-2 text-xs"
           style={{ background: 'rgba(212,175,55,0.06)', borderTop: '1px solid rgba(212,175,55,0.15)' }}>
           <span style={{ color: '#22c55e', fontWeight: 700 }}>
             {weeklyViews.count} vistas <span style={{ color: '#9c9584', fontWeight: 400 }}>esta semana</span>
@@ -491,7 +500,7 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
           sin visitas recientes no muestra nada, en vez de "nunca visto"
           o una fecha antigua al lado de otros con actividad. */}
       {p.lastViewedAt && (
-        <div className="px-3.5 py-2 text-xs" style={{ borderTop: '1px solid rgba(0,0,0,0.06)', color: '#6b6458' }}>
+        <div className="hidden sm:block px-3.5 py-2 text-xs" style={{ borderTop: '1px solid rgba(0,0,0,0.06)', color: '#6b6458' }}>
           Visto {timeAgo(p.lastViewedAt)}
         </div>
       )}

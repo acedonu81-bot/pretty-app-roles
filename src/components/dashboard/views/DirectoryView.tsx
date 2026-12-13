@@ -420,7 +420,7 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
     ? 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5'
     : 'grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-3')
     // Hueco para la medalla, que cuelga por encima de la tarjeta.
-    + (puestos.size ? ' gap-y-12 pt-10' : '');
+    + (puestos.size ? ' sm:gap-y-12 pt-10' : '');
 
   // Gesto de pull-to-refresh: solo se arma cuando el scroll está en el tope
   // (pullStartY != null), evita disparar durante scroll normal hacia abajo.
@@ -783,7 +783,11 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
         </div>
       ) : (
       <div className={gridClass}>
-        {filteredProfiles.map(p => {
+        {filteredProfiles.map((p, i) => {
+          // Móvil (2 columnas): solo la segunda fila del podio necesita hueco para
+          // la medalla; el resto de filas van juntas. El podio va siempre primero.
+          const conMedalla = filteredProfiles.filter(x => x.userId && puestos.has(x.userId)).length;
+          const hueco = !wideCards && i >= 2 && i < Math.ceil(conMedalla / 2) * 2 ? 'max-sm:mt-9' : '';
           const puesto = p.userId ? puestos.get(p.userId) : undefined;
           const tarjeta = (
             <ProfileCard key={p.id} profile={p} showPortfolio={wideCards} onMessage={onMessage}
@@ -791,11 +795,11 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
                         eventosConfirmados={p.userId ? confirmados[p.userId] : undefined} />
           );
           return puesto ? (
-            <div key={p.id} className="relative rounded-2xl max-sm:rounded-t-none flex flex-col [&>*:last-child]:flex-1 max-sm:[&>*:last-child]:!rounded-t-none max-sm:[&_.rounded-t-2xl]:!rounded-t-none" style={{ boxShadow: ANILLO_PODIO[puesto] }}>
+            <div key={p.id} className={`${hueco} relative rounded-2xl max-sm:rounded-t-none flex flex-col [&>*:last-child]:flex-1 max-sm:[&>*:last-child]:!rounded-t-none max-sm:[&_.rounded-t-2xl]:!rounded-t-none`} style={{ boxShadow: ANILLO_PODIO[puesto] }}>
               <MedallaTarjeta puesto={puesto} />
               {tarjeta}
             </div>
-          ) : tarjeta;
+          ) : hueco ? <div key={p.id} className={`${hueco} flex flex-col [&>*]:flex-1`}>{tarjeta}</div> : tarjeta;
         })}
       </div>
       )}
