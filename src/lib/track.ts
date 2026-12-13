@@ -276,7 +276,13 @@ export function logPageView(path: string = location.pathname, search: string = l
   // de /contratar-dj: es la única forma de saber qué estilos se buscan, porque
   // log_analytics_event solo admite una lista cerrada de event_name.
   const genero = path.startsWith('/directorio/') ? new URLSearchParams(search).get('genero') : null;
-  const detalle = path === '/auth' && search ? search.replace(/^\?/, '') : genero ? `genero=${genero}` : undefined;
+  // Enlaces marcados con utm_source (perfil de Wallapop, pies de correo…): se
+  // guarda de dónde vienen; desde una app no suele llegar referrer (13 dic 2026).
+  const q = new URLSearchParams(search);
+  const origen = [q.get('utm_source'), q.get('utm_medium')].filter(Boolean).join('/').slice(0, 60);
+  const detalle = path === '/auth' && search ? search.replace(/^\?/, '')
+    : genero ? `genero=${genero}`
+    : q.get('utm_source') ? `origen=${origen}` : undefined;
   void logEvent('page_view', path, detalle);
   void registrarRegionSesion();
 }
