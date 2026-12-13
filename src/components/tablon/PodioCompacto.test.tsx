@@ -28,4 +28,11 @@ describe('PodioCompacto', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Escuchar a DJ 1' }));
     expect((await screen.findByTestId('reproductor')).textContent).toBe('https://set/1');
   });
+  it('el reproductor se puede cerrar', async () => {
+    render(<PodioCompacto onRegistro={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Escuchar a DJ 1' }));
+    await screen.findByTestId('reproductor');
+    fireEvent.click(screen.getByRole('button', { name: 'Cerrar reproductor' }));
+    expect(screen.queryByTestId('reproductor')).toBeNull();
+  });
 });
