@@ -307,7 +307,9 @@ async function registrarRegionSesion() {
       rpc: (fn: string, args: Record<string, unknown>) => Promise<{ error: { message: string } | null }>;
     };
     // Huella diaria del aparato (sin IP): une las pestañas de una misma persona en "Online ahora".
-    if (visitante) void sb.rpc('registrar_visitante_sesion', { p_session_id: sessionId(), p_visitante: visitante });
+    // Con await: el cliente de Supabase no envía nada hasta que se espera la respuesta.
+    // Con "void" no se guardó ni una huella del 30 nov al 13 dic.
+    if (visitante) await sb.rpc('registrar_visitante_sesion', { p_session_id: sessionId(), p_visitante: visitante });
     if (!region) return;
     const res = await sb.rpc('registrar_region_sesion', { p_session_id: sessionId(), p_region: region });
     if (!res.error) sessionStorage.setItem(REGION_KEY, '1');

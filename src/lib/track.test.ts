@@ -35,3 +35,17 @@ describe('logPageView: de dónde viene la visita', () => {
     expect(await detalleDe('/directorio/dj', '?genero=house&utm_source=blog')).toBe('genero=house');
   });
 });
+
+describe('logPageView: huella del visitante', () => {
+  it('la manda de verdad: sin esperarla, Supabase no envía nada y cada pestaña cuenta como una persona', async () => {
+    vi.stubGlobal('location', new URL('https://xpeak.es/') as unknown as Location);
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ region: null, visitante: '0123456789abcdef' }) }));
+    Object.defineProperty(navigator, 'userAgent', { configurable: true, value: 'Mozilla/5.0 (iPhone) Mobile' });
+    sessionStorage.clear();
+    const enviadas: string[] = [];
+    // Como el cliente real: la petición solo sale cuando alguien hace then().
+    rpc.mockImplementation((fn: string) => ({ then: (ok: (r: unknown) => unknown) => { enviadas.push(fn); return Promise.resolve({ error: null }).then(ok); } }));
+    logPageView('/', '');
+    await vi.waitFor(() => expect(enviadas).toContain('registrar_visitante_sesion'));
+  });
+});
