@@ -1,4 +1,5 @@
-import { Calendar, Euro, Heart, Lock, Clock, MapPin } from 'lucide-react';
+import { useState } from 'react';
+import { Calendar, Euro, Heart, Lock, Clock, MapPin, Trash2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { infoTipoAnuncio, type Anuncio } from '@/lib/tablon';
 import { fotoOptimizada } from '@/lib/imagen';
@@ -28,9 +29,12 @@ interface Props {
   onVerPlan: () => void;
   onRegistro: () => void;
   onAlternar: (id: string, que: 'megusta' | 'voy') => void;
+  /** Autor o admin. */
+  onRetirar?: (id: string) => void;
 }
 
-export default function TarjetaAnuncio({ anuncio: a, conSesion, onContactar, onVerPlan, onRegistro, onAlternar }: Props) {
+export default function TarjetaAnuncio({ anuncio: a, conSesion, onContactar, onVerPlan, onRegistro, onAlternar, onRetirar }: Props) {
+  const [confirmar, setConfirmar] = useState(false);
   const info = infoTipoAnuncio(a.tipo);
   const color = info?.color ?? '#6b7280';
   const foto = fotoTablon(a.foto_path);
@@ -73,7 +77,7 @@ export default function TarjetaAnuncio({ anuncio: a, conSesion, onContactar, onV
   }
 
   return (
-    <article className="rounded-[20px] bg-white p-4 shadow-[0_2px_10px_rgba(0,0,0,0.04)] transition-transform hover:-translate-y-0.5 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2"
+    <article id={`tablon-${a.id}`} className="rounded-[20px] bg-white p-4 shadow-[0_2px_10px_rgba(0,0,0,0.04)] transition-transform hover:-translate-y-0.5 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2"
       style={a.tipo === 'trabajo' ? { border: '2px solid rgba(37,99,235,0.2)' } : undefined}>
       <div className="flex items-center gap-2.5">
         {a.bloqueado ? (
@@ -128,6 +132,22 @@ export default function TarjetaAnuncio({ anuncio: a, conSesion, onContactar, onV
             <Heart size={16} fill={a.yo_megusta ? 'currentColor' : 'none'} /> <i>{a.megusta}</i>
           </button>
           {accion}
+        </div>
+      )}
+
+      {onRetirar && (
+        <div className="flex items-center justify-end gap-3 mt-2 text-xs" style={{ color: '#6b7280' }}>
+          {confirmar ? (
+            <>
+              <span>¿Borrar este anuncio?</span>
+              <button type="button" onClick={() => onRetirar(a.id)} className="font-extrabold" style={{ color: '#B91C1C' }}>Sí, borrar</button>
+              <button type="button" onClick={() => setConfirmar(false)} className="font-bold">No</button>
+            </>
+          ) : (
+            <button type="button" aria-label="Borrar anuncio" onClick={() => setConfirmar(true)} className="inline-flex items-center gap-1">
+              <Trash2 size={13} /> Borrar
+            </button>
+          )}
         </div>
       )}
     </article>

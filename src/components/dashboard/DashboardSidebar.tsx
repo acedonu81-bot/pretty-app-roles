@@ -23,6 +23,7 @@ import { Bigote } from '@/components/movember/Movember';
 import { SombreroBruja } from '@/components/halloween/HalloweenHero';
 import { useAdminActivityAlert } from '@/hooks/useAdminActivityAlert';
 import { useAvisoCobros } from '@/hooks/useAvisoCobros';
+import { useTablonPendientes } from '@/hooks/useTablonPendientes';
 import { useAvisoCantera } from '@/hooks/useAvisoCantera';
 import BilletesEuro from './BilletesEuro';
 import { useTablonNuevos } from '@/hooks/useTablonNuevos';
@@ -313,6 +314,7 @@ export const DashboardSidebarInner = ({ activeView, onViewChange, forceExpanded,
   const { hayNuevo } = useAdminActivityAlert(isAdmin);
   const { hayCobro } = useAvisoCobros(isAdmin);
   const { avisos: canteraNuevas } = useAvisoCantera(isAdmin);
+  const porAprobar = useTablonPendientes(isAdmin);
   const { hayNuevo: hayNuevoFeed } = useFeedAlert(user?.id);
   const hayNovedades = useNovedadesSinLeer();
   const { nuevos: tablonNuevos } = useTablonNuevos(user?.id);
@@ -611,8 +613,13 @@ export const DashboardSidebarInner = ({ activeView, onViewChange, forceExpanded,
                 label="Panel Admin"
                 isActive={activeView === 'admin'}
                 onClick={() => onViewChange('admin')}
-                iconAlert={hayNuevo || canteraNuevas.length > 0}
-                extra={hayCobro ? <BilletesEuro /> : undefined}
+                iconAlert={hayNuevo || canteraNuevas.length > 0 || porAprobar > 0}
+                extra={(hayCobro || porAprobar > 0) ? (
+                  <>
+                    {porAprobar > 0 && <span className="ml-auto rounded-full px-1.5 text-[11px] font-extrabold text-white" style={{ background: '#059669' }} title="Anuncios del tablón por aprobar">{porAprobar}</span>}
+                    {hayCobro && <BilletesEuro />}
+                  </>
+                ) : undefined}
               />
             )}
           </SidebarMenu>

@@ -338,6 +338,7 @@ function staticUrls(today, indexableCities, cityContentDates) {
   lines.push(url('https://xpeak.es/checklist-evento-empresa', lastCommitDate('src/pages/ChecklistEventoEmpresa.tsx'), 'monthly', '0.82'));
   lines.push(url('https://xpeak.es/organizar-eventos', lastCommitDate('src/pages/OrganizadoresLanding.tsx'), 'weekly', '0.90'));
   lines.push(url('https://xpeak.es/precios', lastCommitDate('src/pages/Precios.tsx'), 'monthly', '0.7'));
+  lines.push(url('https://xpeak.es/comunidad', lastCommitDate('src/pages/Comunidad.tsx'), 'daily', '0.6'));
 
   // Blog index
   lines.push('\n  <!-- Blog -->');

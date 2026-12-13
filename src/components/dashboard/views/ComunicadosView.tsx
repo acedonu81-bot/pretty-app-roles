@@ -119,7 +119,7 @@ export default function ComunicadosView({ onNavigate, onMessage, filtroInicial =
           comunidadNuevo={tablonNuevos > 0}
           comunidad={(
             <Suspense fallback={<p className="text-sm animate-pulse p-6" style={{ color: '#6b7280' }}>Cargando…</p>}>
-              <div className="mx-auto max-w-2xl">
+              <div>
                 <ComunidadTablon onMessage={onMessage} onNavigate={onNavigate} soloSigoInicial={filtroInicial === 'siguiendo'} />
               </div>
             </Suspense>

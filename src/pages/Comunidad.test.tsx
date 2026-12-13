@@ -11,6 +11,9 @@ vi.mock('@/integrations/supabase/client', () => ({
 }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: null, loading: false }) }));
 vi.mock('@/hooks/useProfile', () => ({ useProfile: () => ({ role: null, zone: null }) }));
+vi.mock('@/hooks/useDirectoAhora', () => ({ useDirectoAhora: () => ({ directos: [] }) }));
+vi.mock('@/hooks/usePodioSets', () => ({ usePodioSets: () => [] }));
+vi.mock('@/hooks/useIsAdmin', () => ({ useIsAdmin: () => ({ isAdmin: false }) }));
 vi.mock('@/components/FooterPublic', () => ({ default: () => null }));
 
 import Comunidad from './Comunidad';

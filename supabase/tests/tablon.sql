@@ -125,6 +125,15 @@ BEGIN
     PERFORM public.tablon_alternar(b_ayer, 'voy');
   EXCEPTION WHEN OTHERS THEN ok := true; END;
   ASSERT ok, 'voy en un bolo debe fallar';
+
+  -- borrar: ni un extraño ni sin sesión; sí el autor
+  BEGIN
+    PERFORM public.tablon_retirar(b_nuevo);
+    RAISE EXCEPTION 'r: debía fallar';
+  EXCEPTION WHEN OTHERS THEN ASSERT SQLERRM = 'no_existe', 'r: ' || SQLERRM; END;
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', autor, 'role', 'authenticated')::text, true);
+  PERFORM public.tablon_retirar(b_nuevo);
+  ASSERT NOT EXISTS (SELECT 1 FROM public.tablon_muro() WHERE id = b_nuevo), 'r: retirado no sale ni al autor';
 END $$;
 
 ROLLBACK;

@@ -96,3 +96,13 @@ export function fiestasDelFinde(anuncios: Anuncio[], hoy: Date): Anuncio[] {
     .sort((a, b) => a.fecha_evento!.localeCompare(b.fecha_evento!))
     .slice(0, 3);
 }
+
+/** Un círculo por autor con evento en los próximos 7 días (hoy incluido), por fecha. */
+export function circulosDeFiestas(anuncios: Anuncio[], hoy: Date): Anuncio[] {
+  const fin = new Date(hoy); fin.setDate(hoy.getDate() + 6);
+  const vistos = new Set<string>();
+  return anuncios
+    .filter(a => a.tipo === 'evento' && a.autor_id && a.fecha_evento && a.fecha_evento >= ymd(hoy) && a.fecha_evento <= ymd(fin))
+    .sort((a, b) => a.fecha_evento!.localeCompare(b.fecha_evento!))
+    .filter(a => !vistos.has(a.autor_id!) && !!vistos.add(a.autor_id!));
+}

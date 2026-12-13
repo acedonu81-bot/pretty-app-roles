@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import type { Anuncio } from '@/lib/tablon';
 
@@ -37,5 +38,13 @@ export function useTablon({ tipo, ciudad, soloSigo }: FiltrosTablon) {
     if (e) setAnuncios(cambiar);
   }, []);
 
-  return { anuncios, cargando, error, alternar, recargar };
+  /** Borrar (autor o admin). */
+  const retirar = useCallback(async (id: string) => {
+    const { error: e } = await (supabase.rpc as any)('tablon_retirar', { p_anuncio: id });
+    if (e) { toast.error('No se pudo borrar. Inténtalo de nuevo.'); return false; }
+    setAnuncios(l => l.filter(a => a.id !== id));
+    return true;
+  }, []);
+
+  return { anuncios, cargando, error, alternar, retirar, recargar };
 }

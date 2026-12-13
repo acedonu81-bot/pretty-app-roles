@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { validarBorrador, mensajeError, fiestasDelFinde, TIPOS_ANUNCIO, type Anuncio } from './tablon';
+import { validarBorrador, mensajeError, fiestasDelFinde, TIPOS_ANUNCIO, type Anuncio , circulosDeFiestas } from './tablon';
 
 const b = { tipo: 'trabajo', titulo: 'Busco DJ sábado', texto: 'De 23 a 3 h', ciudad: 'Madrid', fecha: '2030-01-12' } as const;
 
@@ -38,5 +38,13 @@ describe('fiestasDelFinde', () => {
   it('solo eventos y como mucho 3', () => {
     const l = [ev('t', '2030-01-11', 'trabajo'), ev('1', '2030-01-11'), ev('2', '2030-01-12'), ev('3', '2030-01-12'), ev('4', '2030-01-13')];
     expect(fiestasDelFinde(l, new Date('2030-01-07T10:00:00')).map(x => x.id)).toEqual(['1', '2', '3']);
+  });
+});
+
+describe('circulosDeFiestas', () => {
+  const f = (id: string, autor: string, fecha: string) => ({ id, tipo: 'evento', autor_id: autor, fecha_evento: fecha }) as any;
+  it('una por autor, solo los próximos 7 días, por fecha', () => {
+    const r = circulosDeFiestas([f('c', 'u2', '2030-01-09'), f('a', 'u1', '2030-01-08'), f('b', 'u1', '2030-01-10'), f('d', 'u3', '2030-01-20'), f('e', 'u4', '2030-01-01')], new Date(2030, 0, 7));
+    expect(r.map(x => x.id)).toEqual(['a', 'c']);
   });
 });

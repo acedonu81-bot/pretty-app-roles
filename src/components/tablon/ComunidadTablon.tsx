@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { useIsAdmin } from '@/hooks/useIsAdmin';
 import { useProfile } from '@/hooks/useProfile';
 import { useTablonNuevos } from '@/hooks/useTablonNuevos';
 import type { TipoAnuncio } from '@/lib/tablon';
@@ -19,6 +20,7 @@ export default function ComunidadTablon({ onMessage, onNavigate, soloSigoInicial
   const { user } = useAuth();
   const { role, zone } = useProfile();
   const navigate = useNavigate();
+  const { isAdmin } = useIsAdmin();
   const { marcarVisto } = useTablonNuevos(user?.id);
   const [puedeTrabajo, setPuedeTrabajo] = useState(false);
   const [publicar, setPublicar] = useState<{ abierto: boolean; tipo?: TipoAnuncio }>({ abierto: false });
@@ -36,7 +38,7 @@ export default function ComunidadTablon({ onMessage, onNavigate, soloSigoInicial
 
   return (
     <>
-      <MuroTablon key={version} usuarioId={user?.id ?? null} soloSigoInicial={soloSigoInicial}
+      <MuroTablon key={version} usuarioId={user?.id ?? null} soloSigoInicial={soloSigoInicial} esAdmin={isAdmin}
         onContactar={contactar} onVerPlan={verPlan} onRegistro={registro}
         onPublicar={tipo => setPublicar({ abierto: true, tipo })}
         extraSiguiendo={(

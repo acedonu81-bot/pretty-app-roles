@@ -10,6 +10,9 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
+vi.mock('@/hooks/useDirectoAhora', () => ({ useDirectoAhora: () => ({ directos: [] }) }));
+vi.mock('@/hooks/usePodioSets', () => ({ usePodioSets: () => [] }));
+
 import MuroTablon from './MuroTablon';
 
 const base: Anuncio = {
@@ -81,5 +84,32 @@ describe('MuroTablon', () => {
     expect(await screen.findByText(/Todavía no hay anuncios/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Publica el primero/ }));
     expect(p.onPublicar).toHaveBeenCalled();
+  });
+});
+
+describe('MuroTablon: borrar', () => {
+  const mio = { ...base, tipo: 'equipo' as const, bloqueado: false, autor_id: 'yo', autor_nombre: 'Yo', mio: true };
+  const ajeno = { ...mio, autor_id: 'u1', mio: false };
+  const responde = (fila: Anuncio) => rpc.mockImplementation((fn: string) => Promise.resolve({ data: fn === 'tablon_muro' ? [fila] : null, error: null }));
+
+  it('el autor borra el suyo tras confirmar y desaparece', async () => {
+    responde(mio);
+    render(<MuroTablon {...props()} />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Borrar anuncio' }));
+    expect(rpc).not.toHaveBeenCalledWith('tablon_retirar', expect.anything());
+    fireEvent.click(screen.getByRole('button', { name: 'Sí, borrar' }));
+    await waitFor(() => expect(screen.queryByText('Busco DJ para este sábado')).toBeNull());
+    expect(rpc).toHaveBeenCalledWith('tablon_retirar', { p_anuncio: 'a1' });
+  });
+  it('quien no es autor ni admin no ve el botón', async () => {
+    responde(ajeno);
+    render(<MuroTablon {...props()} />);
+    await screen.findByText('Busco DJ para este sábado');
+    expect(screen.queryByRole('button', { name: 'Borrar anuncio' })).toBeNull();
+  });
+  it('un admin puede borrar el de otro', async () => {
+    responde(ajeno);
+    render(<MuroTablon {...props()} esAdmin />);
+    expect(await screen.findByRole('button', { name: 'Borrar anuncio' })).toBeTruthy();
   });
 });
