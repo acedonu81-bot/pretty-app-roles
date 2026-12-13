@@ -525,7 +525,10 @@ const DashboardPanel = () => {
     if (!el) return;
     el.style.animation = 'none';
     void el.offsetHeight; // fuerza reflow — sin esto el navegador no "ve" el reset
-    el.style.animation = 'viewEnter 0.22s cubic-bezier(0.22,1,0.36,1) both';
+    // "backwards" y no "both": al terminar no puede quedar un transform puesto,
+    // o los paneles fixed de la vista se abren dentro de ella y por debajo de
+    // la barra inferior (pasó con "¿Qué quieres publicar?", 13 dic 2026).
+    el.style.animation = 'viewEnter 0.22s cubic-bezier(0.22,1,0.36,1) backwards';
   }, [activeView]);
 
   useEffect(() => {

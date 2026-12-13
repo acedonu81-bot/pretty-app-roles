@@ -100,12 +100,13 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
         <button type="button" onClick={() => publicar()} className="w-full text-left rounded-full px-4 py-3 text-sm" style={{ background: '#f5f2ec', color: '#777' }}>
           ¿Qué necesitas o qué ofreces?
         </button>
-        <div className="grid grid-cols-4 gap-2 mt-2.5">
+        {/* flex y no 4 columnas iguales: "Colaboración" no cabe en un cuarto de un móvil. */}
+        <div className="flex flex-wrap gap-1.5 mt-2.5">
           {TIPOS_ANUNCIO.map(t => {
             const I = ICONOS[t.id];
             return (
               <button key={t.id} type="button" onClick={() => publicar(t.id)} aria-label={`Publicar ${t.label}`}
-                className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 rounded-2xl px-1 py-2.5 text-[11.5px] sm:text-[13px] font-extrabold text-white transition-transform hover:-translate-y-0.5"
+                className="flex-auto flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 rounded-2xl px-1 py-2.5 text-[11.5px] sm:text-[13px] font-extrabold text-white transition-transform hover:-translate-y-0.5"
                 style={{ background: t.color }}>
                 <I size={19} /> <span>{t.corto}</span>
               </button>
