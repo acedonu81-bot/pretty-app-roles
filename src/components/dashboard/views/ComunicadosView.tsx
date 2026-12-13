@@ -5,6 +5,7 @@ import { useComunicados } from '@/hooks/useComunicados';
 import LineaTemporal, { type FiltroNovedades } from '@/components/comunicados/LineaTemporal';
 import { useAuth } from '@/hooks/useAuth';
 import { useTablonNuevos } from '@/hooks/useTablonNuevos';
+import { useFeedAlert } from '@/hooks/useFeedAlert';
 import CompartirComunicado from '@/components/comunicados/CompartirComunicado';
 import ComunicadoInteraccion from '@/components/comunicados/ComunicadoInteraccion';
 import {
@@ -34,6 +35,10 @@ export default function ComunicadosView({ onNavigate, onMessage, filtroInicial =
 
   useEffect(() => { if (abierto) marcarLeido(abierto); }, [abierto, marcarLeido]);
   useEffect(() => { window.scrollTo?.({ top: 0 }); }, [id]);
+  // El verde del menú "Novedades" también cuenta lo de la gente que sigues. Solo lo
+  // apagaba la pantalla antigua del feed, así que se quedaba encendido (13 dic 2026).
+  const { marcarVisto: marcarFeedVisto } = useFeedAlert(user?.id);
+  useEffect(() => { if (user?.id) void marcarFeedVisto(); }, [user?.id, marcarFeedVisto]);
 
   const irA = (url: string) => {
     if (esEnlaceInterno(url)) navigate(enlaceEnPanel(url));
