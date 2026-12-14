@@ -298,7 +298,7 @@ const ProfileCard = ({ podio, profile: p, onBook, compact, showPortfolio, onMess
           </div>
         </div>
         {podio && <BarraPodio set={podio} autor={p.name} />}
-        {conPlay && <BotonSesion url={p.sesionUrl!} djUserId={realProfileId} autor={p.name} />}
+        {conPlay && <BotonSesion url={p.sesionUrl!} djUserId={realProfileId} autor={p.name} foto={p.photo ? fotoOptimizada(p.photo, 100) : null} />}
       </div>
 
       {/* Name + info below photo — mobile only */}

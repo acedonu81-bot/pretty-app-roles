@@ -1045,7 +1045,7 @@ function DirectorioPublicoContenido() {
                   </a>
                   {setsPodio.has(p.user_id) && <BarraPodio set={setsPodio.get(p.user_id)!} autor={p.display_name} />}
                   {config.dbRole === 'dj' && !setsPodio.has(p.user_id) && !p.is_seed && sesionDeFicha(p.audio_session_urls, p.audio_embed_url) && (
-                    <BotonSesion url={sesionDeFicha(p.audio_session_urls, p.audio_embed_url)!} djUserId={p.user_id} autor={p.display_name} />
+                    <BotonSesion url={sesionDeFicha(p.audio_session_urls, p.audio_embed_url)!} djUserId={p.user_id} autor={p.display_name} foto={p.photo_url ? fotoOptimizada(p.photo_url, 100) : null} />
                   )}
                   </div>
 

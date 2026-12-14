@@ -30,7 +30,7 @@ describe('mensajes del reproductor de Mixcloud', () => {
 
   it('entiende ready, progress, play y pausa', () => {
     expect(leerMensajeMixcloud(msg('ready'))).toEqual({ tipo: 'ready' });
-    expect(leerMensajeMixcloud(msg('event', { eventName: 'progress', args: [42.5, 3600] }))).toEqual({ tipo: 'progress', posicion: 42.5 });
+    expect(leerMensajeMixcloud(msg('event', { eventName: 'progress', args: [42.5, 3600] }))).toEqual({ tipo: 'progress', posicion: 42.5, duracion: 3600 });
     expect(leerMensajeMixcloud(msg('event', { eventName: 'play', args: [] }))).toEqual({ tipo: 'play' });
     expect(leerMensajeMixcloud(msg('event', { eventName: 'ended', args: [] }))).toEqual({ tipo: 'pause' });
   });

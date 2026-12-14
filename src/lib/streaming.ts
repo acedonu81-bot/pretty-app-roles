@@ -1,3 +1,4 @@
+import { recordarHearthis } from '@/lib/hearthisDatos';
 export interface ParsedStreamUrl {
   type: 'Twitch' | 'YouTube' | 'Mixcloud' | 'HearThis' | 'SoundCloud' | 'Vimeo' | 'Spotify' | 'IVS';
   embedUrl: string;
@@ -34,7 +35,9 @@ export async function resolveHearthisProfile(username: string): Promise<string |
     if (!res.ok) return null;
     const data = await res.json();
     if (!Array.isArray(data) || data.length === 0 || !data[0].id) return null;
-    return `https://hearthis.at/embed/${data[0].id}/`;
+    const embed = `https://hearthis.at/embed/${data[0].id}/`;
+    recordarHearthis(embed, data[0]);
+    return embed;
   } catch { return null; }
 }
 
@@ -45,7 +48,9 @@ export async function resolveHearthisTrack(username: string, slug: string): Prom
     if (!res.ok) return null;
     const data = await res.json();
     if (!data?.id) return null;
-    return `https://hearthis.at/embed/${data.id}/`;
+    const embed = `https://hearthis.at/embed/${data.id}/`;
+    recordarHearthis(embed, data);
+    return embed;
   } catch { return null; }
 }
 

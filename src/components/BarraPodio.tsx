@@ -7,7 +7,7 @@ import type { PuestoPodio } from '@/hooks/usePodioSets';
 const ONDAS = [5, 10, 7, 12, 6, 9, 13, 5, 11, 8, 4, 10, 7];
 
 const BarraPodio = ({ set, autor }: { set: PuestoPodio; autor: string }) => {
-  const { sonando, etiqueta, alPulsar } = useSesionFicha({ url: set.set_url, djUserId: set.dj_user_id, autor, titulo: set.titulo });
+  const { sonando, etiqueta, alPulsar } = useSesionFicha({ url: set.set_url, djUserId: set.dj_user_id, autor, titulo: set.titulo, foto: set.portada || set.foto });
 
   return (
     <div className={`podio-barra podio-m${set.puesto}${sonando ? ' podio-sonando' : ''}`}>

@@ -157,10 +157,10 @@ const SetFilaArtista = ({ url, autor, ficha, numero, destacado, estiloPorDefecto
   const anclar = () => {
     if (esArchivo) {
       audioRef.current?.pause();
-      reproducir({ url, audioSrc: url, titulo, subtitulo: `${autor} · sigue sonando mientras navegas`, escucha: djUserId ? { djUserId, setUrl: url } : undefined });
+      reproducir({ url, audioSrc: url, titulo, autor, escucha: djUserId ? { djUserId, setUrl: url } : undefined });
     } else if (embedSrc) {
       setScMontado(false); // Mixcloud/hearthis: al pasar a la barra, el iframe de la fila se desmonta (11 nov 2026)
-      reproducir({ url, embedSrc, titulo, subtitulo: `${autor} · sigue sonando mientras navegas`, escucha: djUserId ? { djUserId, setUrl: url } : undefined });
+      reproducir({ url, embedSrc, titulo, autor, escucha: djUserId ? { djUserId, setUrl: url } : undefined });
     }
   };
 

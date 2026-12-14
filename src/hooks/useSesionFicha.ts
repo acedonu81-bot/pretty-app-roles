@@ -5,10 +5,10 @@ import { parseStreamUrl, resolveHearthisProfile, resolveHearthisTrack, resolveSo
 import { tituloPorDefecto } from '@/lib/setFicha';
 import { esArchivoSubido } from '@/lib/sesionFicha';
 
-export interface SesionDeFicha { url: string; djUserId: string; autor: string; titulo?: string | null }
+export interface SesionDeFicha { url: string; djUserId: string; autor: string; titulo?: string | null; foto?: string | null }
 
 /** El play de una ficha del directorio. Suena en la barra de abajo, que sigue al navegar y cuenta la escucha. */
-export function useSesionFicha({ url, djUserId, autor, titulo }: SesionDeFicha) {
+export function useSesionFicha({ url, djUserId, autor, titulo, foto }: SesionDeFicha) {
   const parsed = useMemo(() => parseStreamUrl(url), [url]);
   const [embed, setEmbed] = useState<string | null>(null);
 
@@ -33,8 +33,10 @@ export function useSesionFicha({ url, djUserId, autor, titulo }: SesionDeFicha) 
     ? {
         url,
         ...(parsed ? { embedSrc: embed! } : { audioSrc: url }),
-        titulo: titulo || tituloPorDefecto(url, 1),
-        subtitulo: `${autor} · sigue sonando mientras navegas`,
+        // "Set 1" no dice nada: es lo que sale cuando el enlace no trae nombre.
+        titulo: titulo || tituloPorDefecto(url, 1).replace(/^Set \d+$/, 'Sesión'),
+        autor,
+        foto,
         escucha: { djUserId, setUrl: url },
       }
     : null;

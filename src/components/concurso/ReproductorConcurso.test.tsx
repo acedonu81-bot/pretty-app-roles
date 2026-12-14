@@ -15,7 +15,7 @@ const Pagina = ({ nombre }: { nombre: string }) => {
 };
 
 describe('ReproductorConcurso', () => {
-  it('sigue montado al cambiar de página y se cierra con la X', () => {
+  it('sigue montado al cambiar de página y se cierra con la X', async () => {
     render(
       <MemoryRouter initialEntries={['/']}>
         <ReproductorConcursoProvider>
@@ -28,7 +28,7 @@ describe('ReproductorConcurso', () => {
     );
     expect(screen.queryByRole('region')).toBeNull();
     fireEvent.click(screen.getByText('escuchar'));
-    expect(screen.getByText('Sesión de DJ Prueba')).toBeTruthy();
+    expect(await screen.findByText('Sesión de DJ Prueba')).toBeTruthy();
     const iframe = document.querySelector('iframe');
     expect(iframe?.getAttribute('src')).toContain('soundcloud.com/player');
     fireEvent.click(screen.getByText('ir a otra'));
@@ -45,7 +45,7 @@ describe('ReproductorConcurso', () => {
 import EmbedDiferido from '@/components/EmbedDiferido';
 
 describe('Anclar una sesión de perfil', () => {
-  it('pasa la sesión a la barra y deja la tarjeta como "Sonando en la barra"', () => {
+  it('pasa la sesión a la barra y deja la tarjeta como "Sonando en la barra"', async () => {
     render(
       <MemoryRouter>
         <ReproductorConcursoProvider>
@@ -55,7 +55,7 @@ describe('Anclar una sesión de perfil', () => {
     );
     fireEvent.click(screen.getByLabelText('Escuchar Mix'));
     fireEvent.click(screen.getByLabelText('Anclar: seguir escuchando al navegar'));
-    expect(screen.getByText(/Mix de DJ Prueba/)).toBeTruthy();
+    expect(await screen.findByText(/Mix de DJ Prueba/)).toBeTruthy();
     expect(screen.getByText('Sonando en la barra de abajo')).toBeTruthy();
     const ifr = [...document.querySelectorAll('iframe')].find(f => f.src.includes('mixcloud'));
     expect(ifr?.src).toContain('autoplay=1');

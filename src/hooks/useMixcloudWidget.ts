@@ -11,7 +11,7 @@ export const ORIGEN_MIXCLOUD = 'https://player-widget.mixcloud.com';
 
 export type MensajeMixcloud =
   | { tipo: 'ready' }
-  | { tipo: 'progress'; posicion: number }
+  | { tipo: 'progress'; posicion: number; duracion?: number }
   | { tipo: 'play' }
   | { tipo: 'pause' };
 
@@ -25,7 +25,8 @@ export function leerMensajeMixcloud(datos: unknown): MensajeMixcloud | null {
   switch (m.data?.eventName) {
     case 'progress': {
       const pos = m.data.args?.[0];
-      return typeof pos === 'number' ? { tipo: 'progress', posicion: pos } : null;
+      const dur = m.data.args?.[1];
+      return typeof pos === 'number' ? { tipo: 'progress', posicion: pos, ...(typeof dur === 'number' ? { duracion: dur } : {}) } : null;
     }
     case 'play': return { tipo: 'play' };
     case 'pause':
@@ -38,9 +39,10 @@ export function leerMensajeMixcloud(datos: unknown): MensajeMixcloud | null {
 export const useMixcloudWidget = (iframe: HTMLIFrameElement | null) => {
   const [sonando, setSonando] = useState(false);
   const [posicion, setPosicion] = useState(0);
+  const [duracion, setDuracion] = useState(0);
 
   useEffect(() => {
-    setSonando(false); setPosicion(0);
+    setSonando(false); setPosicion(0); setDuracion(0);
     if (!iframe) return;
     const pedirApi = () => iframe.contentWindow?.postMessage(JSON.stringify({ type: 'getApi' }), ORIGEN_MIXCLOUD);
 
@@ -49,7 +51,7 @@ export const useMixcloudWidget = (iframe: HTMLIFrameElement | null) => {
       const m = leerMensajeMixcloud(e.data);
       if (!m) return;
       if (m.tipo === 'ready') pedirApi();
-      else if (m.tipo === 'progress') { setPosicion(m.posicion); setSonando(true); }
+      else if (m.tipo === 'progress') { setPosicion(m.posicion); setSonando(true); if (m.duracion) setDuracion(m.duracion); }
       else setSonando(m.tipo === 'play');
     };
 
@@ -63,5 +65,10 @@ export const useMixcloudWidget = (iframe: HTMLIFrameElement | null) => {
     iframe?.contentWindow?.postMessage(JSON.stringify({ type: 'method', data: { methodId: 1, methodName: 'togglePlay', args: [] } }), ORIGEN_MIXCLOUD);
   }, [iframe]);
 
-  return { sonando, posicion, alternar };
+  const saltar = useCallback((segundos: number) => {
+    iframe?.contentWindow?.postMessage(JSON.stringify({ type: 'method', data: { methodId: 2, methodName: 'seek', args: [segundos] } }), ORIGEN_MIXCLOUD);
+    setPosicion(segundos);
+  }, [iframe]);
+
+  return { sonando, posicion, duracion, saltar, alternar };
 };
