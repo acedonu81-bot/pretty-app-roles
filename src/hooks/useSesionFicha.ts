@@ -3,6 +3,7 @@ import { toast } from 'sonner';
 import { claveSesion, useReproductorConcurso, type Sesion } from '@/components/concurso/ReproductorConcurso';
 import { parseStreamUrl, resolveHearthisProfile, resolveHearthisTrack, resolveSoundcloudShort } from '@/lib/streaming';
 import { tituloPorDefecto } from '@/lib/setFicha';
+import { esArchivoSubido } from '@/lib/sesionFicha';
 
 export interface SesionDeFicha { url: string; djUserId: string; autor: string; titulo?: string | null }
 
@@ -28,7 +29,7 @@ export function useSesionFicha({ url, djUserId, autor, titulo }: SesionDeFicha) 
   }, [parsed]);
 
   const { sesion, sonandoReal, alternar, reproducir, cerrar } = useReproductorConcurso();
-  const mia: Sesion | null = !parsed || embed
+  const mia: Sesion | null = (parsed ? embed : esArchivoSubido(url))
     ? {
         url,
         ...(parsed ? { embedSrc: embed! } : { audioSrc: url }),

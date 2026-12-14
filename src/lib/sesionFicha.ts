@@ -1,7 +1,26 @@
 // La sesión que se escucha desde la ficha del directorio (14 dic 2026, Daniel:
 // play en todas las fichas de DJ con sesión, para que las escuchas sean parejas).
-const SE_OYE = /(soundcloud\.com|mixcloud\.com|hearthis\.at|\/audio-sessions\/)/;
+// El enlace lo escribe cada usuario: se mira el dominio de verdad, no que el
+// texto contenga el nombre de la plataforma.
+const PLATAFORMAS = ['soundcloud.com', 'mixcloud.com', 'hearthis.at'];
+
+function leer(u: string): URL | null {
+  try { return new URL(/^[a-z][a-z0-9+.-]*:/i.test(u) ? u : `https://${u}`); } catch { return null; }
+}
+
+/** Archivo subido a XPEAK: es lo único que se pone tal cual en el reproductor de audio. */
+export function esArchivoSubido(u: string): boolean {
+  const x = leer(u);
+  return !!x && x.protocol === 'https:' && x.hostname.endsWith('.supabase.co')
+    && x.pathname.startsWith('/storage/v1/object/public/audio-sessions/');
+}
+
+function seOye(u: string): boolean {
+  const x = leer(u);
+  if (!x || !/^https?:$/.test(x.protocol)) return false;
+  return PLATAFORMAS.some(d => x.hostname === d || x.hostname.endsWith(`.${d}`)) || esArchivoSubido(u);
+}
 
 export function sesionDeFicha(sesiones: string[] | null | undefined, antigua: string | null | undefined): string | null {
-  return [...(sesiones ?? []), antigua].find((u): u is string => !!u && SE_OYE.test(u)) ?? null;
+  return [...(sesiones ?? []), antigua].find((u): u is string => !!u && seOye(u)) ?? null;
 }

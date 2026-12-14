@@ -11,6 +11,14 @@ describe('sesionDeFicha', () => {
     expect(sesionDeFicha([archivo], null)).toBe(archivo);
     expect(sesionDeFicha(null, 'https://www.mixcloud.com/a/b/')).toBe('https://www.mixcloud.com/a/b/');
   });
+  it('no se fía de un enlace que solo lleva el nombre escrito dentro', () => {
+    expect(sesionDeFicha([
+      'https://mala.test/?x=soundcloud.com',
+      'https://soundcloud.com.mala.test/a/b',
+      'https://mala.test/storage/v1/object/public/audio-sessions/a.mp3',
+      'javascript:alert("hearthis.at")',
+    ], null)).toBeNull();
+  });
   it('sin nada que escuchar, nada', () => {
     expect(sesionDeFicha([], null)).toBeNull();
     expect(sesionDeFicha(undefined, 'https://youtube.com/watch?v=1')).toBeNull();

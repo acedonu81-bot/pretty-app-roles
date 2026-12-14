@@ -8,7 +8,7 @@ vi.mock('@/components/concurso/ReproductorConcurso', () => ({
   claveSesion: (s: { audioSrc?: string; embedSrc?: string; url: string }) => s.audioSrc ?? s.embedSrc ?? s.url,
 }));
 
-const set = { puesto: 1 as const, set_url: 'https://x.test/a.mp3', dj_user_id: 'd', nombre: 'Ana', foto: null, escuchas: 1, titulo: 'Set', portada: null };
+const set = { puesto: 1 as const, set_url: 'https://p.supabase.co/storage/v1/object/public/audio-sessions/a.mp3', dj_user_id: 'd', nombre: 'Ana', foto: null, escuchas: 1, titulo: 'Set', portada: null };
 const sonandoEste = { url: set.set_url, audioSrc: set.set_url };
 const pinta = () => render(<BarraPodio set={set} autor="Ana" />);
 
