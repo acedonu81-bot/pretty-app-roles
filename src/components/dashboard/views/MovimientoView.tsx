@@ -38,10 +38,11 @@ function listaY(xs: string[]): string {
 
 const cap = (t: string) => t.replace(/^./, c => c.toUpperCase());
 
-// Cada dato oculto dice qué plan lo desbloquea: invitados con Profesional; el resto, con Premium.
+// Cada dato oculto dice qué plan lo desbloquea: invitados y horario con Profesional; el resto, con Premium.
+const DE_PROFESIONAL = new Set(['personas', 'horario']);
 function textoCandado(oculto: string[]): string {
-  const pro = oculto.filter(k => k === 'personas').map(k => NOMBRE_OCULTO[k]);
-  const prem = oculto.filter(k => k !== 'personas').map(k => NOMBRE_OCULTO[k]).filter(Boolean);
+  const pro = oculto.filter(k => DE_PROFESIONAL.has(k)).map(k => NOMBRE_OCULTO[k]);
+  const prem = oculto.filter(k => !DE_PROFESIONAL.has(k)).map(k => NOMBRE_OCULTO[k]).filter(Boolean);
   return [pro.length ? `${cap(listaY(pro))}: con Profesional.` : '', prem.length ? `${cap(listaY(prem))}: con Premium` : '']
     .filter(Boolean).join(' ');
 }
@@ -69,7 +70,7 @@ const Relleno = ({ ancho = 90 }: { ancho?: number }) => (
   <span aria-hidden className="inline-block select-none rounded" style={{ width: ancho, height: 14, background: 'linear-gradient(90deg,#E9DFC4,#F3EBD6)', filter: 'blur(3px)' }} />
 );
 
-function Tarjeta({ f, nivel }: { f: FilaPagina; nivel: Nivel }) {
+export function Tarjeta({ f, nivel }: { f: FilaPagina; nivel: Nivel }) {
   const d = (f.detalle ?? {}) as Record<string, string | number | undefined>;
   const oculto = new Set(f.oculto);
   const celdas: Array<[string, string | undefined, string]> = [

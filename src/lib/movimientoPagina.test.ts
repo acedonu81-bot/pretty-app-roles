@@ -85,3 +85,9 @@ describe('textos de Me apunto', () => {
     expect([0, 1, 2].map(textoSi).join(' ') + textoPlazas(2)).not.toMatch(/—|–|gratis/i);
   });
 });
+
+describe('ventaja que se vende a Profesional (14 dic 2026)', () => {
+  it('el horario ya es de Profesional: Premium no lo promete', () => {
+    expect(ctaDe('profesional')!.texto).not.toMatch(/horario/i);
+  });
+});
