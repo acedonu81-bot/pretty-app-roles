@@ -41,8 +41,17 @@ export default function TarjetaAnuncio({ anuncio: a, conSesion, onContactar, onV
   const nombre = a.autor_nombre ?? 'Profesional';
   const conSesionO = (fn: () => void) => () => (conSesion ? fn() : onRegistro());
 
+  // Los eventos pasados se quedan una semana en el tablón (14 dic 2026): se ven, ya no se apunta nadie.
+  const celebrado = a.tipo === 'evento' && !!a.fecha_evento && a.fecha_evento < new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
+
   let accion: JSX.Element | null = null;
-  if (!a.mio && a.tipo !== 'publicacion') {
+  if (celebrado) {
+    accion = (
+      <span className="ml-auto rounded-full px-4 py-2.5 text-sm font-extrabold" style={{ background: '#f1f5f9', color: '#475569' }}>
+        Ya celebrado{a.voy > 0 ? ` · ${a.voy} ${a.voy === 1 ? 'apuntado' : 'apuntados'}` : ''}
+      </span>
+    );
+  } else if (!a.mio && a.tipo !== 'publicacion') {
     if (a.tipo === 'trabajo' && a.pronto) {
       accion = (
         <button type="button" aria-disabled="true" className="ml-auto inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-extrabold cursor-default"
