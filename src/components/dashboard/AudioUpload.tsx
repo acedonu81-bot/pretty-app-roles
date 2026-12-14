@@ -11,6 +11,7 @@ import SetFichaEditor from '@/components/dashboard/SetFichaEditor';
 import BannerArtistaEditor from '@/components/dashboard/BannerArtistaEditor';
 import { useSetFichas } from '@/hooks/useSetFichas';
 import { fichaTieneContenido } from '@/lib/setFicha';
+import { ALTO_HEARTHIS } from '@/lib/streaming';
 import { calcularOnda } from '@/lib/ondaAudio';
 
 const GENRE_GROUPS: { label: string; genres: string[] }[] = [
@@ -97,7 +98,7 @@ function EmbedPlayer({ session }: { session: SessionFile }) {
     );
   }
   const src = session.type === 'hearthis' ? hearthisSrc : buildEmbedSrc(session.url, session.type);
-  const height = session.type === 'soundcloud' ? 166 : 120;
+  const height = session.type === 'soundcloud' ? 166 : session.type === 'hearthis' ? ALTO_HEARTHIS : 120;
   if (!src) {
     return (
       <div className="w-full rounded-lg flex items-center justify-center text-xs" style={{ height, background: 'rgba(0,0,0,0.04)', color: '#777' }}>

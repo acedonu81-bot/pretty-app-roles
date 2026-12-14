@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { ALTO_HEARTHIS } from '@/lib/streaming';
 import { ChevronDown, Headphones, ListMusic, Pause, Pin, Play, Repeat2 } from 'lucide-react';
 import { toast } from 'sonner';
 import OndaComentarios from '@/components/OndaComentarios';
@@ -355,7 +356,7 @@ const SetFilaArtista = ({ url, autor, ficha, numero, destacado, estiloPorDefecto
           // Mixcloud / hearthis: su propio reproductor.
           embedSrc && (
             <iframe ref={setIframeExterno} src={embedSrc} title={titulo} allow="autoplay; encrypted-media" loading="lazy"
-              className="w-full mt-3 rounded-lg" style={{ height: 120, border: 'none' }} />
+              className="w-full mt-3 rounded-lg" style={{ height: parsed?.type === 'HearThis' ? ALTO_HEARTHIS : 120, border: 'none' }} />
           )
         )}
 

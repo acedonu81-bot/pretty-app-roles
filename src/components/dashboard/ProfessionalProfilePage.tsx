@@ -11,7 +11,7 @@ import {
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { fotoOptimizada } from '@/lib/imagen';
-import { parseStreamUrl, resolveHearthisProfile, resolveHearthisTrack, normalizeStreamUrl } from '@/lib/streaming';
+import { ALTO_HEARTHIS, parseStreamUrl, resolveHearthisProfile, resolveHearthisTrack, normalizeStreamUrl } from '@/lib/streaming';
 import { useProfile as useMyProfile } from '@/hooks/useProfile';
 import GeometricAvatar from './GeometricAvatar';
 import ContractModal from './ContractModal';
@@ -780,7 +780,7 @@ const ProfessionalProfilePage = ({ profile: p, abrirEn, onClose, onMessage }: Pr
 
                 {!audioLoading && audioEmbed && (
                   <div className="rounded-xl overflow-hidden"
-                    style={{ height: audioEmbed.type === 'SoundCloud' ? 166 : audioEmbed.type === 'Spotify' ? 152 : audioEmbed.type === 'HearThis' ? 150 : 120,
+                    style={{ height: audioEmbed.type === 'SoundCloud' ? 166 : audioEmbed.type === 'Spotify' ? 152 : audioEmbed.type === 'HearThis' ? ALTO_HEARTHIS : 120,
                       border: `1px solid ${cfg.color}20` }}>
                     <iframe src={audioEmbed.embedUrl} className="w-full h-full"
                       allow="autoplay; clipboard-write; encrypted-media; fullscreen"

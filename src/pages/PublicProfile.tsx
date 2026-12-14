@@ -11,7 +11,7 @@ import { Star, MapPin, Clock, ArrowLeft, Zap, MessageCircle, BadgeCheck, UserPlu
 import { toast } from 'sonner';
 import { addToCart, useEventCart, MAX_CART_ITEMS } from '@/lib/eventCart';
 import CondicionesPublicas from '@/components/CondicionesPublicas';
-import { parseStreamUrl, resolveHearthisProfile, resolveHearthisTrack } from '@/lib/streaming';
+import { ALTO_HEARTHIS, parseStreamUrl, resolveHearthisProfile, resolveHearthisTrack } from '@/lib/streaming';
 import SetCard from '@/components/SetCard';
 import SetFilaArtista from '@/components/SetFilaArtista';
 import BloqueDirectoFicha, { PildoraHeroDirecto } from '@/components/directo/BloqueDirectoFicha';
@@ -1342,7 +1342,7 @@ const PublicProfile = () => {
               </div>
               <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid rgba(0,0,0,0.08)', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}>
                 <EmbedDiferido src={audioEmbed.embedUrl} tipo={audioEmbed.type} titulo="Mix" autor={profile.name}
-                  alto={audioEmbed.type === 'SoundCloud' ? 166 : audioEmbed.type === 'HearThis' ? 150 : 120} />
+                  alto={audioEmbed.type === 'SoundCloud' ? 166 : audioEmbed.type === 'HearThis' ? ALTO_HEARTHIS : 120} />
               </div>
             </motion.div>
           )}

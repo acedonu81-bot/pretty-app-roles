@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { Play, Pause, Volume2, VolumeX, Pin } from 'lucide-react';
 import { claveSesion, useReproductorConcurso } from '@/components/concurso/ReproductorConcurso';
-import { parseStreamUrl, resolveHearthisProfile, resolveHearthisTrack, resolveSoundcloudShort } from '@/lib/streaming';
+import { ALTO_HEARTHIS, parseStreamUrl, resolveHearthisProfile, resolveHearthisTrack, resolveSoundcloudShort } from '@/lib/streaming';
 import EmbedDiferido from '@/components/EmbedDiferido';
 
 const formatTime = (seconds: number) => {
@@ -200,7 +200,7 @@ const SessionAudioPlayer = ({ url, autor, titulo, saltarA }: { url: string; auto
   if (parsed) {
     if (!embedSrc) return null;
     return (
-      <EmbedDiferido src={embedSrc} alto={parsed.type === 'SoundCloud' ? 166 : 120} tipo={parsed.type}
+      <EmbedDiferido src={embedSrc} alto={parsed.type === 'SoundCloud' ? 166 : parsed.type === 'HearThis' ? ALTO_HEARTHIS : 120} tipo={parsed.type}
         titulo={titulo ?? 'Sesión de audio'} autor={autor} className="rounded-xl" />
     );
   }

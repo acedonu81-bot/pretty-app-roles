@@ -1,6 +1,7 @@
 import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 const ContadorBarra = lazy(() => import('./ContadorBarra'));
+import { ALTO_HEARTHIS } from '@/lib/streaming';
 import { useNavigate } from 'react-router-dom';
 import { ChevronDown, ChevronUp, Pause, Play, X } from 'lucide-react';
 
@@ -101,7 +102,8 @@ export function ReproductorConcursoProvider({ children }: { children: ReactNode 
   // salía recortado en el móvil (24 oct 2026), con el pie "Privacy policy"
   // asomando y la onda partida.
   const compacta = !sesion || !!sesion.audioSrc;
-  const altoIframe = sesion?.alto ?? (/soundcloud\.com/.test(sesion?.embedSrc ?? sesion?.url ?? '') ? 166 : 120);
+  const fuente = sesion?.embedSrc ?? sesion?.url ?? '';
+  const altoIframe = sesion?.alto ?? (/soundcloud\.com/.test(fuente) ? 166 : /hearthis\.at/.test(fuente) ? ALTO_HEARTHIS : 120);
   const altoBarra = compacta ? ALTO_BARRA : minimizado ? CABECERA : CABECERA + Math.min(altoIframe, 166);
   useEffect(() => {
     const el = document.documentElement;
