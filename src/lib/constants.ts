@@ -233,9 +233,12 @@ export const passesPhotoGate = (p: { photo_url?: string | null; user_id?: string
   (!!p.photo_url && p.directorio_ok !== false) || (!!p.user_id && PHOTO_GATE_EXCEPTIONS.includes(p.user_id));
 // Mismo filtro para queries de Supabase en lugar de .not('photo_url', 'is', null).
 // Con la lista vacía no se añade user_id.in.(): PostgREST rechaza un in() vacío.
+// Lleva también is_public: los listados de dentro de la app no lo miraban y una ficha
+// oculta seguía saliendo (14 dic 2026).
+const FICHA_VISIBLE = 'and(photo_url.not.is.null,directorio_ok.is.true,or(is_public.is.null,is_public.eq.true))';
 export const PHOTO_GATE_OR = PHOTO_GATE_EXCEPTIONS.length
-  ? `and(photo_url.not.is.null,directorio_ok.is.true),user_id.in.(${PHOTO_GATE_EXCEPTIONS.join(',')})`
-  : 'and(photo_url.not.is.null,directorio_ok.is.true)';
+  ? `${FICHA_VISIBLE},user_id.in.(${PHOTO_GATE_EXCEPTIONS.join(',')})`
+  : FICHA_VISIBLE;
 
 /** Atracciones con riesgo físico para quien las usa: el cliente debe pedir seguro y licencia al proveedor. */
 export const ETIQUETAS_ATRACCION_RIESGO = ['Hinchables', 'Castillos hinchables', 'Toro mecánico'];
