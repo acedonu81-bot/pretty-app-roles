@@ -7,6 +7,7 @@ import { RefreshCw, Eye, Users, UserPlus, Send, Clock, Globe, Smartphone, HelpCi
 import { supabase } from '@/integrations/supabase/client';
 import { AFFILIATE_CATALOG, resolveAffiliateKey } from '@/lib/affiliate';
 import { agruparInstalacionesPwa, type EventoPwa } from '@/lib/pwaInstalaciones';
+import SolicitudesSinTerminar from './SolicitudesSinTerminar';
 
 /**
  * Analítica propia de XPEAK, leída de la base de datos del proyecto.
@@ -462,6 +463,8 @@ export default function AdminAnalytics() {
           )}
         </div>
       )}
+
+      <SolicitudesSinTerminar />
 
       {/* De dónde entra la gente: comunidad autónoma, personas distintas del periodo.
           Solo hay dato desde el 24 nov 2026; antes sale "Sin dato". */}

@@ -9,6 +9,7 @@ import { metaLead } from '@/lib/metaPixel';
 import { logEvent } from '@/lib/track';
 import NotaDesplazamiento from '@/components/NotaDesplazamiento';
 import { esTraficoAds } from '@/lib/traficoAds';
+import { guardarBorrador } from '@/lib/borradorSolicitud';
 
 /**
  * "Soy particular" de la landing (Ficha XDS 73,6, aprobada 11 oct 2026; reparto
@@ -142,6 +143,18 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
   // nada más abrir, porque la ciudad viene rellena desde la página.
   const [tocado, setTocado] = useState(false);
 
+  // Lo escrito queda guardado aunque no se envíe (14 dic 2026). Solo cuando la persona
+  // ha tocado algo, no con lo que la página ya trae relleno.
+  const borrador = useRef<Parameters<typeof guardarBorrador>[0] | null>(null);
+  useEffect(() => {
+    if (!tocado || status === 'done' || form.website) return;
+    borrador.current = { ...form, musica: musica.join(', '), profesional: profesional?.nombre };
+    const guardar = () => { if (borrador.current) { guardarBorrador(borrador.current, false); borrador.current = null; } };
+    const espera = window.setTimeout(guardar, 700);
+    window.addEventListener('pagehide', guardar);
+    return () => { clearTimeout(espera); window.removeEventListener('pagehide', guardar); };
+  }, [form, musica, tocado, status]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const medidos = useRef(new Set<string>());
   const medirUna = (d: string) => { if (!medidos.current.has(d)) { medidos.current.add(d); medir(d); } };
   useEffect(() => { if (!enLinea) medirUna(profesional ? `abre directa servicio=${profesional.servicio}` : `abre servicio=${inicial?.service ?? 'ninguno'}`); }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -199,6 +212,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
     }
 
     setStatus('done');
+    borrador.current = null;
+    guardarBorrador({ ...form, musica: musica.join(', '), profesional: profesional?.nombre }, true);
     medir('enviado');
     // Paso "Envían la solicitud" del embudo del panel (11 dic 2026).
     void logEvent('flash_request', location.pathname, form.service);
@@ -282,7 +297,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
             </p>
 
             <p className="text-[0.75rem] mt-3 text-center" style={{ color: '#555' }}>
-              Usamos tu email (y tu WhatsApp, si lo das) solo para esta solicitud y para que hables con el profesional.{' '}
+              Guardamos lo que escribes, aunque no llegues a enviarlo, para ayudarte con tu solicitud.
+              Usamos tu email (y tu WhatsApp, si lo das) solo para esto y para que hables con el profesional.{' '}
               <a href="/privacidad" className="underline">Privacidad</a>
             </p>
     </>

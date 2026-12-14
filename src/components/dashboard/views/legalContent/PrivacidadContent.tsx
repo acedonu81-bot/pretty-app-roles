@@ -47,7 +47,7 @@ export function PrivacidadContent() {
         <ul className="list-disc list-inside space-y-1" style={fuerte}>
           <Item t="Cuenta">nombre, apellidos, correo electrónico y teléfono.</Item>
           <Item t="Perfil profesional">oficio (DJ, mago, animador, fotógrafo, camarero, catering y otros), experiencia, tarifas, zona de trabajo, fotos, vídeos y sesiones de audio (también enlazadas desde SoundCloud o Mixcloud). Si te verificas, el vídeo que subes para ello.</Item>
-          <Item t="Solicitudes">si pides un profesional: tu nombre, correo, tipo de evento, servicio, fecha, ciudad y los detalles que añadas. El teléfono es opcional y se guarda cifrado.</Item>
+          <Item t="Solicitudes">si pides un profesional: tu nombre, correo, tipo de evento, servicio, fecha, ciudad y los detalles que añadas. El teléfono es opcional y se guarda cifrado. Lo que vas escribiendo en ese formulario se guarda aunque no llegues a enviarlo, para poder ayudarte con tu solicitud; solo lo ve XPEAK y se borra a los 90 días.</Item>
           <Item t="Mensajes del chat">lo que escribes y envías (texto, fotos y vídeos). Si decides compartir en el chat tu teléfono, tu correo o tus redes, lo haces porque quieres: XPEAK no los pide ni los pasa por ti, y solo los guarda para mostrar la conversación a quienes participan en ella.</Item>
           <Item t="Contratos y valoraciones">los datos que pongas en un contrato generado en XPEAK (nombre, DNI/NIF, empresa, fecha y precio del servicio) y las valoraciones que hagas o recibas.</Item>
           <Item t="Ubicación">aproximada, para enseñarte eventos y profesionales cerca.</Item>

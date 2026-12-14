@@ -7,6 +7,9 @@ vi.mock('@/lib/metaPixel', () => ({ metaLead: vi.fn() }));
 const logEvent = vi.hoisted(() => vi.fn());
 vi.mock('@/lib/track', () => ({ logEvent }));
 
+const guardarBorrador = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/borradorSolicitud', () => ({ guardarBorrador }));
+
 import ParticularRequestModal, { avisoPendiente } from './ParticularRequestModal';
 
 // Paso 1 relleno (5 dic 2026: el formulario va en dos pasos).
@@ -139,5 +142,24 @@ describe('Solicitud directa a un profesional', () => {
     expect(body.profesional_id).toBe(pro.userId);
     expect(body.service).toBe('DJ');
     expect(screen.getByText('Saad')).toBeTruthy();
+  });
+});
+
+// 14 dic 2026: lo que se escribe queda guardado aunque no se llegue a enviar.
+describe('Borrador sin enviar', () => {
+  it('guarda lo escrito sin pulsar el botón y lo avisa en el formulario', async () => {
+    guardarBorrador.mockClear();
+    render(<ParticularRequestModal onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: 'Cumpleaños', date: '2099-01-10' }} />);
+    fireEvent.change(screen.getByPlaceholderText('tu@email.com'), { target: { value: 'prueba@example.invalid' } });
+    await new Promise(r => setTimeout(r, 900));
+    expect(guardarBorrador).toHaveBeenLastCalledWith(expect.objectContaining({ email: 'prueba@example.invalid' }), false);
+    expect(screen.getByText(/aunque no llegues a enviarlo/)).toBeTruthy();
+  });
+
+  it('abrir sin escribir nada no guarda', async () => {
+    guardarBorrador.mockClear();
+    render(<ParticularRequestModal onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid' }} />);
+    await new Promise(r => setTimeout(r, 900));
+    expect(guardarBorrador).not.toHaveBeenCalled();
   });
 });
