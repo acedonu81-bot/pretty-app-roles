@@ -41,7 +41,7 @@ interface EventRequest {
   status: string;
 }
 
-const EVENT_TYPES = ['Boda', 'Comunión', 'Evento corporativo', 'Fiesta privada', 'Festival', 'Cumpleaños', 'Inauguración', 'Concierto', 'Otro'];
+const EVENT_TYPES = ['Boda', 'Comunión', 'Evento corporativo', 'Fiesta privada', 'Festival', 'Cumpleaños', 'Inauguración', 'Concierto'];
 
 // Familias para agrupar los géneros de DJ: quien contrata no distingue Tech
 // House de Minimal, pide "electrónica" o "de todo". El resto de roles no

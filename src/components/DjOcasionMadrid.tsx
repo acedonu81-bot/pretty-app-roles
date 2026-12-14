@@ -109,7 +109,7 @@ export const DJ_OCASIONES: Record<string, DjOcasion> = {
     intro: 'Cenas de Navidad, afterworks, inauguraciones y presentaciones de producto. Compara DJs de Madrid por su precio por hora y su estilo, y pide presupuesto para la fecha de tu evento.',
     horas: 4,
     etiquetaHoras: '4 horas de música',
-    tipoEvento: 'Otro',
+    tipoEvento: '',
     cta: 'Pide DJ para tu evento',
     preguntar: [
       { t: 'Factura', d: 'Pide que facture como autónomo o empresa. En un evento corporativo es lo primero que te van a pedir en administración.' },

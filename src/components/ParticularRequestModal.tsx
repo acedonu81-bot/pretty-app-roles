@@ -53,7 +53,7 @@ const DESTINO: Record<string, string> = {
 const EVENT_TYPES = [
   // Primero lo que más se pide (cumpleaños y fiestas pequeñas).
   'Cumpleaños', 'Fiesta privada', 'Boda', 'Comunión', 'Bautizo',
-  'Despedida', 'Aniversario', 'Navidad / Nochevieja', 'Cena de empresa', 'Otro',
+  'Despedida', 'Aniversario', 'Navidad / Nochevieja', 'Cena de empresa',
 ];
 
 // Sugerencias de ciudad: se puede escribir otra, pero así casi nadie pone basura.
@@ -138,8 +138,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
     const f = faltanDatos({ name: '', contact: '', date: inicial.date ?? '', location: inicial.location ?? '', eventType: inicial.eventType ?? '', personas: '', horario: '' }, { pideTipo: true });
     return f.every(x => x === 'tu nombre' || x === 'un email o teléfono válido') ? 2 : 1;
   });
-  // 'Otro' (p. ej. eventos de empresa) no cuenta como fijo: ahí se deja elegir.
-  const tipoFijo = !!inicial?.eventType && inicial.eventType !== 'Otro';
+  // Sin tipo desde la página, se elige (14 dic 2026: "Otro" no vale para nada y se quitó).
+  const tipoFijo = !!inicial?.eventType;
   // El aviso de "Falta…" solo sale cuando la persona ya ha tocado algo: antes salía
   // nada más abrir, porque la ciudad viene rellena desde la página.
   const [tocado, setTocado] = useState(false);
@@ -320,7 +320,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 : 'Elige qué necesitas y se lo enviamos directamente a los profesionales de ese oficio. Te avisamos por email cuando uno diga que sí.'}
             </p>
 
-            <p className="text-[0.75rem] mt-3 text-center" style={{ color: '#555' }}>
+            <p className="text-[0.65rem] leading-snug mt-3 text-center" style={{ color: '#6b7280' }}>
+              Guardamos lo que escribes, aunque no lo envíes, para ayudarte con tu solicitud.
               Usamos tu email (y tu WhatsApp, si lo das) solo para esto y para que hables con el profesional.{' '}
               <a href="/privacidad" className="underline">Privacidad</a>
             </p>
@@ -413,10 +414,6 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
             <p className="text-xs mb-4" style={{ color: '#333' }}>
               {enLinea ? 'Te contestan los DJs que tienen la fecha libre.' : profesional ? `Paso ${paso} de 2 · Sin registrarte. Cuéntale tu fiesta y te contesta por el chat.` : `Paso ${paso} de 2 · Gratis, sin registro ni compromiso.`}
             </p>
-            {/* Antes de los campos: se guarda según escriben (14 dic 2026). */}
-            <p className="text-[0.75rem] -mt-2 mb-4" style={{ color: '#555' }}>
-              Guardamos lo que escribes, aunque no llegues a enviarlo, para ayudarte con tu solicitud.
-            </p>
 
             {/* 1. Qué necesita: botones grandes, un toque. */}
             {paso === 1 && !verOficios && !profesional && (
@@ -504,6 +501,16 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
 
             {paso === 2 && (
             <div className="space-y-3">
+              {enLinea && !tipoFijo && (
+                <div>
+                  <label className={labelCls} style={{ color: '#222' }}>¿Qué celebras? *</label>
+                  <select data-campo="eventType" value={form.eventType} onChange={e => set('eventType', e.target.value)}
+                    className={`${inputCls} appearance-none`} required>
+                    <option value="">Elige el tipo de evento</option>
+                    {EVENT_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
+                  </select>
+                </div>
+              )}
               {enLinea ? (
                 <div>
                   <label className={labelCls} style={{ color: '#222' }}>¿Qué día es? *</label>

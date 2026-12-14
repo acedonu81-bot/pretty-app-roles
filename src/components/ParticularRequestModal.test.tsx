@@ -152,9 +152,9 @@ describe('Borrador sin enviar', () => {
     fireEvent.change(screen.getByPlaceholderText('tu@email.com'), { target: { value: 'prueba@example.invalid' } });
     await new Promise(r => setTimeout(r, 900));
     expect(guardarBorrador).toHaveBeenLastCalledWith(expect.objectContaining({ email: 'prueba@example.invalid' }), false);
-    // El aviso va antes de los campos, no debajo del botón.
-    const aviso = screen.getByText(/aunque no llegues a enviarlo/);
-    expect(aviso.compareDocumentPosition(screen.getByPlaceholderText('Nombre')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // Pequeño y debajo de los campos (decisión de Daniel: arriba espantaba).
+    const aviso = screen.getByText(/aunque no lo envíes/);
+    expect(aviso.compareDocumentPosition(screen.getByPlaceholderText('Nombre')) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
   });
 
   it('abrir sin escribir nada no guarda', async () => {
@@ -176,5 +176,15 @@ describe('Botón siempre activo', () => {
     fireEvent.change(screen.getByPlaceholderText('Nombre'), { target: { value: 'Carmen' } });
     fireEvent.click(boton);
     expect(document.activeElement).toBe(screen.getByPlaceholderText('tu@email.com'));
+  });
+});
+
+// 14 dic 2026: "Otro" no dice nada al profesional. Fuera, y la página pregunta el tipo.
+describe('Tipo de evento', () => {
+  it('no ofrece "Otro" y en la página de ciudad hay que elegirlo', () => {
+    render(<ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid' }} />);
+    const select = document.querySelector('select[data-campo="eventType"]') as HTMLSelectElement;
+    expect(select).toBeTruthy();
+    expect([...select.options].map(o => o.textContent)).not.toContain('Otro');
   });
 });

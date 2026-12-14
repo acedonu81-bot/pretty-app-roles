@@ -1066,7 +1066,7 @@ export default function CityLanding() {
           {!conFoto && intro}
           {completa && (
             <div className="mb-3">
-              <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: cityData.ciudad, eventType: 'Otro' }} />
+              <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: cityData.ciudad }} />
               {conFoto && <div className="mt-6">{intro}</div>}
               <a href="#djs"
                 className="inline-flex items-center gap-2 mt-4 px-6 py-3 rounded-xl font-bold text-sm"
