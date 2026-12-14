@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Briefcase, Handshake, Speaker, PartyPopper, Plus, MapPin } from 'lucide-react';
-import { TIPOS_ANUNCIO, fiestasDelFinde, circulosDeFiestas, type TipoAnuncio } from '@/lib/tablon';
+import { TIPOS_ANUNCIO, fiestasDelFinde, ultimoCelebrado, circulosDeFiestas, type TipoAnuncio } from '@/lib/tablon';
 import { useTablon } from '@/hooks/useTablon';
 import { useAncho } from '@/hooks/useAncho';
 import TarjetaAnuncio from './TarjetaAnuncio';
@@ -50,7 +50,7 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
   };
   const borrar = async (id: string) => { if (await retirar(id)) void eventos.recargar(); };
 
-  const fiestas = <FiestasFinde fiestas={finde} tira={!ancho} onVoy={voy} onPublicar={() => publicar('evento')} />;
+  const fiestas = <FiestasFinde fiestas={finde} celebrado={ultimoCelebrado(eventos.anuncios, new Date())} tira={!ancho} onVoy={voy} onPublicar={() => publicar('evento')} />;
   const podio = <PodioCompacto viewerId={usuarioId ?? undefined} onRegistro={onRegistro} />;
   const trabajos = <UltimosTrabajos conSesion={!!usuarioId} onRegistro={onRegistro} />;
   const tarjetas = anuncios.map(a => (

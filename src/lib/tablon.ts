@@ -97,6 +97,13 @@ export function fiestasDelFinde(anuncios: Anuncio[], hoy: Date): Anuncio[] {
     .slice(0, 3);
 }
 
+/** El evento pasado más reciente, para que el cuadro del finde no se quede vacío. */
+export function ultimoCelebrado(anuncios: Anuncio[], hoy: Date): Anuncio | undefined {
+  return anuncios
+    .filter(a => a.tipo === 'evento' && a.fecha_evento && a.fecha_evento < ymd(hoy))
+    .sort((a, b) => b.fecha_evento!.localeCompare(a.fecha_evento!))[0];
+}
+
 /** Un círculo por autor con evento en los próximos 7 días (hoy incluido), por fecha. */
 export function circulosDeFiestas(anuncios: Anuncio[], hoy: Date): Anuncio[] {
   const fin = new Date(hoy); fin.setDate(hoy.getDate() + 6);
