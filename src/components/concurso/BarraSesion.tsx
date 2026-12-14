@@ -10,7 +10,7 @@ import type { Sesion } from './ReproductorConcurso';
 
 // La barra de abajo (14 dic 2026, opción B de Daniel en pequeño): foto, nombre,
 // play y una onda que se toca para avanzar. SoundCloud y Mixcloud suenan en su
-// reproductor, fuera de la vista, y aquí se manejan. Va en chunk aparte.
+// reproductor, sin verse, y aquí se manejan. Va en chunk aparte.
 export interface EstadoSesion { sonando: boolean; alternar: (() => void) | null; archivo: boolean }
 
 const ALTO = 84;
@@ -53,8 +53,8 @@ const BarraSesion = ({ sesion, onCerrar, onEstado }: { sesion: Sesion; onCerrar:
   const audioRef = useRef<HTMLAudioElement>(null);
   const [audio, setAudio] = useState({ sonando: !!audioSrc, pos: 0, dur: 0 });
   const [iframe, setIframe] = useState<HTMLIFrameElement | null>(null);
-  const sc = useSoundcloudWidget(esSc ? iframe : null);
-  const mx = useMixcloudWidget(esMx ? iframe : null);
+  const sc = useSoundcloudWidget(esSc ? iframe : null, true);
+  const mx = useMixcloudWidget(esMx ? iframe : null, true);
   const otro = useHearthisWidget(!audioSrc && !esSc && !esMx ? iframe : null);
   const widget = esSc ? sc : esMx ? mx : null;
 
@@ -155,9 +155,12 @@ const BarraSesion = ({ sesion, onCerrar, onEstado }: { sesion: Sesion; onCerrar:
           onTimeUpdate={e => { const t = e.currentTarget.currentTime; setAudio(a => ({ ...a, pos: t })); }}
           onEnded={() => setAudio(a => ({ ...a, sonando: false, pos: 0 }))} />
       ) : (
-        // Fuera de la vista sin desmontarlo ni ocultarlo: display:none corta el audio.
-        <iframe ref={setIframe} title={sesion.titulo} src={src} allow="autoplay; encrypted-media" width="100%" height={altoWidget}
-          style={aLaVista ? { border: 0, display: 'block', marginTop: 6, borderRadius: 10 } : { border: 0, position: 'fixed', left: -10000, bottom: 0, width: 360 }} />
+        // Sin verse pero dentro de la pantalla: fuera de ella Mixcloud no termina de
+        // cargar, y display:none corta el audio. El * de allow: Mixcloud redirige a
+        // otro origen y sin él pierde el permiso para sonar.
+        <iframe ref={setIframe} title={sesion.titulo} src={src} allow="autoplay *; encrypted-media *" width="100%" height={altoWidget}
+          tabIndex={aLaVista ? 0 : -1}
+          style={aLaVista ? { border: 0, display: 'block', marginTop: 6, borderRadius: 10 } : { border: 0, position: 'fixed', left: 0, bottom: 0, width: 360, maxWidth: '100%', opacity: 0.01, pointerEvents: 'none', zIndex: -1 }} />
       )}
     </div>
   );

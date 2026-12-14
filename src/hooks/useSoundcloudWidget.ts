@@ -6,7 +6,8 @@ const ORIGEN_SC = 'https://w.soundcloud.com';
 // segundo exacto (perfil de DJ, fase 2, 1 nov 2026). Habla por postMessage,
 // el mismo protocolo que usa por dentro su api.js: así no hay que cargar un
 // script de w.soundcloud.com ni abrir la CSP (script-src) por él.
-export const useSoundcloudWidget = (iframe: HTMLIFrameElement | null) => {
+// arrancar: mandar "play" al cargar. El móvil ignora el auto_play de la dirección.
+export const useSoundcloudWidget = (iframe: HTMLIFrameElement | null, arrancar = false) => {
   const [listo, setListo] = useState(false);
   const [posicion, setPosicion] = useState(0);
   const [duracion, setDuracion] = useState(0);
@@ -30,7 +31,7 @@ export const useSoundcloudWidget = (iframe: HTMLIFrameElement | null) => {
       let datos: { method?: string; value?: unknown };
       try { datos = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
       switch (datos?.method) {
-        case 'ready': setListo(true); suscribir(); break;
+        case 'ready': setListo(true); suscribir(); if (arrancar) enviar('play'); break;
         case 'getDuration': if (typeof datos.value === 'number') setDuracion(datos.value / 1000); break;
         case 'playProgress':
         case 'seek': {
@@ -48,7 +49,7 @@ export const useSoundcloudWidget = (iframe: HTMLIFrameElement | null) => {
 
     window.addEventListener('message', alMensaje);
     return () => window.removeEventListener('message', alMensaje);
-  }, [iframe, enviar]);
+  }, [iframe, enviar, arrancar]);
 
   const saltar = useCallback((segundos: number) => {
     enviar('seekTo', Math.max(0, Math.round(segundos * 1000)));

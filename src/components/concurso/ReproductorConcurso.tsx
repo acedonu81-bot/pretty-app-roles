@@ -12,8 +12,8 @@ const BarraSesion = lazy(pedirBarra);
 // la vez; elegir otra sustituye a la anterior. El iframe solo se crea al pulsar
 // "Escuchar" (gesto del usuario): antes de eso no se carga nada de SoundCloud ni
 // sus cookies. La barra (BarraSesion) es propia: SoundCloud y Mixcloud suenan en
-// su reproductor, fuera de la vista pero a tamaño normal (en 1x1 px no sonaba), y
-// se manejan por postMessage; hearthis y los archivos subidos, con <audio>.
+// su reproductor, invisible pero dentro de la pantalla y a tamaño normal (en 1x1 px
+// no sonaba), y se manejan por postMessage; hearthis y los archivos subidos, con <audio>.
 // url = página de SoundCloud (concurso) o, con embedSrc, el iframe ya resuelto de
 // cualquier plataforma (sesiones de perfiles: SoundCloud, Mixcloud, HearThis).
 // audioSrc = archivo de audio directo (sesiones subidas a XPEAK): suena con un <audio> propio.
