@@ -52,7 +52,7 @@ const CookieBanner = () => {
   // píxel de Meta, GA4 y Clarity siguen esperando a que acepte.
   const { pathname } = useLocation();
   const enRegistro = pathname.startsWith('/auth');
-  // Páginas de contratar (14 dic 2026): el aviso tapaba el botón del formulario. Más bajo.
+  // Páginas de contratar (14 dic 2026): el aviso tapaba el botón del formulario. Más bajo y arriba.
   const compacto = pathname.includes('contratar') || pathname.startsWith('/pedir');
   const [prefs, setPrefs] = useState<CookiePrefs>({ necessary: true, analytics: false, marketing: false, personalization: false });
 
@@ -141,13 +141,13 @@ const CookieBanner = () => {
     <AnimatePresence>
       {visible && !enRegistro && (
         <motion.div
-          initial={{ y: 120, opacity: 0 }}
+          initial={{ y: compacto ? -120 : 120, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 120, opacity: 0 }}
+          exit={{ y: compacto ? -120 : 120, opacity: 0 }}
           transition={{ type: 'spring', damping: 26, stiffness: 200 }}
           className={`fixed left-3 right-3 z-[9999] max-w-xl mx-auto ${enPanel
             ? 'bottom-[calc(var(--mobile-nav-space)+var(--reproductor-h,0px)+0.5rem)] md:bottom-[max(1rem,calc(var(--sab)+var(--reproductor-h,0px)))]'
-            : 'bottom-[max(0.75rem,calc(var(--sab)+var(--reproductor-h,0px)))]'}`}
+            : compacto ? 'top-2' : 'bottom-[max(0.75rem,calc(var(--sab)+var(--reproductor-h,0px)))]'}`}
         >
           <div style={{
             background: 'rgba(255,253,247,0.98)',
