@@ -22,12 +22,15 @@ import { ChevronDown, ChevronUp, Pause, Play, X } from 'lucide-react';
 // escuchas de 5 minutos (10 nov 2026: antes solo contaban en la ficha del set).
 export type Sesion = { url: string; titulo: string; subtitulo?: string; embedSrc?: string; audioSrc?: string; alto?: number; escucha?: { djUserId: string; setUrl: string } };
 export const claveSesion = (s: Sesion) => s.audioSrc ?? s.embedSrc ?? s.url;
-interface Ctx { sesion: Sesion | null; sonando: boolean; reproducir: (s: Sesion) => void; cerrar: () => void }
+// sonandoReal y alternar: estado y pausa de verdad de lo que hay en la barra (14 dic 2026,
+// para la ficha del podio). alternar es null si no se puede pausar desde fuera (hearthis).
+export interface MandoSesion { sonando: boolean; alternar: (() => void) | null }
+interface Ctx { sesion: Sesion | null; sonando: boolean; sonandoReal: boolean; alternar: (() => void) | null; reproducir: (s: Sesion) => void; cerrar: () => void }
 
 const ReproductorCtx = createContext<Ctx | null>(null);
 
 export function useReproductorConcurso(): Ctx {
-  return useContext(ReproductorCtx) ?? { sesion: null, sonando: false, reproducir: () => {}, cerrar: () => {} };
+  return useContext(ReproductorCtx) ?? { sesion: null, sonando: false, sonandoReal: false, alternar: null, reproducir: () => {}, cerrar: () => {} };
 }
 
 const urlIframe = (url: string) =>
@@ -59,6 +62,7 @@ export function ReproductorConcursoProvider({ children }: { children: ReactNode 
   // ── Escuchas desde la barra (10 nov 2026) ──
   const [iframe, setIframe] = useState<HTMLIFrameElement | null>(null);
   const [posAudio, setPosAudio] = useState(0);
+  const [mando, setMando] = useState<MandoSesion>({ sonando: false, alternar: null });
 
   const reproducir = useCallback((s: Sesion) => {
     setSesion(prev => (prev && claveSesion(prev) === claveSesion(s) ? prev : s));
@@ -66,7 +70,7 @@ export function ReproductorConcursoProvider({ children }: { children: ReactNode 
   const cerrar = useCallback(() => { setSesion(null); setSonando(false); setProgreso(0); }, []);
 
   useEffect(() => {
-    setSonando(!!sesion); setProgreso(0); setMinimizado(false);
+    setSonando(!!sesion); setProgreso(0); setMinimizado(false); setMando({ sonando: false, alternar: null });
   }, [sesion && claveSesion(sesion)]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Muchos enlaces del sitio son <a href> normales y recargan la página entera,
@@ -106,12 +110,17 @@ export function ReproductorConcursoProvider({ children }: { children: ReactNode 
     return () => { el.removeAttribute('data-reproductor'); el.style.removeProperty('--reproductor-h'); };
   }, [sesion, altoBarra]);
 
-  const alternar = () => {
+  const alternar = useCallback(() => {
     const a = audioRef.current;
     if (a) { if (a.paused) void a.play(); else a.pause(); }
-  };
+  }, []);
 
-  const valor = useMemo(() => ({ sesion, sonando, reproducir, cerrar }), [sesion, sonando, reproducir, cerrar]);
+  const esArchivo = !!sesion?.audioSrc;
+  const valor = useMemo(() => ({
+    sesion, sonando, reproducir, cerrar,
+    sonandoReal: esArchivo ? sonando : mando.sonando,
+    alternar: !sesion ? null : esArchivo ? alternar : mando.alternar,
+  }), [sesion, sonando, reproducir, cerrar, esArchivo, mando, alternar]);
 
   return (
     <ReproductorCtx.Provider value={valor}>
@@ -119,7 +128,7 @@ export function ReproductorConcursoProvider({ children }: { children: ReactNode 
       {sesion?.escucha && (
         <Suspense fallback={null}>
           <ContadorBarra djUserId={sesion.escucha.djUserId} setUrl={sesion.escucha.setUrl}
-            src={sesion.audioSrc ? '' : srcSesion(sesion)} iframe={iframe} sonandoAudio={sonando} posAudio={posAudio} />
+            src={sesion.audioSrc ? '' : srcSesion(sesion)} iframe={iframe} sonandoAudio={sonando} posAudio={posAudio} onMando={setMando} />
         </Suspense>
       )}
       {sesion && compacta && (

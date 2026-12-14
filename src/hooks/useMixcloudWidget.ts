@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 // Puente con el reproductor embebido de Mixcloud para contar escuchas (10 nov
 // 2026). Antes los sets de Mixcloud nunca sumaban: el contador necesita saber
@@ -59,5 +59,9 @@ export const useMixcloudWidget = (iframe: HTMLIFrameElement | null) => {
     return () => window.removeEventListener('message', alMensaje);
   }, [iframe]);
 
-  return { sonando, posicion };
+  const alternar = useCallback(() => {
+    iframe?.contentWindow?.postMessage(JSON.stringify({ type: 'method', data: { methodId: 1, methodName: 'togglePlay', args: [] } }), ORIGEN_MIXCLOUD);
+  }, [iframe]);
+
+  return { sonando, posicion, alternar };
 };

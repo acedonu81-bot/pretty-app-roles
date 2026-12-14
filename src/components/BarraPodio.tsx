@@ -30,7 +30,7 @@ const BarraPodio = ({ set, autor }: { set: PuestoPodio; autor: string }) => {
     return () => { vivo = false; };
   }, [parsed]);
 
-  const { sesion, reproducir, cerrar } = useReproductorConcurso();
+  const { sesion, sonandoReal, alternar, reproducir, cerrar } = useReproductorConcurso();
   const mia: Sesion | null = !parsed || embed
     ? {
         url: set.set_url,
@@ -42,18 +42,23 @@ const BarraPodio = ({ set, autor }: { set: PuestoPodio; autor: string }) => {
     : null;
   const activa = !!sesion && !!mia && claveSesion(sesion) === claveSesion(mia);
 
+  const sonando = activa && (!alternar || sonandoReal);
+  const accion = !sonando ? 'Escuchar' : alternar ? 'Pausar' : 'Parar';
+
   const alPulsar = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     if (!mia) { toast.error('La sesión aún se está cargando. Prueba otra vez.'); return; }
-    if (activa) cerrar(); else reproducir(mia);
+    if (!activa) reproducir(mia);
+    else if (alternar) alternar();
+    else cerrar(); // hearthis no deja pausar desde fuera
   };
 
   return (
-    <div className={`podio-barra podio-m${set.puesto}${activa ? ' podio-sonando' : ''}`}>
+    <div className={`podio-barra podio-m${set.puesto}${sonando ? ' podio-sonando' : ''}`}>
       <button type="button" onClick={alPulsar} className="podio-play"
-        aria-label={activa ? `Parar la sesión de ${autor}` : `Escuchar la sesión de ${autor}`}>
-        {activa ? <Pause size={12} fill="currentColor" /> : <Play size={12} fill="currentColor" />}
+        aria-label={`${accion} la sesión de ${autor}`}>
+        {sonando ? <Pause size={12} fill="currentColor" /> : <Play size={12} fill="currentColor" />}
       </button>
       <span className="podio-texto">
         <b>más escuchado</b>
