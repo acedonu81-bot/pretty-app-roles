@@ -152,7 +152,9 @@ describe('Borrador sin enviar', () => {
     fireEvent.change(screen.getByPlaceholderText('tu@email.com'), { target: { value: 'prueba@example.invalid' } });
     await new Promise(r => setTimeout(r, 900));
     expect(guardarBorrador).toHaveBeenLastCalledWith(expect.objectContaining({ email: 'prueba@example.invalid' }), false);
-    expect(screen.getByText(/aunque no llegues a enviarlo/)).toBeTruthy();
+    // El aviso va antes de los campos, no debajo del botón.
+    const aviso = screen.getByText(/aunque no llegues a enviarlo/);
+    expect(aviso.compareDocumentPosition(screen.getByPlaceholderText('Nombre')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('abrir sin escribir nada no guarda', async () => {

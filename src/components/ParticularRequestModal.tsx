@@ -321,7 +321,6 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
             </p>
 
             <p className="text-[0.75rem] mt-3 text-center" style={{ color: '#555' }}>
-              Guardamos lo que escribes, aunque no llegues a enviarlo, para ayudarte con tu solicitud.
               Usamos tu email (y tu WhatsApp, si lo das) solo para esto y para que hables con el profesional.{' '}
               <a href="/privacidad" className="underline">Privacidad</a>
             </p>
@@ -413,6 +412,10 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
             </div>
             <p className="text-xs mb-4" style={{ color: '#333' }}>
               {enLinea ? 'Te contestan los DJs que tienen la fecha libre.' : profesional ? `Paso ${paso} de 2 · Sin registrarte. Cuéntale tu fiesta y te contesta por el chat.` : `Paso ${paso} de 2 · Gratis, sin registro ni compromiso.`}
+            </p>
+            {/* Antes de los campos: se guarda según escriben (14 dic 2026). */}
+            <p className="text-[0.75rem] -mt-2 mb-4" style={{ color: '#555' }}>
+              Guardamos lo que escribes, aunque no llegues a enviarlo, para ayudarte con tu solicitud.
             </p>
 
             {/* 1. Qué necesita: botones grandes, un toque. */}
