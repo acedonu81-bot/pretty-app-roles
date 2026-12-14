@@ -43,6 +43,7 @@ const AvisoLegal = lazy(() => import("./pages/AvisoLegal"));
 const CondicionesSuscripcion = lazy(() => import("./pages/CondicionesSuscripcion"));
 const CityLanding = lazy(() => import("./pages/CityLanding"));
 const OccasionLanding = lazy(() => import("./pages/OccasionLanding"));
+const Pedir = lazy(() => import("./pages/Pedir"));
 const Descubrir = lazy(() => import("./pages/Descubrir"));
 const NavidadLanding = lazy(() => import("./pages/NavidadLanding"));
 const CategoryLanding = lazy(() => import("./pages/CategoryLanding"));
@@ -511,6 +512,8 @@ const App = () => (
               </>
             )}
             <Route path="/soporte" element={<Soporte />} />
+            {/* Enlace corto para mandar por chat (Wallapop): directo al formulario. */}
+            <Route path="/pedir" element={<Pedir />} />
             <Route path="/aviso-legal" element={<AvisoLegal />} />
             <Route path="/condiciones-suscripcion" element={<CondicionesSuscripcion />} />
             {/* Category landings */}

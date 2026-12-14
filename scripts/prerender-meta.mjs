@@ -450,6 +450,7 @@ const ROUTES = [
   // prerender caía en el catch-all 404 de vercel.json, restando puntos de
   // SpamAssassin en cada email enviado (detectado el 21 sep vía mail-tester).
   { path: '/baja-emails', title: 'Baja de emails | XPEAK', desc: 'Cancela la suscripción a los correos de XPEAK.', ogTitle: 'Baja de emails | XPEAK', ogDesc: 'Cancela la suscripción a los correos de XPEAK.', ogType: 'website' },
+  { path: '/pedir', title: 'Pide DJ o animación gratis | XPEAK', desc: 'DJs y animación para tu fiesta. Gratis y sin registro.', ogTitle: 'Pide DJ o animación gratis | XPEAK', ogDesc: 'DJs y animación para tu fiesta. Gratis y sin registro.', ogType: 'website' },
   { path: '/solicitud-confirmada', title: 'Solicitud confirmada | XPEAK', desc: 'Confirma tu solicitud a los profesionales de XPEAK.', ogTitle: 'Solicitud confirmada | XPEAK', ogDesc: 'Confirma tu solicitud a los profesionales de XPEAK.', ogType: 'website',
     bodyHtml: cuerpoPaginaCorreo('<p style="margin:0;font-size:0.875rem;line-height:1.25rem;color:#374151">Enviando tu solicitud…</p>') },
   { path: '/acceso', title: 'Entrar a mis conversaciones | XPEAK', desc: 'Entra a tus conversaciones con los profesionales de XPEAK.', ogTitle: 'Entrar a mis conversaciones | XPEAK', ogDesc: 'Entra a tus conversaciones con los profesionales de XPEAK.', ogType: 'website',

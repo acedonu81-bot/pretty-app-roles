@@ -94,6 +94,8 @@ function medir(detalle: string) {
 export interface ParticularRequestProps {
   /** Dibujado dentro de la página (cabecera de las landings de Ads), sin ventana ni pasos. */
   enLinea?: boolean;
+  /** Dentro de la página pero con los dos pasos y la elección de oficio (/pedir). */
+  incrustado?: boolean;
   onClose: () => void;
   // Para medir desde dónde llega la solicitud (p. ej. /auth) sin tocar la fila.
   onEnviado?: () => void;
@@ -104,7 +106,7 @@ export interface ParticularRequestProps {
   profesional?: { userId: string; nombre: string; servicio: string };
 }
 
-export default function ParticularRequestModal({ onClose, onEnviado, inicial, enLinea, profesional }: ParticularRequestProps) {
+export default function ParticularRequestModal({ onClose, onEnviado, inicial, enLinea, incrustado, profesional }: ParticularRequestProps) {
   const [form, setForm] = useState({
     name: '', email: '', eventType: inicial?.eventType ?? '', service: profesional?.servicio ?? inicial?.service ?? '', date: inicial?.date ?? '', location: inicial?.location ?? '',
     personas: '', horario: '', budget: '', message: '', website: '', phone: '',
@@ -346,7 +348,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 </p>
               </>
             )}
-            {!enLinea && (
+            {!enLinea && !incrustado && (
             <button onClick={onClose} className="px-6 py-2.5 rounded-xl text-sm font-bold"
               style={{ background: '#f5f4f0', border: '1px solid rgba(0,0,0,0.08)', color: '#222' }}>
               Cerrar
@@ -536,7 +538,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
       </>
   );
 
-  if (enLinea) {
+  if (enLinea || incrustado) {
     return (
       <div className="w-full max-w-md rounded-2xl px-6 pt-5 relative text-left"
         style={{ background: '#fff', border: '1.5px solid #D4AF37', boxShadow: '0 12px 36px rgba(122,98,22,0.14)' }}>
