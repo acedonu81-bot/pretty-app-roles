@@ -48,6 +48,8 @@ export default function InstallAppBar() {
   // Tampoco sale si no hay nada que ofrecer: ni prompt nativo ni iOS.
   // Tampoco en /baja-emails (20 oct 2026): quien llega ahí a darse de baja no quiere instalar nada.
   const oculta = isNative || isStandalone || dismissed || !visitaRepetida || pathname.startsWith('/auth') || pathname.startsWith('/baja-emails')
+    // /pedir (14 dic 2026): solo el formulario, sin nada que distraiga.
+    || pathname.startsWith('/pedir')
     || (!canPromptInstall && platform !== 'ios');
   // En iPhone/iPad la barra se sabe desde el primer render (no espera a
   // 'beforeinstallprompt'), así que va en el flujo sin provocar salto. Fija
