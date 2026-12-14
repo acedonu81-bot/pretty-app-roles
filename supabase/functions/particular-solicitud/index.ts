@@ -320,12 +320,15 @@ serve(async (req) => {
     // 14 dic 2026: sin paso por el correo (se perdía 1 de cada 4). Solo si el correo no
     // tiene cuenta: con cuenta, cualquiera que lo supiera podría escribir en su nombre,
     // así que ahí se sigue pidiendo confirmar. Nunca se devuelve el enlace de acceso.
-    if (await esCorreoNuevo(admin, d)) {
-      const { count: ultimaHora } = await admin.from('flash_bookings').select('id', { count: 'exact', head: true })
-        .eq('source', 'particular').gte('created_at', new Date(Date.now() - 3600_000).toISOString());
-      if ((ultimaHora ?? 0) < MAX_DIRECTOS_SIN_CONFIRMAR_HORA) {
-        return directo ? await enviarDirecta(admin, d, true) : await repartir(admin, d, true);
-      }
+    // El tope se mira antes de crear la cuenta, y cuenta las dos vías: filas del
+    // reparto y mensajes directos a un profesional (estos no escriben en flash_bookings).
+    const desde = new Date(Date.now() - 3600_000).toISOString();
+    const [{ count: filas }, { count: directos }] = await Promise.all([
+      admin.from('flash_bookings').select('id', { count: 'exact', head: true }).eq('source', 'particular').gte('created_at', desde),
+      admin.from('messages').select('id', { count: 'exact', head: true }).like('content', `${PREFIJO_DIRECTA}%`).gte('created_at', desde),
+    ]);
+    if ((filas ?? 0) + (directos ?? 0) < MAX_DIRECTOS_SIN_CONFIRMAR_HORA && await esCorreoNuevo(admin, d)) {
+      return directo ? await enviarDirecta(admin, d, true) : await repartir(admin, d, true);
     }
     const url = `https://xpeak.es/solicitud-confirmada?t=${await firmar(d)}`;
     await enviar('particular_confirmar', { name: d.name, email: d.email, oficio: d.service, fecha: d.date, ciudad: d.location, url, profesional: directo?.display_name });
