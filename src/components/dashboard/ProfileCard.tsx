@@ -20,6 +20,7 @@ import { premioConcursoDe } from '@/lib/concursoMadrid';
 import { cobrosActivos } from '@/lib/pagos';
 import { ANILLO_DESTACADO, EtiquetaDestacado } from '@/components/Destacado';
 import BarraPodio from '@/components/BarraPodio';
+import BotonSesion from '@/components/BotonSesion';
 import type { PuestoPodio } from '@/hooks/usePodioSets';
 
 const HearthisIcon = ({ size = 14 }: { size?: number }) => (
@@ -89,6 +90,9 @@ const ProfileCard = ({ podio, profile: p, onBook, compact, showPortfolio, onMess
     : audioUrl.includes('soundcloud') ? 'SoundCloud'
     : audioUrl.includes('hearthis') ? 'hearthis.at'
     : null : null;
+
+  // Play en la foto: DJs con sesión fuera del podio (el podio ya lo lleva en su barra).
+  const conPlay = !podio && isDJ && !!p.sesionUrl && !!realProfileId;
 
   const hasPhoto = p.photo && p.photo.length > 5 && !imgError;
   // local_eventos no usa el precio genérico (hourly_rate): tiene su propio
@@ -189,7 +193,7 @@ const ProfileCard = ({ podio, profile: p, onBook, compact, showPortfolio, onMess
             Ahí va junto al nombre (más abajo); aquí solo en escritorio. */}
         {destacado && <EtiquetaDestacado className="max-sm:!hidden absolute top-12 right-2.5 z-10" />}
         {!!eventosConfirmados && eventosConfirmados > 0 && cobrosActivos() && (
-          <span className="absolute bottom-2.5 left-2.5 z-10 text-[11px] font-bold px-2 py-1 rounded-full"
+          <span className={`absolute bottom-2.5 ${conPlay ? 'left-14' : 'left-2.5'} z-10 text-[11px] font-bold px-2 py-1 rounded-full`}
             style={{ background: 'rgba(255,253,247,.92)', color: '#8B6A00', border: '1px solid rgba(212,175,55,.45)' }}>
             {`${eventosConfirmados} ${eventosConfirmados === 1 ? 'evento confirmado' : 'eventos confirmados'}`}
           </span>
@@ -279,7 +283,7 @@ const ProfileCard = ({ podio, profile: p, onBook, compact, showPortfolio, onMess
         </div>
 
         {/* Name + specialty overlaid — desktop only */}
-        <div className={`absolute bottom-0 left-0 right-0 z-10 p-3 pt-10 hidden sm:block ${podio ? 'sm:pb-12' : ''}`} style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.6) 55%, transparent 100%)' }}>
+        <div className={`absolute bottom-0 left-0 right-0 z-10 p-3 pt-10 hidden sm:block ${podio || conPlay ? 'sm:pb-14' : ''}`} style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.6) 55%, transparent 100%)' }}>
           <div className="flex items-end justify-between gap-2">
             <div className="flex-1 min-w-0">
               <h3 className="text-base font-black line-clamp-2 break-words" style={{ color: '#fff', textShadow: '0 1px 4px rgba(0,0,0,0.5)', lineHeight: 1.2 }}>{p.name}</h3>
@@ -294,6 +298,7 @@ const ProfileCard = ({ podio, profile: p, onBook, compact, showPortfolio, onMess
           </div>
         </div>
         {podio && <BarraPodio set={podio} autor={p.name} />}
+        {conPlay && <BotonSesion url={p.sesionUrl!} djUserId={realProfileId} autor={p.name} />}
       </div>
 
       {/* Name + info below photo — mobile only */}

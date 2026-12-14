@@ -23,6 +23,8 @@ import { compararDirectorio, esDestacado } from '@/lib/dailyRotation';
 import { ANILLO_DESTACADO, TEXTO_DESTACADO } from '@/components/Destacado';
 import { puestosPorDj, mejorSetPorDj, subirPodio, fijarDestacadosDj, type Puesto } from '@/lib/podio';
 import BarraPodio from '@/components/BarraPodio';
+import BotonSesion from '@/components/BotonSesion';
+import { sesionDeFicha } from '@/lib/sesionFicha';
 import { expandRole, canonicalRole, passesPhotoGate, PHOTO_GATE_OR, DJ_GENRES } from '@/lib/constants';
 import { fotoOptimizada } from '@/lib/imagen';
 import FollowButton from '@/components/FollowButton';
@@ -63,6 +65,8 @@ export interface DirProfile {
   updated_at: string | null;
   experience_level?: string | null;
   genres?: string[] | null;
+  audio_embed_url?: string | null;
+  audio_session_urls?: string[] | null;
 }
 
 export const ROLE_CONFIG: Record<string, {
@@ -1040,6 +1044,9 @@ function DirectorioPublicoContenido() {
                     </div>
                   </a>
                   {setsPodio.has(p.user_id) && <BarraPodio set={setsPodio.get(p.user_id)!} autor={p.display_name} />}
+                  {config.dbRole === 'dj' && !setsPodio.has(p.user_id) && !p.is_seed && sesionDeFicha(p.audio_session_urls, p.audio_embed_url) && (
+                    <BotonSesion url={sesionDeFicha(p.audio_session_urls, p.audio_embed_url)!} djUserId={p.user_id} autor={p.display_name} />
+                  )}
                   </div>
 
                   {/* Info — clean & minimal on mobile */}

@@ -781,3 +781,7 @@ html.app-instalada .clay-tab-alerta {
 .podio-numero { position: absolute; right: 6px; bottom: -2px; z-index: 2; padding: 0 4px; font-size: 56px; line-height: 1; font-weight: 900; font-style: italic; background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; pointer-events: none;
   filter: drop-shadow(1.5px 0 0 var(--canto)) drop-shadow(-1.5px 0 0 var(--canto)) drop-shadow(0 1.5px 0 var(--canto)) drop-shadow(0 -1.5px 0 var(--canto)) drop-shadow(0 3px 3px rgba(0,0,0,.45)); }
 @media (prefers-reduced-motion: reduce) { .podio-barra::after, .podio-sonando .podio-ondas i { animation: none; } }
+/* Play de las fichas de DJ fuera del podio: 36 px visibles, 44 de toque. */
+.boton-sesion { position: absolute; left: 10px; bottom: 10px; z-index: 20; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #FFFDF7; color: #1a1208; border: 2px solid #D4AF37; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.boton-sesion::before { content: ''; position: absolute; inset: -6px; }
+.boton-sesion-sonando { background: linear-gradient(135deg,#D4AF37,#F5D77A); border-color: #FFFDF7; }

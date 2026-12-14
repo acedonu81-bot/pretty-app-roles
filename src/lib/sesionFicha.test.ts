@@ -1,0 +1,19 @@
+import { describe, expect, it } from 'vitest';
+import { sesionDeFicha } from './sesionFicha';
+
+describe('sesionDeFicha', () => {
+  it('coge la primera sesión que se puede escuchar', () => {
+    expect(sesionDeFicha(['https://instagram.com/x', 'https://soundcloud.com/a/b', 'https://hearthis.at/a/c/'], null))
+      .toBe('https://soundcloud.com/a/b');
+  });
+  it('acepta archivos subidos y el enlace antiguo', () => {
+    const archivo = 'https://p.supabase.co/storage/v1/object/public/audio-sessions/u/sessions/1-a.mp3';
+    expect(sesionDeFicha([archivo], null)).toBe(archivo);
+    expect(sesionDeFicha(null, 'https://www.mixcloud.com/a/b/')).toBe('https://www.mixcloud.com/a/b/');
+  });
+  it('sin nada que escuchar, nada', () => {
+    expect(sesionDeFicha([], null)).toBeNull();
+    expect(sesionDeFicha(undefined, 'https://youtube.com/watch?v=1')).toBeNull();
+    expect(sesionDeFicha(['no es un enlace'], '')).toBeNull();
+  });
+});

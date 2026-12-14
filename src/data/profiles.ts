@@ -1,4 +1,6 @@
 export interface Profile {
+  /** Sesión que se escucha desde la ficha (solo DJs). */
+  sesionUrl?: string | null;
   id: number;
   name: string;
   role: 'dj' | 'staff' | 'azafata' | 'makeup' | 'peluqueria' | 'vestuario' | 'media' | 'design' | 'promotor' | 'ambassador' | 'rookie' | 'empresario' | 'catering' | 'mago' | 'bailarin' | 'humorista' | 'monologo' | 'speaker' | 'animador';

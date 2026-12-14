@@ -13,6 +13,7 @@ import { REGIONS, ALL_REGIONS_LABEL, getPresetRegion, setPresetRegion } from '@/
 import { expandRole, PHOTO_GATE_OR } from '@/lib/constants';
 import { compararDirectorio } from '@/lib/dailyRotation';
 import { usePodioSets } from '@/hooks/usePodioSets';
+import { sesionDeFicha } from '@/lib/sesionFicha';
 import { puestosPorDj, mejorSetPorDj, subirPodio, fijarDestacadosDj, type Puesto } from '@/lib/podio';
 import { isNewOnPlatform } from '@/lib/newOnPlatform';
 import ResourcesBanner from '@/components/dashboard/ResourcesBanner';
@@ -198,6 +199,7 @@ export async function fetchDirectoryProfiles(role: string, roles: string[] | und
       return {
       id: row.id,
       userId: row.user_id,
+      sesionUrl: sesionDeFicha(row.audio_session_urls, row.audio_embed_url),
       name: row.display_name || 'Sin nombre',
       role: (row as { role?: string }).role as Profile['role'] ?? role as Profile['role'],
       specialty: row.specialty || '',
