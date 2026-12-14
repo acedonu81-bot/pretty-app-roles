@@ -24,6 +24,9 @@ import { ANILLO_DESTACADO, TEXTO_DESTACADO } from '@/components/Destacado';
 import { puestosPorDj, mejorSetPorDj, subirPodio, fijarDestacadosDj, type Puesto } from '@/lib/podio';
 import BarraPodio from '@/components/BarraPodio';
 import BotonSesion from '@/components/BotonSesion';
+import VisorVideo from '@/components/VisorVideo';
+import FranjaDirectos from '@/components/FranjaDirectos';
+import { videoDeFicha, conVideoPrimero } from '@/lib/videoFicha';
 import { sesionDeFicha } from '@/lib/sesionFicha';
 import { expandRole, canonicalRole, passesPhotoGate, PHOTO_GATE_OR, DJ_GENRES } from '@/lib/constants';
 import { fotoOptimizada } from '@/lib/imagen';
@@ -696,6 +699,7 @@ function DirectorioPublicoContenido() {
           })
         : baseProfiles, (p: any) => p.user_id, puestos);
       // Tras el podio: ganador del concurso 4.º, Luceral 5.º y los de mejores fotos repartidos (ver podio.ts).
+      if (config.dbRole === 'grupo-musical') return conVideoPrimero(ordenados, (p: any) => !!videoDeFicha(p.bio_video_url, p.video_session_urls));
       return config.dbRole === 'dj' ? fijarDestacadosDj(ordenados, (p: any) => p.user_id) : ordenados;
     },
     [baseProfiles, ratings, puestos, config.dbRole],
@@ -983,6 +987,13 @@ function DirectorioPublicoContenido() {
             </div>
           )}
 
+          {!fetchError && !loading && config.dbRole === 'grupo-musical' && (
+            <FranjaDirectos grupos={profiles.flatMap((p: any) => {
+              const video = videoDeFicha(p.bio_video_url, p.video_session_urls);
+              return video && !p.is_seed ? [{ id: p.user_id, nombre: p.display_name, zona: p.zone || '', foto: p.photo_url, video }] : [];
+            })} />
+          )}
+
           {!fetchError && !loading && profiles.length > 0 && (
             <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4`}>
               {profiles.map((p, i) => (
@@ -1044,6 +1055,9 @@ function DirectorioPublicoContenido() {
                     </div>
                   </a>
                   {setsPodio.has(p.user_id) && <BarraPodio set={setsPodio.get(p.user_id)!} autor={p.display_name} />}
+                  {config.dbRole === 'grupo-musical' && !p.is_seed && videoDeFicha(p.bio_video_url, p.video_session_urls) && (
+                    <VisorVideo video={videoDeFicha(p.bio_video_url, p.video_session_urls)!} nombre={p.display_name} />
+                  )}
                   {config.dbRole === 'dj' && !setsPodio.has(p.user_id) && !p.is_seed && sesionDeFicha(p.audio_session_urls, p.audio_embed_url) && (
                     <BotonSesion url={sesionDeFicha(p.audio_session_urls, p.audio_embed_url)!} djUserId={p.user_id} autor={p.display_name} foto={p.photo_url ? fotoOptimizada(p.photo_url, 100) : null} />
                   )}

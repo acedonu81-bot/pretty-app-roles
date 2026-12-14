@@ -14,6 +14,8 @@ import { expandRole, PHOTO_GATE_OR } from '@/lib/constants';
 import { compararDirectorio } from '@/lib/dailyRotation';
 import { usePodioSets } from '@/hooks/usePodioSets';
 import { sesionDeFicha } from '@/lib/sesionFicha';
+import { videoDeFicha, conVideoPrimero } from '@/lib/videoFicha';
+import FranjaDirectos from '@/components/FranjaDirectos';
 import { puestosPorDj, mejorSetPorDj, subirPodio, fijarDestacadosDj, type Puesto } from '@/lib/podio';
 import { isNewOnPlatform } from '@/lib/newOnPlatform';
 import ResourcesBanner from '@/components/dashboard/ResourcesBanner';
@@ -99,7 +101,7 @@ export async function fetchDirectoryProfiles(role: string, roles: string[] | und
   ].join(',');
   let query = supabase
     .from('profiles')
-    .select('id, user_id, display_name, photo_url, zone, region, hourly_rate, specialty, subscription_tier, genres, rental_equipment, audio_embed_url, audio_session_urls, portfolio_urls, bio, languages, tiktok, facebook, instagram, category, is_verified, is_flash_active, priority_badge_until, score, role, roles, seeking_dance_partner, dance_level, dance_role, created_at, experience_level, show_new_badge, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km')
+    .select('id, user_id, display_name, photo_url, zone, region, hourly_rate, specialty, subscription_tier, genres, rental_equipment, audio_embed_url, audio_session_urls, portfolio_urls, bio, languages, tiktok, facebook, instagram, category, is_verified, is_flash_active, priority_badge_until, score, role, roles, seeking_dance_partner, dance_level, dance_role, created_at, experience_level, show_new_badge, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km, bio_video_url, video_session_urls')
     .or(orFilter)
     // Excluye empresarios que tengan este oficio en `roles` por dato legacy o
     // error de alta — buscan y contratan, no les contratan (caso real: MAGIG
@@ -200,6 +202,7 @@ export async function fetchDirectoryProfiles(role: string, roles: string[] | und
       id: row.id,
       userId: row.user_id,
       sesionUrl: sesionDeFicha(row.audio_session_urls, row.audio_embed_url),
+      video: videoDeFicha(row.bio_video_url, row.video_session_urls),
       name: row.display_name || 'Sin nombre',
       role: (row as { role?: string }).role as Profile['role'] ?? role as Profile['role'],
       specialty: row.specialty || '',
@@ -326,7 +329,8 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
     return true;
   }), p => p.userId, puestos);
   // Tras el podio: ganador del concurso 4.º, Luceral 5.º y los de mejores fotos repartidos (ver podio.ts).
-  const filteredProfiles = role === 'dj' ? fijarDestacadosDj(ordenados, p => p.userId) : ordenados;
+  const filteredProfiles = role === 'dj' ? fijarDestacadosDj(ordenados, p => p.userId)
+    : role === 'grupo-musical' ? conVideoPrimero(ordenados, p => !!p.video) : ordenados;
 
   // Se registra la búsqueda 900 ms después de la última tecla: sin esperar,
   // "camarero" generaría 8 eventos (uno por letra) y el informe de términos
@@ -755,6 +759,10 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
             )}
           </div>
         </div>
+      )}
+
+      {role === 'grupo-musical' && (
+        <FranjaDirectos grupos={filteredProfiles.flatMap(p => p.video ? [{ id: p.id, nombre: p.name, zona: p.location, foto: p.photo, video: p.video }] : [])} />
       )}
 
       {secciones ? (
