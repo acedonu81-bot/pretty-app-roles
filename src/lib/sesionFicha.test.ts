@@ -7,8 +7,10 @@ describe('sesionDeFicha', () => {
       .toBe('https://soundcloud.com/a/b');
   });
   it('acepta archivos subidos y el enlace antiguo', () => {
-    const archivo = 'https://p.supabase.co/storage/v1/object/public/audio-sessions/u/sessions/1-a.mp3';
+    const archivo = 'https://ddrqhwravupjzysriblq.supabase.co/storage/v1/object/public/audio-sessions/u/sessions/1-a.mp3';
     expect(sesionDeFicha([archivo], null)).toBe(archivo);
+    const propio = 'https://auth.xpeak.es/storage/v1/object/public/audio-sessions/u/sessions/1-a.mp3';
+    expect(sesionDeFicha([propio], null)).toBe(propio);
     expect(sesionDeFicha(null, 'https://www.mixcloud.com/a/b/')).toBe('https://www.mixcloud.com/a/b/');
   });
   it('no se fía de un enlace que solo lleva el nombre escrito dentro', () => {

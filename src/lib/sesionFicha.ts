@@ -3,6 +3,8 @@
 // El enlace lo escribe cada usuario: se mira el dominio de verdad, no que el
 // texto contenga el nombre de la plataforma.
 const PLATAFORMAS = ['soundcloud.com', 'mixcloud.com', 'hearthis.at'];
+// Los archivos se guardan con cualquiera de los dos, según cuándo se subieron.
+const ALMACEN = ['auth.xpeak.es', 'ddrqhwravupjzysriblq.supabase.co'];
 
 function leer(u: string): URL | null {
   try { return new URL(/^[a-z][a-z0-9+.-]*:/i.test(u) ? u : `https://${u}`); } catch { return null; }
@@ -11,7 +13,7 @@ function leer(u: string): URL | null {
 /** Archivo subido a XPEAK: es lo único que se pone tal cual en el reproductor de audio. */
 export function esArchivoSubido(u: string): boolean {
   const x = leer(u);
-  return !!x && x.protocol === 'https:' && x.hostname.endsWith('.supabase.co')
+  return !!x && x.protocol === 'https:' && ALMACEN.includes(x.hostname)
     && x.pathname.startsWith('/storage/v1/object/public/audio-sessions/');
 }
 

@@ -8,7 +8,7 @@ vi.mock('@/components/concurso/ReproductorConcurso', () => ({
   claveSesion: (s: { audioSrc?: string; embedSrc?: string; url: string }) => s.audioSrc ?? s.embedSrc ?? s.url,
 }));
 
-const url = 'https://p.supabase.co/storage/v1/object/public/audio-sessions/a.mp3';
+const url = 'https://ddrqhwravupjzysriblq.supabase.co/storage/v1/object/public/audio-sessions/a.mp3';
 
 describe('BotonSesion', () => {
   beforeEach(() => { Object.assign(ctx, { sesion: null, sonandoReal: false, alternar: null }); ctx.reproducir.mockClear(); });
