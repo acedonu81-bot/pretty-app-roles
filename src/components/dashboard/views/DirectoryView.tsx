@@ -13,8 +13,7 @@ import { REGIONS, ALL_REGIONS_LABEL, getPresetRegion, setPresetRegion } from '@/
 import { expandRole, PHOTO_GATE_OR } from '@/lib/constants';
 import { compararDirectorio } from '@/lib/dailyRotation';
 import { usePodioSets } from '@/hooks/usePodioSets';
-import { puestosPorDj, subirPodio, fijarDestacadosDj, type Puesto } from '@/lib/podio';
-import MedallaTarjeta, { ANILLO_PODIO } from '@/components/MedallaTarjeta';
+import { puestosPorDj, mejorSetPorDj, subirPodio, fijarDestacadosDj, type Puesto } from '@/lib/podio';
 import { isNewOnPlatform } from '@/lib/newOnPlatform';
 import ResourcesBanner from '@/components/dashboard/ResourcesBanner';
 import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
@@ -301,6 +300,7 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
   // DJs con un set en el podio de los más escuchados: arriba y con medalla (10 nov 2026).
   const podio = usePodioSets();
   const puestos = role === 'dj' ? puestosPorDj(podio) : new Map<string, Puesto>();
+  const setsPodio = mejorSetPorDj(role === 'dj' ? podio : []);
 
   const ordenados = subirPodio(realProfiles.filter(p => {
     if (searchQuery?.trim()) {
@@ -783,23 +783,16 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
         </div>
       ) : (
       <div className={gridClass}>
-        {filteredProfiles.map((p, i) => {
-          // Móvil (2 columnas): solo la segunda fila del podio necesita hueco para
-          // la medalla; el resto de filas van juntas. El podio va siempre primero.
-          const conMedalla = filteredProfiles.filter(x => x.userId && puestos.has(x.userId)).length;
-          const hueco = !wideCards && i >= 2 && i < Math.ceil(conMedalla / 2) * 2 ? 'max-sm:mt-9' : '';
-          const puesto = p.userId ? puestos.get(p.userId) : undefined;
+        {filteredProfiles.map(p => {
+          const set = p.userId ? setsPodio.get(p.userId) : undefined;
           const tarjeta = (
-            <ProfileCard key={p.id} profile={p} showPortfolio={wideCards} onMessage={onMessage}
+            <ProfileCard key={p.id} profile={p} podio={set} showPortfolio={wideCards} onMessage={onMessage}
               onNavigateSubscription={() => onNavigate?.('subscription')} onViewProfile={onViewProfile}
                         eventosConfirmados={p.userId ? confirmados[p.userId] : undefined} />
           );
-          return puesto ? (
-            <div key={p.id} className={`${hueco} relative rounded-2xl max-sm:rounded-t-none flex flex-col [&>*:last-child]:flex-1 max-sm:[&>*:last-child]:!rounded-t-none max-sm:[&_.rounded-t-2xl]:!rounded-t-none`} style={{ boxShadow: ANILLO_PODIO[puesto] }}>
-              <MedallaTarjeta puesto={puesto} />
-              {tarjeta}
-            </div>
-          ) : hueco ? <div key={p.id} className={`${hueco} flex flex-col [&>*]:flex-1`}>{tarjeta}</div> : tarjeta;
+          return set ? (
+            <div key={p.id} className={`podio-marco podio-m${set.puesto}`}>{tarjeta}</div>
+          ) : tarjeta;
         })}
       </div>
       )}

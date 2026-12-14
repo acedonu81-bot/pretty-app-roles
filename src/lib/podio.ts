@@ -16,6 +16,16 @@ export function puestosPorDj(podio: { dj_user_id: string; puesto: Puesto }[]): M
   return m;
 }
 
+/** El set de cada DJ que se oye desde su ficha: el de mejor puesto. */
+export function mejorSetPorDj<T extends { dj_user_id: string; puesto: Puesto }>(podio: T[]): Map<string, T> {
+  const m = new Map<string, T>();
+  for (const p of podio) {
+    const prev = m.get(p.dj_user_id);
+    if (!prev || p.puesto < prev.puesto) m.set(p.dj_user_id, p);
+  }
+  return m;
+}
+
 /** Sube a los del podio (1, 2, 3) sin tocar el orden relativo del resto. */
 export function subirPodio<T>(lista: T[], idDe: (x: T) => string | null | undefined, puestos: Map<string, Puesto>): T[] {
   if (!puestos.size) return lista;

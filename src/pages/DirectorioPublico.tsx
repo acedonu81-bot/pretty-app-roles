@@ -21,8 +21,8 @@ import TruncatedDescription from '@/components/TruncatedDescription';
 import { ocultarContacto } from '@/lib/ocultarContacto';
 import { compararDirectorio, esDestacado } from '@/lib/dailyRotation';
 import { ANILLO_DESTACADO, TEXTO_DESTACADO } from '@/components/Destacado';
-import { puestosPorDj, subirPodio, fijarDestacadosDj, type Puesto } from '@/lib/podio';
-import MedallaTarjeta, { ANILLO_PODIO } from '@/components/MedallaTarjeta';
+import { puestosPorDj, mejorSetPorDj, subirPodio, fijarDestacadosDj, type Puesto } from '@/lib/podio';
+import BarraPodio from '@/components/BarraPodio';
 import { expandRole, canonicalRole, passesPhotoGate, PHOTO_GATE_OR, DJ_GENRES } from '@/lib/constants';
 import { fotoOptimizada } from '@/lib/imagen';
 import FollowButton from '@/components/FollowButton';
@@ -681,6 +681,7 @@ function DirectorioPublicoContenido() {
   // DJs con un set en el podio de los más escuchados: arriba y con medalla.
   const podio = usePodioSets();
   const puestos = useMemo(() => (config.dbRole === 'dj' ? puestosPorDj(podio) : new Map<string, Puesto>()), [podio, config.dbRole]);
+  const setsPodio = useMemo(() => mejorSetPorDj(config.dbRole === 'dj' ? podio : []), [podio, config.dbRole]);
 
   const profiles = useMemo(
     () => {
@@ -979,17 +980,18 @@ function DirectorioPublicoContenido() {
           )}
 
           {!fetchError && !loading && profiles.length > 0 && (
-            <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ${puestos.size ? 'gap-y-12 pt-10' : ''}`}>
+            <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4`}>
               {profiles.map((p, i) => (
                 <div key={p.user_id} className={`relative flex flex-col ${i >= visiblesMovil ? 'max-sm:hidden' : ''}`}>
-                {puestos.get(p.user_id) && <MedallaTarjeta puesto={puestos.get(p.user_id)!} />}
-                <div className={`rounded-2xl overflow-hidden flex flex-col flex-1 bg-white ${puestos.get(p.user_id) ? 'max-sm:rounded-t-none' : ''}`}
+                <div className={setsPodio.has(p.user_id) ? `podio-marco podio-m${setsPodio.get(p.user_id)!.puesto} flex-1` : 'contents'}>
+                <div className="rounded-2xl overflow-hidden flex flex-col flex-1 bg-white"
                   style={{
                     border: '1px solid rgba(0,0,0,0.12)',
-                    boxShadow: puestos.get(p.user_id) ? ANILLO_PODIO[puestos.get(p.user_id)!] : esDestacado(p as any) ? ANILLO_DESTACADO : '0 2px 12px rgba(0,0,0,0.1)',
+                    boxShadow: setsPodio.has(p.user_id) ? 'none' : esDestacado(p as any) ? ANILLO_DESTACADO : '0 2px 12px rgba(0,0,0,0.1)',
                   }}>
 
                   {/* Foto — tall on mobile (3:4), wide on desktop (4:3) */}
+                  <div className="relative">
                   <a href={profileUrl(p)} className="block relative aspect-card-photo overflow-hidden">
                     <div className="absolute inset-0">
                       {p.photo_url && !imgErrors[p.user_id] ? (
@@ -1030,13 +1032,15 @@ function DirectorioPublicoContenido() {
                       </span>
                     ) : null}
                     {/* Price overlay — desktop only */}
-                    <div className="absolute bottom-2.5 right-2.5 z-10 hidden sm:block">
+                    <div className={`absolute right-2.5 z-10 hidden sm:block ${setsPodio.has(p.user_id) ? 'bottom-12' : 'bottom-2.5'}`}>
                       <span className="px-2 py-1 rounded-lg text-xs font-black"
                         style={{ background: 'rgba(255,255,255,0.92)', color: '#1a1208', boxShadow: '0 1px 4px rgba(0,0,0,0.15)' }}>
                         {p.hourly_rate > 0 ? `desde ${p.hourly_rate}€/h` : 'A consultar'}
                       </span>
                     </div>
                   </a>
+                  {setsPodio.has(p.user_id) && <BarraPodio set={setsPodio.get(p.user_id)!} autor={p.display_name} />}
+                  </div>
 
                   {/* Info — clean & minimal on mobile */}
                   <div className="p-3 sm:p-4 flex flex-col flex-1">
@@ -1169,6 +1173,7 @@ function DirectorioPublicoContenido() {
                       </button>
                     </div>
                   </div>
+                </div>
                 </div>
                 </div>
               ))}

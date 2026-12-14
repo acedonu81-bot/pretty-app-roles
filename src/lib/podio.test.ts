@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { puestosPorDj, subirPodio } from '@/lib/podio';
+import { mejorSetPorDj, puestosPorDj, subirPodio } from '@/lib/podio';
 import { leerMensajeMixcloud } from '@/hooks/useMixcloudWidget';
 import { leerMensajeHearthis } from '@/hooks/useHearthisWidget';
 
@@ -59,5 +59,18 @@ describe('mensajes del reproductor de hearthis', () => {
     expect(leerMensajeHearthis({ playing: 'x' })).toBeNull();
     expect(leerMensajeHearthis(null)).toBeNull();
     expect(leerMensajeHearthis({ action: -1 })).toBeNull();
+  });
+});
+
+describe('mejorSetPorDj', () => {
+  it('con dos sets del mismo DJ se queda con el de mejor puesto', () => {
+    const m = mejorSetPorDj([
+      { dj_user_id: 'a', puesto: 3 as const, set_url: 'u3' },
+      { dj_user_id: 'a', puesto: 1 as const, set_url: 'u1' },
+    ]);
+    expect(m.get('a')?.set_url).toBe('u1');
+  });
+  it('sin podio devuelve un mapa vacío', () => {
+    expect(mejorSetPorDj([]).size).toBe(0);
   });
 });

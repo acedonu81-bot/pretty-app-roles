@@ -19,6 +19,8 @@ import { esDestacado } from '@/lib/dailyRotation';
 import { premioConcursoDe } from '@/lib/concursoMadrid';
 import { cobrosActivos } from '@/lib/pagos';
 import { ANILLO_DESTACADO, EtiquetaDestacado } from '@/components/Destacado';
+import BarraPodio from '@/components/BarraPodio';
+import type { PuestoPodio } from '@/hooks/usePodioSets';
 
 const HearthisIcon = ({ size = 14 }: { size?: number }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor">
@@ -35,6 +37,8 @@ const milestones = [
 
 interface ProfileCardProps {
   profile: Profile;
+  /** Set del podio de los más escuchados: barra con play al pie de la foto. */
+  podio?: PuestoPodio;
   onBook?: (profile: Profile) => void;
   compact?: boolean;
   showPortfolio?: boolean;
@@ -46,7 +50,7 @@ interface ProfileCardProps {
   eventosConfirmados?: number;
 }
 
-const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, onNavigateSubscription, onViewProfile, eventosConfirmados }: ProfileCardProps) => {
+const ProfileCard = ({ podio, profile: p, onBook, compact, showPortfolio, onMessage, onNavigateSubscription, onViewProfile, eventosConfirmados }: ProfileCardProps) => {
   const currentUser = useProfile();
   const isRookie = p.category === 'rookie';
   const [accepted, setAccepted] = useState(() => localStorage.getItem('xpeak_norms_accepted') === 'true');
@@ -275,7 +279,7 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
         </div>
 
         {/* Name + specialty overlaid — desktop only */}
-        <div className="absolute bottom-0 left-0 right-0 z-10 p-3 pt-10 hidden sm:block" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.6) 55%, transparent 100%)' }}>
+        <div className={`absolute bottom-0 left-0 right-0 z-10 p-3 pt-10 hidden sm:block ${podio ? 'sm:pb-12' : ''}`} style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.6) 55%, transparent 100%)' }}>
           <div className="flex items-end justify-between gap-2">
             <div className="flex-1 min-w-0">
               <h3 className="text-base font-black line-clamp-2 break-words" style={{ color: '#fff', textShadow: '0 1px 4px rgba(0,0,0,0.5)', lineHeight: 1.2 }}>{p.name}</h3>
@@ -289,6 +293,7 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
             )}
           </div>
         </div>
+        {podio && <BarraPodio set={podio} autor={p.name} />}
       </div>
 
       {/* Name + info below photo — mobile only */}
@@ -499,7 +504,7 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
           criterio de "ocultar en vez de mostrar un dato flojo": un perfil
           sin visitas recientes no muestra nada, en vez de "nunca visto"
           o una fecha antigua al lado de otros con actividad. */}
-      {p.lastViewedAt && (
+      {p.lastViewedAt && !podio && (
         <div className="hidden sm:block px-3.5 py-2 text-xs" style={{ borderTop: '1px solid rgba(0,0,0,0.06)', color: '#6b6458' }}>
           Visto {timeAgo(p.lastViewedAt)}
         </div>
