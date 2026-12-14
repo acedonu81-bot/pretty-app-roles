@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-import { decidirRelevo, planReparto, todosHanDichoQueNo, VENTAJA_PREMIUM_MS, PLAZO_RELEVO_MS, FIN_RELEVOS_MS, type EstadoSolicitud, type FilaSolicitud } from './repartoEscalonado';
+import { MAX_SIN_CONFIRMAR, decidirRelevo, planReparto, todosHanDichoQueNo, VENTAJA_PREMIUM_MS, PLAZO_RELEVO_MS, FIN_RELEVOS_MS, type EstadoSolicitud, type FilaSolicitud } from './repartoEscalonado';
 
 const e = (id: string, premium = false) => ({ user_id: id, premium });
 
@@ -24,6 +24,20 @@ describe('planReparto', () => {
     const p = planReparto([e('a'), e('b'), e('c'), e('d'), e('f'), e('P', true)], true);
     expect(p.ahora).toEqual(['a', 'b', 'c', 'd', 'f']);
     expect(p.suplentes).toEqual(['P']);
+  });
+});
+
+// 14 dic 2026: sin confirmar el correo, la solicitud va como mucho a 3 y sin relevos.
+describe('planReparto sin confirmar el correo', () => {
+  it('como mucho 3 y sin suplentes', () => {
+    const todos = [e('P', true), e('a'), e('b'), e('c'), e('d'), e('s1')];
+    expect(planReparto(todos, true, MAX_SIN_CONFIRMAR)).toEqual({ ahora: ['P'], diferidos: ['a', 'b'], suplentes: [] });
+    expect(planReparto(todos, false, MAX_SIN_CONFIRMAR)).toEqual({ ahora: ['P', 'a', 'b'], diferidos: [], suplentes: [] });
+  });
+
+  it('el Premium sigue yendo primero y solo él al momento', () => {
+    const p = planReparto([e('P1', true), e('P2', true), e('a'), e('b')], true, MAX_SIN_CONFIRMAR);
+    expect(p).toEqual({ ahora: ['P1', 'P2'], diferidos: ['a'], suplentes: [] });
   });
 });
 

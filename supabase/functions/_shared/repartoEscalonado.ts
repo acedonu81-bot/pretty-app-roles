@@ -18,6 +18,8 @@ export const VENTAJA_PREMIUM_MS = 2 * 3_600_000;
 export const PLAZO_RELEVO_MS = 2 * 3_600_000;
 /** Pasado esto ya no se buscan relevos: el cliente ya tiene la comparativa o se ha ido. */
 export const FIN_RELEVOS_MS = 48 * 3_600_000;
+/** Sin confirmar el correo (14 dic 2026), a cuántos se les manda como mucho. */
+export const MAX_SIN_CONFIRMAR = 3;
 /** Cuántos suplentes se guardan por solicitud. */
 export const MAX_SUPLENTES = 10;
 
@@ -34,10 +36,11 @@ export interface Plan {
  * con hasta MAX_ACTIVOS + MAX_SUPLENTES. premium = Premium que no ha perdido
  * la prioridad (el que deja sin contestar sus 2 últimas va al final y no tiene ventaja).
  */
-export function planReparto(elegidos: Elegido[], activo: boolean): Plan {
-  const titulares = elegidos.slice(0, MAX_ACTIVOS);
+export function planReparto(elegidos: Elegido[], activo: boolean, tope = MAX_ACTIVOS): Plan {
+  const titulares = elegidos.slice(0, tope);
   if (!activo) return { ahora: titulares.map(e => e.user_id), diferidos: [], suplentes: [] };
-  const suplentes = elegidos.slice(MAX_ACTIVOS, MAX_ACTIVOS + MAX_SUPLENTES).map(e => e.user_id);
+  // Con tope reducido no hay suplentes: el relevo lo ampliaría.
+  const suplentes = tope < MAX_ACTIVOS ? [] : elegidos.slice(MAX_ACTIVOS, MAX_ACTIVOS + MAX_SUPLENTES).map(e => e.user_id);
   const premium = titulares.filter(e => e.premium);
   if (!premium.length) return { ahora: titulares.map(e => e.user_id), diferidos: [], suplentes };
   return {

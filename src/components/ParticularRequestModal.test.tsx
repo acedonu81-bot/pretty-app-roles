@@ -53,7 +53,6 @@ describe('Paso 2 corto', () => {
 
   it('se envía con solo nombre y email', () => {
     abre();
-    expect(enviar().disabled).toBe(true);
     fireEvent.change(screen.getByPlaceholderText('Nombre'), { target: { value: 'Carmen' } });
     fireEvent.change(screen.getByPlaceholderText('tu@email.com'), { target: { value: 'carmen@gmail.com' } });
     expect(enviar().disabled).toBe(false);
@@ -70,9 +69,9 @@ describe('Paso 2 corto', () => {
     fireEvent.change(screen.getByPlaceholderText('Nombre'), { target: { value: 'Carmen' } });
     fireEvent.change(screen.getByPlaceholderText('tu@email.com'), { target: { value: 'carmen@gmail.com' } });
     fireEvent.change(screen.getByPlaceholderText('600 000 000'), { target: { value: '123' } });
-    expect(enviar().disabled).toBe(true);
+    expect(screen.getByText(/Escribe un número válido/)).toBeTruthy();
     fireEvent.change(screen.getByPlaceholderText('600 000 000'), { target: { value: '600 123 456' } });
-    expect(enviar().disabled).toBe(false);
+    expect(screen.queryByText(/Escribe un número válido/)).toBeNull();
   });
 });
 
@@ -161,5 +160,19 @@ describe('Borrador sin enviar', () => {
     render(<ParticularRequestModal onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid' }} />);
     await new Promise(r => setTimeout(r, 900));
     expect(guardarBorrador).not.toHaveBeenCalled();
+  });
+});
+
+// 14 dic 2026: el botón apagado no decía nada. Ahora lleva al campo que falta.
+describe('Botón siempre activo', () => {
+  it('pulsado sin datos no envía y pone el cursor en el primero que falta', () => {
+    render(<ParticularRequestModal onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: 'Cumpleaños', date: '2099-01-10' }} />);
+    const boton = screen.getByRole('button', { name: /Enviar/ }) as HTMLButtonElement;
+    expect(boton.disabled).toBe(false);
+    fireEvent.click(boton);
+    expect(document.activeElement).toBe(screen.getByPlaceholderText('Nombre'));
+    fireEvent.change(screen.getByPlaceholderText('Nombre'), { target: { value: 'Carmen' } });
+    fireEvent.click(boton);
+    expect(document.activeElement).toBe(screen.getByPlaceholderText('tu@email.com'));
   });
 });

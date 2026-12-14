@@ -98,7 +98,7 @@ export const DJ_OCASIONES: Record<string, DjOcasion> = {
       { q: '¿Con cuánta antelación hay que reservar el DJ de la boda?', a: 'Para sábados de mayo a octubre, entre 6 y 12 meses: los DJs con más bodas llenan esas fechas pronto. Entre semana o en invierno suele haber hueco con menos margen.' },
       { q: '¿El DJ de la boda lleva su propio equipo?', a: 'La mayoría lleva altavoces, mesa y luces básicas para la pista. Confirma si incluye micrófono inalámbrico para los discursos y si la finca obliga a usar su equipo.' },
       { q: '¿Puedo darle una lista de canciones?', a: 'Sí, y es lo normal. Dale las imprescindibles (entrada, primer baile, tarta) y las que no quieres oír. Un buen DJ de boda lee la pista y mezcla el resto.' },
-      { q: '¿Cómo contrato un DJ para mi boda con XPEAK?', a: 'Pulsa «Pide DJ para tu boda», di la fecha y dónde es y confirma tu email. Se lo mandamos a los DJs de Madrid que encajan y, cuando uno dice que sí, habláis por el chat de XPEAK.' },
+      { q: '¿Cómo contrato un DJ para mi boda con XPEAK?', a: 'Pulsa «Pide DJ para tu boda», di la fecha y dónde es y déjanos tu email. Se lo mandamos a los DJs de Madrid que encajan y, cuando uno dice que sí, habláis por el chat de XPEAK.' },
     ],
   },
   'evento-empresa': {
@@ -160,7 +160,7 @@ export const DJ_OCASIONES: Record<string, DjOcasion> = {
       { q: '¿Necesito tener equipo de sonido?', a: 'No. La mayoría de los DJs lleva el suyo. Solo necesitas un enchufe cerca y espacio para montar.' },
       { q: '¿Se puede contratar un DJ para una fiesta en casa?', a: 'Sí. Hay DJs con equipo compacto pensado para pisos y áticos. Ten en cuenta el horario de ruido de tu comunidad.' },
       { q: '¿Con cuánta antelación hay que reservar?', a: 'Para un sábado, dos o tres semanas suelen bastar. En verano y en diciembre, mejor con más margen.' },
-      { q: '¿Cómo pido DJ para mi fiesta con XPEAK?', a: 'Pulsa «Pide DJ para tu fiesta», di la fecha y dónde es y confirma tu email. Se lo mandamos a los DJs de Madrid que encajan y habláis por el chat de XPEAK.' },
+      { q: '¿Cómo pido DJ para mi fiesta con XPEAK?', a: 'Pulsa «Pide DJ para tu fiesta», di la fecha y dónde es y déjanos tu email. Se lo mandamos a los DJs de Madrid que encajan y habláis por el chat de XPEAK.' },
     ],
   },
   cumpleanos: {
@@ -191,7 +191,7 @@ export const DJ_OCASIONES: Record<string, DjOcasion> = {
       { q: '¿Cuántas horas de DJ hacen falta para un cumpleaños?', a: 'Lo habitual son 3 o 4 horas. Para un 18 o una fiesta grande, a veces 5.' },
       { q: '¿El DJ lleva luces?', a: 'Muchos llevan luces básicas para la pista. Si quieres algo más (humo, láser, pantalla), pídelo aparte.' },
       { q: '¿Con cuánta antelación hay que reservar?', a: 'Dos o tres semanas suelen bastar. Para sábados de temporada alta, mejor antes.' },
-      { q: '¿Cómo pido DJ para un cumpleaños con XPEAK?', a: 'Pulsa «Pide DJ para tu cumpleaños», di la fecha y dónde es y confirma tu email. Se lo mandamos a los DJs de Madrid que encajan y habláis por el chat de XPEAK.' },
+      { q: '¿Cómo pido DJ para un cumpleaños con XPEAK?', a: 'Pulsa «Pide DJ para tu cumpleaños», di la fecha y dónde es y déjanos tu email. Se lo mandamos a los DJs de Madrid que encajan y habláis por el chat de XPEAK.' },
     ],
   },
   comunion: {
@@ -222,7 +222,7 @@ export const DJ_OCASIONES: Record<string, DjOcasion> = {
       { q: '¿Qué diferencia hay entre DJ y discomóvil para una comunión?', a: 'La discomóvil suele llevar más luces y efectos y, a veces, animación. Un DJ se centra en la música. Para una comunión con muchos niños, pregunta qué incluye cada uno.' },
       { q: '¿Con cuánta antelación hay que reservar?', a: 'La temporada de comuniones (mayo y junio) se llena pronto: reserva con 2 a 4 meses de antelación, sobre todo para sábados.' },
       { q: '¿El DJ hace juegos para los niños?', a: 'Muchos sí: concursos, bailes y juegos de grupo. Pregúntalo antes, porque no todos lo hacen y a veces se cobra como animación aparte.' },
-      { q: '¿Cómo pido DJ para la comunión con XPEAK?', a: 'Pulsa «Pide DJ para la comunión», di la fecha y dónde es y confirma tu email. Se lo mandamos a los DJs de Madrid que encajan y habláis por el chat de XPEAK.' },
+      { q: '¿Cómo pido DJ para la comunión con XPEAK?', a: 'Pulsa «Pide DJ para la comunión», di la fecha y dónde es y déjanos tu email. Se lo mandamos a los DJs de Madrid que encajan y habláis por el chat de XPEAK.' },
     ],
   },
 };

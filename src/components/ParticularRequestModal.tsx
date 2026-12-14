@@ -25,6 +25,7 @@ import { guardarBorrador } from '@/lib/borradorSolicitud';
  *
  * 18 oct 2026: fecha y ciudad obligatorias y nada se reparte hasta que el
  * particular pulsa "Confirmar y enviar" en su email (página /solicitud-confirmada).
+ * Desde el 14 dic 2026 eso solo pasa si el correo ya tiene cuenta; si no, sale al momento.
  *
  * La marca [Particular] al inicio de event_description es lo que mide la
  * death line de la ficha (menos de 10 en 30 días = no se construye el cobro).
@@ -185,11 +186,34 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
   const faltan2 = enLinea ? faltan : faltan.filter(f => DEL_PASO_2.includes(f));
   const paso1Listo = faltan1.length === 0 && ciudadOk;
 
-  async function handleSubmit(e: React.FormEvent) {
+  // El botón siempre se puede pulsar (14 dic 2026): apagado, pulsarlo no hacía nada.
+  // Si falta algo, lleva al primer campo que falta.
+  function irAlQueFalta(formEl: HTMLFormElement) {
+    setTocado(true);
+    const pendiente: [boolean, string][] = [
+      [!form.service, 'service'], [!form.date || faltan.includes('la fecha del evento'), 'date'],
+      [!ciudadOk, 'location'], [faltan.includes('el tipo de evento'), 'eventType'],
+      [faltan.includes('tu nombre'), 'name'], [!emailOk, 'email'], [!phoneOk, 'phone'],
+    ];
+    for (const [falta, campo] of pendiente) {
+      const el = falta ? formEl.querySelector<HTMLElement>(`[data-campo="${campo}"]`) : null;
+      if (!el) continue;
+      el.closest('details')?.setAttribute('open', '');
+      el.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+      el.focus({ preventScroll: true });
+      medir(`falta ${campo}`);
+      return;
+    }
+  }
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     // Al pasar al 2 el aviso vuelve a esperar a que escriba: si no, salía "Falta tu nombre" nada más llegar.
-    if (paso === 1) { if (paso1Listo) { medirUna('paso2'); setPaso(2); setTocado(false); } return; }
-    if (!listo) return;
+    if (paso === 1) {
+      if (paso1Listo) { medirUna('paso2'); setPaso(2); setTocado(false); } else irAlQueFalta(e.currentTarget);
+      return;
+    }
+    if (!listo) { irAlQueFalta(e.currentTarget); return; }
     // Honeypot: campo oculto que un humano nunca rellena, pero un bot sí.
     if (form.website.trim()) { onClose(); return; }
     setStatus('sending');
@@ -273,7 +297,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
   const campoWhatsApp = (
               <div>
                 <label className={labelCls} style={{ color: '#222' }}>Tu WhatsApp <span className="normal-case font-medium" style={{ color: '#555' }}>(opcional, para recibir los presupuestos más rápido)</span></label>
-                <input type="tel" value={form.phone} onChange={e => set('phone', e.target.value)}
+                <input type="tel" data-campo="phone" value={form.phone} onChange={e => set('phone', e.target.value)}
                   placeholder="600 000 000" autoComplete="tel" inputMode="tel" className={inputCls} />
                 {!phoneOk && <p className="text-[0.75rem] mt-1" style={{ color: '#B45309' }}>Escribe un número válido, por ejemplo 600 000 000, o déjalo en blanco.</p>}
               </div>
@@ -288,11 +312,11 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
             {/* A dónde va lo que se manda: cambia según lo que elige. */}
             <p className="text-xs mt-4 rounded-lg px-3 py-2" style={{ background: 'rgba(22,163,74,0.08)', color: '#14532d' }}>
               {profesional
-                ? <>Solo le llega a <strong>{profesional.nombre}</strong>. Confirmas tu email y te contesta por el chat de XPEAK.</>
+                ? <>Solo le llega a <strong>{profesional.nombre}</strong> y te contesta por el chat de XPEAK.</>
                 : organiza
-                ? 'Lo recibe nuestro equipo. Confirmas tu email y te escribimos para entender qué quieres y contarte el precio antes de empezar. No hay ningún cobro hasta que lo aceptes.'
+                ? 'Lo recibe nuestro equipo y te escribimos para entender qué quieres y contarte el precio antes de empezar. No hay ningún cobro hasta que lo aceptes.'
                 : destino
-                ? <>Se lo enviamos directamente a los <strong>{destino}</strong>{ciudad ? <> de <strong>{ciudad}</strong></> : ''}. Confirmas tu email y, cuando uno diga que sí, habláis por el chat de XPEAK.</>
+                ? <>Se lo enviamos directamente a los <strong>{destino}</strong>{ciudad ? <> de <strong>{ciudad}</strong></> : ''}. Cuando uno diga que sí, habláis por el chat de XPEAK.</>
                 : 'Elige qué necesitas y se lo enviamos directamente a los profesionales de ese oficio. Te avisamos por email cuando uno diga que sí.'}
             </p>
 
@@ -319,8 +343,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                     : avisoPendiente(faltan2, { email: emailOk, ciudad: true, telefono: phoneOk })}
                 </p>
               )}
-              <button type="submit" disabled={status === 'sending' || (paso === 1 ? !paso1Listo : !listo)}
-                className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-black text-base transition-all ${enLinea ? 'disabled:opacity-80' : 'disabled:opacity-50'}`}
+              <button type="submit" disabled={status === 'sending'}
+                className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-black text-base transition-all disabled:opacity-70`}
                 style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000' }}>
                 {paso === 1
                   ? 'Continuar'
@@ -407,7 +431,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
               {(verMas ? [...SERVICIOS_FIESTA, ...SERVICIOS_MAS] : SERVICIOS_FIESTA).map(s => {
                 const activo = form.service === s;
                 return (
-                  <button key={s} type="button" onClick={() => set('service', s)} aria-pressed={activo}
+                  <button key={s} type="button" data-campo="service" onClick={() => set('service', s)} aria-pressed={activo}
                     className="px-3 py-3 rounded-xl text-sm font-bold text-left transition-all"
                     style={{
                       background: activo ? 'linear-gradient(135deg,#D4AF37,#B8941E)' : '#faf8f1',
@@ -450,7 +474,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className={labelCls} style={{ color: '#222' }}>Ciudad del evento *</label>
-                  <input value={form.location} onChange={e => set('location', e.target.value)} list="ciudades-particular"
+                  <input data-campo="location" value={form.location} onChange={e => set('location', e.target.value)} list="ciudades-particular"
                     placeholder="Madrid, Valencia..." autoComplete="address-level2" className={inputCls} required minLength={3} />
                   <datalist id="ciudades-particular">
                     {CIUDADES.map(c => <option key={c} value={c} />)}
@@ -458,14 +482,14 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 </div>
                 <div>
                   <label className={labelCls} style={{ color: '#222' }}>Fecha *</label>
-                  <input type="date" value={form.date} min={hoy()} onChange={e => set('date', e.target.value)}
+                  <input type="date" data-campo="date" value={form.date} min={hoy()} onChange={e => set('date', e.target.value)}
                     className={inputCls} required />
                 </div>
               </div>
               {!tipoFijo && (
               <div>
                 <label className={labelCls} style={{ color: '#222' }}>Tipo de evento *</label>
-                <select value={form.eventType} onChange={e => set('eventType', e.target.value)}
+                <select data-campo="eventType" value={form.eventType} onChange={e => set('eventType', e.target.value)}
                   className={`${inputCls} appearance-none`} required>
                   <option value="">Elige el tipo de evento</option>
                   {EVENT_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
@@ -480,7 +504,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
               {enLinea ? (
                 <div>
                   <label className={labelCls} style={{ color: '#222' }}>¿Qué día es? *</label>
-                  <input type="date" value={form.date} min={hoy()} onChange={e => set('date', e.target.value)}
+                  <input type="date" data-campo="date" value={form.date} min={hoy()} onChange={e => set('date', e.target.value)}
                     className={inputCls} required />
                 </div>
               ) : (
@@ -491,12 +515,12 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className={labelCls} style={{ color: '#222' }}>Tu nombre *</label>
-                  <input value={form.name} onChange={e => set('name', e.target.value)}
+                  <input data-campo="name" value={form.name} onChange={e => set('name', e.target.value)}
                     placeholder="Nombre" autoComplete="given-name" className={inputCls} required />
                 </div>
                 <div>
                   <label className={labelCls} style={{ color: '#222' }}>Tu email *</label>
-                  <input type="email" value={form.email} onChange={e => set('email', e.target.value)}
+                  <input type="email" data-campo="email" value={form.email} onChange={e => set('email', e.target.value)}
                     placeholder="tu@email.com" autoComplete="email" inputMode="email" className={inputCls} required />
                 </div>
               </div>
