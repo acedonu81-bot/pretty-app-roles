@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ALTO_HEARTHIS } from '@/lib/streaming';
+import { ALTO_HEARTHIS } from '@/lib/altoHearthis';
 import { ChevronDown, Headphones, ListMusic, Pause, Pin, Play, Repeat2 } from 'lucide-react';
 import { toast } from 'sonner';
 import OndaComentarios from '@/components/OndaComentarios';

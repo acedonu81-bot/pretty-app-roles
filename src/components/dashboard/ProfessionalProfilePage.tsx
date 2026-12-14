@@ -1,4 +1,5 @@
 import { RedesFicha, tieneRedes } from '@/components/RedesFicha';
+import { ALTO_HEARTHIS } from '@/lib/altoHearthis';
 import { ROLE_ES, unidadTarifa } from '@/lib/constants';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
@@ -11,7 +12,7 @@ import {
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { fotoOptimizada } from '@/lib/imagen';
-import { ALTO_HEARTHIS, parseStreamUrl, resolveHearthisProfile, resolveHearthisTrack, normalizeStreamUrl } from '@/lib/streaming';
+import { parseStreamUrl, resolveHearthisProfile, resolveHearthisTrack, normalizeStreamUrl } from '@/lib/streaming';
 import { useProfile as useMyProfile } from '@/hooks/useProfile';
 import GeometricAvatar from './GeometricAvatar';
 import ContractModal from './ContractModal';

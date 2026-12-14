@@ -1,6 +1,3 @@
-/** El reproductor de hearthis agranda todo si se le da más altura: en móvil salía cortado (14 dic 2026). */
-export const ALTO_HEARTHIS = 66;
-
 export interface ParsedStreamUrl {
   type: 'Twitch' | 'YouTube' | 'Mixcloud' | 'HearThis' | 'SoundCloud' | 'Vimeo' | 'Spotify' | 'IVS';
   embedUrl: string;

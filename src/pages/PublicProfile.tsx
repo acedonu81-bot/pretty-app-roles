@@ -1,4 +1,5 @@
 import { fuenteVisita } from '@/lib/fuenteVisita';
+import { ALTO_HEARTHIS } from '@/lib/altoHearthis';
 import { ocultarContacto } from '@/lib/ocultarContacto';
 import { useLimitesPlan } from '@/hooks/useLimitesPlan';
 import { setsVisibles, portafolioVisible } from '@/lib/limitesPlan';
@@ -11,7 +12,7 @@ import { Star, MapPin, Clock, ArrowLeft, Zap, MessageCircle, BadgeCheck, UserPlu
 import { toast } from 'sonner';
 import { addToCart, useEventCart, MAX_CART_ITEMS } from '@/lib/eventCart';
 import CondicionesPublicas from '@/components/CondicionesPublicas';
-import { ALTO_HEARTHIS, parseStreamUrl, resolveHearthisProfile, resolveHearthisTrack } from '@/lib/streaming';
+import { parseStreamUrl, resolveHearthisProfile, resolveHearthisTrack } from '@/lib/streaming';
 import SetCard from '@/components/SetCard';
 import SetFilaArtista from '@/components/SetFilaArtista';
 import BloqueDirectoFicha, { PildoraHeroDirecto } from '@/components/directo/BloqueDirectoFicha';

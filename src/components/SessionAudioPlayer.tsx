@@ -1,7 +1,8 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
+import { ALTO_HEARTHIS } from '@/lib/altoHearthis';
 import { Play, Pause, Volume2, VolumeX, Pin } from 'lucide-react';
 import { claveSesion, useReproductorConcurso } from '@/components/concurso/ReproductorConcurso';
-import { ALTO_HEARTHIS, parseStreamUrl, resolveHearthisProfile, resolveHearthisTrack, resolveSoundcloudShort } from '@/lib/streaming';
+import { parseStreamUrl, resolveHearthisProfile, resolveHearthisTrack, resolveSoundcloudShort } from '@/lib/streaming';
 import EmbedDiferido from '@/components/EmbedDiferido';
 
 const formatTime = (seconds: number) => {

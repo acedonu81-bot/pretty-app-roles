@@ -1,4 +1,5 @@
 import { ventajasDe } from '@/lib/ventajasPlan';
+import { ALTO_HEARTHIS } from '@/lib/altoHearthis';
 import { useLimitesPlan } from '@/hooks/useLimitesPlan';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { Upload, Music, X, Plus, Link } from 'lucide-react';
@@ -11,7 +12,6 @@ import SetFichaEditor from '@/components/dashboard/SetFichaEditor';
 import BannerArtistaEditor from '@/components/dashboard/BannerArtistaEditor';
 import { useSetFichas } from '@/hooks/useSetFichas';
 import { fichaTieneContenido } from '@/lib/setFicha';
-import { ALTO_HEARTHIS } from '@/lib/streaming';
 import { calcularOnda } from '@/lib/ondaAudio';
 
 const GENRE_GROUPS: { label: string; genres: string[] }[] = [

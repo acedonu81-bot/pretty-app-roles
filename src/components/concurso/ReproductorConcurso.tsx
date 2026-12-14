@@ -1,7 +1,7 @@
 import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 const ContadorBarra = lazy(() => import('./ContadorBarra'));
-import { ALTO_HEARTHIS } from '@/lib/streaming';
+import { ALTO_HEARTHIS } from '@/lib/altoHearthis';
 import { useNavigate } from 'react-router-dom';
 import { ChevronDown, ChevronUp, Pause, Play, X } from 'lucide-react';
 
