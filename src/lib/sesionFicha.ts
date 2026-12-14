@@ -24,5 +24,6 @@ function seOye(u: string): boolean {
 }
 
 export function sesionDeFicha(sesiones: string[] | null | undefined, antigua: string | null | undefined): string | null {
-  return [...(sesiones ?? []), antigua].find((u): u is string => !!u && seOye(u)) ?? null;
+  // La más nueva: las altas se añaden al final. El enlace antiguo, solo si no hay otra.
+  return [antigua, ...(sesiones ?? [])].filter((u): u is string => !!u && seOye(u)).pop() ?? null;
 }

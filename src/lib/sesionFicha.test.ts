@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { sesionDeFicha } from './sesionFicha';
 
 describe('sesionDeFicha', () => {
-  it('coge la primera sesión que se puede escuchar', () => {
-    expect(sesionDeFicha(['https://instagram.com/x', 'https://soundcloud.com/a/b', 'https://hearthis.at/a/c/'], null))
-      .toBe('https://soundcloud.com/a/b');
+  it('coge la última añadida que se puede escuchar', () => {
+    expect(sesionDeFicha(['https://soundcloud.com/a/b', 'https://hearthis.at/a/c/', 'https://instagram.com/x'], 'https://soundcloud.com/a/vieja'))
+      .toBe('https://hearthis.at/a/c/');
   });
   it('acepta archivos subidos y el enlace antiguo', () => {
     const archivo = 'https://ddrqhwravupjzysriblq.supabase.co/storage/v1/object/public/audio-sessions/u/sessions/1-a.mp3';
