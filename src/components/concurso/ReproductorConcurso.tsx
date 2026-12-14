@@ -1,6 +1,7 @@
 import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
-const ContadorBarra = lazy(() => import('./ContadorBarra'));
+const pedirContador = () => import('./ContadorBarra');
+const ContadorBarra = lazy(pedirContador);
 import { ALTO_HEARTHIS } from '@/lib/altoHearthis';
 import { useNavigate } from 'react-router-dom';
 import { ChevronDown, ChevronUp, Pause, Play, X } from 'lucide-react';
@@ -64,6 +65,10 @@ export function ReproductorConcursoProvider({ children }: { children: ReactNode 
   const [iframe, setIframe] = useState<HTMLIFrameElement | null>(null);
   const [posAudio, setPosAudio] = useState(0);
   const [mando, setMando] = useState<MandoSesion>({ sonando: false, alternar: null });
+
+  // Se pide ya, no al dar al play: con la app abierta mientras se publica otra
+  // versión, ese archivo desaparece y el play recargaba la app entera (14 dic 2026).
+  useEffect(() => { pedirContador().catch(() => {}); }, []);
 
   const reproducir = useCallback((s: Sesion) => {
     setSesion(prev => (prev && claveSesion(prev) === claveSesion(s) ? prev : s));
