@@ -20,6 +20,7 @@ import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 import BarraPedirMovil from '@/components/BarraPedirMovil';
 import { esTraficoAds } from '@/lib/traficoAds';
+import { useMedirSalida } from '@/hooks/useMedirSalida';
 // Sin foto no se publica, retroactivo desde el 16 sep 2026 (ver
 // DirectorioPublico.tsx para el motivo).
 const gateNoPhoto = <T extends { photo_url: string | null }>(rows: T[]): T[] =>
@@ -907,6 +908,7 @@ export default function CityLanding() {
   // sean pedir; y de los 34 DJs se enseñan 9 hasta que la persona pide ver más
   // (con todos, entre el botón de arriba y el siguiente había 17.000 px en el móvil).
   const [ads] = useState(esTraficoAds);
+  useMedirSalida();
   const [verTodos, setVerTodos] = useState(false);
   const DJS_VISIBLES = 9;
 

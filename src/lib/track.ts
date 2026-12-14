@@ -211,6 +211,31 @@ function referrerHost(): string {
   }
 }
 
+/** ¿Esta visita no se cuenta? (bots, localhost y navegadores marcados con ?interno=1). */
+export function esVisitaNoContable(): boolean {
+  return esBot();
+}
+
+/**
+ * Como logEvent, pero con keepalive: la petición sale aunque se esté cerrando la
+ * página (14 dic 2026, medir cuánto aguanta quien llega de un anuncio). Sin sesión.
+ */
+export function logEventAlSalir(detalle: string, path: string = location.pathname) {
+  if (esBot()) return;
+  try {
+    const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+    void fetch(`${import.meta.env.VITE_SUPABASE_URL}/rest/v1/rpc/log_analytics_event`, {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json', apikey: key, Authorization: `Bearer ${key}` },
+      body: JSON.stringify({
+        p_event_name: 'cta_click', p_path: path, p_referrer: referrerHost(),
+        p_device: deviceType(), p_session_id: sessionId(), p_detalle: detalle,
+      }),
+    }).catch(() => {});
+  } catch { /* la analítica nunca rompe la página */ }
+}
+
 /**
  * Registra un evento en la analítica propia. Nunca lanza ni bloquea: si la
  * llamada falla (sin red, función no desplegada, RLS), la app sigue igual —
