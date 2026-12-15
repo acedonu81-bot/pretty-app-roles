@@ -44,7 +44,14 @@ const GOLD = '#B8941E';
 
 /** La ruta la manda el navegador del visitante: solo se enlaza si es una ruta interna. */
 function rutaSegura(p: string | null): string {
-  return typeof p === 'string' && p.startsWith('/') && !p.startsWith('//') && !p.includes('\\') ? p : '/';
+  if (typeof p !== 'string') return '/';
+  // El navegador ignora tabuladores y saltos de línea dentro de una URL: "/\t/x.com" acabaría siendo "//x.com".
+  const limpio = p.replace(/[\u0000-\u0020\u007f-\u009f]/g, '');
+  if (!/^\/[A-Za-z0-9\-._~!$&'()*+,;=:@%/?#]*$/.test(limpio)) return '/';
+  try {
+    const u = new URL(limpio, window.location.origin);
+    return u.origin === window.location.origin ? u.pathname + u.search : '/';
+  } catch { return '/'; }
 }
 
 /** "Madrid 3 · Galicia 1": de dónde están entrando ahora, de más a menos. */
