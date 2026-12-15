@@ -1,5 +1,6 @@
 -- 15 dic 2026: puntos por directo. Un directo que dura 59 min o más suma 100 puntos
--- (máximo un directo que puntúa por semana natural de Madrid). A los 1000: regalo.
+-- (máximo un directo que puntúa por semana natural de Madrid y POR USUARIO, no por perfil:
+-- un usuario con varios perfiles no multiplica puntos; profile_id es solo informativo). A los 1000: regalo.
 -- La hora de inicio que cuenta la fija el servidor (live_started_server); el cliente no
 -- puede escribirla (sin GRANT UPDATE por columna) y además un trigger la protege.
 -- Los puntos se guardan como apuntes en directo_puntos; la suma sale de ahí, y el admin
@@ -15,7 +16,7 @@ CREATE TABLE IF NOT EXISTS public.directo_puntos (
   fin timestamptz,
   anulado boolean NOT NULL DEFAULT false,
   created_at timestamptz NOT NULL DEFAULT now(),
-  UNIQUE (profile_id, semana)
+  UNIQUE (user_id, semana)
 );
 CREATE INDEX IF NOT EXISTS directo_puntos_user_idx ON public.directo_puntos (user_id);
 
@@ -73,7 +74,7 @@ BEGIN
     VALUES (OLD.id, OLD.user_id,
             date_trunc('week', now() AT TIME ZONE 'Europe/Madrid')::date,
             100, OLD.live_started_server, now())
-    ON CONFLICT (profile_id, semana) DO NOTHING;
+    ON CONFLICT (user_id, semana) DO NOTHING;
   END IF;
   RETURN NULL;
 EXCEPTION WHEN OTHERS THEN
@@ -177,8 +178,12 @@ GRANT EXECUTE ON FUNCTION public.admin_anular_puntos(uuid) TO authenticated;
      SELECT count(*) FROM directo_puntos WHERE profile_id='<PERFIL>';  -- 0
    ROLLBACK;
 
-   D) live_started_at falseado 3 h atrás, cerrado a los 5 min: no suma.
-      Mismo setup que B (hora real simulada a 5 min); el control positivo es B.
+   G) Dos perfiles del mismo user_id, ambos con directo de 65 min la misma semana: 1 fila, 100 puntos.
+      Elegir <PERFIL> y <PERFIL2> con el mismo user_id; repetir el bloque B para cada uno.
+      SELECT count(*), sum(puntos) FROM directo_puntos WHERE user_id='<USER>';  -- 1, 100
+
+   D) live_started_at falseado 3 h atrás, cerrado de inmediato (sin simular tiempo real): no suma.
+      Comprueba que el trigger pisa live_started_server con now(); el control positivo es B.
    BEGIN;
      UPDATE profiles SET is_live = true, stream_url='https://twitch.tv/x',
             live_started_at = now() - interval '3 hours',
@@ -193,4 +198,6 @@ GRANT EXECUTE ON FUNCTION public.admin_anular_puntos(uuid) TO authenticated;
       el trigger igual que el cierre manual (probar con B poniendo live_ends_at en el pasado).
    F) admin_apagar_directo no puntúa: repetir B pero cerrando con
       select admin_apagar_directo('<PERFIL>') con un JWT admin -> 0 apuntes.
+      Admin: SELECT set_config('request.jwt.claims','{"sub":"<ADMIN_UID>","role":"authenticated"}',true);
+      SET LOCAL role authenticated;  (dentro del BEGIN, antes de llamar a la función).
 */
