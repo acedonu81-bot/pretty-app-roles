@@ -517,7 +517,9 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
       ritmo: ritmo.get(p.user_id) ?? 0.5,
       ignora: ignora.has(p.user_id),
       azar: Math.random(),
-      viajaFuera: !!p.viaja_fuera,
+      // 15 dic 2026: los food trucks viajan mucho; no se les filtra por distancia (Daniel).
+      // Siguen detrás de los de la zona: solo ocupan los huecos que queden.
+      viajaFuera: !!p.viaja_fuera || oficioPedido(p, roles) === 'food-truck',
     }));
     // MAX_ACTIVOS que pueden contestar (+ suplentes) + hasta MAX_ESCAPARATE sin plan que la ven
     // (para que se suscriban) sin quitarle sitio al cliente.
