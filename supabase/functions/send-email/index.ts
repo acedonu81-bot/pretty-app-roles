@@ -1188,7 +1188,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         reparto.length
           ? `Se ha enviado a ${reparto.length}. Si en unas horas nadie contesta, muévela tú.</p><p style="font-size:14px;line-height:1.9;margin:-8px 0 16px">${listaAvisados(reparto, d.reparto_redes)}`
           : 'No ha ido a ningún profesional: no hay nadie que encaje. Búscale tú a alguien.'}</p>`}
-      ${d.whatsapp ? `<p style="font-size:15px;font-weight:800;margin:0 0 16px;padding:12px 14px;border-radius:10px;background:#E7F8EE;color:#065F46">Quiere los presupuestos por WhatsApp: <a href="https://wa.me/${esc(String(d.whatsapp).replace(/\D/g, ''))}" style="color:#065F46">${esc(d.whatsapp)}</a>. Escríbele tú.</p>` : ''}
+      ${d.whatsapp ? `<p style="font-size:15px;font-weight:800;margin:0 0 16px;padding:12px 14px;border-radius:10px;background:#E7F8EE;color:#065F46">Le llega un WhatsApp solo con el precio de un Premium o de 2 DJs. Su número: <a href="https://wa.me/${esc(String(d.whatsapp).replace(/\D/g, ''))}" style="color:#065F46">${esc(d.whatsapp)}</a></p>` : ''}
       ${rows([
         ['Solicitante', d.requester_name],
         ['Contacto', d.requester_contact],
@@ -2343,6 +2343,30 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
           <p style="font-size:12px;color:#6B7280;margin:0;line-height:1.6">✓ Directorio verificado · ✓ Contratos automáticos · ✓ Flash Booking en 1h</p>
         </div>
         ${articleNote}
+      `),
+    };
+  },
+
+  // Lead de un formulario de TikTok Ads (nombre, correo y ciudad, nada más).
+  // Solo uso interno (no está en PUBLIC_TYPES): se manda a mano a cada lead.
+  lead_tiktok: (d) => {
+    // Los formularios de TikTok traen erratas (gmsil.com existe como dominio y
+    // cobra por recibir esos correos): se corta antes de enviar.
+    const ERRATAS: Record<string, string> = { 'gmsil.com': 'gmail.com', 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmail.es': 'gmail.com', 'gmail.con': 'gmail.com', 'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'outlok.com': 'outlook.com', 'yahho.com': 'yahoo.com', 'yaho.es': 'yahoo.es' };
+    const dominio = String(d.email ?? '').split('@')[1]?.trim().toLowerCase() ?? '';
+    if (ERRATAS[dominio]) throw new Error(`Correo con errata (${dominio}): ¿quisiste decir ${ERRATAS[dominio]}? No se ha enviado.`);
+    const nombre = String(d.name ?? '').trim().split(/\s+/)[0];
+    const saludo = nombre ? `Hola ${esc(nombre)},` : 'Hola,';
+    const url = 'https://xpeak.es/pedir?utm_source=tiktok&utm_medium=lead_form&utm_campaign=email_lead';
+    return {
+      subject: 'Tu DJ para la fiesta: cuéntanos qué necesitas | XPEAK',
+      to: d.email,
+      html: base(`
+        <h2 style="font-size:20px;font-weight:900;margin:0 0 12px;line-height:1.3">${saludo} ya casi tienes DJ</h2>
+        <p style="color:#4b5563;font-size:14px;line-height:1.75;margin:0 0 16px">Nos pediste un DJ para tu fiesta${d.city ? ` en ${esc(d.city)}` : ''}. Para buscarte opciones y precios necesitamos tres datos: qué fiesta es, qué día y cuántas personas sois.</p>
+        <p style="color:#4b5563;font-size:14px;line-height:1.75;margin:0 0 20px">Son un par de minutos, es gratis y no tienes que crear cuenta.</p>
+        ${btn('Pedir mi DJ →', url)}
+        <p style="color:#6B7280;font-size:12px;line-height:1.6;margin:8px 0 0">Si prefieres, responde a este correo con la fecha y el tipo de fiesta y lo hacemos nosotros.</p>
       `),
     };
   },
