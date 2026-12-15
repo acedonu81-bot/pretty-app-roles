@@ -1,5 +1,6 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { ocultarContacto } from '../_shared/ocultarContacto.ts';
 import { comprobarEmail } from '../_shared/comprobarEmail.ts';
 import { leerEstilos, nivelEstilo, VARIADA } from '../_shared/musicaSolicitud.ts';
 import { claveLugar,elegirDestinatarios, esDeLaZona, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, type Coords } from '../_shared/repartoCercania.ts';
@@ -551,12 +552,19 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
     premiumIds = new Set(finales.filter(p => esPremium(p.subscription_tier) && cands.some(c => c.user_id === p.user_id && esDeLaZona(c, lugar))).map(p => p.user_id));
   }
 
-  const extras = [budget && `Presupuesto: ${budget}`, message].filter(Boolean).join(' · ');
+  // 15 dic 2026: el contacto que el cliente escribe en el mensaje no sale a los profesionales
+  // (descripción tapada) hasta que dicen "puedo": el original va a solicitud_texto_completo.
+  const extrasCompleto = [budget && `Presupuesto: ${budget}`, message].filter(Boolean).join(' · ');
+  const extras = [budget && `Presupuesto: ${budget}`, message && ocultarContacto(message)].filter(Boolean).join(' · ');
   const faltan = !date || location.length < 3;
   const detalle = (d.personas && d.horario ? `[Personas: ${d.personas}] [Horario: ${d.horario}] ` : '')
     + (d.musica ? `[Música: ${d.musica.split('|').join(', ')}] ` : '');
   const descripcion = detalle + `Cliente particular que busca ${service.toLowerCase()} para un evento de tipo ${eventType}.`
     + (extras ? ` ${extras}.` : '')
+    + (faltan ? ' Falta ' + [!date && 'la fecha', !location && 'el lugar'].filter(Boolean).join(' y ') + ': escríbele para concretarlo.' : '');
+
+  const descripcionCompleta = detalle + `Cliente particular que busca ${service.toLowerCase()} para un evento de tipo ${eventType}.`
+    + (extrasCompleto ? ` ${extrasCompleto}.` : '')
     + (faltan ? ' Falta ' + [!date && 'la fecha', !location && 'el lugar'].filter(Boolean).join(' y ') + ': escríbele para concretarlo.' : '');
 
   const base = {
@@ -572,6 +580,12 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
 
   const { error: errIns } = await admin.from('flash_bookings').insert(filas);
   if (errIns) { console.error('[particular-solicitud] insert:', errIns); return json({ error: 'No se pudo registrar la solicitud' }, 500); }
+  if (destinatarios.length && descripcionCompleta !== descripcion) {
+    const { error: errTexto } = await admin.from('solicitud_texto_completo').upsert(
+      { created_by: userId, event_date: base.event_date, event_location: location, texto: descripcionCompleta },
+      { onConflict: 'created_by,event_date,event_location' });
+    if (errTexto) console.error('[particular-solicitud] texto completo:', errTexto);
+  }
   if (cola.length) {
     const enviarEn = new Date(Date.now() + VENTAJA_PREMIUM_MS).toISOString();
     const { error: errCola } = await admin.from('reparto_cola').insert(cola.map(c => ({

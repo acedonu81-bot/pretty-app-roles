@@ -91,6 +91,7 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
   const profile = useProfile();
   const [items, setItems] = useState<Solicitud[]>([]);
   const [loading, setLoading] = useState(true);
+  const [textos, setTextos] = useState<Record<string, string>>({});
   const [updating, setUpdating] = useState<string | null>(null);
   const updatingRef = useRef<string | null>(null);
   const [contractFor, setContractFor] = useState<Solicitud | null>(null);
@@ -147,6 +148,13 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
         .order('hired_at', { ascending: false })
         .limit(50),
     ]);
+    // Texto original del cliente: la base de datos solo lo entrega si ya dijiste que puedes.
+    const idsCliente = [...new Set(((data ?? []) as any[]).map(r => r.created_by).filter(Boolean))];
+    if (idsCliente.length) {
+      const { data: completos } = await supabase.from('solicitud_texto_completo' as any)
+        .select('created_by, event_date, event_location, texto').in('created_by', idsCliente);
+      setTextos(Object.fromEntries(((completos ?? []) as any[]).map(t => [`${t.created_by}|${t.event_date}|${t.event_location}`, t.texto as string])));
+    }
     setLoading(false);
     if (error) { toast.error('Error al cargar solicitudes'); return; }
     if (hiredError) console.warn('[SolicitudesTab] event_request_responses fetch error:', hiredError);
@@ -450,7 +458,7 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
                   )}
                   {s.event_description && (
                     <p className="text-xs text-muted-foreground leading-relaxed whitespace-pre-line break-words">
-                      {puedeVerContacto(s.status) ? s.event_description : ocultarContacto(s.event_description)}
+                      {puedeVerContacto(s.status) ? (textos[`${s.created_by}|${s.event_date}|${s.event_location}`] ?? s.event_description) : ocultarContacto(s.event_description)}
                     </p>
                   )}
                 </div>
