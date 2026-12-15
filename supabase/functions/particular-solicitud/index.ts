@@ -2,7 +2,6 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { comprobarEmail } from '../_shared/comprobarEmail.ts';
 import { leerEstilos, nivelEstilo, VARIADA } from '../_shared/musicaSolicitud.ts';
-import { ocultarContacto } from '../_shared/ocultarContacto.ts';
 import { claveLugar,elegirDestinatarios, esDeLaZona, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, type Coords } from '../_shared/repartoCercania.ts';
 import { firmarAcceso } from '../_shared/accesoParticular.ts';
 import { MAX_ACTIVOS, MAX_SIN_CONFIRMAR, MAX_SUPLENTES, VENTAJA_PREMIUM_MS, planReparto } from '../_shared/repartoEscalonado.ts';
@@ -552,7 +551,7 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
     premiumIds = new Set(finales.filter(p => esPremium(p.subscription_tier) && cands.some(c => c.user_id === p.user_id && esDeLaZona(c, lugar))).map(p => p.user_id));
   }
 
-  const extras = [budget && `Presupuesto: ${budget}`, ocultarContacto(message)].filter(Boolean).join(' · ');
+  const extras = [budget && `Presupuesto: ${budget}`, message].filter(Boolean).join(' · ');
   const faltan = !date || location.length < 3;
   const detalle = (d.personas && d.horario ? `[Personas: ${d.personas}] [Horario: ${d.horario}] ` : '')
     + (d.musica ? `[Música: ${d.musica.split('|').join(', ')}] ` : '');

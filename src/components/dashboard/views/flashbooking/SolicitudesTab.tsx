@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { ocultarContacto } from '@/lib/ocultarContacto';
 import { conContacto } from '@/lib/flashBookings';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { CheckCircle, XCircle, Clock, Calendar, MapPin, User, RefreshCw, Phone, FileText, Star, MessageCircle } from 'lucide-react';
@@ -449,7 +450,7 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
                   )}
                   {s.event_description && (
                     <p className="text-xs text-muted-foreground leading-relaxed whitespace-pre-line break-words">
-                      {s.event_description}
+                      {puedeVerContacto(s.status) ? s.event_description : ocultarContacto(s.event_description)}
                     </p>
                   )}
                 </div>

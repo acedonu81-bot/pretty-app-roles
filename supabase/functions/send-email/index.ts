@@ -1,5 +1,6 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { firmarAcceso, firmarRespuesta } from '../_shared/accesoParticular.ts';
+import { ocultarContacto } from '../_shared/ocultarContacto.ts';
 import { SMTPClient } from 'https://deno.land/x/denomailer@1.6.0/mod.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
@@ -2171,7 +2172,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         ['Solicitante', d.requester_name],
         ['Fecha', d.event_date],
         ['Lugar', d.event_location],
-        ['Descripción', d.event_description],
+        ['Descripción', ocultarContacto(String(d.event_description ?? ''))],
         ['Caché acordado', d.agreed_price ? `${d.agreed_price}€` : '—'],
       ])}
       ${d.solo_con_plan === true
@@ -2200,7 +2201,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         ['Solicitante', d.requester_name],
         ['Fecha', d.event_date],
         ['Lugar', d.event_location],
-        ['Qué pide', d.event_description],
+        ['Qué pide', ocultarContacto(String(d.event_description ?? ''))],
       ])}
       ${btn('Contestar ahora →', 'https://xpeak.es/dashboard?view=flashbooking&tab=solicitudes')}
       <p style="color:#4b5563;font-size:13px;line-height:1.6;text-align:center">Pulsa Sí, puedo o No puedo. Quien responde rápido recibe más encargos, y el cliente no espera.</p>`),
