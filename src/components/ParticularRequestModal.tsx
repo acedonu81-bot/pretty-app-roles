@@ -409,7 +409,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 style={{ background: 'rgba(212,175,55,0.12)', border: '1px solid rgba(212,175,55,0.25)', color: '#8A6D0F' }}>
                 <PartyPopper size={15} />
               </div>
-              <h3 className="text-lg font-black" style={{ color: '#111' }}>{enLinea ? 'Pide tu DJ gratis' : profesional ? `Escríbele a ${profesional.nombre}` : '¿Qué necesitas?'}</h3>
+              <h3 className="text-lg font-black" style={{ color: '#111' }}>{enLinea ? 'Pide tu DJ gratis' : profesional ? `Escríbele a ${profesional.nombre}` : paso === 2 ? 'Último paso: ¿dónde te escribimos?' : '¿Qué necesitas?'}</h3>
             </div>
             <p className="text-xs mb-4" style={{ color: '#333' }}>
               {enLinea ? 'Te contestan los DJs que tienen la fecha libre.' : profesional ? `Paso ${paso} de 2 · Sin registrarte. Cuéntale tu fiesta y te contesta por el chat.` : `Paso ${paso} de 2 · Gratis, sin registro ni compromiso.`}
@@ -518,9 +518,14 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                     className={inputCls} required />
                 </div>
               ) : (
-              <button type="button" onClick={() => setPaso(1)} className="text-xs font-bold underline" style={{ color: '#8B6A00' }}>
-                ← Cambiar la fecha o la ciudad
-              </button>
+              <div className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5" style={{ background: 'rgba(212,175,55,0.12)', border: '1px solid rgba(212,175,55,0.35)' }}>
+                <span className="text-xs font-bold" style={{ color: '#3b2f00' }}>
+                  {[etiquetaServicio(form.service), form.eventType, form.date && form.date.split('-').reverse().join('/'), form.location.trim()].filter(Boolean).join(' · ')}
+                </span>
+                <button type="button" onClick={() => setPaso(1)} className="text-xs font-bold underline flex-shrink-0" style={{ color: '#8B6A00' }}>
+                  Cambiar
+                </button>
+              </div>
               )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
