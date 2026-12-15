@@ -27,7 +27,9 @@ CREATE POLICY "directo_puntos: dueño o admin lee" ON public.directo_puntos
   FOR SELECT TO authenticated
   USING (user_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'));
 
--- Hora de inicio fijada por el servidor. Sin GRANT de columna para anon/authenticated.
+-- Hora de inicio fijada por el servidor. La protección REAL es el trigger BEFORE de abajo
+-- (ignora cualquier valor del cliente). Los REVOKE son solo defensa en profundidad: no hacen
+-- nada si authenticated tiene un GRANT a nivel de tabla sobre profiles (ver comprobación A).
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS live_started_server timestamptz;
 REVOKE UPDATE (live_started_server) ON public.profiles FROM anon, authenticated;
 REVOKE INSERT (live_started_server) ON public.profiles FROM anon, authenticated;
@@ -87,21 +89,8 @@ CREATE TRIGGER zz_profiles_directo_puntuar
   WHEN (OLD.is_live IS TRUE AND NEW.is_live IS NOT TRUE)
   EXECUTE FUNCTION public.profiles_directo_puntuar();
 
--- Cierra los directos cuya hora de fin ya pasó (dispara el trigger de puntos).
-CREATE OR REPLACE FUNCTION public.cerrar_directos_caducados()
-RETURNS int
-LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public'
-AS $$
-DECLARE n int;
-BEGIN
-  UPDATE public.profiles SET is_live = false
-  WHERE is_live IS TRUE AND live_ends_at IS NOT NULL AND live_ends_at < now();
-  GET DIAGNOSTICS n = ROW_COUNT;
-  RETURN n;
-END;
-$$;
-REVOKE ALL ON FUNCTION public.cerrar_directos_caducados() FROM PUBLIC, anon, authenticated;
-SELECT cron.schedule('cerrar-directos-caducados', '*/10 * * * *', 'select public.cerrar_directos_caducados()');
+-- Los directos caducados los cierra el cron existente apagar-directos-cumplidos (cada 5 min):
+-- al poner is_live=false se dispara este mismo trigger, así que no hace falta otro job.
 
 -- Puntos del profesional que pregunta.
 CREATE OR REPLACE FUNCTION public.mis_puntos_directo()
@@ -148,25 +137,60 @@ $$;
 REVOKE ALL ON FUNCTION public.admin_anular_puntos(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.admin_anular_puntos(uuid) TO authenticated;
 
-/* COMPROBACIONES (no se han ejecutado). Lanzar con execute_sql; todo dentro de ROLLBACK.
-   Sustituir <PERFIL> por un perfil existente que no esté en directo.
-BEGIN;
-  -- 1) 10:00 -> 11:05 suma 1 apunte de 100
-  UPDATE profiles SET is_live = true, stream_url = 'https://twitch.tv/x' WHERE id = '<PERFIL>';
-  UPDATE profiles SET live_started_server = now() - interval '65 minutes' WHERE id = '<PERFIL>'; -- como postgres (sin RLS de columna)
-  UPDATE profiles SET is_live = false WHERE id = '<PERFIL>';
-  SELECT count(*), sum(puntos) FROM directo_puntos WHERE profile_id = '<PERFIL>';  -- 1, 100
-  -- OJO: el BEFORE conserva OLD en el UPDATE de arriba; para simular la hora usar
-  -- ALTER TABLE profiles DISABLE TRIGGER profiles_directo_inicio_servidor; antes y ENABLE después.
-  -- 2) otro directo esa semana no suma
-  UPDATE profiles SET is_live = true WHERE id = '<PERFIL>';
-  -- (simular 65 min igual que arriba) y cerrar:
-  UPDATE profiles SET is_live = false WHERE id = '<PERFIL>';
-  SELECT count(*) FROM directo_puntos WHERE profile_id = '<PERFIL>';  -- sigue 1
-  -- 3) directo de 30 min no suma (borrar el apunte antes de probar)
-  -- 4) live_started_at falseado 3 h atrás, cerrado a los 5 min: no suma
-  UPDATE profiles SET is_live = true, live_started_at = now() - interval '3 hours' WHERE id = '<PERFIL>';
-  UPDATE profiles SET is_live = false WHERE id = '<PERFIL>';
-  SELECT count(*) FROM directo_puntos WHERE profile_id = '<PERFIL>';  -- no sube
-ROLLBACK;
+/* COMPROBACIONES (no se han ejecutado). Lanzar con execute_sql.
+   Sustituir <PERFIL> por un perfil existente que NO esté en directo. Todo en ROLLBACK.
+   SETUP: now() es constante dentro de una transacción y el trigger BEFORE pisa
+   live_started_server con OLD, así que la hora se simula con session_replication_role=replica
+   (desactiva triggers de usuario) SOLO al fijar la hora; el cierre se hace con triggers activos.
+
+   A) Antes de fiarse de los REVOKE (sin BEGIN):
+   SELECT grantee, privilege_type FROM information_schema.column_privileges
+    WHERE table_name='profiles' AND column_name='live_started_server' AND grantee IN ('anon','authenticated');
+   SELECT grantee, privilege_type FROM information_schema.role_table_grants
+    WHERE table_name='profiles' AND table_schema='public' AND grantee IN ('anon','authenticated');
+   -- Si aparece UPDATE a nivel de tabla, el REVOKE de columna no protege; solo protege el trigger.
+
+   B) Control positivo: directo de 65 min SÍ puntúa (y 2º esa semana no).
+   BEGIN;
+     UPDATE profiles SET is_live = true, stream_url='https://twitch.tv/x' WHERE id='<PERFIL>';
+     SET LOCAL session_replication_role = replica;
+     UPDATE profiles SET live_started_server = now() - interval '65 minutes' WHERE id='<PERFIL>';
+     SET LOCAL session_replication_role = origin;
+     UPDATE profiles SET is_live = false WHERE id='<PERFIL>';
+     SELECT count(*), sum(puntos) FROM directo_puntos WHERE profile_id='<PERFIL>';  -- 1, 100
+     -- segundo directo misma semana, también de 65 min:
+     UPDATE profiles SET is_live = true WHERE id='<PERFIL>';
+     SET LOCAL session_replication_role = replica;
+     UPDATE profiles SET live_started_server = now() - interval '65 minutes' WHERE id='<PERFIL>';
+     SET LOCAL session_replication_role = origin;
+     UPDATE profiles SET is_live = false WHERE id='<PERFIL>';
+     SELECT count(*) FROM directo_puntos WHERE profile_id='<PERFIL>';  -- sigue 1
+   ROLLBACK;
+
+   C) Directo de 30 min no suma.
+   BEGIN;
+     UPDATE profiles SET is_live = true, stream_url='https://twitch.tv/x' WHERE id='<PERFIL>';
+     SET LOCAL session_replication_role = replica;
+     UPDATE profiles SET live_started_server = now() - interval '30 minutes' WHERE id='<PERFIL>';
+     SET LOCAL session_replication_role = origin;
+     UPDATE profiles SET is_live = false WHERE id='<PERFIL>';
+     SELECT count(*) FROM directo_puntos WHERE profile_id='<PERFIL>';  -- 0
+   ROLLBACK;
+
+   D) live_started_at falseado 3 h atrás, cerrado a los 5 min: no suma.
+      Mismo setup que B (hora real simulada a 5 min); el control positivo es B.
+   BEGIN;
+     UPDATE profiles SET is_live = true, stream_url='https://twitch.tv/x',
+            live_started_at = now() - interval '3 hours',
+            live_started_server = now() - interval '3 hours' WHERE id='<PERFIL>';
+     -- el trigger pisa live_started_server con now(): comprobarlo
+     SELECT live_started_server >= now() - interval '1 second' FROM profiles WHERE id='<PERFIL>'; -- true
+     UPDATE profiles SET is_live = false WHERE id='<PERFIL>';
+     SELECT count(*) FROM directo_puntos WHERE profile_id='<PERFIL>';  -- 0
+   ROLLBACK;
+
+   E) Caducidad: el cron existente hace is_live=false donde live_ends_at < now(); eso dispara
+      el trigger igual que el cierre manual (probar con B poniendo live_ends_at en el pasado).
+   F) admin_apagar_directo no puntúa: repetir B pero cerrando con
+      select admin_apagar_directo('<PERFIL>') con un JWT admin -> 0 apuntes.
 */
