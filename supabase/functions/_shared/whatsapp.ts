@@ -186,6 +186,11 @@ export async function enviarWhatsAppCliente(
     if (error) return { enviado: false, motivo: 'sin_datos' };
     if (count) return { enviado: false, motivo: 'ya_enviado' };
 
+    // "Darme de baja de todo" (whatsapp_activo = false) también vale para el cliente.
+    const { data: pref } = await admin.from('alert_preferences')
+      .select('whatsapp_activo').eq('user_id', aviso.user_id).maybeSingle();
+    if (pref?.whatsapp_activo === false) return { enviado: false, motivo: 'sin_optin' };
+
     const { data: priv } = await admin.from('profile_private_data')
       .select('phone').eq('user_id', aviso.user_id).maybeSingle();
     const telefono = normalizarTelefono(priv?.phone);
