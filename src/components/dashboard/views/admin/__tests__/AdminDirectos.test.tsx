@@ -1,33 +1,70 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 
-const h = vi.hoisted(() => ({ directos: [] as unknown[], recargar: vi.fn(), update: vi.fn(), eq: vi.fn(), filas: [{ id: 'p1' }] as unknown[], ok: vi.fn(), mal: vi.fn() }));
+type Respuesta = { data: unknown; error: { message: string } | null };
+const h = vi.hoisted(() => ({
+  directos: [] as unknown[], recargar: vi.fn(), rpc: vi.fn(), ok: vi.fn(), mal: vi.fn(),
+  pendientes: [] as unknown[], entrega: 'premium_aplicado' as string, apagarError: null as { message: string } | null,
+}));
 vi.mock('@/hooks/useDirectoAhora', () => ({ useDirectoAhora: () => ({ directos: h.directos, recargar: h.recargar }) }));
 vi.mock('sonner', () => ({ toast: { success: h.ok, error: h.mal } }));
-vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: () => ({ update: (v: unknown) => { h.update(v); return { eq: (k: string, id: string) => { h.eq(k, id); return { select: async () => ({ data: h.filas, error: null }) }; } }; } }) } }));
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: {
+    rpc: async (nombre: string, args?: unknown): Promise<Respuesta> => {
+      h.rpc(nombre, args);
+      if (nombre === 'admin_regalos_pendientes') return { data: h.pendientes, error: null };
+      if (nombre === 'admin_entregar_regalo_directo') return { data: h.entrega, error: null };
+      if (nombre === 'admin_apagar_directo') return { data: null, error: h.apagarError };
+      return { data: null, error: null };
+    },
+  },
+}));
 import AdminDirectos from '../AdminDirectos';
 
 const d = { id: 'p1', user_id: 'u1', display_name: 'DJ Prueba', live_started_at: '2026-12-08T18:00:00Z', live_ends_at: '2026-12-08T20:00:00Z' };
-beforeEach(() => { vi.clearAllMocks(); h.directos = [d]; h.filas = [{ id: 'p1' }]; });
+const pend = { profile_id: 'p9', user_id: 'u9', display_name: 'DJ Rey', total: 1000 };
+beforeEach(() => { vi.clearAllMocks(); h.directos = [d]; h.pendientes = []; h.entrega = 'premium_aplicado'; h.apagarError = null; });
 
 describe('AdminDirectos', () => {
-  it('sin directos no pinta nada', () => {
+  it('sin directos ni regalos pendientes no pinta nada', async () => {
     h.directos = [];
-    expect(render(<AdminDirectos />).container.innerHTML).toBe('');
+    const { container } = render(<AdminDirectos />);
+    await waitFor(() => expect(h.rpc).toHaveBeenCalledWith('admin_regalos_pendientes', undefined));
+    expect(container.innerHTML).toBe('');
   });
-  it('apaga solo el perfil elegido', async () => {
+  it('apaga el directo elegido por rpc', async () => {
     render(<AdminDirectos />);
     fireEvent.click(screen.getByText('Apagar directo'));
     await waitFor(() => expect(h.recargar).toHaveBeenCalled());
-    expect(h.update).toHaveBeenCalledWith({ is_live: false, live_started_at: null });
-    expect(h.eq).toHaveBeenCalledWith('id', 'p1');
+    expect(h.rpc).toHaveBeenCalledWith('admin_apagar_directo', { p_profile: 'p1' });
     expect(h.ok).toHaveBeenCalled();
   });
-  it('si no cambia ninguna fila, avisa del fallo', async () => {
-    h.filas = [];
+  it('si el rpc falla, avisa del fallo', async () => {
+    h.apagarError = { message: 'Solo admin' };
     render(<AdminDirectos />);
     fireEvent.click(screen.getByText('Apagar directo'));
     await waitFor(() => expect(h.mal).toHaveBeenCalled());
     expect(h.ok).not.toHaveBeenCalled();
+    expect(h.recargar).not.toHaveBeenCalled();
+  });
+  it('lista los regalos pendientes aunque no haya directos', async () => {
+    h.directos = []; h.pendientes = [pend];
+    render(<AdminDirectos />);
+    expect(await screen.findByText('Regalos pendientes')).toBeTruthy();
+    expect(screen.getByText('DJ Rey')).toBeTruthy();
+    expect(screen.getByText(/1000/)).toBeTruthy();
+    expect(screen.queryByText('Apagar directo')).toBeNull();
+  });
+  it.each([
+    ['ya_premium_aplicar_en_stripe', /Stripe/],
+    ['premium_aplicado', /2 meses de Premium/],
+    ['descuento_anual', /plan anual/],
+  ])('al entregar con resultado %s avisa lo que hay que hacer', async (resultado, texto) => {
+    h.pendientes = [pend]; h.entrega = resultado;
+    render(<AdminDirectos />);
+    fireEvent.click(await screen.findByText('Entregar regalo'));
+    await waitFor(() => expect(h.ok).toHaveBeenCalled());
+    expect(h.rpc).toHaveBeenCalledWith('admin_entregar_regalo_directo', { p_profile: 'p9' });
+    expect(String(h.ok.mock.calls[0][0])).toMatch(texto);
   });
 });

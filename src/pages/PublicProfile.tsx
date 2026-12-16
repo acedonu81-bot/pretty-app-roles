@@ -15,6 +15,7 @@ import CondicionesPublicas from '@/components/CondicionesPublicas';
 import { parseStreamUrl, resolveHearthisProfile, resolveHearthisTrack } from '@/lib/streaming';
 import SetCard from '@/components/SetCard';
 import SetFilaArtista from '@/components/SetFilaArtista';
+import InsigniaReyDirecto from '@/components/directo/InsigniaReyDirecto';
 import BloqueDirectoFicha, { PildoraHeroDirecto } from '@/components/directo/BloqueDirectoFicha';
 import { useDirectoAhora } from '@/hooks/useDirectoAhora';
 import PestanasPerfilDJ, { ContadoresDJ, PanelPerfilDJ, type PestanaDJ } from '@/components/PestanasPerfilDJ';
@@ -152,6 +153,7 @@ interface SupabaseProfile {
   genres: string[] | null;
   is_live: boolean;
   is_verified: boolean;
+  rey_directo?: boolean | null;
   is_seed: boolean;
   is_flash_active: boolean;
   subscription_tier: string;
@@ -304,7 +306,7 @@ const PublicProfile = () => {
 
     const query = isUUID
       ? supabase.from('profiles')
-          .select('id, google_review_url, user_id, display_name, role, specialty, zone, bio, photo_url, hourly_rate, created_at, genres, is_live, is_verified, is_seed, is_flash_active, subscription_tier, stream_url, instagram, tiktok, facebook, audio_embed_url, audio_session_urls, portfolio_urls, offers_classes, class_styles, rental_equipment, class_price, seeking_dance_partner, dance_level, dance_role, min_hours, overtime_after_hours, overtime_surcharge_pct, night_surcharge_pct, holiday_surcharge_pct, payment_days_max, travel_free_km, travel_fee, languages, excluded_services, uniform_provided_by, available_weekdays, min_notice_hours, conditions_note, response_bucket, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km')
+          .select('id, google_review_url, user_id, display_name, role, specialty, zone, bio, photo_url, hourly_rate, created_at, genres, is_live, is_verified, rey_directo, is_seed, is_flash_active, subscription_tier, stream_url, instagram, tiktok, facebook, audio_embed_url, audio_session_urls, portfolio_urls, offers_classes, class_styles, rental_equipment, class_price, seeking_dance_partner, dance_level, dance_role, min_hours, overtime_after_hours, overtime_surcharge_pct, night_surcharge_pct, holiday_surcharge_pct, payment_days_max, travel_free_km, travel_fee, languages, excluded_services, uniform_provided_by, available_weekdays, min_notice_hours, conditions_note, response_bucket, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km')
           .eq('user_id', slug)
           // Un mismo user_id puede tener varios perfiles (varios roles, ej.
           // food-truck + empresario): .maybeSingle() con 2+ filas devuelve
@@ -321,7 +323,7 @@ const PublicProfile = () => {
             return { data: elegido, error };
           })
       : supabase.from('profiles')
-          .select('id, google_review_url, user_id, display_name, role, specialty, zone, bio, photo_url, hourly_rate, created_at, genres, is_live, is_verified, is_seed, is_flash_active, subscription_tier, stream_url, instagram, tiktok, facebook, audio_embed_url, audio_session_urls, portfolio_urls, offers_classes, class_styles, rental_equipment, class_price, seeking_dance_partner, dance_level, dance_role, min_hours, overtime_after_hours, overtime_surcharge_pct, night_surcharge_pct, holiday_surcharge_pct, payment_days_max, travel_free_km, travel_fee, languages, excluded_services, uniform_provided_by, available_weekdays, min_notice_hours, conditions_note, response_bucket, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km')
+          .select('id, google_review_url, user_id, display_name, role, specialty, zone, bio, photo_url, hourly_rate, created_at, genres, is_live, is_verified, rey_directo, is_seed, is_flash_active, subscription_tier, stream_url, instagram, tiktok, facebook, audio_embed_url, audio_session_urls, portfolio_urls, offers_classes, class_styles, rental_equipment, class_price, seeking_dance_partner, dance_level, dance_role, min_hours, overtime_after_hours, overtime_surcharge_pct, night_surcharge_pct, holiday_surcharge_pct, payment_days_max, travel_free_km, travel_fee, languages, excluded_services, uniform_provided_by, available_weekdays, min_notice_hours, conditions_note, response_bucket, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km')
           .not('display_name', 'is', null)
           .then(({ data, error }) => {
             // ILIKE no entiende acentos/e\u00f1es (slug.replace('-','%') nunca
@@ -697,6 +699,7 @@ const PublicProfile = () => {
                     <BadgeCheck size={12} /> Verificado por XPEAK
                   </span>
                 )}
+                <InsigniaReyDirecto rey={sbProfile?.rey_directo} />
                 <PildoraHeroDirecto userId={sbProfile?.user_id} />
                 {seoReviews.length > 0 && (
                   <span className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full"
@@ -1021,6 +1024,7 @@ const PublicProfile = () => {
                     <BadgeCheck size={12} /> Verificado por XPEAK
                   </span>
                 )}
+                <InsigniaReyDirecto rey={sbProfile?.rey_directo} />
                 <PildoraHeroDirecto userId={sbProfile?.user_id} />
                 {seoReviews.length > 0 && (
                   <span className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full"

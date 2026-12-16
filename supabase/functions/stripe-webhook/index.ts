@@ -33,6 +33,20 @@ const db: DbStripe = {
   async ponerTierEnPerfiles(userId, tier) {
     const { error } = await admin.from('profiles').update({ subscription_tier: tier }).eq('user_id', userId);
     if (error) throw error;
+    // Quien empieza a pagar durante un regalo de Premium no debe bajar de plan al caducar el regalo.
+    // Best effort: un fallo aquí nunca rompe el webhook.
+    if (tier !== 'free') {
+      try {
+        const { data: perfiles } = await admin.from('profiles').select('id').eq('user_id', userId);
+        const ids = (perfiles ?? []).map((p: { id: string }) => p.id);
+        if (ids.length) {
+          const { error: errRegalo } = await admin.from('premium_regalos').delete().in('profile_id', ids);
+          if (errRegalo) console.error('premium_regalos: no se pudo borrar', errRegalo.message);
+        }
+      } catch (e) {
+        console.error('premium_regalos: fallo al limpiar', e);
+      }
+    }
   },
 };
 
