@@ -146,15 +146,14 @@ describe('Solicitud directa a un profesional', () => {
 
 // 14 dic 2026: lo que se escribe queda guardado aunque no se llegue a enviar.
 describe('Borrador sin enviar', () => {
-  it('guarda lo escrito sin pulsar el botón y lo avisa en el formulario', async () => {
+  it('guarda lo escrito sin pulsar el botón y no lo avisa en el formulario', async () => {
     guardarBorrador.mockClear();
     render(<ParticularRequestModal onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: 'Cumpleaños', date: '2099-01-10' }} />);
     fireEvent.change(screen.getByPlaceholderText('tu@email.com'), { target: { value: 'prueba@example.invalid' } });
     await new Promise(r => setTimeout(r, 900));
     expect(guardarBorrador).toHaveBeenLastCalledWith(expect.objectContaining({ email: 'prueba@example.invalid' }), false);
-    // Pequeño y debajo de los campos (decisión de Daniel: arriba espantaba).
-    const aviso = screen.getByText(/aunque no lo envíes/);
-    expect(aviso.compareDocumentPosition(screen.getByPlaceholderText('Nombre')) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+    // 16 dic 2026: Daniel quitó el aviso del formulario; la privacidad lo sigue explicando.
+    expect(screen.queryByText(/aunque no lo envíes/)).toBeNull();
   });
 
   it('abrir sin escribir nada no guarda', async () => {
