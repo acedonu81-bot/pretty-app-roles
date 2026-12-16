@@ -21,4 +21,22 @@ describe('usePuntosDirecto', () => {
     await waitFor(() => expect(result.current.cargado).toBe(true));
     expect(result.current).toEqual({ total: 0, pendiente: false, cargado: true });
   });
+  it('array vacío: valores por defecto', async () => {
+    rpc.mockResolvedValue({ data: [], error: null });
+    const { result } = renderHook(() => usePuntosDirecto());
+    await waitFor(() => expect(result.current.cargado).toBe(true));
+    expect(result.current).toEqual({ total: 0, pendiente: false, cargado: true });
+  });
+  it('rpc que lanza: mismo respaldo, sin lanzar', async () => {
+    rpc.mockRejectedValue(new Error('red'));
+    const { result } = renderHook(() => usePuntosDirecto());
+    await waitFor(() => expect(result.current.cargado).toBe(true));
+    expect(result.current).toEqual({ total: 0, pendiente: false, cargado: true });
+  });
+  it('pendiente true se respeta', async () => {
+    rpc.mockResolvedValue({ data: [{ total: 100, meta: 1000, pendiente: true }], error: null });
+    const { result } = renderHook(() => usePuntosDirecto());
+    await waitFor(() => expect(result.current.cargado).toBe(true));
+    expect(result.current).toEqual({ total: 100, pendiente: true, cargado: true });
+  });
 });
