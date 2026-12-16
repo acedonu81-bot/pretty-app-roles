@@ -446,9 +446,17 @@ async function cuentaParticular(admin: any, d: Datos): Promise<{ userId: string 
   // por ahí (send-push → enviarWhatsApp). Elegirlo en el formulario es su consentimiento.
   if (userId && telefono && d.canal === 'whatsapp') {
     try {
-      await admin.from('alert_preferences').upsert(
-        { user_id: userId, whatsapp_phone: telefono, whatsapp_activo: true, whatsapp_optin_at: new Date().toISOString() },
-        { onConflict: 'user_id' });
+      // Nunca se pisa un WhatsApp ya guardado ni se toca una cuenta de profesional: el formulario
+      // lo puede mandar cualquiera con el correo de otro. Solo cuentas de particular sin número.
+      const [{ data: perfil }, { data: previo }] = await Promise.all([
+        admin.from('profiles').select('role').eq('user_id', userId).maybeSingle(),
+        admin.from('alert_preferences').select('whatsapp_phone').eq('user_id', userId).maybeSingle(),
+      ]);
+      if ((perfil?.role === 'pending' || perfil?.role === 'particular') && !previo?.whatsapp_phone) {
+        await admin.from('alert_preferences').upsert(
+          { user_id: userId, whatsapp_phone: telefono, whatsapp_activo: true, whatsapp_optin_at: new Date().toISOString() },
+          { onConflict: 'user_id' });
+      }
     } catch (e) { console.warn('[particular-solicitud] opt-in WhatsApp no guardado', e); }
   }
   if (userId && telefono) {
