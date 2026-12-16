@@ -498,9 +498,8 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
       if (!ok) { logAsistente('guardado_error'); setSavingQuick(false); return; }
     }
     setSavingQuick(false);
-    // Madrid: tras guardar, directo al pago de Profesional. En la app nativa no se
-    // vende (Apple), así que ahí solo se guarda el teléfono.
-    if (entraPagando && cobrosActivos() && !isNative) {
+    // Madrid: tras guardar, directo al pago de Profesional.
+    if (entraPagando && cobrosActivos()) {
       track('alta_madrid_ir_a_pago');
       if (user) localStorage.setItem(`xpeak_onboarded_${user.id}`, '1');
       await iniciarPago('starter', 'mensual');
@@ -1004,7 +1003,7 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
                   color: canContinue ? '#000' : '#666',
                   cursor: canContinue ? 'pointer' : 'not-allowed',
                 }}>
-                {savingQuick ? 'Guardando...' : (canContinue && entraPagando && cobrosActivos() && !isNative ? 'Guardar y elegir mi plan' : missingLabel)} <ChevronRight size={15} />
+                {savingQuick ? 'Guardando...' : (canContinue && entraPagando && cobrosActivos() ? 'Guardar y elegir mi plan' : missingLabel)} <ChevronRight size={15} />
               </button>
             );
           })()}
@@ -1034,11 +1033,15 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
               tapa todo el panel y solo el paso final del organizador tenía
               "Lo haré después"; quien no quería subir foto ahora no podía ni
               mirar el panel. El aviso de perfil incompleto sigue ahí. */}
-          <button type="button" onClick={markDone}
-            className="w-full mt-1 min-h-[44px] text-sm font-semibold"
-            style={{ color: '#4b5563' }}>
-            Lo haré después
-          </button>
+          {/* Sin salida para DJ y disco móvil de Madrid, ni mientras no hayan elegido
+              ciudad (16 dic 2026): quien entra está dispuesto a mostrar su trabajo. */}
+          {!entraPagando && !((selectedRole === 'dj' || selectedRole === 'disco-movil') && !effectiveCity) && (
+            <button type="button" onClick={markDone}
+              className="w-full mt-1 min-h-[44px] text-sm font-semibold"
+              style={{ color: '#4b5563' }}>
+              Lo haré después
+            </button>
+          )}
         </div>
       </motion.div>
     </div>
