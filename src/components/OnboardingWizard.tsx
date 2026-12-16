@@ -357,8 +357,14 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
   // Embudo del alta de pago en Madrid (analítica propia, prefijo plan_base_): cuántos llegan
   // al aviso, cuántos van al pago y, en Mi plan, cuántos vuelven pagados o cancelados.
   const vistoMadrid = useRef(false);
+  const planesRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (entraPagando && !vistoMadrid.current) { vistoMadrid.current = true; track('plan_base_alta_madrid', { paso: 'visto' }); }
+    if (entraPagando && !vistoMadrid.current) {
+      vistoMadrid.current = true;
+      track('plan_base_alta_madrid', { paso: 'visto' });
+      // Los planes salen justo al elegir Madrid: la pantalla baja sola hasta ellos.
+      setTimeout(() => planesRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }), 300);
+    }
   }, [entraPagando]);
   // Bio obligatoria desde el alta (13 sep 2026): sin esto, 6 de los últimos
   // 10 perfiles publicados tenían bio vacía — la ficha se lee como anuncio
@@ -836,23 +842,7 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
                   </div>
 
                   {entraPagando && (
-                    <div className="px-1">
-                      <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>Tu teléfono</p>
-                      <input
-                        type="tel"
-                        value={telefono}
-                        onChange={e => setTelefono(e.target.value)}
-                        placeholder="+34 600 000 000"
-                        maxLength={20}
-                        className="w-full px-3 py-3 rounded-xl text-xs font-semibold outline-none"
-                        style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.1)', color: '#111' }}
-                      />
-                      <p className="text-[0.7rem] mt-1" style={{ color: '#555' }}>Solo lo vemos nosotros, para avisarte de trabajos. No se publica en tu perfil.</p>
-                    </div>
-                  )}
-
-                  {entraPagando && (
-                    <div className="px-1">
+                    <div className="px-1" ref={planesRef}>
                       <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>Elige tu plan <span className="font-normal" style={{ color: '#555' }}>(sin permanencia, IVA incluido)</span></p>
                       <div className="space-y-2">
                         {([['starter', '6,99'], ['business', '14,99']] as [Plan, string][]).map(([plan, precio]) => {
@@ -881,6 +871,22 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
                         onClick={() => track('plan_base_alta_ver_planes', { origen: 'madrid_alta' })}>
                         Ver todo lo que incluye cada plan, y el pago anual
                       </a>
+                    </div>
+                  )}
+
+                  {entraPagando && (
+                    <div className="px-1">
+                      <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>Tu teléfono</p>
+                      <input
+                        type="tel"
+                        value={telefono}
+                        onChange={e => setTelefono(e.target.value)}
+                        placeholder="+34 600 000 000"
+                        maxLength={20}
+                        className="w-full px-3 py-3 rounded-xl text-xs font-semibold outline-none"
+                        style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.1)', color: '#111' }}
+                      />
+                      <p className="text-[0.7rem] mt-1" style={{ color: '#555' }}>Solo lo vemos nosotros, para avisarte de trabajos. No se publica en tu perfil.</p>
                     </div>
                   )}
 
@@ -1064,10 +1070,12 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
               {/* Nivel base sin ofertas ni respuestas a clientes (2 dic 2026). */}
               {entraPagando ? 'En Madrid, DJs y discos móviles entran con un plan. Al guardar te llevamos al pago seguro de Stripe; cancelas cuando quieras.' : 'Empiezas con el nivel base: perfil y 6 fotos. No pagas nada ahora; para apuntarte a ofertas y contestar a clientes necesitas un plan (Profesional, desde 6,99 €/mes).'}{' '}
               {esBlackFriday() && !isNative && <strong>Black Friday hasta el 30 nov: 35 % menos el primer año del plan anual.{' '}</strong>}
-              <a href="/precios" target="_blank" rel="noopener noreferrer" className="font-bold underline"
-                onClick={() => track('plan_base_alta_ver_planes')}>
-                Ver planes
-              </a>
+              {!entraPagando && (
+                <a href="/precios" target="_blank" rel="noopener noreferrer" className="font-bold underline"
+                  onClick={() => track('plan_base_alta_ver_planes')}>
+                  Ver planes
+                </a>
+              )}
             </p>
           )}
           {/* Salida en todos los pasos (auditoría 15 oct 2026): el asistente
