@@ -186,10 +186,10 @@ const SubscriptionView = () => {
 
   useEffect(() => {
     if (!vuelta) return;
-    track('plan_base_vuelta_pago', { resultado: vuelta });
     const url = new URL(window.location.href);
     url.searchParams.delete('pago');
     window.history.replaceState(window.history.state, '', url.toString());
+    try { track('plan_base_vuelta_pago', { resultado: vuelta }); } catch { /* la analítica nunca bloquea el aviso */ }
     const fin = setTimeout(() => setVuelta(null), 15000);
     return () => clearTimeout(fin);
   }, [vuelta]);

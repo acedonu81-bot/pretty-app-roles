@@ -18,6 +18,7 @@ import { normalizarInstagram, esUsuarioInstagram } from '@/lib/instagramUsuario'
 import { ciudadInicial } from '@/lib/ciudadAsistente';
 import { cobrosActivos, iniciarPago } from '@/lib/pagos';
 import { altaEntraPagando, telefonoValido } from '@/lib/altaDePagoMadrid';
+import { listaVentajas, oficiosDe, NOMBRE_PLAN, type Plan } from '@/lib/ventajasPlan';
 import { esBlackFriday } from '@/lib/subscriptions';
 import { isNative } from '@/lib/capacitor';
 import { track } from '@/lib/track';
@@ -351,6 +352,7 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
   const [hourlyRate, setHourlyRate] = useState('');
   // DJ o disco móvil de Madrid: entra pagando y deja su teléfono (16 dic 2026).
   const [telefono, setTelefono] = useState('');
+  const [planElegido, setPlanElegido] = useState<Plan>('starter');
   const entraPagando = altaEntraPagando(selectedRole, effectiveCity);
   // Embudo del alta de pago en Madrid (analítica propia, prefijo plan_base_): cuántos llegan
   // al aviso, cuántos van al pago y, en Mi plan, cuántos vuelven pagados o cancelados.
@@ -506,9 +508,9 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
     setSavingQuick(false);
     // Madrid: tras guardar, directo al pago de Profesional.
     if (entraPagando && cobrosActivos()) {
-      track('plan_base_alta_madrid', { paso: 'ir_a_pago' });
+      track('plan_base_alta_madrid', { paso: 'ir_a_pago', plan: planElegido });
       if (user) localStorage.setItem(`xpeak_onboarded_${user.id}`, '1');
-      await iniciarPago('starter', 'mensual');
+      await iniciarPago(planElegido, 'mensual');
       return;
     }
     if (markDone()) return;
@@ -849,6 +851,39 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
                     </div>
                   )}
 
+                  {entraPagando && (
+                    <div className="px-1">
+                      <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>Elige tu plan <span className="font-normal" style={{ color: '#555' }}>(sin permanencia, IVA incluido)</span></p>
+                      <div className="space-y-2">
+                        {([['starter', '6,99'], ['business', '14,99']] as [Plan, string][]).map(([plan, precio]) => {
+                          const activo = planElegido === plan;
+                          const ventajas = listaVentajas(plan, oficiosDe([selectedRole]), { cobros: true }).slice(0, plan === 'starter' ? 5 : 6);
+                          return (
+                            <button key={plan} type="button" onClick={() => setPlanElegido(plan)} aria-pressed={activo}
+                              className="w-full text-left rounded-xl p-3 transition-all"
+                              style={{ background: activo ? 'rgba(212,175,55,0.12)' : 'rgba(0,0,0,0.03)', border: activo ? '2px solid #B8941E' : '1px solid rgba(0,0,0,0.12)' }}>
+                              <div className="flex items-baseline justify-between mb-1.5">
+                                <span className="text-sm font-black" style={{ color: '#111' }}>{NOMBRE_PLAN[plan]}</span>
+                                <span className="text-sm font-black" style={{ color: '#111' }}>{precio} €<span className="text-xs font-semibold" style={{ color: '#555' }}>/mes</span></span>
+                              </div>
+                              <ul className="space-y-1">
+                                {ventajas.map(v => (
+                                  <li key={v} className="flex gap-1.5 text-[0.75rem] leading-snug" style={{ color: '#222' }}>
+                                    <CheckCircle size={13} className="flex-shrink-0 mt-0.5" style={{ color: '#16a34a' }} />{v}
+                                  </li>
+                                ))}
+                              </ul>
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <a href="/precios" target="_blank" rel="noopener noreferrer" className="inline-block mt-1.5 text-xs font-bold underline" style={{ color: '#222' }}
+                        onClick={() => track('plan_base_alta_ver_planes', { origen: 'madrid_alta' })}>
+                        Ver todo lo que incluye cada plan, y el pago anual
+                      </a>
+                    </div>
+                  )}
+
                   <div className="px-1">
                     <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>{selectedRole === 'alquiler' ? 'Tu precio por día' : selectedRole === 'food-truck' ? 'Tu precio por evento (desde)' : 'Tu tarifa por hora'} <span className="font-normal" style={{ color: '#888' }}>(opcional)</span></p>
                     <div className="relative">
@@ -1009,7 +1044,7 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
                   color: canContinue ? '#000' : '#666',
                   cursor: canContinue ? 'pointer' : 'not-allowed',
                 }}>
-                {savingQuick ? 'Guardando...' : (canContinue && entraPagando && cobrosActivos() ? 'Guardar y elegir mi plan' : missingLabel)} <ChevronRight size={15} />
+                {savingQuick ? 'Guardando...' : (canContinue && entraPagando && cobrosActivos() ? `Guardar y pagar ${NOMBRE_PLAN[planElegido]}` : missingLabel)} <ChevronRight size={15} />
               </button>
             );
           })()}
@@ -1027,7 +1062,7 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
           {step === 1 && selectedRole !== 'empresario' && cobrosActivos() && (
             <p className="text-center text-xs leading-snug mt-2" style={{ color: '#4b5563' }}>
               {/* Nivel base sin ofertas ni respuestas a clientes (2 dic 2026). */}
-              {entraPagando ? 'En Madrid, DJs y discos móviles entran con un plan (Profesional, desde 6,99 €/mes, sin permanencia). Al guardar te llevamos al pago.' : 'Empiezas con el nivel base: perfil y 6 fotos. No pagas nada ahora; para apuntarte a ofertas y contestar a clientes necesitas un plan (Profesional, desde 6,99 €/mes).'}{' '}
+              {entraPagando ? 'En Madrid, DJs y discos móviles entran con un plan. Al guardar te llevamos al pago seguro de Stripe; cancelas cuando quieras.' : 'Empiezas con el nivel base: perfil y 6 fotos. No pagas nada ahora; para apuntarte a ofertas y contestar a clientes necesitas un plan (Profesional, desde 6,99 €/mes).'}{' '}
               {esBlackFriday() && !isNative && <strong>Black Friday hasta el 30 nov: 35 % menos el primer año del plan anual.{' '}</strong>}
               <a href="/precios" target="_blank" rel="noopener noreferrer" className="font-bold underline"
                 onClick={() => track('plan_base_alta_ver_planes')}>
