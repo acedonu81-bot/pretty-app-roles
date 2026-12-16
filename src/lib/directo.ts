@@ -1,4 +1,6 @@
 import { asegurarPuesto } from './podio';
+import { parseStreamUrl } from './streaming';
+import type { DirectoActivo } from '@/hooks/useDirectoAhora';
 // Directos de XPEAK (20 nov 2026): cualquier profesional puede emitir por
 // Twitch (o YouTube) y XPEAK incrusta el reproductor. Hearthis (21 nov) no se puede
 // incrustar (X-Frame-Options), así que su ficha muestra un botón que abre el directo allí. No hay API de Twitch:
@@ -90,4 +92,26 @@ export function subirEnDirecto<T>(lista: T[], idDe: (x: T) => string | null | un
     k++;
   }
   return r;
+}
+
+/** Directo con vídeo incrustable (Twitch o YouTube). Hearthis queda fuera: no se puede incrustar. */
+const esDirectoDeVideo = (d: DirectoActivo): boolean => {
+  const url = normalizarEnlaceDirecto(d.stream_url);
+  if (!enlaceDirectoValido(url)) return false;
+  const tipo = parseStreamUrl(url)?.type;
+  return tipo === 'Twitch' || tipo === 'YouTube';
+};
+
+/** Directo que manda en la cabecera de la portada: el de más espectadores (clave = user_id del
+ *  perfil, que es lo que guarda live_sessions.streamer_id); a igualdad, el que empezó antes. */
+export function elegirDirectoPortada(directos: DirectoActivo[], espectadores: Record<string, number>): DirectoActivo | null {
+  let mejor: DirectoActivo | null = null;
+  for (const d of directos) {
+    if (!esDirectoDeVideo(d)) continue;
+    if (!mejor) { mejor = d; continue; }
+    const a = espectadores[d.user_id] ?? 0;
+    const b = espectadores[mejor.user_id] ?? 0;
+    if (a > b || (a === b && Date.parse(d.live_started_at) < Date.parse(mejor.live_started_at))) mejor = d;
+  }
+  return mejor;
 }

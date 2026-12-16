@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import { directoVigente, enlaceDirectoValido, normalizarEnlaceDirecto, puedeHacerDirecto, finDirecto, subirEnDirecto } from './directo';
+import { directoVigente, enlaceDirectoValido, normalizarEnlaceDirecto, puedeHacerDirecto, finDirecto, subirEnDirecto, elegirDirectoPortada } from './directo';
 import { fijarDestacadosDj, LUCERAL_ID } from './podio';
 import { GANADOR_CONCURSO_ID } from './concursoMadrid';
 
@@ -141,5 +141,29 @@ describe('subirEnDirecto', () => {
     expect(r.indexOf(GANADOR_CONCURSO_ID)).toBe(4);
     expect(r.indexOf(LUCERAL_ID)).toBe(5);
     expect(subirEnDirecto(base, idDe, new Set())).toEqual(base);
+  });
+});
+
+describe('elegirDirectoPortada', () => {
+  const d = (user_id: string, stream_url: string, live_started_at: string) => ({
+    id: user_id, user_id, display_name: user_id, role: 'dj', zone: null, photo_url: null, stream_title: null,
+    stream_url, live_started_at, live_ends_at: '2026-12-16T23:00:00Z',
+  });
+  const tw1 = d('a', 'https://twitch.tv/a', '2026-12-16T20:00:00Z');
+  const yt = d('b', 'https://www.youtube.com/watch?v=abcdefghijk', '2026-12-16T19:00:00Z');
+  const hh = d('h', 'https://hearthis.at/canal', '2026-12-16T18:00:00Z');
+  it('ignora Hearthis', () => {
+    expect(elegirDirectoPortada([hh], { h: 99 })).toBeNull();
+    expect(elegirDirectoPortada([hh, tw1], { h: 99 })?.user_id).toBe('a');
+  });
+  it('gana el de mas espectadores', () => {
+    expect(elegirDirectoPortada([tw1, yt], { a: 5, b: 2 })?.user_id).toBe('a');
+    expect(elegirDirectoPortada([tw1, yt], { a: 1, b: 2 })?.user_id).toBe('b');
+  });
+  it('empate: el que empezo antes', () => {
+    expect(elegirDirectoPortada([tw1, yt], {})?.user_id).toBe('b');
+  });
+  it('vacio: null', () => {
+    expect(elegirDirectoPortada([], {})).toBeNull();
   });
 });
