@@ -325,7 +325,7 @@ serve(async (req) => {
     // reparto y mensajes directos a un profesional (estos no escriben en flash_bookings).
     const desde = new Date(Date.now() - 3600_000).toISOString();
     const [{ count: filas }, { count: directos }] = await Promise.all([
-      admin.from('flash_bookings').select('id', { count: 'exact', head: true }).eq('source', 'particular').gte('created_at', desde),
+      admin.from('flash_bookings').select('id', { count: 'exact', head: true }).eq('source', 'particular').not('professional_name', 'like', 'Directa a %').gte('created_at', desde),
       admin.from('messages').select('id', { count: 'exact', head: true }).like('content', `${PREFIJO_DIRECTA}%`).gte('created_at', desde),
     ]);
     if ((filas ?? 0) + (directos ?? 0) < MAX_DIRECTOS_SIN_CONFIRMAR_HORA && await esCorreoNuevo(admin, d)) {
@@ -766,6 +766,22 @@ async function enviarDirecta(admin: any, d: Datos, sinConfirmar = false): Promis
   if (errMsg) { console.error('[particular-solicitud] mensaje:', errMsg); return json({ error: 'No se pudo registrar la solicitud' }, 500); }
   // Si alguno había borrado ese chat, vuelve a aparecer con el mensaje nuevo.
   await admin.from('conversations').update({ last_message_at: new Date().toISOString(), deleted_by_a: false, deleted_by_b: false }).eq('id', conv.id);
+
+  // 16 dic 2026: además del chat, queda una fila para que se vea movimiento en "Movimiento
+  // reciente" y los del oficio se puedan apuntar. Va como lead general, sin profesional
+  // asignado (el mismo formato que el reparto sin destinatarios): no entra en el reparto,
+  // la comparativa ni los avisos al profesional. Si falla, la solicitud sigue: ya está en el chat.
+  const extrasFila = [d.budget && `Presupuesto: ${d.budget}`, d.message && ocultarContacto(d.message)].filter(Boolean).join(' · ');
+  const detalleFila = (d.personas && d.horario ? `[Personas: ${d.personas}] [Horario: ${d.horario}] ` : '')
+    + (d.musica ? `[Música: ${d.musica.split('|').join(', ')}] ` : '');
+  const { error: errFila } = await admin.from('flash_bookings').insert({
+    requester_name: d.name, requester_contact: d.email,
+    event_date: d.date || 'Por confirmar', event_location: d.location,
+    status: 'pending', created_by: userId, source: 'particular',
+    professional_name: `Directa a ${pro.display_name}: ${d.service}`, professional_role: 'general', professional_user_id: null,
+    event_description: `${detalleFila}[Particular] [${d.eventType}] [${d.service}] ${extrasFila}`.trim(),
+  });
+  if (errFila) console.warn('[particular-solicitud] fila de movimiento no guardada', errFila);
 
   let instagram: string | null = null;
   try {
