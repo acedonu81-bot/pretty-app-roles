@@ -41,8 +41,18 @@ describe('OnboardingWizard', () => {
     expect(localStorage.getItem('xpeak_onboarded_u1')).toBe('1');
   });
 
-  it('con oficio guardado salta a foto y ciudad, y sigue la salida', async () => {
+  it('DJ o disco móvil de Madrid no tienen "Lo haré después" (16 dic 2026)', async () => {
     estado.role = 'dj';
+    estado.zone = 'Madrid';
+    montar();
+    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    expect(screen.queryByRole('button', { name: 'Lo haré después' })).toBeNull();
+    expect(screen.getByPlaceholderText('+34 600 000 000')).toBeTruthy();
+    estado.zone = 'España';
+  });
+
+  it('con oficio guardado salta a foto y ciudad, y sigue la salida', async () => {
+    estado.role = 'mago';
     const onClose = montar();
     expect(await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 })).toBeTruthy();
     await waitFor(() => expect(screen.queryByText('¿Cuál es tu perfil?')).toBeNull());
