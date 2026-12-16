@@ -7,7 +7,7 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc: (...a: unkno
 import { usePuntosDirecto } from './usePuntosDirecto';
 
 describe('usePuntosDirecto', () => {
-  beforeEach(() => rpc.mockReset());
+  beforeEach(() => { rpc.mockReset(); });
   it('lee la primera fila', async () => {
     rpc.mockResolvedValue({ data: [{ total: 300, meta: 1000, pendiente: false }], error: null });
     const { result } = renderHook(() => usePuntosDirecto());
@@ -28,7 +28,7 @@ describe('usePuntosDirecto', () => {
     expect(result.current).toEqual({ total: 0, pendiente: false, cargado: true });
   });
   it('rpc que lanza: mismo respaldo, sin lanzar', async () => {
-    rpc.mockImplementation(() => { throw new Error('red'); });
+    rpc.mockRejectedValue(new Error('red'));
     const { result } = renderHook(() => usePuntosDirecto());
     await waitFor(() => expect(result.current.cargado).toBe(true));
     expect(result.current).toEqual({ total: 0, pendiente: false, cargado: true });
