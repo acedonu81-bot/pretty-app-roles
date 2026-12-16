@@ -137,7 +137,7 @@ export default function DirectoView() {
 
           <ul className="text-sm flex flex-col gap-1.5" style={{ color: '#4a3f2a' }}>
             {[
-              'Sales en la portada de XPEAK mientras emites.',
+              'Si emites por Twitch o YouTube, sales en la portada de XPEAK mientras emites (con Hearthis, solo subes al 4.º puesto).',
               'Subes al 4.º puesto del directorio durante el directo.',
               `Sumas ${PUNTOS_POR_DIRECTO} puntos por directo y, al llegar a ${META_PUNTOS}, recibes un regalo de XPEAK: «Rey del directo» y 2 meses de Premium.`,
             ].map(t => (
@@ -154,7 +154,7 @@ export default function DirectoView() {
               <div className="h-full rounded-full" style={{ ...botonOro, width: `${progreso.porcentaje}%` }} />
             </div>
             <p className="text-xs">{`Cuenta un directo por semana, de ${MIN_MINUTOS_DIRECTO} minutos o más.`}</p>
-            {puntos.pendiente && <p className="text-xs font-semibold" style={{ color: '#8B6A00' }}>Tu regalo está pendiente de entrega: te avisaremos cuando lo recibas.</p>}
+            {puntos.pendiente && <p className="text-xs font-semibold" style={{ color: '#8B6A00' }}>Tu regalo está pendiente de entrega: lo entregamos desde XPEAK y lo verás en tu ficha.</p>}
           </div>
 
           {enDirecto ? (

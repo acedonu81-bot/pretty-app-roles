@@ -29,6 +29,9 @@ export interface DbStripe {
   userIdDeCustomer(customerId: string): Promise<string | null>;
   guardarSuscripcion(fila: FilaSuscripcion): Promise<void>;
   ponerTierEnPerfiles(userId: string, tier: string): Promise<void>;
+  /** Regalo de Premium en curso. Con plan 'business' borra el regalo; con uno menor anota el plan
+   *  nuevo como tier_previo. Devuelve true si el regalo sigue protegiendo el plan (no bajar perfiles). */
+  regaloPremium?(userId: string, tier: string): Promise<boolean>;
 }
 
 // Huella de la tarjeta con la que se cobra: la de la suscripción o, si no tiene, la
@@ -90,6 +93,10 @@ export async function procesarEventoStripe(
     stripe_evento_at: eventoAt,
     ...(huellaTarjeta(s) ? { tarjeta_huella: huellaTarjeta(s)! } : {}),
   });
-  await db.ponerTierEnPerfiles(userId, tierDesdeEstado(estado, plan.plan));
+  const tier = tierDesdeEstado(estado, plan.plan);
+  let regaloProtege = false;
+  try { regaloProtege = (await db.regaloPremium?.(userId, tier)) ?? false; }
+  catch (e) { console.error('premium_regalos: fallo al ajustar el regalo', e); }
+  if (!regaloProtege) await db.ponerTierEnPerfiles(userId, tier);
   return 'procesado';
 }

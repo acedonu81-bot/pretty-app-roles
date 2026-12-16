@@ -6,6 +6,7 @@ import { horaDirecto } from '@/lib/directo';
 import PildoraDirecto from '@/components/directo/PildoraDirecto';
 
 interface RegaloPendiente { profile_id: string; user_id: string; display_name: string | null; total: number }
+interface Apunte { id: string; semana: string; puntos: number; anulado: boolean; created_at: string }
 type ResultadoRegalo = 'premium_aplicado' | 'ya_premium_aplicar_en_stripe' | 'descuento_anual';
 type RespuestaRpc<T> = { data: T | null; error: { message: string } | null };
 // Las funciones rpc nuevas aún no están en los tipos generados: cast estrecho a una firma mínima.
@@ -25,6 +26,26 @@ export default function AdminDirectos() {
   const [apagando, setApagando] = useState<string | null>(null);
   const [pendientes, setPendientes] = useState<RegaloPendiente[]>([]);
   const [entregando, setEntregando] = useState<string | null>(null);
+  const [abierto, setAbierto] = useState<string | null>(null);
+  const [apuntes, setApuntes] = useState<Apunte[]>([]);
+
+  const cargarApuntes = async (userId: string) => {
+    const { data, error } = await rpc<Apunte[]>('admin_apuntes_directo', { p_user: userId });
+    if (error) { toast.error('No se pudieron cargar los apuntes: ' + error.message); return; }
+    setApuntes(data ?? []);
+  };
+  const alternarApuntes = async (p: RegaloPendiente) => {
+    if (abierto === p.user_id) { setAbierto(null); return; }
+    setAbierto(p.user_id);
+    await cargarApuntes(p.user_id);
+  };
+  const anular = async (p: RegaloPendiente, a: Apunte) => {
+    const { error } = await rpc<null>('admin_anular_puntos', { p_apunte: a.id });
+    if (error) { toast.error('No se pudo anular: ' + error.message); return; }
+    toast.success('Apunte anulado. Esa semana no vuelve a puntuar.');
+    await cargarApuntes(p.user_id);
+    await cargarPendientes();
+  };
 
   const cargarPendientes = useCallback(async () => {
     const { data, error } = await rpc<RegaloPendiente[]>('admin_regalos_pendientes');
@@ -75,10 +96,26 @@ export default function AdminDirectos() {
                 <a href={`/p/${p.user_id}`} target="_blank" rel="noopener noreferrer" className="block font-bold text-sm truncate" style={{ color: '#1a1208' }}>{p.display_name ?? 'Profesional'}</a>
                 <span className="block text-xs" style={{ color: '#4a3f2a' }}>{p.total} puntos</span>
               </span>
+              <button type="button" onClick={() => alternarApuntes(p)}
+                className="font-bold text-xs px-3 py-2 rounded-xl" style={{ border: '1px solid rgba(26,18,8,0.3)', color: '#1a1208' }}>
+                {abierto === p.user_id ? 'Ocultar apuntes' : 'Ver apuntes'}
+              </button>
               <button type="button" onClick={() => entregar(p)} disabled={entregando === p.profile_id}
                 className="font-black text-sm px-4 py-2.5 rounded-xl disabled:opacity-60" style={{ background: '#D4AF37', color: '#1a1208' }}>
                 Entregar regalo
               </button>
+              {abierto === p.user_id && (
+                <ul className="basis-full flex flex-col gap-1 text-xs" style={{ color: '#4a3f2a' }}>
+                  {apuntes.map(a => (
+                    <li key={a.id} className="flex items-center gap-2">
+                      <span className="flex-1">{`Semana ${a.semana} · ${a.puntos} puntos${a.anulado ? ' · anulado' : ''}`}</span>
+                      {!a.anulado && (
+                        <button type="button" onClick={() => anular(p, a)} className="font-bold px-2 py-1 rounded-lg" style={{ background: '#fee2e2', color: '#991b1b' }}>Anular</button>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>

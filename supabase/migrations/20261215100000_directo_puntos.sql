@@ -24,6 +24,7 @@ ALTER TABLE public.directo_puntos ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE public.directo_puntos FROM PUBLIC, anon, authenticated;
 GRANT SELECT ON public.directo_puntos TO authenticated;
 -- El dueño solo lee lo suyo; el admin lo ve todo. Nadie escribe desde el cliente.
+DROP POLICY IF EXISTS "directo_puntos: dueño o admin lee" ON public.directo_puntos;
 CREATE POLICY "directo_puntos: dueño o admin lee" ON public.directo_puntos
   FOR SELECT TO authenticated
   USING (user_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'));
@@ -34,6 +35,9 @@ CREATE POLICY "directo_puntos: dueño o admin lee" ON public.directo_puntos
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS live_started_server timestamptz;
 REVOKE UPDATE (live_started_server) ON public.profiles FROM anon, authenticated;
 REVOKE INSERT (live_started_server) ON public.profiles FROM anon, authenticated;
+-- Defensivo e idempotente: profiles ya tiene SELECT a nivel de tabla para anon y authenticated
+-- (comprobado en producción), así que esto no cambia nada, pero deja la lectura explícita.
+GRANT SELECT (live_started_server) ON public.profiles TO authenticated;
 
 -- BEFORE: solo al pasar is_live de false a true se pone now(). En cualquier otro caso se
 -- conserva el valor anterior (así un valor enviado por el cliente se ignora siempre).

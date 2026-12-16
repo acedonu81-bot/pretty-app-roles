@@ -29,7 +29,7 @@ describe('DirectoView', () => {
   });
   it('muestra beneficios, revisión y nota semanal', () => {
     pintar();
-    expect(screen.getByText(/en la portada de XPEAK mientras emites/)).toBeTruthy();
+    expect(screen.getByText(/Twitch o YouTube, sales en la portada de XPEAK mientras emites/)).toBeTruthy();
     expect(screen.getByText(/4\.º puesto del directorio/)).toBeTruthy();
     expect(screen.getByText(/100 puntos por directo/)).toBeTruthy();
     expect(screen.getByText(/Rey del directo/)).toBeTruthy();

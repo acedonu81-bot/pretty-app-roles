@@ -6,6 +6,9 @@
 
 -- 1) Insignia. Columna protegida: un usuario NO puede escribirla desde el cliente.
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS rey_directo boolean NOT NULL DEFAULT false;
+-- Defensivo e idempotente: profiles ya tiene SELECT a nivel de tabla para anon y authenticated
+-- (comprobado en producción); la ficha pública necesita leer esta columna.
+GRANT SELECT (rey_directo) ON public.profiles TO anon, authenticated;
 
 -- Se vuelve a crear protect_privileged_fields() con TODOS los campos que ya protegía
 -- (definición vigente: 20260916100400_proteger_response_bucket.sql) más rey_directo.
@@ -65,19 +68,22 @@ CREATE INDEX IF NOT EXISTS directo_regalos_user_idx ON public.directo_regalos (u
 ALTER TABLE public.directo_regalos ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE public.directo_regalos FROM PUBLIC, anon, authenticated;
 GRANT SELECT ON public.directo_regalos TO authenticated;
+DROP POLICY IF EXISTS "directo_regalos: dueño o admin lee" ON public.directo_regalos;
 CREATE POLICY "directo_regalos: dueño o admin lee" ON public.directo_regalos
   FOR SELECT TO authenticated
   USING (user_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'));
 
--- 3) Premium regalado con fecha de fin (para devolver el plan anterior).
+-- 3) Premium regalado con fecha de fin (para devolver el plan anterior). Por USUARIO:
+-- el plan se guarda en todos sus perfiles (igual que hace el stripe-webhook).
 CREATE TABLE IF NOT EXISTS public.premium_regalos (
-  profile_id uuid PRIMARY KEY,
+  user_id uuid PRIMARY KEY,
   tier_previo text,
   hasta timestamptz NOT NULL
 );
 ALTER TABLE public.premium_regalos ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE public.premium_regalos FROM PUBLIC, anon, authenticated;
 GRANT SELECT ON public.premium_regalos TO authenticated;
+DROP POLICY IF EXISTS "premium_regalos: admin lee" ON public.premium_regalos;
 CREATE POLICY "premium_regalos: admin lee" ON public.premium_regalos
   FOR SELECT TO authenticated
   USING (public.has_role((SELECT auth.uid()), 'admin'));
@@ -130,8 +136,32 @@ $$;
 REVOKE ALL ON FUNCTION public.admin_regalos_pendientes() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.admin_regalos_pendientes() TO authenticated;
 
+-- 5b) Admin: apuntes del ciclo actual de un usuario (para revisarlos y anular un directo falso).
+CREATE OR REPLACE FUNCTION public.admin_apuntes_directo(p_user uuid)
+RETURNS TABLE(id uuid, semana date, puntos int, anulado boolean, created_at timestamptz)
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public'
+AS $$
+#variable_conflict use_column
+BEGIN
+  IF auth.uid() IS NULL OR NOT public.has_role(auth.uid(), 'admin') THEN
+    RAISE EXCEPTION 'Solo admin';
+  END IF;
+  RETURN QUERY
+  SELECT d.id, d.semana, d.puntos, d.anulado, d.created_at
+  FROM public.directo_puntos d
+  WHERE d.user_id = p_user
+    AND d.created_at > coalesce(
+          (SELECT max(r.entregado_at) FROM public.directo_regalos r WHERE r.user_id = p_user),
+          '-infinity'::timestamptz)
+  ORDER BY d.semana DESC;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.admin_apuntes_directo(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_apuntes_directo(uuid) TO authenticated;
+
 -- 6) Admin: entrega el regalo. Devuelve 'premium_aplicado', 'ya_premium_aplicar_en_stripe'
 -- o 'descuento_anual'. Falla si el usuario no llega a 1000 puntos en su ciclo actual.
+-- El regalo es por usuario: plan e insignia se aplican a TODOS sus perfiles.
 CREATE OR REPLACE FUNCTION public.admin_entregar_regalo_directo(p_profile uuid)
 RETURNS text
 LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public'
@@ -146,12 +176,16 @@ BEGIN
     RAISE EXCEPTION 'Solo admin';
   END IF;
 
-  -- Bloquea la fila: dos clics seguidos no entregan dos veces.
-  SELECT p.user_id, p.subscription_tier INTO v_user, v_tier
-  FROM public.profiles p WHERE p.id = p_profile FOR UPDATE;
+  SELECT p.user_id INTO v_user FROM public.profiles p WHERE p.id = p_profile;
   IF v_user IS NULL THEN
     RAISE EXCEPTION 'Perfil no encontrado';
   END IF;
+  -- Bloquea las filas del usuario: dos clics seguidos no entregan dos veces.
+  PERFORM 1 FROM public.profiles p WHERE p.user_id = v_user FOR UPDATE;
+  -- Plan del usuario = el del perfil principal (como hace proteger_campos_al_crear_perfil).
+  SELECT p.subscription_tier INTO v_tier
+  FROM public.profiles p WHERE p.user_id = v_user
+  ORDER BY p.is_primary DESC NULLS LAST, p.created_at LIMIT 1;
 
   SELECT max(r.entregado_at) INTO v_ultima FROM public.directo_regalos r WHERE r.user_id = v_user;
   SELECT coalesce(sum(d.puntos), 0)::int INTO v_total
@@ -165,7 +199,7 @@ BEGIN
   -- Segunda entrega o posterior: descuento en el plan anual, sin tocar el plan.
   IF EXISTS (SELECT 1 FROM public.directo_regalos r WHERE r.user_id = v_user AND r.tipo = 'premium_2_meses') THEN
     INSERT INTO public.directo_regalos (profile_id, user_id, tipo) VALUES (p_profile, v_user, 'descuento_anual');
-    UPDATE public.profiles SET rey_directo = true WHERE id = p_profile;
+    UPDATE public.profiles SET rey_directo = true WHERE user_id = v_user;
     RETURN 'descuento_anual';
   END IF;
 
@@ -174,23 +208,24 @@ BEGIN
 
   IF v_tier IN ('business', 'premium', 'agency', 'elite') THEN
     -- Ya paga Premium: no se toca el plan; los 2 meses se aplican a mano en Stripe.
-    UPDATE public.profiles SET rey_directo = true WHERE id = p_profile;
+    UPDATE public.profiles SET rey_directo = true WHERE user_id = v_user;
     RETURN 'ya_premium_aplicar_en_stripe';
   END IF;
 
-  INSERT INTO public.premium_regalos (profile_id, tier_previo, hasta)
-  VALUES (p_profile, v_tier, now() + interval '2 months')
-  ON CONFLICT (profile_id) DO UPDATE
+  INSERT INTO public.premium_regalos (user_id, tier_previo, hasta)
+  VALUES (v_user, v_tier, now() + interval '2 months')
+  ON CONFLICT (user_id) DO UPDATE
     SET hasta = greatest(now(), public.premium_regalos.hasta) + interval '2 months';
-  UPDATE public.profiles SET subscription_tier = 'business', rey_directo = true WHERE id = p_profile;
+  UPDATE public.profiles SET subscription_tier = 'business', rey_directo = true WHERE user_id = v_user;
   RETURN 'premium_aplicado';
 END;
 $$;
 REVOKE ALL ON FUNCTION public.admin_entregar_regalo_directo(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.admin_entregar_regalo_directo(uuid) TO authenticated;
 
--- 7) Cuando acaba el regalo, el plan vuelve al anterior, salvo que ya no sea 'business'
--- (p. ej. empezó a pagar: el stripe-webhook borra la fila al pasar a un plan de pago).
+-- 7) Cuando acaba el regalo, los perfiles 'business' del usuario vuelven al plan anterior.
+-- Nunca baja a quien paga: con suscripción en vigor (suscripciones.estado active, trialing o
+-- past_due) nunca se le baja de lo que paga; Stripe es la fuente de verdad.
 -- Solo la ejecuta el cron (postgres) o service_role: auth.uid() es NULL y el trigger la deja pasar.
 CREATE OR REPLACE FUNCTION public.revertir_premium_regalado()
 RETURNS int
@@ -198,12 +233,22 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public'
 AS $$
 DECLARE
   r record;
+  v_plan text;
   n int := 0;
 BEGIN
-  FOR r IN SELECT g.profile_id, g.tier_previo FROM public.premium_regalos g WHERE g.hasta < now() FOR UPDATE LOOP
-    UPDATE public.profiles SET subscription_tier = coalesce(r.tier_previo, 'free')
-    WHERE id = r.profile_id AND subscription_tier = 'business';
-    DELETE FROM public.premium_regalos WHERE profile_id = r.profile_id;
+  FOR r IN SELECT g.user_id, g.tier_previo FROM public.premium_regalos g WHERE g.hasta < now() FOR UPDATE LOOP
+    -- Con suscripción en vigor manda Stripe: el perfil queda con el plan que paga (business se queda
+    -- como está; un starter pasa a 'starter'). Sin suscripción vuelve al plan anterior.
+    SELECT s.plan INTO v_plan FROM public.suscripciones s
+    WHERE s.user_id = r.user_id AND s.estado IN ('active', 'trialing', 'past_due');
+    IF FOUND THEN
+      UPDATE public.profiles SET subscription_tier = coalesce(v_plan, 'business')
+      WHERE user_id = r.user_id AND subscription_tier = 'business';
+    ELSE
+      UPDATE public.profiles SET subscription_tier = coalesce(r.tier_previo, 'free')
+      WHERE user_id = r.user_id AND subscription_tier = 'business';
+    END IF;
+    DELETE FROM public.premium_regalos WHERE user_id = r.user_id;
     n := n + 1;
   END LOOP;
   RETURN n;
@@ -243,7 +288,8 @@ SELECT cron.schedule('revertir-premium-regalado', '20 3 * * *',
      SELECT public.admin_entregar_regalo_directo('<PERFIL_FREE>');                            -- premium_aplicado
      RESET role;
      SELECT subscription_tier, rey_directo FROM profiles WHERE id='<PERFIL_FREE>';            -- business, true
-     SELECT tier_previo, hasta > now() + interval '59 days' FROM premium_regalos WHERE profile_id='<PERFIL_FREE>'; -- free, true
+     SELECT tier_previo, hasta > now() + interval '59 days' FROM premium_regalos WHERE user_id='<USER_FREE>'; -- free, true
+     SELECT count(*) FROM profiles WHERE user_id='<USER_FREE>' AND (subscription_tier<>'business' OR NOT rey_directo); -- 0 (todos los perfiles del usuario)
      SELECT tipo FROM directo_regalos WHERE profile_id='<PERFIL_FREE>';                       -- premium_2_meses
      SELECT count(*) FROM admin_regalos_pendientes() WHERE profile_id='<PERFIL_FREE>';        -- 0 (contador reiniciado; con JWT admin)
    ROLLBACK;
@@ -257,7 +303,7 @@ SELECT cron.schedule('revertir-premium-regalado', '20 3 * * *',
      SELECT public.admin_entregar_regalo_directo('<PERFIL_BUS>');  -- ya_premium_aplicar_en_stripe
      RESET role;
      SELECT subscription_tier, rey_directo FROM profiles WHERE id='<PERFIL_BUS>';  -- business, true
-     SELECT count(*) FROM premium_regalos WHERE profile_id='<PERFIL_BUS>';         -- 0
+     SELECT count(*) FROM premium_regalos WHERE user_id='<USER_BUS>';              -- 0
    ROLLBACK;
 
    D) Segunda entrega: descuento_anual, sin tocar el plan, y mis_puntos_directo reinicia.
@@ -276,7 +322,7 @@ SELECT cron.schedule('revertir-premium-regalado', '20 3 * * *',
      SELECT public.admin_entregar_regalo_directo('<PERFIL_FREE>');  -- descuento_anual
      RESET role;
      SELECT subscription_tier FROM profiles WHERE id='<PERFIL_FREE>';  -- business (sin cambio)
-     SELECT count(*) FROM premium_regalos WHERE profile_id='<PERFIL_FREE>';  -- 1 (sin cambio)
+     SELECT count(*) FROM premium_regalos WHERE user_id='<USER_FREE>';  -- 1 (sin cambio)
      SELECT tipo FROM directo_regalos WHERE profile_id='<PERFIL_FREE>' ORDER BY entregado_at;  -- premium_2_meses, descuento_anual
    ROLLBACK;
    Nota: now() es constante dentro de la transacción; por eso el apunte "posterior" lleva created_at
@@ -285,20 +331,33 @@ SELECT cron.schedule('revertir-premium-regalado', '20 3 * * *',
    E) Reversión: con hasta pasado vuelve a tier_previo; si el webhook borró la fila, no se revierte.
    BEGIN;
      UPDATE profiles SET subscription_tier='business' WHERE id='<PERFIL_FREE>';
-     INSERT INTO premium_regalos VALUES ('<PERFIL_FREE>', 'free', now() - interval '1 day');
+     INSERT INTO premium_regalos VALUES ('<USER_FREE>', 'free', now() - interval '1 day');
      SELECT public.revertir_premium_regalado();                                   -- >= 1
      SELECT subscription_tier FROM profiles WHERE id='<PERFIL_FREE>';             -- free
-     SELECT count(*) FROM premium_regalos WHERE profile_id='<PERFIL_FREE>';       -- 0
+     SELECT count(*) FROM premium_regalos WHERE user_id='<USER_FREE>';             -- 0
      -- el webhook ya borró la fila (usuario pagando): no se toca nada
      UPDATE profiles SET subscription_tier='business' WHERE id='<PERFIL_FREE>';
      SELECT public.revertir_premium_regalado();                                   -- 0 (para este perfil)
      SELECT subscription_tier FROM profiles WHERE id='<PERFIL_FREE>';             -- business
      -- caso: el usuario ya cambió a otro plan durante el regalo: tampoco se toca
-     INSERT INTO premium_regalos VALUES ('<PERFIL_FREE>', 'free', now() - interval '1 day');
+     INSERT INTO premium_regalos VALUES ('<USER_FREE>', 'free', now() - interval '1 day');
      UPDATE profiles SET subscription_tier='premium' WHERE id='<PERFIL_FREE>';
      SELECT public.revertir_premium_regalado();
      SELECT subscription_tier FROM profiles WHERE id='<PERFIL_FREE>';             -- premium
    ROLLBACK;
+
+   E2) Con suscripción en vigor no se baja el plan (solo se borra la fila):
+   BEGIN;
+     UPDATE profiles SET subscription_tier='business' WHERE id='<PERFIL_FREE>';
+     INSERT INTO premium_regalos VALUES ('<USER_FREE>', 'free', now() - interval '1 day');
+     INSERT INTO suscripciones (user_id, stripe_customer_id, plan, estado) VALUES ('<USER_FREE>', 'cus_test_rollback', 'business', 'active');
+     SELECT public.revertir_premium_regalado();
+     SELECT subscription_tier FROM profiles WHERE id='<PERFIL_FREE>';        -- business
+     SELECT count(*) FROM premium_regalos WHERE user_id='<USER_FREE>';       -- 0
+   ROLLBACK;
+
+   H) Apuntes y anulación: admin_apuntes_directo('<USER_FREE>') lista el ciclo; tras
+      admin_anular_puntos(<id>) el total baja 100 y puede salir de admin_regalos_pendientes().
 
    F) SEGURIDAD: un usuario normal no puede darse la insignia ni cambiar de plan (el trigger lo pisa).
    BEGIN;
