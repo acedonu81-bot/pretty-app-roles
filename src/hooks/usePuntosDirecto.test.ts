@@ -28,7 +28,7 @@ describe('usePuntosDirecto', () => {
     expect(result.current).toEqual({ total: 0, pendiente: false, cargado: true });
   });
   it('rpc que lanza: mismo respaldo, sin lanzar', async () => {
-    rpc.mockRejectedValue(new Error('red'));
+    rpc.mockImplementation(() => { throw new Error('red'); });
     const { result } = renderHook(() => usePuntosDirecto());
     await waitFor(() => expect(result.current.cargado).toBe(true));
     expect(result.current).toEqual({ total: 0, pendiente: false, cargado: true });
