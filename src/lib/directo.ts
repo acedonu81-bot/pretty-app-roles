@@ -102,8 +102,9 @@ const esDirectoDeVideo = (d: DirectoActivo): boolean => {
   return tipo === 'Twitch' || tipo === 'YouTube';
 };
 
-/** Directo que manda en la cabecera de la portada: el de más espectadores (clave = user_id del
- *  perfil, que es lo que guarda live_sessions.streamer_id); a igualdad, el que empezó antes. */
+/** Directo que manda en la cabecera de la portada: el de más espectadores (se asume que
+ *  live_sessions.streamer_id es el user_id del perfil; hoy nada escribe live_sessions, así que los
+ *  espectadores salen a 0 y decide el directo que empezó antes); a igualdad, el que empezó antes. */
 export function elegirDirectoPortada(directos: DirectoActivo[], espectadores: Record<string, number>): DirectoActivo | null {
   let mejor: DirectoActivo | null = null;
   for (const d of directos) {

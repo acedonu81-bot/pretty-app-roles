@@ -122,6 +122,7 @@ import { NAV_LABELS } from '@/design/brand';
 import { ventanaActiva } from '@/config/ventanasPrueba';
 
 const ConcursoFeedBanner = lazy(() => import('@/components/dashboard/views/ConcursoFeedBanner'));
+import HeroDirectoReserva from '@/components/directo/HeroDirectoReserva';
 const HeroDirecto = lazy(() => import('@/components/directo/HeroDirecto'));
 const SupportChat = lazy(() => import('@/components/dashboard/SupportChat'));
 const NovedadesFranja = lazy(() => import('@/components/comunicados/NovedadesFranja'));
@@ -892,7 +893,7 @@ const Landing = () => {
         {movember && !concursoEnCurso && <MovemberCinta />}
         {dia25n && !concursoEnCurso && <Cinta25N />}
         {heroDirecto && directoPortada && (
-          <Suspense fallback={null}><HeroDirecto directo={directoPortada} onPedir={() => setShowParticular(true)} /></Suspense>
+          <Suspense fallback={<HeroDirectoReserva />}><HeroDirecto directo={directoPortada} onPedir={() => setShowParticular(true)} /></Suspense>
         )}
         {navidad && !concursoEnCurso && !heroDirecto && <HeroNavidad fase={faseNavidad()} onPedir={() => setShowParticular(true)} />}
         <h1

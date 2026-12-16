@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Volume2 } from 'lucide-react';
 import DirectoPlayer from './DirectoPlayer';
 import PildoraDirecto from './PildoraDirecto';
+import { ALTO_HERO_DIRECTO, FONDO_HERO_DIRECTO } from './HeroDirectoReserva';
 import type { DirectoActivo } from '@/hooks/useDirectoAhora';
 
 /**
@@ -29,7 +30,7 @@ export default function HeroDirecto({ directo, onPedir }: { directo: DirectoActi
 
   return (
     <section aria-label="Directo en marcha" className="relative max-w-[1100px] mx-auto mb-8 md:mb-10 overflow-hidden rounded-[28px] text-center"
-      style={{ minHeight: 360, background: 'radial-gradient(100% 120% at 50% 0%, #3b2a14 0%, #120c05 70%)', border: '1px solid rgba(212,175,55,0.6)' }}>
+      style={{ minHeight: ALTO_HERO_DIRECTO, background: FONDO_HERO_DIRECTO, border: '1px solid rgba(212,175,55,0.6)' }}>
       {montado && (
         <div className="absolute inset-0 [&_iframe]:!absolute [&_iframe]:!inset-0 pointer-events-none" aria-hidden="true">
           <div className="absolute inset-0 [&>div]:h-full [&>div>div]:!h-full [&>div>div]:!rounded-none [&>div>div]:!aspect-auto">

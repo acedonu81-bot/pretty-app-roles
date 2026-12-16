@@ -8,7 +8,7 @@ export const contarEspectadores = (filas: { streamer_id: string }[] | null | und
   return r;
 };
 
-/** Espectadores ahora mismo por profesional: filas de live_sessions con last_ping en los últimos 2 min.
+/** Espectadores ahora mismo por profesional (se asume que streamer_id es el user_id del perfil; hoy nada escribe live_sessions, así que normalmente sale 0): filas de live_sessions con last_ping en los últimos 2 min.
  *  Si la consulta falla devuelve un mapa vacío. */
 export function useEspectadoresDirecto(ids: string[]): Record<string, number> {
   const [mapa, setMapa] = useState<Record<string, number>>({});
