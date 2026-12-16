@@ -771,7 +771,9 @@ async function enviarDirecta(admin: any, d: Datos, sinConfirmar = false): Promis
   // reciente" y los del oficio se puedan apuntar. Va como lead general, sin profesional
   // asignado (el mismo formato que el reparto sin destinatarios): no entra en el reparto,
   // la comparativa ni los avisos al profesional. Si falla, la solicitud sigue: ya está en el chat.
-  const extrasFila = [d.budget && `Presupuesto: ${d.budget}`, d.message && ocultarContacto(d.message)].filter(Boolean).join(' · ');
+  // Sin corchetes en el texto libre: los lee movimiento_apunte para sacar el oficio ("[Camareros]").
+  const sinCorchetes = (t: string) => t.replace(/[\[\]]/g, '');
+  const extrasFila = sinCorchetes([d.budget && `Presupuesto: ${d.budget}`, d.message && ocultarContacto(d.message)].filter(Boolean).join(' · '));
   const detalleFila = (d.personas && d.horario ? `[Personas: ${d.personas}] [Horario: ${d.horario}] ` : '')
     + (d.musica ? `[Música: ${d.musica.split('|').join(', ')}] ` : '');
   const { error: errFila } = await admin.from('flash_bookings').insert({
@@ -779,7 +781,7 @@ async function enviarDirecta(admin: any, d: Datos, sinConfirmar = false): Promis
     event_date: d.date || 'Por confirmar', event_location: d.location,
     status: 'pending', created_by: userId, source: 'particular',
     professional_name: `Directa a ${pro.display_name}: ${d.service}`, professional_role: 'general', professional_user_id: null,
-    event_description: `${detalleFila}[Particular] [${d.eventType}] [${d.service}] ${extrasFila}`.trim(),
+    event_description: `${detalleFila}[Particular] [${sinCorchetes(d.eventType)}] [${sinCorchetes(d.service)}] ${extrasFila}`.trim(),
   });
   if (errFila) console.warn('[particular-solicitud] fila de movimiento no guardada', errFila);
 
