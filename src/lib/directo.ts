@@ -1,3 +1,4 @@
+import { asegurarPuesto } from './podio';
 // Directos de XPEAK (20 nov 2026): cualquier profesional puede emitir por
 // Twitch (o YouTube) y XPEAK incrusta el reproductor. Hearthis (21 nov) no se puede
 // incrustar (X-Frame-Options), así que su ficha muestra un botón que abre el directo allí. No hay API de Twitch:
@@ -75,3 +76,18 @@ export const normalizarEnlaceDirecto = (url: string): string => {
   const video = t.match(/^(?:https?:\/\/)?studio\.youtube\.com\/video\/([\w-]{11})(?:[/?#]|$)/i)?.[1];
   return video ? `https://www.youtube.com/watch?v=${video}` : url;
 };
+
+/** Quien está en directo sube al 4.º puesto (tras el podio); varios ocupan 4.º, 5.º...
+ *  Solo sube: quien ya está por encima se queda. Sin nadie en directo devuelve la misma lista. */
+export function subirEnDirecto<T>(lista: T[], idDe: (x: T) => string | null | undefined, idsEnDirecto: Set<string>): T[] {
+  if (idsEnDirecto.size === 0) return lista;
+  const vivos = lista.map(idDe).filter((id): id is string => !!id && idsEnDirecto.has(id));
+  let r = lista;
+  let k = 0;
+  for (const id of vivos) {
+    if (r.findIndex(x => idDe(x) === id) < 3) continue; // ya está entre los 3 primeros
+    r = asegurarPuesto(r, idDe, id, 4 + k);
+    k++;
+  }
+  return r;
+}

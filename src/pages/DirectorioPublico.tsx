@@ -26,6 +26,8 @@ import BarraPodio from '@/components/BarraPodio';
 import BotonSesion from '@/components/BotonSesion';
 import VisorVideo from '@/components/VisorVideo';
 import FranjaDirectos from '@/components/FranjaDirectos';
+import { subirEnDirecto } from '@/lib/directo';
+import { useDirectoAhora } from '@/hooks/useDirectoAhora';
 import { videoDeFicha, conVideoPrimero } from '@/lib/videoFicha';
 import { sesionDeFicha } from '@/lib/sesionFicha';
 import { expandRole, canonicalRole, passesPhotoGate, PHOTO_GATE_OR, DJ_GENRES } from '@/lib/constants';
@@ -690,6 +692,9 @@ function DirectorioPublicoContenido() {
   const puestos = useMemo(() => (config.dbRole === 'dj' ? puestosPorDj(podio) : new Map<string, Puesto>()), [podio, config.dbRole]);
   const setsPodio = useMemo(() => mejorSetPorDj(config.dbRole === 'dj' ? podio : []), [podio, config.dbRole]);
 
+  const { directos } = useDirectoAhora();
+  const idsEnDirecto = useMemo(() => new Set(directos.map(d => d.user_id)), [directos]);
+
   const profiles = useMemo(
     () => {
       const ordenados = subirPodio(ratings
@@ -699,10 +704,13 @@ function DirectorioPublicoContenido() {
           })
         : baseProfiles, (p: any) => p.user_id, puestos);
       // Tras el podio: ganador del concurso 4.º, Luceral 5.º y los de mejores fotos repartidos (ver podio.ts).
-      if (config.dbRole === 'grupo-musical') return conVideoPrimero(ordenados, (p: any) => !!videoDeFicha(p.bio_video_url, p.video_session_urls));
-      return config.dbRole === 'dj' ? fijarDestacadosDj(ordenados, (p: any) => p.user_id) : ordenados;
+      const fijados = config.dbRole === 'grupo-musical'
+        ? conVideoPrimero(ordenados, (p: any) => !!videoDeFicha(p.bio_video_url, p.video_session_urls))
+        : config.dbRole === 'dj' ? fijarDestacadosDj(ordenados, (p: any) => p.user_id) : ordenados;
+      // Último paso: quien está en directo sube al 4.º puesto mientras dura.
+      return subirEnDirecto(fijados, (p: { user_id: string }) => p.user_id, idsEnDirecto);
     },
-    [baseProfiles, ratings, puestos, config.dbRole],
+    [baseProfiles, ratings, puestos, config.dbRole, idsEnDirecto],
   );
 
   const canonical = `https://xpeak.es/directorio/${rol ?? 'dj'}`;
