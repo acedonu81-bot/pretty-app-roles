@@ -11,7 +11,7 @@ import { useOfertasMes } from '@/hooks/useOfertasMes';
 import { soloConPlan } from '@/lib/ofertasMes';
 import { isNative } from '@/lib/capacitor';
 import { iniciarPago, abrirPortal, leerMiSuscripcion, cobrosActivos, type Ciclo, type MiSuscripcion, type PlanPago } from '@/lib/pagos';
-import { logEvent } from '@/lib/track';
+import { logEvent, track } from '@/lib/track';
 import { supabase } from '@/integrations/supabase/client';
 import { subscriptionPlans, PRECIOS_ANUALES, PRECIOS_BLACK_FRIDAY, esBlackFriday, ahorroAnual } from '@/lib/subscriptions';
 
