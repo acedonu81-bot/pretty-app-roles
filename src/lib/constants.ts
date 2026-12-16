@@ -226,7 +226,8 @@ export const ROLE_TAGS: Record<string, { label: string; tags: string[] }> = {
 // Se listan por user_id. Copia en scripts/*.mjs (no importan TS de src/).
 // Jovenesflamencos (local Córdoba) estuvo aquí del 7 al 19 oct 2026; se quitó
 // a petición del usuario porque seguía saliendo en DJs sin foto.
-export const PHOTO_GATE_EXCEPTIONS: string[] = [];
+// 16 dic 2026: Olga Verónica Rupp (maquillaje), forzada por Daniel: al principio hay que sostener el directorio con perfiles de relleno.
+export const PHOTO_GATE_EXCEPTIONS: string[] = ['970e26ad-4059-49c9-9015-918d7036e72d'];
 // directorio_ok (24 nov 2026): la BD lo pone a false al nivel base sin bio de 40+
 // caracteres. Si la consulta no lo pidió (undefined) no se oculta a nadie por eso.
 export const passesPhotoGate = (p: { photo_url?: string | null; user_id?: string | null; directorio_ok?: boolean | null }): boolean =>
