@@ -115,10 +115,15 @@ import DemoVideoModal from '@/components/DemoVideoModal';
 import GigWonPopup from '@/components/GigWonPopup';
 import BlackFridayPortada from '@/components/BlackFridayPortada';
 import BarraDirecto from '@/components/directo/BarraDirecto';
+import { useDirectoAhora } from '@/hooks/useDirectoAhora';
+import { useEspectadoresDirecto } from '@/hooks/useEspectadoresDirecto';
+import { elegirDirectoPortada } from '@/lib/directo';
 import { NAV_LABELS } from '@/design/brand';
 import { ventanaActiva } from '@/config/ventanasPrueba';
 
 const ConcursoFeedBanner = lazy(() => import('@/components/dashboard/views/ConcursoFeedBanner'));
+import HeroDirectoReserva from '@/components/directo/HeroDirectoReserva';
+const HeroDirecto = lazy(() => import('@/components/directo/HeroDirecto'));
 const SupportChat = lazy(() => import('@/components/dashboard/SupportChat'));
 const NovedadesFranja = lazy(() => import('@/components/comunicados/NovedadesFranja'));
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
@@ -574,6 +579,11 @@ const Landing = () => {
   // Durante el concurso el hero pierde el titular y el subtítulo para dar paso al
   // banner; al cerrar el plazo vuelven solos (se queda sr-only para SEO).
   const concursoEnCurso = concursoActivo();
+  // Cabecera con el directo: solo si alguien emite por vídeo y no hay concurso. Sin directo no se importa el reproductor.
+  const { directos: directosAhora } = useDirectoAhora();
+  const espectadoresDirecto = useEspectadoresDirecto(useMemo(() => directosAhora.map(d => d.user_id), [directosAhora]));
+  const directoPortada = elegirDirectoPortada(directosAhora, espectadoresDirecto);
+  const heroDirecto = !!directoPortada && !concursoEnCurso;
   const halloween = halloweenActivo();
   const movember = movemberActivo();
   const dia25n = dia25nActivo();
@@ -882,10 +892,13 @@ const Landing = () => {
             hidrata, el navegador tarda de más en marcarlo como "pintado". */}
         {movember && !concursoEnCurso && <MovemberCinta />}
         {dia25n && !concursoEnCurso && <Cinta25N />}
-        {navidad && !concursoEnCurso && <HeroNavidad fase={faseNavidad()} onPedir={() => setShowParticular(true)} />}
+        {heroDirecto && directoPortada && (
+          <Suspense fallback={<HeroDirectoReserva />}><HeroDirecto directo={directoPortada} onPedir={() => setShowParticular(true)} /></Suspense>
+        )}
+        {navidad && !concursoEnCurso && !heroDirecto && <HeroNavidad fase={faseNavidad()} onPedir={() => setShowParticular(true)} />}
         <h1
             aria-label="Los mejores profesionales para tu evento en España: DJ, fotógrafo, camareros y staff verificados"
-            className={`${concursoEnCurso ? 'sr-only' : 'text-3xl sm:text-5xl md:text-7xl font-black mb-3 md:mb-7 max-w-5xl mx-auto tracking-tight text-center font-display'}`}
+            className={`${concursoEnCurso || heroDirecto ? 'sr-only' : 'text-3xl sm:text-5xl md:text-7xl font-black mb-3 md:mb-7 max-w-5xl mx-auto tracking-tight text-center font-display'}`}
             style={{ lineHeight: 1.1, paddingBottom: '0.15em', overflow: 'visible' }}
           >
             <span className="block" style={{ color: 'rgba(255,255,255,0.95)' }}>Los mejores profesionales</span>{" "}
@@ -894,7 +907,7 @@ const Landing = () => {
         {/* Subtítulo con las keywords del H1 en texto visible (no solo en el
             aria-label): auditorías SEO/GEO del 13 sep 2026. Oculto en móvil
             para no empujar el selector "¿Qué quieres hacer?" fuera de la vista. */}
-        <p className={concursoEnCurso ? 'sr-only' : 'hidden md:block text-lg font-medium mb-8 max-w-2xl mx-auto'} style={{ color: 'rgba(255,255,255,0.75)' }}>
+        <p className={concursoEnCurso || heroDirecto ? 'sr-only' : 'hidden md:block text-lg font-medium mb-8 max-w-2xl mx-auto'} style={{ color: 'rgba(255,255,255,0.75)' }}>
           {PORTADA.subtitulo}
         </p>
         {/* Selector de las dos vías reales de tráfico: quien quiere

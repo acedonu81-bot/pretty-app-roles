@@ -1673,6 +1673,7 @@ export type Database = {
           is_seed: boolean
           is_seed_profile: boolean
           is_verified: boolean | null
+          rey_directo: boolean | null
           languages: string[] | null
           marketing_consent: boolean
           marketing_consent_asked_at: string | null
@@ -1767,6 +1768,7 @@ export type Database = {
           is_seed?: boolean
           is_seed_profile?: boolean
           is_verified?: boolean | null
+          rey_directo?: boolean | null
           languages?: string[] | null
           marketing_consent?: boolean
           marketing_consent_asked_at?: string | null
@@ -1861,6 +1863,7 @@ export type Database = {
           is_seed?: boolean
           is_seed_profile?: boolean
           is_verified?: boolean | null
+          rey_directo?: boolean | null
           languages?: string[] | null
           marketing_consent?: boolean
           marketing_consent_asked_at?: string | null

@@ -114,4 +114,34 @@ describe('procesarEventoStripe', () => {
     expect(await procesarEventoStripe({ id: 'e1', type: 'invoice.payment_failed', created: 1, data: { object: {} } }, t.db, env)).toBe('ignorado');
     expect(await procesarEventoStripe({ id: 'e2', type: 'charge.refunded', created: 1, data: { object: {} } }, t.db, env)).toBe('ignorado');
   });
+
+  describe('regalo de Premium en curso', () => {
+    // regaloPremium devuelve true si el regalo protege el plan (no hay que bajar el perfil).
+    const conRegalo = (t: ReturnType<typeof dbFalsa>, llamadas: string[], falla = false) => {
+      t.db.regaloPremium = async (userId, tier) => {
+        llamadas.push(`${userId}:${tier}`);
+        if (falla) throw new Error('boom');
+        return tier !== 'business';
+      };
+    };
+    it('con plan business pasa por regaloPremium y sube los perfiles', async () => {
+      const t = dbFalsa(); const ll: string[] = []; conRegalo(t, ll);
+      await procesarEventoStripe(sub('evt_r1', 100, 'active'), t.db, env);
+      expect(ll).toEqual(['u1:business']);
+      expect(t.perfiles.filter(p => p.user_id === 'u1').map(p => p.tier)).toEqual(['business', 'business']);
+    });
+    it('con un plan menor (starter) no baja los perfiles: lo anota en el regalo', async () => {
+      const t = dbFalsa(); const ll: string[] = []; conRegalo(t, ll);
+      t.perfiles.filter(p => p.user_id === 'u1').forEach(p => { p.tier = 'business'; });
+      const e = sub('evt_r2', 100, 'active', { items: { data: [{ price: { id: 'p_sm' }, current_period_end: 1800000000 }] } });
+      await procesarEventoStripe(e, t.db, env);
+      expect(ll).toEqual(['u1:starter']);
+      expect(t.perfiles.filter(p => p.user_id === 'u1').map(p => p.tier)).toEqual(['business', 'business']);
+    });
+    it('si regaloPremium falla, el webhook sigue y aplica el plan', async () => {
+      const t = dbFalsa(); const ll: string[] = []; conRegalo(t, ll, true);
+      expect(await procesarEventoStripe(sub('evt_r3', 100, 'active'), t.db, env)).toBe('procesado');
+      expect(t.perfiles.filter(p => p.user_id === 'u1').map(p => p.tier)).toEqual(['business', 'business']);
+    });
+  });
 });

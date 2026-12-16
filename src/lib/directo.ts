@@ -1,3 +1,6 @@
+import { asegurarPuesto } from './podio';
+import { parseStreamUrl } from './streaming';
+import type { DirectoActivo } from '@/hooks/useDirectoAhora';
 // Directos de XPEAK (20 nov 2026): cualquier profesional puede emitir por
 // Twitch (o YouTube) y XPEAK incrusta el reproductor. Hearthis (21 nov) no se puede
 // incrustar (X-Frame-Options), así que su ficha muestra un botón que abre el directo allí. No hay API de Twitch:
@@ -75,3 +78,41 @@ export const normalizarEnlaceDirecto = (url: string): string => {
   const video = t.match(/^(?:https?:\/\/)?studio\.youtube\.com\/video\/([\w-]{11})(?:[/?#]|$)/i)?.[1];
   return video ? `https://www.youtube.com/watch?v=${video}` : url;
 };
+
+/** Quien está en directo sube al 4.º puesto (tras el podio); varios ocupan 4.º, 5.º...
+ *  Solo sube: quien ya está por encima se queda. Sin nadie en directo devuelve la misma lista. */
+export function subirEnDirecto<T>(lista: T[], idDe: (x: T) => string | null | undefined, idsEnDirecto: Set<string>): T[] {
+  if (idsEnDirecto.size === 0) return lista;
+  const vivos = lista.map(idDe).filter((id): id is string => !!id && idsEnDirecto.has(id));
+  let r = lista;
+  let k = 0;
+  for (const id of vivos) {
+    if (r.findIndex(x => idDe(x) === id) < 3) continue; // ya está entre los 3 primeros
+    r = asegurarPuesto(r, idDe, id, 4 + k);
+    k++;
+  }
+  return r;
+}
+
+/** Directo con vídeo incrustable (Twitch o YouTube). Hearthis queda fuera: no se puede incrustar. */
+const esDirectoDeVideo = (d: DirectoActivo): boolean => {
+  const url = normalizarEnlaceDirecto(d.stream_url);
+  if (!enlaceDirectoValido(url)) return false;
+  const tipo = parseStreamUrl(url)?.type;
+  return tipo === 'Twitch' || tipo === 'YouTube';
+};
+
+/** Directo que manda en la cabecera de la portada: el de más espectadores (se asume que
+ *  live_sessions.streamer_id es el user_id del perfil; hoy nada escribe live_sessions, así que los
+ *  espectadores salen a 0 y decide el directo que empezó antes); a igualdad, el que empezó antes. */
+export function elegirDirectoPortada(directos: DirectoActivo[], espectadores: Record<string, number>): DirectoActivo | null {
+  let mejor: DirectoActivo | null = null;
+  for (const d of directos) {
+    if (!esDirectoDeVideo(d)) continue;
+    if (!mejor) { mejor = d; continue; }
+    const a = espectadores[d.user_id] ?? 0;
+    const b = espectadores[mejor.user_id] ?? 0;
+    if (a > b || (a === b && Date.parse(d.live_started_at) < Date.parse(mejor.live_started_at))) mejor = d;
+  }
+  return mejor;
+}

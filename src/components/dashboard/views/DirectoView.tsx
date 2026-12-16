@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
-import { Radio, ExternalLink } from 'lucide-react';
+import { Radio, ExternalLink, Check } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useProfile } from '@/hooks/useProfile';
 import { useDirectoAhora } from '@/hooks/useDirectoAhora';
@@ -10,9 +10,15 @@ import { DIRECTO_HORAS, DIRECTO_HORAS_DEFECTO, directoVigente, enlaceDirectoVali
 import DirectoPlayer from '@/components/directo/DirectoPlayer';
 import { medirDirecto } from '@/lib/track';
 import PildoraDirecto from '@/components/directo/PildoraDirecto';
+import { usePuntosDirecto } from '@/hooks/usePuntosDirecto';
+import { META_PUNTOS, MIN_MINUTOS_DIRECTO, PUNTOS_POR_DIRECTO, progresoPuntos } from '@/lib/directoPuntos';
 
 const card = { background: '#FFFDF7', border: '1px solid rgba(212,175,55,0.45)' } as const;
 const botonOro = { background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000' } as const;
+
+const Numero = ({ n }: { n: number }) => (
+  <span aria-hidden="true" className="inline-flex items-center justify-center rounded-full text-xs font-black flex-shrink-0" style={{ ...botonOro, width: 24, height: 24 }}>{n}</span>
+);
 
 const IDEAS: Record<string, string> = {
   dj: 'Una sesión completa o un ensayo de tu próximo evento.',
@@ -30,6 +36,8 @@ export default function DirectoView() {
   const profile = useProfile();
   const { directos, recargar } = useDirectoAhora(undefined, 30_000);
   const puede = puedeHacerDirecto(profile.role);
+  const puntos = usePuntosDirecto();
+  const progreso = progresoPuntos(puntos.total);
 
   const [enlace, setEnlace] = useState(profile.stream_url ?? '');
   const [titulo, setTitulo] = useState(profile.stream_title ?? '');
@@ -93,12 +101,60 @@ export default function DirectoView() {
         </p>
       </div>
 
+      <section className="flex flex-col gap-3">
+        <div className="flex items-center gap-3">
+          {puede && <Numero n={1} />}
+          <h3 className="font-bold">Directos ahora mismo</h3>
+        </div>
+        {ajenos.length === 0 ? (
+          <p className="text-sm rounded-2xl p-4" style={{ ...card, color: '#4a3f2a' }}>
+            Ahora mismo no hay nadie emitiendo. Cuando alguien empiece, aparecerá aquí y en la portada de XPEAK.
+          </p>
+        ) : ajenos.map(d => (
+          <Link key={d.id} to={`/p/${d.user_id}`} className="flex items-center gap-3 rounded-2xl p-3" style={card}>
+            {d.photo_url
+              ? <img src={d.photo_url} alt="" className="rounded-full object-cover flex-shrink-0" width={44} height={44} style={{ width: 44, height: 44 }} />
+              : <span className="rounded-full flex-shrink-0" style={{ width: 44, height: 44, background: 'linear-gradient(135deg,#c9a24a,#6b4a1a)' }} />}
+            <span className="min-w-0 flex-1">
+              <span className="block font-bold truncate">{d.display_name ?? 'Profesional'}</span>
+              <span className="block text-xs truncate" style={{ color: '#4a3f2a' }}>
+                {[ROLE_LABELS[d.role ?? ''] ?? d.role, d.zone, d.stream_title].filter(Boolean).join(' · ')}
+              </span>
+            </span>
+            <PildoraDirecto texto="Ver" />
+          </Link>
+        ))}
+      </section>
+
       {puede && (
         <section className="rounded-2xl p-4 sm:p-5 flex flex-col gap-4" style={card}>
           <div className="flex items-center gap-3 flex-wrap">
+            <Numero n={2} />
             <Radio size={18} style={{ color: '#8B6A00' }} />
-            <h3 className="font-bold">Tu directo</h3>
+            <h3 className="font-bold">Sube tu directo</h3>
             {enDirecto && <PildoraDirecto texto="En directo ahora" />}
+          </div>
+
+          <ul className="text-sm flex flex-col gap-1.5" style={{ color: '#4a3f2a' }}>
+            {[
+              'Si emites por Twitch o YouTube, sales en la portada de XPEAK mientras emites (con Hearthis, solo subes al 4.º puesto).',
+              'Subes al 4.º puesto del directorio durante el directo.',
+              `Sumas ${PUNTOS_POR_DIRECTO} puntos por directo y, al llegar a ${META_PUNTOS}, recibes un regalo de XPEAK: «Rey del directo» y 2 meses de Premium.`,
+            ].map(t => (
+              <li key={t} className="flex items-start gap-2">
+                <Check size={16} className="flex-shrink-0 mt-0.5" style={{ color: '#8B6A00' }} />
+                <span>{t}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="rounded-xl p-3 flex flex-col gap-2" style={{ background: '#FBF3DD', color: '#4a3f2a' }}>
+            <p className="text-sm font-bold">{`Tus puntos: ${progreso.total} / ${META_PUNTOS}`}</p>
+            <div role="progressbar" aria-valuemin={0} aria-valuemax={META_PUNTOS} aria-valuenow={progreso.total} className="h-2.5 rounded-full overflow-hidden" style={{ background: 'rgba(212,175,55,0.25)' }}>
+              <div className="h-full rounded-full" style={{ ...botonOro, width: `${progreso.porcentaje}%` }} />
+            </div>
+            <p className="text-xs">{`Cuenta un directo por semana, de ${MIN_MINUTOS_DIRECTO} minutos o más.`}</p>
+            {puntos.pendiente && <p className="text-xs font-semibold" style={{ color: '#8B6A00' }}>Tu regalo está pendiente de entrega: lo entregamos desde XPEAK y lo verás en tu ficha.</p>}
           </div>
 
           {enDirecto ? (
@@ -173,30 +229,10 @@ export default function DirectoView() {
             <br />
             <span className="text-xs">Si pones música con derechos, desactiva en Twitch el guardado de emisiones anteriores (Ajustes, Emisión): las grabaciones son lo que Twitch silencia, el directo no.</span>
           </div>
+
+          <p className="text-xs" style={{ color: '#6b7280' }}>Revisamos los directos: los que no emitan de verdad no suman puntos ni salen en portada.</p>
         </section>
       )}
-
-      <section className="flex flex-col gap-3">
-        <h3 className="font-bold">{puede ? 'Ahora en directo en XPEAK' : 'En directo ahora'}</h3>
-        {ajenos.length === 0 ? (
-          <p className="text-sm rounded-2xl p-4" style={{ ...card, color: '#4a3f2a' }}>
-            Ahora mismo no hay nadie emitiendo. Cuando alguien empiece, aparecerá aquí y en la portada de XPEAK.
-          </p>
-        ) : ajenos.map(d => (
-          <Link key={d.id} to={`/p/${d.user_id}`} className="flex items-center gap-3 rounded-2xl p-3" style={card}>
-            {d.photo_url
-              ? <img src={d.photo_url} alt="" className="rounded-full object-cover flex-shrink-0" width={44} height={44} style={{ width: 44, height: 44 }} />
-              : <span className="rounded-full flex-shrink-0" style={{ width: 44, height: 44, background: 'linear-gradient(135deg,#c9a24a,#6b4a1a)' }} />}
-            <span className="min-w-0 flex-1">
-              <span className="block font-bold truncate">{d.display_name ?? 'Profesional'}</span>
-              <span className="block text-xs truncate" style={{ color: '#4a3f2a' }}>
-                {[ROLE_LABELS[d.role ?? ''] ?? d.role, d.zone, d.stream_title].filter(Boolean).join(' · ')}
-              </span>
-            </span>
-            <PildoraDirecto texto="Ver" />
-          </Link>
-        ))}
-      </section>
     </div>
   );
 }
