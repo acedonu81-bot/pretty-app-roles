@@ -16,7 +16,8 @@ import { sanitizeInput } from '@/lib/contentFilter';
 import { logAsistente, resumenAsistente } from '@/lib/asistenteAlta';
 import { normalizarInstagram, esUsuarioInstagram } from '@/lib/instagramUsuario';
 import { ciudadInicial } from '@/lib/ciudadAsistente';
-import { cobrosActivos } from '@/lib/pagos';
+import { cobrosActivos, iniciarPago } from '@/lib/pagos';
+import { altaEntraPagando, telefonoValido } from '@/lib/altaDePagoMadrid';
 import { esBlackFriday } from '@/lib/subscriptions';
 import { isNative } from '@/lib/capacitor';
 import { track } from '@/lib/track';
@@ -348,6 +349,9 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
   const isOtherCity = city === 'Otra ciudad';
   const effectiveCity = isOtherCity ? customCity.trim() : city;
   const [hourlyRate, setHourlyRate] = useState('');
+  // DJ o disco móvil de Madrid: entra pagando y deja su teléfono (16 dic 2026).
+  const [telefono, setTelefono] = useState('');
+  const entraPagando = altaEntraPagando(selectedRole, effectiveCity);
   // Bio obligatoria desde el alta (13 sep 2026): sin esto, 6 de los últimos
   // 10 perfiles publicados tenían bio vacía — la ficha se lee como anuncio
   // suelto ("INFO AL DM") en vez de perfil profesional curado. Mismo patrón
@@ -478,6 +482,7 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
     const updates: Record<string, unknown> = {};
     if (photoUrl) updates.photo_url = photoUrl;
     if (effectiveCity) updates.zone = effectiveCity;
+    if (entraPagando) updates.phone = telefono.replace(/[\s\-.()]/g, '');
     if (bio.trim()) updates.bio = bio.trim();
     if (cleanInstagram) updates.instagram = cleanInstagram;
     if (priceOnRequest) {
@@ -493,6 +498,14 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
       if (!ok) { logAsistente('guardado_error'); setSavingQuick(false); return; }
     }
     setSavingQuick(false);
+    // Madrid: tras guardar, directo al pago de Profesional. En la app nativa no se
+    // vende (Apple), así que ahí solo se guarda el teléfono.
+    if (entraPagando && cobrosActivos() && !isNative) {
+      track('alta_madrid_ir_a_pago');
+      if (user) localStorage.setItem(`xpeak_onboarded_${user.id}`, '1');
+      await iniciarPago('starter', 'mensual');
+      return;
+    }
     if (markDone()) return;
     onNavigate(selectedRole === 'empresario' ? 'empresario' : 'profile');
   };
@@ -815,6 +828,22 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
                     )}
                   </div>
 
+                  {entraPagando && (
+                    <div className="px-1">
+                      <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>Tu teléfono</p>
+                      <input
+                        type="tel"
+                        value={telefono}
+                        onChange={e => setTelefono(e.target.value)}
+                        placeholder="+34 600 000 000"
+                        maxLength={20}
+                        className="w-full px-3 py-3 rounded-xl text-xs font-semibold outline-none"
+                        style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.1)', color: '#111' }}
+                      />
+                      <p className="text-[0.7rem] mt-1" style={{ color: '#555' }}>Solo lo vemos nosotros, para avisarte de trabajos. No se publica en tu perfil.</p>
+                    </div>
+                  )}
+
                   <div className="px-1">
                     <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>{selectedRole === 'alquiler' ? 'Tu precio por día' : selectedRole === 'food-truck' ? 'Tu precio por evento (desde)' : 'Tu tarifa por hora'} <span className="font-normal" style={{ color: '#888' }}>(opcional)</span></p>
                     <div className="relative">
@@ -960,9 +989,11 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
             // perdían por fricción en el tramo final. Bio sigue filtrando
             // frase genérica/teléfono si se escribe algo (no en blanco).
             const bioTooGeneric = bio.trim().length > 0 && tieneFraseGenerica(bio);
-            const canContinue = !!photoUrl && !!effectiveCity && !bioTooGeneric;
+            const telefonoOk = !entraPagando || telefonoValido(telefono);
+            const canContinue = !!photoUrl && !!effectiveCity && !bioTooGeneric && telefonoOk;
             const missingLabel = !photoUrl ? 'Sube tu foto para continuar'
               : !effectiveCity ? 'Elige tu ciudad para continuar'
+              : !telefonoOk ? 'Escribe tu teléfono para continuar'
               : bioTooGeneric ? 'Cuenta tu experiencia real, no un anuncio genérico'
               : 'Guardar y continuar';
             return (
@@ -973,7 +1004,7 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
                   color: canContinue ? '#000' : '#666',
                   cursor: canContinue ? 'pointer' : 'not-allowed',
                 }}>
-                {savingQuick ? 'Guardando...' : missingLabel} <ChevronRight size={15} />
+                {savingQuick ? 'Guardando...' : (canContinue && entraPagando && cobrosActivos() && !isNative ? 'Guardar y elegir mi plan' : missingLabel)} <ChevronRight size={15} />
               </button>
             );
           })()}
@@ -991,7 +1022,7 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
           {step === 1 && selectedRole !== 'empresario' && cobrosActivos() && (
             <p className="text-center text-xs leading-snug mt-2" style={{ color: '#4b5563' }}>
               {/* Nivel base sin ofertas ni respuestas a clientes (2 dic 2026). */}
-              {'Empiezas con el nivel base: perfil y 6 fotos. No pagas nada ahora; para apuntarte a ofertas y contestar a clientes necesitas un plan (Profesional, desde 6,99 €/mes).'}{' '}
+              {entraPagando ? 'En Madrid, DJs y discos móviles entran con un plan (Profesional, desde 6,99 €/mes, sin permanencia). Al guardar te llevamos al pago.' : 'Empiezas con el nivel base: perfil y 6 fotos. No pagas nada ahora; para apuntarte a ofertas y contestar a clientes necesitas un plan (Profesional, desde 6,99 €/mes).'}{' '}
               {esBlackFriday() && !isNative && <strong>Black Friday hasta el 30 nov: 35 % menos el primer año del plan anual.{' '}</strong>}
               <a href="/precios" target="_blank" rel="noopener noreferrer" className="font-bold underline"
                 onClick={() => track('plan_base_alta_ver_planes')}>
