@@ -186,6 +186,7 @@ const SubscriptionView = () => {
 
   useEffect(() => {
     if (!vuelta) return;
+    track('plan_base_vuelta_pago', { resultado: vuelta });
     const url = new URL(window.location.href);
     url.searchParams.delete('pago');
     window.history.replaceState(window.history.state, '', url.toString());

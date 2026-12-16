@@ -352,6 +352,12 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
   // DJ o disco móvil de Madrid: entra pagando y deja su teléfono (16 dic 2026).
   const [telefono, setTelefono] = useState('');
   const entraPagando = altaEntraPagando(selectedRole, effectiveCity);
+  // Embudo del alta de pago en Madrid (analítica propia, prefijo plan_base_): cuántos llegan
+  // al aviso, cuántos van al pago y, en Mi plan, cuántos vuelven pagados o cancelados.
+  const vistoMadrid = useRef(false);
+  useEffect(() => {
+    if (entraPagando && !vistoMadrid.current) { vistoMadrid.current = true; track('plan_base_alta_madrid', { paso: 'visto' }); }
+  }, [entraPagando]);
   // Bio obligatoria desde el alta (13 sep 2026): sin esto, 6 de los últimos
   // 10 perfiles publicados tenían bio vacía — la ficha se lee como anuncio
   // suelto ("INFO AL DM") en vez de perfil profesional curado. Mismo patrón
@@ -500,7 +506,7 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
     setSavingQuick(false);
     // Madrid: tras guardar, directo al pago de Profesional.
     if (entraPagando && cobrosActivos()) {
-      track('alta_madrid_ir_a_pago');
+      track('plan_base_alta_madrid', { paso: 'ir_a_pago' });
       if (user) localStorage.setItem(`xpeak_onboarded_${user.id}`, '1');
       await iniciarPago('starter', 'mensual');
       return;
