@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-import { construirMensaje, decidirEnvio, normalizarTelefono, sufijoEnlace, tipoDeAviso, type EstadoUsuario } from './whatsapp';
+import { construirMensaje, decidirEnvio, resumenOfertas, normalizarTelefono, sufijoEnlace, tipoDeAviso, tocaAvisarCliente, type EstadoUsuario } from './whatsapp';
 
 const base: EstadoUsuario = {
   tier: 'business', activo: true, optinAt: '2026-12-02T10:00:00Z',
@@ -35,6 +35,11 @@ describe('normalizarTelefono', () => {
 });
 
 describe('decidirEnvio', () => {
+  it('un cliente particular con opt-in recibe aunque no tenga plan', () => {
+    expect(decidirEnvio({ ...base, tier: 'free', particular: true })).toEqual({ enviar: true, telefono: '34612345678' });
+    expect(decidirEnvio({ ...base, tier: 'free', particular: true, activo: false })).toEqual({ enviar: false, motivo: 'sin_optin' });
+    expect(decidirEnvio({ ...base, tier: 'free' })).toEqual({ enviar: false, motivo: 'no_premium' });
+  });
   it('Premium con opt-in y teléfono: envía', () => {
     expect(decidirEnvio(base)).toEqual({ enviar: true, telefono: '34612345678' });
   });
@@ -85,5 +90,26 @@ describe('sufijoEnlace', () => {
     expect(sufijoEnlace('/')).toBe('dashboard');
     expect(sufijoEnlace('https://otra-web.com/x')).toBe('dashboard');
     expect(sufijoEnlace('//otra-web.com')).toBe('dashboard');
+  });
+});
+
+describe('resumenOfertas (cliente con presupuestos)', () => {
+  it('nombra a dos', () => {
+    expect(resumenOfertas(['DJ Marta', 'DJ Leo'])).toBe('DJ Marta y DJ Leo te han escrito con su precio');
+  });
+  it('con tres o más, dos nombres y el resto contado', () => {
+    expect(resumenOfertas(['DJ Marta', 'DJ Leo', 'DJ Ana'])).toBe('DJ Marta, DJ Leo y 1 más te han escrito con su precio');
+  });
+});
+
+describe('tocaAvisarCliente', () => {
+  it('un Premium va solo', () => expect(tocaAvisarCliente([true])).toBe(true));
+  it('sin Premium hacen falta dos', () => {
+    expect(tocaAvisarCliente([false])).toBe(false);
+    expect(tocaAvisarCliente([false, false])).toBe(true);
+    expect(tocaAvisarCliente([])).toBe(false);
+  });
+  it('con uno solo, en singular', () => {
+    expect(resumenOfertas(['DJ Marta'])).toBe('DJ Marta te ha escrito con su precio');
   });
 });

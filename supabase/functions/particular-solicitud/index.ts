@@ -442,6 +442,15 @@ async function cuentaParticular(admin: any, d: Datos): Promise<{ userId: string 
   // Teléfono opcional: se guarda en la tabla privada (solo lo lee el dueño y el admin) y
   // solo si esa cuenta no tenía ya uno. Un fallo aquí nunca debe tumbar la solicitud.
   const telefono = d.telefono ? await descifrar(d.telefono) : null;
+  // Pidió que se le conteste por WhatsApp (16 dic 2026): lo que diga el profesional le llega
+  // por ahí (send-push → enviarWhatsApp). Elegirlo en el formulario es su consentimiento.
+  if (userId && telefono && d.canal === 'whatsapp') {
+    try {
+      await admin.from('alert_preferences').upsert(
+        { user_id: userId, whatsapp_phone: telefono, whatsapp_activo: true, whatsapp_optin_at: new Date().toISOString() },
+        { onConflict: 'user_id' });
+    } catch (e) { console.warn('[particular-solicitud] opt-in WhatsApp no guardado', e); }
+  }
   if (userId && telefono) {
     try {
       const { data: previo } = await admin.from('profile_private_data').select('phone').eq('user_id', userId).maybeSingle();

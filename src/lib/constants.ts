@@ -230,15 +230,15 @@ export const ROLE_TAGS: Record<string, { label: string; tags: string[] }> = {
 export const PHOTO_GATE_EXCEPTIONS: string[] = ['970e26ad-4059-49c9-9015-918d7036e72d'];
 // directorio_ok (24 nov 2026): la BD lo pone a false al nivel base sin bio de 40+
 // caracteres. Si la consulta no lo pidió (undefined) no se oculta a nadie por eso.
-export const passesPhotoGate = (p: { photo_url?: string | null; user_id?: string | null; directorio_ok?: boolean | null }): boolean =>
-  (!!p.photo_url && p.directorio_ok !== false) || (!!p.user_id && PHOTO_GATE_EXCEPTIONS.includes(p.user_id));
+export const passesPhotoGate = (p: { photo_url?: string | null; user_id?: string | null; directorio_ok?: boolean | null; is_public?: boolean | null }): boolean =>
+  (!!p.photo_url && p.directorio_ok !== false) || (!!p.user_id && PHOTO_GATE_EXCEPTIONS.includes(p.user_id) && p.is_public !== false);
 // Mismo filtro para queries de Supabase en lugar de .not('photo_url', 'is', null).
 // Con la lista vacía no se añade user_id.in.(): PostgREST rechaza un in() vacío.
 // Lleva también is_public: los listados de dentro de la app no lo miraban y una ficha
 // oculta seguía saliendo (14 dic 2026).
 const FICHA_VISIBLE = 'and(photo_url.not.is.null,directorio_ok.is.true,or(is_public.is.null,is_public.eq.true))';
 export const PHOTO_GATE_OR = PHOTO_GATE_EXCEPTIONS.length
-  ? `${FICHA_VISIBLE},user_id.in.(${PHOTO_GATE_EXCEPTIONS.join(',')})`
+  ? `${FICHA_VISIBLE},and(user_id.in.(${PHOTO_GATE_EXCEPTIONS.join(',')}),or(is_public.is.null,is_public.eq.true))`
   : FICHA_VISIBLE;
 
 /** Atracciones con riesgo físico para quien las usa: el cliente debe pedir seguro y licencia al proveedor. */

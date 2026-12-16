@@ -49,6 +49,8 @@ export type EstadoUsuario = {
   activo: boolean | null;
   optinAt: string | null;
   telefono: string | null;
+  // Cliente particular que pidió WhatsApp en el formulario (16 dic 2026): sin plan.
+  particular?: boolean;
 };
 
 export type Decision =
@@ -56,7 +58,7 @@ export type Decision =
   | { enviar: false; motivo: 'no_premium' | 'sin_optin' | 'sin_telefono' };
 
 export function decidirEnvio(u: EstadoUsuario): Decision {
-  if (!esPremium(u.tier)) return { enviar: false, motivo: 'no_premium' };
+  if (!esPremium(u.tier) && !u.particular) return { enviar: false, motivo: 'no_premium' };
   // "Darme de baja de todo" pone whatsapp_activo = false. No se mira
   // email_opt_out: apagar solo los emails no debe apagar WhatsApp.
   if (!u.activo || !u.optinAt) return { enviar: false, motivo: 'sin_optin' };
@@ -124,32 +126,93 @@ export async function enviarWhatsApp(
     if (!tipo) return { enviado: false, motivo: 'tipo_no_reconocido' };
 
     const { data: perfil } = await admin.from('profiles')
-      .select('display_name, subscription_tier').eq('user_id', aviso.user_id).maybeSingle();
+      .select('display_name, subscription_tier, role').eq('user_id', aviso.user_id).maybeSingle();
     const { data: pref } = await admin.from('alert_preferences')
       .select('whatsapp_activo, whatsapp_optin_at, whatsapp_phone').eq('user_id', aviso.user_id).maybeSingle();
     if (!perfil || !pref) return { enviado: false, motivo: 'sin_datos' };
 
     const d = decidirEnvio({
       tier: perfil.subscription_tier, activo: pref.whatsapp_activo, optinAt: pref.whatsapp_optin_at,
-      telefono: pref.whatsapp_phone,
+      telefono: pref.whatsapp_phone, particular: perfil.role === 'pending' || perfil.role === 'particular',
     });
     if (!d.enviar) return { enviado: false, motivo: d.motivo };
+    // Al cliente se le pasa lo que diga el profesional, pero sin ametrallarle: uno cada 10 minutos.
+    if (!esPremium(perfil.subscription_tier)) {
+      const { count } = await admin.from('whatsapp_envios').select('id', { count: 'exact', head: true })
+        .eq('user_id', aviso.user_id).eq('tipo', tipo).gte('created_at', new Date(Date.now() - 600_000).toISOString());
+      if (count) return { enviado: false, motivo: 'reciente' };
+    }
 
-    const res = await fetch(`https://graph.facebook.com/v21.0/${phoneId}/messages`, {
-      method: 'POST',
-      headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
-      body: JSON.stringify(construirMensaje(d.telefono, tipo, perfil.display_name ?? '', aviso.body, aviso.url)),
-    });
-    const ok = res.ok;
-    const detalle = ok ? null : (await res.text().catch(() => '')).slice(0, 500);
-    // El id permite cruzar después el estado de entrega (función whatsapp-estados).
-    const waId = ok ? (await res.json().catch(() => null))?.messages?.[0]?.id ?? null : null;
-    await admin.from('whatsapp_envios').insert({
-      user_id: aviso.user_id, tipo, estado: ok ? 'enviado' : 'error', detalle, wa_message_id: waId,
-    });
-    return ok ? { enviado: true } : { enviado: false, motivo: 'meta_error' };
+    return await mandar(admin, token, phoneId, aviso.user_id, tipo,
+      construirMensaje(d.telefono, tipo, perfil.display_name ?? '', aviso.body, aviso.url));
   } catch (err) {
     console.warn('[whatsapp] fallo no crítico:', err);
     return { enviado: false, motivo: 'excepcion' };
   }
+}
+
+// --- Cliente que pide presupuesto (13 dic 2026) ---
+// Con el presupuesto de un Premium, o 2 de los demás, le llega el aviso de mensaje nuevo (plantilla ya
+// aprobada). Sin plan ni opt-in de Ajustes: ha dejado su WhatsApp en el
+// formulario para recibirlos. Uno por solicitud.
+export const MINIMO_OFERTAS_WHATSAPP = 2;
+
+/** premium: uno por cada presupuesto recibido. El Premium va solo. */
+export function tocaAvisarCliente(premium: boolean[]): boolean {
+  return premium.some(Boolean) || premium.length >= MINIMO_OFERTAS_WHATSAPP;
+}
+
+export function resumenOfertas(nombres: string[]): string {
+  const [a, b, ...resto] = nombres;
+  if (!b) return `${a} te ha escrito con su precio`;
+  const quienes = resto.length ? `${a}, ${b} y ${resto.length} más` : `${a} y ${b}`;
+  return `${quienes} te han escrito con su precio`;
+}
+
+export async function enviarWhatsAppCliente(
+  admin: Cliente,
+  aviso: { user_id: string; nombre: string; resumen: string; url: string; desde: string },
+  antesDeEnviar: () => Promise<void>,
+): Promise<{ enviado: boolean; motivo?: string }> {
+  try {
+    const token = Deno.env.get('WHATSAPP_TOKEN');
+    const phoneId = Deno.env.get('WHATSAPP_PHONE_ID');
+    if (!token || !phoneId) return { enviado: false, motivo: 'sin_config' };
+
+    // También cuenta un envío fallido: no se reintenta cada 15 minutos.
+    const { count, error } = await admin.from('whatsapp_envios')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', aviso.user_id).eq('tipo', 'mensaje').gte('created_at', aviso.desde);
+    if (error) return { enviado: false, motivo: 'sin_datos' };
+    if (count) return { enviado: false, motivo: 'ya_enviado' };
+
+    const { data: priv } = await admin.from('profile_private_data')
+      .select('phone').eq('user_id', aviso.user_id).maybeSingle();
+    const telefono = normalizarTelefono(priv?.phone);
+    if (!telefono) return { enviado: false, motivo: 'sin_telefono' };
+
+    await antesDeEnviar();
+    return await mandar(admin, token, phoneId, aviso.user_id, 'mensaje',
+      construirMensaje(telefono, 'mensaje', aviso.nombre, aviso.resumen, aviso.url));
+  } catch (err) {
+    console.warn('[whatsapp] fallo no crítico:', err);
+    return { enviado: false, motivo: 'excepcion' };
+  }
+}
+
+/** Petición a Meta y apunte en whatsapp_envios. */
+async function mandar(admin: Cliente, token: string, phoneId: string, userId: string, tipo: TipoAviso, mensaje: unknown) {
+  const res = await fetch(`https://graph.facebook.com/v21.0/${phoneId}/messages`, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+    body: JSON.stringify(mensaje),
+  });
+  const ok = res.ok;
+  const detalle = ok ? null : (await res.text().catch(() => '')).slice(0, 500);
+  // El id permite cruzar después el estado de entrega (función whatsapp-estados).
+  const waId = ok ? (await res.json().catch(() => null))?.messages?.[0]?.id ?? null : null;
+  await admin.from('whatsapp_envios').insert({
+    user_id: userId, tipo, estado: ok ? 'enviado' : 'error', detalle, wa_message_id: waId,
+  });
+  return ok ? { enviado: true } : { enviado: false, motivo: 'meta_error' };
 }
