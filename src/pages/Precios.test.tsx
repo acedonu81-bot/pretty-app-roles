@@ -66,6 +66,7 @@ describe('/precios', () => {
     vi.stubEnv('VITE_COBROS_ACTIVOS', 'true');
     const { container } = render(<HelmetProvider><MemoryRouter><Precios /></MemoryRouter></HelmetProvider>);
     expect(container.innerHTML).not.toContain('lg:grid-cols-3');
-    expect(container.innerHTML).toContain('lg:grid-cols-2');
+    expect(container.innerHTML).toContain('md:grid-cols-[1fr_1.2fr]');
+    expect(container.innerHTML).not.toContain('Esencial');
   });
 });
