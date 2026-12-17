@@ -767,9 +767,9 @@ export function contar(valores: string[]): [string, number][] {
 // Madrid es la página de Google Ads y lo que se pide son cumpleaños y fiestas (7 dic 2026).
 const esMadrid = (ciudad: string) => ciudad === 'Madrid';
 const paraQue = (ciudad: string) => esMadrid(ciudad) ? 'tu cumpleaños, fiesta privada o boda' : 'tu boda, cumpleaños, fiesta de empresa o evento privado';
-const tituloCompleto = (ciudad: string) => esMadrid(ciudad) ? 'DJ en Madrid para cumpleaños: elige por foto y precio' : `DJ en ${ciudad} para bodas, fiestas y empresas: precios y disponibilidad`;
+const tituloCompleto = (ciudad: string) => esMadrid(ciudad) ? 'DJ en Madrid para cumpleaños: foto, precio y sesiones reales' : `DJ en ${ciudad} para bodas, fiestas y empresas: precios y disponibilidad`;
 const descCompleta = (ciudad: string) => esMadrid(ciudad)
-  ? 'Para tu cumpleaños, fiesta privada o boda: decenas de DJs y discos móviles en Madrid con foto, precio por hora y estilos. Pedirlo es gratis.'
+  ? 'DJs y discos móviles de Madrid con foto, precio y las sesiones y trabajos que suben ellos mismos. Para tu cumpleaños o fiesta. Pedirlo es gratis.'
   : `DJs en ${ciudad} con su precio por hora, estilos y fotos. Pide presupuesto para ${paraQue(ciudad)}.`;
 
 function faqsCompletas(ciudad: string, st: EstadPrecio | null) {
@@ -998,7 +998,7 @@ export default function CityLanding() {
   const intro = (
           <p className="text-sm sm:text-lg mb-8 max-w-2xl leading-relaxed" style={{ color: '#4b5563' }}>
             {completa
-              ? `Elige DJ en ${cityData.ciudad} para ${paraQue(cityData.ciudad)}. ${professionals.length ? `${professionals.length} ${professionals.length === 1 ? 'DJ' : 'DJs y discos móviles'} de ${cityData.ciudad} ` : 'DJs de la zona '}con foto, precio por hora y estilos. Dices tu fecha, pedirlo es gratis y habláis por el chat de XPEAK.`
+              ? `Elige DJ en ${cityData.ciudad} para ${paraQue(cityData.ciudad)}. ${professionals.length ? `${professionals.length} ${professionals.length === 1 ? 'DJ' : 'DJs y discos móviles'} de ${cityData.ciudad} ` : 'DJs de la zona '}con foto, precio por hora y las sesiones y trabajos que suben ellos mismos. Dices tu fecha, pedirlo es gratis y habláis por el chat de XPEAK.`
               : catData.intro(cityData.ciudad, cityData.venues)}
           </p>
   );

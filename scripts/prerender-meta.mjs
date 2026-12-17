@@ -150,10 +150,10 @@ const ROUTES = [
   {
     path: '/contratar-dj/madrid',
     // Mismo título y descripción que tituloCompleto/descCompleta de CityLanding.tsx (19 oct 2026).
-    title: 'DJ en Madrid para cumpleaños: elige por foto y precio | XPEAK',
-    desc: 'Para tu cumpleaños, fiesta privada o boda: decenas de DJs y discos móviles en Madrid con foto, precio por hora y estilos. Pedirlo es gratis.',
-    ogTitle: 'DJ en Madrid para cumpleaños: elige por foto y precio',
-    ogDesc: 'Para tu cumpleaños, fiesta privada o boda: decenas de DJs y discos móviles en Madrid con foto, precio por hora y estilos. Pedirlo es gratis.',
+    title: 'DJ en Madrid para cumpleaños: foto, precio y sesiones reales | XPEAK',
+    desc: 'DJs y discos móviles de Madrid con foto, precio y las sesiones y trabajos que suben ellos mismos. Para tu cumpleaños o fiesta. Pedirlo es gratis.',
+    ogTitle: 'DJ en Madrid para cumpleaños: foto, precio y sesiones reales',
+    ogDesc: 'DJs y discos móviles de Madrid con foto, precio y las sesiones y trabajos que suben ellos mismos. Para tu cumpleaños o fiesta. Pedirlo es gratis.',
     ogType: 'website',
   },
   {
