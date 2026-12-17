@@ -20,6 +20,7 @@ import { puestosPorDj, mejorSetPorDj, subirPodio, fijarDestacadosDj, type Puesto
 import { isNewOnPlatform } from '@/lib/newOnPlatform';
 import ResourcesBanner from '@/components/dashboard/ResourcesBanner';
 import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
+import BarbaFilmsBanner from '@/components/BarbaFilmsBanner';
 import UltimaContratacion from '@/components/dashboard/UltimaContratacion';
 import { logSearch, logProfileView, logFiltroRol, logEvent } from '@/lib/track';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
@@ -512,7 +513,9 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
           del listado (decisión del usuario, 24 oct); el resto de oficios igual. */}
       {role === 'dj'
         ? <WarmUpAcademyBanner origen="app" className="mb-4 sm:mb-5" />
-        : <ResourcesBanner onNavigate={onNavigate} vistaActual={role} />}
+        : role === 'media'
+          ? <BarbaFilmsBanner origen="app" className="mb-4 sm:mb-5" />
+          : <ResourcesBanner onNavigate={onNavigate} vistaActual={role} />}
 
       {/* Filtros */}
       <div className="flex items-center gap-2 mb-4 sm:mb-5 flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar -mx-1 px-1 sm:mx-0 sm:px-0">
@@ -810,7 +813,7 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
       </div>
       )}
 
-      {role === 'dj' && (
+      {(role === 'dj' || role === 'media') && (
         <div className="mt-6">
           <ResourcesBanner onNavigate={onNavigate} vistaActual={role} />
         </div>
