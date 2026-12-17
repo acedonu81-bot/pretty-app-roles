@@ -1055,12 +1055,12 @@ function DirectorioPublicoContenido() {
                         disponible, rápido y Premium llegaba a 4-5 etiquetas). Verificado,
                         Destacado y Responde rápido van junto al nombre. */}
                     {(p as any).is_seed ? (
-                      <span className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1 px-2 py-1 rounded-full text-[0.75rem] font-black"
+                      <span className={`absolute top-2.5 left-2.5 ${f3d ? 'z-[4]' : 'z-10'} flex items-center gap-1 px-2 py-1 rounded-full text-[0.75rem] font-black`}
                         style={{ background: 'rgba(0,0,0,0.65)', color: '#fff' }}>
                         Perfil de ejemplo
                       </span>
                     ) : p.is_flash_active ? (
-                      <span className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1 px-2 py-1 rounded-full text-[0.75rem] font-black"
+                      <span className={`absolute top-2.5 left-2.5 ${f3d ? 'z-[4]' : 'z-10'} flex items-center gap-1 px-2 py-1 rounded-full text-[0.75rem] font-black`}
                         style={{ background: '#15803d', color: '#fff' }}>
                         <Zap size={10} fill="#fff" /> Disponible
                       </span>

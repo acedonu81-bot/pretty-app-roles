@@ -37,12 +37,12 @@ export const MARCOS_ID = '1440f39d-bd72-46b8-8761-2b3b192a5875';
 
 export const RECORTES_3D: Record<string, Recorte> = {
   // Premium activo.
-  [ALVANY_ID]: { foto: 'FCF81BC1-858A-4DC8-86DA-D72F00B0F30B', src: `/recortes3d/${ALVANY_ID}.webp`, c1: '#b45309', c2: '#312e81', pop: 1.32 },
+  [ALVANY_ID]: { foto: 'FCF81BC1-858A-4DC8-86DA-D72F00B0F30B', src: `/recortes3d/${ALVANY_ID}.webp`, c1: '#b45309', c2: '#312e81', pop: 1.5 },
   // Daniel Torrez (Premium; foto de perfil con fondo claro, recorte limpio).
-  [DANIEL_ID]: { foto: '1000000602', src: `/recortes3d/${DANIEL_ID}.webp`, c1: '#065f46', c2: '#1e3a8a', pop: 1.25 },
+  [DANIEL_ID]: { foto: '1000000602', src: `/recortes3d/${DANIEL_ID}.webp`, c1: '#065f46', c2: '#1e3a8a', pop: 1.4 },
   // Pruebas (no son Premium).
-  [GANADOR_CONCURSO_ID]: { foto: '3B464923-C1B1-41AE-87DA-1535B1AF92F3', src: `/recortes3d/${GANADOR_CONCURSO_ID}.webp`, c1: '#5b21b6', c2: '#0f766e', pop: 1.3, sube: 22 },
-  [MARCOS_ID]: { foto: 'IMG_8757', src: `/recortes3d/${MARCOS_ID}.webp`, c1: '#1d4ed8', c2: '#7c3aed', pop: 1.32 },
+  [GANADOR_CONCURSO_ID]: { foto: '3B464923-C1B1-41AE-87DA-1535B1AF92F3', src: `/recortes3d/${GANADOR_CONCURSO_ID}.webp`, c1: '#5b21b6', c2: '#0f766e', pop: 1.55, sube: 22 },
+  [MARCOS_ID]: { foto: 'IMG_8757', src: `/recortes3d/${MARCOS_ID}.webp`, c1: '#1d4ed8', c2: '#7c3aed', pop: 1.7 },
 };
 
 /** Los dos de prueba: el ganador del concurso y un DJ del final de la lista con bio y precio. */

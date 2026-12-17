@@ -193,7 +193,7 @@ const ProfileCard = ({ podio, profile: p, onBook, compact, showPortfolio, onMess
         {/* Seguir — esquina superior derecha de la foto, como en Instagram.
             realProfileId es undefined para perfiles seed/demo sin user_id real. */}
         {realProfileId && currentUser.user_id && currentUser.user_id !== realProfileId && (
-          <div className="absolute top-2.5 right-2.5 z-10">
+          <div className={`absolute top-2.5 right-2.5 ${f3d ? 'z-[4]' : 'z-10'}`}>
             <FollowButton viewerId={currentUser.user_id} followedUserId={realProfileId} compact />
           </div>
         )}
@@ -219,7 +219,7 @@ const ProfileCard = ({ podio, profile: p, onBook, compact, showPortfolio, onMess
         )}
 
         {/* Badges top-left — single most-relevant badge on mobile, full set on desktop */}
-        <div className={`absolute top-2.5 left-2.5 flex gap-1.5 flex-wrap z-10 ${realProfileId && currentUser.user_id && currentUser.user_id !== realProfileId ? 'right-[6.5rem]' : 'right-2.5'}`}>
+        <div className={`absolute top-2.5 left-2.5 flex gap-1.5 flex-wrap ${f3d ? 'z-[4]' : 'z-10'} ${realProfileId && currentUser.user_id && currentUser.user_id !== realProfileId ? 'right-[6.5rem]' : 'right-2.5'}`}>
           {/* Mobile: only ONE badge, priority Disponible > Pro > Nuevo */}
           <span className="sm:hidden">
             {p.isFlashActive ? (
