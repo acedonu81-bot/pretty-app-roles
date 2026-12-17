@@ -6,6 +6,10 @@ import { movemberActivo } from '@/lib/movember';
 import { dia25nActivo } from '@/lib/dia25n';
 import { navidadActiva, faseNavidad } from '@/lib/navidad';
 import { HeroNavidad, Estrella } from '@/components/navidad/Navidad';
+import { usePrecioReal } from '@/lib/precioReal';
+import { cobrosActivos } from '@/lib/pagos';
+import { subscriptionPlans } from '@/lib/subscriptions';
+import { ROLE_MAP } from '@/lib/rolesPorCategoria';
 import { Cinta25N, Bloque25N, Lazo } from '@/components/dia25n/Dia25N';
 import { MovemberPastilla, MovemberCinta, Bigote } from '@/components/movember/Movember';
 import HalloweenHero, { SombreroBruja } from '@/components/halloween/HalloweenHero';
@@ -712,6 +716,9 @@ const Landing = () => {
     }
   };
 
+  // Precio real de los DJs (tarifas que ellos mismos publican; con menos de 5 no hay cifra).
+  const precioDj = usePrecioReal(ROLE_MAP.dj);
+
   return (
     <>
     <Helmet>
@@ -748,6 +755,17 @@ const Landing = () => {
           "acceptedAnswer": { "@type": "Answer", "text": item.a }
         }))
       })}</script>
+      {precioDj && (
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Contratar DJ para eventos en España",
+          "serviceType": "DJ para eventos",
+          "provider": { "@type": "Organization", "name": "XPEAK", "url": "https://xpeak.es" },
+          "areaServed": { "@type": "Country", "name": "ES" },
+          "offers": { "@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": precioDj.p25, "highPrice": precioDj.p75, "offerCount": precioDj.n, "unitText": "hora" }
+        })}</script>
+      )}
     </Helmet>
     <div className="min-h-screen relative flex flex-col" data-landing="true" style={{ background: '#ffffff', color: '#222', overflowX: 'clip' }}>
 
@@ -1338,6 +1356,52 @@ const Landing = () => {
           <a href="/contratar-dj/barcelona" className="inline-block py-3 px-2 font-bold underline decoration-dotted underline-offset-4">DJ en Barcelona</a>
         </p>
       </section>
+
+      {/* ─ Precio real de los DJs, al final de la página (no en la portada) ─ */}
+      {precioDj && (
+        <p className="max-w-[800px] mx-auto px-6 pb-12 text-center text-sm md:text-base font-semibold" style={{ color: '#333' }}>
+          DJs entre {precioDj.p25} y {precioDj.p75} € la hora, según las tarifas de {precioDj.n} perfiles reales.{' '}
+          <a href="/directorio/dj" className="underline decoration-dotted underline-offset-4 font-bold">Ver DJs y sus precios</a>
+        </p>
+      )}
+
+      {/* ─ Planes para profesionales (solo con cobros activos, igual que /precios) ─ */}
+      {cobrosActivos() && (() => {
+        const eur = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+        const plan = (id: 'starter' | 'business') => subscriptionPlans.find(p => p.id === id)!;
+        const tarjetas = [
+          { nombre: 'Profesional', precio: eur(plan('starter').monthlyPrice), nota: 'al mes, IVA incluido', destacado: false },
+          { nombre: 'Premium', precio: eur(plan('business').monthlyPrice), nota: 'al mes, IVA incluido', destacado: true },
+        ];
+        return (
+          <section id="planes" className="max-w-[1000px] mx-auto px-6 md:px-8 pb-16 md:pb-20" style={{ scrollMarginTop: 80 }}>
+            <FadeIn>
+              <div className="text-center mb-8">
+                <p className="uppercase tracking-[0.3em] text-xs font-semibold mb-3" style={{ color: '#8b6a00' }}>Para DJs, fotógrafos, camareros y staff</p>
+                <h2 className="text-2xl md:text-4xl font-black tracking-tight font-display" style={{ color: '#111' }}>Planes para profesionales</h2>
+                <p className="mt-3 max-w-[600px] mx-auto text-sm leading-relaxed" style={{ color: 'rgba(0,0,0,0.65)' }}>
+                  Sin permanencia. Y si traes a otros profesionales, tu cuota baja un 10 % con un amigo y hasta un 20 % con dos.
+                </p>
+              </div>
+            </FadeIn>
+            <div className="grid grid-cols-1 sm:grid-cols-2 max-w-[640px] mx-auto gap-4">
+              {tarjetas.map(t => (
+                <div key={t.nombre} className="rounded-2xl p-6 text-center"
+                  style={{ background: t.destacado ? '#fff8e1' : '#fff', border: t.destacado ? '1.5px solid #D4AF37' : '1px solid rgba(0,0,0,0.08)', boxShadow: '0 2px 12px rgba(0,0,0,0.05)' }}>
+                  <p className="text-sm font-black uppercase tracking-widest" style={{ color: '#8b6a00' }}>{t.nombre}</p>
+                  <p className="mt-2 text-3xl font-black font-display" style={{ color: '#111' }}>{t.precio}</p>
+                  <p className="mt-1 text-xs" style={{ color: 'rgba(0,0,0,0.6)' }}>{t.nota}</p>
+                </div>
+              ))}
+            </div>
+            <p className="text-center mt-6">
+              <a href="/precios" className="inline-block py-3 px-2 text-sm font-bold underline decoration-dotted underline-offset-4" style={{ color: '#333' }}>
+                Ver qué incluye cada plan →
+              </a>
+            </p>
+          </section>
+        );
+      })()}
 
       {/* ─ FAQ ─ */}
       <div id="faq" style={{ scrollMarginTop: 80 }}><FaqSection /></div>
