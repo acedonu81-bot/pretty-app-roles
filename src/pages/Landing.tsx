@@ -6,6 +6,8 @@ import { movemberActivo } from '@/lib/movember';
 import { dia25nActivo } from '@/lib/dia25n';
 import { navidadActiva, faseNavidad } from '@/lib/navidad';
 import { HeroNavidad, Estrella } from '@/components/navidad/Navidad';
+import { usePrecioReal } from '@/lib/precioReal';
+import { ROLE_MAP } from '@/lib/rolesPorCategoria';
 import { Cinta25N, Bloque25N, Lazo } from '@/components/dia25n/Dia25N';
 import { MovemberPastilla, MovemberCinta, Bigote } from '@/components/movember/Movember';
 import HalloweenHero, { SombreroBruja } from '@/components/halloween/HalloweenHero';
@@ -712,6 +714,9 @@ const Landing = () => {
     }
   };
 
+  // Precio real de los DJs (tarifas que ellos mismos publican; con menos de 5 no hay cifra).
+  const precioDj = usePrecioReal(ROLE_MAP.dj);
+
   return (
     <>
     <Helmet>
@@ -748,6 +753,17 @@ const Landing = () => {
           "acceptedAnswer": { "@type": "Answer", "text": item.a }
         }))
       })}</script>
+      {precioDj && (
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Contratar DJ para eventos en España",
+          "serviceType": "DJ para eventos",
+          "provider": { "@type": "Organization", "name": "XPEAK", "url": "https://xpeak.es" },
+          "areaServed": { "@type": "Country", "name": "ES" },
+          "offers": { "@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": precioDj.p25, "highPrice": precioDj.p75, "offerCount": precioDj.n, "unitText": "hora" }
+        })}</script>
+      )}
     </Helmet>
     <div className="min-h-screen relative flex flex-col" data-landing="true" style={{ background: '#ffffff', color: '#222', overflowX: 'clip' }}>
 
@@ -910,6 +926,12 @@ const Landing = () => {
         <p className={concursoEnCurso || heroDirecto ? 'sr-only' : 'hidden md:block text-lg font-medium mb-8 max-w-2xl mx-auto'} style={{ color: 'rgba(255,255,255,0.75)' }}>
           {PORTADA.subtitulo}
         </p>
+        {precioDj && !concursoEnCurso && !heroDirecto && (
+          <p className="-mt-3 mb-6 text-sm md:text-base font-semibold text-center" style={{ color: 'rgba(255,255,255,0.8)' }}>
+            DJs entre {precioDj.p25} y {precioDj.p75} € la hora, según las tarifas de {precioDj.n} perfiles reales.{' '}
+            <a href="/directorio/dj" className="underline underline-offset-2" style={{ color: '#F3D774' }}>Ver DJs y sus precios</a>
+          </p>
+        )}
         {/* Selector de las dos vías reales de tráfico: quien quiere
             CONTRATAR (organizador) y quien quiere ANUNCIARSE (profesional).
             Antes había un solo CTA hacia "Descubrir profesionales" con la
