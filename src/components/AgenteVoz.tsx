@@ -112,7 +112,7 @@ const AgenteVoz = () => {
 
   // Xpeaky (6 dic 2026): primero la foto (6 KB); el vídeo del saludo llega a
   // los 3 s para no tocar la carga, y nunca con "reducir movimiento". El
-  // bocadillo sale una vez por visita y se va solo a los 8 s.
+  // bocadillo sale una vez por visita y se va solo a los 4 s.
   useEffect(() => {
     if (!tema) return;
     const quieto = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -128,7 +128,10 @@ const AgenteVoz = () => {
         window.clearInterval(iv);
         sessionStorage.setItem('xpeaky_saludo', '1');
         setSaludo(true);
-        t3 = window.setTimeout(() => setSaludo(false), 8000);
+        t3 = window.setTimeout(() => setSaludo(false), 4000);
+        // 17 dic 2026: tapaba el título de la portada en el iPhone; se va
+        // a los 4 s o en cuanto el usuario hace scroll.
+        window.addEventListener('scroll', () => setSaludo(false), { once: true, passive: true });
       } catch { window.clearInterval(iv); }
     }, 1000);
     return () => { window.clearTimeout(t1); window.clearInterval(iv); window.clearTimeout(t3); };
