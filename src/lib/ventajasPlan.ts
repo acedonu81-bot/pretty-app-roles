@@ -5,6 +5,11 @@
 // Solo figura lo que EXISTE y funciona. Ventajas decididas pero aún sin construir
 // (no se anuncian hasta que existan; al construirlas, se añaden aquí y a "Mi plan"):
 //   verificación ampliada y sorteos (manuales), referidos.
+//   ficha 3D en el directorio (17 dic 2026): el DJ Premium con retrato limpio sale recortado
+//   de su tarjeta, con borde dorado y sin etiqueta Premium; el DJ ve en su panel que lo tiene.
+//   Ficha XDS 63,4 (gate no superado: Confianza 3, Problema real 3): primero enseñar el
+//   prototipo a 5 DJs (2 Premium activos y 3 destacados); si menos de 3 la quieren, se descarta.
+//   Decidir antes si sustituye o se suma al aro dorado y la etiqueta Destacado de posicionDestacada.
 // DESCARTADOS (18 nov 2026, Daniel): ficha con vídeo de fondo y links de sesión.
 //
 // Solo hay DOS planes: Profesional (starter) y Premium (business). No existe plan
