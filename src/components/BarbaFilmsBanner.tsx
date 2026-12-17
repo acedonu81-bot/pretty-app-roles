@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { logEvent } from '@/lib/track';
 
@@ -9,7 +8,7 @@ import { logEvent } from '@/lib/track';
  * panel de comunicados, no vive en el código).
  *
  * Estilo: la base es la de su web (negro #0B0B0C, blanco roto #F2EFEA, rojo
- * REC #E5322D, titulares en Anton) y le ponemos lo nuestro: el borde fino y la
+ * REC #E5322D, logo horizontal propio) y le ponemos lo nuestro: el borde fino y la
  * etiqueta "Colaborador de XPEAK" en el oro de XPEAK, y los radios de nuestras
  * tarjetas. La foto va ENTERA (16:9), sin recortar.
  *
@@ -18,7 +17,6 @@ import { logEvent } from '@/lib/track';
  * partner_click con el origen. rel="sponsored" porque es un acuerdo.
  */
 const NEGRO = '#0B0B0C';
-const BLANCO = '#F2EFEA';
 const ROJO = '#E5322D';
 const ORO = '#D4AF37';
 const GRIS = '#A8A29E';
@@ -32,61 +30,43 @@ export function clicBarbaFilms(origen: string) {
   void logEvent('partner_click', location.pathname, `barbafilms:${origen}`);
 }
 
-let fuenteCargada = false;
-function cargarAnton() {
-  if (fuenteCargada || typeof document === 'undefined') return;
-  fuenteCargada = true;
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = 'https://fonts.googleapis.com/css2?family=Anton&display=swap';
-  document.head.appendChild(link);
-}
-
 const BarbaFilmsBanner = ({ origen = 'app', className = '' }: {
   /** 'app' (directorio de Media) u otro punto donde se ponga después */
   origen?: string;
   className?: string;
 }) => {
-  useEffect(cargarAnton, []);
-
   return (
     <a
       href={urlBarbaFilms(origen)}
       target="_blank"
       rel="noopener sponsored"
       onClick={() => clicBarbaFilms(origen)}
-      aria-label="BarbaFilms, foto y vídeo cinematográfico en Madrid. Ver sus trabajos"
+      aria-label="Barba Films, foto y vídeo cinematográfico en Madrid. Ver sus trabajos"
       className={`group grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_44%] overflow-hidden rounded-2xl sm:rounded-3xl ${className}`}
       style={{ background: NEGRO, border: `1px solid ${ORO}` }}
     >
-      <div className="flex items-center gap-4 p-4 sm:p-6">
+      <div className="flex flex-col justify-center gap-3 p-4 sm:p-6">
         <img
-          src="/partners/barbafilms-logo.svg"
-          alt=""
+          src="/partners/barbafilms-logo.png"
+          alt="Barba Films"
           loading="lazy"
-          className="h-14 w-14 sm:h-[72px] sm:w-[72px] rounded-2xl flex-shrink-0"
+          width={1000}
+          height={229}
+          className="w-full max-w-[340px] h-auto"
         />
-        <div className="min-w-0">
-          <span className="flex items-center gap-2 text-[0.65rem] font-extrabold uppercase tracking-[0.14em]" style={{ color: ORO }}>
-            <span aria-hidden className="w-2 h-2 rounded-full animate-pulse" style={{ background: ROJO }} />
-            Colaborador de XPEAK
-          </span>
-          <p
-            className="uppercase leading-none mt-1.5 text-2xl sm:text-[1.9rem]"
-            style={{ fontFamily: 'Anton, Impact, sans-serif', fontWeight: 400, letterSpacing: '0.02em', color: BLANCO }}
-          >
-            BarbaFilms
-          </p>
-          <p className="mt-1.5 text-[0.8rem] sm:text-sm leading-snug" style={{ color: GRIS }}>
-            Foto y vídeo cinematográfico para gimnasios, eventos y atletas en Madrid.
-          </p>
-          <span
-            className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full text-[0.8rem] sm:text-sm font-extrabold transition-transform group-hover:translate-x-1"
-            style={{ background: ROJO, color: '#fff' }}
-          >
-            Ver sus trabajos <ArrowRight size={14} />
-          </span>
-        </div>
+        <span className="flex items-center gap-2 text-[0.65rem] font-extrabold uppercase tracking-[0.14em]" style={{ color: ORO }}>
+          <span aria-hidden className="w-2 h-2 rounded-full animate-pulse" style={{ background: ROJO }} />
+          Colaborador de XPEAK
+        </span>
+        <p className="text-[0.8rem] sm:text-sm leading-snug" style={{ color: GRIS }}>
+          Foto y vídeo cinematográfico para gimnasios, eventos y atletas en Madrid.
+        </p>
+        <span
+          className="self-start inline-flex items-center gap-2 px-4 py-2 rounded-full text-[0.8rem] sm:text-sm font-extrabold transition-transform group-hover:translate-x-1"
+          style={{ background: ROJO, color: '#fff' }}
+        >
+          Ver sus trabajos <ArrowRight size={14} />
+        </span>
       </div>
       <div className="flex items-center justify-center px-4 pb-4 sm:p-3 sm:pl-0">
         <img
