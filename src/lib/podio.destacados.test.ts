@@ -20,11 +20,14 @@ describe('fijarDestacadosDj', () => {
     expect(r[4]).toBe(LUCERAL_ID);
   });
   it('reparte a los destacados cada 5 puestos desde el 6º', () => {
-    const r = fijarDestacadosDj(lista(), id);
-    const enPrueba = new Date() <= PRUEBA_HASTA;
-    DESTACADOS_DJ.forEach((d, k) => { if (!(enPrueba && d === MARCOS_ID)) expect(r.indexOf(d)).toBe(5 + k * 5); });
-    // Prueba de la ficha 3D: Marcos sube al 3.º hasta el 24 dic 2026.
-    if (enPrueba) expect(r.indexOf(MARCOS_ID)).toBe(2);
+    // Sin Marcos: durante su prueba de la ficha 3D se fija aparte (test siguiente).
+    const r = fijarDestacadosDj(lista().filter(x => x !== MARCOS_ID), id);
+    DESTACADOS_DJ.forEach((d, k) => { if (d !== MARCOS_ID) expect(r.indexOf(d)).toBe(5 + k * 5); });
+  });
+  it('prueba de la ficha 3D: Marcos sube al 6.º y no baja a nadie del top 5', () => {
+    const r = fijarDestacadosDj(lista(), id, { alvanyPrimera: true });
+    if (new Date() <= PRUEBA_HASTA) expect(r.indexOf(MARCOS_ID)).toBe(5);
+    expect(r.slice(0, 5)).toEqual([ALVANY_ID, expect.any(String), expect.any(String), GANADOR_CONCURSO_ID, LUCERAL_ID]);
   });
   it('el resto conserva su orden relativo', () => {
     const r = fijarDestacadosDj(lista(), id).filter(x => x.startsWith('p'));

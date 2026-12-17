@@ -77,10 +77,11 @@ export function fijarDestacadosDj<T>(
   { alvanyPrimera = false } = {},
 ): T[] {
   let r = alvanyPrimera ? asegurarPuesto(lista, idDe, ALVANY_ID, 1) : lista;
-  // Prueba de la ficha 3D (hasta el 24 dic 2026): Marcos sube al 3.º para que se vea.
-  if (new Date() <= PRUEBA_HASTA) r = asegurarPuesto(r, idDe, MARCOS_ID, 3);
   r = asegurarPuesto(r, idDe, GANADOR_CONCURSO_ID, 4);
   r = asegurarPuesto(r, idDe, LUCERAL_ID, 5);
   DESTACADOS_DJ.forEach((d, k) => { r = asegurarPuesto(r, idDe, d, 6 + k * 5); });
+  // Al final para quedar de verdad en el 6.º; solo sube, nunca baja a nadie del top 5.
+  // Prueba de la ficha 3D (hasta el 24 dic 2026): Marcos sube al 6.º para que se vea (el 3.º es del podio de escuchas, Alvany incluida).
+  if (new Date() <= PRUEBA_HASTA) r = asegurarPuesto(r, idDe, MARCOS_ID, 6);
   return r;
 }
