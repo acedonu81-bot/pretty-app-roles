@@ -139,6 +139,32 @@ const ROUTES = [
     ogType: 'website',
   },
   {
+    path: '/cumpleanos',
+    // Mismo título y descripción que Helmet en src/pages/CumpleanosHub.tsx (17 dic 2026).
+    title: 'Cumpleaños en Madrid y Barcelona: DJ, fotógrafo y animador | XPEAK',
+    desc: 'Contrata DJ, fotógrafo, animador o mago para tu cumpleaños en Madrid y Barcelona. Perfiles con foto y tarifa publicada. Pide presupuesto sin registrarte.',
+    ogTitle: 'Cumpleaños en Madrid y Barcelona: DJ, fotógrafo y animador',
+    ogDesc: 'Contrata DJ, fotógrafo, animador o mago para tu cumpleaños en Madrid y Barcelona. Perfiles con foto y tarifa publicada. Pide presupuesto sin registrarte.',
+    ogType: 'website',
+  },
+  {
+    path: '/cumpleanos/contratar-dj/barcelona',
+    // Mismo título y descripción que DJ_OCASIONES (cumpleanos) adaptado a Barcelona en components/DjOcasionMadrid.tsx.
+    title: 'DJ para cumpleaños en Barcelona: precios y disponibilidad | XPEAK',
+    desc: 'DJs para cumpleaños en Barcelona: 18 años, 30, 40, 50 o fiesta familiar. Mira su precio por hora y estilos y pide presupuesto para tu fecha.',
+    ogTitle: 'DJ para cumpleaños en Barcelona: precios y disponibilidad',
+    ogDesc: 'DJs para cumpleaños en Barcelona: 18 años, 30, 40, 50 o fiesta familiar. Mira su precio por hora y estilos y pide presupuesto para tu fecha.',
+    ogType: 'website',
+  },
+  {
+    path: '/fiesta-privada/contratar-dj/barcelona',
+    title: 'DJ para fiestas privadas en Barcelona: precios y disponibilidad | XPEAK',
+    desc: 'DJs para fiestas privadas en Barcelona: en casa, en finca, en un ático o en un local. Mira su precio por hora y estilos y pide presupuesto.',
+    ogTitle: 'DJ para fiestas privadas en Barcelona: precios y disponibilidad',
+    ogDesc: 'DJs para fiestas privadas en Barcelona: en casa, en finca, en un ático o en un local. Mira su precio por hora y estilos y pide presupuesto.',
+    ogType: 'website',
+  },
+  {
     path: '/cumpleanos/contratar-dj',
     // Mismo título y descripción que DJ_OCASIONES en components/DjOcasionMadrid.tsx (25 nov 2026).
     title: 'DJ para cumpleaños en Madrid: precios y disponibilidad | XPEAK',
@@ -1691,6 +1717,14 @@ function loadEnv() {
   return env;
 }
 
+// Misma regla que precioValido en src/lib/precioReal.ts: 0, 1 € y 40 €/h (el valor
+// por defecto que muchos perfiles nunca tocaron) no son un precio. Nada inventado.
+const precioHoraValido = (h) => typeof h === 'number' && h >= 10 && h <= 2000 && h !== 40;
+
+// Tipo MIME por extensión para AudioObject; si no se reconoce, no se declara.
+const mimeAudio = (u) => ({ mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', ogg: 'audio/ogg', aac: 'audio/aac' }[String(u).split('?')[0].split('.').pop()?.toLowerCase()] ?? null);
+const idYoutube = (u) => String(u).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/)?.[1] ?? null;
+
 // Misma lógica que src/pages/PublicProfile.tsx (antiguedadEnXpeak) — dato
 // real de profiles.created_at, nunca "eventos completados" inventado.
 function antiguedadEnXpeak(createdAt) {
@@ -1739,7 +1773,7 @@ try {
   const anonKey = env.SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY;
   if (supabaseUrl && anonKey) {
     const res = await fetch(
-      `${supabaseUrl}/rest/v1/profiles?select=user_id,display_name,zone,role,specialty,bio,photo_url,is_verified,updated_at,created_at,portfolio_urls&role=neq.empresario&is_seed=eq.false&or=(is_public.is.null,is_public.eq.true)&order=updated_at.desc&limit=1000`,
+      `${supabaseUrl}/rest/v1/profiles?select=user_id,display_name,zone,role,specialty,bio,photo_url,is_verified,updated_at,created_at,portfolio_urls,hourly_rate,genres,bio_video_url,video_session_urls,audio_session_urls&role=neq.empresario&is_seed=eq.false&or=(is_public.is.null,is_public.eq.true)&order=updated_at.desc&limit=1000`,
       { headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` } }
     );
     // Posts públicos de la ficha (fan_tier IS NULL = no exclusivo de Fan Club)
@@ -1820,6 +1854,33 @@ try {
         const portfolioUrls = Array.isArray(p.portfolio_urls) ? p.portfolio_urls.filter(Boolean).slice(0, 9) : [];
         const allImages = [p.photo_url, ...portfolioUrls].filter(Boolean);
 
+        // Tarifa, estilos, vídeo y audio (17 dic 2026): lo que Google no veía de la
+        // ficha y lo que un perfil de Instagram no puede dar. Solo datos reales.
+        const tarifa = precioHoraValido(p.hourly_rate) ? Math.round(p.hourly_rate) : null;
+        const estilos = Array.isArray(p.genres) ? p.genres.filter(Boolean).slice(0, 6) : [];
+        const subida = p.updated_at ?? p.created_at ?? new Date().toISOString();
+        const miniatura = p.photo_url ?? null;
+        const clipsVideo = [
+          ...(p.bio_video_url ? [p.bio_video_url] : []),
+          ...(Array.isArray(p.video_session_urls) ? p.video_session_urls : []),
+        ].filter(Boolean).slice(0, 3);
+        const clipsAudio = (Array.isArray(p.audio_session_urls) ? p.audio_session_urls : []).filter(Boolean).slice(0, 3);
+        const objetosVideo = clipsVideo.map((u, i) => {
+          const yt = idYoutube(u);
+          const thumb = yt ? `https://img.youtube.com/vi/${yt}/hqdefault.jpg` : miniatura;
+          return thumb ? {
+            '@type': 'VideoObject', name: `${p.display_name} · vídeo ${i + 1}`,
+            description: `Vídeo de ${p.display_name}, ${roleLabel}${where}, en XPEAK.`,
+            thumbnailUrl: thumb, uploadDate: subida,
+            ...(yt ? { embedUrl: `https://www.youtube.com/embed/${yt}` } : { contentUrl: u }),
+          } : null;
+        }).filter(Boolean);
+        const objetosAudio = clipsAudio.map((u, i) => ({
+          '@type': 'AudioObject', name: `${p.display_name} · sesión ${i + 1}`,
+          description: `Sesión de ${p.display_name}, ${roleLabel}${where}, para escuchar antes de contratar.`,
+          contentUrl: u, uploadDate: subida, ...(mimeAudio(u) ? { encodingFormat: mimeAudio(u) } : {}),
+        }));
+
         const personSchema = {
           '@context': 'https://schema.org',
           '@type': 'Person',
@@ -1835,7 +1896,25 @@ try {
           // "trabaja para XPEAK" es falso sobre personas reales y ensucia el
           // grafo de entidades que justamente queremos que nos reconozca.
           memberOf: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
+          ...(estilos.length ? { knowsAbout: estilos } : {}),
+          ...(tarifa ? {
+            makesOffer: {
+              '@type': 'Offer', name: `Contratar a ${p.display_name} para tu evento`,
+              priceSpecification: { '@type': 'UnitPriceSpecification', price: tarifa, priceCurrency: 'EUR', unitCode: 'HUR', unitText: 'hora' },
+              url: `https://xpeak.es${routePath}`,
+            },
+          } : {}),
+          ...((objetosVideo.length || objetosAudio.length) ? { subjectOf: [...objetosVideo, ...objetosAudio] } : {}),
         };
+
+        const datosHtml = (tarifa || estilos.length)
+          ? `<p>${tarifa ? `<strong>Tarifa publicada:</strong> ${tarifa} € por hora.` : ''}${tarifa && estilos.length ? ' ' : ''}${estilos.length ? `<strong>Estilos:</strong> ${escHtml(estilos.join(', '))}.` : ''}</p>`
+          : '';
+        const mediosHtml = (clipsVideo.length || clipsAudio.length)
+          ? `<p><strong>Para ver y escuchar</strong></p>` +
+            clipsVideo.filter(u => !idYoutube(u)).map(u => `<video src="${escHtml(u)}" controls preload="none"${miniatura ? ` poster="${escHtml(miniatura)}"` : ''} style="width:100%;max-width:480px;border-radius:8px"></video>`).join('') +
+            clipsAudio.map(u => `<audio src="${escHtml(u)}" controls preload="none" style="width:100%;max-width:480px"></audio>`).join('')
+          : '';
 
         const portfolioHtml = portfolioUrls.length
           ? `<p><strong>Portfolio</strong></p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">` +
@@ -1876,6 +1955,8 @@ try {
             // LCP de la ficha, de ahí eager + fetchpriority alta.
             (p.photo_url ? `<img src="${escHtml(fotoOptimizadaMeta(p.photo_url, 1200))}" alt="${escHtml(p.display_name)}" style="width:100%;max-height:70vh;object-fit:cover;object-position:50% 15%;border-radius:12px" loading="eager" fetchpriority="high" />` : '') +
             (p.bio ? `<p>${escHtml(p.bio)}</p>` : '') +
+            datosHtml +
+            mediosHtml +
             portfolioHtml +
             postsHtml +
             `<p>Contrata a ${escHtml(p.display_name)} directamente en XPEAK: tarifas públicas, contacto directo y contrato digital opcional.</p>` +

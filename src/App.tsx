@@ -43,6 +43,8 @@ const AvisoLegal = lazy(() => import("./pages/AvisoLegal"));
 const CondicionesSuscripcion = lazy(() => import("./pages/CondicionesSuscripcion"));
 const CityLanding = lazy(() => import("./pages/CityLanding"));
 const OccasionLanding = lazy(() => import("./pages/OccasionLanding"));
+const DjOcasionBarcelona = lazy(() => import("./pages/DjOcasionBarcelona"));
+const CumpleanosHub = lazy(() => import("./pages/CumpleanosHub"));
 const Pedir = lazy(() => import("./pages/Pedir"));
 const Descubrir = lazy(() => import("./pages/Descubrir"));
 const NavidadLanding = lazy(() => import("./pages/NavidadLanding"));
@@ -585,6 +587,9 @@ const App = () => (
             <Route path="/boda/contratar-grupo-musical" element={<OccasionLanding />} />
             <Route path="/boda/contratar-animador" element={<OccasionLanding />} />
             <Route path="/boda/contratar-locales-eventos" element={<OccasionLanding />} />
+            <Route path="/cumpleanos" element={<CumpleanosHub />} />
+            <Route path="/cumpleanos/contratar-dj/barcelona" element={<DjOcasionBarcelona />} />
+            <Route path="/fiesta-privada/contratar-dj/barcelona" element={<DjOcasionBarcelona />} />
             <Route path="/cumpleanos/contratar-dj" element={<OccasionLanding />} />
             <Route path="/cumpleanos/contratar-fotografo" element={<OccasionLanding />} />
             <Route path="/cumpleanos/contratar-catering" element={<OccasionLanding />} />

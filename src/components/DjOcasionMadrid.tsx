@@ -229,13 +229,38 @@ export const DJ_OCASIONES: Record<string, DjOcasion> = {
 
 export const esDjOcasion = (ocasion: string, rol: string) => rol === 'dj' && !!DJ_OCASIONES[ocasion];
 
+// Ciudades con página propia de DJ por ocasión (17 dic 2026, decisión del usuario:
+// "Madrid y Barcelona"). Madrid tiene las cinco ocasiones; Barcelona solo las de
+// particulares, que es donde está la demanda (giro del 4 dic). Si se añade una
+// ciudad u ocasión aquí, hay que añadirla también en App.tsx, prerender-meta.mjs,
+// prerender-content.mjs y update-sitemap.mjs.
+export type CiudadOcasion = 'Madrid' | 'Barcelona';
+export const OCASIONES_BARCELONA = ['cumpleanos', 'fiesta-privada'];
+export const rutaDjOcasion = (ocasion: string, ciudad: CiudadOcasion = 'Madrid') =>
+  ciudad === 'Madrid' ? `/${ocasion}/contratar-dj` : `/${ocasion}/contratar-dj/${ciudad.toLowerCase()}`;
+
+// Los textos de DJ_OCASIONES están escritos para Madrid: para otra ciudad se cambia
+// el nombre en cada cadena (las preguntas de precio y las FAQ incluidas).
+function adaptarCiudad(o: DjOcasion, ciudad: CiudadOcasion): DjOcasion {
+  const c = (t: string) => t.replace(/Madrid/g, ciudad);
+  return {
+    ...o,
+    titulo: c(o.titulo), desc: c(o.desc), h1: c(o.h1), intro: c(o.intro), etiquetaHoras: c(o.etiquetaHoras),
+    cta: c(o.cta), tituloMomentos: c(o.tituloMomentos),
+    preguntar: o.preguntar.map(x => ({ t: c(x.t), d: c(x.d) })),
+    momentos: o.momentos.map(x => ({ t: c(x.t), d: c(x.d) })),
+    faqs: (precio) => o.faqs(precio).map(f => ({ q: c(f.q), a: c(f.a) })),
+  };
+}
+
 const caja = { background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' };
 
 
-export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
-  const o = DJ_OCASIONES[ocasion];
+export default function DjOcasionMadrid({ ocasion, ciudad = 'Madrid' }: { ocasion: string; ciudad?: CiudadOcasion }) {
+  const o = ciudad === 'Madrid' ? DJ_OCASIONES[ocasion] : adaptarCiudad(DJ_OCASIONES[ocasion], ciudad);
+  const slugCiudad = ciudad.toLowerCase();
   const [pedir, setPedir] = useState(false);
-  const { profs, loaded } = useCityProfessionals('Madrid', 'dj');
+  const { profs, loaded } = useCityProfessionals(ciudad, 'dj');
   // Las tarifas salen de la función tarifas_publicas (sin cuentas propias ni demo).
   // En el prerender esa llamada no corre, así que el HTML lleva la cuenta hecha con
   // las tarifas de los mismos perfiles que se pintan; en el navegador manda la de la BD.
@@ -244,14 +269,15 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
   const precio = st ? `${st.p25 * o.horas}-${st.p75 * o.horas} €` : null;
   const faqs = o.faqs(precio);
   const djs = elegirDjs(profs);
-  const canonical = `https://xpeak.es/${o.slug}/contratar-dj`;
+  const canonical = `https://xpeak.es${rutaDjOcasion(o.slug, ciudad)}`;
   const titulo = `${o.titulo} | XPEAK`;
-  const otras = Object.values(DJ_OCASIONES).filter(x => x.slug !== o.slug);
+  const otras = Object.values(DJ_OCASIONES).filter(x => x.slug !== o.slug && (ciudad === 'Madrid' || OCASIONES_BARCELONA.includes(x.slug)));
+  const otraCiudad: CiudadOcasion | null = ciudad === 'Madrid' ? (OCASIONES_BARCELONA.includes(o.slug) ? 'Barcelona' : null) : 'Madrid';
 
   const service = {
     '@context': 'https://schema.org', '@type': 'Service', name: o.h1,
     provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    areaServed: { '@type': 'City', name: 'Madrid' },
+    areaServed: { '@type': 'City', name: ciudad },
     description: o.desc, url: canonical, serviceType: o.h1, dateModified: BUILD_DATE,
     ...(st ? { offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: st.min, highPrice: st.max, offerCount: st.n, unitText: 'hora' } } : {}),
   };
@@ -267,7 +293,7 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
 
   const migasVisibles = (
     <p className={`text-xs font-bold ${o.slug === 'cumpleanos' ? 'mt-6' : 'max-w-5xl mx-auto px-4 sm:px-6'}`} style={{ color: '#666' }}>
-      <a href="/">XPEAK</a> › <a href="/contratar-dj">Contratar DJ</a> › <a href="/contratar-dj/madrid">Madrid</a> › <span>{o.h1.replace(' en Madrid', '')}</span>
+      <a href="/">XPEAK</a> › <a href="/contratar-dj">Contratar DJ</a> › <a href={`/contratar-dj/${slugCiudad}`}>{ciudad}</a> › <span>{o.h1.replace(` en ${ciudad}`, '')}</span>
     </p>
   );
 
@@ -295,7 +321,7 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
           <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
           <div className="flex items-center gap-3 sm:gap-4">
             <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#374151' }}>Blog</a>
-            <a href="/contratar-dj/madrid" className="text-xs font-bold hidden sm:block" style={{ color: '#374151' }}>DJs de Madrid</a>
+            <a href={`/contratar-dj/${slugCiudad}`} className="text-xs font-bold hidden sm:block" style={{ color: '#374151' }}>DJs de {ciudad}</a>
             <button type="button" onClick={() => setPedir(true)} className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
               Pedir DJ
             </button>
@@ -304,14 +330,14 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
 
         {o.slug === 'cumpleanos' ? (
           <>
-            <PortadaFiesta>Tu cumple en Madrid, <Subrayado>con DJ</Subrayado></PortadaFiesta>
+            <PortadaFiesta>Tu cumple en {ciudad}, <Subrayado>con DJ</Subrayado></PortadaFiesta>
             <section className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 -mt-5 pb-8">
-              <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: o.tipoEvento }} />
+              <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: ciudad, eventType: o.tipoEvento }} />
               <div className="mt-6">
                 <TarjetaEjemplo total={st ? st.tipico * o.horas : null} horas={o.horas} />
               </div>
               <p className="text-base sm:text-lg mb-2 max-w-3xl leading-relaxed" style={{ color: '#374151' }}>
-                Un 18, un 30, un 40 o un cumpleaños familiar. Compara DJs de Madrid por su <Marca>precio por hora</Marca> y por la <Marca>música que pinchan</Marca>, y pide presupuesto para tu fiesta.
+                Un 18, un 30, un 40 o un cumpleaños familiar. Compara DJs de {ciudad} por su <Marca>precio por hora</Marca> y por la <Marca>música que pinchan</Marca>, y pide presupuesto para tu fiesta.
               </p>
               <a href="#djs" className="inline-flex items-center gap-2 mt-3 px-6 py-3 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>
                 Ver DJs y precios <ArrowRight size={14} />
@@ -325,7 +351,7 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
             <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8">
               <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">{o.h1}</h1>
               <p className="text-base sm:text-lg mb-7 max-w-3xl leading-relaxed" style={{ color: '#374151' }}>{o.intro}</p>
-              <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: o.tipoEvento }} />
+              <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: ciudad, eventType: o.tipoEvento }} />
               <a href="#djs" className="inline-flex items-center gap-2 mt-4 px-6 py-3 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>
                 Ver DJs y precios <ArrowRight size={14} />
               </a>
@@ -334,11 +360,11 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
         )}
 
         <section className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-          <h2 className="text-xl sm:text-2xl font-black mb-3">Cuánto cuesta un {o.h1.replace(' en Madrid', '')} en Madrid</h2>
+          <h2 className="text-xl sm:text-2xl font-black mb-3">Cuánto cuesta un {o.h1.replace(` en ${ciudad}`, '')} en {ciudad}</h2>
           {st ? (
             <>
               <p className="text-sm sm:text-base mb-5 leading-relaxed max-w-3xl" style={{ color: '#374151' }}>
-                Calculado con las tarifas reales de los {st.n} DJs de Madrid que publican su precio en XPEAK. Se actualiza solo cuando un DJ cambia la suya.
+                Calculado con las tarifas reales de los {st.n} DJs de {ciudad} que publican su precio en XPEAK. Se actualiza solo cuando un DJ cambia la suya.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
                 {[
@@ -365,12 +391,12 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
         </section>
 
         <section id="djs" className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-          <h2 className="text-xl sm:text-2xl font-black mb-2">DJs de Madrid con su precio</h2>
+          <h2 className="text-xl sm:text-2xl font-black mb-2">DJs de {ciudad} con su precio</h2>
           <p className="text-sm mb-6" style={{ color: '#4b5563' }}>Toca un DJ para ver sus sets, fotos y reseñas. Habláis por el chat de XPEAK.</p>
           {djs.length > 0 ? <ProfGrid profs={djs} detalle /> : <p className="text-sm" style={{ color: '#6b7280' }}>Cargando DJs…</p>}
           <div className="text-center mt-6">
-            <a href="/contratar-dj/madrid" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>
-              Ver los {profs.length} DJs de Madrid <ArrowRight size={14} />
+            <a href={`/contratar-dj/${slugCiudad}`} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>
+              Ver los {profs.length} DJs de {ciudad} <ArrowRight size={14} />
             </a>
           </div>
         </section>
@@ -420,8 +446,9 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
           <h2 className="text-xl sm:text-2xl font-black mb-5">También te puede servir</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {otras.map(x => (
-              <a key={x.slug} href={`/${x.slug}/contratar-dj`} className="p-4 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>{x.h1} →</a>
+              <a key={x.slug} href={rutaDjOcasion(x.slug, ciudad)} className="p-4 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>{x.h1} →</a>
             ))}
+            {otraCiudad && <a href={rutaDjOcasion(o.slug, otraCiudad)} className="p-4 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>{o.h1.replace(` en ${ciudad}`, '')} en {otraCiudad} →</a>}
             <a href="/blog/cuanto-cobra-un-dj-en-espana" className="p-4 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>Cuánto cobra un DJ en España →</a>
             <a href="/plantilla-contrato-dj" className="p-4 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>Plantilla de contrato con un DJ →</a>
           </div>
@@ -434,7 +461,7 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
 
       {pedir && (
         <Suspense fallback={null}>
-          <ParticularRequestModal onClose={() => setPedir(false)} inicial={{ service: 'DJ', location: 'Madrid', eventType: o.tipoEvento }} />
+          <ParticularRequestModal onClose={() => setPedir(false)} inicial={{ service: 'DJ', location: ciudad, eventType: o.tipoEvento }} />
         </Suspense>
       )}
     </>

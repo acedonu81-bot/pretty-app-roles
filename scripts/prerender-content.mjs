@@ -365,6 +365,11 @@ for (const { routePath, file, routePattern, roleSlug: occRoleSlug } of routes) {
       && ['boda', 'evento-empresa', 'fiesta-privada', 'cumpleanos', 'comunion'].includes(routePath.split('/')[1])) {
       preloadedProfiles = resolveProfilesForCity(allProfiles, 'Madrid', 'dj');
     }
+    // Mismas páginas de DJ por ocasión pero de Barcelona (17 dic 2026): mismos perfiles
+    // que /contratar-dj/barcelona.
+    if (file === 'DjOcasionBarcelona.tsx') {
+      preloadedProfiles = resolveProfilesForCity(allProfiles, 'Barcelona', 'dj');
+    }
     if (file === 'SocialEvent.tsx') {
       const found = socialEvents.find(se => se.routePath === routePath);
       const organizer = found ? allProfiles.find(p => p.user_id === found.event.user_id) : null;

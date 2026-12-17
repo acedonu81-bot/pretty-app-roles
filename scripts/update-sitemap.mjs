@@ -338,6 +338,10 @@ function staticUrls(today, indexableCities, cityContentDates) {
   lines.push(url('https://xpeak.es/checklist-evento-empresa', lastCommitDate('src/pages/ChecklistEventoEmpresa.tsx'), 'monthly', '0.82'));
   lines.push(url('https://xpeak.es/organizar-eventos', lastCommitDate('src/pages/OrganizadoresLanding.tsx'), 'weekly', '0.90'));
   lines.push(url('https://xpeak.es/precios', lastCommitDate('src/pages/Precios.tsx'), 'monthly', '0.7'));
+  // Cumpleaños (17 dic 2026): el hub y las páginas de DJ por ocasión de Barcelona.
+  lines.push(url('https://xpeak.es/cumpleanos', lastCommitDate('src/pages/CumpleanosHub.tsx'), 'weekly', '0.90'));
+  lines.push(url('https://xpeak.es/cumpleanos/contratar-dj/barcelona', lastCommitDate('src/components/DjOcasionMadrid.tsx'), 'weekly', '0.88'));
+  lines.push(url('https://xpeak.es/fiesta-privada/contratar-dj/barcelona', lastCommitDate('src/components/DjOcasionMadrid.tsx'), 'weekly', '0.80'));
   lines.push(url('https://xpeak.es/comunidad', lastCommitDate('src/pages/Comunidad.tsx'), 'daily', '0.6'));
 
   // Blog index
