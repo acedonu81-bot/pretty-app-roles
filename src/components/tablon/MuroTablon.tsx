@@ -34,6 +34,15 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
   const eventos = useTablon({ tipo: 'evento', ciudad, soloSigo: false });
   const publicar = (t?: TipoAnuncio) => (usuarioId ? onPublicar(t) : onRegistro());
   const ancho = useAncho(1100);
+  // El botón flotante solo sale al bajar del cuadro de publicar de arriba (que ya tiene
+  // sus botones): en la primera pantalla tapaba la tarjeta "Últimos trabajos pedidos".
+  const [flotante, setFlotante] = useState(false);
+  useEffect(() => {
+    const alScroll = () => setFlotante(window.scrollY > 700);
+    alScroll();
+    window.addEventListener('scroll', alScroll, { passive: true });
+    return () => window.removeEventListener('scroll', alScroll);
+  }, []);
   const finde = fiestasDelFinde(eventos.anuncios, new Date());
 
   const [irA, setIrA] = useState<string | null>(null);
@@ -173,7 +182,7 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
       )}
       </div>
 
-      {!ancho && (
+      {!ancho && flotante && (
         <button type="button" onClick={() => publicar()}
           className="fixed left-4 bottom-24 z-30 inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-sm font-extrabold shadow-lg"
           style={{ background: '#D4AF37', color: '#111' }}>
