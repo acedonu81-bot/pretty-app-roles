@@ -2,6 +2,7 @@
 // un set en el podio sube arriba del listado, por su mejor puesto, y su
 // tarjeta lleva la medalla. El resto conserva el orden de compararDirectorio.
 
+import { MARCOS_ID, PRUEBA_HASTA } from '@/lib/ficha3d';
 import { GANADOR_CONCURSO_ID } from './concursoMadrid';
 
 export type Puesto = 1 | 2 | 3;
@@ -76,6 +77,8 @@ export function fijarDestacadosDj<T>(
   { alvanyPrimera = false } = {},
 ): T[] {
   let r = alvanyPrimera ? asegurarPuesto(lista, idDe, ALVANY_ID, 1) : lista;
+  // Prueba de la ficha 3D (hasta el 24 dic 2026): Marcos sube al 3.º para que se vea.
+  if (new Date() <= PRUEBA_HASTA) r = asegurarPuesto(r, idDe, MARCOS_ID, 3);
   r = asegurarPuesto(r, idDe, GANADOR_CONCURSO_ID, 4);
   r = asegurarPuesto(r, idDe, LUCERAL_ID, 5);
   DESTACADOS_DJ.forEach((d, k) => { r = asegurarPuesto(r, idDe, d, 6 + k * 5); });

@@ -5,11 +5,7 @@
 // Solo figura lo que EXISTE y funciona. Ventajas decididas pero aún sin construir
 // (no se anuncian hasta que existan; al construirlas, se añaden aquí y a "Mi plan"):
 //   verificación ampliada y sorteos (manuales), referidos.
-//   ficha 3D en el directorio (17 dic 2026): el DJ Premium con retrato limpio sale recortado
-//   de su tarjeta, con borde dorado y sin etiqueta Premium; el DJ ve en su panel que lo tiene.
-//   Ficha XDS 63,4 (gate no superado: Confianza 3, Problema real 3): primero enseñar el
-//   prototipo a 5 DJs (2 Premium activos y 3 destacados); si menos de 3 la quieren, se descarta.
-//   Decidir antes si sustituye o se suma al aro dorado y la etiqueta Destacado de posicionDestacada.
+// Construido (17 dic 2026): ficha 3D en el directorio (lib/ficha3d.ts), ya en listaVentajas.
 // DESCARTADOS (18 nov 2026, Daniel): ficha con vídeo de fondo y links de sesión.
 //
 // Solo hay DOS planes: Profesional (starter) y Premium (business). No existe plan
@@ -118,7 +114,10 @@ export function listaVentajas(plan: Plan, o: Oficios, opciones: { cobros?: boole
     if (o.flash) out.push('Te apuntas después a solicitudes de tu zona con pocas respuestas (máx. 3 Premium)');
     // Construido (12 dic 2026). Solo Premium (1 dic, Daniel).
     out.push('Avisos por WhatsApp de mensajes, solicitudes y ofertas Flash');
-    out.push('Posición destacada en el directorio, con aro dorado', 'Sales destacado en el Inicio de XPEAK', `${v.publicacionesRedesMes} publicaciones al mes en las redes de XPEAK`, `${v.directosMes} directos al mes en XPEAK`);
+    out.push('Posición destacada en el directorio, con aro dorado');
+    // Construido (17 dic 2026): el retrato recortado sale de la tarjeta (lib/ficha3d.ts). Solo DJs de momento.
+    if (o.banner) out.push('Ficha 3D: tu retrato sale de la tarjeta al pasar el ratón');
+    out.push('Sales destacado en el Inicio de XPEAK', `${v.publicacionesRedesMes} publicaciones al mes en las redes de XPEAK`, `${v.directosMes} directos al mes en XPEAK`);
     // Con los cobros apagados nadie puede pedir confirmaciones: no se anuncia.
     if (opciones.cobros !== false) out.push('Sello de eventos confirmados en tu ficha');
     out.push('Estadísticas avanzadas: día a día, de dónde llegan y exportables');
@@ -161,6 +160,7 @@ export function noIncluye(plan: Plan, o: Oficios): string[] {
   const out: string[] = [];
   if (o.flash) out.push('Sales el primero cuando te apuntas a una oferta');
   out.push('Posición destacada en el directorio, con aro dorado');
+  if (o.banner) out.push('Ficha 3D: tu retrato sale de la tarjeta');
   out.push('Avisos por WhatsApp');
   out.push('Estadísticas avanzadas y exportables');
   out.push('Soporte prioritario con el equipo');

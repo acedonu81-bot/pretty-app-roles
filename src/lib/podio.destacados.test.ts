@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { fijarDestacadosDj, ALVANY_ID, LUCERAL_ID, DESTACADOS_DJ } from './podio';
 import { GANADOR_CONCURSO_ID } from './concursoMadrid';
+import { MARCOS_ID, PRUEBA_HASTA } from './ficha3d';
 
 const id = (x: string) => x;
 const relleno = (n: number) => Array.from({ length: n }, (_, i) => `p${i + 1}`);
@@ -20,7 +21,10 @@ describe('fijarDestacadosDj', () => {
   });
   it('reparte a los destacados cada 5 puestos desde el 6º', () => {
     const r = fijarDestacadosDj(lista(), id);
-    DESTACADOS_DJ.forEach((d, k) => expect(r.indexOf(d)).toBe(5 + k * 5));
+    const enPrueba = new Date() <= PRUEBA_HASTA;
+    DESTACADOS_DJ.forEach((d, k) => { if (!(enPrueba && d === MARCOS_ID)) expect(r.indexOf(d)).toBe(5 + k * 5); });
+    // Prueba de la ficha 3D: Marcos sube al 3.º hasta el 24 dic 2026.
+    if (enPrueba) expect(r.indexOf(MARCOS_ID)).toBe(2);
   });
   it('el resto conserva su orden relativo', () => {
     const r = fijarDestacadosDj(lista(), id).filter(x => x.startsWith('p'));

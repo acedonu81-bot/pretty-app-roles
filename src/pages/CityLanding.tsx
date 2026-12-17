@@ -658,7 +658,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
 };
 
 export const ProfGrid = ({ profs, detalle = false }: { profs: Prof[]; detalle?: boolean }) => (
-  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16 }}>
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '28px 16px' }}>
     {profs.map(p => {
       const f3d = ficha3dDe(p.id, p.tier, p.photo_url);
       const foto = p.photo_url

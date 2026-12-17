@@ -1005,7 +1005,7 @@ function DirectorioPublicoContenido() {
           )}
 
           {!fetchError && !loading && profiles.length > 0 && (
-            <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4`}>
+            <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-7`}>
               {profiles.map((p, i) => {
                 const f3d = setsPodio.has(p.user_id) ? null : ficha3dDe(p.user_id, (p as any).subscription_tier, p.photo_url);
                 const fotoNode = (<>

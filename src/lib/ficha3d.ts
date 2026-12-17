@@ -27,17 +27,19 @@ export type Recorte = {
   c2: string;
   /** Cuánto crece el DJ al salir (1 = nada). */
   pop?: number;
+  /** Sube el retrato (en % de su alto) cuando el busto queda muy bajo en la tarjeta. */
+  sube?: number;
 };
 
 const ALVANY_ID = 'f131e147-b001-47d6-b2ca-7ad28badac20';
-const MARCOS_ID = '1440f39d-bd72-46b8-8761-2b3b192a5875';
+export const MARCOS_ID = '1440f39d-bd72-46b8-8761-2b3b192a5875';
 
 export const RECORTES_3D: Record<string, Recorte> = {
   // Premium activo.
-  [ALVANY_ID]: { foto: 'FCF81BC1-858A-4DC8-86DA-D72F00B0F30B', src: `/recortes3d/${ALVANY_ID}.webp`, c1: '#b45309', c2: '#312e81', pop: 1.5 },
+  [ALVANY_ID]: { foto: 'FCF81BC1-858A-4DC8-86DA-D72F00B0F30B', src: `/recortes3d/${ALVANY_ID}.webp`, c1: '#b45309', c2: '#312e81', pop: 1.32 },
   // Pruebas (no son Premium).
-  [GANADOR_CONCURSO_ID]: { foto: '3B464923-C1B1-41AE-87DA-1535B1AF92F3', src: `/recortes3d/${GANADOR_CONCURSO_ID}.webp`, c1: '#5b21b6', c2: '#0f766e', pop: 1.22 },
-  [MARCOS_ID]: { foto: 'IMG_8757', src: `/recortes3d/${MARCOS_ID}.webp`, c1: '#1d4ed8', c2: '#7c3aed', pop: 1.45 },
+  [GANADOR_CONCURSO_ID]: { foto: '3B464923-C1B1-41AE-87DA-1535B1AF92F3', src: `/recortes3d/${GANADOR_CONCURSO_ID}.webp`, c1: '#5b21b6', c2: '#0f766e', pop: 1.3, sube: 22 },
+  [MARCOS_ID]: { foto: 'IMG_8757', src: `/recortes3d/${MARCOS_ID}.webp`, c1: '#1d4ed8', c2: '#7c3aed', pop: 1.32 },
 };
 
 /** Los dos de prueba: el ganador del concurso y un DJ del final de la lista con bio y precio. */

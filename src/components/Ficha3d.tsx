@@ -4,7 +4,7 @@ import './Ficha3d.css';
 
 /** Variables de color y salto que lee Ficha3d.css; van en el style del contenedor de la foto. */
 export const estiloFicha3d = (r: Recorte) =>
-  ({ '--f3d-c1': r.c1, '--f3d-c2': r.c2, '--f3d-pop': r.pop ?? 1.2 }) as React.CSSProperties;
+  ({ '--f3d-c1': r.c1, '--f3d-c2': r.c2, '--f3d-pop': r.pop ?? 1.2, '--f3d-sube': r.sube ?? 0 }) as React.CSSProperties;
 
 /** Fondo de color con el nombre grande detrás. Va DENTRO del recuadro de la foto (el que recorta). */
 export function Ficha3dFondo({ nombre }: { nombre: string }) {
