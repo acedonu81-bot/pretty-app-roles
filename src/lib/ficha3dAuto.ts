@@ -93,6 +93,8 @@ export async function crearRecorte(fotoUrl: string, progreso?: Progreso): Promis
   // El motor ONNX sale de nuestra web (Vite lo empaqueta con hash), no de un CDN de terceros.
   const wasm = new URL('../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.asyncify.wasm', import.meta.url).href;
   const mjs = new URL('../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.asyncify.mjs', import.meta.url).href;
+  // Sin la caché de archivos del motor: con ella la librería convierte el .mjs en un blob: y la CSP de la web lo bloquea.
+  env.useWasmCache = false;
   env.backends.onnx.wasm!.wasmPaths = { wasm, mjs } as any;
   env.backends.onnx.wasm!.numThreads = 1; // sin aislamiento de origen no hay hilos compartidos
   const segmentador = await pipeline('background-removal', 'Xenova/modnet', { dtype: 'q8', device: 'wasm' });
