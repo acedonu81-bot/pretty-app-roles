@@ -1,0 +1,68 @@
+import { useEffect, type RefObject } from 'react';
+import type { Recorte } from '@/lib/ficha3d';
+import './Ficha3d.css';
+
+/** Variables de color y salto que lee Ficha3d.css; van en el style del contenedor de la foto. */
+export const estiloFicha3d = (r: Recorte) =>
+  ({ '--f3d-c1': r.c1, '--f3d-c2': r.c2, '--f3d-pop': r.pop ?? 1.2 }) as React.CSSProperties;
+
+/** Fondo de color con el nombre grande detrás. Va DENTRO del recuadro de la foto (el que recorta). */
+export function Ficha3dFondo({ nombre }: { nombre: string }) {
+  const corto = nombre.trim().split(/\s+/)[0] || nombre;
+  const tam = Math.min(34, 150 / Math.max(corto.length, 1));
+  return (
+    <div className="f3d-fondo" aria-hidden="true">
+      <span className="f3d-nombre" style={{ fontSize: `${tam}cqw` }}>{corto}</span>
+      <div className="f3d-holo" /><div className="f3d-brillo" />
+    </div>
+  );
+}
+
+/** El DJ recortado. Va FUERA del recuadro que recorta, para poder salirse por arriba. */
+export function Ficha3dRecorte({ src, nombre }: { src: string; nombre: string }) {
+  return <div className="f3d-capa"><img className="f3d-recorte" src={src} alt={nombre} loading="lazy" draggable={false} /></div>;
+}
+
+/**
+ * Activa la ficha: con ratón, al pasar por encima (y sigue al puntero); en el móvil, cuando la
+ * tarjeta queda en el centro de la pantalla, con un balanceo suave. Sin "reducir movimiento" no hace nada.
+ */
+export function useFicha3dActiva(ref: RefObject<HTMLElement>, activa: boolean) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!activa || !el) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const poner = (x: number, y: number) => {
+      el.style.setProperty('--px', String((x - 0.5) * 2));
+      el.style.setProperty('--py', String((y - 0.5) * 2));
+      el.style.setProperty('--mx', `${x * 100}%`);
+      el.style.setProperty('--my', `${y * 100}%`);
+    };
+    const apagar = () => { el.removeAttribute('data-f3d-on'); poner(0.5, 0.3); };
+
+    if (!matchMedia('(hover:none)').matches) {
+      const mover = (e: PointerEvent) => {
+        const r = el.getBoundingClientRect();
+        poner((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+      };
+      const entrar = (e: PointerEvent) => { el.setAttribute('data-f3d-on', '1'); mover(e); };
+      el.addEventListener('pointerenter', entrar);
+      el.addEventListener('pointermove', mover);
+      el.addEventListener('pointerleave', apagar);
+      return () => { el.removeEventListener('pointerenter', entrar); el.removeEventListener('pointermove', mover); el.removeEventListener('pointerleave', apagar); };
+    }
+
+    let raf = 0;
+    const balancear = (t: number) => {
+      poner(0.5 + Math.sin(t / 900) * 0.35, 0.35 + Math.cos(t / 1100) * 0.2);
+      raf = requestAnimationFrame(balancear);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf);
+      if (e.isIntersecting && e.intersectionRatio > 0.8) { el.setAttribute('data-f3d-on', '1'); raf = requestAnimationFrame(balancear); }
+      else apagar();
+    }, { threshold: [0, 0.8, 1] });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [ref, activa]);
+}
