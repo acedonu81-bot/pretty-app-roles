@@ -28,4 +28,11 @@ describe('ficha3dDe', () => {
     expect(ficha3dDe('otro-id', 'business', FOTO_ALVANY, antes)).toBeNull();
     expect(ficha3dDe(null, 'business', FOTO_ALVANY, antes)).toBeNull();
   });
+  it('Montes of Music: un mes de prueba con el plan Profesional, hasta el 17 ene 2027', () => {
+    const M = '3f851084-44d3-4867-9e98-008b6893e448';
+    const foto = 'https://x/audio-sessions/' + M + '/photo-1797421617871-IMG_0768.jpg';
+    expect(ficha3dDe(M, 'starter', foto, new Date('2026-12-30T10:00:00+01:00'))).not.toBeNull();
+    expect(ficha3dDe(M, 'starter', foto, new Date('2027-01-18T10:00:00+01:00'))).toBeNull();
+    expect(ficha3dDe(M, 'starter', 'https://x/otra.jpg', new Date('2026-12-30T10:00:00+01:00'))).toBeNull();
+  });
 });
