@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ficha3dDe, RECORTES_3D, PRUEBA_FICHA_3D, PRUEBA_HASTA } from './ficha3d';
+import { ficha3dDe, paletaDe, RECORTES_3D, PRUEBA_FICHA_3D, PRUEBA_HASTA } from './ficha3d';
 import { GANADOR_CONCURSO_ID } from './concursoMadrid';
 
 const ALVANY = 'f131e147-b001-47d6-b2ca-7ad28badac20';
@@ -27,5 +27,16 @@ describe('ficha3dDe', () => {
   it('sin recorte o sin id: no', () => {
     expect(ficha3dDe('otro-id', 'business', FOTO_ALVANY, antes)).toBeNull();
     expect(ficha3dDe(null, 'business', FOTO_ALVANY, antes)).toBeNull();
+  });
+  it('recorte propio: solo Premium, con su foto actual y sin recorte a mano', () => {
+    const foto = 'https://x/audio-sessions/u1/photo-1.jpg';
+    const propio = { url: 'https://x/u1/ficha3d.webp', foto };
+    expect(ficha3dDe('u1', 'business', foto, antes, propio)?.src).toBe(propio.url);
+    expect(ficha3dDe('u1', 'starter', foto, antes, propio)).toBeNull();
+    expect(ficha3dDe('u1', 'business', 'https://x/otra.jpg', antes, propio)).toBeNull();
+    expect(ficha3dDe('u1', 'business', foto, antes, { url: null, foto })).toBeNull();
+  });
+  it('paletaDe: la misma para el mismo DJ', () => {
+    expect(paletaDe('abc')).toEqual(paletaDe('abc'));
   });
 });

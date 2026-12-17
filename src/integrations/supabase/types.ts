@@ -1686,6 +1686,8 @@ export type Database = {
           payment_days_max: number | null
           phone: string | null
           photo_url: string | null
+          ficha3d_foto: string | null
+          ficha3d_url: string | null
           portfolio_urls: string[] | null
           price_per_event: number | null
           price_per_hour: number | null
@@ -1781,6 +1783,8 @@ export type Database = {
           payment_days_max?: number | null
           phone?: string | null
           photo_url?: string | null
+          ficha3d_foto?: string | null
+          ficha3d_url?: string | null
           portfolio_urls?: string[] | null
           price_per_event?: number | null
           price_per_hour?: number | null
@@ -1876,6 +1880,8 @@ export type Database = {
           payment_days_max?: number | null
           phone?: string | null
           photo_url?: string | null
+          ficha3d_foto?: string | null
+          ficha3d_url?: string | null
           portfolio_urls?: string[] | null
           price_per_event?: number | null
           price_per_hour?: number | null

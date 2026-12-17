@@ -19,6 +19,7 @@ import { extractTiktokHandle, facebookRuta } from '@/lib/social';
 import { DJ_GENRES, ROLE_TAGS, ALQUILER_TAG_GROUPS } from '@/lib/constants';
 import { computeProfileCompleteness } from '@/hooks/useProfileCompleteness';
 import TarjetaHazDirecto from '@/components/directo/TarjetaHazDirecto';
+import Ficha3dPropia from '@/components/dashboard/Ficha3dPropia';
 
 const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {}) => {
   const { user } = useAuth();
@@ -665,6 +666,9 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
               </div>
             </div>
           )}
+
+          {/* — Ficha 3D del DJ Premium (solo se pinta si es DJ Premium con foto) — */}
+          <Ficha3dPropia />
 
           {/* — Invita y paga menos (con cobros) — */}
           {user && profile.role !== 'empresario' && cobrosActivos() && (

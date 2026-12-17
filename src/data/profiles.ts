@@ -23,6 +23,9 @@ export interface Profile {
   topWeekend: boolean;
   photo: string;
   subscriptionTier: 'free' | 'starter' | 'business' | 'premium' | 'elite' | 'agency';
+  /** Recorte de la ficha 3D que creó el propio DJ Premium (profiles.ficha3d_*). */
+  ficha3dUrl?: string | null;
+  ficha3dFoto?: string | null;
   isVerified?: boolean;
   isSeed?: boolean;
   isFlashActive: boolean;

@@ -50,15 +50,36 @@ export const PRUEBA_FICHA_3D: readonly string[] = [GANADOR_CONCURSO_ID, MARCOS_I
 /** Hasta cuándo dura la prueba: pasada esta fecha dejan de llevarla solos. */
 export const PRUEBA_HASTA = new Date('2026-12-24T23:59:59+01:00');
 
+/** Recorte que el propio DJ Premium crea y confirma en su panel (Ficha3dPropia.tsx). */
+export type RecortePropio = { url?: string | null; foto?: string | null };
+
+// Colores de fondo para quien se crea su ficha: uno fijo por DJ, repartido por su id.
+const PALETAS: Array<[string, string]> = [
+  ['#b45309', '#312e81'], ['#5b21b6', '#0f766e'], ['#1d4ed8', '#7c3aed'],
+  ['#065f46', '#1e3a8a'], ['#9f1239', '#4c1d95'], ['#0e7490', '#581c87'],
+];
+export function paletaDe(userId: string): [string, string] {
+  let h = 0;
+  for (const c of userId) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return PALETAS[h % PALETAS.length];
+}
+
 export function ficha3dDe(
   userId: string | null | undefined,
   tier: string | null | undefined,
   foto: string | null | undefined,
   ahora: Date = new Date(),
+  propio?: RecortePropio | null,
 ): Recorte | null {
   if (!FICHA_3D_ACTIVA || !userId || !foto) return null;
   const r = RECORTES_3D[userId];
-  if (!r || !foto.includes(r.foto)) return null;
+  if (!r) {
+    // Sin recorte hecho a mano: vale el que el DJ Premium creó y confirmó con su foto actual.
+    if (planDe(tier) !== 'business' || !propio?.url || propio.foto !== foto) return null;
+    const [c1, c2] = paletaDe(userId);
+    return { foto, src: propio.url, c1, c2, pop: 1.45 };
+  }
+  if (!foto.includes(r.foto)) return null;
   if (planDe(tier) === 'business') return r;
   if (PRUEBA_FICHA_3D.includes(userId) && ahora <= PRUEBA_HASTA) return r;
   return null;
