@@ -32,13 +32,18 @@ export function useFicha3dActiva(ref: RefObject<HTMLElement>, activa: boolean) {
     const el = ref.current;
     if (!activa || !el) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const poner = (x: number, y: number) => {
+    const carta = el.closest<HTMLElement>('.f3d-carta');
+    const inclinar = (x: number, y: number, k: number) => {
+      if (carta) carta.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 10 * k}deg) rotateY(${(x - 0.5) * 12 * k}deg) scale(${1 + 0.02 * k})`;
+    };
+    const poner = (x: number, y: number, k = 1) => {
+      inclinar(x, y, k);
       el.style.setProperty('--px', String((x - 0.5) * 2));
       el.style.setProperty('--py', String((y - 0.5) * 2));
       el.style.setProperty('--mx', `${x * 100}%`);
       el.style.setProperty('--my', `${y * 100}%`);
     };
-    const apagar = () => { el.removeAttribute('data-f3d-on'); poner(0.5, 0.3); };
+    const apagar = () => { el.removeAttribute('data-f3d-on'); poner(0.5, 0.3); if (carta) carta.style.transform = ''; };
 
     if (!matchMedia('(hover:none)').matches) {
       const mover = (e: PointerEvent) => {
@@ -54,7 +59,7 @@ export function useFicha3dActiva(ref: RefObject<HTMLElement>, activa: boolean) {
 
     let raf = 0;
     const balancear = (t: number) => {
-      poner(0.5 + Math.sin(t / 900) * 0.35, 0.35 + Math.cos(t / 1100) * 0.2);
+      poner(0.5 + Math.sin(t / 900) * 0.35, 0.35 + Math.cos(t / 1100) * 0.2, 0.5);
       raf = requestAnimationFrame(balancear);
     };
     const io = new IntersectionObserver(([e]) => {

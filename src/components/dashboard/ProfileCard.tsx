@@ -149,7 +149,7 @@ const ProfileCard = ({ podio, profile: p, onBook, compact, showPortfolio, onMess
 
   return (
     <motion.div
-      className={`rounded-2xl ${f3d ? 'overflow-visible hover:z-20' : 'overflow-x-hidden'} flex flex-col transition-all duration-200 hover:scale-[1.01]${isNative ? ' clay-card' : ''}`}
+      className={`rounded-2xl ${f3d ? 'f3d-carta overflow-visible hover:z-20' : 'overflow-x-hidden'} flex flex-col transition-all duration-200 hover:scale-[1.01]${isNative ? ' clay-card' : ''}`}
       style={{
         background: '#ffffff',
         border: destacado ? '1px solid rgba(212,175,55,0.6)' : '1px solid rgba(0,0,0,0.08)',
