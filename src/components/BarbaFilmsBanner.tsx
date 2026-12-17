@@ -42,41 +42,33 @@ const BarbaFilmsBanner = ({ origen = 'app', className = '' }: {
       rel="noopener sponsored"
       onClick={() => clicBarbaFilms(origen)}
       aria-label="Barba Films, foto y vídeo cinematográfico en Madrid. Ver sus trabajos"
-      className={`group grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_44%] overflow-hidden rounded-2xl sm:rounded-3xl ${className}`}
+      className={`group flex flex-col sm:flex-row sm:items-center overflow-hidden rounded-2xl sm:rounded-3xl ${className}`}
       style={{ background: NEGRO, border: `1px solid ${ORO}` }}
     >
-      <div className="flex flex-col justify-center gap-3 p-4 sm:p-6">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 p-4 sm:p-6 w-full">
         <img
           src="/partners/barbafilms-logo.png"
           alt="Barba Films"
           loading="lazy"
           width={1000}
           height={229}
-          className="w-full max-w-[340px] h-auto"
+          className="w-full max-w-[340px] sm:max-w-[320px] h-auto flex-shrink-0"
         />
-        <span className="flex items-center gap-2 text-[0.65rem] font-extrabold uppercase tracking-[0.14em]" style={{ color: ORO }}>
-          <span aria-hidden className="w-2 h-2 rounded-full animate-pulse" style={{ background: ROJO }} />
-          Colaborador de XPEAK
-        </span>
-        <p className="text-[0.8rem] sm:text-sm leading-snug" style={{ color: GRIS }}>
-          Foto y vídeo cinematográfico para gimnasios, eventos y atletas en Madrid.
-        </p>
-        <span
-          className="self-start inline-flex items-center gap-2 px-4 py-2 rounded-full text-[0.8rem] sm:text-sm font-extrabold transition-transform group-hover:translate-x-1"
-          style={{ background: ROJO, color: '#fff' }}
-        >
-          Ver sus trabajos <ArrowRight size={14} />
-        </span>
-      </div>
-      <div className="flex items-center justify-center px-4 pb-4 sm:p-3 sm:pl-0">
-        <img
-          src="/partners/barbafilms-trabajo.jpg"
-          alt="Fotograma de un vídeo de BarbaFilms en un gimnasio"
-          loading="lazy"
-          width={900}
-          height={506}
-          className="w-full h-auto rounded-xl"
-        />
+        <div className="flex flex-col gap-2.5 min-w-0">
+          <span className="flex items-center gap-2 text-[0.65rem] font-extrabold uppercase tracking-[0.14em]" style={{ color: ORO }}>
+            <span aria-hidden className="w-2 h-2 rounded-full animate-pulse" style={{ background: ROJO }} />
+            Colaborador de XPEAK
+          </span>
+          <p className="text-[0.8rem] sm:text-sm leading-snug" style={{ color: GRIS }}>
+            Foto y vídeo cinematográfico para gimnasios, eventos y atletas en Madrid.
+          </p>
+          <span
+            className="self-start inline-flex items-center gap-2 px-4 py-2 rounded-full text-[0.8rem] sm:text-sm font-extrabold transition-transform group-hover:translate-x-1"
+            style={{ background: ROJO, color: '#fff' }}
+          >
+            Ver sus trabajos <ArrowRight size={14} />
+          </span>
+        </div>
       </div>
     </a>
   );
