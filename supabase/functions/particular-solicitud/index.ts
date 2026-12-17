@@ -208,6 +208,9 @@ const enviar = (type: string, data: Record<string, unknown>) =>
     body: JSON.stringify({ type, data }),
   }).catch(err => console.warn('[particular-solicitud] email', type, err));
 
+// Sin corchetes en el texto libre: movimiento_apunte saca el oficio del último [..] de la descripción.
+const sinCorchetes = (t: string) => t.replace(/[\[\]]/g, '');
+
 // deno-lint-ignore no-explicit-any
 async function limites(admin: any, email: string): Promise<Response | null> {
   const hace1h = new Date(Date.now() - 3600_000).toISOString();
@@ -572,7 +575,7 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
   // 15 dic 2026: el contacto que el cliente escribe en el mensaje no sale a los profesionales
   // (descripción tapada) hasta que dicen "puedo": el original va a solicitud_texto_completo.
   const extrasCompleto = [budget && `Presupuesto: ${budget}`, message].filter(Boolean).join(' · ');
-  const extras = [budget && `Presupuesto: ${budget}`, message && ocultarContacto(message)].filter(Boolean).join(' · ');
+  const extras = sinCorchetes([budget && `Presupuesto: ${budget}`, message && ocultarContacto(message)].filter(Boolean).join(' · '));
   const faltan = !date || location.length < 3;
   const detalle = (d.personas && d.horario ? `[Personas: ${d.personas}] [Horario: ${d.horario}] ` : '')
     + (d.musica ? `[Música: ${d.musica.split('|').join(', ')}] ` : '');
@@ -593,7 +596,7 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
     ? destinatarios.map(d => ({ ...base, professional_name: d.display_name, professional_role: d.role, professional_user_id: d.user_id, event_description: descripcion, escaparate: escaparate.has(d.user_id) }))
     // Sin a quién mandarla: lead general para repartir a mano (como antes).
     : [{ ...base, professional_name: `Solicitud particular: ${service}`, professional_role: 'general', professional_user_id: null,
-         event_description: `${detalle}[Particular] [${eventType}] [${service}] ${extras}`.trim() }];
+         event_description: `${detalle}[Particular] [${sinCorchetes(eventType)}] [${sinCorchetes(service)}] ${extras}`.trim() }];
 
   const { error: errIns } = await admin.from('flash_bookings').insert(filas);
   if (errIns) { console.error('[particular-solicitud] insert:', errIns); return json({ error: 'No se pudo registrar la solicitud' }, 500); }
@@ -620,7 +623,7 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
     professional_name: `Solicitud particular: ${service}`, professional_role: 'general',
     requester_name: name, requester_contact: email,
     event_date: date || 'Por confirmar', event_location: location,
-    event_description: `[Particular] [${eventType}] [${service}] ${extras}`.trim(),
+    event_description: `[Particular] [${sinCorchetes(eventType)}] [${sinCorchetes(service)}] ${extras}`.trim(),
     agreed_price: null, status: 'pending',
   };
   // Al admin le decimos a quién ha ido (o que a nadie) para saber si moverla.
@@ -771,8 +774,6 @@ async function enviarDirecta(admin: any, d: Datos, sinConfirmar = false): Promis
   // reciente" y los del oficio se puedan apuntar. Va como lead general, sin profesional
   // asignado (el mismo formato que el reparto sin destinatarios): no entra en el reparto,
   // la comparativa ni los avisos al profesional. Si falla, la solicitud sigue: ya está en el chat.
-  // Sin corchetes en el texto libre: los lee movimiento_apunte para sacar el oficio ("[Camareros]").
-  const sinCorchetes = (t: string) => t.replace(/[\[\]]/g, '');
   const extrasFila = sinCorchetes([d.budget && `Presupuesto: ${d.budget}`, d.message && ocultarContacto(d.message)].filter(Boolean).join(' · '));
   const detalleFila = (d.personas && d.horario ? `[Personas: ${d.personas}] [Horario: ${d.horario}] ` : '')
     + (d.musica ? `[Música: ${d.musica.split('|').join(', ')}] ` : '');
