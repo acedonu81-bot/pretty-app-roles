@@ -229,7 +229,7 @@ export async function fetchDirectoryProfiles(role: string, roles: string[] | und
       subscriptionTier: (row.subscription_tier as Profile['subscriptionTier']) ?? 'free',
       ficha3dUrl: (row as any).ficha3d_url ?? null,
       ficha3dFoto: (row as any).ficha3d_foto ?? null,
-      ficha3dOff: (row as any).ficha3d_off ?? false,
+      ficha3dOff: (row as any).ficha3d_off,
       isFlashActive: row.is_flash_active ?? false,
       profileViews: (row.score as number) ?? 0,
       contactClicks: 0,

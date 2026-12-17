@@ -31,7 +31,7 @@ export default function Ficha3dPropia() {
   const userId = user?.id ?? '';
   const premium = planDe(profile.subscription_tier) === 'business';
   // Recorte hecho por XPEAK que le corresponde hoy (Premium o prueba), sin mirar el interruptor.
-  const hecho = ficha3dDe(userId, profile.subscription_tier, foto);
+  const hecho = ficha3dDe(userId, profile.subscription_tier, foto, undefined, { off: false });
   const propio = !hecho && guardado?.url && guardado.foto === foto ? guardado.url : null;
   const [c1, c2] = hecho ? [hecho.c1, hecho.c2] : paletaDe(userId || 'x');
   const mostrarSrc = vista?.url ?? hecho?.src ?? propio;

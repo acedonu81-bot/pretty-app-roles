@@ -72,7 +72,9 @@ export function ficha3dDe(
   propio?: RecortePropio | null,
 ): Recorte | null {
   if (!FICHA_3D_ACTIVA || !userId || !foto) return null;
-  if (propio?.off) return null; // el DJ la desactivó desde Mi perfil
+  // Falla cerrado: solo sale si quien llama sabe expresamente que el DJ NO la desactivó (off === false).
+  // Una vista que olvide leer profiles.ficha3d_off no la enciende por error: la deja apagada.
+  if (propio?.off !== false) return null;
   const r = RECORTES_3D[userId];
   if (!r) {
     // Sin recorte hecho a mano: vale el que el DJ Premium creó y confirmó con su foto actual.
