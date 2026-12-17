@@ -2,6 +2,8 @@
    según --px/--py (-1 a 1, la posición del puntero) para dar profundidad sin 3D real: los
    ancestros con overflow aplanan transform-style, así que no se usa translateZ. */
 .f3d-hero{container-type:inline-size}
+.f3d-carta{position:relative}
+.f3d-carta:hover{z-index:20}
 .f3d-fondo{position:absolute;inset:0;overflow:hidden;
   background:linear-gradient(160deg,var(--f3d-c1),var(--f3d-c2))}
 .f3d-nombre{position:absolute;left:50%;top:14%;white-space:nowrap;font-weight:900;line-height:.9;letter-spacing:-.04em;

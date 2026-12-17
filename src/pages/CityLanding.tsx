@@ -1,3 +1,5 @@
+import { ficha3dDe } from '@/lib/ficha3d';
+import { Ficha3dFoto } from '@/components/Ficha3d';
 import PortadaFiesta from '@/components/PortadaFiesta';
 import { djSinBio } from '@/lib/dailyRotation';
 import { fijarDestacadosDj } from '@/lib/podio';
@@ -30,7 +32,7 @@ const gateNoPhoto = <T extends { photo_url: string | null }>(rows: T[]): T[] =>
 // Señal de frescura para motores generativos, que penalizan contenido stale.
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
-export interface Prof { id: string; display_name: string; photo_url: string | null; bio: string | null; city: string | null; role: string; score: number; slug: string; is_verified: boolean; precioHora?: number | null; estilos?: string[] | null; }
+export interface Prof { id: string; display_name: string; photo_url: string | null; bio: string | null; city: string | null; role: string; score: number; slug: string; is_verified: boolean; tier?: string | null; precioHora?: number | null; estilos?: string[] | null; }
 
 
 // Durante el prerender de build (prerender-content.mjs), esta variable global
@@ -67,7 +69,7 @@ export function useCityProfessionals(ciudad: string, categorySlug: string) {
     const roles = ROLE_MAP[categorySlug] ?? ['dj'];
     // No existe columna slug en profiles — se deriva del nombre, igual que
     // hace PublicProfile.tsx al resolver /p/:slug.
-    const map = (p: any): Prof => ({ id: p.user_id, display_name: p.display_name ?? 'Profesional', photo_url: p.photo_url, bio: p.bio, city: p.zone, role: p.role, score: p.score ?? 0, slug: toSlug(p.display_name ?? p.user_id), is_verified: p.is_verified ?? false, precioHora: p.hourly_rate ?? null, estilos: p.genres ?? null });
+    const map = (p: any): Prof => ({ id: p.user_id, display_name: p.display_name ?? 'Profesional', photo_url: p.photo_url, bio: p.bio, city: p.zone, role: p.role, score: p.score ?? 0, slug: toSlug(p.display_name ?? p.user_id), is_verified: p.is_verified ?? false, tier: p.subscription_tier ?? null, precioHora: p.hourly_rate ?? null, estilos: p.genres ?? null });
     const completa = esPaginaCompleta(categorySlug, ciudad);
 
     // Match por el array `roles` ademas de por el `role` singular: un segundo
@@ -81,7 +83,7 @@ export function useCityProfessionals(ciudad: string, categorySlug: string) {
 
     supabase
       .from('profiles')
-      .select('user_id,display_name,photo_url,directorio_ok,bio,zone,role,roles,score,is_verified,audio_embed_url,audio_session_urls,portfolio_urls,created_at,hourly_rate,genres')
+      .select('user_id,display_name,photo_url,directorio_ok,bio,zone,role,roles,score,is_verified,audio_embed_url,audio_session_urls,portfolio_urls,created_at,hourly_rate,genres,subscription_tier')
       .or(roleFilter)
       // Un empresario puede tener 'mago' en `roles` (segundo oficio marcado
       // por error o dato legacy) y coincidir con roleFilter via roles.cs — se
@@ -121,7 +123,7 @@ export function useCityProfessionals(ciudad: string, categorySlug: string) {
           // No hay en esta ciudad — cargar sugerencias nacionales
           supabase
             .from('profiles')
-            .select('user_id,display_name,photo_url,directorio_ok,bio,zone,role,roles,score,is_verified,audio_embed_url,audio_session_urls,portfolio_urls,created_at')
+            .select('user_id,display_name,photo_url,directorio_ok,bio,zone,role,roles,score,is_verified,audio_embed_url,audio_session_urls,portfolio_urls,created_at,subscription_tier')
             .or(roleFilter)
             .neq('role', 'empresario')
             .or('is_public.is.null,is_public.eq.true')
@@ -657,19 +659,26 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
 
 export const ProfGrid = ({ profs, detalle = false }: { profs: Prof[]; detalle?: boolean }) => (
   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16 }}>
-    {profs.map(p => (
+    {profs.map(p => {
+      const f3d = ficha3dDe(p.id, p.tier, p.photo_url);
+      const foto = p.photo_url
+        ? <img src={fotoOptimizada(p.photo_url, 500)} alt={p.display_name} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 15%' }} loading="lazy" ref={ajustarFotoCaptura} onLoad={e => ajustarFotoCaptura(e.currentTarget)} />
+        : <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 36, fontWeight: 900, color: '#8B6A00' }}>{p.display_name.charAt(0)}</div>;
+      return (
       <a key={p.id}
         href={p.slug ? `/p/${p.slug}` : `/p/${p.id}`}
-        style={{ textDecoration: 'none', display: 'block', background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)', borderRadius: 16, overflow: 'hidden', transition: 'transform 0.2s' }}
+        className={f3d ? 'f3d-carta' : undefined}
+        style={{ textDecoration: 'none', display: 'block', background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)', borderRadius: 16, overflow: f3d ? 'visible' : 'hidden', transition: 'transform 0.2s' }}
         onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.02)')}
         onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')}>
         {/* Cuadrado y encuadrado arriba: en 3/2 centrado los retratos salían sin cabeza (10 dic 2026). */}
-        <div style={{ aspectRatio: '1/1', overflow: 'hidden', background: '#FFFDF7', position: 'relative' }}>
-          {p.photo_url
-            ? <img src={fotoOptimizada(p.photo_url, 500)} alt={p.display_name} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 15%' }} loading="lazy" ref={ajustarFotoCaptura} onLoad={e => ajustarFotoCaptura(e.currentTarget)} />
-            : <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 36, fontWeight: 900, color: '#8B6A00' }}>{p.display_name.charAt(0)}</div>
-          }
-        </div>
+        {f3d ? (
+          <div style={{ aspectRatio: '1/1', position: 'relative' }}>
+            <Ficha3dFoto r={f3d} nombre={p.display_name}>{foto}</Ficha3dFoto>
+          </div>
+        ) : (
+          <div style={{ aspectRatio: '1/1', overflow: 'hidden', background: '#FFFDF7', position: 'relative' }}>{foto}</div>
+        )}
         <div style={{ padding: '12px 14px' }}>
           <p style={{ fontWeight: 900, fontSize: 14, color: '#111', margin: '0 0 4px' }}>{p.display_name}</p>
           {p.city && <p style={{ fontSize: 12, color: '#6b7280', margin: '0 0 6px', display: 'flex', alignItems: 'center', gap: 4 }}>{p.city}</p>}
@@ -682,7 +691,8 @@ export const ProfGrid = ({ profs, detalle = false }: { profs: Prof[]; detalle?: 
           {p.bio && <p style={{ fontSize: 12, color: '#4b5563', margin: 0, lineHeight: 1.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{p.bio}</p>}
         </div>
       </a>
-    ))}
+      );
+    })}
   </div>
 );
 

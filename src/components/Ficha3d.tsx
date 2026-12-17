@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
 import type { Recorte } from '@/lib/ficha3d';
 import './Ficha3d.css';
 
@@ -65,4 +65,25 @@ export function useFicha3dActiva(ref: RefObject<HTMLElement>, activa: boolean) {
     io.observe(el);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, [ref, activa]);
+}
+
+/**
+ * Foto de una tarjeta pública con la ficha 3D: recuadro que recorta (con las esquinas de arriba
+ * redondeadas) + el DJ recortado que se sale por arriba. Llena a su padre (position:absolute).
+ * La tarjeta que lo use debe tener overflow visible y la clase `f3d-carta` (sube al pasar el ratón).
+ */
+export function Ficha3dFoto({ r, nombre, radio = 16, degradado = false, children }:
+  { r: Recorte; nombre: string; radio?: number; degradado?: boolean; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useFicha3dActiva(ref, true);
+  return (
+    <div ref={ref} className="f3d-hero" style={{ position: 'absolute', inset: 0, ...estiloFicha3d(r) }}>
+      <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: `${radio}px ${radio}px 0 0` }}>
+        {children}
+        <Ficha3dFondo nombre={nombre} />
+        {degradado && <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 45%)' }} />}
+      </div>
+      <Ficha3dRecorte src={r.src} nombre={nombre} />
+    </div>
+  );
 }

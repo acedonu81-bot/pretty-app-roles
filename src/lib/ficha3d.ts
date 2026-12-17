@@ -12,6 +12,12 @@
 import { planDe } from '@/lib/ventajasPlan';
 import { GANADOR_CONCURSO_ID } from '@/lib/concursoMadrid';
 
+/**
+ * INTERRUPTOR GENERAL. En false la ficha 3D desaparece de todas las tarjetas a la vez (dashboard,
+ * directorio público y páginas de ciudad), porque todas pasan por ficha3dDe. Hace falta desplegar.
+ */
+export const FICHA_3D_ACTIVA = true;
+
 export type Recorte = {
   /** Trozo del nombre del archivo de la foto de perfil de la que sale el recorte. */
   foto: string;
@@ -45,7 +51,7 @@ export function ficha3dDe(
   foto: string | null | undefined,
   ahora: Date = new Date(),
 ): Recorte | null {
-  if (!userId || !foto) return null;
+  if (!FICHA_3D_ACTIVA || !userId || !foto) return null;
   const r = RECORTES_3D[userId];
   if (!r || !foto.includes(r.foto)) return null;
   if (planDe(tier) === 'business') return r;

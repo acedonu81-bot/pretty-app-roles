@@ -1,3 +1,5 @@
+import { ficha3dDe } from '@/lib/ficha3d';
+import { Ficha3dFoto } from '@/components/Ficha3d';
 import { useState, useMemo } from 'react';
 import { apareceEnRol } from '@/lib/rolesVisibles';
 import { ALL_CITIES } from '@/lib/regions';
@@ -1004,20 +1006,10 @@ function DirectorioPublicoContenido() {
 
           {!fetchError && !loading && profiles.length > 0 && (
             <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4`}>
-              {profiles.map((p, i) => (
-                <div key={p.user_id} className={`relative flex flex-col ${i >= visiblesMovil ? 'max-sm:hidden' : ''}`}>
-                <div className={setsPodio.has(p.user_id) ? `podio-marco podio-m${setsPodio.get(p.user_id)!.puesto} flex-1` : 'contents'}>
-                <div className="rounded-2xl overflow-hidden flex flex-col flex-1 bg-white"
-                  style={{
-                    border: '1px solid rgba(0,0,0,0.12)',
-                    boxShadow: setsPodio.has(p.user_id) ? 'none' : esDestacado(p as any) ? ANILLO_DESTACADO : '0 2px 12px rgba(0,0,0,0.1)',
-                  }}>
-
-                  {/* Foto — tall on mobile (3:4), wide on desktop (4:3) */}
-                  <div className="relative">
-                  <a href={profileUrl(p)} className="block relative aspect-card-photo overflow-hidden">
-                    <div className="absolute inset-0">
-                      {p.photo_url && !imgErrors[p.user_id] ? (
+              {profiles.map((p, i) => {
+                const f3d = setsPodio.has(p.user_id) ? null : ficha3dDe(p.user_id, (p as any).subscription_tier, p.photo_url);
+                const fotoNode = (<>
+                  {p.photo_url && !imgErrors[p.user_id] ? (
                         // Las primeras tarjetas se ven sin hacer scroll y una de
                         // ellas es el elemento LCP. Con loading="lazy" el navegador
                         // no pedía la foto hasta tener el layout: medido, 918ms de
@@ -1038,8 +1030,27 @@ function DirectorioPublicoContenido() {
                           {initialFor(p.display_name)}
                         </div>
                       )}
+                </>);
+                return (
+                <div key={p.user_id} className={`relative flex flex-col ${i >= visiblesMovil ? 'max-sm:hidden' : ''}${f3d ? ' f3d-carta' : ''}`}>
+                <div className={setsPodio.has(p.user_id) ? `podio-marco podio-m${setsPodio.get(p.user_id)!.puesto} flex-1` : 'contents'}>
+                <div className={`rounded-2xl ${f3d ? 'overflow-visible' : 'overflow-hidden'} flex flex-col flex-1 bg-white`}
+                  style={{
+                    border: '1px solid rgba(0,0,0,0.12)',
+                    boxShadow: setsPodio.has(p.user_id) ? 'none' : esDestacado(p as any) ? ANILLO_DESTACADO : '0 2px 12px rgba(0,0,0,0.1)',
+                  }}>
+
+                  {/* Foto — tall on mobile (3:4), wide on desktop (4:3) */}
+                  <div className="relative">
+                  <a href={profileUrl(p)} className={`block relative aspect-card-photo ${f3d ? '' : 'overflow-hidden'}`}>
+                    {f3d
+                      ? <Ficha3dFoto r={f3d} nombre={p.display_name} radio={16} degradado>{fotoNode}</Ficha3dFoto>
+                      : (
+                    <div className="absolute inset-0">
+                      {fotoNode}
                       <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 45%)' }} />
                     </div>
+                      )}
                     {/* Sobre la foto solo "Disponible" (1 dic 2026, Daniel: un verificado,
                         disponible, rápido y Premium llegaba a 4-5 etiquetas). Verificado,
                         Destacado y Responde rápido van junto al nombre. */}
@@ -1205,7 +1216,7 @@ function DirectorioPublicoContenido() {
                 </div>
                 </div>
                 </div>
-              ))}
+              );})}
             </div>
           )}
           {!fetchError && !loading && profiles.length > visiblesMovil && (
