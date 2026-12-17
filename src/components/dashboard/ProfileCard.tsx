@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { Star, MapPin, BadgeCheck, MessageCircle, FileText, Zap, Users, Building2, Moon, Trophy } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -19,6 +19,8 @@ import { esDestacado } from '@/lib/dailyRotation';
 import { premioConcursoDe } from '@/lib/concursoMadrid';
 import { cobrosActivos } from '@/lib/pagos';
 import { ANILLO_DESTACADO, EtiquetaDestacado } from '@/components/Destacado';
+import { ficha3dDe } from '@/lib/ficha3d';
+import { Ficha3dFondo, Ficha3dRecorte, estiloFicha3d, useFicha3dActiva } from '@/components/Ficha3d';
 import BarraPodio from '@/components/BarraPodio';
 import BotonSesion from '@/components/BotonSesion';
 import VisorVideo from '@/components/VisorVideo';
@@ -119,6 +121,10 @@ const ProfileCard = ({ podio, profile: p, onBook, compact, showPortfolio, onMess
   // demostración de data/profiles.ts llevan tiers de ejemplo y no deben llevar aro.
   const premio = premioConcursoDe(realProfileId);
   const destacado = !!realProfileId && esDestacado({ subscription_tier: p.subscriptionTier, photo_url: p.photo });
+  // Ficha 3D (lib/ficha3d.ts): solo Premium con recorte y los dos de prueba. El DJ sale de la foto.
+  const f3d = ficha3dDe(realProfileId, p.subscriptionTier, p.photo);
+  const heroRef = useRef<HTMLDivElement>(null);
+  useFicha3dActiva(heroRef, !!f3d);
 
   // Locales para eventos: aforo + precio orientativo (precio/evento si lo
   // declaran, si no precio/hora) — el copy SEO público promete que "cada
@@ -143,7 +149,7 @@ const ProfileCard = ({ podio, profile: p, onBook, compact, showPortfolio, onMess
 
   return (
     <motion.div
-      className={`rounded-2xl overflow-x-hidden flex flex-col transition-all duration-200 hover:scale-[1.01]${isNative ? ' clay-card' : ''}`}
+      className={`rounded-2xl ${f3d ? 'overflow-visible hover:z-20' : 'overflow-x-hidden'} flex flex-col transition-all duration-200 hover:scale-[1.01]${isNative ? ' clay-card' : ''}`}
       style={{
         background: '#ffffff',
         border: destacado ? '1px solid rgba(212,175,55,0.6)' : '1px solid rgba(0,0,0,0.08)',
@@ -157,7 +163,7 @@ const ProfileCard = ({ podio, profile: p, onBook, compact, showPortfolio, onMess
           cabeza o el cuerpo — no había object-position que lo salvara. En
           cuadrado entra el 67%: cara y torso, que es lo que se quiere ver.
           Móvil ya iba bien porque su hueco es vertical. */}
-      <div className="relative pb-[100%]">
+      <div ref={heroRef} className={`relative pb-[100%]${f3d ? ' f3d-hero' : ''}`} style={f3d ? estiloFicha3d(f3d) : undefined}>
         <div className="absolute inset-0 rounded-t-2xl sm:rounded-b-none" style={{ overflow: 'hidden' }}>
           {hasPhoto ? (
             <img src={fotoOptimizada(p.photo, 600)} alt={p.name} loading="lazy" className="w-full h-full object-cover"
@@ -177,9 +183,12 @@ const ProfileCard = ({ podio, profile: p, onBook, compact, showPortfolio, onMess
               <GeometricAvatar role={p.role as any} seed={p.id} size={110} isLive={p.isLive} />
             </div>
           )}
+          {f3d && <Ficha3dFondo nombre={p.name} />}
           {/* gradient bottom — desktop only (mobile shows name below photo) */}
           <div className="absolute inset-0 hidden sm:block" style={{ background: 'linear-gradient(to top, rgba(7,7,16,0.9) 0%, transparent 50%)' }} />
         </div>
+
+        {f3d && <Ficha3dRecorte src={f3d.src} nombre={p.name} />}
 
         {/* Seguir — esquina superior derecha de la foto, como en Instagram.
             realProfileId es undefined para perfiles seed/demo sin user_id real. */}
