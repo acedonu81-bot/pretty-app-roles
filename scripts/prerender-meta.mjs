@@ -1723,7 +1723,36 @@ const precioHoraValido = (h) => typeof h === 'number' && h >= 10 && h <= 2000 &&
 
 // Tipo MIME por extensión para AudioObject; si no se reconoce, no se declara.
 const mimeAudio = (u) => ({ mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', ogg: 'audio/ogg', aac: 'audio/aac' }[String(u).split('?')[0].split('.').pop()?.toLowerCase()] ?? null);
-const idYoutube = (u) => String(u).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/)?.[1] ?? null;
+// Solo https: una URL de medio que no lo sea no se publica en el HTML.
+const urlHttps = (u) => { try { return new URL(String(u)).protocol === 'https:'; } catch { return false; } };
+// YouTube se reconoce por el nombre de host exacto, no por un patrón suelto dentro del texto.
+const idYoutube = (u) => {
+  try {
+    const x = new URL(String(u));
+    if (x.protocol !== 'https:') return null;
+    const id = x.hostname === 'youtu.be' ? x.pathname.split('/')[1]
+      : ['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(x.hostname)
+        ? (x.pathname === '/watch' ? x.searchParams.get('v') : x.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/)?.[1])
+        : null;
+    return id && /^[\w-]{11}$/.test(id) ? id : null;
+  } catch { return null; }
+};
+
+// Límites por plan (limites_plan, igual que la ficha: src/lib/limitesPlan.ts). Lo que pasa
+// del límite se oculta en la ficha, así que tampoco se publica aquí. Si la función falla,
+// no se publica ningún medio de ese perfil.
+async function limitesPlanDe(supabaseUrl, anonKey, profileId) {
+  try {
+    const res = await fetch(`${supabaseUrl}/rest/v1/rpc/limites_plan`, {
+      method: 'POST', headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_profile: profileId }), signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) return null;
+    const fila = (await res.json())?.[0];
+    if (!fila) return null;
+    return { sets: fila.sets == null ? Infinity : fila.sets, portafolio: fila.portafolio == null ? Infinity : fila.portafolio };
+  } catch { return null; }
+}
 
 // Misma lógica que src/pages/PublicProfile.tsx (antiguedadEnXpeak) — dato
 // real de profiles.created_at, nunca "eventos completados" inventado.
@@ -1773,7 +1802,7 @@ try {
   const anonKey = env.SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY;
   if (supabaseUrl && anonKey) {
     const res = await fetch(
-      `${supabaseUrl}/rest/v1/profiles?select=user_id,display_name,zone,role,specialty,bio,photo_url,is_verified,updated_at,created_at,portfolio_urls,hourly_rate,genres,bio_video_url,video_session_urls,audio_session_urls&role=neq.empresario&is_seed=eq.false&or=(is_public.is.null,is_public.eq.true)&order=updated_at.desc&limit=1000`,
+      `${supabaseUrl}/rest/v1/profiles?select=user_id,display_name,zone,role,specialty,bio,photo_url,id,is_verified,updated_at,created_at,portfolio_urls,hourly_rate,genres,bio_video_url,video_session_urls,audio_session_urls&role=neq.empresario&is_seed=eq.false&or=(is_public.is.null,is_public.eq.true)&order=updated_at.desc&limit=1000`,
       { headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` } }
     );
     // Posts públicos de la ficha (fan_tier IS NULL = no exclusivo de Fan Club)
@@ -1859,12 +1888,20 @@ try {
         const tarifa = precioHoraValido(p.hourly_rate) ? Math.round(p.hourly_rate) : null;
         const estilos = Array.isArray(p.genres) ? p.genres.filter(Boolean).slice(0, 6) : [];
         const subida = p.updated_at ?? p.created_at ?? new Date().toISOString();
-        const miniatura = p.photo_url ?? null;
-        const clipsVideo = [
+        const miniatura = p.photo_url && urlHttps(p.photo_url) ? p.photo_url : null;
+        const hayMedios = !!p.bio_video_url || (Array.isArray(p.video_session_urls) && p.video_session_urls.length > 0)
+          || (Array.isArray(p.audio_session_urls) && p.audio_session_urls.length > 0);
+        const lim = hayMedios && p.id ? await limitesPlanDe(supabaseUrl, anonKey, p.id) : null;
+        // Mismo reparto que la ficha: los sets hasta lim.sets y, del portafolio, primero las
+        // fotos y luego los vídeos (portafolioVisible). El vídeo de presentación no cuenta.
+        const sesionesAudio = Array.isArray(p.audio_session_urls) ? p.audio_session_urls : [];
+        const sesionesVideo = Array.isArray(p.video_session_urls) ? p.video_session_urls : [];
+        const sitioVideos = lim ? (Number.isFinite(lim.portafolio) ? Math.max(0, lim.portafolio - Math.min(portfolioUrls.length, lim.portafolio)) : Infinity) : 0;
+        const clipsVideo = lim ? [
           ...(p.bio_video_url ? [p.bio_video_url] : []),
-          ...(Array.isArray(p.video_session_urls) ? p.video_session_urls : []),
-        ].filter(Boolean).slice(0, 3);
-        const clipsAudio = (Array.isArray(p.audio_session_urls) ? p.audio_session_urls : []).filter(Boolean).slice(0, 3);
+          ...(Number.isFinite(sitioVideos) ? sesionesVideo.slice(0, sitioVideos) : sesionesVideo),
+        ].filter(urlHttps).slice(0, 3) : [];
+        const clipsAudio = lim ? (Number.isFinite(lim.sets) ? sesionesAudio.slice(0, lim.sets) : sesionesAudio).filter(urlHttps).slice(0, 3) : [];
         const objetosVideo = clipsVideo.map((u, i) => {
           const yt = idYoutube(u);
           const thumb = yt ? `https://img.youtube.com/vi/${yt}/hqdefault.jpg` : miniatura;
