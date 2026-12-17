@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Headphones, Search, Zap } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
@@ -12,6 +12,7 @@ import { trackBlogCtaClick } from '@/lib/blogAnalytics';
 import CalculadoraPrecioDJ, { TARIFAS } from '@/components/CalculadoraPrecioDJ';
 import { ComparaTuTarifa, DatoCurioso, FotoAncha, GanchoPrecio, GraficoTarifas, Subrayado, VideoLigero, medirBlogDJ } from '@/components/blog-dj/Piezas';
 import Platos from '@/components/blog-dj/Platos';
+import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 
 // DJs de la tira con precio: solo fotos buenas, elegidas a mano el 4 nov 2026
 // sobre el recorte real de la tira (fuera selfies, fotos sin persona, logos y
@@ -70,6 +71,7 @@ const INDICE: { id: string; label: string; camino?: Camino }[] = [
 
 export default function BlogDJPrecio() {
   const [camino, setCamino] = useState<Camino>('busco');
+  const [pedirFinal, setPedirFinal] = useState(false);
 
   // Un enlace con #compara o #impuestos abre directamente el camino del DJ.
   useEffect(() => {
@@ -254,16 +256,27 @@ const faqStructured = {
             <FichasRealesTira roles={['dj', 'disco-movil']} titulo="Mira lo que cobran DJs de verdad" articlePath={RUTA} conPrecio verTodosHref="/contratar-dj" soloIds={DJS_FOTO_BUENA} />
 
             <div className="rounded-3xl p-6 my-8 text-center" style={{ background: '#2563EB', color: '#fff' }}>
-              <p className="text-2xl font-black mb-1">Ahora ponle cara y precio</p>
-              <p className="text-base mb-4">Elige tu ciudad y mira los DJs con su tarifa a la vista.</p>
+              <p className="text-2xl font-black mb-1">¿Ya sabes la fecha?</p>
+              <p className="text-base mb-4">Cuéntanosla y te contestan DJs reales, cada uno con su precio. Sin registrarte y sin pagar nada.</p>
+              <button type="button"
+                onClick={() => { medirBlogDJ('final pedir'); setPedirFinal(true); }}
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-base" style={{ background: '#fff', color: '#1D4ED8' }}>
+                <Zap size={17} /> Pedir DJ para mi fecha
+              </button>
+              <p className="text-sm mt-5 mb-2" style={{ color: '#DBEAFE' }}>¿Prefieres mirar antes? Elige tu ciudad:</p>
               <div className="flex flex-wrap justify-center gap-2">
                 {CIUDADES.map(c => (
                   <a key={c.slug} href={`/contratar-dj/${c.slug}`}
                     onClick={() => trackBlogCtaClick({ component: 'inline', role: 'dj_org', href: `/contratar-dj/${c.slug}`, article_path: RUTA })}
-                    className="px-4 py-2 rounded-xl text-sm font-black" style={{ background: '#fff', color: '#1D4ED8' }}>DJ en {c.label}</a>
+                    className="px-3 py-1.5 rounded-lg text-xs font-bold" style={{ background: 'rgba(255,255,255,.16)', color: '#fff' }}>{c.label}</a>
                 ))}
               </div>
             </div>
+            {pedirFinal && (
+              <Suspense fallback={null}>
+                <ParticularRequestModal onClose={() => setPedirFinal(false)} inicial={{ service: 'DJ' }} />
+              </Suspense>
+            )}
           </div>
 
           <div id="camino-dj" role="tabpanel" hidden={camino !== 'dj'}>
