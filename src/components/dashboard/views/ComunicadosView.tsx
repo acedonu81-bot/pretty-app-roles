@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ChevronRight, Megaphone } from 'lucide-react';
 import { useComunicados } from '@/hooks/useComunicados';
@@ -26,7 +26,14 @@ const ComunidadTablon = lazy(() => import('@/components/tablon/ComunidadTablon')
 
 export default function ComunicadosView({ onNavigate, onMessage, filtroInicial = 'todo' }: { onNavigate?: (view: string) => void; onMessage?: (userId: string, nombre: string) => void; filtroInicial?: FiltroNovedades }) {
   const { user } = useAuth();
-  const { nuevos: tablonNuevos } = useTablonNuevos(user?.id);
+  const { nuevos: tablonNuevos, marcarVisto: marcarTablonVisto } = useTablonNuevos(user?.id);
+  // Entrar en Novedades apaga el verde del menú (17 dic 2026: se quedaba encendido
+  // hasta abrir la pestaña Comunidad). El punto de la pestaña se conserva en esta
+  // visita para saber dónde mirar.
+  const [tablonNuevoAlEntrar, setTablonNuevoAlEntrar] = useState(false);
+  useEffect(() => {
+    if (tablonNuevos > 0) { setTablonNuevoAlEntrar(true); marcarTablonVisto(); }
+  }, [tablonNuevos, marcarTablonVisto]);
   const navigate = useNavigate();
   const location = useLocation();
   const { lista, leidos, inter, setInter, marcarLeido, cargado } = useComunicados(60);
@@ -110,6 +117,9 @@ export default function ComunicadosView({ onNavigate, onMessage, filtroInicial =
           <Megaphone size={26} style={{ color: '#8B6A00' }} /> Novedades
         </h1>
         <p className="text-sm mt-1" style={{ color: '#6b7280' }}>Lo último de XPEAK, del sector y de la comunidad, en un solo sitio.</p>
+        <p className="text-xs mt-1.5" style={{ color: '#6b7280' }}>
+          Cómo se marcan como leídas: una novedad cuenta como leída en cuanto la abres, y entonces desaparece su etiqueta «Nuevo». El punto verde del menú se apaga al entrar aquí; el de la pestaña Comunidad te indica dónde hay anuncios nuevos durante esta visita.
+        </p>
       </div>
 
       {!cargado && (
@@ -121,7 +131,7 @@ export default function ComunicadosView({ onNavigate, onMessage, filtroInicial =
       {cargado && (
         <LineaTemporal lista={lista} inter={inter} leidos={leidos} filtroInicial={filtroInicial}
           hrefDe={c => `${TABLON}&comunicado=${c.id}`}
-          comunidadNuevo={tablonNuevos > 0}
+          comunidadNuevo={tablonNuevoAlEntrar}
           comunidad={(
             <Suspense fallback={<p className="text-sm animate-pulse p-6" style={{ color: '#6b7280' }}>Cargando…</p>}>
               <div>

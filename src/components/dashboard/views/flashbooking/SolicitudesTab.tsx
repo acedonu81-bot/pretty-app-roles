@@ -380,6 +380,10 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
         </button>
       </div>
 
+      <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
+        Aquí entran dos cosas: las <strong>solicitudes directas</strong> de quien te escoge a ti desde tu ficha o desde un reparto de XPEAK (fecha, lugar y lo que necesita), y los <strong>trabajos en los que te han contratado</strong> tras responder a una petición abierta. Aceptas o rechazas cada una; al aceptar se abre el contacto y después puedes generar el contrato y recibir la valoración.
+      </p>
+
       {!loading && pending > 0 && <ConsejoRespuesta />}
 
       {loading && (

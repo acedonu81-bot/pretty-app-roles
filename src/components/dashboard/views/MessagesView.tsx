@@ -154,7 +154,16 @@ const MessagesView = ({ initialUserId, initialName }: { initialUserId?: string; 
       };
     });
 
-    setConversations(convs);
+    // Una sola fila por persona (17 dic 2026): si por cualquier camino existieran
+    // dos conversaciones con la misma persona, se ven juntas en la más reciente,
+    // con los no leídos sumados. Ya vienen ordenadas de más a menos reciente.
+    const porPersona = new Map<string, Conversation>();
+    for (const c of convs) {
+      const previa = porPersona.get(c.other_user_id);
+      if (previa) previa.unread += c.unread;
+      else porPersona.set(c.other_user_id, { ...c });
+    }
+    setConversations([...porPersona.values()]);
     setLoading(false);
   }, [user]);
 
