@@ -101,7 +101,7 @@ export async function fetchDirectoryProfiles(role: string, roles: string[] | und
   ].join(',');
   let query = supabase
     .from('profiles')
-    .select('id, user_id, display_name, photo_url, zone, region, hourly_rate, specialty, subscription_tier, ficha3d_url, ficha3d_foto, genres, rental_equipment, audio_embed_url, audio_session_urls, portfolio_urls, bio, languages, tiktok, facebook, instagram, category, is_verified, is_flash_active, priority_badge_until, score, role, roles, seeking_dance_partner, dance_level, dance_role, created_at, experience_level, show_new_badge, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km, bio_video_url, video_session_urls')
+    .select('id, user_id, display_name, photo_url, zone, region, hourly_rate, specialty, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, genres, rental_equipment, audio_embed_url, audio_session_urls, portfolio_urls, bio, languages, tiktok, facebook, instagram, category, is_verified, is_flash_active, priority_badge_until, score, role, roles, seeking_dance_partner, dance_level, dance_role, created_at, experience_level, show_new_badge, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km, bio_video_url, video_session_urls')
     .or(orFilter)
     // Excluye empresarios que tengan este oficio en `roles` por dato legacy o
     // error de alta — buscan y contratan, no les contratan (caso real: MAGIG
@@ -229,6 +229,7 @@ export async function fetchDirectoryProfiles(role: string, roles: string[] | und
       subscriptionTier: (row.subscription_tier as Profile['subscriptionTier']) ?? 'free',
       ficha3dUrl: (row as any).ficha3d_url ?? null,
       ficha3dFoto: (row as any).ficha3d_foto ?? null,
+      ficha3dOff: (row as any).ficha3d_off ?? false,
       isFlashActive: row.is_flash_active ?? false,
       profileViews: (row.score as number) ?? 0,
       contactClicks: 0,

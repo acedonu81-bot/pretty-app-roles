@@ -51,7 +51,7 @@ export const PRUEBA_FICHA_3D: readonly string[] = [GANADOR_CONCURSO_ID, MARCOS_I
 export const PRUEBA_HASTA = new Date('2026-12-24T23:59:59+01:00');
 
 /** Recorte que el propio DJ Premium crea y confirma en su panel (Ficha3dPropia.tsx). */
-export type RecortePropio = { url?: string | null; foto?: string | null };
+export type RecortePropio = { url?: string | null; foto?: string | null; off?: boolean | null };
 
 // Colores de fondo para quien se crea su ficha: uno fijo por DJ, repartido por su id.
 const PALETAS: Array<[string, string]> = [
@@ -72,6 +72,7 @@ export function ficha3dDe(
   propio?: RecortePropio | null,
 ): Recorte | null {
   if (!FICHA_3D_ACTIVA || !userId || !foto) return null;
+  if (propio?.off) return null; // el DJ la desactivó desde Mi perfil
   const r = RECORTES_3D[userId];
   if (!r) {
     // Sin recorte hecho a mano: vale el que el DJ Premium creó y confirmó con su foto actual.

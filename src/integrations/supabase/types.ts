@@ -1687,6 +1687,7 @@ export type Database = {
           phone: string | null
           photo_url: string | null
           ficha3d_foto: string | null
+          ficha3d_off: boolean
           ficha3d_url: string | null
           portfolio_urls: string[] | null
           price_per_event: number | null
@@ -1784,6 +1785,7 @@ export type Database = {
           phone?: string | null
           photo_url?: string | null
           ficha3d_foto?: string | null
+          ficha3d_off?: boolean
           ficha3d_url?: string | null
           portfolio_urls?: string[] | null
           price_per_event?: number | null
@@ -1881,6 +1883,7 @@ export type Database = {
           phone?: string | null
           photo_url?: string | null
           ficha3d_foto?: string | null
+          ficha3d_off?: boolean
           ficha3d_url?: string | null
           portfolio_urls?: string[] | null
           price_per_event?: number | null

@@ -32,7 +32,7 @@ const gateNoPhoto = <T extends { photo_url: string | null }>(rows: T[]): T[] =>
 // Señal de frescura para motores generativos, que penalizan contenido stale.
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
-export interface Prof { id: string; display_name: string; photo_url: string | null; bio: string | null; city: string | null; role: string; score: number; slug: string; is_verified: boolean; tier?: string | null; f3dUrl?: string | null; f3dFoto?: string | null; precioHora?: number | null; estilos?: string[] | null; }
+export interface Prof { id: string; display_name: string; photo_url: string | null; bio: string | null; city: string | null; role: string; score: number; slug: string; is_verified: boolean; tier?: string | null; f3dUrl?: string | null; f3dFoto?: string | null; f3dOff?: boolean | null; precioHora?: number | null; estilos?: string[] | null; }
 
 
 // Durante el prerender de build (prerender-content.mjs), esta variable global
@@ -69,7 +69,7 @@ export function useCityProfessionals(ciudad: string, categorySlug: string) {
     const roles = ROLE_MAP[categorySlug] ?? ['dj'];
     // No existe columna slug en profiles — se deriva del nombre, igual que
     // hace PublicProfile.tsx al resolver /p/:slug.
-    const map = (p: any): Prof => ({ id: p.user_id, display_name: p.display_name ?? 'Profesional', photo_url: p.photo_url, bio: p.bio, city: p.zone, role: p.role, score: p.score ?? 0, slug: toSlug(p.display_name ?? p.user_id), is_verified: p.is_verified ?? false, tier: p.subscription_tier ?? null, f3dUrl: p.ficha3d_url ?? null, f3dFoto: p.ficha3d_foto ?? null, precioHora: p.hourly_rate ?? null, estilos: p.genres ?? null });
+    const map = (p: any): Prof => ({ id: p.user_id, display_name: p.display_name ?? 'Profesional', photo_url: p.photo_url, bio: p.bio, city: p.zone, role: p.role, score: p.score ?? 0, slug: toSlug(p.display_name ?? p.user_id), is_verified: p.is_verified ?? false, tier: p.subscription_tier ?? null, f3dUrl: p.ficha3d_url ?? null, f3dFoto: p.ficha3d_foto ?? null, f3dOff: p.ficha3d_off ?? false, precioHora: p.hourly_rate ?? null, estilos: p.genres ?? null });
     const completa = esPaginaCompleta(categorySlug, ciudad);
 
     // Match por el array `roles` ademas de por el `role` singular: un segundo
@@ -83,7 +83,7 @@ export function useCityProfessionals(ciudad: string, categorySlug: string) {
 
     supabase
       .from('profiles')
-      .select('user_id,display_name,photo_url,directorio_ok,bio,zone,role,roles,score,is_verified,audio_embed_url,audio_session_urls,portfolio_urls,created_at,hourly_rate,genres,subscription_tier,ficha3d_url,ficha3d_foto')
+      .select('user_id,display_name,photo_url,directorio_ok,bio,zone,role,roles,score,is_verified,audio_embed_url,audio_session_urls,portfolio_urls,created_at,hourly_rate,genres,subscription_tier,ficha3d_url,ficha3d_foto,ficha3d_off')
       .or(roleFilter)
       // Un empresario puede tener 'mago' en `roles` (segundo oficio marcado
       // por error o dato legacy) y coincidir con roleFilter via roles.cs — se
@@ -123,7 +123,7 @@ export function useCityProfessionals(ciudad: string, categorySlug: string) {
           // No hay en esta ciudad — cargar sugerencias nacionales
           supabase
             .from('profiles')
-            .select('user_id,display_name,photo_url,directorio_ok,bio,zone,role,roles,score,is_verified,audio_embed_url,audio_session_urls,portfolio_urls,created_at,subscription_tier,ficha3d_url,ficha3d_foto')
+            .select('user_id,display_name,photo_url,directorio_ok,bio,zone,role,roles,score,is_verified,audio_embed_url,audio_session_urls,portfolio_urls,created_at,subscription_tier,ficha3d_url,ficha3d_foto,ficha3d_off')
             .or(roleFilter)
             .neq('role', 'empresario')
             .or('is_public.is.null,is_public.eq.true')
@@ -660,7 +660,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
 export const ProfGrid = ({ profs, detalle = false }: { profs: Prof[]; detalle?: boolean }) => (
   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '28px 16px' }}>
     {profs.map(p => {
-      const f3d = ficha3dDe(p.id, p.tier, p.photo_url, undefined, { url: p.f3dUrl, foto: p.f3dFoto });
+      const f3d = ficha3dDe(p.id, p.tier, p.photo_url, undefined, { url: p.f3dUrl, foto: p.f3dFoto, off: p.f3dOff });
       const foto = p.photo_url
         ? <img src={fotoOptimizada(p.photo_url, 500)} alt={p.display_name} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 15%' }} loading="lazy" ref={ajustarFotoCaptura} onLoad={e => ajustarFotoCaptura(e.currentTarget)} />
         : <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 36, fontWeight: 900, color: '#8B6A00' }}>{p.display_name.charAt(0)}</div>;

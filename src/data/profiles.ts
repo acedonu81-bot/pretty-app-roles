@@ -26,6 +26,7 @@ export interface Profile {
   /** Recorte de la ficha 3D que creó el propio DJ Premium (profiles.ficha3d_*). */
   ficha3dUrl?: string | null;
   ficha3dFoto?: string | null;
+  ficha3dOff?: boolean | null;
   isVerified?: boolean;
   isSeed?: boolean;
   isFlashActive: boolean;

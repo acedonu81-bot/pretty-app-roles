@@ -122,7 +122,7 @@ const ProfileCard = ({ podio, profile: p, onBook, compact, showPortfolio, onMess
   const premio = premioConcursoDe(realProfileId);
   const destacado = !!realProfileId && esDestacado({ subscription_tier: p.subscriptionTier, photo_url: p.photo });
   // Ficha 3D (lib/ficha3d.ts): solo Premium con recorte y los dos de prueba. El DJ sale de la foto.
-  const f3d = ficha3dDe(realProfileId, p.subscriptionTier, p.photo, undefined, { url: p.ficha3dUrl, foto: p.ficha3dFoto });
+  const f3d = ficha3dDe(realProfileId, p.subscriptionTier, p.photo, undefined, { url: p.ficha3dUrl, foto: p.ficha3dFoto, off: p.ficha3dOff });
   const heroRef = useRef<HTMLDivElement>(null);
   useFicha3dActiva(heroRef, !!f3d);
 

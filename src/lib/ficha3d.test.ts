@@ -39,4 +39,10 @@ describe('ficha3dDe', () => {
   it('paletaDe: la misma para el mismo DJ', () => {
     expect(paletaDe('abc')).toEqual(paletaDe('abc'));
   });
+  it('si el DJ la desactiva (off), no sale aunque tenga recorte', () => {
+    expect(ficha3dDe(ALVANY, 'business', FOTO_ALVANY, antes, { off: true })).toBeNull();
+    expect(ficha3dDe(ALVANY, 'business', FOTO_ALVANY, antes, { off: false })).not.toBeNull();
+    const foto = 'https://x/audio-sessions/u1/photo-1.jpg';
+    expect(ficha3dDe('u1', 'business', foto, antes, { url: 'https://x/r.webp', foto, off: true })).toBeNull();
+  });
 });

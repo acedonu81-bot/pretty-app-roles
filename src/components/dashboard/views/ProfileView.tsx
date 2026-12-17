@@ -505,6 +505,8 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
         </div>
       </div>
       <TarjetaHazDirecto role={profile.role} enDirecto={profile.is_live} onIr={() => onNavigate?.('directo')} />
+      {/* Ficha 3D: interruptor visible arriba del todo (solo DJ con ficha o Premium) */}
+      <Ficha3dPropia />
 
       <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-4">
         <div className="flex flex-col gap-4">
@@ -666,9 +668,6 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
               </div>
             </div>
           )}
-
-          {/* — Ficha 3D del DJ Premium (solo se pinta si es DJ Premium con foto) — */}
-          <Ficha3dPropia />
 
           {/* — Invita y paga menos (con cobros) — */}
           {user && profile.role !== 'empresario' && cobrosActivos() && (
