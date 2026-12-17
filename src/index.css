@@ -42,9 +42,14 @@ html, body, #root, #ssr-snapshot {
 
 /* App nativa con StatusBar en overlay: la landing pública (no tiene topbar con
    native-topbar-offset) necesita reservar el safe-area superior para no quedar
-   bajo la barra de estado. Se aplica solo a su header pegado arriba. */
+   bajo la barra de estado. Se aplica solo a su header pegado arriba.
+   17 dic 2026: también en la app instalada (PWA, clase app-instalada): con
+   la barra de estado "black-translucent" el contenido llega hasta arriba y la
+   hora del iPhone pisaba el logo de XPEAK. */
 body.is-native-app header.sticky,
-body.is-native-app nav.sticky {
+body.is-native-app nav.sticky,
+html.app-instalada header.sticky,
+html.app-instalada nav.sticky {
   padding-top: max(0.75rem, var(--sat));
 }
 
