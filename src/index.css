@@ -808,17 +808,18 @@ html.app-instalada .clay-tab-alerta {
 .funda-tx { position: relative; z-index: 1; writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 900; font-size: 10.5px; letter-spacing: .16em; white-space: nowrap; }
 @keyframes funda-foil { to { filter: hue-rotate(360deg); } }
 @keyframes funda-brillo { from { background-position: 130% 0; } to { background-position: -130% 0; } }
-.funda-panel { position: absolute; left: 10px; right: 10px; top: 52px; bottom: 56px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
-.funda-fila { pointer-events: auto; position: relative; flex: 1 1 0; min-height: 34px; max-height: 58px; display: flex; align-items: center; gap: 9px; width: 86%; padding: 0 12px 0 8px; border-radius: 14px; text-align: left; cursor: pointer; text-decoration: none; overflow: hidden; color: #fff;
-  background: var(--g); box-shadow: 0 8px 20px rgba(0,0,0,.35); transform-origin: 0 100%;
-  transform: translateX(calc(var(--i) * 6px)) rotate(calc(-1.2deg + var(--i) * .9deg));
-  animation: funda-sale .65s cubic-bezier(.2,1.25,.3,1) both; animation-delay: calc(var(--i) * 70ms); transition: transform .25s cubic-bezier(.2,1.3,.4,1), box-shadow .25s; }
+.funda-panel { position: absolute; left: 10px; width: 74%; top: 42px; bottom: 52px; container-type: size; --paso: min(54px, calc((100cqh - 70px - var(--extra, 0px)) / max(var(--n, 1) - 1, 1))); }
+/* Abanico: las cartas parten de la esquina de abajo y se abren hacia arriba y a la derecha; cada una enseña su franja de abajo (logo + título). */
+.funda-fila { pointer-events: auto; position: absolute; left: 0; bottom: 0; width: 100%; height: 70px; z-index: calc(var(--i) + 1); display: flex; align-items: flex-end; gap: 9px; padding: 0 10px 7px 8px; border-radius: 14px; text-align: left; cursor: pointer; text-decoration: none; overflow: hidden; color: #fff;
+  background: var(--g); box-shadow: 0 8px 20px rgba(0,0,0,.4), inset 0 0 0 1.5px rgba(255,255,255,.35); transform-origin: 0 100%;
+  transform: translate(calc(var(--i) * 9px), calc(var(--i) * var(--paso) * -1)) rotate(calc(-4deg + var(--i) * 2.6deg));
+  animation: funda-sale .7s cubic-bezier(.2,1.25,.3,1) both; animation-delay: calc(var(--i) * 80ms); transition: transform .3s cubic-bezier(.2,1.3,.4,1), box-shadow .25s; }
 .funda-fila::before { content: ''; position: absolute; inset: 0; background: var(--img) center / cover; }
 .funda-fila::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,20,.86) 0%, rgba(10,10,20,.5) 100%); }
 .funda-fila > * { position: relative; z-index: 1; }
-.funda-fila:hover { transform: translateX(calc(var(--i) * 6px + 8px)) rotate(0) scale(1.04); box-shadow: 0 12px 26px rgba(0,0,0,.45); z-index: 3; }
+.funda-fila:hover, .funda-fila:focus-visible { transform: translate(calc(var(--i) * 9px + 8px), calc(var(--i) * var(--paso) * -1 - 10px)) rotate(0) scale(1.05); box-shadow: 0 14px 28px rgba(0,0,0,.5), inset 0 0 0 2px #fff; z-index: 20; outline: none; }
 .funda-fila-on { box-shadow: 0 0 0 2px #FFD84D, 0 12px 26px rgba(0,0,0,.45); }
-@keyframes funda-sale { from { opacity: 0; transform: translate(-46px, 70px) rotate(-26deg) scale(.55); } }
+@keyframes funda-sale { from { opacity: 0; transform: translate(-30px, 20px) rotate(-38deg) scale(.5); } }
 .funda-ic { flex: none; width: 28px; height: 28px; border-radius: 9px; background: #fff; display: grid; place-items: center; }
 .funda-ic svg { width: 20px; height: 20px; }
 .funda-nom { flex: 1; min-width: 0; display: block; line-height: 1.15; }
@@ -834,7 +835,7 @@ html.app-instalada .clay-tab-alerta {
 /* Coger una producción y soltarla abajo para que suene (solo ratón). */
 .funda-coger { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .funda-cogida { opacity: .28; animation: none; }
-.funda-fantasma { position: fixed; z-index: 90; width: 270px; max-width: 80vw; height: 48px; flex: none; pointer-events: none; animation: none; transform: rotate(-4deg) scale(1.06); box-shadow: 0 22px 40px rgba(0,0,0,.5); cursor: grabbing; }
+.funda-fantasma { position: fixed; bottom: auto; align-items: center; padding: 0 10px 0 8px; z-index: 90; width: 270px; max-width: 80vw; height: 48px; flex: none; pointer-events: none; animation: none; transform: rotate(-4deg) scale(1.06); box-shadow: 0 22px 40px rgba(0,0,0,.5); cursor: grabbing; }
 .funda-zona { position: fixed; left: 0; right: 0; bottom: 0; height: 104px; z-index: 80; pointer-events: none; display: flex; align-items: center; justify-content: center;
   background: linear-gradient(0deg, rgba(255,216,77,.92), rgba(255,216,77,.0)); animation: funda-zona-in .25s ease-out both; }
 .funda-zona::before { content: ''; position: absolute; left: 16px; right: 16px; bottom: 14px; height: 62px; border-radius: 18px; border: 2.5px dashed #8B6A00; background: rgba(255,253,247,.55); transition: background .15s, border-color .15s, transform .15s; }
@@ -855,3 +856,10 @@ html.app-instalada .clay-tab-alerta {
   95% { transform: translate(var(--dx),var(--dy)); opacity: 1; }
   100% { transform: translate(var(--dx),var(--dy)); opacity: 0; }
 }
+
+.funda-mas { top: 0; bottom: auto; width: auto; height: 32px; min-width: 120px; right: auto; align-items: center; padding: 0 14px 0 5px; border-radius: 99px; z-index: 30; transform: rotate(-2deg); animation-delay: .3s;
+  background: linear-gradient(135deg, #FFE27A, #F4B400); color: #2b1d00; box-shadow: 0 6px 16px rgba(0,0,0,.35), inset 0 0 0 2px #fff; }
+.funda-mas:hover, .funda-mas:focus-visible { transform: rotate(0) scale(1.06); box-shadow: 0 10px 22px rgba(0,0,0,.45), inset 0 0 0 2px #fff; }
+.funda-mas::before, .funda-mas::after { display: none; }
+.funda-mas .funda-nom b { text-shadow: none; font-size: 12.5px; }
+.funda-mas .funda-ic { width: 22px; height: 22px; border-radius: 50%; background: #2b1d00; color: #FFE27A; }

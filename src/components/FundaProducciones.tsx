@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { ExternalLink } from 'lucide-react';
+import { ChevronRight, ExternalLink, RotateCcw } from 'lucide-react';
 import { detectProductionType, PRODUCTION_PLATFORM_LABEL, type ProductionType } from '@/lib/productions';
 import { parseStreamUrl } from '@/lib/streaming';
 import { useSesionFicha } from '@/hooks/useSesionFicha';
@@ -53,9 +53,9 @@ const useCaratula = (url: string, tipo: ProductionType): Caratula => {
   return c;
 };
 
-interface FilaProps { url: string; n: number; djUserId: string; autor: string; foto?: string | null }
+interface FilaProps { url: string; n: number; idx: number; djUserId: string; autor: string; foto?: string | null }
 
-const Fila = ({ url, n, djUserId, autor, foto }: FilaProps) => {
+const Fila = ({ url, n, idx, djUserId, autor, foto }: FilaProps) => {
   const tipo = detectProductionType(url)!;
   const etiqueta = PRODUCTION_PLATFORM_LABEL[tipo];
   const suena = !!parseStreamUrl(url);
@@ -64,7 +64,7 @@ const Fila = ({ url, n, djUserId, autor, foto }: FilaProps) => {
   const car = useCaratula(url, tipo);
   const titulo = car.titulo || `Producción ${n}`;
   const { sonando, etiqueta: aria, alPulsar } = useSesionFicha({ url, djUserId, autor, titulo, foto });
-  const estilo = { '--i': n - 1, '--g': GRADIENTE[tipo], ...(car.img ? { '--img': `url("${car.img}")` } : {}) } as CSSProperties;
+  const estilo = { '--i': idx, '--g': GRADIENTE[tipo], ...(car.img ? { '--img': `url("${car.img}")` } : {}) } as CSSProperties;
   const contenido = (
     <>
       <span className="funda-ic"><Logo tipo={tipo} /></span>
@@ -134,6 +134,7 @@ export const produccionesDeFicha = (urls: string[] | null | undefined): string[]
 
 const FundaProducciones = ({ urls, djUserId, autor, foto }: { urls: string[]; djUserId: string; autor: string; foto?: string | null }) => {
   const [abierta, setAbierta] = useState(false);
+  const [pagina, setPagina] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!abierta) return;
@@ -149,11 +150,26 @@ const FundaProducciones = ({ urls, djUserId, autor, foto }: { urls: string[]; dj
       <button type="button" className="funda-tab" aria-expanded={abierta} aria-label={`Producciones de ${autor}`} onClick={() => setAbierta(a => !a)}>
         <span className="funda-tx">MIS PRODUCCIONES</span>
       </button>
-      {abierta && (
-        <div className="funda-panel" role="region" aria-label={`Producciones de ${autor}`}>
-          {urls.map((u, i) => <Fila key={u} url={u} n={i + 1} djUserId={djUserId} autor={autor} foto={foto} />)}
-        </div>
-      )}
+      {abierta && (() => {
+        // Como mucho 3 cartas en el abanico; si hay más, una carta "Ver más" pasa a las siguientes.
+        const POR = 3;
+        const paginas = Math.ceil(urls.length / POR);
+        const vistas = urls.slice(pagina * POR, pagina * POR + POR);
+        const resto = urls.length - (pagina * POR + vistas.length);
+        const hayMas = paginas > 1;
+        return (
+          <div className="funda-panel" role="region" aria-label={`Producciones de ${autor}`} style={{ '--n': vistas.length, '--extra': hayMas ? '38px' : '0px' } as CSSProperties}>
+            {vistas.map((u, i) => <Fila key={u} url={u} n={pagina * POR + i + 1} idx={i} djUserId={djUserId} autor={autor} foto={foto} />)}
+            {hayMas && (
+              <button type="button" className="funda-fila funda-mas" 
+                onClick={() => setPagina(p => (resto > 0 ? p + 1 : 0))} aria-label={resto > 0 ? `Ver ${resto} producciones más` : 'Volver a las primeras producciones'}>
+                <span className="funda-ic">{resto > 0 ? <ChevronRight size={18} strokeWidth={3} /> : <RotateCcw size={16} strokeWidth={3} />}</span>
+                <span className="funda-nom"><b>{resto > 0 ? `Ver ${resto} más` : 'Volver al principio'}</b></span>
+              </button>
+            )}
+          </div>
+        );
+      })()}
     </div>
   );
 };
