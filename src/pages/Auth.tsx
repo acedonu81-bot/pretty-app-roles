@@ -566,10 +566,12 @@ const Auth = () => {
   }, [isLogin]);
   const emailRef = useRef<HTMLDivElement>(null);
   const passwordRef = useRef<HTMLDivElement>(null);
+  const cityRef = useRef<HTMLDivElement>(null);
   const fieldRefs: Record<string, React.RefObject<HTMLElement>> = {
     name: nameRef,
     email: emailRef,
     password: passwordRef,
+    city: cityRef,
   };
   const authFieldError = (field: string, message: string) => {
     toast.error(message);
@@ -751,6 +753,14 @@ const Auth = () => {
           authFieldError('name', 'El nombre no es válido.'); setLoading(false); return;
         }
 
+        // Sin ciudad de la lista no hay alta (18 dic 2026): "España" como zona
+        // se saltaba el filtro por ciudad (Madrid, etc.) y la ficha acababa
+        // sin ciudad real. El empresario no ve este campo.
+        if (roleParam !== 'empresario' && !city) {
+          track('auth_validation_error', { mode: 'register', reason: 'missing_city' });
+          authFieldError('city', 'Elige tu ciudad de la lista para continuar.'); setLoading(false); return;
+        }
+
         // Email desechable o dominio que no recibe correo: con autoconfirm
         // activado es lo único que impide altas con emails inventados. En el
         // alta desde Instagram lo comprueba signup-inapp en el servidor. Si
@@ -775,6 +785,7 @@ const Auth = () => {
           role: KNOWN_ROLES.includes(roleParam) ? roleParam : 'pending',
           hourly_rate: 0,
           category: 'pending',
+          // Solo el empresario puede llegar sin ciudad (no ve el selector).
           zone: city || 'España',
           marketing_consent: marketingConsent,
           // Aceptación por la frase junto al botón (ver ACEPTACION_LEGAL):
@@ -1212,7 +1223,10 @@ const Auth = () => {
                     aparecian en NINGUNA /contratar-camareros/:ciudad, que es
                     justo la pagina a la que llega quien busca contratar. */}
                 {!isLogin && roleParam !== 'empresario' && (
-                  <CiudadBuscador value={city} onChange={setCity} onBlur={() => logAuthFieldTouched('city')} />
+                  <div ref={cityRef} className={`rounded-xl ${fieldError === 'city' ? 'animate-field-shake' : ''}`}
+                    style={fieldError === 'city' ? { boxShadow: '0 0 0 2px #ef4444' } : undefined}>
+                    <CiudadBuscador value={city} onChange={c => { setCity(c); if (c && fieldError === 'city') setFieldError(null); }} onBlur={() => logAuthFieldTouched('city')} />
+                  </div>
                 )}
 
                 {/* Email */}
