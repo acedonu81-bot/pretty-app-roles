@@ -699,12 +699,15 @@ function DirectorioPublicoContenido() {
 
   const profiles = useMemo(
     () => {
+      // Una tarjeta por cuenta también con los datos del prerender, que no pasan por el filtro de
+      // fetchDirectorioProfiles: Dj eloy (2 fichas, 1 cuenta) salía repetido y primero (18 dic 2026).
+      const unicos = baseProfiles.filter((p: any, i: number, arr: any[]) => !p.user_id || arr.findIndex((q: any) => q.user_id === p.user_id) === i);
       const ordenados = subirPodio(ratings
-        ? baseProfiles.map((p: any) => {
+        ? unicos.map((p: any) => {
             const r = ratings[p.user_id];
             return r ? { ...p, avgRating: r.avg, reviewCount: r.count } : p;
           })
-        : baseProfiles, (p: any) => p.user_id, puestos);
+        : unicos, (p: any) => p.user_id, puestos);
       // Tras el podio: ganador del concurso 4.º, Luceral 5.º y los de mejores fotos repartidos (ver podio.ts).
       const fijados = config.dbRole === 'grupo-musical'
         ? conVideoPrimero(ordenados, (p: any) => !!videoDeFicha(p.bio_video_url, p.video_session_urls))
