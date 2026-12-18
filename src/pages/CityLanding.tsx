@@ -3,6 +3,7 @@ import { Ficha3dFoto } from '@/components/Ficha3d';
 import PortadaFiesta from '@/components/PortadaFiesta';
 import { djSinBio } from '@/lib/dailyRotation';
 import { fijarDestacadosDj } from '@/lib/podio';
+import { planDe } from '@/lib/ventajasPlan';
 import { useParams, useLocation, Link, Navigate } from 'react-router-dom';
 import { apareceEnRol } from '@/lib/rolesVisibles';
 import { useDirectorioConInventario } from '@/hooks/useDirectorioConInventario';
@@ -117,6 +118,9 @@ export function useCityProfessionals(ciudad: string, categorySlug: string) {
         if (gated.length) {
           // Los DJ sin bio, al final (el resto del orden no cambia: sort estable).
           gated.sort((a, b) => Number(djSinBio(a)) - Number(djSinBio(b)));
+          // Quien paga, primero: Premium y luego Profesional de pago (18 dic 2026, Daniel).
+          const rangoPago = (p: { subscription_tier?: string | null }) => (planDe(p.subscription_tier) === 'business' ? 0 : p.subscription_tier === 'starter' ? 1 : 2);
+          gated.sort((a, b) => rangoPago(a) - rangoPago(b));
           setProfs(gated.map(map));
           setLoaded(true);
         } else {

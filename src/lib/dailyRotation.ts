@@ -81,6 +81,12 @@ export function esDestacado(p: Pick<PerfilOrden, 'subscription_tier' | 'photo_ur
   return planDe(p.subscription_tier) === 'business' && !!p.photo_url;
 }
 
+// Profesional de pago (tier 'starter' en la BD; 'free' son los fundadores sin pagar):
+// va justo detrás de Premium y por delante de los que no pagan (Daniel, 18 dic 2026).
+export function esDePago(p: Pick<PerfilOrden, 'subscription_tier' | 'photo_url'>): boolean {
+  return p.subscription_tier === 'starter' && !!p.photo_url;
+}
+
 // Orden único del directorio (DirectoryView, /directorio y /descubrir).
 //
 // 12 oct 2026: "verificado" iba ANTES que completeness y la rotación, así que
@@ -111,6 +117,9 @@ export function compararDirectorio(
   // Dentro del grupo siguen las reglas de abajo, así que también rotan cada día.
   const dest = Number(esDestacado(b)) - Number(esDestacado(a));
   if (dest) return dest;
+  // Quien paga Profesional, detrás de Premium y por delante de quien no paga.
+  const pago = Number(esDePago(b)) - Number(esDePago(a));
+  if (pago) return pago;
   // Insignia de prioridad vigente (solo la trae DirectoryView).
   const prioridad = (p: PerfilOrden) => Number(!!p.priority_badge_until && new Date(p.priority_badge_until) > date);
   const prio = prioridad(b) - prioridad(a);
