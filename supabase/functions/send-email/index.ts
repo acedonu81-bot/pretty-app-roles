@@ -2600,6 +2600,26 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     };
   },
 
+  // 18 dic 2026: particular que probablemente intentó entrar con otro Google y la
+  // pantalla "Este Google no tenía cuenta" le borró la cuenta vacía (caso Maria).
+  // Explica cuál es su correo y lleva el enlace de acceso firmado, sin contraseña.
+  // Solo con la clave de servicio; el enlace lo pone el servidor.
+  particular_acceso_ayuda: (d) => ({
+    subject: `${esc(d.name ?? 'Hola')}, así entras a tu solicitud en XPEAK`,
+    to: d.email,
+    replyTo: 'info@xpeak.site',
+    html: base(`
+      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu acceso a XPEAK</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
+        Hola <strong style="color:#0a0908">${esc(d.name ?? '')}</strong>, si hace un rato has intentado entrar a XPEAK con Google y te ha dicho que ese correo no tenía cuenta, es normal: tu solicitud de ${esc(d.oficio ?? 'evento')} está a nombre de <strong style="color:#0a0908">${esc(d.email ?? '')}</strong>.
+      </p>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">
+        No necesitas contraseña ni Google: con este botón entras directamente y ves tu solicitud y los mensajes.
+      </p>
+      ${btn('Entrar a mi solicitud →', enlaceSeguro(d.action_url, 'https://xpeak.es/auth?acceso=1'))}
+      <p style="color:#6B7280;font-size:12px;line-height:1.6;text-align:center;margin:16px 0 0">Si ya has entrado o lo tienes resuelto, ignora este correo.</p>`),
+  }),
+
   // Comparativa al particular (30 nov 2026, ficha XDS 81,7): un solo correo con
   // todos los que pueden ir, su precio "desde", qué incluye, lo que le han
   // escrito y "Me interesa" de un toque. Lo manda particular-comparativa con la
@@ -3390,7 +3410,7 @@ async function atender(req: Request): Promise<Response> {
 
       // Aviso a la clienta sin contraseña que no abre sus conversaciones: solo con
       // el secreto interno (lo manda la función SQL avisar_clientas_sin_entrar).
-      if (type === 'particular_te_esperan' && (isInternal || isService) && userData?.user?.email
+      if ((type === 'particular_te_esperan' || type === 'particular_acceso_ayuda') && (isInternal || isService) && userData?.user?.email
           && userData.user.user_metadata?.particular === 'true') {
         const url = await firmarAcceso(targetUserId, '/dashboard?view=messages');
         if (url) data.action_url = url;
