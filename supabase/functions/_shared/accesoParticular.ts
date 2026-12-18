@@ -83,3 +83,37 @@ export async function leerRespuesta(t: string): Promise<DatosRespuesta | null> {
     return d;
   } catch { return null; }
 }
+
+// Enlace "Valorar a X" del correo del día después (18 dic 2026). Mismo molde que la
+// respuesta: la firma lleva quién valora (u) y a qué profesional (p); la valoración se
+// manda desde xpeak.es/valorar con un POST, así que un antivirus que abra el enlace no
+// valora por el cliente. Clave propia. 30 días: la gente valora cuando puede, no al instante.
+const CADUCA_VALORACION_MS = 30 * 24 * 3600_000;
+const claveValoracion = async () => {
+  const base = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  if (!base) throw new Error('Sin clave para firmar');
+  const raiz = await crypto.subtle.importKey('raw', enc.encode(base), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const derivada = await crypto.subtle.sign('HMAC', raiz, enc.encode('xpeak-valoracion-particular-v1'));
+  return crypto.subtle.importKey('raw', derivada, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+};
+
+export interface DatosValoracion { u: string; p: string; iat: number }
+
+export async function firmarValoracion(userId: string, profesionalId: string): Promise<string | null> {
+  if (!UUID.test(userId) || !UUID.test(profesionalId)) return null;
+  const datos = enc.encode(JSON.stringify({ u: userId, p: profesionalId, iat: Date.now() } satisfies DatosValoracion));
+  const firma = new Uint8Array(await crypto.subtle.sign('HMAC', await claveValoracion(), datos));
+  return `https://xpeak.es/valorar?t=${b64url(datos)}.${b64url(firma)}`;
+}
+
+export async function leerValoracion(t: string): Promise<DatosValoracion | null> {
+  try {
+    const [a, b] = t.split('.');
+    if (!a || !b) return null;
+    const datos = deB64url(a);
+    if (!(await crypto.subtle.verify('HMAC', await claveValoracion(), deB64url(b), datos))) return null;
+    const d = JSON.parse(new TextDecoder().decode(datos)) as DatosValoracion;
+    if (Date.now() - d.iat > CADUCA_VALORACION_MS || !UUID.test(d.u) || !UUID.test(d.p)) return null;
+    return d;
+  } catch { return null; }
+}

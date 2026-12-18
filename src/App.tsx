@@ -262,6 +262,7 @@ const BajaEmails = lazy(() => import("./pages/BajaEmails"));
 const SolicitudConfirmada = lazy(() => import("./pages/SolicitudConfirmada"));
 const Acceso = lazy(() => import("./pages/Acceso"));
 const Responder = lazy(() => import("./pages/Responder"));
+const Valorar = lazy(() => import("./pages/Valorar"));
 const ConfirmarEvento = lazy(() => import("./pages/ConfirmarEvento"));
 const AcuerdoCerrado = lazy(() => import("./pages/AcuerdoCerrado"));
 const BlogCateringBoda = lazy(() => import("./pages/BlogCateringBoda"));
@@ -837,6 +838,7 @@ const App = () => (
             <Route path="/solicitud-confirmada" element={<SolicitudConfirmada />} />
             <Route path="/acceso" element={<Acceso />} />
             <Route path="/responder" element={<Responder />} />
+            <Route path="/valorar" element={<Valorar />} />
             <Route path="/confirmar-evento" element={<ConfirmarEvento />} />
             <Route path="/acuerdo-cerrado" element={<AcuerdoCerrado />} />
             {!isNative && (

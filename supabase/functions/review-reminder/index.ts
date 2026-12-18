@@ -3,6 +3,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { esLlamadaInterna, noAutorizado } from '../_shared/soloInterno.ts';
 import { isDemoAccount } from './isDemoAccount.ts';
 import { ayerEnMadrid, destinatariosPostFiesta, mensajePostFiesta } from '../_shared/postFiesta.ts';
+import { firmarValoracion } from '../_shared/accesoParticular.ts';
 
 // El sistema de reseñas está construido y verificado (RLS exige un
 // flash_booking real) pero nadie lo usa: 0 filas en 6+ meses de producción,
@@ -236,7 +237,7 @@ async function preguntarDiaDespues(admin: ReturnType<typeof createClient>, supab
   const ayer = ayerEnMadrid(new Date());
   const { data: filas, error } = await admin
     .from('flash_bookings')
-    .select('created_by, requester_name, requester_contact, status')
+    .select('created_by, requester_name, requester_contact, status, professional_user_id, professional_name')
     .eq('event_date', ayer)
     .eq('source', 'particular')
     .not('es_autorregistro', 'is', true);
@@ -254,10 +255,16 @@ async function preguntarDiaDespues(admin: ReturnType<typeof createClient>, supab
       const { error: yaReservado } = await admin.from('email_logs' as any)
         .insert({ user_id: d.userId, type: `particular_post_fiesta_${ayer}`, sent_at: new Date().toISOString() } as any);
       if (yaReservado) continue;
+      // Un botón por profesional que le contestó (18 dic 2026): valorar sin entrar en XPEAK.
+      const botones: { texto: string; url: string }[] = [];
+      for (const pro of d.profesionales) {
+        const url = await firmarValoracion(d.userId, pro.id);
+        if (url) botones.push({ texto: `Valorar a ${pro.nombre} →`, url });
+      }
       const res = await fetch(`${supabaseUrl}/functions/v1/send-email`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${serviceKey}`, 'x-internal-secret': Deno.env.get('INTERNAL_SECRET') ?? '' },
-        body: JSON.stringify({ type: 'particular_mensaje', data: { email, user_id: d.userId, ...mensajePostFiesta(d.nombre) } }),
+        body: JSON.stringify({ type: 'particular_mensaje', data: { email, user_id: d.userId, ...mensajePostFiesta(d.nombre, botones) } }),
       });
       if (res.ok) enviados++;
       else console.error('[review-reminder] post-fiesta send failed', d.userId, await res.text());

@@ -1916,7 +1916,9 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">${esc(d.titulo ?? 'Tu solicitud')}</h2>
       ${(Array.isArray(d.parrafos) ? d.parrafos as string[] : []).map((p) =>
         `<p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">${esc(p)}</p>`).join('')}
-      ${d.action_url ? btn(String(d.boton ?? 'Entrar a mis conversaciones →'), enlaceSeguro(d.action_url, 'https://xpeak.es')) : ''}`),
+      ${d.action_url ? btn(String(d.boton ?? 'Entrar a mis conversaciones →'), enlaceSeguro(d.action_url, 'https://xpeak.es')) : ''}
+      ${(Array.isArray(d.botones) ? d.botones as { texto?: unknown; url?: unknown }[] : []).slice(0, 3).map((b) =>
+        btn(String(b?.texto ?? 'Abrir →').slice(0, 80), enlaceSeguro(b?.url, 'https://xpeak.es'))).join('')}`),
   }),
 
   // 8 dic 2026: aviso único de la campaña del 15 dic a perfiles sin terminar. Dos variantes:
