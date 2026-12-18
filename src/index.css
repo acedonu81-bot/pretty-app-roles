@@ -839,27 +839,17 @@ html.app-instalada .clay-tab-alerta {
 .funda-mas .funda-nom b { text-shadow: none; font-size: 12.5px; }
 .funda-mas .funda-ic { width: 22px; height: 22px; border-radius: 50%; background: #2b1d00; color: #FFE27A; }
 
-/* Escena de la manita: el artista saca la mano por arriba de su foto, empuja la carta y baja sola al sitio del play. */
-.funda-oculta { visibility: hidden; }
-.funda-escena { position: absolute; inset: 0; overflow: hidden; border-radius: 22px 22px 0 0; pointer-events: none; z-index: 40; }
-.funda-empuja { position: absolute; z-index: 1; transform-origin: 50% 50%; overflow: visible; animation: funda-empuja 2.1s both; transition: none; }
-.funda-empuja::before, .funda-empuja::after { border-radius: inherit; }
-.funda-brazo { position: absolute; left: 50%; bottom: calc(100% - 26px); width: 26px; margin-left: -13px; height: 520px; z-index: 3; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
-  background: linear-gradient(90deg, #FBF3DD, #fff 50%, #FBF3DD); border: 2.4px solid #1a1208; border-bottom: 0; border-radius: 10px 10px 0 0; animation: funda-brazo 2.1s both; }
-.funda-brazo::before { content: ''; position: absolute; left: -2.4px; right: -2.4px; bottom: 30px; height: 12px; background: #D4AF37; border: 2.4px solid #1a1208; border-radius: 4px; }
-.funda-mano { position: absolute; left: 50%; bottom: -34px; margin-left: -24px; }
-@keyframes funda-empuja {
-  0%, 22% { transform: translate(0, 0) scale(1); animation-timing-function: cubic-bezier(.5, 0, .85, .55); }
-  56% { transform: translate(var(--dx), var(--dy)) scale(1); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  64% { transform: translate(var(--dx), calc(var(--dy) - 34px)) scale(.45); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
-  74% { transform: translate(var(--dx), var(--dy)) scale(.24); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  83% { transform: translate(var(--dx), calc(var(--dy) - 9px)) scale(.24); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
-  91% { transform: translate(var(--dx), var(--dy)) scale(.24); opacity: 1; }
-  100% { transform: translate(var(--dx), var(--dy)) scale(.24); opacity: 0; }
-}
-@keyframes funda-brazo {
-  0% { transform: translateY(-190px); opacity: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1.15); }
-  20% { transform: translateY(0); opacity: 1; }
-  57% { transform: translateY(0); opacity: 1; animation-timing-function: ease-in; }
-  72%, 100% { transform: translateY(-190px); opacity: 0; }
-}
+/* Reproductor compacto dentro de la ficha: el hueco crece con un resorte y empuja el resto de la ficha. */
+.rf { overflow: hidden; background: linear-gradient(180deg, #FFFDF7, #FBF3DD); border-top: 0 solid #D4AF37; transition: height .35s cubic-bezier(.4, 0, .6, 1); }
+.rf-abierto { border-top-width: 2px; transition: height .52s cubic-bezier(.34, 1.56, .64, 1); }
+.rf-in { padding: 0 8px 8px; }
+.rf-cab { height: 40px; display: flex; align-items: center; gap: 8px; }
+.rf-cover { width: 28px; height: 28px; border-radius: 8px; object-fit: cover; flex: none; }
+.rf-cover-vacio { background: linear-gradient(135deg, #FFE27A, #F4B400); }
+.rf-tit { flex: 1; min-width: 0; line-height: 1.15; display: block; }
+.rf-tit b { display: block; font-size: 12px; font-weight: 900; color: #111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rf-tit span { font-size: 10.5px; font-weight: 700; color: #8B6A00; }
+.rf-x { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #8a8373; background: #fff; box-shadow: inset 0 0 0 1.5px #E8DDB8; cursor: pointer; transition: background .2s, color .2s; }
+.rf-x:hover, .rf-x:focus-visible { background: #1a1208; color: #FFE27A; }
+.rf-frame { display: block; width: 100%; border: 0; border-radius: 12px; background: #000; }
+@media (prefers-reduced-motion: reduce) { .rf, .rf-abierto { transition: none; } }

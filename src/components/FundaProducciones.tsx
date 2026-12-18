@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { createPortal } from 'react-dom';
 import { ChevronRight, ExternalLink, RotateCcw } from 'lucide-react';
 import { detectProductionType, PRODUCTION_PLATFORM_LABEL, type ProductionType } from '@/lib/productions';
 import { parseStreamUrl } from '@/lib/streaming';
-import { useSesionFicha } from '@/hooks/useSesionFicha';
+import { abrirProduccion, cerrarProduccion, useProduccionActiva } from '@/components/ReproductorFicha';
+import { useReproductorConcurso } from '@/components/concurso/ReproductorConcurso';
 
 // Pestaña vertical "MIS PRODUCCIONES" (foil irisado, como la Ficha 3D) en el borde izquierdo de la ficha del
 // directorio (18 dic 2026, opción B de Daniel). Al pulsarla, las producciones salen en abanico sobre la foto como
-// cartas con su carátula real (YouTube: miniatura; Spotify: oEmbed) y suenan en la barra de abajo, como las sesiones.
+// cartas con su carátula real (YouTube: miniatura; Spotify: oEmbed) y al elegir una se abre el reproductor de la ficha.
 
 const COLOR: Record<ProductionType, string> = {
   spotify: '#1DB954', apple_music: '#FA2D48', youtube: '#FF0000', bandcamp: '#1DA0C3', beatport: '#01FF95', patreon: '#FF424D',
@@ -54,21 +54,9 @@ const useCaratula = (url: string, tipo: ProductionType): Caratula => {
 };
 
 
-/** La mano del artista: guante blanco con puños dorados, dibujado a línea como la mascota. */
-const MiManita = () => (
-  <svg viewBox="0 0 48 62" width="48" height="62" aria-hidden className="funda-mano">
-    <g fill="#fff" stroke="#1a1208" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
-      <rect x="10" y="24" width="7.5" height="26" rx="3.75" /><rect x="17.5" y="24" width="7.5" height="31" rx="3.75" />
-      <rect x="25" y="24" width="7.5" height="29" rx="3.75" /><rect x="32.5" y="24" width="7.5" height="24" rx="3.75" />
-      <rect x="9" y="3" width="32" height="30" rx="9" />
-      <path d="M10 15C2 16 0 26 5 30c3 2 6-1 6-5" />
-    </g>
-  </svg>
-);
+interface FilaProps { url: string; n: number; idx: number; desplaza: boolean; djUserId: string; autor: string }
 
-interface FilaProps { url: string; n: number; idx: number; desplaza: boolean; djUserId: string; autor: string; foto?: string | null }
-
-const Fila = ({ url, n, idx, desplaza, djUserId, autor, foto }: FilaProps) => {
+const Fila = ({ url, n, idx, desplaza, djUserId, autor }: FilaProps) => {
   const tipo = detectProductionType(url)!;
   const etiqueta = PRODUCTION_PLATFORM_LABEL[tipo];
   const suena = !!parseStreamUrl(url);
@@ -76,7 +64,11 @@ const Fila = ({ url, n, idx, desplaza, djUserId, autor, foto }: FilaProps) => {
   const href = (() => { try { const u = new URL(url); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : null; } catch { return null; } })();
   const car = useCaratula(url, tipo);
   const titulo = car.titulo || `Producción ${n}`;
-  const { sonando, etiqueta: aria, alPulsar } = useSesionFicha({ url, djUserId, autor, titulo, foto });
+  const activa = useProduccionActiva();
+  const { cerrar: cerrarBarra } = useReproductorConcurso();
+  const sonando = activa?.url === url;
+  const parsed = parseStreamUrl(url);
+  const aria = `${sonando ? 'Cerrar' : 'Escuchar'} la producción ${n} de ${autor}`;
   const estilo = { '--i': idx, '--sube': desplaza ? '14px' : '0px', '--g': GRADIENTE[tipo], ...(car.img ? { '--img': `url("${car.img}")` } : {}) } as CSSProperties;
   const contenido = (
     <>
@@ -86,36 +78,18 @@ const Fila = ({ url, n, idx, desplaza, djUserId, autor, foto }: FilaProps) => {
       {!suena && <ExternalLink size={13} className="funda-ext" aria-hidden />}
     </>
   );
-  // Sin botón de play en cada fila (18 dic 2026, "mucho play"): la fila entera se pulsa. Al pulsar una producción
-  // el artista de la ficha saca la mano, la coge, la empuja hacia abajo y la carta baja sola hasta el sitio del play,
-  // rebota y suena (idea de Daniel). Con "reducir movimiento", suena directamente.
-  const [escena, setEscena] = useState<{ ficha: HTMLElement; left: number; top: number; w: number; h: number; dx: number; dy: number } | null>(null);
-  const alPulsarRef = useRef(alPulsar); alPulsarRef.current = alPulsar;
-  const alClic = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const ficha = e.currentTarget.closest('.funda') as HTMLElement | null;
-    if (sonando || escena || !ficha || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { alPulsar(); return; }
-    const rf = ficha.getBoundingClientRect(), rc = e.currentTarget.getBoundingClientRect();
-    const left = rc.left - rf.left, top = rc.top - rf.top;
-    // Destino: el sitio del play del artista, abajo a la izquierda de su foto.
-    setEscena({ ficha, left, top, w: rc.width, h: rc.height, dx: 28 - (left + rc.width / 2), dy: rf.height - 28 - (top + rc.height / 2) });
-    window.setTimeout(() => alPulsarRef.current(), 1450);
-    window.setTimeout(() => setEscena(null), 2100);
+  // La fila entera se pulsa. Abre el reproductor compacto de la ficha (ReproductorFicha), que empuja el contenido
+  // hacia abajo; volver a pulsarla lo cierra. Spotify no deja arrancar solo desde fuera: ahí el usuario da al play.
+  const alClic = () => {
+    if (sonando) { cerrarProduccion(); return; }
+    if (!parsed) return;
+    cerrarBarra(); // nunca suenan dos a la vez
+    abrirProduccion({ djUserId, url, titulo, plataforma: etiqueta, embed: parsed.embedUrl.replace('mute=1', 'mute=0'), spotify: tipo === 'spotify', img: car.img });
   };
   if (suena) {
     return (
-      <>
-        <button type="button" onClick={alClic}
-          aria-label={aria.replace('la sesión', `la producción ${n}`)} aria-pressed={sonando}
-          data-idx={idx} className={`funda-fila${sonando ? ' funda-fila-on' : ''}${car.img ? ' funda-con-img' : ''}${escena ? ' funda-oculta' : ''}`} style={estilo}>{contenido}</button>
-        {escena && createPortal(
-          <div className="funda-escena" aria-hidden>
-            <div className={`funda-fila funda-empuja${car.img ? ' funda-con-img' : ''}`}
-              style={{ ...estilo, left: escena.left, top: escena.top, width: escena.w, height: escena.h, '--dx': `${escena.dx}px`, '--dy': `${escena.dy}px` } as CSSProperties}>
-              {contenido}
-              <span className="funda-brazo"><MiManita /></span>
-            </div>
-          </div>, escena.ficha)}
-      </>
+      <button type="button" onClick={alClic} aria-label={aria} aria-pressed={sonando}
+        data-idx={idx} className={`funda-fila${sonando ? ' funda-fila-on' : ''}${car.img ? ' funda-con-img' : ''}`} style={estilo}>{contenido}</button>
     );
   }
   if (!href) return null;
@@ -126,7 +100,7 @@ const Fila = ({ url, n, idx, desplaza, djUserId, autor, foto }: FilaProps) => {
 export const produccionesDeFicha = (urls: string[] | null | undefined): string[] =>
   (urls ?? []).filter(u => !!detectProductionType(u)).slice(0, 5);
 
-const FundaProducciones = ({ urls, djUserId, autor, foto }: { urls: string[]; djUserId: string; autor: string; foto?: string | null }) => {
+const FundaProducciones = ({ urls, djUserId, autor }: { urls: string[]; djUserId: string; autor: string; foto?: string | null }) => {
   const [abierta, setAbierta] = useState(false);
   const [pagina, setPagina] = useState(0);
   const [activa, setActiva] = useState<number | null>(null);
@@ -155,7 +129,7 @@ const FundaProducciones = ({ urls, djUserId, autor, foto }: { urls: string[]; dj
         return (
           <div className="funda-panel" role="region" aria-label={`Producciones de ${autor}`} style={{ '--n': vistas.length, '--extra': hayMas ? '38px' : '0px' } as CSSProperties}
             onPointerOver={e => { const f = (e.target as HTMLElement).closest('[data-idx]'); if (f) setActiva(Number(f.getAttribute('data-idx'))); }} onPointerLeave={() => setActiva(null)}>
-            {vistas.map((u, i) => <Fila key={u} url={u} n={pagina * POR + i + 1} idx={i} desplaza={activa !== null && i > activa} djUserId={djUserId} autor={autor} foto={foto} />)}
+            {vistas.map((u, i) => <Fila key={u} url={u} n={pagina * POR + i + 1} idx={i} desplaza={activa !== null && i > activa} djUserId={djUserId} autor={autor} />)}
             {hayMas && (
               <button type="button" className="funda-fila funda-mas" 
                 onClick={() => setPagina(p => (resto > 0 ? p + 1 : 0))} aria-label={resto > 0 ? `Ver ${resto} producciones más` : 'Volver a las primeras producciones'}>
