@@ -166,29 +166,37 @@ async function avisarPorWhatsApp(admin: any, filas: Fila[], convDe: Map<string, 
     resumen: resumenOfertas(ofertas.map(f => nombres.get(f.professional_user_id!) ?? (f.professional_name ?? 'Un profesional').trim())),
     url,
     desde,
-  }, async () => {
-    for (const f of ofertas) {
-      const pro = f.professional_user_id!;
-      let conv = convDe.get(pro);
-      if (!conv) {
-        const [a, b] = [u, pro].sort();
-        const { data: nueva, error } = await admin.from('conversations')
-          .insert({ participant_a: a, participant_b: b }).select('id').single();
-        if (error || !nueva) { console.error('[particular-comparativa] conversación', error); continue; }
-        conv = nueva.id as string;
-        convDe.set(pro, conv);
-      }
-      const { count } = await admin.from('messages').select('id', { count: 'exact', head: true })
-        .eq('conversation_id', conv).eq('sender_id', pro);
-      if (count) continue; // ya le ha escrito él
-      const nota = f.professional_note ? ` ${f.professional_note}` : '';
-      const { error } = await admin.from('messages').insert({
-        conversation_id: conv, sender_id: pro, content: `Sí, puedo. Mi precio: desde ${f.precio_orientativo} €.${nota}`,
-      });
-      if (error) { console.error('[particular-comparativa] mensaje', error); continue; }
-      await admin.from('conversations').update({ last_message_at: new Date().toISOString() }).eq('id', conv);
+  }, () => escribirOfertasEnChat(admin, u, ofertas, convDe));
+}
+
+// Abre el chat de cada profesional que ha dicho que sí, con su precio, si aún no
+// le ha escrito. Así "Ver mis conversaciones" le enseña al cliente quién puede
+// ir y desde ahí entra a su perfil (18 dic 2026: antes el chat solo existía tras
+// "Me interesa" o el WhatsApp, y el cliente no encontraba a nadie).
+// deno-lint-ignore no-explicit-any
+async function escribirOfertasEnChat(admin: any, u: string, ofertas: Fila[], convDe: Map<string, string>): Promise<void> {
+  for (const f of ofertas) {
+    if (!f.precio_orientativo) continue;
+    const pro = f.professional_user_id!;
+    let conv = convDe.get(pro);
+    if (!conv) {
+      const [a, b] = [u, pro].sort();
+      const { data: nueva, error } = await admin.from('conversations')
+        .insert({ participant_a: a, participant_b: b }).select('id').single();
+      if (error || !nueva) { console.error('[particular-comparativa] conversación', error); continue; }
+      conv = nueva.id as string;
+      convDe.set(pro, conv);
     }
-  });
+    const { count } = await admin.from('messages').select('id', { count: 'exact', head: true })
+      .eq('conversation_id', conv).eq('sender_id', pro);
+    if (count) continue; // ya le ha escrito él
+    const nota = f.professional_note ? ` ${f.professional_note}` : '';
+    const { error } = await admin.from('messages').insert({
+      conversation_id: conv, sender_id: pro, content: `Sí, puedo. Mi precio: desde ${f.precio_orientativo} €.${nota}`,
+    });
+    if (error) { console.error('[particular-comparativa] mensaje', error); continue; }
+    await admin.from('conversations').update({ last_message_at: new Date().toISOString() }).eq('id', conv);
+  }
 }
 
 // Correo al particular con las tarjetas de los que pueden ir. Premium arriba.
@@ -245,6 +253,8 @@ async function enviarCorreo(
     });
   }
   if (!tarjetas.length) return false;
+  // El chat se abre antes del correo: el botón "Ver mis conversaciones" ya los muestra.
+  await escribirOfertasEnChat(admin, u, disp, convDe);
 
   const r = await fetch(`${url}/functions/v1/send-email`, {
     method: 'POST',
