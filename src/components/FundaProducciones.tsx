@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowDown, ChevronRight, ExternalLink, Play, RotateCcw } from 'lucide-react';
+import { ChevronRight, ExternalLink, RotateCcw } from 'lucide-react';
 import { detectProductionType, PRODUCTION_PLATFORM_LABEL, type ProductionType } from '@/lib/productions';
 import { parseStreamUrl } from '@/lib/streaming';
 import { useSesionFicha } from '@/hooks/useSesionFicha';
@@ -53,6 +53,19 @@ const useCaratula = (url: string, tipo: ProductionType): Caratula => {
   return c;
 };
 
+
+/** La mano del artista: guante blanco con puños dorados, dibujado a línea como la mascota. */
+const MiManita = () => (
+  <svg viewBox="0 0 48 62" width="48" height="62" aria-hidden className="funda-mano">
+    <g fill="#fff" stroke="#1a1208" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+      <rect x="10" y="24" width="7.5" height="26" rx="3.75" /><rect x="17.5" y="24" width="7.5" height="31" rx="3.75" />
+      <rect x="25" y="24" width="7.5" height="29" rx="3.75" /><rect x="32.5" y="24" width="7.5" height="24" rx="3.75" />
+      <rect x="9" y="3" width="32" height="30" rx="9" />
+      <path d="M10 15C2 16 0 26 5 30c3 2 6-1 6-5" />
+    </g>
+  </svg>
+);
+
 interface FilaProps { url: string; n: number; idx: number; desplaza: boolean; djUserId: string; autor: string; foto?: string | null }
 
 const Fila = ({ url, n, idx, desplaza, djUserId, autor, foto }: FilaProps) => {
@@ -64,7 +77,7 @@ const Fila = ({ url, n, idx, desplaza, djUserId, autor, foto }: FilaProps) => {
   const car = useCaratula(url, tipo);
   const titulo = car.titulo || `Producción ${n}`;
   const { sonando, etiqueta: aria, alPulsar } = useSesionFicha({ url, djUserId, autor, titulo, foto });
-  const estilo = { '--i': idx, '--sube': desplaza ? '30px' : '0px', '--g': GRADIENTE[tipo], ...(car.img ? { '--img': `url("${car.img}")` } : {}) } as CSSProperties;
+  const estilo = { '--i': idx, '--sube': desplaza ? '14px' : '0px', '--g': GRADIENTE[tipo], ...(car.img ? { '--img': `url("${car.img}")` } : {}) } as CSSProperties;
   const contenido = (
     <>
       <span className="funda-ic"><Logo tipo={tipo} /></span>
@@ -73,55 +86,35 @@ const Fila = ({ url, n, idx, desplaza, djUserId, autor, foto }: FilaProps) => {
       {!suena && <ExternalLink size={13} className="funda-ext" aria-hidden />}
     </>
   );
-  // Sin botón de play en cada fila (18 dic 2026, "mucho play"): la fila entera se pulsa. Y se puede COGER con el
-  // ratón y soltar en la zona de abajo para que suene (idea de Daniel). En táctil se toca (el arrastre chocaría con el scroll).
-  const [arrastre, setArrastre] = useState<{ x: number; y: number; sobre: boolean; cx: number; cy: number } | null>(null);
-  const [cae, setCae] = useState<{ x: number; y: number; cx: number; cy: number } | null>(null);
-  const movido = useRef(false);
-  const sonandoRef = useRef(sonando); sonandoRef.current = sonando;
-  const pulsarRef = useRef(alPulsar); pulsarRef.current = alPulsar;
-  const empezar = (e: RPointerEvent) => {
-    if (e.pointerType === 'touch' || e.button !== 0) return;
-    const x0 = e.clientX, y0 = e.clientY;
-    const ficha = (e.currentTarget as HTMLElement).closest('.funda') as HTMLElement | null;
-    // Diana: el sitio del play del artista, abajo a la izquierda de su propia foto.
-    const diana = () => { const r = ficha?.getBoundingClientRect(); return r ? { cx: r.left + 28, cy: r.bottom - 28 } : { cx: 40, cy: window.innerHeight - 40 }; };
-    const encima = (x: number, y: number) => { const d = diana(); return Math.hypot(x - d.cx, y - d.cy) < 70; };
-    movido.current = false;
-    const mover = (ev: PointerEvent) => {
-      if (!movido.current && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return;
-      movido.current = true;
-      setArrastre({ x: ev.clientX, y: ev.clientY, sobre: encima(ev.clientX, ev.clientY), ...diana() });
-    };
-    const fin = (ev: PointerEvent) => {
-      window.removeEventListener('pointermove', mover);
-      window.removeEventListener('pointerup', fin);
-      window.removeEventListener('pointercancel', fin);
-      if (movido.current && ev.type === 'pointerup' && encima(ev.clientX, ev.clientY) && !sonandoRef.current) {
-        // La carta baja al play del artista, rebota al llegar y suena (idea de Daniel).
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { pulsarRef.current(); }
-        else { setCae({ x: ev.clientX, y: ev.clientY, ...diana() }); window.setTimeout(() => pulsarRef.current(), 480); window.setTimeout(() => setCae(null), 1100); }
-      }
-      setArrastre(null);
-    };
-    window.addEventListener('pointermove', mover);
-    window.addEventListener('pointerup', fin);
-    window.addEventListener('pointercancel', fin);
+  // Sin botón de play en cada fila (18 dic 2026, "mucho play"): la fila entera se pulsa. Al pulsar una producción
+  // el artista de la ficha saca la mano, la coge, la empuja hacia abajo y la carta baja sola hasta el sitio del play,
+  // rebota y suena (idea de Daniel). Con "reducir movimiento", suena directamente.
+  const [escena, setEscena] = useState<{ ficha: HTMLElement; left: number; top: number; w: number; h: number; dx: number; dy: number } | null>(null);
+  const alPulsarRef = useRef(alPulsar); alPulsarRef.current = alPulsar;
+  const alClic = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const ficha = e.currentTarget.closest('.funda') as HTMLElement | null;
+    if (sonando || escena || !ficha || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { alPulsar(); return; }
+    const rf = ficha.getBoundingClientRect(), rc = e.currentTarget.getBoundingClientRect();
+    const left = rc.left - rf.left, top = rc.top - rf.top;
+    // Destino: el sitio del play del artista, abajo a la izquierda de su foto.
+    setEscena({ ficha, left, top, w: rc.width, h: rc.height, dx: 28 - (left + rc.width / 2), dy: rf.height - 28 - (top + rc.height / 2) });
+    window.setTimeout(() => alPulsarRef.current(), 1450);
+    window.setTimeout(() => setEscena(null), 2100);
   };
   if (suena) {
     return (
       <>
-        <button type="button" onPointerDown={empezar} onClick={() => { if (movido.current) { movido.current = false; return; } alPulsar(); }}
+        <button type="button" onClick={alClic}
           aria-label={aria.replace('la sesión', `la producción ${n}`)} aria-pressed={sonando}
-          data-idx={idx} className={`funda-fila funda-coger${sonando ? ' funda-fila-on' : ''}${car.img ? ' funda-con-img' : ''}${arrastre ? ' funda-cogida' : ''}`} style={estilo}>{contenido}</button>
-        {cae && createPortal(
-          <div className={`funda-fila funda-fantasma funda-cae${car.img ? ' funda-con-img' : ''}`} aria-hidden
-            style={{ ...estilo, left: cae.x - 60, top: cae.y - 22, '--dx': `${cae.cx - 135 - (cae.x - 60)}px`, '--dy': `${cae.cy - 24 - (cae.y - 22)}px`, '--esc': 0.22 } as CSSProperties}>{contenido}</div>, document.body)}
-        {arrastre && createPortal(
-          <>
-            <div className={`funda-diana${arrastre.sobre ? ' funda-diana-on' : ''}`} aria-hidden style={{ left: arrastre.cx - 26, top: arrastre.cy - 26 }}><Play size={20} fill="currentColor" /></div>
-            <div className={`funda-fila funda-fantasma${car.img ? ' funda-con-img' : ''}`} aria-hidden style={{ ...estilo, left: arrastre.x - 60, top: arrastre.y - 22 }}>{contenido}</div>
-          </>, document.body)}
+          data-idx={idx} className={`funda-fila${sonando ? ' funda-fila-on' : ''}${car.img ? ' funda-con-img' : ''}${escena ? ' funda-oculta' : ''}`} style={estilo}>{contenido}</button>
+        {escena && createPortal(
+          <div className="funda-escena" aria-hidden>
+            <div className={`funda-fila funda-empuja${car.img ? ' funda-con-img' : ''}`}
+              style={{ ...estilo, left: escena.left, top: escena.top, width: escena.w, height: escena.h, '--dx': `${escena.dx}px`, '--dy': `${escena.dy}px` } as CSSProperties}>
+              {contenido}
+              <span className="funda-brazo"><MiManita /></span>
+            </div>
+          </div>, escena.ficha)}
       </>
     );
   }
@@ -162,7 +155,6 @@ const FundaProducciones = ({ urls, djUserId, autor, foto }: { urls: string[]; dj
         return (
           <div className="funda-panel" role="region" aria-label={`Producciones de ${autor}`} style={{ '--n': vistas.length, '--extra': hayMas ? '38px' : '0px' } as CSSProperties}
             onPointerOver={e => { const f = (e.target as HTMLElement).closest('[data-idx]'); if (f) setActiva(Number(f.getAttribute('data-idx'))); }} onPointerLeave={() => setActiva(null)}>
-            <span className="funda-pista" aria-hidden>Arrástrala al play <ArrowDown size={12} strokeWidth={3} /></span>
             {vistas.map((u, i) => <Fila key={u} url={u} n={pagina * POR + i + 1} idx={i} desplaza={activa !== null && i > activa} djUserId={djUserId} autor={autor} foto={foto} />)}
             {hayMas && (
               <button type="button" className="funda-fila funda-mas" 
