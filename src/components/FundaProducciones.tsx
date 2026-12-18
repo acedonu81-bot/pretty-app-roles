@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronRight, ExternalLink, RotateCcw } from 'lucide-react';
+import { ArrowDown, ChevronRight, ExternalLink, RotateCcw } from 'lucide-react';
 import { detectProductionType, PRODUCTION_PLATFORM_LABEL, type ProductionType } from '@/lib/productions';
 import { parseStreamUrl } from '@/lib/streaming';
 import { useSesionFicha } from '@/hooks/useSesionFicha';
@@ -159,6 +159,7 @@ const FundaProducciones = ({ urls, djUserId, autor, foto }: { urls: string[]; dj
         const hayMas = paginas > 1;
         return (
           <div className="funda-panel" role="region" aria-label={`Producciones de ${autor}`} style={{ '--n': vistas.length, '--extra': hayMas ? '38px' : '0px' } as CSSProperties}>
+            <span className="funda-pista" aria-hidden>Arrástrala abajo <ArrowDown size={12} strokeWidth={3} /></span>
             {vistas.map((u, i) => <Fila key={u} url={u} n={pagina * POR + i + 1} idx={i} djUserId={djUserId} autor={autor} foto={foto} />)}
             {hayMas && (
               <button type="button" className="funda-fila funda-mas" 

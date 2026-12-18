@@ -808,16 +808,16 @@ html.app-instalada .clay-tab-alerta {
 .funda-tx { position: relative; z-index: 1; writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 900; font-size: 10.5px; letter-spacing: .16em; white-space: nowrap; }
 @keyframes funda-foil { to { filter: hue-rotate(360deg); } }
 @keyframes funda-brillo { from { background-position: 130% 0; } to { background-position: -130% 0; } }
-.funda-panel { position: absolute; left: 10px; width: 74%; top: 42px; bottom: 52px; container-type: size; --paso: min(54px, calc((100cqh - 70px - var(--extra, 0px)) / max(var(--n, 1) - 1, 1))); }
+.funda-panel { position: absolute; left: 10px; width: 74%; top: 38px; bottom: 50px; container-type: size; --paso: min(70px, calc((100cqh - 62px - var(--extra, 0px)) / max(var(--n, 1) - 1, 1))); }
 /* Abanico: las cartas parten de la esquina de abajo y se abren hacia arriba y a la derecha; cada una enseña su franja de abajo (logo + título). */
-.funda-fila { pointer-events: auto; position: absolute; left: 0; bottom: 0; width: 100%; height: 70px; z-index: calc(var(--i) + 1); display: flex; align-items: flex-end; gap: 9px; padding: 0 10px 7px 8px; border-radius: 14px; text-align: left; cursor: pointer; text-decoration: none; overflow: hidden; color: #fff;
+.funda-fila { pointer-events: auto; position: absolute; left: 0; bottom: 0; width: 100%; height: 62px; z-index: calc(var(--i) + 1); display: flex; align-items: flex-end; gap: 9px; padding: 0 10px 7px 8px; border-radius: 14px; text-align: left; cursor: pointer; text-decoration: none; overflow: hidden; color: #fff;
   background: var(--g); box-shadow: 0 8px 20px rgba(0,0,0,.4), inset 0 0 0 1.5px rgba(255,255,255,.35); transform-origin: 0 100%;
-  transform: translate(calc(var(--i) * 9px), calc(var(--i) * var(--paso) * -1)) rotate(calc(-4deg + var(--i) * 2.6deg));
-  animation: funda-sale .7s cubic-bezier(.2,1.25,.3,1) both; animation-delay: calc(var(--i) * 80ms); transition: transform .3s cubic-bezier(.2,1.3,.4,1), box-shadow .25s; }
+  transform: translate(calc(var(--i) * 9px), calc(var(--i) * var(--paso) * -1)) rotate(calc(-3deg + var(--i) * 2.2deg));
+  animation: funda-sale .7s cubic-bezier(.2,1.25,.3,1) both; animation-delay: calc(var(--i) * 80ms); transition: transform .55s cubic-bezier(.22,.61,.36,1), box-shadow .55s ease; }
 .funda-fila::before { content: ''; position: absolute; inset: 0; background: var(--img) center / cover; }
 .funda-fila::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,20,.86) 0%, rgba(10,10,20,.5) 100%); }
 .funda-fila > * { position: relative; z-index: 1; }
-.funda-fila:hover, .funda-fila:focus-visible { transform: translate(calc(var(--i) * 9px + 8px), calc(var(--i) * var(--paso) * -1 - 10px)) rotate(0) scale(1.05); box-shadow: 0 14px 28px rgba(0,0,0,.5), inset 0 0 0 2px #fff; z-index: 20; outline: none; }
+.funda-fila:hover, .funda-fila:focus-visible { transform: translate(calc(var(--i) * 9px + 6px), calc(var(--i) * var(--paso) * -1)) rotate(0) scale(1.035); box-shadow: 0 14px 30px rgba(0,0,0,.45), inset 0 0 0 2px #fff; z-index: 20; outline: none; }
 .funda-fila-on { box-shadow: 0 0 0 2px #FFD84D, 0 12px 26px rgba(0,0,0,.45); }
 @keyframes funda-sale { from { opacity: 0; transform: translate(-30px, 20px) rotate(-38deg) scale(.5); } }
 .funda-ic { flex: none; width: 28px; height: 28px; border-radius: 9px; background: #fff; display: grid; place-items: center; }
@@ -863,3 +863,9 @@ html.app-instalada .clay-tab-alerta {
 .funda-mas::before, .funda-mas::after { display: none; }
 .funda-mas .funda-nom b { text-shadow: none; font-size: 12.5px; }
 .funda-mas .funda-ic { width: 22px; height: 22px; border-radius: 50%; background: #2b1d00; color: #FFE27A; }
+
+/* Pista de que se pueden coger y arrastrar abajo (solo con ratón). */
+.funda-pista { position: absolute; bottom: -30px; left: 40px; display: flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.7); pointer-events: none; animation: funda-pista 1.6s ease-in-out infinite; }
+@keyframes funda-pista { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+@media (hover: none) { .funda-pista { display: none; } }
+@media (prefers-reduced-motion: reduce) { .funda-pista { animation: none; } }
