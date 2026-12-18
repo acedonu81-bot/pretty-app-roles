@@ -8,9 +8,11 @@
 //   evento es en menos de 7 días).
 // - Nada si el particular ya contestó a alguno o el evento ya pasó.
 //
-// Reparto escalonado (4 dic 2026, ficha XDS 77,0), con su interruptor: la
-// primera comparativa sale con 3 precios o, como tarde, 4 h 30 min después de
-// crear la solicitud (el Premium ya ha recibido antes su correo propio).
+// Reparto escalonado (4 dic 2026, ficha XDS 77,0), con su interruptor. Desde el
+// 18 dic 2026 (Daniel: "al que contesta antes hay que premiarle"): el PRIMERO
+// que dice que sí sale solo y al momento, sea Premium o no (aviso_premium_at lo
+// marca); los siguientes se comparan en un solo correo cuando hay 2 o ha pasado
+// 1 h desde que contestó el primero de ellos.
 
 export interface FilaComparativa {
   id: string;
@@ -18,6 +20,7 @@ export interface FilaComparativa {
   disponible_at: string | null;
   comparativa_at: string | null;
   comparativa_recordatorio_at: string | null;
+  aviso_premium_at?: string | null;
 }
 
 export type Decision = { tipo: 'comparativa'; actualizacion: boolean; ids: string[] }
@@ -27,8 +30,7 @@ export type Decision = { tipo: 'comparativa'; actualizacion: boolean; ids: strin
 const MIN = 60_000;
 const HORA = 60 * MIN;
 export const ESPERA_PRIMERO_MS = 90 * MIN;
-export const PRECIOS_ESCALONADO = 3;
-export const ESPERA_MAX_ESCALONADO_MS = 4.5 * HORA;
+export const ESPERA_ESCALONADO_MS = 60 * MIN;
 
 const t = (s: string | null) => (s ? new Date(s).getTime() : NaN);
 
@@ -39,7 +41,7 @@ export function msEvento(fecha: string | null): number | null {
   return Number.isFinite(ms) ? ms : null;
 }
 
-export function decidir(filas: FilaComparativa[], opts: { ahora: number; contesto: boolean; fecha: string | null; escalonado?: { creada: number } }): Decision {
+export function decidir(filas: FilaComparativa[], opts: { ahora: number; contesto: boolean; fecha: string | null; escalonado?: boolean }): Decision {
   const { ahora, contesto, fecha, escalonado } = opts;
   if (contesto) return { tipo: 'nada', motivo: 'ya contestó' };
   const evento = msEvento(fecha);
@@ -53,11 +55,20 @@ export function decidir(filas: FilaComparativa[], opts: { ahora: number; contest
   const nuevos = disp.filter(f => !f.comparativa_at);
 
   if (nuevos.length) {
+    if (ultima === null && escalonado) {
+      // El primero ya salió solo (aviso_premium_at); aquí van los demás.
+      if (!disp.some(f => f.aviso_premium_at)) return { tipo: 'nada', motivo: 'el primero sale solo' };
+      const resto = nuevos.filter(f => !f.aviso_premium_at);
+      if (!resto.length) return { tipo: 'nada', motivo: 'sin más disponibles' };
+      const primeroResto = Math.min(...resto.map(f => t(f.disponible_at)).filter(Number.isFinite));
+      if (resto.length >= 2 || (Number.isFinite(primeroResto) && ahora - primeroResto >= ESPERA_ESCALONADO_MS)) {
+        return { tipo: 'comparativa', actualizacion: false, ids: resto.map(f => f.id) };
+      }
+      return { tipo: 'nada', motivo: 'esperando a más disponibles' };
+    }
     if (ultima === null) {
       const primero = Math.min(...nuevos.map(f => t(f.disponible_at)).filter(Number.isFinite));
-      const listo = escalonado
-        ? disp.length >= PRECIOS_ESCALONADO || ahora - escalonado.creada >= ESPERA_MAX_ESCALONADO_MS
-        : disp.length >= 2 || (Number.isFinite(primero) && ahora - primero >= ESPERA_PRIMERO_MS);
+      const listo = disp.length >= 2 || (Number.isFinite(primero) && ahora - primero >= ESPERA_PRIMERO_MS);
       if (listo) {
         return { tipo: 'comparativa', actualizacion: false, ids: nuevos.map(f => f.id) };
       }

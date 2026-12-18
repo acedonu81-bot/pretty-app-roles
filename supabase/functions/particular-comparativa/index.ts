@@ -94,34 +94,29 @@ async function procesar(admin: any, url: string, key: string, filas: Fila[], esc
     contesto = (count ?? 0) > 0;
   }
 
-  const creada = new Date(desde).getTime();
   const fechaEvento = filas[0].event_date ? Date.parse(`${filas[0].event_date}T23:59:59`) : NaN;
   if (!contesto && desde >= WHATSAPP_CLIENTE_DESDE && !(fechaEvento < Date.now())) {
     await avisarPorWhatsApp(admin, filas, convDe, desde);
   }
-  // El precio del Premium, en cuanto lo da y en un correo solo para él: así es
-  // el primero (y un rato el único) que ve el cliente.
-  let premiumEnviado = false;
-  if (escalonado && !contesto) {
-    const candidatas = filas.filter(f => f.status === 'disponible' && !f.aviso_premium_at && !f.comparativa_at);
-    if (candidatas.length) {
-      const { data: tiers } = await admin.from('profiles').select('user_id, subscription_tier')
-        .in('user_id', candidatas.map(f => f.professional_user_id!));
-      const premium = new Set(((tiers ?? []) as { user_id: string; subscription_tier: string | null }[])
-        .filter(t => esPremium(t.subscription_tier)).map(t => t.user_id));
-      for (const f of candidatas.filter(c => premium.has(c.professional_user_id!))) {
-        const { data: marcada } = await admin.from('flash_bookings').update({ aviso_premium_at: new Date().toISOString() })
-          .eq('id', f.id).is('aviso_premium_at', null).select('id');
-        if (!marcada?.length) continue;
-        const ok = await enviarCorreo(admin, url, key, filas, [f], convDe, 'premium', premium);
-        if (!ok) await admin.from('flash_bookings').update({ aviso_premium_at: null }).eq('id', f.id);
-        else premiumEnviado = true;
+  // El primero que dice que sí sale solo y al momento, sea Premium o no: es el
+  // premio por contestar antes (18 dic 2026). Los demás se comparan después.
+  let primeroEnviado = false;
+  if (escalonado && !contesto && !filas.some(f => f.aviso_premium_at || f.comparativa_at)) {
+    const primero = filas.filter(f => f.status === 'disponible')
+      .sort((a, b) => (a.disponible_at ?? '').localeCompare(b.disponible_at ?? ''))[0];
+    if (primero) {
+      const { data: marcada } = await admin.from('flash_bookings').update({ aviso_premium_at: new Date().toISOString() })
+        .eq('id', primero.id).is('aviso_premium_at', null).select('id');
+      if (marcada?.length) {
+        const ok = await enviarCorreo(admin, url, key, filas, [primero], convDe, 'premium', null);
+        if (!ok) await admin.from('flash_bookings').update({ aviso_premium_at: null }).eq('id', primero.id);
+        else { primeroEnviado = true; primero.aviso_premium_at = new Date().toISOString(); }
       }
     }
   }
 
-  const d = decidir(filas, { ahora: Date.now(), contesto, fecha: filas[0].event_date, escalonado: escalonado ? { creada } : undefined });
-  if (d.tipo === 'nada') return premiumEnviado ? 'precio premium' : d.motivo;
+  const d = decidir(filas, { ahora: Date.now(), contesto, fecha: filas[0].event_date, escalonado });
+  if (d.tipo === 'nada') return primeroEnviado ? 'primero solo' : d.motivo;
 
   // Se marca ANTES de enviar y solo lo que sigue sin marcar: si el cron se
   // solapa, el segundo no encuentra nada y no duplica el correo.
@@ -130,7 +125,8 @@ async function procesar(admin: any, url: string, key: string, filas: Fila[], esc
     .in('id', d.ids).is(columna, null).select('id');
   if (!marcadas?.length) return 'ya marcada';
 
-  const disp = filas.filter(f => f.status === 'disponible');
+  // En el escalonado el correo lleva solo a los que se comparan (el primero ya salió solo).
+  const disp = filas.filter(f => f.status === 'disponible' && (!(escalonado && d.tipo === 'comparativa' && !d.actualizacion) || d.ids.includes(f.id)));
   const modo = d.tipo === 'recordatorio' ? 'recordatorio' : d.actualizacion ? 'actualizacion' : 'primera';
   const ok = await enviarCorreo(admin, url, key, filas, disp, convDe, modo, null);
   if (!ok) {

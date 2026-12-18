@@ -2651,7 +2651,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       ? (n === 1 ? 'Sigue esperando tu respuesta' : 'Siguen esperando tu respuesta')
       : `${n} ${quien} para ${esc(que)}`;
     const intro = modo === 'premium'
-      ? `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, es el primero en contestarte. Si te encaja, pulsa <strong style="color:#0a0908">Me interesa</strong> y te escribe con los detalles. Si prefieres comparar, en unas horas te mandamos el resto de propuestas en un solo correo.`
+      ? `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, es el primero en contestarte. Si te encaja, pulsa <strong style="color:#0a0908">Me interesa</strong> y te escribe con los detalles. Si prefieres comparar, en cuanto haya más propuestas (como mucho en una hora) te las mandamos en un solo correo.`
       : modo === 'recordatorio'
       ? `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, ${n === 1 ? 'este profesional puede ir' : 'estos profesionales pueden ir'} a ${esc(que)} y ${n === 1 ? 'espera' : 'esperan'} saber si te interesa. Dile que sí con un toque y te escribe con los detalles.`
       : `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, ${n === 1 ? 'este profesional puede ir' : 'estos profesionales pueden ir'}${d.ciudad ? ` a ${esc(d.ciudad)}` : ''}. Compara y pulsa <strong style="color:#0a0908">Me interesa</strong> en el que te guste: le avisamos y te escribe con los detalles. No tienes que escribir nada.`;
