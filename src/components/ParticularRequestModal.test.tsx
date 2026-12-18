@@ -89,6 +89,24 @@ describe('Medición', () => {
   });
 });
 
+describe('Medición del paso 1 (18 dic 2026)', () => {
+  it('separa la visita a /pedir (incrustado) de una apertura con clic', () => {
+    logEvent.mockClear();
+    render(<ParticularRequestModal incrustado onClose={() => {}} />);
+    const d = logEvent.mock.calls.map(c => c[2] as string);
+    expect(d).toEqual(['formulario abre incrustado servicio=ninguno ads=no']);
+  });
+
+  it('apunta qué servicio se toca, una sola vez', () => {
+    logEvent.mockClear();
+    render(<ParticularRequestModal onClose={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: 'DJ' }));
+    fireEvent.click(screen.getByRole('button', { name: 'DJ' }));
+    const d = logEvent.mock.calls.map(c => c[2] as string);
+    expect(d).toEqual(['formulario abre servicio=ninguno ads=no', 'formulario campo=service ads=no', 'formulario servicio elegido=DJ ads=no']);
+  });
+});
+
 describe('avisoPendiente', () => {
   it('el aviso del botón dice qué falta del WhatsApp', () => {
     expect(avisoPendiente([], { email: true, ciudad: true, telefono: false })).toBe('Revisa el WhatsApp (9 cifras) o déjalo en blanco.');

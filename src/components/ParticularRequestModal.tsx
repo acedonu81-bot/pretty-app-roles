@@ -158,13 +158,15 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
 
   const medidos = useRef(new Set<string>());
   const medirUna = (d: string) => { if (!medidos.current.has(d)) { medidos.current.add(d); medir(d); } };
-  useEffect(() => { if (!enLinea) medirUna(profesional ? `abre directa servicio=${profesional.servicio}` : `abre servicio=${inicial?.service ?? 'ninguno'}`); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // 18 dic 2026: /pedir lleva el formulario dibujado en la página, así que «abre» era una visita,
+  // no un clic. Va aparte (abre incrustado) para que el embudo no mezcle visitas con aperturas.
+  useEffect(() => { if (!enLinea) medirUna(profesional ? `abre directa servicio=${profesional.servicio}` : incrustado ? `abre incrustado servicio=${inicial?.service ?? 'ninguno'}` : `abre servicio=${inicial?.service ?? 'ninguno'}`); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Al cambiar de paso, arriba del todo: si no, el 2 se abría por la mitad.
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => { if (panel.current) panel.current.scrollTop = 0; }, [paso]);
   const cerrar = () => { if (status !== 'done') medir(`cierra paso=${paso}`); onClose(); };
 
-  const set = (k: string, v: string) => { if (k !== 'website') medirUna(`campo=${k}`); setTocado(true); setForm(f => ({ ...f, [k]: v })); };
+  const set = (k: string, v: string) => { if (k !== 'website') { medirUna(`campo=${k}`); if (k === 'service') medirUna(`servicio elegido=${v}`); } setTocado(true); setForm(f => ({ ...f, [k]: v })); };
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
   const ciudadOk = /\p{L}{3}/u.test(form.location.trim());
   // El WhatsApp es opcional (9 dic 2026): vacío vale; si lo escribe, tiene que ser válido.
