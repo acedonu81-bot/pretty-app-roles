@@ -102,7 +102,7 @@ export interface ParticularRequestProps {
   // Para medir desde dónde llega la solicitud (p. ej. /auth) sin tocar la fila.
   onEnviado?: () => void;
   // Para abrirlo ya rellenado desde una página concreta (p. ej. /contratar-dj/madrid).
-  inicial?: { service?: string; location?: string; eventType?: string; date?: string };
+  inicial?: { service?: string; location?: string; eventType?: string; date?: string; horario?: string; mensaje?: string };
   // Solicitud directa (10 dic 2026): desde el perfil público o una tarjeta del
   // directorio, sin cuenta. Le llega solo a este profesional, por el chat.
   profesional?: { userId: string; nombre: string; servicio: string };
@@ -111,7 +111,7 @@ export interface ParticularRequestProps {
 export default function ParticularRequestModal({ onClose, onEnviado, inicial, enLinea, incrustado, profesional }: ParticularRequestProps) {
   const [form, setForm] = useState({
     name: '', email: '', eventType: inicial?.eventType ?? '', service: profesional?.servicio ?? inicial?.service ?? '', date: inicial?.date ?? '', location: inicial?.location ?? '',
-    personas: '', horario: '', budget: '', message: '', website: '', phone: '',
+    personas: '', horario: inicial?.horario ?? '', budget: '', message: inicial?.mensaje ?? '', website: '', phone: '',
     // Dónde quiere los presupuestos (4 dic 2026, opción A elegida por Daniel).
     canal: 'whatsapp' as 'whatsapp' | 'email',
   });

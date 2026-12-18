@@ -29,6 +29,9 @@ const EVENTOS = [
   { id: 'comunion', label: 'Comunión', horas: 4, modal: 'Comunión' },
 ] as const;
 
+const CIUDADES = ['Madrid', 'Barcelona', 'Valencia', 'Sevilla', 'Zaragoza', 'Málaga', 'Murcia', 'Palma', 'Bilbao', 'Alicante', 'Córdoba', 'Valladolid', 'Granada', 'Marbella'];
+const hoy = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
+
 const eur = (n: number) => `${Math.round(n / 10) * 10} €`;
 
 export default function CalculadoraPrecioDJ({ articlePath }: { articlePath: string }) {
@@ -36,6 +39,9 @@ export default function CalculadoraPrecioDJ({ articlePath }: { articlePath: stri
   const [horas, setHoras] = useState<number>(EVENTOS[0].horas);
   const [usada, setUsada] = useState(false);
   const [pedir, setPedir] = useState(false);
+  // Ciudad y fecha (opcionales aquí): si vienen, el formulario no las vuelve a pedir.
+  const [ciudad, setCiudad] = useState('');
+  const [fecha, setFecha] = useState('');
 
   // Analítica propia (la que cuenta para la death line) y dataLayer por si GTM lo recoge.
   const medir = (paso: 'uso' | 'pedir' | 'enviada', e: string, h: number) => {
@@ -103,6 +109,21 @@ export default function CalculadoraPrecioDJ({ articlePath }: { articlePath: stri
         </p>
       </div>
 
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+        <div>
+          <label htmlFor="calc-ciudad" className="block text-xs font-bold uppercase tracking-wider mb-1" style={{ color: '#8B6A00' }}>Ciudad (opcional)</label>
+          <input id="calc-ciudad" value={ciudad} onChange={ev => setCiudad(ev.target.value)} list="calc-ciudades"
+            placeholder="Madrid, Valencia..." autoComplete="address-level2"
+            className="w-full px-3 py-2.5 rounded-xl text-base" style={{ background: '#FFFDF7', border: '1.5px solid rgba(0,0,0,0.12)', color: '#111' }} />
+          <datalist id="calc-ciudades">{CIUDADES.map(c => <option key={c} value={c} />)}</datalist>
+        </div>
+        <div>
+          <label htmlFor="calc-fecha" className="block text-xs font-bold uppercase tracking-wider mb-1" style={{ color: '#8B6A00' }}>Fecha (opcional)</label>
+          <input id="calc-fecha" type="date" value={fecha} min={hoy()} onChange={ev => setFecha(ev.target.value)}
+            className="w-full px-3 py-2.5 rounded-xl text-base" style={{ background: '#FFFDF7', border: '1.5px solid rgba(0,0,0,0.12)', color: '#111' }} />
+        </div>
+      </div>
+
       <p className="text-xs mb-5 leading-relaxed" style={{ color: '#555' }}>
         Cómo se calcula: horas por la tarifa por hora de los DJs de XPEAK. La mitad cobra entre {TARIFAS.p25} € y {TARIFAS.p75} € la hora,
         y la tarifa del medio es {TARIFAS.mediana} €. No incluye desplazamiento, IVA ni equipo de luces extra: cada DJ lo indica en su presupuesto.
@@ -120,7 +141,13 @@ export default function CalculadoraPrecioDJ({ articlePath }: { articlePath: stri
         <Suspense fallback={null}>
           <ParticularRequestModal onClose={() => setPedir(false)}
             onEnviado={() => medir('enviada', evento.id, horas)}
-            inicial={{ service: 'DJ', eventType: evento.modal }} />
+            inicial={{
+              service: 'DJ', eventType: evento.modal,
+              ...(ciudad.trim() ? { location: ciudad.trim() } : {}),
+              ...(fecha ? { date: fecha } : {}),
+              horario: `${horas} horas`,
+              mensaje: `Desde la calculadora: ${evento.label.toLowerCase()} de ${horas} horas de música (${eur(desde)} a ${eur(hasta)}).`,
+            }} />
         </Suspense>
       )}
     </section>
