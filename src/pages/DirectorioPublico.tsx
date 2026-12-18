@@ -32,6 +32,7 @@ import { subirEnDirecto } from '@/lib/directo';
 import { useDirectoAhora } from '@/hooks/useDirectoAhora';
 import { videoDeFicha, conVideoPrimero } from '@/lib/videoFicha';
 import { sesionDeFicha } from '@/lib/sesionFicha';
+import FundaProducciones, { produccionesDeFicha } from '@/components/FundaProducciones';
 import { expandRole, canonicalRole, passesPhotoGate, PHOTO_GATE_OR, DJ_GENRES } from '@/lib/constants';
 import { fotoOptimizada } from '@/lib/imagen';
 import FollowButton from '@/components/FollowButton';
@@ -454,7 +455,7 @@ export async function fetchDirectorioProfiles(dbRole: string, city: string, expe
   const orFilter = dbRoles.map(r => `role.eq.${r}`).join(',') + ',' + dbRoles.map(r => `roles.cs.{${r}}`).join(',');
   let q = supabase
     .from('profiles')
-    .select('user_id, display_name, role, roles, specialty, zone, photo_url, directorio_ok, bio_video_url, video_session_urls, hourly_rate, bio, is_flash_active, is_verified, is_seed, score, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, fast_responder_count, audio_embed_url, audio_session_urls, portfolio_urls, updated_at, created_at, experience_level, show_new_badge')
+    .select('user_id, display_name, role, roles, specialty, zone, photo_url, directorio_ok, bio_video_url, video_session_urls, hourly_rate, bio, is_flash_active, is_verified, is_seed, score, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, fast_responder_count, audio_embed_url, audio_session_urls, production_urls, portfolio_urls, updated_at, created_at, experience_level, show_new_badge')
     .or(orFilter)
     // Un empresario que tenga esta categoria en su array `roles` (segundo
     // oficio marcado por error o dato legacy) hace match por roles.cs — se
@@ -545,7 +546,7 @@ export async function fetchAllDirectorioProfilesByRole(city: string): Promise<Re
   // columna `role` en vez de reintroducir el ORDER BY en BD.
   let q = supabase
     .from('profiles')
-    .select('user_id, display_name, role, roles, genres, specialty, zone, photo_url, directorio_ok, bio_video_url, video_session_urls, hourly_rate, bio, is_flash_active, is_verified, is_seed, score, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, fast_responder_count, audio_embed_url, audio_session_urls, portfolio_urls, updated_at, created_at, city_ref')
+    .select('user_id, display_name, role, roles, genres, specialty, zone, photo_url, directorio_ok, bio_video_url, video_session_urls, hourly_rate, bio, is_flash_active, is_verified, is_seed, score, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, fast_responder_count, audio_embed_url, audio_session_urls, production_urls, portfolio_urls, updated_at, created_at, city_ref')
     .not('display_name', 'is', null)
     .limit(1000) as any;
 
@@ -1010,6 +1011,9 @@ function DirectorioPublicoContenido() {
           {!fetchError && !loading && profiles.length > 0 && (
             <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-7`}>
               {profiles.map((p, i) => {
+                // Fichas de DJ y grupos reservan 30 px a la izquierda para la funda de producciones (todas, para que no bailen).
+                const conFunda = config.dbRole === 'dj' || config.dbRole === 'grupo-musical';
+                const fundaUrls = conFunda && !p.is_seed ? produccionesDeFicha((p as any).production_urls) : [];
                 const f3d = setsPodio.has(p.user_id) ? null : ficha3dDe(p.user_id, (p as any).subscription_tier, p.photo_url, undefined, { url: (p as any).ficha3d_url, foto: (p as any).ficha3d_foto, off: (p as any).ficha3d_off });
                 const fotoNode = (<>
                   {p.photo_url && !imgErrors[p.user_id] ? (
@@ -1035,7 +1039,8 @@ function DirectorioPublicoContenido() {
                       )}
                 </>);
                 return (
-                <div key={p.user_id} className={`relative flex flex-col ${i >= visiblesMovil ? 'max-sm:hidden' : ''}${f3d ? ' f3d-carta' : ''}`}>
+                <div key={p.user_id} className={`relative flex flex-col ${i >= visiblesMovil ? 'max-sm:hidden' : ''}${f3d ? ' f3d-carta' : ''}${conFunda ? ' pl-[30px]' : ''}`}>
+                {fundaUrls.length > 0 && <FundaProducciones urls={fundaUrls} djUserId={p.user_id} autor={p.display_name} foto={p.photo_url ? fotoOptimizada(p.photo_url, 100) : null} />}
                 <div className={setsPodio.has(p.user_id) ? `podio-marco podio-m${setsPodio.get(p.user_id)!.puesto} flex-1` : 'contents'}>
                 <div className={`rounded-2xl ${f3d ? 'overflow-visible' : 'overflow-hidden'} flex flex-col flex-1 bg-white`}
                   style={{

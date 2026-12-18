@@ -85,8 +85,11 @@ const BarraSesion = ({ sesion, onCerrar, onEstado }: { sesion: Sesion; onCerrar:
   }, [audioSrc, haSonado]);
   // Lo que no se maneja desde fuera (otras plataformas) se ve siempre.
   const aLaVista = !audioSrc && (atascado || (!esSc && !esMx));
+  // YouTube, Spotify y demás: no se pueden pausar ni mover desde fuera, así que el play y la onda
+  // de la barra no harían nada (marcaban 0:00 con el vídeo en marcha). Se queda solo el suyo (18 dic 2026).
+  const sinControles = !audioSrc && !esSc && !esMx && !/hearthis\.at/.test(src);
   const altoWidget = sesion.alto ?? (esSc ? 166 : /hearthis\.at/.test(src) ? ALTO_HEARTHIS : 120);
-  const alto = ALTO + (aLaVista ? altoWidget : 0);
+  const alto = ALTO - (sinControles ? 40 : 0) + (aLaVista ? altoWidget : 0);
 
   // Hueco para que la barra no tape el final de la página (ver index.css).
   useEffect(() => {
@@ -132,7 +135,7 @@ const BarraSesion = ({ sesion, onCerrar, onEstado }: { sesion: Sesion; onCerrar:
           <X size={16} />
         </button>
       </div>
-      <div className="flex items-center gap-2 mt-1">
+      {!sinControles && <div className="flex items-center gap-2 mt-1">
         <button type="button" onClick={() => alternar?.()} aria-label={sonando ? 'Pausar' : 'Reproducir'}
           className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center"
           style={{ background: 'linear-gradient(135deg,#F5D77A,#D4AF37)', color: '#2a1d00' }}>
@@ -146,7 +149,7 @@ const BarraSesion = ({ sesion, onCerrar, onEstado }: { sesion: Sesion; onCerrar:
             onChange={e => saltar(Number(e.target.value))} />
         </div>
         <span className="barra-tiempo">{duracion ? reloj(duracion) : ''}</span>
-      </div>
+      </div>}
 
       {audioSrc ? (
         <audio ref={audioRef} src={audioSrc} autoPlay preload="metadata"
