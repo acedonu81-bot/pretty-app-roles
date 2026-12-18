@@ -90,7 +90,7 @@ const OnboardingTour = lazy(() => import('@/components/dashboard/OnboardingTour'
 const ConsejosPanel = lazy(() => import('@/components/dashboard/ConsejosPanel'));
 const OnboardingWizard = lazy(() => import('@/components/OnboardingWizard'));
 const AmbientBackground = lazy(() => import('@/components/AmbientBackground'));
-import { logProfileView } from '@/lib/track';
+import { logProfileView, track } from '@/lib/track';
 import { computeProfileCompleteness } from '@/hooks/useProfileCompleteness';
 import FuegosArtificiales from '@/components/FuegosArtificiales';
 import HalloweenPanel from '@/components/halloween/HalloweenPanel';
@@ -552,6 +552,12 @@ const DashboardPanel = () => {
   // ver su listado, no el de DJs. Solo ajusta si el usuario no eligió otra vista
   // ni viene de un enlace con vista específica.
   const viewAdjusted = useRef(false);
+  // Medición del "rebote" de Mi plan (18 dic 2026): un profesional gratuito pulsaba
+  // "Contestar con un plan" y 2-7 s después volvía a Flash Booking sin haber tocado
+  // nada registrado. Se anota SOLO cuando se sale de Mi plan en menos de 20 s: a dónde
+  // va y por qué vía (toque en el panel, botón atrás, enlace/URL o ninguna = solo).
+  const viaCambio = useRef('auto');
+  const vistaAnterior = useRef<{ v: string; t: number }>({ v: '', t: Date.now() });
   const urlAplicada = useRef<string | null>(null);
   useEffect(() => {
     // 'pending' (registro sin pasar por el wizard de rol) ya NO se ignora.
@@ -569,6 +575,7 @@ const DashboardPanel = () => {
       // (13 oct 2026). Un ?view= nuevo se aplica una vez por navegación.
       const destino = new URLSearchParams(location.search).get('view');
       if (destino && urlAplicada.current !== location.key) {
+        viaCambio.current = 'url';
         setActiveView(destino);
         try { localStorage.setItem('xpeak_view', destino); } catch { /* sin almacenamiento */ }
       }
@@ -620,6 +627,26 @@ const DashboardPanel = () => {
     vistaPreviaRef.current = activeView;
   }, [activeView]);
   useEffect(() => {
+    const previa = vistaAnterior.current;
+    if (previa.v === 'subscription' && previa.v !== activeView) {
+      const ms = Date.now() - previa.t;
+      if (ms < 20000) {
+        try { track('plan_base_salto', { a: activeView, ms, via: viaCambio.current, q: location.search.slice(0, 30) || '-' }); } catch { /* la analítica nunca bloquea */ }
+      }
+    }
+    // Carga del documento (no cambio dentro del panel): distingue una recarga completa
+    // (enlace <a href>, reload, atrás del navegador) de un cambio de vista sin recarga.
+    if (previa.v === '' && (activeView === 'subscription' || activeView === 'flashbooking')) {
+      try {
+        const nav = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type ?? '-';
+        track('plan_base_entrada', { v: activeView, nav, ref: document.referrer ? 'si' : 'no' });
+      } catch { /* la analítica nunca bloquea */ }
+    }
+    if (previa.v !== activeView) vistaAnterior.current = { v: activeView, t: Date.now() };
+    viaCambio.current = 'auto';
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeView]);
+  useEffect(() => {
     if (HOME_VIEWS.has(activeView)) return;
     window.history.pushState({ dashboardView: activeView }, '');
     const onPop = () => {
@@ -628,6 +655,7 @@ const DashboardPanel = () => {
       // Desde Flash o Chat se vuelve a Inicio; desde una secundaria, a la
       // pantalla principal de la que se vino.
       const destino = ROOT_VIEWS.has(actual) ? 'explorar' : raizAnteriorRef.current;
+      viaCambio.current = 'atras';
       setActiveView(destino === actual ? 'explorar' : destino);
     };
     window.addEventListener('popstate', onPop);
@@ -656,6 +684,7 @@ const DashboardPanel = () => {
 
   const handleViewChange = (view: string, keepSearch = false) => {
     setNavDirection(HOME_VIEWS.has(view) ? 'back' : 'forward');
+    viaCambio.current = 'toque';
     setActiveView(view);
     localStorage.setItem('xpeak_view', view);
     // ?view= y location.state tienen prioridad sobre la vista guardada al cargar
