@@ -149,12 +149,16 @@ describe('SubscriptionView', () => {
       expect(screen.getByText('Ya lo tienes por ser fundador')).toBeTruthy();
     });
 
-    it('no fundador tras el lanzamiento: Nivel base con su lista real y los planes para subir', () => {
+    it('no fundador tras el lanzamiento: "Elige tu plan" con los planes arriba y su lista base debajo', () => {
       efectivo.plan = 'free';
       render(<MemoryRouter><SubscriptionView /></MemoryRouter>);
-      expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Nivel base');
+      expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Elige tu plan');
       expect(screen.getByText('Portafolio de 6 fotos y vídeos')).toBeTruthy();
-      expect(screen.getByRole('button', { name: 'Elegir Profesional' })).toBeTruthy();
+      const boton = screen.getByRole('button', { name: 'Elegir Profesional' });
+      expect(boton).toBeTruthy();
+      // Los planes van antes que la lista base: quien viene a contestar no debe buscarlos.
+      const lista = screen.getByText('Mientras tanto, tu cuenta incluye');
+      expect(boton.compareDocumentPosition(lista) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       expect(screen.queryByText(/fundador/i)).toBeNull();
     });
 

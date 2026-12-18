@@ -165,7 +165,8 @@ const SubscriptionView = () => {
     void (supabase as any).rpc('mis_redes_estado', { p_profile: profileId })
       .then(({ data }: { data: { fundador_hasta: string | null }[] | null }) => setGratisHasta(data?.[0]?.fundador_hasta ?? null));
   }, [esFundador, profileId]);
-  const titulo = !sinPagar ? (NOMBRE[tier] ?? 'Premium') : esBase ? 'Nivel base' : 'Profesional';
+  // Quien no tiene plan y puede comprar viene a elegir uno: el título lo dice y las tarjetas van primero (18 dic 2026).
+  const titulo = !sinPagar ? (NOMBRE[tier] ?? 'Premium') : esBase ? (venta ? 'Elige tu plan' : 'Nivel base') : 'Profesional';
 
   // Medición (25 nov 2026): dentro del panel todo se guardaba como "/dashboard"
   // y no había forma de saber quién abría Mi plan ni quién pulsaba pagar.
@@ -223,7 +224,7 @@ const SubscriptionView = () => {
     <div className={`${venta && tier === 'free' ? 'max-w-[92rem]' : 'max-w-5xl'} mx-auto py-10 px-4`}>
       <style>{ESTILOS}</style>
       <div className="text-center mb-8">
-        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#8A6D0F' }}>Tu plan</p>
+        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#8A6D0F' }}>{esBase && venta ? 'Para contestar a clientes' : 'Tu plan'}</p>
         <h2 className="text-3xl font-black mb-2">{titulo}</h2>
         {esFundador && <p className="text-sm font-bold" style={{ color: '#8B6A00' }}>Eres fundador: tienes Profesional sin pagar{gratisHasta ? ` hasta el ${new Date(gratisHasta).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' })}` : ''}.</p>}
         {pagoOk && <p className="text-sm font-bold" style={{ color: '#059669' }}>Pago recibido. Tu plan se activa en unos segundos.</p>}
@@ -233,7 +234,7 @@ const SubscriptionView = () => {
         )}
       </div>
 
-      {(!venta || esBase) && (
+      {!venta && (
         <div className="max-w-lg mx-auto rounded-2xl p-6 mb-8" style={{ background: 'rgba(212,175,55,0.05)', border: '1px solid rgba(212,175,55,0.2)' }}>
           <p className="text-sm font-bold mb-4" style={{ color: '#222' }}>Incluido en tu cuenta</p>
           {esBase
@@ -403,6 +404,12 @@ const SubscriptionView = () => {
           <p className="text-center text-xs mt-8" style={{ color: '#6b5a1e' }}>
             Al pagar aceptas las <a href="/condiciones-suscripcion" className="underline">condiciones de contratación</a>.
           </p>
+        </div>
+      )}
+      {venta && esBase && (
+        <div className="max-w-lg mx-auto rounded-2xl p-6 mt-10" style={{ background: 'rgba(212,175,55,0.05)', border: '1px solid rgba(212,175,55,0.2)' }}>
+          <p className="text-sm font-bold mb-4" style={{ color: '#222' }}>Mientras tanto, tu cuenta incluye</p>
+          <Lista items={listaBase(oficios, { soloVerOfertas: soloConPlan(ofertasMes) })} />
         </div>
       )}
       {venta && (
