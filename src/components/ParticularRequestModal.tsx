@@ -82,7 +82,7 @@ export function avisoPendiente(faltan: string[], ok: { email: boolean; ciudad: b
   if (faltan.length) return mensajeFaltan(faltan);
   if (!ok.email) return 'Revisa tu email: falta algo (por ejemplo, @gmail.com).';
   if (!ok.ciudad) return 'Escribe la ciudad del evento.';
-  if (!ok.telefono) return 'Revisa el WhatsApp (9 cifras) o déjalo en blanco.';
+  if (!ok.telefono) return 'Escribe tu teléfono (9 cifras). No se da a los profesionales.';
   return '';
 }
 
@@ -169,8 +169,9 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
   const set = (k: string, v: string) => { if (k !== 'website') { medirUna(`campo=${k}`); if (k === 'service') medirUna(`servicio elegido=${v}`); } setTocado(true); setForm(f => ({ ...f, [k]: v })); };
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
   const ciudadOk = /\p{L}{3}/u.test(form.location.trim());
-  // El WhatsApp es opcional (9 dic 2026): vacío vale; si lo escribe, tiene que ser válido.
-  const phoneOk = form.phone.trim() === '' || normalizarTelefono(form.phone) !== null;
+  // El teléfono es obligatorio (18 dic 2026): solo para confirmar la solicitud y mandarle los
+  // presupuestos; no se le pasa nunca al profesional.
+  const phoneOk = normalizarTelefono(form.phone) !== null;
   // Sin todos los datos no se manda nada a nadie (20 oct 2026): oficio, tipo de evento, fecha
   // futura, ciudad, nombre real y email válido.
   const faltan = [
@@ -222,7 +223,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
 
     const tipo = form.eventType;
     const { data: res, error: fnError } = await supabase.functions.invoke('particular-solicitud', {
-      body: { ...form, canal: form.phone.trim() ? 'whatsapp' : 'email', eventType: tipo, musica: musica.join('|'), profesional_id: profesional?.userId },
+      body: { ...form, canal: 'whatsapp', eventType: tipo, musica: musica.join('|'), profesional_id: profesional?.userId },
     });
 
     if (fnError || !res?.ok) {
@@ -298,10 +299,11 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
 
   const campoWhatsApp = (
               <div>
-                <label className={labelCls} style={{ color: '#222' }}>Tu WhatsApp <span className="normal-case font-medium" style={{ color: '#555' }}>(opcional, para recibir los presupuestos más rápido)</span></label>
+                <label className={labelCls} style={{ color: '#222' }}>Tu WhatsApp <span className="normal-case font-medium" style={{ color: '#555' }}>(obligatorio)</span></label>
                 <input type="tel" data-campo="phone" value={form.phone} onChange={e => set('phone', e.target.value)}
                   placeholder="600 000 000" autoComplete="tel" inputMode="tel" className={inputCls} />
-                {!phoneOk && <p className="text-[0.75rem] mt-1" style={{ color: '#B45309' }}>Escribe un número válido, por ejemplo 600 000 000, o déjalo en blanco.</p>}
+                <p className="text-[0.75rem] mt-1" style={{ color: '#555' }}>Solo para avisarte por WhatsApp de las respuestas a tu evento. Ni llamadas ni publicidad, y no se lo damos a los profesionales. Si ya no quieres avisos, bloquea el número.</p>
+                {tocado && !phoneOk && <p className="text-[0.75rem] mt-1" style={{ color: '#B45309' }}>Escribe un número válido, por ejemplo 600 000 000.</p>}
               </div>
   );
 

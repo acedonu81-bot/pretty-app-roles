@@ -292,16 +292,14 @@ serve(async (req) => {
     if (!fechaValida(d.date)) return json({ error: 'Pon la fecha del evento' }, 400);
     if (d.location.length < 3 || !/\p{L}{3}/u.test(d.location)) return json({ error: 'Pon la ciudad del evento' }, 400);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return json({ error: 'Email no válido' }, 400);
-    // Teléfono opcional: vacío vale; si viene, tiene que ser un número real.
-    // Si pide los presupuestos por WhatsApp, es obligatorio.
+    // Teléfono obligatorio (18 dic 2026): solo para confirmar la solicitud y mandarle los
+    // presupuestos. Nunca se pasa al profesional.
     const telRaw = limpio(body.phone, 30);
-    // Con teléfono, los presupuestos van por WhatsApp; sin él, por correo.
-    d.canal = telRaw ? 'whatsapp' : 'email';
-    if (telRaw) {
-      const tel = normalizarTelefono(telRaw);
-      if (!tel) return json({ error: 'El teléfono no es válido. Escríbelo con 9 cifras o déjalo en blanco' }, 400);
-      d.telefono = await cifrar(tel);
-    }
+    if (!telRaw) return json({ error: 'Pon tu teléfono: solo lo usamos para confirmar tu solicitud, nunca se lo damos a los profesionales' }, 400);
+    const tel = normalizarTelefono(telRaw);
+    if (!tel) return json({ error: 'El teléfono no es válido. Escríbelo con 9 cifras' }, 400);
+    d.canal = 'whatsapp';
+    d.telefono = await cifrar(tel);
 
     // Un profesional que usa este formulario con su propio correo (caso DJ DERRE, 20 oct):
     // primero que cree un perfil de organizador; si no, aquí todo el mundo prueba.

@@ -45,17 +45,31 @@ describe('Dos pasos', () => {
   });
 });
 
-// 9 dic 2026: 0 solicitudes desde Ads con 9 campos. Solo nombre y email son obligatorios;
-// música, invitados, horario y WhatsApp son opcionales.
+// 9 dic 2026: 0 solicitudes desde Ads con 9 campos. Obligatorios nombre y email; música,
+// invitados y horario son opcionales. Desde el 18 dic 2026 el teléfono también es obligatorio
+// (solo para confirmar la solicitud; no se pasa al profesional).
 describe('Paso 2 corto', () => {
   const abre = () => render(<ParticularRequestModal onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: 'Cumpleaños', date: '2099-01-10' }} />);
   const enviar = () => screen.getByRole('button', { name: /Enviar/ }) as HTMLButtonElement;
 
-  it('se envía con solo nombre y email', () => {
+  it('se envía con nombre, email y teléfono', () => {
     abre();
     fireEvent.change(screen.getByPlaceholderText('Nombre'), { target: { value: 'Carmen' } });
     fireEvent.change(screen.getByPlaceholderText('tu@email.com'), { target: { value: 'carmen@gmail.com' } });
+    fireEvent.change(screen.getByPlaceholderText('600 000 000'), { target: { value: '600 123 456' } });
     expect(enviar().disabled).toBe(false);
+  });
+
+  it('sin teléfono no se envía y dice qué falta', async () => {
+    const { supabase } = await import('@/integrations/supabase/client');
+    const invoke = supabase.functions.invoke as unknown as ReturnType<typeof vi.fn>;
+    invoke.mockClear();
+    abre();
+    fireEvent.change(screen.getByPlaceholderText('Nombre'), { target: { value: 'Carmen' } });
+    fireEvent.change(screen.getByPlaceholderText('tu@email.com'), { target: { value: 'carmen@gmail.com' } });
+    fireEvent.click(enviar());
+    expect(invoke).not.toHaveBeenCalled();
+    expect(screen.getAllByText(/Escribe tu teléfono|número válido/).length).toBeGreaterThan(0);
   });
 
   it('música, invitados y horario están plegados como opcionales', () => {
@@ -64,7 +78,7 @@ describe('Paso 2 corto', () => {
     expect(screen.queryByText(/Qué música quieres \*/)).toBeNull();
   });
 
-  it('un WhatsApp escrito tiene que ser válido; vacío vale', () => {
+  it('el teléfono escrito tiene que ser válido', () => {
     abre();
     fireEvent.change(screen.getByPlaceholderText('Nombre'), { target: { value: 'Carmen' } });
     fireEvent.change(screen.getByPlaceholderText('tu@email.com'), { target: { value: 'carmen@gmail.com' } });
@@ -108,14 +122,14 @@ describe('Medición del paso 1 (18 dic 2026)', () => {
 });
 
 describe('avisoPendiente', () => {
-  it('el aviso del botón dice qué falta del WhatsApp', () => {
-    expect(avisoPendiente([], { email: true, ciudad: true, telefono: false })).toBe('Revisa el WhatsApp (9 cifras) o déjalo en blanco.');
+  it('el aviso del botón dice qué falta del teléfono', () => {
+    expect(avisoPendiente([], { email: true, ciudad: true, telefono: false })).toBe('Escribe tu teléfono (9 cifras). No se da a los profesionales.');
   });
 });
 
 // 10 dic 2026: invitados y horario iban plegados en «Más detalles (opcional)» pero con
 // `required`: el navegador bloqueaba el envío sin avisar. Pulsar Enviar no hacía nada.
-describe('Enviar de verdad con solo nombre y email', () => {
+describe('Enviar de verdad con nombre, email y teléfono', () => {
   it('llama a la función aunque invitados y horario estén vacíos', async () => {
     const { supabase } = await import('@/integrations/supabase/client');
     const invoke = supabase.functions.invoke as unknown as ReturnType<typeof vi.fn>;
@@ -123,6 +137,7 @@ describe('Enviar de verdad con solo nombre y email', () => {
     render(<ParticularRequestModal onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: 'Cumpleaños', date: '2099-01-10' }} />);
     fireEvent.change(screen.getByPlaceholderText('Nombre'), { target: { value: 'Carmen' } });
     fireEvent.change(screen.getByPlaceholderText('tu@email.com'), { target: { value: 'carmen@gmail.com' } });
+    fireEvent.change(screen.getByPlaceholderText('600 000 000'), { target: { value: '600 123 456' } });
     fireEvent.click(screen.getByRole('button', { name: /Enviar/ }));
     await screen.findByText(/Último paso/);
     expect(invoke).toHaveBeenCalledWith('particular-solicitud', expect.anything());
@@ -153,6 +168,7 @@ describe('Solicitud directa a un profesional', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Continuar' }));
     fireEvent.change(screen.getByPlaceholderText('Nombre'), { target: { value: 'Carmen' } });
     fireEvent.change(screen.getByPlaceholderText('tu@email.com'), { target: { value: 'carmen@gmail.com' } });
+    fireEvent.change(screen.getByPlaceholderText('600 000 000'), { target: { value: '600 123 456' } });
     fireEvent.click(screen.getByRole('button', { name: /Enviar/ }));
     await screen.findByText(/Último paso/);
     const body = invoke.mock.calls.at(-1)![1].body;
