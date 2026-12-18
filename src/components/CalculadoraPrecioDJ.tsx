@@ -124,9 +124,12 @@ export default function CalculadoraPrecioDJ({ articlePath }: { articlePath: stri
         </div>
       </div>
 
+      <p className="text-sm font-bold mb-3 leading-snug" style={{ color: '#7A5C00' }}>
+        Es lo que cobra un DJ solo, con su equipo básico. Luces, desplazamiento e IVA van aparte: cada DJ lo indica en su presupuesto.
+      </p>
       <p className="text-xs mb-5 leading-relaxed" style={{ color: '#555' }}>
         Cómo se calcula: horas por la tarifa por hora de los DJs de XPEAK. La mitad cobra entre {TARIFAS.p25} € y {TARIFAS.p75} € la hora,
-        y la tarifa del medio es {TARIFAS.mediana} €. No incluye desplazamiento, IVA ni equipo de luces extra: cada DJ lo indica en su presupuesto.
+        y la tarifa del medio es {TARIFAS.mediana} €.
       </p>
 
       <button type="button"
