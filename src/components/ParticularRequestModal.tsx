@@ -325,7 +325,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
             </p>
 
             <p className="text-[0.65rem] leading-snug mt-3 text-center" style={{ color: '#6b7280' }}>
-              Usamos tu email (y tu WhatsApp, si lo das) solo para esto y para que hables con el profesional.{' '}
+              Usamos tu email y tu WhatsApp solo para esto y para que hables con el profesional.{' '}
               <a href="/privacidad" className="underline">Privacidad</a>
             </p>
     </>
