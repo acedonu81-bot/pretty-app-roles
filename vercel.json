@@ -1,5 +1,6 @@
 {
   "routes": [
+    { "src": "/blog/calculadora-tarifa-dj", "status": 301, "headers": { "Location": "/blog/cuanto-cobra-un-dj-en-espana" } },
     { "src": "/contratar-animadores/(.+)", "status": 301, "headers": { "Location": "/contratar-animador/$1" } },
     { "src": "/contratar-payasos/(.+)", "status": 301, "headers": { "Location": "/contratar-payaso/$1" } },
     { "src": "/blog/contratar-fotografo-de-bodas", "status": 301, "headers": { "Location": "/blog/fotografo-boda" } },

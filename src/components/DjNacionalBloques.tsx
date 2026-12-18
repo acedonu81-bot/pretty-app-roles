@@ -110,7 +110,7 @@ export default function DjNacionalBloques({ profs, st, ciudades }: { profs: DjNa
           </div>
           <p className="text-sm leading-relaxed max-w-3xl" style={{ color: '#4b5563' }}>
             Van de {st.min} € a {st.max} € la hora. Lo que más cambia el precio: si lleva equipo propio, las horas, el desplazamiento y la experiencia.
-            Para afinar por tipo de evento usa la <a href="/blog/calculadora-tarifa-dj" style={{ color: '#8B6A00', fontWeight: 700 }}>calculadora de tarifa de DJ</a> o
+            Para afinar por tipo de evento usa la <a href="/blog/cuanto-cobra-un-dj-en-espana#calculadora" style={{ color: '#8B6A00', fontWeight: 700 }}>calculadora de tarifa de DJ</a> o
             lee <a href="/blog/cuanto-cobra-un-dj-en-espana" style={{ color: '#8B6A00', fontWeight: 700 }}>cuánto cobra un DJ</a>.
           </p>
         </section>

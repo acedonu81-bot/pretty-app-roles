@@ -431,7 +431,6 @@ const BlogDJBodaAlbacete = lazy(() => import("./pages/BlogDJBodaAlbacete"));
 const PlantillaContratoDJ = lazy(() => import("./pages/PlantillaContratoDJ"));
 const BlogComoContratarDJ = lazy(() => import("./pages/BlogComoContratarDJ"));
 const BlogDJEmpresa = lazy(() => import("./pages/BlogDJEmpresa"));
-const BlogCalculadoraTarifaDJ = lazy(() => import("./pages/BlogCalculadoraTarifaDJ"));
 
 const queryClient = new QueryClient();
 
@@ -968,7 +967,7 @@ const App = () => (
               <>
             <Route path="/blog/como-contratar-un-dj" element={<BlogComoContratarDJ />} />
             <Route path="/blog/dj-empresa-precio" element={<BlogDJEmpresa />} />
-            <Route path="/blog/calculadora-tarifa-dj" element={<BlogCalculadoraTarifaDJ />} />
+            <Route path="/blog/calculadora-tarifa-dj" element={<Navigate to="/blog/cuanto-cobra-un-dj-en-espana" replace />} />
             <Route path="/blog/fotografo-boda-madrid" element={<BlogFotografoBodaMadrid />} />
             <Route path="/blog/fotografo-boda-barcelona" element={<BlogFotografoBodaBarcelona />} />
             <Route path="/blog/fotografo-boda" element={<BlogFotografoBoda />} />

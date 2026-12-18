@@ -180,7 +180,7 @@ export default function BlogMusicaBoda() {
                 La opción más popular en bodas con presupuesto medio-alto es combinar un cuarteto de cuerda para la ceremonia y el cóctel (música clásica o versiones instrumentales de pop) con un DJ para la cena y pista de baile.
                 Para saber cuánto presupuestar, consulta{' '}
                 <a href="/blog/cuanto-cobra-un-dj-en-espana" style={{ color: '#8B6A00' }}>cuánto cobra un DJ en España</a>{' '}
-                o usa la <a href="/blog/calculadora-tarifa-dj" style={{ color: '#8B6A00' }}>calculadora de tarifa DJ</a>.
+                o usa la <a href="/blog/cuanto-cobra-un-dj-en-espana#calculadora" style={{ color: '#8B6A00' }}>calculadora de tarifa DJ</a>.
                 Antes de contratar, infórmate sobre{' '}
                 <a href="/blog/contrato-dj-que-debe-incluir" style={{ color: '#8B6A00' }}>qué debe incluir un contrato de DJ</a>{' '}
                 y descarga la{' '}
