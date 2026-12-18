@@ -320,6 +320,10 @@ const ROLE_TO_VIEW: Record<string, string> = {
  * empresario (tiene panel propio: viene a contratar, no a explorar gremios)
  * y pending/rookie (tienen que completar el perfil antes que nada).
  */
+// A la analítica solo va un nombre de vista con forma de nombre de vista: activeView puede
+// venir de ?view= en la URL y ahí cabe cualquier texto (nunca se registra la URL entera).
+const vistaSegura = (v: string) => (/^[a-z][a-z0-9_-]{0,23}$/.test(v) ? v : 'otra');
+
 const SIN_EXPLORAR = new Set(['empresario', 'pending', 'rookie']);
 
 // Términos por los que alguien buscaría cada directorio desde el buscador del
@@ -631,7 +635,7 @@ const DashboardPanel = () => {
     if (previa.v === 'subscription' && previa.v !== activeView) {
       const ms = Date.now() - previa.t;
       if (ms < 20000) {
-        try { track('plan_base_salto', { a: activeView, ms, via: viaCambio.current, q: location.search.slice(0, 30) || '-' }); } catch { /* la analítica nunca bloquea */ }
+        try { track('plan_base_salto', { a: vistaSegura(activeView), ms, via: viaCambio.current }); } catch { /* la analítica nunca bloquea */ }
       }
     }
     // Carga del documento (no cambio dentro del panel): distingue una recarga completa
@@ -639,7 +643,7 @@ const DashboardPanel = () => {
     if (previa.v === '' && (activeView === 'subscription' || activeView === 'flashbooking')) {
       try {
         const nav = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type ?? '-';
-        track('plan_base_entrada', { v: activeView, nav, ref: document.referrer ? 'si' : 'no' });
+        track('plan_base_entrada', { v: vistaSegura(activeView), nav, ref: document.referrer ? 'si' : 'no' });
       } catch { /* la analítica nunca bloquea */ }
     }
     if (previa.v !== activeView) vistaAnterior.current = { v: activeView, t: Date.now() };
