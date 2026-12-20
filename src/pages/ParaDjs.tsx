@@ -8,6 +8,9 @@ import { fotoOptimizada } from '@/lib/imagen';
 import { logEvent, track } from '@/lib/track';
 import { subscriptionPlans, PRECIOS_ANUALES } from '@/lib/subscriptions';
 import SessionAudioPlayer from '@/components/SessionAudioPlayer';
+import { ficha3dDe } from '@/lib/ficha3d';
+import { Ficha3dFoto } from '@/components/Ficha3d';
+import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 
 // Página de captación de DJs para los anuncios de Google (20 dic 2026, idea de
 // Daniel): enseña fichas reales de DJs de Madrid y Barcelona con sus audios, para
@@ -24,6 +27,11 @@ interface DjReal {
   genres: string[] | null;
   hourly_rate: number | null;
   audio_session_urls: string[];
+  bio: string | null;
+  subscription_tier: string | null;
+  ficha3d_url: string | null;
+  ficha3d_foto: string | null;
+  ficha3d_off: boolean | null;
 }
 
 const euros = (n: number) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(n);
@@ -39,7 +47,7 @@ const CURADOS = [
 async function fetchDjs(): Promise<DjReal[]> {
   const { data, error } = await supabase
     .from('profiles')
-    .select('user_id, display_name, zone, city_ref, photo_url, genres, hourly_rate, audio_session_urls, validation_status, is_seed, is_seed_profile')
+    .select('user_id, display_name, zone, city_ref, photo_url, genres, hourly_rate, audio_session_urls, bio, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, validation_status, is_seed, is_seed_profile')
     .eq('role', 'dj')
     .in('city_ref', ['Madrid', 'Barcelona'])
     .eq('validation_status', 'approved')
@@ -64,6 +72,33 @@ async function fetchDjs(): Promise<DjReal[]> {
   const orden = (a: DjReal, b: DjReal) => b.audio_session_urls.length - a.audio_session_urls.length || (b.genres?.length ?? 0) - (a.genres?.length ?? 0);
   return [...lista.filter(p => p.city_ref === 'Madrid').sort(orden).slice(0, 3), ...lista.filter(p => p.city_ref === 'Barcelona').sort(orden).slice(0, 1)];
 }
+
+// Misma tarjeta que en las páginas de contratar DJ (ProfGrid de CityLanding): foto
+// cuadrada, ficha 3D si la tiene, nombre, zona, tarifa, estilos y bio. Aquí no
+// sale de la página: al tocarla se abren sus sesiones debajo.
+const TarjetaDj = ({ d, activa, onElige }: { d: DjReal; activa: boolean; onElige: () => void }) => {
+  const f3d = ficha3dDe(d.user_id, d.subscription_tier, d.photo_url, undefined, { url: d.ficha3d_url, foto: d.ficha3d_foto, off: d.ficha3d_off });
+  const foto = <img src={fotoOptimizada(d.photo_url, 500)} alt={d.display_name} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 15%' }} loading="lazy" ref={ajustarFotoCaptura} onLoad={e => ajustarFotoCaptura(e.currentTarget)} />;
+  return (
+    <a href={`/p/${d.user_id}`} onClick={e => { e.preventDefault(); onElige(); }} aria-pressed={activa} aria-label={`Escuchar a ${d.display_name}`}
+      className={f3d ? 'f3d-carta' : undefined}
+      style={{ textDecoration: 'none', display: 'block', background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)', borderRadius: 16, overflow: f3d ? 'visible' : 'hidden', boxShadow: activa ? '0 0 0 3px #D4AF37' : 'none', transition: 'box-shadow .2s' }}>
+      {f3d ? (
+        <div style={{ aspectRatio: '1/1', position: 'relative' }}><Ficha3dFoto r={f3d} nombre={d.display_name}>{foto}</Ficha3dFoto></div>
+      ) : (
+        <div style={{ aspectRatio: '1/1', overflow: 'hidden', background: '#FFFDF7', position: 'relative' }}>{foto}</div>
+      )}
+      <div style={{ padding: '12px 14px' }}>
+        <p style={{ fontWeight: 900, fontSize: 14, color: '#111', margin: '0 0 4px' }}>{d.display_name}</p>
+        <p style={{ fontSize: 12, color: '#6b7280', margin: '0 0 6px' }}>{d.zone || d.city_ref}</p>
+        {!!d.hourly_rate && d.hourly_rate >= 50 && <p style={{ fontSize: 13, fontWeight: 900, color: '#8B6A00', margin: '0 0 6px' }}>{Math.round(d.hourly_rate)} €/hora</p>}
+        {!!d.genres?.length && <p style={{ fontSize: 11, color: '#374151', margin: '0 0 6px' }}>{d.genres.slice(0, 3).join(' · ')}</p>}
+        {d.bio && <p style={{ fontSize: 12, color: '#4b5563', margin: 0, lineHeight: 1.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{d.bio}</p>}
+        <p style={{ marginTop: 8, fontSize: 12, fontWeight: 900, color: '#8B6A00', display: 'flex', alignItems: 'center', gap: 4 }}><Headphones size={14} /> Escuchar sesiones</p>
+      </div>
+    </a>
+  );
+};
 
 const ESTILOS = ['House', 'Reggaetón', 'Techno', 'Latino', 'Comercial', 'Remember', 'Flamenco House', 'Open format', 'Trance', 'Dembow', 'Disco', 'Hip hop'];
 
@@ -230,61 +265,36 @@ const ParaDjs = () => {
         <p className="text-xs font-black uppercase tracking-wider" style={{ color: '#8B6A00' }}>Así se ve una ficha</p>
         <h2 className="mt-1 text-2xl md:text-4xl font-black leading-tight">DJs reales de XPEAK, con sus sesiones a un toque</h2>
         <p className="mt-2 max-w-xl text-sm md:text-base" style={{ color: 'rgba(0,0,0,0.65)' }}>
-          Quien busca DJ escucha antes de escribir. Pulsa play en cualquiera y mira cómo quedaría la tuya.
+          Quien busca DJ escucha antes de escribir. Toca una ficha, escucha sus sesiones y mira cómo quedaría la tuya.
         </p>
 
         {djs && djs.length > 0 && dj ? (
           <div className="mt-6">
-            <div className="flex gap-2 overflow-x-auto pb-2" style={{ scrollbarWidth: 'none' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: '20px 14px' }}>
               {djs.map((d, i) => (
-                <button key={d.user_id} onClick={() => { setSel(i); void logEvent('cta_click', '/para-djs', `ficha_tab pos=${i + 1}`); }}
-                  className="shrink-0 rounded-full px-4 py-2 text-sm font-black transition-colors"
-                  style={i === sel ? { background: '#D4AF37', color: '#111' } : { background: '#FBF3DD', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.4)' }}>
-                  {d.display_name.trim().split(/\s+/).slice(0, 2).join(' ')}
-                </button>
+                <TarjetaDj key={d.user_id} d={d} activa={i === sel} onElige={() => { setSel(i); void logEvent('cta_click', '/para-djs', `ficha_tab pos=${i + 1}`); }} />
               ))}
             </div>
-            <div className="mt-3 grid md:grid-cols-[320px_1fr] gap-5 rounded-3xl p-4 md:p-6" style={{ background: '#FBF3DD', border: '1px solid rgba(212,175,55,0.35)' }}>
-              <div className="rounded-2xl overflow-hidden self-start" style={{ background: '#FFFDF7', boxShadow: '0 6px 24px rgba(139,106,0,0.18)' }}>
-                <div className="relative w-full" style={{ aspectRatio: '4 / 4.4' }}>
-                  <img key={dj.user_id} src={fotoOptimizada(dj.photo_url, 640)} alt={dj.display_name} loading="lazy" decoding="async"
-                    className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: '50% 18%' }} />
-                  <span className="absolute left-3 top-3 rounded-full px-2.5 py-1 text-[0.7rem] font-black" style={{ background: '#FFFDF7', color: '#8B6A00' }}>Ficha real</span>
-                </div>
-                <div className="p-4">
-                  <p className="text-lg font-black leading-tight">{dj.display_name}</p>
-                  <p className="text-sm" style={{ color: 'rgba(0,0,0,0.55)' }}>DJ · {dj.zone || dj.city_ref}</p>
-                  {!!dj.genres?.length && (
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {dj.genres.slice(0, 4).map(g => (
-                        <span key={g} className="rounded-full px-2.5 py-0.5 text-xs font-bold" style={{ background: '#FBF3DD', color: '#8B6A00' }}>{g}</span>
-                      ))}
-                    </div>
-                  )}
-                  {!!dj.hourly_rate && dj.hourly_rate >= 50 && (
-                    <p className="mt-2 text-sm font-black" style={{ color: '#8B6A00' }}>Tarifa publicada: {Math.round(dj.hourly_rate)} €/h</p>
-                  )}
-                  <Link to={`/p/${dj.user_id}`} onClick={() => { void logEvent('cta_click', '/para-djs', 'ver_ficha_completa'); }}
-                    className="mt-3 inline-flex items-center gap-1 text-sm font-black underline underline-offset-4" style={{ color: '#8B6A00' }}>
-                    Ver su ficha completa <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </div>
-              <div>
+            <div className="mt-5 rounded-3xl p-4 md:p-6" style={{ background: '#FBF3DD', border: '1px solid rgba(212,175,55,0.35)' }}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="flex items-center gap-2 text-sm font-black uppercase tracking-wider" style={{ color: '#8B6A00' }}>
-                  <Headphones className="w-4 h-4" /> Sus sesiones
+                  <Headphones className="w-4 h-4" /> Sesiones de {dj.display_name}
                 </p>
-                <div className="mt-3 space-y-3">
-                  {dj.audio_session_urls.slice(0, 3).map((u, i) => (
-                    <div key={`${dj.user_id}-${i}`} className="rounded-xl overflow-hidden" style={{ background: '#FFFDF7', border: '1px solid rgba(212,175,55,0.3)' }}>
-                      <SessionAudioPlayer url={u} autor={dj.display_name} titulo={`Sesión ${i + 1}`} />
-                    </div>
-                  ))}
-                </div>
-                <p className="mt-3 text-xs" style={{ color: 'rgba(0,0,0,0.5)' }}>
-                  Perfil público de un DJ de XPEAK. Tu ficha lleva tus fotos, tus estilos, tu tarifa y tus sesiones.
-                </p>
+                <Link to={`/p/${dj.user_id}`} onClick={() => { void logEvent('cta_click', '/para-djs', 'ver_ficha_completa'); }}
+                  className="inline-flex items-center gap-1 text-sm font-black underline underline-offset-4" style={{ color: '#8B6A00' }}>
+                  Ver su ficha completa <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
+              <div className="mt-3 grid md:grid-cols-3 gap-3">
+                {dj.audio_session_urls.slice(0, 3).map((u, i) => (
+                  <div key={`${dj.user_id}-${i}`} className="rounded-xl overflow-hidden" style={{ background: '#FFFDF7', border: '1px solid rgba(212,175,55,0.3)' }}>
+                    <SessionAudioPlayer url={u} autor={dj.display_name} titulo={`Sesión ${i + 1}`} />
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 text-xs" style={{ color: 'rgba(0,0,0,0.5)' }}>
+                Perfiles públicos de DJs de XPEAK. Tu ficha lleva tus fotos, tus estilos, tu tarifa y tus sesiones.
+              </p>
             </div>
           </div>
         ) : (
