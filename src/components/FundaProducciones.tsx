@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ChevronRight, ExternalLink, RotateCcw } from 'lucide-react';
-import { detectProductionType, PRODUCTION_PLATFORM_LABEL, type ProductionType } from '@/lib/productions';
+import { detectProductionType, buildProductionEmbedSrc, PRODUCTION_PLATFORM_LABEL, type ProductionType } from '@/lib/productions';
 import { parseStreamUrl } from '@/lib/streaming';
 import { abrirProduccion, cerrarProduccion, useProduccionActiva } from '@/components/ReproductorFicha';
 import { useReproductorConcurso } from '@/components/concurso/ReproductorConcurso';
@@ -11,6 +11,7 @@ import { useReproductorConcurso } from '@/components/concurso/ReproductorConcurs
 
 const COLOR: Record<ProductionType, string> = {
   spotify: '#1DB954', apple_music: '#FA2D48', youtube: '#FF0000', bandcamp: '#1DA0C3', beatport: '#01FF95', patreon: '#FF424D',
+  soundcloud: '#FF5500', mixcloud: '#5000FF', deezer: '#A238FF', traxsource: '#1E73BE',
 };
 
 const Logo = ({ tipo }: { tipo: ProductionType }) => (
@@ -19,7 +20,8 @@ const Logo = ({ tipo }: { tipo: ProductionType }) => (
       : tipo === 'apple_music' ? (<><rect width="24" height="24" rx="5.5" fill={COLOR.apple_music} /><path d="M9 17.2V8l7-1.6v8.6" fill="none" stroke="#fff" strokeWidth="1.6" /><ellipse cx="7.6" cy="17.4" rx="1.9" ry="1.5" fill="#fff" /><ellipse cx="14.7" cy="15.6" rx="1.9" ry="1.5" fill="#fff" /></>)
       : tipo === 'spotify' ? (<><circle cx="12" cy="12" r="12" fill={COLOR.spotify} /><g fill="none" stroke="#111" strokeLinecap="round"><path d="M5.2 8.6c4.4-1.3 9.6-.9 13.6 1.5" strokeWidth="2.2" /><path d="M6 12.2c3.7-1 8-.7 11.4 1.3" strokeWidth="1.9" /><path d="M6.8 15.5c3-.8 6.4-.5 9.2 1" strokeWidth="1.6" /></g></>)
       : tipo === 'beatport' ? (<><circle cx="12" cy="12" r="12" fill={COLOR.beatport} /><path d="M8.5 5.5v13h4.2c2.6 0 4-1.3 4-3.3 0-1.3-.8-2.2-2-2.6 1-.4 1.6-1.2 1.6-2.4 0-1.9-1.4-2.7-3.6-2.7z M10.6 7.6h1.6c1 0 1.5.4 1.5 1.2s-.5 1.2-1.5 1.2h-1.6z M10.6 11.8h1.9c1.1 0 1.7.5 1.7 1.3s-.6 1.3-1.7 1.3h-1.9z" fill="#111" fillRule="evenodd" /></>)
-      : (<><circle cx="12" cy="12" r="12" fill={COLOR[tipo]} /><path d="M6 17.5 10.2 6.5H18L13.8 17.5z" fill="#fff" /></>)}
+      : tipo === 'bandcamp' || tipo === 'patreon' ? (<><circle cx="12" cy="12" r="12" fill={COLOR[tipo]} /><path d="M6 17.5 10.2 6.5H18L13.8 17.5z" fill="#fff" /></>)
+      : (<><circle cx="12" cy="12" r="12" fill={COLOR[tipo]} /><path d="M10 17V7.5l6-1.5v9.2" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /><circle cx="8.4" cy="17.2" r="1.9" fill="#fff" /><circle cx="14.4" cy="15.4" r="1.9" fill="#fff" /></>)}
   </svg>
 );
 
@@ -28,7 +30,12 @@ const GRADIENTE: Record<ProductionType, string> = {
   youtube: 'linear-gradient(135deg,#ff4b3e,#b3000f)', spotify: 'linear-gradient(135deg,#25e070,#0b7a3a)',
   apple_music: 'linear-gradient(135deg,#fa2d48,#9b1230)', bandcamp: 'linear-gradient(135deg,#1da0c3,#0b5c73)',
   beatport: 'linear-gradient(135deg,#01c775,#006b40)', patreon: 'linear-gradient(135deg,#ff424d,#a3141c)',
+  soundcloud: 'linear-gradient(135deg,#ff7a2e,#c23a00)', mixcloud: 'linear-gradient(135deg,#6a2dff,#2a0a8a)',
+  deezer: 'linear-gradient(135deg,#b65cff,#5a1ba8)', traxsource: 'linear-gradient(135deg,#2c8de0,#0b3d70)',
 };
+
+// Alto del reproductor de cada plataforma (el hueco de la ficha se anima con alto fijo).
+const ALTO: Partial<Record<ProductionType, number>> = { spotify: 80, mixcloud: 60, soundcloud: 120, beatport: 162, deezer: 92, apple_music: 165 };
 
 interface Caratula { titulo?: string; img?: string }
 const cache = new Map<string, Caratula>();
@@ -37,9 +44,10 @@ const cache = new Map<string, Caratula>();
 const useCaratula = (url: string, tipo: ProductionType): Caratula => {
   const [c, setC] = useState<Caratula>(() => cache.get(url) ?? {});
   useEffect(() => {
-    if (cache.has(url) || (tipo !== 'youtube' && tipo !== 'spotify')) return;
+    if (cache.has(url) || (tipo !== 'youtube' && tipo !== 'spotify' && tipo !== 'soundcloud')) return;
     let vivo = true;
-    const base = tipo === 'youtube' ? 'https://www.youtube.com/oembed?format=json&url=' : 'https://open.spotify.com/oembed?url=';
+    const base = tipo === 'youtube' ? 'https://www.youtube.com/oembed?format=json&url='
+      : tipo === 'soundcloud' ? 'https://soundcloud.com/oembed?format=json&url=' : 'https://open.spotify.com/oembed?url=';
     fetch(base + encodeURIComponent(url))
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then((j: { title?: string; thumbnail_url?: string }) => {
@@ -59,7 +67,13 @@ interface FilaProps { url: string; n: number; idx: number; desplaza: boolean; dj
 const Fila = ({ url, n, idx, desplaza, djUserId, autor }: FilaProps) => {
   const tipo = detectProductionType(url)!;
   const etiqueta = PRODUCTION_PLATFORM_LABEL[tipo];
-  const suena = !!parseStreamUrl(url);
+  // Sonará dentro de la ficha si hay reproductor incrustable (streaming.ts o el de cada plataforma en productions.ts).
+  // Reproductores propios de cada plataforma primero (compactos); YouTube, Spotify y Mixcloud, los de streaming.ts.
+  // Un álbum de Apple Music no cabe en una ficha estrecha (su botón de play queda 300 px más abajo): enlace; las canciones (?i=) suenan.
+  const propio = ['soundcloud', 'deezer', 'beatport', 'apple_music'].includes(tipo);
+  const appleAlbum = tipo === 'apple_music' && !(() => { try { return new URL(url).searchParams.get('i'); } catch { return null; } })();
+  const embedSrc = appleAlbum ? null : propio ? buildProductionEmbedSrc(url, tipo) : (parseStreamUrl(url)?.embedUrl || buildProductionEmbedSrc(url, tipo));
+  const suena = !!embedSrc;
   // Solo se enlaza http(s), aunque el detector ya lo exige: no depende de él.
   const href = (() => { try { const u = new URL(url); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : null; } catch { return null; } })();
   const car = useCaratula(url, tipo);
@@ -67,7 +81,6 @@ const Fila = ({ url, n, idx, desplaza, djUserId, autor }: FilaProps) => {
   const activa = useProduccionActiva();
   const { cerrar: cerrarBarra } = useReproductorConcurso();
   const sonando = activa?.url === url;
-  const parsed = parseStreamUrl(url);
   const aria = `${sonando ? 'Cerrar' : 'Escuchar'} la producción ${n} de ${autor}`;
   const estilo = { '--i': idx, '--sube': desplaza ? '14px' : '0px', '--g': GRADIENTE[tipo], ...(car.img ? { '--img': `url("${car.img}")` } : {}) } as CSSProperties;
   const contenido = (
@@ -82,9 +95,9 @@ const Fila = ({ url, n, idx, desplaza, djUserId, autor }: FilaProps) => {
   // hacia abajo; volver a pulsarla lo cierra. Spotify no deja arrancar solo desde fuera: ahí el usuario da al play.
   const alClic = () => {
     if (sonando) { cerrarProduccion(); return; }
-    if (!parsed) return;
+    if (!embedSrc) return;
     cerrarBarra(); // nunca suenan dos a la vez
-    abrirProduccion({ djUserId, url, titulo, plataforma: etiqueta, embed: parsed.embedUrl.replace('mute=1', 'mute=0'), spotify: tipo === 'spotify', img: car.img });
+    abrirProduccion({ djUserId, url, titulo, plataforma: etiqueta, embed: embedSrc.replace('mute=1', 'mute=0'), alto: ALTO[tipo] ?? 112, img: car.img });
   };
   if (suena) {
     return (

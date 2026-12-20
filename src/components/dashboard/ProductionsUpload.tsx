@@ -3,7 +3,7 @@ import { Disc3, X, Plus, Link, ExternalLink } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
-import { type ProductionType, PRODUCTION_PLATFORM_LABEL, detectProductionType, buildProductionEmbedSrc } from '@/lib/productions';
+import { type ProductionType, PRODUCTION_PLATFORM_LABEL, detectProductionType, buildProductionEmbedSrc, productionEmbedHeight } from '@/lib/productions';
 
 const MAX_PRODUCTIONS = 15;
 
@@ -28,7 +28,7 @@ function ProductionCard({ production, onRemove }: { production: Production; onRe
         <iframe
           src={embedSrc}
           width="100%"
-          height={production.type === 'youtube' ? 180 : 152}
+          height={productionEmbedHeight(production.type)}
           allow="autoplay; encrypted-media"
           className="rounded-lg"
           style={{ border: 'none' }}
@@ -137,7 +137,7 @@ const ProductionsUpload = () => {
             value={linkInput}
             onChange={e => setLinkInput(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && handleAddLink()}
-            placeholder="https://open.spotify.com/... · music.apple.com/... · youtube.com/... · bandcamp.com/... · beatport.com/... · patreon.com/..."
+            placeholder="Spotify · Apple Music · YouTube · SoundCloud · Mixcloud · Deezer · Beatport · Bandcamp · Traxsource · Patreon"
             className="nightlife-input text-base flex-1"
           />
           <button onClick={handleAddLink}

@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react';
-import { detectProductionType, buildProductionEmbedSrc, PRODUCTION_PLATFORM_LABEL } from '@/lib/productions';
+import { detectProductionType, buildProductionEmbedSrc, productionEmbedHeight, PRODUCTION_PLATFORM_LABEL } from '@/lib/productions';
 
 // Render de un enlace de producción (Spotify/Apple Music/YouTube/Bandcamp/Beatport/Patreon)
 // en la ficha pública del profesional. Mismo criterio que ProductionsUpload: embed real
@@ -14,7 +14,7 @@ const ProductionLink = ({ url }: { url: string }) => {
       <iframe
         src={embedSrc}
         width="100%"
-        height={type === 'youtube' ? 180 : 152}
+        height={productionEmbedHeight(type)}
         allow="autoplay; encrypted-media"
         className="rounded-xl"
         style={{ border: 'none' }}

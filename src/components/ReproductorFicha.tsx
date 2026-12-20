@@ -7,7 +7,7 @@ import { useReproductorConcurso } from '@/components/concurso/ReproductorConcurs
 // el resto de la ficha. La foto no se toca. Solo suena una producción a la vez en toda la página.
 
 export interface ProduccionActiva {
-  djUserId: string; url: string; titulo: string; plataforma: string; embed: string; spotify: boolean; img?: string;
+  djUserId: string; url: string; titulo: string; plataforma: string; embed: string; alto: number; img?: string;
 }
 
 let actual: ProduccionActiva | null = null;
@@ -20,8 +20,7 @@ export const useProduccionActiva = () =>
 
 // Alto fijo según la plataforma: así el hueco se anima sin medir ni saltos de layout.
 const CABECERA = 40, PIE = 8;
-const altoIframe = (spotify: boolean) => (spotify ? 80 : 112);
-const altoTotal = (spotify: boolean) => CABECERA + altoIframe(spotify) + PIE;
+const altoTotal = (alto: number) => CABECERA + alto + PIE;
 
 const ReproductorFicha = ({ djUserId }: { djUserId: string }) => {
   const act = useProduccionActiva();
@@ -46,7 +45,7 @@ const ReproductorFicha = ({ djUserId }: { djUserId: string }) => {
   }, [mia]);
 
   const p = mia ?? ultima;
-  const H = p ? altoTotal(p.spotify) : 0;
+  const H = p ? altoTotal(p.alto) : 0;
   return (
     <div ref={raiz} className={`rf${mia ? ' rf-abierto' : ''}`} style={{ height: mia ? H : 0 }} role="region" aria-label="Reproductor de producciones" aria-hidden={!mia}>
       {p && (
@@ -57,8 +56,8 @@ const ReproductorFicha = ({ djUserId }: { djUserId: string }) => {
             <button type="button" className="rf-x" onClick={cerrarProduccion} aria-label="Cerrar el reproductor" tabIndex={mia ? 0 : -1}><X size={15} strokeWidth={3} /></button>
           </div>
           {mia && (
-            <iframe key={mia.url} title={`Reproductor: ${mia.titulo}`} src={mia.embed} className="rf-frame" style={{ height: altoIframe(mia.spotify) }}
-              allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+            <iframe key={mia.url} title={`Reproductor: ${mia.titulo}`} src={mia.embed} className="rf-frame" style={{ height: mia.alto }}
+              allow="autoplay *; encrypted-media *; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
           )}
         </div>
       )}
