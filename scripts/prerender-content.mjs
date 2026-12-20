@@ -480,8 +480,13 @@ for (const { routePath, file, routePattern, roleSlug: occRoleSlug } of routes) {
         items.push({ '@type': 'ListItem', position: items.length + 1, url: `https://xpeak.es/p/${decod(m[1])}`, name: decod(m[3]).trim(), image: decod(m[2]) });
       }
       if (items.length >= 3) {
-        const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'DJs para eventos en España', numberOfItems: items.length, itemListElement: items });
-        doc = doc.replace('</head>', `<script type="application/ld+json">${ld}</script>\n</head>`);
+        // Los nombres los edita cada profesional: se escapan <, > y & (y los separadores de línea
+        // Unicode) para que un nombre con «</script>» no cierre la etiqueta, y el reemplazo va con
+        // función para que un «$» del nombre no se lea como patrón de String.replace.
+        const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'DJs para eventos en España', numberOfItems: items.length, itemListElement: items })
+          .replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
+          .replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+        doc = doc.replace('</head>', () => `<script type="application/ld+json">${ld}</script>\n</head>`);
       }
     }
     fs.writeFileSync(htmlFile, doc);
