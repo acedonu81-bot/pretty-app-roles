@@ -1011,7 +1011,8 @@ export default function CityLanding() {
   // resueltos, así que el HTML servido al crawler lleva el robots correcto.
   const esIbiza = cityData.slug === 'ibiza';
   const conFoto = completa && cityData.slug === 'madrid';
-  const entradaAnuncio = ads && conFoto;
+  // Desde el 21 dic 2026 la primera pantalla «¿Qué celebras?» es para todos, no solo anuncios (pedido por Daniel).
+  const entradaAnuncio = conFoto;
   const hasInventory = professionals.length > 0;
   const intro = (
           <p className="text-sm sm:text-lg mb-8 max-w-2xl leading-relaxed" style={{ color: '#4b5563' }}>
@@ -1085,7 +1086,8 @@ export default function CityLanding() {
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">{h1}</h1>
           </>)}
           {!conFoto && intro}
-          {entradaAnuncio && <EntradaAnuncio ciudad={cityData.ciudad} djs={professionals} onElegir={ev => { setEventoAnuncio(ev); setPedir(true); }} />}
+          {entradaAnuncio && <EntradaAnuncio ciudad={cityData.ciudad} djs={professionals} titulo={ads ? undefined : h1} onElegir={ev => { setEventoAnuncio(ev); setPedir(true); }} />}
+          {entradaAnuncio && !ads && <div className="mt-8">{intro}</div>}
           {completa && !entradaAnuncio && (
             <div className="mb-3">
               <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: cityData.ciudad }} />

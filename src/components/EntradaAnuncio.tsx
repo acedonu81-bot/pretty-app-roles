@@ -41,7 +41,7 @@ const origenAnuncio = () => {
 
 interface Dj { id: string; display_name: string; photo_url: string | null; slug: string; precioHora?: number | null; f3dOff?: boolean | null; sesion?: string | null }
 
-export default function EntradaAnuncio({ ciudad, djs, onElegir }: { ciudad: string; djs: Dj[]; onElegir: (evento: string) => void }) {
+export default function EntradaAnuncio({ ciudad, djs, titulo, onElegir }: { ciudad: string; djs: Dj[]; titulo?: string; onElegir: (evento: string) => void }) {
   // Segundos hasta que los botones están en pantalla: si tarda, se van antes de verlos.
   useEffect(() => {
     void logEvent('cta_click', location.pathname, `anuncio visto carga=${Math.round(performance.now() / 100) / 10} de=${origenAnuncio()}`);
@@ -52,7 +52,10 @@ export default function EntradaAnuncio({ ciudad, djs, onElegir }: { ciudad: stri
   return (
     // overflow-x clip: la ficha 3D sobresale y ensanchaba la página en el móvil.
     <div className="pt-2 -mx-4 px-4 [overflow-x:clip]">
-      <h1 className="text-3xl font-black tracking-tight leading-tight">¿Qué celebras?</h1>
+      {/* Sin anuncio, el H1 sigue siendo el de la página (SEO) y «¿Qué celebras?» pasa a subtítulo. */}
+      {titulo && <h1 className="text-sm font-bold uppercase tracking-widest mb-2" style={{ color: '#8B6A00' }}>{titulo}</h1>}
+      {titulo ? <p className="text-3xl font-black tracking-tight leading-tight">¿Qué celebras?</p>
+        : <h1 className="text-3xl font-black tracking-tight leading-tight">¿Qué celebras?</h1>}
       <p className="text-sm mt-1.5 mb-4" style={{ color: '#4b5563' }}>Toca una y pide DJ en {ciudad}. Es gratis.</p>
       <div className="grid grid-cols-2 gap-3 max-w-md">
         {OPCIONES.map(o => (
