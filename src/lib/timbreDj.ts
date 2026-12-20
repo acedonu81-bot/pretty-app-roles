@@ -32,16 +32,16 @@ export function prepararAudio(): AudioContext | null {
 export function sonarTimbre() {
   const ctx = prepararAudio();
   if (!ctx) return;
-  [[880, 0], [659.25, 0.22]].forEach(([hz, cuando]) => {
+  [[988, 0], [740, 0.24]].forEach(([hz, cuando]) => {
     const t = ctx.currentTime + cuando;
     const osc = ctx.createOscillator(), vol = ctx.createGain();
-    osc.type = 'sine';
+    osc.type = 'triangle'; // más armónicos que un seno: se oye en el altavoz pequeño del móvil
     osc.frequency.value = hz;
     vol.gain.setValueAtTime(0.0001, t);
-    vol.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
-    vol.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+    vol.gain.exponentialRampToValueAtTime(0.6, t + 0.02);
+    vol.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
     osc.connect(vol).connect(ctx.destination);
     osc.start(t);
-    osc.stop(t + 1);
+    osc.stop(t + 1.2);
   });
 }
