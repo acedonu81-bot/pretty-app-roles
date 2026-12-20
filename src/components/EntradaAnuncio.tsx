@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { fotoOptimizada } from '@/lib/imagen';
 import { logEvent } from '@/lib/track';
 import { Ficha3dFoto } from '@/components/Ficha3d';
-import { RECORTES_3D, JONNY_ID, MARCOS_ID, ALVANY_ID } from '@/lib/ficha3d';
+import { ficha3dAnuncio, JONNY_ID, MARCOS_ID, ALVANY_ID } from '@/lib/ficha3d';
 
 // Primera pantalla para quien llega desde un anuncio (opción B de Daniel, 20 dic 2026):
 // quien venía de Facebook se iba en 2 segundos al encontrarse un formulario entero.
@@ -29,7 +29,7 @@ const origenAnuncio = () => {
     .map(k => q.get(k)?.replace(/[^a-zA-Z0-9_.-]/g, '').slice(0, 24)).filter(Boolean).join('|') || 'sin-datos';
 };
 
-interface Dj { id: string; display_name: string; photo_url: string | null; slug: string; precioHora?: number | null }
+interface Dj { id: string; display_name: string; photo_url: string | null; slug: string; precioHora?: number | null; f3dOff?: boolean | null }
 
 export default function EntradaAnuncio({ ciudad, djs, onElegir }: { ciudad: string; djs: Dj[]; onElegir: (evento: string) => void }) {
   // Segundos hasta que los botones están en pantalla: si tarda, se van antes de verlos.
@@ -40,7 +40,8 @@ export default function EntradaAnuncio({ ciudad, djs, onElegir }: { ciudad: stri
   const tresD = EN_3D.flatMap(id => conFoto.filter(d => d.id === id));
   const resto = conFoto.filter(d => !EN_3D.includes(d.id) && !FUERA.includes(d.id)).slice(0, 6);
   return (
-    <div className="pt-2">
+    // overflow-x clip: la ficha 3D sobresale y ensanchaba la página en el móvil.
+    <div className="pt-2 -mx-4 px-4 [overflow-x:clip]">
       <h1 className="text-3xl font-black tracking-tight leading-tight">¿Qué celebras?</h1>
       <p className="text-sm mt-1.5 mb-4" style={{ color: '#4b5563' }}>Toca una y pide DJ en {ciudad}. Es gratis.</p>
       <div className="grid grid-cols-2 gap-3 max-w-md">
@@ -56,8 +57,7 @@ export default function EntradaAnuncio({ ciudad, djs, onElegir }: { ciudad: stri
         <h2 className="text-base font-black mt-6 mb-5">Para tu fiesta, música de todo tipo</h2>
         <div className="grid grid-cols-3 gap-2 max-w-md">
           {tresD.map(d => {
-            // El recorte solo vale para la foto de la que salió: si la cambia, sale la foto normal.
-            const r = d.photo_url?.includes(RECORTES_3D[d.id].foto) ? RECORTES_3D[d.id] : null;
+            const r = ficha3dAnuncio(d.id, d.photo_url, d.f3dOff);
             const foto = <img src={fotoOptimizada(d.photo_url!, 400)} alt={d.display_name} className="w-full h-full object-cover" style={{ objectPosition: '50% 15%' }} />;
             return (
               <a key={d.id} href={`/p/${d.slug || d.id}`} className={r ? 'f3d-carta' : undefined} onClick={() => tocaDj(d)}>

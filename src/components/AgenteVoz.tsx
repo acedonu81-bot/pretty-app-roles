@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { logEvent } from '@/lib/track';
+import { esTraficoAds } from '@/lib/traficoAds';
 import { useLocation } from 'react-router-dom';
 import { Mic, MicOff, PhoneOff, Loader2 } from 'lucide-react';
 import type { Conversation } from '@elevenlabs/client';
@@ -74,7 +75,8 @@ type Estado = 'reposo' | 'conectando' | 'escuchando' | 'hablando' | 'error';
 const AgenteVoz = () => {
   const { pathname } = useLocation();
   const ruta = pathname.replace(/\/+$/, '') || '/';
-  const tema = temaDe(ruta);
+  // 20 dic 2026: en DJ Madrid solo para quien llega desde un anuncio.
+  const tema = temaDe(ruta) ?? (ruta === '/contratar-dj/madrid' && esTraficoAds() ? 'dj' : undefined);
 
   const [estado, setEstado] = useState<Estado>('reposo');
   const [error, setError] = useState('');
@@ -143,6 +145,8 @@ const AgenteVoz = () => {
   const empezar = useCallback(async () => {
     if (!tema || conv.current || arrancando.current) return;
     arrancando.current = true;
+    // Toques y fallos: en los navegadores de Facebook e Instagram el micrófono no siempre funciona.
+    void logEvent('cta_click', ruta, `voz toque tema=${tema}`);
     // Antes de cualquier await: tiene que ocurrir dentro del toque.
     unlockIosAudioForSession();
     setEstado('conectando');
@@ -177,6 +181,7 @@ const AgenteVoz = () => {
     } catch (e) {
       conv.current = null;
       const msg = e instanceof Error ? `${e.name} ${e.message}` : String(e);
+      void logEvent('cta_click', ruta, `voz fallo ${e instanceof Error ? e.name : 'error'}`);
       // "Access denied" de dominio no autorizado no es un problema de micro.
       setError(/NotAllowedError|Permission denied|permission/i.test(msg) && !/not authorized/i.test(msg)
         ? 'Necesito permiso para usar el micrófono. Actívalo en tu navegador y vuelve a pulsar.'

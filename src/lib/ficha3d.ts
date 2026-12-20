@@ -54,6 +54,15 @@ export const PRUEBA_FICHA_3D: readonly string[] = [GANADOR_CONCURSO_ID, MARCOS_I
 /** Hasta cuándo dura la prueba: pasada esta fecha dejan de llevarla solos. */
 export const PRUEBA_HASTA = new Date('2026-12-24T23:59:59+01:00');
 
+/**
+ * Pantalla de anuncios (EntradaAnuncio): los DJs que elige Daniel salen en 3D sin ser Premium ni
+ * depender de la fecha de la prueba. El interruptor general y el "desactivar" del DJ mandan igual.
+ */
+export function ficha3dAnuncio(userId: string, foto: string | null | undefined, off: boolean | null | undefined): Recorte | null {
+  const r = RECORTES_3D[userId];
+  return FICHA_3D_ACTIVA && off === false && r && foto?.includes(r.foto) ? r : null;
+}
+
 /** Recorte que el propio DJ Premium crea y confirma en su panel (Ficha3dPropia.tsx). */
 export type RecortePropio = { url?: string | null; foto?: string | null; off?: boolean | null };
 
