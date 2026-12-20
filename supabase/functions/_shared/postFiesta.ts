@@ -28,7 +28,11 @@ export function ayerEnMadrid(ahora: Date): string {
   return d.toISOString().slice(0, 10);
 }
 
-/** Una persona por solicitud. Con alguna reserva confirmada no se pregunta: ya le llega la reseña. */
+/**
+ * Una persona por solicitud. Con reserva confirmada también se escribe (19 dic 2026): el
+ * correo del día después es el único aviso para valorar, así que no hay que esperar 3 días.
+ * El profesional confirmado va primero para que el tope de 3 no lo deje fuera.
+ */
 export function destinatariosPostFiesta(filas: FilaParticular[]): Destinatario[] {
   const porUsuario = new Map<string, FilaParticular[]>();
   for (const f of filas) {
@@ -36,12 +40,12 @@ export function destinatariosPostFiesta(filas: FilaParticular[]): Destinatario[]
     porUsuario.set(f.created_by, [...(porUsuario.get(f.created_by) ?? []), f]);
   }
   return [...porUsuario]
-    .filter(([, fs]) => !fs.some((f) => f.status === 'confirmed' || f.status === 'completed'))
     .map(([userId, fs]) => {
       const contacto = fs.map((f) => (f.requester_contact ?? '').trim()).find((c) => c.includes('@'));
       const vistos = new Set<string>();
       const profesionales: ProfesionalValorable[] = [];
-      for (const f of fs) {
+      const cerrado = (f: FilaParticular) => (f.status === 'confirmed' || f.status === 'completed' ? 0 : 1);
+      for (const f of [...fs].sort((a, b) => cerrado(a) - cerrado(b))) {
         const id = f.professional_user_id;
         if (!id || vistos.has(id) || !RESPONDIERON.includes(f.status ?? '')) continue;
         vistos.add(id);

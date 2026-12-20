@@ -12,9 +12,11 @@ describe('postFiesta', () => {
     expect(destinatariosPostFiesta([fila(), fila({ status: 'disponible' }), fila({ status: 'rejected' })]))
       .toEqual([{ userId: 'u1', nombre: 'Ana', email: 'ana@example.com', profesionales: [] }]);
   });
-  it('no pregunta si hay una reserva confirmada o completada', () => {
-    expect(destinatariosPostFiesta([fila(), fila({ status: 'confirmed' })])).toEqual([]);
-    expect(destinatariosPostFiesta([fila({ status: 'completed' })])).toEqual([]);
+  it('con reserva confirmada también escribe y pone primero al confirmado', () => {
+    const pro = (id: string, status: string) => fila({ professional_user_id: id, professional_name: `Pro ${id}`, status });
+    const [d] = destinatariosPostFiesta([pro('a', 'disponible'), pro('b', 'disponible'), pro('c', 'disponible'), pro('z', 'confirmed')]);
+    expect(d.profesionales.map((p) => p.id)).toEqual(['z', 'a', 'b']);
+    expect(destinatariosPostFiesta([fila({ status: 'completed' })])).toHaveLength(1);
   });
   it('con teléfono como contacto deja el correo para buscarlo en la cuenta', () => {
     expect(destinatariosPostFiesta([fila({ requester_contact: '600000000' })])[0].email).toBeNull();

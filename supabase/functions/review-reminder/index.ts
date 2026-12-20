@@ -11,9 +11,9 @@ import { firmarValoracion } from '../_shared/accesoParticular.ts';
 // La plantilla de email `pedir_valoracion` ya existía en send-email/index.ts
 // pero no la disparaba nada — esta función es la pieza que faltaba.
 //
-// Dispara 3 días después de la fecha del evento (event_date es texto libre
-// tipo YYYY-MM-DD, no un date real — ver notify_new_flash_booking.sql), para
-// dar margen a que el bolo haya terminado de verdad antes de pedir opinión.
+// Dispara el día siguiente al evento (19 dic 2026, decisión de Daniel; antes eran 3
+// días): event_date es texto libre tipo YYYY-MM-DD, no un date real — ver
+// notify_new_flash_booking.sql.
 // Se pide a las dos partes: el organizador valora al profesional desde su
 // ficha pública (/p/:id, ReviewsSection en PublicProfile.tsx); el profesional
 // valora al organizador desde SolicitudesTab.tsx (ReviewOrganizadorModal).
@@ -35,12 +35,12 @@ serve(async (req) => {
   // Antes que las reseñas: esas salen pronto si no hubo eventos hace 3 días.
   const postFiesta = await preguntarDiaDespues(admin, supabaseUrl, serviceKey);
 
-  const targetDate = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000);
+  const targetDate = new Date(Date.now() - 24 * 60 * 60 * 1000);
   const targetStr = targetDate.toISOString().slice(0, 10); // YYYY-MM-DD
 
   const { data: bookings, error: bookingsError } = await admin
     .from('flash_bookings')
-    .select('id, created_by, professional_user_id, professional_name, requester_name, event_date')
+    .select('id, created_by, professional_user_id, professional_name, requester_name, event_date, source')
     .eq('event_date', targetStr)
     .in('status', ['confirmed', 'completed'])
     .not('professional_user_id', 'is', null);
@@ -68,7 +68,7 @@ serve(async (req) => {
   }
 
   if (!bookings?.length && !hiredResponses?.length) {
-    return new Response(JSON.stringify({ sent: 0, postFiesta, message: 'No bookings 3 days ago' }), { headers: corsHeaders });
+    return new Response(JSON.stringify({ sent: 0, postFiesta, message: 'No bookings yesterday' }), { headers: corsHeaders });
   }
 
   let sent = 0;
@@ -134,7 +134,8 @@ serve(async (req) => {
         .eq('reviewed_user_id', b.professional_user_id)
         .maybeSingle();
 
-      if (!existingReview) {
+      // El particular ya recibe su botón de valorar en el correo del día después.
+      if (!existingReview && b.source !== 'particular') {
         await sendReminder(b.id, b.created_by, 'organizador', {
           name: b.requester_name || 'Organizador',
           titulo: `tu evento con ${b.professional_name}`,
