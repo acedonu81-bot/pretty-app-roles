@@ -18,3 +18,11 @@ export function validarValoracion(b: Record<string, unknown>): { ok: true; valor
   }
   return { ok: true, valor: { rating, comment, llego_puntual, cumplio_acordado, volveria_contratar } };
 }
+
+/** Precio final que dice el cliente: opcional, en euros, entre 1 y 100.000. null si no lo pone. */
+export function validarPrecio(x: unknown): { ok: true; valor: number | null } | { ok: false; error: string } {
+  if (x === undefined || x === null || x === '') return { ok: true, valor: null };
+  const n = typeof x === 'number' ? x : Number(String(x).replace(',', '.'));
+  if (!Number.isFinite(n) || n < 1 || n > 100000) return { ok: false, error: 'Pon el precio en euros (entre 1 y 100.000) o déjalo en blanco.' };
+  return { ok: true, valor: Math.round(n * 100) / 100 };
+}

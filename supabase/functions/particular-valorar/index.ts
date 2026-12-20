@@ -1,7 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { leerValoracion } from '../_shared/accesoParticular.ts';
-import { validarValoracion } from '../_shared/valoracionParticular.ts';
+import { validarValoracion, validarPrecio } from '../_shared/valoracionParticular.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -14,11 +14,27 @@ const json = (body: unknown, status = 200) =>
 // XPEAK. La página xpeak.es/valorar llama aquí:
 //   { t, accion: 'ver' }     → a quién valora y si ya lo hizo
 //   { t, accion: 'no' }      → no contó con ese profesional (queda apuntado, no se valora)
+//   { t, accion: 'contrate' } → sí contó con él: la reserva pasa a 'confirmed' (19 dic 2026;
+//                              el particular cierra por WhatsApp y a veces renegocia, así que
+//                              el cierre lo marca él aquí, no el chat)
 //   { t, accion: 'enviar', rating, comment, llego_puntual, cumplio_acordado, volveria_contratar }
 // La reseña entra SIN aprobar (approved=false) y avisa al admin como las demás: nada se
 // publica sin pasar por moderación. Solo vale si el particular mandó de verdad una
 // solicitud a ese profesional, ya pasó la fecha y el profesional le contestó.
 const ESTADOS_VALIDOS = ['disponible', 'accepted', 'confirmed', 'completed'];
+
+// Cierra la reserva que el particular dice haber contratado. Solo sube de 'disponible' o
+// 'accepted' a 'confirmed'; si ya estaba cerrada no la toca. El precio solo se escribe si lo dio.
+async function cerrarReserva(admin: ReturnType<typeof createClient>, id: string, status: string | null, precio: number | null) {
+  if (status === 'disponible' || status === 'accepted') {
+    const { error } = await admin.from('flash_bookings').update({ status: 'confirmed' }).eq('id', id).in('status', ['disponible', 'accepted']);
+    if (error) console.error('[particular-valorar] cerrar reserva', error);
+  }
+  if (precio !== null) {
+    const { error } = await admin.from('flash_bookings').update({ agreed_price: precio }).eq('id', id).in('status', ['disponible', 'accepted', 'confirmed']);
+    if (error) console.error('[particular-valorar] precio', error);
+  }
+}
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
@@ -40,7 +56,7 @@ serve(async (req) => {
 
     const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
     const { data: filas } = await admin.from('flash_bookings')
-      .select('requester_name, event_date, status')
+      .select('id, requester_name, event_date, status')
       .eq('created_by', d.u).eq('professional_user_id', d.p).eq('source', 'particular')
       .in('status', ESTADOS_VALIDOS).lt('event_date', hoy)
       .order('event_date', { ascending: false }).limit(1);
@@ -62,11 +78,18 @@ serve(async (req) => {
       await admin.from('analytics_events').insert({ event_name: 'particular_valora_correo', user_id: d.u, detalle: `no|${d.p}`, path: '/valorar' });
       return json({ ok: true });
     }
+    if (body.accion === 'contrate') {
+      await cerrarReserva(admin, reserva.id, reserva.status, null);
+      await admin.from('analytics_events').insert({ event_name: 'particular_valora_correo', user_id: d.u, detalle: `contrata|${d.p}`, path: '/valorar' });
+      return json({ ok: true });
+    }
     if (body.accion !== 'enviar') return json({ error: 'Acción no válida' }, 400);
     if (previa) return json({ ok: true, ya: true });
 
     const v = validarValoracion(body);
     if (!v.ok) return json({ error: v.error }, 400);
+    const precio = validarPrecio(body.precio);
+    if (!precio.ok) return json({ error: precio.error }, 400);
 
     const quien = String(reserva.requester_name ?? '').trim().split(/\s+/)[0].slice(0, 40) || 'Cliente';
     const { error } = await admin.from('reviews').insert({
@@ -84,6 +107,8 @@ serve(async (req) => {
     });
     if (error) { console.error('[particular-valorar] insert', error); return json({ error: 'No se pudo enviar' }, 500); }
 
+    // Enviar la valoración también cierra la reserva (por si no pasó por «Sí»), y apunta el precio final.
+    await cerrarReserva(admin, reserva.id, reserva.status, precio.valor);
     await admin.from('analytics_events').insert({ event_name: 'particular_valora_correo', user_id: d.u, detalle: `valora|${d.p}|${v.valor.rating}`, path: '/valorar' });
     // Aviso al admin, como el resto de reseñas pendientes.
     await fetch(`${url}/functions/v1/send-email`, {

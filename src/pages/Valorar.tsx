@@ -22,6 +22,7 @@ export default function Valorar() {
   const [llegoPuntual, setLlegoPuntual] = useState<boolean | null>(null);
   const [cumplioAcordado, setCumplioAcordado] = useState<boolean | null>(null);
   const [volveria, setVolveria] = useState<boolean | null>(null);
+  const [precio, setPrecio] = useState('');
   const [aviso, setAviso] = useState('');
 
   useEffect(() => {
@@ -32,6 +33,12 @@ export default function Valorar() {
       setEstado(data.ya ? 'ya' : 'pregunta');
     });
   }, [t]);
+
+  // «Sí»: la reserva queda cerrada ya, aunque no llegue a escribir la valoración.
+  const siContrate = async () => {
+    setEstado('formulario');
+    await supabase.functions.invoke('particular-valorar', { body: { t, accion: 'contrate' } });
+  };
 
   const noContrate = async () => {
     await supabase.functions.invoke('particular-valorar', { body: { t, accion: 'no' } });
@@ -46,7 +53,7 @@ export default function Valorar() {
     setAviso('');
     setEstado('enviando');
     const { data, error } = await supabase.functions.invoke('particular-valorar', {
-      body: { t, accion: 'enviar', rating, comment, llego_puntual: llegoPuntual, cumplio_acordado: cumplioAcordado, volveria_contratar: volveria },
+      body: { t, accion: 'enviar', rating, comment, llego_puntual: llegoPuntual, cumplio_acordado: cumplioAcordado, volveria_contratar: volveria, ...(precio.trim() ? { precio: precio.trim() } : {}) },
     });
     if (error || !data?.ok) { setAviso('No se ha podido enviar. Prueba otra vez en un momento.'); setEstado('formulario'); return; }
     setEstado(data.ya ? 'ya' : 'hecho');
@@ -75,7 +82,7 @@ export default function Valorar() {
                   <h1 className="text-xl font-black mb-1">¿Contaste con {info.nombre}?</h1>
                   {(info.oficio || info.zona) && <p className="text-sm mb-6" style={{ color: '#6B7280' }}>{[info.oficio, info.zona].filter(Boolean).join(' · ')}</p>}
                   <div className="flex flex-col gap-3 mt-6">
-                    <button type="button" onClick={() => setEstado('formulario')} className="w-full px-6 py-4 rounded-xl text-base font-black" style={primario}>
+                    <button type="button" onClick={siContrate} className="w-full px-6 py-4 rounded-xl text-base font-black" style={primario}>
                       Sí, quiero valorarlo
                     </button>
                     <button type="button" onClick={noContrate} className="w-full px-6 py-3 rounded-xl text-sm font-bold" style={secundario}>
@@ -98,6 +105,12 @@ export default function Valorar() {
                   <YesNoToggle label="¿Llegó puntual?" value={llegoPuntual} onChange={setLlegoPuntual} />
                   <YesNoToggle label="¿Cumplió lo acordado?" value={cumplioAcordado} onChange={setCumplioAcordado} />
                   <YesNoToggle label="¿Volverías a contratarlo/a?" value={volveria} onChange={setVolveria} />
+                  <label className="text-xs font-bold block mb-1.5 mt-2" style={{ color: '#333' }} htmlFor="precio">¿Cuánto pagaste al final? (opcional)</label>
+                  <div className="flex items-center gap-2 mb-3">
+                    <input id="precio" type="text" inputMode="decimal" value={precio} onChange={e => setPrecio(e.target.value)} maxLength={9}
+                      className="w-28 rounded-lg p-3 text-base" style={{ border: '1px solid #D1D5DB', color: '#111' }} />
+                    <span className="text-sm" style={{ color: '#374151' }}>€</span>
+                  </div>
                   <label className="text-xs font-bold block mb-1.5 mt-2" style={{ color: '#333' }} htmlFor="comentario">Cuéntalo en dos líneas</label>
                   <textarea id="comentario" value={comment} onChange={e => setComment(e.target.value)} rows={3} maxLength={1000}
                     className="w-full rounded-lg p-3 text-base" style={{ border: '1px solid #D1D5DB', color: '#111' }} />
