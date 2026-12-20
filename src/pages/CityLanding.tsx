@@ -23,6 +23,7 @@ import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 import BarraPedirMovil from '@/components/BarraPedirMovil';
 import EntradaAnuncio from '@/components/EntradaAnuncio';
+import { sesionDeFicha } from '@/lib/sesionFicha';
 import { esTraficoAds } from '@/lib/traficoAds';
 import { useMedirSalida } from '@/hooks/useMedirSalida';
 // Sin foto no se publica, retroactivo desde el 16 sep 2026 (ver
@@ -34,7 +35,7 @@ const gateNoPhoto = <T extends { photo_url: string | null }>(rows: T[]): T[] =>
 // Señal de frescura para motores generativos, que penalizan contenido stale.
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
-export interface Prof { id: string; display_name: string; photo_url: string | null; bio: string | null; city: string | null; role: string; score: number; slug: string; is_verified: boolean; tier?: string | null; f3dUrl?: string | null; f3dFoto?: string | null; f3dOff?: boolean | null; precioHora?: number | null; estilos?: string[] | null; }
+export interface Prof { id: string; display_name: string; photo_url: string | null; bio: string | null; city: string | null; role: string; score: number; slug: string; is_verified: boolean; tier?: string | null; f3dUrl?: string | null; f3dFoto?: string | null; f3dOff?: boolean | null; precioHora?: number | null; estilos?: string[] | null; sesion?: string | null; }
 
 
 // Durante el prerender de build (prerender-content.mjs), esta variable global
@@ -71,7 +72,7 @@ export function useCityProfessionals(ciudad: string, categorySlug: string) {
     const roles = ROLE_MAP[categorySlug] ?? ['dj'];
     // No existe columna slug en profiles — se deriva del nombre, igual que
     // hace PublicProfile.tsx al resolver /p/:slug.
-    const map = (p: any): Prof => ({ id: p.user_id, display_name: p.display_name ?? 'Profesional', photo_url: p.photo_url, bio: p.bio, city: p.zone, role: p.role, score: p.score ?? 0, slug: toSlug(p.display_name ?? p.user_id), is_verified: p.is_verified ?? false, tier: p.subscription_tier ?? null, f3dUrl: p.ficha3d_url ?? null, f3dFoto: p.ficha3d_foto ?? null, f3dOff: p.ficha3d_off, precioHora: p.hourly_rate ?? null, estilos: p.genres ?? null });
+    const map = (p: any): Prof => ({ id: p.user_id, display_name: p.display_name ?? 'Profesional', photo_url: p.photo_url, bio: p.bio, city: p.zone, role: p.role, score: p.score ?? 0, slug: toSlug(p.display_name ?? p.user_id), is_verified: p.is_verified ?? false, tier: p.subscription_tier ?? null, f3dUrl: p.ficha3d_url ?? null, f3dFoto: p.ficha3d_foto ?? null, f3dOff: p.ficha3d_off, precioHora: p.hourly_rate ?? null, estilos: p.genres ?? null, sesion: sesionDeFicha(p.audio_session_urls, p.audio_embed_url) });
     const completa = esPaginaCompleta(categorySlug, ciudad);
 
     // Match por el array `roles` ademas de por el `role` singular: un segundo

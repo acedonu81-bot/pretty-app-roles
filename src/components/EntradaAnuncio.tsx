@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { fotoOptimizada } from '@/lib/imagen';
 import { logEvent } from '@/lib/track';
 import { Ficha3dFoto } from '@/components/Ficha3d';
+import BotonSesion from '@/components/BotonSesion';
 import { ficha3dAnuncio, JONNY_ID, MARCOS_ID, ALVANY_ID } from '@/lib/ficha3d';
 
 // Primera pantalla para quien llega desde un anuncio (opción B de Daniel, 20 dic 2026):
@@ -22,6 +23,15 @@ const FUERA = ['93d516b7-fbe6-4e16-a05a-63a048d239c3', '1752cf52-ee2e-4174-acd3-
 const precio = (p?: number | null) => (p ? `${p} €/h` : 'A consultar');
 const tocaDj = (d: Dj) => { void logEvent('cta_click', location.pathname, `anuncio toca dj=${d.slug || d.id}`); };
 
+// El play va fuera del enlace a la ficha (un botón no puede ir dentro de un enlace) y encima de la foto.
+const Play = ({ d, forma }: { d: Dj; forma: string }) => d.sesion ? (
+  <div className={`absolute inset-x-0 top-0 pointer-events-none ${forma}`}>
+    <div className="pointer-events-auto" onClickCapture={() => { void logEvent('cta_click', location.pathname, `anuncio play dj=${d.slug || d.id}`); }}>
+      <BotonSesion url={d.sesion} djUserId={d.id} autor={d.display_name} foto={d.photo_url ? fotoOptimizada(d.photo_url, 100) : null} />
+    </div>
+  </div>
+) : null;
+
 const origenAnuncio = () => {
   const q = new URLSearchParams(window.location.search);
   // Lo escribe quien arme el enlace: solo letras, cifras y _.- (ni datos personales ni separadores).
@@ -29,7 +39,7 @@ const origenAnuncio = () => {
     .map(k => q.get(k)?.replace(/[^a-zA-Z0-9_.-]/g, '').slice(0, 24)).filter(Boolean).join('|') || 'sin-datos';
 };
 
-interface Dj { id: string; display_name: string; photo_url: string | null; slug: string; precioHora?: number | null; f3dOff?: boolean | null }
+interface Dj { id: string; display_name: string; photo_url: string | null; slug: string; precioHora?: number | null; f3dOff?: boolean | null; sesion?: string | null }
 
 export default function EntradaAnuncio({ ciudad, djs, onElegir }: { ciudad: string; djs: Dj[]; onElegir: (evento: string) => void }) {
   // Segundos hasta que los botones están en pantalla: si tarda, se van antes de verlos.
@@ -60,7 +70,8 @@ export default function EntradaAnuncio({ ciudad, djs, onElegir }: { ciudad: stri
             const r = ficha3dAnuncio(d.id, d.photo_url, d.f3dOff);
             const foto = <img src={fotoOptimizada(d.photo_url!, 400)} alt={d.display_name} className="w-full h-full object-cover" style={{ objectPosition: '50% 15%' }} />;
             return (
-              <a key={d.id} href={`/p/${d.slug || d.id}`} className={r ? 'f3d-carta' : undefined} onClick={() => tocaDj(d)}>
+              <div key={d.id} className="relative min-w-0">
+              <a href={`/p/${d.slug || d.id}`} className={`block ${r ? 'f3d-carta' : ''}`} onClick={() => tocaDj(d)}>
                 <div className="relative aspect-[3/4]">
                   {r ? <Ficha3dFoto r={r} nombre={d.display_name} radio={16}>{foto}</Ficha3dFoto>
                     : <div className="absolute inset-0 overflow-hidden rounded-2xl">{foto}</div>}
@@ -68,16 +79,21 @@ export default function EntradaAnuncio({ ciudad, djs, onElegir }: { ciudad: stri
                 <span className="block text-xs font-bold mt-1.5 truncate capitalize">{d.display_name}</span>
                 <span className="block text-xs font-black">{precio(d.precioHora)}</span>
               </a>
+              <Play d={d} forma="aspect-[3/4]" />
+              </div>
             );
           })}
         </div>
         <div className="flex gap-3 overflow-x-auto pb-2 mt-4">
           {resto.map(d => (
-            <a key={d.id} href={`/p/${d.slug || d.id}`} className="shrink-0 w-24" onClick={() => tocaDj(d)}>
+            <div key={d.id} className="relative shrink-0 w-24">
+            <a href={`/p/${d.slug || d.id}`} className="block" onClick={() => tocaDj(d)}>
               <img src={fotoOptimizada(d.photo_url!, 300)} alt={d.display_name} className="w-24 h-24 rounded-2xl object-cover" style={{ objectPosition: '50% 15%' }} />
               <span className="block text-xs font-bold mt-1.5 truncate">{d.display_name}</span>
               <span className="block text-xs font-black">{precio(d.precioHora)}</span>
             </a>
+            <Play d={d} forma="h-24" />
+            </div>
           ))}
         </div>
       </>)}
