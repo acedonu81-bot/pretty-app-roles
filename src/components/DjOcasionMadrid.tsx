@@ -256,6 +256,13 @@ function adaptarCiudad(o: DjOcasion, ciudad: CiudadOcasion): DjOcasion {
 const caja = { background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' };
 
 
+const COMPLEMENTOS_CUMPLE = [
+  { slug: 'animador', texto: 'Animador para el cumpleaños' },
+  { slug: 'mago', texto: 'Mago para el cumpleaños' },
+  { slug: 'catering', texto: 'Catering para el cumpleaños' },
+  { slug: 'fotografo', texto: 'Fotógrafo para el cumpleaños' },
+];
+
 export default function DjOcasionMadrid({ ocasion, ciudad = 'Madrid' }: { ocasion: string; ciudad?: CiudadOcasion }) {
   const o = ciudad === 'Madrid' ? DJ_OCASIONES[ocasion] : adaptarCiudad(DJ_OCASIONES[ocasion], ciudad);
   const slugCiudad = ciudad.toLowerCase();
@@ -445,12 +452,15 @@ export default function DjOcasionMadrid({ ocasion, ciudad = 'Madrid' }: { ocasio
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-14 sm:pb-20">
           <h2 className="text-xl sm:text-2xl font-black mb-5">También te puede servir</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {otras.map(x => (
+            {/* En cumpleaños, lo que completa la fiesta; no el DJ de boda ni el de empresa. */}
+            {o.slug === 'cumpleanos' ? COMPLEMENTOS_CUMPLE.map(x => (
+              <a key={x.slug} href={`/cumpleanos/contratar-${x.slug}`} className="p-4 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>{x.texto} →</a>
+            )) : otras.map(x => (
               <a key={x.slug} href={rutaDjOcasion(x.slug, ciudad)} className="p-4 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>{x.h1} →</a>
             ))}
             {otraCiudad && <a href={rutaDjOcasion(o.slug, otraCiudad)} className="p-4 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>{o.h1.replace(` en ${ciudad}`, '')} en {otraCiudad} →</a>}
             <a href="/blog/cuanto-cobra-un-dj-en-espana" className="p-4 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>Cuánto cobra un DJ en España →</a>
-            <a href="/plantilla-contrato-dj" className="p-4 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>Plantilla de contrato con un DJ →</a>
+            {o.slug !== 'cumpleanos' && <a href="/plantilla-contrato-dj" className="p-4 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>Plantilla de contrato con un DJ →</a>}
           </div>
         </section>
 

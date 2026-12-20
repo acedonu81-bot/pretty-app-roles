@@ -412,10 +412,10 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 style={{ background: 'rgba(212,175,55,0.12)', border: '1px solid rgba(212,175,55,0.25)', color: '#8A6D0F' }}>
                 <PartyPopper size={15} />
               </div>
-              <h3 className="text-lg font-black" style={{ color: '#111' }}>{enLinea ? 'Pide tu DJ gratis' : profesional ? `Escríbele a ${profesional.nombre}` : paso === 2 ? 'Último paso: ¿dónde te escribimos?' : '¿Qué necesitas?'}</h3>
+              <h3 className="text-lg font-black" style={{ color: '#111' }}>{enLinea ? (inicial?.service === 'DJ' ? 'Pide tu DJ gratis' : 'Pide presupuesto gratis') : profesional ? `Escríbele a ${profesional.nombre}` : paso === 2 ? 'Último paso: ¿dónde te escribimos?' : '¿Qué necesitas?'}</h3>
             </div>
             <p className="text-xs mb-4" style={{ color: '#333' }}>
-              {enLinea ? 'Te contestan los DJs que tienen la fecha libre.' : profesional ? `Paso ${paso} de 2 · Sin registrarte. Cuéntale tu fiesta y te contesta por el chat.` : `Paso ${paso} de 2 · Gratis, sin registro ni compromiso.`}
+              {enLinea ? `Te contestan ${inicial?.service === 'DJ' ? 'los DJs' : 'los profesionales'} que tienen la fecha libre.` : profesional ? `Paso ${paso} de 2 · Sin registrarte. Cuéntale tu fiesta y te contesta por el chat.` : `Paso ${paso} de 2 · Gratis, sin registro ni compromiso.`}
             </p>
 
             {/* 1. Qué necesita: botones grandes, un toque. */}
@@ -542,14 +542,14 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                     placeholder="tu@email.com" autoComplete="email" inputMode="email" className={inputCls} required />
                 </div>
               </div>
-              {!enLinea && campoWhatsApp}
+              {/* Obligatorio: nunca dentro de «Más detalles (opcional)». */}
+              {campoWhatsApp}
               {/* Presupuesto y notas son opcionales: plegados para que no se vea largo. */}
               <details className="rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.1)' }}>
                 <summary className="px-3 py-2.5 text-xs font-bold cursor-pointer select-none" style={{ color: '#222' }}>
-                  Más detalles: {enLinea ? 'WhatsApp, ' : ''}música, invitados, horario (opcional)
+                  Más detalles: música, invitados, horario (opcional)
                 </summary>
                 <div className="px-3 pb-3 space-y-3">
-              {enLinea && campoWhatsApp}
               {PIDE_MUSICA(form.service) && (
                 <div>
                   <label className={labelCls} style={{ color: '#222' }}>¿Qué música quieres? <span className="normal-case font-medium" style={{ color: '#555' }}>(hasta 3)</span></label>
