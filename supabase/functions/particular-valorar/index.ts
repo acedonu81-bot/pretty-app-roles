@@ -36,7 +36,7 @@ serve(async (req) => {
     // contraseña (caso de Carmen, 19 dic) no lo lleva y se quedaba sin poder valorar. Basta
     // la firma del enlace y la reserva de abajo (source='particular' creada por esa cuenta).
     const { data: u } = await admin.auth.admin.getUserById(d.u);
-    if (!u?.user) return json({ error: 'El enlace no es válido' }, 400);
+    if (!u?.user || d.u === d.p) return json({ error: 'El enlace no es válido' }, 400);
 
     const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
     const { data: filas } = await admin.from('flash_bookings')
