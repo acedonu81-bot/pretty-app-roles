@@ -197,8 +197,8 @@ const FilaMovil = ({ url, n, djUserId, abierta, onTocar }: { url: string; n: num
 };
 
 /**
- * En móvil la pestaña lateral y el abanico no caben en tarjetas a dos columnas (20 dic 2026): una tira dentro de
- * la tarjeta abre un panel desde abajo, a todo el ancho. Al cerrarlo deja de sonar.
+ * En móvil la pestaña lateral y el abanico no caben en tarjetas a dos columnas (20 dic 2026): una pestaña dentro de
+ * la foto abre un panel desde abajo, a todo el ancho. Al cerrarlo deja de sonar.
  */
 export const ProduccionesMovil = ({ urls, djUserId, autor }: { urls: string[]; djUserId: string; autor: string }) => {
   const [abierto, setAbierto] = useState(false);
@@ -213,7 +213,7 @@ export const ProduccionesMovil = ({ urls, djUserId, autor }: { urls: string[]; d
         void logEvent('cta_click', location.pathname, `produccion_ficha pestana dj=${djUserId}`);
         setAbierto(true);
       }}>
-        <span>MIS PRODUCCIONES</span>
+        <span>PRODUCCIONES</span>
       </button>
       <SheetContent side="bottom" className="pm-panel">
         <SheetTitle className="pm-titulo">Producciones de {autor}</SheetTitle>

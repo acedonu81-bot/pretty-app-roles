@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { ProduccionesMovil } from '@/components/FundaProducciones';
 import { supabase } from '@/integrations/supabase/client';
 import { Star, MapPin, BadgeCheck, MessageCircle, FileText, Zap, Users, Building2, Moon, Trophy } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -311,6 +312,7 @@ const ProfileCard = ({ podio, profile: p, onBook, compact, showPortfolio, onMess
         {podio && <BarraPodio set={podio} autor={p.name} />}
         {p.video && !podio && !conPlay && <VisorVideo video={p.video} nombre={p.name} />}
         {conPlay && <BotonSesion url={p.sesionUrl!} djUserId={realProfileId} autor={p.name} foto={p.photo ? fotoOptimizada(p.photo, 100) : null} />}
+        {!!p.produccionesUrls?.length && realProfileId && <ProduccionesMovil urls={p.produccionesUrls} djUserId={realProfileId} autor={p.name} />}
       </div>
 
       {!!p.produccionesUrls?.length && realProfileId && <ReproductorFicha djUserId={realProfileId} />}

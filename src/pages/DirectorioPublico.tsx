@@ -32,7 +32,7 @@ import { subirEnDirecto } from '@/lib/directo';
 import { useDirectoAhora } from '@/hooks/useDirectoAhora';
 import { videoDeFicha, conVideoPrimero } from '@/lib/videoFicha';
 import { sesionDeFicha } from '@/lib/sesionFicha';
-import FundaProducciones, { produccionesDeFicha } from '@/components/FundaProducciones';
+import FundaProducciones, { produccionesDeFicha, ProduccionesMovil } from '@/components/FundaProducciones';
 import ReproductorFicha from '@/components/ReproductorFicha';
 import { expandRole, canonicalRole, passesPhotoGate, PHOTO_GATE_OR, DJ_GENRES } from '@/lib/constants';
 import { fotoOptimizada } from '@/lib/imagen';
@@ -1041,7 +1041,7 @@ function DirectorioPublicoContenido() {
                 </>);
                 return (
                 <div key={p.user_id} className={`relative flex flex-col ${i >= visiblesMovil ? 'max-sm:hidden' : ''}${f3d ? ' f3d-carta' : ''}${conFunda ? ' sm:pl-[30px]' : ''}`}>
-                {/* En móvil la pestaña encoge las tarjetas: fuera hasta que Daniel elija formato (20 dic 2026). */}
+                {/* La funda lateral es solo de escritorio; en móvil, ProduccionesMovil dentro de la foto. */}
                 {fundaUrls.length > 0 && <div className="hidden sm:contents"><FundaProducciones urls={fundaUrls} djUserId={p.user_id} autor={p.display_name} foto={p.photo_url ? fotoOptimizada(p.photo_url, 100) : null} /></div>}
                 <div className={setsPodio.has(p.user_id) ? `podio-marco podio-m${setsPodio.get(p.user_id)!.puesto} flex-1` : 'contents'}>
                 <div className={`rounded-2xl ${f3d ? 'overflow-visible' : 'overflow-hidden'} flex flex-col flex-1 bg-white`}
@@ -1090,6 +1090,7 @@ function DirectorioPublicoContenido() {
                   {config.dbRole === 'dj' && !setsPodio.has(p.user_id) && !p.is_seed && sesionDeFicha(p.audio_session_urls, p.audio_embed_url) && (
                     <BotonSesion url={sesionDeFicha(p.audio_session_urls, p.audio_embed_url)!} djUserId={p.user_id} autor={p.display_name} foto={p.photo_url ? fotoOptimizada(p.photo_url, 100) : null} />
                   )}
+                  {fundaUrls.length > 0 && <ProduccionesMovil urls={fundaUrls} djUserId={p.user_id} autor={p.display_name} />}
                   </div>
                   {fundaUrls.length > 0 && <ReproductorFicha djUserId={p.user_id} />}
 
