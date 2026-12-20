@@ -76,4 +76,25 @@ describe('Valorar', () => {
     await waitFor(() => expect(screen.getByText('Entendido')).toBeTruthy());
     expect(invoke.mock.calls[1][1].body.accion).toBe('no');
   });
+
+  it('al valorar enseña lo que el profesional escribió de ella; antes no', async () => {
+    invoke.mockResolvedValueOnce({ data: { ok: true, nombre: 'Alvany', ya: false, suya: null }, error: null })
+      .mockResolvedValueOnce({ data: { ok: true }, error: null })
+      .mockResolvedValueOnce({ data: { ok: true, nombre: 'Alvany', suya: { rating: 5, comment: 'Una maravilla, atenta' } }, error: null });
+    abrir();
+    fireEvent.click(await screen.findByRole('button', { name: 'Sí, quiero valorarlo' }));
+    expect(screen.queryByText('Una maravilla, atenta')).toBeNull();
+    fireEvent.click(screen.getByRole('radio', { name: '5 estrellas' }));
+    for (const b of screen.getAllByRole('button', { name: 'Sí' })) fireEvent.click(b);
+    fireEvent.change(screen.getByLabelText('Cuéntalo en dos líneas'), { target: { value: 'Todo genial' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar mi valoración' }));
+    expect(await screen.findByText('Una maravilla, atenta')).toBeTruthy();
+    expect(screen.getByText('Lo que Alvany ha escrito de ti')).toBeTruthy();
+  });
+
+  it('si ya había valorado, al abrir el enlace ve lo que le escribieron', async () => {
+    invoke.mockResolvedValue({ data: { ok: true, nombre: 'Alvany', ya: true, suya: { rating: 4, comment: 'Gran clienta' } }, error: null });
+    abrir();
+    expect(await screen.findByText('Gran clienta')).toBeTruthy();
+  });
 });

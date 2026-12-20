@@ -1,5 +1,5 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { firmarAcceso, firmarRespuesta } from '../_shared/accesoParticular.ts';
+import { firmarAcceso, firmarRespuesta, firmarValoracion } from '../_shared/accesoParticular.ts';
 import { ocultarContacto } from '../_shared/ocultarContacto.ts';
 import { SMTPClient } from 'https://deno.land/x/denomailer@1.6.0/mod.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -2397,9 +2397,13 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     html: base(`
       <h2 style="font-size:20px;font-weight:900;margin:0 0 12px;line-height:1.3">Te han dejado una reseña</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.75;margin:0 0 20px">
-        Hola ${esc(d.name || '')}, <strong>${esc(d.reviewer_name)}</strong> acaba de valorar tu colaboración en XPEAK. Entra a tu panel para verla.
+        Hola ${esc(d.name || '')}, <strong>${esc(d.reviewer_name)}</strong> acaba de valorar tu colaboración en XPEAK.${d.valorar_url
+          ? ' Para ver lo que ha escrito, deja primero tu valoración: son 3 toques y no tienes que entrar en ninguna cuenta.'
+          : ' Entra a tu panel para verla.'}
       </p>
-      ${btn('Ver mi reseña →', 'https://xpeak.es/dashboard')}
+      ${d.valorar_url
+        ? btn('Valorar y ver mi reseña →', enlaceSeguro(d.valorar_url, 'https://xpeak.es'))
+        : btn('Ver mi reseña →', 'https://xpeak.es/dashboard')}
       <p style="color:#4b5563;font-size:13px;line-height:1.75;margin:20px 0 0;text-align:center">
         ¿Por qué no dejas tú también la tuya? Ayudas a que la comunidad de XPEAK siga creciendo con confianza real entre organizadores y profesionales.
       </p>
@@ -3426,6 +3430,25 @@ async function atender(req: Request): Promise<Response> {
     }
     if (!type || typeof type !== 'string') {
       return new Response(JSON.stringify({ error: 'Missing type' }), { status: 400, headers: corsHeaders });
+    }
+    // «Te han dejado una reseña» a una clienta particular (20 dic 2026): sin contraseña, el
+    // panel la deja en el login. Va su enlace firmado de /valorar: allí escribe la suya y,
+    // al enviarla, ve lo que le han puesto. Solo con el secreto interno (lo manda el trigger
+    // al aprobar la reseña) y solo si el profesional fue de verdad uno de sus contactos.
+    if (type === 'te_han_dejado_una_resena' && (isInternal || isService)
+        && typeof data?.reviewed_user_id === 'string' && typeof data?.reviewer_user_id === 'string') {
+      const adm = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '');
+      const { data: yaValoro } = await adm.from('reviews').select('id')
+        .eq('reviewer_id', data.reviewed_user_id).eq('reviewed_user_id', data.reviewer_user_id).limit(1).maybeSingle();
+      if (!yaValoro) {
+        const { data: reserva } = await adm.from('flash_bookings').select('id')
+          .eq('created_by', data.reviewed_user_id).eq('professional_user_id', data.reviewer_user_id)
+          .eq('source', 'particular').limit(1).maybeSingle();
+        if (reserva) {
+          const url = await firmarValoracion(data.reviewed_user_id, data.reviewer_user_id);
+          if (url) data.valorar_url = url;
+        }
+      }
     }
     const tmpl = TEMPLATES[type];
     if (!tmpl) return new Response(JSON.stringify({ error: `Unknown type: ${type}` }), { status: 400, headers: corsHeaders });

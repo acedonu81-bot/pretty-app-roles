@@ -36,6 +36,15 @@ async function cerrarReserva(admin: ReturnType<typeof createClient>, id: string,
   }
 }
 
+// Lo que el profesional escribió de ella (si está aprobado). Solo se enseña cuando ella ya
+// ha valorado: es la reciprocidad del aviso «te han dejado una reseña».
+async function reseñaDeElProfesional(admin: ReturnType<typeof createClient>, userId: string, proId: string) {
+  const { data } = await admin.from('reviews').select('rating, comment')
+    .eq('reviewer_id', proId).eq('reviewed_user_id', userId).eq('approved', true)
+    .order('created_at', { ascending: false }).limit(1).maybeSingle();
+  return data ? { rating: data.rating as number, comment: data.comment as string } : null;
+}
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (req.method !== 'POST') return json({ error: 'Método no permitido' }, 405);
@@ -72,7 +81,8 @@ serve(async (req) => {
       .eq('reviewer_id', d.u).eq('reviewed_user_id', d.p).limit(1).maybeSingle();
 
     if (body.accion === 'ver') {
-      return json({ ok: true, nombre, foto: pro.photo_url, oficio: pro.specialty, zona: pro.zone, ya: !!previa });
+      return json({ ok: true, nombre, foto: pro.photo_url, oficio: pro.specialty, zona: pro.zone, ya: !!previa,
+        suya: previa ? await reseñaDeElProfesional(admin, d.u, d.p) : null });
     }
     if (body.accion === 'no') {
       await admin.from('analytics_events').insert({ event_name: 'particular_valora_correo', user_id: d.u, detalle: `no|${d.p}`, path: '/valorar' });
@@ -84,7 +94,7 @@ serve(async (req) => {
       return json({ ok: true });
     }
     if (body.accion !== 'enviar') return json({ error: 'Acción no válida' }, 400);
-    if (previa) return json({ ok: true, ya: true });
+    if (previa) return json({ ok: true, ya: true, suya: await reseñaDeElProfesional(admin, d.u, d.p) });
 
     const v = validarValoracion(body);
     if (!v.ok) return json({ error: v.error }, 400);
@@ -120,7 +130,7 @@ serve(async (req) => {
       } }),
     }).catch(err => console.warn('[particular-valorar] aviso admin', err));
 
-    return json({ ok: true, nombre });
+    return json({ ok: true, nombre, suya: await reseñaDeElProfesional(admin, d.u, d.p) });
   } catch (err) {
     console.error('[particular-valorar]', err);
     return json({ error: 'Error' }, 500);

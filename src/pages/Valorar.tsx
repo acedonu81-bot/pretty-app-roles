@@ -10,7 +10,8 @@ import { YesNoToggle } from '@/components/ReviewQuestions';
  * (POST), para que un antivirus que abra el enlace no valore por el cliente. La reseña
  * entra sin aprobar: pasa por moderación como todas.
  */
-type Info = { nombre: string; foto?: string | null; oficio?: string | null; zona?: string | null; ya: boolean };
+type Suya = { rating: number; comment: string };
+type Info = { nombre: string; foto?: string | null; oficio?: string | null; zona?: string | null; ya: boolean; suya?: Suya | null };
 type Estado = 'cargando' | 'pregunta' | 'formulario' | 'enviando' | 'hecho' | 'no' | 'ya' | 'error';
 
 export default function Valorar() {
@@ -23,6 +24,7 @@ export default function Valorar() {
   const [cumplioAcordado, setCumplioAcordado] = useState<boolean | null>(null);
   const [volveria, setVolveria] = useState<boolean | null>(null);
   const [precio, setPrecio] = useState('');
+  const [suya, setSuya] = useState<Suya | null>(null);
   const [aviso, setAviso] = useState('');
 
   useEffect(() => {
@@ -30,6 +32,7 @@ export default function Valorar() {
     supabase.functions.invoke('particular-valorar', { body: { t, accion: 'ver' } }).then(({ data, error }) => {
       if (error || !data?.ok) { setEstado('error'); return; }
       setInfo(data as Info);
+      setSuya((data as Info).suya ?? null);
       setEstado(data.ya ? 'ya' : 'pregunta');
     });
   }, [t]);
@@ -56,6 +59,7 @@ export default function Valorar() {
       body: { t, accion: 'enviar', rating, comment, llego_puntual: llegoPuntual, cumplio_acordado: cumplioAcordado, volveria_contratar: volveria, ...(precio.trim() ? { precio: precio.trim() } : {}) },
     });
     if (error || !data?.ok) { setAviso('No se ha podido enviar. Prueba otra vez en un momento.'); setEstado('formulario'); return; }
+    setSuya(data.suya ?? null);
     setEstado(data.ya ? 'ya' : 'hecho');
   };
 
@@ -127,12 +131,26 @@ export default function Valorar() {
             <div>
               <h1 className="text-xl font-black mb-3">Gracias por valorar</h1>
               <p className="text-sm" style={{ color: '#374151' }}>La revisamos y se publicará en la ficha de {info?.nombre ?? 'el profesional'}.</p>
+              {suya && (
+                <div className="mt-6 rounded-xl p-4 text-left" style={{ background: '#FBF3DD', border: '1px solid #E8D9A6' }}>
+                  <p className="text-xs font-bold mb-1" style={{ color: '#8B6A00' }}>Lo que {info?.nombre ?? 'el profesional'} ha escrito de ti</p>
+                  <p className="text-sm mb-1" aria-label={`${suya.rating} de 5`} style={{ color: '#B8941E' }}>{'★'.repeat(suya.rating)}{'☆'.repeat(5 - suya.rating)}</p>
+                  <p className="text-sm" style={{ color: '#374151' }}>{suya.comment}</p>
+                </div>
+              )}
             </div>
           )}
           {estado === 'ya' && (
             <div>
               <h1 className="text-xl font-black mb-3">Ya lo has valorado</h1>
               <p className="text-sm" style={{ color: '#374151' }}>Gracias, tu valoración de {info?.nombre ?? 'el profesional'} ya está registrada.</p>
+              {suya && (
+                <div className="mt-6 rounded-xl p-4 text-left" style={{ background: '#FBF3DD', border: '1px solid #E8D9A6' }}>
+                  <p className="text-xs font-bold mb-1" style={{ color: '#8B6A00' }}>Lo que {info?.nombre ?? 'el profesional'} ha escrito de ti</p>
+                  <p className="text-sm mb-1" aria-label={`${suya.rating} de 5`} style={{ color: '#B8941E' }}>{'★'.repeat(suya.rating)}{'☆'.repeat(5 - suya.rating)}</p>
+                  <p className="text-sm" style={{ color: '#374151' }}>{suya.comment}</p>
+                </div>
+              )}
             </div>
           )}
           {estado === 'no' && (
