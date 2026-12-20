@@ -8,6 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { AFFILIATE_CATALOG, resolveAffiliateKey } from '@/lib/affiliate';
 import { agruparInstalacionesPwa, type EventoPwa } from '@/lib/pwaInstalaciones';
 import SolicitudesSinTerminar from './SolicitudesSinTerminar';
+import InterruptorTimbreDj from './InterruptorTimbreDj';
 
 /**
  * Analítica propia de XPEAK, leída de la base de datos del proyecto.
@@ -377,6 +378,7 @@ export default function AdminAnalytics() {
 
   return (
     <div>
+      <div className="mb-4"><InterruptorTimbreDj /></div>
       {/* Rango + refrescar */}
       <div className="flex items-center gap-2 mb-4 flex-wrap">
         {/* "Hoy" solo afecta a la tarjeta "Usuarios" (única migrada a
