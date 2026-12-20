@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ChevronRight, ExternalLink, RotateCcw } from 'lucide-react';
 import { detectProductionType, buildProductionEmbedSrc, PRODUCTION_PLATFORM_LABEL, type ProductionType } from '@/lib/productions';
 import { parseStreamUrl } from '@/lib/streaming';
+import { logEvent } from '@/lib/track';
 import { abrirProduccion, cerrarProduccion, useProduccionActiva } from '@/components/ReproductorFicha';
 import { useReproductorConcurso } from '@/components/concurso/ReproductorConcurso';
 
@@ -97,6 +98,8 @@ const Fila = ({ url, n, idx, desplaza, djUserId, autor }: FilaProps) => {
     if (sonando) { cerrarProduccion(); return; }
     if (!embedSrc) return;
     cerrarBarra(); // nunca suenan dos a la vez
+    // Medición de la Ficha XDS de producciones (Death Line 10 ene 2027): cuántos pulsan una producción y de qué plataforma.
+    void logEvent('cta_click', location.pathname, `produccion_ficha play plat=${tipo} dj=${djUserId}`);
     abrirProduccion({ djUserId, url, titulo, plataforma: etiqueta, embed: embedSrc.replace('mute=1', 'mute=0'), alto: ALTO[tipo] ?? 112, img: car.img });
   };
   if (suena) {
@@ -129,7 +132,7 @@ const FundaProducciones = ({ urls, djUserId, autor }: { urls: string[]; djUserId
   if (urls.length === 0) return null;
   return (
     <div ref={ref} className={`funda${abierta ? ' funda-abierta' : ''}`}>
-      <button type="button" className="funda-tab" aria-expanded={abierta} aria-label={`Producciones de ${autor}`} onClick={() => setAbierta(a => !a)}>
+      <button type="button" className="funda-tab" aria-expanded={abierta} aria-label={`Producciones de ${autor}`} onClick={() => { if (!abierta) void logEvent('cta_click', location.pathname, `produccion_ficha pestana dj=${djUserId}`); setAbierta(a => !a); }}>
         <span className="funda-tx">MIS PRODUCCIONES</span>
       </button>
       {abierta && (() => {
