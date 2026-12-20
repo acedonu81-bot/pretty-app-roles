@@ -45,6 +45,11 @@ verify_jwt = false
 # da paso la firma HMAC propia (firmarRespuesta en _shared/accesoParticular.ts).
 verify_jwt = false
 
+[functions.particular-valorar]
+# Valoración del particular desde el correo del día después, sin sesión: da paso la
+# firma HMAC propia (firmarValoracion en _shared/accesoParticular.ts).
+verify_jwt = false
+
 [functions.stripe-webhook]
 # Lo llama Stripe directamente, sin sesión de usuario. Lo que da paso es la
 # firma del evento (STRIPE_WEBHOOK_SECRET), comprobada en la propia función.

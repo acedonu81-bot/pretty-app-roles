@@ -485,6 +485,8 @@ const ROUTES = [
       + '<button type="button" disabled style="width:100%;padding:1rem 1.5rem;border:0;border-radius:0.75rem;font:inherit;font-size:1rem;line-height:1.5rem;font-weight:900;background:#D4AF37;color:#111;opacity:0.6">Cargando…</button>') },
   { path: '/responder', title: 'Responder | XPEAK', desc: 'Responde al profesional que ha contestado a tu solicitud en XPEAK.', ogTitle: 'Responder | XPEAK', ogDesc: 'Responde al profesional que ha contestado a tu solicitud en XPEAK.', ogType: 'website',
     bodyHtml: cuerpoPaginaCorreo('<p style="margin:0;font-size:0.875rem;line-height:1.25rem;color:#374151">Cargando…</p>') },
+  { path: '/valorar', title: 'Valorar | XPEAK', desc: 'Valora al profesional que contrataste para tu fiesta en XPEAK.', ogTitle: 'Valorar | XPEAK', ogDesc: 'Valora al profesional que contrataste para tu fiesta en XPEAK.', ogType: 'website',
+    bodyHtml: cuerpoPaginaCorreo('<p style="margin:0;font-size:0.875rem;line-height:1.25rem;color:#374151">Cargando…</p>') },
   { path: '/confirmar-evento', title: 'Confirmar evento | XPEAK', desc: 'Confirma que un profesional trabajó en tu evento.', ogTitle: 'Confirmar evento | XPEAK', ogDesc: 'Confirma que un profesional trabajó en tu evento.', ogType: 'website' },
   { path: '/acuerdo-cerrado', title: '¿Se cerró el acuerdo? | XPEAK', desc: 'Cuéntanos si se cerró el acuerdo de tu evento.', ogTitle: '¿Se cerró el acuerdo? | XPEAK', ogDesc: 'Cuéntanos si se cerró el acuerdo de tu evento.', ogType: 'website' },
 
