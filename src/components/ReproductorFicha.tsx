@@ -31,6 +31,14 @@ const ReproductorFicha = ({ djUserId }: { djUserId: string }) => {
   const { sesion } = useReproductorConcurso();
 
   useEffect(() => { if (mia) setUltima(mia); }, [mia]);
+  // El resorte (rebote) solo al abrir; al saltar de una producción a otra el alto cambia con una curva suave.
+  const [recien, setRecien] = useState(false);
+  useEffect(() => {
+    if (!mia) { setRecien(false); return; }
+    setRecien(true);
+    const t = window.setTimeout(() => setRecien(false), 650);
+    return () => window.clearTimeout(t);
+  }, [!!mia]); // eslint-disable-line react-hooks/exhaustive-deps
   // Si arranca otra cosa en la barra de abajo, esta se cierra: nunca suenan dos a la vez.
   useEffect(() => { if (sesion && mia) cerrarProduccion(); }, [sesion]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -47,18 +55,20 @@ const ReproductorFicha = ({ djUserId }: { djUserId: string }) => {
   const p = mia ?? ultima;
   const H = p ? altoTotal(p.alto) : 0;
   return (
-    <div ref={raiz} className={`rf${mia ? ' rf-abierto' : ''}`} style={{ height: mia ? H : 0 }} role="region" aria-label="Reproductor de producciones" aria-hidden={!mia}>
+    <div ref={raiz} className={`rf${mia ? (recien ? ' rf-abierto' : ' rf-asentado') : ''}`} style={{ height: mia ? H : 0 }} role="region" aria-label="Reproductor de producciones" aria-hidden={!mia}>
       {p && (
         <div className="rf-in" style={{ height: H }}>
-          <div className="rf-cab">
+          <div className="rf-cab" key={p.url}>
             {p.img ? <img src={p.img} alt="" className="rf-cover" /> : <span className="rf-cover rf-cover-vacio" />}
             <span className="rf-tit"><b>{p.titulo}</b><span>{p.plataforma}</span></span>
             <button type="button" className="rf-x" onClick={cerrarProduccion} aria-label="Cerrar el reproductor" tabIndex={mia ? 0 : -1}><X size={15} strokeWidth={3} /></button>
           </div>
-          {mia && (
-            <iframe key={mia.url} title={`Reproductor: ${mia.titulo}`} src={mia.embed} className="rf-frame" style={{ height: mia.alto }}
-              allow="autoplay *; encrypted-media *; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
-          )}
+          <div className="rf-slot" style={{ height: mia ? mia.alto : p.alto }}>
+            {mia && (
+              <iframe key={mia.url} title={`Reproductor: ${mia.titulo}`} src={mia.embed} className="rf-frame"
+                allow="autoplay *; encrypted-media *; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+            )}
+          </div>
         </div>
       )}
     </div>

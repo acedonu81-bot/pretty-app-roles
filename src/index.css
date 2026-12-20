@@ -842,7 +842,11 @@ html.app-instalada .clay-tab-alerta {
 /* Reproductor compacto dentro de la ficha: el hueco crece con un resorte y empuja el resto de la ficha. */
 .rf { overflow: hidden; background: linear-gradient(180deg, #FFFDF7, #FBF3DD); border-top: 0 solid #D4AF37; transition: height .35s cubic-bezier(.4, 0, .6, 1); }
 .rf-abierto { border-top-width: 2px; transition: height .52s cubic-bezier(.34, 1.56, .64, 1); }
+.rf-asentado { border-top-width: 2px; transition: height .45s cubic-bezier(.4, 0, .2, 1); }
 .rf-in { padding: 0 8px 8px; }
+.rf-slot { overflow: hidden; border-radius: 12px; background: #FBF3DD; transition: height .45s cubic-bezier(.4, 0, .2, 1); }
+.rf-cab { animation: rf-fundido .35s ease both; }
+@keyframes rf-fundido { from { opacity: 0; } to { opacity: 1; } }
 .rf-cab { height: 40px; display: flex; align-items: center; gap: 8px; }
 .rf-cover { width: 28px; height: 28px; border-radius: 8px; object-fit: cover; flex: none; }
 .rf-cover-vacio { background: linear-gradient(135deg, #FFE27A, #F4B400); }
@@ -851,5 +855,5 @@ html.app-instalada .clay-tab-alerta {
 .rf-tit span { font-size: 10.5px; font-weight: 700; color: #8B6A00; }
 .rf-x { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #8a8373; background: #fff; box-shadow: inset 0 0 0 1.5px #E8DDB8; cursor: pointer; transition: background .2s, color .2s; }
 .rf-x:hover, .rf-x:focus-visible { background: #1a1208; color: #FFE27A; }
-.rf-frame { display: block; width: 100%; border: 0; border-radius: 12px; background: #000; }
-@media (prefers-reduced-motion: reduce) { .rf, .rf-abierto { transition: none; } }
+.rf-frame { display: block; width: 100%; height: 100%; border: 0; border-radius: 12px; background: #000; animation: rf-fundido .45s ease both; }
+@media (prefers-reduced-motion: reduce) { .rf, .rf-abierto, .rf-asentado, .rf-slot { transition: none; } .rf-cab, .rf-frame { animation: none; } }
