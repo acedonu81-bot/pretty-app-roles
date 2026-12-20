@@ -84,8 +84,6 @@ export default function BlogMaquillajeMarbella() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/precio-azafatas-marbella', cat: 'Marbella', title: 'Precio azafatas para eventos en Marbella: guía 2026' },
-                  { href: '/blog/maquillaje-eventos-malaga', cat: 'Costa del Sol', title: 'Precio maquilladora para eventos en Málaga: guía 2026' },
                   { href: '/blog/maquillaje-nupcial-precio-guia', cat: 'Bodas', title: 'Maquillaje nupcial: precios y guía 2026' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>

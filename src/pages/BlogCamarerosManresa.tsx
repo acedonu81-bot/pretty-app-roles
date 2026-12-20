@@ -84,7 +84,6 @@ export default function BlogCamarerosManresa() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/camareros-eventos-terrassa', cat: 'Vallès', title: 'Precio camareros para eventos en Terrassa: guía 2026' },
                   { href: '/blog/cuantos-camareros-necesito-para-mi-boda', cat: 'Bodas', title: 'Cuántos camareros necesito para mi boda' },
                   { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
                 ].map(link => (
