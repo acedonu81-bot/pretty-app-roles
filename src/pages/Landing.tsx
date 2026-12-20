@@ -161,7 +161,7 @@ const EV = {
   boda: { label: 'Boda', color: '#c084fc', border: 'rgba(192,132,252,0.3)', img: pxImg(1024993), href: '/bodas' },
   cumple: { label: 'Cumpleaños', color: '#fb923c', border: 'rgba(251,146,60,0.3)', img: pxImg(1405528), href: '/directorio/animador' },
   cumpleInfantil: { label: 'Cumple infantil', color: '#fb923c', border: 'rgba(251,146,60,0.3)', img: pxImg(1857157), href: '/cumpleanos/contratar-animador' },
-  cumpleAdulto: { label: 'Cumpleaños', color: '#f472b6', border: 'rgba(244,114,182,0.3)', img: pxImg(7180617), href: '/cumpleanos/contratar-dj' },
+  cumpleAdulto: { label: 'Cumpleaños', color: '#f472b6', border: 'rgba(244,114,182,0.3)', img: pxImg(7180617), href: '/cumpleanos' },
   fiestaCasa: { label: 'Fiesta en casa', color: '#D4AF37', border: 'rgba(212,175,55,0.3)', img: pxImg(5778899), href: '/fiesta-privada/contratar-dj' },
   corporativo: { label: 'Corporativo', color: '#60a5fa', border: 'rgba(96,165,250,0.3)', img: pxImg(3184418), href: '/directorio/staff' },
   comunion: { label: 'Comunión', color: '#34d399', border: 'rgba(52,211,153,0.3)', img: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&q=80&auto=format&fit=crop', href: '/directorio/fotografo' },
