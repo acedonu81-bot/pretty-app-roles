@@ -45,9 +45,9 @@ export function useSesionFicha({ url, djUserId, autor, titulo, foto }: SesionDeF
   const sonando = activa && (!alternar || sonandoReal);
   const accion = !sonando ? 'Escuchar' : alternar ? 'Pausar' : 'Parar';
 
-  const alPulsar = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
+  const alPulsar = (e?: React.MouseEvent) => {
+    e?.preventDefault();
+    e?.stopPropagation();
     if (!mia) { toast.error('La sesión aún se está cargando. Prueba otra vez.'); return; }
     if (!activa) reproducir(mia);
     else if (alternar) alternar();

@@ -1400,7 +1400,7 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
             )}
           </div>
           {(profile.role === 'dj') && <div id="ps-audio"><AudioUpload legacyEmbedUrl={profile.audio_embed_url} onMigrated={() => profile.updateField({ audio_embed_url: null })} /></div>}
-          {(profile.role === 'dj') && <ProductionsUpload />}
+          {(profile.role === 'dj' || profile.role === 'grupo-musical') && <ProductionsUpload />}
           {profile.role !== 'dj' && profile.role !== 'empresario' && <div id="ps-portfolio"><PortfolioUpload /></div>}
           {profile.role !== 'empresario' && <TrayectoriaEditor />}
 
