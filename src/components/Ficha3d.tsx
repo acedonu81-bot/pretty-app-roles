@@ -27,6 +27,8 @@ export function Ficha3dRecorte({ src, nombre }: { src: string; nombre: string })
  * Activa la ficha: con ratón, al pasar por encima (y sigue al puntero); en el móvil, cuando la
  * tarjeta queda en el centro de la pantalla, con un balanceo suave. Sin "reducir movimiento" no hace nada.
  */
+let fichasMovidas = 0;
+
 export function useFicha3dActiva(ref: RefObject<HTMLElement>, activa: boolean) {
   useEffect(() => {
     const el = ref.current;
@@ -57,9 +59,13 @@ export function useFicha3dActiva(ref: RefObject<HTMLElement>, activa: boolean) {
       return () => { el.removeEventListener('pointerenter', entrar); el.removeEventListener('pointermove', mover); el.removeEventListener('pointerleave', apagar); };
     }
 
+    // Cada ficha con su desfase y su ritmo: con el mismo reloj se balanceaban las tres a la vez, como un bloque.
+    const n = fichasMovidas++;
+    const fase = n * 2100, ritmo = 1 + (n % 3) * 0.17;
     let raf = 0;
     const balancear = (t: number) => {
-      poner(0.5 + Math.sin(t / 900) * 0.35, 0.35 + Math.cos(t / 1100) * 0.2, 0.5);
+      const s = t * ritmo + fase;
+      poner(0.5 + Math.sin(s / 900) * 0.35, 0.35 + Math.cos(s / 1100) * 0.2, 0.5);
       raf = requestAnimationFrame(balancear);
     };
     const io = new IntersectionObserver(([e]) => {
