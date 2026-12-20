@@ -486,13 +486,23 @@ function fechaEvento(iso?: string | null): string | null {
   return new Date(a, m - 1, d).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }).replace('.', '');
 }
 
-const communityReviewsPromise: Promise<{ data: any[] | null }> = homeDataPromise.then(h => h?.reviews
+/* Las reseñas ya no salen del archivo del build: /api/resenas las sirve desde la CDN con
+   5 minutos de caché, así que una reseña aprobada aparece en la portada sin desplegar.
+   Si falla, se usa el archivo del build y, si tampoco está, la consulta en vivo. */
+const reseñasVivasPromise: Promise<any[] | null> = typeof window === 'undefined'
+  ? Promise.resolve(null)
+  : fetch('/api/resenas').then(r => { if (!r.ok) throw new Error('sin api'); return r.json(); })
+      .then(j => (Array.isArray(j?.reviews) ? j.reviews : null)).catch(() => null);
+
+const communityReviewsPromise: Promise<{ data: any[] | null }> = reseñasVivasPromise.then(vivas => vivas
+  ? { data: vivas }
+  : homeDataPromise.then(h => h?.reviews
   ? { data: h.reviews }
   : supabase.from('reviews')
       .select('id, reviewer_name, reviewer_role, reviewer_avatar, comment, rating, event_type, event_date')
       // event_date = fecha de la reserva real en XPEAK; si no consta, la
       // tarjeta sale sin esa línea (todas las aprobadas son reales, 3 nov 2026).
-      .eq('approved', true).order('created_at', { ascending: false }).limit(30));
+      .eq('approved', true).order('created_at', { ascending: false }).limit(30)));
 
 const freshRolesPromise: Promise<{ data: any[] | null }> = homeDataPromise.then(h => {
   if (h?.freshRoles) {

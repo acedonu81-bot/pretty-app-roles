@@ -283,7 +283,7 @@ const PublicProfile = () => {
     if (!entera) ajustarFotoCaptura(img);
   }, []);
   const [audioEmbed, setAudioEmbed] = useState<ReturnType<typeof parseStreamUrl>>(null);
-  const [seoReviews, setSeoReviews] = useState<{ rating: number }[]>([]);
+  const [seoReviews, setSeoReviews] = useState<{ rating: number; comment?: string | null; reviewer_name?: string | null; created_at?: string | null }[]>([]);
   const [weeklyViews, setWeeklyViews] = useState<number | null>(null);
   // Los <video> nativos no se coordinan entre sí — sin esto, dar al play de
   // un clip mientras otro ya suena los deja sonando ambos a la vez.
@@ -338,7 +338,8 @@ const PublicProfile = () => {
       .then(({ data }) => {
         setSbProfile(data ?? null);
         if (data?.user_id) {
-          supabase.from('reviews').select('rating').eq('reviewed_user_id', data.user_id).eq('approved', true)
+          supabase.from('reviews').select('rating, comment, reviewer_name, created_at').eq('reviewed_user_id', data.user_id).eq('approved', true)
+            .order('created_at', { ascending: false })
             .then(({ data: rev }) => setSeoReviews(rev ?? []));
         }
         if (isUUID && data?.display_name) {
@@ -833,6 +834,16 @@ const PublicProfile = () => {
             ].filter(Boolean);
             return sameAs.length ? { sameAs } : {};
           })(),
+          ...(seoReviews.some((r) => (r.comment ?? '').trim().length > 4) ? {
+            // Reseñas individuales (20 dic 2026): además de la media, las 5 últimas con texto.
+            "review": seoReviews.filter((r) => (r.comment ?? '').trim().length > 4).slice(0, 5).map((r) => ({
+              "@type": "Review",
+              "author": { "@type": "Person", "name": (r.reviewer_name ?? 'Cliente').trim() || 'Cliente' },
+              ...(r.created_at ? { "datePublished": r.created_at.slice(0, 10) } : {}),
+              "reviewBody": (r.comment ?? '').trim(),
+              "reviewRating": { "@type": "Rating", "ratingValue": r.rating, "bestRating": "5", "worstRating": "1" },
+            })),
+          } : {}),
           ...(seoReviews.length > 0 ? {
             "aggregateRating": {
               "@type": "AggregateRating",
