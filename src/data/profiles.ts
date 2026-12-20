@@ -1,6 +1,8 @@
 export interface Profile {
   /** Sesión que se escucha desde la ficha (solo DJs). */
   sesionUrl?: string | null;
+  /** Producciones reproducibles de DJs y grupos (pestaña «Mis producciones»). */
+  produccionesUrls?: string[];
   /** Vídeo que se ve desde la ficha (grupos). */
   video?: import('@/lib/videoFicha').VideoFicha | null;
   id: number;

@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Crown, Users, Globe, Zap } from 'lucide-react';
 import { Profile } from '@/data/profiles';
 import ProfileCard from '@/components/dashboard/ProfileCard';
+import FundaProducciones, { produccionesDeFicha } from '@/components/FundaProducciones';
 import CheckoutModal from '@/components/dashboard/CheckoutModal';
 import NightlifeSelect from '@/components/ui/NightlifeSelect';
 import OffersWidget from '@/components/dashboard/OffersWidget';
@@ -102,7 +103,7 @@ export async function fetchDirectoryProfiles(role: string, roles: string[] | und
   ].join(',');
   let query = supabase
     .from('profiles')
-    .select('id, user_id, display_name, photo_url, zone, region, hourly_rate, specialty, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, genres, rental_equipment, audio_embed_url, audio_session_urls, portfolio_urls, bio, languages, tiktok, facebook, instagram, category, is_verified, is_flash_active, priority_badge_until, score, role, roles, seeking_dance_partner, dance_level, dance_role, created_at, experience_level, show_new_badge, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km, bio_video_url, video_session_urls')
+    .select('id, user_id, display_name, photo_url, zone, region, hourly_rate, specialty, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, genres, rental_equipment, audio_embed_url, audio_session_urls, production_urls, portfolio_urls, bio, languages, tiktok, facebook, instagram, category, is_verified, is_flash_active, priority_badge_until, score, role, roles, seeking_dance_partner, dance_level, dance_role, created_at, experience_level, show_new_badge, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km, bio_video_url, video_session_urls')
     .or(orFilter)
     // Excluye empresarios que tengan este oficio en `roles` por dato legacy o
     // error de alta — buscan y contratan, no les contratan (caso real: MAGIG
@@ -203,6 +204,7 @@ export async function fetchDirectoryProfiles(role: string, roles: string[] | und
       id: row.id,
       userId: row.user_id,
       sesionUrl: sesionDeFicha(row.audio_session_urls, row.audio_embed_url),
+      produccionesUrls: produccionesDeFicha((row as { production_urls?: string[] | null }).production_urls),
       video: videoDeFicha(row.bio_video_url, row.video_session_urls),
       name: row.display_name || 'Sin nombre',
       role: (row as { role?: string }).role as Profile['role'] ?? role as Profile['role'],
@@ -424,6 +426,18 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
     if (error && error.code !== '23505') { setLeadStatus('error'); return; }
     void logEvent('lead_busqueda_sin_resultados', location.pathname, q);
     setLeadStatus('success');
+  };
+
+  // DJs y grupos: la pestaña «Mis producciones» cuelga a la izquierda de la tarjeta, como en el directorio público.
+  // Todas las tarjetas reservan el hueco para que no bailen.
+  const conFunda = (clave: string | number, p: Profile, tarjeta: JSX.Element) => {
+    if (role !== 'dj' && role !== 'grupo-musical') return tarjeta;
+    return (
+      <div key={clave} className="relative flex flex-col pl-[30px]">
+        {!!p.produccionesUrls?.length && p.userId && <FundaProducciones urls={p.produccionesUrls} djUserId={p.userId} autor={p.name} />}
+        {tarjeta}
+      </div>
+    );
   };
 
   const gridClass = (wideCards
@@ -785,9 +799,9 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
                 {b.perfiles.length > 0 ? (
                   <div className={gridClass}>
                     {b.perfiles.map(p => (
-                      <ProfileCard key={`${b.titulo}-${p.id}`} profile={p} showPortfolio={wideCards} onMessage={onMessage}
+                      conFunda(`${b.titulo}-${p.id}`, p, <ProfileCard key={`${b.titulo}-${p.id}`} profile={p} showPortfolio={wideCards} onMessage={onMessage}
                         onNavigateSubscription={() => onNavigate?.('subscription')} onViewProfile={onViewProfile}
-                        eventosConfirmados={p.userId ? confirmados[p.userId] : undefined} />
+                        eventosConfirmados={p.userId ? confirmados[p.userId] : undefined} />)
                     ))}
                   </div>
                 ) : (
@@ -806,9 +820,9 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
               onNavigateSubscription={() => onNavigate?.('subscription')} onViewProfile={onViewProfile}
                         eventosConfirmados={p.userId ? confirmados[p.userId] : undefined} />
           );
-          return set ? (
+          return conFunda(p.id, p, set ? (
             <div key={p.id} className={`podio-marco podio-m${set.puesto}`}>{tarjeta}</div>
-          ) : tarjeta;
+          ) : tarjeta);
         })}
       </div>
       )}
