@@ -1803,7 +1803,7 @@ try {
   const anonKey = env.SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY;
   if (supabaseUrl && anonKey) {
     const res = await fetch(
-      `${supabaseUrl}/rest/v1/profiles?select=user_id,display_name,zone,role,specialty,bio,photo_url,id,is_verified,updated_at,created_at,portfolio_urls,hourly_rate,genres,bio_video_url,video_session_urls,audio_session_urls&role=neq.empresario&is_seed=eq.false&or=(is_public.is.null,is_public.eq.true)&order=updated_at.desc&limit=1000`,
+      `${supabaseUrl}/rest/v1/profiles?select=user_id,display_name,zone,role,specialty,bio,photo_url,id,is_verified,updated_at,created_at,portfolio_urls,hourly_rate,genres,bio_video_url,video_session_urls,audio_session_urls,experience_level&role=neq.empresario&is_seed=eq.false&or=(is_public.is.null,is_public.eq.true)&order=updated_at.desc&limit=1000`,
       { headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` } }
     );
     // Posts públicos de la ficha (fan_tier IS NULL = no exclusivo de Fan Club)
@@ -1834,6 +1834,7 @@ try {
     {
       const profiles = await res.json();
       const usedSlugs = new Set();
+      const djsDirectorio = [];
       let profileCount = 0;
       for (const p of profiles) {
         if (!p.user_id || p.user_id.startsWith('11111111-')) continue;
@@ -1844,6 +1845,8 @@ try {
         if (slug && usedSlugs.has(slug) && p.zone) slug = `${slug}-${toSlug(p.zone)}`;
         if (!slug || usedSlugs.has(slug)) slug = p.user_id;
         usedSlugs.add(slug);
+        // Lista del directorio de DJs (20 dic 2026): mismos que ve /directorio/dj, sin la Cantera.
+        if (p.role === 'dj' && p.experience_level !== 'emergente') djsDirectorio.push({ slug, nombre: p.display_name.trim(), foto: p.photo_url && urlHttps(p.photo_url) ? p.photo_url : null });
 
         const routePath = `/p/${slug}`;
         if (existingPaths.has(routePath)) continue;
@@ -2007,6 +2010,24 @@ try {
         profileCount++;
       }
       console.log(`  → ${profileCount} perfiles reales con meta tags únicos`);
+      // ItemList de /directorio/dj (20 dic 2026): hasta 30 DJs reales con su ficha, para que Google
+      // vea la lista en el HTML y no solo las migas de pan. Sin datos inventados: solo nombre, URL y foto.
+      const rutaDirDj = ROUTES.find(r => r.path === '/directorio/dj');
+      if (rutaDirDj && djsDirectorio.length >= 3 && !rutaDirDj.jsonLd) {
+        rutaDirDj.jsonLd = {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'DJs para eventos en España',
+          numberOfItems: djsDirectorio.length,
+          itemListElement: djsDirectorio.slice(0, 30).map((d, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            url: `https://xpeak.es/p/${d.slug}`,
+            name: d.nombre,
+            ...(d.foto ? { image: d.foto } : {}),
+          })),
+        };
+      }
     }
   } else {
     console.warn('  ⚠ Sin credenciales Supabase en .env: se omite el prerender de /p/');
