@@ -24,6 +24,7 @@ import { Ficha3dFondo, Ficha3dRecorte, estiloFicha3d, useFicha3dActiva } from '@
 import BarraPodio from '@/components/BarraPodio';
 import BotonSesion from '@/components/BotonSesion';
 import ReproductorFicha from '@/components/ReproductorFicha';
+import { ProduccionesMovil } from '@/components/FundaProducciones';
 import VisorVideo from '@/components/VisorVideo';
 import type { PuestoPodio } from '@/hooks/usePodioSets';
 
@@ -314,6 +315,7 @@ const ProfileCard = ({ podio, profile: p, onBook, compact, showPortfolio, onMess
       </div>
 
       {!!p.produccionesUrls?.length && realProfileId && <ReproductorFicha djUserId={realProfileId} />}
+      {!!p.produccionesUrls?.length && realProfileId && <ProduccionesMovil urls={p.produccionesUrls} djUserId={realProfileId} autor={p.name} />}
 
       {/* Name + info below photo — mobile only */}
       <div className="px-3 pt-2 sm:hidden">

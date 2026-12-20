@@ -4,6 +4,7 @@ import { detectProductionType, buildProductionEmbedSrc, PRODUCTION_PLATFORM_LABE
 import { parseStreamUrl } from '@/lib/streaming';
 import { logEvent } from '@/lib/track';
 import { abrirProduccion, cerrarProduccion, useProduccionActiva } from '@/components/ReproductorFicha';
+import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import { useReproductorConcurso } from '@/components/concurso/ReproductorConcurso';
 
 // Pestaña vertical "MIS PRODUCCIONES" (foil irisado, como la Ficha 3D) en el borde izquierdo de la ficha del
@@ -63,17 +64,22 @@ const useCaratula = (url: string, tipo: ProductionType): Caratula => {
 };
 
 
-interface FilaProps { url: string; n: number; idx: number; desplaza: boolean; djUserId: string; autor: string }
-
-const Fila = ({ url, n, idx, desplaza, djUserId, autor }: FilaProps) => {
-  const tipo = detectProductionType(url)!;
-  const etiqueta = PRODUCTION_PLATFORM_LABEL[tipo];
+/** Reproductor incrustable de una producción en una ficha, o null si solo se puede abrir su enlace. */
+const embedDeFicha = (url: string, tipo: ProductionType): string | null => {
   // Sonará dentro de la ficha si hay reproductor incrustable (streaming.ts o el de cada plataforma en productions.ts).
   // Reproductores propios de cada plataforma primero (compactos); YouTube, Spotify y Mixcloud, los de streaming.ts.
   // Un álbum de Apple Music no cabe en una ficha estrecha (su botón de play queda 300 px más abajo): enlace; las canciones (?i=) suenan.
   const propio = ['soundcloud', 'deezer', 'beatport', 'apple_music'].includes(tipo);
   const appleAlbum = tipo === 'apple_music' && !(() => { try { return new URL(url).searchParams.get('i'); } catch { return null; } })();
-  const embedSrc = appleAlbum ? null : propio ? buildProductionEmbedSrc(url, tipo) : (parseStreamUrl(url)?.embedUrl || buildProductionEmbedSrc(url, tipo));
+  return appleAlbum ? null : propio ? buildProductionEmbedSrc(url, tipo) : (parseStreamUrl(url)?.embedUrl || buildProductionEmbedSrc(url, tipo));
+};
+
+interface FilaProps { url: string; n: number; idx: number; desplaza: boolean; djUserId: string; autor: string }
+
+const Fila = ({ url, n, idx, desplaza, djUserId, autor }: FilaProps) => {
+  const tipo = detectProductionType(url)!;
+  const etiqueta = PRODUCTION_PLATFORM_LABEL[tipo];
+  const embedSrc = embedDeFicha(url, tipo);
   const suena = !!embedSrc;
   // Solo se enlaza http(s), aunque el detector ya lo exige: no depende de él.
   const href = (() => { try { const u = new URL(url); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : null; } catch { return null; } })();
@@ -161,3 +167,61 @@ const FundaProducciones = ({ urls, djUserId, autor }: { urls: string[]; djUserId
 };
 
 export default FundaProducciones;
+
+/** Fila del panel móvil: carátula, título y, al tocarla, el reproductor a todo el ancho. */
+const FilaMovil = ({ url, n, djUserId, abierta, onTocar }: { url: string; n: number; djUserId: string; abierta: boolean; onTocar: () => void }) => {
+  const tipo = detectProductionType(url)!;
+  const etiqueta = PRODUCTION_PLATFORM_LABEL[tipo];
+  const embedSrc = embedDeFicha(url, tipo);
+  const car = useCaratula(url, tipo);
+  const contenido = (
+    <>
+      {car.img ? <img src={car.img} alt="" className="pm-caratula" /> : <span className="pm-caratula" style={{ background: GRADIENTE[tipo] }} />}
+      <span className="pm-nom"><b>{car.titulo || `Producción ${n}`}</b><span><Logo tipo={tipo} />{etiqueta}</span></span>
+      {!embedSrc && <ExternalLink size={16} className="shrink-0" aria-hidden />}
+    </>
+  );
+  if (!embedSrc) return <a href={url} target="_blank" rel="noopener noreferrer" className="pm-fila">{contenido}</a>;
+  return (
+    <div className={`pm-item${abierta ? ' pm-item-on' : ''}`}>
+      <button type="button" className="pm-fila" aria-expanded={abierta} onClick={() => {
+        if (!abierta) void logEvent('cta_click', location.pathname, `produccion_ficha play plat=${tipo} dj=${djUserId}`);
+        onTocar();
+      }}>{contenido}</button>
+      {abierta && (
+        <iframe title={`Reproductor: ${car.titulo || etiqueta}`} src={embedSrc.replace('mute=1', 'mute=0')} className="pm-frame" style={{ height: tipo === 'spotify' ? 152 : ALTO[tipo] ?? 200 }}
+          allow="autoplay *; encrypted-media *; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+      )}
+    </div>
+  );
+};
+
+/**
+ * En móvil la pestaña lateral y el abanico no caben en tarjetas a dos columnas (20 dic 2026): una tira dentro de
+ * la tarjeta abre un panel desde abajo, a todo el ancho. Al cerrarlo deja de sonar.
+ */
+export const ProduccionesMovil = ({ urls, djUserId, autor }: { urls: string[]; djUserId: string; autor: string }) => {
+  const [abierto, setAbierto] = useState(false);
+  const [sonando, setSonando] = useState<string | null>(null);
+  const { cerrar: cerrarBarra } = useReproductorConcurso();
+  if (urls.length === 0) return null;
+  return (
+    <Sheet open={abierto} onOpenChange={v => { setAbierto(v); if (!v) setSonando(null); }}>
+      <button type="button" className="pm-tira sm:hidden" aria-label={`Producciones de ${autor}`} onClick={e => {
+        e.stopPropagation();
+        cerrarProduccion();
+        void logEvent('cta_click', location.pathname, `produccion_ficha pestana dj=${djUserId}`);
+        setAbierto(true);
+      }}>
+        <span>MIS PRODUCCIONES</span>
+      </button>
+      <SheetContent side="bottom" className="pm-panel">
+        <SheetTitle className="pm-titulo">Producciones de {autor}</SheetTitle>
+        <div className="pm-lista">
+          {urls.map((u, i) => <FilaMovil key={u} url={u} n={i + 1} djUserId={djUserId} abierta={sonando === u}
+            onTocar={() => { cerrarBarra(); setSonando(s => (s === u ? null : u)); }} />)}
+        </div>
+      </SheetContent>
+    </Sheet>
+  );
+};

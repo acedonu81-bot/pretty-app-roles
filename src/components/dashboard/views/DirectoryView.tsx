@@ -433,8 +433,8 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
   const conFunda = (clave: string | number, p: Profile, tarjeta: JSX.Element) => {
     if (role !== 'dj' && role !== 'grupo-musical') return tarjeta;
     return (
-      <div key={clave} className="relative flex flex-col pl-[30px]">
-        {!!p.produccionesUrls?.length && p.userId && <FundaProducciones urls={p.produccionesUrls} djUserId={p.userId} autor={p.name} />}
+      <div key={clave} className="relative flex flex-col sm:pl-[30px]">
+        {!!p.produccionesUrls?.length && p.userId && <div className="hidden sm:contents"><FundaProducciones urls={p.produccionesUrls} djUserId={p.userId} autor={p.name} /></div>}
         {tarjeta}
       </div>
     );
