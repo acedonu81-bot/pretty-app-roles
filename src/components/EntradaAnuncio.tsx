@@ -15,8 +15,9 @@ const OPCIONES = [
 // Qué anuncio trae a la persona, con los parámetros que ponga la campaña (nunca el fbclid).
 const origenAnuncio = () => {
   const q = new URLSearchParams(window.location.search);
-  return ['utm_campaign', 'utm_content', 'utm_term', 'placement']
-    .map(k => q.get(k)?.slice(0, 40)).filter(Boolean).join('|') || 'sin-datos';
+  // Lo escribe quien arme el enlace: solo letras, cifras y _.- (ni datos personales ni separadores).
+  return ['utm_campaign', 'utm_content', 'placement']
+    .map(k => q.get(k)?.replace(/[^a-zA-Z0-9_.-]/g, '').slice(0, 24)).filter(Boolean).join('|') || 'sin-datos';
 };
 
 interface Dj { id: string; display_name: string; photo_url: string | null; slug: string; precioHora?: number | null }
