@@ -476,6 +476,10 @@ const ROUTES = [
   // prerender caía en el catch-all 404 de vercel.json, restando puntos de
   // SpamAssassin en cada email enviado (detectado el 21 sep vía mail-tester).
   { path: '/baja-emails', title: 'Baja de emails | XPEAK', desc: 'Cancela la suscripción a los correos de XPEAK.', ogTitle: 'Baja de emails | XPEAK', ogDesc: 'Cancela la suscripción a los correos de XPEAK.', ogType: 'website' },
+  // Landing de captación de DJs para Google Ads (20 dic 2026). Sin esta entrada responde 404
+  // (ver /descubrir) y Google Ads rechaza los anuncios cuyo destino devuelve 404. Lleva noindex
+  // desde la propia página (Helmet) y no está en el sitemap.
+  { path: '/para-djs', title: 'Recibe solicitudes de eventos como DJ en Madrid y Barcelona | XPEAK', desc: 'Crea tu ficha de DJ gratis, enseña tus sesiones y recibe solicitudes de cumpleaños, bodas y fiestas en Madrid y Barcelona. Sin permanencia.', ogTitle: 'Recibe solicitudes de eventos como DJ | XPEAK', ogDesc: 'Crea tu ficha de DJ, enseña tus sesiones y recibe solicitudes en Madrid y Barcelona. Sin permanencia.', ogType: 'website' },
   { path: '/pedir', title: 'Pide DJ o animación gratis | XPEAK', desc: 'DJs y animación para tu fiesta. Gratis y sin registro.', ogTitle: 'Pide DJ o animación gratis | XPEAK', ogDesc: 'DJs y animación para tu fiesta. Gratis y sin registro.', ogType: 'website' },
   { path: '/solicitud-confirmada', title: 'Solicitud confirmada | XPEAK', desc: 'Confirma tu solicitud a los profesionales de XPEAK.', ogTitle: 'Solicitud confirmada | XPEAK', ogDesc: 'Confirma tu solicitud a los profesionales de XPEAK.', ogType: 'website',
     bodyHtml: cuerpoPaginaCorreo('<p style="margin:0;font-size:0.875rem;line-height:1.25rem;color:#374151">Enviando tu solicitud…</p>') },
