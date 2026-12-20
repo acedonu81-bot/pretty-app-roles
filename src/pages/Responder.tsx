@@ -18,6 +18,7 @@ export default function Responder() {
   const esResuelto = params.get('r') === 'resuelto';
   const [info, setInfo] = useState<Info | null>(null);
   const [estado, setEstado] = useState<'cargando' | 'listo' | 'enviando' | 'hecho' | 'error'>('cargando');
+  const [motivoEnviado, setMotivoEnviado] = useState(false);
   const [resuelto, setResuelto] = useState<'pregunta' | 'enviando' | 'hecho' | 'error'>('pregunta');
 
   const cerrar = async () => {
@@ -43,6 +44,19 @@ export default function Responder() {
     setInfo(prev => prev ? { ...prev, ya: data.ya, chat: data.chat ?? prev.chat } : prev);
     setEstado('hecho');
   };
+
+  // Tras "No, gracias": un toque para saber por qué (18 dic 2026). Es opcional y no se le dice al profesional.
+  const enviarMotivo = async (motivo: string) => {
+    setMotivoEnviado(true);
+    await supabase.functions.invoke('particular-responder', { body: { t, accion: 'motivo', motivo } }).catch(() => undefined);
+  };
+  const MOTIVOS: [string, string][] = [
+    ['ya_tengo', 'Ya tengo DJ'],
+    ['precio', 'Es más de lo que quería pagar'],
+    ['cambio_planes', 'He cambiado de planes o de fecha'],
+    ['no_convence', 'No me convenció'],
+    ['otro', 'Otro motivo'],
+  ];
 
   const verChat = info?.chat && /^https:\/\/xpeak\.es\/acceso\?t=/.test(info.chat) ? info.chat : '/auth?acceso=1';
   const primario = { background: '#D4AF37', color: '#111' };
@@ -119,6 +133,23 @@ export default function Responder() {
                   ? 'Te escribirá con el presupuesto. Puedes seguir la conversación desde tus mensajes.'
                   : `Le hemos dicho a ${info.nombre} que de momento no lo necesitas.`}
               </p>
+              {info.ya === 'no' && (
+                <div className="mb-8 text-left">
+                  {motivoEnviado ? (
+                    <p className="text-sm text-center font-bold" style={{ color: '#374151' }}>Gracias, nos ayuda a mejorar.</p>
+                  ) : (
+                    <>
+                      <p className="text-sm font-bold mb-3 text-center" style={{ color: '#111' }}>¿Nos cuentas por qué? Un toque y listo</p>
+                      <div className="flex flex-col gap-2">
+                        {MOTIVOS.map(([k, texto]) => (
+                          <button key={k} type="button" onClick={() => enviarMotivo(k)}
+                            className="w-full px-4 py-3 rounded-xl text-sm font-bold" style={secundario}>{texto}</button>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
               <a href={verChat} className="inline-block w-full px-6 py-4 rounded-xl text-base font-black" style={primario}>
                 Ver la conversación
               </a>

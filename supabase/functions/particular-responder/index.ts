@@ -14,6 +14,7 @@ const json = (body: unknown, status = 200) =>
 //   { t, accion: 'ver' }                    → quién le ha contestado
 //   { t, accion: 'responder', r: 'si'|'no' } → deja el mensaje en el chat
 //   { t, accion: 'resuelto' }               → cierra su solicitud y avisa a los profesionales
+//   { t, accion: 'motivo', motivo }         → por qué dijo "No, gracias" (18 dic 2026): solo se mide
 // Desde la comparativa (30 nov 2026, ficha XDS 81,7) el profesional puede no
 // haberle escrito aún: si no hay conversación, se abre al responder.
 // El mensaje sale como el propio particular (es su respuesta) y el profesional
@@ -24,11 +25,13 @@ export const TEXTOS = {
   no: 'Gracias por contestar. De momento no lo necesito.',
 } as const;
 
+export const MOTIVOS_NO = ['ya_tengo', 'precio', 'cambio_planes', 'no_convence', 'otro'];
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (req.method !== 'POST') return json({ error: 'Método no permitido' }, 405);
   try {
-    const { t, accion, r } = await req.json();
+    const { t, accion, r, motivo } = await req.json();
     const d = typeof t === 'string' ? await leerRespuesta(t) : null;
     if (!d) return json({ error: 'El enlace ha caducado' }, 400);
 
@@ -40,6 +43,13 @@ serve(async (req) => {
     if (u?.user?.user_metadata?.particular !== 'true') return json({ error: 'El enlace no es válido' }, 400);
 
     if (accion === 'resuelto') return await resolver(admin, d.u);
+    // Por qué no (un toque tras "No, gracias"). No se le dice al profesional: es para
+    // aprender, no para presionar. detalle = motivo_no|<motivo>|<profesional>.
+    if (accion === 'motivo') {
+      if (typeof motivo !== 'string' || !MOTIVOS_NO.includes(motivo)) return json({ error: 'Motivo no válido' }, 400);
+      await admin.from('analytics_events').insert({ event_name: 'particular_responde_correo', user_id: d.u, detalle: `motivo_no|${motivo}|${d.p}`, path: '/responder' });
+      return json({ ok: true });
+    }
 
     const { data: pro } = await admin.from('profiles').select('display_name, photo_url, specialty, zone')
       .eq('user_id', d.p).order('is_primary', { ascending: false }).limit(1).maybeSingle();
