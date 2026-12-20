@@ -29,10 +29,11 @@ interface DjReal {
 const euros = (n: number) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(n);
 const plan = (id: 'starter' | 'business') => subscriptionPlans.find(p => p.id === id)!;
 
-// Zulo Creativo, Jonny, Alvany Music, DJ Suburbia (Madrid) y Martí Calle (Barcelona).
+// Jonny, Alvany Music, Daniel Torrez, DJ Suburbia (Madrid) y Martí Calle (Barcelona).
+// Zulo Creativo y DJ Vizard fuera a petición de Daniel (20 dic 2026).
 const CURADOS = [
-  'ab1f4291-68d7-40e7-bde4-9b652151f061', 'f6ca257b-237b-4ad9-91bd-11dae9e3283e',
-  'f131e147-b001-47d6-b2ca-7ad28badac20', '704dbf4e-b376-4841-84b8-2fe62c9dd499', '3d2ee8e4-a000-45ab-80f2-e8f345441891',
+  'f6ca257b-237b-4ad9-91bd-11dae9e3283e', 'f131e147-b001-47d6-b2ca-7ad28badac20',
+  '8570ba10-5e38-4a4a-a934-849bbe30924b', '704dbf4e-b376-4841-84b8-2fe62c9dd499', '3d2ee8e4-a000-45ab-80f2-e8f345441891',
 ];
 
 async function fetchDjs(): Promise<DjReal[]> {
