@@ -22,6 +22,7 @@ import { precioValido, usePrecioReal, esPreguntaPrecio, respuestaPrecio, valorPr
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 import BarraPedirMovil from '@/components/BarraPedirMovil';
+import EntradaAnuncio from '@/components/EntradaAnuncio';
 import { esTraficoAds } from '@/lib/traficoAds';
 import { useMedirSalida } from '@/hooks/useMedirSalida';
 // Sin foto no se publica, retroactivo desde el 16 sep 2026 (ver
@@ -920,6 +921,7 @@ export default function CityLanding() {
   const dirPropio = pathname.split('/')[1]?.replace('contratar-', '') ?? 'dj';
   const dirSlug = useDirectorioConInventario(dirPropio === 'peluqueria' ? 'maquillaje' : dirPropio);
   const [pedir, setPedir] = useState(false);
+  const [eventoAnuncio, setEventoAnuncio] = useState('');
   // Auditoría de Ads (5 dic 2026): con tráfico de pago no se ofrecen salidas que no
   // sean pedir; y de los 34 DJs se enseñan 9 hasta que la persona pide ver más
   // (con todos, entre el botón de arriba y el siguiente había 17.000 px en el móvil).
@@ -1008,6 +1010,7 @@ export default function CityLanding() {
   // resueltos, así que el HTML servido al crawler lleva el robots correcto.
   const esIbiza = cityData.slug === 'ibiza';
   const conFoto = completa && cityData.slug === 'madrid';
+  const entradaAnuncio = ads && conFoto;
   const hasInventory = professionals.length > 0;
   const intro = (
           <p className="text-sm sm:text-lg mb-8 max-w-2xl leading-relaxed" style={{ color: '#4b5563' }}>
@@ -1067,9 +1070,9 @@ export default function CityLanding() {
         </nav>
 
         {esIbiza && <PortadaIbiza titulo={h1} />}
-        {conFoto && <PortadaFiesta>{h1}</PortadaFiesta>}
+        {conFoto && !entradaAnuncio && <PortadaFiesta>{h1}</PortadaFiesta>}
 
-        <section className={`max-w-5xl mx-auto px-4 sm:px-6 ${esIbiza ? 'pt-4 pb-6' : conFoto ? 'relative z-10 -mt-5 pb-12 sm:pb-16' : 'pt-10 sm:pt-14 pb-12 sm:pb-16'}`}>
+        <section className={`max-w-5xl mx-auto px-4 sm:px-6 ${esIbiza ? 'pt-4 pb-6' : entradaAnuncio ? 'pb-10' : conFoto ? 'relative z-10 -mt-5 pb-12 sm:pb-16' : 'pt-10 sm:pt-14 pb-12 sm:pb-16'}`}>
           {!esIbiza && !conFoto && (<>
           <div className="flex items-center gap-2 mb-4">
             <MapPin size={14} style={{ color: '#8B6A00' }} />
@@ -1080,7 +1083,8 @@ export default function CityLanding() {
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">{h1}</h1>
           </>)}
           {!conFoto && intro}
-          {completa && (
+          {entradaAnuncio && <EntradaAnuncio ciudad={cityData.ciudad} djs={professionals} onElegir={ev => { setEventoAnuncio(ev); setPedir(true); }} />}
+          {completa && !entradaAnuncio && (
             <div className="mb-3">
               <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: cityData.ciudad }} />
               {conFoto && <div className="mt-6">{intro}</div>}
@@ -1305,7 +1309,7 @@ export default function CityLanding() {
       {completa && !pedir && <BarraPedirMovil texto={`Pide DJ en ${cityData.ciudad}`} onPedir={() => setPedir(true)} />}
       {pedir && (
         <Suspense fallback={null}>
-          <ParticularRequestModal onClose={() => setPedir(false)} inicial={{ service: 'DJ', location: cityData.ciudad }} />
+          <ParticularRequestModal onClose={() => { setPedir(false); setEventoAnuncio(''); }} inicial={{ service: 'DJ', location: cityData.ciudad, eventType: eventoAnuncio || undefined }} />
         </Suspense>
       )}
     </>
