@@ -465,6 +465,25 @@ for (const { routePath, file, routePattern, roleSlug: occRoleSlug } of routes) {
         doc = doc.replace('</head>', `<script type="application/ld+json">${speakable}</script>\n</head>`);
       }
     }
+    // ItemList de /directorio/dj (20 dic 2026): sale del propio HTML ya renderizado, así que
+    // lleva las mismas fichas y en el mismo orden que ve el visitante (podio, Luceral,
+    // destacados), sin duplicar esa lógica aquí. Solo nombre, enlace y foto reales.
+    if (routePath === '/directorio/dj' && !doc.includes('"@type":"ItemList"')) {
+      const decod = (t) => t.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+      const vistos = new Set();
+      const items = [];
+      const re = /<a href="\/p\/([^"]+)" class="block relative aspect-card-photo[^>]*>[\s\S]*?<img src="([^"]+)" alt="([^"]*)"/g;
+      let m;
+      while ((m = re.exec(doc)) && items.length < 30) {
+        if (vistos.has(m[1]) || !m[3].trim()) continue;
+        vistos.add(m[1]);
+        items.push({ '@type': 'ListItem', position: items.length + 1, url: `https://xpeak.es/p/${decod(m[1])}`, name: decod(m[3]).trim(), image: decod(m[2]) });
+      }
+      if (items.length >= 3) {
+        const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'DJs para eventos en España', numberOfItems: items.length, itemListElement: items });
+        doc = doc.replace('</head>', `<script type="application/ld+json">${ld}</script>\n</head>`);
+      }
+    }
     fs.writeFileSync(htmlFile, doc);
     ok++;
   } catch (e) {
