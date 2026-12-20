@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { fotoOptimizada } from '@/lib/imagen';
 import { logEvent } from '@/lib/track';
 
@@ -11,9 +12,20 @@ const OPCIONES = [
   { texto: 'Cena de empresa', evento: 'Cena de empresa' },
 ];
 
+// Qué anuncio trae a la persona, con los parámetros que ponga la campaña (nunca el fbclid).
+const origenAnuncio = () => {
+  const q = new URLSearchParams(window.location.search);
+  return ['utm_campaign', 'utm_content', 'utm_term', 'placement']
+    .map(k => q.get(k)?.slice(0, 40)).filter(Boolean).join('|') || 'sin-datos';
+};
+
 interface Dj { id: string; display_name: string; photo_url: string | null; slug: string; precioHora?: number | null }
 
 export default function EntradaAnuncio({ ciudad, djs, onElegir }: { ciudad: string; djs: Dj[]; onElegir: (evento: string) => void }) {
+  // Segundos hasta que los botones están en pantalla: si tarda, se van antes de verlos.
+  useEffect(() => {
+    void logEvent('cta_click', location.pathname, `anuncio visto carga=${Math.round(performance.now() / 100) / 10} de=${origenAnuncio()}`);
+  }, []);
   return (
     <div className="pt-2">
       <h1 className="text-3xl font-black tracking-tight leading-tight">¿Qué celebras?</h1>
@@ -31,7 +43,8 @@ export default function EntradaAnuncio({ ciudad, djs, onElegir }: { ciudad: stri
         <h2 className="text-base font-black mt-6 mb-3">Algunos DJs de {ciudad}</h2>
         <div className="flex gap-3 overflow-x-auto pb-2">
           {djs.filter(d => d.photo_url).slice(0, 8).map(d => (
-            <a key={d.id} href={`/p/${d.slug || d.id}`} className="shrink-0 w-28">
+            <a key={d.id} href={`/p/${d.slug || d.id}`} className="shrink-0 w-28"
+              onClick={() => { void logEvent('cta_click', location.pathname, `anuncio toca dj=${d.slug || d.id}`); }}>
               <img src={fotoOptimizada(d.photo_url!, 300)} alt={d.display_name} className="w-28 h-28 rounded-2xl object-cover" style={{ objectPosition: '50% 15%' }} />
               <span className="block text-xs font-bold mt-1.5 truncate">{d.display_name}</span>
               <span className="block text-xs font-black">{d.precioHora ? `${d.precioHora} €/h` : 'A consultar'}</span>
