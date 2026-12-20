@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { logEvent } from '@/lib/track';
 import { esTraficoAds } from '@/lib/traficoAds';
@@ -101,6 +102,22 @@ const AgenteVoz = () => {
     return () => window.clearInterval(iv);
   }, [cookiesElegidas]);
   const conv = useRef<Conversation | null>(null);
+  // DJ Madrid desde anuncio (20 dic 2026): el muñeco va en la cabecera de la página, en el hueco
+  // que deja CityLanding; abajo tapaba las fichas de los DJs.
+  const enCabecera = ruta === '/contratar-dj/madrid' && esTraficoAds();
+  const [hueco, setHueco] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    setHueco(null);
+    if (!enCabecera) return;
+    let vueltas = 0;
+    // La página carga aparte: el hueco puede tardar en existir.
+    const iv = window.setInterval(() => {
+      const el = document.getElementById('xpeaky-cabecera');
+      if (el) setHueco(el);
+      if (el || ++vueltas > 100) window.clearInterval(iv);
+    }, 100);
+    return () => window.clearInterval(iv);
+  }, [enCabecera]);
   const arrancando = useRef(false);
 
   const colgar = useCallback(async () => {
@@ -203,6 +220,45 @@ const AgenteVoz = () => {
 
   const enLlamada = estado === 'escuchando' || estado === 'hablando';
 
+  const boton = !enLlamada && estado !== 'conectando' && (
+        <button
+          type="button"
+          onClick={() => { void empezar(); }}
+          // 80 px en el móvil (antes 112): tapaba botones del contenido.
+          className={enCabecera ? 'flex items-center gap-1.5 active:scale-95' : 'relative h-20 w-20 sm:h-28 sm:w-28 transition-transform hover:scale-[1.05] active:scale-95'}
+          style={enCabecera ? undefined : { filter: 'drop-shadow(0 6px 10px rgba(0,0,0,.22))' }}
+          aria-label={`${BOTON[tema] ?? '¿Te ayudo con tu fiesta?'} Habla con Xpeaky, el asistente de voz de XPEAK`}
+          title={BOTON[tema] ?? '¿Te ayudo con tu fiesta?'}
+        >
+          {/* Solo el muñeco, sin círculo (decisión de Daniel, 6 dic 2026).
+              Vídeo con transparencia: Safari/iPhone solo la entiende en HEVC
+              (.mov) y Chrome/Android en VP9 (.webm); Chrome con HEVC por
+              hardware lo pintaría con fondo negro, por eso se elige por UA. */}
+          {/* La foto se oculta cuando el vídeo arranca: con fondo transparente
+              se verían los dos a la vez (Xpeaky doble). */}
+          <span className={enCabecera ? 'relative block h-12 w-12 shrink-0' : 'contents'}>
+          <img
+            src="/xpeaky/xpeaky.png" alt="" width={112} height={112}
+            className="h-full w-full object-contain"
+            style={{ opacity: videoEnMarcha ? 0 : 1 }}
+          />
+          {conVideo && (
+            <video
+              src={esWebKit() ? '/xpeaky/xpeaky-saludo-hevc.mov' : '/xpeaky/xpeaky-saludo.webm'}
+              autoPlay muted loop playsInline preload="auto"
+              aria-hidden="true"
+              // Invisible hasta que de verdad se reproduce: con ahorro de
+              // batería iOS no arranca vídeos solos y pondría su botón de play.
+              onPlaying={() => setVideoEnMarcha(true)}
+              className="absolute inset-0 h-full w-full object-contain transition-opacity duration-200"
+              style={{ opacity: videoEnMarcha ? 1 : 0 }}
+            />
+          )}
+          </span>
+          {enCabecera && <span className="text-xs font-bold leading-tight text-left" style={{ color: '#8B6A00' }}>Pídelo<br />hablando</span>}
+        </button>
+  );
+
   return (
     <div
       className="fixed z-[60] left-3 sm:left-5 flex flex-col items-start gap-2"
@@ -279,7 +335,7 @@ const AgenteVoz = () => {
         </div>
       )}
 
-      {!enLlamada && estado !== 'conectando' && saludo && (
+      {!enCabecera && !enLlamada && estado !== 'conectando' && saludo && (
         <button
           type="button"
           onClick={() => { setSaludo(false); void empezar(); }}
@@ -290,41 +346,8 @@ const AgenteVoz = () => {
         </button>
       )}
 
-      {!enLlamada && estado !== 'conectando' && (
-        <button
-          type="button"
-          onClick={() => { void empezar(); }}
-          // 80 px en el móvil (antes 112): tapaba botones del contenido.
-          className="relative h-20 w-20 sm:h-28 sm:w-28 transition-transform hover:scale-[1.05] active:scale-95"
-          style={{ filter: 'drop-shadow(0 6px 10px rgba(0,0,0,.22))' }}
-          aria-label={`${BOTON[tema] ?? '¿Te ayudo con tu fiesta?'} Habla con Xpeaky, el asistente de voz de XPEAK`}
-          title={BOTON[tema] ?? '¿Te ayudo con tu fiesta?'}
-        >
-          {/* Solo el muñeco, sin círculo (decisión de Daniel, 6 dic 2026).
-              Vídeo con transparencia: Safari/iPhone solo la entiende en HEVC
-              (.mov) y Chrome/Android en VP9 (.webm); Chrome con HEVC por
-              hardware lo pintaría con fondo negro, por eso se elige por UA. */}
-          {/* La foto se oculta cuando el vídeo arranca: con fondo transparente
-              se verían los dos a la vez (Xpeaky doble). */}
-          <img
-            src="/xpeaky/xpeaky.png" alt="" width={112} height={112}
-            className="h-full w-full object-contain"
-            style={{ opacity: videoEnMarcha ? 0 : 1 }}
-          />
-          {conVideo && (
-            <video
-              src={esWebKit() ? '/xpeaky/xpeaky-saludo-hevc.mov' : '/xpeaky/xpeaky-saludo.webm'}
-              autoPlay muted loop playsInline preload="auto"
-              aria-hidden="true"
-              // Invisible hasta que de verdad se reproduce: con ahorro de
-              // batería iOS no arranca vídeos solos y pondría su botón de play.
-              onPlaying={() => setVideoEnMarcha(true)}
-              className="absolute inset-0 h-full w-full object-contain transition-opacity duration-200"
-              style={{ opacity: videoEnMarcha ? 1 : 0 }}
-            />
-          )}
-        </button>
-      )}
+      {!enCabecera && boton}
+      {enCabecera && hueco && createPortal(boton, hueco)}
     </div>
   );
 };
