@@ -32,7 +32,7 @@ serve(async (req) => {
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
   const admin = createClient(supabaseUrl, serviceKey);
 
-  // Antes que las reseñas: esas salen pronto si no hubo eventos hace 3 días.
+  // Antes que las reseñas: esas salen pronto si no hubo eventos ayer.
   const postFiesta = await preguntarDiaDespues(admin, supabaseUrl, serviceKey);
 
   const targetDate = new Date(Date.now() - 24 * 60 * 60 * 1000);

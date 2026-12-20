@@ -32,8 +32,11 @@ serve(async (req) => {
     const service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
     const admin = createClient(url, service);
 
+    // Sin exigir user_metadata.particular (19 dic 2026): un cliente que se registró con
+    // contraseña (caso de Carmen, 19 dic) no lo lleva y se quedaba sin poder valorar. Basta
+    // la firma del enlace y la reserva de abajo (source='particular' creada por esa cuenta).
     const { data: u } = await admin.auth.admin.getUserById(d.u);
-    if (u?.user?.user_metadata?.particular !== 'true') return json({ error: 'El enlace no es válido' }, 400);
+    if (!u?.user) return json({ error: 'El enlace no es válido' }, 400);
 
     const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
     const { data: filas } = await admin.from('flash_bookings')
