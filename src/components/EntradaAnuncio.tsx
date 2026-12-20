@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { fotoOptimizada } from '@/lib/imagen';
 import { logEvent } from '@/lib/track';
+import { Ficha3dFoto } from '@/components/Ficha3d';
+import { RECORTES_3D, JONNY_ID, MARCOS_ID, ALVANY_ID } from '@/lib/ficha3d';
 
 // Primera pantalla para quien llega desde un anuncio (opción B de Daniel, 20 dic 2026):
 // quien venía de Facebook se iba en 2 segundos al encontrarse un formulario entero.
@@ -13,6 +15,13 @@ const OPCIONES = [
 ];
 
 // Qué anuncio trae a la persona, con los parámetros que ponga la campaña (nunca el fbclid).
+// Elegidos por Daniel (20 dic 2026): en esta pantalla salen en 3D aunque no sean Premium.
+const EN_3D = [JONNY_ID, MARCOS_ID, ALVANY_ID];
+const FUERA = ['93d516b7-fbe6-4e16-a05a-63a048d239c3', '1752cf52-ee2e-4174-acd3-df844e033d71']; // DJ Vizard y SAAD
+
+const precio = (p?: number | null) => (p ? `${p} €/h` : 'A consultar');
+const tocaDj = (d: Dj) => { void logEvent('cta_click', location.pathname, `anuncio toca dj=${d.slug || d.id}`); };
+
 const origenAnuncio = () => {
   const q = new URLSearchParams(window.location.search);
   // Lo escribe quien arme el enlace: solo letras, cifras y _.- (ni datos personales ni separadores).
@@ -27,6 +36,9 @@ export default function EntradaAnuncio({ ciudad, djs, onElegir }: { ciudad: stri
   useEffect(() => {
     void logEvent('cta_click', location.pathname, `anuncio visto carga=${Math.round(performance.now() / 100) / 10} de=${origenAnuncio()}`);
   }, []);
+  const conFoto = djs.filter(d => d.photo_url);
+  const tresD = EN_3D.flatMap(id => conFoto.filter(d => d.id === id));
+  const resto = conFoto.filter(d => !EN_3D.includes(d.id) && !FUERA.includes(d.id)).slice(0, 6);
   return (
     <div className="pt-2">
       <h1 className="text-3xl font-black tracking-tight leading-tight">¿Qué celebras?</h1>
@@ -41,14 +53,30 @@ export default function EntradaAnuncio({ ciudad, djs, onElegir }: { ciudad: stri
         ))}
       </div>
       {djs.length > 0 && (<>
-        <h2 className="text-base font-black mt-6 mb-3">Algunos DJs de {ciudad}</h2>
-        <div className="flex gap-3 overflow-x-auto pb-2">
-          {djs.filter(d => d.photo_url).slice(0, 8).map(d => (
-            <a key={d.id} href={`/p/${d.slug || d.id}`} className="shrink-0 w-28"
-              onClick={() => { void logEvent('cta_click', location.pathname, `anuncio toca dj=${d.slug || d.id}`); }}>
-              <img src={fotoOptimizada(d.photo_url!, 300)} alt={d.display_name} className="w-28 h-28 rounded-2xl object-cover" style={{ objectPosition: '50% 15%' }} />
+        <h2 className="text-base font-black mt-6 mb-5">Para tu fiesta, música de todo tipo</h2>
+        <div className="grid grid-cols-3 gap-2 max-w-md">
+          {tresD.map(d => {
+            // El recorte solo vale para la foto de la que salió: si la cambia, sale la foto normal.
+            const r = d.photo_url?.includes(RECORTES_3D[d.id].foto) ? RECORTES_3D[d.id] : null;
+            const foto = <img src={fotoOptimizada(d.photo_url!, 400)} alt={d.display_name} className="w-full h-full object-cover" style={{ objectPosition: '50% 15%' }} />;
+            return (
+              <a key={d.id} href={`/p/${d.slug || d.id}`} className={r ? 'f3d-carta' : undefined} onClick={() => tocaDj(d)}>
+                <div className="relative aspect-[3/4]">
+                  {r ? <Ficha3dFoto r={r} nombre={d.display_name} radio={16}>{foto}</Ficha3dFoto>
+                    : <div className="absolute inset-0 overflow-hidden rounded-2xl">{foto}</div>}
+                </div>
+                <span className="block text-xs font-bold mt-1.5 truncate capitalize">{d.display_name}</span>
+                <span className="block text-xs font-black">{precio(d.precioHora)}</span>
+              </a>
+            );
+          })}
+        </div>
+        <div className="flex gap-3 overflow-x-auto pb-2 mt-4">
+          {resto.map(d => (
+            <a key={d.id} href={`/p/${d.slug || d.id}`} className="shrink-0 w-24" onClick={() => tocaDj(d)}>
+              <img src={fotoOptimizada(d.photo_url!, 300)} alt={d.display_name} className="w-24 h-24 rounded-2xl object-cover" style={{ objectPosition: '50% 15%' }} />
               <span className="block text-xs font-bold mt-1.5 truncate">{d.display_name}</span>
-              <span className="block text-xs font-black">{d.precioHora ? `${d.precioHora} €/h` : 'A consultar'}</span>
+              <span className="block text-xs font-black">{precio(d.precioHora)}</span>
             </a>
           ))}
         </div>

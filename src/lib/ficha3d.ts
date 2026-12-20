@@ -32,10 +32,14 @@ export type Recorte = {
 };
 
 const DANIEL_ID = '8570ba10-5e38-4a4a-a934-849bbe30924b';
-const ALVANY_ID = 'f131e147-b001-47d6-b2ca-7ad28badac20';
+export const ALVANY_ID = 'f131e147-b001-47d6-b2ca-7ad28badac20';
 export const MARCOS_ID = '1440f39d-bd72-46b8-8761-2b3b192a5875';
 
+export const JONNY_ID = 'f6ca257b-237b-4ad9-91bd-11dae9e3283e';
+
 export const RECORTES_3D: Record<string, Recorte> = {
+  // Solo se ve en la pantalla de anuncios (EntradaAnuncio): no es Premium ni está de prueba.
+  [JONNY_ID]: { foto: '1789581441233', src: `/recortes3d/${JONNY_ID}.webp`, c1: '#9f1239', c2: '#4c1d95', pop: 1.4 },
   // Premium activo.
   [ALVANY_ID]: { foto: 'FCF81BC1-858A-4DC8-86DA-D72F00B0F30B', src: `/recortes3d/${ALVANY_ID}.webp`, c1: '#b45309', c2: '#312e81', pop: 1.5 },
   // Daniel Torrez (Premium; foto de perfil con fondo claro, recorte limpio).
