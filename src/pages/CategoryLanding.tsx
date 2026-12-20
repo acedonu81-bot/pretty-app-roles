@@ -1004,6 +1004,11 @@ export default function CategoryLanding() {
           <p className="text-sm sm:text-lg mb-3 max-w-2xl leading-relaxed" style={{ color: '#4b5563' }}>
             {data.intro}
           </p>
+          {data.slug === 'disco-movil' && (
+            <p className="text-sm mb-3 max-w-2xl" style={{ color: '#4b5563' }}>
+              ¿Solo necesitas un DJ, sin equipo? Mira los <a href="/contratar-dj/madrid" className="underline font-semibold" style={{ color: '#8B6A00' }}>DJs para eventos en Madrid</a>.
+            </p>
+          )}
           <p className="text-sm font-bold mb-8" style={{ color: '#8B6A00' }}>{data.tagline}</p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a href={`/directorio/${dirSlug}`}

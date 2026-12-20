@@ -802,6 +802,11 @@ function DirectorioPublicoContenido() {
             <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#7a6216' }}>Directorio · XPEAK</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-3" style={{ color: '#111' }}>{config.title}</h1>
             <p className="text-sm leading-relaxed max-w-xl mb-2" style={{ color: '#333' }}>{config.subtitle}</p>
+            {config === ROLE_CONFIG.dj && (
+              <p className="text-sm leading-relaxed max-w-xl mb-2" style={{ color: '#333' }}>
+                ¿Buscas DJ para eventos en la capital? Mira los <a href="/contratar-dj/madrid" className="underline font-semibold" style={{ color: '#8B6A00' }}>DJs de Madrid con precio</a>.
+              </p>
+            )}
 
             {/* La línea de precios y el botón de presupuesto múltiple dependen de
                 los datos, que llegan ~0,8 s después: al insertarse empujaban las
