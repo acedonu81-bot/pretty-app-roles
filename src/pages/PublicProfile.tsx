@@ -7,6 +7,7 @@ import { unidadTarifa } from '@/lib/constants';
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import FalloCarga from '@/components/FalloCarga';
 import { RedesFicha } from '@/components/RedesFicha';
 import { Star, MapPin, Clock, ArrowLeft, Zap, MessageCircle, BadgeCheck, UserPlus, Headphones, Disc3, BookOpen, Video, Music, Instagram, Send, X, Shield, Check, Plus, Share2, Link2, Building2, Moon, Navigation, Flag } from 'lucide-react';
 import { toast } from 'sonner';
@@ -228,6 +229,7 @@ const PublicProfile = () => {
   // desde el botón de ayuda junto al calendario.)
   const [related, setRelated] = useState<RelatedProfile[]>([]);
   const [loading, setLoading] = useState(true);
+  const [falloCarga, setFalloCarga] = useState(false);
   const [publicPosts, setPublicPosts] = useState<{ id: string; content: string; post_type: string; created_at: string; media_url: string | null }[]>([]);
   const [extraMedia, setExtraMedia] = useState<{ bio_video_url?: string | null; bg_music_url?: string | null; audio_session_urls?: string[] | null; video_session_urls?: string[] | null; production_urls?: string[] | null }>({});
 
@@ -303,6 +305,7 @@ const PublicProfile = () => {
   useEffect(() => {
     if (!slug) { setLoading(false); return; }
     setLoading(true);
+    setFalloCarga(false);
 
     const query = isUUID
       ? supabase.from('profiles')
@@ -335,7 +338,8 @@ const PublicProfile = () => {
           });
 
     (query as Promise<{ data: SupabaseProfile | null; error: unknown }>)
-      .then(({ data }) => {
+      .then(({ data, error }) => {
+        if (error) { setSbProfile(null); setFalloCarga(true); return; }
         setSbProfile(data ?? null);
         if (data?.user_id) {
           supabase.from('reviews').select('rating, comment, reviewer_name, created_at').eq('reviewed_user_id', data.user_id).eq('approved', true)
@@ -518,6 +522,9 @@ const PublicProfile = () => {
       </div>
     );
   }
+
+  // La consulta falló: no sabemos si existe, así que ni "no encontrado" ni noindex.
+  if (falloCarga && !sbProfile && !staticProfile) return <FalloCarga que="este perfil" />;
 
   // Not found in either source
   if (!sbProfile && !staticProfile) {

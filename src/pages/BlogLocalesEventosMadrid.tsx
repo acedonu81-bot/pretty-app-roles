@@ -11,10 +11,10 @@ import { EMBLEMATICOS as emblematicos, SALAS as salas, BARES as bares, TERRAZAS 
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Locales para eventos en Madrid: guía de salas, terrazas y fincas (2026)',
-  description: 'Discotecas, terrazas, azoteas y fincas para despedidas en Madrid y alrededores, con web y contacto directo de cada espacio.',
+  headline: 'Salas y locales para eventos en Madrid: terrazas y fincas',
+  description: '36 salas, discotecas, terrazas, azoteas y fincas para eventos y fiestas privadas en Madrid, por zona y con enlace a la web de cada local.',
   datePublished: '2026-09-21',
-  dateModified: '2026-10-26',
+  dateModified: '2026-12-22',
   author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
   publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
   image: 'https://xpeak.es/img/locales-madrid/generico-discoteca-1.jpg',
@@ -93,7 +93,7 @@ function Featured({ local }: { local: LocalInvestigado }) {
 function SectionDivider({ id, title }: { id: string; title: string }) {
   return (
     <div id={id} className="flex items-center gap-4 mt-14 mb-6 scroll-mt-20">
-      <span className="text-sm font-black uppercase tracking-wide whitespace-nowrap" style={{ fontFamily: "'Syne', sans-serif" }}>{title}</span>
+      <h2 className="text-sm font-black uppercase tracking-wide sm:whitespace-nowrap" style={{ fontFamily: "'Syne', sans-serif" }}>{title}</h2>
       <div className="flex-1 h-px" style={{ background: 'rgba(10,9,8,0.09)' }} />
     </div>
   );
@@ -111,8 +111,8 @@ export default function BlogLocalesEventosMadrid() {
   return (
     <>
       <Helmet>
-        <title>Locales para eventos en Madrid: guía de salas, terrazas y fincas (2026) | XPEAK</title>
-        <meta name="description" content="Discotecas, terrazas, azoteas y fincas para despedidas en Madrid y alrededores, con web y contacto directo." />
+        <title>Salas y locales para eventos en Madrid: terrazas y fincas | XPEAK</title>
+        <meta name="description" content="36 salas, discotecas, terrazas, azoteas y fincas para eventos y fiestas privadas en Madrid, por zona y con enlace a la web de cada local." />
         <link rel="canonical" href="https://xpeak.es/blog/locales-para-eventos-madrid" />
         <meta property="og:title" content="Locales para eventos en Madrid | XPEAK Blog" />
         <meta property="og:description" content="Guía de salas, terrazas, azoteas y fincas para fiestas y despedidas en Madrid, con contacto directo de cada local." />
@@ -153,10 +153,10 @@ export default function BlogLocalesEventosMadrid() {
                 Organizadores · XPEAK Blog
               </span>
               <h1 className="font-black tracking-tight leading-[1.05] mb-3 text-white" style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(28px,5vw,46px)' }}>
-                Locales para eventos en Madrid
+                Salas y locales para eventos en Madrid
               </h1>
               <p className="text-sm sm:text-base max-w-xl" style={{ color: 'rgba(255,255,255,0.75)' }}>
-                Discotecas, terrazas, azoteas y fincas para despedidas, con web y contacto directo de cada espacio.
+                36 salas, discotecas, terrazas, azoteas y fincas para tu fiesta privada, cumpleaños, evento de empresa o despedida.
               </p>
             </div>
           </div>
@@ -170,7 +170,7 @@ export default function BlogLocalesEventosMadrid() {
             </p>
 
             <p className="text-base leading-relaxed mb-2" style={{ color: '#222' }}>
-              Esta guía reúne locales reales de distintos barrios y tipos de Madrid, más algunas fincas a las afueras pensadas para despedidas de fin de semana completo. Cada local tiene su propia web o contacto, sin intermediarios.
+              ¿Buscas una sala o un espacio para eventos en Madrid? Aquí tienes 36 sitios reales ordenados por tipo y zona: salas y discotecas para fiestas privadas, bares con terraza, azoteas y fincas a las afueras. Hablas directamente con cada local, sin intermediarios.
             </p>
 
             <div className="flex flex-wrap gap-2 mt-6">
@@ -187,7 +187,7 @@ export default function BlogLocalesEventosMadrid() {
                 </a>
               ))}
             </div>
-            <time className="text-xs mt-6 block" style={{ color: '#666' }}>26 octubre 2026</time>
+            <time className="text-xs mt-6 block" style={{ color: '#666' }}>22 diciembre 2026</time>
           </div>
 
           <SectionDivider id="emblematicas" title="Discotecas emblemáticas" />
@@ -215,7 +215,7 @@ export default function BlogLocalesEventosMadrid() {
             <div className="space-y-4">
               {faqStructured.mainEntity.map((f) => (
                 <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                  <p className="text-sm font-black mb-2">{f.name}</p>
+                  <h3 className="text-sm font-black mb-2">{f.name}</h3>
                   <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{f.acceptedAnswer.text}</p>
                 </div>
               ))}

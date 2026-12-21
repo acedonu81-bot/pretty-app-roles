@@ -192,6 +192,7 @@ function staticUrls(today, indexableCities, cityContentDates) {
   const lines = [];
   const categoryLandingDate = lastCommitDate('src/pages/CategoryLanding.tsx');
   const cityLandingDate = lastCommitDate('src/pages/CityLanding.tsx');
+  const ARREGLO_NOINDEX = '2026-12-22';
   const directorioDate = lastCommitDate('src/pages/DirectorioPublico.tsx');
   const landingDate = lastCommitDate('src/pages/Landing.tsx');
   const sobreNosotrosDate = lastCommitDate('src/pages/SobreNosotros.tsx');
@@ -301,7 +302,11 @@ function staticUrls(today, indexableCities, cityContentDates) {
       // lastmod del contenido (perfiles mostrados), no de la plantilla: si se
       // usa la fecha del componente, miles de páginas cambian de fecha a la vez
       // sin que su contenido cambie y Google deja de fiarse de la señal.
-      const lm = cityContentDates.get(`${cat}/${city}`) || cityLandingDate;
+      const contenido = cityContentDates.get(`${cat}/${city}`) || cityLandingDate;
+      // El 22 dic 2026 dejaron de marcarse noindex solas al fallar la consulta: ese día
+      // cambiaron de verdad para Google, y sin decírselo no volvía a leerlas (Barcelona
+      // llevaba dos meses fuera). Fecha fija: no se mueve en cada build.
+      const lm = contenido > ARREGLO_NOINDEX ? contenido : ARREGLO_NOINDEX;
       lines.push(url(`https://xpeak.es/contratar-${cat}/${city}`, lm, 'weekly', adjusted));
     }
   }
