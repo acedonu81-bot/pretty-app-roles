@@ -12,6 +12,8 @@ import { Zap, Star, Shield, ArrowRight, MapPin, CheckCircle } from 'lucide-react
 import FooterPublic from '@/components/FooterPublic';
 import BloqueDesplazan from '@/components/BloqueDesplazan';
 import { AtardecerIbiza, PortadaIbiza, TiraCalas } from '@/components/ciudades/Ibiza';
+import { CierreAndalucia, EnlacesAndalucia, PideTambien, PortadaAndalucia, PropioAndalucia, TiraAndalucia, TEMA_ANDALUCIA } from '@/components/ciudades/Andalucia';
+import { CIUDADES_ANDALUCIA, SLUG_REGION, djsDePagina, esDeCiudad, paginaAndalucia, type PaginaAndalucia } from '@/lib/andalucia';
 import { useState, useEffect, lazy, Suspense } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toSlug } from '@/data/profiles';
@@ -35,7 +37,7 @@ const gateNoPhoto = <T extends { photo_url: string | null }>(rows: T[]): T[] =>
 // Señal de frescura para motores generativos, que penalizan contenido stale.
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
-export interface Prof { id: string; display_name: string; photo_url: string | null; bio: string | null; city: string | null; role: string; score: number; slug: string; is_verified: boolean; tier?: string | null; f3dUrl?: string | null; f3dFoto?: string | null; f3dOff?: boolean | null; precioHora?: number | null; estilos?: string[] | null; sesion?: string | null; }
+export interface Prof { id: string; display_name: string; photo_url: string | null; bio: string | null; city: string | null; role: string; score: number; slug: string; is_verified: boolean; tier?: string | null; f3dUrl?: string | null; f3dFoto?: string | null; f3dOff?: boolean | null; precioHora?: number | null; estilos?: string[] | null; sesion?: string | null; ref?: string | null; }
 
 
 // Durante el prerender de build (prerender-content.mjs), esta variable global
@@ -46,7 +48,7 @@ export interface Prof { id: string; display_name: string; photo_url: string | nu
 // exactamente igual que antes (fetch client-side vía Supabase).
 declare global {
   // eslint-disable-next-line no-var
-  var __PRERENDER_PROFILES__: { profs: Prof[]; suggestions: Prof[] } | undefined;
+  var __PRERENDER_PROFILES__: { profs: Prof[]; suggestions: Prof[]; region?: Prof[] } | undefined;
 }
 
 // /contratar-dj/madrid (19 oct 2026): página completa con todos los DJs, su
@@ -58,10 +60,14 @@ declare global {
 export const CIUDADES_PAGINA_COMPLETA = ['Madrid', 'Barcelona'];
 export const esPaginaCompleta = (categorySlug: string, ciudad: string) => categorySlug === 'dj' && CIUDADES_PAGINA_COMPLETA.includes(ciudad);
 
-export function useCityProfessionals(ciudad: string, categorySlug: string) {
+// `andaluza` (22 dic 2026): páginas de DJ de Andalucía. Se piden los DJs de toda la región
+// de una vez: `profs` son los de la página (la ciudad y las cercanas) y `region`, todos,
+// que es de donde sale el rango de precio (una ciudad sola no llega a 5 tarifas).
+export function useCityProfessionals(ciudad: string, categorySlug: string, andaluza: PaginaAndalucia | null = null) {
   const preloaded = typeof globalThis !== 'undefined' ? globalThis.__PRERENDER_PROFILES__ : undefined;
   const [profs, setProfs] = useState<Prof[]>(preloaded?.profs ?? []);
   const [suggestions, setSuggestions] = useState<Prof[]>(preloaded?.suggestions ?? []);
+  const [region, setRegion] = useState<Prof[]>(preloaded?.region ?? []);
   const [loaded, setLoaded] = useState(!!preloaded);
   const [fallo, setFallo] = useState(false);
 
@@ -74,8 +80,8 @@ export function useCityProfessionals(ciudad: string, categorySlug: string) {
     const roles = ROLE_MAP[categorySlug] ?? ['dj'];
     // No existe columna slug en profiles — se deriva del nombre, igual que
     // hace PublicProfile.tsx al resolver /p/:slug.
-    const map = (p: any): Prof => ({ id: p.user_id, display_name: p.display_name ?? 'Profesional', photo_url: p.photo_url, bio: p.bio, city: p.zone, role: p.role, score: p.score ?? 0, slug: toSlug(p.display_name ?? p.user_id), is_verified: p.is_verified ?? false, tier: p.subscription_tier ?? null, f3dUrl: p.ficha3d_url ?? null, f3dFoto: p.ficha3d_foto ?? null, f3dOff: p.ficha3d_off, precioHora: p.hourly_rate ?? null, estilos: p.genres ?? null, sesion: sesionDeFicha(p.audio_session_urls, p.audio_embed_url) });
-    const completa = esPaginaCompleta(categorySlug, ciudad);
+    const map = (p: any): Prof => ({ id: p.user_id, display_name: p.display_name ?? 'Profesional', photo_url: p.photo_url, bio: p.bio, city: p.zone, role: p.role, score: p.score ?? 0, slug: toSlug(p.display_name ?? p.user_id), is_verified: p.is_verified ?? false, tier: p.subscription_tier ?? null, f3dUrl: p.ficha3d_url ?? null, f3dFoto: p.ficha3d_foto ?? null, f3dOff: p.ficha3d_off, precioHora: p.hourly_rate ?? null, estilos: p.genres ?? null, sesion: sesionDeFicha(p.audio_session_urls, p.audio_embed_url), ref: p.city_ref ?? null });
+    const completa = !!andaluza || esPaginaCompleta(categorySlug, ciudad);
 
     // Match por el array `roles` ademas de por el `role` singular: un segundo
     // rol se guarda en `roles`, y filtrar solo por `role` dejaba fuera de esta
@@ -88,7 +94,7 @@ export function useCityProfessionals(ciudad: string, categorySlug: string) {
 
     supabase
       .from('profiles')
-      .select('user_id,display_name,photo_url,directorio_ok,bio,zone,role,roles,score,is_verified,audio_embed_url,audio_session_urls,portfolio_urls,created_at,hourly_rate,genres,subscription_tier,ficha3d_url,ficha3d_foto,ficha3d_off')
+      .select('user_id,display_name,photo_url,directorio_ok,bio,zone,city_ref,role,roles,score,is_verified,audio_embed_url,audio_session_urls,portfolio_urls,created_at,hourly_rate,genres,subscription_tier,ficha3d_url,ficha3d_foto,ficha3d_off')
       .or(roleFilter)
       // Un empresario puede tener 'mago' en `roles` (segundo oficio marcado
       // por error o dato legacy) y coincidir con roleFilter via roles.cs — se
@@ -107,7 +113,7 @@ export function useCityProfessionals(ciudad: string, categorySlug: string) {
       // ciudad: una profesional de Benidorm no salia en Alicante. El sitemap
       // usa este mismo criterio (matchesProfileCity en city-inventory.mjs); si
       // los dos se desincronizan, se publican URLs que renderizan vacias.
-      .or(`zone.ilike.%${ciudad}%,city_ref.eq.${ciudad}`)
+      .or((andaluza ? CIUDADES_ANDALUCIA : [ciudad]).map(c => `zone.ilike.%${c}%,city_ref.eq.${c}`).join(','))
       // Respeta is_public, que la RLS no filtra: un perfil marcado como no
       // público (p.ej. el que tiene un email por nombre) no debe listarse.
       .or('is_public.is.null,is_public.eq.true')
@@ -127,7 +133,8 @@ export function useCityProfessionals(ciudad: string, categorySlug: string) {
           // Quien paga, primero: Premium y luego Profesional de pago (18 dic 2026, Daniel).
           const rangoPago = (p: { subscription_tier?: string | null }) => (planDe(p.subscription_tier) === 'business' ? 0 : p.subscription_tier === 'starter' ? 1 : 2);
           gated.sort((a, b) => rangoPago(a) - rangoPago(b));
-          setProfs(gated.map(map));
+          setProfs((andaluza ? djsDePagina(gated, andaluza) : gated).map(map));
+          if (andaluza) setRegion(gated.map(map));
           setLoaded(true);
         } else {
           // No hay en esta ciudad — cargar sugerencias nacionales
@@ -148,7 +155,7 @@ export function useCityProfessionals(ciudad: string, categorySlug: string) {
       });
   }, [ciudad, categorySlug]);
 
-  return { profs, suggestions, loaded, fallo };
+  return { profs, suggestions, loaded, fallo, region };
 }
 
 type CityInfo = {
@@ -792,12 +799,12 @@ const descCompleta = (ciudad: string) => esMadrid(ciudad)
   ? 'DJs y discos móviles de Madrid con foto, precio por hora y las sesiones que suben ellos mismos. Para cumpleaños, fiestas, bodas y empresas. Pedirlo es gratis.'
   : `DJs en ${ciudad} con su precio por hora, estilos y fotos. Pide presupuesto para ${paraQue(ciudad)}.`;
 
-function faqsCompletas(ciudad: string, st: EstadPrecio | null) {
+function faqsCompletas(ciudad: string, st: EstadPrecio | null, ambito = ciudad) {
   return [
     {
       q: `¿Cuánto cuesta un DJ en ${ciudad}?`,
       a: st
-        ? `Según los ${st.n} DJs de ${ciudad} que publican su tarifa en XPEAK, la mitad cobra entre ${st.p25} € y ${st.p75} € la hora (de ${st.min} € a ${st.max} € en total). Para una fiesta de 4 horas son unos ${st.p25 * 4}-${st.p75 * 4} €, sin contar desplazamiento ni equipo extra.`
+        ? `Según los ${st.n} DJs de ${ambito} que publican su tarifa en XPEAK, la mitad cobra entre ${st.p25} € y ${st.p75} € la hora (de ${st.min} € a ${st.max} € en total). Para una fiesta de 4 horas son unos ${st.p25 * 4}-${st.p75 * 4} €, sin contar desplazamiento ni equipo extra.`
         : `Depende de las horas, del equipo que lleve y de la experiencia del DJ. En cada perfil de XPEAK ves su tarifa por hora antes de pedir nada.`,
     },
     {
@@ -809,14 +816,16 @@ function faqsCompletas(ciudad: string, st: EstadPrecio | null) {
       a: 'Para bodas y sábados de mayo a octubre, cuanto antes: los DJs más pedidos se llenan con meses. Para un cumpleaños o una fiesta entre semana suele bastar con una o dos semanas. Si es para ya, pídelo por XPEAK y se avisa al momento a los DJs de la zona.',
     },
     {
-      q: `¿Los DJs se desplazan fuera de ${ciudad} capital?`,
+      q: ciudad === 'Andalucía' ? '¿Los DJs se desplazan a otras provincias de Andalucía?' : `¿Los DJs se desplazan fuera de ${ciudad} capital?`,
       a: ciudad === 'Madrid'
         ? `Muchos trabajan en toda la Comunidad: Alcalá de Henares, Torrejón, Getafe, Móstoles, Alcobendas… Pregunta si el desplazamiento va aparte, sobre todo si el evento es lejos o en una finca.`
+        : ciudad === 'Andalucía'
+        ? 'Depende de cada DJ y de la fecha. Di en qué ciudad es y te contestan los que puedan ir. Pregunta si el desplazamiento va aparte.'
         : `Depende de cada DJ: algunos se mueven por los alrededores y otros solo por la ciudad. Pregunta si el desplazamiento va aparte, sobre todo si el evento es lejos o en una finca.`,
     },
     {
       q: `¿Cómo contrato un DJ en ${ciudad} con XPEAK?`,
-      a: `Pulsa «Pide DJ en ${ciudad}», di la fecha y la ciudad y déjanos tu email. Se lo mandamos a los DJs de ${ciudad} y, cuando uno dice que sí, habláis por el chat de XPEAK. Pedirlo no cuesta nada.`,
+      a: `Pulsa «Pide DJ en ${ciudad}», di la fecha y la ciudad y déjanos tu email. Se lo mandamos a los DJs ${ambito === ciudad && ciudad !== 'Andalucía' ? `de ${ciudad}` : 'que están cerca'} y, cuando uno dice que sí, habláis por el chat de XPEAK. Pedirlo no cuesta nada.`,
     },
   ];
 }
@@ -830,7 +839,7 @@ export const TIPOS_EVENTO = [
   { t: 'Fiestas en casa o en finca', href: '/fiesta-privada/contratar-dj', d: 'Mira si hay enchufes cerca y si hay límite de ruido o de horario. Hay DJs con equipo compacto para espacios pequeños.' },
 ];
 
-function BloquesCompletos({ ciudad, profs, st, onPedir }: { ciudad: string; profs: Prof[]; st: EstadPrecio | null; onPedir: () => void }) {
+function BloquesCompletos({ ciudad, profs, st, onPedir, ambito = ciudad, regional = false }: { ciudad: string; profs: Prof[]; st: EstadPrecio | null; onPedir: () => void; ambito?: string; regional?: boolean }) {
   const estilos = contar(profs.flatMap(p => p.estilos ?? [])).slice(0, 10);
   const zonas = contar(profs.map(p => p.city ?? '').filter(Boolean)).slice(0, 8);
   const caja = { background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' };
@@ -838,9 +847,9 @@ function BloquesCompletos({ ciudad, profs, st, onPedir }: { ciudad: string; prof
     <>
       {st && (
         <section className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-          <h2 className="text-xl sm:text-2xl font-black mb-3">Cuánto cuesta un DJ en {ciudad}</h2>
+          <h2 className="text-xl sm:text-2xl font-black mb-3">Cuánto cuesta un DJ en {ambito}</h2>
           <p className="text-sm sm:text-base mb-6 leading-relaxed max-w-3xl" style={{ color: '#374151' }}>
-            Precios reales de los {st.n} DJs de {ciudad} que publican su tarifa en XPEAK. Se actualizan solos cuando un DJ cambia la suya.
+            Precios reales de los {st.n} DJs de {ambito} que publican su tarifa en XPEAK. Se actualizan solos cuando un DJ cambia la suya.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
             {[
@@ -863,14 +872,14 @@ function BloquesCompletos({ ciudad, profs, st, onPedir }: { ciudad: string; prof
 
       {estilos.length > 0 && (
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-10 sm:pb-14">
-          <h2 className="text-xl sm:text-2xl font-black mb-3">DJs de {ciudad} por estilo de música</h2>
+          <h2 className="text-xl sm:text-2xl font-black mb-3">{regional ? `Qué música pinchan` : `DJs de ${ciudad} por estilo de música`}</h2>
           <p className="text-sm mb-5" style={{ color: '#4b5563' }}>Toca un estilo para ver solo los DJs que lo pinchan.</p>
           <div className="flex flex-wrap gap-2">
             {estilos.map(([nombre, n]) => (
-              <a key={nombre} href={`/directorio/dj?ciudad=${encodeURIComponent(ciudad)}&genero=${encodeURIComponent(nombre)}`}
+              <a key={nombre} href={`/directorio/dj?${regional ? '' : `ciudad=${encodeURIComponent(ciudad)}&`}genero=${encodeURIComponent(nombre)}`}
                 className="px-4 py-2.5 rounded-xl text-sm font-bold transition-all hover:scale-105"
                 style={{ ...caja, color: '#111', textDecoration: 'none' }}>
-                DJ {nombre} en {ciudad} <span style={{ color: '#8B6A00' }}>({n})</span>
+                {regional ? <>DJ {nombre}</> : <>DJ {nombre} en {ciudad}</>} <span style={{ color: '#8B6A00' }}>({n})</span>
               </a>
             ))}
           </div>
@@ -903,7 +912,7 @@ function BloquesCompletos({ ciudad, profs, st, onPedir }: { ciudad: string; prof
 
       {zonas.length > 0 && (
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-10 sm:pb-14">
-          <h2 className="text-xl sm:text-2xl font-black mb-3">Dónde trabajan nuestros DJs de {ciudad}</h2>
+          <h2 className="text-xl sm:text-2xl font-black mb-3">{regional ? 'Desde dónde salen' : `Dónde trabajan nuestros DJs de ${ciudad}`}</h2>
           <p className="text-sm mb-5" style={{ color: '#4b5563' }}>Dónde tienen su base. Pregúntales por el desplazamiento si el evento queda lejos.</p>
           <div className="flex flex-wrap gap-2">
             {zonas.map(([z, n]) => (
@@ -927,6 +936,8 @@ export default function CityLanding() {
   const dirSlug = useDirectorioConInventario(dirPropio === 'peluqueria' ? 'maquillaje' : dirPropio);
   const [pedir, setPedir] = useState(false);
   const [eventoAnuncio, setEventoAnuncio] = useState('');
+  // Andalucía: el botón de «pide también» abre el mismo formulario con otro servicio marcado.
+  const [servicio, setServicio] = useState('DJ');
   // Auditoría de Ads (5 dic 2026): con tráfico de pago no se ofrecen salidas que no
   // sean pedir; y de los 34 DJs se enseñan 9 hasta que la persona pide ver más
   // (con todos, entre el botón de arriba y el siguiente había 17.000 px en el móvil).
@@ -935,7 +946,12 @@ export default function CityLanding() {
   const [verTodos, setVerTodos] = useState(false);
   const DJS_VISIBLES = 9;
 
-  const cityData = ciudad ? CITIES[ciudad.toLowerCase()] : null;
+  // Página regional de DJs: no es una ciudad de CITIES (crearía /contratar-camareros/andalucia y demás).
+  const slugCiudad = ciudad?.toLowerCase() ?? '';
+  const andaluza = paginaAndalucia(dirPropio, slugCiudad);
+  const cityData: CityInfo | null = slugCiudad === SLUG_REGION && andaluza
+    ? { ciudad: andaluza.ciudad, slug: SLUG_REGION, venues: [], precioMin: '', precioMax: '' }
+    : CITIES[slugCiudad] ?? null;
   if (!cityData) {
     return (
       <>
@@ -952,19 +968,22 @@ export default function CityLanding() {
   const catData = CATEGORIES[categorySlug] ?? CATEGORIES['dj'];
 
   const canonicalBase = `/contratar-${categorySlug}/${cityData.slug}`;
-  const { profs: profsCiudad, suggestions: profSuggestions, loaded: profsLoaded, fallo: profsFallo } = useCityProfessionals(cityData.ciudad, categorySlug);
+  const { profs: profsCiudad, suggestions: profSuggestions, loaded: profsLoaded, fallo: profsFallo, region: djsRegion } = useCityProfessionals(cityData.ciudad, categorySlug, andaluza);
   // En DJs, orden comercial: Alvany 1.ª, Luceral 5.º y los de mejores fotos repartidos (lib/podio.ts).
   const professionals = categorySlug === 'dj' ? fijarDestacadosDj(profsCiudad, p => p.id, { alvanyPrimera: true }) : profsCiudad;
-  const completa = esPaginaCompleta(categorySlug, cityData.ciudad);
+  const completa = !!andaluza || esPaginaCompleta(categorySlug, cityData.ciudad);
+  const deLaCiudad = andaluza ? professionals.filter(p => esDeCiudad({ zone: p.city, city_ref: p.ref }, cityData.ciudad)).length : professionals.length;
+  const ambito = andaluza ? 'Andalucía' : cityData.ciudad;
+  const conTarifa = andaluza ? djsRegion : professionals;
   // Solo tarifas reales de los perfiles de esta página (sin cuentas propias ni
   // demo): ver src/lib/precioReal.ts. Sin perfiles cargados no se pide nada.
   // En el prerender esa llamada no corre: sin respaldo, Google leía la respuesta
   // genérica del precio y el Service sin AggregateOffer (21 dic 2026). Se calcula
   // entonces con las tarifas de los mismos perfiles pintados, como en DjOcasionMadrid.
-  const stBd = usePrecioReal(ROLE_MAP[categorySlug] ?? ['dj'], profsLoaded ? professionals.map(p => p.id) : []);
-  const st = stBd ?? estadisticasPrecio(professionals.map(p => p.precioHora));
+  const stBd = usePrecioReal(ROLE_MAP[categorySlug] ?? ['dj'], profsLoaded ? conTarifa.map(p => p.id) : []);
+  const st = stBd ?? estadisticasPrecio(conTarifa.map(p => p.precioHora));
   const faqs = completa
-    ? faqsCompletas(cityData.ciudad, st)
+    ? faqsCompletas(cityData.ciudad, st, ambito)
     : catData.faqs(cityData.ciudad, '').map(f => esPreguntaPrecio(f.q) ? { ...f, a: respuestaPrecio(catData.keyword, cityData.ciudad, st) } : f);
   const dirKeyword = dirSlug === categorySlug ? catData.keyword : (CATEGORIES[dirSlug]?.keyword ?? catData.keyword);
   // El equipo se alquila, no se contrata: "Contratar Alquiler de Equipos" no
@@ -973,15 +992,15 @@ export default function CityLanding() {
   const h1 = esAlquiler
     ? `${catData.label} en ${cityData.ciudad}`
     : `Contratar ${catData.keyword} en ${cityData.ciudad}`;
-  const titulo = completa ? `${tituloCompleto(cityData.ciudad)} | XPEAK` : `${h1} | XPEAK`;
-  const descripcion = completa ? descCompleta(cityData.ciudad) : catData.desc(cityData.ciudad);
+  const titulo = andaluza ? `${andaluza.titulo} | XPEAK` : completa ? `${tituloCompleto(cityData.ciudad)} | XPEAK` : `${h1} | XPEAK`;
+  const descripcion = andaluza ? andaluza.desc : completa ? descCompleta(cityData.ciudad) : catData.desc(cityData.ciudad);
 
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: h1,
     provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    areaServed: { '@type': 'City', name: cityData.ciudad },
+    areaServed: { '@type': cityData.slug === SLUG_REGION ? 'AdministrativeArea' : 'City', name: cityData.ciudad },
     description: descripcion,
     url: `https://xpeak.es${canonicalBase}`,
     serviceType: esAlquiler ? catData.label : `Contratación de ${catData.keyword}`,
@@ -1019,11 +1038,12 @@ export default function CityLanding() {
   const esIbiza = cityData.slug === 'ibiza';
   const conFoto = completa && cityData.slug === 'madrid';
   // Desde el 21 dic 2026 la primera pantalla «¿Qué celebras?» es para todos, no solo anuncios (pedido por Daniel).
+  const lugarInicial = cityData.slug === SLUG_REGION ? undefined : cityData.ciudad;
   const entradaAnuncio = conFoto;
   const hasInventory = professionals.length > 0;
   const intro = (
           <p className="text-sm sm:text-lg mb-8 max-w-2xl leading-relaxed" style={{ color: '#4b5563' }}>
-            {completa
+            {andaluza ? andaluza.intro : completa
               ? `Elige DJ en ${cityData.ciudad} para ${paraQue(cityData.ciudad)}. ${professionals.length ? `${professionals.length} ${professionals.length === 1 ? 'DJ' : 'DJs y discos móviles'} de ${cityData.ciudad} ` : 'DJs de la zona '}con foto, precio por hora y las sesiones y trabajos que suben ellos mismos. Dices tu fecha, pedirlo es gratis y habláis por el chat de XPEAK.`
               : catData.intro(cityData.ciudad, cityData.venues)}
           </p>
@@ -1051,7 +1071,7 @@ export default function CityLanding() {
         <script type="application/ld+json">{JSON.stringify(breadcrumbData)}</script>
       </Helmet>
 
-      <div className={`min-h-screen ${completa ? 'pb-24 sm:pb-0' : ''}`} style={{ background: esIbiza ? 'linear-gradient(180deg,#E3F8FA 0,#E3F8FA 900px,#FFF6E3 1800px,#FFFFFF 2800px)' : '#FFFFFF', color: '#111' }}>
+      <div className={`min-h-screen ${completa ? 'pb-24 sm:pb-0' : ''}`} style={{ background: andaluza ? TEMA_ANDALUCIA[cityData.slug].fondo : esIbiza ? 'linear-gradient(180deg,#E3F8FA 0,#E3F8FA 900px,#FFF6E3 1800px,#FFFFFF 2800px)' : '#FFFFFF', color: '#111' }}>
 
         <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
           <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
@@ -1078,10 +1098,11 @@ export default function CityLanding() {
         </nav>
 
         {esIbiza && <PortadaIbiza titulo={h1} />}
+        {andaluza && <PortadaAndalucia slug={cityData.slug} titulo={h1} lema={andaluza.lema} />}
         {conFoto && !entradaAnuncio && <PortadaFiesta>{h1}</PortadaFiesta>}
 
-        <section className={`max-w-5xl mx-auto px-4 sm:px-6 ${esIbiza ? 'pt-4 pb-6' : entradaAnuncio ? 'pb-10' : conFoto ? 'relative z-10 -mt-5 pb-12 sm:pb-16' : 'pt-10 sm:pt-14 pb-12 sm:pb-16'}`}>
-          {!esIbiza && !conFoto && (<>
+        <section className={`max-w-5xl mx-auto px-4 sm:px-6 ${esIbiza ? 'pt-4 pb-6' : andaluza ? 'pt-6 pb-10' : entradaAnuncio ? 'pb-10' : conFoto ? 'relative z-10 -mt-5 pb-12 sm:pb-16' : 'pt-10 sm:pt-14 pb-12 sm:pb-16'}`}>
+          {!esIbiza && !conFoto && !andaluza && (<>
           <div className="flex items-center gap-2 mb-4">
             <MapPin size={14} style={{ color: '#8B6A00' }} />
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#8B6A00' }}>
@@ -1095,7 +1116,7 @@ export default function CityLanding() {
           {entradaAnuncio && !ads && <div className="mt-8">{intro}</div>}
           {completa && !entradaAnuncio && (
             <div className="mb-3">
-              <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: cityData.ciudad }} />
+              <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: lugarInicial }} />
               {conFoto && <div className="mt-6">{intro}</div>}
               <a href="#djs"
                 className="inline-flex items-center gap-2 mt-4 px-6 py-3 rounded-xl font-bold text-sm"
@@ -1129,9 +1150,11 @@ export default function CityLanding() {
         </section>
 
         {esIbiza && <TiraCalas />}
+        {andaluza && <TiraAndalucia slug={cityData.slug} />}
+        {andaluza && <PideTambien slug={cityData.slug} onPedir={s => { setServicio(s); setPedir(true); }} />}
 
         {/* Seasonal banner — only for cities with seasonal data */}
-        {cityData.seasonal && (
+        {cityData.seasonal && !andaluza && (
           <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-4">
             <div className="rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3"
               style={{ background: 'linear-gradient(135deg, rgba(212,175,55,0.08), rgba(212,175,55,0.04))', border: '1px solid rgba(212,175,55,0.25)' }}>
@@ -1161,7 +1184,7 @@ export default function CityLanding() {
           <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
             {[
               st
-                ? { label: `Precio por hora en ${cityData.ciudad}`, value: valorPrecio(st), icon: <Star size={16} />, tono: '#8B6A00' }
+                ? { label: `Precio por hora en ${ambito}`, value: valorPrecio(st), icon: <Star size={16} />, tono: '#8B6A00' }
                 : { label: `Precio ${catData.keyword} en ${cityData.ciudad}`, value: valorPrecio(st), icon: <Star size={16} />, tono: '#8B6A00' },
               // "Flash Booking" no le dice nada a quien busca un DJ para su fiesta.
               completa
@@ -1183,7 +1206,8 @@ export default function CityLanding() {
           </div>
         </section>
 
-        {completa && <BloquesCompletos ciudad={cityData.ciudad} profs={professionals} st={st} onPedir={() => setPedir(true)} />}
+        {andaluza && <PropioAndalucia pagina={andaluza} slug={cityData.slug} />}
+        {completa && <BloquesCompletos ciudad={cityData.ciudad} ambito={ambito} regional={!!andaluza} profs={professionals} st={st} onPedir={() => setPedir(true)} />}
 
 
         {profsFallo && (
@@ -1199,10 +1223,12 @@ export default function CityLanding() {
             {professionals.length > 0 ? (
               <>
                 <h2 className="text-xl sm:text-2xl font-black mb-2">
-                  {completa ? `Los ${professionals.length} DJs de ${cityData.ciudad} en XPEAK` : `${catData.keyword} disponibles en ${cityData.ciudad}`}
+                  {andaluza && deLaCiudad < professionals.length && cityData.slug !== SLUG_REGION ? `${professionals.length} DJs a los que les llega tu fiesta de ${cityData.ciudad}` : completa ? `Los ${professionals.length} DJs de ${cityData.ciudad} en XPEAK` : `${catData.keyword} disponibles en ${cityData.ciudad}`}
                 </h2>
                 <p className="text-sm mb-6" style={{ color: '#5b6472' }}>
-                  Profesionales verificados activos en XPEAK. Contacto directo, sin intermediarios.
+                  {andaluza && cityData.slug !== SLUG_REGION && deLaCiudad < professionals.length
+                    ? `${deLaCiudad ? `Primero los de ${cityData.ciudad} y después los de cerca.` : `Tienen su base en ${andaluza.cerca.join(', ').replace(/, ([^,]*)$/, ' y $1')}.`} Te contestan los que puedan ir.`
+                    : 'Profesionales verificados activos en XPEAK. Contacto directo, sin intermediarios.'}
                 </p>
                 <ProfGrid profs={completa && !verTodos ? professionals.slice(0, DJS_VISIBLES) : professionals} detalle={completa} />
                 {completa && !verTodos && professionals.length > DJS_VISIBLES && (
@@ -1242,8 +1268,10 @@ export default function CityLanding() {
         )}
 
         {esIbiza && <AtardecerIbiza />}
+        {andaluza && <CierreAndalucia slug={cityData.slug} />}
+        {andaluza && <EnlacesAndalucia slug={cityData.slug} />}
 
-        <BloqueDesplazan slug={categorySlug} ciudad={cityData.ciudad} />
+        <BloqueDesplazan slug={categorySlug} ciudad={cityData.slug === SLUG_REGION ? undefined : cityData.ciudad} />
 
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-10 sm:pb-14">
           <h2 className="text-xl sm:text-2xl font-black mb-6 sm:mb-8">{esAlquiler ? `Cómo alquilar equipo en ${cityData.ciudad} con XPEAK` : `Cómo contratar ${catData.keyword} en ${cityData.ciudad} con XPEAK`}</h2>
@@ -1279,7 +1307,7 @@ export default function CityLanding() {
         </section>
 
         {/* Otras categorías en la misma ciudad — enlazado interno cruzado */}
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-12 sm:pb-14">
+        {cityData.slug !== SLUG_REGION && <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-12 sm:pb-14">
           <h2 className="text-xl sm:text-2xl font-black mb-6">Otros profesionales en {cityData.ciudad}</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {Object.keys(CATEGORIES)
@@ -1292,14 +1320,14 @@ export default function CityLanding() {
                 </a>
               ))}
           </div>
-        </section>
+        </section>}
 
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20 text-center">
           <div className="rounded-2xl p-7 sm:p-10" style={{ background: 'linear-gradient(135deg,#FFFDF7,#FBF3DD)', border: '1px solid rgba(212,175,55,0.35)' }}>
             <h2 className="text-xl sm:text-3xl font-black mb-3">¿Buscas {catData.keyword} en {cityData.ciudad}?</h2>
             <p className="text-sm mb-6" style={{ color: '#5b6472' }}>
               {completa
-                ? `Te contestan DJs de ${cityData.ciudad} y habláis por el chat de XPEAK.`
+                ? `Te contestan ${andaluza ? 'los DJs que puedan ir' : `DJs de ${cityData.ciudad}`} y habláis por el chat de XPEAK.`
                 : ['promotores', 'azafata', 'peluqueria'].includes(categorySlug)
                 ? 'Únete: contratos automáticos, Flash Booking para necesidades urgentes.'
                 : 'Únete: contratos automáticos y Flash Booking.'}
@@ -1325,7 +1353,7 @@ export default function CityLanding() {
       {completa && !pedir && <BarraPedirMovil texto={`Pide DJ en ${cityData.ciudad}`} onPedir={() => setPedir(true)} />}
       {pedir && (
         <Suspense fallback={null}>
-          <ParticularRequestModal onClose={() => { setPedir(false); setEventoAnuncio(''); }} inicial={{ service: 'DJ', location: cityData.ciudad, eventType: eventoAnuncio || undefined }} />
+          <ParticularRequestModal onClose={() => { setPedir(false); setEventoAnuncio(''); setServicio('DJ'); }} inicial={{ service: servicio, location: lugarInicial, eventType: eventoAnuncio || undefined }} />
         </Suspense>
       )}
     </>

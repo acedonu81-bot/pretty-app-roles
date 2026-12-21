@@ -15,10 +15,12 @@ ciudad×categoría sin inventario (esas van a noindex y fuera del sitemap).
 - [DJ en Gijón](https://xpeak.es/contratar-dj/gijon)
 - [DJ en Granada](https://xpeak.es/contratar-dj/granada)
 - [DJ en Guadalajara](https://xpeak.es/contratar-dj/guadalajara)
+- [DJ en Las Palmas](https://xpeak.es/contratar-dj/laspalmas)
 - [DJ en Madrid](https://xpeak.es/contratar-dj/madrid)
 - [DJ en Málaga](https://xpeak.es/contratar-dj/malaga)
 - [DJ en Murcia](https://xpeak.es/contratar-dj/murcia)
 - [DJ en Ourense](https://xpeak.es/contratar-dj/ourense)
+- [DJ en Palma](https://xpeak.es/contratar-dj/palma)
 - [DJ en Salamanca](https://xpeak.es/contratar-dj/salamanca)
 - [DJ en Sevilla](https://xpeak.es/contratar-dj/sevilla)
 - [DJ en Sitges](https://xpeak.es/contratar-dj/sitges)
@@ -36,27 +38,29 @@ Profesionales de dj en XPEAK:
 - [deejayantuan](https://xpeak.es/p/deejayantuan) (Madrid), desde 75€/h
 - [RUBEN TRIAS](https://xpeak.es/p/ruben-trias) (Madrid), desde 100€/h
 - [Dj Dafra](https://xpeak.es/p/dj-dafra) (Salamanca), desde 80€/h
-- [Dj GuimoX ](https://xpeak.es/p/dj-guimox) (Madrid), desde 60€/h
 - [DJ Geliux](https://xpeak.es/p/dj-geliux) (Málaga), desde 65€/h
 - [Dj Jhosval Mix (Jhosval mix producciones)](https://xpeak.es/p/dj-jhosval-mix-jhosval-mix-producciones) (Madrid)
-- [Dj Manu ](https://xpeak.es/p/dj-manu) (Málaga), desde 100€/h
+- [Dj GuimoX ](https://xpeak.es/p/dj-guimox) (Madrid), desde 60€/h
 - [Dj_mario_bpm](https://xpeak.es/p/dj-mario-bpm) (Sevilla)
-- [Twodeck](https://xpeak.es/p/twodeck) (Madrid), desde 80€/h
 - [DJ VIZARD](https://xpeak.es/p/dj-vizard) (Alcalá de Henares), desde 50€/h · Verificado
+- [Dj Manu ](https://xpeak.es/p/dj-manu) (Málaga), desde 100€/h
+- [Twodeck](https://xpeak.es/p/twodeck) (Madrid), desde 80€/h
 - [DJ.Garvil](https://xpeak.es/p/dj-garvil) (Orihuela)
 - [Rich Dreams](https://xpeak.es/p/rich-dreams) (Barcelona), desde 40€/h
 - [RICARDO LÓPEZ BLANCO](https://xpeak.es/p/ricardo-lopez-blanco) (Madrid), desde 40€/h
 - [DJ NaTX](https://xpeak.es/p/dj-natx) (Madrid), desde 60€/h
 - [José Oscar Pérez Navarro Couce Fernandez](https://xpeak.es/p/jose-oscar-perez-navarro-couce-fernandez) (España), desde 40€/h
+- [Dj Suburbia](https://xpeak.es/p/dj-suburbia) (Alcorcón), desde 50€/h
 - [Nerodj](https://xpeak.es/p/nerodj) (Sevilla)
 - [Dj MONSTER](https://xpeak.es/p/dj-monster) (Sevilla)
+- [ivo_Ram0s](https://xpeak.es/p/ivo-ram0s) (Las Palmas de Gran Canaria), desde 55€/h
 - [Dj Mege](https://xpeak.es/p/dj-mege) (Madrid), desde 90€/h
 - [MarcosKillerDJ](https://xpeak.es/p/marcoskillerdj) (Madrid), desde 35€/h
 - [Mohe Deluxe Show](https://xpeak.es/p/mohe-deluxe-show) (A Coruña)
 - [Discomovil profesional Eloy](https://xpeak.es/p/discomovil-profesional-eloy) (A Coruña), desde 80€/h
 - [jonny](https://xpeak.es/p/jonny) (Madrid), desde 60€/h
 - [InusualDJ](https://xpeak.es/p/inusualdj) (Barcelona)
-- [Alvany Music](https://xpeak.es/p/alvany-music) (Madrid) · Verificado
+- [Erik Carbonell Marhuenda](https://xpeak.es/p/erik-carbonell-marhuenda) (Alicante)
 - [Dr.Kenobi](https://xpeak.es/p/dr-kenobi) (Sevilla), desde 25€/h
 - [Djsake](https://xpeak.es/p/djsake) (Madrid)
 - [Jsus](https://xpeak.es/p/jsus) (Granada), desde 100€/h
@@ -66,7 +70,6 @@ Profesionales de dj en XPEAK:
 - [Paflow Beats](https://xpeak.es/p/paflow-beats) (Madrid), desde 50€/h
 - [Arlase](https://xpeak.es/p/arlase) (Gijón)
 - [Fran RojasFrandj82](https://xpeak.es/p/fran-rojasfrandj82) (Madrid), desde 80€/h
-- [Afro Latin Vibes](https://xpeak.es/p/afro-latin-vibes) (Barcelona), desde 400€/h
 - [Martí Calle](https://xpeak.es/p/marti-calle) (Barcelona), desde 20€/h
 - [Izan Matias Garrido](https://xpeak.es/p/izan-matias-garrido) (Madrid), desde 15€/h
 - [MŪM](https://xpeak.es/p/mum) (Barcelona), desde 100€/h
@@ -75,16 +78,17 @@ Profesionales de dj en XPEAK:
 - [DJ Egox](https://xpeak.es/p/dj-egox) (Madrid)
 - [Dj Pele](https://xpeak.es/p/dj-pele) (Madrid), desde 50€/h
 - [Djjaf](https://xpeak.es/p/djjaf) (Alcalá de Henares), desde 100€/h
-- [Nestor Romero Sanchez Dj NEXREM](https://xpeak.es/p/nestor-romero-sanchez-dj-nexrem) (Madrid)
 - [Álvaro Rañales DJ](https://xpeak.es/p/alvaro-ranales-dj) (Ourense)
 - [DJ Ávila](https://xpeak.es/p/dj-avila) (Madrid), desde 65€/h
+- [Nestor Romero Sanchez Dj NEXREM](https://xpeak.es/p/nestor-romero-sanchez-dj-nexrem) (Madrid)
 - [Dj Litus](https://xpeak.es/p/dj-litus) (Barcelona), desde 200€/h
+- [Afro Latin Vibes](https://xpeak.es/p/afro-latin-vibes) (Barcelona), desde 400€/h
 - [DjPTC](https://xpeak.es/p/djptc) (Castellón de la Plana)
 - [Merochita](https://xpeak.es/p/merochita) (Barcelona), desde 45€/h
 - [Dj Mark](https://xpeak.es/p/dj-mark) (Granada), desde 30€/h
 - [Zulo Creativo](https://xpeak.es/p/zulo-creativo) (Madrid)
+- [Alvany Music](https://xpeak.es/p/alvany-music) (Madrid) · Verificado
 - [Maher Dj](https://xpeak.es/p/maher-dj) (Madrid)
-- [Dj Suburbia](https://xpeak.es/p/dj-suburbia) (Alcorcón), desde 50€/h
 - [DjTrejianix](https://xpeak.es/p/djtrejianix) (Madrid)
 - [Manuel Pérez](https://xpeak.es/p/manuel-perez) (Madrid)
 - [N.MARTIN](https://xpeak.es/p/n-martin) (Toledo), desde 60€/h
@@ -116,6 +120,7 @@ Profesionales de camareros en XPEAK:
 ## Fotógrafos
 
 - [Directorio completo de fotógrafos](https://xpeak.es/directorio/fotografo)
+- [Fotógrafos en Alicante](https://xpeak.es/contratar-fotografo/alicante)
 - [Fotógrafos en Badajoz](https://xpeak.es/contratar-fotografo/badajoz)
 - [Fotógrafos en Madrid](https://xpeak.es/contratar-fotografo/madrid)
 - [Fotógrafos en Móstoles](https://xpeak.es/contratar-fotografo/mostoles)
@@ -205,10 +210,12 @@ Profesionales de promotores en XPEAK:
 - [Disco móvil en Granada](https://xpeak.es/contratar-disco-movil/granada)
 - [Disco móvil en Guadalajara](https://xpeak.es/contratar-disco-movil/guadalajara)
 - [Disco móvil en Jaén](https://xpeak.es/contratar-disco-movil/jaen)
+- [Disco móvil en Las Palmas](https://xpeak.es/contratar-disco-movil/laspalmas)
 - [Disco móvil en Madrid](https://xpeak.es/contratar-disco-movil/madrid)
 - [Disco móvil en Málaga](https://xpeak.es/contratar-disco-movil/malaga)
 - [Disco móvil en Murcia](https://xpeak.es/contratar-disco-movil/murcia)
 - [Disco móvil en Ourense](https://xpeak.es/contratar-disco-movil/ourense)
+- [Disco móvil en Palma](https://xpeak.es/contratar-disco-movil/palma)
 - [Disco móvil en Salamanca](https://xpeak.es/contratar-disco-movil/salamanca)
 - [Disco móvil en Sevilla](https://xpeak.es/contratar-disco-movil/sevilla)
 - [Disco móvil en Sitges](https://xpeak.es/contratar-disco-movil/sitges)

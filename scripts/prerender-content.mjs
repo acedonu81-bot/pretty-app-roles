@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { profileHasRole } from './city-inventory.mjs';
+import { profileHasRole, paginaAndalucia, djsDeAndalucia, djsDePagina, andaluzaIndexable } from './city-inventory.mjs';
 
 // Copia de PHOTO_GATE_EXCEPTIONS (src/lib/constants.ts): perfiles sin foto que se publican igual.
 const PHOTO_GATE_EXCEPTIONS = [];
@@ -129,6 +129,17 @@ function resolveProfilesForCity(allProfiles, ciudad, categorySlug) {
   return { profs: [], suggestions: suggestions.map(mapProfile) };
 }
 
+// DJs de Andalucía, igual que useCityProfessionals con `andaluza` en CityLanding.tsx.
+function resolveAndalucia(allProfiles, pag) {
+  const vistos = new Set();
+  const region = djsDeAndalucia(allProfiles.filter(p => profileHasRole(p, ['dj']) && passesPhotoGate(p)))
+    .sort((a, b) => (b.is_primary === true) - (a.is_primary === true) || (b.score ?? 0) - (a.score ?? 0))
+    .filter(p => !vistos.has(p.user_id) && vistos.add(p.user_id));
+  const mapa = p => ({ ...mapProfile(p), ref: p.city_ref ?? null });
+  const pagina = djsDePagina(region, pag);
+  return { profs: pagina.map(mapa), suggestions: [], region: region.map(mapa), indexable: andaluzaIndexable(pagina, pag) };
+}
+
 // Replica la selección de DirectorioPublico.fetchDirectorioProfiles: expande
 // el dbRole a sus variantes, acepta el match por `role` singular o por el array
 // `roles`, descarta perfiles sin nombre y ordena por score. Sin esto el HTML
@@ -234,6 +245,7 @@ for (const catSlug of routedCitySlugs) {
     dynamicCount++;
   }
 }
+routes.push({ routePath: '/contratar-dj/andalucia', file: 'CityLanding.tsx', routePattern: '/contratar-dj/:ciudad' });
 console.log(`  → ${dynamicCount} rutas ciudad/categoría dinámicas añadidas al prerender de contenido`);
 
 // Rutas de ocasión /:ocasion/contratar-:rol → OccasionLanding. Se leen de
@@ -328,7 +340,10 @@ for (const { routePath, file, routePattern, roleSlug: occRoleSlug } of routes) {
       const catSlug = routePattern.split('/contratar-')[1]?.split('/')[0];
       const citySlug = routePath.split('/').pop();
       const cityInfo = CITIES[citySlug];
-      if (cityInfo && catSlug) {
+      const pagAndaluza = paginaAndalucia(catSlug, citySlug);
+      if (pagAndaluza) {
+        preloadedProfiles = resolveAndalucia(allProfiles, pagAndaluza);
+      } else if (cityInfo && catSlug) {
         preloadedProfiles = resolveProfilesForCity(allProfiles, cityInfo.ciudad, catSlug);
       }
     }
@@ -427,7 +442,7 @@ for (const { routePath, file, routePattern, roleSlug: occRoleSlug } of routes) {
     // la evaluación de calidad del dominio; sin perfiles del rol no aportan
     // nada propio, así que se despublican hasta que haya inventario.
     const sinInventario =
-      (file === 'CityLanding.tsx' && !(preloadedProfiles?.profs?.length)) ||
+      (file === 'CityLanding.tsx' && (!(preloadedProfiles?.profs?.length) || preloadedProfiles.indexable === false)) ||
       (file === 'DirectorioPublico.tsx' && !preloadedDirectorio?.length) ||
       (file === 'OccasionLanding.tsx' && !preloadedDirectorio?.length);
     if (sinInventario) {

@@ -21,6 +21,23 @@
 
 import fs from 'node:fs';
 
+// Páginas de DJ de Andalucía (22 dic 2026): también cuentan los DJs de las ciudades a menos
+// de 150 km, que ya reciben esas solicitudes. Misma lógica que src/lib/andalucia.ts.
+export const ANDALUCIA = JSON.parse(fs.readFileSync(new URL('../src/data/andalucia.json', import.meta.url), 'utf8'));
+const esDeCiudad = (p, ciudad) => p.city_ref === ciudad || (p.zone ?? '').toLowerCase().includes(ciudad.toLowerCase());
+export const paginaAndalucia = (cat, slug) => (cat === 'dj' && Object.hasOwn(ANDALUCIA.paginas, slug) ? ANDALUCIA.paginas[slug] : null);
+export const djsDeAndalucia = djs => djs.filter(p => ANDALUCIA.todas.some(c => esDeCiudad(p, c)));
+export function djsDePagina(todos, pag) {
+  if (pag.ciudad === 'Andalucía') return todos;
+  const propios = todos.filter(p => esDeCiudad(p, pag.ciudad));
+  return [...propios, ...pag.cerca.flatMap(c => todos.filter(p => !propios.includes(p) && esDeCiudad(p, c)))];
+}
+/** Sin DJs propios, la página solo se indexa con un mínimo de DJs cerca. */
+export function andaluzaIndexable(djsPagina, pag) {
+  if (pag.ciudad === 'Andalucía' || djsPagina.some(p => esDeCiudad(p, pag.ciudad))) return djsPagina.length > 0;
+  return djsPagina.length >= ANDALUCIA.minimoCerca;
+}
+
 /**
  * Lee un objeto literal exportado desde un .tsx sin compilarlo.
  * (misma implementación que usaba prerender-content.mjs, movida aquí para que

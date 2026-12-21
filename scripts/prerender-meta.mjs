@@ -1566,6 +1566,14 @@ const routedCitySlugs = new Set(
   [...APP_TSX.matchAll(/<Route path="\/contratar-([a-z-]+)\/:ciudad"/g)].map(m => m[1])
 );
 
+// DJ en Andalucía (22 dic 2026): título y descripción de src/data/andalucia.json, los mismos
+// que pinta CityLanding.tsx. Sustituyen a las entradas manuales antiguas de esas ciudades.
+for (const [slug, p] of Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'andalucia.json'), 'utf8')).paginas)) {
+  const ruta = { path: `/contratar-dj/${slug}`, title: `${p.titulo} | XPEAK`, desc: p.desc, ogTitle: p.titulo, ogDesc: p.desc, ogType: 'website' };
+  const i = ROUTES.findIndex(r => r.path === ruta.path);
+  if (i === -1) ROUTES.push(ruta); else ROUTES[i] = ruta;
+}
+
 const existingPaths = new Set(ROUTES.map(r => r.path));
 let generated = 0;
 

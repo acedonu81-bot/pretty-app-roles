@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { hasInventory, contentDate, extractObjectLiteral } from './city-inventory.mjs';
+import { hasInventory, contentDate, extractObjectLiteral, profileHasRole, ANDALUCIA, djsDeAndalucia, djsDePagina, andaluzaIndexable } from './city-inventory.mjs';
 
 const ventanas = JSON.parse(fs.readFileSync(new URL('../src/config/ventanasPrueba.json', import.meta.url), 'utf8'));
 
@@ -251,7 +251,7 @@ function staticUrls(today, indexableCities, cityContentDates) {
     // Castilla-La Mancha
     'toledo','albacete','cuenca','guadalajara','talavera',
     // Andalucía resto
-    'huelva','jaen','almeria','cadiz','jerez','marbella','estepona','fuengirola','torremolinos','benalmadena',
+    'andalucia','huelva','jaen','almeria','cadiz','jerez','marbella','estepona','fuengirola','torremolinos','benalmadena',
     // Aragón resto
     'huesca','teruel',
     // Cataluña resto
@@ -455,6 +455,16 @@ async function main() {
         if (d) cityContentDates.set(`${cat}/${citySlug}`, d);
       }
     }
+  }
+
+  // DJ en Andalucía: entran también con los DJs de las ciudades cercanas.
+  const djsAnd = djsDeAndalucia(inventoryProfiles.filter(p => profileHasRole(p, ['dj'])));
+  for (const [slug, pag] of Object.entries(ANDALUCIA.paginas)) {
+    const djs = djsDePagina(djsAnd, pag);
+    if (!andaluzaIndexable(djs, pag)) { indexableCities.delete(`dj/${slug}`); continue; }
+    indexableCities.add(`dj/${slug}`);
+    const fecha = djs.map(p => String(p.updated_at ?? '').slice(0, 10)).sort().pop();
+    if (fecha) cityContentDates.set(`dj/${slug}`, fecha);
   }
 
   console.log('📍 Fetching upcoming dance socials from Supabase...');

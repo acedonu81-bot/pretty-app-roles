@@ -19,6 +19,7 @@ const SOCIAL_LINKS = [
 const FOOTER_LINKS = {
   contratar: [
     { label: 'Contratar DJ', href: '/contratar-dj' },
+    { label: 'DJ en Andalucía', href: '/contratar-dj/andalucia' },
     // Páginas de DJ por ocasión para organizadores (25 nov 2026): sin enlaces, Google no las visitaba desde agosto.
     { label: 'DJ para bodas', href: '/boda/contratar-dj' },
     { label: 'DJ para empresas', href: '/evento-empresa/contratar-dj' },
