@@ -18,7 +18,7 @@ import { toSlug } from '@/data/profiles';
 import { passesPhotoGate } from '@/lib/constants';
 import { fotoOptimizada } from '@/lib/imagen';
 import { ROLE_MAP } from '@/lib/rolesPorCategoria';
-import { precioValido, usePrecioReal, esPreguntaPrecio, respuestaPrecio, valorPrecio, type EstadPrecio } from '@/lib/precioReal';
+import { estadisticasPrecio, precioValido, usePrecioReal, esPreguntaPrecio, respuestaPrecio, valorPrecio, type EstadPrecio } from '@/lib/precioReal';
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 import BarraPedirMovil from '@/components/BarraPedirMovil';
@@ -783,9 +783,9 @@ export function contar(valores: string[]): [string, number][] {
 // Madrid es la página de Google Ads y lo que se pide son cumpleaños y fiestas (7 dic 2026).
 const esMadrid = (ciudad: string) => ciudad === 'Madrid';
 const paraQue = (ciudad: string) => esMadrid(ciudad) ? 'tu cumpleaños, fiesta privada o boda' : 'tu boda, cumpleaños, fiesta de empresa o evento privado';
-const tituloCompleto = (ciudad: string) => esMadrid(ciudad) ? 'DJ en Madrid para cumpleaños: foto, precio y sesiones reales' : `DJ en ${ciudad} para bodas, fiestas y empresas: precios y disponibilidad`;
+const tituloCompleto = (ciudad: string) => esMadrid(ciudad) ? 'Contratar DJ en Madrid: precios, fotos y sesiones reales' : `DJ en ${ciudad} para bodas, fiestas y empresas: precios y disponibilidad`;
 const descCompleta = (ciudad: string) => esMadrid(ciudad)
-  ? 'DJs y discos móviles de Madrid con foto, precio y las sesiones y trabajos que suben ellos mismos. Para tu cumpleaños o fiesta. Pedirlo es gratis.'
+  ? 'DJs y discos móviles de Madrid con foto, precio por hora y las sesiones que suben ellos mismos. Para cumpleaños, fiestas, bodas y empresas. Pedirlo es gratis.'
   : `DJs en ${ciudad} con su precio por hora, estilos y fotos. Pide presupuesto para ${paraQue(ciudad)}.`;
 
 function faqsCompletas(ciudad: string, st: EstadPrecio | null) {
@@ -954,7 +954,11 @@ export default function CityLanding() {
   const completa = esPaginaCompleta(categorySlug, cityData.ciudad);
   // Solo tarifas reales de los perfiles de esta página (sin cuentas propias ni
   // demo): ver src/lib/precioReal.ts. Sin perfiles cargados no se pide nada.
-  const st = usePrecioReal(ROLE_MAP[categorySlug] ?? ['dj'], profsLoaded ? professionals.map(p => p.id) : []);
+  // En el prerender esa llamada no corre: sin respaldo, Google leía la respuesta
+  // genérica del precio y el Service sin AggregateOffer (21 dic 2026). Se calcula
+  // entonces con las tarifas de los mismos perfiles pintados, como en DjOcasionMadrid.
+  const stBd = usePrecioReal(ROLE_MAP[categorySlug] ?? ['dj'], profsLoaded ? professionals.map(p => p.id) : []);
+  const st = stBd ?? estadisticasPrecio(professionals.map(p => p.precioHora));
   const faqs = completa
     ? faqsCompletas(cityData.ciudad, st)
     : catData.faqs(cityData.ciudad, '').map(f => esPreguntaPrecio(f.q) ? { ...f, a: respuestaPrecio(catData.keyword, cityData.ciudad, st) } : f);

@@ -241,6 +241,11 @@ const faqStructured = {
               </table>
             </div>
             <p className="text-xs mb-4" style={{ color: '#4b5563' }}>Horas por la tarifa de los DJs de XPEAK. Sin IVA, desplazamiento ni extras.</p>
+            <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
+              Si tu fiesta es en Madrid, que es donde más DJs hay en XPEAK, puedes{' '}
+              <a href="/contratar-dj/madrid" onClick={() => trackBlogCtaClick({ component: 'inline', role: 'dj_org', href: '/contratar-dj/madrid', article_path: RUTA })} className="font-bold underline" style={{ color: '#1D4ED8' }}>contratar DJ en Madrid</a>{' '}
+              viendo antes la foto, la tarifa por hora y una sesión de cada uno.
+            </p>
             <p className="text-base leading-relaxed mb-8" style={{ color: '#222' }}>
               <strong>¿Y fuera de XPEAK?</strong> Para una boda, otras guías dan cifras parecidas: de 200 a 675 € por un DJ solo, para 3 o 4 horas, según{' '}
               <a href="https://www.cronoshare.com/cuanto-cuesta/musica-boda" target="_blank" rel="noopener noreferrer" className="underline">Cronoshare</a>;
