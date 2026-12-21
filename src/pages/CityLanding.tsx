@@ -63,10 +63,12 @@ export function useCityProfessionals(ciudad: string, categorySlug: string) {
   const [profs, setProfs] = useState<Prof[]>(preloaded?.profs ?? []);
   const [suggestions, setSuggestions] = useState<Prof[]>(preloaded?.suggestions ?? []);
   const [loaded, setLoaded] = useState(!!preloaded);
+  const [fallo, setFallo] = useState(false);
 
   useEffect(() => {
     if (preloaded) return;
     setLoaded(false);
+    setFallo(false);
     setProfs([]);
     setSuggestions([]);
     const roles = ROLE_MAP[categorySlug] ?? ['dj'];
@@ -112,7 +114,9 @@ export function useCityProfessionals(ciudad: string, categorySlug: string) {
       .order('is_primary', { ascending: false })
       .order('score', { ascending: false })
       .limit(completa ? 80 : 6)
-      .then(({ data }) => {
+      .then(({ data, error }) => {
+        // Un fallo de red no es una ciudad vacía: ni "Aún no hay" ni sugerencias.
+        if (error) { setFallo(true); return; }
         // Una cuenta puede tener varios perfiles: en la página completa sale una vez.
         const vistos = new Set<string>();
         // Rol principal o, como mucho con 2 oficios marcados, uno adicional (lib/rolesVisibles).
@@ -144,7 +148,7 @@ export function useCityProfessionals(ciudad: string, categorySlug: string) {
       });
   }, [ciudad, categorySlug]);
 
-  return { profs, suggestions, loaded };
+  return { profs, suggestions, loaded, fallo };
 }
 
 type CityInfo = {
@@ -948,7 +952,7 @@ export default function CityLanding() {
   const catData = CATEGORIES[categorySlug] ?? CATEGORIES['dj'];
 
   const canonicalBase = `/contratar-${categorySlug}/${cityData.slug}`;
-  const { profs: profsCiudad, suggestions: profSuggestions, loaded: profsLoaded } = useCityProfessionals(cityData.ciudad, categorySlug);
+  const { profs: profsCiudad, suggestions: profSuggestions, loaded: profsLoaded, fallo: profsFallo } = useCityProfessionals(cityData.ciudad, categorySlug);
   // En DJs, orden comercial: Alvany 1.ª, Luceral 5.º y los de mejores fotos repartidos (lib/podio.ts).
   const professionals = categorySlug === 'dj' ? fijarDestacadosDj(profsCiudad, p => p.id, { alvanyPrimera: true }) : profsCiudad;
   const completa = esPaginaCompleta(categorySlug, cityData.ciudad);
@@ -1011,8 +1015,7 @@ export default function CityLanding() {
   // el mismo criterio de inventario). `follow` mantiene el flujo de enlaces
   // hacia las páginas que sí tienen contenido. En cuanto entre el primer
   // profesional de la ciudad, la página vuelve a ser indexable sola.
-  // Durante el prerender de build, __PRERENDER_PROFILES__ ya trae los datos
-  // resueltos, así que el HTML servido al crawler lleva el robots correcto.
+  // Lo decide el prerender en cada build con el inventario real.
   const esIbiza = cityData.slug === 'ibiza';
   const conFoto = completa && cityData.slug === 'madrid';
   // Desde el 21 dic 2026 la primera pantalla «¿Qué celebras?» es para todos, no solo anuncios (pedido por Daniel).
@@ -1025,16 +1028,14 @@ export default function CityLanding() {
               : catData.intro(cityData.ciudad, cityData.venues)}
           </p>
   );
-  const shouldNoindex = profsLoaded && !hasInventory;
 
   return (
     <>
       <Helmet>
         <title>{titulo}</title>
-        {/* Siempre explícito: si solo se emitiera el noindex, quedarían dos
-            etiquetas robots (la global de index.html y esta). Declarar ambos
-            casos hace que Helmet sustituya la global en vez de sumarse. */}
-        <meta name="robots" content={shouldNoindex ? 'noindex, follow' : 'index, follow'} />
+        {/* El noindex de las ciudades sin profesionales lo pone SOLO el prerender
+            (prerender-content.mjs). Aquí no: si la consulta fallaba mientras Google
+            pintaba la página, se marcaba noindex una ciudad con DJs (22 dic 2026). */}
         <meta name="description" content={descripcion} />
         <link rel="canonical" href={`https://xpeak.es${canonicalBase}`} />
         <meta property="og:title" content={completa ? titulo : `${h1} | XPEAK`} />
@@ -1184,6 +1185,13 @@ export default function CityLanding() {
 
         {completa && <BloquesCompletos ciudad={cityData.ciudad} profs={professionals} st={st} onPedir={() => setPedir(true)} />}
 
+
+        {profsFallo && (
+          <p className="max-w-5xl mx-auto px-4 sm:px-6 pb-10 text-sm" style={{ color: '#4b5563' }}>
+            No hemos podido cargar los profesionales.{' '}
+            <button type="button" onClick={() => window.location.reload()} className="font-bold underline py-3" style={{ color: '#8B6A00' }}>Reintentar</button>
+          </p>
+        )}
 
         {/* Profesionales reales de Supabase */}
         {profsLoaded && (

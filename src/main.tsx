@@ -71,6 +71,8 @@ try { sessionStorage.removeItem('xpeak_asset_reload'); } catch { /* noop */ }
 // verdad (un h1 o texto suficiente), con un tope de 6 s por si acaso.
 const rootEl = document.getElementById("root")!;
 if (rootEl.firstElementChild) {
+  // Copia para FalloCarga: si luego falla la consulta, se enseña esto y no un "no encontrado".
+  window.__SSR_HTML__ = { ruta: window.location.pathname, html: rootEl.innerHTML };
   const snapshot = document.createElement("div");
   snapshot.id = "ssr-snapshot";
   while (rootEl.firstChild) snapshot.appendChild(rootEl.firstChild);

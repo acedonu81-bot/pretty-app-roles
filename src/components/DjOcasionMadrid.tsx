@@ -71,7 +71,7 @@ const cifra = (precio: string | null, conPrecio: string, sinPrecio: string) => (
 export const DJ_OCASIONES: Record<string, DjOcasion> = {
   boda: {
     slug: 'boda',
-    titulo: 'DJ para bodas en Madrid: precios reales y disponibilidad',
+    titulo: 'DJ para bodas: precios por hora y DJs en Madrid',
     desc: 'DJs para bodas en Madrid con su precio por hora, estilos y fotos. Mira cuánto cuesta un DJ de boda y pide presupuesto a los que tienen tu fecha libre.',
     h1: 'DJ para bodas en Madrid',
     intro: 'Elige el DJ de tu boda viendo antes lo que importa: su precio por hora, los estilos que pincha y sus fotos. Son DJs de Madrid y alrededores que trabajan en fincas, hoteles y salones.',
