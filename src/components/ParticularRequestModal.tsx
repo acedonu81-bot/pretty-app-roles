@@ -8,7 +8,7 @@ import { normalizarTelefono } from '@/lib/telefonoSolicitud';
 import { metaLead } from '@/lib/metaPixel';
 import { logEvent } from '@/lib/track';
 import NotaDesplazamiento from '@/components/NotaDesplazamiento';
-import { esTraficoAds } from '@/lib/traficoAds';
+import { esTraficoAds, origenAds } from '@/lib/traficoAds';
 import { guardarBorrador } from '@/lib/borradorSolicitud';
 
 /**
@@ -222,7 +222,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
 
     const tipo = form.eventType;
     const { data: res, error: fnError } = await supabase.functions.invoke('particular-solicitud', {
-      body: { ...form, canal: form.phone.trim() ? 'whatsapp' : 'email', eventType: tipo, musica: musica.join('|'), profesional_id: profesional?.userId },
+      body: { ...form, canal: form.phone.trim() ? 'whatsapp' : 'email', eventType: tipo, musica: musica.join('|'), profesional_id: profesional?.userId, origen: origenAds() },
     });
 
     if (fnError || !res?.ok) {

@@ -96,6 +96,8 @@ type Datos = {
   canal?: 'whatsapp' | 'email';
   // Solicitud directa (10 dic 2026): user_id del único profesional que la recibe.
   profesional?: string;
+  // Anuncio de donde viene la visita (21 dic 2026), p. ej. meta|xpeak_madrid|reel. Solo lo ve XPEAK.
+  origen?: string;
 };
 
 // Misma regla que src/lib/telefonoSolicitud.ts (Deno no importa de src/).
@@ -267,6 +269,7 @@ serve(async (req) => {
       musica: leerEstilos(body.musica).join('|'),
       budget: limpio(body.budget, 40),
       message: limpio(body.message, 600),
+      origen: limpio(body.origen, 80).replace(/[^a-zA-Z0-9_.|-]/g, '') || undefined,
       iat: Date.now(),
     };
 
@@ -590,7 +593,7 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
   const base = {
     requester_name: name, requester_contact: email,
     event_date: date || 'Por confirmar', event_location: location,
-    status: 'pending', created_by: userId, source: 'particular',
+    status: 'pending', created_by: userId, source: 'particular', origen: d.origen || null,
   };
   const filas = destinatarios.length
     ? destinatarios.map(d => ({ ...base, professional_name: d.display_name, professional_role: d.role, professional_user_id: d.user_id, event_description: descripcion, escaparate: escaparate.has(d.user_id) }))
@@ -780,7 +783,7 @@ async function enviarDirecta(admin: any, d: Datos, sinConfirmar = false): Promis
   const { error: errFila } = await admin.from('flash_bookings').insert({
     requester_name: d.name, requester_contact: d.email,
     event_date: d.date || 'Por confirmar', event_location: d.location,
-    status: 'pending', created_by: userId, source: 'particular',
+    status: 'pending', created_by: userId, source: 'particular', origen: d.origen || null,
     professional_name: `Directa a ${pro.display_name}: ${d.service}`, professional_role: 'general', professional_user_id: null,
     event_description: `${detalleFila}[Particular] [${sinCorchetes(d.eventType)}] [${sinCorchetes(d.service)}] ${extrasFila}`.trim(),
   });
