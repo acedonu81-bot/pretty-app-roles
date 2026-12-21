@@ -175,11 +175,11 @@ const ROUTES = [
   },
   {
     path: '/contratar-dj/madrid',
-    // Mismo título y descripción que tituloCompleto/descCompleta de CityLanding.tsx (19 oct 2026).
-    title: 'DJ en Madrid para cumpleaños: foto, precio y sesiones reales | XPEAK',
-    desc: 'DJs y discos móviles de Madrid con foto, precio y las sesiones y trabajos que suben ellos mismos. Para tu cumpleaños o fiesta. Pedirlo es gratis.',
-    ogTitle: 'DJ en Madrid para cumpleaños: foto, precio y sesiones reales',
-    ogDesc: 'DJs y discos móviles de Madrid con foto, precio y las sesiones y trabajos que suben ellos mismos. Para tu cumpleaños o fiesta. Pedirlo es gratis.',
+    // Mismo título y descripción que tituloCompleto/descCompleta de CityLanding.tsx (19 oct 2026; 21 dic: «Contratar DJ en Madrid» delante, el cumpleaños va en /cumpleanos/contratar-dj).
+    title: 'Contratar DJ en Madrid: precios, fotos y sesiones reales | XPEAK',
+    desc: 'DJs y discos móviles de Madrid con foto, precio por hora y las sesiones que suben ellos mismos. Para cumpleaños, fiestas, bodas y empresas. Pedirlo es gratis.',
+    ogTitle: 'Contratar DJ en Madrid: precios, fotos y sesiones reales',
+    ogDesc: 'DJs y discos móviles de Madrid con foto, precio por hora y las sesiones que suben ellos mismos. Para cumpleaños, fiestas, bodas y empresas. Pedirlo es gratis.',
     ogType: 'website',
   },
   {
