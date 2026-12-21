@@ -44,9 +44,12 @@ export async function resolveHearthisProfile(username: string): Promise<string |
 /** Resuelve el embed de un track concreto de hearthis (el widget solo acepta ID numérico). */
 export async function resolveHearthisTrack(username: string, slug: string): Promise<string | null> {
   try {
-    const res = await fetch(`https://api-v2.hearthis.at/${username}/${slug}/`);
+    // Una lista (slug "set/ID") no tiene reproductor propio: suena su primera canción.
+    const lista = slug.startsWith('set/');
+    const res = await fetch(lista ? `https://api-v2.hearthis.at/${slug}/` : `https://api-v2.hearthis.at/${username}/${slug}/`);
     if (!res.ok) return null;
-    const data = await res.json();
+    const json = await res.json();
+    const data = lista ? json?.[0] : json;
     if (!data?.id) return null;
     const embed = `https://hearthis.at/embed/${data.id}/`;
     recordarHearthis(embed, data);
@@ -130,7 +133,7 @@ export const parseStreamUrl = (value?: string | null): ParsedStreamUrl | null =>
           embedUrl: '',
           needsResolve: true,
           _hearthisUser: username,
-          _hearthisSlug: segments[1],
+          _hearthisSlug: segments[1] === 'set' && segments[2] ? `set/${segments[2]}` : segments[1],
         };
       }
       return {
