@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { esTraficoAds } from './traficoAds';
+import { esTraficoAds, origenAds } from './traficoAds';
 
 const entrar = (url: string, referrer = '') => {
   sessionStorage.clear();
@@ -33,5 +33,30 @@ describe('esTraficoAds', () => {
     expect(esTraficoAds()).toBe(false);
     entrar('/blog', 'https://m.facebook.com/');
     expect(esTraficoAds()).toBe(false);
+  });
+});
+
+// 21 dic 2026: la solicitud guarda de qué anuncio viene.
+describe('origenAds', () => {
+  beforeEach(() => { vi.restoreAllMocks(); });
+
+  it('guarda fuente y campaña del anuncio de Meta, sin el fbclid', () => {
+    entrar('/contratar-dj/madrid?utm_campaign=xpeak_madrid&utm_content=reel&fbclid=SECRETO', '');
+    esTraficoAds();
+    expect(origenAds()).toBe('meta|xpeak_madrid|reel');
+  });
+
+  it('distingue Google y no se pisa al navegar', () => {
+    entrar('/contratar-dj/madrid?gclid=abc&utm_campaign=cumples', '');
+    esTraficoAds();
+    window.history.replaceState(null, '', '/precios');
+    esTraficoAds();
+    expect(origenAds()).toBe('google|cumples');
+  });
+
+  it('una visita normal no tiene origen', () => {
+    entrar('/contratar-dj/madrid', 'https://www.google.com/');
+    esTraficoAds();
+    expect(origenAds()).toBeNull();
   });
 });
