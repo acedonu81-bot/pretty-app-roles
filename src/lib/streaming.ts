@@ -181,8 +181,9 @@ export const parseStreamUrl = (value?: string | null): ParsedStreamUrl | null =>
       // open.spotify.com/track/ID  →  open.spotify.com/embed/track/ID
       // open.spotify.com/playlist/ID  →  open.spotify.com/embed/playlist/ID
       const segments = url.pathname.split('/').filter(Boolean);
-      // Remove "embed" prefix if already present
-      const clean = segments[0] === 'embed' ? segments.slice(1) : segments;
+      // Spotify en España copia los enlaces con /intl-es/ delante; el reproductor no lo admite (404).
+      // También se quita "embed" si ya viene puesto.
+      const clean = segments.filter((s, i) => !(i === 0 && (s === 'embed' || /^intl-[a-z-]+$/i.test(s))));
       if (clean.length < 2) return null;
       const [resourceType, resourceId] = clean;
       return {
