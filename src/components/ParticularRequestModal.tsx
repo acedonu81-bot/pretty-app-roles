@@ -140,6 +140,10 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
   });
   // Sin tipo desde la página, se elige (14 dic 2026: "Otro" no vale para nada y se quitó).
   const tipoFijo = !!inicial?.eventType;
+  // Dibujado en la página va todo en una pantalla: lo que la página no trae se pregunta aquí.
+  // Antes el oficio y la ciudad solo salían en el paso 1 y sin ellos no se podía enviar (23 dic 2026).
+  const pideOficio = paso === 1 || (!!enLinea && !inicial?.service && !profesional);
+  const pideCiudad = !!enLinea && !inicial?.location;
   // El aviso de "Falta…" solo sale cuando la persona ya ha tocado algo: antes salía
   // nada más abrir, porque la ciudad viene rellena desde la página.
   const [tocado, setTocado] = useState(false);
@@ -296,6 +300,17 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
   const destino = DESTINO[form.service];
   const ciudad = form.location.trim();
 
+  const campoCiudad = (
+                <div>
+                  <label className={labelCls} style={{ color: '#222' }}>Ciudad del evento *</label>
+                  <input data-campo="location" value={form.location} onChange={e => set('location', e.target.value)} list="ciudades-particular"
+                    placeholder="Madrid, Valencia..." autoComplete="address-level2" className={inputCls} required minLength={3} />
+                  <datalist id="ciudades-particular">
+                    {CIUDADES.map(c => <option key={c} value={c} />)}
+                  </datalist>
+                </div>
+  );
+
   const campoWhatsApp = (
               <div>
                 <label className={labelCls} style={{ color: '#222' }}>Tu WhatsApp <span className="normal-case font-medium" style={{ color: '#555' }}>(opcional, para recibir los presupuestos más rápido)</span></label>
@@ -341,7 +356,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 <p className="text-xs mb-2 text-center font-bold" style={{ color: '#B45309' }}>
                   {paso === 1
                     ? avisoPendiente(faltan1, { email: true, ciudad: ciudadOk, telefono: true })
-                    : avisoPendiente(faltan2, { email: emailOk, ciudad: true, telefono: phoneOk })}
+                    : avisoPendiente(faltan2, { email: emailOk, ciudad: ciudadOk, telefono: phoneOk })}
                 </p>
               )}
               <button type="submit" disabled={status === 'sending'}
@@ -349,7 +364,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000' }}>
                 {paso === 1
                   ? 'Continuar'
-                  : <><Send size={16} /> {status === 'sending' ? 'Enviando...' : enLinea ? 'Pedir mi DJ gratis' : 'Enviar'}</>}
+                  : <><Send size={16} /> {status === 'sending' ? 'Enviando...' : enLinea ? (form.service === 'DJ' ? 'Pedir mi DJ gratis' : 'Pedir presupuesto gratis') : 'Enviar'}</>}
               </button>
             </div>
   );
@@ -427,7 +442,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 </button>
               </div>
             )}
-            {paso === 1 && verOficios && (<>
+            {pideOficio && verOficios && (<>
             <div className="grid grid-cols-2 gap-2 mb-4">
               {(verMas ? [...SERVICIOS_FIESTA, ...SERVICIOS_MAS] : SERVICIOS_FIESTA).map(s => {
                 const activo = form.service === s;
@@ -473,14 +488,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
               {/* Una columna en el móvil (3 dic 2026): a media anchura (148 px) no se
                   veía un email entero ni la fecha en Android. */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className={labelCls} style={{ color: '#222' }}>Ciudad del evento *</label>
-                  <input data-campo="location" value={form.location} onChange={e => set('location', e.target.value)} list="ciudades-particular"
-                    placeholder="Madrid, Valencia..." autoComplete="address-level2" className={inputCls} required minLength={3} />
-                  <datalist id="ciudades-particular">
-                    {CIUDADES.map(c => <option key={c} value={c} />)}
-                  </datalist>
-                </div>
+                {campoCiudad}
                 <div>
                   <label className={labelCls} style={{ color: '#222' }}>Fecha *</label>
                   <input type="date" data-campo="date" value={form.date} min={hoy()} onChange={e => set('date', e.target.value)}
@@ -512,6 +520,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                   </select>
                 </div>
               )}
+              {pideCiudad && campoCiudad}
               {enLinea ? (
                 <div>
                   <label className={labelCls} style={{ color: '#222' }}>¿Qué día es? *</label>

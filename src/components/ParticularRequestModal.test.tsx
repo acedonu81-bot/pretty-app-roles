@@ -205,3 +205,55 @@ describe('Tipo de evento', () => {
     expect([...select.options].map(o => o.textContent)).not.toContain('Otro');
   });
 });
+
+// 23 dic 2026: dibujado en la página (enLinea) no pintaba la ciudad ni el oficio, porque solo
+// salían en el paso 1. Donde la página no los traía (/cumpleanos, /contratar-dj/andalucia) se
+// exigían igual y era imposible enviar.
+describe('Dibujado en la página: siempre se puede enviar', () => {
+  const manana = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+  const campo = (n: string) => document.querySelector<HTMLInputElement>(`[data-campo="${n}"]`);
+  const casos = [
+    { service: 'DJ', location: 'Madrid', eventType: 'Boda' },
+    { service: 'DJ', eventType: 'Boda' },
+    { service: 'DJ' },
+    { eventType: 'Cumpleaños' },
+    {},
+  ];
+
+  it.each(casos)('pide lo que la página no trae y se envía: %j', async inicial => {
+    const { supabase } = await import('@/integrations/supabase/client');
+    const invoke = supabase.functions.invoke as unknown as ReturnType<typeof vi.fn>;
+    invoke.mockReset().mockResolvedValue({ data: { ok: true, verificar: true }, error: null });
+    render(<ParticularRequestModal enLinea onClose={() => {}} inicial={inicial} />);
+    // Lo que ya trae la página no se vuelve a preguntar.
+    expect(!!campo('service')).toBe(!('service' in inicial));
+    expect(!!campo('location')).toBe(!('location' in inicial));
+    expect(!!campo('eventType')).toBe(!('eventType' in inicial));
+
+    if (!('service' in inicial)) fireEvent.click(screen.getByRole('button', { name: 'Catering' }));
+    if (!('location' in inicial)) fireEvent.change(campo('location')!, { target: { value: 'Sevilla' } });
+    if (!('eventType' in inicial)) fireEvent.change(campo('eventType')!, { target: { value: 'Boda' } });
+    fireEvent.change(campo('date')!, { target: { value: manana } });
+    fireEvent.change(campo('name')!, { target: { value: 'Carmen' } });
+    fireEvent.change(campo('email')!, { target: { value: 'carmen@example.com' } });
+    fireEvent.click(document.querySelector('button[type="submit"]')!);
+    await screen.findByText(/Último paso/);
+    expect(invoke).toHaveBeenCalledWith('particular-solicitud', { body: expect.objectContaining({
+      service: 'service' in inicial ? 'DJ' : 'Catering', location: 'location' in inicial ? 'Madrid' : 'Sevilla',
+    }) });
+  });
+
+  it('si falta la ciudad lo dice y lleva a su campo', () => {
+    render(<ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', eventType: 'Boda' }} />);
+    fireEvent.change(campo('date')!, { target: { value: manana } });
+    fireEvent.click(document.querySelector('button[type="submit"]')!);
+    expect(document.activeElement).toBe(campo('location'));
+  });
+
+  it('el botón solo dice DJ cuando se pide un DJ', () => {
+    render(<ParticularRequestModal enLinea onClose={() => {}} inicial={{ eventType: 'Cumpleaños' }} />);
+    expect(screen.queryByText(/Pedir mi DJ gratis/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'DJ' }));
+    expect(screen.getByText(/Pedir mi DJ gratis/)).toBeTruthy();
+  });
+});
