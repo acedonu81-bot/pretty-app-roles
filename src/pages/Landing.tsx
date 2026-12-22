@@ -130,6 +130,8 @@ import HeroDirectoReserva from '@/components/directo/HeroDirectoReserva';
 const HeroDirecto = lazy(() => import('@/components/directo/HeroDirecto'));
 const SupportChat = lazy(() => import('@/components/dashboard/SupportChat'));
 const NovedadesFranja = lazy(() => import('@/components/comunicados/NovedadesFranja'));
+const FilaDjsPortada = lazy(() => import('@/components/FilaDjsPortada'));
+import type { DjPortada } from '@/lib/djsPortada';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 
 /* ── Fade-in wrapper ── */
@@ -474,7 +476,7 @@ const FaqSection = () => {
    servido por la CDN) para que una visita sin sesión no toque Supabase. Si el
    archivo no existe (dev, prerender SSR, build sin credenciales) se hacen las
    consultas en vivo de siempre. */
-const homeDataPromise: Promise<{ reviews: any[]; freshRoles: Record<string, string>; roleCounts: Record<string, number> } | null> =
+const homeDataPromise: Promise<{ reviews: any[]; freshRoles: Record<string, string>; roleCounts: Record<string, number>; djs?: DjPortada[] } | null> =
   typeof window === 'undefined'
     ? Promise.resolve(null)
     : fetch('/home-data.json').then(r => { if (!r.ok) throw new Error('sin home-data'); return r.json(); }).catch(() => null);
@@ -924,6 +926,10 @@ const Landing = () => {
           <Suspense fallback={<HeroDirectoReserva />}><HeroDirecto directo={directoPortada} onPedir={() => setShowParticular(true)} /></Suspense>
         )}
         {navidad && !concursoEnCurso && !heroDirecto && <HeroNavidad fase={faseNavidad()} onPedir={() => setShowParticular(true)} />}
+        {/* Fila de DJs (23 dic 2026): aquí arriba por decisión de Daniel, para que se vea sin bajar. */}
+        <div className="-mx-5 md:-mx-8 mt-7 mb-8 min-h-[312px] md:min-h-[384px]">
+          <Suspense fallback={null}><FilaDjsPortada datos={homeDataPromise} /></Suspense>
+        </div>
         <h1
             aria-label="Los mejores profesionales para tu evento en España: DJ, fotógrafo, camareros y staff verificados"
             className={`${concursoEnCurso || heroDirecto ? 'sr-only' : 'text-3xl sm:text-5xl md:text-7xl font-black mb-3 md:mb-7 max-w-5xl mx-auto tracking-tight text-center font-display'}`}

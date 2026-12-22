@@ -876,3 +876,9 @@ html.app-instalada .clay-tab-alerta {
 .rf-x:hover, .rf-x:focus-visible { background: #1a1208; color: #FFE27A; }
 .rf-frame { display: block; width: 100%; height: 100%; border: 0; border-radius: 12px; background: #000; animation: rf-fundido .45s ease both; }
 @media (prefers-reduced-motion: reduce) { .rf, .rf-abierto, .rf-asentado, .rf-slot { transition: none; } .rf-cab, .rf-frame { animation: none; } }
+
+/* Xpeaky se aparta mientras la fila de DJs de la portada pasa por su esquina (FilaDjsPortada). En llamada, nunca. */
+[data-agente-voz="reposo"] { transition: opacity 0.2s, visibility 0.2s; }
+@media (max-width: 1439px) {
+  html[data-fila-djs] [data-agente-voz="reposo"] { opacity: 0; visibility: hidden; }
+}

@@ -144,6 +144,8 @@ const AgenteVoz = () => {
       try {
         if (sessionStorage.getItem('xpeaky_saludo') || ++vueltas > 90) { window.clearInterval(iv); return; }
         if (vueltas < 3 || !localStorage.getItem('xpeak-cookie-consent')) return;
+        // Escondido por la fila de DJs de la portada: el saludo espera a que se le vea.
+        if (document.documentElement.hasAttribute('data-fila-djs') && window.innerWidth < 1440) return;
         window.clearInterval(iv);
         sessionStorage.setItem('xpeaky_saludo', '1');
         setSaludo(true);
@@ -263,7 +265,7 @@ const AgenteVoz = () => {
     <div
       className="fixed z-[60] left-3 sm:left-5 flex flex-col items-start gap-2"
       style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 16px)', maxWidth: 'min(340px, calc(100vw - 24px))' }}
-      data-agente-voz
+      data-agente-voz={estado === 'reposo' ? 'reposo' : 'activo'}
     >
       {(enLlamada || estado === 'conectando') && (
         <div

@@ -119,8 +119,8 @@ export function viajarAFicha(a: HTMLAnchorElement, navegar: (ruta: string) => vo
   origenes.set(rutaActual(), { alto: p.foto.getBoundingClientRect().top, href: a.getAttribute('href')! });
   if (origenes.size > MAX_ORIGENES) origenes.delete(origenes.keys().next().value!);
 
-  // Se adivina por la página de origen; si no acierta, solo cambia la cabecera al cargar.
-  pista = { foto: p.img.currentSrc || p.img.src, nombre: p.nombre, dj: /(^|[-/])djs?([-/]|$)/.test(window.location.pathname) };
+  // La tarjeta puede decirlo (data-ficha-rol); si no, se adivina por la página. Si no acierta, solo cambia la cabecera al cargar.
+  pista = { foto: p.img.currentSrc || p.img.src, nombre: p.nombre, dj: a.dataset.fichaRol === 'dj' || /(^|[-/])djs?([-/]|$)/.test(window.location.pathname) };
   html.style.setProperty('--viaje-r0', radioDeTarjeta(p.foto));
 
   const salir = async () => {
