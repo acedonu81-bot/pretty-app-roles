@@ -1,17 +1,17 @@
-// Páginas de DJ de Andalucía (22 dic 2026), con el molde de Ibiza: portada con foto
+// Páginas de DJ por región: Andalucía y Valencia (22 dic 2026), con el molde de Ibiza: portada con foto
 // del sitio, tira de fotos que se mueve, color propio y banda final. Fotos reales de
 // Wikimedia Commons con licencia libre; el crédito tiene que verse siempre.
 import { ArrowRight, Camera, MapPin, Music, PartyPopper, Speaker, Truck, UtensilsCrossed, Users, Volume2, type LucideIcon } from 'lucide-react';
 import { logEvent } from '@/lib/track';
-import { enlacesAndalucia, type PaginaAndalucia } from '@/lib/andalucia';
-import { FOTOS_ANDALUCIA, type Foto } from './fotosAndalucia';
+import { enlacesRegion, type PaginaRegion } from '@/lib/paginasRegion';
+import { FOTOS_REGION, type Foto } from './fotosRegion';
 
 const COMMONS = 'https://commons.wikimedia.org/wiki/File:';
-const RUTA = '/images/ciudades/andalucia/';
+const RUTA = '/images/ciudades/';
 
 type Tema = { fondo: string; ola: string; fuerte: string; etiqueta: string; suave: string };
 const degradado = (a: string, b: string) => `linear-gradient(180deg,${a} 0,${a} 900px,${b} 1800px,#FFFFFF 2800px)`;
-export const TEMA_ANDALUCIA: Record<string, Tema> = {
+export const TEMA_REGION: Record<string, Tema> = {
   andalucia: { fondo: degradado('#E9F7EC', '#FFF6E3'), ola: '#E9F7EC', fuerte: '#0B6B3A', etiqueta: '#0B6B3A', suave: '#D3EFDB' },
   sevilla: { fondo: degradado('#FFF1E6', '#FFF8E1'), ola: '#FFF1E6', fuerte: '#A8320A', etiqueta: '#C2410C', suave: '#FFDCC4' },
   malaga: { fondo: degradado('#E4F4FD', '#FFF6E3'), ola: '#E4F4FD', fuerte: '#075985', etiqueta: '#0369A1', suave: '#C9E8FA' },
@@ -19,6 +19,7 @@ export const TEMA_ANDALUCIA: Record<string, Tema> = {
   cordoba: { fondo: degradado('#FDEDF6', '#EFFAEF'), ola: '#FDEDF6', fuerte: '#9D174D', etiqueta: '#BE185D', suave: '#F9D0E5' },
   cadiz: { fondo: degradado('#E2F7F6', '#FFF6E3'), ola: '#E2F7F6', fuerte: '#0F5F66', etiqueta: '#0E7490', suave: '#C2ECEA' },
   huelva: { fondo: degradado('#FFF0DE', '#EAF6FB'), ola: '#FFF0DE', fuerte: '#8A3B0C', etiqueta: '#B45309', suave: '#FFDDB5' },
+  valencia: { fondo: degradado('#FFEFDC', '#E6F4FB'), ola: '#FFEFDC', fuerte: '#9A3412', etiqueta: '#C2410C', suave: '#FFD9B0' },
 };
 
 const CSS = `
@@ -48,9 +49,9 @@ function Credito({ foto, className = '' }: { foto: Foto; className?: string }) {
   );
 }
 
-export function PortadaAndalucia({ slug, titulo, lema }: { slug: string; titulo: string; lema: string }) {
-  const tema = TEMA_ANDALUCIA[slug];
-  const foto = FOTOS_ANDALUCIA[slug].portada;
+export function PortadaRegion({ slug, titulo, lema }: { slug: string; titulo: string; lema: string }) {
+  const tema = TEMA_REGION[slug];
+  const foto = FOTOS_REGION[slug].portada;
   return (
     <header className="relative overflow-hidden h-[400px] sm:h-[520px]" style={{ background: tema.fuerte }}>
       <style>{CSS}</style>
@@ -71,9 +72,9 @@ export function PortadaAndalucia({ slug, titulo, lema }: { slug: string; titulo:
   );
 }
 
-export function TiraAndalucia({ slug }: { slug: string }) {
-  const tema = TEMA_ANDALUCIA[slug];
-  const fotos = FOTOS_ANDALUCIA[slug].tira;
+export function TiraRegion({ slug }: { slug: string }) {
+  const tema = TEMA_REGION[slug];
+  const fotos = FOTOS_REGION[slug].tira;
   // Cada mitad del bucle repite las fotos para llenar pantallas anchas; solo la primera serie se lee y lleva crédito.
   return (
     <section aria-label="Fotos del sitio" className="an-marco overflow-hidden py-6">
@@ -93,10 +94,10 @@ export function TiraAndalucia({ slug }: { slug: string }) {
   );
 }
 
-export function PropioAndalucia({ pagina, slug }: { pagina: PaginaAndalucia; slug: string }) {
-  const tema = TEMA_ANDALUCIA[slug];
+export function PropioRegion({ pagina, slug }: { pagina: PaginaRegion; slug: string }) {
+  const tema = TEMA_REGION[slug];
   return (
-    <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-2">
+    <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-10">
       <h2 className="text-2xl sm:text-4xl font-black mb-6 leading-tight" style={{ ...titular, color: tema.fuerte }}>{pagina.tituloPropio}</h2>
       <div className="grid sm:grid-cols-2 gap-x-10 gap-y-7">
         {pagina.propio.map(x => (
@@ -110,8 +111,8 @@ export function PropioAndalucia({ pagina, slug }: { pagina: PaginaAndalucia; slu
   );
 }
 
-export function CierreAndalucia({ slug }: { slug: string }) {
-  const foto = FOTOS_ANDALUCIA[slug].cierre;
+export function CierreRegion({ slug }: { slug: string }) {
+  const foto = FOTOS_REGION[slug].cierre;
   return (
     <figure className="relative h-64 sm:h-96 overflow-hidden my-6">
       <img src={`${RUTA}${foto.f}.jpg`} alt={foto.sitio} loading="lazy" className="an-foto absolute inset-0 w-full h-full object-cover" />
@@ -124,13 +125,13 @@ export function CierreAndalucia({ slug }: { slug: string }) {
   );
 }
 
-export function EnlacesAndalucia({ slug }: { slug: string }) {
-  const tema = TEMA_ANDALUCIA[slug];
+export function EnlacesRegion({ slug, region }: { slug: string; region: string }) {
+  const tema = TEMA_REGION[slug];
   return (
     <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-4 pb-8">
-      <h2 className="text-xl sm:text-2xl font-black mb-5">Más sitios de Andalucía</h2>
+      <h2 className="text-xl sm:text-2xl font-black mb-5">Más sitios de {region}</h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-        {enlacesAndalucia(slug).map(c => (
+        {enlacesRegion(slug).map(c => (
           <a key={c.slug} href={`/contratar-dj/${c.slug}`} className="an-tarjeta flex items-center gap-2 p-4 rounded-2xl font-black text-sm"
             style={{ background: tema.suave, color: tema.fuerte }}>
             <MapPin size={15} className="shrink-0" /> DJ en {c.ciudad} <ArrowRight size={14} className="ml-auto shrink-0" />
@@ -154,7 +155,7 @@ const TAMBIEN: { s: string; t: string; I: LucideIcon }[] = [
 ];
 
 export function PideTambien({ slug, onPedir }: { slug: string; onPedir: (servicio: string) => void }) {
-  const tema = TEMA_ANDALUCIA[slug];
+  const tema = TEMA_REGION[slug];
   return (
     <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-8">
       <div className="rounded-3xl p-5 sm:p-8" style={{ background: '#FFD84D', color: '#111' }}>

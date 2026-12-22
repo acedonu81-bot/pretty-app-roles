@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { hasInventory, contentDate, extractObjectLiteral, profileHasRole, ANDALUCIA, djsDeAndalucia, djsDePagina, andaluzaIndexable } from './city-inventory.mjs';
+import { hasInventory, contentDate, extractObjectLiteral, profileHasRole, PAGINAS_REGION, djsDeRegion, djsDePagina, regionIndexable } from './city-inventory.mjs';
 
 const ventanas = JSON.parse(fs.readFileSync(new URL('../src/config/ventanasPrueba.json', import.meta.url), 'utf8'));
 
@@ -457,11 +457,11 @@ async function main() {
     }
   }
 
-  // DJ en Andalucía: entran también con los DJs de las ciudades cercanas.
-  const djsAnd = djsDeAndalucia(inventoryProfiles.filter(p => profileHasRole(p, ['dj'])));
-  for (const [slug, pag] of Object.entries(ANDALUCIA.paginas)) {
-    const djs = djsDePagina(djsAnd, pag);
-    if (!andaluzaIndexable(djs, pag)) { indexableCities.delete(`dj/${slug}`); continue; }
+  // Páginas de DJ por región: entran también con los DJs de las ciudades cercanas.
+  const todosDjs = inventoryProfiles.filter(p => profileHasRole(p, ['dj']));
+  for (const [slug, pag] of Object.entries(PAGINAS_REGION)) {
+    const djs = djsDePagina(djsDeRegion(todosDjs, pag), pag);
+    if (!regionIndexable(djs, pag)) { indexableCities.delete(`dj/${slug}`); continue; }
     indexableCities.add(`dj/${slug}`);
     const fecha = djs.map(p => String(p.updated_at ?? '').slice(0, 10)).sort().pop();
     if (fecha) cityContentDates.set(`dj/${slug}`, fecha);

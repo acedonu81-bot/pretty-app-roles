@@ -1,0 +1,143 @@
+{
+  "minimoCerca": 3,
+  "regiones": [
+    {
+      "nombre": "Andalucía",
+      "todas": ["Sevilla", "Málaga", "Granada", "Córdoba", "Cádiz", "Huelva", "Jaén", "Almería"],
+      "enlaces": [],
+      "paginas": {
+        "andalucia": {
+          "ciudad": "Andalucía",
+          "cerca": [],
+          "titulo": "Contratar DJ en Andalucía: precios y DJs por ciudad",
+          "desc": "DJs de Sevilla, Málaga y Granada que también reciben fiestas de Cádiz, Huelva y Córdoba. Mira fotos y precio por hora y pide presupuesto gratis.",
+          "intro": "DJs de Sevilla, Málaga y Granada con foto, estilos y precio por hora. Di dónde y cuándo es tu fiesta, boda o cumpleaños: se lo mandamos a los que están cerca y te contestan los que puedan ir. Pedirlo es gratis.",
+          "lema": "De la feria al chiringuito",
+          "tituloPropio": "Lo que cambia al montar una fiesta en Andalucía",
+          "propio": [
+            { "t": "El calor manda en el horario", "d": "De junio a septiembre casi todo empieza cuando baja el sol. Cuenta las horas de DJ desde que empieza el baile, no desde que llegan los invitados." },
+            { "t": "Las fechas de feria vuelan", "d": "Cada ciudad tiene su feria y esos días hay menos DJs libres. Si tu fiesta cae en feria, pide con más tiempo." },
+            { "t": "Al aire libre, pregunta por el equipo", "d": "En un patio, una finca o la playa el sonido se pierde más que en un salón. Di cuánta gente va y si hay enchufe cerca." },
+            { "t": "El viaje se habla antes", "d": "Si el DJ viene de otra provincia, pregunta si el desplazamiento va incluido y a qué hora puede montar." }
+          ],
+          "regional": true
+        },
+        "sevilla": {
+          "ciudad": "Sevilla",
+          "cerca": [],
+          "titulo": "Contratar DJ en Sevilla: precios, fotos y disponibilidad",
+          "desc": "DJs de Sevilla para cumpleaños, bodas, comuniones y fiestas privadas. Mira sus fotos y estilos, di tu fecha y te contestan los que estén libres. Gratis.",
+          "intro": "DJs de Sevilla para tu cumpleaños, comunión, boda o fiesta privada. Mira quiénes son, di tu fecha y habláis por el chat de XPEAK. Pedirlo es gratis.",
+          "lema": "Feria, patio y azotea",
+          "tituloPropio": "Una fiesta en Sevilla tiene sus cosas",
+          "propio": [
+            { "t": "Semanas de Feria de Abril", "d": "Las casetas también buscan DJ esos días. Si tu cumpleaños o tu boda cae cerca de la Feria, reserva antes de lo normal." },
+            { "t": "Haciendas del Aljarafe", "d": "Muchas bodas son en haciendas de las afueras. Pregunta en la finca hasta qué hora se puede tener música fuera y díselo al DJ." },
+            { "t": "Azoteas del centro", "d": "Hay vecinos muy cerca. Un equipo pequeño y bien colocado suele bastar, y conviene saber de antemano la hora de cierre." },
+            { "t": "Sevillanas y después, lo que quieras", "d": "Si quieres un rato de sevillanas o rumbas antes del reggaetón, pídelo al escribir: no todos los DJs las llevan preparadas." }
+          ]
+        },
+        "malaga": {
+          "ciudad": "Málaga",
+          "cerca": ["Granada"],
+          "titulo": "Contratar DJ en Málaga: precios, fotos y disponibilidad",
+          "desc": "DJs de Málaga y Granada para bodas, cumpleaños y fiestas en la Costa del Sol. Mira su precio por hora y sus estilos y pide presupuesto gratis.",
+          "intro": "DJs de Málaga para tu boda, cumpleaños o fiesta en la Costa del Sol. Tu petición les llega también a los DJs de Granada, y te contestan los que puedan ir. Pedirlo es gratis.",
+          "lema": "Costa del Sol con música",
+          "tituloPropio": "Una fiesta en Málaga tiene sus cosas",
+          "propio": [
+            { "t": "Villas y casas de alquiler", "d": "Muchas villas de la Costa del Sol tienen normas de ruido en el contrato. Léelas antes de reservar DJ y dile hasta qué hora podéis." },
+            { "t": "Bodas con invitados de fuera", "d": "Si vienen familias de varios países, pide un DJ que mezcle música española e internacional y que se maneje con el micrófono en inglés." },
+            { "t": "Agosto es el mes difícil", "d": "Se juntan la Feria de Málaga y la temporada de playa. Para un sábado de agosto, pide con meses." },
+            { "t": "Chiringuitos y playa", "d": "La arena y la humedad no se llevan bien con el equipo. Pregunta si el local pone sonido o si lo lleva el DJ." }
+          ]
+        },
+        "granada": {
+          "ciudad": "Granada",
+          "cerca": ["Málaga"],
+          "titulo": "Contratar DJ en Granada: precios, fotos y disponibilidad",
+          "desc": "DJs de Granada y Málaga para cumpleaños, bodas y fiestas privadas. Mira su precio por hora y sus estilos, di tu fecha y pide presupuesto gratis.",
+          "intro": "DJs de Granada para tu cumpleaños, boda o fiesta privada. Tu petición les llega también a los DJs de Málaga, y te contestan los que puedan ir. Pedirlo es gratis.",
+          "lema": "Cármenes, sierra y costa",
+          "tituloPropio": "Una fiesta en Granada tiene sus cosas",
+          "propio": [
+            { "t": "Cármenes del Albaicín", "d": "Calles estrechas y vecinos pegados. Avisa al DJ de hasta dónde llega el coche: cargar altavoces cuesta arriba cambia el montaje." },
+            { "t": "Graduaciones y fiestas de estudiantes", "d": "Granada es ciudad universitaria: mayo y junio se llenan de graduaciones. Junta fecha, número de gente y local antes de pedir." },
+            { "t": "Sierra Nevada en invierno", "d": "Para una fiesta en la sierra, pregunta por el viaje de vuelta y ten un plan por si la carretera se complica con la nieve." },
+            { "t": "Costa Tropical", "d": "Almuñécar, Salobreña o Motril quedan a más de una hora de la capital. Confirma si el desplazamiento va aparte." }
+          ]
+        },
+        "cordoba": {
+          "ciudad": "Córdoba",
+          "cerca": ["Sevilla", "Málaga", "Granada"],
+          "titulo": "Contratar DJ en Córdoba para bodas, cumpleaños y fiestas",
+          "desc": "DJ para tu boda, cumpleaños o fiesta en Córdoba. Tu petición llega a DJs de Sevilla, Málaga y Granada y te contestan los que puedan ir. Pedir es gratis.",
+          "intro": "¿Buscas DJ en Córdoba? Tu petición les llega a los DJs de Sevilla, Málaga y Granada, y te contestan los que puedan ir a tu fecha. Miras su precio, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "Patios, flores y fiesta",
+          "tituloPropio": "Una fiesta en Córdoba tiene sus cosas",
+          "propio": [
+            { "t": "Mayo está lleno", "d": "Cruces, Patios y Feria caen en el mismo mes, y además es temporada de bodas y comuniones. Para mayo, pide cuanto antes." },
+            { "t": "Fiestas en patio", "d": "El sonido rebota en las paredes y los vecinos están al lado. Suele funcionar mejor un equipo pequeño que uno muy potente." },
+            { "t": "El verano empieza de noche", "d": "Con el calor de julio y agosto, lo normal es que el baile arranque tarde. Cuadra las horas de DJ con esa hora." },
+            { "t": "El DJ viene de fuera", "d": "Todavía no tenemos DJs con base en Córdoba. Pregunta por el desplazamiento y por la hora a la que puede llegar a montar." }
+          ]
+        },
+        "cadiz": {
+          "ciudad": "Cádiz",
+          "cerca": ["Sevilla"],
+          "titulo": "Contratar DJ en Cádiz para bodas, cumpleaños y fiestas",
+          "desc": "DJ para tu boda, cumpleaños o fiesta en Cádiz y provincia. Tu petición llega a los DJs de Sevilla y te contestan los que puedan ir. Pedir es gratis.",
+          "intro": "¿Buscas DJ en Cádiz, Jerez, Chiclana o Conil? Tu petición les llega a los DJs de Sevilla, y te contestan los que puedan ir a tu fecha. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "Levante, playa y compás",
+          "tituloPropio": "Una fiesta en Cádiz tiene sus cosas",
+          "propio": [
+            { "t": "El levante", "d": "En la playa o en una azotea, el viento se lleva el sonido y tira los focos. Ten pensado un sitio resguardado para la mesa y los altavoces." },
+            { "t": "Bodas en la playa y en bodegas", "d": "Conil, Chiclana y Zahara tiran de playa, y Jerez y El Puerto, de bodega. Pregunta en el sitio qué equipo ponen y hasta qué hora." },
+            { "t": "Carnaval en febrero", "d": "Si tu fiesta coincide con el Carnaval, piensa en el aparcamiento y en cómo entra el equipo si es en el centro." },
+            { "t": "El DJ viene de fuera", "d": "Todavía no tenemos DJs con base en Cádiz. Pregunta por el desplazamiento y por la hora a la que puede llegar a montar." }
+          ]
+        },
+        "huelva": {
+          "ciudad": "Huelva",
+          "cerca": ["Sevilla"],
+          "titulo": "Contratar DJ en Huelva para bodas, cumpleaños y fiestas",
+          "desc": "DJ para tu boda, cumpleaños o fiesta en Huelva y provincia. Tu petición llega a los DJs de Sevilla y te contestan los que puedan ir. Pedir es gratis.",
+          "intro": "¿Buscas DJ en Huelva, Punta Umbría, Lepe o Isla Cristina? Tu petición les llega a los DJs de Sevilla, y te contestan los que puedan ir a tu fecha. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "Playa larga y noche larga",
+          "tituloPropio": "Una fiesta en Huelva tiene sus cosas",
+          "propio": [
+            { "t": "Verano en la costa", "d": "Punta Umbría, Islantilla y Matalascañas se llenan en julio y agosto. Para un sábado de verano, pide con tiempo." },
+            { "t": "Los días del Rocío", "d": "La romería mueve a media provincia en Pentecostés. Si tu fiesta cae esa semana, confirma antes cómo está el camino hasta el sitio." },
+            { "t": "Fiestas en el campo y en la sierra", "d": "En una finca de Aracena o del Condado, mira si hay luz suficiente para el equipo o si hace falta un generador." },
+            { "t": "El DJ viene de fuera", "d": "Todavía no tenemos DJs con base en Huelva. Pregunta por el desplazamiento y por la hora a la que puede llegar a montar." }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "la Comunidad Valenciana",
+      "todas": ["Valencia", "Castellón", "Alicante"],
+      "enlaces": [
+        { "slug": "alicante", "ciudad": "Alicante" },
+        { "slug": "castellon", "ciudad": "Castellón" }
+      ],
+      "paginas": {
+        "valencia": {
+          "ciudad": "Valencia",
+          "cerca": ["Castellón", "Alicante"],
+          "titulo": "Contratar DJ en Valencia para bodas, cumpleaños y fiestas",
+          "desc": "DJs de Valencia, Castellón y Alicante para tu boda, cumpleaños o fiesta en Valencia. Mira fotos y estilos, di tu fecha y te contestan los que puedan ir.",
+          "intro": "¿Buscas DJ en Valencia, Gandia, Sagunto o Torrent? Tu petición les llega a los DJs de Valencia y a los de Castellón y Alicante que están cerca. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "Fallas, playa y fiesta",
+          "tituloPropio": "Una fiesta en Valencia tiene sus cosas",
+          "propio": [
+            { "t": "En Fallas, pide con meses", "d": "Del 15 al 19 de marzo la ciudad está de fiesta y hay calles cortadas. Si tu fiesta cae esos días, cierra el DJ pronto y habla de por dónde se entra a montar." },
+            { "t": "Masías, huerta y Albufera", "d": "Si es en una masía o al aire libre, el sonido se pierde más que en un salón. Di cuánta gente va y si hay enchufes cerca de la pista." },
+            { "t": "Verano junto al mar", "d": "De la Malvarrosa a Gandia, los sábados de julio y agosto son los más pedidos. Pregunta al local hasta qué hora deja poner música." },
+            { "t": "Si el DJ viene de Castellón o Alicante", "d": "Son una o dos horas de carretera. Pregunta si el desplazamiento va incluido y a qué hora puede llegar a montar." }
+          ]
+        }
+      }
+    }
+  ]
+}

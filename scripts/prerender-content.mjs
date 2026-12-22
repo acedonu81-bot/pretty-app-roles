@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { profileHasRole, paginaAndalucia, djsDeAndalucia, djsDePagina, andaluzaIndexable } from './city-inventory.mjs';
+import { profileHasRole, paginaRegion, djsDeRegion, djsDePagina, regionIndexable } from './city-inventory.mjs';
 
 // Copia de PHOTO_GATE_EXCEPTIONS (src/lib/constants.ts): perfiles sin foto que se publican igual.
 const PHOTO_GATE_EXCEPTIONS = [];
@@ -129,15 +129,15 @@ function resolveProfilesForCity(allProfiles, ciudad, categorySlug) {
   return { profs: [], suggestions: suggestions.map(mapProfile) };
 }
 
-// DJs de Andalucía, igual que useCityProfessionals con `andaluza` en CityLanding.tsx.
-function resolveAndalucia(allProfiles, pag) {
+// DJs de una página de región, igual que useCityProfessionals con `deRegion` en CityLanding.tsx.
+function resolveRegion(allProfiles, pag) {
   const vistos = new Set();
-  const region = djsDeAndalucia(allProfiles.filter(p => profileHasRole(p, ['dj']) && passesPhotoGate(p)))
+  const region = djsDeRegion(allProfiles.filter(p => profileHasRole(p, ['dj']) && passesPhotoGate(p)), pag)
     .sort((a, b) => (b.is_primary === true) - (a.is_primary === true) || (b.score ?? 0) - (a.score ?? 0))
     .filter(p => !vistos.has(p.user_id) && vistos.add(p.user_id));
   const mapa = p => ({ ...mapProfile(p), ref: p.city_ref ?? null });
   const pagina = djsDePagina(region, pag);
-  return { profs: pagina.map(mapa), suggestions: [], region: region.map(mapa), indexable: andaluzaIndexable(pagina, pag) };
+  return { profs: pagina.map(mapa), suggestions: [], region: region.map(mapa), indexable: regionIndexable(pagina, pag) };
 }
 
 // Replica la selección de DirectorioPublico.fetchDirectorioProfiles: expande
@@ -340,9 +340,9 @@ for (const { routePath, file, routePattern, roleSlug: occRoleSlug } of routes) {
       const catSlug = routePattern.split('/contratar-')[1]?.split('/')[0];
       const citySlug = routePath.split('/').pop();
       const cityInfo = CITIES[citySlug];
-      const pagAndaluza = paginaAndalucia(catSlug, citySlug);
-      if (pagAndaluza) {
-        preloadedProfiles = resolveAndalucia(allProfiles, pagAndaluza);
+      const pagRegion = paginaRegion(catSlug, citySlug);
+      if (pagRegion) {
+        preloadedProfiles = resolveRegion(allProfiles, pagRegion);
       } else if (cityInfo && catSlug) {
         preloadedProfiles = resolveProfilesForCity(allProfiles, cityInfo.ciudad, catSlug);
       }
