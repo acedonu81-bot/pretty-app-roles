@@ -7,7 +7,9 @@ CREATE OR REPLACE FUNCTION public.es_zona_de_pago(p_zone text)
 RETURNS boolean
 LANGUAGE sql STABLE SET search_path TO 'public'
 AS $$
-  SELECT coalesce(public.city_ref_from_zone(p_zone) IN ('Madrid', 'Barcelona'), false)
+  -- Se buscan las palabras en todo el texto, no con city_ref_from_zone: esa devuelve la
+  -- primera ciudad que encuentra y «Elche y Madrid» se libraba.
+  SELECT lower(public.unaccent_immutable(coalesce(p_zone, ''))) ~ '(mostoles|alcala de henares|getafe|leganes|alcorcon|fuenlabrada|torrejon|parla|alcobendas|las rozas|pozuelo|majadahonda|rivas|madrid|badalona|hospitalet|sabadell|terrassa|sitges|mataro|manresa|barcelona)'
       OR translate(lower(public.unaccent_immutable(btrim(coalesce(p_zone, '')))), '’', '''') = ANY (ARRAY[
         'san sebastian de los reyes', 'coslada', 'aranjuez',
         'tarrasa', 'santa coloma de gramenet', 'cornella de llobregat', 'cornella',
@@ -23,7 +25,7 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public'
 AS $$
 DECLARE
   -- Momento en que se activa: las fichas anteriores no entran al cambiar de ciudad.
-  c_inicio constant timestamptz := timestamptz '__INICIO__';
+  c_inicio constant timestamptz := timestamptz '2026-12-22T10:18:38Z';
   c_oficios constant text[] := ARRAY['dj', 'disco-movil'];
   v_libre boolean := auth.uid() IS NULL OR public.has_role(auth.uid(), 'admin');
   v_es boolean := coalesce(NEW.role, '') = ANY (c_oficios) OR coalesce(NEW.roles, '{}') && c_oficios;
@@ -73,3 +75,13 @@ DROP TRIGGER IF EXISTS zzz_profiles_alta_de_pago ON public.profiles;
 CREATE TRIGGER zzz_profiles_alta_de_pago
   BEFORE INSERT OR UPDATE ON public.profiles
   FOR EACH ROW EXECUTE FUNCTION public.profiles_alta_de_pago();
+
+-- Un plan regalado (redes_fundadores) caduca sin tocar la ficha: cada noche se repasan
+-- las marcadas que no cuadran y el trigger las oculta o las publica.
+SELECT cron.schedule('xpeak-alta-de-pago', '20 3 * * *', $c$
+  UPDATE public.profiles p
+     SET oculta_por_pago = p.oculta_por_pago
+   WHERE p.alta_de_pago
+     AND ((p.is_public AND coalesce(public.plan_para_limites(p.id, p.subscription_tier), 'free') = 'free')
+       OR (p.oculta_por_pago AND coalesce(public.plan_para_limites(p.id, p.subscription_tier), 'free') <> 'free'));
+$c$);
