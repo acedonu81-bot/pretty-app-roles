@@ -2253,8 +2253,8 @@ for (const route of ROUTES) {
   // recurso y no deben competir por su ancho de banda.
   if (route.path === '/') {
     // Un preload por tamaño, con los mismos media que los <source> del
-    // <picture> de Landing.tsx: el móvil solo baja la versión de 720 px.
-    html = html.replace('</head>', `  <link rel="preload" href="/videos/hero-poster-720.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />\n  <link rel="preload" href="/videos/hero-poster.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high" />\n  </head>`);
+    // <picture> de Landing.tsx: el móvil solo baja la versión ligera.
+    html = html.replace('</head>', `  <link rel="preload" href="/videos/hero-poster-movil.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />\n  <link rel="preload" href="/videos/hero-poster.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high" />\n  </head>`);
   }
   // Mismo motivo que el preload de arriba, para la foto de fichas de
   // perfil (LCP de /p/:slug): descubrible al parsear el <head>, antes de

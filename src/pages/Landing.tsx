@@ -869,11 +869,11 @@ const Landing = () => {
             solo admite un poster y no negocia formato. El vídeo conserva el
             poster JPG como red de seguridad si WebP no está disponible. */}
         <picture aria-hidden="true">
-          {/* Móvil (≤767 px): versión de 720 px y 22 KB. Con la de 1280 px
-              (50 KB) el LCP en móvil 4G de PageSpeed salía en 7,1 s (auditoría
-              GEO 4 dic 2026). Va oscurecida al 50 %, no se nota la calidad.
+          {/* Móvil (≤767 px): los mismos 1280x720 del vídeo pero en 29 KB. Va oscurecida
+              al 50 %, no se nota la calidad. Con la de 720 px el vídeo tenía más
+              resolución que la foto y pasaba a contar como lo principal a los 6 s.
               El preload de scripts/prerender-meta.mjs usa los mismos media. */}
-          <source media="(max-width: 767px)" srcSet="/videos/hero-poster-720.webp" type="image/webp" />
+          <source media="(max-width: 767px)" srcSet="/videos/hero-poster-movil.webp" type="image/webp" />
           <source media="(min-width: 768px)" srcSet="/videos/hero-poster.webp" type="image/webp" />
           <img
             src="/videos/hero-poster.jpg"

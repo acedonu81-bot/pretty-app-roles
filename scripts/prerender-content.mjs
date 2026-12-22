@@ -61,7 +61,7 @@ async function fetchAllProfilesForPrerender() {
       console.warn('  ⚠ Sin credenciales Supabase: páginas ciudad/categoría se prerenderizan sin profesionales');
       return [];
     }
-    const url = `${supabaseUrl}/rest/v1/profiles?select=user_id,display_name,photo_url,bio,zone,city_ref,genres,role,roles,specialty,hourly_rate,is_flash_active,is_seed,audio_embed_url,audio_session_urls,portfolio_urls,score,is_verified,is_primary,created_at&role=neq.empresario&is_seed=eq.false&or=(is_public.is.null,is_public.eq.true)&limit=1000`;
+    const url = `${supabaseUrl}/rest/v1/profiles?select=user_id,display_name,photo_url,bio,zone,city_ref,genres,role,roles,specialty,hourly_rate,is_flash_active,is_seed,audio_embed_url,audio_session_urls,portfolio_urls,score,is_verified,is_primary,created_at,subscription_tier,ficha3d_url,ficha3d_foto,ficha3d_off&role=neq.empresario&is_seed=eq.false&or=(is_public.is.null,is_public.eq.true)&limit=1000`;
     const res = await fetch(url, { headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` } });
     if (!res.ok) {
       console.warn('  ⚠ No se pudieron cargar profesionales para el prerender:', res.status);
@@ -83,21 +83,8 @@ function toSlug(name) {
     .replace(/^-|-$/g, '');
 }
 
-function mapProfile(p) {
-  return {
-    id: p.user_id,
-    display_name: p.display_name ?? 'Profesional',
-    photo_url: p.photo_url,
-    bio: p.bio,
-    city: p.zone,
-    role: p.role,
-    score: p.score ?? 0,
-    slug: toSlug(p.display_name ?? p.user_id),
-    is_verified: p.is_verified ?? false,
-    precioHora: p.hourly_rate ?? null,
-    estilos: p.genres ?? null,
-  };
-}
+// Ficha y orden: los de la página (src/lib/fichasCiudad.ts), que llegan con el bundle SSR.
+const mapProfile = p => profDeFila(p);
 
 // Reproduce la lógica de useCityProfessionals: hasta 6 profesionales de la
 // ciudad (por score desc); si no hay ninguno, hasta 4 sugerencias nacionales.
@@ -116,14 +103,14 @@ function resolveProfilesForCity(allProfiles, ciudad, categorySlug) {
       .sort((a, b) => (b.is_primary === true) - (a.is_primary === true) || (b.score ?? 0) - (a.score ?? 0))
       .filter(p => !vistos.has(p.user_id) && vistos.add(p.user_id))
       .slice(0, 80);
-    if (todos.length) return { profs: todos.map(mapProfile), suggestions: [] };
+    if (todos.length) return { profs: ordenarFichas(todos).map(mapProfile), suggestions: [] };
   }
   const inCity = byRole
     .filter(p => p.zone && p.zone.toLowerCase().includes(ciudad.toLowerCase()))
-    .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
+    .sort((a, b) => (b.is_primary === true) - (a.is_primary === true) || (b.score ?? 0) - (a.score ?? 0))
     .slice(0, 6);
   if (inCity.length > 0) {
-    return { profs: inCity.map(mapProfile), suggestions: [] };
+    return { profs: ordenarFichas(inCity).map(mapProfile), suggestions: [] };
   }
   const suggestions = [...byRole].sort((a, b) => (b.score ?? 0) - (a.score ?? 0)).slice(0, 4);
   return { profs: [], suggestions: suggestions.map(mapProfile) };
@@ -132,12 +119,11 @@ function resolveProfilesForCity(allProfiles, ciudad, categorySlug) {
 // DJs de una página de región, igual que useCityProfessionals con `deRegion` en CityLanding.tsx.
 function resolveRegion(allProfiles, pag) {
   const vistos = new Set();
-  const region = djsDeRegion(allProfiles.filter(p => profileHasRole(p, ['dj']) && passesPhotoGate(p)), pag)
+  const region = ordenarFichas(djsDeRegion(allProfiles.filter(p => profileHasRole(p, ['dj']) && passesPhotoGate(p)), pag)
     .sort((a, b) => (b.is_primary === true) - (a.is_primary === true) || (b.score ?? 0) - (a.score ?? 0))
-    .filter(p => !vistos.has(p.user_id) && vistos.add(p.user_id));
-  const mapa = p => ({ ...mapProfile(p), ref: p.city_ref ?? null });
+    .filter(p => !vistos.has(p.user_id) && vistos.add(p.user_id)));
   const pagina = djsDePagina(region, pag);
-  return { profs: pagina.map(mapa), suggestions: [], region: region.map(mapa), indexable: regionIndexable(pagina, pag) };
+  return { profs: pagina.map(mapProfile), suggestions: [], region: region.map(mapProfile), indexable: regionIndexable(pagina, pag) };
 }
 
 // Replica la selección de DirectorioPublico.fetchDirectorioProfiles: expande
@@ -321,7 +307,7 @@ globalThis.localStorage ??= memStorage();
 globalThis.sessionStorage ??= memStorage();
 globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
 
-const { renderPage } = await import(path.join(ROOT, 'dist-ssr', 'entry-prerender.js'));
+const { renderPage, ordenarFichas, profDeFila } = await import(path.join(ROOT, 'dist-ssr', 'entry-prerender.js'));
 
 const allProfiles = await fetchAllProfilesForPrerender();
 console.log(`  → ${allProfiles.length} profesionales cargados para resolver contenido de páginas ciudad/categoría`);

@@ -1,9 +1,7 @@
 import { ficha3dDe } from '@/lib/ficha3d';
 import { Ficha3dFoto } from '@/components/Ficha3d';
 import PortadaFiesta from '@/components/PortadaFiesta';
-import { djSinBio } from '@/lib/dailyRotation';
 import { fijarDestacadosDj } from '@/lib/podio';
-import { planDe } from '@/lib/ventajasPlan';
 import { useParams, useLocation, Link, Navigate } from 'react-router-dom';
 import { apareceEnRol } from '@/lib/rolesVisibles';
 import { useDirectorioConInventario } from '@/hooks/useDirectorioConInventario';
@@ -16,10 +14,10 @@ import { CierreRegion, EnlacesRegion, PideTambien, PortadaRegion, PropioRegion, 
 import { djsDePagina, esDeCiudad, paginaRegion, type PaginaRegion } from '@/lib/paginasRegion';
 import { useState, useEffect, lazy, Suspense } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { toSlug } from '@/data/profiles';
 import { passesPhotoGate } from '@/lib/constants';
 import { fotoOptimizada } from '@/lib/imagen';
 import { datosDePagina } from '@/lib/datosPagina';
+import { ordenarFichas, profDeFila } from '@/lib/fichasCiudad';
 import { otrasCiudades } from '@/lib/ciudadesConOferta';
 import { ROLE_MAP } from '@/lib/rolesPorCategoria';
 import { estadisticasPrecio, precioValido, usePrecioReal, esPreguntaPrecio, respuestaPrecio, valorPrecio, type EstadPrecio } from '@/lib/precioReal';
@@ -27,7 +25,6 @@ import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 import BarraPedirMovil from '@/components/BarraPedirMovil';
 import EntradaAnuncio from '@/components/EntradaAnuncio';
-import { sesionDeFicha } from '@/lib/sesionFicha';
 import { esTraficoAds } from '@/lib/traficoAds';
 import { useMedirSalida } from '@/hooks/useMedirSalida';
 // Sin foto no se publica, retroactivo desde el 16 sep 2026 (ver
@@ -92,9 +89,6 @@ export function useCityProfessionals(ciudad: string, categorySlug: string, deReg
     setSuggestions(delHtml?.suggestions ?? []);
     if (delHtml?.region) setRegion(delHtml.region);
     const roles = ROLE_MAP[categorySlug] ?? ['dj'];
-    // No existe columna slug en profiles — se deriva del nombre, igual que
-    // hace PublicProfile.tsx al resolver /p/:slug.
-    const map = (p: any): Prof => ({ id: p.user_id, display_name: p.display_name ?? 'Profesional', photo_url: p.photo_url, bio: p.bio, city: p.zone, role: p.role, score: p.score ?? 0, slug: toSlug(p.display_name ?? p.user_id), is_verified: p.is_verified ?? false, tier: p.subscription_tier ?? null, f3dUrl: p.ficha3d_url ?? null, f3dFoto: p.ficha3d_foto ?? null, f3dOff: p.ficha3d_off, precioHora: p.hourly_rate ?? null, estilos: p.genres ?? null, sesion: sesionDeFicha(p.audio_session_urls, p.audio_embed_url), ref: p.city_ref ?? null });
     const completa = !!deRegion || esPaginaCompleta(categorySlug, ciudad);
 
     // Match por el array `roles` ademas de por el `role` singular: un segundo
@@ -142,13 +136,9 @@ export function useCityProfessionals(ciudad: string, categorySlug: string, deReg
         // Rol principal o, como mucho con 2 oficios marcados, uno adicional (lib/rolesVisibles).
         const gated = gateNoPhoto((data ?? []).filter(p => apareceEnRol(p as { role?: string | null; roles?: string[] | null }, roles))).filter(p => !completa || (!vistos.has(p.user_id) && !!vistos.add(p.user_id)));
         if (gated.length) {
-          // Los DJ sin bio, al final (el resto del orden no cambia: sort estable).
-          gated.sort((a, b) => Number(djSinBio(a)) - Number(djSinBio(b)));
-          // Quien paga, primero: Premium y luego Profesional de pago (18 dic 2026, Daniel).
-          const rangoPago = (p: { subscription_tier?: string | null }) => (planDe(p.subscription_tier) === 'business' ? 0 : p.subscription_tier === 'starter' ? 1 : 2);
-          gated.sort((a, b) => rangoPago(a) - rangoPago(b));
-          const lista = (deRegion ? djsDePagina(gated, deRegion) : gated).map(map);
-          const todos = deRegion ? gated.map(map) : [];
+          const filas = ordenarFichas(gated);
+          const lista = (deRegion ? djsDePagina(filas, deRegion) : filas).map(profDeFila);
+          const todos = deRegion ? filas.map(profDeFila) : [];
           setProfs(lista);
           if (deRegion) setRegion(todos);
           guardar({ profs: lista, region: todos });
@@ -165,7 +155,7 @@ export function useCityProfessionals(ciudad: string, categorySlug: string, deReg
             .order('score', { ascending: false })
             .limit(4)
             .then(({ data: sug }) => {
-              const otras = gateNoPhoto((sug ?? []).filter(p => apareceEnRol(p as { role?: string | null; roles?: string[] | null }, roles))).map(map);
+              const otras = gateNoPhoto((sug ?? []).filter(p => apareceEnRol(p as { role?: string | null; roles?: string[] | null }, roles))).map(profDeFila);
               setSuggestions(otras);
               guardar({ suggestions: otras });
               setLoaded(true);

@@ -1,6 +1,5 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-// @ts-expect-error script de build sin tipos
 import { ciudadesPorOficio } from '../../scripts/ciudades-con-oferta.mjs';
 
 describe('ciudadesPorOficio (build)', () => {
