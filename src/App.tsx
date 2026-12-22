@@ -434,6 +434,9 @@ const PlantillaContratoDJ = lazy(() => import("./pages/PlantillaContratoDJ"));
 const BlogComoContratarDJ = lazy(() => import("./pages/BlogComoContratarDJ"));
 const BlogDJEmpresa = lazy(() => import("./pages/BlogDJEmpresa"));
 
+// Aparte del paquete principal: hasta que llega, los enlaces a fichas funcionan como siempre.
+const ViajeFicha = lazy(() => import("@/components/ViajeFicha"));
+
 const queryClient = new QueryClient();
 
 /**
@@ -478,6 +481,7 @@ const App = () => (
         <InstallAppBar />
         <BarraVolver />
         <RastreadorDeRutas />
+        <Suspense fallback={null}><ViajeFicha /></Suspense>
         <Suspense fallback={null}><AgenteVoz /></Suspense>
         <BlogTablaEnlaces />
         {halloweenActivo() && <Suspense fallback={null}><GuirnaldaLuces /></Suspense>}

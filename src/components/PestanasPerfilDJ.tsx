@@ -96,7 +96,7 @@ export const PanelPerfilDJ = ({ id, esDJ, activa, continuacion = false, children
   if (!esDJ) return <>{children}</>;
   // `hidden` como clase y no como atributo: con el atributo, la clase `flex`
   // de Tailwind gana y el panel se seguiría viendo.
-  const clase = activa === id ? 'flex flex-col gap-8' : 'hidden';
+  const clase = activa === id ? 'flex flex-col gap-8 panel-fundido' : 'hidden';
   if (continuacion) return <div className={clase}>{children}</div>;
   return (
     <div role="tabpanel" id={`panel-${id}`} aria-labelledby={`pestana-${id}`} className={clase}>

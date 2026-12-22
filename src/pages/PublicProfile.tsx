@@ -21,6 +21,8 @@ import BloqueDirectoFicha, { PildoraHeroDirecto } from '@/components/directo/Blo
 import { useDirectoAhora } from '@/hooks/useDirectoAhora';
 import PestanasPerfilDJ, { ContadoresDJ, PanelPerfilDJ, type PestanaDJ } from '@/components/PestanasPerfilDJ';
 import CabeceraArtistaDJ from '@/components/CabeceraArtistaDJ';
+import FichaPrevia from '@/components/FichaPrevia';
+import { olvidarPista, pistaFicha, viajeEnCurso, volverDeFicha } from '@/lib/viajeFicha';
 import LateralArtistaDJ from '@/components/LateralArtistaDJ';
 import { useDjBanner } from '@/hooks/useDjBanner';
 import { usePodioSets } from '@/hooks/usePodioSets';
@@ -229,6 +231,8 @@ const PublicProfile = () => {
   // desde el botón de ayuda junto al calendario.)
   const [related, setRelated] = useState<RelatedProfile[]>([]);
   const [loading, setLoading] = useState(true);
+  // Foto de la tarjeta desde la que se ha llegado (lib/viajeFicha.ts), o null si se entra directamente.
+  const [fotoPrevia, setFotoPrevia] = useState<string | null>(null);
   const [falloCarga, setFalloCarga] = useState(false);
   const [publicPosts, setPublicPosts] = useState<{ id: string; content: string; post_type: string; created_at: string; media_url: string | null }[]>([]);
   const [extraMedia, setExtraMedia] = useState<{ bio_video_url?: string | null; bg_music_url?: string | null; audio_session_urls?: string[] | null; video_session_urls?: string[] | null; production_urls?: string[] | null }>({});
@@ -442,7 +446,14 @@ const PublicProfile = () => {
         }
       })
       .catch(() => {})
-      .finally(() => setLoading(false));
+      .finally(async () => {
+        // Cambiar la pantalla a media animación la corta en seco: se espera a que acabe (0,4 s).
+        const viaje = viajeEnCurso();
+        if (viaje) await viaje;
+        const pista = pistaFicha();
+        if (pista) { setFotoPrevia(pista.foto); olvidarPista(); }
+        setLoading(false);
+      });
   }, [slug, isUUID]);
 
   // Perfil de DJ tipo Hearthis (fase 1, 1 nov 2026): contadores y pestañas
@@ -515,7 +526,15 @@ const PublicProfile = () => {
   // Sets y portafolio que enseña la ficha según el plan (18 nov 2026).
   const limites = useLimitesPlan(sbProfile?.id);
 
+  const volver = () => volverDeFicha(() => {
+    if (window.history.length > 1) { navigate(-1); }
+    else if (authUser) { navigate('/dashboard'); }
+    else { navigate('/'); }
+  });
+
   if (loading) {
+    const pista = pistaFicha();
+    if (pista) return <FichaPrevia pista={pista} onVolver={volver} />;
     return (
       <div className="min-h-screen flex items-center justify-center" style={{ background: '#FFFDF7' }}>
         <p className="text-sm animate-pulse" style={{ color: '#6b7280' }}>Cargando perfil…</p>
@@ -880,11 +899,7 @@ const PublicProfile = () => {
         {/* Nav */}
         <nav className="sticky top-0 z-50 px-5 pb-3 flex items-center justify-between"
           style={{ background: 'rgba(255,255,255,0.95)', backdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(0,0,0,0.07)', paddingTop: 'max(0.75rem, env(safe-area-inset-top))' }}>
-          <button onClick={() => {
-            if (window.history.length > 1) { navigate(-1); }
-            else if (authUser) { navigate('/dashboard'); }
-            else { navigate('/'); }
-          }} className="flex items-center gap-2 text-sm font-bold tracking-widest uppercase transition-all hover:opacity-60"
+          <button onClick={volver} className="flex items-center gap-2 text-sm font-bold tracking-widest uppercase transition-all hover:opacity-60"
             style={{ color: '#333' }}>
             <ArrowLeft size={14} /> XPEAK
           </button>
@@ -917,6 +932,7 @@ const PublicProfile = () => {
             directo={directoCabecera}
             nombre={profile.name}
             foto={profile.photo || null}
+            fotoPrevia={fotoPrevia}
             banner={bannerDJ ?? sesiones.map(u => fichasSet[u]?.portada_url).find(Boolean) ?? (profile.photo || null)}
             zona={profile.zone || null}
             estilos={sbProfile?.genres ?? []}
@@ -963,7 +979,7 @@ const PublicProfile = () => {
         <div className="relative overflow-hidden" style={{ minHeight: 'min(80vw, 75vh)' }}>
           {/* Fondo: foto a pantalla completa o gradiente */}
           {profile.photo && profile.photo.trim().length > 5 ? (
-            <div className="absolute inset-0 z-0">
+            <div className="absolute inset-0 z-0" style={fotoPrevia ? { background: `url("${fotoPrevia}") 50% 15% / cover` } : undefined}>
               {/* El hero mide hasta 80vw de alto: con object-top la cara
                   queda fuera de encuadre en la mayoría de fotos (retrato
                   vertical estirado). 50% 15% la mantiene visible. */}
@@ -976,7 +992,7 @@ const PublicProfile = () => {
                 <img src={fotoOptimizada(profile.photo, 400)} alt="" aria-hidden="true"
                   className="absolute inset-0 w-full h-full object-cover scale-110" style={{ filter: 'blur(32px) brightness(0.55)' }} />
               )}
-              <img src={fotoOptimizada(profile.photo, 1200)} alt={profile.name}
+              <img src={fotoOptimizada(profile.photo, 1200)} alt={profile.name} data-viaje="foto"
                 className={`relative w-full h-full ${fotoEntera ? 'object-contain' : 'object-cover'}`}
                 style={{ objectPosition: fotoEntera ? '78% 50%' : '50% 15%' }} loading="eager" fetchPriority="high"
                 ref={medirFotoCabecera} onLoad={e => medirFotoCabecera(e.currentTarget)} />
@@ -990,12 +1006,12 @@ const PublicProfile = () => {
           )}
 
           {/* Gradiente overlay abajo */}
-          <div className="absolute inset-0 z-1" style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.6) 70%, rgba(0,0,0,0.9) 100%)' }} />
+          <div data-viaje="velo" className="absolute inset-0 z-1" style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.6) 70%, rgba(0,0,0,0.9) 100%)' }} />
 
           {/* Contenido sobre la foto — anclado abajo */}
           <motion.div className="relative z-10 flex flex-col justify-end px-5 md:px-8 pb-8 md:pb-12"
             style={{ minHeight: 'min(80vw, 75vh)' }}
-            initial="hidden" animate="show" variants={stagger}>
+            initial={fotoPrevia ? false : 'hidden'} animate="show" variants={stagger}>
 
             <motion.div variants={fadeUp}>
               <div className="hidden md:block">
@@ -1013,7 +1029,7 @@ const PublicProfile = () => {
 
               </div>
               {/* Nombre grande */}
-              <h1 className="font-black tracking-tight mb-1" style={{ fontSize: 'clamp(1.8rem, 8vw, 5rem)', lineHeight: 1.05, letterSpacing: '-0.03em', color: '#fff', textShadow: '0 2px 20px rgba(0,0,0,0.4)' }}>
+              <h1 data-viaje="nombre" className="font-black tracking-tight mb-1 w-fit" style={{ fontSize: 'clamp(1.8rem, 8vw, 5rem)', lineHeight: 1.05, letterSpacing: '-0.03em', color: '#fff', textShadow: '0 2px 20px rgba(0,0,0,0.4)' }}>
                 {profile.name}
               </h1>
 

@@ -11,7 +11,7 @@ import PildoraDirecto from '@/components/directo/PildoraDirecto';
 // botones encima. Solo para DJs; el resto de roles mantiene su portada.
 // Banner: el que suba el DJ; si no, la portada de su primer set o su foto.
 // El velo es marrón dorado y no negro (sin fondos negros en páginas públicas).
-const CabeceraArtistaDJ = ({ nombre, foto, banner, zona, estilos, verificado, acciones, onCambiarBanner, onCambiarFoto, subiendo = null, podio = null, premio = null, directo = null, titulo: Titulo = 'h1' }: {
+const CabeceraArtistaDJ = ({ nombre, foto, banner, zona, estilos, verificado, acciones, onCambiarBanner, onCambiarFoto, subiendo = null, podio = null, premio = null, directo = null, fotoPrevia = null, titulo: Titulo = 'h1' }: {
   nombre: string;
   foto: string | null;
   /** Imagen del banner ya elegida (banner del DJ, portada o foto), o null. */
@@ -31,6 +31,8 @@ const CabeceraArtistaDJ = ({ nombre, foto, banner, zona, estilos, verificado, ac
   premio?: string | null;
   /** Si el DJ está en directo: el vídeo sale dentro de la cabecera, no como enlace. */
   directo?: { url: string; titulo: string; userId?: string | null } | null;
+  /** Foto de la tarjeta de la que se viene: se ve debajo mientras carga la buena. */
+  fotoPrevia?: string | null;
   /** h2 cuando la cabecera va dentro de otra página que ya tiene su h1 (portada). */
   titulo?: 'h1' | 'h2';
 }) => {
@@ -67,9 +69,9 @@ const CabeceraArtistaDJ = ({ nombre, foto, banner, zona, estilos, verificado, ac
         <div className="relative w-full flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 p-5 sm:p-6">
           <div className="relative flex-shrink-0 self-start sm:self-auto">
           {tieneFoto ? (
-            <img src={fotoOptimizada(foto, 400)} alt={nombre} loading="eager" {...{ fetchpriority: 'high' }}
+            <img src={fotoOptimizada(foto, 400)} alt={nombre} data-viaje="foto" loading="eager" {...{ fetchpriority: 'high' }}
               className="w-24 h-24 sm:w-36 sm:h-36 rounded-full object-cover flex-shrink-0"
-              style={{ border: '4px solid rgba(255,255,255,0.95)', boxShadow: '0 10px 30px rgba(46,32,6,0.45)', objectPosition: '50% 20%' }} />
+              style={{ border: '4px solid rgba(255,255,255,0.95)', boxShadow: '0 10px 30px rgba(46,32,6,0.45)', objectPosition: '50% 20%', ...(fotoPrevia ? { backgroundImage: `url("${fotoPrevia}")`, backgroundSize: 'cover', backgroundPosition: '50% 20%' } : {}) }} />
           ) : (
             <div className="w-24 h-24 sm:w-36 sm:h-36 rounded-full flex items-center justify-center flex-shrink-0 text-5xl font-black"
               style={{ border: '4px solid rgba(255,255,255,0.95)', background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#fff' }}>
@@ -83,7 +85,7 @@ const CabeceraArtistaDJ = ({ nombre, foto, banner, zona, estilos, verificado, ac
 
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <Titulo className="font-black tracking-tight break-words" style={{ fontSize: 'clamp(1.9rem, 5vw, 2.75rem)', lineHeight: 1.02, color: '#fff', letterSpacing: '-0.02em', textShadow: '0 2px 18px rgba(46,32,6,0.5)' }}>
+              <Titulo data-viaje="nombre" className="font-black tracking-tight break-words" style={{ fontSize: 'clamp(1.9rem, 5vw, 2.75rem)', lineHeight: 1.02, color: '#fff', letterSpacing: '-0.02em', textShadow: '0 2px 18px rgba(46,32,6,0.5)' }}>
                 {nombre}
               </Titulo>
               {verificado && (

@@ -63,16 +63,24 @@ export const esPaginaCompleta = (categorySlug: string, ciudad: string) => catego
 // `deRegion` (22 dic 2026): páginas de DJ por región (Andalucía, Valencia). Se piden los DJs de toda la región
 // de una vez: `profs` son los de la página (la ciudad y las cercanas) y `region`, todos,
 // que es de donde sale el rango de precio (una ciudad sola no llega a 5 tarifas).
+// Lo último cargado de cada página, para que al volver de una ficha la lista esté ya puesta y no en blanco.
+const cargadas = new Map<string, { profs: Prof[]; suggestions: Prof[]; region: Prof[]; t: number }>();
+const VIGENCIA = 5 * 60_000;
+
 export function useCityProfessionals(ciudad: string, categorySlug: string, deRegion: PaginaRegion | null = null) {
   const preloaded = typeof globalThis !== 'undefined' ? globalThis.__PRERENDER_PROFILES__ : undefined;
-  const [profs, setProfs] = useState<Prof[]>(preloaded?.profs ?? []);
-  const [suggestions, setSuggestions] = useState<Prof[]>(preloaded?.suggestions ?? []);
-  const [region, setRegion] = useState<Prof[]>(preloaded?.region ?? []);
-  const [loaded, setLoaded] = useState(!!preloaded);
+  const clave = `${categorySlug}|${ciudad}|${deRegion?.todas.join() ?? ''}`;
+  const [guardada] = useState(() => { const g = cargadas.get(clave); return g && Date.now() - g.t < VIGENCIA ? { clave, ...g } : null; });
+  const [profs, setProfs] = useState<Prof[]>(preloaded?.profs ?? guardada?.profs ?? []);
+  const [suggestions, setSuggestions] = useState<Prof[]>(preloaded?.suggestions ?? guardada?.suggestions ?? []);
+  const [region, setRegion] = useState<Prof[]>(preloaded?.region ?? guardada?.region ?? []);
+  const [loaded, setLoaded] = useState(!!preloaded || !!guardada);
   const [fallo, setFallo] = useState(false);
 
   useEffect(() => {
-    if (preloaded) return;
+    if (preloaded || guardada?.clave === clave) return;
+    const guardar = (d: { profs?: Prof[]; suggestions?: Prof[]; region?: Prof[] }) =>
+      cargadas.set(clave, { profs: [], suggestions: [], region: [], ...d, t: Date.now() });
     setLoaded(false);
     setFallo(false);
     setProfs([]);
@@ -133,8 +141,11 @@ export function useCityProfessionals(ciudad: string, categorySlug: string, deReg
           // Quien paga, primero: Premium y luego Profesional de pago (18 dic 2026, Daniel).
           const rangoPago = (p: { subscription_tier?: string | null }) => (planDe(p.subscription_tier) === 'business' ? 0 : p.subscription_tier === 'starter' ? 1 : 2);
           gated.sort((a, b) => rangoPago(a) - rangoPago(b));
-          setProfs((deRegion ? djsDePagina(gated, deRegion) : gated).map(map));
-          if (deRegion) setRegion(gated.map(map));
+          const lista = (deRegion ? djsDePagina(gated, deRegion) : gated).map(map);
+          const todos = deRegion ? gated.map(map) : [];
+          setProfs(lista);
+          if (deRegion) setRegion(todos);
+          guardar({ profs: lista, region: todos });
           setLoaded(true);
         } else {
           // No hay en esta ciudad — cargar sugerencias nacionales
@@ -148,7 +159,9 @@ export function useCityProfessionals(ciudad: string, categorySlug: string, deReg
             .order('score', { ascending: false })
             .limit(4)
             .then(({ data: sug }) => {
-              setSuggestions(gateNoPhoto((sug ?? []).filter(p => apareceEnRol(p as { role?: string | null; roles?: string[] | null }, roles))).map(map));
+              const otras = gateNoPhoto((sug ?? []).filter(p => apareceEnRol(p as { role?: string | null; roles?: string[] | null }, roles))).map(map);
+              setSuggestions(otras);
+              guardar({ suggestions: otras });
               setLoaded(true);
             });
         }
