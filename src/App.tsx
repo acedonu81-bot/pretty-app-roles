@@ -258,6 +258,7 @@ const BlogMaquillajeTorrevieja = lazy(() => import("./pages/BlogMaquillajeTorrev
 const BlogBarmanEventos = lazy(() => import("./pages/BlogBarmanEventos"));
 const BlogDJBodaCivil = lazy(() => import("./pages/BlogDJBodaCivil"));
 const Precios = lazy(() => import("./pages/Precios"));
+const ParaDjs = lazy(() => import("./pages/ParaDjs"));
 const BajaEmails = lazy(() => import("./pages/BajaEmails"));
 const SolicitudConfirmada = lazy(() => import("./pages/SolicitudConfirmada"));
 const Acceso = lazy(() => import("./pages/Acceso"));
@@ -833,6 +834,7 @@ const App = () => (
               </>
             )}
             <Route path="/precios" element={<Precios />} />
+            <Route path="/para-djs" element={<ParaDjs />} />
             <Route path="/baja-emails" element={<BajaEmails />} />
             <Route path="/solicitud-confirmada" element={<SolicitudConfirmada />} />
             <Route path="/acceso" element={<Acceso />} />
