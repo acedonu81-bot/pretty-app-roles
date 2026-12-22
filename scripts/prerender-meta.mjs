@@ -115,10 +115,10 @@ const ROUTES = [
   {
     path: '/boda/contratar-dj',
     // Mismo título y descripción que DJ_OCASIONES en components/DjOcasionMadrid.tsx (25 nov 2026).
-    title: 'DJ para bodas: precios por hora y DJs en Madrid | XPEAK',
-    desc: 'DJs para bodas en Madrid con su precio por hora, estilos y fotos. Mira cuánto cuesta un DJ de boda y pide presupuesto a los que tienen tu fecha libre.',
-    ogTitle: 'DJ para bodas: precios por hora y DJs en Madrid',
-    ogDesc: 'DJs para bodas en Madrid con su precio por hora, estilos y fotos. Mira cuánto cuesta un DJ de boda y pide presupuesto a los que tienen tu fecha libre.',
+    title: 'DJ para bodas: precios reales, fotos y DJs por ciudad | XPEAK',
+    desc: 'DJs para bodas en España con su precio por hora, estilos y fotos. Mira cuánto cuesta un DJ de boda y pide presupuesto a los que tienen tu fecha libre.',
+    ogTitle: 'DJ para bodas: precios reales, fotos y DJs por ciudad',
+    ogDesc: 'DJs para bodas en España con su precio por hora, estilos y fotos. Mira cuánto cuesta un DJ de boda y pide presupuesto a los que tienen tu fecha libre.',
     ogType: 'website',
   },
   {

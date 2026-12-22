@@ -19,6 +19,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { toSlug } from '@/data/profiles';
 import { passesPhotoGate } from '@/lib/constants';
 import { fotoOptimizada } from '@/lib/imagen';
+import { datosDePagina } from '@/lib/datosPagina';
+import { otrasCiudades } from '@/lib/ciudadesConOferta';
 import { ROLE_MAP } from '@/lib/rolesPorCategoria';
 import { estadisticasPrecio, precioValido, usePrecioReal, esPreguntaPrecio, respuestaPrecio, valorPrecio, type EstadPrecio } from '@/lib/precioReal';
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
@@ -71,20 +73,24 @@ export function useCityProfessionals(ciudad: string, categorySlug: string, deReg
   const preloaded = typeof globalThis !== 'undefined' ? globalThis.__PRERENDER_PROFILES__ : undefined;
   const clave = `${categorySlug}|${ciudad}|${deRegion?.todas.join() ?? ''}`;
   const [guardada] = useState(() => { const g = cargadas.get(clave); return g && Date.now() - g.t < VIGENCIA ? { clave, ...g } : null; });
-  const [profs, setProfs] = useState<Prof[]>(preloaded?.profs ?? guardada?.profs ?? []);
-  const [suggestions, setSuggestions] = useState<Prof[]>(preloaded?.suggestions ?? guardada?.suggestions ?? []);
-  const [region, setRegion] = useState<Prof[]>(preloaded?.region ?? guardada?.region ?? []);
-  const [loaded, setLoaded] = useState(!!preloaded || !!guardada);
+  const [inicial] = useState(() => preloaded ?? guardada ?? datosDePagina());
+  const [profs, setProfs] = useState<Prof[]>(inicial?.profs ?? []);
+  const [suggestions, setSuggestions] = useState<Prof[]>(inicial?.suggestions ?? []);
+  const [region, setRegion] = useState<Prof[]>(inicial?.region ?? []);
+  const [loaded, setLoaded] = useState(!!inicial);
   const [fallo, setFallo] = useState(false);
 
   useEffect(() => {
     if (preloaded || guardada?.clave === clave) return;
     const guardar = (d: { profs?: Prof[]; suggestions?: Prof[]; region?: Prof[] }) =>
       cargadas.set(clave, { profs: [], suggestions: [], region: [], ...d, t: Date.now() });
-    setLoaded(false);
+    // Con los datos del HTML no se vacía la lista mientras llega la consulta.
+    const delHtml = datosDePagina();
+    setLoaded(!!delHtml);
     setFallo(false);
-    setProfs([]);
-    setSuggestions([]);
+    setProfs(delHtml?.profs ?? []);
+    setSuggestions(delHtml?.suggestions ?? []);
+    if (delHtml?.region) setRegion(delHtml.region);
     const roles = ROLE_MAP[categorySlug] ?? ['dj'];
     // No existe columna slug en profiles — se deriva del nombre, igual que
     // hace PublicProfile.tsx al resolver /p/:slug.
@@ -130,7 +136,7 @@ export function useCityProfessionals(ciudad: string, categorySlug: string, deReg
       .limit(completa ? 80 : 6)
       .then(({ data, error }) => {
         // Un fallo de red no es una ciudad vacía: ni "Aún no hay" ni sugerencias.
-        if (error) { setFallo(true); return; }
+        if (error) { if (!delHtml) setFallo(true); return; }
         // Una cuenta puede tener varios perfiles: en la página completa sale una vez.
         const vistos = new Set<string>();
         // Rol principal o, como mucho con 2 oficios marcados, uno adicional (lib/rolesVisibles).
@@ -820,6 +826,12 @@ function faqsCompletas(ciudad: string, st: EstadPrecio | null, ambito = ciudad) 
         ? `Según los ${st.n} DJs de ${ambito} que publican su tarifa en XPEAK, la mitad cobra entre ${st.p25} € y ${st.p75} € la hora (de ${st.min} € a ${st.max} € en total). Para una fiesta de 4 horas son unos ${st.p25 * 4}-${st.p75 * 4} €, sin contar desplazamiento ni equipo extra.`
         : `Depende de las horas, del equipo que lleve y de la experiencia del DJ. Algunos ponen su tarifa por hora en su perfil de XPEAK y los demás te la dicen por el chat. Pedir precio es gratis.`,
     },
+    ...(ciudad === 'Madrid' ? [{
+      q: '¿Cuánto cuesta un DJ para una boda en Madrid?',
+      a: st
+        ? `Con las tarifas que publican los DJs de Madrid en XPEAK, 6 horas de fiesta salen por ${st.p25 * 6}-${st.p75 * 6} €. Si además pone la música de la ceremonia y el cóctel, suma esas horas y, a veces, un segundo equipo.`
+        : 'Depende de las horas, del equipo que lleve y de los momentos que cubra: solo la fiesta, o también la ceremonia y el cóctel.',
+    }] : []),
     {
       q: '¿El equipo de sonido va incluido?',
       a: 'Depende del DJ. Muchos llevan su propio equipo (altavoces, mesa y luces básicas) y otros pinchan con el equipo del local. Pregúntalo antes de cerrar: es lo que más cambia el precio.',
@@ -850,6 +862,22 @@ export const TIPOS_EVENTO = [
   { t: 'Cumpleaños y fiestas privadas', href: '/cumpleanos/contratar-dj', d: 'Suelen ser 3 o 4 horas. Dile qué música os gusta y cuánta gente viene: con eso sabe qué equipo llevar.' },
   { t: 'Empresas', href: '/evento-empresa/contratar-dj', d: 'Cenas de Navidad, inauguraciones y presentaciones. Pide factura y confirma con el local el horario de montaje.' },
   { t: 'Fiestas en casa o en finca', href: '/fiesta-privada/contratar-dj', d: 'Mira si hay enchufes cerca y si hay límite de ruido o de horario. Hay DJs con equipo compacto para espacios pequeños.' },
+];
+
+export const hrefOcasion = (href: string, ciudad: string): string | undefined => {
+  if (ciudad === 'Madrid') return href === '/boda/contratar-dj' ? '#bodas' : href;
+  // Mismas ocasiones que OCASIONES_BARCELONA en components/DjOcasionMadrid.tsx.
+  if (ciudad === 'Barcelona' && /^\/(cumpleanos|fiesta-privada)\//.test(href)) return `${href}/barcelona`;
+  return undefined;
+};
+
+// La boda en Madrid (22 dic 2026). Este texto vivía en /boda/contratar-dj, que competía con
+// esta página por "dj para bodas madrid": aquella salía en la posición 83 y esta en la 22.
+const BODA_MADRID = [
+  { t: 'Ceremonia', d: 'Entrada, firmas y salida. Suele ir con micrófono para quien oficia y música tranquila.' },
+  { t: 'Cóctel y banquete', d: 'Música de fondo para hablar, la entrada de los novios y los discursos.' },
+  { t: 'Primer baile y fiesta', d: 'Entre 4 y 6 horas de pista. Es lo que más pesa en el precio.' },
+  { t: 'La finca', d: 'Pregunta hasta qué hora deja poner música y si ya tiene equipo. Si queda lejos de la capital, el desplazamiento puede ir aparte.' },
 ];
 
 function BloquesCompletos({ ciudad, profs, st, onPedir, ambito = ciudad, regional = false }: { ciudad: string; profs: Prof[]; st: EstadPrecio | null; onPedir: () => void; ambito?: string; regional?: boolean }) {
@@ -905,9 +933,10 @@ function BloquesCompletos({ ciudad, profs, st, onPedir, ambito = ciudad, regiona
           {TIPOS_EVENTO.map(e => (
             <div key={e.t} className="p-5 rounded-xl" style={caja}>
               <h3 className="text-base font-black mb-2">
-                {/* Las páginas por ocasión son de Madrid: en otra ciudad no se enlazan. */}
-                {ciudad === 'Madrid'
-                  ? <a href={e.href} style={{ color: '#111', textDecoration: 'underline', textDecorationColor: 'rgba(139,106,0,0.4)' }}>DJ para {e.t.toLowerCase()} en {ciudad}</a>
+                {/* Las páginas por ocasión son de Madrid, y dos también de Barcelona: en otra ciudad no
+                    se enlazan. La de bodas es de toda España: la boda en Madrid se explica aquí mismo. */}
+                {hrefOcasion(e.href, ciudad)
+                  ? <a href={hrefOcasion(e.href, ciudad)} style={{ color: '#111', textDecoration: 'underline', textDecorationColor: 'rgba(139,106,0,0.4)' }}>DJ para {e.t.toLowerCase()} en {ciudad}</a>
                   : <>DJ para {e.t.toLowerCase()} en {ciudad}</>}
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: '#4b5563' }}>{e.d}</p>
@@ -922,6 +951,28 @@ function BloquesCompletos({ ciudad, profs, st, onPedir, ambito = ciudad, regiona
           </button>
         </div>
       </section>
+
+      {ciudad === 'Madrid' && (
+        <section id="bodas" className="max-w-5xl mx-auto px-4 sm:px-6 pb-10 sm:pb-14 scroll-mt-6">
+          <h2 className="text-xl sm:text-2xl font-black mb-3">DJ para bodas en Madrid</h2>
+          <p className="text-sm sm:text-base mb-6 leading-relaxed max-w-3xl" style={{ color: '#374151' }}>
+            Trabajan en fincas, hoteles y salones de Madrid y alrededores.
+            {st && <> Con sus tarifas, <strong>6 horas de fiesta salen por {st.p25 * 6}-{st.p75 * 6} €</strong>. Si también pone la música de la ceremonia y el cóctel, suma esas horas.</>}
+            {' '}Para sábados de mayo a octubre, resérvalo con entre 6 y 12 meses.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {BODA_MADRID.map(x => (
+              <div key={x.t} className="p-5 rounded-xl" style={caja}>
+                <h3 className="text-base font-black mb-2">{x.t}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: '#4b5563' }}>{x.d}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-sm mt-5" style={{ color: '#4b5563' }}>
+            ¿Os casáis fuera de Madrid? Mira los <a href="/boda/contratar-dj" style={{ color: '#8B6A00', fontWeight: 700 }}>DJs para bodas en el resto de España</a>.
+          </p>
+        </section>
+      )}
 
       {zonas.length > 0 && (
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-10 sm:pb-14">
@@ -1054,6 +1105,7 @@ export default function CityLanding() {
   const lugarInicial = deRegion?.regional ? undefined : cityData.ciudad;
   const entradaAnuncio = conFoto;
   const hasInventory = professionals.length > 0;
+  const otras = otrasCiudades(categorySlug, cityData.slug);
   const intro = (
           <p className="text-sm sm:text-lg mb-8 max-w-2xl leading-relaxed" style={{ color: '#4b5563' }}>
             {deRegion ? deRegion.intro : completa
@@ -1332,6 +1384,20 @@ export default function CityLanding() {
                   {CATEGORIES[slug].keyword}
                 </a>
               ))}
+          </div>
+        </section>}
+
+        {/* El mismo oficio en otras ciudades con profesionales (22 dic 2026): cada página de
+            ciudad recibe enlaces de sus hermanas, y quien busca cerca tiene a dónde ir. */}
+        {!ads && otras.length > 0 && <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-12 sm:pb-14">
+          <h2 className="text-xl sm:text-2xl font-black mb-5">{esAlquiler ? catData.label : catData.keyword} en otras ciudades</h2>
+          <div className="flex flex-wrap gap-2">
+            {otras.map(c => (
+              <a key={c.slug} href={`/contratar-${categorySlug}/${c.slug}`} className="px-4 py-2.5 rounded-xl text-sm font-bold"
+                style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)', color: '#111' }}>
+                {esAlquiler ? catData.label : catData.keyword} en {c.name}
+              </a>
+            ))}
           </div>
         </section>}
 

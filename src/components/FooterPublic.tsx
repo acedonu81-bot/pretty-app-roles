@@ -19,8 +19,13 @@ const SOCIAL_LINKS = [
 const FOOTER_LINKS = {
   contratar: [
     { label: 'Contratar DJ', href: '/contratar-dj' },
-    { label: 'DJ en Andalucía', href: '/contratar-dj/andalucia' },
+    // Madrid y Barcelona no estaban aquí: Valencia recibía 398 enlaces, Madrid 77 y Barcelona 30 (22 dic 2026).
+    { label: 'DJ en Madrid', href: '/contratar-dj/madrid' },
+    { label: 'DJ en Barcelona', href: '/contratar-dj/barcelona' },
     { label: 'DJ en Valencia', href: '/contratar-dj/valencia' },
+    { label: 'DJ en Andalucía', href: '/contratar-dj/andalucia' },
+    { label: 'Todo para un cumpleaños', href: '/cumpleanos' },
+    { label: 'DJ para cumpleaños', href: '/cumpleanos/contratar-dj' },
     // Páginas de DJ por ocasión para organizadores (25 nov 2026): sin enlaces, Google no las visitaba desde agosto.
     { label: 'DJ para bodas', href: '/boda/contratar-dj' },
     { label: 'DJ para empresas', href: '/evento-empresa/contratar-dj' },
@@ -39,7 +44,7 @@ const FOOTER_LINKS = {
     { label: 'Camareros para boda', href: '/blog/cuantos-camareros-necesito-para-mi-boda' },
     { label: 'Coste de una boda', href: '/blog/cuanto-cuesta-una-boda-en-espana' },
     { label: 'Fotógrafo de bodas', href: '/blog/fotografo-boda' },
-    { label: 'DJ para cumpleaños', href: '/blog/dj-para-cumpleanos-precio' },
+    { label: 'Precio de un DJ de cumpleaños', href: '/blog/dj-para-cumpleanos-precio' },
     { label: 'Ver todos los artículos', href: '/blog' },
   ],
   xpeak: [

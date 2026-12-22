@@ -75,6 +75,8 @@ const LegalFooter = () => {
                 <li><Link to="/contratar-dj" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">Contratar DJ</Link></li>
                 <li><Link to="/boda/contratar-dj" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">DJ para bodas</Link></li>
                 <li><Link to="/contratar-dj/madrid" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">DJ en Madrid</Link></li>
+                <li><Link to="/contratar-dj/barcelona" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">DJ en Barcelona</Link></li>
+                <li><Link to="/cumpleanos" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">Todo para un cumpleaños</Link></li>
                 <li><Link to="/contratar-fotografo" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">Contratar fotógrafo</Link></li>
                 <li><Link to="/contratar-camareros" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">Contratar camareros</Link></li>
                 <li><Link to="/descubrir" className="inline-block py-1 hover:text-[#8B6A00] transition-colors">Todas las categorías</Link></li>

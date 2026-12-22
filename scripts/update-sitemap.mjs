@@ -213,8 +213,8 @@ function staticUrls(today, indexableCities, cityContentDates) {
 
   // Category landings
   lines.push('\n  <!-- Category landings -->');
-  const cats = ['dj','staff','azafata','fotografo','camareros','catering','maquillaje','peluqueria','promotores','vestuario','disco-movil','mago','humorista','animador','animadores','speaker','bailarin','payaso','payasos','grupo-musical','photo-booth','food-truck','monologo','tecnico-sonido','alquiler-equipos','locales-eventos'];
-  const catPri = { dj: '0.9', staff: '0.9', azafata: '0.9', camareros: '0.9', catering: '0.9', fotografo: '0.8', maquillaje: '0.8', peluqueria: '0.8', promotores: '0.8', 'disco-movil': '0.8', vestuario: '0.7', mago: '0.8', humorista: '0.8', animador: '0.8', animadores: '0.8', speaker: '0.7', bailarin: '0.7', payaso: '0.7', payasos: '0.7', 'grupo-musical': '0.75', 'photo-booth': '0.75', 'food-truck': '0.8', monologo: '0.75', 'tecnico-sonido': '0.8', 'alquiler-equipos': '0.8', 'locales-eventos': '0.8' };
+  const cats = ['dj','staff','azafata','fotografo','camareros','catering','maquillaje','peluqueria','promotores','vestuario','disco-movil','mago','humorista','animador','speaker','bailarin','payaso','grupo-musical','photo-booth','food-truck','monologo','tecnico-sonido','alquiler-equipos','locales-eventos'];
+  const catPri = { dj: '0.9', staff: '0.9', azafata: '0.9', camareros: '0.9', catering: '0.9', fotografo: '0.8', maquillaje: '0.8', peluqueria: '0.8', promotores: '0.8', 'disco-movil': '0.8', vestuario: '0.7', mago: '0.8', humorista: '0.8', animador: '0.8', speaker: '0.7', bailarin: '0.7', payaso: '0.7', 'grupo-musical': '0.75', 'photo-booth': '0.75', 'food-truck': '0.8', monologo: '0.75', 'tecnico-sonido': '0.8', 'alquiler-equipos': '0.8', 'locales-eventos': '0.8' };
   for (const c of cats) {
     lines.push(url(`https://xpeak.es/contratar-${c}`, categoryLandingDate, 'weekly', catPri[c] || '0.8'));
   }

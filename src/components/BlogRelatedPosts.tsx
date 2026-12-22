@@ -1,4 +1,5 @@
 import { BLOG_POSTS } from '@/data/blogPosts';
+import { siguientes } from '@/lib/ciudadesConOferta';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 
 // Banner XPEAK × Komvo en el blog (5 dic 2026): sale en todos los artículos
@@ -39,9 +40,10 @@ interface BlogRelatedPostsProps {
 }
 
 export default function BlogRelatedPosts({ currentSlug, tag }: BlogRelatedPostsProps) {
-  const related = BLOG_POSTS
-    .filter(p => p.tag === tag && p.slug !== currentSlug)
-    .slice(0, 4);
+  // Los 4 siguientes de su tema, dando la vuelta. Antes eran siempre los 4 primeros:
+  // esos se llevaban todos los enlaces y 61 artículos no recibían ninguno (22 dic 2026).
+  const delTema = BLOG_POSTS.filter(p => p.tag === tag);
+  const related = siguientes(delTema, delTema.findIndex(p => p.slug === currentSlug), 4);
 
   // Páginas de boda (DJ por ciudad, coste, música): empujan la landing "DJ para bodas".
   const esBoda = currentSlug.includes('boda') || tag === 'Bodas';

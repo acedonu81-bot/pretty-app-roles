@@ -6,6 +6,7 @@ import FooterPublic from '@/components/FooterPublic';
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { CATEGORIES } from '@/pages/CityLanding';
+import { GUIAS_FOTOGRAFO_BODA } from '@/data/guiasCiudad';
 import { toSlug } from '@/data/profiles';
 import { passesPhotoGate } from '@/lib/constants';
 import DjOcasionMadrid, { esDjOcasion } from '@/components/DjOcasionMadrid';
@@ -413,6 +414,18 @@ export default function OccasionLanding() {
             ))}
           </div>
         </section>
+
+        {canonical === '/boda/contratar-fotografo' && (
+          <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-12 sm:pb-14">
+            <h2 className="text-xl sm:text-2xl font-black mb-3">Precio de un fotógrafo de boda por ciudad</h2>
+            <div className="flex flex-wrap gap-2">
+              {GUIAS_FOTOGRAFO_BODA.map(([slug, nombre]) => (
+                <a key={slug} href={`/blog/fotografo-boda-${slug}`} className="px-4 py-2.5 rounded-xl text-sm font-bold"
+                  style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)', color: '#111' }}>{nombre}</a>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Otros roles para la misma ocasión — interlinking */}
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-12 sm:pb-14">

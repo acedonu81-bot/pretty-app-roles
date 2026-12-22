@@ -350,7 +350,8 @@ for (const { routePath, file, routePattern, roleSlug: occRoleSlug } of routes) {
     // /contratar-dj (8 nov 2026): la página nacional lista los DJs reales. Mismo
     // criterio que useDjsNacional (components/DjNacionalBloques.tsx): rol dj, foto,
     // una vez por cuenta, hasta 300, ordenados por perfil principal y score.
-    if (file === 'CategoryLanding.tsx' && routePath === '/contratar-dj') {
+    // La de boda también es nacional desde el 22 dic 2026 (DjBodaNacional en DjOcasionMadrid.tsx).
+    if ((file === 'CategoryLanding.tsx' && routePath === '/contratar-dj') || routePath === '/boda/contratar-dj') {
       const vistos = new Set();
       const djs = allProfiles
         .filter(p => profileHasRole(p, ROLE_MAP.dj ?? ['dj']) && passesPhotoGate(p))
@@ -377,7 +378,7 @@ for (const { routePath, file, routePattern, roleSlug: occRoleSlug } of routes) {
     // lee __PRERENDER_PROFILES__ con useCityProfessionals). Mismo criterio que
     // /contratar-dj/madrid. Si se añade una ocasión en DJ_OCASIONES, añadirla aquí.
     if (file === 'OccasionLanding.tsx' && occRoleSlug === 'dj'
-      && ['boda', 'evento-empresa', 'fiesta-privada', 'cumpleanos', 'comunion'].includes(routePath.split('/')[1])) {
+      && ['evento-empresa', 'fiesta-privada', 'cumpleanos', 'comunion'].includes(routePath.split('/')[1])) {
       preloadedProfiles = resolveProfilesForCity(allProfiles, 'Madrid', 'dj');
     }
     // Mismas páginas de DJ por ocasión pero de Barcelona (17 dic 2026): mismos perfiles

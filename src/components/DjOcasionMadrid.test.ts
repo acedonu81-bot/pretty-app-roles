@@ -46,10 +46,16 @@ describe('DJ por ocasión (Madrid)', () => {
     }
   });
 
-  it('el prerender inyecta los DJs de Madrid en las mismas ocasiones', () => {
+  it('el prerender inyecta los DJs de Madrid en las mismas ocasiones, menos la boda', () => {
     const pre = fs.readFileSync(path.resolve(__dirname, '../../scripts/prerender-content.mjs'), 'utf8');
-    const lista = pre.match(/\['boda', 'evento-empresa', 'fiesta-privada', 'cumpleanos', 'comunion'\]/);
-    expect(lista).not.toBeNull();
+    expect(pre).toContain("['evento-empresa', 'fiesta-privada', 'cumpleanos', 'comunion']");
+  });
+
+  it('la boda es nacional: ni compite con /contratar-dj/madrid ni enseña solo DJs de Madrid', () => {
+    const { titulo, h1, desc } = DJ_OCASIONES.boda;
+    for (const t of [titulo, h1, desc]) expect(t).not.toMatch(/madrid/i);
+    const pre = fs.readFileSync(path.resolve(__dirname, '../../scripts/prerender-content.mjs'), 'utf8');
+    expect(pre).toMatch(/routePath === '\/contratar-dj'\) \|\| routePath === '\/boda\/contratar-dj'/);
   });
 });
 

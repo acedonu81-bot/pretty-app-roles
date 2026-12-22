@@ -540,12 +540,12 @@ const App = () => (
             <Route path="/contratar-disco-movil" element={<CategoryLanding />} />
             <Route path="/contratar-humorista" element={<CategoryLanding />} />
             <Route path="/contratar-animador" element={<CategoryLanding />} />
-            <Route path="/contratar-animadores" element={<CategoryLanding />} />
+            <Route path="/contratar-animadores" element={<Navigate to="/contratar-animador" replace />} />
             <Route path="/contratar-speaker" element={<CategoryLanding />} />
             <Route path="/contratar-mago" element={<CategoryLanding />} />
             <Route path="/contratar-bailarin" element={<CategoryLanding />} />
             <Route path="/contratar-payaso" element={<CategoryLanding />} />
-            <Route path="/contratar-payasos" element={<CategoryLanding />} />
+            <Route path="/contratar-payasos" element={<Navigate to="/contratar-payaso" replace />} />
             <Route path="/contratar-grupo-musical" element={<CategoryLanding />} />
             <Route path="/contratar-photo-booth" element={<CategoryLanding />} />
             <Route path="/contratar-tecnico-sonido" element={<CategoryLanding />} />

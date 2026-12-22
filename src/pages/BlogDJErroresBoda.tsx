@@ -158,7 +158,7 @@ export default function BlogDJErroresBoda() {
 
           {/* 26 nov 2026: Google rastrea esta guía y no la indexa; enlaza a la página con DJs reales de Madrid y su precio. */}
           <p className="text-sm leading-relaxed mb-8" style={{ color: '#333' }}>
-            ¿La boda es en Madrid? Mira los <a href="/boda/contratar-dj" style={{ color: '#8B6A00', fontWeight: 700 }}>DJs para bodas en Madrid</a> con su precio por hora, o el <a href="/contratar-dj/madrid" style={{ color: '#8B6A00', fontWeight: 700 }}>listado completo de DJs de Madrid</a>.
+            ¿La boda es en Madrid? Mira los <a href="/contratar-dj/madrid" style={{ color: '#8B6A00', fontWeight: 700 }}>DJs para bodas en Madrid</a> con su precio por hora. Si es en otra ciudad, aquí tienes los <a href="/boda/contratar-dj" style={{ color: '#8B6A00', fontWeight: 700 }}>DJs para bodas del resto de España</a>.
           </p>
 
           <div className="space-y-6 mb-12">
