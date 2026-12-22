@@ -1,0 +1,44 @@
+// 16 dic 2026 (decisión de Daniel): en Madrid, el DJ o disco móvil que se da de alta
+// entra pagando (no hay nivel base para altas nuevas) y deja su teléfono.
+// Los que ya estaban en nivel base no se tocan.
+// 20 dic 2026 (decisión de Daniel): Barcelona, igual que Madrid.
+const AREA_MADRID = [
+  'madrid', 'alcalá de henares', 'alcobendas', 'getafe', 'leganés', 'móstoles',
+  'torrejón de ardoz', 'alcorcón', 'fuenlabrada', 'pozuelo de alarcón', 'las rozas',
+  'majadahonda', 'rivas-vaciamadrid', 'rivas vaciamadrid', 'san sebastián de los reyes',
+  'parla', 'coslada', 'aranjuez',
+];
+
+const AREA_BARCELONA = [
+  'barcelona', 'badalona', "l'hospitalet de llobregat", 'hospitalet de llobregat', "l'hospitalet",
+  'hospitalet', 'sabadell', 'terrassa', 'tarrasa', 'sitges', 'mataró', 'manresa',
+  'santa coloma de gramenet', 'cornellà de llobregat', 'cornellà', 'sant boi de llobregat',
+  'sant cugat del vallès', 'sant cugat', 'rubí', 'viladecans', 'castelldefels', 'gavà',
+  'el prat de llobregat', 'granollers', 'cerdanyola del vallès', 'mollet del vallès',
+  'esplugues de llobregat', 'vilanova i la geltrú', 'vic', 'igualada', 'vilafranca del penedès',
+];
+
+const quitarTildes = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+export const esCiudadMadrid = (ciudad: string): boolean => {
+  const c = quitarTildes(ciudad.trim().toLowerCase());
+  if (!c) return false;
+  return c.includes('madrid') || AREA_MADRID.some(a => quitarTildes(a) === c);
+};
+
+export const esCiudadBarcelona = (ciudad: string): boolean => {
+  const c = quitarTildes(ciudad.trim().toLowerCase().replace(/’/g, "'"));
+  if (!c) return false;
+  return c.includes('barcelona') || AREA_BARCELONA.some(a => quitarTildes(a) === c);
+};
+
+/** Ciudad de pago en la que cae el alta, para el texto y la medición; null si no es de pago. */
+export const zonaDePago = (ciudad: string): 'Madrid' | 'Barcelona' | null =>
+  esCiudadMadrid(ciudad) ? 'Madrid' : esCiudadBarcelona(ciudad) ? 'Barcelona' : null;
+
+export const altaEntraPagando = (rol: string, ciudad: string): boolean =>
+  (rol === 'dj' || rol === 'disco-movil') && zonaDePago(ciudad) !== null;
+
+// Mismo criterio que Ajustes: 7 a 15 dígitos.
+export const telefonoValido = (tel: string): boolean =>
+  /^\d{7,15}$/.test(tel.replace(/[\s\-.()+]/g, ''));

@@ -17,7 +17,7 @@ import { logAsistente, resumenAsistente } from '@/lib/asistenteAlta';
 import { normalizarInstagram, esUsuarioInstagram } from '@/lib/instagramUsuario';
 import { ciudadInicial } from '@/lib/ciudadAsistente';
 import { cobrosActivos, iniciarPago } from '@/lib/pagos';
-import { altaEntraPagando, telefonoValido } from '@/lib/altaDePagoMadrid';
+import { altaEntraPagando, telefonoValido, zonaDePago } from '@/lib/altaDePago';
 import { listaVentajas, oficiosDe, NOMBRE_PLAN, type Plan } from '@/lib/ventajasPlan';
 import { esBlackFriday } from '@/lib/subscriptions';
 import { isNative } from '@/lib/capacitor';
@@ -350,22 +350,22 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
   const isOtherCity = city === 'Otra ciudad';
   const effectiveCity = isOtherCity ? customCity.trim() : city;
   const [hourlyRate, setHourlyRate] = useState('');
-  // DJ o disco móvil de Madrid: entra pagando y deja su teléfono (16 dic 2026).
+  // DJ o disco móvil de Madrid o Barcelona: entra pagando y deja su teléfono (16 y 20 dic 2026).
   const [telefono, setTelefono] = useState('');
   const [planElegido, setPlanElegido] = useState<Plan>('starter');
   const entraPagando = altaEntraPagando(selectedRole, effectiveCity);
-  // Embudo del alta de pago en Madrid (analítica propia, prefijo plan_base_): cuántos llegan
+  // Embudo del alta de pago (el evento conserva el nombre de Madrid; `ciudad` las separa): cuántos llegan
   // al aviso, cuántos van al pago y, en Mi plan, cuántos vuelven pagados o cancelados.
   const vistoMadrid = useRef(false);
   const planesRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (entraPagando && !vistoMadrid.current) {
       vistoMadrid.current = true;
-      track('plan_base_alta_madrid', { paso: 'visto' });
-      // Los planes salen justo al elegir Madrid: la pantalla baja sola hasta ellos.
+      track('plan_base_alta_madrid', { paso: 'visto', ciudad: zonaDePago(effectiveCity) ?? '' });
+      // Los planes salen justo al elegir la ciudad: la pantalla baja sola hasta ellos.
       setTimeout(() => planesRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }), 300);
     }
-  }, [entraPagando]);
+  }, [entraPagando, effectiveCity]);
   // Bio obligatoria desde el alta (13 sep 2026): sin esto, 6 de los últimos
   // 10 perfiles publicados tenían bio vacía — la ficha se lee como anuncio
   // suelto ("INFO AL DM") en vez de perfil profesional curado. Mismo patrón
@@ -512,9 +512,9 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
       if (!ok) { logAsistente('guardado_error'); setSavingQuick(false); return; }
     }
     setSavingQuick(false);
-    // Madrid: tras guardar, directo al pago de Profesional.
+    // Madrid y Barcelona: tras guardar, directo al pago de Profesional.
     if (entraPagando && cobrosActivos()) {
-      track('plan_base_alta_madrid', { paso: 'ir_a_pago', plan: planElegido });
+      track('plan_base_alta_madrid', { paso: 'ir_a_pago', plan: planElegido, ciudad: zonaDePago(effectiveCity) ?? '' });
       if (user) localStorage.setItem(`xpeak_onboarded_${user.id}`, '1');
       await iniciarPago(planElegido, 'mensual');
       return;
@@ -1068,7 +1068,7 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
           {step === 1 && selectedRole !== 'empresario' && cobrosActivos() && (
             <p className="text-center text-xs leading-snug mt-2" style={{ color: '#4b5563' }}>
               {/* Nivel base sin ofertas ni respuestas a clientes (2 dic 2026). */}
-              {entraPagando ? 'En Madrid, DJs y discos móviles entran con un plan. Al guardar te llevamos al pago seguro de Stripe; cancelas cuando quieras.' : 'Empiezas con el nivel base: perfil y 6 fotos. No pagas nada ahora; para apuntarte a ofertas y contestar a clientes necesitas un plan (Profesional, desde 6,99 €/mes).'}{' '}
+              {entraPagando ? `En ${zonaDePago(effectiveCity)}, DJs y discos móviles entran con un plan. Al guardar te llevamos al pago seguro de Stripe; cancelas cuando quieras.` : 'Empiezas con el nivel base: perfil y 6 fotos. No pagas nada ahora; para apuntarte a ofertas y contestar a clientes necesitas un plan (Profesional, desde 6,99 €/mes).'}{' '}
               {esBlackFriday() && !isNative && <strong>Black Friday hasta el 30 nov: 35 % menos el primer año del plan anual.{' '}</strong>}
               {!entraPagando && (
                 <a href="/precios" target="_blank" rel="noopener noreferrer" className="font-bold underline"
@@ -1082,7 +1082,7 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
               tapa todo el panel y solo el paso final del organizador tenía
               "Lo haré después"; quien no quería subir foto ahora no podía ni
               mirar el panel. El aviso de perfil incompleto sigue ahí. */}
-          {/* Sin salida para DJ y disco móvil de Madrid, ni mientras no hayan elegido
+          {/* Sin salida para DJ y disco móvil de Madrid o Barcelona, ni mientras no hayan elegido
               ciudad (16 dic 2026): quien entra está dispuesto a mostrar su trabajo. */}
           {!entraPagando && !((selectedRole === 'dj' || selectedRole === 'disco-movil') && !effectiveCity) && (
             <button type="button" onClick={markDone}
