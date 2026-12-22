@@ -8,7 +8,7 @@ import { useParams, Navigate, useSearchParams, useLocation } from 'react-router-
 import { usePodioSets } from '@/hooks/usePodioSets';
 import { useQuery } from '@tanstack/react-query';
 import { Helmet } from 'react-helmet-async';
-import { Zap, MapPin, BadgeCheck, ChevronRight, Check, Plus, Users, Star } from 'lucide-react';
+import { Zap, MapPin, BadgeCheck, ChevronRight, Users, Star } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import FlashBookingRequestModal from '@/components/dashboard/FlashBookingRequestModal';
@@ -37,6 +37,7 @@ import ReproductorFicha from '@/components/ReproductorFicha';
 import { expandRole, canonicalRole, passesPhotoGate, PHOTO_GATE_OR, DJ_GENRES } from '@/lib/constants';
 import { fotoOptimizada } from '@/lib/imagen';
 import FollowButton from '@/components/FollowButton';
+import AccionesFicha, { BotonMiEvento } from '@/components/AccionesFicha';
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 
 // URL de perfil por slug de nombre (la misma que usan sitemap y prerender) en
@@ -636,7 +637,7 @@ function DirectorioPublicoContenido() {
   const [bookingPro, setBookingPro] = useState<DirProfile | null>(null);
   const [showMultiRequest, setShowMultiRequest] = useState(false);
   const [pedirParticular, setPedirParticular] = useState(false);
-  // "Solicitar presupuesto" de una tarjeta sin cuenta (10 dic 2026): solo a ese profesional.
+  // "Pedir presupuesto" de una tarjeta sin cuenta (10 dic 2026): solo a ese profesional.
   const [pedirDirecto, setPedirDirecto] = useState<DirProfile | null>(null);
   const [visiblesMovil, setVisiblesMovil] = useState(POR_TANDA_MOVIL);
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
@@ -1021,6 +1022,17 @@ function DirectorioPublicoContenido() {
                 const conFunda = config.dbRole === 'dj' || config.dbRole === 'grupo-musical';
                 const fundaUrls = conFunda && !p.is_seed ? produccionesDeFicha((p as any).production_urls) : [];
                 const f3d = setsPodio.has(p.user_id) ? null : ficha3dDe(p.user_id, (p as any).subscription_tier, p.photo_url, undefined, { url: (p as any).ficha3d_url, foto: (p as any).ficha3d_foto, off: (p as any).ficha3d_off });
+                // Perfil de ejemplo del rol local_eventos (user_id fijo): no hay
+                // nadie real detrás que vaya a responder — se desactiva solo
+                // esta ficha, sin etiqueta de "demo" visible.
+                const esEjemploLocal = p.user_id === '9bf7c5e7-68fd-472f-843d-5bed981701ae';
+                const enEvento = cartItems.some(c => c.userId === p.user_id);
+                const anadir = () => {
+                  if (esEjemploLocal) return;
+                  const result = addToCart({ userId: p.user_id, displayName: p.display_name, role: p.role, photoUrl: p.photo_url, hourlyRate: p.hourly_rate, zone: p.zone, minHours: (p as any).min_hours ?? null });
+                  if (result === 'added') toast.success(`${p.display_name} añadido a "Mi evento"`, { description: 'Añade varios profesionales y pide presupuesto conjunto desde el botón dorado de abajo a la derecha.' });
+                  else if (result === 'limit_reached') toast.error(`Máximo ${MAX_CART_ITEMS} profesionales por evento. Elimina alguno para añadir más.`);
+                };
                 const fotoNode = (<>
                   {p.photo_url && !imgErrors[p.user_id] ? (
                         // Las primeras tarjetas se ven sin hacer scroll y una de
@@ -1080,14 +1092,8 @@ function DirectorioPublicoContenido() {
                         <Zap size={10} fill="#fff" /> Disponible
                       </span>
                     ) : null}
-                    {/* Price overlay — desktop only */}
-                    <div className={`absolute right-2.5 z-10 hidden sm:block ${setsPodio.has(p.user_id) ? 'bottom-12' : 'bottom-2.5'}`}>
-                      <span className="px-2 py-1 rounded-lg text-xs font-black"
-                        style={{ background: 'rgba(255,255,255,0.92)', color: '#1a1208', boxShadow: '0 1px 4px rgba(0,0,0,0.15)' }}>
-                        {p.hourly_rate > 0 ? `desde ${p.hourly_rate}€/h` : 'A consultar'}
-                      </span>
-                    </div>
                   </a>
+                  <BotonMiEvento nombre={p.display_name} puesto={enEvento} desactivado={esEjemploLocal} onClick={anadir} />
                   {setsPodio.has(p.user_id) && <BarraPodio set={setsPodio.get(p.user_id)!} autor={p.display_name} />}
                   {config.dbRole === 'grupo-musical' && !p.is_seed && videoDeFicha(p.bio_video_url, p.video_session_urls) && (
                     <VisorVideo video={videoDeFicha(p.bio_video_url, p.video_session_urls)!} nombre={p.display_name} />
@@ -1136,11 +1142,6 @@ function DirectorioPublicoContenido() {
                       {user && <FollowButton viewerId={user.id} followedUserId={p.user_id} compact />}
                     </div>
 
-                    {/* Price — prominent text on mobile */}
-                    <p className="text-sm font-black mt-1 sm:hidden" style={{ color: '#333' }}>
-                      {p.hourly_rate > 0 ? `desde ${p.hourly_rate}€/h` : 'A consultar'}
-                    </p>
-
                     {/* Rating — only if reviews exist */}
                     {p.reviewCount > 0 && (
                       <div className="flex items-center gap-1.5 mt-1 mb-1">
@@ -1176,59 +1177,14 @@ function DirectorioPublicoContenido() {
                       />
                     )}
 
-                    {/* CTAs — 1 button on mobile, 2 on desktop */}
-                    <div className="mt-auto flex gap-2 pt-2">
-                      <a href={profileUrl(p)}
-                        className="hidden sm:flex flex-1 text-center justify-center py-2.5 rounded-xl text-xs font-bold transition-all hover:bg-black/5"
-                        style={{ background: '#ffffff', border: '1px solid rgba(0,0,0,0.12)', color: '#333' }}>
-                        Ver perfil
-                      </a>
-                      {/* Emergentes (16 sep 2026): sin Flash Booking directo mientras suben
-                          de nivel — protege la métrica de "responde en X" de los
-                          profesionales verificados. Se contacta por mensaje desde su
-                          ficha, no con una solicitud de presupuesto directa. */}
-                      {/* Perfil de ejemplo del rol local_eventos (user_id fijo): no hay
-                          nadie real detrás que vaya a responder — se desactiva solo
-                          esta ficha, sin etiqueta de "demo" visible. */}
-                      {p.user_id === '9bf7c5e7-68fd-472f-843d-5bed981701ae' ? (
-                        <button disabled
-                          className="flex-1 py-2.5 rounded-xl text-xs font-black cursor-not-allowed"
-                          style={{ background: 'rgba(0,0,0,0.06)', color: 'rgba(0,0,0,0.35)' }}>
-                          No disponible
-                        </button>
-                      ) : p.experience_level === 'emergente' ? (
-                        <a href={profileUrl(p)}
-                          className="flex-1 text-center py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105"
-                          style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000', boxShadow: '0 2px 10px rgba(212,175,55,0.25)' }}>
-                          Contactar por mensaje
-                        </a>
-                      ) : (
-                        <button onClick={() => { if (authLoading) return; if (user) setBookingPro(p); else setPedirDirecto(p); }}
-                          className="flex-1 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105"
-                          style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000', boxShadow: '0 2px 10px rgba(212,175,55,0.25)' }}>
-                          Solicitar presupuesto
-                        </button>
-                      )}
-                      <button
-                        disabled={p.user_id === '9bf7c5e7-68fd-472f-843d-5bed981701ae' || cartItems.some(i => i.userId === p.user_id)}
-                        onClick={() => {
-                          if (p.user_id === '9bf7c5e7-68fd-472f-843d-5bed981701ae') return;
-                          const result = addToCart({ userId: p.user_id, displayName: p.display_name, role: p.role, photoUrl: p.photo_url, hourlyRate: p.hourly_rate, zone: p.zone, minHours: (p as any).min_hours ?? null });
-                          if (result === 'added') toast.success(`${p.display_name} añadido a "Mi evento"`, { description: 'Añade varios profesionales y pide presupuesto conjunto desde el botón dorado de abajo a la derecha.' });
-                          else if (result === 'limit_reached') toast.error(`Máximo ${MAX_CART_ITEMS} profesionales por evento. Elimina alguno para añadir más.`);
-                        }}
-                        title={cartItems.some(i => i.userId === p.user_id) ? 'Ya está en tu evento' : 'Añadir a "Mi evento"'}
-                        aria-label={cartItems.some(i => i.userId === p.user_id) ? `${p.display_name}: ya está en tu evento` : `Añadir ${p.display_name} a "Mi evento"`}
-                        className="flex-shrink-0 flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl transition-all hover:scale-105 disabled:hover:scale-100 disabled:opacity-40"
-                        style={cartItems.some(i => i.userId === p.user_id)
-                          ? { background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.3)', color: '#22c55e' }
-                          : { background: '#ffffff', border: '1px solid rgba(0,0,0,0.12)', color: '#333' }}>
-                        {cartItems.some(i => i.userId === p.user_id) ? <Check size={15} /> : <Plus size={15} />}
-                        <span className="hidden sm:inline text-xs font-bold">
-                          {cartItems.some(i => i.userId === p.user_id) ? 'Añadido' : 'Añadir'}
-                        </span>
-                      </button>
-                    </div>
+                    {/* Emergentes (16 sep 2026): sin Flash Booking directo mientras suben
+                        de nivel — protege la métrica de "responde en X" de los
+                        profesionales verificados. Se contacta por mensaje desde su
+                        ficha, no con una solicitud de presupuesto directa. */}
+                    <AccionesFicha precio={p.hourly_rate}
+                      {...(esEjemploLocal ? { texto: 'No disponible', desactivado: true }
+                        : p.experience_level === 'emergente' ? { texto: 'Contactar por mensaje', href: profileUrl(p) }
+                        : { texto: 'Pedir presupuesto', onClick: () => { if (authLoading) return; if (user) setBookingPro(p); else setPedirDirecto(p); } })} />
                   </div>
                 </div>
                 </div>

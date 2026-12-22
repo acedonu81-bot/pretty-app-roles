@@ -790,6 +790,16 @@ html.app-instalada .clay-tab-alerta {
 .boton-sesion { position: absolute; left: 10px; bottom: 10px; z-index: 20; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #FFFDF7; color: #1a1208; border: 2px solid #D4AF37; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
 .boton-sesion::before { content: ''; position: absolute; inset: -6px; }
 .boton-sesion-sonando { background: linear-gradient(135deg,#D4AF37,#F5D77A); border-color: #FFFDF7; }
+/* Botones de la ficha del directorio (23 dic 2026): un solo botón dorado y "Mi evento" como "+" en la foto. */
+.mi-evento-boton { position: absolute; right: 10px; top: 10px; z-index: 20; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.94); color: #1a1208; box-shadow: 0 2px 8px rgba(0,0,0,.28); transition: background-color .15s, transform .15s; }
+.mi-evento-boton::before { content: ''; position: absolute; inset: -6px; }
+.mi-evento-boton:hover:not(:disabled) { background: #D4AF37; }
+.mi-evento-boton:active:not(:disabled) { transform: scale(.92); }
+.mi-evento-puesto { background: #15803d; color: #fff; }
+.accion-oro { background: #D4AF37; color: #1a1208; transition: filter .15s, transform .15s; }
+.accion-oro:disabled { background: rgba(0,0,0,.06); color: rgba(0,0,0,.5); cursor: not-allowed; }
+.accion-oro:hover:not(:disabled) { filter: brightness(.94); }
+.accion-oro:active:not(:disabled) { transform: scale(.98); }
 /* Barra de sesiones: tarjeta flotante con borde dorado, encima del menú móvil. */
 .barra-sesion { position: fixed; left: 8px; right: 8px; margin: 0 auto; max-width: 520px; bottom: calc(var(--reproductor-bottom, 0px) + 8px); z-index: 60; background: #fff; border: 2px solid #D4AF37; border-radius: 18px; padding: 7px 9px; box-shadow: 0 8px 24px rgba(60,45,5,.26); }
 .barra-pico { flex: 1; min-width: 0; border-radius: 2px; background: #dcd5c2; }
