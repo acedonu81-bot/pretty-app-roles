@@ -424,6 +424,16 @@ for (const { routePath, file, routePattern, roleSlug: occRoleSlug } of routes) {
         ? doc.replace(bundleTag[0], `${tag}\n    ${bundleTag[0]}`)
         : doc.replace('</head>', `  ${tag}\n  </head>`);
     }
+    // Lo mismo para las páginas de contratar: sus profesionales viajan como dato para que al
+    // arrancar React no desaparezcan y vuelvan (ver src/lib/datosPagina.ts). La bio se
+    // recorta: en la tarjeta solo se ven dos líneas y así pesa la mitad.
+    if (preloadedProfiles?.profs?.length) {
+      const corta = p => (p.bio && p.bio.length > 180 ? { ...p, bio: `${p.bio.slice(0, 180)}…` } : p);
+      const datos = { ruta: routePath, profs: preloadedProfiles.profs.map(corta),
+        ...(preloadedProfiles.region ? { region: preloadedProfiles.region.map(corta) } : {}) };
+      const json = JSON.stringify(datos).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+      doc = doc.replace('</head>', () => `  <script>window.__DATOS_PAGINA__=${json}</script>\n  </head>`);
+    }
     // Una página ciudad×categoría sin profesionales renderiza "Aún no hay":
     // es thin content y no debe indexarse. index.html trae un robots global
     // "index, follow" que Helmet no puede sustituir en el HTML servido, así

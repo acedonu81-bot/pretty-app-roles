@@ -901,10 +901,13 @@ const Landing = () => {
             muted
             playsInline
             preload="none"
-            poster="/videos/hero-poster.webp"
             aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-            style={{ filter: 'saturate(1.2) brightness(0.5)', opacity: 0.9, objectPosition: 'center 30%' }}
+            // Entra fundido cuando ya se mueve. Antes aparecía de golpe con otro poster de
+            // 50 KB encima de la foto, que es la misma imagen: en móvil la portada contaba
+            // como cargada a los 7 s y no a los 1,6 s de la foto (22 dic 2026).
+            onPlaying={e => { e.currentTarget.style.opacity = '0.9'; }}
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-700"
+            style={{ filter: 'saturate(1.2) brightness(0.5)', opacity: 0, objectPosition: 'center 30%' }}
           >
             <source src="/videos/hero.mp4" type="video/mp4" />
           </video>
