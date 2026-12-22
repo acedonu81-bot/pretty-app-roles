@@ -136,6 +136,25 @@ describe('Dashboard: alta de pago sin terminar (22 dic 2026)', () => {
     expect(screen.getByRole('button', { name: 'Elegir plan' })).toBeTruthy();
   });
 
+  it('sin pagar no se pasa del asistente, aunque el aparato ya lo diera por hecho y la ficha esté completa', async () => {
+    datos.fila = perfilNuevo({ ...dj, is_public: false, oculta_por_pago: true });
+    montar();
+    expect(await screen.findByTestId('asistente-alta', {}, { timeout: 3000 })).toBeTruthy();
+  });
+
+  it('recién pagado no le vuelve a enseñar los planes mientras Stripe avisa', async () => {
+    datos.fila = perfilNuevo({ ...dj, is_public: false, oculta_por_pago: true });
+    render(
+      <HelmetProvider>
+        <MemoryRouter initialEntries={['/dashboard?view=subscription&pago=ok']}><Dashboard /></MemoryRouter>
+      </HelmetProvider>,
+    );
+    await waitFor(() => expect(screen.getByTestId('rol-en-dashboard').textContent).toBe('dj'), { timeout: 3000 });
+    await new Promise(r => setTimeout(r, 300));
+    expect(screen.queryByText('Tu ficha todavía no se ve.')).toBeNull();
+    expect(screen.queryByTestId('asistente-alta')).toBeNull();
+  });
+
   it('no avisa a quien no la tiene oculta por eso', async () => {
     datos.fila = perfilNuevo({ ...dj, oculta_por_pago: false });
     montar();

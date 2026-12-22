@@ -199,7 +199,7 @@ const SubscriptionView = () => {
     if (!venta) return;
     leerMiSuscripcion().then(setSus).catch(() => setSus(null));
     if (vuelta !== 'ok') return;
-    const t = [setTimeout(refresh, 3000), setTimeout(refresh, 8000)];
+    const t = [3000, 8000, 20000, 45000].map(ms => setTimeout(refresh, ms));
     return () => t.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [venta, refresh]);

@@ -296,7 +296,8 @@ export const ProfileProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => { refresh(); }, [refresh]);
 
-  const updateField = useCallback(async (fields: Partial<ProfileData>): Promise<boolean> => {
+  const updateField = useCallback(async (campos: Partial<ProfileData>): Promise<boolean> => {
+    const fields = { ...campos };
     if (!user) return false;
     if (!profileId) {
       toast.error('Tu perfil aún se está cargando. Espera unos segundos y vuelve a intentarlo.');
@@ -334,10 +335,14 @@ export const ProfileProvider = ({ children }: { children: ReactNode }) => {
       }
     }
     if (Object.keys(resto).length) {
-      const { error } = await supabase
-        .from('profiles')
-        .update(resto as any)
-        .eq('id', profileId);
+      // Al elegir oficio o ciudad la BD puede dejar la ficha pendiente de pago (22 dic 2026):
+      // se lee lo que ha decidido para que el panel lo sepa sin recargar.
+      const cambiaAlta = 'role' in resto || 'roles' in resto || 'zone' in resto;
+      const consulta = supabase.from('profiles').update(resto as any).eq('id', profileId);
+      const { data: fila, error } = cambiaAlta
+        ? await consulta.select('is_public, oculta_por_pago').maybeSingle()
+        : { data: null, ...(await consulta) };
+      if (fila) Object.assign(fields, fila);
       if (error) {
         console.error('[useProfile] updateField error:', error);
         toast.error('Error al guardar: ' + error.message);

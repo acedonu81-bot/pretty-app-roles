@@ -91,6 +91,7 @@ const ConsejosPanel = lazy(() => import('@/components/dashboard/ConsejosPanel'))
 const OnboardingWizard = lazy(() => import('@/components/OnboardingWizard'));
 const AmbientBackground = lazy(() => import('@/components/AmbientBackground'));
 import { logProfileView, track } from '@/lib/track';
+import { leerMiSuscripcion } from '@/lib/pagos';
 import { computeProfileCompleteness } from '@/hooks/useProfileCompleteness';
 import FuegosArtificiales from '@/components/FuegosArtificiales';
 import HalloweenPanel from '@/components/halloween/HalloweenPanel';
@@ -261,11 +262,11 @@ const MarketingConsentBanner = () => {
 // abría — nadie llegaba nunca al paso de foto/ciudad/tarifa. Empresario no
 // pasa por ese paso (ver OnboardingWizard "selectedRole !== 'empresario'"),
 // así que para el resto de roles también se exige foto real y ciudad real.
-const WizardGate = ({ showWizard, setShowWizard }: { showWizard: boolean; setShowWizard: (v: boolean) => void }) => {
+const WizardGate = ({ showWizard, setShowWizard, sinPagar }: { showWizard: boolean; setShowWizard: (v: boolean) => void; sinPagar: boolean }) => {
   const { user } = useAuth();
   const { role, display_name, photo_url, zone, loading } = useProfile();
   useEffect(() => {
-    if (!showWizard || loading || !user) return;
+    if (!showWizard || loading || !user || sinPagar) return;
     const hasPhoto = !!photo_url && photo_url.length > 10;
     const hasRealZone = !!zone?.trim() && zone !== 'España';
     const isComplete = !!role && role !== 'pending' && !!display_name?.trim()
@@ -274,7 +275,7 @@ const WizardGate = ({ showWizard, setShowWizard }: { showWizard: boolean; setSho
       localStorage.setItem(`xpeak_onboarded_${user.id}`, '1');
       setShowWizard(false);
     }
-  }, [showWizard, loading, role, display_name, photo_url, zone, user, setShowWizard]);
+  }, [showWizard, loading, role, display_name, photo_url, zone, user, setShowWizard, sinPagar]);
   return null;
 };
 
@@ -284,10 +285,10 @@ const WizardGate = ({ showWizard, setShowWizard }: { showWizard: boolean; setSho
 // Dashboard, que está por encima, devuelve siempre el valor por defecto del
 // contexto (loading: true) y el asistente no se abría nunca (12-17 nov 2026,
 // InusualDJ se quedó en 'pending').
-const WizardMount = ({ onClose, onNavigate }: { onClose: () => void; onNavigate: (view: string) => void }) => {
+const WizardMount = ({ onClose, onNavigate, pagoCancelado }: { onClose: () => void; onNavigate: (view: string) => void; pagoCancelado: boolean }) => {
   const { loading } = useProfile();
   if (loading) return null;
-  return <OnboardingWizard onClose={onClose} onNavigate={onNavigate} />;
+  return <OnboardingWizard onClose={onClose} onNavigate={onNavigate} pagoCancelado={pagoCancelado} />;
 };
 
 // Rol del perfil → vista del dashboard (su propio listado). Un rol no listado
@@ -528,7 +529,22 @@ const DashboardPanel = () => {
   const { user, loading } = useAuth();
   // Apunta al padrino del enlace de invitación (?ref=) una vez, ya con sesión.
   useEffect(() => { if (user) registrarPadrinoPendiente(user).catch(() => {}); }, [user?.id]);
-  const { role: profileRole, loading: profileLoading } = useProfile();
+  const { role: profileRole, loading: profileLoading, oculta_por_pago: ocultaPorPago } = useProfile();
+  // Alta de pago (22 dic 2026, Daniel): si no pagan, no siguen. El asistente, con los planes,
+  // se queda puesto hasta que hay plan. Quien ya tuvo plan y canceló sí entra al panel (tiene
+  // conversaciones y facturas); su ficha sigue oculta. Si la consulta falla no se cierra el paso.
+  const [tuvoPlan, setTuvoPlan] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!ocultaPorPago) return;
+    let vivo = true;
+    leerMiSuscripcion().then(s => { if (vivo) setTuvoPlan(!!s?.estado); }).catch(() => { if (vivo) setTuvoPlan(true); });
+    return () => { vivo = false; };
+  }, [ocultaPorPago]);
+  // Se lee al entrar: Mi plan quita ?pago= de la dirección. Recién pagado, Stripe tarda unos
+  // segundos en avisar y no se le pueden volver a enseñar los planes.
+  const [vueltaPago] = useState(() => new URLSearchParams(location.search).get('pago'));
+  const altaSinPagar = !!ocultaPorPago && tuvoPlan === false && vueltaPago !== 'ok';
+  const verAsistente = altaSinPagar || (showWizard && !(ocultaPorPago && vueltaPago === 'ok'));
 
   // Antes usábamos key={activeView} en el contenedor de la vista para
   // disparar la animación de entrada — pero eso fuerza a React a DESMONTAR
@@ -898,7 +914,7 @@ const DashboardPanel = () => {
       <title>Dashboard | XPEAK</title>
       <meta name="robots" content="noindex, nofollow" />
     </Helmet>
-    <WizardGate showWizard={showWizard} setShowWizard={setShowWizard} />
+    <WizardGate showWizard={showWizard} setShowWizard={setShowWizard} sinPagar={!!ocultaPorPago && tuvoPlan !== true} />
     {/* h-screen es 100vh, que en Chrome Android mide la ventana CON la barra de
         URL oculta — siempre más alto que el espacio visible real. Con el
         overflow-hidden de este contenedor, el layout acababa midiendo más que
@@ -955,7 +971,8 @@ const DashboardPanel = () => {
           {dia25nActivo() && <Franja25N />}
           {navidadActiva() && <FranjaNavidad esOrganizador={profileRole === 'empresario'} onAccion={profileRole === 'empresario' ? goToOfertasFlashBooking : () => handleViewChange('profile')} />}
           <NuevaOfertaBanner userId={user?.id} isEmpresario={profileRole === 'empresario'} oculto={activeView === 'flashbooking'} onVer={d => (d === 'solicitudes' ? goToSolicitudesFlashBooking() : goToOfertasFlashBooking())} />
-          <ProfileIncompleteBanner onNavigate={handleViewChange} activeView={activeView} />
+          {/* Recién pagado, Stripe tarda unos segundos: no se le dice que su ficha no se ve. */}
+          {!(ocultaPorPago && vueltaPago === 'ok') && <ProfileIncompleteBanner onNavigate={handleViewChange} activeView={activeView} />}
           <BannerPlanes onVer={() => handleViewChange('subscription')} activeView={activeView} />
           <PendingReviewsBanner onGoToReviews={goToPendingReviews} />
           <MarketingConsentBanner />
@@ -985,12 +1002,13 @@ const DashboardPanel = () => {
       )}
 
       <Suspense fallback={null}>
-        {!showWizard && <OnboardingTour onNavigate={handleViewChange} oculto={activeView === 'messages'} />}
-        {!showWizard && <ConsejosPanel isMobile={isMobile} onNavigate={handleViewChange} onGoToReviews={goToPendingReviews} />}
+        {!verAsistente && <OnboardingTour onNavigate={handleViewChange} oculto={activeView === 'messages'} />}
+        {!verAsistente && <ConsejosPanel isMobile={isMobile} onNavigate={handleViewChange} onGoToReviews={goToPendingReviews} />}
         {activeView !== 'messages' && activeView !== 'admin' && <div className="hidden sm:block"><SupportChat /></div>}
-        {user && !showWizard && <FeedbackWebCard rol={profileRole} oculto={activeView === 'messages'} />}
-        {showWizard && (
+        {user && !verAsistente && <FeedbackWebCard rol={profileRole} oculto={activeView === 'messages'} />}
+        {verAsistente && (
           <WizardMount
+            pagoCancelado={vueltaPago === 'cancelado'}
             onClose={() => { setShowWizard(false); askForPush('alta'); }}
             onNavigate={handleViewChange}
           />

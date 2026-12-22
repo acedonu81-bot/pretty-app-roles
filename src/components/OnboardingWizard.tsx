@@ -284,10 +284,12 @@ const TIPS: Record<string, { title: string; tips: [string, string][] }> = {
 interface Props {
   onClose: () => void;
   onNavigate: (view: string) => void;
+  /** Vuelve de Stripe sin haber pagado. */
+  pagoCancelado?: boolean;
 }
 
-const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
-  const { user } = useAuth();
+const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props) => {
+  const { user, signOut } = useAuth();
   const profile = useProfile();
   // Pre-fill role from URL param if available
   const urlRole = new URLSearchParams(window.location.search).get('role') ?? '';
@@ -351,9 +353,14 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
   const effectiveCity = isOtherCity ? customCity.trim() : city;
   const [hourlyRate, setHourlyRate] = useState('');
   // DJ o disco móvil de Madrid o Barcelona: entra pagando y deja su teléfono (16 y 20 dic 2026).
-  const [telefono, setTelefono] = useState('');
+  const [telefono, setTelefono] = useState(profile.phone ?? '');
   const [planElegido, setPlanElegido] = useState<Plan>('starter');
-  const entraPagando = altaEntraPagando(selectedRole, effectiveCity);
+  // Con plan (o Profesional regalado) ya no se le vuelve a pedir: vuelve de Stripe a por su foto.
+  const conPlan = (!!profile.subscription_tier && profile.subscription_tier !== 'free')
+    || (!!profile.redes_fundador_hasta && new Date(profile.redes_fundador_hasta) > new Date());
+  const entraPagando = !conPlan && altaEntraPagando(selectedRole, effectiveCity);
+  const planesAntes = !conPlan && (selectedRole === 'dj' || selectedRole === 'disco-movil');
+  const verResto = !planesAntes || (!!effectiveCity && !entraPagando);
   // Embudo del alta de pago (el evento conserva el nombre de Madrid; `ciudad` las separa): cuántos llegan
   // al aviso, cuántos van al pago y, en Mi plan, cuántos vuelven pagados o cancelados.
   const vistoMadrid = useRef(false);
@@ -515,7 +522,7 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
     // Madrid y Barcelona: tras guardar, directo al pago de Profesional.
     if (entraPagando && cobrosActivos()) {
       track('plan_base_alta_madrid', { paso: 'ir_a_pago', plan: planElegido, ciudad: zonaDePago(effectiveCity) ?? '' });
-      if (user) localStorage.setItem(`xpeak_onboarded_${user.id}`, '1');
+      // Sin marcarlo como hecho: al volver pagado sigue aquí con la foto y el resto.
       await iniciarPago(planElegido, 'mensual');
       return;
     }
@@ -544,7 +551,7 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
   // El timeout deja que termine la animación de entrada del step antes de
   // que el selector nativo del sistema tape el modal.
   useEffect(() => {
-    if (step !== 1 || selectedRole === 'empresario' || photoUrl || !abrirSelectorRef.current) return;
+    if (step !== 1 || selectedRole === 'empresario' || planesAntes || photoUrl || !abrirSelectorRef.current) return;
     const timer = setTimeout(() => fileInputRef.current?.click(), 500);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -570,7 +577,7 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
     };
     input.addEventListener('cancel', onCancel);
     return () => input.removeEventListener('cancel', onCancel);
-  }, [photoUrl, step]);
+  }, [photoUrl, step, verResto]);
 
   // Empresario que además ofrece servicios (23 sep 2026, caso Vulcano Grill:
   // food truck registrado como organizador, con foto y bio completas pero
@@ -621,6 +628,29 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
       ['Añade tu tarifa', 'Por hora o por evento'],
     ] as [string, string][],
   };
+
+  const bloqueCiudad = (
+    <div className="px-1">
+      <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>Tu ciudad</p>
+      <NightlifeSelect
+        value={city}
+        onChange={setCity}
+        options={WIZARD_CITIES.map(c => ({ value: c, label: c }))}
+        placeholder="Elige tu ciudad"
+      />
+      {isOtherCity && (
+        <input
+          type="text"
+          value={customCity}
+          onChange={e => setCustomCity(e.target.value)}
+          placeholder="Escribe tu ciudad"
+          maxLength={60}
+          className="w-full mt-2 px-3 py-2 rounded-lg text-[0.85rem]"
+          style={{ border: '1px solid rgba(10,9,8,0.15)', background: '#fff', color: '#222' }}
+        />
+      )}
+    </div>
+  );
 
   return (
     <div className="fixed inset-0 z-[200] flex items-center justify-center p-4"
@@ -725,9 +755,16 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
                     <CheckCircle size={22} style={{ color: '#22c55e' }} />
                   </div>
                   <h2 className="text-lg font-black mb-1" style={{ fontFamily: 'Syne, sans-serif', color: '#111' }}>
-                    {roleData.title}
+                    {planesAntes && !verResto ? (entraPagando ? 'Elige tu plan para seguir' : 'Empieza por tu ciudad') : roleData.title}
                   </h2>
-                  <p className="text-xs" style={{ color: '#333' }}>Foto y ciudad para aparecer ya en el directorio. El resto puedes completarlo después.</p>
+                  <p className="text-xs" style={{ color: '#333' }}>
+                    {entraPagando ? `En ${zonaDePago(effectiveCity)}, DJs y discos móviles entran con un plan. Después de pagar subes tu foto y completas tu ficha.`
+                      : planesAntes && !verResto ? 'Con ella te enseñamos cómo se entra en tu zona.'
+                      : 'Foto y ciudad para aparecer ya en el directorio. El resto puedes completarlo después.'}
+                  </p>
+                  {pagoCancelado && entraPagando && (
+                    <p role="status" className="text-xs font-bold mt-2" style={{ color: '#8B6A00' }}>No has completado el pago. No se te ha cobrado nada.</p>
+                  )}
                   <button type="button" onClick={() => { cambioManual.current = true; setStep(0); }}
                     className="mt-1 min-h-[40px] px-2 text-xs font-semibold underline" style={{ color: '#8B6A00' }}>
                     ¿No es tu oficio? Cambiar
@@ -736,6 +773,60 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
 
                 <div className="flex flex-col gap-3 mb-5">
                   <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={handlePhotoUpload} />
+                  {/* DJ y disco móvil sin plan (22 dic 2026): primero ciudad y, en Madrid o
+                      Barcelona, los planes. Foto, tarifa y bio van después de pagar. */}
+                  {planesAntes && bloqueCiudad}
+
+                  {entraPagando && (
+                    <div className="px-1" ref={planesRef}>
+                      <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>Elige tu plan <span className="font-normal" style={{ color: '#555' }}>(sin permanencia, IVA incluido)</span></p>
+                      <div className="space-y-2">
+                        {([['starter', '6,99'], ['business', '14,99']] as [Plan, string][]).map(([plan, precio]) => {
+                          const activo = planElegido === plan;
+                          const ventajas = listaVentajas(plan, oficiosDe([selectedRole]), { cobros: true }).slice(0, plan === 'starter' ? 5 : 6);
+                          return (
+                            <button key={plan} type="button" onClick={() => setPlanElegido(plan)} aria-pressed={activo}
+                              className="w-full text-left rounded-xl p-3 transition-all"
+                              style={{ background: activo ? 'rgba(212,175,55,0.12)' : 'rgba(0,0,0,0.03)', border: activo ? '2px solid #B8941E' : '1px solid rgba(0,0,0,0.12)' }}>
+                              <div className="flex items-baseline justify-between mb-1.5">
+                                <span className="text-sm font-black" style={{ color: '#111' }}>{NOMBRE_PLAN[plan]}</span>
+                                <span className="text-sm font-black" style={{ color: '#111' }}>{precio} €<span className="text-xs font-semibold" style={{ color: '#555' }}>/mes</span></span>
+                              </div>
+                              <ul className="space-y-1">
+                                {ventajas.map(v => (
+                                  <li key={v} className="flex gap-1.5 text-[0.75rem] leading-snug" style={{ color: '#222' }}>
+                                    <CheckCircle size={13} className="flex-shrink-0 mt-0.5" style={{ color: '#16a34a' }} />{v}
+                                  </li>
+                                ))}
+                              </ul>
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <a href="/precios" target="_blank" rel="noopener noreferrer" className="inline-block mt-1.5 text-xs font-bold underline" style={{ color: '#222' }}
+                        onClick={() => track('plan_base_alta_ver_planes', { origen: 'madrid_alta' })}>
+                        Ver todo lo que incluye cada plan, y el pago anual
+                      </a>
+                    </div>
+                  )}
+
+                  {entraPagando && (
+                    <div className="px-1">
+                      <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>Tu teléfono</p>
+                      <input
+                        type="tel"
+                        value={telefono}
+                        onChange={e => setTelefono(e.target.value)}
+                        placeholder="+34 600 000 000"
+                        maxLength={20}
+                        className="w-full px-3 py-3 rounded-xl text-xs font-semibold outline-none"
+                        style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.1)', color: '#111' }}
+                      />
+                      <p className="text-[0.7rem] mt-1" style={{ color: '#555' }}>Solo lo vemos nosotros, para avisarte de trabajos. No se publica en tu perfil.</p>
+                    </div>
+                  )}
+
+                  {verResto && (<>
                   {/* Instagram arriba y guardado al momento (17 nov 2026): ver
                       guardarInstagram. Acepta @usuario o el enlace pegado. */}
                   <div className="px-1">
@@ -820,75 +911,7 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
                     </>
                   )}
 
-                  <div className="px-1">
-                    <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>Tu ciudad</p>
-                    <NightlifeSelect
-                      value={city}
-                      onChange={setCity}
-                      options={WIZARD_CITIES.map(c => ({ value: c, label: c }))}
-                      placeholder="Elige tu ciudad"
-                    />
-                    {isOtherCity && (
-                      <input
-                        type="text"
-                        value={customCity}
-                        onChange={e => setCustomCity(e.target.value)}
-                        placeholder="Escribe tu ciudad"
-                        maxLength={60}
-                        className="w-full mt-2 px-3 py-2 rounded-lg text-[0.85rem]"
-                        style={{ border: '1px solid rgba(10,9,8,0.15)', background: '#fff', color: '#222' }}
-                      />
-                    )}
-                  </div>
-
-                  {entraPagando && (
-                    <div className="px-1" ref={planesRef}>
-                      <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>Elige tu plan <span className="font-normal" style={{ color: '#555' }}>(sin permanencia, IVA incluido)</span></p>
-                      <div className="space-y-2">
-                        {([['starter', '6,99'], ['business', '14,99']] as [Plan, string][]).map(([plan, precio]) => {
-                          const activo = planElegido === plan;
-                          const ventajas = listaVentajas(plan, oficiosDe([selectedRole]), { cobros: true }).slice(0, plan === 'starter' ? 5 : 6);
-                          return (
-                            <button key={plan} type="button" onClick={() => setPlanElegido(plan)} aria-pressed={activo}
-                              className="w-full text-left rounded-xl p-3 transition-all"
-                              style={{ background: activo ? 'rgba(212,175,55,0.12)' : 'rgba(0,0,0,0.03)', border: activo ? '2px solid #B8941E' : '1px solid rgba(0,0,0,0.12)' }}>
-                              <div className="flex items-baseline justify-between mb-1.5">
-                                <span className="text-sm font-black" style={{ color: '#111' }}>{NOMBRE_PLAN[plan]}</span>
-                                <span className="text-sm font-black" style={{ color: '#111' }}>{precio} €<span className="text-xs font-semibold" style={{ color: '#555' }}>/mes</span></span>
-                              </div>
-                              <ul className="space-y-1">
-                                {ventajas.map(v => (
-                                  <li key={v} className="flex gap-1.5 text-[0.75rem] leading-snug" style={{ color: '#222' }}>
-                                    <CheckCircle size={13} className="flex-shrink-0 mt-0.5" style={{ color: '#16a34a' }} />{v}
-                                  </li>
-                                ))}
-                              </ul>
-                            </button>
-                          );
-                        })}
-                      </div>
-                      <a href="/precios" target="_blank" rel="noopener noreferrer" className="inline-block mt-1.5 text-xs font-bold underline" style={{ color: '#222' }}
-                        onClick={() => track('plan_base_alta_ver_planes', { origen: 'madrid_alta' })}>
-                        Ver todo lo que incluye cada plan, y el pago anual
-                      </a>
-                    </div>
-                  )}
-
-                  {entraPagando && (
-                    <div className="px-1">
-                      <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>Tu teléfono</p>
-                      <input
-                        type="tel"
-                        value={telefono}
-                        onChange={e => setTelefono(e.target.value)}
-                        placeholder="+34 600 000 000"
-                        maxLength={20}
-                        className="w-full px-3 py-3 rounded-xl text-xs font-semibold outline-none"
-                        style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.1)', color: '#111' }}
-                      />
-                      <p className="text-[0.7rem] mt-1" style={{ color: '#555' }}>Solo lo vemos nosotros, para avisarte de trabajos. No se publica en tu perfil.</p>
-                    </div>
-                  )}
+                  {!planesAntes && bloqueCiudad}
 
                   <div className="px-1">
                     <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>{selectedRole === 'alquiler' ? 'Tu precio por día' : selectedRole === 'food-truck' ? 'Tu precio por evento (desde)' : 'Tu tarifa por hora'} <span className="font-normal" style={{ color: '#888' }}>(opcional)</span></p>
@@ -958,6 +981,7 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
                       </p>
                     )}
                   </div>
+                  </>)}
                 </div>
 
               </motion.div>
@@ -1034,10 +1058,11 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
             // ciudad puestas: perfiles que ya estaban comprometidos se
             // perdían por fricción en el tramo final. Bio sigue filtrando
             // frase genérica/teléfono si se escribe algo (no en blanco).
-            const bioTooGeneric = bio.trim().length > 0 && tieneFraseGenerica(bio);
+            const bioTooGeneric = verResto && bio.trim().length > 0 && tieneFraseGenerica(bio);
             const telefonoOk = !entraPagando || telefonoValido(telefono);
-            const canContinue = !!photoUrl && !!effectiveCity && !bioTooGeneric && telefonoOk;
-            const missingLabel = !photoUrl ? 'Sube tu foto para continuar'
+            const fotoOk = !verResto || !!photoUrl;
+            const canContinue = fotoOk && !!effectiveCity && !bioTooGeneric && telefonoOk;
+            const missingLabel = !fotoOk ? 'Sube tu foto para continuar'
               : !effectiveCity ? 'Elige tu ciudad para continuar'
               : !telefonoOk ? 'Escribe tu teléfono para continuar'
               : bioTooGeneric ? 'Cuenta tu experiencia real, no un anuncio genérico'
@@ -1050,7 +1075,7 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
                   color: canContinue ? '#000' : '#666',
                   cursor: canContinue ? 'pointer' : 'not-allowed',
                 }}>
-                {savingQuick ? 'Guardando...' : (canContinue && entraPagando && cobrosActivos() ? `Guardar y pagar ${NOMBRE_PLAN[planElegido]}` : missingLabel)} <ChevronRight size={15} />
+                {savingQuick ? 'Guardando...' : (canContinue && entraPagando && cobrosActivos() ? `Pagar ${NOMBRE_PLAN[planElegido]} y seguir` : missingLabel)} <ChevronRight size={15} />
               </button>
             );
           })()}
@@ -1065,10 +1090,10 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
           )}
           {/* Nota de plan (24 nov 2026): sin paso nuevo, el alta ya pierde gente en este
               tramo. Solo informa de con qué empieza y cuándo se empieza a pagar. */}
-          {step === 1 && selectedRole !== 'empresario' && cobrosActivos() && (
+          {step === 1 && selectedRole !== 'empresario' && cobrosActivos() && !conPlan && (!planesAntes || !!effectiveCity) && (
             <p className="text-center text-xs leading-snug mt-2" style={{ color: '#4b5563' }}>
               {/* Nivel base sin ofertas ni respuestas a clientes (2 dic 2026). */}
-              {entraPagando ? `En ${zonaDePago(effectiveCity)}, DJs y discos móviles entran con un plan. Al guardar te llevamos al pago seguro de Stripe; cancelas cuando quieras.` : 'Empiezas con el nivel base: perfil y 6 fotos. No pagas nada ahora; para apuntarte a ofertas y contestar a clientes necesitas un plan (Profesional, desde 6,99 €/mes).'}{' '}
+              {entraPagando ? 'Pago seguro con Stripe. Sin permanencia: cancelas cuando quieras.' : 'Empiezas con el nivel base: perfil y 6 fotos. No pagas nada ahora; para apuntarte a ofertas y contestar a clientes necesitas un plan (Profesional, desde 6,99 €/mes).'}{' '}
               {esBlackFriday() && !isNative && <strong>Black Friday hasta el 30 nov: 35 % menos el primer año del plan anual.{' '}</strong>}
               {!entraPagando && (
                 <a href="/precios" target="_blank" rel="noopener noreferrer" className="font-bold underline"
@@ -1077,6 +1102,13 @@ const OnboardingWizard = ({ onClose, onNavigate }: Props) => {
                 </a>
               )}
             </p>
+          )}
+          {/* Quien no quiere pagar no entra al panel, pero no se queda encerrado. */}
+          {step === 1 && entraPagando && (
+            <button type="button" onClick={() => { void signOut(); }}
+              className="w-full mt-1 min-h-[44px] text-sm font-semibold" style={{ color: '#4b5563' }}>
+              Ahora no, cerrar sesión
+            </button>
           )}
           {/* Salida en todos los pasos (auditoría 15 oct 2026): el asistente
               tapa todo el panel y solo el paso final del organizador tenía
