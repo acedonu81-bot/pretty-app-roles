@@ -300,7 +300,7 @@ export const ProfileProvider = ({ children }: { children: ReactNode }) => {
       return false;
     }
     // Las redes van a redes_profesional; la BD publica en profiles lo que toque.
-    const { instagram, tiktok, facebook, birthday, ...resto } = fields as Partial<ProfileData> & Record<string, unknown>;
+    const { instagram, tiktok, facebook, birthday, phone, ...resto } = fields as Partial<ProfileData> & Record<string, unknown>;
     const redes: Record<string, unknown> = {};
     if ('instagram' in fields) redes.instagram = instagram ?? null;
     if ('tiktok' in fields) redes.tiktok = tiktok ?? null;
@@ -315,13 +315,18 @@ export const ProfileProvider = ({ children }: { children: ReactNode }) => {
         return false;
       }
     }
-    if ('birthday' in fields) {
-      const { error: errFecha } = await supabase
+    // Teléfono y fecha de nacimiento, directos a la tabla privada: por profiles no se
+    // podían borrar, porque el trigger que los recoge ignora los NULL.
+    const privados: Record<string, unknown> = {};
+    if ('phone' in fields) privados.phone = phone ?? null;
+    if ('birthday' in fields) privados.birthday = birthday ?? null;
+    if (Object.keys(privados).length) {
+      const { error: errPrivados } = await supabase
         .from('profile_private_data' as any)
-        .upsert({ user_id: user.id, birthday: birthday ?? null } as any, { onConflict: 'user_id' });
-      if (errFecha) {
-        console.error('[useProfile] fecha de nacimiento error:', errFecha);
-        toast.error('Error al guardar tu fecha de cumpleaños: ' + errFecha.message);
+        .upsert({ user_id: user.id, ...privados } as any, { onConflict: 'user_id' });
+      if (errPrivados) {
+        console.error('[useProfile] datos privados error:', errPrivados);
+        toast.error('Error al guardar tus datos privados: ' + errPrivados.message);
         return false;
       }
     }

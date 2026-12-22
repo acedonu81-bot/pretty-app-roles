@@ -38,7 +38,7 @@ const montar = async () => {
   return h;
 };
 
-describe('useProfile: fecha de nacimiento privada', () => {
+describe('useProfile: teléfono y fecha de nacimiento privados', () => {
   beforeEach(() => { llamadas.length = 0; errorPrivado = null; });
 
   it('la lee de profile_private_data y no la pide a profiles', async () => {
@@ -63,6 +63,14 @@ describe('useProfile: fecha de nacimiento privada', () => {
     await act(async () => { await result.current.updateField({ birthday: null }); });
     expect(llamadas).toContainEqual({ tabla: 'profile_private_data', op: 'upsert', datos: { user_id: 'u1', birthday: null } });
     expect(llamadas.some(l => l.tabla === 'profiles' && l.op === 'update')).toBe(false);
+  });
+
+  it('el teléfono también se puede borrar', async () => {
+    const { result } = await montar();
+    await act(async () => { await result.current.updateField({ phone: null }); });
+    expect(llamadas).toContainEqual({ tabla: 'profile_private_data', op: 'upsert', datos: { user_id: 'u1', phone: null } });
+    expect(llamadas.some(l => l.tabla === 'profiles' && l.op === 'update')).toBe(false);
+    expect(result.current.phone).toBeNull();
   });
 
   it('si falla al guardar, avisa y no la da por guardada', async () => {
