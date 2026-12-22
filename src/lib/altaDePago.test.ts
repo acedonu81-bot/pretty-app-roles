@@ -5,13 +5,16 @@ describe('altaDePago', () => {
   it('DJ y disco móvil de Madrid entran pagando', () => {
     expect(altaEntraPagando('dj', 'Madrid')).toBe(true);
     expect(altaEntraPagando('disco-movil', 'Getafe')).toBe(true);
-    expect(altaEntraPagando('dj', 'Otra: Alcorcón')).toBe(false);
+    expect(altaEntraPagando('dj', 'Otra: Alcorcón')).toBe(true);
     expect(altaEntraPagando('dj', 'alcorcon')).toBe(true);
   });
   it('DJ y disco móvil de Barcelona también (20 dic 2026)', () => {
     expect(altaEntraPagando('dj', 'Barcelona')).toBe(true);
     expect(altaEntraPagando('disco-movil', 'Mataro')).toBe(true);
     expect(altaEntraPagando('dj', 'L’Hospitalet de Llobregat')).toBe(true);
+    expect(altaEntraPagando('disco-movil', 'Barcelona')).toBe(true);
+    expect(altaEntraPagando('disco-movil', 'Madrid')).toBe(true);
+    expect(altaEntraPagando('dj', 'Castelldefels')).toBe(true);
     expect(altaEntraPagando('mago', 'Barcelona')).toBe(false);
     expect(altaEntraPagando('dj', 'Girona')).toBe(false);
     expect(altaEntraPagando('dj', 'Vícar')).toBe(false);

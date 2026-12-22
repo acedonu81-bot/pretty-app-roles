@@ -18,18 +18,23 @@ const AREA_BARCELONA = [
   'esplugues de llobregat', 'vilanova i la geltrú', 'vic', 'igualada', 'vilafranca del penedès',
 ];
 
+// Mismas palabras que city_ref_from_zone en la BD: quien sale en el directorio de Madrid
+// o Barcelona es quien paga. La BD repite esta regla en es_zona_de_pago().
+const RE_MADRID = /mostoles|alcala de henares|getafe|leganes|alcorcon|fuenlabrada|torrejon|parla|alcobendas|las rozas|pozuelo|majadahonda|rivas|madrid/;
+const RE_BARCELONA = /badalona|hospitalet|sabadell|terrassa|sitges|mataro|manresa|barcelona/;
+
 const quitarTildes = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 export const esCiudadMadrid = (ciudad: string): boolean => {
   const c = quitarTildes(ciudad.trim().toLowerCase());
   if (!c) return false;
-  return c.includes('madrid') || AREA_MADRID.some(a => quitarTildes(a) === c);
+  return RE_MADRID.test(c) || AREA_MADRID.some(a => quitarTildes(a) === c);
 };
 
 export const esCiudadBarcelona = (ciudad: string): boolean => {
   const c = quitarTildes(ciudad.trim().toLowerCase().replace(/’/g, "'"));
   if (!c) return false;
-  return c.includes('barcelona') || AREA_BARCELONA.some(a => quitarTildes(a) === c);
+  return RE_BARCELONA.test(c) || AREA_BARCELONA.some(a => quitarTildes(a) === c);
 };
 
 /** Ciudad de pago en la que cae el alta, para el texto y la medición; null si no es de pago. */

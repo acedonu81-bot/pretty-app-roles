@@ -114,6 +114,26 @@ const ProfileIncompleteBanner = ({ onNavigate, activeView }: { onNavigate: (v: s
   const ctx = useProfile();
   const [dismissed, setDismissed] = useState(false);
 
+  // Alta de pago sin terminar (22 dic 2026): la BD la tiene oculta hasta que entra el pago.
+  // No se puede cerrar: sin esto quien se echó atrás en Stripe no sabría por qué no sale.
+  if (!ctx.loading && ctx.oculta_por_pago) {
+    return (
+      <div role="status" className="clay-card mx-4 mt-3 mb-0 flex items-center gap-3 px-4 py-3 rounded-xl text-xs"
+        style={{ background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.25)' }}>
+        <span className="flex-1 min-w-0" style={{ color: '#222' }}>
+          <strong>Tu ficha todavía no se ve.</strong> En Madrid y Barcelona, DJs y discos móviles entran con un plan. En cuanto lo actives, sale publicada.
+        </span>
+        {activeView !== 'subscription' && (
+          <button onClick={() => { track('plan_base_ver_planes', { origen: 'ficha_oculta' }); onNavigate('subscription'); }}
+            className="clay-btn flex-shrink-0 px-3 py-1.5 rounded-lg font-bold transition-all hover:scale-105"
+            style={{ background: 'rgba(212,175,55,0.15)', color: '#8a6d12', border: '1px solid rgba(212,175,55,0.25)' }}>
+            Elegir plan
+          </button>
+        )}
+      </div>
+    );
+  }
+
   // En "Mi Perfil" la tarjeta de completitud (con checklist accionable) ya
   // cubre este aviso — mostrar también el banner ahí duplica el mismo % y
   // mensaje dos veces seguidas en la misma pantalla.

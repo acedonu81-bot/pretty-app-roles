@@ -1670,6 +1670,8 @@ export type Database = {
           is_premium: boolean | null
           is_primary: boolean
           is_public: boolean
+          alta_de_pago: boolean
+          oculta_por_pago: boolean
           is_seed: boolean
           is_seed_profile: boolean
           is_verified: boolean | null
@@ -1768,6 +1770,8 @@ export type Database = {
           is_premium?: boolean | null
           is_primary?: boolean
           is_public?: boolean
+          alta_de_pago?: boolean
+          oculta_por_pago?: boolean
           is_seed?: boolean
           is_seed_profile?: boolean
           is_verified?: boolean | null
@@ -1866,6 +1870,8 @@ export type Database = {
           is_premium?: boolean | null
           is_primary?: boolean
           is_public?: boolean
+          alta_de_pago?: boolean
+          oculta_por_pago?: boolean
           is_seed?: boolean
           is_seed_profile?: boolean
           is_verified?: boolean | null

@@ -1372,6 +1372,7 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
         )}
         {!isEmpresario && (
         <ToggleRow label="Perfil público en el directorio" desc="Si está desactivado, no apareces en el directorio público" checked={profilePublic} onChange={async () => {
+          if (profile.oculta_por_pago) { toast.info('Tu ficha se publica sola al activar un plan en Mi plan.'); return; }
           const next = !profilePublic;
           if (!next && !window.confirm('Vas a desaparecer del directorio público: nadie podrá encontrarte ni contactarte desde XPEAK hasta que lo vuelvas a activar. ¿Seguro que quieres desactivarlo?')) {
             return;
