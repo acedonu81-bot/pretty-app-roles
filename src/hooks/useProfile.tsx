@@ -216,7 +216,7 @@ export const ProfileProvider = ({ children }: { children: ReactNode }) => {
     // si la migración aún no está aplicada, Postgres rechaza TODA la consulta y
     // el perfil no cargaría para nadie. Se pide primero con ellas y, si falla,
     // se reintenta sin ellas usando los defaults.
-    const BASE_COLS = 'id, user_id, is_verified, google_review_url, display_name, role, roles, photo_url, is_primary, subscription_tier, birthday, zone, hourly_rate, stream_url, stream_title, trial_started_at, annual_billing, is_live, is_flash_active, mostrar_organizador, phone, specialty, instagram, bio, audio_embed_url, audio_session_urls, languages, genres, category, tiktok, facebook, bio_video_url, bg_music_url, portfolio_urls, referral_code, priority_badge_until, offers_classes, class_styles, rental_equipment, class_price, seeking_dance_partner, dance_level, dance_role, created_at, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km, min_hours, overtime_after_hours, overtime_surcharge_pct, night_surcharge_pct, holiday_surcharge_pct, payment_days_max, travel_free_km, travel_fee, excluded_services, uniform_provided_by, available_weekdays, blocked_dates, min_notice_hours, conditions_note, directorio_ok';
+    const BASE_COLS = 'id, user_id, is_verified, google_review_url, display_name, role, roles, photo_url, is_primary, subscription_tier, zone, hourly_rate, stream_url, stream_title, trial_started_at, annual_billing, is_live, is_flash_active, mostrar_organizador, phone, specialty, instagram, bio, audio_embed_url, audio_session_urls, languages, genres, category, tiktok, facebook, bio_video_url, bg_music_url, portfolio_urls, referral_code, priority_badge_until, offers_classes, class_styles, rental_equipment, class_price, seeking_dance_partner, dance_level, dance_role, created_at, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km, min_hours, overtime_after_hours, overtime_surcharge_pct, night_surcharge_pct, holiday_surcharge_pct, payment_days_max, travel_free_km, travel_fee, excluded_services, uniform_provided_by, available_weekdays, blocked_dates, min_notice_hours, conditions_note, directorio_ok';
     const PRIVACY_COLS = 'is_public, show_online, email_opt_out, marketing_consent, marketing_consent_asked_at';
     const EMERGENTE_COLS = 'experience_level, emergente_sub_nivel, emergente_anios, show_new_badge';
 
@@ -238,9 +238,10 @@ export const ProfileProvider = ({ children }: { children: ReactNode }) => {
 
     // El teléfono vive en profile_private_data (solo lo lee su dueño): en
     // profiles se quedaba legible sin login por la API (auditoría 10 nov 2026).
+    // La fecha de nacimiento, igual (auditoría 22 dic 2026).
     const { data: privado } = await supabase
       .from('profile_private_data' as any)
-      .select('phone')
+      .select('phone, birthday')
       .eq('user_id', user.id)
       .maybeSingle();
 
@@ -267,6 +268,7 @@ export const ProfileProvider = ({ children }: { children: ReactNode }) => {
       redes_fundador_hasta: est?.fundador_hasta ?? null,
       redes_lanzado: est?.lanzado ?? false,
       phone: (privado as { phone?: string | null } | null)?.phone ?? null,
+      birthday: (privado as { birthday?: string | null } | null)?.birthday ?? null,
       roles: (primary.roles?.length ? primary.roles : [primary.role]),
       // Fallback si la migración de privacidad aún no está aplicada.
       is_public: primary.is_public ?? true,
@@ -298,7 +300,7 @@ export const ProfileProvider = ({ children }: { children: ReactNode }) => {
       return false;
     }
     // Las redes van a redes_profesional; la BD publica en profiles lo que toque.
-    const { instagram, tiktok, facebook, ...resto } = fields as Partial<ProfileData> & Record<string, unknown>;
+    const { instagram, tiktok, facebook, birthday, ...resto } = fields as Partial<ProfileData> & Record<string, unknown>;
     const redes: Record<string, unknown> = {};
     if ('instagram' in fields) redes.instagram = instagram ?? null;
     if ('tiktok' in fields) redes.tiktok = tiktok ?? null;
@@ -310,6 +312,16 @@ export const ProfileProvider = ({ children }: { children: ReactNode }) => {
       if (errRedes) {
         console.error('[useProfile] redes error:', errRedes);
         toast.error('Error al guardar tus redes: ' + errRedes.message);
+        return false;
+      }
+    }
+    if ('birthday' in fields) {
+      const { error: errFecha } = await supabase
+        .from('profile_private_data' as any)
+        .upsert({ user_id: user.id, birthday: birthday ?? null } as any, { onConflict: 'user_id' });
+      if (errFecha) {
+        console.error('[useProfile] fecha de nacimiento error:', errFecha);
+        toast.error('Error al guardar tu fecha de cumpleaños: ' + errFecha.message);
         return false;
       }
     }
