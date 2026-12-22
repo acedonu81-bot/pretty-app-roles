@@ -51,6 +51,17 @@ describe('OnboardingWizard', () => {
     estado.zone = 'España';
   });
 
+  it('DJ de Barcelona tampoco: elige plan y se le dice su ciudad (20 dic 2026)', async () => {
+    estado.role = 'dj';
+    estado.zone = 'Barcelona';
+    montar();
+    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    expect(screen.queryByRole('button', { name: 'Lo haré después' })).toBeNull();
+    expect(screen.getByPlaceholderText('+34 600 000 000')).toBeTruthy();
+    expect(screen.getByText(/Elige tu plan/)).toBeTruthy();
+    estado.zone = 'España';
+  });
+
   it('con oficio guardado salta a foto y ciudad, y sigue la salida', async () => {
     estado.role = 'mago';
     const onClose = montar();

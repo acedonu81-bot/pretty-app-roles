@@ -39,6 +39,7 @@ const MapaView = () => {
     supabase
       .from('profiles')
       .select('user_id, display_name, role, specialty, zone, city_ref, photo_url, is_verified')
+      .or('is_public.is.null,is_public.eq.true')
       .limit(500)
       .then(({ data, error }) => {
         // Sin manejar `error` ni rechazo, un fallo dejaba la vista en
