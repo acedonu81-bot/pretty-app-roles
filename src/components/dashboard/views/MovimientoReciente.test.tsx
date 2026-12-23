@@ -78,13 +78,13 @@ describe('la novedad (23 dic 2026: va la primera, con el aro verde y 10 s)', () 
     vi.useFakeTimers();
     render(<MemoryRouter><MovimientoReciente /></MemoryRouter>);
     await act(async () => { await vi.advanceTimersByTimeAsync(0); });
-    expect(document.querySelector('.mov-aro.mov-aro-nueva')?.textContent).toContain('boda');
+    expect(document.querySelector('.mov-banner.mov-banner-nueva')).toBeTruthy();
     expect(screen.getByText('NUEVA')).toBeTruthy();
     act(() => { vi.advanceTimersByTime(9900); });
     expect(screen.getByText(/Benicassim/)).toBeTruthy();
     act(() => { vi.advanceTimersByTime(200); });
     expect(screen.getByText(/Cliente y DJ ya están hablando/)).toBeTruthy();
-    expect(document.querySelector('.mov-aro-nueva')).toBeNull();
+    expect(document.querySelector('.mov-banner-nueva')).toBeNull();
     expect(screen.queryByText('NUEVA')).toBeNull();
     act(() => { vi.advanceTimersByTime(5000); });
     expect(screen.getByText(/Benicassim/)).toBeTruthy();

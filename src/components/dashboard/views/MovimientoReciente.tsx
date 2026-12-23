@@ -34,7 +34,7 @@ function haceCuanto(iso: string): string {
 }
 
 // 23 dic 2026 (Daniel): la solicitud u oferta más reciente, si es de las últimas 48 h, va
-// la primera, con el aro de otro color, y se queda 5 s más que las demás.
+// la primera, con un aro verde por fuera del banner y la etiqueta NUEVA, y se queda 5 s más que las demás.
 const CADA_MS = 5000;
 const NUEVA_MS = 10_000;
 
@@ -96,9 +96,8 @@ const Xpeaky = ({ frase, rota, turno }: { frase: string; rota: boolean; turno: n
   );
 };
 
-// Aro dibujado a mano; en la novedad, verde en vez de rosa.
-const Aro = ({ texto, nueva }: { texto: string; nueva: boolean }) => (
-  <span className={`mov-aro${nueva ? ' mov-aro-nueva' : ''}`}>
+const Aro = ({ texto }: { texto: string }) => (
+  <span className="mov-aro">
     {texto}
     <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
       <path d="M178 12C140-2 40 0 12 18-8 36 30 57 108 56c70-1 100-18 84-36C182 8 130 3 70 7" />
@@ -111,6 +110,9 @@ const CSS = `
 .mov-nueva{display:inline-flex;align-items:center;gap:8px;margin-bottom:6px;background:#4ADE80;color:#0a0908;border-radius:999px;padding:5px 14px 5px 11px;font-size:14px;font-weight:900;letter-spacing:.08em;line-height:1.2}
 .mov-nueva i{width:9px;height:9px;border-radius:50%;background:#0a0908;animation:movLatido 1.1s ease-in-out infinite}
 @keyframes movLatido{50%{opacity:.2;transform:scale(.7)}}
+.mov-banner{transition:box-shadow .5s ease}
+.mov-banner-nueva{box-shadow:0 0 0 4px #F4ECDD,0 0 0 10px #22C55E;animation:movAroFuera 1.6s ease-in-out infinite}
+@keyframes movAroFuera{50%{box-shadow:0 0 0 4px #F4ECDD,0 0 0 10px #22C55E,0 0 26px 14px rgba(34,197,94,.55)}}
 .mov-lista{flex:1;min-width:0}
 .mov-fila{display:block;color:inherit;border-radius:10px}
 .mov-fila:focus-visible{outline:3px solid #FFD84D;outline-offset:3px}
@@ -119,7 +121,6 @@ const CSS = `
 .mov-aro{position:relative;display:inline-block;font:italic 400 33px/1 'Instrument Serif',serif;color:#FFD84D;padding:2px 13px;margin:0 2px;white-space:nowrap}
 .mov-aro svg{position:absolute;left:-4px;top:-4px;width:calc(100% + 8px);height:calc(100% + 8px);overflow:visible}
 .mov-aro path{fill:none;stroke:#FF6FA5;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:700;animation:movTraza .9s .35s ease-out backwards}
-.mov-aro.mov-aro-nueva path{stroke:#4ADE80;stroke-width:6}
 .mov-pie{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px;font-size:13px;font-weight:600}
 .mov-boton{background:#fff;color:#024aee;border-radius:999px;padding:7px 17px;font-size:14px;font-weight:800}
 .mov-punto{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;margin-right:8px}
@@ -142,7 +143,7 @@ const CSS = `
 .mov-titular{font-size:18px}.mov-aro{font-size:27px}
 .mov-x{justify-content:flex-end}.mov-muneco{width:80px;height:80px}.mov-globo{font-size:19px;min-height:48px}
 }
-@media(prefers-reduced-motion:reduce){.mov-marca,.mov-aro path,.mov-globo,.mov-globo.mov-cambia,.mov-pasa,.mov-nueva i{animation:none}}
+@media(prefers-reduced-motion:reduce){.mov-marca,.mov-aro path,.mov-globo,.mov-globo.mov-cambia,.mov-pasa,.mov-nueva i,.mov-banner-nueva{animation:none}}
 `;
 
 // 11 dic 2026: pasadas 48 h la fila sigue, pero ya no se llama "Nueva".
@@ -233,17 +234,15 @@ const MovimientoReciente = () => {
         {f.tipo === 'solicitud' ? (
           <>
             {quienBusca(f.lugar, f.creado)}{' '}
-            {esNueva && !evento
-              ? <Aro texto={servicioCorto(f.servicio)} nueva />
-              : <span className="mov-marca">{servicioCorto(f.servicio)}</span>}
+            <span className="mov-marca">{servicioCorto(f.servicio)}</span>
             {evento && (
               <>
                 {` para ${articulo(evento)} `}
-                <Aro texto={evento} nueva={esNueva} />
+                <Aro texto={evento} />
               </>
             )}
           </>
-        ) : esNueva ? <>{titulo('oferta', f.creado)} de organizador: <Aro texto={servicio} nueva />{lugar}</> : texto}
+        ) : texto}
       </span>
       <span className="mov-pie">
         {clicable && <span className="mov-boton">Ver qué piden</span>}
@@ -265,7 +264,7 @@ const MovimientoReciente = () => {
           Ver todo →
         </Link>
       </div>
-      <div className="mov-banner" style={{ '--mov-dura': `${dura}ms` } as CSSProperties}>
+      <div className={`mov-banner${esNueva ? ' mov-banner-nueva' : ''}`} style={{ '--mov-dura': `${dura}ms` } as CSSProperties}>
         <ul className="mov-lista">
           <li key={`${f.tipo}-${f.creado}-${actual}`} className={filas.length > 1 ? 'mov-pasa' : undefined}>
             {clicable ? (
