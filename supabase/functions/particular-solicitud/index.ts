@@ -172,8 +172,16 @@ async function coordenadas(admin: any, lugares: (string | null)[]): Promise<Map<
   if (evento.length >= 3 && !vistas.has(evento)) {
     try {
       const url = 'https://nominatim.openstreetmap.org/search?' + new URLSearchParams({ q: `${evento}, España`, format: 'json', limit: '1', countrycodes: 'es' });
-      const r = await fetch(url, { headers: { 'User-Agent': 'xpeak-reparto/1.0' }, signal: AbortSignal.timeout(4000) });
-      const j = r.ok ? await r.json() as { lat: string; lon: string }[] : null;
+      // 23 dic 2026: un fallo puntual (timeout, 429) dejaba el lugar sin coordenadas y
+      // la solicitud de Miño salió a Madrid. Se reintenta una vez con más margen.
+      let j: { lat: string; lon: string }[] | null = null;
+      for (const ms of [4000, 8000]) {
+        try {
+          const r = await fetch(url, { headers: { 'User-Agent': 'xpeak-reparto/1.0' }, signal: AbortSignal.timeout(ms) });
+          if (r.ok) { j = await r.json() as { lat: string; lon: string }[]; break; }
+          console.warn('[particular-solicitud] nominatim', r.status, evento);
+        } catch (e) { console.warn('[particular-solicitud] nominatim falló', evento, e); }
+      }
       if (j) {
         const c = j[0] ? { lat: Number(j[0].lat), lng: Number(j[0].lon) } : null;
         await admin.from('geo_lugares').upsert({ clave: evento, lat: c?.lat ?? null, lng: c?.lng ?? null });

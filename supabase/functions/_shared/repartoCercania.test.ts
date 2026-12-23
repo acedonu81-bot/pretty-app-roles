@@ -145,6 +145,9 @@ describe('profesionales que se desplazan fuera de su comunidad', () => {
     const r = elegirDestinatarios([c('madrid-viaja', MADRID, { viajaFuera: true }), c('madrid', MADRID)], BENICASSIM, 5);
     expect(r.map(x => x.user_id)).toEqual(['madrid-viaja']);
   });
+  it('sin coordenadas del evento no se manda a los de fuera (Miño llegó a Madrid)', () => {
+    expect(elegirDestinatarios([c('madrid-viaja', MADRID, { viajaFuera: true })], null, 5)).toEqual([]);
+  });
   it('los de la zona van siempre delante, aunque el de fuera sea Premium', () => {
     const r = elegirDestinatarios([c('fuera', MADRID, { viajaFuera: true, premium: true, nivelEstilo: 2 }), c('local', CASTELLON)], BENICASSIM, 5);
     expect(r.map(x => x.user_id)).toEqual(['local', 'fuera']);

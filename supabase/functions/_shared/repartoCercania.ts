@@ -86,7 +86,11 @@ export const premiumSinPrioridad = (cands: Candidato[], lugar: Coords | null): s
  */
 export function elegirDestinatarios(cands: Candidato[], lugar: Coords | null, max: number): { user_id: string; km: number | null }[] {
   const locales = enZona(cands, lugar);
-  const deFuera = cands.filter(c => c.viajaFuera && c.nivelEstilo > 0 && !esDeLaZona(c, lugar))
+  // 23 dic 2026: sin coordenadas del evento no sabemos qué es "fuera" de la zona.
+  // Miño (A Coruña) llegó a 3 DJs de Madrid y a ningún gallego porque la búsqueda
+  // del lugar falló: sin lugar, solo valen los de la misma ciudad por texto y el
+  // resto lo reparte el admin a mano.
+  const deFuera = !lugar ? [] : cands.filter(c => c.viajaFuera && c.nivelEstilo > 0 && !esDeLaZona(c, lugar))
     .map(c => ({ c, km: kmAlEvento(c, lugar), fuera: true }));
   const pool = [...locales.map(x => ({ ...x, fuera: false })), ...deFuera];
   // Cercanía por tramos de 25 km: dentro del tramo manda quien contesta.
