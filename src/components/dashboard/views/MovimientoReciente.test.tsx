@@ -30,18 +30,18 @@ describe('MovimientoReciente', () => {
     expect(visible.textContent).not.toMatch(/antes que|@|Maria/);
   });
 
-  it('rota entre las últimas cada 5 s, salvo con reducir movimiento', async () => {
+  it('con reducir movimiento no rota', async () => {
     const mm = vi.spyOn(window, 'matchMedia').mockImplementation((q: string) => ({ matches: q.includes('reduce'), media: q, onchange: null,
       addListener: vi.fn(), removeListener: vi.fn(), addEventListener: vi.fn(), removeEventListener: vi.fn(), dispatchEvent: vi.fn() }) as unknown as MediaQueryList);
     vi.useFakeTimers({ shouldAdvanceTime: true });
     render(<MemoryRouter><MovimientoReciente /></MemoryRouter>);
     expect(await screen.findByText(/Benicassim/)).toBeTruthy();
-    act(() => { vi.advanceTimersByTime(6000); });
+    act(() => { vi.advanceTimersByTime(11_000); });
     expect(screen.getByText(/Benicassim/)).toBeTruthy();
     mm.mockRestore();
   });
 
-  it('sin reducir movimiento, a los 5 s pasa a la siguiente', async () => {
+  it('sin reducir movimiento pasa sola a la siguiente', async () => {
     // Reloj falso SIN avance real (4 dic 2026): con shouldAdvanceTime el
     // tiempo real seguía corriendo bajo carga y rotaba dos veces.
     vi.useFakeTimers();
@@ -55,6 +55,38 @@ describe('MovimientoReciente', () => {
     act(() => { vi.advanceTimersToNextTimer(); });
     expect(!!screen.queryByText(/Benicassim/)).toBe(!antesBenicassim);
     expect(!!screen.queryByText(/Cliente y DJ ya están hablando en Madrid/)).toBe(antesBenicassim);
+  });
+});
+
+describe('la novedad (23 dic 2026: va la primera, con el aro verde y 10 s)', () => {
+  const hace = (h: number) => new Date(Date.now() - h * 3_600_000).toISOString();
+  const f = (tipo: string, h: number, servicio = 'dj') => ({ tipo, servicio, creado: hace(h) }) as never;
+  it('pone delante la solicitud u oferta más reciente y deja 5 en total', async () => {
+    const { ordenarFilas } = await import('./MovimientoReciente');
+    const { filas: r, hayNueva } = ordenarFilas([f('contacto', 1), f('contacto', 2), f('contacto', 3), f('contacto', 4), f('contacto', 5), f('oferta', 6, 'mago'), f('solicitud', 7)]);
+    expect(hayNueva).toBe(true);
+    expect(r).toHaveLength(5);
+    expect(r[0]).toMatchObject({ tipo: 'oferta', servicio: 'mago' });
+    expect(r.slice(1).every(x => x.tipo === 'contacto')).toBe(true);
+  });
+  it('sin nada de las últimas 48 h no hay novedad y el orden no cambia', async () => {
+    const { ordenarFilas } = await import('./MovimientoReciente');
+    const lista = [f('contacto', 1), f('solicitud', 49)];
+    expect(ordenarFilas(lista)).toEqual({ filas: lista, hayNueva: false });
+  });
+  it('se queda 10 s, con el aro de otro color; las demás, 5 s y sin él', async () => {
+    vi.useFakeTimers();
+    render(<MemoryRouter><MovimientoReciente /></MemoryRouter>);
+    await act(async () => { await vi.advanceTimersByTimeAsync(0); });
+    expect(document.querySelector('.mov-aro.mov-aro-nueva')?.textContent).toContain('boda');
+    act(() => { vi.advanceTimersByTime(9900); });
+    expect(screen.getByText(/Benicassim/)).toBeTruthy();
+    act(() => { vi.advanceTimersByTime(200); });
+    expect(screen.getByText(/Cliente y DJ ya están hablando/)).toBeTruthy();
+    expect(document.querySelector('.mov-aro-nueva')).toBeNull();
+    act(() => { vi.advanceTimersByTime(5000); });
+    expect(screen.getByText(/Benicassim/)).toBeTruthy();
+    vi.useRealTimers();
   });
 });
 

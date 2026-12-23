@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { ROLE_ES } from '@/lib/constants';
@@ -31,6 +31,17 @@ function haceCuanto(iso: string): string {
   if (h < 24) return `hace ${h} h`;
   if (h < 48) return 'ayer';
   return '';
+}
+
+// 23 dic 2026 (Daniel): la solicitud u oferta más reciente, si es de las últimas 48 h, va
+// la primera, con el aro de otro color, y se queda 5 s más que las demás.
+const CADA_MS = 5000;
+const NUEVA_MS = 10_000;
+
+export function ordenarFilas<T extends { tipo: string; creado: string }>(todas: T[]): { filas: T[]; hayNueva: boolean } {
+  const nueva = todas.find(f => f.tipo !== 'contacto' && haceCuanto(f.creado) !== '');
+  if (!nueva) return { filas: todas.slice(0, 5), hayNueva: false };
+  return { filas: [nueva, ...todas.filter(f => f !== nueva)].slice(0, 5), hayNueva: true };
 }
 
 const DORADO = '#8B6A00';
@@ -69,11 +80,11 @@ function esWebKit(): boolean {
 
 const reducirMovimiento = () => typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const Xpeaky = ({ frase, rota }: { frase: string; rota: boolean }) => {
+const Xpeaky = ({ frase, rota, turno }: { frase: string; rota: boolean; turno: number }) => {
   const [enMarcha, setEnMarcha] = useState(false);
   return (
     <div className="mov-x" aria-hidden="true">
-      <div key={frase} className={`mov-globo${rota ? ' mov-cambia' : ''}`}>{frase}</div>
+      <div key={`${turno}-${frase}`} className={`mov-globo${rota ? ' mov-cambia' : ''}`}>{frase}</div>
       <div className="mov-muneco">
         <img src="/xpeaky/xpeaky.png" alt="" width={120} height={120} style={{ opacity: enMarcha ? 0 : 1 }} />
         {!reducirMovimiento() && (
@@ -85,6 +96,16 @@ const Xpeaky = ({ frase, rota }: { frase: string; rota: boolean }) => {
   );
 };
 
+// Aro dibujado a mano; en la novedad, verde en vez de rosa.
+const Aro = ({ texto, nueva }: { texto: string; nueva: boolean }) => (
+  <span className={`mov-aro${nueva ? ' mov-aro-nueva' : ''}`}>
+    {texto}
+    <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M178 12C140-2 40 0 12 18-8 36 30 57 108 56c70-1 100-18 84-36C182 8 130 3 70 7" />
+    </svg>
+  </span>
+);
+
 const CSS = `
 .mov-banner{position:relative;display:flex;align-items:center;gap:16px;background:#024aee;color:#fff;border-radius:20px;padding:14px 16px 14px 26px;min-height:148px;overflow:hidden}
 .mov-lista{flex:1;min-width:0}
@@ -95,21 +116,24 @@ const CSS = `
 .mov-aro{position:relative;display:inline-block;font:italic 400 33px/1 'Instrument Serif',serif;color:#FFD84D;padding:2px 13px;margin:0 2px;white-space:nowrap}
 .mov-aro svg{position:absolute;left:-4px;top:-4px;width:calc(100% + 8px);height:calc(100% + 8px);overflow:visible}
 .mov-aro path{fill:none;stroke:#FF6FA5;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:700;animation:movTraza .9s .35s ease-out backwards}
+.mov-aro.mov-aro-nueva path{stroke:#4ADE80;stroke-width:4.5}
 .mov-pie{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px;font-size:13px;font-weight:600}
 .mov-boton{background:#fff;color:#024aee;border-radius:999px;padding:7px 17px;font-size:14px;font-weight:800}
 .mov-punto{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;margin-right:8px}
 .mov-x{display:flex;flex:none;align-items:center;gap:10px}
 .mov-globo{position:relative;display:flex;align-items:center;justify-content:center;width:210px;min-height:62px;padding:9px 14px;background:#fff;color:#0a0908;border-radius:18px;text-align:center;font:700 22px/1.1 'Caveat',cursive;animation:movGlobo .6s ease-out}
-.mov-globo.mov-cambia{animation:movCambia 5s ease-in-out both}
-.mov-pasa{animation:movPasa 5s ease-in-out both}
+.mov-globo.mov-cambia{animation:movGloboEntra .7s ease-in-out both,movGloboSale .7s ease-in-out calc(var(--mov-dura,5s) - .7s) forwards}
+.mov-pasa{animation:movEntra .7s ease-in-out both,movSale .7s ease-in-out calc(var(--mov-dura,5s) - .7s) forwards}
 .mov-globo::after{content:"";position:absolute;right:-10px;top:50%;margin-top:-10px;border:10px solid transparent;border-right:0;border-left-color:#fff}
 .mov-muneco{position:relative;width:120px;height:120px}
 .mov-muneco img,.mov-muneco video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 @keyframes movMarca{from{background-size:0 100%}}
 @keyframes movTraza{from{stroke-dashoffset:700}}
 @keyframes movGlobo{from{opacity:0;transform:scale(.85)}}
-@keyframes movPasa{0%{opacity:0;transform:translateX(36px)}14%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-36px)}}
-@keyframes movCambia{0%{opacity:0;transform:scale(.85)}14%,86%{opacity:1;transform:none}100%{opacity:0;transform:scale(.85)}}
+@keyframes movEntra{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes movSale{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-36px)}}
+@keyframes movGloboEntra{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes movGloboSale{from{opacity:1;transform:none}to{opacity:0;transform:scale(.85)}}
 @media(max-width:760px){
 .mov-banner{flex-direction:column;align-items:stretch;gap:6px;padding:16px}
 .mov-titular{font-size:18px}.mov-aro{font-size:27px}
@@ -143,6 +167,7 @@ export function articulo(evento: string): 'un' | 'una' {
 
 const MovimientoReciente = () => {
   const [filas, setFilas] = useState<Fila[]>([]);
+  const [hayNueva, setHayNueva] = useState(false);
   const [delMes, setDelMes] = useState(0);
   const [actual, setActual] = useState(0);
 
@@ -152,8 +177,8 @@ const MovimientoReciente = () => {
       try {
         const { data } = await (supabase.rpc as any)('movimiento_reciente_pagina');
         if (vivo && Array.isArray(data)) {
-          const ultimas = data.slice(0, 5) as Fila[];
-          setFilas(ultimas); sonarSiHayNovedad(ultimas);
+          const { filas: ultimas, hayNueva } = ordenarFilas(data as Fila[]);
+          setFilas(ultimas); setHayNueva(hayNueva); sonarSiHayNovedad(ultimas);
           // Sin esto no hay línea base para decidir lo del detalle solo Premium (ficha XDS 30 nov).
           if (data.length) void logEvent('cta_click', location.pathname, 'movimiento vista');
         }
@@ -166,14 +191,17 @@ const MovimientoReciente = () => {
     return () => { vivo = false; };
   }, []);
 
+  const esNueva = hayNueva && actual === 0;
+  const dura = esNueva ? NUEVA_MS : CADA_MS;
+
   // 2 dic 2026: en el Inicio, una sola fila que rota entre las últimas; el resto, en la
   // página Movimiento (?view=movimiento). Con "reducir movimiento" no rota.
   useEffect(() => {
     if (filas.length < 2) return;
     if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = window.setInterval(() => setActual(i => (i + 1) % filas.length), 5000);
-    return () => window.clearInterval(t);
-  }, [filas.length]);
+    const t = window.setTimeout(() => setActual(i => (i + 1) % filas.length), dura);
+    return () => window.clearTimeout(t);
+  }, [filas.length, actual, dura]);
 
   if (!filas.length) return null;
   const visibles = [filas[actual % filas.length]];
@@ -201,20 +229,17 @@ const MovimientoReciente = () => {
         {f.tipo === 'solicitud' ? (
           <>
             {quienBusca(f.lugar, f.creado)}{' '}
-            <span className="mov-marca">{servicioCorto(f.servicio)}</span>
+            {esNueva && !evento
+              ? <Aro texto={servicioCorto(f.servicio)} nueva />
+              : <span className="mov-marca">{servicioCorto(f.servicio)}</span>}
             {evento && (
               <>
                 {` para ${articulo(evento)} `}
-                <span className="mov-aro">
-                  {evento}
-                  <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M178 12C140-2 40 0 12 18-8 36 30 57 108 56c70-1 100-18 84-36C182 8 130 3 70 7" />
-                  </svg>
-                </span>
+                <Aro texto={evento} nueva={esNueva} />
               </>
             )}
           </>
-        ) : texto}
+        ) : esNueva ? <>{titulo('oferta', f.creado)} de organizador: <Aro texto={servicio} nueva />{lugar}</> : texto}
       </span>
       <span className="mov-pie">
         {clicable && <span className="mov-boton">Ver qué piden</span>}
@@ -236,7 +261,7 @@ const MovimientoReciente = () => {
           Ver todo →
         </Link>
       </div>
-      <div className="mov-banner">
+      <div className="mov-banner" style={{ '--mov-dura': `${dura}ms` } as CSSProperties}>
         <ul className="mov-lista">
           <li key={`${f.tipo}-${f.creado}-${actual}`} className={filas.length > 1 ? 'mov-pasa' : undefined}>
             {clicable ? (
@@ -249,7 +274,7 @@ const MovimientoReciente = () => {
             )}
           </li>
         </ul>
-        <Xpeaky frase={fraseXpeaky(f)} rota={filas.length > 1} />
+        <Xpeaky frase={fraseXpeaky(f)} rota={filas.length > 1} turno={actual} />
       </div>
     </section>
   );
