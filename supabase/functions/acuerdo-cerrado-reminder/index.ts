@@ -207,23 +207,11 @@ Deno.serve(async (req) => {
       : { count: 0 };
     let huboTrato = !!escritos;
     if (!huboTrato && convIds.length) {
-      const { data: suyos } = await db.from('messages').select('content, photo_url')
+      const { data: suyos } = await db.from('messages').select('content')
         .in('conversation_id', convIds).in('sender_id', opciones.map(o => o.pro)).is('deleted_at', null).limit(200);
       huboTrato = (suyos ?? []).some((m: { content: string | null }) => dejoContacto(m.content));
-      // Teléfono dentro de una foto: la lee el modelo de visión (solo leer, no oculta ni registra).
-      const fotos = (suyos ?? []).map((m: { photo_url: string | null }) => m.photo_url).filter((x: string | null): x is string => !!x).slice(0, 5);
-      for (const name of fotos) {
-        if (huboTrato) break;
-        try {
-          const r = await fetch(`${url}/functions/v1/scan-image-contact`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${service}`, 'x-internal-secret': Deno.env.get('INTERNAL_SECRET') ?? '' },
-            body: JSON.stringify({ action: 'solo_leer', bucket: 'message-attachments', name }),
-          });
-          if (!r.ok) console.error('[acuerdo-cerrado-reminder] foto', r.status, (await r.text()).slice(0, 200));
-          else huboTrato = (await r.json())?.contacto === true;
-        } catch (e) { console.error('[acuerdo-cerrado-reminder] foto', e); }
-      }
+      // Las fotos del chat no se leen con IA (23 dic 2026): son privadas y Apple exige
+      // permiso para mandarlas a un tercero. Solo cuenta el contacto escrito.
     }
     if (!huboTrato) continue;
     const { data: perfiles } = await db.from('profiles').select('user_id, display_name, specialty, zone, photo_url, is_primary')

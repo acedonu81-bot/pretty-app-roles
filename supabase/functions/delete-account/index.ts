@@ -9,8 +9,8 @@ const cors = {
 };
 
 // Completa el borrado de cuenta iniciado en SettingsView.tsx: para entonces
-// los datos personales ya están suprimidos y el OTP ya se verificó en el
-// cliente. Esta función solo da de baja auth.users, algo que requiere
+// los datos personales ya están suprimidos y la persona lo ha confirmado en el
+// cliente (código por correo en la web, escribir BORRAR en la app). Esta función solo da de baja auth.users, algo que requiere
 // service_role y por eso no puede hacerse desde el cliente.
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
