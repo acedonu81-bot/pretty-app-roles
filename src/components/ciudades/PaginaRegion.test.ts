@@ -50,6 +50,11 @@ describe('páginas de DJ por región', () => {
     }
   });
 
+  it('una ficha oculta no cuenta en el HTML ni en el sitemap', () => {
+    const filas = [dj('m1', 'Madrid'), { ...dj('m2', 'Madrid'), directorio_ok: false }, { ...dj('t', 'Toledo'), directorio_ok: true }];
+    expect(inventario.djsDeRegion(filas, paginaRegion('dj', 'madrid')!).map((p: { id: string }) => p.id)).toEqual(['m1', 't']);
+  });
+
   it('sin DJs propios solo se indexa con tres o más cerca', () => {
     const cadiz = paginaRegion('dj', 'cadiz')!;
     expect(inventario.regionIndexable(TODOS.slice(0, 2), cadiz)).toBe(false);
