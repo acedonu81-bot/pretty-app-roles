@@ -794,7 +794,7 @@ const Landing = () => {
           WebkitBackdropFilter: 'blur(20px)',
           borderBottom: '1px solid rgba(0,0,0,0.07)',
         }}>
-        <div className="max-w-[1800px] mx-auto px-6 md:px-10 py-4 md:py-5 flex justify-between items-center">
+        <div className="max-w-[1800px] mx-auto px-4 min-[375px]:px-6 md:px-10 py-4 md:py-5 flex justify-between items-center">
           <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="text-2xl font-black tracking-tight transition-opacity hover:opacity-70 font-display whitespace-nowrap shrink-0"
             style={{ color: '#1a1208' }}>
@@ -930,7 +930,7 @@ const Landing = () => {
         )}
         {navidad && !concursoEnCurso && !heroDirecto && <HeroNavidad fase={faseNavidad()} onPedir={() => setShowParticular(true)} />}
         {/* Fila de DJs (23 dic 2026): aquí arriba por decisión de Daniel, para que se vea sin bajar. */}
-        <div className="-mx-5 md:-mx-8 mt-7 mb-8 min-h-[312px] md:min-h-[384px]">
+        <div className="-mx-5 md:-mx-8 mt-4 md:mt-6 mb-8 min-h-[312px] md:min-h-[384px]">
           <Suspense fallback={null}><FilaDjsPortada datos={homeDataPromise} /></Suspense>
         </div>
         <h1

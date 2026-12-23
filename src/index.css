@@ -892,3 +892,9 @@ html.app-instalada .clay-tab-alerta {
 @media (max-width: 1439px) {
   html[data-fila-djs] [data-agente-voz="reposo"] { opacity: 0; visibility: hidden; }
 }
+
+/* Fila de DJs de la portada: las tarjetas entran deslizándose una tras otra. Se ve que hay algo nuevo y que se desliza. */
+@media (prefers-reduced-motion: no-preference) {
+  .dj-portada { animation: dj-portada-entra 0.7s cubic-bezier(.22,.9,.25,1) backwards; }
+}
+@keyframes dj-portada-entra { from { opacity: 0; transform: translateX(90px) rotate(3deg); } }

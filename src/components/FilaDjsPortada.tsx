@@ -19,15 +19,24 @@ async function djsEnVivo(): Promise<DjPortada[]> {
   return data ?? [];
 }
 
+// Al volver de una ficha la foto tiene que encontrar su tarjeta ya pintada y quieta: sin hueco de carga ni entrada deslizante.
+let enMemoria: DjPortada[] | null = null;
+
 /** Fila de DJs reales en la portada. Al tocar uno, la foto viaja a su ficha (lib/viajeFicha.ts). */
 export default function FilaDjsPortada({ datos }: { datos: Promise<{ djs?: DjPortada[] } | null> }) {
-  const [djs, setDjs] = useState<DjPortada[] | null>(null);
+  const [djs, setDjs] = useState<DjPortada[] | null>(enMemoria);
+  const [entra] = useState(!enMemoria);
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (enMemoria) return;
     let vivo = true;
     datos.then(d => d?.djs ?? djsEnVivo()).catch(() => [])
-      .then(filas => { if (vivo) setDjs(elegirDjsPortada(filas)); });
+      .then(filas => {
+        const elegidos = elegirDjsPortada(filas);
+        if (elegidos.length) enMemoria = elegidos;
+        if (vivo) setDjs(elegidos);
+      });
     return () => { vivo = false; };
   }, [datos]);
 
@@ -80,8 +89,8 @@ export default function FilaDjsPortada({ datos }: { datos: Promise<{ djs?: DjPor
             <li key={p.user_id} className="shrink-0 w-[148px] md:w-[196px] snap-start">
               <a href={profileUrl(p)} data-ficha-rol="dj"
                 onClick={() => void logEvent('cta_click', '/', `portada_dj pos=${i + 1}`)}
-                className="group block h-[246px] md:h-[310px] rounded-2xl overflow-hidden transition-transform duration-200 hover:-translate-y-1 active:scale-[0.98]"
-                style={{ background: '#FFFDF7', border: '1px solid rgba(212,175,55,0.45)', boxShadow: '0 6px 18px rgba(46,32,6,0.16)' }}>
+                className={`${entra ? 'dj-portada ' : ''}group block h-[246px] md:h-[310px] rounded-2xl overflow-hidden transition-transform duration-200 hover:-translate-y-1 active:scale-[0.98]`}
+                style={{ background: '#FFFDF7', border: '1px solid rgba(212,175,55,0.45)', boxShadow: '0 6px 18px rgba(46,32,6,0.16)', animationDelay: `${Math.min(i, 6) * 90}ms` }}>
                 <div className="relative h-[172px] md:h-[228px] overflow-hidden" style={{ background: '#FBF3DD' }}>
                   <img src={fotoOptimizada(p.photo_url, 400)} alt={nombre} loading="lazy" decoding="async"
                     className="w-full h-full object-cover" style={{ objectPosition: '50% 15%' }}

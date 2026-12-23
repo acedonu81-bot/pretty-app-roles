@@ -3,13 +3,13 @@ html.viaje-ficha [data-viaje="foto"]{view-transition-name:ficha-foto}
 html.viaje-ficha [data-viaje="velo"]{view-transition-name:ficha-velo}
 html.viaje-ficha [data-viaje="nombre"]{view-transition-name:ficha-nombre}
 
-html.viaje::view-transition-group(*){animation-duration:.46s;animation-timing-function:cubic-bezier(.22,.9,.25,1)}
+html.viaje::view-transition-group(*){animation-duration:.65s;animation-timing-function:cubic-bezier(.22,.9,.25,1)}
 /* El degradado de la portada va sobre la foto, y el nombre encima de los dos. */
 html.viaje::view-transition-group(ficha-velo){z-index:1}
 html.viaje::view-transition-group(ficha-nombre){z-index:2}
 
 /* La foto: cambia de tamaño sin deformarse y pasa del radio de la tarjeta al de la ficha. */
-html.viaje::view-transition-image-pair(ficha-foto){overflow:clip;animation:viaje-radio .46s cubic-bezier(.22,.9,.25,1) both}
+html.viaje::view-transition-image-pair(ficha-foto){overflow:clip;animation:viaje-radio .65s cubic-bezier(.22,.9,.25,1) both}
 html.viaje::view-transition-old(ficha-foto),
 html.viaje::view-transition-new(ficha-foto){width:100%;height:100%;object-fit:cover;object-position:50% 15%;animation-duration:.3s}
 @keyframes viaje-radio{from{border-radius:var(--viaje-r0,0px)}to{border-radius:var(--viaje-r1,0px)}}
