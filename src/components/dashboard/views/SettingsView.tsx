@@ -1,3 +1,4 @@
+import { isIOS, isNative } from '@/lib/capacitor';
 import { COLUMNAS_FLASH, conContacto } from '@/lib/flashBookings';
 import { useState, useRef, useEffect } from 'react';
 import { compressImage, MAX_RAW_IMAGE_MB } from '@/lib/image';
@@ -7,6 +8,9 @@ import { toast } from 'sonner';
 import QRCode from 'qrcode';
 import { supabase } from '@/integrations/supabase/client';
 import ExitSurveyModal from '@/components/dashboard/ExitSurveyModal';
+import PersonasBloqueadas from '@/components/dashboard/PersonasBloqueadas';
+import { codigoParaDesconectarApple } from '@/lib/appleNativo';
+import { guardarPermisoIA, hayPermisoIA, pedirPermisoIA } from '@/lib/permisoIA';
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
 import { sanitizeInput, containsPhoneNumber } from '@/lib/contentFilter';
@@ -267,6 +271,9 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
   const [showExitSurvey, setShowExitSurvey] = useState(false);
   const [otpSent, setOtpSent] = useState(false);
   const [otpCode, setOtpCode] = useState('');
+  const [permisoIA, setPermisoIA] = useState(hayPermisoIA);
+  const [textoBorrar, setTextoBorrar] = useState('');
+  const borrarEscrito = textoBorrar.trim().toUpperCase() === 'BORRAR';
   const [sendingOtp, setSendingOtp] = useState(false);
 
   // Privacy
@@ -753,19 +760,36 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
 
   const handleDeleteAccount = async () => {
     if (!user) return;
-    if (!otpCode.trim()) { toast.error('Introduce el código de confirmación'); return; }
+    if (!isNative && !otpCode.trim()) { toast.error('Introduce el código de confirmación'); return; }
+    if (isNative && !borrarEscrito) return;
     setDeleting(true);
     try {
-      // 1. Verificar OTP (prueba de acceso al correo)
-      const { error: otpError } = await supabase.auth.verifyOtp({
-        email: user.email!,
-        token: otpCode.trim(),
-        type: 'email',
-      });
-      if (otpError) {
-        toast.error('Código incorrecto o expirado. Solicita uno nuevo.');
-        setDeleting(false);
-        return;
+      let codigoApple = '';
+      if (isNative) {
+        // En la app no se pide código por correo: quien entra con Apple puede tener
+        // el correo oculto. Basta escribir BORRAR y, con Apple, volver a confirmarlo.
+        const apple = user.identities?.find(i => i.provider === 'apple');
+        if (apple && isIOS) {
+          const r = await codigoParaDesconectarApple(apple.id);
+          if (r === 'cancelado' || r === 'otra-cuenta') {
+            toast.error(r === 'cancelado' ? 'Para borrar la cuenta tienes que confirmarlo con Apple.' : 'Ese no es el Apple ID de esta cuenta. No se ha borrado nada.');
+            setDeleting(false);
+            return;
+          }
+          codigoApple = r.codigo;
+        }
+      } else {
+        // 1. Verificar OTP (prueba de acceso al correo)
+        const { error: otpError } = await supabase.auth.verifyOtp({
+          email: user.email!,
+          token: otpCode.trim(),
+          type: 'email',
+        });
+        if (otpError) {
+          toast.error('Código incorrecto o expirado. Solicita uno nuevo.');
+          setDeleting(false);
+          return;
+        }
       }
 
       // 2. Eliminar datos personales (RGPD Art. 17 — derecho de supresión)
@@ -807,7 +831,10 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
       // 3. Encuesta de salida antes de cerrar sesión: record_exit_survey valida
       // auth.uid() contra el claim de la baja, así que necesita la sesión viva.
       // Es opcional — el modal se puede cerrar sin responder.
-      setShowExitSurvey(true);
+      // En la app se borra del todo sin encuesta: si se cerrara la app en ese
+      // paso, el acceso quedaría vivo (y el código de Apple caduca en 5 minutos).
+      if (isNative) await finishAccountDeletion(codigoApple);
+      else setShowExitSurvey(true);
     } catch {
       toast.error('Error al eliminar la cuenta. Contacta con soporte.');
       setDeleting(false);
@@ -818,9 +845,9 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
   // por eso no puede hacerse desde el cliente) y luego cierra sesión. Antes
   // esto quedaba "pendiente de soporte", lo cual incumple el borrado
   // inmediato que exige Apple (guideline 5.1.1(v)) en apps con alta de cuenta.
-  const finishAccountDeletion = async () => {
+  const finishAccountDeletion = async (codigoApple = '') => {
     setShowExitSurvey(false);
-    const { error } = await supabase.functions.invoke('delete-account');
+    const { error } = await supabase.functions.invoke('delete-account', codigoApple ? { body: { codigo_apple: codigoApple } } : undefined);
     await signOut();
     if (error) {
       toast.error('Tus datos se han suprimido, pero hubo un problema dando de baja el acceso. Contacta con soporte para completarlo.');
@@ -1573,6 +1600,18 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
         </button>
       </div>
 
+      <PersonasBloqueadas yo={user?.id} />
+      {isNative && (
+        <div className="glass-panel p-5 flex items-center justify-between gap-3">
+          <div>
+            <p className="text-sm font-bold">Uso de inteligencia artificial</p>
+            <p className="text-xs" style={{ color: '#4b5563' }}>{permisoIA ? 'Has dado permiso para enviar tus preguntas al ayudante y tus fotos de la ficha a Anthropic.' : 'No has dado permiso. El ayudante solo usa respuestas ya escritas.'}</p>
+          </div>
+          <button type="button" className="shrink-0 rounded-lg px-3 py-2 text-xs font-bold" style={{ border: '1px solid rgba(0,0,0,0.15)' }}
+            onClick={async () => { if (permisoIA) { guardarPermisoIA(false); setPermisoIA(false); } else setPermisoIA(await pedirPermisoIA()); }}>{permisoIA ? 'Retirar' : 'Dar permiso'}</button>
+        </div>
+      )}
+
       {/* ── Zona de peligro — RGPD Art. 17 ── */}
       <div className="glass-panel p-5" style={{ border: '1px solid rgba(255,95,86,0.12)' }}>
         <button
@@ -1599,8 +1638,19 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
               </p>
             </div>
 
-            {/* Paso 1 — verificar email */}
-            {!otpSent ? (
+            {isNative ? (
+              <>
+                <label className="block text-sm" style={{ color: '#374151' }}>
+                  Para confirmarlo, escribe <b>BORRAR</b>:
+                  <input value={textoBorrar} onChange={e => setTextoBorrar(e.target.value)} autoCapitalize="characters" autoCorrect="off" spellCheck={false} maxLength={10}
+                    className="nightlife-input text-base w-full mt-1.5" style={{ borderColor: 'rgba(255,95,86,0.3)' }} />
+                </label>
+                <button type="button" onClick={handleDeleteAccount} disabled={deleting || !borrarEscrito}
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-lg font-bold text-sm disabled:opacity-40" style={{ background: '#B91C1C', color: '#fff' }}>
+                  <Trash2 size={14} /> {deleting ? 'Borrando…' : 'Borrar mi cuenta para siempre'}
+                </button>
+              </>
+            ) : /* Paso 1 — verificar email */ !otpSent ? (
               <>
                 <div>
                   <p className="text-xs text-muted-foreground mb-1.5">
@@ -1677,7 +1727,7 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
         )}
       </div>
 
-      {showExitSurvey && <ExitSurveyModal onDone={finishAccountDeletion} />}
+      {showExitSurvey && <ExitSurveyModal onDone={() => finishAccountDeletion()} />}
     </div>
   );
 };

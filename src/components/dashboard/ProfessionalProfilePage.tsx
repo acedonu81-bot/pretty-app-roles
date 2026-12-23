@@ -26,6 +26,7 @@ import { toSlug } from '@/data/profiles';
 import type { Profile } from '@/data/profiles';
 import FollowButton from '@/components/FollowButton';
 import ReviewsSection from '@/components/ReviewsSection';
+import MenuDenunciar from '@/components/MenuDenunciar';
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 import CabeceraArtistaDJ from '@/components/CabeceraArtistaDJ';
 import LateralArtistaDJ from '@/components/LateralArtistaDJ';
@@ -500,6 +501,12 @@ const ProfessionalProfilePage = ({ profile: p, abrirEn, onClose, onMessage }: Pr
             style={{ top: 'calc(env(safe-area-inset-top, 0px) + 0.75rem)', background: 'rgba(0,0,0,0.55)', color: '#fff', backdropFilter: 'blur(8px)' }}>
             <X size={18} />
           </button>
+
+          {p.userId && (
+            <MenuDenunciar tipo="profile" contentId={p.userId} userId={p.userId} nombre={p.name} onBloqueado={onClose} icono={17}
+              className="fixed right-[4.25rem] z-[110] w-11 h-11 rounded-full flex items-center justify-center"
+              style={{ top: 'calc(env(safe-area-inset-top, 0px) + 0.75rem)', background: 'rgba(0,0,0,0.55)', color: '#fff', backdropFilter: 'blur(8px)' }} />
+          )}
 
           {isDJ ? (
             // Hueco arriba para Volver y la X, que van fijos encima.

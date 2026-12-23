@@ -109,7 +109,9 @@ class AppleLoginPlugin: CAPPlugin, CAPBridgedPlugin, ASAuthorizationControllerDe
         }
         let nombre = [credencial.fullName?.givenName, credencial.fullName?.familyName]
             .compactMap { $0 }.joined(separator: " ")
-        llamada?.resolve(["token": token, "nombre": nombre])
+        // El código sirve para desconectar Apple al borrar la cuenta.
+        let codigo = credencial.authorizationCode.flatMap { String(data: $0, encoding: .utf8) } ?? ""
+        llamada?.resolve(["token": token, "nombre": nombre, "codigo": codigo, "usuario": credencial.user])
     }
 
     func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {

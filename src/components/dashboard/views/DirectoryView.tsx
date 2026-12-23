@@ -28,6 +28,7 @@ import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import { isNative } from '@/lib/capacitor';
 import { RefreshCw } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { useBloqueados } from '@/hooks/useBloqueados';
 import { useProfile } from '@/hooks/useProfile';
 import { useDashboardBadges } from '@/hooks/useDashboardBadges';
 import { coincideBusqueda } from '@/lib/busquedaTexto';
@@ -308,12 +309,14 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
     gcTime: 10 * 60_000,
   });
 
+  const bloqueados = useBloqueados(user?.id);
   // DJs con un set en el podio de los más escuchados: arriba y con medalla (10 nov 2026).
   const podio = usePodioSets();
   const puestos = role === 'dj' ? puestosPorDj(podio) : new Map<string, Puesto>();
   const setsPodio = mejorSetPorDj(role === 'dj' ? podio : []);
 
   const ordenados = subirPodio(realProfiles.filter(p => {
+    if (p.userId && bloqueados.has(p.userId)) return false;
     if (searchQuery?.trim()) {
       // Incluye los estilos (badges) y no depende del orden ni de las tildes:
       // "house flamenco" encuentra a quien tiene "Flamenco House" (20 oct 2026).

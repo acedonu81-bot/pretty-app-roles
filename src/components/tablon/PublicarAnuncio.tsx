@@ -186,7 +186,7 @@ export default function PublicarAnuncio({ abierto, usuarioId, tipoInicial, puede
                 {tipo !== 'trabajo' && (
                   <label className="flex items-center gap-2 text-sm font-bold cursor-pointer rounded-xl px-3 py-2.5" style={{ ...borde, color: '#374151' }}>
                     <ImagePlus size={18} /> {foto ? 'Foto lista' : 'Añadir foto (opcional)'}
-                    <input aria-label="Añadir foto" type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={e => setFoto(e.target.files?.[0] ?? null)} />
+                    <input aria-label="Añadir foto" data-sin-ia type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={e => setFoto(e.target.files?.[0] ?? null)} />
                   </label>
                 )}
                 {tipo === 'trabajo' && <p className="text-xs" style={{ color: '#6b7280' }}>Sin teléfonos ni redes: te contestan por el chat de XPEAK.</p>}

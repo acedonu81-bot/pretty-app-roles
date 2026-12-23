@@ -1,3 +1,4 @@
+import { pedirPermisoIA } from '@/lib/permisoIA';
 import { isNative } from '@/lib/capacitor';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
@@ -290,7 +291,7 @@ const KB: KBEntry[] = [
   {
     id: 'deleteaccount',
     patterns: [/eliminar.*cuenta|borrar.*cuenta|dar.*baja|darme.*baja|cerrar.*cuenta|dejar.*xpeak/i],
-    answer: 'Para eliminar tu cuenta permanentemente:\n\n1. Ve a **Ajustes** (menú lateral, abajo)\n2. Baja hasta la sección **"Zona de peligro"**\n3. Clic en **"Eliminar cuenta"**\n4. Confirma con tu contraseña\n\n**Qué ocurre al eliminar:**\n• Tu perfil desaparece del directorio inmediatamente\n• Los mensajes con otras personas se archivan (la otra parte puede seguir viendo su lado)\n• Tus datos se purgan de los servidores en **30 días** (RGPD)\n**Antes de eliminar considera:**\n• Puedes desactivar la visibilidad del perfil temporalmente (Ajustes → Privacidad) sin borrar la cuenta',
+    answer: 'Para eliminar tu cuenta permanentemente:\n\n1. Ve a **Ajustes** (menú lateral, abajo)\n2. Baja hasta la sección **"Zona de peligro"**\n3. ' + (isNative ? 'Escribe **BORRAR** y pulsa **"Borrar mi cuenta para siempre"**' : 'Pide el código por correo, escríbelo y pulsa **"Eliminar cuenta definitivamente"**') + '\n\n**Qué ocurre al eliminar:**\n• Tu perfil desaparece del directorio inmediatamente\n• Se borran tus mensajes, tus reseñas y los archivos que has subido\n• Es inmediato y no se puede deshacer\n\n**Antes de eliminar considera:**\n• Puedes desactivar la visibilidad del perfil temporalmente (Ajustes → Privacidad) sin borrar la cuenta',
     followUps: ['¿Puedo reactivar la cuenta después?', '¿Qué pasa con mis estadísticas?'],
   },
 
@@ -569,6 +570,12 @@ const SupportChat = () => {
     }
 
     // No KB match → ask AI edge function
+    if (isNative && !(await pedirPermisoIA())) {
+      setTyping(false);
+      setShowTopics(true);
+      pushBot('Sin tu permiso no envío tu pregunta a la inteligencia artificial. Elige un tema o escríbenos a **info@xpeak.site**.');
+      return;
+    }
     try {
       const history = msgs.slice(-8).map(m => ({ role: m.from, content: m.text }));
       const { data, error } = await supabase.functions.invoke('chat-ai', {

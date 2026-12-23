@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Briefcase, Handshake, Speaker, PartyPopper, Plus, MapPin } from 'lucide-react';
 import { TIPOS_ANUNCIO, fiestasDelFinde, ultimoCelebrado, circulosDeFiestas, type TipoAnuncio } from '@/lib/tablon';
 import { useTablon } from '@/hooks/useTablon';
+import { useBloqueados } from '@/hooks/useBloqueados';
 import { useAncho } from '@/hooks/useAncho';
 import TarjetaAnuncio from './TarjetaAnuncio';
 import CirculosFiestas from './CirculosFiestas';
@@ -29,9 +30,12 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
   const [tipo, setTipo] = useState<TipoAnuncio | null>(null);
   const [ciudad, setCiudad] = useState<string | null>(null);
   const [soloSigo, setSoloSigo] = useState(soloSigoInicial && !!usuarioId);
-  const { anuncios, cargando, alternar, retirar, recargar } = useTablon({ tipo, ciudad, soloSigo });
+  const { anuncios: todos, cargando, alternar, retirar, recargar } = useTablon({ tipo, ciudad, soloSigo });
+  const bloqueados = useBloqueados(usuarioId);
+  const anuncios = todos.filter(a => !a.autor_id || !bloqueados.has(a.autor_id));
   // Aparte del muro: los círculos y el finde no dependen del filtro por tipo.
-  const eventos = useTablon({ tipo: 'evento', ciudad, soloSigo: false });
+  const eventosTodos = useTablon({ tipo: 'evento', ciudad, soloSigo: false });
+  const eventos = { ...eventosTodos, anuncios: eventosTodos.anuncios.filter(a => !a.autor_id || !bloqueados.has(a.autor_id)) };
   const publicar = (t?: TipoAnuncio) => (usuarioId ? onPublicar(t) : onRegistro());
   const ancho = useAncho(1100);
   // El botón flotante solo sale al bajar del cuadro de publicar de arriba (que ya tiene

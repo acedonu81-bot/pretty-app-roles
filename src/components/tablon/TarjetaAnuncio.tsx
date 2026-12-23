@@ -1,4 +1,5 @@
 import { isNative } from '@/lib/capacitor';
+import MenuDenunciar from '@/components/MenuDenunciar';
 import { useState } from 'react';
 import { Calendar, Euro, Heart, Lock, Clock, MapPin, Trash2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -44,6 +45,11 @@ export default function TarjetaAnuncio({ anuncio: a, conSesion, onContactar, onV
 
   // Los eventos pasados se quedan una semana en el tablón (14 dic 2026): se ven, ya no se apunta nadie.
   const celebrado = a.tipo === 'evento' && !!a.fecha_evento && a.fecha_evento < new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
+
+  const denuncia = a.mio ? null : (
+    <MenuDenunciar tipo="anuncio" contentId={a.id} userId={a.bloqueado ? null : a.autor_id} nombre={a.bloqueado ? 'esta persona' : nombre} texto icono={14}
+      className="inline-flex items-center gap-1 text-xs py-2" style={{ color: '#6b7280' }} />
+  );
 
   let accion: JSX.Element | null = null;
   if (celebrado) {
@@ -145,9 +151,12 @@ export default function TarjetaAnuncio({ anuncio: a, conSesion, onContactar, onV
             className="inline-flex items-center gap-1.5" style={{ color: a.yo_megusta ? '#DB2777' : '#374151', fontWeight: a.yo_megusta ? 800 : 500 }}>
             <Heart size={16} fill={a.yo_megusta ? 'currentColor' : 'none'} /> <i>{a.megusta}</i>
           </button>
+          {denuncia}
           {accion}
         </div>
       )}
+
+      {a.tipo === 'publicacion' && denuncia && <div className="flex mt-2">{denuncia}</div>}
 
       {onRetirar && (
         <div className="flex items-center justify-end gap-3 mt-2 text-xs" style={{ color: '#6b7280' }}>

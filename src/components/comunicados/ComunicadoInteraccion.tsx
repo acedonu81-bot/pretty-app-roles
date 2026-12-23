@@ -4,6 +4,8 @@ import { ChevronDown, ChevronUp, Heart, MessageCircle, Send, Smile, Trash2 } fro
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { useBloqueados } from '@/hooks/useBloqueados';
+import MenuDenunciar from '@/components/MenuDenunciar';
 import { useProfile } from '@/hooks/useProfile';
 import { useIsAdmin } from '@/hooks/useIsAdmin';
 import { sanitizeInput } from '@/lib/contentFilter';
@@ -62,7 +64,9 @@ export default function ComunicadoInteraccion({ c, inter, onCambio }: Props) {
   const esOrganizador = role === 'empresario' || (allProfiles ?? []).some(p => p.role === 'empresario');
 
   const base: Interaccion = inter ?? { comunicado_id: c.id, likes: 0, comentarios: 0, yo_like: false, mi_voto: null, votos: null };
-  const [comentarios, setComentarios] = useState<Comentario[]>([]);
+  const [todosComentarios, setComentarios] = useState<Comentario[]>([]);
+  const bloqueados = useBloqueados(user?.id);
+  const comentarios = todosComentarios.filter(k => !k.autor_id || !bloqueados.has(k.autor_id));
   const [texto, setTexto] = useState('');
   const [anonimo, setAnonimo] = useState(true);
   const [enviando, setEnviando] = useState(false);
@@ -203,6 +207,9 @@ export default function ComunicadoInteraccion({ c, inter, onCambio }: Props) {
                       <button onClick={() => borrar(k.id)} aria-label="Borrar comentario" className="ml-auto p-0.5" style={{ color: '#9ca3af' }}>
                         <Trash2 size={12} />
                       </button>
+                    )}
+                    {!k.es_mio && !isAdmin && (
+                      <MenuDenunciar tipo="comentario" contentId={k.id} userId={k.autor_id} nombre={k.autor_nombre ?? 'esta persona'} icono={12} className="ml-auto p-1.5 -my-1" style={{ color: '#6b7280' }} />
                     )}
                   </div>
                   <TextoComentario texto={k.texto} />

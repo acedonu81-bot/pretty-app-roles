@@ -1,5 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { revocarApple } from './revocarApple.ts';
+import { borrarArchivos } from './borrarArchivos.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -33,7 +35,7 @@ serve(async (req) => {
     // Modo "cuenta vacía recién creada" (aviso de Google en /auth): el servidor no se fía
     // del cliente y solo borra si la cuenta nació hace menos de 3 minutos y nunca ha
     // tenido actividad propia (sin mensajes, reseñas ni favoritos).
-    let body: { solo_si_nueva?: boolean } = {};
+    let body: { solo_si_nueva?: boolean; codigo_apple?: string } = {};
     try { body = await req.json(); } catch { /* sin cuerpo: borrado normal desde Ajustes */ }
     if (body?.solo_si_nueva) {
       const creada = new Date(userData.user.created_at).getTime();
@@ -49,10 +51,27 @@ serve(async (req) => {
       }
     }
 
+    // Apple exige desconectar su acceso al borrar. Si falla, la cuenta se borra igual:
+    // la persona ha pedido irse y puede quitar el acceso en los ajustes de su iPhone.
+    let appleDesconectado: boolean | null = null;
+    if (typeof body?.codigo_apple === 'string' && body.codigo_apple) {
+      appleDesconectado = false;
+      const idClave = Deno.env.get('APPLE_KEY_ID');
+      const clavePrivada = Deno.env.get('APPLE_PRIVATE_KEY');
+      if (idClave && clavePrivada) {
+        try {
+          appleDesconectado = await revocarApple(body.codigo_apple, { equipo: 'BQZP6X2L7X', cliente: 'com.xpeak.app', idClave, clavePrivada });
+        } catch (e) { console.error('[delete-account] apple', e); }
+      }
+      if (!appleDesconectado) console.error('[delete-account] Apple no se pudo desconectar');
+    }
+
     const { error: deleteError } = await admin.auth.admin.deleteUser(userData.user.id);
     if (deleteError) throw deleteError;
+    // Fotos, audios y vídeos: las cascadas de la base de datos no llegan al almacén.
+    const archivosPendientes = await borrarArchivos(admin.storage, userData.user.id);
 
-    return new Response(JSON.stringify({ ok: true }), { headers: { ...cors, 'Content-Type': 'application/json' } });
+    return new Response(JSON.stringify({ ok: true, apple_desconectado: appleDesconectado, archivos_pendientes: archivosPendientes }), { headers: { ...cors, 'Content-Type': 'application/json' } });
   } catch (e) {
     console.error('[delete-account]', e);
     return new Response(JSON.stringify({ error: String(e) }), { status: 500, headers: cors });

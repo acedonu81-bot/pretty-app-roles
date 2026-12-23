@@ -24,6 +24,7 @@ import EventCartWidget from "./components/EventCartWidget";
 import { logPageView, logPwaInstalled, logPwaSessionIfStandalone } from "@/lib/track";
 import { NativeRootRedirect, useNativeGuardedPath } from "./lib/nativeEntry";
 import { isNative } from "./lib/capacitor";
+import PermisoIA from "./components/PermisoIA";
 import { ventanaActiva } from "./config/ventanasPrueba";
 
 // Code-split heavy routes — loaded on demand
@@ -483,7 +484,7 @@ const App = () => (
         <RastreadorDeRutas />
         <Suspense fallback={null}><ViajeFicha /></Suspense>
         {/* En la app no: iOS la cierra de golpe si se pide el micrófono sin declararlo. */}
-        {!isNative && <Suspense fallback={null}><AgenteVoz /></Suspense>}
+        {isNative ? <PermisoIA /> : <Suspense fallback={null}><AgenteVoz /></Suspense>}
         <BlogTablaEnlaces />
         {halloweenActivo() && <Suspense fallback={null}><GuirnaldaLuces /></Suspense>}
         {(movemberActivo() || dia25nActivo()) && <Suspense fallback={null}><MovemberHilo /></Suspense>}
@@ -1041,7 +1042,8 @@ const App = () => (
           </Routes>
         </Suspense>
         </ReproductorConcursoProvider>
-        <CookieBanner />
+        {/* En la app no: ahí no se carga ningún rastreador, y aceptar «Marketing» sí metería el de Meta. */}
+        {!isNative && <CookieBanner />}
         <EventCartWidget />
       </BrowserRouter>
     </TooltipProvider>

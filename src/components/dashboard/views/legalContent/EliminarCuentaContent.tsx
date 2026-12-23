@@ -1,3 +1,4 @@
+import { isNative } from '@/lib/capacitor';
 // Contenido extraído literal de src/pages/EliminarCuenta.tsx (sin Helmet ni
 // FooterPublic — esos quedan solo para la ruta web /eliminar-cuenta).
 // Ver src/pages/EliminarCuenta.tsx para la fuente original.
@@ -15,8 +16,7 @@ export function EliminarCuentaContent() {
             <li>Inicia sesión en XPEAK</li>
             <li>Ve a tu perfil → Ajustes</li>
             <li>Desplázate hasta "Zona de peligro"</li>
-            <li>Pulsa "Eliminar mi cuenta"</li>
-            <li>Confirma la eliminación introduciendo tu contraseña</li>
+            <li>{isNative ? 'Escribe BORRAR y pulsa "Borrar mi cuenta para siempre"' : 'Pide el código por correo, escríbelo y pulsa "Eliminar cuenta definitivamente"'}</li>
           </ol>
           <p className="text-sm mt-3 text-muted-foreground">Tu cuenta y todos tus datos se eliminarán de forma permanente e inmediata.</p>
         </section>

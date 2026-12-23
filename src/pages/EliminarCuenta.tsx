@@ -1,3 +1,4 @@
+import { isNative } from '@/lib/capacitor';
 import { Helmet } from 'react-helmet-async';
 import FooterPublic from '@/components/FooterPublic';
 
@@ -25,8 +26,7 @@ export default function EliminarCuenta() {
                 <li>Inicia sesión en XPEAK</li>
                 <li>Ve a tu perfil → Ajustes</li>
                 <li>Desplázate hasta "Zona de peligro"</li>
-                <li>Pulsa "Eliminar mi cuenta"</li>
-                <li>Confirma la eliminación introduciendo tu contraseña</li>
+                <li>{isNative ? 'Escribe BORRAR y pulsa "Borrar mi cuenta para siempre"' : 'Pide el código por correo, escríbelo y pulsa "Eliminar cuenta definitivamente"'}</li>
               </ol>
               <p className="text-neutral-600 text-sm mt-3">Tu cuenta y todos tus datos se eliminarán de forma permanente e inmediata.</p>
             </section>

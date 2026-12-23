@@ -53,6 +53,7 @@ import EmbedDiferido from '@/components/EmbedDiferido';
 import FollowButton from '@/components/FollowButton';
 import PostCard from '@/components/PostCard';
 import ReviewsSection from '@/components/ReviewsSection';
+import MenuDenunciar from '@/components/MenuDenunciar';
 import TrayectoriaSection from '@/components/profile/TrayectoriaSection';
 import { trayectoriaPublica, type EventoTrayectoria } from '@/lib/trayectoria';
 import { ajustarFotoCaptura, fotoVerticalEnHuecoAncho } from '@/lib/fotoCaptura';
@@ -915,6 +916,10 @@ const PublicProfile = () => {
                 style={{ background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.3)', color: '#16a34a' }}>
                 <Zap size={11} fill="#16a34a" /> DISPONIBLE
               </span>
+            )}
+            {sbProfile?.user_id && (
+              <MenuDenunciar tipo="profile" contentId={sbProfile.user_id} userId={sbProfile.user_id} nombre={profile.name} onBloqueado={volver} icono={16}
+                className="inline-flex items-center justify-center w-10 h-10 rounded-full" style={{ color: '#4b5563' }} />
             )}
             {scrolledPastHero && (
               <button

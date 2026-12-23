@@ -3,9 +3,12 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import type { Anuncio } from '@/lib/tablon';
 
 const rpc = vi.fn();
+let bloqueados: string[] = [];
+vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'yo' } }) }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     rpc: (...a: unknown[]) => rpc(...a),
+    from: () => ({ select: () => ({ eq: async () => ({ data: bloqueados.map(blocked_id => ({ blocked_id })) }) }) }),
     storage: { from: () => ({ getPublicUrl: (p: string) => ({ data: { publicUrl: `https://cdn/${p}` } }) }) },
   },
 }));
@@ -29,9 +32,20 @@ const props = () => ({
   onContactar: vi.fn(), onPublicar: vi.fn(), onVerPlan: vi.fn(), onRegistro: vi.fn(),
 });
 
-beforeEach(() => rpc.mockReset());
+beforeEach(() => { rpc.mockReset(); bloqueados = []; });
 
 describe('MuroTablon', () => {
+  it('lo que publica alguien bloqueado no se ve', async () => {
+    bloqueados = ['malo'];
+    rpc.mockResolvedValue({ data: [
+      { ...base, id: 'm', tipo: 'colaboracion', titulo: 'De la persona bloqueada', autor_id: 'malo', bloqueado: false },
+      { ...base, id: 'b', tipo: 'colaboracion', titulo: 'De otra persona', autor_id: 'bueno', bloqueado: false },
+    ], error: null });
+    render(<MuroTablon {...props()} />);
+    await screen.findByText('De otra persona');
+    await waitFor(() => expect(screen.queryByText('De la persona bloqueada')).toBeNull());
+  });
+
   it('trabajo bloqueado: candado, sin nombre del autor, y lleva al plan', async () => {
     rpc.mockResolvedValue({ data: [base], error: null });
     const p = props();

@@ -481,7 +481,7 @@ const ChatWindow = ({
               ? <div className="w-4 h-4 rounded-full border border-t-transparent animate-spin" style={{ borderColor: '#5BBFC9', borderTopColor: 'transparent' }} />
               : <Image size={22} />}
           </button>
-          <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm" className="hidden" onChange={onPhotoUpload} />
+          <input ref={fileInputRef} data-sin-ia type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm" className="hidden" onChange={onPhotoUpload} />
 
           {onAcepto && (
             <button type="button" onClick={pulsarAcepto} disabled={sending || yaAcepte || recienCerrado}
