@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { profileHasRole } from './city-inventory.mjs';
+import { profileHasRole, paginaRegion, djsDeRegion, djsDePagina, regionIndexable } from './city-inventory.mjs';
 
 // Copia de PHOTO_GATE_EXCEPTIONS (src/lib/constants.ts): perfiles sin foto que se publican igual.
 const PHOTO_GATE_EXCEPTIONS = [];
@@ -61,7 +61,7 @@ async function fetchAllProfilesForPrerender() {
       console.warn('  ⚠ Sin credenciales Supabase: páginas ciudad/categoría se prerenderizan sin profesionales');
       return [];
     }
-    const url = `${supabaseUrl}/rest/v1/profiles?select=user_id,display_name,photo_url,bio,zone,city_ref,genres,role,roles,specialty,hourly_rate,is_flash_active,is_seed,audio_embed_url,audio_session_urls,portfolio_urls,score,is_verified,is_primary,created_at&role=neq.empresario&is_seed=eq.false&or=(is_public.is.null,is_public.eq.true)&limit=1000`;
+    const url = `${supabaseUrl}/rest/v1/profiles?select=user_id,display_name,photo_url,bio,zone,city_ref,genres,role,roles,specialty,hourly_rate,is_flash_active,is_seed,audio_embed_url,audio_session_urls,portfolio_urls,score,is_verified,is_primary,created_at,subscription_tier,ficha3d_url,ficha3d_foto,ficha3d_off&role=neq.empresario&is_seed=eq.false&or=(is_public.is.null,is_public.eq.true)&limit=1000`;
     const res = await fetch(url, { headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` } });
     if (!res.ok) {
       console.warn('  ⚠ No se pudieron cargar profesionales para el prerender:', res.status);
@@ -83,21 +83,8 @@ function toSlug(name) {
     .replace(/^-|-$/g, '');
 }
 
-function mapProfile(p) {
-  return {
-    id: p.user_id,
-    display_name: p.display_name ?? 'Profesional',
-    photo_url: p.photo_url,
-    bio: p.bio,
-    city: p.zone,
-    role: p.role,
-    score: p.score ?? 0,
-    slug: toSlug(p.display_name ?? p.user_id),
-    is_verified: p.is_verified ?? false,
-    precioHora: p.hourly_rate ?? null,
-    estilos: p.genres ?? null,
-  };
-}
+// Ficha y orden: los de la página (src/lib/fichasCiudad.ts), que llegan con el bundle SSR.
+const mapProfile = p => profDeFila(p);
 
 // Reproduce la lógica de useCityProfessionals: hasta 6 profesionales de la
 // ciudad (por score desc); si no hay ninguno, hasta 4 sugerencias nacionales.
@@ -116,17 +103,27 @@ function resolveProfilesForCity(allProfiles, ciudad, categorySlug) {
       .sort((a, b) => (b.is_primary === true) - (a.is_primary === true) || (b.score ?? 0) - (a.score ?? 0))
       .filter(p => !vistos.has(p.user_id) && vistos.add(p.user_id))
       .slice(0, 80);
-    if (todos.length) return { profs: todos.map(mapProfile), suggestions: [] };
+    if (todos.length) return { profs: ordenarFichas(todos).map(mapProfile), suggestions: [] };
   }
   const inCity = byRole
     .filter(p => p.zone && p.zone.toLowerCase().includes(ciudad.toLowerCase()))
-    .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
+    .sort((a, b) => (b.is_primary === true) - (a.is_primary === true) || (b.score ?? 0) - (a.score ?? 0))
     .slice(0, 6);
   if (inCity.length > 0) {
-    return { profs: inCity.map(mapProfile), suggestions: [] };
+    return { profs: ordenarFichas(inCity).map(mapProfile), suggestions: [] };
   }
   const suggestions = [...byRole].sort((a, b) => (b.score ?? 0) - (a.score ?? 0)).slice(0, 4);
   return { profs: [], suggestions: suggestions.map(mapProfile) };
+}
+
+// DJs de una página de región, igual que useCityProfessionals con `deRegion` en CityLanding.tsx.
+function resolveRegion(allProfiles, pag) {
+  const vistos = new Set();
+  const region = ordenarFichas(djsDeRegion(allProfiles.filter(p => profileHasRole(p, ['dj']) && passesPhotoGate(p)), pag)
+    .sort((a, b) => (b.is_primary === true) - (a.is_primary === true) || (b.score ?? 0) - (a.score ?? 0))
+    .filter(p => !vistos.has(p.user_id) && vistos.add(p.user_id)));
+  const pagina = djsDePagina(region, pag);
+  return { profs: pagina.map(mapProfile), suggestions: [], region: region.map(mapProfile), indexable: regionIndexable(pagina, pag) };
 }
 
 // Replica la selección de DirectorioPublico.fetchDirectorioProfiles: expande
@@ -157,7 +154,7 @@ function resolveProfilesForDirectorio(allProfiles, dbRole) {
 }
 
 // Routes que nunca deben prerenderizarse con contenido (app privada / auth)
-const SKIP = new Set(['/auth', '/dashboard', '/admin-beta', '/baja-emails', '/solicitud-confirmada', '/acceso', '/responder', '/confirmar-evento', '/acuerdo-cerrado', '/eliminar-cuenta']);
+const SKIP = new Set(['/auth', '/dashboard', '/admin-beta', '/baja-emails', '/solicitud-confirmada', '/pedir', '/acceso', '/responder', '/valorar', '/confirmar-evento', '/acuerdo-cerrado', '/eliminar-cuenta']);
 
 // name → archivo de página, desde los lazy imports de App.tsx
 const componentFiles = new Map();
@@ -234,6 +231,7 @@ for (const catSlug of routedCitySlugs) {
     dynamicCount++;
   }
 }
+routes.push({ routePath: '/contratar-dj/andalucia', file: 'CityLanding.tsx', routePattern: '/contratar-dj/:ciudad' });
 console.log(`  → ${dynamicCount} rutas ciudad/categoría dinámicas añadidas al prerender de contenido`);
 
 // Rutas de ocasión /:ocasion/contratar-:rol → OccasionLanding. Se leen de
@@ -309,7 +307,7 @@ globalThis.localStorage ??= memStorage();
 globalThis.sessionStorage ??= memStorage();
 globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
 
-const { renderPage } = await import(path.join(ROOT, 'dist-ssr', 'entry-prerender.js'));
+const { renderPage, ordenarFichas, profDeFila } = await import(path.join(ROOT, 'dist-ssr', 'entry-prerender.js'));
 
 const allProfiles = await fetchAllProfilesForPrerender();
 console.log(`  → ${allProfiles.length} profesionales cargados para resolver contenido de páginas ciudad/categoría`);
@@ -328,14 +326,18 @@ for (const { routePath, file, routePattern, roleSlug: occRoleSlug } of routes) {
       const catSlug = routePattern.split('/contratar-')[1]?.split('/')[0];
       const citySlug = routePath.split('/').pop();
       const cityInfo = CITIES[citySlug];
-      if (cityInfo && catSlug) {
+      const pagRegion = paginaRegion(catSlug, citySlug);
+      if (pagRegion) {
+        preloadedProfiles = resolveRegion(allProfiles, pagRegion);
+      } else if (cityInfo && catSlug) {
         preloadedProfiles = resolveProfilesForCity(allProfiles, cityInfo.ciudad, catSlug);
       }
     }
     // /contratar-dj (8 nov 2026): la página nacional lista los DJs reales. Mismo
     // criterio que useDjsNacional (components/DjNacionalBloques.tsx): rol dj, foto,
     // una vez por cuenta, hasta 300, ordenados por perfil principal y score.
-    if (file === 'CategoryLanding.tsx' && routePath === '/contratar-dj') {
+    // La de boda también es nacional desde el 22 dic 2026 (DjBodaNacional en DjOcasionMadrid.tsx).
+    if ((file === 'CategoryLanding.tsx' && routePath === '/contratar-dj') || routePath === '/boda/contratar-dj') {
       const vistos = new Set();
       const djs = allProfiles
         .filter(p => profileHasRole(p, ROLE_MAP.dj ?? ['dj']) && passesPhotoGate(p))
@@ -362,8 +364,13 @@ for (const { routePath, file, routePattern, roleSlug: occRoleSlug } of routes) {
     // lee __PRERENDER_PROFILES__ con useCityProfessionals). Mismo criterio que
     // /contratar-dj/madrid. Si se añade una ocasión en DJ_OCASIONES, añadirla aquí.
     if (file === 'OccasionLanding.tsx' && occRoleSlug === 'dj'
-      && ['boda', 'evento-empresa', 'fiesta-privada', 'cumpleanos', 'comunion'].includes(routePath.split('/')[1])) {
+      && ['evento-empresa', 'fiesta-privada', 'cumpleanos', 'comunion'].includes(routePath.split('/')[1])) {
       preloadedProfiles = resolveProfilesForCity(allProfiles, 'Madrid', 'dj');
+    }
+    // Mismas páginas de DJ por ocasión pero de Barcelona (17 dic 2026): mismos perfiles
+    // que /contratar-dj/barcelona.
+    if (file === 'DjOcasionBarcelona.tsx') {
+      preloadedProfiles = resolveProfilesForCity(allProfiles, 'Barcelona', 'dj');
     }
     if (file === 'SocialEvent.tsx') {
       const found = socialEvents.find(se => se.routePath === routePath);
@@ -404,6 +411,16 @@ for (const { routePath, file, routePattern, roleSlug: occRoleSlug } of routes) {
         ? doc.replace(bundleTag[0], `${tag}\n    ${bundleTag[0]}`)
         : doc.replace('</head>', `  ${tag}\n  </head>`);
     }
+    // Lo mismo para las páginas de contratar: sus profesionales viajan como dato para que al
+    // arrancar React no desaparezcan y vuelvan (ver src/lib/datosPagina.ts). La bio se
+    // recorta: en la tarjeta solo se ven dos líneas y así pesa la mitad.
+    if (preloadedProfiles?.profs?.length) {
+      const corta = p => (p.bio && p.bio.length > 180 ? { ...p, bio: `${p.bio.slice(0, 180)}…` } : p);
+      const datos = { ruta: routePath, profs: preloadedProfiles.profs.map(corta),
+        ...(preloadedProfiles.region ? { region: preloadedProfiles.region.map(corta) } : {}) };
+      const json = JSON.stringify(datos).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+      doc = doc.replace('</head>', () => `  <script>window.__DATOS_PAGINA__=${json}</script>\n  </head>`);
+    }
     // Una página ciudad×categoría sin profesionales renderiza "Aún no hay":
     // es thin content y no debe indexarse. index.html trae un robots global
     // "index, follow" que Helmet no puede sustituir en el HTML servido, así
@@ -422,7 +439,7 @@ for (const { routePath, file, routePattern, roleSlug: occRoleSlug } of routes) {
     // la evaluación de calidad del dominio; sin perfiles del rol no aportan
     // nada propio, así que se despublican hasta que haya inventario.
     const sinInventario =
-      (file === 'CityLanding.tsx' && !(preloadedProfiles?.profs?.length)) ||
+      (file === 'CityLanding.tsx' && (!(preloadedProfiles?.profs?.length) || preloadedProfiles.indexable === false)) ||
       (file === 'DirectorioPublico.tsx' && !preloadedDirectorio?.length) ||
       (file === 'OccasionLanding.tsx' && !preloadedDirectorio?.length);
     if (sinInventario) {
@@ -458,6 +475,30 @@ for (const { routePath, file, routePattern, roleSlug: occRoleSlug } of routes) {
           },
         });
         doc = doc.replace('</head>', `<script type="application/ld+json">${speakable}</script>\n</head>`);
+      }
+    }
+    // ItemList de /directorio/dj (20 dic 2026): sale del propio HTML ya renderizado, así que
+    // lleva las mismas fichas y en el mismo orden que ve el visitante (podio, Luceral,
+    // destacados), sin duplicar esa lógica aquí. Solo nombre, enlace y foto reales.
+    if (routePath === '/directorio/dj' && !doc.includes('"@type":"ItemList"')) {
+      const decod = (t) => t.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+      const vistos = new Set();
+      const items = [];
+      const re = /<a href="\/p\/([^"]+)" class="block relative aspect-card-photo[^>]*>[\s\S]*?<img src="([^"]+)" alt="([^"]*)"/g;
+      let m;
+      while ((m = re.exec(doc)) && items.length < 30) {
+        if (vistos.has(m[1]) || !m[3].trim()) continue;
+        vistos.add(m[1]);
+        items.push({ '@type': 'ListItem', position: items.length + 1, url: `https://xpeak.es/p/${decod(m[1])}`, name: decod(m[3]).trim(), image: decod(m[2]) });
+      }
+      if (items.length >= 3) {
+        // Los nombres los edita cada profesional: se escapan <, > y & (y los separadores de línea
+        // Unicode) para que un nombre con «</script>» no cierre la etiqueta, y el reemplazo va con
+        // función para que un «$» del nombre no se lea como patrón de String.replace.
+        const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'DJs para eventos en España', numberOfItems: items.length, itemListElement: items })
+          .replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
+          .replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+        doc = doc.replace('</head>', () => `<script type="application/ld+json">${ld}</script>\n</head>`);
       }
     }
     fs.writeFileSync(htmlFile, doc);

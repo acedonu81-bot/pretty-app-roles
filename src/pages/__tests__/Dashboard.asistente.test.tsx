@@ -121,6 +121,48 @@ describe('Dashboard: asistente de alta', () => {
   });
 });
 
+describe('Dashboard: alta de pago sin terminar (22 dic 2026)', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    localStorage.setItem('xpeak_onboarded_u1', '1');
+    window.history.replaceState({}, '', '/dashboard');
+  });
+  const dj = { role: 'dj', roles: ['dj'], zone: 'Barcelona', photo_url: 'https://x.test/f.jpg', subscription_tier: 'free' };
+
+  it('avisa de que la ficha no se ve y ofrece elegir plan', async () => {
+    datos.fila = perfilNuevo({ ...dj, is_public: false, oculta_por_pago: true });
+    montar();
+    expect(await screen.findByText('Tu ficha todavía no se ve.', {}, { timeout: 3000 })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Elegir plan' })).toBeTruthy();
+  });
+
+  it('sin pagar no se pasa del asistente, aunque el aparato ya lo diera por hecho y la ficha esté completa', async () => {
+    datos.fila = perfilNuevo({ ...dj, is_public: false, oculta_por_pago: true });
+    montar();
+    expect(await screen.findByTestId('asistente-alta', {}, { timeout: 3000 })).toBeTruthy();
+  });
+
+  it('recién pagado no le vuelve a enseñar los planes mientras Stripe avisa', async () => {
+    datos.fila = perfilNuevo({ ...dj, is_public: false, oculta_por_pago: true });
+    render(
+      <HelmetProvider>
+        <MemoryRouter initialEntries={['/dashboard?view=subscription&pago=ok']}><Dashboard /></MemoryRouter>
+      </HelmetProvider>,
+    );
+    await waitFor(() => expect(screen.getByTestId('rol-en-dashboard').textContent).toBe('dj'), { timeout: 3000 });
+    await new Promise(r => setTimeout(r, 300));
+    expect(screen.queryByText('Tu ficha todavía no se ve.')).toBeNull();
+    expect(screen.queryByTestId('asistente-alta')).toBeNull();
+  });
+
+  it('no avisa a quien no la tiene oculta por eso', async () => {
+    datos.fila = perfilNuevo({ ...dj, oculta_por_pago: false });
+    montar();
+    await waitFor(() => expect(screen.getByTestId('rol-en-dashboard')).toBeTruthy());
+    expect(screen.queryByText('Tu ficha todavía no se ve.')).toBeNull();
+  });
+});
+
 // Mismo origen que lo anterior: el cuerpo de Dashboard leía useProfile() fuera
 // del provider y veía SIEMPRE el rol por defecto ('dj'), desde el primer commit
 // (27 mar 2026). Todo lo que depende del rol en el panel (vista inicial, avisos

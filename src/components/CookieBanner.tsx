@@ -52,6 +52,8 @@ const CookieBanner = () => {
   // píxel de Meta, GA4 y Clarity siguen esperando a que acepte.
   const { pathname } = useLocation();
   const enRegistro = pathname.startsWith('/auth');
+  // Páginas de contratar (14 dic 2026): el aviso tapaba el botón del formulario. Más bajo y arriba.
+  const compacto = pathname.includes('contratar') || pathname.startsWith('/pedir');
   const [prefs, setPrefs] = useState<CookiePrefs>({ necessary: true, analytics: false, marketing: false, personalization: false });
 
   useEffect(() => {
@@ -139,13 +141,13 @@ const CookieBanner = () => {
     <AnimatePresence>
       {visible && !enRegistro && (
         <motion.div
-          initial={{ y: 120, opacity: 0 }}
+          initial={{ y: compacto ? -120 : 120, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 120, opacity: 0 }}
+          exit={{ y: compacto ? -120 : 120, opacity: 0 }}
           transition={{ type: 'spring', damping: 26, stiffness: 200 }}
           className={`fixed left-3 right-3 z-[9999] max-w-xl mx-auto ${enPanel
             ? 'bottom-[calc(var(--mobile-nav-space)+var(--reproductor-h,0px)+0.5rem)] md:bottom-[max(1rem,calc(var(--sab)+var(--reproductor-h,0px)))]'
-            : 'bottom-[max(0.75rem,calc(var(--sab)+var(--reproductor-h,0px)))]'}`}
+            : compacto ? 'top-2' : 'bottom-[max(0.75rem,calc(var(--sab)+var(--reproductor-h,0px)))]'}`}
         >
           <div style={{
             background: 'rgba(255,253,247,0.98)',
@@ -153,10 +155,10 @@ const CookieBanner = () => {
             border: '1px solid rgba(212,175,55,0.25)',
             borderRadius: 16,
             boxShadow: '0 -8px 40px rgba(122,98,22,0.18)'}}>
-            <div className="flex items-start gap-2.5 px-4 pt-3 pb-2">
+            <div className={`flex items-start gap-2.5 px-4 ${compacto ? 'pt-2 pb-0.5' : 'pt-3 pb-2'}`}>
               <Cookie size={16} style={{ color: '#8B6A00', flexShrink: 0, marginTop: 2 }} />
               <p className="text-xs leading-snug" style={{ color: '#374151' }}>
-                Usamos cookies para que XPEAK funcione y, si aceptas, para medir y mejorar.{' '}
+                {compacto ? 'Cookies para funcionar y, si aceptas, medir.' : 'Usamos cookies para que XPEAK funcione y, si aceptas, para medir y mejorar.'}{' '}
                 <Link to="/cookies" className="underline font-semibold" style={{ color: '#8B6A00' }}>Más información</Link>
               </p>
             </div>
@@ -206,7 +208,7 @@ const CookieBanner = () => {
               )}
             </AnimatePresence>
 
-            <div className="px-3 pb-3 pt-1 flex items-center gap-2">
+            <div className={`px-3 flex items-center gap-2 ${compacto ? 'pb-2 pt-0.5 [&>button]:!min-h-[32px]' : 'pb-3 pt-1'}`}>
               <button
                 type="button"
                 onClick={() => setExpanded(e => !e)}

@@ -1,9 +1,10 @@
-import { lazy, Suspense, useEffect, useMemo } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ChevronRight, Megaphone } from 'lucide-react';
 import { useComunicados } from '@/hooks/useComunicados';
 import LineaTemporal, { type FiltroNovedades } from '@/components/comunicados/LineaTemporal';
 import { useAuth } from '@/hooks/useAuth';
+import { useTablonNuevos } from '@/hooks/useTablonNuevos';
 import { useFeedAlert } from '@/hooks/useFeedAlert';
 import CompartirComunicado from '@/components/comunicados/CompartirComunicado';
 import ComunicadoInteraccion from '@/components/comunicados/ComunicadoInteraccion';
@@ -19,12 +20,20 @@ import { type Comunicado, esEnlaceInterno, enlaceEnPanel, slugNovedad } from '@/
 
 const TABLON = '/dashboard?view=comunicados';
 
-// "Siguiendo" es el antiguo Feed, ahora un filtro de esta página (8 nov 2026).
-const FeedView = lazy(() => import('./FeedView'));
+// Tablón de la Comunidad (13 dic 2026): sustituye al filtro "Siguiendo", que
+// queda como casilla dentro del tablón.
+const ComunidadTablon = lazy(() => import('@/components/tablon/ComunidadTablon'));
 
-export default function ComunicadosView({ onNavigate, filtroInicial = 'todo' }: { onNavigate?: (view: string) => void; filtroInicial?: FiltroNovedades }) {
+export default function ComunicadosView({ onNavigate, onMessage, filtroInicial = 'todo' }: { onNavigate?: (view: string) => void; onMessage?: (userId: string, nombre: string) => void; filtroInicial?: FiltroNovedades }) {
   const { user } = useAuth();
-  const { hayNuevo: hayNuevoFeed } = useFeedAlert(user?.id);
+  const { nuevos: tablonNuevos, marcarVisto: marcarTablonVisto } = useTablonNuevos(user?.id);
+  // Entrar en Novedades apaga el verde del menú (17 dic 2026: se quedaba encendido
+  // hasta abrir la pestaña Comunidad). El punto de la pestaña se conserva en esta
+  // visita para saber dónde mirar.
+  const [tablonNuevoAlEntrar, setTablonNuevoAlEntrar] = useState(false);
+  useEffect(() => {
+    if (tablonNuevos > 0) { setTablonNuevoAlEntrar(true); marcarTablonVisto(); }
+  }, [tablonNuevos, marcarTablonVisto]);
   const navigate = useNavigate();
   const location = useLocation();
   const { lista, leidos, inter, setInter, marcarLeido, cargado } = useComunicados(60);
@@ -33,6 +42,10 @@ export default function ComunicadosView({ onNavigate, filtroInicial = 'todo' }: 
 
   useEffect(() => { if (abierto) marcarLeido(abierto); }, [abierto, marcarLeido]);
   useEffect(() => { window.scrollTo?.({ top: 0 }); }, [id]);
+  // El verde del menú "Novedades" también cuenta lo de la gente que sigues. Solo lo
+  // apagaba la pantalla antigua del feed, así que se quedaba encendido (13 dic 2026).
+  const { marcarVisto: marcarFeedVisto } = useFeedAlert(user?.id);
+  useEffect(() => { if (user?.id) void marcarFeedVisto(); }, [user?.id, marcarFeedVisto]);
 
   const irA = (url: string) => {
     if (esEnlaceInterno(url)) navigate(enlaceEnPanel(url));
@@ -104,6 +117,9 @@ export default function ComunicadosView({ onNavigate, filtroInicial = 'todo' }: 
           <Megaphone size={26} style={{ color: '#8B6A00' }} /> Novedades
         </h1>
         <p className="text-sm mt-1" style={{ color: '#6b7280' }}>Lo último de XPEAK, del sector y de la comunidad, en un solo sitio.</p>
+        <p className="text-xs mt-1.5" style={{ color: '#6b7280' }}>
+          Cómo se marcan como leídas: una novedad cuenta como leída en cuanto la abres, y entonces desaparece su etiqueta «Nuevo». El punto verde del menú se apaga al entrar aquí; el de la pestaña Comunidad te indica dónde hay anuncios nuevos durante esta visita.
+        </p>
       </div>
 
       {!cargado && (
@@ -115,15 +131,12 @@ export default function ComunicadosView({ onNavigate, filtroInicial = 'todo' }: 
       {cargado && (
         <LineaTemporal lista={lista} inter={inter} leidos={leidos} filtroInicial={filtroInicial}
           hrefDe={c => `${TABLON}&comunicado=${c.id}`}
-          siguiendoNuevo={hayNuevoFeed}
-          siguiendo={(
+          comunidadNuevo={tablonNuevoAlEntrar}
+          comunidad={(
             <Suspense fallback={<p className="text-sm animate-pulse p-6" style={{ color: '#6b7280' }}>Cargando…</p>}>
-              <>
-                <p className="text-center text-sm mb-5" style={{ color: '#4b5563' }}>
-                  Fotos, sesiones y publicaciones de los profesionales que sigues.
-                </p>
-                <FeedView incrustado onNavigate={onNavigate ?? (() => undefined)} />
-              </>
+              <div>
+                <ComunidadTablon onMessage={onMessage} onNavigate={onNavigate} soloSigoInicial={filtroInicial === 'siguiendo'} />
+              </div>
             </Suspense>
           )} />
       )}

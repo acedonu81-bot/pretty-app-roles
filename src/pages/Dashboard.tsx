@@ -90,7 +90,8 @@ const OnboardingTour = lazy(() => import('@/components/dashboard/OnboardingTour'
 const ConsejosPanel = lazy(() => import('@/components/dashboard/ConsejosPanel'));
 const OnboardingWizard = lazy(() => import('@/components/OnboardingWizard'));
 const AmbientBackground = lazy(() => import('@/components/AmbientBackground'));
-import { logProfileView } from '@/lib/track';
+import { logProfileView, track } from '@/lib/track';
+import { leerMiSuscripcion } from '@/lib/pagos';
 import { computeProfileCompleteness } from '@/hooks/useProfileCompleteness';
 import FuegosArtificiales from '@/components/FuegosArtificiales';
 import HalloweenPanel from '@/components/halloween/HalloweenPanel';
@@ -113,6 +114,26 @@ const ROOT_VIEWS = new Set(['explorar', 'flashbooking', 'messages', 'profile']);
 const ProfileIncompleteBanner = ({ onNavigate, activeView }: { onNavigate: (v: string) => void; activeView: string }) => {
   const ctx = useProfile();
   const [dismissed, setDismissed] = useState(false);
+
+  // Alta de pago sin terminar (22 dic 2026): la BD la tiene oculta hasta que entra el pago.
+  // No se puede cerrar: sin esto quien se echó atrás en Stripe no sabría por qué no sale.
+  if (!ctx.loading && ctx.oculta_por_pago) {
+    return (
+      <div role="status" className="clay-card mx-4 mt-3 mb-0 flex items-center gap-3 px-4 py-3 rounded-xl text-xs"
+        style={{ background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.25)' }}>
+        <span className="flex-1 min-w-0" style={{ color: '#222' }}>
+          <strong>Tu ficha todavía no se ve.</strong> En Madrid y Barcelona, DJs y discos móviles entran con un plan. En cuanto lo actives, sale publicada.
+        </span>
+        {activeView !== 'subscription' && (
+          <button onClick={() => { track('plan_base_ver_planes', { origen: 'ficha_oculta' }); onNavigate('subscription'); }}
+            className="clay-btn flex-shrink-0 px-3 py-1.5 rounded-lg font-bold transition-all hover:scale-105"
+            style={{ background: 'rgba(212,175,55,0.15)', color: '#8a6d12', border: '1px solid rgba(212,175,55,0.25)' }}>
+            Elegir plan
+          </button>
+        )}
+      </div>
+    );
+  }
 
   // En "Mi Perfil" la tarjeta de completitud (con checklist accionable) ya
   // cubre este aviso — mostrar también el banner ahí duplica el mismo % y
@@ -241,11 +262,11 @@ const MarketingConsentBanner = () => {
 // abría — nadie llegaba nunca al paso de foto/ciudad/tarifa. Empresario no
 // pasa por ese paso (ver OnboardingWizard "selectedRole !== 'empresario'"),
 // así que para el resto de roles también se exige foto real y ciudad real.
-const WizardGate = ({ showWizard, setShowWizard }: { showWizard: boolean; setShowWizard: (v: boolean) => void }) => {
+const WizardGate = ({ showWizard, setShowWizard, sinPagar }: { showWizard: boolean; setShowWizard: (v: boolean) => void; sinPagar: boolean }) => {
   const { user } = useAuth();
   const { role, display_name, photo_url, zone, loading } = useProfile();
   useEffect(() => {
-    if (!showWizard || loading || !user) return;
+    if (!showWizard || loading || !user || sinPagar) return;
     const hasPhoto = !!photo_url && photo_url.length > 10;
     const hasRealZone = !!zone?.trim() && zone !== 'España';
     const isComplete = !!role && role !== 'pending' && !!display_name?.trim()
@@ -254,7 +275,7 @@ const WizardGate = ({ showWizard, setShowWizard }: { showWizard: boolean; setSho
       localStorage.setItem(`xpeak_onboarded_${user.id}`, '1');
       setShowWizard(false);
     }
-  }, [showWizard, loading, role, display_name, photo_url, zone, user, setShowWizard]);
+  }, [showWizard, loading, role, display_name, photo_url, zone, user, setShowWizard, sinPagar]);
   return null;
 };
 
@@ -264,10 +285,10 @@ const WizardGate = ({ showWizard, setShowWizard }: { showWizard: boolean; setSho
 // Dashboard, que está por encima, devuelve siempre el valor por defecto del
 // contexto (loading: true) y el asistente no se abría nunca (12-17 nov 2026,
 // InusualDJ se quedó en 'pending').
-const WizardMount = ({ onClose, onNavigate }: { onClose: () => void; onNavigate: (view: string) => void }) => {
+const WizardMount = ({ onClose, onNavigate, pagoCancelado }: { onClose: () => void; onNavigate: (view: string) => void; pagoCancelado: boolean }) => {
   const { loading } = useProfile();
   if (loading) return null;
-  return <OnboardingWizard onClose={onClose} onNavigate={onNavigate} />;
+  return <OnboardingWizard onClose={onClose} onNavigate={onNavigate} pagoCancelado={pagoCancelado} />;
 };
 
 // Rol del perfil → vista del dashboard (su propio listado). Un rol no listado
@@ -320,6 +341,10 @@ const ROLE_TO_VIEW: Record<string, string> = {
  * empresario (tiene panel propio: viene a contratar, no a explorar gremios)
  * y pending/rookie (tienen que completar el perfil antes que nada).
  */
+// A la analítica solo va un nombre de vista con forma de nombre de vista: activeView puede
+// venir de ?view= en la URL y ahí cabe cualquier texto (nunca se registra la URL entera).
+const vistaSegura = (v: string) => (/^[a-z][a-z0-9_-]{0,23}$/.test(v) ? v : 'otra');
+
 const SIN_EXPLORAR = new Set(['empresario', 'pending', 'rookie']);
 
 // Términos por los que alguien buscaría cada directorio desde el buscador del
@@ -366,14 +391,18 @@ const BUSQUEDA_POR_VISTA: Record<string, string[]> = {
   ambassador: ['ambassador', 'embajador', 'embajadora'],
 };
 
+// Palabras de enlace: no dicen nada del oficio. "Espíritus del Sol" saltaba a
+// Presentadores porque "del" casaba con el "de" de "maestro de ceremonias" (10 dic 2026).
+const PALABRAS_DE_ENLACE = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'y', 'e', 'en', 'con', 'para', 'por', 'un', 'una', 'al', 'a', 'o']);
+
 /** Rol al que apunta un término escrito en el buscador, o null si no matchea ninguno. */
 export function resolverVistaDeBusqueda(q: string): string | null {
   const texto = q.trim().toLowerCase();
-  if (!texto) return null;
+  if (!texto || PALABRAS_DE_ENLACE.has(texto)) return null;
   // Comparar también palabra a palabra: sinónimos de varias palabras ("sala y
   // barra", "maestro de ceremonias") deben reconocerse aunque el usuario solo
   // escriba una de ellas ("barra", "ceremonias"), no solo el principio.
-  const palabras = texto.split(/\s+/);
+  const palabras = texto.split(/\s+/).filter(p => !PALABRAS_DE_ENLACE.has(p));
   // Con 1-2 letras solo vale una coincidencia exacta ("dj"). El buscador del panel
   // navega mientras se teclea: con prefijos, "m" llevaba a Disco móvil y "ma" a
   // Maquillaje antes de terminar "Madrid", y el resto de la palabra se filtraba
@@ -387,7 +416,9 @@ export function resolverVistaDeBusqueda(q: string): string | null {
   for (const [vista, terminos] of Object.entries(BUSQUEDA_POR_VISTA)) {
     const matchea = terminos.some(t =>
       t.startsWith(texto) || texto.startsWith(t) ||
-      t.split(/\s+/).some(palabraTermino => palabras.some(p => palabraTermino.startsWith(p) || p.startsWith(palabraTermino)))
+      // Palabra a palabra: las de 1-2 letras solo si son idénticas ("busco dj").
+      t.split(/\s+/).filter(w => !PALABRAS_DE_ENLACE.has(w)).some(palabraTermino => palabras.some(p =>
+        p === palabraTermino || (p.length >= 3 && palabraTermino.length >= 3 && (palabraTermino.startsWith(p) || p.startsWith(palabraTermino)))))
     );
     if (matchea) return vista;
   }
@@ -498,7 +529,22 @@ const DashboardPanel = () => {
   const { user, loading } = useAuth();
   // Apunta al padrino del enlace de invitación (?ref=) una vez, ya con sesión.
   useEffect(() => { if (user) registrarPadrinoPendiente(user).catch(() => {}); }, [user?.id]);
-  const { role: profileRole, loading: profileLoading } = useProfile();
+  const { role: profileRole, loading: profileLoading, oculta_por_pago: ocultaPorPago } = useProfile();
+  // Alta de pago (22 dic 2026, Daniel): si no pagan, no siguen. El asistente, con los planes,
+  // se queda puesto hasta que hay plan. Quien ya tuvo plan y canceló sí entra al panel (tiene
+  // conversaciones y facturas); su ficha sigue oculta. Si la consulta falla no se cierra el paso.
+  const [tuvoPlan, setTuvoPlan] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!ocultaPorPago) return;
+    let vivo = true;
+    leerMiSuscripcion().then(s => { if (vivo) setTuvoPlan(!!s?.estado); }).catch(() => { if (vivo) setTuvoPlan(true); });
+    return () => { vivo = false; };
+  }, [ocultaPorPago]);
+  // Se lee al entrar: Mi plan quita ?pago= de la dirección. Recién pagado, Stripe tarda unos
+  // segundos en avisar y no se le pueden volver a enseñar los planes.
+  const [vueltaPago] = useState(() => new URLSearchParams(location.search).get('pago'));
+  const altaSinPagar = !!ocultaPorPago && tuvoPlan === false && vueltaPago !== 'ok';
+  const verAsistente = altaSinPagar || (showWizard && !(ocultaPorPago && vueltaPago === 'ok'));
 
   // Antes usábamos key={activeView} en el contenedor de la vista para
   // disparar la animación de entrada — pero eso fuerza a React a DESMONTAR
@@ -519,7 +565,10 @@ const DashboardPanel = () => {
     if (!el) return;
     el.style.animation = 'none';
     void el.offsetHeight; // fuerza reflow — sin esto el navegador no "ve" el reset
-    el.style.animation = 'viewEnter 0.22s cubic-bezier(0.22,1,0.36,1) both';
+    // "backwards" y no "both": al terminar no puede quedar un transform puesto,
+    // o los paneles fixed de la vista se abren dentro de ella y por debajo de
+    // la barra inferior (pasó con "¿Qué quieres publicar?", 13 dic 2026).
+    el.style.animation = 'viewEnter 0.22s cubic-bezier(0.22,1,0.36,1) backwards';
   }, [activeView]);
 
   useEffect(() => {
@@ -543,6 +592,12 @@ const DashboardPanel = () => {
   // ver su listado, no el de DJs. Solo ajusta si el usuario no eligió otra vista
   // ni viene de un enlace con vista específica.
   const viewAdjusted = useRef(false);
+  // Medición del "rebote" de Mi plan (18 dic 2026): un profesional gratuito pulsaba
+  // "Contestar con un plan" y 2-7 s después volvía a Flash Booking sin haber tocado
+  // nada registrado. Se anota SOLO cuando se sale de Mi plan en menos de 20 s: a dónde
+  // va y por qué vía (toque en el panel, botón atrás, enlace/URL o ninguna = solo).
+  const viaCambio = useRef('auto');
+  const vistaAnterior = useRef<{ v: string; t: number }>({ v: '', t: Date.now() });
   const urlAplicada = useRef<string | null>(null);
   useEffect(() => {
     // 'pending' (registro sin pasar por el wizard de rol) ya NO se ignora.
@@ -560,6 +615,7 @@ const DashboardPanel = () => {
       // (13 oct 2026). Un ?view= nuevo se aplica una vez por navegación.
       const destino = new URLSearchParams(location.search).get('view');
       if (destino && urlAplicada.current !== location.key) {
+        viaCambio.current = 'url';
         setActiveView(destino);
         try { localStorage.setItem('xpeak_view', destino); } catch { /* sin almacenamiento */ }
       }
@@ -611,6 +667,26 @@ const DashboardPanel = () => {
     vistaPreviaRef.current = activeView;
   }, [activeView]);
   useEffect(() => {
+    const previa = vistaAnterior.current;
+    if (previa.v === 'subscription' && previa.v !== activeView) {
+      const ms = Date.now() - previa.t;
+      if (ms < 20000) {
+        try { track('plan_base_salto', { a: vistaSegura(activeView), ms, via: viaCambio.current }); } catch { /* la analítica nunca bloquea */ }
+      }
+    }
+    // Carga del documento (no cambio dentro del panel): distingue una recarga completa
+    // (enlace <a href>, reload, atrás del navegador) de un cambio de vista sin recarga.
+    if (previa.v === '' && (activeView === 'subscription' || activeView === 'flashbooking')) {
+      try {
+        const nav = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type ?? '-';
+        track('plan_base_entrada', { v: vistaSegura(activeView), nav, ref: document.referrer ? 'si' : 'no' });
+      } catch { /* la analítica nunca bloquea */ }
+    }
+    if (previa.v !== activeView) vistaAnterior.current = { v: activeView, t: Date.now() };
+    viaCambio.current = 'auto';
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeView]);
+  useEffect(() => {
     if (HOME_VIEWS.has(activeView)) return;
     window.history.pushState({ dashboardView: activeView }, '');
     const onPop = () => {
@@ -619,6 +695,7 @@ const DashboardPanel = () => {
       // Desde Flash o Chat se vuelve a Inicio; desde una secundaria, a la
       // pantalla principal de la que se vino.
       const destino = ROOT_VIEWS.has(actual) ? 'explorar' : raizAnteriorRef.current;
+      viaCambio.current = 'atras';
       setActiveView(destino === actual ? 'explorar' : destino);
     };
     window.addEventListener('popstate', onPop);
@@ -647,6 +724,7 @@ const DashboardPanel = () => {
 
   const handleViewChange = (view: string, keepSearch = false) => {
     setNavDirection(HOME_VIEWS.has(view) ? 'back' : 'forward');
+    viaCambio.current = 'toque';
     setActiveView(view);
     localStorage.setItem('xpeak_view', view);
     // ?view= y location.state tienen prioridad sobre la vista guardada al cargar
@@ -787,7 +865,8 @@ const DashboardPanel = () => {
       case 'legal-soporte': return <LegalView document="soporte" />;
       case 'empresario': return <EmpresarioView onMessage={handleMessage} onNavigate={nav} />;
       case 'messages': return <MessagesView initialUserId={messagesTarget?.userId} initialName={messagesTarget?.name} />;
-      case 'feed': return <ComunicadosView onNavigate={handleViewChange} filtroInicial="siguiendo" />;
+      case 'feed': return <ComunicadosView onNavigate={handleViewChange} onMessage={handleMessage} filtroInicial="siguiendo" />;
+      case 'comunidad': return <ComunicadosView onNavigate={handleViewChange} onMessage={handleMessage} filtroInicial="comunidad" />;
       case 'calendar':   return <CalendarView />;
       case 'contracts':  return <ContractView />;
       case 'profile': return <><PerfilTabs active="profile" onNavigate={handleViewChange} esEmpresario={profileRole === 'empresario'} /><ProfileView onNavigate={nav} /></>;
@@ -805,7 +884,7 @@ const DashboardPanel = () => {
       case 'resources': return <ResourcesView />;
       case 'ultradj': return import.meta.env.DEV ? <UltraDJView /> : null; // PROTOTIPO Gold: solo en desarrollo
       case 'directo': return <DirectoView />;
-      case 'comunicados': return <ComunicadosView onNavigate={handleViewChange} />;
+      case 'comunicados': return <ComunicadosView onNavigate={handleViewChange} onMessage={handleMessage} />;
       case 'resenas': return <ResenasView />;
       case 'admin': return (
         <AdminGuard>
@@ -835,7 +914,7 @@ const DashboardPanel = () => {
       <title>Dashboard | XPEAK</title>
       <meta name="robots" content="noindex, nofollow" />
     </Helmet>
-    <WizardGate showWizard={showWizard} setShowWizard={setShowWizard} />
+    <WizardGate showWizard={showWizard} setShowWizard={setShowWizard} sinPagar={!!ocultaPorPago && tuvoPlan !== true} />
     {/* h-screen es 100vh, que en Chrome Android mide la ventana CON la barra de
         URL oculta — siempre más alto que el espacio visible real. Con el
         overflow-hidden de este contenedor, el layout acababa midiendo más que
@@ -892,7 +971,8 @@ const DashboardPanel = () => {
           {dia25nActivo() && <Franja25N />}
           {navidadActiva() && <FranjaNavidad esOrganizador={profileRole === 'empresario'} onAccion={profileRole === 'empresario' ? goToOfertasFlashBooking : () => handleViewChange('profile')} />}
           <NuevaOfertaBanner userId={user?.id} isEmpresario={profileRole === 'empresario'} oculto={activeView === 'flashbooking'} onVer={d => (d === 'solicitudes' ? goToSolicitudesFlashBooking() : goToOfertasFlashBooking())} />
-          <ProfileIncompleteBanner onNavigate={handleViewChange} activeView={activeView} />
+          {/* Recién pagado, Stripe tarda unos segundos: no se le dice que su ficha no se ve. */}
+          {!(ocultaPorPago && vueltaPago === 'ok') && <ProfileIncompleteBanner onNavigate={handleViewChange} activeView={activeView} />}
           <BannerPlanes onVer={() => handleViewChange('subscription')} activeView={activeView} />
           <PendingReviewsBanner onGoToReviews={goToPendingReviews} />
           <MarketingConsentBanner />
@@ -922,12 +1002,13 @@ const DashboardPanel = () => {
       )}
 
       <Suspense fallback={null}>
-        {!showWizard && <OnboardingTour onNavigate={handleViewChange} oculto={activeView === 'messages'} />}
-        {!showWizard && <ConsejosPanel isMobile={isMobile} onNavigate={handleViewChange} onGoToReviews={goToPendingReviews} />}
-        {activeView !== 'messages' && <div className="hidden sm:block"><SupportChat /></div>}
-        {user && !showWizard && <FeedbackWebCard rol={profileRole} oculto={activeView === 'messages'} />}
-        {showWizard && (
+        {!verAsistente && <OnboardingTour onNavigate={handleViewChange} oculto={activeView === 'messages'} />}
+        {!verAsistente && <ConsejosPanel isMobile={isMobile} onNavigate={handleViewChange} onGoToReviews={goToPendingReviews} />}
+        {activeView !== 'messages' && activeView !== 'admin' && <div className="hidden sm:block"><SupportChat /></div>}
+        {user && !verAsistente && <FeedbackWebCard rol={profileRole} oculto={activeView === 'messages'} />}
+        {verAsistente && (
           <WizardMount
+            pagoCancelado={vueltaPago === 'cancelado'}
             onClose={() => { setShowWizard(false); askForPush('alta'); }}
             onNavigate={handleViewChange}
           />

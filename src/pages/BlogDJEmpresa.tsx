@@ -80,7 +80,7 @@ export default function BlogDJEmpresa() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Empresas · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para eventos de empresa: precio y cómo contratar en 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Desde la cena de Navidad hasta el team building o el incentive de fin de año: el DJ corporativo es uno de los servicios más demandados en eventos de empresa. Te explicamos precios, qué pedir y cómo elegir el perfil correcto.</p>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Desde la cena de Navidad hasta el team building o el incentive de fin de año: el DJ corporativo es uno de los servicios más demandados en eventos de empresa. Te explicamos precios, qué pedir y cómo elegir el perfil correcto. Si ya tienes fecha en la capital, mira <a href="/contratar-dj/madrid" className="underline font-semibold" style={{ color: '#8B6A00' }}>DJs para eventos en Madrid</a> con su tarifa publicada.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>25 octubre 2026</time>
           </div>
           <div className="space-y-10">

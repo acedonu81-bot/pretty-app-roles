@@ -35,17 +35,18 @@ const ConversationList = ({ conversations, loading, activeConvId, onSelectConver
   const [confirm, setConfirm] = useState<{ conv: Conversation; action: 'delete' | 'block' } | null>(null);
 
   return (
-  <div className="flex flex-col h-full overflow-hidden" style={{ borderRight: '1px solid rgba(139,106,0,0.14)', background: '#FFFDF9' }}>
-    <div className="px-5 py-4 flex items-center justify-between flex-shrink-0"
-      style={{ borderBottom: '1px solid rgba(139,106,0,0.14)' }}>
-      <span className="text-[0.7rem] font-semibold uppercase" style={{ color: '#8B6A00', letterSpacing: '0.18em' }}>
+  <div className="flex flex-col h-full overflow-hidden" style={{ borderRight: '1px solid #D6EEF0', background: '#FFFFFF' }}>
+    <div className="px-4 py-3 flex items-center justify-between gap-2 flex-shrink-0"
+      style={{ background: 'linear-gradient(100deg,#FFF0CC,#FFE1D6)' }}>
+      <span className="flex items-center gap-2 text-sm font-extrabold" style={{ color: '#3F2D1F' }}>
+        <img src="/xpeaky/xpeaky.png" alt="" className="h-8 w-8 object-contain motion-safe:animate-[bounce_2.4s_ease-in-out_infinite]" />
         Conversaciones{conversations.length > 0 ? ` · ${conversations.length}` : ''}
       </span>
       {onNewConversation && (
         <button onClick={onNewConversation}
           title="Nueva conversación" aria-label="Nueva conversación"
-          className="w-8 h-8 flex items-center justify-center rounded-full transition-colors hover:bg-[rgba(139,106,0,0.08)]"
-          style={{ color: '#8B6A00', border: '1px solid rgba(139,106,0,0.25)' }}>
+          className="w-8 h-8 flex items-center justify-center rounded-full transition-transform hover:scale-110"
+          style={{ color: '#0B5F69', background: '#CDEFF1' }}>
           <PenSquare size={14} />
         </button>
       )}
@@ -55,14 +56,14 @@ const ConversationList = ({ conversations, loading, activeConvId, onSelectConver
       {loading && (
         <div className="flex items-center justify-center h-32">
           <div className="w-5 h-5 rounded-full border-2 border-t-transparent animate-spin"
-            style={{ borderColor: '#D4AF37', borderTopColor: 'transparent' }} />
+            style={{ borderColor: '#5BBFC9', borderTopColor: 'transparent' }} />
         </div>
       )}
       {!loading && conversations.length === 0 && (
         <div className="flex flex-col items-center justify-center h-full p-6 text-center gap-3 py-16">
           <div className="w-14 h-14 rounded-full flex items-center justify-center"
-            style={{ background: '#FBF3DD', boxShadow: '0 0 0 1px rgba(139,106,0,0.3)' }}>
-            <MessageSquare size={22} style={{ color: '#8B6A00' }} />
+            style={{ background: '#E3F6F7' }}>
+            <MessageSquare size={22} style={{ color: '#0B5F69' }} />
           </div>
           <p className="font-display text-base font-bold" style={{ color: '#2A2412' }}>Aún no hay conversaciones</p>
           <p className="text-xs leading-relaxed max-w-[200px]" style={{ color: '#5B5238' }}>Empieza desde el perfil de un profesional del directorio.</p>
@@ -75,14 +76,14 @@ const ConversationList = ({ conversations, loading, activeConvId, onSelectConver
             onClick={() => onSelectConversation(c)}
             className="flex items-center gap-3.5 px-5 py-4 cursor-pointer transition-colors duration-150 relative"
             style={{
-              background: isActive ? '#FBF3DD' : 'transparent',
-              borderBottom: '1px solid rgba(139,106,0,0.09)',
+              background: isActive ? '#E3F6F7' : 'transparent',
+              borderBottom: '1px solid #EEF6F6',
             }}
-            onMouseEnter={e => { if (!isActive) (e.currentTarget as HTMLDivElement).style.background = 'rgba(251,243,221,0.5)'; }}
+            onMouseEnter={e => { if (!isActive) (e.currentTarget as HTMLDivElement).style.background = '#F3FBFB'; }}
             onMouseLeave={e => { if (!isActive) (e.currentTarget as HTMLDivElement).style.background = 'transparent'; }}
           >
             {isActive && (
-              <div className="absolute left-0 top-0 bottom-0 w-[3px]" style={{ background: '#B8941E' }} />
+              <div className="absolute left-0 top-0 bottom-0 w-[3px]" style={{ background: '#5BBFC9' }} />
             )}
             <AvatarChat name={c.other_name} photo={c.other_photo} size={46} />
             <div className="flex-1 min-w-0">
@@ -90,7 +91,7 @@ const ConversationList = ({ conversations, loading, activeConvId, onSelectConver
                 <p className="text-[0.95rem] truncate" style={{ color: '#2A2412', fontWeight: c.unread > 0 ? 700 : 600 }}>
                   {c.other_name}
                 </p>
-                <span className="text-[0.7rem] flex-shrink-0 ml-2" style={{ color: c.unread > 0 ? '#8B6A00' : '#7A7360', fontWeight: c.unread > 0 ? 700 : 400 }}>
+                <span className="text-[0.7rem] flex-shrink-0 ml-2" style={{ color: c.unread > 0 ? '#B4432E' : '#7A7360', fontWeight: c.unread > 0 ? 700 : 400 }}>
                   {formatTime(c.last_message_at)}
                 </span>
               </div>
@@ -102,7 +103,7 @@ const ConversationList = ({ conversations, loading, activeConvId, onSelectConver
                 </p>
                 {c.unread > 0 && (
                   <span className="flex-shrink-0 min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center text-[0.68rem] font-bold"
-                    style={{ background: '#B8941E', color: '#FFFDF7' }}>
+                    style={{ background: '#FF9C87', color: '#3A0F06' }}>
                     {c.unread > 9 ? '9+' : c.unread}
                   </span>
                 )}

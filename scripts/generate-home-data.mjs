@@ -43,12 +43,24 @@ if (!url || !key || !fs.existsSync(DIST)) {
   process.exit(0);
 }
 
+// La portada solo necesita saber si hay bio, sesiones o fotos, no su contenido: sin esto el archivo pesa de más.
+const ligero = p => ({
+  ...p,
+  bio: p.bio?.trim() ? '1' : null,
+  audio_embed_url: p.audio_embed_url?.trim() ? '1' : null,
+  audio_session_urls: p.audio_session_urls?.length ? ['1'] : [],
+  portfolio_urls: p.portfolio_urls?.length ? ['1'] : [],
+});
+
 try {
   const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
-  const [reviews, recent, roles] = await Promise.all([
+  const [reviews, recent, roles, djs] = await Promise.all([
     sbFetch(url, key, 'reviews?select=id,reviewer_name,reviewer_role,reviewer_avatar,comment,rating,event_type,event_date&approved=eq.true&order=created_at.desc&limit=30'),
     sbFetch(url, key, `profiles?select=role,display_name,created_at&created_at=gte.${encodeURIComponent(since)}`),
     sbFetch(url, key, 'profiles?select=role&role=not.in.(empresario,pending)&limit=100000'),
+    // Fila de DJs de la portada: mismos campos y filtros que src/lib/djsPortada.ts y FilaDjsPortada.tsx.
+    // Si falla, la portada los pide en vivo; no debe tumbar el resto del archivo.
+    sbFetch(url, key, 'profiles?select=user_id,display_name,role,zone,photo_url,bio,audio_embed_url,audio_session_urls,portfolio_urls,is_verified,score,hourly_rate,subscription_tier&role=eq.dj&photo_url=not.is.null&directorio_ok=is.true&or=(is_public.is.null,is_public.eq.true)&is_seed=not.is.true&experience_level=is.null&order=score.desc&limit=150').catch(() => null),
   ]);
   const freshRoles = {};
   for (const r of recent) {
@@ -57,8 +69,8 @@ try {
   }
   const roleCounts = {};
   for (const r of roles) if (r.role) roleCounts[r.role] = (roleCounts[r.role] ?? 0) + 1;
-  fs.writeFileSync(path.join(DIST, 'home-data.json'), JSON.stringify({ reviews, freshRoles, roleCounts }));
-  console.log(`  → home-data.json: ${reviews.length} reseñas, ${Object.keys(freshRoles).length} roles nuevos, ${roles.length} perfiles`);
+  fs.writeFileSync(path.join(DIST, 'home-data.json'), JSON.stringify({ reviews, freshRoles, roleCounts, ...(djs ? { djs: djs.map(ligero) } : {}) }));
+  console.log(`  → home-data.json: ${reviews.length} reseñas, ${Object.keys(freshRoles).length} roles nuevos, ${roles.length} perfiles, ${djs?.length ?? 0} DJs`);
 } catch (e) {
   console.log(`  → home-data omitido (${e.message}); la portada usará consultas en vivo`);
 }

@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, Fragment } from 'react';
-import { CheckCircle, MessageSquare, Eye, TrendingUp, Search } from 'lucide-react';
+import { CheckCircle, MessageSquare, Eye, TrendingUp, Search, Phone } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
@@ -30,6 +30,9 @@ const AdminUserManagement = () => {
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
   const [error, setError] = useState<string | null>(null);
+  // Teléfonos (16 dic 2026): viven en tablas privadas; solo el admin los lee, por función.
+  const [telefonos, setTelefonos] = useState<Record<string, { telefono: string | null; whatsapp: string | null }>>({});
+  const [soloConTelefono, setSoloConTelefono] = useState(false);
   // IDs con una acción en curso — evita doble clic mientras la request está
   // en vuelo. Caso real (15 sep 2026): gonzalo.magro@yahoo.es recibió 2
   // emails "Perfil aprobado" en 42s porque el botón no bloqueaba reentradas.
@@ -37,6 +40,16 @@ const AdminUserManagement = () => {
 
   useEffect(() => {
     fetchUsers();
+  }, []);
+
+  useEffect(() => {
+    const sb = supabase as unknown as { rpc: (fn: string) => Promise<{ data: unknown; error: unknown }> };
+    sb.rpc('panel_admin_telefonos').then(r => {
+      if (r.error) return;
+      const mapa: Record<string, { telefono: string | null; whatsapp: string | null }> = {};
+      for (const f of (r.data as { user_id: string; telefono: string | null; whatsapp: string | null }[]) ?? []) mapa[f.user_id] = { telefono: f.telefono, whatsapp: f.whatsapp };
+      setTelefonos(mapa);
+    });
   }, []);
 
   const fetchUsers = async () => {
@@ -130,19 +143,26 @@ const AdminUserManagement = () => {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return users;
-    return users.filter(u =>
+    const base = soloConTelefono ? users.filter(u => telefonos[u.user_id]) : users;
+    if (!q) return base;
+    return base.filter(u =>
       (u.display_name || '').toLowerCase().includes(q)
       || (u.role || '').toLowerCase().includes(q)
       || (u.zone || '').toLowerCase().includes(q)
+      || (telefonos[u.user_id]?.telefono || '').replace(/\s/g, '').includes(q.replace(/\s/g, ''))
     );
-  }, [users, query]);
+  }, [users, query, soloConTelefono, telefonos]);
 
   return (
     <div className="rounded-2xl overflow-hidden" style={{ background: 'rgba(212,175,55,0.03)', border: '1px solid rgba(212,175,55,0.1)' }}>
       <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center gap-3" style={{ borderBottom: '1px solid rgba(212,175,55,0.08)' }}>
         <h2 className="text-base font-bold whitespace-nowrap" style={{ color: '#1a1a1a' }}>Gestión de Usuarios <span className="text-muted-foreground">({filtered.length}{query ? ` de ${users.length}` : ''})</span></h2>
-        <div className="relative sm:ml-auto sm:w-72">
+        <button type="button" onClick={() => setSoloConTelefono(v => !v)}
+          className="sm:ml-auto inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-full whitespace-nowrap"
+          style={{ background: soloConTelefono ? 'rgba(34,197,94,0.15)' : 'rgba(0,0,0,0.05)', color: soloConTelefono ? '#15803d' : '#444' }}>
+          <Phone size={12} /> Con teléfono ({Object.keys(telefonos).length})
+        </button>
+        <div className="relative sm:w-72">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input
             value={query}
@@ -172,7 +192,7 @@ const AdminUserManagement = () => {
           <table className="w-full text-sm">
             <thead>
               <tr style={{ borderBottom: '1px solid rgba(212,175,55,0.08)' }}>
-                {['Usuario', 'Rol · Zona', 'Plan', 'Categoría', 'Score', 'Estado', 'Acciones'].map(h => (
+                {['Usuario', 'Teléfono', 'Rol · Zona', 'Plan', 'Categoría', 'Score', 'Estado', 'Acciones'].map(h => (
                   <th key={h} className="text-left px-4 py-3 text-[0.65rem] font-bold uppercase tracking-wider whitespace-nowrap text-muted-foreground">{h}</th>
                 ))}
               </tr>
@@ -191,6 +211,15 @@ const AdminUserManagement = () => {
                     {u.validation_status === 'rejected' && (
                       <span className="ml-2 text-[0.6rem] font-bold px-1.5 py-0.5 rounded" style={{ background: 'rgba(255,95,86,0.15)', color: '#ff5f56' }}>RECHAZADO</span>
                     )}
+                  </td>
+                  <td className="px-4 py-3 whitespace-nowrap">
+                    {(() => {
+                      const t = telefonos[u.user_id];
+                      const n = t?.telefono || t?.whatsapp;
+                      return n
+                        ? <a href={`tel:${n.replace(/\s/g, '')}`} className="inline-flex items-center gap-1 py-1 font-bold" style={{ color: '#15803d' }}><Phone size={12} />{n}</a>
+                        : <span className="text-muted-foreground">—</span>;
+                    })()}
                   </td>
                   <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">{u.role} · {u.zone || 'Sin zona'}</td>
                   <td className="px-4 py-3">
@@ -253,7 +282,7 @@ const AdminUserManagement = () => {
                 </tr>
                 {escribiendoA === u.id && (
                   <tr style={{ background: 'rgba(212,175,55,0.04)' }}>
-                    <td colSpan={7} className="px-4 py-3">
+                    <td colSpan={8} className="px-4 py-3">
                       <p className="text-xs font-bold mb-1.5" style={{ color: '#8A6D0F' }}>
                         Mensaje a {u.display_name || 'este usuario'} desde la cuenta XPEAK
                       </p>

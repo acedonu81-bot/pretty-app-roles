@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toSlug } from '@/data/profiles';
 import { passesPhotoGate } from '@/lib/constants';
 import { apareceEnRol } from '@/lib/rolesVisibles';
+import { datosDePagina } from '@/lib/datosPagina';
 import { ROLE_MAP } from '@/lib/rolesPorCategoria';
 import { precioValido, type EstadPrecio } from '@/lib/precioReal';
 import { ProfGrid, contar, TIPOS_EVENTO, type Prof } from '@/pages/CityLanding';
@@ -27,8 +28,9 @@ declare global {
 // ciudad. En el prerender los DJs ya vienen resueltos en la variable global.
 export function useDjsNacional(activo: boolean) {
   const preloaded = activo && typeof globalThis !== 'undefined' ? globalThis.__PRERENDER_PROFILES__ : undefined;
-  const [profs, setProfs] = useState<DjNacional[]>((preloaded?.profs as DjNacional[] | undefined) ?? []);
-  const [loaded, setLoaded] = useState(!!preloaded);
+  const [inicial] = useState(() => preloaded ?? (activo ? datosDePagina() : undefined));
+  const [profs, setProfs] = useState<DjNacional[]>((inicial?.profs as DjNacional[] | undefined) ?? []);
+  const [loaded, setLoaded] = useState(!!inicial);
 
   useEffect(() => {
     if (!activo || preloaded) return;
@@ -46,7 +48,9 @@ export function useDjsNacional(activo: boolean) {
       .order('is_primary', { ascending: false })
       .order('score', { ascending: false })
       .limit(300)
-      .then(({ data }) => {
+      .then(({ data, error }) => {
+        // Un fallo de red no es "no hay DJs": se queda lo que ya se ve.
+        if (error) { setLoaded(true); return; }
         const vistos = new Set<string>();
         const filas = (data ?? [])
           .filter(p => apareceEnRol(p as { role?: string | null; roles?: string[] | null }, roles))
@@ -110,7 +114,7 @@ export default function DjNacionalBloques({ profs, st, ciudades }: { profs: DjNa
           </div>
           <p className="text-sm leading-relaxed max-w-3xl" style={{ color: '#4b5563' }}>
             Van de {st.min} € a {st.max} € la hora. Lo que más cambia el precio: si lleva equipo propio, las horas, el desplazamiento y la experiencia.
-            Para afinar por tipo de evento usa la <a href="/blog/calculadora-tarifa-dj" style={{ color: '#8B6A00', fontWeight: 700 }}>calculadora de tarifa de DJ</a> o
+            Para afinar por tipo de evento usa la <a href="/blog/cuanto-cobra-un-dj-en-espana#calculadora" style={{ color: '#8B6A00', fontWeight: 700 }}>calculadora de tarifa de DJ</a> o
             lee <a href="/blog/cuanto-cobra-un-dj-en-espana" style={{ color: '#8B6A00', fontWeight: 700 }}>cuánto cobra un DJ</a>.
           </p>
         </section>

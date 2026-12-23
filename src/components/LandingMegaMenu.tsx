@@ -101,7 +101,7 @@ const TABS: Tab[] = [
       { title: 'Crea tu perfil', desc: 'Foto, tarifa y ejemplos de tu trabajo', href: '/auth?mode=register&role=profesional', icon: UserPlus },
       { title: 'Ofertas Flash', desc: 'Recibe avisos de eventos en tu zona', href: '/auth?mode=register&role=profesional', icon: Zap },
       { title: 'Plantilla de contrato', desc: 'Cierra cada bolo por escrito', href: '/plantilla-contrato-dj', icon: FileText },
-      { title: 'Calculadora de tarifa', desc: 'Cuánto cobrar según el tipo de evento', href: '/blog/calculadora-tarifa-dj', icon: Calculator },
+      { title: 'Calculadora de tarifa', desc: 'Cuánto cobrar según el tipo de evento', href: '/blog/cuanto-cobra-un-dj-en-espana#calculadora', icon: Calculator },
     ],
     cta: {
       title: '¿Eres DJ, fotógrafo o staff?',

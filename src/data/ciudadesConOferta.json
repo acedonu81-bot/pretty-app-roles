@@ -1,0 +1,146 @@
+{
+ "dj": [
+  ["madrid", "Madrid"],
+  ["barcelona", "Barcelona"],
+  ["sevilla", "Sevilla"],
+  ["coruna", "A Coruña"],
+  ["granada", "Granada"],
+  ["malaga", "Málaga"],
+  ["valencia", "Valencia"],
+  ["alcorcon", "Alcorcón"],
+  ["alicante", "Alicante"],
+  ["castellon", "Castellón"],
+  ["gijon", "Gijón"],
+  ["guadalajara", "Guadalajara"],
+  ["laspalmas", "Las Palmas"],
+  ["murcia", "Murcia"],
+  ["ourense", "Ourense"],
+  ["palma", "Palma"],
+  ["salamanca", "Salamanca"],
+  ["sitges", "Sitges"],
+  ["tarragona", "Tarragona"],
+  ["toledo", "Toledo"],
+  ["cadiz", "Cádiz"],
+  ["cordoba", "Córdoba"],
+  ["huelva", "Huelva"]
+ ],
+ "camareros": [
+  ["madrid", "Madrid"],
+  ["reus", "Reus"],
+  ["barcelona", "Barcelona"],
+  ["bilbao", "Bilbao"],
+  ["guadalajara", "Guadalajara"],
+  ["palma", "Palma"],
+  ["zaragoza", "Zaragoza"]
+ ],
+ "fotografo": [
+  ["madrid", "Madrid"],
+  ["alicante", "Alicante"],
+  ["badajoz", "Badajoz"],
+  ["mostoles", "Móstoles"],
+  ["reus", "Reus"]
+ ],
+ "staff": [
+  ["madrid", "Madrid"],
+  ["reus", "Reus"],
+  ["barcelona", "Barcelona"],
+  ["bilbao", "Bilbao"],
+  ["guadalajara", "Guadalajara"],
+  ["zaragoza", "Zaragoza"]
+ ],
+ "catering": [
+  ["madrid", "Madrid"],
+  ["barcelona", "Barcelona"],
+  ["reus", "Reus"]
+ ],
+ "maquillaje": [
+  ["madrid", "Madrid"],
+  ["barcelona", "Barcelona"]
+ ],
+ "peluqueria": [
+  ["madrid", "Madrid"]
+ ],
+ "promotores": [
+  ["madrid", "Madrid"],
+  ["reus", "Reus"]
+ ],
+ "disco-movil": [
+  ["madrid", "Madrid"],
+  ["barcelona", "Barcelona"],
+  ["sevilla", "Sevilla"],
+  ["coruna", "A Coruña"],
+  ["granada", "Granada"],
+  ["malaga", "Málaga"],
+  ["valencia", "Valencia"],
+  ["alcorcon", "Alcorcón"],
+  ["alicante", "Alicante"],
+  ["castellon", "Castellón"],
+  ["gijon", "Gijón"],
+  ["guadalajara", "Guadalajara"],
+  ["jaen", "Jaén"],
+  ["laspalmas", "Las Palmas"],
+  ["murcia", "Murcia"],
+  ["ourense", "Ourense"],
+  ["palma", "Palma"],
+  ["salamanca", "Salamanca"],
+  ["sitges", "Sitges"],
+  ["tarragona", "Tarragona"],
+  ["toledo", "Toledo"]
+ ],
+ "vestuario": [
+  ["madrid", "Madrid"],
+  ["reus", "Reus"],
+  ["barcelona", "Barcelona"],
+  ["bilbao", "Bilbao"],
+  ["guadalajara", "Guadalajara"],
+  ["zaragoza", "Zaragoza"]
+ ],
+ "azafata": [
+  ["madrid", "Madrid"],
+  ["reus", "Reus"]
+ ],
+ "bailarin": [
+  ["coruna", "A Coruña"],
+  ["alicante", "Alicante"],
+  ["madrid", "Madrid"],
+  ["zaragoza", "Zaragoza"]
+ ],
+ "grupo-musical": [
+  ["madrid", "Madrid"],
+  ["alicante", "Alicante"],
+  ["barcelona", "Barcelona"],
+  ["benidorm", "Benidorm"],
+  ["elda", "Elda"],
+  ["murcia", "Murcia"],
+  ["pontevedra", "Pontevedra"]
+ ],
+ "mago": [
+  ["madrid", "Madrid"],
+  ["zaragoza", "Zaragoza"]
+ ],
+ "animador": [
+  ["madrid", "Madrid"]
+ ],
+ "speaker": [
+  ["madrid", "Madrid"]
+ ],
+ "photo-booth": [
+  ["madrid", "Madrid"]
+ ],
+ "food-truck": [
+  ["barcelona", "Barcelona"],
+  ["madrid", "Madrid"],
+  ["valencia", "Valencia"]
+ ],
+ "tecnico-sonido": [
+  ["madrid", "Madrid"],
+  ["barcelona", "Barcelona"],
+  ["valladolid", "Valladolid"]
+ ],
+ "alquiler-equipos": [
+  ["madrid", "Madrid"],
+  ["coruna", "A Coruña"],
+  ["barcelona", "Barcelona"],
+  ["valladolid", "Valladolid"]
+ ]
+}

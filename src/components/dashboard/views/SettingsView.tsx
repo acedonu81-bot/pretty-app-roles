@@ -210,6 +210,8 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
   const [localPhone, setLocalPhone] = useState<string | null>(null);
   const [localExperienceLevel, setLocalExperienceLevel] = useState<string | null>(null);
   const [localEmergenteAnios, setLocalEmergenteAnios] = useState<string | null>(null);
+  // ¿Se desplaza fuera de su comunidad? Marcado, entra en solicitudes de lejos.
+  const [viajaFuera, setViajaFuera] = useState<boolean | null>(null);
   // Sondeo interno: ¿viajaría al extranjero? (tabla viaje_extranjero, solo DJs)
   const [viajaria, setViajaria] = useState<boolean | null>(null);
   const [paisesViaje, setPaisesViaje] = useState<string[]>([]);
@@ -339,6 +341,23 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
     }
   };
 
+  const persistViajaFuera = async (next: boolean) => {
+    if (!user) return;
+    const antes = viajaFuera;
+    setViajaFuera(next);
+    const { error } = await supabase.from('profiles').update({ viaja_fuera: next } as any).eq('user_id', user.id);
+    if (error) { setViajaFuera(antes); toast.error('No se pudo guardar. Inténtalo de nuevo.'); return; }
+    toast.success(next ? 'Guardado. Ya pueden llegarte solicitudes de fuera.' : 'Guardado.');
+  };
+
+  useEffect(() => {
+    if (!user) return;
+    supabase.from('profiles').select('viaja_fuera' as any).eq('user_id', user.id).limit(1)
+      .then(({ data, error }) => {
+        if (!error && data?.[0]) setViajaFuera((data[0] as any).viaja_fuera === true);
+      });
+  }, [user]);
+
   const persistViaje = async (nextViajaria: boolean, nextPaises: string[]) => {
     if (!user) return;
     const { error } = await supabase.from('viaje_extranjero' as any).upsert({
@@ -397,6 +416,13 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
   // Persist audio quality when it changes
 
   const isEmpresario = profile.role === 'empresario';
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('seccion') !== 'whatsapp') return;
+    // Las secciones de arriba crecen al llegar sus datos: se espera un momento.
+    const t = setTimeout(() => document.getElementById('whatsapp-avisos')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 600);
+    return () => clearTimeout(t);
+  }, [profile.role]);
   const isDj = profile.role === 'dj' || (profile.roles ?? []).includes('dj');
   const experienceLevel = localExperienceLevel ?? profile.experience_level ?? null;
   const emergenteAnios = localEmergenteAnios ?? (profile.emergente_anios != null ? String(profile.emergente_anios) : '');
@@ -1023,6 +1049,26 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
           </div>
         )}
 
+        {!isEmpresario && (
+          <div id="desplazamiento" className="mb-4 p-4 rounded-xl" style={{ background: '#E6F6F8', border: '1.5px solid #9BD5DD' }}>
+            <p className="text-sm font-black mb-2" style={{ color: '#0B4F5E' }}>¿Te desplazas fuera de tu comunidad?</p>
+            <div className="flex gap-2">
+              {([[true, 'Sí, me desplazo'], [false, 'No']] as const).map(([valor, texto]) => (
+                <button key={texto} type="button" aria-pressed={viajaFuera === valor} onClick={() => persistViajaFuera(valor)}
+                  className="px-4 py-2 rounded-full text-sm font-bold transition-all active:scale-95"
+                  style={viajaFuera === valor
+                    ? { background: '#0E7490', color: '#fff', border: '1.5px solid #0E7490' }
+                    : { background: '#fff', color: '#0B4F5E', border: '1.5px solid #9BD5DD' }}>
+                  {texto}
+                </button>
+              ))}
+            </div>
+            <p className="text-[0.75rem] mt-2 leading-snug" style={{ color: '#0B4F5E' }}>
+              Si marcas que sí, también pueden llegarte solicitudes de otras comunidades. Los de la zona van primero. El desplazamiento lo acuerdas tú con el cliente.
+            </p>
+          </div>
+        )}
+
         {/* Sondeo interno de oferta para contratación internacional: no se
             muestra en el perfil público ni se cruza con nada; solo lo vemos
             los admins para decidir si abrir Francia/Italia/UK. De momento
@@ -1280,7 +1326,10 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
             <p className="text-[0.75rem] font-black uppercase tracking-wider mt-5 mb-1.5" style={{ color: '#999' }}>
               WhatsApp
             </p>
-            <WhatsAppAvisos key={bajaEnCurso ? 'baja' : 'normal'} userId={user.id} tier={profile.subscription_tier} />
+            {/* Destino del botón de la novedad (?view=settings&seccion=whatsapp). */}
+            <div id="whatsapp-avisos" className="scroll-mt-24">
+              <WhatsAppAvisos key={bajaEnCurso ? 'baja' : 'normal'} userId={user.id} tier={profile.subscription_tier} />
+            </div>
           </>
         )}
 
@@ -1323,6 +1372,7 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
         )}
         {!isEmpresario && (
         <ToggleRow label="Perfil público en el directorio" desc="Si está desactivado, no apareces en el directorio público" checked={profilePublic} onChange={async () => {
+          if (profile.oculta_por_pago) { toast.info('Tu ficha se publica sola al activar un plan en Mi plan.'); return; }
           const next = !profilePublic;
           if (!next && !window.confirm('Vas a desaparecer del directorio público: nadie podrá encontrarte ni contactarte desde XPEAK hasta que lo vuelvas a activar. ¿Seguro que quieres desactivarlo?')) {
             return;

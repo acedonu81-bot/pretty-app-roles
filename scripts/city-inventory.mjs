@@ -21,6 +21,25 @@
 
 import fs from 'node:fs';
 
+// Páginas de DJ por región (22 dic 2026): también cuentan los DJs de las ciudades a menos
+// de 150 km, que ya reciben esas solicitudes. Misma lógica que src/lib/paginasRegion.ts.
+const REGIONES = JSON.parse(fs.readFileSync(new URL('../src/data/regionesDj.json', import.meta.url), 'utf8'));
+export const PAGINAS_REGION = Object.fromEntries(REGIONES.regiones.flatMap(r =>
+  Object.entries(r.paginas).map(([slug, p]) => [slug, { ...p, region: r.nombre, todas: r.todas }])));
+const esDeCiudad = (p, ciudad) => p.city_ref === ciudad || (p.zone ?? '').toLowerCase().includes(ciudad.toLowerCase());
+export const paginaRegion = (cat, slug) => (cat === 'dj' && Object.hasOwn(PAGINAS_REGION, slug) ? PAGINAS_REGION[slug] : null);
+export const djsDeRegion = (djs, pag) => djs.filter(p => pag.todas.some(c => esDeCiudad(p, c)));
+export function djsDePagina(todos, pag) {
+  if (pag.regional) return todos;
+  const propios = todos.filter(p => esDeCiudad(p, pag.ciudad));
+  return [...propios, ...pag.cerca.flatMap(c => todos.filter(p => !propios.includes(p) && esDeCiudad(p, c)))];
+}
+/** Sin DJs propios, la página solo se indexa con un mínimo de DJs cerca. */
+export function regionIndexable(djsPagina, pag) {
+  if (pag.regional || djsPagina.some(p => esDeCiudad(p, pag.ciudad))) return djsPagina.length > 0;
+  return djsPagina.length >= REGIONES.minimoCerca;
+}
+
 /**
  * Lee un objeto literal exportado desde un .tsx sin compilarlo.
  * (misma implementación que usaba prerender-content.mjs, movida aquí para que

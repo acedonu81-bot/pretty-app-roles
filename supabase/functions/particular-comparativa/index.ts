@@ -4,6 +4,10 @@ import { esLlamadaInterna, noAutorizado } from '../_shared/soloInterno.ts';
 import { firmarAcceso, firmarRespuesta } from '../_shared/accesoParticular.ts';
 import { decidir, generosQueEncajan, leerDescripcion, type FilaComparativa } from '../_shared/comparativa.ts';
 import { esPremium } from '../_shared/repartoCercania.ts';
+import { enviarWhatsAppCliente, resumenOfertas, tocaAvisarCliente } from '../_shared/whatsapp.ts';
+
+// Solo solicitudes desde que existe el aviso: nada de WhatsApp a clientes antiguos.
+const WHATSAPP_CLIENTE_DESDE = '2026-12-13T00:00:00Z';
 
 // Correo al particular que compara a los profesionales que pueden ir (ficha XDS
 // 81,7, 30 nov 2026). Antes le llegaba un correo suelto por cada "disponible" y
@@ -90,30 +94,29 @@ async function procesar(admin: any, url: string, key: string, filas: Fila[], esc
     contesto = (count ?? 0) > 0;
   }
 
-  const creada = new Date(desde).getTime();
-  // El precio del Premium, en cuanto lo da y en un correo solo para él: así es
-  // el primero (y un rato el único) que ve el cliente.
-  let premiumEnviado = false;
-  if (escalonado && !contesto) {
-    const candidatas = filas.filter(f => f.status === 'disponible' && !f.aviso_premium_at && !f.comparativa_at);
-    if (candidatas.length) {
-      const { data: tiers } = await admin.from('profiles').select('user_id, subscription_tier')
-        .in('user_id', candidatas.map(f => f.professional_user_id!));
-      const premium = new Set(((tiers ?? []) as { user_id: string; subscription_tier: string | null }[])
-        .filter(t => esPremium(t.subscription_tier)).map(t => t.user_id));
-      for (const f of candidatas.filter(c => premium.has(c.professional_user_id!))) {
-        const { data: marcada } = await admin.from('flash_bookings').update({ aviso_premium_at: new Date().toISOString() })
-          .eq('id', f.id).is('aviso_premium_at', null).select('id');
-        if (!marcada?.length) continue;
-        const ok = await enviarCorreo(admin, url, key, filas, [f], convDe, 'premium', premium);
-        if (!ok) await admin.from('flash_bookings').update({ aviso_premium_at: null }).eq('id', f.id);
-        else premiumEnviado = true;
+  const fechaEvento = filas[0].event_date ? Date.parse(`${filas[0].event_date}T23:59:59`) : NaN;
+  if (!contesto && desde >= WHATSAPP_CLIENTE_DESDE && !(fechaEvento < Date.now())) {
+    await avisarPorWhatsApp(admin, filas, convDe, desde);
+  }
+  // El primero que dice que sí sale solo y al momento, sea Premium o no: es el
+  // premio por contestar antes (18 dic 2026). Los demás se comparan después.
+  let primeroEnviado = false;
+  if (escalonado && !contesto && !filas.some(f => f.aviso_premium_at || f.comparativa_at)) {
+    const primero = filas.filter(f => f.status === 'disponible')
+      .sort((a, b) => (a.disponible_at ?? '').localeCompare(b.disponible_at ?? ''))[0];
+    if (primero) {
+      const { data: marcada } = await admin.from('flash_bookings').update({ aviso_premium_at: new Date().toISOString() })
+        .eq('id', primero.id).is('aviso_premium_at', null).select('id');
+      if (marcada?.length) {
+        const ok = await enviarCorreo(admin, url, key, filas, [primero], convDe, 'premium', null);
+        if (!ok) await admin.from('flash_bookings').update({ aviso_premium_at: null }).eq('id', primero.id);
+        else { primeroEnviado = true; primero.aviso_premium_at = new Date().toISOString(); }
       }
     }
   }
 
-  const d = decidir(filas, { ahora: Date.now(), contesto, fecha: filas[0].event_date, escalonado: escalonado ? { creada } : undefined });
-  if (d.tipo === 'nada') return premiumEnviado ? 'precio premium' : d.motivo;
+  const d = decidir(filas, { ahora: Date.now(), contesto, fecha: filas[0].event_date, escalonado });
+  if (d.tipo === 'nada') return primeroEnviado ? 'primero solo' : d.motivo;
 
   // Se marca ANTES de enviar y solo lo que sigue sin marcar: si el cron se
   // solapa, el segundo no encuentra nada y no duplica el correo.
@@ -122,7 +125,8 @@ async function procesar(admin: any, url: string, key: string, filas: Fila[], esc
     .in('id', d.ids).is(columna, null).select('id');
   if (!marcadas?.length) return 'ya marcada';
 
-  const disp = filas.filter(f => f.status === 'disponible');
+  // En el escalonado el correo lleva solo a los que se comparan (el primero ya salió solo).
+  const disp = filas.filter(f => f.status === 'disponible' && (!(escalonado && d.tipo === 'comparativa' && !d.actualizacion) || d.ids.includes(f.id)));
   const modo = d.tipo === 'recordatorio' ? 'recordatorio' : d.actualizacion ? 'actualizacion' : 'primera';
   const ok = await enviarCorreo(admin, url, key, filas, disp, convDe, modo, null);
   if (!ok) {
@@ -131,6 +135,68 @@ async function procesar(admin: any, url: string, key: string, filas: Fila[], esc
     return 'error envío';
   }
   return d.tipo === 'recordatorio' ? 'recordatorio' : 'comparativa';
+}
+
+// WhatsApp "te han escrito" con un Premium o 2 presupuestos (13 dic 2026). Antes de
+// enviarlo, lo que contestó cada uno queda en el chat: el botón lleva allí.
+// deno-lint-ignore no-explicit-any
+async function avisarPorWhatsApp(admin: any, filas: Fila[], convDe: Map<string, string>, desde: string): Promise<void> {
+  const u = filas[0].created_by;
+  const ofertas = filas.filter(f => f.status === 'disponible' && f.precio_orientativo);
+  if (!ofertas.length) return;
+  const { data: perfiles } = await admin.from('profiles').select('user_id, display_name, subscription_tier')
+    .in('user_id', ofertas.map(f => f.professional_user_id!));
+  const lista = (perfiles ?? []) as { user_id: string; display_name: string | null; subscription_tier: string | null }[];
+  const premium = new Set(lista.filter(p => esPremium(p.subscription_tier)).map(p => p.user_id));
+  const esPrem = (f: Fila) => premium.has(f.professional_user_id!);
+  if (!tocaAvisarCliente(ofertas.map(esPrem))) return;
+  ofertas.sort((a, b) => Number(esPrem(b)) - Number(esPrem(a))); // Premium se nombra primero
+  const { data: auth } = await admin.auth.admin.getUserById(u);
+  if (auth?.user?.user_metadata?.particular !== 'true') return;
+  const url = await firmarAcceso(u, '/dashboard?view=messages');
+  if (!url) return;
+
+  // El nombre público sale del perfil, como en el correo.
+  const nombres = new Map<string, string>(lista
+    .filter(p => p.display_name).map(p => [p.user_id, p.display_name!.trim()]));
+
+  await enviarWhatsAppCliente(admin, {
+    user_id: u,
+    nombre: (filas[0].requester_name ?? '').trim() || 'Hola',
+    resumen: resumenOfertas(ofertas.map(f => nombres.get(f.professional_user_id!) ?? (f.professional_name ?? 'Un profesional').trim())),
+    url,
+    desde,
+  }, () => escribirOfertasEnChat(admin, u, ofertas, convDe));
+}
+
+// Abre el chat de cada profesional que ha dicho que sí, con su precio, si aún no
+// le ha escrito. Así "Ver mis conversaciones" le enseña al cliente quién puede
+// ir y desde ahí entra a su perfil (18 dic 2026: antes el chat solo existía tras
+// "Me interesa" o el WhatsApp, y el cliente no encontraba a nadie).
+// deno-lint-ignore no-explicit-any
+async function escribirOfertasEnChat(admin: any, u: string, ofertas: Fila[], convDe: Map<string, string>): Promise<void> {
+  for (const f of ofertas) {
+    if (!f.precio_orientativo) continue;
+    const pro = f.professional_user_id!;
+    let conv = convDe.get(pro);
+    if (!conv) {
+      const [a, b] = [u, pro].sort();
+      const { data: nueva, error } = await admin.from('conversations')
+        .insert({ participant_a: a, participant_b: b }).select('id').single();
+      if (error || !nueva) { console.error('[particular-comparativa] conversación', error); continue; }
+      conv = nueva.id as string;
+      convDe.set(pro, conv);
+    }
+    const { count } = await admin.from('messages').select('id', { count: 'exact', head: true })
+      .eq('conversation_id', conv).eq('sender_id', pro);
+    if (count) continue; // ya le ha escrito él
+    const nota = f.professional_note ? ` ${f.professional_note}` : '';
+    const { error } = await admin.from('messages').insert({
+      conversation_id: conv, sender_id: pro, content: `Sí, puedo. Mi precio: desde ${f.precio_orientativo} €.${nota}`,
+    });
+    if (error) { console.error('[particular-comparativa] mensaje', error); continue; }
+    await admin.from('conversations').update({ last_message_at: new Date().toISOString() }).eq('id', conv);
+  }
 }
 
 // Correo al particular con las tarjetas de los que pueden ir. Premium arriba.
@@ -187,6 +253,8 @@ async function enviarCorreo(
     });
   }
   if (!tarjetas.length) return false;
+  // El chat se abre antes del correo: el botón "Ver mis conversaciones" ya los muestra.
+  await escribirOfertasEnChat(admin, u, disp, convDe);
 
   const r = await fetch(`${url}/functions/v1/send-email`, {
     method: 'POST',

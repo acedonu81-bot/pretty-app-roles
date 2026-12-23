@@ -1670,9 +1670,12 @@ export type Database = {
           is_premium: boolean | null
           is_primary: boolean
           is_public: boolean
+          alta_de_pago: boolean
+          oculta_por_pago: boolean
           is_seed: boolean
           is_seed_profile: boolean
           is_verified: boolean | null
+          rey_directo: boolean | null
           languages: string[] | null
           marketing_consent: boolean
           marketing_consent_asked_at: string | null
@@ -1685,6 +1688,9 @@ export type Database = {
           payment_days_max: number | null
           phone: string | null
           photo_url: string | null
+          ficha3d_foto: string | null
+          ficha3d_off: boolean
+          ficha3d_url: string | null
           portfolio_urls: string[] | null
           price_per_event: number | null
           price_per_hour: number | null
@@ -1764,9 +1770,12 @@ export type Database = {
           is_premium?: boolean | null
           is_primary?: boolean
           is_public?: boolean
+          alta_de_pago?: boolean
+          oculta_por_pago?: boolean
           is_seed?: boolean
           is_seed_profile?: boolean
           is_verified?: boolean | null
+          rey_directo?: boolean | null
           languages?: string[] | null
           marketing_consent?: boolean
           marketing_consent_asked_at?: string | null
@@ -1779,6 +1788,9 @@ export type Database = {
           payment_days_max?: number | null
           phone?: string | null
           photo_url?: string | null
+          ficha3d_foto?: string | null
+          ficha3d_off?: boolean
+          ficha3d_url?: string | null
           portfolio_urls?: string[] | null
           price_per_event?: number | null
           price_per_hour?: number | null
@@ -1858,9 +1870,12 @@ export type Database = {
           is_premium?: boolean | null
           is_primary?: boolean
           is_public?: boolean
+          alta_de_pago?: boolean
+          oculta_por_pago?: boolean
           is_seed?: boolean
           is_seed_profile?: boolean
           is_verified?: boolean | null
+          rey_directo?: boolean | null
           languages?: string[] | null
           marketing_consent?: boolean
           marketing_consent_asked_at?: string | null
@@ -1873,6 +1888,9 @@ export type Database = {
           payment_days_max?: number | null
           phone?: string | null
           photo_url?: string | null
+          ficha3d_foto?: string | null
+          ficha3d_off?: boolean
+          ficha3d_url?: string | null
           portfolio_urls?: string[] | null
           price_per_event?: number | null
           price_per_hour?: number | null

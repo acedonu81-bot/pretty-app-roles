@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ChevronRight, Heart, MessageCircle, Pin } from 'lucide-react';
+import FalloCarga from '@/components/FalloCarga';
+import { ChevronRight, Heart, MessageCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import FooterPublic from '@/components/FooterPublic';
@@ -24,7 +25,7 @@ type Publico = Pick<Comunicado, 'id' | 'titulo' | 'cuerpo' | 'imagen_url' | 'vid
 interface Contadores { comunicado_id: string; likes: number; comentarios: number; votos: number[] | null }
 
 const db = supabase as unknown as {
-  from: (t: string) => { select: (c: string) => { eq: (k: string, v: boolean) => { order: (c: string, o: { ascending: boolean }) => { limit: (n: number) => Promise<{ data: unknown[] | null }> } } } };
+  from: (t: string) => { select: (c: string) => { eq: (k: string, v: boolean) => { order: (c: string, o: { ascending: boolean }) => { limit: (n: number) => Promise<{ data: unknown[] | null; error: unknown }> } } } };
   rpc: (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown[] | null }>;
 };
 
@@ -71,13 +72,15 @@ function Invitacion({ id }: { id?: string }) {
 export default function Novedades() {
   const { slug } = useParams<{ slug?: string }>();
   const [lista, setLista] = useState<Publico[] | null>(null);
+  const [fallo, setFallo] = useState(false);
   const [cuentas, setCuentas] = useState<Record<string, Contadores>>({});
 
   useEffect(() => {
     db.from('comunicados')
       .select('id, titulo, cuerpo, imagen_url, video_url, cta_texto, cta_url, categoria, tipo, fijado, created_at, comentarios_on, encuesta_pregunta, encuesta_opciones, encuesta_cierra_at')
       .eq('publico', true).order('created_at', { ascending: false }).limit(200)
-      .then(async ({ data }) => {
+      .then(async ({ data, error }) => {
+        if (error) { setFallo(true); return; }
         const filas = ordenarComunicados((data ?? []) as Publico[]);
         setLista(filas);
         if (filas.length) {
@@ -89,6 +92,7 @@ export default function Novedades() {
       });
   }, []);
 
+  if (fallo) return <FalloCarga que="las novedades" />;
   if (lista === null) return <div className="min-h-screen" style={{ background: '#FFFDF7' }} />;
 
   // ── Detalle ──────────────────────────────────────────────────────────────

@@ -13,9 +13,12 @@ export interface PuestoPodio {
   portada: string | null;
 }
 
+// El último podio visto: al volver de una ficha la lista sale ya en su orden y no da un salto.
+let ultimo: PuestoPodio[] = [];
+
 /** Los 3 sets más escuchados de los últimos 30 días (podio_sets). */
 export const usePodioSets = () => {
-  const [podio, setPodio] = useState<PuestoPodio[]>([]);
+  const [podio, setPodio] = useState<PuestoPodio[]>(ultimo);
 
   useEffect(() => {
     let cancelado = false;
@@ -26,12 +29,13 @@ export const usePodioSets = () => {
         .select('set_url, titulo, portada_url').in('set_url', data.map(p => p.set_url));
       if (cancelado) return;
       const porUrl = new Map((fichas ?? []).map(f => [f.set_url, f]));
-      setPodio(data.map(p => ({
+      ultimo = data.map(p => ({
         ...p,
         puesto: p.puesto as 1 | 2 | 3,
         titulo: porUrl.get(p.set_url)?.titulo ?? null,
         portada: porUrl.get(p.set_url)?.portada_url ?? null,
-      })));
+      }));
+      setPodio(ultimo);
     })();
     return () => { cancelado = true; };
   }, []);

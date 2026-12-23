@@ -43,7 +43,7 @@ const GUIDES_BY_ROLE: Record<string, Guide[]> = {
     { title: 'Cómo empezar a pinchar en eventos', desc: 'Precios reales de DJs de XPEAK y primeros pasos.', href: '/blog/como-empezar-dj-eventos-principiante' },
     { title: 'Cómo conseguir bolos como DJ', desc: 'De dónde salen los bolos y cómo encadenarlos.', href: '/blog/trabajo-de-dj-en-espana' },
     { title: 'Cuánto cobra un DJ en España', desc: 'Tarifas reales por tipo de evento y zona.', href: '/blog/cuanto-cobra-un-dj-en-espana' },
-    { title: 'Calculadora de tarifa DJ', desc: 'Calcula tu caché según horas, desplazamiento y equipo.', href: '/blog/calculadora-tarifa-dj' },
+    { title: 'Calculadora de tarifa DJ', desc: 'Calcula tu caché según horas, desplazamiento y equipo.', href: '/blog/cuanto-cobra-un-dj-en-espana#calculadora' },
     { title: 'Qué debe incluir un contrato de DJ', desc: 'Las cláusulas que evitan el bolo que no te pagan.', href: '/blog/contrato-dj-que-debe-incluir' },
     { title: 'Código de buenas prácticas del DJ', desc: 'Las 9 normas de conducta profesional, con fuentes de AEDYP y asociaciones internacionales.', href: '/blog/codigo-buenas-practicas-dj' },
   ],
@@ -113,7 +113,7 @@ const GUIDES_BY_ROLE: Record<string, Guide[]> = {
 // Herramientas de XPEAK válidas para cualquier oficio.
 const UNIVERSAL_TOOLS: { icon: typeof FileText; title: string; desc: string; href: string }[] = [
   { icon: FileText, title: 'Plantilla de contrato', desc: 'Contrato de prestación de servicios listo para rellenar y firmar.', href: '/plantilla-contrato-dj' },
-  { icon: Calculator, title: 'Calculadora de tarifa', desc: 'Pon precio a tu trabajo con horas, desplazamiento y equipo.', href: '/blog/calculadora-tarifa-dj' },
+  { icon: Calculator, title: 'Calculadora de tarifa', desc: 'Pon precio a tu trabajo con horas, desplazamiento y equipo.', href: '/blog/cuanto-cobra-un-dj-en-espana#calculadora' },
   { icon: BookOpen, title: 'Todas las guías del sector', desc: 'El blog completo de XPEAK: precios, contratos y captación.', href: '/blog' },
 ];
 

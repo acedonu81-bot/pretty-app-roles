@@ -33,9 +33,23 @@ self.addEventListener('push', e => {
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  const u = e.notification.data?.url ?? '/dashboard';
-  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(c => {
-    const w = c.find(x => x.url.includes(self.location.origin));
-    if (w) { w.focus(); w.navigate(u); } else self.clients.openWindow(u);
-  }));
+  // Dirección absoluta y del propio sitio: una relativa o ajena no debe llevar a ningún otro lado.
+  let destino;
+  try {
+    const u = new URL(e.notification.data?.url ?? '/dashboard', self.location.origin);
+    destino = u.origin === self.location.origin ? u.href : self.location.origin + '/dashboard';
+  } catch { destino = self.location.origin + '/dashboard'; }
+  e.waitUntil((async () => {
+    const abiertas = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const w = abiertas.find(x => x.url.startsWith(self.location.origin));
+    if (w) {
+      // navigate() falla en algunos navegadores (iPhone) y en pestañas que el SW aún no controla:
+      // en ese caso se abre la dirección en una ventana nueva en vez de no hacer nada.
+      try {
+        await w.focus();
+        if (typeof w.navigate === 'function') { await w.navigate(destino); return; }
+      } catch { /* sigue abajo */ }
+    }
+    await self.clients.openWindow(destino);
+  })());
 });

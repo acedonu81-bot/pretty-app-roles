@@ -211,6 +211,31 @@ function referrerHost(): string {
   }
 }
 
+/** ¿Esta visita no se cuenta? (bots, localhost y navegadores marcados con ?interno=1). */
+export function esVisitaNoContable(): boolean {
+  return esBot();
+}
+
+/**
+ * Como logEvent, pero con keepalive: la petición sale aunque se esté cerrando la
+ * página (14 dic 2026, medir cuánto aguanta quien llega de un anuncio). Sin sesión.
+ */
+export function logEventAlSalir(detalle: string, path: string = location.pathname) {
+  if (esBot()) return;
+  try {
+    const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+    void fetch(`${import.meta.env.VITE_SUPABASE_URL}/rest/v1/rpc/log_analytics_event`, {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json', apikey: key, Authorization: `Bearer ${key}` },
+      body: JSON.stringify({
+        p_event_name: 'cta_click', p_path: path, p_referrer: referrerHost(),
+        p_device: deviceType(), p_session_id: sessionId(), p_detalle: detalle,
+      }),
+    }).catch(() => {});
+  } catch { /* la analítica nunca rompe la página */ }
+}
+
 /**
  * Registra un evento en la analítica propia. Nunca lanza ni bloquea: si la
  * llamada falla (sin red, función no desplegada, RLS), la app sigue igual —
@@ -276,7 +301,13 @@ export function logPageView(path: string = location.pathname, search: string = l
   // de /contratar-dj: es la única forma de saber qué estilos se buscan, porque
   // log_analytics_event solo admite una lista cerrada de event_name.
   const genero = path.startsWith('/directorio/') ? new URLSearchParams(search).get('genero') : null;
-  const detalle = path === '/auth' && search ? search.replace(/^\?/, '') : genero ? `genero=${genero}` : undefined;
+  // Enlaces marcados con utm_source (perfil de Wallapop, pies de correo…): se
+  // guarda de dónde vienen; desde una app no suele llegar referrer (13 dic 2026).
+  const q = new URLSearchParams(search);
+  const origen = [q.get('utm_source'), q.get('utm_medium')].filter(Boolean).join('/').slice(0, 60);
+  const detalle = path === '/auth' && search ? search.replace(/^\?/, '')
+    : genero ? `genero=${genero}`
+    : q.get('utm_source') ? `origen=${origen}` : undefined;
   void logEvent('page_view', path, detalle);
   void registrarRegionSesion();
 }
@@ -301,7 +332,9 @@ async function registrarRegionSesion() {
       rpc: (fn: string, args: Record<string, unknown>) => Promise<{ error: { message: string } | null }>;
     };
     // Huella diaria del aparato (sin IP): une las pestañas de una misma persona en "Online ahora".
-    if (visitante) void sb.rpc('registrar_visitante_sesion', { p_session_id: sessionId(), p_visitante: visitante });
+    // Con await: el cliente de Supabase no envía nada hasta que se espera la respuesta.
+    // Con "void" no se guardó ni una huella del 30 nov al 13 dic.
+    if (visitante) await sb.rpc('registrar_visitante_sesion', { p_session_id: sessionId(), p_visitante: visitante });
     if (!region) return;
     const res = await sb.rpc('registrar_region_sesion', { p_session_id: sessionId(), p_region: region });
     if (!res.error) sessionStorage.setItem(REGION_KEY, '1');

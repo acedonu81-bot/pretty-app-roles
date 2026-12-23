@@ -24,6 +24,7 @@ import NuevoEnXpeak from '@/components/dashboard/views/NuevoEnXpeak';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 import { supabase } from '@/integrations/supabase/client';
 import { expandRole, PHOTO_GATE_OR } from '@/lib/constants';
+import BotonComunidad from '@/components/tablon/BotonComunidad';
 interface Props {
   onNavigate?: (view: string) => void;
 }
@@ -241,7 +242,11 @@ const ExplorarView = ({ onNavigate }: Props) => {
   return (
   <div className="mx-auto w-full max-w-6xl xl:max-w-7xl px-3 py-4 sm:px-4 sm:py-6">
     <header className="mb-5 sm:mb-7">
-      <h1 className="text-xl sm:text-2xl font-bold" style={{ color: '#0a0908' }}>Explorar XPEAK</h1>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <h1 className="text-xl sm:text-2xl font-bold" style={{ color: '#0a0908' }}>Explorar XPEAK</h1>
+        <span aria-hidden="true" className="hidden sm:block w-px h-8" style={{ background: 'rgba(10,9,8,0.2)' }} />
+        <BotonComunidad onNavigate={onNavigate} />
+      </div>
       <p className="mt-1 text-sm" style={{ color: 'rgba(10,9,8,0.6)' }}>
         Todos los profesionales de la plataforma. Toca una categoría para ver quién hay.
       </p>

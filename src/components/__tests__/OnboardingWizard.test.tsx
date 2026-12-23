@@ -5,12 +5,12 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 // preguntar el oficio que ya se eligió al registrarse y se puede dejar para
 // después desde el primer paso (antes tapaba todo el panel sin salida).
 
-const estado = { role: 'pending', loading: false, zone: 'España' };
+const estado = { role: 'pending', loading: false, zone: 'España', tier: 'free' };
 const updateField = vi.fn(async (_campos: Record<string, unknown>) => true);
 
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }));
 vi.mock('@/hooks/useProfile', () => ({
-  useProfile: () => ({ role: estado.role, loading: estado.loading, zone: estado.zone, updateField, photo_url: null }),
+  useProfile: () => ({ role: estado.role, loading: estado.loading, zone: estado.zone, subscription_tier: estado.tier, updateField, photo_url: null }),
 }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { storage: { from: () => ({ upload: vi.fn(), getPublicUrl: () => ({ data: { publicUrl: '' } }) }) }, from: () => ({}) },
@@ -28,7 +28,7 @@ const montar = (onClose = vi.fn()) => {
 describe('OnboardingWizard', () => {
   beforeEach(() => {
     updateField.mockClear();
-    estado.role = 'pending'; estado.loading = false; estado.zone = 'España';
+    estado.role = 'pending'; estado.loading = false; estado.zone = 'España'; estado.tier = 'free';
     localStorage.clear();
     window.history.replaceState({}, '', '/dashboard');
   });
@@ -41,8 +41,45 @@ describe('OnboardingWizard', () => {
     expect(localStorage.getItem('xpeak_onboarded_u1')).toBe('1');
   });
 
-  it('con oficio guardado salta a foto y ciudad, y sigue la salida', async () => {
+  it('DJ o disco móvil de Madrid no tienen "Lo haré después" (16 dic 2026)', async () => {
     estado.role = 'dj';
+    estado.zone = 'Madrid';
+    montar();
+    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    expect(screen.queryByRole('button', { name: 'Lo haré después' })).toBeNull();
+    expect(screen.getByPlaceholderText('+34 600 000 000')).toBeTruthy();
+    estado.zone = 'España';
+  });
+
+  it('DJ de Barcelona tampoco: elige plan y se le dice su ciudad (20 dic 2026)', async () => {
+    estado.role = 'dj';
+    estado.zone = 'Barcelona';
+    montar();
+    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    expect(screen.queryByRole('button', { name: 'Lo haré después' })).toBeNull();
+    expect(screen.getByPlaceholderText('+34 600 000 000')).toBeTruthy();
+    expect(screen.getByText(/Elige tu plan/)).toBeTruthy();
+    estado.zone = 'España';
+  });
+
+  it('con plan ya no se le piden ni planes ni teléfono', async () => {
+    estado.role = 'dj'; estado.zone = 'Madrid'; estado.tier = 'starter';
+    montar();
+    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    expect(screen.queryByText(/Elige tu plan/)).toBeNull();
+    expect(screen.queryByPlaceholderText('+34 600 000 000')).toBeNull();
+  });
+
+  it('si vuelve sin pagar se le dice, y solo puede cerrar sesión', async () => {
+    estado.role = 'disco-movil'; estado.zone = 'Barcelona';
+    render(<OnboardingWizard onClose={() => {}} onNavigate={() => {}} pagoCancelado />);
+    await screen.findByText(/No has completado el pago/, {}, { timeout: 3000 });
+    expect(screen.queryByRole('button', { name: 'Lo haré después' })).toBeNull();
+    expect(screen.getByRole('button', { name: /cerrar sesión/ })).toBeTruthy();
+  });
+
+  it('con oficio guardado salta a foto y ciudad, y sigue la salida', async () => {
+    estado.role = 'mago';
     const onClose = montar();
     expect(await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 })).toBeTruthy();
     await waitFor(() => expect(screen.queryByText('¿Cuál es tu perfil?')).toBeNull());

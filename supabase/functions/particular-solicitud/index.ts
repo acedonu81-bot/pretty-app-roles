@@ -1,10 +1,11 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { ocultarContacto } from '../_shared/ocultarContacto.ts';
 import { comprobarEmail } from '../_shared/comprobarEmail.ts';
 import { leerEstilos, nivelEstilo, VARIADA } from '../_shared/musicaSolicitud.ts';
-import { claveLugar, elegirDestinatarios, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, type Coords } from '../_shared/repartoCercania.ts';
+import { claveLugar,elegirDestinatarios, esDeLaZona, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, type Coords } from '../_shared/repartoCercania.ts';
 import { firmarAcceso } from '../_shared/accesoParticular.ts';
-import { MAX_ACTIVOS, MAX_SUPLENTES, VENTAJA_PREMIUM_MS, planReparto } from '../_shared/repartoEscalonado.ts';
+import { MAX_ACTIVOS, MAX_SIN_CONFIRMAR, MAX_SUPLENTES, VENTAJA_PREMIUM_MS, planReparto } from '../_shared/repartoEscalonado.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -68,12 +69,14 @@ const MAX_ESCAPARATE = 3;
 const OFERTA_PEQUENA = 5;
 const MAX_FILAS_POR_EMAIL_DIA = 30;
 const MAX_FILAS_GLOBAL_HORA = 150;
+// Envíos directos (sin confirmar el correo): tope más bajo, cada uno avisa a profesionales.
+const MAX_DIRECTOS_SIN_CONFIRMAR_HORA = 45;
 
 const limpio = (v: unknown, max: number) => String(v ?? '').replace(/<[^>]*>/g, '').trim().slice(0, max);
 
 type Perfil = {
   user_id: string; display_name: string; role: string; roles?: string[] | null; zone: string | null; region: string | null;
-  city_ref: string | null; is_seed: boolean | null; is_seed_profile: boolean | null;
+  city_ref: string | null; is_seed: boolean | null; is_seed_profile: boolean | null; viaja_fuera?: boolean | null;
   genres?: string[] | null;
   subscription_tier?: string | null;
 };
@@ -91,6 +94,10 @@ type Datos = {
   // Dónde quiere los presupuestos (4 dic 2026). Con WhatsApp el teléfono es
   // obligatorio; mientras Meta no apruebe la plantilla, Daniel le escribe a mano.
   canal?: 'whatsapp' | 'email';
+  // Solicitud directa (10 dic 2026): user_id del único profesional que la recibe.
+  profesional?: string;
+  // Anuncio de donde viene la visita (21 dic 2026), p. ej. meta|xpeak_madrid|reel. Solo lo ve XPEAK.
+  origen?: string;
 };
 
 // Misma regla que src/lib/telefonoSolicitud.ts (Deno no importa de src/).
@@ -203,6 +210,9 @@ const enviar = (type: string, data: Record<string, unknown>) =>
     body: JSON.stringify({ type, data }),
   }).catch(err => console.warn('[particular-solicitud] email', type, err));
 
+// Sin corchetes en el texto libre: movimiento_apunte saca el oficio del último [..] de la descripción.
+const sinCorchetes = (t: string) => t.replace(/[\[\]]/g, '');
+
 // deno-lint-ignore no-explicit-any
 async function limites(admin: any, email: string): Promise<Response | null> {
   const hace1h = new Date(Date.now() - 3600_000).toISOString();
@@ -228,6 +238,7 @@ serve(async (req) => {
     if (body.confirmar) {
       const d = await leerToken(String(body.confirmar));
       if (!d) return json({ error: 'El enlace ha caducado o no es válido. Vuelve a enviar la solicitud desde xpeak.es.' }, 400);
+      if (d.profesional) return await enviarDirecta(admin, d);
       // Pulsar dos veces no reparte dos veces.
       const { count: ya } = await admin.from('flash_bookings').select('id', { count: 'exact', head: true })
         .eq('requester_contact', d.email).eq('source', 'particular').gte('created_at', new Date(d.iat).toISOString());
@@ -258,8 +269,18 @@ serve(async (req) => {
       musica: leerEstilos(body.musica).join('|'),
       budget: limpio(body.budget, 40),
       message: limpio(body.message, 600),
+      origen: limpio(body.origen, 80).replace(/[^a-zA-Z0-9_.|-]/g, '') || undefined,
       iat: Date.now(),
     };
+
+    // Solicitud directa desde el perfil o la tarjeta del directorio: solo a ese profesional.
+    let directo: Directo | null = null;
+    if (body.profesional_id) {
+      directo = await profesionalDirecto(admin, limpio(body.profesional_id, 40));
+      if (!directo) return json({ error: 'Este profesional no puede recibir solicitudes ahora mismo. Pide presupuesto a otros en xpeak.es/directorio' }, 400);
+      d.profesional = directo.user_id;
+      if (!d.service) d.service = directo.role;
+    }
 
     if (d.name.length < 2 || !d.service) return json({ error: 'Faltan datos' }, 400);
     // Sin todos los datos no se manda nada a nadie (20 oct 2026): tampoco con texto de
@@ -303,14 +324,38 @@ serve(async (req) => {
       .eq('type', 'particular_confirmar').eq('to_email', d.email).gte('sent_at', new Date(Date.now() - 3600_000).toISOString());
     if ((confirmaciones ?? 0) >= 5) return json({ error: 'Ya te hemos mandado el email de confirmación, míralo en tu correo (también en spam)' }, 429);
 
+    // 14 dic 2026: sin paso por el correo (se perdía 1 de cada 4). Solo si el correo no
+    // tiene cuenta: con cuenta, cualquiera que lo supiera podría escribir en su nombre,
+    // así que ahí se sigue pidiendo confirmar. Nunca se devuelve el enlace de acceso.
+    // El tope se mira antes de crear la cuenta, y cuenta las dos vías: filas del
+    // reparto y mensajes directos a un profesional (estos no escriben en flash_bookings).
+    const desde = new Date(Date.now() - 3600_000).toISOString();
+    const [{ count: filas }, { count: directos }] = await Promise.all([
+      admin.from('flash_bookings').select('id', { count: 'exact', head: true }).eq('source', 'particular').not('professional_name', 'like', 'Directa a %').gte('created_at', desde),
+      admin.from('messages').select('id', { count: 'exact', head: true }).like('content', `${PREFIJO_DIRECTA}%`).gte('created_at', desde),
+    ]);
+    if ((filas ?? 0) + (directos ?? 0) < MAX_DIRECTOS_SIN_CONFIRMAR_HORA && await esCorreoNuevo(admin, d)) {
+      return directo ? await enviarDirecta(admin, d, true) : await repartir(admin, d, true);
+    }
     const url = `https://xpeak.es/solicitud-confirmada?t=${await firmar(d)}`;
-    await enviar('particular_confirmar', { name: d.name, email: d.email, oficio: d.service, fecha: d.date, ciudad: d.location, url });
+    await enviar('particular_confirmar', { name: d.name, email: d.email, oficio: d.service, fecha: d.date, ciudad: d.location, url, profesional: directo?.display_name });
     return json({ ok: true, verificar: true });
   } catch (err) {
     console.error('[particular-solicitud]', err);
     return json({ error: 'No se pudo registrar la solicitud' }, 500);
   }
 });
+
+// Crea la cuenta si no existía y dice si era nueva. Un fallo al crearla cuenta como
+// "no es nueva": se pide confirmar, como antes.
+// deno-lint-ignore no-explicit-any
+async function esCorreoNuevo(admin: any, d: Datos): Promise<boolean> {
+  const { data } = await admin.auth.admin.createUser({
+    email: d.email, email_confirm: true,
+    user_metadata: { display_name: d.name, particular: 'true', role: 'pending' },
+  });
+  return !!data?.user;
+}
 
 // Proporción de solicitudes que cada profesional ha contestado en 90 días
 // (response_bucket está vacío en casi todos). Sin historial (menos de 2) = 0,5.
@@ -382,34 +427,60 @@ async function avisarSinPrioridad(admin: any, uid: string, servicio: string, lug
   } catch (e) { console.warn('[particular-solicitud] aviso de prioridad', uid, e); }
 }
 
+// Cuenta del particular, confirmada y sin contraseña. Como ya ha demostrado
+// que el email es suyo (pulsó el enlace), si ya tenía cuenta se usa esa.
+// null = no se pudo crear (error 500 para quien llama).
 // deno-lint-ignore no-explicit-any
-async function repartir(admin: any, d: Datos): Promise<Response> {
-  const { name, email, eventType, service, date, location, budget, message } = d;
-
-  // Cuenta del particular, confirmada y sin contraseña. Como ya ha demostrado
-  // que el email es suyo (pulsó el enlace), si ya tenía cuenta se usa esa.
+async function cuentaParticular(admin: any, d: Datos): Promise<{ userId: string | null; telefono: string | null } | null> {
   let userId: string | null = null;
   const creado = await admin.auth.admin.createUser({
-    email, email_confirm: true,
-    user_metadata: { display_name: name, particular: 'true', role: 'pending' },
+    email: d.email, email_confirm: true,
+    user_metadata: { display_name: d.name, particular: 'true', role: 'pending' },
   });
   if (creado.data?.user) userId = creado.data.user.id;
   else if (/already|registered|exists/i.test(creado.error?.message ?? '')) {
-    const { data: link } = await admin.auth.admin.generateLink({ type: 'magiclink', email });
+    const { data: link } = await admin.auth.admin.generateLink({ type: 'magiclink', email: d.email });
     userId = link?.user?.id ?? null;
   } else {
     console.error('[particular-solicitud] createUser:', creado.error);
-    return json({ error: 'No se pudo registrar la solicitud' }, 500);
+    return null;
   }
   // Teléfono opcional: se guarda en la tabla privada (solo lo lee el dueño y el admin) y
   // solo si esa cuenta no tenía ya uno. Un fallo aquí nunca debe tumbar la solicitud.
   const telefono = d.telefono ? await descifrar(d.telefono) : null;
+  // Pidió que se le conteste por WhatsApp (16 dic 2026): lo que diga el profesional le llega
+  // por ahí (send-push → enviarWhatsApp). Elegirlo en el formulario es su consentimiento.
+  if (userId && telefono && d.canal === 'whatsapp') {
+    try {
+      // Nunca se pisa un WhatsApp ya guardado ni se toca una cuenta de profesional: el formulario
+      // lo puede mandar cualquiera con el correo de otro. Solo cuentas de particular sin número.
+      const [{ data: perfil }, { data: previo }] = await Promise.all([
+        admin.from('profiles').select('role').eq('user_id', userId).maybeSingle(),
+        admin.from('alert_preferences').select('whatsapp_phone').eq('user_id', userId).maybeSingle(),
+      ]);
+      if ((perfil?.role === 'pending' || perfil?.role === 'particular') && !previo?.whatsapp_phone) {
+        await admin.from('alert_preferences').upsert(
+          { user_id: userId, whatsapp_phone: telefono, whatsapp_activo: true, whatsapp_optin_at: new Date().toISOString() },
+          { onConflict: 'user_id' });
+      }
+    } catch (e) { console.warn('[particular-solicitud] opt-in WhatsApp no guardado', e); }
+  }
   if (userId && telefono) {
     try {
       const { data: previo } = await admin.from('profile_private_data').select('phone').eq('user_id', userId).maybeSingle();
       if (!previo?.phone) await admin.from('profile_private_data').upsert({ user_id: userId, phone: telefono }, { onConflict: 'user_id' });
     } catch (e) { console.warn('[particular-solicitud] teléfono no guardado', e); }
   }
+  return { userId, telefono };
+}
+
+// deno-lint-ignore no-explicit-any
+async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Response> {
+  const { name, email, eventType, service, date, location, budget, message } = d;
+
+  const cuenta = await cuentaParticular(admin, d);
+  if (!cuenta) return json({ error: 'No se pudo registrar la solicitud' }, 500);
+  const { userId, telefono } = cuenta;
   // Profesionales del oficio.
   const roles = ROLES_POR_SERVICIO[service] ?? [];
   let destinatarios: { user_id: string; display_name: string; role: string }[] = [];
@@ -419,13 +490,13 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
   // Premium de la zona que va al final por no contestar: se le avisa (3 dic 2026).
   let sinPrioridad: string[] = [];
   // Reparto escalonado (4 dic 2026, ficha XDS 77,0): los que esperan su turno de
-  // los 30 min y los suplentes del relevo van a reparto_cola.
+  // detrás del Premium y los suplentes del relevo van a reparto_cola.
   type EnCola = { user_id: string; display_name: string; role: string; tipo: 'diferido' | 'suplente'; orden: number; escaparate: boolean };
   let cola: EnCola[] = [];
   const escalonado = await interruptor(admin, 'reparto_premium_relevo');
   if (roles.length && userId) {
     const { data: perfiles } = await admin.from('profiles')
-      .select('user_id, display_name, role, roles, zone, region, city_ref, is_seed, is_seed_profile, genres, subscription_tier')
+      .select('user_id, display_name, role, roles, zone, region, city_ref, is_seed, is_seed_profile, genres, subscription_tier, viaja_fuera')
       .eq('validation_status', 'approved')
       // Oficio principal o cualquiera de su lista (antes solo el principal, 3 dic 2026).
       .or(filtroOficios(roles));
@@ -470,25 +541,29 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
       ritmo: ritmo.get(p.user_id) ?? 0.5,
       ignora: ignora.has(p.user_id),
       azar: Math.random(),
+      // 15 dic 2026: los food trucks viajan mucho; no se les filtra por distancia (Daniel).
+      // Siguen detrás de los de la zona: solo ocupan los huecos que queden.
+      viajaFuera: !!p.viaja_fuera || oficioPedido(p, roles) === 'food-truck',
     }));
     // MAX_ACTIVOS que pueden contestar (+ suplentes) + hasta MAX_ESCAPARATE sin plan que la ven
     // (para que se suscriban) sin quitarle sitio al cliente.
     const conPlan = elegirDestinatarios(cands.filter(c => !sinPlan.has(c.user_id)), lugar, MAX_ACTIVOS + MAX_SUPLENTES);
-    const vitrina = elegirDestinatarios(cands.filter(c => sinPlan.has(c.user_id)), lugar, MAX_ESCAPARATE);
+    const vitrina = sinConfirmar ? [] : elegirDestinatarios(cands.filter(c => sinPlan.has(c.user_id)), lugar, MAX_ESCAPARATE);
     // Premium con ventaja = Premium que no ha perdido la prioridad por no contestar.
-    const conVentaja = new Set(cands.filter(c => c.premium && !c.ignora).map(c => c.user_id));
-    const plan = planReparto(conPlan.map(e => ({ user_id: e.user_id, premium: conVentaja.has(e.user_id) })), escalonado);
+    const conVentaja = new Set(cands.filter(c => c.premium && !c.ignora && esDeLaZona(c, lugar)).map(c => c.user_id));
+    const plan = planReparto(conPlan.map(e => ({ user_id: e.user_id, premium: conVentaja.has(e.user_id) })), escalonado,
+      sinConfirmar ? MAX_SIN_CONFIRMAR : MAX_ACTIVOS);
     const elegidos = [...plan.ahora.map(user_id => ({ user_id })), ...(plan.diferidos.length ? [] : vitrina)];
     // Con muy poca oferta del oficio y sin nadie cerca, a todos: el profesional decide si puede ir.
     const porId = new Map(candidatos.map(p => [p.user_id, p]));
     const finales = elegidos.length ? elegidos.map(e => porId.get(e.user_id)!)
-      : (!estilos.length && candidatos.length <= OFERTA_PEQUENA ? candidatos : []);
+      : (!estilos.length && candidatos.length <= OFERTA_PEQUENA ? candidatos.slice(0, sinConfirmar ? MAX_SIN_CONFIRMAR : OFERTA_PEQUENA) : []);
     // Con el oficio pedido: un DJ que también es disco móvil recibe la fila como
     // disco-movil, que es lo que cuentan Movimiento y "Me apunto" por oficio.
     const comoDest = (p: Perfil) => ({ user_id: p.user_id, display_name: p.display_name, role: oficioPedido(p, roles) ?? p.role });
     destinatarios = finales.map(comoDest);
     if (elegidos.length) {
-      // Con Premium, los sin plan (que solo la ven) también esperan los 30 min.
+      // Con Premium, los sin plan (que solo la ven) también esperan.
       const diferidos = plan.diferidos.length ? [...plan.diferidos, ...vitrina.map(v => v.user_id)] : [];
       cola = [
         ...diferidos.map((id, i) => ({ ...comoDest(porId.get(id)!), tipo: 'diferido' as const, orden: i, escaparate: sinPlan.has(id) })),
@@ -497,10 +572,13 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
     }
     escaparate = sinPlan;
     sinPrioridad = premiumSinPrioridad(cands.filter(c => !sinPlan.has(c.user_id)), lugar);
-    premiumIds = new Set(finales.filter(p => esPremium(p.subscription_tier)).map(p => p.user_id));
+    premiumIds = new Set(finales.filter(p => esPremium(p.subscription_tier) && cands.some(c => c.user_id === p.user_id && esDeLaZona(c, lugar))).map(p => p.user_id));
   }
 
-  const extras = [budget && `Presupuesto: ${budget}`, message].filter(Boolean).join(' · ');
+  // 15 dic 2026: el contacto que el cliente escribe en el mensaje no sale a los profesionales
+  // (descripción tapada) hasta que dicen "puedo": el original va a solicitud_texto_completo.
+  const extrasCompleto = [budget && `Presupuesto: ${budget}`, message].filter(Boolean).join(' · ');
+  const extras = sinCorchetes([budget && `Presupuesto: ${budget}`, message && ocultarContacto(message)].filter(Boolean).join(' · '));
   const faltan = !date || location.length < 3;
   const detalle = (d.personas && d.horario ? `[Personas: ${d.personas}] [Horario: ${d.horario}] ` : '')
     + (d.musica ? `[Música: ${d.musica.split('|').join(', ')}] ` : '');
@@ -508,19 +586,29 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
     + (extras ? ` ${extras}.` : '')
     + (faltan ? ' Falta ' + [!date && 'la fecha', !location && 'el lugar'].filter(Boolean).join(' y ') + ': escríbele para concretarlo.' : '');
 
+  const descripcionCompleta = detalle + `Cliente particular que busca ${service.toLowerCase()} para un evento de tipo ${eventType}.`
+    + (extrasCompleto ? ` ${extrasCompleto}.` : '')
+    + (faltan ? ' Falta ' + [!date && 'la fecha', !location && 'el lugar'].filter(Boolean).join(' y ') + ': escríbele para concretarlo.' : '');
+
   const base = {
     requester_name: name, requester_contact: email,
     event_date: date || 'Por confirmar', event_location: location,
-    status: 'pending', created_by: userId, source: 'particular',
+    status: 'pending', created_by: userId, source: 'particular', origen: d.origen || null,
   };
   const filas = destinatarios.length
     ? destinatarios.map(d => ({ ...base, professional_name: d.display_name, professional_role: d.role, professional_user_id: d.user_id, event_description: descripcion, escaparate: escaparate.has(d.user_id) }))
     // Sin a quién mandarla: lead general para repartir a mano (como antes).
     : [{ ...base, professional_name: `Solicitud particular: ${service}`, professional_role: 'general', professional_user_id: null,
-         event_description: `${detalle}[Particular] [${eventType}] [${service}] ${extras}`.trim() }];
+         event_description: `${detalle}[Particular] [${sinCorchetes(eventType)}] [${sinCorchetes(service)}] ${extras}`.trim() }];
 
   const { error: errIns } = await admin.from('flash_bookings').insert(filas);
   if (errIns) { console.error('[particular-solicitud] insert:', errIns); return json({ error: 'No se pudo registrar la solicitud' }, 500); }
+  if (destinatarios.length && descripcionCompleta !== descripcion) {
+    const { error: errTexto } = await admin.from('solicitud_texto_completo').upsert(
+      { created_by: userId, event_date: base.event_date, event_location: location, texto: descripcionCompleta },
+      { onConflict: 'created_by,event_date,event_location' });
+    if (errTexto) console.error('[particular-solicitud] texto completo:', errTexto);
+  }
   if (cola.length) {
     const enviarEn = new Date(Date.now() + VENTAJA_PREMIUM_MS).toISOString();
     const { error: errCola } = await admin.from('reparto_cola').insert(cola.map(c => ({
@@ -538,12 +626,12 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
     professional_name: `Solicitud particular: ${service}`, professional_role: 'general',
     requester_name: name, requester_contact: email,
     event_date: date || 'Por confirmar', event_location: location,
-    event_description: `[Particular] [${eventType}] [${service}] ${extras}`.trim(),
+    event_description: `[Particular] [${sinCorchetes(eventType)}] [${sinCorchetes(service)}] ${extras}`.trim(),
     agreed_price: null, status: 'pending',
   };
   // Al admin le decimos a quién ha ido (o que a nadie) para saber si moverla.
   const reparto = [...destinatarios.map(p => p.display_name || 'profesional'),
-    ...cola.filter(c => c.tipo === 'diferido').map(c => `${c.display_name || 'profesional'} (a los 30 min)`)];
+    ...cola.filter(c => c.tipo === 'diferido').map(c => `${c.display_name || 'profesional'} (a las 2 h)`)];
   // Su Instagram real (tabla privada redes_profesional, clave de servicio) para pincharlo desde el aviso.
   const redesPorUsuario = new Map<string, string | null>();
   if (destinatarios.length) {
@@ -580,7 +668,156 @@ async function repartir(admin: any, d: Datos): Promise<Response> {
   for (const uid of sinPrioridad) envios.push(avisarSinPrioridad(admin, uid, service, location, recibida.has(uid)));
   await Promise.all(envios);
 
-  return json({ ok: true, enviadas: destinatarios.length, manual: destinatarios.length === 0, servicio: service, acceso: await accesoMensajes(admin, userId) });
+  return json({ ok: true, enviadas: destinatarios.length, manual: destinatarios.length === 0, servicio: service, acceso: sinConfirmar ? null : await accesoMensajes(admin, userId) });
+}
+
+// ── Solicitud directa a UN profesional (10 dic 2026) ─────────────────────────
+// "Escríbele" en un perfil público y "Solicitar presupuesto" en una tarjeta del
+// directorio llevaban al visitante sin cuenta al registro de empresa: 6 sesiones
+// en 30 días, 0 registros. Ahora deja nombre, correo y fecha, confirma por correo
+// y le llega SOLO a ese profesional, como primer mensaje de un chat (igual que el
+// "Escríbele" de quien tiene cuenta). Va por el chat y no como Flash Booking
+// porque el nivel base (74 de 183 profesionales aprobados el 10 dic) no puede contestar
+// "Sí, puedo" a una solicitud, pero sí escribir por el chat. No pasa por el reparto ni por la cola.
+const PERFIL_EJEMPLO = 'ccbceb86-556c-49b0-b09f-d325989e188e';
+// El primer mensaje empieza siempre así: sirve para los límites y para no mandarlo dos veces.
+const PREFIJO_DIRECTA = 'Hola, te escribo desde tu perfil de XPEAK.';
+const MAX_DIRECTAS_DIA = 10;
+const MAX_DIRECTAS_GLOBAL_HORA = 60;
+
+type Directo = { user_id: string; display_name: string; role: string };
+
+// Solo perfiles aprobados y reales de profesional (ni semilla, ni el de ejemplo, ni cuentas sin oficio).
+// deno-lint-ignore no-explicit-any
+async function profesionalDirecto(admin: any, userId: string): Promise<Directo | null> {
+  if (!/^[0-9a-f-]{36}$/i.test(userId)) return null;
+  const { data } = await admin.from('profiles')
+    .select('id, user_id, display_name, role, is_seed, is_seed_profile')
+    .eq('user_id', userId).eq('validation_status', 'approved')
+    .order('is_primary', { ascending: false }).limit(1).maybeSingle();
+  if (!data || data.is_seed || data.is_seed_profile || data.id === PERFIL_EJEMPLO || data.role === 'pending') return null;
+  return { user_id: data.user_id, display_name: String(data.display_name ?? '').trim().slice(0, 60) || 'el profesional', role: data.role };
+}
+
+const fechaCorta = (f: string) => /^\d{4}-\d{2}-\d{2}$/.test(f) ? `${f.slice(8, 10)}/${f.slice(5, 7)}/${f.slice(0, 4)}` : f;
+
+function mensajeDirecto(d: Datos): string {
+  const datos: [string, string | undefined][] = [
+    // 'Presupuesto' = oficio sin nombre para el particular (src/lib/servicioDeRol.ts).
+    ['Busco', d.service === 'Presupuesto' ? undefined : d.service],
+    ['Evento', d.eventType],
+    ['Fecha', fechaCorta(d.date) || 'por confirmar'],
+    ['Lugar', d.location || 'por confirmar'],
+    ['Personas', d.personas],
+    ['Horario', d.horario],
+    ['Música', d.musica ? d.musica.split('|').join(', ') : undefined],
+    ['Presupuesto', d.budget],
+  ];
+  const ficha = datos.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
+  return [`${PREFIJO_DIRECTA} ¿Me puedes dar presupuesto?`, ficha, d.message].filter(Boolean).join('\n\n');
+}
+
+// deno-lint-ignore no-explicit-any
+async function enviarDirecta(admin: any, d: Datos, sinConfirmar = false): Promise<Response> {
+  // Se vuelve a mirar: en las 48 h del enlace el perfil puede haber cambiado.
+  const pro = await profesionalDirecto(admin, d.profesional ?? '');
+  if (!pro) return json({ error: 'Este profesional ya no puede recibir solicitudes. Pide presupuesto a otros en xpeak.es/directorio' }, 400);
+  const cuenta = await cuentaParticular(admin, d);
+  if (!cuenta?.userId) return json({ error: 'No se pudo registrar la solicitud' }, 500);
+  const { userId, telefono } = cuenta;
+  if (userId === pro.user_id) return json({ error: 'Este perfil es tuyo' }, 400);
+
+  const alChat = `/dashboard?view=messages&con=${pro.user_id}&nombre=${encodeURIComponent(pro.display_name)}`;
+  const respuesta = async (ya: boolean) => json({
+    ok: true, ya, enviadas: 1, servicio: d.service, profesional: pro.display_name,
+    acceso: sinConfirmar ? null : await accesoMensajes(admin, userId, alChat),
+  });
+
+  // La clave de servicio se salta la política de messages: el bloqueo (en cualquier
+  // sentido) se respeta aquí.
+  const { count: bloqueo } = await admin.from('blocked_users').select('id', { count: 'exact', head: true })
+    .or(`and(blocker_id.eq.${userId},blocked_id.eq.${pro.user_id}),and(blocker_id.eq.${pro.user_id},blocked_id.eq.${userId})`);
+  if (bloqueo) return json({ error: 'No se puede enviar la solicitud a este profesional. Pide presupuesto a otros en xpeak.es/directorio' }, 400);
+
+  // Mismo orden que src/lib/conversationPair.ts (hay un único chat por pareja).
+  const [a, b] = userId < pro.user_id ? [userId, pro.user_id] : [pro.user_id, userId];
+  const buscar = () => admin.from('conversations').select('id').eq('participant_a', a).eq('participant_b', b).maybeSingle();
+  let { data: conv } = await buscar();
+  // Pulsar dos veces el botón del correo no manda dos mensajes.
+  if (conv) {
+    const { count: ya } = await admin.from('messages').select('id', { count: 'exact', head: true })
+      .eq('conversation_id', conv.id).eq('sender_id', userId).like('content', `${PREFIJO_DIRECTA}%`)
+      .gte('created_at', new Date(d.iat).toISOString());
+    if (ya) return await respuesta(true);
+  }
+  const [{ count: suyas }, { count: todas }] = await Promise.all([
+    admin.from('messages').select('id', { count: 'exact', head: true }).eq('sender_id', userId)
+      .like('content', `${PREFIJO_DIRECTA}%`).gte('created_at', new Date(Date.now() - 86_400_000).toISOString()),
+    admin.from('messages').select('id', { count: 'exact', head: true })
+      .like('content', `${PREFIJO_DIRECTA}%`).gte('created_at', new Date(Date.now() - 3600_000).toISOString()),
+  ]);
+  if ((suyas ?? 0) >= MAX_DIRECTAS_DIA) return json({ error: 'Demasiadas solicitudes hoy, escríbenos a info@xpeak.site' }, 429);
+  if ((todas ?? 0) >= MAX_DIRECTAS_GLOBAL_HORA) return json({ error: 'Ahora mismo no podemos atender más solicitudes, inténtalo en un rato' }, 429);
+
+  if (!conv) {
+    const { data: nueva, error } = await admin.from('conversations').insert({ participant_a: a, participant_b: b }).select('id').single();
+    if (error?.code === '23505') ({ data: conv } = await buscar());
+    else if (error) { console.error('[particular-solicitud] conversación:', error); return json({ error: 'No se pudo registrar la solicitud' }, 500); }
+    else conv = nueva;
+  }
+  if (!conv) return json({ error: 'No se pudo registrar la solicitud' }, 500);
+  // El mensaje lo firma el particular: el profesional lo ve en su chat, con aviso
+  // en la campana y en el móvil (disparadores de messages).
+  const { error: errMsg } = await admin.from('messages').insert({ conversation_id: conv.id, sender_id: userId, content: mensajeDirecto(d) });
+  if (errMsg) { console.error('[particular-solicitud] mensaje:', errMsg); return json({ error: 'No se pudo registrar la solicitud' }, 500); }
+  // Si alguno había borrado ese chat, vuelve a aparecer con el mensaje nuevo.
+  await admin.from('conversations').update({ last_message_at: new Date().toISOString(), deleted_by_a: false, deleted_by_b: false }).eq('id', conv.id);
+
+  // 16 dic 2026: además del chat, queda una fila para que se vea movimiento en "Movimiento
+  // reciente" y los del oficio se puedan apuntar. Va como lead general, sin profesional
+  // asignado (el mismo formato que el reparto sin destinatarios): no entra en el reparto,
+  // la comparativa ni los avisos al profesional. Si falla, la solicitud sigue: ya está en el chat.
+  const extrasFila = sinCorchetes([d.budget && `Presupuesto: ${d.budget}`, d.message && ocultarContacto(d.message)].filter(Boolean).join(' · '));
+  const detalleFila = (d.personas && d.horario ? `[Personas: ${d.personas}] [Horario: ${d.horario}] ` : '')
+    + (d.musica ? `[Música: ${d.musica.split('|').join(', ')}] ` : '');
+  const { error: errFila } = await admin.from('flash_bookings').insert({
+    requester_name: d.name, requester_contact: d.email,
+    event_date: d.date || 'Por confirmar', event_location: d.location,
+    status: 'pending', created_by: userId, source: 'particular', origen: d.origen || null,
+    professional_name: `Directa a ${pro.display_name}: ${d.service}`, professional_role: 'general', professional_user_id: null,
+    event_description: `${detalleFila}[Particular] [${sinCorchetes(d.eventType)}] [${sinCorchetes(d.service)}] ${extrasFila}`.trim(),
+  });
+  if (errFila) console.warn('[particular-solicitud] fila de movimiento no guardada', errFila);
+
+  let instagram: string | null = null;
+  try {
+    const { data: redes } = await admin.from('redes_profesional').select('instagram').eq('user_id', pro.user_id).maybeSingle();
+    instagram = redes?.instagram ?? null;
+  } catch (e) { console.warn('[particular-solicitud] instagram no leído', e); }
+  const payload = {
+    requester_name: d.name, requester_contact: d.email,
+    event_date: d.date || 'Por confirmar', event_location: d.location,
+    event_description: `[Particular] [Directa] [${d.eventType}] [${d.service}]`,
+    agreed_price: null, status: 'pending',
+  };
+  await Promise.all([
+    // Al admin: a quién ha ido, para seguirla si no contesta.
+    enviar('flash_booking', {
+      ...payload, professional_name: `Directa a ${pro.display_name}: ${d.service}`, professional_role: pro.role,
+      reparto: [`${pro.display_name} (por el chat)`], reparto_redes: [instagram],
+      whatsapp: d.canal === 'whatsapp' && telefono ? telefono : undefined,
+    }),
+    // Al particular: "Solicitud enviada a <nombre>".
+    enviar('flash_booking_confirm', { ...payload, professional_name: pro.display_name, professional_role: pro.role }),
+    // Al profesional: quién le escribe, qué pide y el botón al chat.
+    enviar('particular_directa', {
+      user_id: pro.user_id, name: d.name, oficio: d.service, evento: d.eventType,
+      fecha: fechaCorta(d.date), lugar: d.location, personas: d.personas, horario: d.horario,
+      musica: d.musica ? d.musica.split('|').join(', ') : undefined,
+      action_url: `https://xpeak.es/dashboard?view=messages&con=${userId}&nombre=${encodeURIComponent(d.name)}`,
+    }),
+  ]);
+  return await respuesta(false);
 }
 
 // 3 dic 2026: "Ir a mis mensajes" de /solicitud-confirmada llevaba al login: el
@@ -595,12 +832,12 @@ async function interruptor(admin: any, clave: string): Promise<boolean> {
   return data?.activo === true;
 }
 
-async function accesoMensajes(admin: any, userId: string | null): Promise<string | null> {
+async function accesoMensajes(admin: any, userId: string | null, destino = '/dashboard?view=messages'): Promise<string | null> {
   if (!userId) return null;
   try {
     const { data } = await admin.auth.admin.getUserById(userId);
     if (data?.user?.user_metadata?.particular !== 'true') return null;
-    return await firmarAcceso(userId, '/dashboard?view=messages');
+    return await firmarAcceso(userId, destino);
   } catch (e) {
     console.warn('[particular-solicitud] acceso no firmado', e);
     return null;

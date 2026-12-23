@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { resolverVistaDeBusqueda } from './Dashboard';
 
 /**
  * Blindaje del recorrido ROL -> VISTA del dashboard.
@@ -328,4 +329,17 @@ describe('directoryViews cubre todos los oficios del wizard', () => {
     const faltan = vistasEsperadas.filter(v => !directoryViewsDeclarado.has(v));
     expect(faltan).toEqual([]);
   });
+});
+
+// 10 dic 2026: escribir "Espíritus del Sol" saltaba a Presentadores porque "del"
+// casaba con el "de" de "maestro de ceremonias" y el nombre nunca se buscaba.
+describe('un nombre con palabras de enlace no salta de categoría', () => {
+  it.each(['Espíritus del Sol', 'espíritus del', 'Espíritus de', 'Espíritus d', 'Hijos de la Noche', 'Luz y Sombra'])(
+    '%s se busca como nombre',
+    (q) => { expect(resolverVistaDeBusqueda(q)).toBeNull(); },
+  );
+  it.each([['barra', 'staff'], ['ceremonias', 'speaker'], ['maestro de ceremonias', 'speaker'], ['busco dj', 'dj'], ['camarero', 'staff'], ['grupo de música', 'grupo-musical'], ['sonido y luces', 'disco-movil']])(
+    '%s sigue yendo a su oficio',
+    (q, vista) => { expect(resolverVistaDeBusqueda(q)).toBe(vista); },
+  );
 });

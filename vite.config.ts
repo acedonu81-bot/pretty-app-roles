@@ -33,8 +33,12 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
         ...(isSsrBuild ? {} : {
           entryFileNames: 'assets/[name]-[hash]-r2.js',
           chunkFileNames: 'assets/[name]-[hash]-r2.js',
-          assetFileNames: 'assets/[name]-[hash]-r2[extname]',
         }),
+        // Las imágenes y fuentes SÍ llevan -r2 también en la build de prerender:
+        // el HTML prerenderizado enlaza los nombres de esa build, y sin el sufijo
+        // apuntaban a /assets/bento-*.jpg y al logo, que no existen (404 en la
+        // portada, /sobre-nosotros y /soporte; Ahrefs 14 dic, 5 imágenes rotas).
+        assetFileNames: 'assets/[name]-[hash]-r2[extname]',
         manualChunks: (id) => {
           if (!id.includes('node_modules')) return;
           // pdf-vendor (html2pdf/jspdf/html2canvas) and motion-vendor

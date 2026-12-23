@@ -39,7 +39,8 @@ describe('/precios', () => {
 
   it('no anuncia lo que no existe ni usa rayas largas o "gratis"', () => {
     const t = pagina('true');
-    expect(t).not.toMatch(/WhatsApp|ampliada|comunicados|vídeo de fondo/i);
+    expect(t).not.toMatch(/ampliada|comunicados|vídeo de fondo/i);
+    expect(t).toMatch(/Avisos por WhatsApp de mensajes/);
     expect(t).not.toMatch(/[—–]/);
     expect(t).not.toMatch(/gratis/i);
   });
@@ -65,6 +66,7 @@ describe('/precios', () => {
     vi.stubEnv('VITE_COBROS_ACTIVOS', 'true');
     const { container } = render(<HelmetProvider><MemoryRouter><Precios /></MemoryRouter></HelmetProvider>);
     expect(container.innerHTML).not.toContain('lg:grid-cols-3');
-    expect(container.innerHTML).toContain('lg:grid-cols-2');
+    expect(container.innerHTML).toContain('md:grid-cols-[1fr_1.2fr]');
+    expect(container.innerHTML).not.toContain('Esencial');
   });
 });

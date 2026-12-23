@@ -1,3 +1,5 @@
+import { ficha3dDe } from '@/lib/ficha3d';
+import { Ficha3dFoto } from '@/components/Ficha3d';
 import { useState, useMemo } from 'react';
 import { apareceEnRol } from '@/lib/rolesVisibles';
 import { ALL_CITIES } from '@/lib/regions';
@@ -6,12 +8,13 @@ import { useParams, Navigate, useSearchParams, useLocation } from 'react-router-
 import { usePodioSets } from '@/hooks/usePodioSets';
 import { useQuery } from '@tanstack/react-query';
 import { Helmet } from 'react-helmet-async';
-import { Zap, MapPin, BadgeCheck, ChevronRight, Check, Plus, Users, Star } from 'lucide-react';
+import { Zap, MapPin, BadgeCheck, ChevronRight, Users, Star } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import FlashBookingRequestModal from '@/components/dashboard/FlashBookingRequestModal';
 import MultiRequestModal from '@/components/MultiRequestModal';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
+import { servicioDeRol } from '@/lib/servicioDeRol';
 import FooterPublic from '@/components/FooterPublic';
 import { addToCart, useEventCart, MAX_CART_ITEMS } from '@/lib/eventCart';
 import { useAuth } from '@/hooks/useAuth';
@@ -20,12 +23,21 @@ import TruncatedDescription from '@/components/TruncatedDescription';
 import { ocultarContacto } from '@/lib/ocultarContacto';
 import { compararDirectorio, esDestacado } from '@/lib/dailyRotation';
 import { ANILLO_DESTACADO, TEXTO_DESTACADO } from '@/components/Destacado';
-import { puestosPorDj, subirPodio, asegurarPuesto, type Puesto } from '@/lib/podio';
-import { GANADOR_CONCURSO_ID } from '@/lib/concursoMadrid';
-import MedallaTarjeta, { ANILLO_PODIO } from '@/components/MedallaTarjeta';
+import { puestosPorDj, mejorSetPorDj, subirPodio, fijarDestacadosDj, type Puesto } from '@/lib/podio';
+import BarraPodio from '@/components/BarraPodio';
+import BotonSesion from '@/components/BotonSesion';
+import VisorVideo from '@/components/VisorVideo';
+import FranjaDirectos from '@/components/FranjaDirectos';
+import { subirEnDirecto } from '@/lib/directo';
+import { useDirectoAhora } from '@/hooks/useDirectoAhora';
+import { videoDeFicha, conVideoPrimero } from '@/lib/videoFicha';
+import { sesionDeFicha } from '@/lib/sesionFicha';
+import FundaProducciones, { produccionesDeFicha, ProduccionesMovil } from '@/components/FundaProducciones';
+import ReproductorFicha from '@/components/ReproductorFicha';
 import { expandRole, canonicalRole, passesPhotoGate, PHOTO_GATE_OR, DJ_GENRES } from '@/lib/constants';
 import { fotoOptimizada } from '@/lib/imagen';
 import FollowButton from '@/components/FollowButton';
+import AccionesFicha, { BotonMiEvento } from '@/components/AccionesFicha';
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 
 // URL de perfil por slug de nombre (la misma que usan sitemap y prerender) en
@@ -63,6 +75,8 @@ export interface DirProfile {
   updated_at: string | null;
   experience_level?: string | null;
   genres?: string[] | null;
+  audio_embed_url?: string | null;
+  audio_session_urls?: string[] | null;
 }
 
 export const ROLE_CONFIG: Record<string, {
@@ -443,7 +457,7 @@ export async function fetchDirectorioProfiles(dbRole: string, city: string, expe
   const orFilter = dbRoles.map(r => `role.eq.${r}`).join(',') + ',' + dbRoles.map(r => `roles.cs.{${r}}`).join(',');
   let q = supabase
     .from('profiles')
-    .select('user_id, display_name, role, roles, specialty, zone, photo_url, directorio_ok, bio_video_url, video_session_urls, hourly_rate, bio, is_flash_active, is_verified, is_seed, score, subscription_tier, fast_responder_count, audio_embed_url, audio_session_urls, portfolio_urls, updated_at, created_at, experience_level, show_new_badge')
+    .select('user_id, display_name, role, roles, specialty, zone, photo_url, directorio_ok, bio_video_url, video_session_urls, hourly_rate, bio, is_flash_active, is_verified, is_seed, score, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, fast_responder_count, audio_embed_url, audio_session_urls, production_urls, portfolio_urls, updated_at, created_at, experience_level, show_new_badge')
     .or(orFilter)
     // Un empresario que tenga esta categoria en su array `roles` (segundo
     // oficio marcado por error o dato legacy) hace match por roles.cs — se
@@ -534,7 +548,7 @@ export async function fetchAllDirectorioProfilesByRole(city: string): Promise<Re
   // columna `role` en vez de reintroducir el ORDER BY en BD.
   let q = supabase
     .from('profiles')
-    .select('user_id, display_name, role, roles, genres, specialty, zone, photo_url, directorio_ok, bio_video_url, video_session_urls, hourly_rate, bio, is_flash_active, is_verified, is_seed, score, subscription_tier, fast_responder_count, audio_embed_url, audio_session_urls, portfolio_urls, updated_at, created_at, city_ref')
+    .select('user_id, display_name, role, roles, genres, specialty, zone, photo_url, directorio_ok, bio_video_url, video_session_urls, hourly_rate, bio, is_flash_active, is_verified, is_seed, score, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, fast_responder_count, audio_embed_url, audio_session_urls, production_urls, portfolio_urls, updated_at, created_at, city_ref')
     .not('display_name', 'is', null)
     .limit(1000) as any;
 
@@ -623,6 +637,8 @@ function DirectorioPublicoContenido() {
   const [bookingPro, setBookingPro] = useState<DirProfile | null>(null);
   const [showMultiRequest, setShowMultiRequest] = useState(false);
   const [pedirParticular, setPedirParticular] = useState(false);
+  // "Pedir presupuesto" de una tarjeta sin cuenta (10 dic 2026): solo a ese profesional.
+  const [pedirDirecto, setPedirDirecto] = useState<DirProfile | null>(null);
   const [visiblesMovil, setVisiblesMovil] = useState(POR_TANDA_MOVIL);
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
   const { items: cartItems } = useEventCart();
@@ -633,14 +649,6 @@ function DirectorioPublicoContenido() {
   const pedirPresupuesto = () => {
     if (user) { setShowMultiRequest(true); return; }
     setPedirParticular(true);
-  };
-
-  const requireAuthThen = (action: () => void) => {
-    if (!user) {
-      window.location.href = `/auth?mode=register&role=empresario&redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`;
-      return;
-    }
-    action();
   };
 
   // Durante el prerender de build, __PRERENDER_DIRECTORIO__ trae los perfiles
@@ -687,21 +695,30 @@ function DirectorioPublicoContenido() {
   // DJs con un set en el podio de los más escuchados: arriba y con medalla.
   const podio = usePodioSets();
   const puestos = useMemo(() => (config.dbRole === 'dj' ? puestosPorDj(podio) : new Map<string, Puesto>()), [podio, config.dbRole]);
+  const setsPodio = useMemo(() => mejorSetPorDj(config.dbRole === 'dj' ? podio : []), [podio, config.dbRole]);
+
+  const { directos } = useDirectoAhora();
+  const idsEnDirecto = useMemo(() => new Set(directos.map(d => d.user_id)), [directos]);
 
   const profiles = useMemo(
     () => {
+      // Una tarjeta por cuenta también con los datos del prerender, que no pasan por el filtro de
+      // fetchDirectorioProfiles: Dj eloy (2 fichas, 1 cuenta) salía repetido y primero (18 dic 2026).
+      const unicos = baseProfiles.filter((p: any, i: number, arr: any[]) => !p.user_id || arr.findIndex((q: any) => q.user_id === p.user_id) === i);
       const ordenados = subirPodio(ratings
-        ? baseProfiles.map((p: any) => {
+        ? unicos.map((p: any) => {
             const r = ratings[p.user_id];
             return r ? { ...p, avgRating: r.avg, reviewCount: r.count } : p;
           })
-        : baseProfiles, (p: any) => p.user_id, puestos);
-      // El ganador del concurso no baja del 4.º (10 dic 2026).
-      return config.dbRole === 'dj'
-        ? asegurarPuesto(ordenados, (p: any) => p.user_id, GANADOR_CONCURSO_ID, 4)
-        : ordenados;
+        : unicos, (p: any) => p.user_id, puestos);
+      // Tras el podio: ganador del concurso 4.º, Luceral 5.º y los de mejores fotos repartidos (ver podio.ts).
+      const fijados = config.dbRole === 'grupo-musical'
+        ? conVideoPrimero(ordenados, (p: any) => !!videoDeFicha(p.bio_video_url, p.video_session_urls))
+        : config.dbRole === 'dj' ? fijarDestacadosDj(ordenados, (p: any) => p.user_id) : ordenados;
+      // Último paso: quien está en directo sube al 4.º puesto mientras dura.
+      return subirEnDirecto(fijados, (p: { user_id: string }) => p.user_id, idsEnDirecto);
     },
-    [baseProfiles, ratings, puestos, config.dbRole],
+    [baseProfiles, ratings, puestos, config.dbRole, idsEnDirecto],
   );
 
   const canonical = `https://xpeak.es/directorio/${rol ?? 'dj'}`;
@@ -786,6 +803,11 @@ function DirectorioPublicoContenido() {
             <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#7a6216' }}>Directorio · XPEAK</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-3" style={{ color: '#111' }}>{config.title}</h1>
             <p className="text-sm leading-relaxed max-w-xl mb-2" style={{ color: '#333' }}>{config.subtitle}</p>
+            {config === ROLE_CONFIG.dj && (
+              <p className="text-sm leading-relaxed max-w-xl mb-2" style={{ color: '#333' }}>
+                ¿Buscas DJ para eventos en la capital? Mira los <a href="/contratar-dj/madrid" className="underline font-semibold" style={{ color: '#8B6A00' }}>DJs de Madrid con precio</a>.
+              </p>
+            )}
 
             {/* La línea de precios y el botón de presupuesto múltiple dependen de
                 los datos, que llegan ~0,8 s después: al insertarse empujaban las
@@ -986,21 +1008,33 @@ function DirectorioPublicoContenido() {
             </div>
           )}
 
-          {!fetchError && !loading && profiles.length > 0 && (
-            <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ${puestos.size ? 'gap-y-12 pt-10' : ''}`}>
-              {profiles.map((p, i) => (
-                <div key={p.user_id} className={`relative flex flex-col ${i >= visiblesMovil ? 'max-sm:hidden' : ''}`}>
-                {puestos.get(p.user_id) && <MedallaTarjeta puesto={puestos.get(p.user_id)!} />}
-                <div className="rounded-2xl overflow-hidden flex flex-col flex-1 bg-white"
-                  style={{
-                    border: '1px solid rgba(0,0,0,0.12)',
-                    boxShadow: puestos.get(p.user_id) ? ANILLO_PODIO[puestos.get(p.user_id)!] : esDestacado(p as any) ? ANILLO_DESTACADO : '0 2px 12px rgba(0,0,0,0.1)',
-                  }}>
+          {!fetchError && !loading && config.dbRole === 'grupo-musical' && (
+            <FranjaDirectos grupos={profiles.flatMap((p: any) => {
+              const video = videoDeFicha(p.bio_video_url, p.video_session_urls);
+              return video && !p.is_seed ? [{ id: p.user_id, nombre: p.display_name, zona: p.zone || '', foto: p.photo_url, video }] : [];
+            })} />
+          )}
 
-                  {/* Foto — tall on mobile (3:4), wide on desktop (4:3) */}
-                  <a href={profileUrl(p)} className="block relative aspect-card-photo overflow-hidden">
-                    <div className="absolute inset-0">
-                      {p.photo_url && !imgErrors[p.user_id] ? (
+          {!fetchError && !loading && profiles.length > 0 && (
+            <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-7`}>
+              {profiles.map((p, i) => {
+                // Fichas de DJ y grupos reservan 30 px a la izquierda para la funda de producciones (todas, para que no bailen).
+                const conFunda = config.dbRole === 'dj' || config.dbRole === 'grupo-musical';
+                const fundaUrls = conFunda && !p.is_seed ? produccionesDeFicha((p as any).production_urls) : [];
+                const f3d = setsPodio.has(p.user_id) ? null : ficha3dDe(p.user_id, (p as any).subscription_tier, p.photo_url, undefined, { url: (p as any).ficha3d_url, foto: (p as any).ficha3d_foto, off: (p as any).ficha3d_off });
+                // Perfil de ejemplo del rol local_eventos (user_id fijo): no hay
+                // nadie real detrás que vaya a responder — se desactiva solo
+                // esta ficha, sin etiqueta de "demo" visible.
+                const esEjemploLocal = p.user_id === '9bf7c5e7-68fd-472f-843d-5bed981701ae';
+                const enEvento = cartItems.some(c => c.userId === p.user_id);
+                const anadir = () => {
+                  if (esEjemploLocal) return;
+                  const result = addToCart({ userId: p.user_id, displayName: p.display_name, role: p.role, photoUrl: p.photo_url, hourlyRate: p.hourly_rate, zone: p.zone, minHours: (p as any).min_hours ?? null });
+                  if (result === 'added') toast.success(`${p.display_name} añadido a "Mi evento"`, { description: 'Añade varios profesionales y pide presupuesto conjunto desde el botón dorado de abajo a la derecha.' });
+                  else if (result === 'limit_reached') toast.error(`Máximo ${MAX_CART_ITEMS} profesionales por evento. Elimina alguno para añadir más.`);
+                };
+                const fotoNode = (<>
+                  {p.photo_url && !imgErrors[p.user_id] ? (
                         // Las primeras tarjetas se ven sin hacer scroll y una de
                         // ellas es el elemento LCP. Con loading="lazy" el navegador
                         // no pedía la foto hasta tener el layout: medido, 918ms de
@@ -1021,30 +1055,55 @@ function DirectorioPublicoContenido() {
                           {initialFor(p.display_name)}
                         </div>
                       )}
+                </>);
+                return (
+                <div key={p.user_id} className={`relative flex flex-col ${i >= visiblesMovil ? 'max-sm:hidden' : ''}${f3d ? ' f3d-carta' : ''}${conFunda ? ' sm:pl-[30px]' : ''}`}>
+                {/* La funda lateral es solo de escritorio; en móvil, ProduccionesMovil dentro de la foto. */}
+                {fundaUrls.length > 0 && <div className="hidden sm:contents"><FundaProducciones urls={fundaUrls} djUserId={p.user_id} autor={p.display_name} foto={p.photo_url ? fotoOptimizada(p.photo_url, 100) : null} /></div>}
+                <div className={setsPodio.has(p.user_id) ? `podio-marco podio-m${setsPodio.get(p.user_id)!.puesto} flex-1` : 'contents'}>
+                <div className={`rounded-2xl ${f3d ? 'overflow-visible' : 'overflow-hidden'} flex flex-col flex-1 bg-white`}
+                  style={{
+                    border: '1px solid rgba(0,0,0,0.12)',
+                    boxShadow: setsPodio.has(p.user_id) ? 'none' : esDestacado(p as any) ? ANILLO_DESTACADO : '0 2px 12px rgba(0,0,0,0.1)',
+                  }}>
+
+                  {/* Foto — tall on mobile (3:4), wide on desktop (4:3) */}
+                  <div className="relative">
+                  <a href={profileUrl(p)} className={`block relative aspect-card-photo ${f3d ? '' : 'overflow-hidden'}`}>
+                    {f3d
+                      ? <Ficha3dFoto r={f3d} nombre={p.display_name} radio={16} degradado>{fotoNode}</Ficha3dFoto>
+                      : (
+                    <div className="absolute inset-0">
+                      {fotoNode}
                       <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 45%)' }} />
                     </div>
+                      )}
                     {/* Sobre la foto solo "Disponible" (1 dic 2026, Daniel: un verificado,
                         disponible, rápido y Premium llegaba a 4-5 etiquetas). Verificado,
                         Destacado y Responde rápido van junto al nombre. */}
                     {(p as any).is_seed ? (
-                      <span className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1 px-2 py-1 rounded-full text-[0.75rem] font-black"
+                      <span className={`absolute top-2.5 left-2.5 ${f3d ? 'z-[4]' : 'z-10'} flex items-center gap-1 px-2 py-1 rounded-full text-[0.75rem] font-black`}
                         style={{ background: 'rgba(0,0,0,0.65)', color: '#fff' }}>
                         Perfil de ejemplo
                       </span>
                     ) : p.is_flash_active ? (
-                      <span className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1 px-2 py-1 rounded-full text-[0.75rem] font-black"
+                      <span className={`absolute top-2.5 left-2.5 ${f3d ? 'z-[4]' : 'z-10'} flex items-center gap-1 px-2 py-1 rounded-full text-[0.75rem] font-black`}
                         style={{ background: '#15803d', color: '#fff' }}>
                         <Zap size={10} fill="#fff" /> Disponible
                       </span>
                     ) : null}
-                    {/* Price overlay — desktop only */}
-                    <div className="absolute bottom-2.5 right-2.5 z-10 hidden sm:block">
-                      <span className="px-2 py-1 rounded-lg text-xs font-black"
-                        style={{ background: 'rgba(255,255,255,0.92)', color: '#1a1208', boxShadow: '0 1px 4px rgba(0,0,0,0.15)' }}>
-                        {p.hourly_rate > 0 ? `desde ${p.hourly_rate}€/h` : 'A consultar'}
-                      </span>
-                    </div>
                   </a>
+                  <BotonMiEvento nombre={p.display_name} puesto={enEvento} desactivado={esEjemploLocal} onClick={anadir} />
+                  {setsPodio.has(p.user_id) && <BarraPodio set={setsPodio.get(p.user_id)!} autor={p.display_name} />}
+                  {config.dbRole === 'grupo-musical' && !p.is_seed && videoDeFicha(p.bio_video_url, p.video_session_urls) && (
+                    <VisorVideo video={videoDeFicha(p.bio_video_url, p.video_session_urls)!} nombre={p.display_name} />
+                  )}
+                  {config.dbRole === 'dj' && !setsPodio.has(p.user_id) && !p.is_seed && sesionDeFicha(p.audio_session_urls, p.audio_embed_url) && (
+                    <BotonSesion url={sesionDeFicha(p.audio_session_urls, p.audio_embed_url)!} djUserId={p.user_id} autor={p.display_name} foto={p.photo_url ? fotoOptimizada(p.photo_url, 100) : null} />
+                  )}
+                  {fundaUrls.length > 0 && <ProduccionesMovil urls={fundaUrls} djUserId={p.user_id} autor={p.display_name} />}
+                  </div>
+                  {fundaUrls.length > 0 && <ReproductorFicha djUserId={p.user_id} />}
 
                   {/* Info — clean & minimal on mobile */}
                   <div className="p-3 sm:p-4 flex flex-col flex-1">
@@ -1083,11 +1142,6 @@ function DirectorioPublicoContenido() {
                       {user && <FollowButton viewerId={user.id} followedUserId={p.user_id} compact />}
                     </div>
 
-                    {/* Price — prominent text on mobile */}
-                    <p className="text-sm font-black mt-1 sm:hidden" style={{ color: '#333' }}>
-                      {p.hourly_rate > 0 ? `desde ${p.hourly_rate}€/h` : 'A consultar'}
-                    </p>
-
                     {/* Rating — only if reviews exist */}
                     {p.reviewCount > 0 && (
                       <div className="flex items-center gap-1.5 mt-1 mb-1">
@@ -1123,63 +1177,19 @@ function DirectorioPublicoContenido() {
                       />
                     )}
 
-                    {/* CTAs — 1 button on mobile, 2 on desktop */}
-                    <div className="mt-auto flex gap-2 pt-2">
-                      <a href={profileUrl(p)}
-                        className="hidden sm:flex flex-1 text-center justify-center py-2.5 rounded-xl text-xs font-bold transition-all hover:bg-black/5"
-                        style={{ background: '#ffffff', border: '1px solid rgba(0,0,0,0.12)', color: '#333' }}>
-                        Ver perfil
-                      </a>
-                      {/* Emergentes (16 sep 2026): sin Flash Booking directo mientras suben
-                          de nivel — protege la métrica de "responde en X" de los
-                          profesionales verificados. Se contacta por mensaje desde su
-                          ficha, no con una solicitud de presupuesto directa. */}
-                      {/* Perfil de ejemplo del rol local_eventos (user_id fijo): no hay
-                          nadie real detrás que vaya a responder — se desactiva solo
-                          esta ficha, sin etiqueta de "demo" visible. */}
-                      {p.user_id === '9bf7c5e7-68fd-472f-843d-5bed981701ae' ? (
-                        <button disabled
-                          className="flex-1 py-2.5 rounded-xl text-xs font-black cursor-not-allowed"
-                          style={{ background: 'rgba(0,0,0,0.06)', color: 'rgba(0,0,0,0.35)' }}>
-                          No disponible
-                        </button>
-                      ) : p.experience_level === 'emergente' ? (
-                        <a href={profileUrl(p)}
-                          className="flex-1 text-center py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105"
-                          style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000', boxShadow: '0 2px 10px rgba(212,175,55,0.25)' }}>
-                          Contactar por mensaje
-                        </a>
-                      ) : (
-                        <button onClick={() => requireAuthThen(() => setBookingPro(p))}
-                          className="flex-1 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105"
-                          style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000', boxShadow: '0 2px 10px rgba(212,175,55,0.25)' }}>
-                          Solicitar presupuesto
-                        </button>
-                      )}
-                      <button
-                        disabled={p.user_id === '9bf7c5e7-68fd-472f-843d-5bed981701ae' || cartItems.some(i => i.userId === p.user_id)}
-                        onClick={() => {
-                          if (p.user_id === '9bf7c5e7-68fd-472f-843d-5bed981701ae') return;
-                          const result = addToCart({ userId: p.user_id, displayName: p.display_name, role: p.role, photoUrl: p.photo_url, hourlyRate: p.hourly_rate, zone: p.zone, minHours: (p as any).min_hours ?? null });
-                          if (result === 'added') toast.success(`${p.display_name} añadido a "Mi evento"`, { description: 'Añade varios profesionales y pide presupuesto conjunto desde el botón dorado de abajo a la derecha.' });
-                          else if (result === 'limit_reached') toast.error(`Máximo ${MAX_CART_ITEMS} profesionales por evento. Elimina alguno para añadir más.`);
-                        }}
-                        title={cartItems.some(i => i.userId === p.user_id) ? 'Ya está en tu evento' : 'Añadir a "Mi evento"'}
-                        aria-label={cartItems.some(i => i.userId === p.user_id) ? `${p.display_name}: ya está en tu evento` : `Añadir ${p.display_name} a "Mi evento"`}
-                        className="flex-shrink-0 flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl transition-all hover:scale-105 disabled:hover:scale-100 disabled:opacity-40"
-                        style={cartItems.some(i => i.userId === p.user_id)
-                          ? { background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.3)', color: '#22c55e' }
-                          : { background: '#ffffff', border: '1px solid rgba(0,0,0,0.12)', color: '#333' }}>
-                        {cartItems.some(i => i.userId === p.user_id) ? <Check size={15} /> : <Plus size={15} />}
-                        <span className="hidden sm:inline text-xs font-bold">
-                          {cartItems.some(i => i.userId === p.user_id) ? 'Añadido' : 'Añadir'}
-                        </span>
-                      </button>
-                    </div>
+                    {/* Emergentes (16 sep 2026): sin Flash Booking directo mientras suben
+                        de nivel — protege la métrica de "responde en X" de los
+                        profesionales verificados. Se contacta por mensaje desde su
+                        ficha, no con una solicitud de presupuesto directa. */}
+                    <AccionesFicha precio={p.hourly_rate}
+                      {...(esEjemploLocal ? { texto: 'No disponible', desactivado: true }
+                        : p.experience_level === 'emergente' ? { texto: 'Contactar por mensaje', href: profileUrl(p) }
+                        : { texto: 'Pedir presupuesto', onClick: () => { if (authLoading) return; if (user) setBookingPro(p); else setPedirDirecto(p); } })} />
                   </div>
                 </div>
                 </div>
-              ))}
+                </div>
+              );})}
             </div>
           )}
           {!fetchError && !loading && profiles.length > visiblesMovil && (
@@ -1223,6 +1233,12 @@ function DirectorioPublicoContenido() {
           professionalUserId={bookingPro.user_id}
           onClose={() => setBookingPro(null)}
         />
+      )}
+
+      {pedirDirecto && (
+        <ParticularRequestModal onClose={() => setPedirDirecto(null)}
+          inicial={{ location: city !== 'Todas' ? city : undefined }}
+          profesional={{ userId: pedirDirecto.user_id, nombre: pedirDirecto.display_name || 'el profesional', servicio: servicioDeRol(pedirDirecto.role) }} />
       )}
 
       {pedirParticular && (

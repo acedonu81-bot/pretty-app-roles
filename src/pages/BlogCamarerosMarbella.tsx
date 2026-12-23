@@ -84,7 +84,6 @@ export default function BlogCamarerosMarbella() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/precio-azafatas-marbella', cat: 'Marbella', title: 'Precio azafatas para eventos en Marbella: guía 2026' },
                   { href: '/blog/camareros-eventos-malaga', cat: 'Costa del Sol', title: 'Precio camareros para eventos en Málaga: guía 2026' },
                   { href: '/blog/cuantos-camareros-necesito-para-mi-boda', cat: 'Bodas', title: 'Cuántos camareros necesito para mi boda' },
                 ].map(link => (

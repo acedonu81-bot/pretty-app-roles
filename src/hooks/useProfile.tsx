@@ -75,6 +75,8 @@ interface ProfileData {
   // siga funcionando aunque la migración todavía no esté aplicada en el
   // proyecto Supabase: se leen con fallback y no rompen Ajustes.
   is_public?: boolean;
+  // La pone la BD (22 dic 2026): DJ o disco móvil de Madrid o Barcelona que aún no ha pagado.
+  oculta_por_pago?: boolean;
   show_online?: boolean;
   email_opt_out?: boolean;
   // Opt-in de marketing (migración 20260927). Distinto de email_opt_out
@@ -216,8 +218,8 @@ export const ProfileProvider = ({ children }: { children: ReactNode }) => {
     // si la migración aún no está aplicada, Postgres rechaza TODA la consulta y
     // el perfil no cargaría para nadie. Se pide primero con ellas y, si falla,
     // se reintenta sin ellas usando los defaults.
-    const BASE_COLS = 'id, user_id, is_verified, google_review_url, display_name, role, roles, photo_url, is_primary, subscription_tier, birthday, zone, hourly_rate, stream_url, stream_title, trial_started_at, annual_billing, is_live, is_flash_active, mostrar_organizador, phone, specialty, instagram, bio, audio_embed_url, audio_session_urls, languages, genres, category, tiktok, facebook, bio_video_url, bg_music_url, portfolio_urls, referral_code, priority_badge_until, offers_classes, class_styles, rental_equipment, class_price, seeking_dance_partner, dance_level, dance_role, created_at, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km, min_hours, overtime_after_hours, overtime_surcharge_pct, night_surcharge_pct, holiday_surcharge_pct, payment_days_max, travel_free_km, travel_fee, excluded_services, uniform_provided_by, available_weekdays, blocked_dates, min_notice_hours, conditions_note, directorio_ok';
-    const PRIVACY_COLS = 'is_public, show_online, email_opt_out, marketing_consent, marketing_consent_asked_at';
+    const BASE_COLS = 'id, user_id, is_verified, google_review_url, display_name, role, roles, photo_url, is_primary, subscription_tier, zone, hourly_rate, stream_url, stream_title, trial_started_at, annual_billing, is_live, is_flash_active, mostrar_organizador, phone, specialty, instagram, bio, audio_embed_url, audio_session_urls, languages, genres, category, tiktok, facebook, bio_video_url, bg_music_url, portfolio_urls, referral_code, priority_badge_until, offers_classes, class_styles, rental_equipment, class_price, seeking_dance_partner, dance_level, dance_role, created_at, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km, min_hours, overtime_after_hours, overtime_surcharge_pct, night_surcharge_pct, holiday_surcharge_pct, payment_days_max, travel_free_km, travel_fee, excluded_services, uniform_provided_by, available_weekdays, blocked_dates, min_notice_hours, conditions_note, directorio_ok';
+    const PRIVACY_COLS = 'is_public, oculta_por_pago, show_online, email_opt_out, marketing_consent, marketing_consent_asked_at';
     const EMERGENTE_COLS = 'experience_level, emergente_sub_nivel, emergente_anios, show_new_badge';
 
     let { data: rows, error: rowsError } = await supabase
@@ -238,9 +240,10 @@ export const ProfileProvider = ({ children }: { children: ReactNode }) => {
 
     // El teléfono vive en profile_private_data (solo lo lee su dueño): en
     // profiles se quedaba legible sin login por la API (auditoría 10 nov 2026).
+    // La fecha de nacimiento, igual (auditoría 22 dic 2026).
     const { data: privado } = await supabase
       .from('profile_private_data' as any)
-      .select('phone')
+      .select('phone, birthday')
       .eq('user_id', user.id)
       .maybeSingle();
 
@@ -267,9 +270,11 @@ export const ProfileProvider = ({ children }: { children: ReactNode }) => {
       redes_fundador_hasta: est?.fundador_hasta ?? null,
       redes_lanzado: est?.lanzado ?? false,
       phone: (privado as { phone?: string | null } | null)?.phone ?? null,
+      birthday: (privado as { birthday?: string | null } | null)?.birthday ?? null,
       roles: (primary.roles?.length ? primary.roles : [primary.role]),
       // Fallback si la migración de privacidad aún no está aplicada.
       is_public: primary.is_public ?? true,
+      oculta_por_pago: primary.oculta_por_pago ?? false,
       show_online: primary.show_online ?? true,
       email_opt_out: primary.email_opt_out ?? false,
       marketing_consent: primary.marketing_consent ?? false,
@@ -291,14 +296,15 @@ export const ProfileProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => { refresh(); }, [refresh]);
 
-  const updateField = useCallback(async (fields: Partial<ProfileData>): Promise<boolean> => {
+  const updateField = useCallback(async (campos: Partial<ProfileData>): Promise<boolean> => {
+    const fields = { ...campos };
     if (!user) return false;
     if (!profileId) {
       toast.error('Tu perfil aún se está cargando. Espera unos segundos y vuelve a intentarlo.');
       return false;
     }
     // Las redes van a redes_profesional; la BD publica en profiles lo que toque.
-    const { instagram, tiktok, facebook, ...resto } = fields as Partial<ProfileData> & Record<string, unknown>;
+    const { instagram, tiktok, facebook, birthday, phone, ...resto } = fields as Partial<ProfileData> & Record<string, unknown>;
     const redes: Record<string, unknown> = {};
     if ('instagram' in fields) redes.instagram = instagram ?? null;
     if ('tiktok' in fields) redes.tiktok = tiktok ?? null;
@@ -313,11 +319,30 @@ export const ProfileProvider = ({ children }: { children: ReactNode }) => {
         return false;
       }
     }
+    // Teléfono y fecha de nacimiento, directos a la tabla privada: por profiles no se
+    // podían borrar, porque el trigger que los recoge ignora los NULL.
+    const privados: Record<string, unknown> = {};
+    if ('phone' in fields) privados.phone = phone ?? null;
+    if ('birthday' in fields) privados.birthday = birthday ?? null;
+    if (Object.keys(privados).length) {
+      const { error: errPrivados } = await supabase
+        .from('profile_private_data' as any)
+        .upsert({ user_id: user.id, ...privados } as any, { onConflict: 'user_id' });
+      if (errPrivados) {
+        console.error('[useProfile] datos privados error:', errPrivados);
+        toast.error('Error al guardar tus datos privados: ' + errPrivados.message);
+        return false;
+      }
+    }
     if (Object.keys(resto).length) {
-      const { error } = await supabase
-        .from('profiles')
-        .update(resto as any)
-        .eq('id', profileId);
+      // Al elegir oficio o ciudad la BD puede dejar la ficha pendiente de pago (22 dic 2026):
+      // se lee lo que ha decidido para que el panel lo sepa sin recargar.
+      const cambiaAlta = 'role' in resto || 'roles' in resto || 'zone' in resto;
+      const consulta = supabase.from('profiles').update(resto as any).eq('id', profileId);
+      const { data: fila, error } = cambiaAlta
+        ? await consulta.select('is_public, oculta_por_pago').maybeSingle()
+        : { data: null, ...(await consulta) };
+      if (fila) Object.assign(fields, fila);
       if (error) {
         console.error('[useProfile] updateField error:', error);
         toast.error('Error al guardar: ' + error.message);

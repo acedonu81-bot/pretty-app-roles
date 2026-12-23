@@ -43,6 +43,9 @@ const AvisoLegal = lazy(() => import("./pages/AvisoLegal"));
 const CondicionesSuscripcion = lazy(() => import("./pages/CondicionesSuscripcion"));
 const CityLanding = lazy(() => import("./pages/CityLanding"));
 const OccasionLanding = lazy(() => import("./pages/OccasionLanding"));
+const DjOcasionBarcelona = lazy(() => import("./pages/DjOcasionBarcelona"));
+const CumpleanosHub = lazy(() => import("./pages/CumpleanosHub"));
+const Pedir = lazy(() => import("./pages/Pedir"));
 const Descubrir = lazy(() => import("./pages/Descubrir"));
 const NavidadLanding = lazy(() => import("./pages/NavidadLanding"));
 const CategoryLanding = lazy(() => import("./pages/CategoryLanding"));
@@ -255,10 +258,12 @@ const BlogMaquillajeTorrevieja = lazy(() => import("./pages/BlogMaquillajeTorrev
 const BlogBarmanEventos = lazy(() => import("./pages/BlogBarmanEventos"));
 const BlogDJBodaCivil = lazy(() => import("./pages/BlogDJBodaCivil"));
 const Precios = lazy(() => import("./pages/Precios"));
+const ParaDjs = lazy(() => import("./pages/ParaDjs"));
 const BajaEmails = lazy(() => import("./pages/BajaEmails"));
 const SolicitudConfirmada = lazy(() => import("./pages/SolicitudConfirmada"));
 const Acceso = lazy(() => import("./pages/Acceso"));
 const Responder = lazy(() => import("./pages/Responder"));
+const Valorar = lazy(() => import("./pages/Valorar"));
 const ConfirmarEvento = lazy(() => import("./pages/ConfirmarEvento"));
 const AcuerdoCerrado = lazy(() => import("./pages/AcuerdoCerrado"));
 const BlogCateringBoda = lazy(() => import("./pages/BlogCateringBoda"));
@@ -331,6 +336,7 @@ const PresupuestoBoda = lazy(() => import("./pages/PresupuestoBoda"));
 const ChecklistEventoEmpresa = lazy(() => import("./pages/ChecklistEventoEmpresa"));
 const HubFotografia = lazy(() => import("./pages/HubFotografia"));
 const HubComuniones = lazy(() => import("./pages/HubComuniones"));
+const Comunidad = lazy(() => import("./pages/Comunidad"));
 const BlogDJBodaMadrid = lazy(() => import("./pages/BlogDJBodaMadrid"));
 const BlogDJBodaBarcelona = lazy(() => import("./pages/BlogDJBodaBarcelona"));
 const BlogDJBodaValencia = lazy(() => import("./pages/BlogDJBodaValencia"));
@@ -427,7 +433,9 @@ const BlogDJBodaAlbacete = lazy(() => import("./pages/BlogDJBodaAlbacete"));
 const PlantillaContratoDJ = lazy(() => import("./pages/PlantillaContratoDJ"));
 const BlogComoContratarDJ = lazy(() => import("./pages/BlogComoContratarDJ"));
 const BlogDJEmpresa = lazy(() => import("./pages/BlogDJEmpresa"));
-const BlogCalculadoraTarifaDJ = lazy(() => import("./pages/BlogCalculadoraTarifaDJ"));
+
+// Aparte del paquete principal: hasta que llega, los enlaces a fichas funcionan como siempre.
+const ViajeFicha = lazy(() => import("@/components/ViajeFicha"));
 
 const queryClient = new QueryClient();
 
@@ -473,6 +481,7 @@ const App = () => (
         <InstallAppBar />
         <BarraVolver />
         <RastreadorDeRutas />
+        <Suspense fallback={null}><ViajeFicha /></Suspense>
         <Suspense fallback={null}><AgenteVoz /></Suspense>
         <BlogTablaEnlaces />
         {halloweenActivo() && <Suspense fallback={null}><GuirnaldaLuces /></Suspense>}
@@ -510,6 +519,8 @@ const App = () => (
               </>
             )}
             <Route path="/soporte" element={<Soporte />} />
+            {/* Enlace corto para mandar por chat (Wallapop): directo al formulario. */}
+            <Route path="/pedir" element={<Pedir />} />
             <Route path="/aviso-legal" element={<AvisoLegal />} />
             <Route path="/condiciones-suscripcion" element={<CondicionesSuscripcion />} />
             {/* Category landings */}
@@ -529,12 +540,12 @@ const App = () => (
             <Route path="/contratar-disco-movil" element={<CategoryLanding />} />
             <Route path="/contratar-humorista" element={<CategoryLanding />} />
             <Route path="/contratar-animador" element={<CategoryLanding />} />
-            <Route path="/contratar-animadores" element={<CategoryLanding />} />
+            <Route path="/contratar-animadores" element={<Navigate to="/contratar-animador" replace />} />
             <Route path="/contratar-speaker" element={<CategoryLanding />} />
             <Route path="/contratar-mago" element={<CategoryLanding />} />
             <Route path="/contratar-bailarin" element={<CategoryLanding />} />
             <Route path="/contratar-payaso" element={<CategoryLanding />} />
-            <Route path="/contratar-payasos" element={<CategoryLanding />} />
+            <Route path="/contratar-payasos" element={<Navigate to="/contratar-payaso" replace />} />
             <Route path="/contratar-grupo-musical" element={<CategoryLanding />} />
             <Route path="/contratar-photo-booth" element={<CategoryLanding />} />
             <Route path="/contratar-tecnico-sonido" element={<CategoryLanding />} />
@@ -581,6 +592,9 @@ const App = () => (
             <Route path="/boda/contratar-grupo-musical" element={<OccasionLanding />} />
             <Route path="/boda/contratar-animador" element={<OccasionLanding />} />
             <Route path="/boda/contratar-locales-eventos" element={<OccasionLanding />} />
+            <Route path="/cumpleanos" element={<CumpleanosHub />} />
+            <Route path="/cumpleanos/contratar-dj/barcelona" element={<DjOcasionBarcelona />} />
+            <Route path="/fiesta-privada/contratar-dj/barcelona" element={<DjOcasionBarcelona />} />
             <Route path="/cumpleanos/contratar-dj" element={<OccasionLanding />} />
             <Route path="/cumpleanos/contratar-fotografo" element={<OccasionLanding />} />
             <Route path="/cumpleanos/contratar-catering" element={<OccasionLanding />} />
@@ -824,10 +838,12 @@ const App = () => (
               </>
             )}
             <Route path="/precios" element={<Precios />} />
+            <Route path="/para-djs" element={<ParaDjs />} />
             <Route path="/baja-emails" element={<BajaEmails />} />
             <Route path="/solicitud-confirmada" element={<SolicitudConfirmada />} />
             <Route path="/acceso" element={<Acceso />} />
             <Route path="/responder" element={<Responder />} />
+            <Route path="/valorar" element={<Valorar />} />
             <Route path="/confirmar-evento" element={<ConfirmarEvento />} />
             <Route path="/acuerdo-cerrado" element={<AcuerdoCerrado />} />
             {!isNative && (
@@ -908,6 +924,7 @@ const App = () => (
             )}
             <Route path="/socials" element={<Socials />} />
             <Route path="/socials/:slug" element={<SocialEvent />} />
+            <Route path="/comunidad" element={<Comunidad />} />
             <Route path="/novedades" element={<Novedades />} />
             <Route path="/novedades/:slug" element={<Novedades />} />
             {!isNative && (
@@ -958,7 +975,7 @@ const App = () => (
               <>
             <Route path="/blog/como-contratar-un-dj" element={<BlogComoContratarDJ />} />
             <Route path="/blog/dj-empresa-precio" element={<BlogDJEmpresa />} />
-            <Route path="/blog/calculadora-tarifa-dj" element={<BlogCalculadoraTarifaDJ />} />
+            <Route path="/blog/calculadora-tarifa-dj" element={<Navigate to="/blog/cuanto-cobra-un-dj-en-espana" replace />} />
             <Route path="/blog/fotografo-boda-madrid" element={<BlogFotografoBodaMadrid />} />
             <Route path="/blog/fotografo-boda-barcelona" element={<BlogFotografoBodaBarcelona />} />
             <Route path="/blog/fotografo-boda" element={<BlogFotografoBoda />} />

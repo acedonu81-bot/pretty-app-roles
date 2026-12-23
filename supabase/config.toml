@@ -45,6 +45,11 @@ verify_jwt = false
 # da paso la firma HMAC propia (firmarRespuesta en _shared/accesoParticular.ts).
 verify_jwt = false
 
+[functions.particular-valorar]
+# Valoración del particular desde el correo del día después, sin sesión: da paso la
+# firma HMAC propia (firmarValoracion en _shared/accesoParticular.ts).
+verify_jwt = false
+
 [functions.stripe-webhook]
 # Lo llama Stripe directamente, sin sesión de usuario. Lo que da paso es la
 # firma del evento (STRIPE_WEBHOOK_SECRET), comprobada en la propia función.
@@ -62,4 +67,9 @@ verify_jwt = false
 
 [functions.acuerdo-cerrado-reminder]
 # Lo lanza el cron con el secreto interno (esLlamadaInterna), sin sesión.
+verify_jwt = false
+
+[functions.whatsapp-estados]
+# Webhook de Meta, sin sesión: el alta exige WHATSAPP_VERIFY_TOKEN y cada aviso
+# la firma X-Hub-Signature-256 con WHATSAPP_APP_SECRET.
 verify_jwt = false

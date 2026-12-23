@@ -48,6 +48,8 @@ export default function InstallAppBar() {
   // Tampoco sale si no hay nada que ofrecer: ni prompt nativo ni iOS.
   // Tampoco en /baja-emails (20 oct 2026): quien llega ahí a darse de baja no quiere instalar nada.
   const oculta = isNative || isStandalone || dismissed || !visitaRepetida || pathname.startsWith('/auth') || pathname.startsWith('/baja-emails')
+    // /pedir (14 dic 2026): solo el formulario, sin nada que distraiga.
+    || pathname.startsWith('/pedir')
     || (!canPromptInstall && platform !== 'ios');
   // En iPhone/iPad la barra se sabe desde el primer render (no espera a
   // 'beforeinstallprompt'), así que va en el flujo sin provocar salto. Fija
@@ -56,18 +58,21 @@ export default function InstallAppBar() {
   // 2026). En Android y escritorio el aviso llega 1-2 s tarde y sigue fija.
   const enFlujo = !oculta && platform === 'ios';
 
-  // El panel ocupa justo el alto de la pantalla (.dvh-screen): con la barra
-  // en el flujo se le resta su altura para que no aparezca scroll de más.
+  // Se publica la altura de la barra. En el flujo (iOS), el panel, que ocupa
+  // justo el alto de la pantalla (.dvh-screen), se la resta para que no salga
+  // scroll de más. Fija arriba (Android y escritorio), la barra de directo de
+  // la portada se baja esa medida: sin esto quedaba tapada entera (13 dic 2026).
   useLayoutEffect(() => {
     const el = barRef.current;
-    if (!enFlujo || !el) return;
+    if (oculta || !el) return;
+    const variable = enFlujo ? '--install-bar-h' : '--install-bar-fixed-h';
     const raiz = document.documentElement;
-    const medir = () => raiz.style.setProperty('--install-bar-h', `${el.offsetHeight}px`);
+    const medir = () => raiz.style.setProperty(variable, `${el.offsetHeight}px`);
     medir();
     const ro = new ResizeObserver(medir);
     ro.observe(el);
-    return () => { ro.disconnect(); raiz.style.removeProperty('--install-bar-h'); };
-  }, [enFlujo]);
+    return () => { ro.disconnect(); raiz.style.removeProperty(variable); };
+  }, [oculta, enFlujo]);
 
   if (oculta) return null;
 

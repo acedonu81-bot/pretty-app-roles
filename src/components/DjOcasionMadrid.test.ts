@@ -1,7 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { DJ_OCASIONES, esDjOcasion } from './DjOcasionMadrid';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { DJ_OCASIONES, esDjOcasion, elegirDjs } from './DjOcasionMadrid';
+import { ALVANY_ID, LUCERAL_ID } from '@/lib/podio';
+import { TarjetaEjemplo } from './CumpleVivo';
 
 const textos = (o: (typeof DJ_OCASIONES)[string]) => [
   o.titulo, o.desc, o.h1, o.intro, o.cta, o.tituloMomentos,
@@ -42,9 +46,45 @@ describe('DJ por ocasión (Madrid)', () => {
     }
   });
 
-  it('el prerender inyecta los DJs de Madrid en las mismas ocasiones', () => {
+  it('el prerender inyecta los DJs de Madrid en las mismas ocasiones, menos la boda', () => {
     const pre = fs.readFileSync(path.resolve(__dirname, '../../scripts/prerender-content.mjs'), 'utf8');
-    const lista = pre.match(/\['boda', 'evento-empresa', 'fiesta-privada', 'cumpleanos', 'comunion'\]/);
-    expect(lista).not.toBeNull();
+    expect(pre).toContain("['evento-empresa', 'fiesta-privada', 'cumpleanos', 'comunion']");
+  });
+
+  it('la boda es nacional: ni compite con /contratar-dj/madrid ni enseña solo DJs de Madrid', () => {
+    const { titulo, h1, desc } = DJ_OCASIONES.boda;
+    for (const t of [titulo, h1, desc]) expect(t).not.toMatch(/madrid/i);
+    const pre = fs.readFileSync(path.resolve(__dirname, '../../scripts/prerender-content.mjs'), 'utf8');
+    expect(pre).toMatch(/routePath === '\/contratar-dj'\) \|\| routePath === '\/boda\/contratar-dj'/);
+  });
+});
+
+describe('tarjeta de ejemplo del cumpleaños', () => {
+  const pinta = (total: number | null) => renderToStaticMarkup(createElement(TarjetaEjemplo, { total, horas: 3 }));
+
+  it('enseña el total y dice que es un ejemplo', () => {
+    const html = pinta(195);
+    expect(html).toContain('195 €');
+    expect(html).toContain('3 horas');
+    expect(html).toContain('Es un ejemplo');
+  });
+
+  it('sin tarifas reales no inventa una cifra', () => {
+    expect(pinta(null)).not.toContain('€');
+  });
+});
+
+describe('DJs que enseña la página de Madrid', () => {
+  const dj = (id: string, estilos: string[] | null = ['Comercial'], precioHora: number | null = 80) => ({ id, estilos, precioHora });
+  const normales = Array.from({ length: 10 }, (_, i) => dj(`p${i + 1}`));
+
+  it('Alvany sale la primera aunque no destaque por estilos ni precio', () => {
+    const r = elegirDjs([...normales, dj(ALVANY_ID, null, null)] as never);
+    expect(r[0].id).toBe(ALVANY_ID);
+  });
+  it('Luceral sale como mucho 5º y se enseñan solo 6', () => {
+    const r = elegirDjs([...normales, dj(LUCERAL_ID)] as never);
+    expect(r).toHaveLength(6);
+    expect(r.findIndex(x => x.id === LUCERAL_ID)).toBe(4);
   });
 });

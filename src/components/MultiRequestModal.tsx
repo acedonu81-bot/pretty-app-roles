@@ -29,7 +29,7 @@ interface Props {
 
 const EVENT_TYPES = [
   'Boda', 'Cumpleaños', 'Evento corporativo', 'Comunión', 'Fiesta privada',
-  'Festival / Concierto', 'Inauguración', 'Otro',
+  'Festival / Concierto', 'Inauguración',
 ];
 
 export default function MultiRequestModal({ categoryLabel, city, pros, onClose }: Props) {

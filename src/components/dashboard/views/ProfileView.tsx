@@ -19,6 +19,7 @@ import { extractTiktokHandle, facebookRuta } from '@/lib/social';
 import { DJ_GENRES, ROLE_TAGS, ALQUILER_TAG_GROUPS } from '@/lib/constants';
 import { computeProfileCompleteness } from '@/hooks/useProfileCompleteness';
 import TarjetaHazDirecto from '@/components/directo/TarjetaHazDirecto';
+import Ficha3dPropia from '@/components/dashboard/Ficha3dPropia';
 
 const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {}) => {
   const { user } = useAuth();
@@ -504,6 +505,8 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
         </div>
       </div>
       <TarjetaHazDirecto role={profile.role} enDirecto={profile.is_live} onIr={() => onNavigate?.('directo')} />
+      {/* Ficha 3D: interruptor visible arriba del todo (solo DJ con ficha o Premium) */}
+      <Ficha3dPropia />
 
       <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-4">
         <div className="flex flex-col gap-4">
@@ -1397,7 +1400,7 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
             )}
           </div>
           {(profile.role === 'dj') && <div id="ps-audio"><AudioUpload legacyEmbedUrl={profile.audio_embed_url} onMigrated={() => profile.updateField({ audio_embed_url: null })} /></div>}
-          {(profile.role === 'dj') && <ProductionsUpload />}
+          {(profile.role === 'dj' || profile.role === 'grupo-musical') && <ProductionsUpload />}
           {profile.role !== 'dj' && profile.role !== 'empresario' && <div id="ps-portfolio"><PortfolioUpload /></div>}
           {profile.role !== 'empresario' && <TrayectoriaEditor />}
 

@@ -3,6 +3,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { esLlamadaInterna, noAutorizado } from '../_shared/soloInterno.ts';
 import { isDemoAccount } from './isDemoAccount.ts';
 import { ayerEnMadrid, destinatariosPostFiesta, mensajePostFiesta } from '../_shared/postFiesta.ts';
+import { firmarValoracion } from '../_shared/accesoParticular.ts';
 
 // El sistema de reseñas está construido y verificado (RLS exige un
 // flash_booking real) pero nadie lo usa: 0 filas en 6+ meses de producción,
@@ -10,9 +11,9 @@ import { ayerEnMadrid, destinatariosPostFiesta, mensajePostFiesta } from '../_sh
 // La plantilla de email `pedir_valoracion` ya existía en send-email/index.ts
 // pero no la disparaba nada — esta función es la pieza que faltaba.
 //
-// Dispara 3 días después de la fecha del evento (event_date es texto libre
-// tipo YYYY-MM-DD, no un date real — ver notify_new_flash_booking.sql), para
-// dar margen a que el bolo haya terminado de verdad antes de pedir opinión.
+// Dispara el día siguiente al evento (19 dic 2026, decisión de Daniel; antes eran 3
+// días): event_date es texto libre tipo YYYY-MM-DD, no un date real — ver
+// notify_new_flash_booking.sql.
 // Se pide a las dos partes: el organizador valora al profesional desde su
 // ficha pública (/p/:id, ReviewsSection en PublicProfile.tsx); el profesional
 // valora al organizador desde SolicitudesTab.tsx (ReviewOrganizadorModal).
@@ -31,15 +32,15 @@ serve(async (req) => {
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
   const admin = createClient(supabaseUrl, serviceKey);
 
-  // Antes que las reseñas: esas salen pronto si no hubo eventos hace 3 días.
+  // Antes que las reseñas: esas salen pronto si no hubo eventos ayer.
   const postFiesta = await preguntarDiaDespues(admin, supabaseUrl, serviceKey);
 
-  const targetDate = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000);
+  const targetDate = new Date(Date.now() - 24 * 60 * 60 * 1000);
   const targetStr = targetDate.toISOString().slice(0, 10); // YYYY-MM-DD
 
   const { data: bookings, error: bookingsError } = await admin
     .from('flash_bookings')
-    .select('id, created_by, professional_user_id, professional_name, requester_name, event_date')
+    .select('id, created_by, professional_user_id, professional_name, requester_name, event_date, source')
     .eq('event_date', targetStr)
     .in('status', ['confirmed', 'completed'])
     .not('professional_user_id', 'is', null);
@@ -67,7 +68,7 @@ serve(async (req) => {
   }
 
   if (!bookings?.length && !hiredResponses?.length) {
-    return new Response(JSON.stringify({ sent: 0, postFiesta, message: 'No bookings 3 days ago' }), { headers: corsHeaders });
+    return new Response(JSON.stringify({ sent: 0, postFiesta, message: 'No bookings yesterday' }), { headers: corsHeaders });
   }
 
   let sent = 0;
@@ -133,7 +134,8 @@ serve(async (req) => {
         .eq('reviewed_user_id', b.professional_user_id)
         .maybeSingle();
 
-      if (!existingReview) {
+      // El particular ya recibe su botón de valorar en el correo del día después.
+      if (!existingReview && b.source !== 'particular') {
         await sendReminder(b.id, b.created_by, 'organizador', {
           name: b.requester_name || 'Organizador',
           titulo: `tu evento con ${b.professional_name}`,
@@ -236,7 +238,7 @@ async function preguntarDiaDespues(admin: ReturnType<typeof createClient>, supab
   const ayer = ayerEnMadrid(new Date());
   const { data: filas, error } = await admin
     .from('flash_bookings')
-    .select('created_by, requester_name, requester_contact, status')
+    .select('created_by, requester_name, requester_contact, status, professional_user_id, professional_name')
     .eq('event_date', ayer)
     .eq('source', 'particular')
     .not('es_autorregistro', 'is', true);
@@ -254,10 +256,16 @@ async function preguntarDiaDespues(admin: ReturnType<typeof createClient>, supab
       const { error: yaReservado } = await admin.from('email_logs' as any)
         .insert({ user_id: d.userId, type: `particular_post_fiesta_${ayer}`, sent_at: new Date().toISOString() } as any);
       if (yaReservado) continue;
+      // Un botón por profesional que le contestó (18 dic 2026): valorar sin entrar en XPEAK.
+      const botones: { texto: string; url: string }[] = [];
+      for (const pro of d.profesionales) {
+        const url = await firmarValoracion(d.userId, pro.id);
+        if (url) botones.push({ texto: `Valorar a ${pro.nombre} →`, url });
+      }
       const res = await fetch(`${supabaseUrl}/functions/v1/send-email`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${serviceKey}`, 'x-internal-secret': Deno.env.get('INTERNAL_SECRET') ?? '' },
-        body: JSON.stringify({ type: 'particular_mensaje', data: { email, user_id: d.userId, ...mensajePostFiesta(d.nombre) } }),
+        body: JSON.stringify({ type: 'particular_mensaje', data: { email, user_id: d.userId, ...mensajePostFiesta(d.nombre, botones) } }),
       });
       if (res.ok) enviados++;
       else console.error('[review-reminder] post-fiesta send failed', d.userId, await res.text());

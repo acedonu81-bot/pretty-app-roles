@@ -1,4 +1,5 @@
 import { RedesFicha, tieneRedes } from '@/components/RedesFicha';
+import { ALTO_HEARTHIS } from '@/lib/altoHearthis';
 import { ROLE_ES, unidadTarifa } from '@/lib/constants';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
@@ -780,7 +781,7 @@ const ProfessionalProfilePage = ({ profile: p, abrirEn, onClose, onMessage }: Pr
 
                 {!audioLoading && audioEmbed && (
                   <div className="rounded-xl overflow-hidden"
-                    style={{ height: audioEmbed.type === 'SoundCloud' ? 166 : audioEmbed.type === 'Spotify' ? 152 : audioEmbed.type === 'HearThis' ? 150 : 120,
+                    style={{ height: audioEmbed.type === 'SoundCloud' ? 166 : audioEmbed.type === 'Spotify' ? 152 : audioEmbed.type === 'HearThis' ? ALTO_HEARTHIS : 120,
                       border: `1px solid ${cfg.color}20` }}>
                     <iframe src={audioEmbed.embedUrl} className="w-full h-full"
                       allow="autoplay; clipboard-write; encrypted-media; fullscreen"

@@ -1,4 +1,5 @@
 import { ventajasDe } from '@/lib/ventajasPlan';
+import { ALTO_HEARTHIS } from '@/lib/altoHearthis';
 import { useLimitesPlan } from '@/hooks/useLimitesPlan';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { Upload, Music, X, Plus, Link } from 'lucide-react';
@@ -97,7 +98,7 @@ function EmbedPlayer({ session }: { session: SessionFile }) {
     );
   }
   const src = session.type === 'hearthis' ? hearthisSrc : buildEmbedSrc(session.url, session.type);
-  const height = session.type === 'soundcloud' ? 166 : 120;
+  const height = session.type === 'soundcloud' ? 166 : session.type === 'hearthis' ? ALTO_HEARTHIS : 120;
   if (!src) {
     return (
       <div className="w-full rounded-lg flex items-center justify-center text-xs" style={{ height, background: 'rgba(0,0,0,0.04)', color: '#777' }}>

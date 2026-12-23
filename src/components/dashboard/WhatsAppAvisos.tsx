@@ -4,7 +4,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { planDe } from '@/lib/ventajasPlan';
 
 // Avisos por WhatsApp (2 dic 2026): solo Premium y con consentimiento
-// explícito. El envío lo hace send-push (supabase/functions/_shared/whatsapp.ts);
+// explícito. Desde el 12 dic, quien no es Premium también puede dejar su número:
+// se guarda con el opt-in y el servidor no le envía nada hasta que lo sea. El envío lo hace send-push (supabase/functions/_shared/whatsapp.ts);
 // aquí solo se guarda el teléfono y el opt-in en alert_preferences.
 
 /** Misma regla que normalizarTelefono() del servidor: España por defecto. */
@@ -27,7 +28,6 @@ export default function WhatsAppAvisos({ userId, tier }: Props) {
   const [guardando, setGuardando] = useState(false);
 
   useEffect(() => {
-    if (!premium) return;
     supabase.from('alert_preferences' as any)
       .select('whatsapp_activo, whatsapp_phone')
       .eq('user_id', userId).maybeSingle()
@@ -38,24 +38,18 @@ export default function WhatsAppAvisos({ userId, tier }: Props) {
         setTelefono(row.whatsapp_phone ?? '');
         setAcepto(!!row.whatsapp_activo);
       });
-  }, [userId, premium]);
-
-  if (!premium) {
-    return (
-      <p className="text-[0.8rem] text-muted-foreground py-2">
-        Avisos por WhatsApp de solicitudes y mensajes: disponibles en el plan Premium.
-      </p>
-    );
-  }
+  }, [userId]);
 
   const guardar = async (encender: boolean) => {
     if (encender && !telefonoValido(telefono)) { toast.error('Revisa el número de WhatsApp.'); return; }
     if (encender && !acepto) { toast.error('Marca la casilla para aceptar los avisos por WhatsApp.'); return; }
+    // Sin Premium, apagarlo es retirar el número: no se conserva.
+    const borrar = !encender && !premium;
     setGuardando(true);
     const { error } = await supabase.from('alert_preferences' as any).upsert({
       user_id: userId,
       whatsapp_activo: encender,
-      whatsapp_phone: telefono.trim() || null,
+      whatsapp_phone: borrar ? null : telefono.trim() || null,
       ...(encender ? { whatsapp_optin_at: new Date().toISOString() } : {}),
       updated_at: new Date().toISOString(),
     });
@@ -63,22 +57,33 @@ export default function WhatsAppAvisos({ userId, tier }: Props) {
     if (error) { toast.error('No se ha podido guardar. Inténtalo de nuevo.'); return; }
     setActivo(encender);
     if (!encender) setAcepto(false);
-    toast.success(encender ? 'Listo. Te avisaremos por WhatsApp.' : 'Avisos por WhatsApp desactivados.');
+    if (borrar) setTelefono('');
+    toast.success(
+      borrar ? 'Número borrado.'
+        : !encender ? 'Avisos por WhatsApp desactivados.'
+          : premium ? 'Listo. Te avisaremos por WhatsApp.' : 'Número guardado.',
+    );
   };
 
   return (
     <div className="rounded-xl p-4 mt-2" style={{ background: 'rgba(5,150,105,0.05)', border: '1px solid rgba(5,150,105,0.2)' }}>
       <p className="text-sm font-bold">Avisos por WhatsApp</p>
       <p className="text-[0.8rem] text-muted-foreground mt-0.5 mb-3">
-        Solicitudes nuevas, mensajes sin leer y recordatorios de tus contrataciones. Máximo unos pocos al día.
+        Solicitudes nuevas, mensajes y, tras cada evento, la pregunta de si se hizo.
       </p>
+      {!premium && (
+        <p className="text-[0.8rem] mb-3">
+          Puedes dejar ya tu número. Los avisos empiezan cuando tengas Premium.{' '}
+          <a href="/precios" className="font-bold underline" style={{ color: '#8B6A00' }}>Ver el plan Premium</a>
+        </p>
+      )}
       {activo ? (
         <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-          <p className="text-sm flex-1">Activados en <strong>{telefono}</strong></p>
+          <p className="text-sm flex-1">{premium ? 'Activados en' : 'Número guardado:'} <strong>{telefono}</strong></p>
           <button className="text-sm font-bold px-4 py-2 rounded-lg" disabled={guardando}
             style={{ color: '#d9443a', border: '1px solid rgba(217,68,58,0.3)' }}
             onClick={() => guardar(false)}>
-            Desactivar
+            {premium ? 'Desactivar' : 'Borrar mi número'}
           </button>
         </div>
       ) : (
@@ -88,11 +93,15 @@ export default function WhatsAppAvisos({ userId, tier }: Props) {
             className="w-full rounded-lg border px-3 py-2 text-sm mb-2" />
           <label className="flex items-start gap-2 text-[0.8rem] mb-3 cursor-pointer">
             <input type="checkbox" checked={acepto} onChange={(e) => setAcepto(e.target.checked)} className="mt-0.5" />
-            <span>Acepto recibir avisos de XPEAK por WhatsApp en este número. Puedo desactivarlo cuando quiera.</span>
+            <span>
+              {premium
+                ? 'Acepto recibir avisos de XPEAK por WhatsApp en este número. Puedo desactivarlo cuando quiera.'
+                : 'Acepto que XPEAK guarde este número y me envíe avisos por WhatsApp cuando tenga Premium. Puedo borrarlo cuando quiera.'}
+            </span>
           </label>
           <button className="btn-nightlife-primary w-full text-sm py-2.5 disabled:opacity-60"
             disabled={guardando} onClick={() => guardar(true)}>
-            {guardando ? 'Guardando...' : 'Activar avisos por WhatsApp'}
+            {guardando ? 'Guardando...' : premium ? 'Activar avisos por WhatsApp' : 'Guardar mi número'}
           </button>
         </>
       )}

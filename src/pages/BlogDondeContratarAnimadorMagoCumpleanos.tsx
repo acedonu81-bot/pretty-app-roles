@@ -131,7 +131,7 @@ export default function BlogDondeContratarAnimadorMagoCumpleanos() {
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
         <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
           <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
-          <a href="/contratar-animadores" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
+          <a href="/contratar-animador" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
             style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
             Ver animadores
           </a>
@@ -253,7 +253,7 @@ export default function BlogDondeContratarAnimadorMagoCumpleanos() {
             <p className="text-base font-black mb-2">¿Organizas un cumpleaños?</p>
             <p className="text-sm mb-4" style={{ color: '#444' }}>Mira animadores y magos con precio orientativo, o envía una solicitud a los de tu zona.</p>
             <div className="flex flex-wrap justify-center gap-3">
-              <a href="/contratar-animadores" className="inline-flex items-center px-6 py-3 rounded-xl text-sm font-black transition-all hover:scale-105"
+              <a href="/contratar-animador" className="inline-flex items-center px-6 py-3 rounded-xl text-sm font-black transition-all hover:scale-105"
                 style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver animadores →</a>
               <a href="/contratar-mago" className="inline-flex items-center px-6 py-3 rounded-xl text-sm font-black transition-all hover:scale-105"
                 style={{ background: '#fff', color: '#111', border: '2px solid #111' }}>Ver magos →</a>

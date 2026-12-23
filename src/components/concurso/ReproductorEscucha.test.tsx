@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, act } from '@testing-library/react';
+import { render, screen, fireEvent, act, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 // La barra de abajo también cuenta escuchas de 5 minutos (10 nov 2026: antes
@@ -34,6 +34,7 @@ describe('escuchas desde la barra de abajo', () => {
     fireEvent.click(screen.getByText('anclar'));
     // El contador va en un chunk lazy: con la máquina cargada (suite completa) 50 ms no
     // bastan y los timeUpdate se pierden; esta espera inicial es la que hace intermitente el test.
+    await waitFor(() => expect(document.querySelector('audio')).toBeTruthy(), { timeout: 5000 });
     await esperar(500);
     sonar(299);
     await esperar();
@@ -47,6 +48,8 @@ describe('escuchas desde la barra de abajo', () => {
   it('sin DJ (sesiones del concurso) no registra nada', async () => {
     render(<MemoryRouter><ReproductorConcursoProvider><Anclar /></ReproductorConcursoProvider></MemoryRouter>);
     fireEvent.click(screen.getByText('anclar'));
+    await waitFor(() => expect(document.querySelector('audio')).toBeTruthy(), { timeout: 5000 });
+    await esperar(500);
     sonar(400);
     await esperar();
     expect(rpc).not.toHaveBeenCalled();

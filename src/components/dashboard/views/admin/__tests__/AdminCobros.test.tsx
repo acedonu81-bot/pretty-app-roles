@@ -1,6 +1,10 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import AdminCobros, { type DatosCobros } from '../AdminCobros';
+
+// Lee la base de datos por su cuenta y su respuesta llegaba con las pruebas ya cerradas:
+// "window is not defined" paraba la publicación aunque todo pasara (12 dic 2026).
+vi.mock('../AdminEntregasPremium', () => ({ default: () => null }));
 
 const dani = { user_id: 'u1', nombre: 'Daniel Torrez', email: 'd@x.es' };
 const datos: DatosCobros = {

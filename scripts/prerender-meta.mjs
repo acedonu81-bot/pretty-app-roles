@@ -6,6 +6,7 @@
  *
  * Run after `vite build`:  node scripts/prerender-meta.mjs
  */
+import { PAGINAS_REGION } from './city-inventory.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -114,10 +115,10 @@ const ROUTES = [
   {
     path: '/boda/contratar-dj',
     // Mismo título y descripción que DJ_OCASIONES en components/DjOcasionMadrid.tsx (25 nov 2026).
-    title: 'DJ para bodas en Madrid: precios reales y disponibilidad | XPEAK',
-    desc: 'DJs para bodas en Madrid con su precio por hora, estilos y fotos. Mira cuánto cuesta un DJ de boda y pide presupuesto a los que tienen tu fecha libre.',
-    ogTitle: 'DJ para bodas en Madrid: precios reales y disponibilidad',
-    ogDesc: 'DJs para bodas en Madrid con su precio por hora, estilos y fotos. Mira cuánto cuesta un DJ de boda y pide presupuesto a los que tienen tu fecha libre.',
+    title: 'DJ para bodas: precios reales, fotos y DJs por ciudad | XPEAK',
+    desc: 'DJs para bodas en España con su precio por hora, estilos y fotos. Mira cuánto cuesta un DJ de boda y pide presupuesto a los que tienen tu fecha libre.',
+    ogTitle: 'DJ para bodas: precios reales, fotos y DJs por ciudad',
+    ogDesc: 'DJs para bodas en España con su precio por hora, estilos y fotos. Mira cuánto cuesta un DJ de boda y pide presupuesto a los que tienen tu fecha libre.',
     ogType: 'website',
   },
   {
@@ -139,6 +140,32 @@ const ROUTES = [
     ogType: 'website',
   },
   {
+    path: '/cumpleanos',
+    // Mismo título y descripción que Helmet en src/pages/CumpleanosHub.tsx (17 dic 2026).
+    title: 'Cumpleaños en Madrid y Barcelona: DJ, fotógrafo y animador | XPEAK',
+    desc: 'Contrata DJ, fotógrafo, animador o mago para tu cumpleaños en Madrid y Barcelona. Perfiles con foto y tarifa publicada. Pide presupuesto sin registrarte.',
+    ogTitle: 'Cumpleaños en Madrid y Barcelona: DJ, fotógrafo y animador',
+    ogDesc: 'Contrata DJ, fotógrafo, animador o mago para tu cumpleaños en Madrid y Barcelona. Perfiles con foto y tarifa publicada. Pide presupuesto sin registrarte.',
+    ogType: 'website',
+  },
+  {
+    path: '/cumpleanos/contratar-dj/barcelona',
+    // Mismo título y descripción que DJ_OCASIONES (cumpleanos) adaptado a Barcelona en components/DjOcasionMadrid.tsx.
+    title: 'DJ para cumpleaños en Barcelona: precios y disponibilidad | XPEAK',
+    desc: 'DJs para cumpleaños en Barcelona: 18 años, 30, 40, 50 o fiesta familiar. Mira su precio por hora y estilos y pide presupuesto para tu fecha.',
+    ogTitle: 'DJ para cumpleaños en Barcelona: precios y disponibilidad',
+    ogDesc: 'DJs para cumpleaños en Barcelona: 18 años, 30, 40, 50 o fiesta familiar. Mira su precio por hora y estilos y pide presupuesto para tu fecha.',
+    ogType: 'website',
+  },
+  {
+    path: '/fiesta-privada/contratar-dj/barcelona',
+    title: 'DJ para fiestas privadas en Barcelona: precios y disponibilidad | XPEAK',
+    desc: 'DJs para fiestas privadas en Barcelona: en casa, en finca, en un ático o en un local. Mira su precio por hora y estilos y pide presupuesto.',
+    ogTitle: 'DJ para fiestas privadas en Barcelona: precios y disponibilidad',
+    ogDesc: 'DJs para fiestas privadas en Barcelona: en casa, en finca, en un ático o en un local. Mira su precio por hora y estilos y pide presupuesto.',
+    ogType: 'website',
+  },
+  {
     path: '/cumpleanos/contratar-dj',
     // Mismo título y descripción que DJ_OCASIONES en components/DjOcasionMadrid.tsx (25 nov 2026).
     title: 'DJ para cumpleaños en Madrid: precios y disponibilidad | XPEAK',
@@ -149,11 +176,11 @@ const ROUTES = [
   },
   {
     path: '/contratar-dj/madrid',
-    // Mismo título y descripción que tituloCompleto/descCompleta de CityLanding.tsx (19 oct 2026).
-    title: 'DJ en Madrid para cumpleaños, fiestas y bodas: precios y disponibilidad | XPEAK',
-    desc: 'DJs en Madrid con su precio por hora, estilos y fotos. Pide presupuesto para tu cumpleaños, fiesta privada, boda o fiesta de empresa.',
-    ogTitle: 'DJ en Madrid para cumpleaños, fiestas y bodas: precios y disponibilidad',
-    ogDesc: 'DJs en Madrid con su precio por hora, estilos y fotos. Pide presupuesto para tu cumpleaños, fiesta privada, boda o fiesta de empresa.',
+    // Mismo título y descripción que tituloCompleto/descCompleta de CityLanding.tsx (19 oct 2026; 21 dic: «Contratar DJ en Madrid» delante, el cumpleaños va en /cumpleanos/contratar-dj).
+    title: 'Contratar DJ en Madrid: precios, fotos y sesiones reales | XPEAK',
+    desc: 'DJs y discos móviles de Madrid con foto, precio por hora y las sesiones que suben ellos mismos. Para cumpleaños, fiestas, bodas y empresas. Pedirlo es gratis.',
+    ogTitle: 'Contratar DJ en Madrid: precios, fotos y sesiones reales',
+    ogDesc: 'DJs y discos móviles de Madrid con foto, precio por hora y las sesiones que suben ellos mismos. Para cumpleaños, fiestas, bodas y empresas. Pedirlo es gratis.',
     ogType: 'website',
   },
   {
@@ -424,11 +451,11 @@ const ROUTES = [
   // Blog — todos los posts
   { path: '/blog', title: 'Blog XPEAK: Guías para contratar profesionales de eventos en España', desc: 'Guías y consejos para contratar DJs, camareros, fotógrafos y staff para eventos en España. Precios, ratios y todo lo que necesitas saber.', ogTitle: 'Blog XPEAK: Guías para eventos en España', ogDesc: 'Guías y consejos para contratar profesionales de eventos en España. Precios y ratios.', ogType: 'website' },
   { path: '/blog/staff-de-discoteca-funciones-y-salario', title: 'Staff de discoteca: funciones, sueldos y cómo contratar (2026) | XPEAK',           desc: 'Guía completa del personal de sala: hostesses, RRPPs, camareros y coordinadores. Tarifas reales por perfil y cómo contratar en España 2026.',            ogTitle: 'Staff de discoteca: funciones y sueldos 2026',     ogDesc: 'Funciones y tarifas del personal de sala: hostesses, RRPP, camareros. Guía 2026.',               ogType: 'article' },
-  { path: '/blog/catering-para-eventos-de-empresa',    title: 'Catering para eventos de empresa en España: tipos y precios 2026 | XPEAK',             desc: 'Guía completa de catering para eventos corporativos: coffee breaks, cócteles, cenas de gala y food trucks. Precios por persona y formato.',              ogTitle: 'Catering para eventos de empresa: precios 2026',   ogDesc: 'Tipos de catering corporativo y precios por persona en España. Guía 2026.',                       ogType: 'article' },
+  { path: '/blog/catering-para-eventos-de-empresa',    title: 'Catering para eventos de empresa: tipos y precios 2026 | XPEAK',             desc: 'Guía completa de catering para eventos corporativos: coffee breaks, cócteles, cenas de gala y food trucks. Precios por persona y formato.',              ogTitle: 'Catering para eventos de empresa: precios 2026',   ogDesc: 'Tipos de catering corporativo y precios por persona en España. Guía 2026.',                       ogType: 'article' },
   { path: '/blog/cuanto-cuesta-un-food-truck-para-evento', title: '¿Cuánto Cuesta un Food Truck? Precio Real 350€-2.000€ (2026) | XPEAK', desc: 'Un food truck para boda o evento cuesta entre 350€ y 2.000€ según formato y comensales (15€-70€/persona). Tabla de precios reales 2026, por formato y por ciudad.', ogTitle: '¿Cuánto Cuesta un Food Truck? Precio Real 350€-2.000€ (2026)', ogDesc: 'Un food truck para boda o evento cuesta entre 350€ y 2.000€. Tabla de precios reales 2026, por formato y por ciudad.', ogType: 'article' },
   { path: '/blog/donde-publicar-food-truck-eventos', title: 'Dónde Publicar tu Food Truck para Conseguir Eventos (2026) | XPEAK', desc: 'Comparativa 2026 de XPEAK, Foodtruckya, Bodas.net e Instagram para que tu food truck consiga bodas y eventos: coste real, contacto y cobertura.', ogTitle: 'Dónde Publicar tu Food Truck para Conseguir Eventos (2026)', ogDesc: 'Comparativa de XPEAK, Foodtruckya, Bodas.net e Instagram: coste real, contacto y cobertura para food trucks.', ogType: 'article' },
   { path: '/blog/disco-movil-para-comuniones',         title: 'Disco móvil para comuniones: precios y qué incluye en 2026 | XPEAK',                  desc: 'Guía de precios de disco móvil para comuniones en España. Paquetes, qué incluye y cómo elegir el DJ correcto para tu comunión.',                       ogTitle: 'Disco móvil para comuniones: precios 2026',        ogDesc: 'Precios y paquetes de disco móvil para comuniones en España. Qué incluye el servicio.',           ogType: 'article' },
-  { path: '/blog/promotores-de-eventos-que-hacen',     title: 'Promotores de eventos: qué hacen y cuánto cobran en España (2026) | XPEAK',           desc: 'Tipos de promotores, funciones reales, tarifas y cómo estructurar el contrato. Guía completa para contratar promotores de eventos en España.',          ogTitle: 'Promotores de eventos: qué hacen y cuánto cobran', ogDesc: 'Funciones y tarifas de promotores de eventos en España. Cómo contratar. Guía 2026.',               ogType: 'article' },
+  { path: '/blog/promotores-de-eventos-que-hacen',     title: 'Promotores de eventos: qué hacen y cuánto cobran (2026) | XPEAK',           desc: 'Tipos de promotores, funciones reales, tarifas y cómo estructurar el contrato. Guía completa para contratar promotores de eventos en España.',          ogTitle: 'Promotores de eventos: qué hacen y cuánto cobran', ogDesc: 'Funciones y tarifas de promotores de eventos en España. Cómo contratar. Guía 2026.',               ogType: 'article' },
   { path: '/blog/maquillaje-nupcial-precio-guia',      title: 'Maquillaje de Novia: Precio Real 200€-350€ (2026) | XPEAK',  desc: 'El maquillaje de novia cuesta entre 200€ y 350€ de media (hasta 400€+ en Madrid o Barcelona), prueba incluida. Precios reales por ciudad y tipo de servicio.',                ogTitle: 'Maquillaje de Novia: Precio Real 200€-350€ (2026)',    ogDesc: 'El maquillaje de novia cuesta entre 200€ y 350€ de media, prueba incluida.',             ogType: 'article' },
   { path: '/blog/dj-para-cumpleanos-precio',           title: 'DJ para cumpleaños: precios y qué incluye el servicio en España (2026) | XPEAK',       desc: 'Cuánto cuesta contratar un DJ para un cumpleaños en España. Precios por horas, equipo incluido y cómo elegir el DJ correcto para tu fiesta.',           ogTitle: 'DJ para cumpleaños: precios 2026 | XPEAK Blog',    ogDesc: 'Cuánto cuesta contratar un DJ para un cumpleaños en España. Precios por horas y equipo.',         ogType: 'article' },
   { path: '/blog/como-organizar-evento-corporativo',   title: 'Cómo organizar un evento corporativo paso a paso: guía completa 2026 | XPEAK',         desc: 'Guía completa para organizar eventos de empresa: presupuesto, proveedores, timeline y checklist. Todo lo que necesitas saber para un evento exitoso.',  ogTitle: 'Organizar evento corporativo: guía 2026 | XPEAK',  ogDesc: 'Cómo organizar eventos de empresa. Presupuesto, proveedores, timeline y checklist completo.',    ogType: 'article' },
@@ -443,11 +470,18 @@ const ROUTES = [
   // el navegador.
   { path: '/navidad', title: 'Especial Navidad: DJs, sonido, luces y catering para tu evento | XPEAK', desc: 'Para una cena de empresa, una fiesta de Navidad o Nochevieja en España: DJs, disco móvil, alquiler de sonido e iluminación, catering, camareros, magos y más. Perfiles reales y contacto directo.', ogTitle: 'Especial Navidad: personal y servicios para tu evento | XPEAK', ogDesc: 'DJs, sonido, luces y catering para tu cena de empresa, fiesta de Navidad o Nochevieja.', ogType: 'website' },
   { path: '/descubrir', title: 'Descubre profesionales para tu evento | XPEAK', desc: 'Directorio de DJs, camareros, fotógrafos y más profesionales para eventos en España. Compara perfiles verificados y contrata desde un mismo carrito.', ogTitle: 'Descubre profesionales para tu evento | XPEAK', ogDesc: 'Directorio de profesionales para eventos en España: DJs, camareros, fotógrafos y más.', ogType: 'website' },
+  // Tablón público de la Comunidad. Sin esta entrada responde 404 (ver /descubrir).
+  { path: '/comunidad', title: 'Comunidad XPEAK: trabajos, colaboraciones, equipo y eventos', desc: 'El tablón de la gente de los eventos: trabajos, colaboraciones entre profesionales, equipo y material en venta o alquiler, y eventos de este finde.', ogTitle: 'Comunidad XPEAK: trabajos, colaboraciones, equipo y eventos', ogDesc: 'El tablón de la gente de los eventos en España.', ogType: 'website' },
   // Página pública de baja de emails, enlazada desde el footer de TODOS los
   // correos del sistema (List-Unsubscribe). Mismo bug que /descubrir: sin
   // prerender caía en el catch-all 404 de vercel.json, restando puntos de
   // SpamAssassin en cada email enviado (detectado el 21 sep vía mail-tester).
   { path: '/baja-emails', title: 'Baja de emails | XPEAK', desc: 'Cancela la suscripción a los correos de XPEAK.', ogTitle: 'Baja de emails | XPEAK', ogDesc: 'Cancela la suscripción a los correos de XPEAK.', ogType: 'website' },
+  // Landing de captación de DJs para Google Ads (20 dic 2026). Sin esta entrada responde 404
+  // (ver /descubrir) y Google Ads rechaza los anuncios cuyo destino devuelve 404. Lleva noindex
+  // desde la propia página (Helmet) y no está en el sitemap.
+  { path: '/para-djs', title: 'Recibe solicitudes de eventos como DJ en Madrid y Barcelona | XPEAK', desc: 'Crea tu ficha de DJ gratis, enseña tus sesiones y recibe solicitudes de cumpleaños, bodas y fiestas en Madrid y Barcelona. Sin permanencia.', ogTitle: 'Recibe solicitudes de eventos como DJ | XPEAK', ogDesc: 'Crea tu ficha de DJ, enseña tus sesiones y recibe solicitudes en Madrid y Barcelona. Sin permanencia.', ogType: 'website' },
+  { path: '/pedir', title: 'Pide DJ o animación gratis | XPEAK', desc: 'DJs y animación para tu fiesta. Gratis y sin registro.', ogTitle: 'Pide DJ o animación gratis | XPEAK', ogDesc: 'DJs y animación para tu fiesta. Gratis y sin registro.', ogType: 'website' },
   { path: '/solicitud-confirmada', title: 'Solicitud confirmada | XPEAK', desc: 'Confirma tu solicitud a los profesionales de XPEAK.', ogTitle: 'Solicitud confirmada | XPEAK', ogDesc: 'Confirma tu solicitud a los profesionales de XPEAK.', ogType: 'website',
     bodyHtml: cuerpoPaginaCorreo('<p style="margin:0;font-size:0.875rem;line-height:1.25rem;color:#374151">Enviando tu solicitud…</p>') },
   { path: '/acceso', title: 'Entrar a mis conversaciones | XPEAK', desc: 'Entra a tus conversaciones con los profesionales de XPEAK.', ogTitle: 'Entrar a mis conversaciones | XPEAK', ogDesc: 'Entra a tus conversaciones con los profesionales de XPEAK.', ogType: 'website',
@@ -455,6 +489,8 @@ const ROUTES = [
       + '<p style="margin:0 0 2rem;font-size:0.875rem;line-height:1.25rem;color:#374151">Pulsa para entrar. No necesitas contraseña.</p>'
       + '<button type="button" disabled style="width:100%;padding:1rem 1.5rem;border:0;border-radius:0.75rem;font:inherit;font-size:1rem;line-height:1.5rem;font-weight:900;background:#D4AF37;color:#111;opacity:0.6">Cargando…</button>') },
   { path: '/responder', title: 'Responder | XPEAK', desc: 'Responde al profesional que ha contestado a tu solicitud en XPEAK.', ogTitle: 'Responder | XPEAK', ogDesc: 'Responde al profesional que ha contestado a tu solicitud en XPEAK.', ogType: 'website',
+    bodyHtml: cuerpoPaginaCorreo('<p style="margin:0;font-size:0.875rem;line-height:1.25rem;color:#374151">Cargando…</p>') },
+  { path: '/valorar', title: 'Valorar | XPEAK', desc: 'Valora al profesional que contrataste para tu fiesta en XPEAK.', ogTitle: 'Valorar | XPEAK', ogDesc: 'Valora al profesional que contrataste para tu fiesta en XPEAK.', ogType: 'website',
     bodyHtml: cuerpoPaginaCorreo('<p style="margin:0;font-size:0.875rem;line-height:1.25rem;color:#374151">Cargando…</p>') },
   { path: '/confirmar-evento', title: 'Confirmar evento | XPEAK', desc: 'Confirma que un profesional trabajó en tu evento.', ogTitle: 'Confirmar evento | XPEAK', ogDesc: 'Confirma que un profesional trabajó en tu evento.', ogType: 'website' },
   { path: '/acuerdo-cerrado', title: '¿Se cerró el acuerdo? | XPEAK', desc: 'Cuéntanos si se cerró el acuerdo de tu evento.', ogTitle: '¿Se cerró el acuerdo? | XPEAK', ogDesc: 'Cuéntanos si se cerró el acuerdo de tu evento.', ogType: 'website' },
@@ -655,7 +691,7 @@ const ROUTES = [
   { path: '/blog/videografo-bodas-precio',          title: 'Videógrafo para bodas: precio y qué incluye el vídeo en España (2026) | XPEAK', desc: 'Cuánto cuesta contratar un videógrafo para tu boda en España. Precios por paquete, ciudad y diferencias con el fotógrafo. Guía 2026.', ogTitle: 'Videógrafo bodas: precio 2026 | XPEAK Blog', ogDesc: 'Precios reales de videógrafos de boda en España. Por paquete, ciudad y tipo de producción.', ogType: 'article' },
   { path: '/blog/tendencias-bodas-2026',            title: 'Tendencias bodas 2026 en España: decoración, música y experiencias | XPEAK', desc: 'Lo que piden los novios en 2026: bodas íntimas, fincas rurales, catering experiencial y fórmulas mixtas de música. Guía de tendencias.', ogTitle: 'Tendencias bodas 2026 España | XPEAK Blog', ogDesc: 'Todo lo que piden los novios en 2026: bodas íntimas, fincas, catering experiencial y música en directo.', ogType: 'article' },
   { path: '/blog/animadores-infantiles-comuniones-cumpleanos', title: 'Animadores infantiles para comuniones y cumpleaños: precios 2026 | XPEAK', desc: 'Cuánto cuestan los animadores para comuniones y cumpleaños en España. Tipos de animación, ratios y qué preguntar antes de contratar. Guía 2026.', ogTitle: 'Animadores infantiles comuniones: precios 2026 | XPEAK Blog', ogDesc: 'Precios reales de animadores infantiles para comuniones y cumpleaños en España.', ogType: 'article' },
-  { path: '/blog/como-organizar-fiesta-empresa',    title: 'Cómo organizar una fiesta de empresa: checklist y proveedores (2026) | XPEAK', desc: 'Guía completa para organizar la fiesta de empresa. Checklist por fases, presupuesto por partidas y qué proveedores necesitas. Ideal para cenas de fin de año.', ogTitle: 'Organizar fiesta de empresa: checklist 2026 | XPEAK Blog', ogDesc: 'Checklist completo, presupuesto y proveedores para la fiesta de empresa perfecta en España.', ogType: 'article' },
+  { path: '/blog/como-organizar-fiesta-empresa',    title: 'Cómo organizar una fiesta de empresa: checklist (2026) | XPEAK', desc: 'Guía completa para organizar la fiesta de empresa. Checklist por fases, presupuesto por partidas y qué proveedores necesitas. Ideal para cenas de fin de año.', ogTitle: 'Organizar fiesta de empresa: checklist 2026 | XPEAK Blog', ogDesc: 'Checklist completo, presupuesto y proveedores para la fiesta de empresa perfecta en España.', ogType: 'article' },
 
   // Nuevos artículos (keywords gap)
   { path: '/blog/dj-para-comunion-precio',        title: 'DJ para comunión: precio y qué incluye 2026 | XPEAK', desc: 'Cuánto cuesta un DJ para una comunión en España. Precios por horas, disco móvil vs DJ y qué música se pone para niños y adultos.', ogTitle: 'DJ para comunión: precio 2026 | XPEAK Blog', ogDesc: 'Precios de DJ para comuniones en España. Disco móvil vs DJ y música por momentos.', ogType: 'article' },
@@ -1185,7 +1221,6 @@ const ROUTES = [
   { path: '/plantilla-contrato-dj', title: 'Plantilla Contrato DJ Gratis 2026 | Word y PDF | XPEAK', desc: 'Descarga gratis la plantilla de contrato para DJ. Formato Word editable con todas las cláusulas legales para eventos y bodas en España.', ogTitle: 'Plantilla Contrato DJ Gratis 2026 | XPEAK', ogDesc: 'Plantilla Word editable con cláusulas de cancelación, IVA/IRPF y rider técnico.', ogType: 'website' },
   { path: '/blog/como-contratar-un-dj', title: 'Cómo contratar un DJ para tu evento: guía completa 2026 | XPEAK', desc: 'Guía paso a paso para contratar un DJ en España. 6 pasos, qué preguntar y qué contrato firmar. 2026.', ogTitle: 'Cómo contratar un DJ: guía completa 2026 | XPEAK', ogDesc: '6 pasos para contratar el DJ perfecto. Preguntas clave, precios y qué contrato firmar.', ogType: 'article' },
   { path: '/blog/dj-empresa-precio', title: 'DJ para eventos de empresa: precio y cómo contratar 2026 | XPEAK', desc: 'Cuánto cuesta un DJ para un evento corporativo o fiesta de empresa. Precios 2026 y cómo elegir el perfil correcto.', ogTitle: 'DJ para eventos de empresa: precio 2026 | XPEAK', ogDesc: 'Precios de DJ para eventos corporativos. Fiesta empresa, cena Navidad, cocktail.', ogType: 'article' },
-  { path: '/blog/calculadora-tarifa-dj', title: 'Calculadora tarifa DJ 2026: precio estimado para tu evento | XPEAK', desc: 'Calcula cuánto cuesta un DJ para tu evento. Elige el tipo de evento y las horas y verás el precio con las tarifas reales de los DJs de XPEAK.', ogTitle: 'Calculadora tarifa DJ 2026 | XPEAK', ogDesc: 'Precio de un DJ según el evento y las horas, con tarifas reales de DJs de XPEAK.', ogType: 'website' },
   {
     path: '/blog/fotografo-boda-madrid',
     title: 'Fotógrafo para bodas en Madrid: precio 2026 | XPEAK',
@@ -1436,12 +1471,12 @@ const ROUTES = [
   { path: '/blog/afterwork-empresa-madrid', title: 'Afterwork de empresa en Madrid: horario, DJ y cuánto cuesta (2026) | XPEAK', desc: 'Cómo organizar un afterwork de empresa en Madrid: a qué hora empezar, qué local elegir, cuánto cuesta un DJ y qué servir para que vaya todo el equipo y no solo los de siempre.', ogTitle: 'Afterwork de empresa en Madrid: horario, DJ y cuánto cuesta (2026) | XPEAK Healthy Zone', ogDesc: 'Cómo organizar un afterwork de empresa en Madrid: a qué hora empezar, qué local elegir, cuánto cuesta un DJ y qué servir para que vaya todo el equipo y no solo los de siempre.', ogType: 'article' },
   { path: '/blog/eventos-sin-alcohol', title: 'Eventos sin alcohol: cómo organizarlos y qué servir (2026) | XPEAK', desc: 'Cómo organizar un evento sin alcohol, o con poco alcohol, que no sea aburrido: cócteles sin alcohol, bartender, horario, música y qué poner en la invitación.', ogTitle: 'Eventos sin alcohol: cómo organizarlos y qué servir (2026) | XPEAK Healthy Zone', ogDesc: 'Cómo organizar un evento sin alcohol, o con poco alcohol, que no sea aburrido: cócteles sin alcohol, bartender, horario, música y qué poner en la invitación.', ogType: 'article' },
   { path: '/blog/jornada-bienestar-empresa', title: 'Jornada de bienestar para empresas: qué incluir y precios (2026) | XPEAK', desc: 'Cómo organizar una jornada de bienestar o wellness day para el equipo: yoga, pausas activas, masajes, charlas y comida sana. Qué profesionales contratar y precio orientativo.', ogTitle: 'Jornada de bienestar para empresas: qué incluir y precios (2026) | XPEAK Healthy Zone', ogDesc: 'Cómo organizar una jornada de bienestar o wellness day para el equipo: yoga, pausas activas, masajes, charlas y comida sana. Qué profesionales contratar y precio orientativo.', ogType: 'article' },
-  { path: '/blog/mago-precio-eventos-espana',             title: 'Cuánto cobra un mago para eventos: precios 2026 | XPEAK', desc: 'Precios reales de magos para eventos corporativos, bodas y fiestas en España 2026. Tarifas por tipo de magia y qué buscar antes de contratar.', ogTitle: 'Cuánto cobra un mago para eventos 2026 | XPEAK Blog', ogDesc: 'Tarifas de magos e ilusionistas para eventos en España. Por tipo de magia. Guía 2026.', ogType: 'article' },
+  { path: '/blog/mago-precio-eventos-espana',             title: 'Cuánto cobra un mago para eventos: precios 2026 | XPEAK', desc: 'Cuánto cuesta un mago para un cumpleaños, una boda o un evento de empresa, con precios y fuentes, vídeos de magos reales y qué preguntar antes de contratar.', ogTitle: 'Cuánto cobra un mago para eventos 2026 | XPEAK Blog', ogDesc: 'Tarifas de magos e ilusionistas para eventos en España. Por tipo de magia. Guía 2026.', ogType: 'article' },
   { path: '/blog/photobooth-precio-boda-evento',          title: 'Photo booth para boda o evento: precio 2026 | XPEAK', desc: 'Precios reales de photo booth para bodas y eventos en España 2026. Tipos, qué incluye cada modalidad y cómo elegir el correcto para tu celebración.', ogTitle: 'Photo booth para bodas: precio 2026 | XPEAK Blog', ogDesc: 'Cuánto cuesta un photo booth para boda o evento en España. Tipos y precios. Guía 2026.', ogType: 'article' },
   { path: '/blog/saxofonista-precio-espana',              title: 'Cuánto cobra un saxofonista para eventos: precios 2026 | XPEAK', desc: 'Precios reales de saxofonistas para bodas, cócteles y eventos en España 2026. Tarifas por tipo de actuación y qué incluye el servicio.', ogTitle: 'Cuánto cobra un saxofonista para eventos 2026 | XPEAK Blog', ogDesc: 'Tarifas de saxofonistas para bodas y eventos en España. Por tipo de actuación. Guía 2026.', ogType: 'article' },
   { path: '/blog/tecnico-de-sonido-para-eventos',         title: 'Técnico de sonido eventos: precios 2026 | XPEAK', desc: 'Cuánto cuesta un técnico de sonido para bodas, conciertos y eventos en España 2026. Tarifas por tipo de evento y qué incluye el servicio.', ogTitle: 'Técnico de sonido para eventos: precios 2026 | XPEAK Blog', ogDesc: 'Precios de técnico de sonido para eventos en España. Por tipo, duración y equipamiento.', ogType: 'article' },
   { path: '/blog/personal-de-imagen-ferias-y-congresos',  title: 'Personal de imagen para ferias: precios 2026 | XPEAK', desc: 'Cuánto cuesta contratar azafatas, promotoras y modelos para ferias y congresos en España 2026. Tarifas por jornada y perfil.', ogTitle: 'Personal de imagen ferias y congresos: precios 2026 | XPEAK', ogDesc: 'Precios de azafatas y promotoras para ferias en España. Tarifas por perfil y jornada.', ogType: 'article' },
-  { path: '/blog/fotografo-boda',                         title: 'Fotógrafo de boda: precio y guía completa 2026 | XPEAK', desc: 'Guía completa para contratar fotógrafo de bodas en España 2026. Precios por ciudad, qué incluye el reportaje y cómo elegir el estilo correcto.', ogTitle: 'Fotógrafo de bodas España: guía y precios 2026 | XPEAK', ogDesc: 'Cómo contratar un fotógrafo de bodas en España. Precios, estilos y qué incluye el reportaje.', ogType: 'article' },
+  { path: '/blog/fotografo-boda',                         title: 'Fotógrafo de boda: precio y guía completa 2026 | XPEAK', desc: 'Cuánto cuesta un fotógrafo de boda en España, por provincia y con fuentes. Dispara la cámara, mira fotos reales y descubre qué preguntar antes de contratar.', ogTitle: 'Fotógrafo de bodas España: guía y precios 2026 | XPEAK', ogDesc: 'Cómo contratar un fotógrafo de bodas en España. Precios, estilos y qué incluye el reportaje.', ogType: 'article' },
   { path: '/blog/fotografo-boda-bilbao',                  title: 'Fotógrafo de bodas en Bilbao: precio 2026 | XPEAK', desc: 'Cuánto cuesta un fotógrafo de boda en Bilbao. Precios reales 2026, mejores fincas del País Vasco y cómo reservar con antelación.', ogTitle: 'Fotógrafo bodas Bilbao: precio 2026 | XPEAK Blog', ogDesc: 'Precios reales de fotógrafos de boda en Bilbao y País Vasco. Guía 2026.', ogType: 'article' },
   { path: '/blog/fotografo-boda-malaga',                  title: 'Fotógrafo de bodas en Málaga: precio 2026 | XPEAK', desc: 'Cuánto cuesta un fotógrafo de boda en Málaga. Precios reales 2026, fincas y locales de celebración en la Costa del Sol.', ogTitle: 'Fotógrafo bodas Málaga: precio 2026 | XPEAK Blog', ogDesc: 'Precios reales de fotógrafos de boda en Málaga y Costa del Sol. Guía 2026.', ogType: 'article' },
   { path: '/blog/fotografo-boda-mallorca',                title: 'Fotógrafo de bodas en Mallorca: precio 2026 | XPEAK', desc: 'Cuánto cuesta un fotógrafo de boda en Mallorca. Precios reales 2026, fincas y temporada de bodas en la isla.', ogTitle: 'Fotógrafo bodas Mallorca: precio 2026 | XPEAK Blog', ogDesc: 'Precios de fotógrafos de boda en Mallorca. Fincas, temporada y cómo reservar. Guía 2026.', ogType: 'article' },
@@ -1451,7 +1486,7 @@ const ROUTES = [
   { path: '/blog/fotografo-boda-tenerife',                title: 'Fotógrafo de bodas en Tenerife: precios y guía 2026 | XPEAK', desc: '¿Cuánto cuesta un fotógrafo de bodas en Tenerife en 2026? Precios reales, localizaciones y temporada de bodas en Canarias.', ogTitle: 'Fotógrafo bodas Tenerife: precio 2026 | XPEAK Blog', ogDesc: 'Precios de fotógrafos de boda en Tenerife. Localizaciones y temporada canaria. Guía 2026.', ogType: 'article' },
   { path: '/blog/fotografo-boda-murcia',                  title: 'Fotógrafo de bodas en Murcia: precios y guía 2026 | XPEAK', desc: '¿Cuánto cuesta un fotógrafo de bodas en Murcia en 2026? Precios reales por paquete y los mejores espacios de celebración en la región.', ogTitle: 'Fotógrafo bodas Murcia: precio 2026 | XPEAK Blog', ogDesc: 'Precios de fotógrafos de boda en Murcia. Localizaciones y guía completa 2026.', ogType: 'article' },
   { path: '/blog/fotografo-boda-cordoba',                 title: 'Fotógrafo de bodas en Córdoba: precios y guía 2026 | XPEAK', desc: '¿Cuánto cuesta un fotógrafo de bodas en Córdoba en 2026? Precios reales, patios y fincas andaluzas. Guía completa.', ogTitle: 'Fotógrafo bodas Córdoba: precio 2026 | XPEAK Blog', ogDesc: 'Precios de fotógrafos de boda en Córdoba y Andalucía. Patios y fincas. Guía 2026.', ogType: 'article' },
-  { path: '/blog/grupo-musical-para-boda-precio',         title: 'Grupo musical para boda: precio y guía completa 2026 | XPEAK', desc: '¿Cuánto cuesta un grupo musical para una boda en España? Precios por formato, duración y cómo combinar banda en vivo con DJ.', ogTitle: 'Grupo musical para boda: precio 2026 | XPEAK Blog', ogDesc: 'Precios de grupos musicales para bodas en España. Formatos, duración y cómo combinar con DJ.', ogType: 'article' },
+  { path: '/blog/grupo-musical-para-boda-precio',         title: 'Grupo musical para boda: precio y guía completa 2026 | XPEAK', desc: 'Cuánto cuesta un grupo musical para una boda o un evento, con precios y fuentes. Escucha grupos reales, toca la batería y mira qué preguntar antes de contratar.', ogTitle: 'Grupo musical para boda: precio 2026 | XPEAK Blog', ogDesc: 'Precios de grupos musicales para bodas en España. Formatos, duración y cómo combinar con DJ.', ogType: 'article' },
   { path: '/blog/dj-techno-madrid',                       title: 'DJ de Techno en Madrid: tarifas y guía 2026 | XPEAK', desc: '¿Cuánto cobra un DJ de techno en Madrid? Precios reales 2026 para clubs, fiestas privadas y eventos. Géneros, perfiles y cómo contratar.', ogTitle: 'DJ Techno Madrid: tarifas 2026 | XPEAK Blog', ogDesc: 'Precios de DJs de techno en Madrid. Para clubs, fiestas privadas y eventos. Guía 2026.', ogType: 'article' },
   { path: '/blog/checklist-organizar-evento-sala',        title: 'Checklist para organizar un evento en sala: guía completa 2026 | XPEAK', desc: 'Lista completa de proveedores y pasos para organizar un evento en sala. Checklist por fases, tiempos y qué contratar primero.', ogTitle: 'Checklist organizar evento en sala 2026 | XPEAK Blog', ogDesc: 'Checklist completo para organizar un evento en sala. Proveedores, tiempos y fases. Guía 2026.', ogType: 'article' },
   { path: '/blog/antelacion-reservar-proveedores-boda',   title: '¿Con cuánta antelación reservar DJ, fotógrafo y catering para tu boda? 2026 | XPEAK', desc: 'Guía completa de plazos: cuándo contratar el DJ, fotógrafo, catering y otros proveedores para una boda en España. Por ciudad y temporada.', ogTitle: 'Cuánta antelación reservar proveedores boda 2026 | XPEAK', ogDesc: 'Plazos reales para reservar DJ, fotógrafo y catering para una boda en España. Guía 2026.', ogType: 'article' },
@@ -1472,7 +1507,7 @@ const ROUTES = [
   { path: '/blog/comparar-presupuestos-proveedores-eventos', title: 'Cómo comparar presupuestos de proveedores de eventos (2026) | XPEAK', desc: 'Método práctico para comparar presupuestos de DJ, catering, fotógrafo y staff sin perder días en llamadas y correos cruzados.', ogTitle: 'Cómo comparar presupuestos de proveedores de eventos | XPEAK Blog', ogDesc: 'Método práctico para comparar presupuestos de eventos sin perder tiempo en gestiones sueltas.', ogType: 'article' },
   { path: '/blog/contrato-proveedores-eventos', title: 'Contrato con proveedores de eventos: qué debe incluir (2026) | XPEAK', desc: 'Cláusulas imprescindibles en el contrato con DJ, catering, fotógrafo o cualquier proveedor de eventos: cancelación, pagos e incumplimientos.', ogTitle: 'Contrato con proveedores de eventos: qué debe incluir | XPEAK Blog', ogDesc: 'Cláusulas imprescindibles para proteger al organizador en cualquier contrato con proveedores de eventos.', ogType: 'article' },
   { path: '/blog/gestionar-varios-proveedores-evento', title: 'Cómo gestionar varios proveedores en un evento sin perder el control (2026) | XPEAK', desc: 'Coordinar DJ, catering, fotógrafo y staff a la vez sin liarte con mensajes cruzados y hojas de cálculo sueltas.', ogTitle: 'Cómo gestionar varios proveedores de un evento | XPEAK Blog', ogDesc: 'Sistema práctico para coordinar varios proveedores de un mismo evento sin perder el control.', ogType: 'article' },
-  { path: '/blog/locales-para-eventos-madrid', title: 'Locales para eventos en Madrid: guía de salas, terrazas y fincas (2026) | XPEAK', desc: 'Discotecas, terrazas, azoteas y fincas para despedidas en Madrid y alrededores, con web y contacto directo.', ogTitle: 'Locales para eventos en Madrid | XPEAK Blog', ogDesc: 'Guía de salas, terrazas, azoteas y fincas para fiestas y despedidas en Madrid, con contacto directo de cada local.', ogType: 'article' },
+  { path: '/blog/locales-para-eventos-madrid', title: 'Salas y locales para eventos en Madrid: terrazas y fincas | XPEAK', desc: '36 salas, discotecas, terrazas, azoteas y fincas para eventos y fiestas privadas en Madrid, por zona y con enlace a la web de cada local.', ogTitle: 'Locales para eventos en Madrid | XPEAK Blog', ogDesc: 'Guía de salas, terrazas, azoteas y fincas para fiestas y despedidas en Madrid, con contacto directo de cada local.', ogType: 'article' },
   { path: '/blog/software-para-organizar-eventos', title: 'Software para organizar eventos: qué debe tener y cómo elegirlo (2026) | XPEAK', desc: 'Qué funciones debe tener una herramienta de gestión de eventos: directorio de proveedores, contratos, presupuesto y comunicación centralizada.', ogTitle: 'Software para organizar eventos: qué debe tener | XPEAK Blog', ogDesc: 'Cómo elegir una herramienta de gestión de eventos: funciones clave y qué evitar.', ogType: 'article' },
   { path: '/blog/cuanto-cobra-un-promotor-rrpp', title: 'Cuánto cobra un promotor o RRPP en España (2026) | XPEAK', desc: 'Precios reales de promotores y RRPP en España: tarifa por noche, comisión por entrada vendida y diferencias entre ciudades y tipo de sala.', ogTitle: 'Cuánto cobra un promotor o RRPP | XPEAK Blog', ogDesc: 'Tarifas reales: fijo por noche, comisión por entrada y factores que cambian el precio.', ogType: 'article' },
   { path: '/blog/que-hace-un-promotor-de-eventos', title: 'Qué hace exactamente un promotor de eventos (2026) | XPEAK', desc: 'Funciones reales de un promotor o RRPP: captación de público, gestión de listas VIP, coordinación de puerta y diferencias con el RRPP de marca.', ogTitle: 'Qué hace un promotor de eventos | XPEAK Blog', ogDesc: 'Funciones reales de un promotor o RRPP en clubs y eventos.', ogType: 'article' },
@@ -1535,6 +1570,14 @@ const APP_TSX = fs.readFileSync(path.join(__dirname, '..', 'src', 'App.tsx'), 'u
 const routedCitySlugs = new Set(
   [...APP_TSX.matchAll(/<Route path="\/contratar-([a-z-]+)\/:ciudad"/g)].map(m => m[1])
 );
+
+// Páginas de DJ por región (22 dic 2026): título y descripción de src/data/regionesDj.json, los
+// mismos que pinta CityLanding.tsx. Sustituyen a las entradas manuales antiguas de esas ciudades.
+for (const [slug, p] of Object.entries(PAGINAS_REGION)) {
+  const ruta = { path: `/contratar-dj/${slug}`, title: `${p.titulo} | XPEAK`, desc: p.desc, ogTitle: p.titulo, ogDesc: p.desc, ogType: 'website' };
+  const i = ROUTES.findIndex(r => r.path === ruta.path);
+  if (i === -1) ROUTES.push(ruta); else ROUTES[i] = ruta;
+}
 
 const existingPaths = new Set(ROUTES.map(r => r.path));
 let generated = 0;
@@ -1688,6 +1731,43 @@ function loadEnv() {
   return env;
 }
 
+// Misma regla que precioValido en src/lib/precioReal.ts: 0, 1 € y 40 €/h (el valor
+// por defecto que muchos perfiles nunca tocaron) no son un precio. Nada inventado.
+const precioHoraValido = (h) => typeof h === 'number' && h >= 10 && h <= 2000 && h !== 40;
+
+// Tipo MIME por extensión para AudioObject; si no se reconoce, no se declara.
+const mimeAudio = (u) => ({ mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', ogg: 'audio/ogg', aac: 'audio/aac' }[String(u).split('?')[0].split('.').pop()?.toLowerCase()] ?? null);
+// Solo https: una URL de medio que no lo sea no se publica en el HTML.
+const urlHttps = (u) => { try { return new URL(String(u)).protocol === 'https:'; } catch { return false; } };
+// YouTube se reconoce por el nombre de host exacto, no por un patrón suelto dentro del texto.
+const idYoutube = (u) => {
+  try {
+    const x = new URL(String(u));
+    if (x.protocol !== 'https:') return null;
+    const id = x.hostname === 'youtu.be' ? x.pathname.split('/')[1]
+      : ['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(x.hostname)
+        ? (x.pathname === '/watch' ? x.searchParams.get('v') : x.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/)?.[1])
+        : null;
+    return id && /^[\w-]{11}$/.test(id) ? id : null;
+  } catch { return null; }
+};
+
+// Límites por plan (limites_plan, igual que la ficha: src/lib/limitesPlan.ts). Lo que pasa
+// del límite se oculta en la ficha, así que tampoco se publica aquí. Si la función falla,
+// no se publica ningún medio de ese perfil.
+async function limitesPlanDe(supabaseUrl, anonKey, profileId) {
+  try {
+    const res = await fetch(`${supabaseUrl}/rest/v1/rpc/limites_plan`, {
+      method: 'POST', headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_profile: profileId }), signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) return null;
+    const fila = (await res.json())?.[0];
+    if (!fila) return null;
+    return { sets: fila.sets == null ? Infinity : fila.sets, portafolio: fila.portafolio == null ? Infinity : fila.portafolio };
+  } catch { return null; }
+}
+
 // Misma lógica que src/pages/PublicProfile.tsx (antiguedadEnXpeak) — dato
 // real de profiles.created_at, nunca "eventos completados" inventado.
 function antiguedadEnXpeak(createdAt) {
@@ -1736,7 +1816,7 @@ try {
   const anonKey = env.SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY;
   if (supabaseUrl && anonKey) {
     const res = await fetch(
-      `${supabaseUrl}/rest/v1/profiles?select=user_id,display_name,zone,role,specialty,bio,photo_url,is_verified,updated_at,created_at,portfolio_urls&role=neq.empresario&is_seed=eq.false&or=(is_public.is.null,is_public.eq.true)&order=updated_at.desc&limit=1000`,
+      `${supabaseUrl}/rest/v1/profiles?select=user_id,display_name,zone,role,specialty,bio,photo_url,id,is_verified,updated_at,created_at,portfolio_urls,hourly_rate,genres,bio_video_url,video_session_urls,audio_session_urls&role=neq.empresario&is_seed=eq.false&or=(is_public.is.null,is_public.eq.true)&order=updated_at.desc&limit=1000`,
       { headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` } }
     );
     // Posts públicos de la ficha (fan_tier IS NULL = no exclusivo de Fan Club)
@@ -1817,6 +1897,41 @@ try {
         const portfolioUrls = Array.isArray(p.portfolio_urls) ? p.portfolio_urls.filter(Boolean).slice(0, 9) : [];
         const allImages = [p.photo_url, ...portfolioUrls].filter(Boolean);
 
+        // Tarifa, estilos, vídeo y audio (17 dic 2026): lo que Google no veía de la
+        // ficha y lo que un perfil de Instagram no puede dar. Solo datos reales.
+        const tarifa = precioHoraValido(p.hourly_rate) ? Math.round(p.hourly_rate) : null;
+        const estilos = Array.isArray(p.genres) ? p.genres.filter(Boolean).slice(0, 6) : [];
+        const subida = p.updated_at ?? p.created_at ?? new Date().toISOString();
+        const miniatura = p.photo_url && urlHttps(p.photo_url) ? p.photo_url : null;
+        const hayMedios = !!p.bio_video_url || (Array.isArray(p.video_session_urls) && p.video_session_urls.length > 0)
+          || (Array.isArray(p.audio_session_urls) && p.audio_session_urls.length > 0);
+        const lim = hayMedios && p.id ? await limitesPlanDe(supabaseUrl, anonKey, p.id) : null;
+        // Mismo reparto que la ficha: los sets hasta lim.sets y, del portafolio, primero las
+        // fotos y luego los vídeos (portafolioVisible). El vídeo de presentación no cuenta.
+        const sesionesAudio = Array.isArray(p.audio_session_urls) ? p.audio_session_urls : [];
+        const sesionesVideo = Array.isArray(p.video_session_urls) ? p.video_session_urls : [];
+        const sitioVideos = lim ? (Number.isFinite(lim.portafolio) ? Math.max(0, lim.portafolio - Math.min(portfolioUrls.length, lim.portafolio)) : Infinity) : 0;
+        const clipsVideo = lim ? [
+          ...(p.bio_video_url ? [p.bio_video_url] : []),
+          ...(Number.isFinite(sitioVideos) ? sesionesVideo.slice(0, sitioVideos) : sesionesVideo),
+        ].filter(urlHttps).slice(0, 3) : [];
+        const clipsAudio = lim ? (Number.isFinite(lim.sets) ? sesionesAudio.slice(0, lim.sets) : sesionesAudio).filter(urlHttps).slice(0, 3) : [];
+        const objetosVideo = clipsVideo.map((u, i) => {
+          const yt = idYoutube(u);
+          const thumb = yt ? `https://img.youtube.com/vi/${yt}/hqdefault.jpg` : miniatura;
+          return thumb ? {
+            '@type': 'VideoObject', name: `${p.display_name} · vídeo ${i + 1}`,
+            description: `Vídeo de ${p.display_name}, ${roleLabel}${where}, en XPEAK.`,
+            thumbnailUrl: thumb, uploadDate: subida,
+            ...(yt ? { embedUrl: `https://www.youtube.com/embed/${yt}` } : { contentUrl: u }),
+          } : null;
+        }).filter(Boolean);
+        const objetosAudio = clipsAudio.map((u, i) => ({
+          '@type': 'AudioObject', name: `${p.display_name} · sesión ${i + 1}`,
+          description: `Sesión de ${p.display_name}, ${roleLabel}${where}, para escuchar antes de contratar.`,
+          contentUrl: u, uploadDate: subida, ...(mimeAudio(u) ? { encodingFormat: mimeAudio(u) } : {}),
+        }));
+
         const personSchema = {
           '@context': 'https://schema.org',
           '@type': 'Person',
@@ -1832,7 +1947,25 @@ try {
           // "trabaja para XPEAK" es falso sobre personas reales y ensucia el
           // grafo de entidades que justamente queremos que nos reconozca.
           memberOf: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
+          ...(estilos.length ? { knowsAbout: estilos } : {}),
+          ...(tarifa ? {
+            makesOffer: {
+              '@type': 'Offer', name: `Contratar a ${p.display_name} para tu evento`,
+              priceSpecification: { '@type': 'UnitPriceSpecification', price: tarifa, priceCurrency: 'EUR', unitCode: 'HUR', unitText: 'hora' },
+              url: `https://xpeak.es${routePath}`,
+            },
+          } : {}),
+          ...((objetosVideo.length || objetosAudio.length) ? { subjectOf: [...objetosVideo, ...objetosAudio] } : {}),
         };
+
+        const datosHtml = (tarifa || estilos.length)
+          ? `<p>${tarifa ? `<strong>Tarifa publicada:</strong> ${tarifa} € por hora.` : ''}${tarifa && estilos.length ? ' ' : ''}${estilos.length ? `<strong>Estilos:</strong> ${escHtml(estilos.join(', '))}.` : ''}</p>`
+          : '';
+        const mediosHtml = (clipsVideo.length || clipsAudio.length)
+          ? `<p><strong>Para ver y escuchar</strong></p>` +
+            clipsVideo.filter(u => !idYoutube(u)).map(u => `<video src="${escHtml(u)}" controls preload="none"${miniatura ? ` poster="${escHtml(miniatura)}"` : ''} style="width:100%;max-width:480px;border-radius:8px"></video>`).join('') +
+            clipsAudio.map(u => `<audio src="${escHtml(u)}" controls preload="none" style="width:100%;max-width:480px"></audio>`).join('')
+          : '';
 
         const portfolioHtml = portfolioUrls.length
           ? `<p><strong>Portfolio</strong></p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">` +
@@ -1873,6 +2006,8 @@ try {
             // LCP de la ficha, de ahí eager + fetchpriority alta.
             (p.photo_url ? `<img src="${escHtml(fotoOptimizadaMeta(p.photo_url, 1200))}" alt="${escHtml(p.display_name)}" style="width:100%;max-height:70vh;object-fit:cover;object-position:50% 15%;border-radius:12px" loading="eager" fetchpriority="high" />` : '') +
             (p.bio ? `<p>${escHtml(p.bio)}</p>` : '') +
+            datosHtml +
+            mediosHtml +
             portfolioHtml +
             postsHtml +
             `<p>Contrata a ${escHtml(p.display_name)} directamente en XPEAK: tarifas públicas, contacto directo y contrato digital opcional.</p>` +
@@ -2118,8 +2253,8 @@ for (const route of ROUTES) {
   // recurso y no deben competir por su ancho de banda.
   if (route.path === '/') {
     // Un preload por tamaño, con los mismos media que los <source> del
-    // <picture> de Landing.tsx: el móvil solo baja la versión de 720 px.
-    html = html.replace('</head>', `  <link rel="preload" href="/videos/hero-poster-720.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />\n  <link rel="preload" href="/videos/hero-poster.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high" />\n  </head>`);
+    // <picture> de Landing.tsx: el móvil solo baja la versión ligera.
+    html = html.replace('</head>', `  <link rel="preload" href="/videos/hero-poster-movil.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />\n  <link rel="preload" href="/videos/hero-poster.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high" />\n  </head>`);
   }
   // Mismo motivo que el preload de arriba, para la foto de fichas de
   // perfil (LCP de /p/:slug): descubrible al parsear el <head>, antes de

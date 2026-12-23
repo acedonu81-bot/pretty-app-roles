@@ -144,6 +144,7 @@ export function useSmartMatch(query: MatchQuery | null): { results: MatchedProfe
         .select('user_id, display_name, role, roles, specialty, zone, city_ref, photo_url, directorio_ok, hourly_rate, is_flash_active, is_verified, bio, audio_embed_url, audio_session_urls, portfolio_urls, score, fast_responder_count, created_at')
         .contains('roles', [query.role])
         .not('display_name', 'is', null)
+        .or('is_public.is.null,is_public.eq.true')
         .limit(100),
       supabase.from('reviews').select('reviewed_user_id, rating').eq('approved', true),
       query.eventDate

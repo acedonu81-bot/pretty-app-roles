@@ -5,7 +5,11 @@ import { avisoPendiente } from '@/components/ParticularRequestModal';
 describe('leerRespuestaConfirmar', () => {
   it('confirmación correcta con acceso', () => {
     expect(leerRespuestaConfirmar(200, { ok: true, enviadas: 5, servicio: 'DJ', acceso: 'https://xpeak.es/acceso?t=a.b' }))
-      .toEqual({ estado: 'ok', enviadas: 5, servicio: 'DJ', acceso: 'https://xpeak.es/acceso?t=a.b', ya: false });
+      .toEqual({ estado: 'ok', enviadas: 5, servicio: 'DJ', acceso: 'https://xpeak.es/acceso?t=a.b', ya: false, profesional: null });
+  });
+  it('solicitud directa: trae el nombre del profesional', () => {
+    expect(leerRespuestaConfirmar(200, { ok: true, enviadas: 1, servicio: 'DJ', profesional: ' Saad ' }))
+      .toMatchObject({ estado: 'ok', enviadas: 1, profesional: 'Saad' });
   });
   it('doble pulsación (ya)', () => {
     expect(leerRespuestaConfirmar(200, { ok: true, ya: true, servicio: 'DJ' })).toMatchObject({ estado: 'ok', ya: true, enviadas: null, acceso: null });

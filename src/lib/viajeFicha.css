@@ -1,0 +1,34 @@
+/* Animación de tarjeta a ficha (ver viajeFicha.ts). Solo actúa mientras <html> lleva .viaje. */
+html.viaje-ficha [data-viaje="foto"]{view-transition-name:ficha-foto}
+html.viaje-ficha [data-viaje="velo"]{view-transition-name:ficha-velo}
+html.viaje-ficha [data-viaje="nombre"]{view-transition-name:ficha-nombre}
+
+html.viaje::view-transition-group(*){animation-duration:.65s;animation-timing-function:cubic-bezier(.22,.9,.25,1)}
+/* El degradado de la portada va sobre la foto, y el nombre encima de los dos. */
+html.viaje::view-transition-group(ficha-velo){z-index:1}
+html.viaje::view-transition-group(ficha-nombre){z-index:2}
+
+/* La foto: cambia de tamaño sin deformarse y pasa del radio de la tarjeta al de la ficha. */
+html.viaje::view-transition-image-pair(ficha-foto){overflow:clip;animation:viaje-radio .65s cubic-bezier(.22,.9,.25,1) both}
+html.viaje::view-transition-old(ficha-foto),
+html.viaje::view-transition-new(ficha-foto){width:100%;height:100%;object-fit:cover;object-position:50% 15%;animation-duration:.3s}
+@keyframes viaje-radio{from{border-radius:var(--viaje-r0,0px)}to{border-radius:var(--viaje-r1,0px)}}
+
+html.viaje::view-transition-old(ficha-nombre),
+html.viaje::view-transition-new(ficha-nombre){width:auto;height:100%;animation-duration:.22s}
+
+/* El resto se funde; con ratón, además, se desenfoca. En el móvil no: el desenfoque a pantalla completa va a tirones. */
+html.viaje::view-transition-old(root){animation:viaje-sale .26s ease-out both}
+html.viaje::view-transition-new(root){animation:viaje-entra .34s ease-out both}
+@keyframes viaje-sale{to{opacity:0}}
+@keyframes viaje-entra{from{opacity:0}}
+@media (hover:hover){
+  html.viaje-ida::view-transition-old(root){animation-name:viaje-sale-enfoque}
+  html.viaje-vuelta::view-transition-new(root){animation-name:viaje-entra-enfoque}
+}
+@keyframes viaje-sale-enfoque{to{opacity:0;filter:blur(10px)}}
+@keyframes viaje-entra-enfoque{from{opacity:0;filter:blur(10px)}}
+
+/* Pestañas de la ficha de DJ: lo nuevo entra fundido en vez de aparecer de golpe. */
+.panel-fundido{animation:viaje-entra .22s ease-out}
+@media (prefers-reduced-motion:reduce){.panel-fundido{animation:none}}

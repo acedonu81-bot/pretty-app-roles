@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { Zap, Star, Shield, ArrowRight, Music, Users, Camera, MapPin, Scissors, Sparkles, Megaphone, UtensilsCrossed, Shirt, Mic, SlidersHorizontal, Speaker, Building2, Truck } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
 import CtaProfesional from '@/components/CtaProfesional';
+import { ciudadesConOferta } from '@/lib/ciudadesConOferta';
 import DjNacionalBloques, { useDjsNacional } from '@/components/DjNacionalBloques';
 import { usePrecioReal, esPreguntaPrecio, respuestaPrecio, valorPrecio } from '@/lib/precioReal';
 import { ROLE_MAP } from '@/lib/rolesPorCategoria';
@@ -106,7 +107,7 @@ export const CATEGORY_DATA: Record<string, {
       { q: '¿El equipo de sonido va incluido?', a: 'Depende del DJ. Muchos llevan su propio equipo (altavoces, mesa y luces básicas) y otros pinchan con el equipo del local. Pregúntalo antes de cerrar: es lo que más cambia el precio.' },
       { q: '¿Con cuánta antelación tengo que reservar un DJ?', a: 'Para bodas y sábados de mayo a octubre, cuanto antes: los DJs más pedidos se llenan con meses. Para un cumpleaños o una fiesta entre semana suele bastar con una o dos semanas. Si es para ya, pídelo por XPEAK y se avisa al momento a los DJs de la zona.' },
       { q: '¿Es mejor contratar un DJ directamente o a través de una agencia?', a: 'Una agencia suele elegir ella qué DJ va y gestiona la reserva a cambio de un margen sobre la tarifa. En XPEAK ves el perfil de cada DJ, sus fotos, estilos y tarifa por hora, y hablas con él por el chat antes de decidir. El contrato se cierra directamente entre las partes.' },
-      { q: '¿Cómo contrato un DJ con XPEAK?', a: 'Pulsa «Pide DJ para tu fecha», di la fecha y la ciudad y confirma tu email. Se lo mandamos a los DJs de tu zona y, cuando uno dice que sí, habláis por el chat de XPEAK. También puedes abrir el perfil de un DJ concreto y escribirle.' },
+      { q: '¿Cómo contrato un DJ con XPEAK?', a: 'Pulsa «Pide DJ para tu fecha», di la fecha y la ciudad y déjanos tu email. Se lo mandamos a los DJs de tu zona y, cuando uno dice que sí, habláis por el chat de XPEAK. También puedes abrir el perfil de un DJ concreto y escribirle.' },
       { q: '¿Los DJs se desplazan fuera de su ciudad?', a: 'Depende de cada DJ: algunos se mueven por los alrededores y otros solo por la ciudad. Pregunta si el desplazamiento va aparte, sobre todo si el evento es lejos o en una finca.' },
       { q: '¿Qué es el Flash Booking?', a: 'Flash Booking es el sistema de ofertas urgentes de XPEAK. Publicas una oferta con fecha, zona y presupuesto, y los DJs disponibles en tu ciudad responden en menos de 60 minutos. Ideal para sustituciones de última hora.' },
       { q: '¿Cómo se gestiona el pago?', a: 'El contrato se cierra directamente entre las partes, sin intermediarios en la transacción.' },
@@ -846,6 +847,16 @@ export const CATEGORY_DATA: Record<string, {
 CATEGORY_DATA.animadores = CATEGORY_DATA.animador;
 CATEGORY_DATA.payasos = CATEGORY_DATA.payaso;
 
+// Un enlace a cada oficio desde los demás: varios (speaker, monologuista, photo booth...)
+// solo recibían uno en toda la web (22 dic 2026). Sin los alias.
+// Vestuario no: se retiró el 4 dic. Primero lo que más se pide para una fiesta.
+const PRIMERO = ['dj', 'animador', 'mago', 'payaso', 'disco-movil', 'grupo-musical', 'fotografo'];
+const puesto = (slug: string) => { const i = PRIMERO.indexOf(slug); return i < 0 ? PRIMERO.length : i; };
+const OFICIOS = Object.values(CATEGORY_DATA)
+  .filter((d, i, todos) => todos.indexOf(d) === i && d.slug !== 'vestuario')
+  .map(d => ({ slug: d.slug, nombre: d.slug === 'alquiler-equipos' ? 'Alquiler de equipos' : d.keyword }))
+  .sort((a, b) => puesto(a.slug) - puesto(b.slug));
+
 // Mapa slug de landing (/contratar-X) → slug real del directorio
 // (/directorio/Y). La mayoría coincide, pero algunos nombres de landing no
 // tienen su propia categoría en ROLE_CONFIG y hay que llevarlos a la más
@@ -919,6 +930,11 @@ export default function CategoryLanding() {
     navigate('/');
     return null;
   }
+
+  // Solo ciudades con profesionales: las demás son páginas vacías que Google no indexa.
+  // Si un oficio aún no tiene ninguna, se queda la lista fija.
+  const conOferta = ciudadesConOferta(data.slug);
+  const ciudades = conOferta.length ? conOferta : data.cities;
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -1004,6 +1020,11 @@ export default function CategoryLanding() {
           <p className="text-sm sm:text-lg mb-3 max-w-2xl leading-relaxed" style={{ color: '#4b5563' }}>
             {data.intro}
           </p>
+          {data.slug === 'disco-movil' && (
+            <p className="text-sm mb-3 max-w-2xl" style={{ color: '#4b5563' }}>
+              ¿Solo necesitas un DJ, sin equipo? Mira los <a href="/contratar-dj/madrid" className="underline font-semibold" style={{ color: '#8B6A00' }}>DJs para eventos en Madrid</a>.
+            </p>
+          )}
           <p className="text-sm font-bold mb-8" style={{ color: '#8B6A00' }}>{data.tagline}</p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a href={`/directorio/${dirSlug}`}
@@ -1042,7 +1063,7 @@ export default function CategoryLanding() {
         </section>
 
         {/* DJ: bloques con datos reales (8 nov 2026) */}
-        {nacionalDj && <DjNacionalBloques profs={dj.profs} st={st} ciudades={data.cities} />}
+        {nacionalDj && <DjNacionalBloques profs={dj.profs} st={st} ciudades={ciudades} />}
 
         {/* Especialidades */}
         {!nacionalDj && !cargandoDj && <section className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
@@ -1080,14 +1101,14 @@ export default function CategoryLanding() {
         )}
 
         {/* Ciudades */}
-        {data.cities.length > 0 && !nacionalDj && !cargandoDj && (
+        {ciudades.length > 0 && !nacionalDj && !cargandoDj && (
           <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-10 sm:pb-14">
             <h2 className="text-xl sm:text-2xl font-black mb-2">{data.slug === 'alquiler-equipos' ? 'Alquiler de equipos por ciudad' : <>Contratar {data.keyword} por ciudad</>}</h2>
             <p className="text-sm mb-6" style={{ color: '#4b5563' }}>
               Guías detalladas con precios locales, venues y preguntas frecuentes.
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {data.cities.map(c => (
+              {ciudades.map(c => (
                 <a key={c.slug} href={`/contratar-${data.slug}/${c.slug}`}
                   className="flex items-center gap-2 p-4 rounded-xl font-bold text-sm transition-all hover:scale-105"
                   style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
@@ -1148,6 +1169,19 @@ export default function CategoryLanding() {
             </div>
           </section>
         )}
+
+        {/* Los demás oficios */}
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
+          <h2 className="text-xl sm:text-2xl font-black mb-5">Otros profesionales para tu evento</h2>
+          <div className="flex flex-wrap gap-2">
+            {OFICIOS.filter(o => o.slug !== data.slug).map(o => (
+              <a key={o.slug} href={`/contratar-${o.slug}`} className="px-4 py-2.5 rounded-xl text-sm font-bold"
+                style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)', color: '#111' }}>
+                {o.nombre}
+              </a>
+            ))}
+          </div>
+        </section>
 
         {/* CTA final */}
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20 text-center">

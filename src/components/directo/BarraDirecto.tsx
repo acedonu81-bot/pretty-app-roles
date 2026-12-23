@@ -28,7 +28,7 @@ export default function BarraDirecto() {
   const varios = personas.length > 1;
 
   return (
-    <div role="status" style={{ background: '#FBF3DD', borderBottom: '1px solid rgba(212,175,55,0.45)', color: '#1a1208' }}>
+    <div role="status" className="mt-[var(--install-bar-fixed-h,0px)]" style={{ background: '#FBF3DD', borderBottom: '1px solid rgba(212,175,55,0.45)', color: '#1a1208' }}>
       <div className="flex items-center justify-between sm:justify-center gap-2 sm:gap-3 px-3 py-2 text-[0.82rem] sm:text-sm">
         <PildoraDirecto />
         <span className="min-w-0 truncate">

@@ -201,7 +201,7 @@ export default function BlogAnimadoresComunionPrecio() {
             <section className="rounded-2xl p-6 sm:p-8 text-center" style={{ background: 'rgba(109,40,217,0.05)', border: '1px solid rgba(109,40,217,0.15)' }}>
               <p className="text-base font-black mb-2">Encuentra animadores para tu comunión</p>
               <p className="text-xs mb-5" style={{ color: '#444' }}>Animadores infantiles, magos y dinamizadores verificados en toda España. Precio publico.</p>
-              <a href="/contratar-animadores"
+              <a href="/contratar-animador"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-black text-sm transition-all hover:scale-105"
                 style={{ background: 'linear-gradient(90deg,#6D28D9,#B8941E)', color: '#000' }}>
                 Ver animadores disponibles

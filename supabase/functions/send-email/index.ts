@@ -1,5 +1,6 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { firmarAcceso, firmarRespuesta } from '../_shared/accesoParticular.ts';
+import { firmarAcceso, firmarRespuesta, firmarValoracion } from '../_shared/accesoParticular.ts';
+import { ocultarContacto } from '../_shared/ocultarContacto.ts';
 import { SMTPClient } from 'https://deno.land/x/denomailer@1.6.0/mod.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
@@ -1188,7 +1189,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         reparto.length
           ? `Se ha enviado a ${reparto.length}. Si en unas horas nadie contesta, muévela tú.</p><p style="font-size:14px;line-height:1.9;margin:-8px 0 16px">${listaAvisados(reparto, d.reparto_redes)}`
           : 'No ha ido a ningún profesional: no hay nadie que encaje. Búscale tú a alguien.'}</p>`}
-      ${d.whatsapp ? `<p style="font-size:15px;font-weight:800;margin:0 0 16px;padding:12px 14px;border-radius:10px;background:#E7F8EE;color:#065F46">Quiere los presupuestos por WhatsApp: <a href="https://wa.me/${esc(String(d.whatsapp).replace(/\D/g, ''))}" style="color:#065F46">${esc(d.whatsapp)}</a>. Escríbele tú.</p>` : ''}
+      ${d.whatsapp ? `<p style="font-size:15px;font-weight:800;margin:0 0 16px;padding:12px 14px;border-radius:10px;background:#E7F8EE;color:#065F46">Le llega un WhatsApp solo con el precio de un Premium o de 2 DJs. Su número: <a href="https://wa.me/${esc(String(d.whatsapp).replace(/\D/g, ''))}" style="color:#065F46">${esc(d.whatsapp)}</a></p>` : ''}
       ${rows([
         ['Solicitante', d.requester_name],
         ['Contacto', d.requester_contact],
@@ -1788,21 +1789,54 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   // este botón, así no llegan pruebas ni emails falsos a los profesionales.
   // Solo con clave de servicio y solo con enlaces a xpeak.es.
   particular_confirmar: (d) => ({
-    subject: `${esc(d.name)}, confirma tu solicitud de ${esc(d.oficio ?? 'profesional')}`,
+    subject: d.profesional
+      ? `${esc(d.name)}, confirma tu solicitud a ${esc(d.profesional)}`
+      : `${esc(d.name)}, confirma tu solicitud de ${esc(d.oficio ?? 'profesional')}`,
     to: d.email,
     replyTo: 'info@xpeak.site',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Confirma y se la mandamos</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
-        Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, has pedido <strong style="color:#0a0908">${esc(d.oficio ?? '')}</strong> para el <strong style="color:#0a0908">${esc(d.fecha ?? '')}</strong> en <strong style="color:#0a0908">${esc(d.ciudad ?? '')}</strong>.
+        Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, has pedido <strong style="color:#0a0908">${esc(d.oficio ?? '')}</strong>${d.profesional ? ` a <strong style="color:#0a0908">${esc(d.profesional)}</strong>` : ''} para el <strong style="color:#0a0908">${esc(d.fecha ?? '')}</strong> en <strong style="color:#0a0908">${esc(d.ciudad ?? '')}</strong>.
       </p>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">
-        Pulsa el botón y se la enviamos a los profesionales. Cuando uno diga que sí, te escribimos para que habléis por el chat de XPEAK.
+        ${d.profesional
+          // Solicitud directa desde su perfil (10 dic 2026): solo le llega a esa persona.
+          ? `Pulsa el botón y se la enviamos solo a ${esc(d.profesional)}. Te contestará por el chat de XPEAK y te avisamos por correo.`
+          : 'Pulsa el botón y se la enviamos a los profesionales. Cuando uno diga que sí, te escribimos para que habléis por el chat de XPEAK.'}
       </p>
       ${String(d.url ?? '').startsWith('https://xpeak.es/') ? btn('Confirmar y enviar →', String(d.url)) : ''}
       <p style="color:#6B7280;font-size:13px;line-height:1.6;margin:20px 0 0;text-align:center">
         El botón vale 48 horas. Si no has sido tú, ignora este correo.
       </p>`, 'Pulsa el botón para enviar tu solicitud'),
+  }),
+
+  // Solicitud directa de un particular sin cuenta desde el perfil o el directorio
+  // (10 dic 2026): le llega solo a este profesional, como primer mensaje del chat.
+  // Solo la manda particular-solicitud con la clave de servicio.
+  particular_directa: (d) => ({
+    subject: `${esc(d.name)} te pide presupuesto desde tu perfil${d.fecha ? `: ${esc(d.fecha)}` : ''}`,
+    to: d.email,
+    html: base(`
+      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">${esc(d.name)} te ha escrito</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 16px">
+        Ha entrado en tu perfil de XPEAK y te pide presupuesto <strong style="color:#0a0908">solo a ti</strong>. Te espera en el chat.
+      </p>
+      <div style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.2);border-radius:10px;padding:16px;margin:0 0 20px">
+        ${rows([
+          ['Busca', d.oficio],
+          ['Evento', d.evento],
+          ['Fecha', d.fecha || 'Por confirmar'],
+          ['Lugar', d.lugar || 'Por confirmar'],
+          ...(d.personas ? [['Personas', d.personas] as [string, string]] : []),
+          ...(d.horario ? [['Horario', d.horario] as [string, string]] : []),
+          ...(d.musica ? [['Música', d.musica] as [string, string]] : []),
+        ])}
+      </div>
+      ${btn('Contestar por el chat →', enlaceSeguro(d.action_url, 'https://xpeak.es/dashboard?view=messages'))}
+      <p style="color:#6B7280;font-size:13px;line-height:1.6;text-align:center;margin:0">
+        Aunque no puedas ese día, contéstale: le ayuda a buscar a otro.
+      </p>`, `${String(d.name ?? '')} te pide presupuesto`),
   }),
 
   // Particular con solicitud sin datos (17 oct 2026, Kesia, food truck): le
@@ -1882,7 +1916,9 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">${esc(d.titulo ?? 'Tu solicitud')}</h2>
       ${(Array.isArray(d.parrafos) ? d.parrafos as string[] : []).map((p) =>
         `<p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">${esc(p)}</p>`).join('')}
-      ${d.action_url ? btn(String(d.boton ?? 'Entrar a mis conversaciones →'), enlaceSeguro(d.action_url, 'https://xpeak.es')) : ''}`),
+      ${d.action_url ? btn(String(d.boton ?? 'Entrar a mis conversaciones →'), enlaceSeguro(d.action_url, 'https://xpeak.es')) : ''}
+      ${(Array.isArray(d.botones) ? d.botones as { texto?: unknown; url?: unknown }[] : []).slice(0, 3).map((b) =>
+        btn(String(b?.texto ?? 'Abrir →').slice(0, 80), enlaceSeguro(b?.url, 'https://xpeak.es'))).join('')}`),
   }),
 
   // 8 dic 2026: aviso único de la campaña del 15 dic a perfiles sin terminar. Dos variantes:
@@ -2130,11 +2166,15 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         // Solicitudes de particulares (2 dic 2026): Premium va primero en el reparto.
         ? `<p style="background:#FBF3DD;border-radius:8px;padding:10px 14px;color:#8B6A00;font-size:13px;font-weight:700;line-height:1.6;margin:0 0 16px">Eres Premium: tienes prioridad en las solicitudes de tu zona, así que eres de los primeros profesionales a los que les llega.</p>`
         : ''}
+      ${d.tras_premium === true
+        // 11 dic 2026: que se vea lo que se gana con Premium. Sin decir cuánto antes.
+        ? `<p style="background:#FBF3DD;border-radius:8px;padding:10px 14px;color:#8B6A00;font-size:13px;font-weight:700;line-height:1.6;margin:0 0 16px">Un profesional Premium ha recibido esta solicitud antes que tú. <a href="https://xpeak.es/dashboard?view=subscription" style="color:#8B6A00;text-decoration:underline">Con Premium te llegan primero</a>.</p>`
+        : ''}
       ${rows([
         ['Solicitante', d.requester_name],
         ['Fecha', d.event_date],
         ['Lugar', d.event_location],
-        ['Descripción', d.event_description],
+        ['Descripción', ocultarContacto(String(d.event_description ?? ''))],
         ['Caché acordado', d.agreed_price ? `${d.agreed_price}€` : '—'],
       ])}
       ${d.solo_con_plan === true
@@ -2163,7 +2203,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         ['Solicitante', d.requester_name],
         ['Fecha', d.event_date],
         ['Lugar', d.event_location],
-        ['Qué pide', d.event_description],
+        ['Qué pide', ocultarContacto(String(d.event_description ?? ''))],
       ])}
       ${btn('Contestar ahora →', 'https://xpeak.es/dashboard?view=flashbooking&tab=solicitudes')}
       <p style="color:#4b5563;font-size:13px;line-height:1.6;text-align:center">Pulsa Sí, puedo o No puedo. Quien responde rápido recibe más encargos, y el cliente no espera.</p>`),
@@ -2310,6 +2350,30 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     };
   },
 
+  // Lead de un formulario de TikTok Ads (nombre, correo y ciudad, nada más).
+  // Solo uso interno (no está en PUBLIC_TYPES): se manda a mano a cada lead.
+  lead_tiktok: (d) => {
+    // Los formularios de TikTok traen erratas (gmsil.com existe como dominio y
+    // cobra por recibir esos correos): se corta antes de enviar.
+    const ERRATAS: Record<string, string> = { 'gmsil.com': 'gmail.com', 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmail.es': 'gmail.com', 'gmail.con': 'gmail.com', 'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'outlok.com': 'outlook.com', 'yahho.com': 'yahoo.com', 'yaho.es': 'yahoo.es' };
+    const dominio = String(d.email ?? '').split('@')[1]?.trim().toLowerCase() ?? '';
+    if (ERRATAS[dominio]) throw new Error(`Correo con errata (${dominio}): ¿quisiste decir ${ERRATAS[dominio]}? No se ha enviado.`);
+    const nombre = String(d.name ?? '').trim().split(/\s+/)[0];
+    const saludo = nombre ? `Hola ${esc(nombre)},` : 'Hola,';
+    const url = 'https://xpeak.es/pedir?utm_source=tiktok&utm_medium=lead_form&utm_campaign=email_lead';
+    return {
+      subject: 'Tu DJ para la fiesta: cuéntanos qué necesitas | XPEAK',
+      to: d.email,
+      html: base(`
+        <h2 style="font-size:20px;font-weight:900;margin:0 0 12px;line-height:1.3">${saludo} ya casi tienes DJ</h2>
+        <p style="color:#4b5563;font-size:14px;line-height:1.75;margin:0 0 16px">Nos pediste un DJ para tu fiesta${d.city ? ` en ${esc(d.city)}` : ''}. Para buscarte opciones y precios necesitamos tres datos: qué fiesta es, qué día y cuántas personas sois.</p>
+        <p style="color:#4b5563;font-size:14px;line-height:1.75;margin:0 0 20px">Son un par de minutos, es gratis y no tienes que crear cuenta.</p>
+        ${btn('Pedir mi DJ →', url)}
+        <p style="color:#6B7280;font-size:12px;line-height:1.6;margin:8px 0 0">Si prefieres, responde a este correo con la fecha y el tipo de fiesta y lo hacemos nosotros.</p>
+      `),
+    };
+  },
+
   // Aviso a un lead (email capturado en una búsqueda del panel sin
   // resultados, DirectoryView) cuando se completa un perfil que encaja con lo
   // que buscaba. No se expone el perfil ni contacto directo: el CTA fuerza
@@ -2333,9 +2397,13 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     html: base(`
       <h2 style="font-size:20px;font-weight:900;margin:0 0 12px;line-height:1.3">Te han dejado una reseña</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.75;margin:0 0 20px">
-        Hola ${esc(d.name || '')}, <strong>${esc(d.reviewer_name)}</strong> acaba de valorar tu colaboración en XPEAK. Entra a tu panel para verla.
+        Hola ${esc(d.name || '')}, <strong>${esc(d.reviewer_name)}</strong> acaba de valorar tu colaboración en XPEAK.${d.valorar_url
+          ? ' Para ver lo que ha escrito, deja primero tu valoración: son 3 toques y no tienes que entrar en ninguna cuenta.'
+          : ' Entra a tu panel para verla.'}
       </p>
-      ${btn('Ver mi reseña →', 'https://xpeak.es/dashboard')}
+      ${d.valorar_url
+        ? btn('Valorar y ver mi reseña →', enlaceSeguro(d.valorar_url, 'https://xpeak.es'))
+        : btn('Ver mi reseña →', 'https://xpeak.es/dashboard')}
       <p style="color:#4b5563;font-size:13px;line-height:1.75;margin:20px 0 0;text-align:center">
         ¿Por qué no dejas tú también la tuya? Ayudas a que la comunidad de XPEAK siga creciendo con confianza real entre organizadores y profesionales.
       </p>
@@ -2538,6 +2606,26 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     };
   },
 
+  // 18 dic 2026: particular que probablemente intentó entrar con otro Google y la
+  // pantalla "Este Google no tenía cuenta" le borró la cuenta vacía (caso Maria).
+  // Explica cuál es su correo y lleva el enlace de acceso firmado, sin contraseña.
+  // Solo con la clave de servicio; el enlace lo pone el servidor.
+  particular_acceso_ayuda: (d) => ({
+    subject: `${esc(d.name ?? 'Hola')}, así entras a tu solicitud en XPEAK`,
+    to: d.email,
+    replyTo: 'info@xpeak.site',
+    html: base(`
+      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu acceso a XPEAK</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
+        Hola <strong style="color:#0a0908">${esc(d.name ?? '')}</strong>, si hace un rato has intentado entrar a XPEAK con Google y te ha dicho que ese correo no tenía cuenta, es normal: tu solicitud de ${esc(d.oficio ?? 'evento')} está a nombre de <strong style="color:#0a0908">${esc(d.email ?? '')}</strong>.
+      </p>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">
+        No necesitas contraseña ni Google: con este botón entras directamente y ves tu solicitud y los mensajes.
+      </p>
+      ${btn('Entrar a mi solicitud →', enlaceSeguro(d.action_url, 'https://xpeak.es/auth?acceso=1'))}
+      <p style="color:#6B7280;font-size:12px;line-height:1.6;text-align:center;margin:16px 0 0">Si ya has entrado o lo tienes resuelto, ignora este correo.</p>`),
+  }),
+
   // Comparativa al particular (30 nov 2026, ficha XDS 81,7): un solo correo con
   // todos los que pueden ir, su precio "desde", qué incluye, lo que le han
   // escrito y "Me interesa" de un toque. Lo manda particular-comparativa con la
@@ -2569,7 +2657,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       ? (n === 1 ? 'Sigue esperando tu respuesta' : 'Siguen esperando tu respuesta')
       : `${n} ${quien} para ${esc(que)}`;
     const intro = modo === 'premium'
-      ? `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, es el primero en contestarte. Si te encaja, pulsa <strong style="color:#0a0908">Me interesa</strong> y te escribe con los detalles. Si prefieres comparar, en unas horas te mandamos el resto de propuestas en un solo correo.`
+      ? `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, es el primero en contestarte. Si te encaja, pulsa <strong style="color:#0a0908">Me interesa</strong> y te escribe con los detalles. Si prefieres comparar, en cuanto haya más propuestas (como mucho en una hora) te las mandamos en un solo correo.`
       : modo === 'recordatorio'
       ? `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, ${n === 1 ? 'este profesional puede ir' : 'estos profesionales pueden ir'} a ${esc(que)} y ${n === 1 ? 'espera' : 'esperan'} saber si te interesa. Dile que sí con un toque y te escribe con los detalles.`
       : `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, ${n === 1 ? 'este profesional puede ir' : 'estos profesionales pueden ir'}${d.ciudad ? ` a ${esc(d.ciudad)}` : ''}. Compara y pulsa <strong style="color:#0a0908">Me interesa</strong> en el que te guste: le avisamos y te escribe con los detalles. No tienes que escribir nada.`;
@@ -3328,7 +3416,7 @@ async function atender(req: Request): Promise<Response> {
 
       // Aviso a la clienta sin contraseña que no abre sus conversaciones: solo con
       // el secreto interno (lo manda la función SQL avisar_clientas_sin_entrar).
-      if (type === 'particular_te_esperan' && (isInternal || isService) && userData?.user?.email
+      if ((type === 'particular_te_esperan' || type === 'particular_acceso_ayuda') && (isInternal || isService) && userData?.user?.email
           && userData.user.user_metadata?.particular === 'true') {
         const url = await firmarAcceso(targetUserId, '/dashboard?view=messages');
         if (url) data.action_url = url;
@@ -3342,6 +3430,25 @@ async function atender(req: Request): Promise<Response> {
     }
     if (!type || typeof type !== 'string') {
       return new Response(JSON.stringify({ error: 'Missing type' }), { status: 400, headers: corsHeaders });
+    }
+    // «Te han dejado una reseña» a una clienta particular (20 dic 2026): sin contraseña, el
+    // panel la deja en el login. Va su enlace firmado de /valorar: allí escribe la suya y,
+    // al enviarla, ve lo que le han puesto. Solo con el secreto interno (lo manda el trigger
+    // al aprobar la reseña) y solo si el profesional fue de verdad uno de sus contactos.
+    if (type === 'te_han_dejado_una_resena' && (isInternal || isService)
+        && typeof data?.reviewed_user_id === 'string' && typeof data?.reviewer_user_id === 'string') {
+      const adm = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '');
+      const { data: yaValoro } = await adm.from('reviews').select('id')
+        .eq('reviewer_id', data.reviewed_user_id).eq('reviewed_user_id', data.reviewer_user_id).limit(1).maybeSingle();
+      if (!yaValoro) {
+        const { data: reserva } = await adm.from('flash_bookings').select('id')
+          .eq('created_by', data.reviewed_user_id).eq('professional_user_id', data.reviewer_user_id)
+          .eq('source', 'particular').limit(1).maybeSingle();
+        if (reserva) {
+          const url = await firmarValoracion(data.reviewed_user_id, data.reviewer_user_id);
+          if (url) data.valorar_url = url;
+        }
+      }
     }
     const tmpl = TEMPLATES[type];
     if (!tmpl) return new Response(JSON.stringify({ error: `Unknown type: ${type}` }), { status: 400, headers: corsHeaders });

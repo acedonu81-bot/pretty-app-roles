@@ -25,13 +25,11 @@ describe('compararDirectorio con posición destacada', () => {
     expect(orden(l)[0]).toBe('premium');
   });
 
-  it('Profesional no sube', () => {
-    const l = [perfil('a'), perfil('pro', { subscription_tier: 'starter' }), perfil('b')];
-    const o = orden(l);
-    // sin plan de pago que valga, el orden es el de la rotación diaria entre los tres
-    expect(o.sort()).toEqual(['a', 'b', 'pro']);
-    const sinTier = orden([perfil('a'), perfil('pro'), perfil('b')]);
-    expect(orden(l)).toEqual(sinTier);
+  it('Profesional de pago va detrás de Premium y por delante de quien no paga (18 dic 2026)', () => {
+    const l = [perfil('a'), perfil('pro', { subscription_tier: 'starter' }), perfil('b'), perfil('premium', { subscription_tier: 'business' })];
+    expect(orden(l).slice(0, 2)).toEqual(['premium', 'pro']);
+    // sin foto, el plan no basta: sigue al final
+    expect(orden([perfil('a'), perfil('pro-sin-foto', { subscription_tier: 'starter', photo_url: null })])).toEqual(['a', 'pro-sin-foto']);
   });
 
   it('un Premium sin foto sigue al final: la foto manda sobre el plan', () => {

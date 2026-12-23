@@ -43,24 +43,34 @@ describe('decidir', () => {
   });
 });
 
-describe('decidir con el reparto escalonado (4 dic 2026)', () => {
-  const esc = (horas: number) => ({ ...base, escalonado: { creada: AHORA - horas * H } });
+describe('decidir con el reparto escalonado (18 dic 2026: el primero sale solo)', () => {
+  const op = { ...base, escalonado: true };
+  const avisada = (extra = {}) => fila({ aviso_premium_at: new Date(AHORA - 10 * 60_000).toISOString(), ...extra });
 
-  it('con 2 precios a la hora aún espera: hacen falta 3', () => {
-    expect(decidir([fila({}), fila({})], esc(1)).tipo).toBe('nada');
+  it('mientras el primero no ha salido solo, la comparativa no sale', () => {
+    expect(decidir([fila({}), fila({})], op)).toMatchObject({ tipo: 'nada', motivo: 'el primero sale solo' });
   });
 
-  it('con 3 precios sale ya', () => {
-    expect(decidir([fila({}), fila({}), fila({})], esc(1))).toMatchObject({ tipo: 'comparativa', actualizacion: false });
+  it('con el primero ya enviado y nadie más, no sale nada', () => {
+    expect(decidir([avisada(), fila({ status: 'pending', disponible_at: null })], op).tipo).toBe('nada');
   });
 
-  it('a las 4 h 30 min sale con los que haya, aunque sea uno', () => {
-    expect(decidir([fila({}), fila({ status: 'pending', disponible_at: null })], esc(4.4)).tipo).toBe('nada');
-    expect(decidir([fila({}), fila({ status: 'pending', disponible_at: null })], esc(4.5))).toMatchObject({ tipo: 'comparativa' });
+  it('con el primero enviado y un segundo recién contestado espera', () => {
+    expect(decidir([avisada(), fila({ disponible_at: new Date(AHORA - 30 * 60_000).toISOString() })], op).tipo).toBe('nada');
+  });
+
+  it('con el primero enviado y 2 más sale ya, solo con esos 2', () => {
+    const a = fila({ id: 'a' }), b = fila({ id: 'b' });
+    expect(decidir([avisada({ id: 'p' }), a, b], op)).toMatchObject({ tipo: 'comparativa', actualizacion: false, ids: ['a', 'b'] });
+  });
+
+  it('con el primero enviado y un segundo que lleva 1 h, sale con ese', () => {
+    const seg = fila({ id: 's', disponible_at: new Date(AHORA - 61 * 60_000).toISOString() });
+    expect(decidir([avisada({ id: 'p' }), seg], op)).toMatchObject({ tipo: 'comparativa', ids: ['s'] });
   });
 
   it('sin ningún precio no sale nada', () => {
-    expect(decidir([fila({ status: 'pending', disponible_at: null })], esc(6)).tipo).toBe('nada');
+    expect(decidir([fila({ status: 'pending', disponible_at: null })], op).tipo).toBe('nada');
   });
 });
 

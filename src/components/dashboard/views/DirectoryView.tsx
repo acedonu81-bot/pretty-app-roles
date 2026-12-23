@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Crown, Users, Globe, Zap } from 'lucide-react';
 import { Profile } from '@/data/profiles';
 import ProfileCard from '@/components/dashboard/ProfileCard';
+import FundaProducciones, { produccionesDeFicha } from '@/components/FundaProducciones';
 import CheckoutModal from '@/components/dashboard/CheckoutModal';
 import NightlifeSelect from '@/components/ui/NightlifeSelect';
 import OffersWidget from '@/components/dashboard/OffersWidget';
@@ -13,12 +14,14 @@ import { REGIONS, ALL_REGIONS_LABEL, getPresetRegion, setPresetRegion } from '@/
 import { expandRole, PHOTO_GATE_OR } from '@/lib/constants';
 import { compararDirectorio } from '@/lib/dailyRotation';
 import { usePodioSets } from '@/hooks/usePodioSets';
-import { puestosPorDj, subirPodio, asegurarPuesto, type Puesto } from '@/lib/podio';
-import { GANADOR_CONCURSO_ID } from '@/lib/concursoMadrid';
-import MedallaTarjeta, { ANILLO_PODIO } from '@/components/MedallaTarjeta';
+import { sesionDeFicha } from '@/lib/sesionFicha';
+import { videoDeFicha, conVideoPrimero } from '@/lib/videoFicha';
+import FranjaDirectos from '@/components/FranjaDirectos';
+import { puestosPorDj, mejorSetPorDj, subirPodio, fijarDestacadosDj, type Puesto } from '@/lib/podio';
 import { isNewOnPlatform } from '@/lib/newOnPlatform';
 import ResourcesBanner from '@/components/dashboard/ResourcesBanner';
 import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
+import BarbaFilmsBanner from '@/components/BarbaFilmsBanner';
 import UltimaContratacion from '@/components/dashboard/UltimaContratacion';
 import { logSearch, logProfileView, logFiltroRol, logEvent } from '@/lib/track';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
@@ -100,7 +103,7 @@ export async function fetchDirectoryProfiles(role: string, roles: string[] | und
   ].join(',');
   let query = supabase
     .from('profiles')
-    .select('id, user_id, display_name, photo_url, zone, region, hourly_rate, specialty, subscription_tier, genres, rental_equipment, audio_embed_url, audio_session_urls, portfolio_urls, bio, languages, tiktok, facebook, instagram, category, is_verified, is_flash_active, priority_badge_until, score, role, roles, seeking_dance_partner, dance_level, dance_role, created_at, experience_level, show_new_badge, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km')
+    .select('id, user_id, display_name, photo_url, zone, region, hourly_rate, specialty, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, genres, rental_equipment, audio_embed_url, audio_session_urls, production_urls, portfolio_urls, bio, languages, tiktok, facebook, instagram, category, is_verified, is_flash_active, priority_badge_until, score, role, roles, seeking_dance_partner, dance_level, dance_role, created_at, experience_level, show_new_badge, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km, bio_video_url, video_session_urls')
     .or(orFilter)
     // Excluye empresarios que tengan este oficio en `roles` por dato legacy o
     // error de alta — buscan y contratan, no les contratan (caso real: MAGIG
@@ -200,6 +203,9 @@ export async function fetchDirectoryProfiles(role: string, roles: string[] | und
       return {
       id: row.id,
       userId: row.user_id,
+      sesionUrl: sesionDeFicha(row.audio_session_urls, row.audio_embed_url),
+      produccionesUrls: produccionesDeFicha((row as { production_urls?: string[] | null }).production_urls),
+      video: videoDeFicha(row.bio_video_url, row.video_session_urls),
       name: row.display_name || 'Sin nombre',
       role: (row as { role?: string }).role as Profile['role'] ?? role as Profile['role'],
       specialty: row.specialty || '',
@@ -224,6 +230,9 @@ export async function fetchDirectoryProfiles(role: string, roles: string[] | und
       topWeekend: false,
       photo: row.photo_url || '',
       subscriptionTier: (row.subscription_tier as Profile['subscriptionTier']) ?? 'free',
+      ficha3dUrl: (row as any).ficha3d_url ?? null,
+      ficha3dFoto: (row as any).ficha3d_foto ?? null,
+      ficha3dOff: (row as any).ficha3d_off,
       isFlashActive: row.is_flash_active ?? false,
       profileViews: (row.score as number) ?? 0,
       contactClicks: 0,
@@ -302,6 +311,7 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
   // DJs con un set en el podio de los más escuchados: arriba y con medalla (10 nov 2026).
   const podio = usePodioSets();
   const puestos = role === 'dj' ? puestosPorDj(podio) : new Map<string, Puesto>();
+  const setsPodio = mejorSetPorDj(role === 'dj' ? podio : []);
 
   const ordenados = subirPodio(realProfiles.filter(p => {
     if (searchQuery?.trim()) {
@@ -324,10 +334,9 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
     }
     return true;
   }), p => p.userId, puestos);
-  // El ganador del concurso no baja del 4.º (10 dic 2026); por escuchas sí puede subir.
-  const filteredProfiles = role === 'dj'
-    ? asegurarPuesto(ordenados, p => p.userId, GANADOR_CONCURSO_ID, 4)
-    : ordenados;
+  // Tras el podio: ganador del concurso 4.º, Luceral 5.º y los de mejores fotos repartidos (ver podio.ts).
+  const filteredProfiles = role === 'dj' ? fijarDestacadosDj(ordenados, p => p.userId)
+    : role === 'grupo-musical' ? conVideoPrimero(ordenados, p => !!p.video) : ordenados;
 
   // Se registra la búsqueda 900 ms después de la última tecla: sin esperar,
   // "camarero" generaría 8 eventos (uno por letra) y el informe de términos
@@ -419,11 +428,23 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
     setLeadStatus('success');
   };
 
+  // DJs y grupos: la pestaña «Mis producciones» cuelga a la izquierda de la tarjeta, como en el directorio público.
+  // Todas las tarjetas reservan el hueco para que no bailen.
+  const conFunda = (clave: string | number, p: Profile, tarjeta: JSX.Element) => {
+    if (role !== 'dj' && role !== 'grupo-musical') return tarjeta;
+    return (
+      <div key={clave} className="relative flex flex-col sm:pl-[30px]">
+        {!!p.produccionesUrls?.length && p.userId && <div className="hidden sm:contents"><FundaProducciones urls={p.produccionesUrls} djUserId={p.userId} autor={p.name} /></div>}
+        {tarjeta}
+      </div>
+    );
+  };
+
   const gridClass = (wideCards
     ? 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5'
     : 'grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-3')
     // Hueco para la medalla, que cuelga por encima de la tarjeta.
-    + (puestos.size ? ' gap-y-12 pt-10' : '');
+    + (puestos.size ? ' sm:gap-y-12 pt-10' : '');
 
   // Gesto de pull-to-refresh: solo se arma cuando el scroll está en el tope
   // (pullStartY != null), evita disparar durante scroll normal hacia abajo.
@@ -506,7 +527,9 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
           del listado (decisión del usuario, 24 oct); el resto de oficios igual. */}
       {role === 'dj'
         ? <WarmUpAcademyBanner origen="app" className="mb-4 sm:mb-5" />
-        : <ResourcesBanner onNavigate={onNavigate} vistaActual={role} />}
+        : role === 'media'
+          ? <BarbaFilmsBanner origen="app" className="mb-4 sm:mb-5" />
+          : <ResourcesBanner onNavigate={onNavigate} vistaActual={role} />}
 
       {/* Filtros */}
       <div className="flex items-center gap-2 mb-4 sm:mb-5 flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar -mx-1 px-1 sm:mx-0 sm:px-0">
@@ -758,6 +781,10 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
         </div>
       )}
 
+      {role === 'grupo-musical' && (
+        <FranjaDirectos grupos={filteredProfiles.flatMap(p => p.video ? [{ id: p.id, nombre: p.name, zona: p.location, foto: p.photo, video: p.video }] : [])} />
+      )}
+
       {secciones ? (
         <div className="space-y-8">
           {(() => {
@@ -772,9 +799,9 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
                 {b.perfiles.length > 0 ? (
                   <div className={gridClass}>
                     {b.perfiles.map(p => (
-                      <ProfileCard key={`${b.titulo}-${p.id}`} profile={p} showPortfolio={wideCards} onMessage={onMessage}
+                      conFunda(`${b.titulo}-${p.id}`, p, <ProfileCard key={`${b.titulo}-${p.id}`} profile={p} showPortfolio={wideCards} onMessage={onMessage}
                         onNavigateSubscription={() => onNavigate?.('subscription')} onViewProfile={onViewProfile}
-                        eventosConfirmados={p.userId ? confirmados[p.userId] : undefined} />
+                        eventosConfirmados={p.userId ? confirmados[p.userId] : undefined} />)
                     ))}
                   </div>
                 ) : (
@@ -787,23 +814,20 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
       ) : (
       <div className={gridClass}>
         {filteredProfiles.map(p => {
-          const puesto = p.userId ? puestos.get(p.userId) : undefined;
+          const set = p.userId ? setsPodio.get(p.userId) : undefined;
           const tarjeta = (
-            <ProfileCard key={p.id} profile={p} showPortfolio={wideCards} onMessage={onMessage}
+            <ProfileCard key={p.id} profile={p} podio={set} showPortfolio={wideCards} onMessage={onMessage}
               onNavigateSubscription={() => onNavigate?.('subscription')} onViewProfile={onViewProfile}
                         eventosConfirmados={p.userId ? confirmados[p.userId] : undefined} />
           );
-          return puesto ? (
-            <div key={p.id} className="relative rounded-2xl flex flex-col [&>*:last-child]:flex-1" style={{ boxShadow: ANILLO_PODIO[puesto] }}>
-              <MedallaTarjeta puesto={puesto} />
-              {tarjeta}
-            </div>
-          ) : tarjeta;
+          return conFunda(p.id, p, set ? (
+            <div key={p.id} className={`podio-marco podio-m${set.puesto}`}>{tarjeta}</div>
+          ) : tarjeta);
         })}
       </div>
       )}
 
-      {role === 'dj' && (
+      {(role === 'dj' || role === 'media') && (
         <div className="mt-6">
           <ResourcesBanner onNavigate={onNavigate} vistaActual={role} />
         </div>

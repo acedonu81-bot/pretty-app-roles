@@ -1,0 +1,69 @@
+// @vitest-environment node
+import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { djsDePagina, SLUGS_REGION as slugs, enlacesRegion, paginaRegion } from '@/lib/paginasRegion';
+import { distanciaKm, RADIO_MAX_KM } from '../../../supabase/functions/_shared/repartoCercania';
+import * as inventario from '../../../scripts/city-inventory.mjs';
+import { CierreRegion, PideTambien, PortadaRegion, PropioRegion, TEMA_REGION, TiraRegion } from './PaginaRegion';
+
+const COORDS: Record<string, { lat: number; lng: number }> = {
+  Sevilla: { lat: 37.389, lng: -5.984 }, Málaga: { lat: 36.721, lng: -4.421 }, Granada: { lat: 37.177, lng: -3.599 },
+  Córdoba: { lat: 37.888, lng: -4.779 }, Cádiz: { lat: 36.527, lng: -6.289 }, Huelva: { lat: 37.261, lng: -6.945 },
+  Valencia: { lat: 39.470, lng: -0.376 }, Castellón: { lat: 39.986, lng: -0.051 }, Alicante: { lat: 38.346, lng: -0.491 },
+};
+const dj = (id: string, city_ref: string | null, zone = city_ref) => ({ id, city_ref, zone });
+const TODOS = [dj('g', 'Granada'), dj('s1', 'Sevilla'), dj('m', 'Málaga'), dj('s2', 'Sevilla', 'Dos Hermanas')];
+
+describe('páginas de DJ por región', () => {
+  it.each(slugs)('%s: titular, fotos existentes y crédito visible', slug => {
+    const p = paginaRegion('dj', slug)!;
+    const html = renderToStaticMarkup(createElement('div', null,
+      createElement(PortadaRegion, { slug, titulo: `Contratar DJ en ${p.ciudad}`, lema: p.lema }),
+      createElement(TiraRegion, { slug }), createElement(PideTambien, { slug, onPedir: () => {} }),
+      createElement(PropioRegion, { slug, pagina: p }), createElement(CierreRegion, { slug })));
+    expect(html).toContain(`Contratar DJ en ${p.ciudad}</h1>`);
+    const fotos = new Set([...html.matchAll(/src="(\/images\/[^"]+)"/g)].map(m => m[1]));
+    for (const f of fotos) expect(fs.existsSync(`public${f}`), f).toBe(true);
+    expect(html.match(/commons\.wikimedia\.org/g)!.length).toBe(fotos.size);
+    expect(TEMA_REGION[slug]).toBeTruthy();
+  });
+
+  it('las ciudades cercanas son justo las que reciben la solicitud (a menos de 150 km)', () => {
+    const conDjs = ['Sevilla', 'Málaga', 'Granada', 'Valencia', 'Castellón', 'Alicante'];
+    for (const slug of slugs.filter(s => !paginaRegion('dj', s)!.regional)) {
+      const p = paginaRegion('dj', slug)!;
+      const cerca = conDjs.filter(c => c !== p.ciudad && distanciaKm(COORDS[c], COORDS[p.ciudad]) <= RADIO_MAX_KM);
+      expect([...p.cerca].sort(), slug).toEqual(cerca.sort());
+    }
+  });
+
+  it('primero los DJs de la ciudad y el prerender elige los mismos', () => {
+    expect(djsDePagina(TODOS, paginaRegion('dj', 'malaga')!).map(p => p.id)).toEqual(['m', 'g']);
+    expect(djsDePagina(TODOS, paginaRegion('dj', 'cadiz')!).map(p => p.id)).toEqual(['s1', 's2']);
+    for (const slug of slugs) {
+      const p = paginaRegion('dj', slug)!;
+      expect(inventario.djsDePagina(TODOS, p)).toEqual(djsDePagina(TODOS, p));
+    }
+  });
+
+  it('sin DJs propios solo se indexa con tres o más cerca', () => {
+    const cadiz = paginaRegion('dj', 'cadiz')!;
+    expect(inventario.regionIndexable(TODOS.slice(0, 2), cadiz)).toBe(false);
+    expect(inventario.regionIndexable(TODOS.slice(0, 3), cadiz)).toBe(true);
+  });
+
+  it('título y descripción caben en Google y no se repiten', () => {
+    const ps = slugs.map(s => paginaRegion('dj', s)!);
+    for (const p of ps) { expect(p.titulo.length).toBeLessThanOrEqual(60); expect(p.desc.length, p.ciudad).toBeLessThanOrEqual(160); }
+    expect(new Set(ps.map(p => p.titulo)).size).toBe(ps.length);
+    expect(enlacesRegion('cadiz').some(e => e.slug === 'cadiz')).toBe(false);
+    expect(enlacesRegion('valencia').map(e => e.slug)).toEqual(['alicante', 'castellon']);
+  });
+
+  it('solo cambia las páginas de DJ', () => {
+    expect(paginaRegion('fotografo', 'sevilla')).toBeNull();
+    expect(paginaRegion('dj', 'madrid')).toBeNull();
+  });
+});

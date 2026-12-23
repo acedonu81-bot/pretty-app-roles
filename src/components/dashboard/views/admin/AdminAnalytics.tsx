@@ -3,10 +3,12 @@ import {
   ResponsiveContainer, AreaChart, Area, BarChart, Bar, XAxis, YAxis,
   CartesianGrid, Tooltip, Legend,
 } from 'recharts';
-import { RefreshCw, Eye, Users, UserPlus, Send, Clock, Globe, Smartphone, HelpCircle, ChevronDown, Monitor, User as UserIcon, Download } from 'lucide-react';
+import { RefreshCw, Eye, Users, UserPlus, Send, Clock, Globe, Smartphone, HelpCircle, ChevronDown, Monitor, User as UserIcon, Download, ExternalLink } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { AFFILIATE_CATALOG, resolveAffiliateKey } from '@/lib/affiliate';
 import { agruparInstalacionesPwa, type EventoPwa } from '@/lib/pwaInstalaciones';
+import SolicitudesSinTerminar from './SolicitudesSinTerminar';
+import InterruptorTimbreDj from './InterruptorTimbreDj';
 
 /**
  * Analítica propia de XPEAK, leída de la base de datos del proyecto.
@@ -40,6 +42,18 @@ type QuienOnline = {
 };
 type RegionReparto = { region: string; personas: number; visitas: number };
 const GOLD = '#B8941E';
+
+/** La ruta la manda el navegador del visitante: solo se enlaza si es una ruta interna. */
+function rutaSegura(p: string | null): string {
+  if (typeof p !== 'string') return '/';
+  // El navegador ignora tabuladores y saltos de línea dentro de una URL: "/\t/x.com" acabaría siendo "//x.com".
+  const limpio = p.replace(/[\u0000-\u0020\u007f-\u009f]/g, '');
+  if (!/^\/[A-Za-z0-9\-._~!$&'()*+,;=:@%/?#]*$/.test(limpio)) return '/';
+  try {
+    const u = new URL(limpio, window.location.origin);
+    return u.origin === window.location.origin ? u.pathname + u.search : '/';
+  } catch { return '/'; }
+}
 
 /** "Madrid 3 · Galicia 1": de dónde están entrando ahora, de más a menos. */
 function resumenRegiones(online: QuienOnline[], regionOnline: Record<string, string>): string {
@@ -364,6 +378,7 @@ export default function AdminAnalytics() {
 
   return (
     <div>
+      <div className="mb-4"><InterruptorTimbreDj /></div>
       {/* Rango + refrescar */}
       <div className="flex items-center gap-2 mb-4 flex-wrap">
         {/* "Hoy" solo afecta a la tarjeta "Usuarios" (única migrada a
@@ -436,7 +451,9 @@ export default function AdminAnalytics() {
             )}
             <div className="flex flex-col divide-y" style={{ borderColor: 'rgba(10,9,8,0.06)' }}>
               {quienOnline.map(q => (
-                <div key={q.session_id} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
+                <a key={q.session_id} href={rutaSegura(q.ultima_pagina)} target="_blank" rel="noopener noreferrer"
+                  title="Abrir esta página en una pestaña nueva"
+                  className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0 no-underline">
                   <span title={q.display_name ? 'Usuario con cuenta' : 'Visitante sin cuenta'} className="flex-shrink-0 flex items-center justify-center rounded-full"
                     style={{ width: 30, height: 30, background: q.display_name ? 'rgba(212,175,55,0.12)' : 'rgba(10,9,8,0.05)' }}>
                     <UserIcon size={14} style={{ color: q.display_name ? GOLD : 'rgba(10,9,8,0.35)' }} />
@@ -454,14 +471,17 @@ export default function AdminAnalytics() {
                   <div className="flex-shrink-0 flex items-center gap-2 text-[0.65rem]" style={{ color: 'rgba(10,9,8,0.4)' }}>
                     <Monitor size={12} />
                     <span>{fmtHaceSegundos(q.hace_segundos)}</span>
+                    <ExternalLink size={12} />
                   </div>
-                </div>
+                </a>
               ))}
             </div>
             </>
           )}
         </div>
       )}
+
+      <SolicitudesSinTerminar />
 
       {/* De dónde entra la gente: comunidad autónoma, personas distintas del periodo.
           Solo hay dato desde el 24 nov 2026; antes sale "Sin dato". */}

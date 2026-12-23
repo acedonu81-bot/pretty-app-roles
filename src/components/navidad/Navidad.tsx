@@ -33,33 +33,37 @@ const FASES = {
 } as const;
 
 const Botones = ({ onPedir, fase }: { onPedir: () => void; fase: string }) => (
-  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-    <button onClick={() => { medir(`portada_${fase}_pedir`); onPedir(); }} className="rounded-xl px-6 py-3 text-sm md:text-base font-black transition-transform hover:scale-[1.03]"
+  <div className="mt-4 md:mt-6 flex flex-wrap items-center justify-center gap-2 md:gap-3">
+    <button onClick={() => { medir(`portada_${fase}_pedir`); onPedir(); }} className="rounded-xl px-3 md:px-6 py-3 text-[13px] sm:text-sm md:text-base font-black transition-transform hover:scale-[1.03]"
       style={{ background: 'linear-gradient(90deg,#F3D774,#D4AF37 55%,#B8941E)', color: '#1a1208', boxShadow: '0 10px 28px rgba(212,175,55,0.35)' }}>
       Pedir presupuesto
     </button>
-    <a href="/navidad" onClick={() => medir(`portada_${fase}_especial`)} className="inline-flex items-center gap-1.5 rounded-xl px-4 py-3 text-sm md:text-base font-bold"
+    <a href="/navidad" onClick={() => medir(`portada_${fase}_especial`)} className="inline-flex items-center gap-1.5 rounded-xl px-3 md:px-4 py-3 text-[13px] sm:text-sm md:text-base font-bold"
       style={{ color: '#F3D774', border: '1px solid rgba(243,215,116,0.45)' }}>
-      Ver especial Navidad <ArrowRight className="w-4 h-4" />
+      Ver especial<span className="hidden md:inline"> Navidad</span> <ArrowRight className="w-4 h-4" />
     </a>
   </div>
 );
 
 // Pieza grande arriba del titular (elegida 1 dic: verde abeto, estrella grande
 // arriba, titular centrado y nieve dorada). Cambia sola a Reyes el 26 dic.
+// 23 dic: más baja, sobre todo en el móvil, para que la fila de DJs de debajo se vea al entrar
+// (en un iPhone con las barras de Safari quedan unos 660 px de alto).
 export const HeroNavidad = ({ onPedir, fase }: { onPedir: () => void; fase: 'papanoel' | 'reyes' }) => {
   const f = FASES[fase];
   const motas = Array.from({ length: 40 }, (_, i) => ({ l: (i * 37) % 100, t: (i * 53) % 100, s: 2 + (i % 4) }));
   return (
-    <section aria-label={f.antetitulo} className="relative max-w-[1100px] mx-auto mb-8 md:mb-10 overflow-hidden rounded-[28px] text-center px-6 py-10 md:py-14"
+    <section aria-label={f.antetitulo} className="relative max-w-[1100px] mx-auto overflow-hidden rounded-[28px] text-center px-4 md:px-6 py-5 md:py-8"
       style={{ background: 'radial-gradient(100% 120% at 50% 0%, #1E4634 0%, #0F2A1E 50%, #07140E 100%)', border: '1px solid rgba(212,175,55,0.6)' }}>
       {motas.map((m, i) => <span key={i} aria-hidden className="absolute rounded-full" style={{ left: `${m.l}%`, top: `${m.t}%`, width: m.s, height: m.s, background: '#F3D774', opacity: 0.25 + (i % 5) / 10 }} />)}
       <div className="relative">
-        <Estrella ancho={72} className="mx-auto" />
-        <p className="mt-4 text-[11px] md:text-xs font-extrabold uppercase tracking-[0.3em]" style={{ color: '#E9CF7A' }}>{f.antetitulo}</p>
-        <h2 className="mt-3 text-3xl md:text-6xl font-black font-display tracking-tight" style={{ color: '#FFF8E7', lineHeight: 1.05 }}>{f.titulo}</h2>
-        <div className="mx-auto mt-5 h-px w-40" style={{ background: 'linear-gradient(90deg,transparent,#D4AF37,transparent)' }} />
-        <p className="mt-5 max-w-2xl mx-auto text-sm md:text-lg font-medium" style={{ color: 'rgba(255,248,231,0.85)' }}>{f.texto}</p>
+        <Estrella ancho={52} className="mx-auto hidden md:block" />
+        <p className="md:mt-3 flex items-center justify-center gap-2 text-[11px] md:text-xs font-extrabold uppercase tracking-[0.2em] md:tracking-[0.3em]" style={{ color: '#E9CF7A' }}>
+          <Estrella ancho={18} className="md:hidden" />{f.antetitulo}
+        </p>
+        <h2 className="mt-2 md:mt-3 text-[min(22px,5.5vw)] md:text-5xl font-black font-display tracking-tight" style={{ color: '#FFF8E7', lineHeight: 1.05 }}>{f.titulo}</h2>
+        <div className="hidden md:block mx-auto mt-4 h-px w-40" style={{ background: 'linear-gradient(90deg,transparent,#D4AF37,transparent)' }} />
+        <p className="hidden md:block mt-4 max-w-2xl mx-auto text-base font-medium" style={{ color: 'rgba(255,248,231,0.85)' }}>{f.texto}</p>
         <Botones onPedir={onPedir} fase={fase} />
       </div>
     </section>

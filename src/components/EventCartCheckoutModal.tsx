@@ -15,7 +15,7 @@ interface Props {
 
 const EVENT_TYPES = [
   'Boda', 'Cumpleaños', 'Evento corporativo', 'Comunión', 'Fiesta privada',
-  'Festival / Concierto', 'Inauguración', 'Otro',
+  'Festival / Concierto', 'Inauguración',
 ];
 
 const LIMPIEZA_CUANDO = ['Antes del evento', 'Durante el evento', 'Después del evento'];

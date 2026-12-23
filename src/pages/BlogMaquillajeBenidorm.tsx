@@ -84,7 +84,6 @@ export default function BlogMaquillajeBenidorm() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/maquillaje-eventos-alicante', cat: 'Costa Blanca', title: 'Precio maquilladora para eventos en Alicante: guía 2026' },
                   { href: '/blog/maquilladora-para-eventos-precio', cat: 'Nacional', title: 'Maquilladora para eventos: precios en España 2026' },
                   { href: '/blog/maquillaje-nupcial-precio-guia', cat: 'Bodas', title: 'Maquillaje nupcial: precios y guía 2026' },
                 ].map(link => (

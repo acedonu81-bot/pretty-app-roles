@@ -1,6 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Pin } from 'lucide-react';
 import { timeAgo } from '@/lib/timeAgo';
 import { type Comunicado, type Interaccion, TIPOS_COMUNICADO, infoTipo, resumenSinTitulo, tipoDe } from '@/lib/comunicados';
 import { Portada, StatsComunicado, TituloComunicado, ORO } from './ComunicadoPartes';
@@ -8,8 +7,8 @@ import { Portada, StatsComunicado, TituloComunicado, ORO } from './ComunicadoPar
 // Línea temporal de Novedades (8 nov 2026, ficha XDS aprobada). Una sola pieza
 // para la página pública y el panel: fecha con punto a la izquierda, tarjeta a
 // la derecha, filtros por tipo con contador. Los "Nuevo" son los no leídos
-// (solo si se pasa `leidos`, o sea, con sesión). "Siguiendo" no se guarda en
-// esta tabla: el panel pasa su contenido en `siguiendo` y aquí solo se pinta.
+// (solo si se pasa `leidos`, o sea, con sesión). El filtro Comunidad pinta el
+// tablón que le pasen en `comunidad` (13 dic 2026: sustituye a "Siguiendo").
 
 export type FiltroNovedades = 'todo' | 'xpeak' | 'noticia' | 'comunidad' | 'siguiendo';
 
@@ -19,9 +18,10 @@ interface Props {
   inter?: Record<string, Interaccion | undefined>;
   leidos?: Set<string>;
   filtroInicial?: FiltroNovedades;
-  /** Contenido del filtro "Siguiendo" (solo panel). Si no se pasa, el filtro no aparece. */
-  siguiendo?: ReactNode;
-  siguiendoNuevo?: boolean;
+  /** Tablón de la Comunidad (13 dic 2026): se pinta en el filtro Comunidad, encima
+   *  de los comunicados de ese tipo. Sustituye al antiguo filtro "Siguiendo". */
+  comunidad?: ReactNode;
+  comunidadNuevo?: boolean;
   onFiltro?: (f: FiltroNovedades) => void;
 }
 
@@ -33,8 +33,9 @@ const fechaDia = (iso: string) => {
   };
 };
 
-export default function LineaTemporal({ lista, hrefDe, inter = {}, leidos, filtroInicial = 'todo', siguiendo, siguiendoNuevo = false, onFiltro }: Props) {
-  const [filtro, setFiltro] = useState<FiltroNovedades>(filtroInicial);
+export default function LineaTemporal({ lista, hrefDe, inter = {}, leidos, filtroInicial = 'todo', comunidad, comunidadNuevo = false, onFiltro }: Props) {
+  // "siguiendo" (enlaces viejos a ?view=feed) ahora vive dentro de Comunidad.
+  const [filtro, setFiltro] = useState<FiltroNovedades>(filtroInicial === 'siguiendo' ? 'comunidad' : filtroInicial);
 
   const cuentas = useMemo(() => {
     const m: Record<string, number> = { todo: lista.length, xpeak: 0, noticia: 0, comunidad: 0 };
@@ -47,8 +48,7 @@ export default function LineaTemporal({ lista, hrefDe, inter = {}, leidos, filtr
 
   const chips: { id: FiltroNovedades; label: string; n?: number }[] = [
     { id: 'todo', label: 'Todo', n: cuentas.todo },
-    ...TIPOS_COMUNICADO.map(t => ({ id: t.id as FiltroNovedades, label: t.label, n: cuentas[t.id] })),
-    ...(siguiendo !== undefined ? [{ id: 'siguiendo' as FiltroNovedades, label: 'Siguiendo' }] : []),
+    ...TIPOS_COMUNICADO.map(t => ({ id: t.id as FiltroNovedades, label: t.label, n: t.id === 'comunidad' && comunidad !== undefined ? undefined : cuentas[t.id] })),
   ];
 
   return (
@@ -62,13 +62,17 @@ export default function LineaTemporal({ lista, hrefDe, inter = {}, leidos, filtr
               style={{ background: activo ? ORO : '#fff', border: `1px solid ${activo ? ORO : 'rgba(212,175,55,0.3)'}`, color: activo ? '#1f2937' : '#222' }}>
               {ch.label}
               {ch.n !== undefined && <span className="text-[0.8rem] font-medium" style={{ color: activo ? '#1f2937' : '#4b5563' }}>{ch.n}</span>}
-              {ch.id === 'siguiendo' && siguiendoNuevo && <span className="lt-punto-nuevo w-2 h-2 rounded-full" style={{ background: '#059669' }} aria-label="Hay novedades" />}
+              {ch.id === 'comunidad' && comunidadNuevo && <span className="lt-punto-nuevo w-2 h-2 rounded-full" style={{ background: '#059669' }} aria-label="Hay anuncios nuevos" />}
             </button>
           );
         })}
       </div>
 
-      {filtro === 'siguiendo' ? siguiendo : (
+      {filtro === 'comunidad' && comunidad}
+      {filtro === 'comunidad' && comunidad !== undefined && visibles.length > 0 && (
+        <h2 className="mt-10 mb-4 text-center text-sm font-bold uppercase tracking-wide" style={{ color: '#059669' }}>De XPEAK para la comunidad</h2>
+      )}
+      {filtro === 'comunidad' && comunidad !== undefined && visibles.length === 0 ? null : (
         visibles.length === 0 ? (
           <p className="text-center text-sm py-10" style={{ color: '#4b5563' }}>Todavía no hay novedades de este tipo.</p>
         ) : (
@@ -94,7 +98,7 @@ export default function LineaTemporal({ lista, hrefDe, inter = {}, leidos, filtr
                       {nuevo && <span className="lt-badge">Nuevo</span>}
                       {c.fijado && (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.65rem]" style={{ background: '#FBF3DD', color: '#8B6A00' }}>
-                          <Pin size={10} /> Fijado
+                          Fijado
                         </span>
                       )}
                     </div>

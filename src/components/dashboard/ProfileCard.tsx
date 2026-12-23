@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { ProduccionesMovil } from '@/components/FundaProducciones';
 import { supabase } from '@/integrations/supabase/client';
 import { Star, MapPin, BadgeCheck, MessageCircle, FileText, Zap, Users, Building2, Moon, Trophy } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -19,6 +20,13 @@ import { esDestacado } from '@/lib/dailyRotation';
 import { premioConcursoDe } from '@/lib/concursoMadrid';
 import { cobrosActivos } from '@/lib/pagos';
 import { ANILLO_DESTACADO, EtiquetaDestacado } from '@/components/Destacado';
+import { ficha3dDe } from '@/lib/ficha3d';
+import { Ficha3dFondo, Ficha3dRecorte, estiloFicha3d, useFicha3dActiva } from '@/components/Ficha3d';
+import BarraPodio from '@/components/BarraPodio';
+import BotonSesion from '@/components/BotonSesion';
+import ReproductorFicha from '@/components/ReproductorFicha';
+import VisorVideo from '@/components/VisorVideo';
+import type { PuestoPodio } from '@/hooks/usePodioSets';
 
 const HearthisIcon = ({ size = 14 }: { size?: number }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor">
@@ -35,6 +43,8 @@ const milestones = [
 
 interface ProfileCardProps {
   profile: Profile;
+  /** Set del podio de los más escuchados: barra con play al pie de la foto. */
+  podio?: PuestoPodio;
   onBook?: (profile: Profile) => void;
   compact?: boolean;
   showPortfolio?: boolean;
@@ -46,7 +56,7 @@ interface ProfileCardProps {
   eventosConfirmados?: number;
 }
 
-const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, onNavigateSubscription, onViewProfile, eventosConfirmados }: ProfileCardProps) => {
+const ProfileCard = ({ podio, profile: p, onBook, compact, showPortfolio, onMessage, onNavigateSubscription, onViewProfile, eventosConfirmados }: ProfileCardProps) => {
   const currentUser = useProfile();
   const isRookie = p.category === 'rookie';
   const [accepted, setAccepted] = useState(() => localStorage.getItem('xpeak_norms_accepted') === 'true');
@@ -86,6 +96,9 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
     : audioUrl.includes('hearthis') ? 'hearthis.at'
     : null : null;
 
+  // Play en la foto: DJs con sesión fuera del podio (el podio ya lo lleva en su barra).
+  const conPlay = !podio && isDJ && !!p.sesionUrl && !!realProfileId;
+
   const hasPhoto = p.photo && p.photo.length > 5 && !imgError;
   // local_eventos no usa el precio genérico (hourly_rate): tiene su propio
   // precio/hora y precio/evento, mostrado más abajo junto al aforo — mostrar
@@ -110,6 +123,10 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
   // demostración de data/profiles.ts llevan tiers de ejemplo y no deben llevar aro.
   const premio = premioConcursoDe(realProfileId);
   const destacado = !!realProfileId && esDestacado({ subscription_tier: p.subscriptionTier, photo_url: p.photo });
+  // Ficha 3D (lib/ficha3d.ts): solo Premium con recorte y los dos de prueba. El DJ sale de la foto.
+  const f3d = ficha3dDe(realProfileId, p.subscriptionTier, p.photo, undefined, { url: p.ficha3dUrl, foto: p.ficha3dFoto, off: p.ficha3dOff });
+  const heroRef = useRef<HTMLDivElement>(null);
+  useFicha3dActiva(heroRef, !!f3d);
 
   // Locales para eventos: aforo + precio orientativo (precio/evento si lo
   // declaran, si no precio/hora) — el copy SEO público promete que "cada
@@ -134,7 +151,7 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
 
   return (
     <motion.div
-      className={`rounded-2xl overflow-x-hidden flex flex-col transition-all duration-200 hover:scale-[1.01]${isNative ? ' clay-card' : ''}`}
+      className={`rounded-2xl ${f3d ? 'f3d-carta overflow-visible hover:z-20' : 'overflow-x-hidden'} flex flex-col transition-all duration-200 hover:scale-[1.01]${isNative ? ' clay-card' : ''}`}
       style={{
         background: '#ffffff',
         border: destacado ? '1px solid rgba(212,175,55,0.6)' : '1px solid rgba(0,0,0,0.08)',
@@ -148,7 +165,7 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
           cabeza o el cuerpo — no había object-position que lo salvara. En
           cuadrado entra el 67%: cara y torso, que es lo que se quiere ver.
           Móvil ya iba bien porque su hueco es vertical. */}
-      <div className="relative pb-[125%] sm:pb-[100%]">
+      <div ref={heroRef} className={`relative pb-[100%]${f3d ? ' f3d-hero' : ''}`} style={f3d ? estiloFicha3d(f3d) : undefined}>
         <div className="absolute inset-0 rounded-t-2xl sm:rounded-b-none" style={{ overflow: 'hidden' }}>
           {hasPhoto ? (
             <img src={fotoOptimizada(p.photo, 600)} alt={p.name} loading="lazy" className="w-full h-full object-cover"
@@ -168,14 +185,17 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
               <GeometricAvatar role={p.role as any} seed={p.id} size={110} isLive={p.isLive} />
             </div>
           )}
+          {f3d && <Ficha3dFondo nombre={p.name} />}
           {/* gradient bottom — desktop only (mobile shows name below photo) */}
           <div className="absolute inset-0 hidden sm:block" style={{ background: 'linear-gradient(to top, rgba(7,7,16,0.9) 0%, transparent 50%)' }} />
         </div>
 
+        {f3d && <Ficha3dRecorte src={f3d.src} nombre={p.name} />}
+
         {/* Seguir — esquina superior derecha de la foto, como en Instagram.
             realProfileId es undefined para perfiles seed/demo sin user_id real. */}
         {realProfileId && currentUser.user_id && currentUser.user_id !== realProfileId && (
-          <div className="absolute top-2.5 right-2.5 z-10">
+          <div className={`absolute top-2.5 right-2.5 ${f3d ? 'z-[4]' : 'z-10'}`}>
             <FollowButton viewerId={currentUser.user_id} followedUserId={realProfileId} compact />
           </div>
         )}
@@ -185,14 +205,23 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
             Ahí va junto al nombre (más abajo); aquí solo en escritorio. */}
         {destacado && <EtiquetaDestacado className="max-sm:!hidden absolute top-12 right-2.5 z-10" />}
         {!!eventosConfirmados && eventosConfirmados > 0 && cobrosActivos() && (
-          <span className="absolute bottom-2.5 left-2.5 z-10 text-[11px] font-bold px-2 py-1 rounded-full"
+          <span className={`absolute bottom-2.5 ${conPlay || p.video ? 'left-14' : 'left-2.5'} z-10 text-[11px] font-bold px-2 py-1 rounded-full`}
             style={{ background: 'rgba(255,253,247,.92)', color: '#8B6A00', border: '1px solid rgba(212,175,55,.45)' }}>
             {`${eventosConfirmados} ${eventosConfirmados === 1 ? 'evento confirmado' : 'eventos confirmados'}`}
           </span>
         )}
 
+        {/* Móvil: "Visto" va sobre la foto para no alargar la ficha (13 dic 2026,
+            deben caber 4 en pantalla). Si hay eventos confirmados, manda ese. */}
+        {p.lastViewedAt && !(eventosConfirmados && cobrosActivos()) && (
+          <span className="sm:hidden absolute bottom-2 right-2 z-10 text-[0.6875rem] font-semibold px-2 py-0.5 rounded-full"
+            style={{ background: 'rgba(255,253,247,.92)', color: '#5c554a' }}>
+            Visto {timeAgo(p.lastViewedAt)}
+          </span>
+        )}
+
         {/* Badges top-left — single most-relevant badge on mobile, full set on desktop */}
-        <div className={`absolute top-2.5 left-2.5 flex gap-1.5 flex-wrap z-10 ${realProfileId && currentUser.user_id && currentUser.user_id !== realProfileId ? 'right-[6.5rem]' : 'right-2.5'}`}>
+        <div className={`absolute top-2.5 left-2.5 flex gap-1.5 flex-wrap ${f3d ? 'z-[4]' : 'z-10'} ${realProfileId && currentUser.user_id && currentUser.user_id !== realProfileId ? 'right-[6.5rem]' : 'right-2.5'}`}>
           {/* Mobile: only ONE badge, priority Disponible > Pro > Nuevo */}
           <span className="sm:hidden">
             {p.isFlashActive ? (
@@ -266,7 +295,7 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
         </div>
 
         {/* Name + specialty overlaid — desktop only */}
-        <div className="absolute bottom-0 left-0 right-0 z-10 p-3 pt-10 hidden sm:block" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.6) 55%, transparent 100%)' }}>
+        <div className={`absolute bottom-0 left-0 right-0 z-10 p-3 pt-10 hidden sm:block ${podio || conPlay || p.video ? 'sm:pb-14' : ''}`} style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.6) 55%, transparent 100%)' }}>
           <div className="flex items-end justify-between gap-2">
             <div className="flex-1 min-w-0">
               <h3 className="text-base font-black line-clamp-2 break-words" style={{ color: '#fff', textShadow: '0 1px 4px rgba(0,0,0,0.5)', lineHeight: 1.2 }}>{p.name}</h3>
@@ -280,12 +309,18 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
             )}
           </div>
         </div>
+        {podio && <BarraPodio set={podio} autor={p.name} />}
+        {p.video && !podio && !conPlay && <VisorVideo video={p.video} nombre={p.name} />}
+        {conPlay && <BotonSesion url={p.sesionUrl!} djUserId={realProfileId} autor={p.name} foto={p.photo ? fotoOptimizada(p.photo, 100) : null} />}
+        {!!p.produccionesUrls?.length && realProfileId && <ProduccionesMovil urls={p.produccionesUrls} djUserId={realProfileId} autor={p.name} />}
       </div>
 
+      {!!p.produccionesUrls?.length && realProfileId && <ReproductorFicha djUserId={realProfileId} />}
+
       {/* Name + info below photo — mobile only */}
-      <div className="px-3 pt-2.5 sm:hidden">
+      <div className="px-3 pt-2 sm:hidden">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-[0.95rem] font-bold leading-snug line-clamp-2 break-words min-w-0" style={{ fontFamily: 'Inter, sans-serif', color: '#111', letterSpacing: '-0.01em' }}>{p.name}</h3>
+          <h3 className="text-[0.95rem] font-bold leading-snug line-clamp-1 break-all min-w-0" style={{ fontFamily: 'Inter, sans-serif', color: '#111', letterSpacing: '-0.01em' }}>{p.name}</h3>
           {p.rating > 0 && (
             <button type="button" disabled={!onViewProfile}
               onClick={e => { e.stopPropagation(); onViewProfile?.(p, 'resenas'); }}
@@ -300,12 +335,12 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
         <p className="text-xs truncate mt-0.5" style={{ color: '#717171' }}>
           {[p.location, p.badges?.[0] || p.specialty].filter(Boolean).join(' · ')}
         </p>
-        {priceLabel && <p className="text-sm mt-1" style={{ color: '#111' }}><span className="font-bold">{priceLabel.split('€')[0]}€</span><span style={{ color: '#717171' }}>{priceLabel.includes('/') ? priceLabel.slice(priceLabel.indexOf('/')) : ''}</span></p>}
-        {priceOnRequest && <p className="text-sm mt-1 font-bold" style={{ color: '#111' }}>A consultar</p>}
+        {priceLabel && <p className="text-sm mt-0.5" style={{ color: '#111' }}><span className="font-bold">{priceLabel.split('€')[0]}€</span><span style={{ color: '#717171' }}>{priceLabel.includes('/') ? priceLabel.slice(priceLabel.indexOf('/')) : ''}</span></p>}
+        {priceOnRequest && <p className="text-sm mt-0.5 font-bold" style={{ color: '#111' }}>A consultar</p>}
       </div>
 
       {/* ── CUERPO ── */}
-      <div className="px-3 pb-3 pt-1 sm:p-3 flex flex-col flex-1 gap-2">
+      <div className="px-3 pb-2 sm:p-3 flex flex-col flex-1 gap-2">
 
         {premio && (
           <span className="flex items-center gap-1.5 self-start px-2.5 py-1 rounded-xl text-[0.75rem] font-black leading-tight mt-1 sm:mt-0"
@@ -424,7 +459,7 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
           {/* Mobile: single primary CTA → opens profile (Airbnb-style card→detail) */}
           {onViewProfile && (
             <button type="button" onClick={() => onViewProfile(p)}
-              className={`sm:hidden w-full py-2.5 rounded-xl text-[0.8rem] font-bold transition-all active:scale-[0.98]${isNative ? ' clay-btn-primary' : ''}`}
+              className={`sm:hidden w-full py-1.5 rounded-xl text-[0.8rem] font-bold transition-all active:scale-[0.98]${isNative ? ' clay-btn-primary' : ''}`}
               style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
               Ver perfil
             </button>
@@ -471,7 +506,7 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
           Umbral de 3 (igual que el badge de PublicProfile.tsx): "1 vista
           esta semana" desanima más de lo que motiva. */}
       {weeklyViews && weeklyViews.count >= 3 && (
-        <div className="flex items-center justify-between px-3.5 py-2 text-xs"
+        <div className="hidden sm:flex items-center justify-between px-3.5 py-2 text-xs"
           style={{ background: 'rgba(212,175,55,0.06)', borderTop: '1px solid rgba(212,175,55,0.15)' }}>
           <span style={{ color: '#22c55e', fontWeight: 700 }}>
             {weeklyViews.count} vistas <span style={{ color: '#9c9584', fontWeight: 400 }}>esta semana</span>
@@ -490,8 +525,8 @@ const ProfileCard = ({ profile: p, onBook, compact, showPortfolio, onMessage, on
           criterio de "ocultar en vez de mostrar un dato flojo": un perfil
           sin visitas recientes no muestra nada, en vez de "nunca visto"
           o una fecha antigua al lado de otros con actividad. */}
-      {p.lastViewedAt && (
-        <div className="px-3.5 py-2 text-xs" style={{ borderTop: '1px solid rgba(0,0,0,0.06)', color: '#6b6458' }}>
+      {p.lastViewedAt && !podio && (
+        <div className="hidden sm:block px-3.5 py-2 text-xs" style={{ borderTop: '1px solid rgba(0,0,0,0.06)', color: '#6b6458' }}>
           Visto {timeAgo(p.lastViewedAt)}
         </div>
       )}

@@ -84,7 +84,6 @@ export default function BlogPrecioAzafatasEstepona() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/precio-azafatas-marbella', cat: 'Costa del Sol', title: 'Precio azafatas para eventos en Marbella: guía 2026' },
                   { href: '/blog/precio-azafatas-malaga', cat: 'Costa del Sol', title: 'Precio azafatas para eventos en Málaga: guía 2026' },
                   { href: '/blog/precio-azafatas-fuengirola', cat: 'Costa del Sol', title: 'Precio azafatas para eventos en Fuengirola: guía 2026' },
                   { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },

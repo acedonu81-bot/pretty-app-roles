@@ -1,4 +1,5 @@
 import { fuenteVisita } from '@/lib/fuenteVisita';
+import { ALTO_HEARTHIS } from '@/lib/altoHearthis';
 import { ocultarContacto } from '@/lib/ocultarContacto';
 import { useLimitesPlan } from '@/hooks/useLimitesPlan';
 import { setsVisibles, portafolioVisible } from '@/lib/limitesPlan';
@@ -6,6 +7,7 @@ import { unidadTarifa } from '@/lib/constants';
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import FalloCarga from '@/components/FalloCarga';
 import { RedesFicha } from '@/components/RedesFicha';
 import { Star, MapPin, Clock, ArrowLeft, Zap, MessageCircle, BadgeCheck, UserPlus, Headphones, Disc3, BookOpen, Video, Music, Instagram, Send, X, Shield, Check, Plus, Share2, Link2, Building2, Moon, Navigation, Flag } from 'lucide-react';
 import { toast } from 'sonner';
@@ -14,10 +16,13 @@ import CondicionesPublicas from '@/components/CondicionesPublicas';
 import { parseStreamUrl, resolveHearthisProfile, resolveHearthisTrack } from '@/lib/streaming';
 import SetCard from '@/components/SetCard';
 import SetFilaArtista from '@/components/SetFilaArtista';
+import InsigniaReyDirecto from '@/components/directo/InsigniaReyDirecto';
 import BloqueDirectoFicha, { PildoraHeroDirecto } from '@/components/directo/BloqueDirectoFicha';
 import { useDirectoAhora } from '@/hooks/useDirectoAhora';
 import PestanasPerfilDJ, { ContadoresDJ, PanelPerfilDJ, type PestanaDJ } from '@/components/PestanasPerfilDJ';
 import CabeceraArtistaDJ from '@/components/CabeceraArtistaDJ';
+import FichaPrevia from '@/components/FichaPrevia';
+import { olvidarPista, pistaFicha, viajeEnCurso, volverDeFicha } from '@/lib/viajeFicha';
 import LateralArtistaDJ from '@/components/LateralArtistaDJ';
 import { useDjBanner } from '@/hooks/useDjBanner';
 import { usePodioSets } from '@/hooks/usePodioSets';
@@ -36,6 +41,8 @@ import GeometricAvatar from '@/components/dashboard/GeometricAvatar';
 import AvailabilityCalendar from '@/components/AvailabilityCalendar';
 import { premioConcursoDe } from '@/lib/concursoMadrid';
 import FlashBookingRequestModal from '@/components/dashboard/FlashBookingRequestModal';
+import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
+import { servicioDeRol } from '@/lib/servicioDeRol';
 import CalendarHowItWorksModal from '@/components/CalendarHowItWorksModal';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { supabase } from '@/integrations/supabase/client';
@@ -149,6 +156,7 @@ interface SupabaseProfile {
   genres: string[] | null;
   is_live: boolean;
   is_verified: boolean;
+  rey_directo?: boolean | null;
   is_seed: boolean;
   is_flash_active: boolean;
   subscription_tier: string;
@@ -223,12 +231,19 @@ const PublicProfile = () => {
   // desde el botón de ayuda junto al calendario.)
   const [related, setRelated] = useState<RelatedProfile[]>([]);
   const [loading, setLoading] = useState(true);
+  // Foto de la tarjeta desde la que se ha llegado (lib/viajeFicha.ts), o null si se entra directamente.
+  const [fotoPrevia, setFotoPrevia] = useState<string | null>(null);
+  const [falloCarga, setFalloCarga] = useState(false);
   const [publicPosts, setPublicPosts] = useState<{ id: string; content: string; post_type: string; created_at: string; media_url: string | null }[]>([]);
   const [extraMedia, setExtraMedia] = useState<{ bio_video_url?: string | null; bg_music_url?: string | null; audio_session_urls?: string[] | null; video_session_urls?: string[] | null; production_urls?: string[] | null }>({});
 
   const { user: authUser } = useAuth();
   const { items: cartItems } = useEventCart();
   const [showContact, setShowContact] = useState(false);
+  // Visitante sin cuenta que pulsa "Escríbele" (10 dic 2026): deja nombre, correo y
+  // fecha y le llega solo a este profesional, por el chat. Antes iba al registro de
+  // empresa: 6 sesiones en 30 días, 0 registros.
+  const [pedirDirecto, setPedirDirecto] = useState(false);
 
   const handleContactClick = () => {
     // Paso "Pulsan Contactar" del embudo del panel (28 oct): hasta ahora no se
@@ -243,6 +258,7 @@ const PublicProfile = () => {
       return;
     }
     if (!authUser) {
+      if (sbProfile?.user_id) { setPedirDirecto(true); return; }
       navigate(`/auth?mode=register&role=empresario&redirect=${encodeURIComponent(window.location.pathname)}`);
       return;
     }
@@ -257,6 +273,12 @@ const PublicProfile = () => {
     }
     setShowContact(true);
   };
+  // Con sesión se va directo al chat. También cuenta como "Pulsan Contactar" en el
+  // embudo (11 dic 2026): antes estos botones no lo medían y salía 0.
+  const abrirChat = (userId: string) => {
+    if (authUser?.id !== userId) logContactClick('perfil_publico_chat');
+    navigate('/dashboard', { state: { view: 'messages', messageUserId: userId, messageName: profile?.name } });
+  };
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
   // Cartel o foto vertical en cabecera apaisada: se enseña entera sobre su propio fondo borroso.
   const [fotoEntera, setFotoEntera] = useState(false);
@@ -267,7 +289,7 @@ const PublicProfile = () => {
     if (!entera) ajustarFotoCaptura(img);
   }, []);
   const [audioEmbed, setAudioEmbed] = useState<ReturnType<typeof parseStreamUrl>>(null);
-  const [seoReviews, setSeoReviews] = useState<{ rating: number }[]>([]);
+  const [seoReviews, setSeoReviews] = useState<{ rating: number; comment?: string | null; reviewer_name?: string | null; created_at?: string | null }[]>([]);
   const [weeklyViews, setWeeklyViews] = useState<number | null>(null);
   // Los <video> nativos no se coordinan entre sí — sin esto, dar al play de
   // un clip mientras otro ya suena los deja sonando ambos a la vez.
@@ -287,10 +309,11 @@ const PublicProfile = () => {
   useEffect(() => {
     if (!slug) { setLoading(false); return; }
     setLoading(true);
+    setFalloCarga(false);
 
     const query = isUUID
       ? supabase.from('profiles')
-          .select('id, google_review_url, user_id, display_name, role, specialty, zone, bio, photo_url, hourly_rate, created_at, genres, is_live, is_verified, is_seed, is_flash_active, subscription_tier, stream_url, instagram, tiktok, facebook, audio_embed_url, audio_session_urls, portfolio_urls, offers_classes, class_styles, rental_equipment, class_price, seeking_dance_partner, dance_level, dance_role, min_hours, overtime_after_hours, overtime_surcharge_pct, night_surcharge_pct, holiday_surcharge_pct, payment_days_max, travel_free_km, travel_fee, languages, excluded_services, uniform_provided_by, available_weekdays, min_notice_hours, conditions_note, response_bucket, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km')
+          .select('id, google_review_url, user_id, display_name, role, specialty, zone, bio, photo_url, hourly_rate, created_at, genres, is_live, is_verified, rey_directo, is_seed, is_flash_active, subscription_tier, stream_url, instagram, tiktok, facebook, audio_embed_url, audio_session_urls, portfolio_urls, offers_classes, class_styles, rental_equipment, class_price, seeking_dance_partner, dance_level, dance_role, min_hours, overtime_after_hours, overtime_surcharge_pct, night_surcharge_pct, holiday_surcharge_pct, payment_days_max, travel_free_km, travel_fee, languages, excluded_services, uniform_provided_by, available_weekdays, min_notice_hours, conditions_note, response_bucket, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km')
           .eq('user_id', slug)
           // Un mismo user_id puede tener varios perfiles (varios roles, ej.
           // food-truck + empresario): .maybeSingle() con 2+ filas devuelve
@@ -307,7 +330,7 @@ const PublicProfile = () => {
             return { data: elegido, error };
           })
       : supabase.from('profiles')
-          .select('id, google_review_url, user_id, display_name, role, specialty, zone, bio, photo_url, hourly_rate, created_at, genres, is_live, is_verified, is_seed, is_flash_active, subscription_tier, stream_url, instagram, tiktok, facebook, audio_embed_url, audio_session_urls, portfolio_urls, offers_classes, class_styles, rental_equipment, class_price, seeking_dance_partner, dance_level, dance_role, min_hours, overtime_after_hours, overtime_surcharge_pct, night_surcharge_pct, holiday_surcharge_pct, payment_days_max, travel_free_km, travel_fee, languages, excluded_services, uniform_provided_by, available_weekdays, min_notice_hours, conditions_note, response_bucket, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km')
+          .select('id, google_review_url, user_id, display_name, role, specialty, zone, bio, photo_url, hourly_rate, created_at, genres, is_live, is_verified, rey_directo, is_seed, is_flash_active, subscription_tier, stream_url, instagram, tiktok, facebook, audio_embed_url, audio_session_urls, portfolio_urls, offers_classes, class_styles, rental_equipment, class_price, seeking_dance_partner, dance_level, dance_role, min_hours, overtime_after_hours, overtime_surcharge_pct, night_surcharge_pct, holiday_surcharge_pct, payment_days_max, travel_free_km, travel_fee, languages, excluded_services, uniform_provided_by, available_weekdays, min_notice_hours, conditions_note, response_bucket, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km')
           .not('display_name', 'is', null)
           .then(({ data, error }) => {
             // ILIKE no entiende acentos/e\u00f1es (slug.replace('-','%') nunca
@@ -319,10 +342,12 @@ const PublicProfile = () => {
           });
 
     (query as Promise<{ data: SupabaseProfile | null; error: unknown }>)
-      .then(({ data }) => {
+      .then(({ data, error }) => {
+        if (error) { setSbProfile(null); setFalloCarga(true); return; }
         setSbProfile(data ?? null);
         if (data?.user_id) {
-          supabase.from('reviews').select('rating').eq('reviewed_user_id', data.user_id).eq('approved', true)
+          supabase.from('reviews').select('rating, comment, reviewer_name, created_at').eq('reviewed_user_id', data.user_id).eq('approved', true)
+            .order('created_at', { ascending: false })
             .then(({ data: rev }) => setSeoReviews(rev ?? []));
         }
         if (isUUID && data?.display_name) {
@@ -421,7 +446,14 @@ const PublicProfile = () => {
         }
       })
       .catch(() => {})
-      .finally(() => setLoading(false));
+      .finally(async () => {
+        // Cambiar la pantalla a media animación la corta en seco: se espera a que acabe (0,4 s).
+        const viaje = viajeEnCurso();
+        if (viaje) await viaje;
+        const pista = pistaFicha();
+        if (pista) { setFotoPrevia(pista.foto); olvidarPista(); }
+        setLoading(false);
+      });
   }, [slug, isUUID]);
 
   // Perfil de DJ tipo Hearthis (fase 1, 1 nov 2026): contadores y pestañas
@@ -494,13 +526,24 @@ const PublicProfile = () => {
   // Sets y portafolio que enseña la ficha según el plan (18 nov 2026).
   const limites = useLimitesPlan(sbProfile?.id);
 
+  const volver = () => volverDeFicha(() => {
+    if (window.history.length > 1) { navigate(-1); }
+    else if (authUser) { navigate('/dashboard'); }
+    else { navigate('/'); }
+  });
+
   if (loading) {
+    const pista = pistaFicha();
+    if (pista) return <FichaPrevia pista={pista} onVolver={volver} />;
     return (
       <div className="min-h-screen flex items-center justify-center" style={{ background: '#FFFDF7' }}>
         <p className="text-sm animate-pulse" style={{ color: '#6b7280' }}>Cargando perfil…</p>
       </div>
     );
   }
+
+  // La consulta falló: no sabemos si existe, así que ni "no encontrado" ni noindex.
+  if (falloCarga && !sbProfile && !staticProfile) return <FalloCarga que="este perfil" />;
 
   // Not found in either source
   if (!sbProfile && !staticProfile) {
@@ -683,6 +726,7 @@ const PublicProfile = () => {
                     <BadgeCheck size={12} /> Verificado por XPEAK
                   </span>
                 )}
+                <InsigniaReyDirecto rey={sbProfile?.rey_directo} />
                 <PildoraHeroDirecto userId={sbProfile?.user_id} />
                 {seoReviews.length > 0 && (
                   <span className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full"
@@ -816,6 +860,16 @@ const PublicProfile = () => {
             ].filter(Boolean);
             return sameAs.length ? { sameAs } : {};
           })(),
+          ...(seoReviews.some((r) => (r.comment ?? '').trim().length > 4) ? {
+            // Reseñas individuales (20 dic 2026): además de la media, las 5 últimas con texto.
+            "review": seoReviews.filter((r) => (r.comment ?? '').trim().length > 4).slice(0, 5).map((r) => ({
+              "@type": "Review",
+              "author": { "@type": "Person", "name": (r.reviewer_name ?? 'Cliente').trim() || 'Cliente' },
+              ...(r.created_at ? { "datePublished": r.created_at.slice(0, 10) } : {}),
+              "reviewBody": (r.comment ?? '').trim(),
+              "reviewRating": { "@type": "Rating", "ratingValue": r.rating, "bestRating": "5", "worstRating": "1" },
+            })),
+          } : {}),
           ...(seoReviews.length > 0 ? {
             "aggregateRating": {
               "@type": "AggregateRating",
@@ -845,11 +899,7 @@ const PublicProfile = () => {
         {/* Nav */}
         <nav className="sticky top-0 z-50 px-5 pb-3 flex items-center justify-between"
           style={{ background: 'rgba(255,255,255,0.95)', backdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(0,0,0,0.07)', paddingTop: 'max(0.75rem, env(safe-area-inset-top))' }}>
-          <button onClick={() => {
-            if (window.history.length > 1) { navigate(-1); }
-            else if (authUser) { navigate('/dashboard'); }
-            else { navigate('/'); }
-          }} className="flex items-center gap-2 text-sm font-bold tracking-widest uppercase transition-all hover:opacity-60"
+          <button onClick={volver} className="flex items-center gap-2 text-sm font-bold tracking-widest uppercase transition-all hover:opacity-60"
             style={{ color: '#333' }}>
             <ArrowLeft size={14} /> XPEAK
           </button>
@@ -882,6 +932,7 @@ const PublicProfile = () => {
             directo={directoCabecera}
             nombre={profile.name}
             foto={profile.photo || null}
+            fotoPrevia={fotoPrevia}
             banner={bannerDJ ?? sesiones.map(u => fichasSet[u]?.portada_url).find(Boolean) ?? (profile.photo || null)}
             zona={profile.zone || null}
             estilos={sbProfile?.genres ?? []}
@@ -898,7 +949,7 @@ const PublicProfile = () => {
               {sbProfile && authUser?.id !== sbProfile.user_id && (
                 <button type="button"
                   onClick={() => {
-                    if (authUser && sbProfile.user_id) navigate('/dashboard', { state: { view: 'messages', messageUserId: sbProfile.user_id, messageName: profile.name } });
+                    if (authUser && sbProfile.user_id) abrirChat(sbProfile.user_id);
                     else handleContactClick();
                   }}
                   className="inline-flex items-center gap-1.5 text-sm font-black px-5 py-2.5 rounded-full transition-all hover:scale-105"
@@ -928,7 +979,7 @@ const PublicProfile = () => {
         <div className="relative overflow-hidden" style={{ minHeight: 'min(80vw, 75vh)' }}>
           {/* Fondo: foto a pantalla completa o gradiente */}
           {profile.photo && profile.photo.trim().length > 5 ? (
-            <div className="absolute inset-0 z-0">
+            <div className="absolute inset-0 z-0" style={fotoPrevia ? { background: `url("${fotoPrevia}") 50% 15% / cover` } : undefined}>
               {/* El hero mide hasta 80vw de alto: con object-top la cara
                   queda fuera de encuadre en la mayoría de fotos (retrato
                   vertical estirado). 50% 15% la mantiene visible. */}
@@ -941,7 +992,7 @@ const PublicProfile = () => {
                 <img src={fotoOptimizada(profile.photo, 400)} alt="" aria-hidden="true"
                   className="absolute inset-0 w-full h-full object-cover scale-110" style={{ filter: 'blur(32px) brightness(0.55)' }} />
               )}
-              <img src={fotoOptimizada(profile.photo, 1200)} alt={profile.name}
+              <img src={fotoOptimizada(profile.photo, 1200)} alt={profile.name} data-viaje="foto"
                 className={`relative w-full h-full ${fotoEntera ? 'object-contain' : 'object-cover'}`}
                 style={{ objectPosition: fotoEntera ? '78% 50%' : '50% 15%' }} loading="eager" fetchPriority="high"
                 ref={medirFotoCabecera} onLoad={e => medirFotoCabecera(e.currentTarget)} />
@@ -955,12 +1006,12 @@ const PublicProfile = () => {
           )}
 
           {/* Gradiente overlay abajo */}
-          <div className="absolute inset-0 z-1" style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.6) 70%, rgba(0,0,0,0.9) 100%)' }} />
+          <div data-viaje="velo" className="absolute inset-0 z-1" style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.6) 70%, rgba(0,0,0,0.9) 100%)' }} />
 
           {/* Contenido sobre la foto — anclado abajo */}
           <motion.div className="relative z-10 flex flex-col justify-end px-5 md:px-8 pb-8 md:pb-12"
             style={{ minHeight: 'min(80vw, 75vh)' }}
-            initial="hidden" animate="show" variants={stagger}>
+            initial={fotoPrevia ? false : 'hidden'} animate="show" variants={stagger}>
 
             <motion.div variants={fadeUp}>
               <div className="hidden md:block">
@@ -978,7 +1029,7 @@ const PublicProfile = () => {
 
               </div>
               {/* Nombre grande */}
-              <h1 className="font-black tracking-tight mb-1" style={{ fontSize: 'clamp(1.8rem, 8vw, 5rem)', lineHeight: 1.05, letterSpacing: '-0.03em', color: '#fff', textShadow: '0 2px 20px rgba(0,0,0,0.4)' }}>
+              <h1 data-viaje="nombre" className="font-black tracking-tight mb-1 w-fit" style={{ fontSize: 'clamp(1.8rem, 8vw, 5rem)', lineHeight: 1.05, letterSpacing: '-0.03em', color: '#fff', textShadow: '0 2px 20px rgba(0,0,0,0.4)' }}>
                 {profile.name}
               </h1>
 
@@ -1007,6 +1058,7 @@ const PublicProfile = () => {
                     <BadgeCheck size={12} /> Verificado por XPEAK
                   </span>
                 )}
+                <InsigniaReyDirecto rey={sbProfile?.rey_directo} />
                 <PildoraHeroDirecto userId={sbProfile?.user_id} />
                 {seoReviews.length > 0 && (
                   <span className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full"
@@ -1066,7 +1118,7 @@ const PublicProfile = () => {
                 <button
                   onClick={() => {
                     if (authUser && sbProfile?.user_id) {
-                      navigate('/dashboard', { state: { view: 'messages', messageUserId: sbProfile.user_id, messageName: profile.name } });
+                      abrirChat(sbProfile.user_id);
                     } else {
                       handleContactClick();
                     }
@@ -1329,7 +1381,7 @@ const PublicProfile = () => {
               </div>
               <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid rgba(0,0,0,0.08)', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}>
                 <EmbedDiferido src={audioEmbed.embedUrl} tipo={audioEmbed.type} titulo="Mix" autor={profile.name}
-                  alto={audioEmbed.type === 'SoundCloud' ? 166 : audioEmbed.type === 'HearThis' ? 150 : 120} />
+                  alto={audioEmbed.type === 'SoundCloud' ? 166 : audioEmbed.type === 'HearThis' ? ALTO_HEARTHIS : 120} />
               </div>
             </motion.div>
           )}
@@ -1589,7 +1641,7 @@ const PublicProfile = () => {
                     <button
                       onClick={() => {
                         if (authUser && sbProfile?.user_id) {
-                          navigate('/dashboard', { state: { view: 'messages', messageUserId: sbProfile.user_id, messageName: profile.name } });
+                          abrirChat(sbProfile.user_id);
                         } else {
                           handleContactClick();
                         }
@@ -1628,9 +1680,14 @@ const PublicProfile = () => {
           />
         )}
 
+        {pedirDirecto && sbProfile && profile && (
+          <ParticularRequestModal onClose={() => setPedirDirecto(false)}
+            profesional={{ userId: sbProfile.user_id, nombre: profile.name, servicio: servicioDeRol(sbProfile.role) }} />
+        )}
+
         {/* Sticky CTA mobile */}
         {/* Con un modal abierto la barra se pintaba encima (mismo z-50) y tapaba el texto y el botón */}
-        <div className={`fixed bottom-0 left-0 right-0 z-50 p-4 md:hidden gap-2 ${showContact || flashBookingDate ? 'hidden' : 'flex'}`}
+        <div className={`fixed bottom-0 left-0 right-0 z-50 p-4 md:hidden gap-2 ${showContact || flashBookingDate || pedirDirecto ? 'hidden' : 'flex'}`}
           style={{ background: 'rgba(255,255,255,0.95)', backdropFilter: 'blur(10px)', borderTop: '1px solid rgba(0,0,0,0.07)', paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}>
           {sbProfile && (
             <button
@@ -1648,7 +1705,7 @@ const PublicProfile = () => {
           <button
             onClick={() => {
               if (authUser && sbProfile?.user_id) {
-                navigate('/dashboard', { state: { view: 'messages', messageUserId: sbProfile.user_id, messageName: profile.name } });
+                abrirChat(sbProfile.user_id);
               } else {
                 handleContactClick();
               }

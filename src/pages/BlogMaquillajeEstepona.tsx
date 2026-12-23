@@ -85,7 +85,6 @@ export default function BlogMaquillajeEstepona() {
               <div className="space-y-2">
                 {[
                   { href: '/blog/maquillaje-eventos-marbella', cat: 'Costa del Sol', title: 'Precio maquilladora para eventos en Marbella: guía 2026' },
-                  { href: '/blog/maquillaje-eventos-malaga', cat: 'Costa del Sol', title: 'Precio maquilladora para eventos en Málaga: guía 2026' },
                   { href: '/blog/maquilladora-para-eventos-precio', cat: 'Nacional', title: 'Maquilladora para eventos: precios en España 2026' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>

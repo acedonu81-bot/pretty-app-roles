@@ -154,7 +154,16 @@ const MessagesView = ({ initialUserId, initialName }: { initialUserId?: string; 
       };
     });
 
-    setConversations(convs);
+    // Una sola fila por persona (17 dic 2026): si por cualquier camino existieran
+    // dos conversaciones con la misma persona, se ven juntas en la más reciente,
+    // con los no leídos sumados. Ya vienen ordenadas de más a menos reciente.
+    const porPersona = new Map<string, Conversation>();
+    for (const c of convs) {
+      const previa = porPersona.get(c.other_user_id);
+      if (previa) previa.unread += c.unread;
+      else porPersona.set(c.other_user_id, { ...c });
+    }
+    setConversations([...porPersona.values()]);
     setLoading(false);
   }, [user]);
 
@@ -713,7 +722,7 @@ const MessagesView = ({ initialUserId, initialName }: { initialUserId?: string; 
       </div>
 
       <div className="flex-1 overflow-hidden rounded-2xl sm:rounded-2xl relative"
-        style={{ border: '1px solid rgba(139,106,0,0.22)', background: '#FFFDF9', boxShadow: '0 12px 40px -18px rgba(42,36,18,0.25)' }}>
+        style={{ border: '2px solid #BDE8EC', background: '#FFFFFF', boxShadow: '0 16px 40px -20px rgba(58,169,181,0.45)' }}>
         <div className="flex flex-col sm:grid h-full" style={{ gridTemplateColumns: 'minmax(0,330px) 1fr' }}>
 
           {/* Lista de conversaciones — siempre visible en desktop; en móvil oculta al abrir un chat */}

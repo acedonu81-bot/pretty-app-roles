@@ -39,7 +39,8 @@ const TarjetaReferidos = ({ suscrito }: { suscrito: boolean }) => {
         </p>
       </div>
 
-      <ol className="grid gap-2 sm:grid-cols-3" aria-label="Cómo funciona">
+      {/* auto-fit: en la columna de 260 px del perfil tres columnas cortaban el texto (14 dic 2026). */}
+      <ol className="grid gap-2 grid-cols-[repeat(auto-fit,minmax(170px,1fr))]" aria-label="Cómo funciona">
         {[
           'Envía tu enlace a otros profesionales, por WhatsApp o donde quieras.',
           'Tu amigo lo abre y crea su cuenta en XPEAK desde ese enlace. No hay que pegar ningún código.',

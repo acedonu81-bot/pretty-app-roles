@@ -1,3 +1,4 @@
+import PortadaFiesta from '@/components/PortadaFiesta';
 // Páginas de DJ por ocasión para organizadores (25 nov 2026): /boda/contratar-dj,
 // /evento-empresa/contratar-dj, /fiesta-privada/contratar-dj y /cumpleanos/contratar-dj.
 //
@@ -12,17 +13,26 @@
 // inventado: sin 5 tarifas válidas no se da cifra). El texto es propio de cada
 // ocasión. Solo Madrid porque es donde hay oferta: 34 DJs, 22 con tarifa (25 nov).
 //
+// Desde el 22 dic 2026 la de BODA es de toda España: siendo de Madrid competía con
+// /contratar-dj/madrid por "dj para bodas madrid" (posición 83 frente a 22) y se quedaba
+// a medias en "dj para bodas". La boda en Madrid se explica ahora en /contratar-dj/madrid.
+//
 // El prerender (scripts/prerender-content.mjs) inyecta los DJs de Madrid en estas
 // rutas y prerender-meta.mjs lleva los mismos títulos: si se toca aquí, allí también.
 import { lazy, Suspense, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Zap, ArrowRight, CheckCircle, Clock } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
-import { ProfGrid, useCityProfessionals } from '@/pages/CityLanding';
-import { estadisticasPrecio, precioValido, usePrecioReal } from '@/lib/precioReal';
+import { ProfGrid, useCityProfessionals, type Prof } from '@/pages/CityLanding';
+import { useDjsNacional } from '@/components/DjNacionalBloques';
+import { ciudadesConOferta } from '@/lib/ciudadesConOferta';
+import { GUIAS_DJ_BODA } from '@/data/guiasCiudad';
+import { estadisticasPrecio, precioValido, usePrecioReal, type EstadPrecio } from '@/lib/precioReal';
+import { fijarDestacadosDj } from '@/lib/podio';
 
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 import BarraPedirMovil from '@/components/BarraPedirMovil';
+import { Marca, Subrayado, TarjetaEjemplo } from '@/components/CumpleVivo';
 
 // Estilos que piden las fiestas particulares (cumpleaños, bodas, comuniones): los DJs
 // que los ponen van primero. Antes salían en orden al azar DJs de club (afro house a
@@ -35,6 +45,16 @@ const encajaFiesta = (estilos?: string[] | null) => (estilos ?? []).slice(0, 3).
 const DJS_VISIBLES = 6;
 
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
+
+// Primero los que tienen precio y estilos: es lo que vino a ver quien contrata. Luego
+// el orden comercial (Alvany 1.ª, Luceral 5.º y los de mejores fotos, ver lib/podio.ts)
+// y solo se enseñan DJS_VISIBLES. El prerender pasa la lista y esto la ordena igual en
+// el servidor y en el navegador.
+export function elegirDjs<T extends { id: string; precioHora?: number | null; estilos?: string[] | null }>(profs: T[]): T[] {
+  const completo = (p: T) => Number(precioValido(p.precioHora) && !!p.estilos?.length);
+  const ordenados = [...profs].sort((a, b) => completo(b) - completo(a) || encajaFiesta(b.estilos) - encajaFiesta(a.estilos));
+  return fijarDestacadosDj(ordenados, p => p.id, { alvanyPrimera: true }).slice(0, DJS_VISIBLES);
+}
 
 type Faq = { q: string; a: string };
 export type DjOcasion = {
@@ -58,10 +78,10 @@ const cifra = (precio: string | null, conPrecio: string, sinPrecio: string) => (
 export const DJ_OCASIONES: Record<string, DjOcasion> = {
   boda: {
     slug: 'boda',
-    titulo: 'DJ para bodas en Madrid: precios reales y disponibilidad',
-    desc: 'DJs para bodas en Madrid con su precio por hora, estilos y fotos. Mira cuánto cuesta un DJ de boda y pide presupuesto a los que tienen tu fecha libre.',
-    h1: 'DJ para bodas en Madrid',
-    intro: 'Elige el DJ de tu boda viendo antes lo que importa: su precio por hora, los estilos que pincha y sus fotos. Son DJs de Madrid y alrededores que trabajan en fincas, hoteles y salones.',
+    titulo: 'DJ para bodas: precios reales, fotos y DJs por ciudad',
+    desc: 'DJs para bodas en España con su precio por hora, estilos y fotos. Mira cuánto cuesta un DJ de boda y pide presupuesto a los que tienen tu fecha libre.',
+    h1: 'DJ para bodas en España',
+    intro: 'Elige el DJ de tu boda viendo antes lo que importa: su precio por hora, los estilos que pincha y sus fotos. Di la fecha y dónde os casáis y te contestan los DJs que pueden ir.',
     horas: 6,
     etiquetaHoras: '6 horas de fiesta',
     tipoEvento: 'Boda',
@@ -71,7 +91,7 @@ export const DJ_OCASIONES: Record<string, DjOcasion> = {
       { t: 'Si lleva equipo propio', d: 'Altavoces, mesa, luces para la pista y micrófono inalámbrico para los discursos. Si la finca ya tiene sonido, el precio baja.' },
       { t: 'Cómo prepara la música', d: 'Pregunta si hace una reunión previa, si acepta una lista de canciones imprescindibles y otra de prohibidas, y cómo maneja las peticiones de los invitados.' },
       { t: 'Horario y horas extra', d: 'Cuánto cobra por cada hora de más y hasta qué hora permite música la finca. Muchas tienen límite de ruido o de horario.' },
-      { t: 'Desplazamiento', d: 'Si la finca está lejos de Madrid capital, pregunta si el desplazamiento va aparte y cuánto tiempo necesita para montar.' },
+      { t: 'Desplazamiento', d: 'Si la finca está lejos de donde vive el DJ, pregunta si el desplazamiento va aparte y cuánto tiempo necesita para montar.' },
     ],
     tituloMomentos: 'La música de una boda, momento a momento',
     momentos: [
@@ -81,11 +101,11 @@ export const DJ_OCASIONES: Record<string, DjOcasion> = {
       { t: 'Primer baile y fiesta', d: 'El momento fuerte: entre 4 y 6 horas de pista. Es lo que más pesa en el precio.' },
     ],
     faqs: (precio) => [
-      { q: '¿Cuánto cuesta un DJ para una boda en Madrid?', a: cifra(precio, `Con las tarifas que publican los DJs de Madrid en XPEAK, 6 horas de fiesta salen por ${precio}. Si además pone la música de la ceremonia y el cóctel, suma esas horas y, a veces, un segundo equipo.`, 'Depende de las horas, del equipo que lleve y de los momentos que cubra. En cada perfil ves su tarifa por hora antes de pedir nada.') },
+      { q: '¿Cuánto cuesta un DJ para una boda?', a: cifra(precio, `Con las tarifas que publican los DJs de XPEAK, 6 horas de fiesta salen por ${precio}. Si además pone la música de la ceremonia y el cóctel, suma esas horas y, a veces, un segundo equipo.`, 'Depende de las horas, del equipo que lleve y de los momentos que cubra. En cada perfil ves su tarifa por hora antes de pedir nada.') },
       { q: '¿Con cuánta antelación hay que reservar el DJ de la boda?', a: 'Para sábados de mayo a octubre, entre 6 y 12 meses: los DJs con más bodas llenan esas fechas pronto. Entre semana o en invierno suele haber hueco con menos margen.' },
       { q: '¿El DJ de la boda lleva su propio equipo?', a: 'La mayoría lleva altavoces, mesa y luces básicas para la pista. Confirma si incluye micrófono inalámbrico para los discursos y si la finca obliga a usar su equipo.' },
       { q: '¿Puedo darle una lista de canciones?', a: 'Sí, y es lo normal. Dale las imprescindibles (entrada, primer baile, tarta) y las que no quieres oír. Un buen DJ de boda lee la pista y mezcla el resto.' },
-      { q: '¿Cómo contrato un DJ para mi boda con XPEAK?', a: 'Pulsa «Pide DJ para tu boda», di la fecha y dónde es y confirma tu email. Se lo mandamos a los DJs de Madrid que encajan y, cuando uno dice que sí, habláis por el chat de XPEAK.' },
+      { q: '¿Cómo contrato un DJ para mi boda con XPEAK?', a: 'Pulsa «Pide DJ para tu boda», di la fecha y dónde es y déjanos tu email. Se lo mandamos a los DJs de la zona que encajan y, cuando uno dice que sí, habláis por el chat de XPEAK.' },
     ],
   },
   'evento-empresa': {
@@ -96,7 +116,7 @@ export const DJ_OCASIONES: Record<string, DjOcasion> = {
     intro: 'Cenas de Navidad, afterworks, inauguraciones y presentaciones de producto. Compara DJs de Madrid por su precio por hora y su estilo, y pide presupuesto para la fecha de tu evento.',
     horas: 4,
     etiquetaHoras: '4 horas de música',
-    tipoEvento: 'Otro',
+    tipoEvento: '',
     cta: 'Pide DJ para tu evento',
     preguntar: [
       { t: 'Factura', d: 'Pide que facture como autónomo o empresa. En un evento corporativo es lo primero que te van a pedir en administración.' },
@@ -147,7 +167,7 @@ export const DJ_OCASIONES: Record<string, DjOcasion> = {
       { q: '¿Necesito tener equipo de sonido?', a: 'No. La mayoría de los DJs lleva el suyo. Solo necesitas un enchufe cerca y espacio para montar.' },
       { q: '¿Se puede contratar un DJ para una fiesta en casa?', a: 'Sí. Hay DJs con equipo compacto pensado para pisos y áticos. Ten en cuenta el horario de ruido de tu comunidad.' },
       { q: '¿Con cuánta antelación hay que reservar?', a: 'Para un sábado, dos o tres semanas suelen bastar. En verano y en diciembre, mejor con más margen.' },
-      { q: '¿Cómo pido DJ para mi fiesta con XPEAK?', a: 'Pulsa «Pide DJ para tu fiesta», di la fecha y dónde es y confirma tu email. Se lo mandamos a los DJs de Madrid que encajan y habláis por el chat de XPEAK.' },
+      { q: '¿Cómo pido DJ para mi fiesta con XPEAK?', a: 'Pulsa «Pide DJ para tu fiesta», di la fecha y dónde es y déjanos tu email. Se lo mandamos a los DJs de Madrid que encajan y habláis por el chat de XPEAK.' },
     ],
   },
   cumpleanos: {
@@ -178,7 +198,7 @@ export const DJ_OCASIONES: Record<string, DjOcasion> = {
       { q: '¿Cuántas horas de DJ hacen falta para un cumpleaños?', a: 'Lo habitual son 3 o 4 horas. Para un 18 o una fiesta grande, a veces 5.' },
       { q: '¿El DJ lleva luces?', a: 'Muchos llevan luces básicas para la pista. Si quieres algo más (humo, láser, pantalla), pídelo aparte.' },
       { q: '¿Con cuánta antelación hay que reservar?', a: 'Dos o tres semanas suelen bastar. Para sábados de temporada alta, mejor antes.' },
-      { q: '¿Cómo pido DJ para un cumpleaños con XPEAK?', a: 'Pulsa «Pide DJ para tu cumpleaños», di la fecha y dónde es y confirma tu email. Se lo mandamos a los DJs de Madrid que encajan y habláis por el chat de XPEAK.' },
+      { q: '¿Cómo pido DJ para un cumpleaños con XPEAK?', a: 'Pulsa «Pide DJ para tu cumpleaños», di la fecha y dónde es y déjanos tu email. Se lo mandamos a los DJs de Madrid que encajan y habláis por el chat de XPEAK.' },
     ],
   },
   comunion: {
@@ -209,39 +229,109 @@ export const DJ_OCASIONES: Record<string, DjOcasion> = {
       { q: '¿Qué diferencia hay entre DJ y discomóvil para una comunión?', a: 'La discomóvil suele llevar más luces y efectos y, a veces, animación. Un DJ se centra en la música. Para una comunión con muchos niños, pregunta qué incluye cada uno.' },
       { q: '¿Con cuánta antelación hay que reservar?', a: 'La temporada de comuniones (mayo y junio) se llena pronto: reserva con 2 a 4 meses de antelación, sobre todo para sábados.' },
       { q: '¿El DJ hace juegos para los niños?', a: 'Muchos sí: concursos, bailes y juegos de grupo. Pregúntalo antes, porque no todos lo hacen y a veces se cobra como animación aparte.' },
-      { q: '¿Cómo pido DJ para la comunión con XPEAK?', a: 'Pulsa «Pide DJ para la comunión», di la fecha y dónde es y confirma tu email. Se lo mandamos a los DJs de Madrid que encajan y habláis por el chat de XPEAK.' },
+      { q: '¿Cómo pido DJ para la comunión con XPEAK?', a: 'Pulsa «Pide DJ para la comunión», di la fecha y dónde es y déjanos tu email. Se lo mandamos a los DJs de Madrid que encajan y habláis por el chat de XPEAK.' },
     ],
   },
 };
 
 export const esDjOcasion = (ocasion: string, rol: string) => rol === 'dj' && !!DJ_OCASIONES[ocasion];
 
+// Ciudades con página propia de DJ por ocasión (17 dic 2026, decisión del usuario:
+// "Madrid y Barcelona"). Madrid tiene las cinco ocasiones; Barcelona solo las de
+// particulares, que es donde está la demanda (giro del 4 dic). Si se añade una
+// ciudad u ocasión aquí, hay que añadirla también en App.tsx, prerender-meta.mjs,
+// prerender-content.mjs y update-sitemap.mjs.
+export type CiudadOcasion = 'Madrid' | 'Barcelona';
+// La de boda no es de una ciudad (ver cabecera).
+const esNacional = (ocasion: string) => ocasion === 'boda';
+export const OCASIONES_BARCELONA = ['cumpleanos', 'fiesta-privada'];
+export const rutaDjOcasion = (ocasion: string, ciudad: CiudadOcasion = 'Madrid') =>
+  ciudad === 'Madrid' ? `/${ocasion}/contratar-dj` : `/${ocasion}/contratar-dj/${ciudad.toLowerCase()}`;
+
+// Los textos de DJ_OCASIONES están escritos para Madrid: para otra ciudad se cambia
+// el nombre en cada cadena (las preguntas de precio y las FAQ incluidas).
+function adaptarCiudad(o: DjOcasion, ciudad: CiudadOcasion): DjOcasion {
+  const c = (t: string) => t.replace(/Madrid/g, ciudad);
+  return {
+    ...o,
+    titulo: c(o.titulo), desc: c(o.desc), h1: c(o.h1), intro: c(o.intro), etiquetaHoras: c(o.etiquetaHoras),
+    cta: c(o.cta), tituloMomentos: c(o.tituloMomentos),
+    preguntar: o.preguntar.map(x => ({ t: c(x.t), d: c(x.d) })),
+    momentos: o.momentos.map(x => ({ t: c(x.t), d: c(x.d) })),
+    faqs: (precio) => o.faqs(precio).map(f => ({ q: c(f.q), a: c(f.a) })),
+  };
+}
+
 const caja = { background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' };
 
-export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
-  const o = DJ_OCASIONES[ocasion];
-  const [pedir, setPedir] = useState(false);
-  const { profs, loaded } = useCityProfessionals('Madrid', 'dj');
+
+const COMPLEMENTOS_CUMPLE = [
+  { slug: 'animador', texto: 'Animador para el cumpleaños' },
+  { slug: 'mago', texto: 'Mago para el cumpleaños' },
+  { slug: 'catering', texto: 'Catering para el cumpleaños' },
+  { slug: 'fotografo', texto: 'Fotógrafo para el cumpleaños' },
+];
+
+export default function DjOcasionMadrid({ ocasion, ciudad = 'Madrid' }: { ocasion: string; ciudad?: CiudadOcasion }) {
+  return esNacional(ocasion) ? <DjBodaNacional /> : <DjOcasionCiudad ocasion={ocasion} ciudad={ciudad} />;
+}
+
+function DjBodaNacional() {
+  const { profs } = useDjsNacional(true);
+  const st = usePrecioReal(['dj']) ?? estadisticasPrecio(profs.map(p => p.precioHora));
+  return <PaginaOcasion o={DJ_OCASIONES.boda} ciudad={null} profs={profs} st={st} />;
+}
+
+function DjOcasionCiudad({ ocasion, ciudad }: { ocasion: string; ciudad: CiudadOcasion }) {
+  const o = ciudad === 'Madrid' ? DJ_OCASIONES[ocasion] : adaptarCiudad(DJ_OCASIONES[ocasion], ciudad);
+  const { profs, loaded } = useCityProfessionals(ciudad, 'dj');
   // Las tarifas salen de la función tarifas_publicas (sin cuentas propias ni demo).
   // En el prerender esa llamada no corre, así que el HTML lleva la cuenta hecha con
   // las tarifas de los mismos perfiles que se pintan; en el navegador manda la de la BD.
   const stBd = usePrecioReal(['dj'], loaded ? profs.map(p => p.id) : []);
   const st = stBd ?? estadisticasPrecio(profs.map(p => p.precioHora));
+  return <PaginaOcasion o={o} ciudad={ciudad} profs={profs} st={st} />;
+}
+
+function BodaPorCiudad() {
+  const chip = 'px-4 py-2.5 rounded-xl text-sm font-bold';
+  return (
+    <section className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <h2 className="text-xl sm:text-2xl font-black mb-2">DJ para bodas en tu ciudad</h2>
+      <p className="text-sm mb-5" style={{ color: '#4b5563' }}>Ciudades donde ya hay DJs de XPEAK, con sus fotos y su tarifa.</p>
+      <div className="flex flex-wrap gap-2 mb-8">
+        {ciudadesConOferta('dj').map(c => (
+          <a key={c.slug} href={`/contratar-dj/${c.slug}`} className={chip} style={{ ...caja, color: '#111' }}>DJ en {c.name}</a>
+        ))}
+      </div>
+      <h3 className="text-base sm:text-lg font-black mb-2">Cuánto cuesta en cada ciudad</h3>
+      <p className="text-sm mb-4" style={{ color: '#4b5563' }}>Guías de precio de un DJ de boda, ciudad por ciudad.</p>
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        {GUIAS_DJ_BODA.map(([slug, nombre]) => (
+          <a key={slug} href={`/blog/dj-bodas-${slug}`} className="inline-block py-1.5 font-bold" style={{ color: '#8B6A00' }}>{nombre}</a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// ciudad null = toda España (solo la de boda).
+function PaginaOcasion({ o, ciudad, profs, st }: { o: DjOcasion; ciudad: CiudadOcasion | null; profs: Prof[]; st: EstadPrecio | null }) {
+  const [pedir, setPedir] = useState(false);
+  const donde = ciudad ?? 'España';
+  const listado = ciudad ? `/contratar-dj/${ciudad.toLowerCase()}` : '/contratar-dj';
   const precio = st ? `${st.p25 * o.horas}-${st.p75 * o.horas} €` : null;
   const faqs = o.faqs(precio);
-  // Primero los que tienen precio y estilos: es lo que vino a ver quien contrata.
-  const completo = (p: typeof profs[number]) => Number(precioValido(p.precioHora) && !!p.estilos?.length);
-  const djs = [...profs]
-    .sort((a, b) => completo(b) - completo(a) || encajaFiesta(b.estilos) - encajaFiesta(a.estilos))
-    .slice(0, DJS_VISIBLES);
-  const canonical = `https://xpeak.es/${o.slug}/contratar-dj`;
+  const djs = elegirDjs(profs);
+  const canonical = `https://xpeak.es${rutaDjOcasion(o.slug, ciudad ?? undefined)}`;
   const titulo = `${o.titulo} | XPEAK`;
-  const otras = Object.values(DJ_OCASIONES).filter(x => x.slug !== o.slug);
+  const otras = Object.values(DJ_OCASIONES).filter(x => x.slug !== o.slug && (ciudad !== 'Barcelona' || OCASIONES_BARCELONA.includes(x.slug)));
+  const otraCiudad: CiudadOcasion | null = !ciudad ? null : ciudad === 'Madrid' ? (OCASIONES_BARCELONA.includes(o.slug) ? 'Barcelona' : null) : 'Madrid';
 
   const service = {
     '@context': 'https://schema.org', '@type': 'Service', name: o.h1,
     provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    areaServed: { '@type': 'City', name: 'Madrid' },
+    areaServed: { '@type': ciudad ? 'City' : 'Country', name: donde },
     description: o.desc, url: canonical, serviceType: o.h1, dateModified: BUILD_DATE,
     ...(st ? { offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: st.min, highPrice: st.max, offerCount: st.n, unitText: 'hora' } } : {}),
   };
@@ -254,6 +344,12 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
       { '@type': 'ListItem', position: 3, name: o.h1, item: canonical },
     ],
   };
+
+  const migasVisibles = (
+    <p className={`text-xs font-bold ${o.slug === 'cumpleanos' ? 'mt-6' : 'max-w-5xl mx-auto px-4 sm:px-6'}`} style={{ color: '#666' }}>
+      <a href="/">XPEAK</a> › <a href="/contratar-dj">Contratar DJ</a> › {ciudad && <><a href={listado}>{ciudad}</a> › </>}<span>{o.h1.replace(` en ${donde}`, '')}</span>
+    </p>
+  );
 
   return (
     <>
@@ -279,32 +375,50 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
           <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
           <div className="flex items-center gap-3 sm:gap-4">
             <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#374151' }}>Blog</a>
-            <a href="/contratar-dj/madrid" className="text-xs font-bold hidden sm:block" style={{ color: '#374151' }}>DJs de Madrid</a>
+            <a href={listado} className="text-xs font-bold hidden sm:block" style={{ color: '#374151' }}>{ciudad ? `DJs de ${ciudad}` : 'Todos los DJs'}</a>
             <button type="button" onClick={() => setPedir(true)} className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
               Pedir DJ
             </button>
           </div>
         </nav>
 
-        <p className="max-w-5xl mx-auto px-4 sm:px-6 text-xs font-bold" style={{ color: '#666' }}>
-          <a href="/">XPEAK</a> › <a href="/contratar-dj">Contratar DJ</a> › <a href="/contratar-dj/madrid">Madrid</a> › <span>{o.h1.replace(' en Madrid', '')}</span>
-        </p>
-
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8">
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">{o.h1}</h1>
-          <p className="text-base sm:text-lg mb-7 max-w-3xl leading-relaxed" style={{ color: '#374151' }}>{o.intro}</p>
-          <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: o.tipoEvento }} />
-          <a href="#djs" className="inline-flex items-center gap-2 mt-4 px-6 py-3 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>
-            Ver DJs y precios <ArrowRight size={14} />
-          </a>
-        </section>
+        {o.slug === 'cumpleanos' ? (
+          <>
+            <PortadaFiesta>Tu cumple en {ciudad}, <Subrayado>con DJ</Subrayado></PortadaFiesta>
+            <section className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 -mt-5 pb-8">
+              <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: ciudad ?? undefined, eventType: o.tipoEvento }} />
+              <div className="mt-6">
+                <TarjetaEjemplo total={st ? st.tipico * o.horas : null} horas={o.horas} />
+              </div>
+              <p className="text-base sm:text-lg mb-2 max-w-3xl leading-relaxed" style={{ color: '#374151' }}>
+                Un 18, un 30, un 40 o un cumpleaños familiar. Compara DJs de {ciudad} por su <Marca>precio por hora</Marca> y por la <Marca>música que pinchan</Marca>, y pide presupuesto para tu fiesta.
+              </p>
+              <a href="#djs" className="inline-flex items-center gap-2 mt-3 px-6 py-3 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>
+                Ver DJs y precios <ArrowRight size={14} />
+              </a>
+              {migasVisibles}
+            </section>
+          </>
+        ) : (
+          <>
+            {migasVisibles}
+            <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8">
+              <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">{o.h1}</h1>
+              <p className="text-base sm:text-lg mb-7 max-w-3xl leading-relaxed" style={{ color: '#374151' }}>{o.intro}</p>
+              <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: ciudad ?? undefined, eventType: o.tipoEvento }} />
+              <a href="#djs" className="inline-flex items-center gap-2 mt-4 px-6 py-3 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>
+                Ver DJs y precios <ArrowRight size={14} />
+              </a>
+            </section>
+          </>
+        )}
 
         <section className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-          <h2 className="text-xl sm:text-2xl font-black mb-3">Cuánto cuesta un {o.h1.replace(' en Madrid', '')} en Madrid</h2>
+          <h2 className="text-xl sm:text-2xl font-black mb-3">Cuánto cuesta un {o.h1.replace(` en ${donde}`, '')} en {donde}</h2>
           {st ? (
             <>
               <p className="text-sm sm:text-base mb-5 leading-relaxed max-w-3xl" style={{ color: '#374151' }}>
-                Calculado con las tarifas reales de los {st.n} DJs de Madrid que publican su precio en XPEAK. Se actualiza solo cuando un DJ cambia la suya.
+                Calculado con las tarifas reales de los {st.n} DJs {ciudad && `de ${ciudad} `}que publican su precio en XPEAK. Se actualiza solo cuando un DJ cambia la suya.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
                 {[
@@ -319,8 +433,8 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
                 ))}
               </div>
               <p className="text-sm leading-relaxed max-w-3xl" style={{ color: '#4b5563' }}>
-                Van de {st.min} € a {st.max} € la hora. Lo que más cambia el precio: las horas, si lleva equipo propio, el desplazamiento y la experiencia.
-                Para comparar con el resto de España, mira <a href="/blog/cuanto-cobra-un-dj-en-espana" style={{ color: '#8B6A00', fontWeight: 700 }}>cuánto cobra un DJ</a>.
+                Van de {st.min} € a {st.max} € la hora. Lo que más cambia el precio: las horas, si lleva equipo propio, el desplazamiento y la experiencia.{' '}
+                {ciudad ? 'Para comparar con el resto de España, mira' : 'Si quieres ver más tablas, mira'} <a href="/blog/cuanto-cobra-un-dj-en-espana" style={{ color: '#8B6A00', fontWeight: 700 }}>cuánto cobra un DJ</a>.
               </p>
             </>
           ) : (
@@ -331,12 +445,12 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
         </section>
 
         <section id="djs" className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-          <h2 className="text-xl sm:text-2xl font-black mb-2">DJs de Madrid con su precio</h2>
+          <h2 className="text-xl sm:text-2xl font-black mb-2">{ciudad ? `DJs de ${ciudad} con su precio` : 'DJs para tu boda, con su precio'}</h2>
           <p className="text-sm mb-6" style={{ color: '#4b5563' }}>Toca un DJ para ver sus sets, fotos y reseñas. Habláis por el chat de XPEAK.</p>
           {djs.length > 0 ? <ProfGrid profs={djs} detalle /> : <p className="text-sm" style={{ color: '#6b7280' }}>Cargando DJs…</p>}
           <div className="text-center mt-6">
-            <a href="/contratar-dj/madrid" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>
-              Ver los {profs.length} DJs de Madrid <ArrowRight size={14} />
+            <a href={ciudad ? listado : '/directorio/dj'} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>
+              Ver los {profs.length} DJs {ciudad && `de ${ciudad} `}<ArrowRight size={14} />
             </a>
           </div>
         </section>
@@ -370,6 +484,8 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
           </div>
         </section>
 
+        {!ciudad && <BodaPorCiudad />}
+
         <section className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
           <h2 className="text-xl sm:text-2xl font-black mb-6">Preguntas frecuentes</h2>
           <div className="space-y-4">
@@ -385,11 +501,15 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-14 sm:pb-20">
           <h2 className="text-xl sm:text-2xl font-black mb-5">También te puede servir</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {otras.map(x => (
-              <a key={x.slug} href={`/${x.slug}/contratar-dj`} className="p-4 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>{x.h1} →</a>
+            {/* En cumpleaños, lo que completa la fiesta; no el DJ de boda ni el de empresa. */}
+            {o.slug === 'cumpleanos' ? COMPLEMENTOS_CUMPLE.map(x => (
+              <a key={x.slug} href={`/cumpleanos/contratar-${x.slug}`} className="p-4 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>{x.texto} →</a>
+            )) : otras.map(x => (
+              <a key={x.slug} href={rutaDjOcasion(x.slug, ciudad ?? undefined)} className="p-4 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>{x.h1} →</a>
             ))}
+            {otraCiudad && <a href={rutaDjOcasion(o.slug, otraCiudad)} className="p-4 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>{o.h1.replace(` en ${donde}`, '')} en {otraCiudad} →</a>}
             <a href="/blog/cuanto-cobra-un-dj-en-espana" className="p-4 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>Cuánto cobra un DJ en España →</a>
-            <a href="/plantilla-contrato-dj" className="p-4 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>Plantilla de contrato con un DJ →</a>
+            {o.slug !== 'cumpleanos' && <a href="/plantilla-contrato-dj" className="p-4 rounded-xl font-bold text-sm" style={{ ...caja, color: '#111' }}>Plantilla de contrato con un DJ →</a>}
           </div>
         </section>
 
@@ -400,7 +520,7 @@ export default function DjOcasionMadrid({ ocasion }: { ocasion: string }) {
 
       {pedir && (
         <Suspense fallback={null}>
-          <ParticularRequestModal onClose={() => setPedir(false)} inicial={{ service: 'DJ', location: 'Madrid', eventType: o.tipoEvento }} />
+          <ParticularRequestModal onClose={() => setPedir(false)} inicial={{ service: 'DJ', location: ciudad ?? undefined, eventType: o.tipoEvento }} />
         </Suspense>
       )}
     </>

@@ -24,6 +24,8 @@ export default function SolicitudConfirmada() {
   const [enviadas, setEnviadas] = useState<number | null>(null);
   const [organiza, setOrganiza] = useState(false);
   const [ya, setYa] = useState(false);
+  // Solicitud directa desde un perfil (10 dic 2026): solo le llega a esta persona.
+  const [profesional, setProfesional] = useState<string | null>(null);
   const [acceso, setAcceso] = useState<string | null>(null);
   const [entrando, setEntrando] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -44,6 +46,7 @@ export default function SolicitudConfirmada() {
       setEnviadas(r.enviadas);
       setOrganiza(r.servicio === SERVICIO_ORGANIZA);
       setYa(r.ya);
+      setProfesional(r.profesional);
       setAcceso(tokenDeAcceso(r.acceso));
       setEstado('ok');
       if (!r.ya) (window as any).gtag?.('event', 'generate_lead', { lead_type: 'particular_confirmado' });
@@ -83,6 +86,8 @@ export default function SolicitudConfirmada() {
                   ? 'Ya la habías confirmado: está enviada.'
                   : organiza
                   ? 'La ha recibido nuestro equipo.'
+                  : profesional
+                  ? `Se la hemos mandado a ${profesional}.`
                   : enviadas
                   ? `Se la hemos mandado a ${enviadas} ${enviadas === 1 ? 'profesional' : 'profesionales'}.`
                   : 'La estamos revisando para mandársela a los profesionales adecuados.'}
@@ -90,6 +95,8 @@ export default function SolicitudConfirmada() {
               <p className="text-sm mb-8" style={{ color: '#374151' }}>
                 {organiza
                   ? 'Te escribimos para entender qué necesitas y contarte el precio antes de empezar. No hay ningún cobro hasta que lo aceptes.'
+                  : profesional
+                  ? `${profesional} te contestará por Mensajes. Si puedes, quédate pendiente; si no, te avisamos por correo cuando te escriba.`
                   : 'Los profesionales suelen contestar por Mensajes, a veces en pocos minutos. Si puedes, quédate pendiente; si no, te avisamos por correo cuando uno diga que sí.'}
               </p>
               {/* 30 nov 2026: Maria (boda Benicàssim) confirmó a las 15:06 y DjPTC

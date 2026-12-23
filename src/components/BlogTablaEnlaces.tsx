@@ -27,7 +27,7 @@ function destinoPorSlug(path: string): string | null {
   if (/maquillaje|peluquer/.test(path)) return '/contratar-maquillaje';
   if (/fotograf|videograf/.test(path)) return '/contratar-fotografo';
   if (/saxofon|cuarteto|trio|grupo-musical|banda/.test(path)) return '/contratar-grupo-musical';
-  if (/animador|payaso|comunion/.test(path)) return '/contratar-animadores';
+  if (/animador|payaso|comunion/.test(path)) return '/contratar-animador';
   if (/tecnico-sonido|sonido/.test(path)) return '/contratar-tecnico-sonido';
   if (/catering/.test(path)) return '/contratar-catering';
   if (/speaker|presentador/.test(path)) return '/contratar-speaker';

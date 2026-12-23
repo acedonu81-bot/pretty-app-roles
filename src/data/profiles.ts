@@ -1,4 +1,10 @@
 export interface Profile {
+  /** Sesión que se escucha desde la ficha (solo DJs). */
+  sesionUrl?: string | null;
+  /** Producciones reproducibles de DJs y grupos (pestaña «Mis producciones»). */
+  produccionesUrls?: string[];
+  /** Vídeo que se ve desde la ficha (grupos). */
+  video?: import('@/lib/videoFicha').VideoFicha | null;
   id: number;
   name: string;
   role: 'dj' | 'staff' | 'azafata' | 'makeup' | 'peluqueria' | 'vestuario' | 'media' | 'design' | 'promotor' | 'ambassador' | 'rookie' | 'empresario' | 'catering' | 'mago' | 'bailarin' | 'humorista' | 'monologo' | 'speaker' | 'animador';
@@ -19,6 +25,10 @@ export interface Profile {
   topWeekend: boolean;
   photo: string;
   subscriptionTier: 'free' | 'starter' | 'business' | 'premium' | 'elite' | 'agency';
+  /** Recorte de la ficha 3D que creó el propio DJ Premium (profiles.ficha3d_*). */
+  ficha3dUrl?: string | null;
+  ficha3dFoto?: string | null;
+  ficha3dOff?: boolean | null;
   isVerified?: boolean;
   isSeed?: boolean;
   isFlashActive: boolean;

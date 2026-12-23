@@ -4,8 +4,8 @@
 //
 // Solo figura lo que EXISTE y funciona. Ventajas decididas pero aún sin construir
 // (no se anuncian hasta que existan; al construirlas, se añaden aquí y a "Mi plan"):
-//   avisos por WhatsApp (solo Premium; sale como "Próximamente", ver proximamente()),
 //   verificación ampliada y sorteos (manuales), referidos.
+// Construido (17 dic 2026): ficha 3D en el directorio (lib/ficha3d.ts), ya en listaVentajas.
 // DESCARTADOS (18 nov 2026, Daniel): ficha con vídeo de fondo y links de sesión.
 //
 // Solo hay DOS planes: Profesional (starter) y Premium (business). No existe plan
@@ -112,7 +112,12 @@ export function listaVentajas(plan: Plan, o: Oficios, opciones: { cobros?: boole
     if (o.flash) out.push('Sales el primero cuando te apuntas a una oferta de organizador', 'Prioridad en las solicitudes de particulares de tu zona');
     // Me apunto (2 dic 2026): pasadas 2 h con menos de 3 "Sí, puedo", hasta 3 Premium de la zona (movimiento_apunte).
     if (o.flash) out.push('Te apuntas después a solicitudes de tu zona con pocas respuestas (máx. 3 Premium)');
-    out.push('Posición destacada en el directorio, con aro dorado', 'Sales destacado en el Inicio de XPEAK', `${v.publicacionesRedesMes} publicaciones al mes en las redes de XPEAK`, `${v.directosMes} directos al mes en XPEAK`);
+    // Construido (12 dic 2026). Solo Premium (1 dic, Daniel).
+    out.push('Avisos por WhatsApp de mensajes, solicitudes y ofertas Flash');
+    out.push('Posición destacada en el directorio, con aro dorado');
+    // Construido (17 dic 2026): el retrato recortado sale de la tarjeta (lib/ficha3d.ts). Solo DJs de momento.
+    if (o.banner) out.push('Ficha 3D: tu retrato sale de la tarjeta al pasar el ratón');
+    out.push('Sales destacado en el Inicio de XPEAK', `${v.publicacionesRedesMes} publicaciones al mes en las redes de XPEAK`, `${v.directosMes} directos al mes en XPEAK`);
     // Con los cobros apagados nadie puede pedir confirmaciones: no se anuncia.
     if (opciones.cobros !== false) out.push('Sello de eventos confirmados en tu ficha');
     out.push('Estadísticas avanzadas: día a día, de dónde llegan y exportables');
@@ -144,14 +149,8 @@ export function listaBase(o: Oficios, _opciones: { soloVerOfertas?: boolean } = 
 
 // Ventajas decididas que aún NO existen: se enseñan con la etiqueta "Próximamente"
 // (18 nov 2026, decisión de Daniel). Al construirlas, pasan a listaVentajas.
-export function proximamente(plan: Plan, o: Oficios): string[] {
-  const out: string[] = [];
-  if (plan === 'business') {
-    // WhatsApp solo en Premium (1 dic 2026, Daniel): Profesional recibe Flash en la app;
-    // Premium, además, por WhatsApp.
-    out.push('Avisos por WhatsApp de mensajes, solicitudes y ofertas Flash');
-  }
-  return out;
+export function proximamente(_plan: Plan, _o: Oficios): string[] {
+  return [];
 }
 
 // Lo que Premium añade y Profesional no tiene (8 dic 2026): en escritorio la tarjeta de
@@ -161,6 +160,8 @@ export function noIncluye(plan: Plan, o: Oficios): string[] {
   const out: string[] = [];
   if (o.flash) out.push('Sales el primero cuando te apuntas a una oferta');
   out.push('Posición destacada en el directorio, con aro dorado');
+  if (o.banner) out.push('Ficha 3D: tu retrato sale de la tarjeta');
+  out.push('Avisos por WhatsApp');
   out.push('Estadísticas avanzadas y exportables');
   out.push('Soporte prioritario con el equipo');
   return out;

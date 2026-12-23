@@ -34,6 +34,20 @@ const db: DbStripe = {
     const { error } = await admin.from('profiles').update({ subscription_tier: tier }).eq('user_id', userId);
     if (error) throw error;
   },
+  // Regalo de Premium en curso (premium_regalos, por usuario). Best effort: el caller captura errores.
+  async regaloPremium(userId, tier) {
+    const { data } = await admin.from('premium_regalos').select('user_id').eq('user_id', userId).maybeSingle();
+    if (!data) return false;
+    if (tier === 'business') {
+      const { error } = await admin.from('premium_regalos').delete().eq('user_id', userId);
+      if (error) console.error('premium_regalos: no se pudo borrar', error.message);
+      return false;
+    }
+    // Plan menor (starter/free): se queda 'business' hasta que acabe el regalo y se restaura este.
+    const { error } = await admin.from('premium_regalos').update({ tier_previo: tier }).eq('user_id', userId);
+    if (error) { console.error('premium_regalos: no se pudo anotar', error.message); return false; }
+    return true;
+  },
 };
 
 const env = Deno.env.toObject();

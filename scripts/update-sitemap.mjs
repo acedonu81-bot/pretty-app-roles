@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { hasInventory, contentDate, extractObjectLiteral } from './city-inventory.mjs';
+import { hasInventory, contentDate, extractObjectLiteral, profileHasRole, PAGINAS_REGION, djsDeRegion, djsDePagina, regionIndexable } from './city-inventory.mjs';
 
 const ventanas = JSON.parse(fs.readFileSync(new URL('../src/config/ventanasPrueba.json', import.meta.url), 'utf8'));
 
@@ -192,6 +192,7 @@ function staticUrls(today, indexableCities, cityContentDates) {
   const lines = [];
   const categoryLandingDate = lastCommitDate('src/pages/CategoryLanding.tsx');
   const cityLandingDate = lastCommitDate('src/pages/CityLanding.tsx');
+  const ARREGLO_NOINDEX = '2026-12-22';
   const directorioDate = lastCommitDate('src/pages/DirectorioPublico.tsx');
   const landingDate = lastCommitDate('src/pages/Landing.tsx');
   const sobreNosotrosDate = lastCommitDate('src/pages/SobreNosotros.tsx');
@@ -212,8 +213,8 @@ function staticUrls(today, indexableCities, cityContentDates) {
 
   // Category landings
   lines.push('\n  <!-- Category landings -->');
-  const cats = ['dj','staff','azafata','fotografo','camareros','catering','maquillaje','peluqueria','promotores','vestuario','disco-movil','mago','humorista','animador','animadores','speaker','bailarin','payaso','payasos','grupo-musical','photo-booth','food-truck','monologo','tecnico-sonido','alquiler-equipos','locales-eventos'];
-  const catPri = { dj: '0.9', staff: '0.9', azafata: '0.9', camareros: '0.9', catering: '0.9', fotografo: '0.8', maquillaje: '0.8', peluqueria: '0.8', promotores: '0.8', 'disco-movil': '0.8', vestuario: '0.7', mago: '0.8', humorista: '0.8', animador: '0.8', animadores: '0.8', speaker: '0.7', bailarin: '0.7', payaso: '0.7', payasos: '0.7', 'grupo-musical': '0.75', 'photo-booth': '0.75', 'food-truck': '0.8', monologo: '0.75', 'tecnico-sonido': '0.8', 'alquiler-equipos': '0.8', 'locales-eventos': '0.8' };
+  const cats = ['dj','staff','azafata','fotografo','camareros','catering','maquillaje','peluqueria','promotores','vestuario','disco-movil','mago','humorista','animador','speaker','bailarin','payaso','grupo-musical','photo-booth','food-truck','monologo','tecnico-sonido','alquiler-equipos','locales-eventos'];
+  const catPri = { dj: '0.9', staff: '0.9', azafata: '0.9', camareros: '0.9', catering: '0.9', fotografo: '0.8', maquillaje: '0.8', peluqueria: '0.8', promotores: '0.8', 'disco-movil': '0.8', vestuario: '0.7', mago: '0.8', humorista: '0.8', animador: '0.8', speaker: '0.7', bailarin: '0.7', payaso: '0.7', 'grupo-musical': '0.75', 'photo-booth': '0.75', 'food-truck': '0.8', monologo: '0.75', 'tecnico-sonido': '0.8', 'alquiler-equipos': '0.8', 'locales-eventos': '0.8' };
   for (const c of cats) {
     lines.push(url(`https://xpeak.es/contratar-${c}`, categoryLandingDate, 'weekly', catPri[c] || '0.8'));
   }
@@ -250,7 +251,7 @@ function staticUrls(today, indexableCities, cityContentDates) {
     // Castilla-La Mancha
     'toledo','albacete','cuenca','guadalajara','talavera',
     // Andalucía resto
-    'huelva','jaen','almeria','cadiz','jerez','marbella','estepona','fuengirola','torremolinos','benalmadena',
+    'andalucia','huelva','jaen','almeria','cadiz','jerez','marbella','estepona','fuengirola','torremolinos','benalmadena',
     // Aragón resto
     'huesca','teruel',
     // Cataluña resto
@@ -301,7 +302,11 @@ function staticUrls(today, indexableCities, cityContentDates) {
       // lastmod del contenido (perfiles mostrados), no de la plantilla: si se
       // usa la fecha del componente, miles de páginas cambian de fecha a la vez
       // sin que su contenido cambie y Google deja de fiarse de la señal.
-      const lm = cityContentDates.get(`${cat}/${city}`) || cityLandingDate;
+      const contenido = cityContentDates.get(`${cat}/${city}`) || cityLandingDate;
+      // El 22 dic 2026 dejaron de marcarse noindex solas al fallar la consulta: ese día
+      // cambiaron de verdad para Google, y sin decírselo no volvía a leerlas (Barcelona
+      // llevaba dos meses fuera). Fecha fija: no se mueve en cada build.
+      const lm = contenido > ARREGLO_NOINDEX ? contenido : ARREGLO_NOINDEX;
       lines.push(url(`https://xpeak.es/contratar-${cat}/${city}`, lm, 'weekly', adjusted));
     }
   }
@@ -338,6 +343,11 @@ function staticUrls(today, indexableCities, cityContentDates) {
   lines.push(url('https://xpeak.es/checklist-evento-empresa', lastCommitDate('src/pages/ChecklistEventoEmpresa.tsx'), 'monthly', '0.82'));
   lines.push(url('https://xpeak.es/organizar-eventos', lastCommitDate('src/pages/OrganizadoresLanding.tsx'), 'weekly', '0.90'));
   lines.push(url('https://xpeak.es/precios', lastCommitDate('src/pages/Precios.tsx'), 'monthly', '0.7'));
+  // Cumpleaños (17 dic 2026): el hub y las páginas de DJ por ocasión de Barcelona.
+  lines.push(url('https://xpeak.es/cumpleanos', lastCommitDate('src/pages/CumpleanosHub.tsx'), 'weekly', '0.90'));
+  lines.push(url('https://xpeak.es/cumpleanos/contratar-dj/barcelona', lastCommitDate('src/components/DjOcasionMadrid.tsx'), 'weekly', '0.88'));
+  lines.push(url('https://xpeak.es/fiesta-privada/contratar-dj/barcelona', lastCommitDate('src/components/DjOcasionMadrid.tsx'), 'weekly', '0.80'));
+  lines.push(url('https://xpeak.es/comunidad', lastCommitDate('src/pages/Comunidad.tsx'), 'daily', '0.6'));
 
   // Blog index
   lines.push('\n  <!-- Blog -->');
@@ -445,6 +455,16 @@ async function main() {
         if (d) cityContentDates.set(`${cat}/${citySlug}`, d);
       }
     }
+  }
+
+  // Páginas de DJ por región: entran también con los DJs de las ciudades cercanas.
+  const todosDjs = inventoryProfiles.filter(p => profileHasRole(p, ['dj']));
+  for (const [slug, pag] of Object.entries(PAGINAS_REGION)) {
+    const djs = djsDePagina(djsDeRegion(todosDjs, pag), pag);
+    if (!regionIndexable(djs, pag)) { indexableCities.delete(`dj/${slug}`); continue; }
+    indexableCities.add(`dj/${slug}`);
+    const fecha = djs.map(p => String(p.updated_at ?? '').slice(0, 10)).sort().pop();
+    if (fecha) cityContentDates.set(`dj/${slug}`, fecha);
   }
 
   console.log('📍 Fetching upcoming dance socials from Supabase...');

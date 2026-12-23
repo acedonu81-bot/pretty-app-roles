@@ -1,4 +1,7 @@
+import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { logEvent } from '@/lib/track';
+import { esTraficoAds } from '@/lib/traficoAds';
 import { useLocation } from 'react-router-dom';
 import { Mic, MicOff, PhoneOff, Loader2 } from 'lucide-react';
 import type { Conversation } from '@elevenlabs/client';
@@ -73,7 +76,8 @@ type Estado = 'reposo' | 'conectando' | 'escuchando' | 'hablando' | 'error';
 const AgenteVoz = () => {
   const { pathname } = useLocation();
   const ruta = pathname.replace(/\/+$/, '') || '/';
-  const tema = temaDe(ruta);
+  // 20 dic 2026: en DJ Madrid solo para quien llega desde un anuncio.
+  const tema = temaDe(ruta) ?? (ruta === '/contratar-dj/madrid' && esTraficoAds() ? 'dj' : undefined);
 
   const [estado, setEstado] = useState<Estado>('reposo');
   const [error, setError] = useState('');
@@ -98,6 +102,22 @@ const AgenteVoz = () => {
     return () => window.clearInterval(iv);
   }, [cookiesElegidas]);
   const conv = useRef<Conversation | null>(null);
+  // DJ Madrid desde anuncio (20 dic 2026): el muñeco va en la cabecera de la página, en el hueco
+  // que deja CityLanding; abajo tapaba las fichas de los DJs.
+  const enCabecera = ruta === '/contratar-dj/madrid' && esTraficoAds();
+  const [hueco, setHueco] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    setHueco(null);
+    if (!enCabecera) return;
+    let vueltas = 0;
+    // La página carga aparte: el hueco puede tardar en existir.
+    const iv = window.setInterval(() => {
+      const el = document.getElementById('xpeaky-cabecera');
+      if (el) setHueco(el);
+      if (el || ++vueltas > 100) window.clearInterval(iv);
+    }, 100);
+    return () => window.clearInterval(iv);
+  }, [enCabecera]);
   const arrancando = useRef(false);
 
   const colgar = useCallback(async () => {
@@ -111,7 +131,7 @@ const AgenteVoz = () => {
 
   // Xpeaky (6 dic 2026): primero la foto (6 KB); el vídeo del saludo llega a
   // los 3 s para no tocar la carga, y nunca con "reducir movimiento". El
-  // bocadillo sale una vez por visita y se va solo a los 8 s.
+  // bocadillo sale una vez por visita y se va solo a los 4 s.
   useEffect(() => {
     if (!tema) return;
     const quieto = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -124,10 +144,15 @@ const AgenteVoz = () => {
       try {
         if (sessionStorage.getItem('xpeaky_saludo') || ++vueltas > 90) { window.clearInterval(iv); return; }
         if (vueltas < 3 || !localStorage.getItem('xpeak-cookie-consent')) return;
+        // Escondido por la fila de DJs de la portada: el saludo espera a que se le vea.
+        if (document.documentElement.hasAttribute('data-fila-djs') && window.innerWidth < 1440) return;
         window.clearInterval(iv);
         sessionStorage.setItem('xpeaky_saludo', '1');
         setSaludo(true);
-        t3 = window.setTimeout(() => setSaludo(false), 8000);
+        t3 = window.setTimeout(() => setSaludo(false), 4000);
+        // 17 dic 2026: tapaba el título de la portada en el iPhone; se va
+        // a los 4 s o en cuanto el usuario hace scroll.
+        window.addEventListener('scroll', () => setSaludo(false), { once: true, passive: true });
       } catch { window.clearInterval(iv); }
     }, 1000);
     return () => { window.clearTimeout(t1); window.clearInterval(iv); window.clearTimeout(t3); };
@@ -139,6 +164,8 @@ const AgenteVoz = () => {
   const empezar = useCallback(async () => {
     if (!tema || conv.current || arrancando.current) return;
     arrancando.current = true;
+    // Toques y fallos: en los navegadores de Facebook e Instagram el micrófono no siempre funciona.
+    void logEvent('cta_click', ruta, `voz toque tema=${tema}`);
     // Antes de cualquier await: tiene que ocurrir dentro del toque.
     unlockIosAudioForSession();
     setEstado('conectando');
@@ -161,6 +188,8 @@ const AgenteVoz = () => {
         onConnect: () => {
           setEstado('hablando');
           evento('agente_voz_abierto', { pagina: ruta, tema });
+          // También en la analítica propia (11 dic 2026): en GA4 no aparecía ningún uso.
+          void logEvent('cta_click', ruta, `voz abierta tema=${tema}`);
         },
         onModeChange: ({ mode }) => setEstado(mode === 'speaking' ? 'hablando' : 'escuchando'),
         onMessage: ({ source, message }) => { if (source === 'ai') setUltimo(message); },
@@ -171,6 +200,7 @@ const AgenteVoz = () => {
     } catch (e) {
       conv.current = null;
       const msg = e instanceof Error ? `${e.name} ${e.message}` : String(e);
+      void logEvent('cta_click', ruta, `voz fallo ${e instanceof Error ? e.name : 'error'}`);
       // "Access denied" de dominio no autorizado no es un problema de micro.
       setError(/NotAllowedError|Permission denied|permission/i.test(msg) && !/not authorized/i.test(msg)
         ? 'Necesito permiso para usar el micrófono. Actívalo en tu navegador y vuelve a pulsar.'
@@ -192,11 +222,50 @@ const AgenteVoz = () => {
 
   const enLlamada = estado === 'escuchando' || estado === 'hablando';
 
+  const boton = !enLlamada && estado !== 'conectando' && (
+        <button
+          type="button"
+          onClick={() => { void empezar(); }}
+          // 80 px en el móvil (antes 112): tapaba botones del contenido.
+          className={enCabecera ? 'flex items-center gap-1.5 active:scale-95' : 'relative h-20 w-20 sm:h-28 sm:w-28 transition-transform hover:scale-[1.05] active:scale-95'}
+          style={enCabecera ? undefined : { filter: 'drop-shadow(0 6px 10px rgba(0,0,0,.22))' }}
+          aria-label={`${BOTON[tema] ?? '¿Te ayudo con tu fiesta?'} Habla con Xpeaky, el asistente de voz de XPEAK`}
+          title={BOTON[tema] ?? '¿Te ayudo con tu fiesta?'}
+        >
+          {/* Solo el muñeco, sin círculo (decisión de Daniel, 6 dic 2026).
+              Vídeo con transparencia: Safari/iPhone solo la entiende en HEVC
+              (.mov) y Chrome/Android en VP9 (.webm); Chrome con HEVC por
+              hardware lo pintaría con fondo negro, por eso se elige por UA. */}
+          {/* La foto se oculta cuando el vídeo arranca: con fondo transparente
+              se verían los dos a la vez (Xpeaky doble). */}
+          <span className={enCabecera ? 'relative block h-12 w-12 shrink-0' : 'contents'}>
+          <img
+            src="/xpeaky/xpeaky.png" alt="" width={112} height={112}
+            className="h-full w-full object-contain"
+            style={{ opacity: videoEnMarcha ? 0 : 1 }}
+          />
+          {conVideo && (
+            <video
+              src={esWebKit() ? '/xpeaky/xpeaky-saludo-hevc.mov' : '/xpeaky/xpeaky-saludo.webm'}
+              autoPlay muted loop playsInline preload="auto"
+              aria-hidden="true"
+              // Invisible hasta que de verdad se reproduce: con ahorro de
+              // batería iOS no arranca vídeos solos y pondría su botón de play.
+              onPlaying={() => setVideoEnMarcha(true)}
+              className="absolute inset-0 h-full w-full object-contain transition-opacity duration-200"
+              style={{ opacity: videoEnMarcha ? 1 : 0 }}
+            />
+          )}
+          </span>
+          {enCabecera && <span className="text-xs font-bold leading-tight text-left" style={{ color: '#8B6A00' }}>Pídelo<br />hablando</span>}
+        </button>
+  );
+
   return (
     <div
       className="fixed z-[60] left-3 sm:left-5 flex flex-col items-start gap-2"
       style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 16px)', maxWidth: 'min(340px, calc(100vw - 24px))' }}
-      data-agente-voz
+      data-agente-voz={estado === 'reposo' ? 'reposo' : 'activo'}
     >
       {(enLlamada || estado === 'conectando') && (
         <div
@@ -268,7 +337,7 @@ const AgenteVoz = () => {
         </div>
       )}
 
-      {!enLlamada && estado !== 'conectando' && saludo && (
+      {!enCabecera && !enLlamada && estado !== 'conectando' && saludo && (
         <button
           type="button"
           onClick={() => { setSaludo(false); void empezar(); }}
@@ -279,41 +348,8 @@ const AgenteVoz = () => {
         </button>
       )}
 
-      {!enLlamada && estado !== 'conectando' && (
-        <button
-          type="button"
-          onClick={() => { void empezar(); }}
-          // 80 px en el móvil (antes 112): tapaba botones del contenido.
-          className="relative h-20 w-20 sm:h-28 sm:w-28 transition-transform hover:scale-[1.05] active:scale-95"
-          style={{ filter: 'drop-shadow(0 6px 10px rgba(0,0,0,.22))' }}
-          aria-label={`${BOTON[tema] ?? '¿Te ayudo con tu fiesta?'} Habla con Xpeaky, el asistente de voz de XPEAK`}
-          title={BOTON[tema] ?? '¿Te ayudo con tu fiesta?'}
-        >
-          {/* Solo el muñeco, sin círculo (decisión de Daniel, 6 dic 2026).
-              Vídeo con transparencia: Safari/iPhone solo la entiende en HEVC
-              (.mov) y Chrome/Android en VP9 (.webm); Chrome con HEVC por
-              hardware lo pintaría con fondo negro, por eso se elige por UA. */}
-          {/* La foto se oculta cuando el vídeo arranca: con fondo transparente
-              se verían los dos a la vez (Xpeaky doble). */}
-          <img
-            src="/xpeaky/xpeaky.png" alt="" width={112} height={112}
-            className="h-full w-full object-contain"
-            style={{ opacity: videoEnMarcha ? 0 : 1 }}
-          />
-          {conVideo && (
-            <video
-              src={esWebKit() ? '/xpeaky/xpeaky-saludo-hevc.mov' : '/xpeaky/xpeaky-saludo.webm'}
-              autoPlay muted loop playsInline preload="auto"
-              aria-hidden="true"
-              // Invisible hasta que de verdad se reproduce: con ahorro de
-              // batería iOS no arranca vídeos solos y pondría su botón de play.
-              onPlaying={() => setVideoEnMarcha(true)}
-              className="absolute inset-0 h-full w-full object-contain transition-opacity duration-200"
-              style={{ opacity: videoEnMarcha ? 1 : 0 }}
-            />
-          )}
-        </button>
-      )}
+      {!enCabecera && boton}
+      {enCabecera && hueco && createPortal(boton, hueco)}
     </div>
   );
 };

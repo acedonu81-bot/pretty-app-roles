@@ -6,6 +6,10 @@ import { movemberActivo } from '@/lib/movember';
 import { dia25nActivo } from '@/lib/dia25n';
 import { navidadActiva, faseNavidad } from '@/lib/navidad';
 import { HeroNavidad, Estrella } from '@/components/navidad/Navidad';
+import { usePrecioReal } from '@/lib/precioReal';
+import { cobrosActivos } from '@/lib/pagos';
+import { subscriptionPlans } from '@/lib/subscriptions';
+import { ROLE_MAP } from '@/lib/rolesPorCategoria';
 import { Cinta25N, Bloque25N, Lazo } from '@/components/dia25n/Dia25N';
 import { MovemberPastilla, MovemberCinta, Bigote } from '@/components/movember/Movember';
 import HalloweenHero, { SombreroBruja } from '@/components/halloween/HalloweenHero';
@@ -115,12 +119,19 @@ import DemoVideoModal from '@/components/DemoVideoModal';
 import GigWonPopup from '@/components/GigWonPopup';
 import BlackFridayPortada from '@/components/BlackFridayPortada';
 import BarraDirecto from '@/components/directo/BarraDirecto';
+import { useDirectoAhora } from '@/hooks/useDirectoAhora';
+import { useEspectadoresDirecto } from '@/hooks/useEspectadoresDirecto';
+import { elegirDirectoPortada } from '@/lib/directo';
 import { NAV_LABELS } from '@/design/brand';
 import { ventanaActiva } from '@/config/ventanasPrueba';
 
 const ConcursoFeedBanner = lazy(() => import('@/components/dashboard/views/ConcursoFeedBanner'));
+import HeroDirectoReserva from '@/components/directo/HeroDirectoReserva';
+const HeroDirecto = lazy(() => import('@/components/directo/HeroDirecto'));
 const SupportChat = lazy(() => import('@/components/dashboard/SupportChat'));
 const NovedadesFranja = lazy(() => import('@/components/comunicados/NovedadesFranja'));
+const FilaDjsPortada = lazy(() => import('@/components/FilaDjsPortada'));
+import type { DjPortada } from '@/lib/djsPortada';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 
 /* ── Fade-in wrapper ── */
@@ -152,7 +163,7 @@ const EV = {
   boda: { label: 'Boda', color: '#c084fc', border: 'rgba(192,132,252,0.3)', img: pxImg(1024993), href: '/bodas' },
   cumple: { label: 'Cumpleaños', color: '#fb923c', border: 'rgba(251,146,60,0.3)', img: pxImg(1405528), href: '/directorio/animador' },
   cumpleInfantil: { label: 'Cumple infantil', color: '#fb923c', border: 'rgba(251,146,60,0.3)', img: pxImg(1857157), href: '/cumpleanos/contratar-animador' },
-  cumpleAdulto: { label: 'Cumpleaños', color: '#f472b6', border: 'rgba(244,114,182,0.3)', img: pxImg(7180617), href: '/cumpleanos/contratar-dj' },
+  cumpleAdulto: { label: 'Cumpleaños', color: '#f472b6', border: 'rgba(244,114,182,0.3)', img: pxImg(7180617), href: '/cumpleanos' },
   fiestaCasa: { label: 'Fiesta en casa', color: '#D4AF37', border: 'rgba(212,175,55,0.3)', img: pxImg(5778899), href: '/fiesta-privada/contratar-dj' },
   corporativo: { label: 'Corporativo', color: '#60a5fa', border: 'rgba(96,165,250,0.3)', img: pxImg(3184418), href: '/directorio/staff' },
   comunion: { label: 'Comunión', color: '#34d399', border: 'rgba(52,211,153,0.3)', img: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&q=80&auto=format&fit=crop', href: '/directorio/fotografo' },
@@ -465,7 +476,7 @@ const FaqSection = () => {
    servido por la CDN) para que una visita sin sesión no toque Supabase. Si el
    archivo no existe (dev, prerender SSR, build sin credenciales) se hacen las
    consultas en vivo de siempre. */
-const homeDataPromise: Promise<{ reviews: any[]; freshRoles: Record<string, string>; roleCounts: Record<string, number> } | null> =
+const homeDataPromise: Promise<{ reviews: any[]; freshRoles: Record<string, string>; roleCounts: Record<string, number>; djs?: DjPortada[] } | null> =
   typeof window === 'undefined'
     ? Promise.resolve(null)
     : fetch('/home-data.json').then(r => { if (!r.ok) throw new Error('sin home-data'); return r.json(); }).catch(() => null);
@@ -477,13 +488,23 @@ function fechaEvento(iso?: string | null): string | null {
   return new Date(a, m - 1, d).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }).replace('.', '');
 }
 
-const communityReviewsPromise: Promise<{ data: any[] | null }> = homeDataPromise.then(h => h?.reviews
+/* Las reseñas ya no salen del archivo del build: /api/resenas las sirve desde la CDN con
+   5 minutos de caché, así que una reseña aprobada aparece en la portada sin desplegar.
+   Si falla, se usa el archivo del build y, si tampoco está, la consulta en vivo. */
+const reseñasVivasPromise: Promise<any[] | null> = typeof window === 'undefined'
+  ? Promise.resolve(null)
+  : fetch('/api/resenas').then(r => { if (!r.ok) throw new Error('sin api'); return r.json(); })
+      .then(j => (Array.isArray(j?.reviews) ? j.reviews : null)).catch(() => null);
+
+const communityReviewsPromise: Promise<{ data: any[] | null }> = reseñasVivasPromise.then(vivas => vivas
+  ? { data: vivas }
+  : homeDataPromise.then(h => h?.reviews
   ? { data: h.reviews }
   : supabase.from('reviews')
       .select('id, reviewer_name, reviewer_role, reviewer_avatar, comment, rating, event_type, event_date')
       // event_date = fecha de la reserva real en XPEAK; si no consta, la
       // tarjeta sale sin esa línea (todas las aprobadas son reales, 3 nov 2026).
-      .eq('approved', true).order('created_at', { ascending: false }).limit(30));
+      .eq('approved', true).order('created_at', { ascending: false }).limit(30)));
 
 const freshRolesPromise: Promise<{ data: any[] | null }> = homeDataPromise.then(h => {
   if (h?.freshRoles) {
@@ -574,6 +595,11 @@ const Landing = () => {
   // Durante el concurso el hero pierde el titular y el subtítulo para dar paso al
   // banner; al cerrar el plazo vuelven solos (se queda sr-only para SEO).
   const concursoEnCurso = concursoActivo();
+  // Cabecera con el directo: solo si alguien emite por vídeo y no hay concurso. Sin directo no se importa el reproductor.
+  const { directos: directosAhora } = useDirectoAhora();
+  const espectadoresDirecto = useEspectadoresDirecto(useMemo(() => directosAhora.map(d => d.user_id), [directosAhora]));
+  const directoPortada = elegirDirectoPortada(directosAhora, espectadoresDirecto);
+  const heroDirecto = !!directoPortada && !concursoEnCurso;
   const halloween = halloweenActivo();
   const movember = movemberActivo();
   const dia25n = dia25nActivo();
@@ -702,6 +728,9 @@ const Landing = () => {
     }
   };
 
+  // Precio real de los DJs (tarifas que ellos mismos publican; con menos de 5 no hay cifra).
+  const precioDj = usePrecioReal(ROLE_MAP.dj);
+
   return (
     <>
     <Helmet>
@@ -738,6 +767,17 @@ const Landing = () => {
           "acceptedAnswer": { "@type": "Answer", "text": item.a }
         }))
       })}</script>
+      {precioDj && (
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Contratar DJ para eventos en España",
+          "serviceType": "DJ para eventos",
+          "provider": { "@type": "Organization", "name": "XPEAK", "url": "https://xpeak.es" },
+          "areaServed": { "@type": "Country", "name": "ES" },
+          "offers": { "@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": precioDj.p25, "highPrice": precioDj.p75, "offerCount": precioDj.n, "unitText": "hora" }
+        })}</script>
+      )}
     </Helmet>
     <div className="min-h-screen relative flex flex-col" data-landing="true" style={{ background: '#ffffff', color: '#222', overflowX: 'clip' }}>
 
@@ -754,7 +794,7 @@ const Landing = () => {
           WebkitBackdropFilter: 'blur(20px)',
           borderBottom: '1px solid rgba(0,0,0,0.07)',
         }}>
-        <div className="max-w-[1800px] mx-auto px-6 md:px-10 py-4 md:py-5 flex justify-between items-center">
+        <div className="max-w-[1800px] mx-auto px-4 min-[375px]:px-6 md:px-10 py-4 md:py-5 flex justify-between items-center">
           <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="text-2xl font-black tracking-tight transition-opacity hover:opacity-70 font-display whitespace-nowrap shrink-0"
             style={{ color: '#1a1208' }}>
@@ -829,11 +869,11 @@ const Landing = () => {
             solo admite un poster y no negocia formato. El vídeo conserva el
             poster JPG como red de seguridad si WebP no está disponible. */}
         <picture aria-hidden="true">
-          {/* Móvil (≤767 px): versión de 720 px y 22 KB. Con la de 1280 px
-              (50 KB) el LCP en móvil 4G de PageSpeed salía en 7,1 s (auditoría
-              GEO 4 dic 2026). Va oscurecida al 50 %, no se nota la calidad.
+          {/* Móvil (≤767 px): los mismos 1280x720 del vídeo pero en 29 KB. Va oscurecida
+              al 50 %, no se nota la calidad. Con la de 720 px el vídeo tenía más
+              resolución que la foto y pasaba a contar como lo principal a los 6 s.
               El preload de scripts/prerender-meta.mjs usa los mismos media. */}
-          <source media="(max-width: 767px)" srcSet="/videos/hero-poster-720.webp" type="image/webp" />
+          <source media="(max-width: 767px)" srcSet="/videos/hero-poster-movil.webp" type="image/webp" />
           <source media="(min-width: 768px)" srcSet="/videos/hero-poster.webp" type="image/webp" />
           <img
             src="/videos/hero-poster.jpg"
@@ -861,10 +901,13 @@ const Landing = () => {
             muted
             playsInline
             preload="none"
-            poster="/videos/hero-poster.webp"
             aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-            style={{ filter: 'saturate(1.2) brightness(0.5)', opacity: 0.9, objectPosition: 'center 30%' }}
+            // Entra fundido cuando ya se mueve. Antes aparecía de golpe con otro poster de
+            // 50 KB encima de la foto, que es la misma imagen: en móvil la portada contaba
+            // como cargada a los 7 s y no a los 1,6 s de la foto (22 dic 2026).
+            onPlaying={e => { e.currentTarget.style.opacity = '0.9'; }}
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-700"
+            style={{ filter: 'saturate(1.2) brightness(0.5)', opacity: 0, objectPosition: 'center 30%' }}
           >
             <source src="/videos/hero.mp4" type="video/mp4" />
           </video>
@@ -882,10 +925,17 @@ const Landing = () => {
             hidrata, el navegador tarda de más en marcarlo como "pintado". */}
         {movember && !concursoEnCurso && <MovemberCinta />}
         {dia25n && !concursoEnCurso && <Cinta25N />}
-        {navidad && !concursoEnCurso && <HeroNavidad fase={faseNavidad()} onPedir={() => setShowParticular(true)} />}
+        {heroDirecto && directoPortada && (
+          <Suspense fallback={<HeroDirectoReserva />}><HeroDirecto directo={directoPortada} onPedir={() => setShowParticular(true)} /></Suspense>
+        )}
+        {navidad && !concursoEnCurso && !heroDirecto && <HeroNavidad fase={faseNavidad()} onPedir={() => setShowParticular(true)} />}
+        {/* Fila de DJs (23 dic 2026): aquí arriba por decisión de Daniel, para que se vea sin bajar. */}
+        <div className="-mx-5 md:-mx-8 mt-4 md:mt-6 mb-8 min-h-[312px] md:min-h-[384px]">
+          <Suspense fallback={null}><FilaDjsPortada datos={homeDataPromise} /></Suspense>
+        </div>
         <h1
             aria-label="Los mejores profesionales para tu evento en España: DJ, fotógrafo, camareros y staff verificados"
-            className={`${concursoEnCurso ? 'sr-only' : 'text-3xl sm:text-5xl md:text-7xl font-black mb-3 md:mb-7 max-w-5xl mx-auto tracking-tight text-center font-display'}`}
+            className={`${concursoEnCurso || heroDirecto ? 'sr-only' : 'text-3xl sm:text-5xl md:text-7xl font-black mb-3 md:mb-7 max-w-5xl mx-auto tracking-tight text-center font-display'}`}
             style={{ lineHeight: 1.1, paddingBottom: '0.15em', overflow: 'visible' }}
           >
             <span className="block" style={{ color: 'rgba(255,255,255,0.95)' }}>Los mejores profesionales</span>{" "}
@@ -894,7 +944,7 @@ const Landing = () => {
         {/* Subtítulo con las keywords del H1 en texto visible (no solo en el
             aria-label): auditorías SEO/GEO del 13 sep 2026. Oculto en móvil
             para no empujar el selector "¿Qué quieres hacer?" fuera de la vista. */}
-        <p className={concursoEnCurso ? 'sr-only' : 'hidden md:block text-lg font-medium mb-8 max-w-2xl mx-auto'} style={{ color: 'rgba(255,255,255,0.75)' }}>
+        <p className={concursoEnCurso || heroDirecto ? 'sr-only' : 'hidden md:block text-lg font-medium mb-8 max-w-2xl mx-auto'} style={{ color: 'rgba(255,255,255,0.75)' }}>
           {PORTADA.subtitulo}
         </p>
         {/* Selector de las dos vías reales de tráfico: quien quiere
@@ -1325,6 +1375,52 @@ const Landing = () => {
           <a href="/contratar-dj/barcelona" className="inline-block py-3 px-2 font-bold underline decoration-dotted underline-offset-4">DJ en Barcelona</a>
         </p>
       </section>
+
+      {/* ─ Precio real de los DJs, al final de la página (no en la portada) ─ */}
+      {precioDj && (
+        <p className="max-w-[800px] mx-auto px-6 pb-12 text-center text-sm md:text-base font-semibold" style={{ color: '#333' }}>
+          DJs entre {precioDj.p25} y {precioDj.p75} € la hora, según las tarifas de {precioDj.n} perfiles reales.{' '}
+          <a href="/directorio/dj" className="underline decoration-dotted underline-offset-4 font-bold">Ver DJs y sus precios</a>
+        </p>
+      )}
+
+      {/* ─ Planes para profesionales (solo con cobros activos, igual que /precios) ─ */}
+      {cobrosActivos() && (() => {
+        const eur = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+        const plan = (id: 'starter' | 'business') => subscriptionPlans.find(p => p.id === id)!;
+        const tarjetas = [
+          { nombre: 'Profesional', precio: eur(plan('starter').monthlyPrice), nota: 'al mes, IVA incluido', destacado: false },
+          { nombre: 'Premium', precio: eur(plan('business').monthlyPrice), nota: 'al mes, IVA incluido', destacado: true },
+        ];
+        return (
+          <section id="planes" className="max-w-[1000px] mx-auto px-6 md:px-8 pb-16 md:pb-20" style={{ scrollMarginTop: 80 }}>
+            <FadeIn>
+              <div className="text-center mb-8">
+                <p className="uppercase tracking-[0.3em] text-xs font-semibold mb-3" style={{ color: '#8b6a00' }}>Para DJs, fotógrafos, camareros y staff</p>
+                <h2 className="text-2xl md:text-4xl font-black tracking-tight font-display" style={{ color: '#111' }}>Planes para profesionales</h2>
+                <p className="mt-3 max-w-[600px] mx-auto text-sm leading-relaxed" style={{ color: 'rgba(0,0,0,0.65)' }}>
+                  Sin permanencia. Y si traes a otros profesionales, tu cuota baja un 10 % con un amigo y hasta un 20 % con dos.
+                </p>
+              </div>
+            </FadeIn>
+            <div className="grid grid-cols-1 sm:grid-cols-2 max-w-[640px] mx-auto gap-4">
+              {tarjetas.map(t => (
+                <div key={t.nombre} className="rounded-2xl p-6 text-center"
+                  style={{ background: t.destacado ? '#fff8e1' : '#fff', border: t.destacado ? '1.5px solid #D4AF37' : '1px solid rgba(0,0,0,0.08)', boxShadow: '0 2px 12px rgba(0,0,0,0.05)' }}>
+                  <p className="text-sm font-black uppercase tracking-widest" style={{ color: '#8b6a00' }}>{t.nombre}</p>
+                  <p className="mt-2 text-3xl font-black font-display" style={{ color: '#111' }}>{t.precio}</p>
+                  <p className="mt-1 text-xs" style={{ color: 'rgba(0,0,0,0.6)' }}>{t.nota}</p>
+                </div>
+              ))}
+            </div>
+            <p className="text-center mt-6">
+              <a href="/precios" className="inline-block py-3 px-2 text-sm font-bold underline decoration-dotted underline-offset-4" style={{ color: '#333' }}>
+                Ver qué incluye cada plan →
+              </a>
+            </p>
+          </section>
+        );
+      })()}
 
       {/* ─ FAQ ─ */}
       <div id="faq" style={{ scrollMarginTop: 80 }}><FaqSection /></div>

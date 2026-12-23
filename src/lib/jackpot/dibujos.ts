@@ -1,0 +1,11 @@
+// Dibujos de la tragaperras. Son HTML fijo: aquí nunca entra ningún dato.
+export const BILLETE = `<svg viewBox="0 0 86 44" width="86" height="44"><rect x="1" y="1" width="84" height="42" rx="5" fill="#34D399" stroke="#065F46" stroke-width="2"/><rect x="6" y="6" width="74" height="32" rx="3" fill="none" stroke="#047857" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="43" cy="22" r="12" fill="#ECFDF5"/><text x="43" y="29" text-anchor="middle" font-size="19" font-weight="900" fill="#065F46" font-family="system-ui">€</text><text x="12" y="16" font-size="9" font-weight="900" fill="#065F46" font-family="system-ui">50</text><text x="62" y="38" font-size="9" font-weight="900" fill="#065F46" font-family="system-ui">50</text></svg>`;
+const GAFAS = `<svg class="gafas" viewBox="0 0 100 30"><rect x="2" y="4" width="40" height="22" rx="8" fill="#111"/><rect x="58" y="4" width="40" height="22" rx="8" fill="#111"/><rect x="40" y="9" width="20" height="5" fill="#111"/><rect x="8" y="8" width="12" height="4" rx="2" fill="#fff" opacity=".6"/><rect x="64" y="8" width="12" height="4" rx="2" fill="#fff" opacity=".6"/></svg>`;
+export const SIM: Record<string, string> = {
+  x: `<div class="s-x"><img src="/xpeaky/xpeaky.png" alt="">${GAFAS}</div>`,
+  siete: `<span class="s-7">7</span>`,
+  bar: `<span class="s-bar">BAR</span>`,
+  euro: `<span class="s-euro">€</span>`,
+  cereza: `<svg width="58" height="58" viewBox="0 0 60 60"><path d="M31 8 C28 22 21 28 18 34" stroke="#15803d" stroke-width="3" fill="none"/><path d="M31 8 C35 20 40 25 42 32" stroke="#15803d" stroke-width="3" fill="none"/><ellipse cx="38" cy="9" rx="9" ry="4" fill="#22c55e" transform="rotate(-20 38 9)"/><circle cx="18" cy="43" r="12" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/><circle cx="42" cy="41" r="12" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/><circle cx="14" cy="38" r="3" fill="#fff" opacity=".7"/><circle cx="38" cy="36" r="3" fill="#fff" opacity=".7"/></svg>`,
+  campana: `<svg width="56" height="58" viewBox="0 0 60 62"><circle cx="30" cy="7" r="4" fill="#b45309"/><path d="M30 9c-12 0-18 10-18 22v10l-7 9h50l-7-9V31c0-12-6-22-18-22z" fill="#facc15" stroke="#92400e" stroke-width="2.5"/><path d="M20 22c2-5 5-7 8-8" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/><circle cx="30" cy="54" r="5" fill="#b45309"/></svg>`
+};

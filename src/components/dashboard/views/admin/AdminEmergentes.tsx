@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Instagram, ArrowUpCircle, GraduationCap, Eye, ArrowDownCircle } from 'lucide-react';
+import { Instagram, ArrowUpCircle, GraduationCap, Eye, ArrowDownCircle, BadgeCheck, Music } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
@@ -13,6 +13,8 @@ interface EmergenteProfile {
   emergente_sub_nivel: string | null;
   emergente_anios: number | null;
   emergente_verified_at: string | null;
+  sesiones: number;
+  fundador: boolean;
 }
 
 const SUB_NIVELES = ['principiante', 'medio', 'avanzado'] as const;
@@ -39,12 +41,41 @@ const AdminEmergentes = () => {
   const fetchProfiles = async () => {
     const { data } = await supabase
       .from('profiles')
-      .select('id, user_id, display_name, role, zone, instagram, emergente_sub_nivel, emergente_anios, emergente_verified_at')
+      .select('id, user_id, display_name, role, zone, instagram, emergente_sub_nivel, emergente_anios, emergente_verified_at, audio_session_urls, video_session_urls')
       .eq('experience_level', 'emergente')
       .order('created_at', { ascending: false })
       .limit(300);
-    if (data) setProfiles(data as unknown as EmergenteProfile[]);
+    const filas = (data ?? []) as any[];
+    const ids = filas.map(f => f.id);
+    // El Instagram que se publica en la ficha solo sale con plan o con año de
+    // fundador; el real está en redes_profesional (el admin lo puede leer).
+    const [{ data: redes }, { data: fund }] = ids.length ? await Promise.all([
+      supabase.from('redes_profesional' as any).select('profile_id, instagram').in('profile_id', ids),
+      supabase.from('redes_fundadores' as any).select('profile_id, hasta').in('profile_id', ids),
+    ]) : [{ data: [] }, { data: [] }];
+    const igReal = new Map<string, string | null>(((redes ?? []) as any[]).map(r => [r.profile_id, r.instagram]));
+    const fundadores = new Set(((fund ?? []) as any[]).filter(f => new Date(f.hasta).getTime() > Date.now()).map(f => f.profile_id));
+    setProfiles(filas.map(f => ({
+      ...f,
+      instagram: igReal.get(f.id) || f.instagram || null,
+      sesiones: (f.audio_session_urls?.length ?? 0) + (f.video_session_urls?.length ?? 0),
+      fundador: fundadores.has(f.id),
+    })) as EmergenteProfile[]);
     setLoading(false);
+  };
+
+  // Validar = "ya he mirado su Instagram y sus sesiones". No cambia de nivel:
+  // solo deja constancia para saber a quién falta por revisar. Subir de nivel
+  // o graduar sigue siendo una decisión aparte.
+  const validar = async (p: EmergenteProfile) => {
+    const ahora = new Date().toISOString();
+    const { error } = await supabase
+      .from('profiles')
+      .update({ emergente_verified_at: ahora, emergente_verified_by: (await supabase.auth.getUser()).data.user?.id ?? null })
+      .eq('id', p.id);
+    if (error) { toast.error('No se pudo validar'); return; }
+    toast.success(`${p.display_name || 'Perfil'} validado`);
+    setProfiles(prev => prev.map(u => u.id === p.id ? { ...u, emergente_verified_at: ahora } : u));
   };
 
   const promoteSubNivel = async (p: EmergenteProfile) => {
@@ -122,7 +153,7 @@ const AdminEmergentes = () => {
           Cantera XPEAK <span className="text-muted-foreground">({profiles.length})</span>
         </h2>
         <p className="text-xs text-muted-foreground mt-1">
-          Revisar Instagram y sesiones subidas antes de subir de nivel o graduar a profesional. El ascenso siempre es manual, nunca automático por años declarados.
+          Mira su Instagram y sus sesiones, pulsa Validar y decide si lo subes de nivel o lo gradúas a profesional. El ascenso siempre es manual, nunca automático por años declarados. Instagram sale aunque no tengan plan (se lee del dato real).
         </p>
         <div className="mt-3 relative max-w-sm">
           <input value={busca} onChange={e => setBusca(e.target.value)}
@@ -155,7 +186,7 @@ const AdminEmergentes = () => {
           <table className="w-full text-sm">
             <thead>
               <tr style={{ borderBottom: '1px solid rgba(212,175,55,0.08)' }}>
-                {['Usuario', 'Rol · Zona', 'Años declarados', 'Sub-nivel', 'Instagram', 'Última revisión', 'Acciones'].map(h => (
+                {['Usuario', 'Rol · Zona', 'Años declarados', 'Sub-nivel', 'Instagram', 'Sesiones', 'Validación', 'Acciones'].map(h => (
                   <th key={h} className="text-left px-4 py-3 text-[0.65rem] font-bold uppercase tracking-wider whitespace-nowrap text-muted-foreground">{h}</th>
                 ))}
               </tr>
@@ -181,8 +212,18 @@ const AdminEmergentes = () => {
                       </a>
                     ) : <span className="text-muted-foreground">Sin Instagram</span>}
                   </td>
+                  <td className="px-4 py-3 whitespace-nowrap">
+                    <span className="inline-flex items-center gap-1 tabular-nums" style={{ color: p.sesiones > 0 ? '#333' : '#b45309' }}>
+                      <Music size={12} /> {p.sesiones}
+                    </span>
+                  </td>
                   <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">
-                    {p.emergente_verified_at ? new Date(p.emergente_verified_at).toLocaleDateString('es-ES') : 'Nunca'}
+                    {p.emergente_verified_at ? (
+                      <span className="inline-flex items-center gap-1" style={{ color: '#059669' }}>
+                        <BadgeCheck size={13} /> {new Date(p.emergente_verified_at).toLocaleDateString('es-ES')}
+                      </span>
+                    ) : <span style={{ color: '#b45309' }}>Sin validar</span>}
+                    {p.fundador && <span className="ml-2 text-[0.65rem] font-bold px-1.5 py-0.5 rounded" style={{ background: 'rgba(212,175,55,0.15)', color: '#8B6A00' }}>Fundador</span>}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex gap-1">
@@ -191,6 +232,11 @@ const AdminEmergentes = () => {
                         style={{ background: 'rgba(139,92,246,0.1)', color: '#8B5CF6' }}>
                         <Eye size={13} />
                       </a>
+                      <button onClick={() => validar(p)} title="Validar: ya he revisado su Instagram y sus sesiones"
+                        className="inline-flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-md transition-all hover:scale-105"
+                        style={{ background: 'rgba(5,150,105,0.12)', color: '#059669' }}>
+                        <BadgeCheck size={13} /> Validar
+                      </button>
                       <button onClick={() => promoteSubNivel(p)} disabled={p.emergente_sub_nivel === 'avanzado'}
                         title="Subir de nivel dentro de la Cantera (principiante, medio, avanzado)" className="p-1.5 rounded-md transition-all hover:scale-110 disabled:opacity-30 disabled:hover:scale-100"
                         style={{ background: 'rgba(59,130,246,0.1)', color: '#2563eb' }}>

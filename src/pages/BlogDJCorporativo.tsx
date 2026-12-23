@@ -100,7 +100,7 @@ const faqStructured = {
           <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · 23 de mayo de 2026 · 4 min de lectura</p>
 
           <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
-            Un DJ para un evento corporativo no es lo mismo que un DJ de discoteca. El objetivo cambia: en vez de hacer bailar a todo el mundo hasta las 6AM, el DJ corporativo crea un ambiente que facilita la conversación, premia a los equipos y concluye en una fiesta controlada. Esta guía explica precios y qué exigir en el briefing.
+            Un DJ para un evento corporativo no es lo mismo que un DJ de discoteca. El objetivo cambia: en vez de hacer bailar a todo el mundo hasta las 6AM, el DJ corporativo crea un ambiente que facilita la conversación, premia a los equipos y concluye en una fiesta controlada. Esta guía explica precios y qué exigir en el briefing. Si ya tienes fecha en la capital, mira <a href="/contratar-dj/madrid" className="underline font-semibold" style={{ color: '#8B6A00' }}>DJs para eventos en Madrid</a> con su tarifa publicada.
           </p>
 
           <div className="p-4 rounded-xl mb-8" style={{ background: 'rgba(212,175,55,0.06)', border: '1px solid rgba(212,175,55,0.15)' }}>

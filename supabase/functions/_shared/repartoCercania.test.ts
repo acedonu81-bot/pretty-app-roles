@@ -139,3 +139,24 @@ describe('Premium en el reparto', () => {
     expect(premiumSinPrioridad(cands, MADRID)).toEqual(['premium-ignora']);
   });
 });
+
+describe('profesionales que se desplazan fuera de su comunidad', () => {
+  it('entra aunque esté lejos si lo ha marcado; si no, no', () => {
+    const r = elegirDestinatarios([c('madrid-viaja', MADRID, { viajaFuera: true }), c('madrid', MADRID)], BENICASSIM, 5);
+    expect(r.map(x => x.user_id)).toEqual(['madrid-viaja']);
+  });
+  it('los de la zona van siempre delante, aunque el de fuera sea Premium', () => {
+    const r = elegirDestinatarios([c('fuera', MADRID, { viajaFuera: true, premium: true, nivelEstilo: 2 }), c('local', CASTELLON)], BENICASSIM, 5);
+    expect(r.map(x => x.user_id)).toEqual(['local', 'fuera']);
+  });
+  it('no le quita el sitio a los locales', () => {
+    const r = elegirDestinatarios([c('fuera', MADRID, { viajaFuera: true }), c('a', CASTELLON), c('b', VALENCIA)], BENICASSIM, 2);
+    expect(r.map(x => x.user_id).sort()).toEqual(['a', 'b']);
+  });
+  it('con otro estilo tampoco entra', () => {
+    expect(elegirDestinatarios([c('fuera', MADRID, { viajaFuera: true, nivelEstilo: 0 })], BENICASSIM, 5)).toEqual([]);
+  });
+  it('un Premium lejano no cuenta como Premium de la zona sin prioridad', () => {
+    expect(premiumSinPrioridad([c('fuera', MADRID, { viajaFuera: true, premium: true, ignora: true })], BENICASSIM)).toEqual([]);
+  });
+});
