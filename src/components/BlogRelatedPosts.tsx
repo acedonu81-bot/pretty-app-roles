@@ -66,10 +66,10 @@ export default function BlogRelatedPosts({ currentSlug, tag }: BlogRelatedPostsP
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {related.map(post => (
-          <a key={post.slug} href={post.slug}
+          <a key={post.slug} href={post.slug} data-articulo
             className="block p-4 rounded-xl transition-all hover:scale-[1.01]"
             style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.15)' }}>
-            <p className="text-sm font-bold mb-1 leading-snug" style={{ color: '#161412' }}>{post.title}</p>
+            <p data-articulo-titulo className="text-sm font-bold mb-1 leading-snug" style={{ color: '#161412' }}>{post.title}</p>
             <p className="text-xs leading-relaxed line-clamp-2" style={{ color: '#666' }}>{post.desc}</p>
           </a>
         ))}

@@ -2,6 +2,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { esTraficoAds } from '@/lib/traficoAds';
+import { vueltaAnimada } from '@/lib/rutas';
 
 /**
  * Botón "Volver" global (14 oct 2026: el usuario vio que las bases del
@@ -29,6 +30,7 @@ export default function BarraVolver() {
 
   const volver = () => {
     const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
+    if (idx > 0 && vueltaAnimada.usar?.(() => navigate(-1))) return;
     if (idx > 0) navigate(-1);
     else navigate(user ? '/dashboard' : '/');
   };
