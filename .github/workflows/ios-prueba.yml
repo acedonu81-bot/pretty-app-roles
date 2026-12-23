@@ -92,8 +92,10 @@ jobs:
           xcrun simctl install "$id" build-sim/Build/Products/Debug-iphonesimulator/App.app
           mkdir -p capturas
           xcrun simctl launch "$id" com.xpeak.app
-          sleep 12; xcrun simctl io "$id" screenshot capturas/1-arranque.png
-          sleep 20; xcrun simctl io "$id" screenshot capturas/2-entrada.png
+          sleep 60; xcrun simctl io "$id" screenshot capturas/1-arranque.png
+          sleep 60; xcrun simctl io "$id" screenshot capturas/2-entrada.png
+          # Las máquinas Intel tardan mucho en pintar la app: se vuelve a traer delante y otra foto.
+          xcrun simctl launch "$id" com.xpeak.app; sleep 60; xcrun simctl io "$id" screenshot capturas/3-delante.png
           # Si la app se ha cerrado sola, aquí no aparece y el paso falla.
           xcrun simctl spawn "$id" launchctl list | grep com.xpeak.app
 
