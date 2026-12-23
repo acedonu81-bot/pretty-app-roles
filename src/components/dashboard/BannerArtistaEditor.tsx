@@ -1,3 +1,4 @@
+import { isNative } from '@/lib/capacitor';
 import { useRef, useState } from 'react';
 import { ImagePlus } from 'lucide-react';
 import { toast } from 'sonner';
@@ -49,6 +50,7 @@ const BannerArtistaEditor = ({ userId }: { userId: string }) => {
   // Mientras se conoce el plan no se enseña nada, para no parpadear.
   if (plan === undefined) return null;
 
+  if (!permitido && isNative) return null;
   if (!permitido) {
     return (
       <div className="mb-4 rounded-xl p-4" style={{ background: 'rgba(212,175,55,0.06)', border: '1px dashed rgba(212,175,55,0.5)' }}>

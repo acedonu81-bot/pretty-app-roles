@@ -1,3 +1,4 @@
+import { isNative } from '@/lib/capacitor';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Lock, MapPin, Users, Sparkles, Eye, Check, Clock } from 'lucide-react';
@@ -41,6 +42,7 @@ const cap = (t: string) => t.replace(/^./, c => c.toUpperCase());
 // Cada dato oculto dice qué plan lo desbloquea: invitados y horario con Profesional; el resto, con Premium.
 const DE_PROFESIONAL = new Set(['personas', 'horario']);
 function textoCandado(oculto: string[]): string {
+  if (isNative) return 'Dato no disponible en tu cuenta';
   const pro = oculto.filter(k => DE_PROFESIONAL.has(k)).map(k => NOMBRE_OCULTO[k]);
   const prem = oculto.filter(k => !DE_PROFESIONAL.has(k)).map(k => NOMBRE_OCULTO[k]).filter(Boolean);
   return [pro.length ? `${cap(listaY(pro))}: con Profesional.` : '', prem.length ? `${cap(listaY(prem))}: con Premium` : '']
@@ -231,7 +233,7 @@ export function Tarjeta({ f, nivel }: { f: FilaPagina; nivel: Nivel }) {
         </div>
       )}
 
-      {bloque === 'candado' && (
+      {bloque === 'candado' && !isNative && (
         <div className="mx-5 mb-5 mt-4 rounded-2xl p-4 sm:mx-6" style={{ background: '#FBF3DD', border: '1px solid rgba(212,175,55,.45)' }}>
           <p className="text-[15px] font-extrabold" style={{ color: '#0a0908' }}>Esta solicitud tiene pocas respuestas</p>
           <p className="mt-1 flex items-start gap-1.5 text-[13px] leading-relaxed" style={{ color: '#6b6458' }}>
@@ -252,6 +254,7 @@ export function Tarjeta({ f, nivel }: { f: FilaPagina; nivel: Nivel }) {
 
 function BloquePlan({ nivel }: { nivel: Nivel }) {
   const cta = ctaDe(nivel);
+  if (cta && isNative) return null;
   if (!cta) {
     return (
       <div className="rounded-[20px] p-5" style={{ background: 'rgba(22,163,74,.08)', border: '1px solid rgba(22,163,74,.3)' }}>

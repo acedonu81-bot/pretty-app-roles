@@ -1,5 +1,6 @@
 import UIKit
 import Capacitor
+import AuthenticationServices
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -33,6 +34,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
     }
 
+    // Sin estos dos avisos el plugin de push nunca recibe el identificador del
+    // iPhone y no llega ninguna notificación (faltaban hasta el 23 dic 2026).
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        NotificationCenter.default.post(name: .capacitorDidRegisterForRemoteNotifications, object: deviceToken)
+    }
+
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
+    }
+
     func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey: Any] = [:]) -> Bool {
         // Called when the app was launched with a url. Feel free to add additional processing here,
         // but if you want the App API to support tracking app url opens, make sure to keep this call
@@ -46,4 +57,64 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return ApplicationDelegateProxy.shared.application(application, continue: userActivity, restorationHandler: restorationHandler)
     }
 
+}
+
+/// Pantalla principal: la de Capacitor más el plugin propio de Apple.
+@objc(MainViewController)
+class MainViewController: CAPBridgeViewController {
+    override func capacitorDidLoad() {
+        bridge?.registerPluginInstance(AppleLoginPlugin())
+    }
+}
+
+/// Iniciar sesión con Apple. La parte web está en src/lib/appleNativo.ts.
+@objc(AppleLoginPlugin)
+class AppleLoginPlugin: CAPPlugin, CAPBridgedPlugin, ASAuthorizationControllerDelegate, ASAuthorizationControllerPresentationContextProviding {
+    let identifier = "AppleLoginPlugin"
+    let jsName = "AppleLogin"
+    let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "entrar", returnType: CAPPluginReturnPromise)
+    ]
+    private var llamada: CAPPluginCall?
+
+    @objc func entrar(_ call: CAPPluginCall) {
+        guard let nonce = call.getString("nonce") else {
+            call.reject("Falta el nonce")
+            return
+        }
+        DispatchQueue.main.async {
+            self.llamada?.reject("Cancelado", "CANCELADO")
+            self.llamada = call
+            let peticion = ASAuthorizationAppleIDProvider().createRequest()
+            peticion.requestedScopes = [.fullName, .email]
+            peticion.nonce = nonce
+            let control = ASAuthorizationController(authorizationRequests: [peticion])
+            control.delegate = self
+            control.presentationContextProvider = self
+            control.performRequests()
+        }
+    }
+
+    func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
+        return bridge?.viewController?.view.window ?? ASPresentationAnchor()
+    }
+
+    func authorizationController(controller: ASAuthorizationController, didCompleteWithAuthorization authorization: ASAuthorization) {
+        defer { llamada = nil }
+        guard let credencial = authorization.credential as? ASAuthorizationAppleIDCredential,
+              let datos = credencial.identityToken,
+              let token = String(data: datos, encoding: .utf8) else {
+            llamada?.reject("Apple no ha devuelto la identidad")
+            return
+        }
+        let nombre = [credencial.fullName?.givenName, credencial.fullName?.familyName]
+            .compactMap { $0 }.joined(separator: " ")
+        llamada?.resolve(["token": token, "nombre": nombre])
+    }
+
+    func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {
+        let cancelado = (error as? ASAuthorizationError)?.code == .canceled
+        llamada?.reject(error.localizedDescription, cancelado ? "CANCELADO" : "ERROR", error)
+        llamada = nil
+    }
 }

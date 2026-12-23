@@ -1,3 +1,4 @@
+import { isNative } from '@/lib/capacitor';
 import { useState } from 'react';
 import { Calendar, Euro, Heart, Lock, Clock, MapPin, Trash2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -59,6 +60,8 @@ export default function TarjetaAnuncio({ anuncio: a, conSesion, onContactar, onV
           <Clock size={15} /> Disponible pronto
         </button>
       );
+    } else if (a.tipo === 'trabajo' && a.bloqueado && isNative) {
+      accion = <span className="ml-auto inline-flex items-center gap-1.5 text-sm font-bold" style={{ color: '#4b5563' }}><Lock size={15} /> No disponible en tu cuenta</span>;
     } else if (a.tipo === 'trabajo' && a.bloqueado) {
       accion = (
         <button type="button" onClick={conSesionO(onVerPlan)} className="ml-auto inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-extrabold transition-transform hover:scale-105"

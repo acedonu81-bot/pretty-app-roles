@@ -122,9 +122,9 @@ const ProfileIncompleteBanner = ({ onNavigate, activeView }: { onNavigate: (v: s
       <div role="status" className="clay-card mx-4 mt-3 mb-0 flex items-center gap-3 px-4 py-3 rounded-xl text-xs"
         style={{ background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.25)' }}>
         <span className="flex-1 min-w-0" style={{ color: '#222' }}>
-          <strong>Tu ficha todavía no se ve.</strong> En Madrid y Barcelona, DJs y discos móviles entran con un plan. En cuanto lo actives, sale publicada.
+          <strong>Tu ficha todavía no se ve.</strong> {isNative ? 'La hemos guardado con todos tus datos.' : 'En Madrid y Barcelona, DJs y discos móviles entran con un plan. En cuanto lo actives, sale publicada.'}
         </span>
-        {activeView !== 'subscription' && (
+        {activeView !== 'subscription' && !isNative && (
           <button onClick={() => { track('plan_base_ver_planes', { origen: 'ficha_oculta' }); onNavigate('subscription'); }}
             className="clay-btn flex-shrink-0 px-3 py-1.5 rounded-lg font-bold transition-all hover:scale-105"
             style={{ background: 'rgba(212,175,55,0.15)', color: '#8a6d12', border: '1px solid rgba(212,175,55,0.25)' }}>
@@ -543,7 +543,8 @@ const DashboardPanel = () => {
   // Se lee al entrar: Mi plan quita ?pago= de la dirección. Recién pagado, Stripe tarda unos
   // segundos en avisar y no se le pueden volver a enseñar los planes.
   const [vueltaPago] = useState(() => new URLSearchParams(location.search).get('pago'));
-  const altaSinPagar = !!ocultaPorPago && tuvoPlan === false && vueltaPago !== 'ok';
+  // En la app no hay pago: el asistente no puede quedarse puesto esperando uno.
+  const altaSinPagar = !isNative && !!ocultaPorPago && tuvoPlan === false && vueltaPago !== 'ok';
   const verAsistente = altaSinPagar || (showWizard && !(ocultaPorPago && vueltaPago === 'ok'));
 
   // Antes usábamos key={activeView} en el contenedor de la vista para
@@ -914,7 +915,7 @@ const DashboardPanel = () => {
       <title>Dashboard | XPEAK</title>
       <meta name="robots" content="noindex, nofollow" />
     </Helmet>
-    <WizardGate showWizard={showWizard} setShowWizard={setShowWizard} sinPagar={!!ocultaPorPago && tuvoPlan !== true} />
+    <WizardGate showWizard={showWizard} setShowWizard={setShowWizard} sinPagar={!isNative && !!ocultaPorPago && tuvoPlan !== true} />
     {/* h-screen es 100vh, que en Chrome Android mide la ventana CON la barra de
         URL oculta — siempre más alto que el espacio visible real. Con el
         overflow-hidden de este contenedor, el layout acababa midiendo más que

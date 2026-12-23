@@ -1,0 +1,79 @@
+# Compilación de prueba de la app de iPhone (23 dic 2026).
+#
+# Sin firma: no sube nada a Apple ni toca xpeak.es. Compila, arranca la app en
+# un iPhone simulado y guarda capturas, porque el Mac de Daniel no tiene Xcode.
+
+name: iOS prueba
+
+on:
+  push:
+    branches: ['app-ios-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulador:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - run: npm ci
+
+      # Solo la web: las páginas para Google (prerender) no hacen falta en la app.
+      - name: Web de la app
+        run: npx vite build && npx cap sync ios
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SITE_URL: https://xpeak.es
+          VITE_COBROS_ACTIVOS: 'true'
+
+      - name: Compilar para iPhone (sin firma)
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build-ios \
+            CODE_SIGNING_ALLOWED=NO build | grep -E "error:|warning: .*AppDelegate|BUILD"
+
+      - name: Compilar para el simulador
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build-sim \
+            CODE_SIGNING_ALLOWED=NO build | grep -E "error:|BUILD"
+
+      - name: Arrancar y sacar capturas
+        run: |
+          set -euo pipefail
+          id=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | test("^iPhone.*Pro Max"))][-1].udid')
+          xcrun simctl boot "$id"
+          xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" build-sim/Build/Products/Debug-iphonesimulator/App.app
+          mkdir -p capturas
+          xcrun simctl launch "$id" com.xpeak.app
+          sleep 12; xcrun simctl io "$id" screenshot capturas/1-arranque.png
+          sleep 20; xcrun simctl io "$id" screenshot capturas/2-entrada.png
+          # Si la app se ha cerrado sola, aquí no aparece y el paso falla.
+          xcrun simctl spawn "$id" launchctl list | grep com.xpeak.app
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas
+          path: capturas
+          retention-days: 7

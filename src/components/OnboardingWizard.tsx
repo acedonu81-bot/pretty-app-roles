@@ -358,7 +358,9 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
   // Con plan (o Profesional regalado) ya no se le vuelve a pedir.
   const conPlan = (!!profile.subscription_tier && profile.subscription_tier !== 'free')
     || (!!profile.redes_fundador_hasta && new Date(profile.redes_fundador_hasta) > new Date());
-  const entraPagando = !conPlan && altaEntraPagando(selectedRole, effectiveCity);
+  const zonaConPlan = !conPlan && altaEntraPagando(selectedRole, effectiveCity);
+  // En la app no se vende: se guarda la ficha (la BD la deja oculta) y se pide el teléfono igual.
+  const entraPagando = zonaConPlan && !isNative;
   // Embudo del alta de pago (el evento conserva el nombre de Madrid; `ciudad` las separa): cuántos llegan
   // al aviso, cuántos van al pago y, en Mi plan, cuántos vuelven pagados o cancelados.
   const vistoMadrid = useRef(false);
@@ -501,7 +503,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
     const updates: Record<string, unknown> = {};
     if (photoUrl) updates.photo_url = photoUrl;
     if (effectiveCity) updates.zone = effectiveCity;
-    if (entraPagando) updates.phone = telefono.replace(/[\s\-.()]/g, '');
+    if (zonaConPlan) updates.phone = telefono.replace(/[\s\-.()]/g, '');
     if (bio.trim()) updates.bio = bio.trim();
     if (cleanInstagram) updates.instagram = cleanInstagram;
     if (priceOnRequest) {
@@ -882,7 +884,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                     </div>
                   )}
 
-                  {entraPagando && (
+                  {zonaConPlan && (
                     <div className="px-1">
                       <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>Tu teléfono</p>
                       <input
@@ -1043,7 +1045,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
             // perdían por fricción en el tramo final. Bio sigue filtrando
             // frase genérica/teléfono si se escribe algo (no en blanco).
             const bioTooGeneric = bio.trim().length > 0 && tieneFraseGenerica(bio);
-            const telefonoOk = !entraPagando || telefonoValido(telefono);
+            const telefonoOk = !zonaConPlan || telefonoValido(telefono);
             const canContinue = !!photoUrl && !!effectiveCity && !bioTooGeneric && telefonoOk;
             const missingLabel = !photoUrl ? 'Sube tu foto para continuar'
               : !effectiveCity ? 'Elige tu ciudad para continuar'
@@ -1073,7 +1075,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
           )}
           {/* Nota de plan (24 nov 2026): sin paso nuevo, el alta ya pierde gente en este
               tramo. Solo informa de con qué empieza y cuándo se empieza a pagar. */}
-          {step === 1 && selectedRole !== 'empresario' && cobrosActivos() && (
+          {step === 1 && selectedRole !== 'empresario' && cobrosActivos() && !isNative && (
             <p className="text-center text-xs leading-snug mt-2" style={{ color: '#4b5563' }}>
               {/* Nivel base sin ofertas ni respuestas a clientes (2 dic 2026). */}
               {entraPagando ? `En ${zonaDePago(effectiveCity)}, DJs y discos móviles entran con un plan. Al guardar te llevamos al pago seguro de Stripe; cancelas cuando quieras.` : 'Empiezas con el nivel base: perfil y 6 fotos. No pagas nada ahora; para apuntarte a ofertas y contestar a clientes necesitas un plan (Profesional, desde 6,99 €/mes).'}{' '}

@@ -13,6 +13,12 @@ export const NATIVE_BLOCKED_PREFIXES = [
   '/blog/',
   '/directorio/',
   '/sobre-nosotros',
+  // Páginas con planes y precios: Apple no admite vender fuera de su sistema de pago.
+  '/precios',
+  '/condiciones-suscripcion',
+  '/para-djs',
+  '/como-funciona',
+  '/organizadores',
 ] as const;
 
 const NATIVE_BLOCKED_EXACT = new Set(['/']);

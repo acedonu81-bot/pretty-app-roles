@@ -1,3 +1,4 @@
+import { isNative } from '@/lib/capacitor';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
@@ -74,7 +75,7 @@ export default function WhatsAppAvisos({ userId, tier }: Props) {
       {!premium && (
         <p className="text-[0.8rem] mb-3">
           Puedes dejar ya tu número. Los avisos empiezan cuando tengas Premium.{' '}
-          <a href="/precios" className="font-bold underline" style={{ color: '#8B6A00' }}>Ver el plan Premium</a>
+          {!isNative && <a href="/precios" className="font-bold underline" style={{ color: '#8B6A00' }}>Ver el plan Premium</a>}
         </p>
       )}
       {activo ? (

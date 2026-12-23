@@ -4,7 +4,7 @@ import {
   ChevronDown, ChevronLeft, ChevronRight, Plus, User, Briefcase, Building2, Shield, ThumbsUp, Crown, Radio, Disc3,
   type LucideIcon,
 } from 'lucide-react';
-import { cobrosActivos } from '@/lib/pagos';
+import { ventaVisible } from '@/lib/pagos';
 import GeometricAvatar from './GeometricAvatar';
 import { useProfile } from '@/hooks/useProfile';
 import { useDirectoAhora } from '@/hooks/useDirectoAhora';
@@ -555,7 +555,7 @@ export const DashboardSidebarInner = ({ activeView, onViewChange, forceExpanded,
             {/* Entrada propia a los planes: antes solo se llegaba por enlaces sueltos
                 ("Ver planes") y un profesional no encontraba dónde contratar.
                 Solo con los cobros encendidos y para profesionales. */}
-            {cobrosActivos() && !isEmpresario && role !== 'particular' && role !== 'pending' && (
+            {ventaVisible() && !isEmpresario && role !== 'particular' && role !== 'pending' && (
               <NavItem icon={Crown} label="Mi plan" isActive={activeView === 'subscription'} onClick={() => onViewChange('subscription')} navId="subscription" iconRing />
             )}
             <NavItem icon={BarChart3} label="Estadísticas" isActive={activeView === 'stats'} onClick={() => onViewChange('stats')} navId="stats" />

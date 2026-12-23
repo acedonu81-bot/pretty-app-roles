@@ -1,3 +1,4 @@
+import { isNative } from '@/lib/capacitor';
 // Nivel base: sin ofertas desde el 2 dic 2026 (antes 1 al mes, 24 nov). El tope lo
 // pone la BD (trigger limitar_ofertas_mes_nivel_base); aquí solo se decide qué texto
 // ver. limite null = sin tope (Profesional, Premium, fundadores).
@@ -13,8 +14,8 @@ export const sinOfertasEsteMes = (o: OfertasMes | null): boolean =>
   !!o && o.limite !== null && o.usadas >= o.limite;
 
 // Nivel base (1 dic 2026 DJ de Madrid; 2 dic 2026 todo el base): ve las ofertas pero no puede apuntarse.
-export const MENSAJE_MADRID_SIN_PLAN = 'Para apuntarte a ofertas necesitas un plan. Con Profesional te apuntas a todas las que quieras.';
-export const MENSAJE_SOLICITUDES_SIN_PLAN = 'Para contestar a los clientes necesitas un plan. Con Profesional contestas a todas las solicitudes que te lleguen.';
+export const MENSAJE_MADRID_SIN_PLAN = isNative ? 'No disponible en tu cuenta.' : 'Para apuntarte a ofertas necesitas un plan. Con Profesional te apuntas a todas las que quieras.';
+export const MENSAJE_SOLICITUDES_SIN_PLAN = isNative ? 'No disponible en tu cuenta.' : 'Para contestar a los clientes necesitas un plan. Con Profesional contestas a todas las solicitudes que te lleguen.';
 export const soloConPlan = (o: OfertasMes | null): boolean => !!o && o.limite === 0;
 
 // null = no hay nada que avisar (sin tope o sin datos).

@@ -482,7 +482,8 @@ const App = () => (
         <BarraVolver />
         <RastreadorDeRutas />
         <Suspense fallback={null}><ViajeFicha /></Suspense>
-        <Suspense fallback={null}><AgenteVoz /></Suspense>
+        {/* En la app no: iOS la cierra de golpe si se pide el micrófono sin declararlo. */}
+        {!isNative && <Suspense fallback={null}><AgenteVoz /></Suspense>}
         <BlogTablaEnlaces />
         {halloweenActivo() && <Suspense fallback={null}><GuirnaldaLuces /></Suspense>}
         {(movemberActivo() || dia25nActivo()) && <Suspense fallback={null}><MovemberHilo /></Suspense>}

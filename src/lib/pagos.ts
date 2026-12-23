@@ -1,13 +1,19 @@
 // Cobros con Stripe desde el panel. Solo web; en la app nativa no se llama.
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
+import { isNative } from '@/lib/capacitor';
 
 export type PlanPago = 'starter' | 'business';
 export type Ciclo = 'mensual' | 'anual';
 
 export const cobrosActivos = () => import.meta.env.VITE_COBROS_ACTIVOS === 'true';
 
+/** ¿Se pueden enseñar planes y precios aquí? En la app nunca: Apple (3.1.1) no admite vender
+ *  fuera de su sistema de pago, ni siquiera un enlace a la web (23 dic 2026, decisión de Daniel). */
+export const ventaVisible = () => cobrosActivos() && !isNative;
+
 async function abrir(funcion: string, cuerpo?: Record<string, string>) {
+  if (isNative) return;
   const { data, error } = await supabase.functions.invoke(funcion, { body: cuerpo ?? {} });
   if (error || !data?.url) {
     const cuerpoError = await (error as any)?.context?.json?.().catch(() => null);

@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import TarjetaReferidos from '@/components/dashboard/TarjetaReferidos';
-import { cobrosActivos } from '@/lib/pagos';
+import { cobrosActivos, ventaVisible } from '@/lib/pagos';
 import { Trash2, Camera, Star, Radio, ChevronDown, X, Download, ShoppingBag, Plus, Package, Tag, Image as ImageIcon, Music, Shirt, Sparkles, Copy, Check, Share2 } from 'lucide-react';
 import NightlifeSelect from '@/components/ui/NightlifeSelect';
 import { toast } from 'sonner';
@@ -670,7 +670,7 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
           )}
 
           {/* — Invita y paga menos (con cobros) — */}
-          {user && profile.role !== 'empresario' && cobrosActivos() && (
+          {user && profile.role !== 'empresario' && ventaVisible() && (
             <TarjetaReferidos suscrito={profile.subscription_tier === 'starter' || profile.subscription_tier === 'business'} />
           )}
           {/* — Invita y gana prioridad (sin cobros: sistema antiguo hasta el lanzamiento) — */}
@@ -1285,7 +1285,7 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
               {facebook !== null && !!facebook.trim() && !facebookRuta(facebook) && (
                 <p className="mt-1 text-xs" style={{ color: '#b45309' }}>Pega el enlace de tu página de Facebook (facebook.com/...) o solo su nombre.</p>
               )}
-              {profile.role !== 'empresario' && profile.redes_lanzado && (() => {
+              {profile.role !== 'empresario' && ventaVisible() && profile.redes_lanzado && (() => {
                 const fin = profile.redes_fundador_hasta ? new Date(profile.redes_fundador_hasta) : null;
                 const finTxt = fin ? fin.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' }) : '';
                 const fundadorVigente = !!fin && fin.getTime() > Date.now() && (profile.subscription_tier ?? 'free') === 'free';

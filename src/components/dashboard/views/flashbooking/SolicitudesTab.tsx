@@ -1,3 +1,4 @@
+import { isNative } from '@/lib/capacitor';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { ocultarContacto } from '@/lib/ocultarContacto';
 import { conContacto } from '@/lib/flashBookings';
@@ -482,7 +483,9 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
                         style={{ background: 'rgba(255,95,86,0.08)', border: '1px solid rgba(255,95,86,0.2)', color: '#ff5f56' }}>
                         <XCircle size={12} /> No puedo
                       </button>
-                      {sinPlan ? (
+                      {sinPlan && isNative ? (
+                        <span className="px-3 py-2 text-xs font-semibold" style={{ color: '#4b5563' }}>Tu cuenta no puede contestar</span>
+                      ) : sinPlan ? (
                         <a href="/dashboard?view=subscription"
                           ref={el => { if (el && !vistoSinPlan.current) { vistoSinPlan.current = true; track('plan_base_aviso_visto', { estado: 'madrid_solicitud' }); } }}
                           onClick={() => track('plan_base_ver_planes', { origen: 'madrid_solicitud' })}

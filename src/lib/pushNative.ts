@@ -28,6 +28,10 @@ const PREFIJO = {
   android: 'fcm://',
 } as const;
 
+const CLAVE_TOKEN = 'xpeak_push_nativo';
+/** Este aparato ya tiene los avisos encendidos (el token se guarda para poder borrarlo luego). */
+export const pushNativoActivo = () => { try { return !!localStorage.getItem(CLAVE_TOKEN); } catch { return false; } };
+
 export const esAppNativa = () => Capacitor.isNativePlatform();
 
 /**
@@ -79,17 +83,29 @@ export async function registrarPushNativo(userId: string): Promise<boolean> {
     // Mismo esquema que la suscripción web: p256dh/auth son NOT NULL, así que
     // se rellenan con la plataforma en vez de dejarlos vacíos — el emisor
     // distingue por el prefijo del endpoint.
-    await sb.from('push_subscriptions').upsert({
+    const { error } = await sb.from('push_subscriptions').upsert({
       user_id: userId,
       endpoint: plataforma + token,
       p256dh: Capacitor.getPlatform(),
       auth: 'native',
     }, { onConflict: 'endpoint' });
+    // Sin fila guardada no llega ningún aviso: no se puede decir que están activos.
+    if (error) return false;
+    try { localStorage.setItem(CLAVE_TOKEN, plataforma + token); } catch { /* sin almacenamiento */ }
 
     return true;
   } catch {
     return false;
   }
+}
+
+/** Ruta interna de un aviso. send-push la manda en `url`, a veces con https://xpeak.es delante. */
+export function rutaDeAviso(data: unknown): string | null {
+  const d = data as Record<string, unknown> | undefined;
+  const u = d?.url ?? d?.route;
+  if (typeof u !== 'string') return null;
+  const ruta = u.replace(/^https:\/\/(www\.)?xpeak\.es(?=\/)/, '');
+  return /^\/(?!\/)/.test(ruta) ? ruta : null;
 }
 
 /**
@@ -112,8 +128,8 @@ export async function escucharPushNativo(onAbrir?: (ruta: string) => void) {
     });
 
     await PushNotifications.addListener('pushNotificationActionPerformed', (accion) => {
-      const ruta = (accion.notification.data as Record<string, unknown> | undefined)?.route;
-      if (typeof ruta === 'string' && ruta.startsWith('/')) onAbrir?.(ruta);
+      const ruta = rutaDeAviso(accion.notification.data);
+      if (ruta) onAbrir?.(ruta);
     });
   } catch {
     // Plugin no disponible: la app sigue funcionando sin push.
@@ -124,7 +140,10 @@ export async function escucharPushNativo(onAbrir?: (ruta: string) => void) {
 export async function desregistrarPushNativo(): Promise<void> {
   if (!esAppNativa()) return;
   try {
+    const endpoint = localStorage.getItem(CLAVE_TOKEN);
+    localStorage.removeItem(CLAVE_TOKEN);
+    if (endpoint) await supabase.from('push_subscriptions').delete().eq('endpoint', endpoint);
     const { PushNotifications } = await import('@capacitor/push-notifications');
-    await PushNotifications.removeAllListeners();
+    await PushNotifications.unregister();
   } catch { /* sin efecto */ }
 }

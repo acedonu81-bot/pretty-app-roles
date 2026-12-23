@@ -1,3 +1,5 @@
+import { toast } from 'sonner';
+import { isNative } from '@/lib/capacitor';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
@@ -32,7 +34,7 @@ export default function ComunidadTablon({ onMessage, onNavigate, soloSigoInicial
     (supabase.rpc as any)('tablon_puede_bolos').then(({ data }: { data: unknown }) => setPuedeTrabajo(data === true));
   }, [user]);
 
-  const verPlan = () => (onNavigate ? onNavigate('subscription') : navigate('/precios'));
+  const verPlan = () => isNative ? void toast.info('No disponible en tu cuenta.') : (onNavigate ? onNavigate('subscription') : navigate('/precios'));
   const registro = () => navigate('/auth');
   const contactar = (id: string, nombre: string) => (onMessage ? onMessage(id, nombre) : navigate(`/dashboard?view=messages&con=${id}&nombre=${encodeURIComponent(nombre)}`));
 

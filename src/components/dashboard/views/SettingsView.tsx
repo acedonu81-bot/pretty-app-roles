@@ -11,7 +11,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
 import { sanitizeInput, containsPhoneNumber } from '@/lib/contentFilter';
 import { requestPushPermission, revokePushPermission, isPushSubscribed, showLocalNotification, isPushSupported } from '@/lib/pushNotifications';
-import { esAppNativa, registrarPushNativo } from '@/lib/pushNative';
+import { desregistrarPushNativo, esAppNativa, pushNativoActivo, registrarPushNativo } from '@/lib/pushNative';
 import { isEligibleForNewBadge } from '@/lib/newOnPlatform';
 import WhatsAppAvisos from '@/components/dashboard/WhatsAppAvisos';
 
@@ -217,7 +217,7 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
   const [paisesViaje, setPaisesViaje] = useState<string[]>([]);
 
   // Notification prefs — backed by localStorage + Web Push
-  const [pushEnabled, setPushEnabled] = useState(() => isPushSubscribed());
+  const [pushEnabled, setPushEnabled] = useState(() => esAppNativa() ? pushNativoActivo() : isPushSubscribed());
   const [notifMessages, setNotifMessages] = useState(() => localStorage.getItem('xpeak_notif_messages') !== 'false');
   const [notifFlash, setNotifFlash] = useState(() => localStorage.getItem('xpeak_notif_flash') !== 'false');
   const [notifTopWeekend, setNotifTopWeekend] = useState(() => localStorage.getItem('xpeak_notif_topweekend') !== 'false');
@@ -309,7 +309,7 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
     if (!window.confirm('Vas a dejar de recibir TODOS los avisos de XPEAK: notificaciones en el móvil y en el navegador, avisos de mensajes, solicitudes, recordatorios, comunicados y todos los emails.\n\nSolo te llegarán los correos imprescindibles de tu cuenta, como el de cambiar la contraseña.\n\n¿Seguro que quieres darte de baja de todo?')) return;
     setBajaEnCurso(true);
     try {
-      try { await revokePushPermission(); } catch (err) { console.warn('[SettingsView] revokePush:', err); }
+      try { await (esAppNativa() ? desregistrarPushNativo() : revokePushPermission()); } catch (err) { console.warn('[SettingsView] revokePush:', err); }
       const { error: errPush } = await supabase.from('push_subscriptions').delete().eq('user_id', user.id);
       const { error: errPrefs } = await supabase.from('alert_preferences' as any).upsert({
         user_id: user.id,
@@ -1267,7 +1267,7 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
               <button type="button"
                 onClick={async () => {
                   if (pushEnabled) {
-                    await revokePushPermission();
+                    await (esAppNativa() ? desregistrarPushNativo() : revokePushPermission());
                     setPushEnabled(false);
                     toast.success('Notificaciones desactivadas.');
                   } else {
@@ -1372,7 +1372,7 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
         )}
         {!isEmpresario && (
         <ToggleRow label="Perfil público en el directorio" desc="Si está desactivado, no apareces en el directorio público" checked={profilePublic} onChange={async () => {
-          if (profile.oculta_por_pago) { toast.info('Tu ficha se publica sola al activar un plan en Mi plan.'); return; }
+          if (profile.oculta_por_pago) { toast.info(esAppNativa() ? 'Tu ficha todavía no es pública.' : 'Tu ficha se publica sola al activar un plan en Mi plan.'); return; }
           const next = !profilePublic;
           if (!next && !window.confirm('Vas a desaparecer del directorio público: nadie podrá encontrarte ni contactarte desde XPEAK hasta que lo vuelvas a activar. ¿Seguro que quieres desactivarlo?')) {
             return;

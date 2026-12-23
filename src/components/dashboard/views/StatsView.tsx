@@ -1,3 +1,4 @@
+import { isNative } from '@/lib/capacitor';
 import { useEffect, useState, useRef } from 'react';
 
 const useCountUp = (target: number, duration = 900) => {
@@ -269,17 +270,17 @@ const StatsView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {})
                 <span className="text-xs text-muted-foreground font-bold uppercase tracking-wider">{l}</span>
               </div>
               <div className="text-2xl font-bold mb-1" style={{ filter: 'blur(7px)' }}>000</div>
-              <span className="text-xs font-semibold text-muted-foreground" style={{ filter: 'blur(4px)' }}>disponible en Profesional</span>
+              <span className="text-xs font-semibold text-muted-foreground" style={{ filter: 'blur(4px)' }}>{isNative ? 'no disponible' : 'disponible en Profesional'}</span>
             </div>
           ))}
         </div>
         <div className="glass-panel p-6 text-center">
-          <h3 className="text-base font-bold mb-2">Mejora a Profesional para ver quién te busca</h3>
-          <p className="text-sm text-muted-foreground mb-4 max-w-md mx-auto">
+          <h3 className="text-base font-bold mb-2">{isNative ? 'Estas estadísticas no están incluidas en tu cuenta' : 'Mejora a Profesional para ver quién te busca'}</h3>
+          {!isNative && <p className="text-sm text-muted-foreground mb-4 max-w-md mx-auto">
             Con el plan Profesional ves tus mensajes, solicitudes Flash, tasa de contacto, tu actividad semanal y el resumen del año.
             Con Premium, además, de dónde llegan tus visitas, la gráfica día a día y exportar a Excel.
-          </p>
-          {onNavigate && (
+          </p>}
+          {onNavigate && !isNative && (
             <button type="button" onClick={() => onNavigate('subscription')}
               className="px-5 py-2.5 rounded-xl text-sm font-bold"
               style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#111' }}>
@@ -502,7 +503,7 @@ const StatsView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {})
           mensajesMes={monthlyMessages}
           conversacionesMes={monthlyConvs}
         />
-      ) : plan !== undefined && (
+      ) : plan !== undefined && !isNative && (
         <div className="glass-panel p-5 mb-6">
           <h3 className="text-sm font-bold mb-1">Con Premium, aún más</h3>
           <p className="text-sm text-muted-foreground mb-3">
