@@ -3,6 +3,23 @@ export const normalizaTexto = (t: string): string =>
   t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
 
 /**
+ * Familias de palabras del mismo oficio (23 dic 2026): "fotografo" no está dentro de
+ * "fotógrafa", "fotografía" ni "Photography" y la búsqueda no encontraba a nadie, aunque
+ * hay fotógrafos en el directorio. Si la palabra buscada empieza por alguna raíz de la
+ * familia, vale cualquiera de ellas.
+ */
+const FAMILIAS = [
+  ['fotograf', 'photograph', 'foto'],
+  ['videograf', 'audiovisual', 'filmmaker', 'video'],
+];
+
+const alternativas = (palabra: string): string[] => {
+  const alts = [palabra];
+  for (const f of FAMILIAS) if (f.some(r => palabra.startsWith(r))) alts.push(...f);
+  return alts;
+};
+
+/**
  * ¿Encajan TODAS las palabras de la búsqueda en alguno de los campos?
  * Sin importar el orden ni la tilde: "house flamenco" encuentra a un DJ con el
  * estilo "Flamenco House", y "techno flamenco madrid" lo encuentra aunque el
@@ -18,5 +35,5 @@ export function coincideBusqueda(
   const pajar = normalizaTexto(
     campos.flatMap(c => (Array.isArray(c) ? c : [c])).filter((c): c is string => typeof c === 'string').join(' \n '),
   );
-  return palabras.every(p => pajar.includes(p));
+  return palabras.every(p => alternativas(p).some(a => pajar.includes(a)));
 }

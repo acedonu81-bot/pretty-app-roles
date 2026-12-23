@@ -317,7 +317,7 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
     if (searchQuery?.trim()) {
       // Incluye los estilos (badges) y no depende del orden ni de las tildes:
       // "house flamenco" encuentra a quien tiene "Flamenco House" (20 oct 2026).
-      if (!coincideBusqueda([p.name, p.specialty, p.zone, p.description, p.badges], searchQuery)) return false;
+      if (!coincideBusqueda([p.name, p.specialty, p.zone, p.description, p.badges, ROLE_ES[p.role as string]], searchQuery)) return false;
     }
     if (filterFlash && !p.isFlashActive) return false;
     if (filterVerified && !p.isVerified) return false;
@@ -382,7 +382,7 @@ const DirectoryView = ({ role, roles, title, subtitle, onNavigate, onMessage, wi
         .limit(300);
       if (!vivo || !data) return;
       const encaja = (p: Record<string, unknown>) =>
-        coincideBusqueda([p.display_name as string, p.specialty as string, p.zone as string, p.bio as string, p.genres as string[]], q);
+        coincideBusqueda([p.display_name as string, p.specialty as string, p.zone as string, p.bio as string, p.genres as string[], ROLE_ES[p.role as string]], q);
       const conteo: Record<string, number> = {};
       for (const p of data) {
         const r = (p as { role?: string }).role;

@@ -28,3 +28,20 @@ describe('coincideBusqueda', () => {
     expect(coincideBusqueda(dj, '   ')).toBe(true);
   });
 });
+
+describe('familias de palabras del oficio', () => {
+  const foto = (txt: string) => ['Estudio X', null, 'Madrid', txt, []];
+  it('"fotografo" encuentra fotógrafa, fotografía y Photography', () => {
+    expect(coincideBusqueda(foto('Soy fotógrafa profesional de bodas'), 'fotografo')).toBe(true);
+    expect(coincideBusqueda(foto('Céspedes Fotografía'), 'fotografo')).toBe(true);
+    expect(coincideBusqueda(['Babucha Photography'], 'fotografo')).toBe(true);
+    expect(coincideBusqueda(['x', 'Media / Fotografía'], 'fotógrafo')).toBe(true);
+  });
+  it('sigue exigiendo todas las palabras', () => {
+    expect(coincideBusqueda(foto('Soy fotógrafa de bodas'), 'fotografo sevilla')).toBe(false);
+    expect(coincideBusqueda(foto('Soy fotógrafa de bodas'), 'fotografo madrid')).toBe(true);
+  });
+  it('no mezcla oficios', () => {
+    expect(coincideBusqueda(dj, 'fotografo')).toBe(false);
+  });
+});
