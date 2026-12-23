@@ -20,10 +20,11 @@ concurrency:
 jobs:
   simulador:
     # Varias máquinas a la vez: el 23 dic 2026 GitHub no tenía macos-26 libres.
+    # Las macos-15 traen también Xcode 26.
     strategy:
       fail-fast: false
       matrix:
-        maquina: [macos-26, macos-15, macos-15-intel]
+        maquina: [macos-15, macos-15-intel]
     runs-on: ${{ matrix.maquina }}
     timeout-minutes: 40
     steps:
@@ -60,7 +61,8 @@ jobs:
           xcodebuild -version
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath build-ios/App.xcarchive \
-            CODE_SIGNING_ALLOWED=NO archive | grep -E "error:|warning: .*AppDelegate|BUILD"
+            CODE_SIGNING_ALLOWED=NO archive | grep -E "error:|warning: .*AppDelegate|BUILD|ARCHIVE"
+          test -d build-ios/App.xcarchive/Products/Applications/App.app
 
       # La app sin firmar: se firma en el Mac de Daniel, donde está la clave.
       - name: Guardar la app sin firmar
