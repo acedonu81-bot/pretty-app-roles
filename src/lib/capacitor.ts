@@ -34,7 +34,8 @@ export async function initCapacitor(onBack?: () => boolean, waitFor?: Promise<un
   // UI respetan el safe-area (var(--sat)) para no quedar tapados por la hora/
   // batería. Con overlay:false la barra recortaba la parte superior del feed.
   try {
-    await StatusBar.setStyle({ style: Style.Dark });
+    // En iPhone las pantallas son blancas: hora y batería en oscuro para que se lean.
+    await StatusBar.setStyle({ style: isAndroid ? Style.Dark : Style.Light });
     if (isAndroid) {
       await StatusBar.setOverlaysWebView({ overlay: true });
     } else {

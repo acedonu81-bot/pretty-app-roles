@@ -10,7 +10,7 @@ vi.mock('@/hooks/useProfile', () => ({ useProfile: () => perfil }));
 const iniciarPago = vi.fn();
 const abrirPortal = vi.fn();
 vi.mock('@/lib/pagos', () => ({ iniciarPago: (...a: unknown[]) => iniciarPago(...a), abrirPortal: () => abrirPortal(), leerMiSuscripcion: async () => null, cobrosActivos: () => import.meta.env.VITE_COBROS_ACTIVOS === 'true' }));
-const nativo = { isNative: false };
+const nativo = vi.hoisted(() => ({ isNative: false }));
 vi.mock('@/lib/capacitor', () => ({ get isNative() { return nativo.isNative; } }));
 
 import SubscriptionView from './SubscriptionView';

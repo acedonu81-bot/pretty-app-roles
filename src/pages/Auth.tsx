@@ -908,7 +908,7 @@ const Auth = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: '#ffffff', color: '#222' }}>
+    <div className="min-h-screen flex flex-col" style={{ background: '#ffffff', color: '#222', paddingTop: isNative ? 'env(safe-area-inset-top)' : undefined }}>
       <Helmet>
         <title>Acceder o Registrarse | XPEAK: Directorio Profesional de Eventos</title>
         <meta name="description" content="Únete a XPEAK. Crea tu perfil profesional como DJ, fotógrafo, staff o empresario y empieza a conectar con el sector de eventos en España." />
@@ -1055,7 +1055,7 @@ const Auth = () => {
                   formas de entrar, porque mucha gente no veía la del correo. */}
               <p className="mb-5 text-sm" style={{ color: 'rgba(0,0,0,0.65)' }}>
                 {isLogin
-                  ? (isInAppBrowser || confirmadoParam ? 'Entra con tu correo y tu contraseña.' : 'Entra con Google o con tu correo y contraseña.')
+                  ? (isInAppBrowser || confirmadoParam ? 'Entra con tu correo y tu contraseña.' : isNative && isIOS ? 'Entra con Apple, con Google o con tu correo y contraseña.' : 'Entra con Google o con tu correo y contraseña.')
                   : 'Solo 30 segundos · Sin tarjeta de crédito'}
               </p>
 

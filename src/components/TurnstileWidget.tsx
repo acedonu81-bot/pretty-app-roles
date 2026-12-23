@@ -74,6 +74,9 @@ export default function TurnstileWidget({ onVerify, onExpire, onStall, onStallCl
       widgetIdRef.current = window.turnstile.render(el, {
         sitekey: SITE_KEY,
         callback: (token: string) => { clearTimeout(stallTimer); setStalled(false); onVerify(token); },
+        // La casilla está a la vista esperando el toque de la persona: no es un
+        // atasco, así que ni aviso ni cuenta atrás (23 dic 2026).
+        'before-interactive-callback': () => { if (cancelled) return; clearTimeout(stallTimer); setStalled(false); onStallCleared?.(); },
         'expired-callback': onExpire,
         'error-callback': (code?: unknown) => { if (!cancelled) { setStalled(true); onStall?.(); track('auth_turnstile_stalled', { reason: 'error', code: String(code ?? '?'), retry: retryKey }); } },
       });

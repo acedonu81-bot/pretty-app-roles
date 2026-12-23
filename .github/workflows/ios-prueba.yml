@@ -47,8 +47,20 @@ jobs:
           set -o pipefail
           xcodebuild -version
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
-            -destination 'generic/platform=iOS' -derivedDataPath build-ios \
-            CODE_SIGNING_ALLOWED=NO build | grep -E "error:|warning: .*AppDelegate|BUILD"
+            -destination 'generic/platform=iOS' -archivePath build-ios/App.xcarchive \
+            CODE_SIGNING_ALLOWED=NO archive | grep -E "error:|warning: .*AppDelegate|BUILD"
+
+      # La app sin firmar: se firma en el Mac de Daniel, donde está la clave.
+      - name: Guardar la app sin firmar
+        run: |
+          plutil -p build-ios/App.xcarchive/Products/Applications/App.app/Info.plist | grep -E "CFBundleVersion|DTXcode|DTSDKName"
+          tar -czf App-sin-firmar.tgz -C build-ios/App.xcarchive/Products/Applications App.app
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-sin-firmar
+          path: App-sin-firmar.tgz
+          retention-days: 3
 
       - name: Compilar para el simulador
         run: |
