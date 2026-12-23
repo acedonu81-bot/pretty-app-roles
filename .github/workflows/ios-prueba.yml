@@ -19,7 +19,12 @@ concurrency:
 
 jobs:
   simulador:
-    runs-on: macos-26
+    # Varias máquinas a la vez: el 23 dic 2026 GitHub no tenía macos-26 libres.
+    strategy:
+      fail-fast: false
+      matrix:
+        maquina: [macos-26, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.maquina }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -42,6 +47,13 @@ jobs:
           VITE_SITE_URL: https://xpeak.es
           VITE_COBROS_ACTIVOS: 'true'
 
+      # Apple solo admite apps hechas con el SDK de iOS 26 o posterior.
+      - name: Elegir Xcode 26
+        run: |
+          x=$(ls -d /Applications/Xcode_26*.app | grep -viE "beta|rc" | sort -V | tail -1)
+          sudo xcode-select -s "$x"
+          xcodebuild -version
+
       - name: Compilar para iPhone (sin firma)
         run: |
           set -o pipefail
@@ -58,7 +70,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: app-sin-firmar
+          name: app-sin-firmar-${{ matrix.maquina }}
           path: App-sin-firmar.tgz
           retention-days: 3
 
@@ -86,6 +98,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: capturas
+          name: capturas-${{ matrix.maquina }}
           path: capturas
           retention-days: 7
