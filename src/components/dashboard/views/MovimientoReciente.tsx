@@ -108,6 +108,9 @@ const Aro = ({ texto, nueva }: { texto: string; nueva: boolean }) => (
 
 const CSS = `
 .mov-banner{position:relative;display:flex;align-items:center;gap:16px;background:#024aee;color:#fff;border-radius:20px;padding:14px 16px 14px 26px;min-height:148px;overflow:hidden}
+.mov-nueva{display:inline-flex;align-items:center;gap:8px;margin-bottom:6px;background:#4ADE80;color:#0a0908;border-radius:999px;padding:5px 14px 5px 11px;font-size:14px;font-weight:900;letter-spacing:.08em;line-height:1.2}
+.mov-nueva i{width:9px;height:9px;border-radius:50%;background:#0a0908;animation:movLatido 1.1s ease-in-out infinite}
+@keyframes movLatido{50%{opacity:.2;transform:scale(.7)}}
 .mov-lista{flex:1;min-width:0}
 .mov-fila{display:block;color:inherit;border-radius:10px}
 .mov-fila:focus-visible{outline:3px solid #FFD84D;outline-offset:3px}
@@ -116,7 +119,7 @@ const CSS = `
 .mov-aro{position:relative;display:inline-block;font:italic 400 33px/1 'Instrument Serif',serif;color:#FFD84D;padding:2px 13px;margin:0 2px;white-space:nowrap}
 .mov-aro svg{position:absolute;left:-4px;top:-4px;width:calc(100% + 8px);height:calc(100% + 8px);overflow:visible}
 .mov-aro path{fill:none;stroke:#FF6FA5;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:700;animation:movTraza .9s .35s ease-out backwards}
-.mov-aro.mov-aro-nueva path{stroke:#4ADE80;stroke-width:4.5}
+.mov-aro.mov-aro-nueva path{stroke:#4ADE80;stroke-width:6}
 .mov-pie{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px;font-size:13px;font-weight:600}
 .mov-boton{background:#fff;color:#024aee;border-radius:999px;padding:7px 17px;font-size:14px;font-weight:800}
 .mov-punto{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;margin-right:8px}
@@ -139,7 +142,7 @@ const CSS = `
 .mov-titular{font-size:18px}.mov-aro{font-size:27px}
 .mov-x{justify-content:flex-end}.mov-muneco{width:80px;height:80px}.mov-globo{font-size:19px;min-height:48px}
 }
-@media(prefers-reduced-motion:reduce){.mov-marca,.mov-aro path,.mov-globo,.mov-globo.mov-cambia,.mov-pasa{animation:none}}
+@media(prefers-reduced-motion:reduce){.mov-marca,.mov-aro path,.mov-globo,.mov-globo.mov-cambia,.mov-pasa,.mov-nueva i{animation:none}}
 `;
 
 // 11 dic 2026: pasadas 48 h la fila sigue, pero ya no se llama "Nueva".
@@ -225,6 +228,7 @@ const MovimientoReciente = () => {
 
   const contenido = (
     <>
+      {esNueva && <span className="mov-nueva"><i aria-hidden="true" />NUEVA</span>}
       <span className="mov-titular" title={f.detalle?.quien}>
         {f.tipo === 'solicitud' ? (
           <>
@@ -266,7 +270,7 @@ const MovimientoReciente = () => {
           <li key={`${f.tipo}-${f.creado}-${actual}`} className={filas.length > 1 ? 'mov-pasa' : undefined}>
             {clicable ? (
               <Link to="/dashboard?view=movimiento" onClick={() => { void logEvent('cta_click', location.pathname, 'movimiento ver_que_piden'); }}
-                className="mov-fila" aria-label={`Ver qué piden: ${texto}`}>
+                className="mov-fila" aria-label={`${esNueva ? 'Nueva. ' : ''}Ver qué piden: ${texto}`}>
                 {contenido}
               </Link>
             ) : (
