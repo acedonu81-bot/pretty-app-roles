@@ -107,12 +107,10 @@ const Aro = ({ texto }: { texto: string }) => (
 
 const CSS = `
 .mov-banner{position:relative;display:flex;align-items:center;gap:16px;background:#024aee;color:#fff;border-radius:20px;padding:14px 16px 14px 26px;min-height:148px;overflow:hidden}
-.mov-nueva{display:inline-flex;align-items:center;gap:8px;margin-bottom:6px;background:#4ADE80;color:#0a0908;border-radius:999px;padding:5px 14px 5px 11px;font-size:14px;font-weight:900;letter-spacing:.08em;line-height:1.2}
-.mov-nueva i{width:9px;height:9px;border-radius:50%;background:#0a0908;animation:movLatido 1.1s ease-in-out infinite}
-@keyframes movLatido{50%{opacity:.2;transform:scale(.7)}}
-.mov-banner{transition:box-shadow .5s ease}
-.mov-banner-nueva{box-shadow:0 0 0 4px #F4ECDD,0 0 0 10px #22C55E;animation:movAroFuera 1.6s ease-in-out infinite}
-@keyframes movAroFuera{50%{box-shadow:0 0 0 4px #F4ECDD,0 0 0 10px #22C55E,0 0 26px 14px rgba(34,197,94,.55)}}
+.mov-banner{transition:box-shadow .9s ease}
+.mov-banner-nueva{box-shadow:0 0 0 3px #F4ECDD,0 0 0 5px #6FBF9B,0 10px 30px -12px rgba(63,143,110,.45)}
+.mov-nueva{display:flex;align-items:center;gap:7px;margin-bottom:2px;color:#B5E8CF;font-size:11px;font-weight:700;letter-spacing:.2em;line-height:1.4}
+.mov-nueva i{width:6px;height:6px;border-radius:50%;background:#8EDDB6}
 .mov-lista{flex:1;min-width:0}
 .mov-fila{display:block;color:inherit;border-radius:10px}
 .mov-fila:focus-visible{outline:3px solid #FFD84D;outline-offset:3px}
@@ -143,7 +141,7 @@ const CSS = `
 .mov-titular{font-size:18px}.mov-aro{font-size:27px}
 .mov-x{justify-content:flex-end}.mov-muneco{width:80px;height:80px}.mov-globo{font-size:19px;min-height:48px}
 }
-@media(prefers-reduced-motion:reduce){.mov-marca,.mov-aro path,.mov-globo,.mov-globo.mov-cambia,.mov-pasa,.mov-nueva i,.mov-banner-nueva{animation:none}}
+@media(prefers-reduced-motion:reduce){.mov-marca,.mov-aro path,.mov-globo,.mov-globo.mov-cambia,.mov-pasa{animation:none}}
 `;
 
 // 11 dic 2026: pasadas 48 h la fila sigue, pero ya no se llama "Nueva".
