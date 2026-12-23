@@ -138,6 +138,32 @@
           ]
         }
       }
+    },
+    {
+      "nombre": "Cataluña",
+      "todas": ["Barcelona", "Tarragona", "Girona", "Lleida"],
+      "enlaces": [
+        { "slug": "sitges", "ciudad": "Sitges" },
+        { "slug": "tarragona", "ciudad": "Tarragona" }
+      ],
+      "paginas": {
+        "barcelona": {
+          "ciudad": "Barcelona",
+          "cambio": "2026-12-23",
+          "cerca": ["Tarragona"],
+          "titulo": "Contratar DJ en Barcelona: precios, fotos y disponibilidad",
+          "desc": "DJs de Barcelona para cumpleaños, bodas y fiestas privadas. Mira su foto, estilos y precio por hora, di tu fecha y te contestan los que estén libres.",
+          "intro": "DJs de Barcelona para tu cumpleaños, boda o fiesta privada, también si es en Badalona, Sabadell, Terrassa o Sitges. Mira su precio y sus estilos, di tu fecha y habláis por el chat. Pedirlo es gratis.",
+          "lema": "De la azotea a la playa",
+          "tituloPropio": "Una fiesta en Barcelona tiene sus cosas",
+          "propio": [
+            { "t": "Sant Joan se pide con meses", "d": "La noche del 23 de junio media ciudad está de verbena. Si tu fiesta es esa noche, cierra el DJ pronto y confirma la hora de fin." },
+            { "t": "Pregunta por el ruido", "d": "Muchos locales tienen limitador de sonido, y en un piso los vecinos están al lado. Di dónde es para que el DJ lleve el equipo justo." },
+            { "t": "Azoteas y terrazas", "d": "Mira si hay ascensor, un enchufe cerca y un plan por si llueve. Con eso el DJ sabe cuánto tarda en montar." },
+            { "t": "Masías y fincas", "d": "En el Penedès, el Maresme o el Vallès, pregunta si el desplazamiento va incluido y hasta qué hora deja la finca poner música." }
+          ]
+        }
+      }
     }
   ]
 }

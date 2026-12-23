@@ -1,6 +1,6 @@
 import datos from '@/data/regionesDj.json';
 
-// Páginas de DJ por región (22 dic 2026: Andalucía y Valencia). Cada ciudad enseña primero
+// Páginas de DJ por región (22 dic 2026: Andalucía y Valencia; 23 dic: Barcelona). Cada ciudad enseña primero
 // a sus DJs y después a los de las ciudades a menos de 150 km, porque el reparto ya les manda
 // a ellos esas solicitudes (RADIO_MAX_KM en _shared/repartoCercania.ts). Nada de DJs
 // que no recibirían la petición. Los textos y las ciudades viven en data/regionesDj.json,
@@ -10,6 +10,7 @@ import datos from '@/data/regionesDj.json';
 type DatosPagina = {
   ciudad: string; cerca: string[]; titulo: string; desc: string; intro: string; lema: string;
   tituloPropio: string; propio: { t: string; d: string }[]; regional?: boolean;
+  cambio?: string; // día en que cambió la página: es su lastmod mínimo en el sitemap
 };
 type Region = { nombre: string; todas: string[]; enlaces: { slug: string; ciudad: string }[]; paginas: Record<string, DatosPagina> };
 /** `region` y `todas`: nombre de la región y ciudades de las que se piden DJs. */

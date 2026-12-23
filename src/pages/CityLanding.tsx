@@ -1026,9 +1026,13 @@ export default function CityLanding() {
   // En DJs, orden comercial: Alvany 1.ª, Luceral 5.º y los de mejores fotos repartidos (lib/podio.ts).
   const professionals = categorySlug === 'dj' ? fijarDestacadosDj(profsCiudad, p => p.id, { alvanyPrimera: true }) : profsCiudad;
   const completa = !!deRegion || esPaginaCompleta(categorySlug, cityData.ciudad);
-  const deLaCiudad = deRegion ? professionals.filter(p => esDeCiudad({ zone: p.city, city_ref: p.ref }, cityData.ciudad)).length : professionals.length;
-  const ambito = deRegion ? deRegion.region : cityData.ciudad;
-  const conTarifa = deRegion ? djsRegion : professionals;
+  const propios = deRegion ? professionals.filter(p => esDeCiudad({ zone: p.city, city_ref: p.ref }, cityData.ciudad)) : professionals;
+  const deLaCiudad = propios.length;
+  // Una ciudad con tarifas de sobra (Barcelona) habla de sus precios y sus estilos; si no, de los de la región.
+  const conDatosPropios = !!deRegion && !deRegion.regional && !!estadisticasPrecio(propios.map(p => p.precioHora));
+  const usaRegion = !!deRegion && !conDatosPropios;
+  const ambito = usaRegion ? deRegion.region : cityData.ciudad;
+  const conTarifa = usaRegion ? djsRegion : propios;
   // Solo tarifas reales de los perfiles de esta página (sin cuentas propias ni
   // demo): ver src/lib/precioReal.ts. Sin perfiles cargados no se pide nada.
   // En el prerender esa llamada no corre: sin respaldo, Google leía la respuesta
@@ -1262,7 +1266,7 @@ export default function CityLanding() {
         </section>
 
         {deRegion && <PropioRegion pagina={deRegion} slug={cityData.slug} />}
-        {completa && <BloquesCompletos ciudad={cityData.ciudad} ambito={ambito} regional={!!deRegion} profs={professionals} st={st} onPedir={() => setPedir(true)} />}
+        {completa && <BloquesCompletos ciudad={cityData.ciudad} ambito={ambito} regional={usaRegion} profs={conDatosPropios ? propios : professionals} st={st} onPedir={() => setPedir(true)} />}
 
 
         {profsFallo && (
@@ -1278,7 +1282,7 @@ export default function CityLanding() {
             {professionals.length > 0 ? (
               <>
                 <h2 className="text-xl sm:text-2xl font-black mb-2">
-                  {deRegion && deLaCiudad < professionals.length && !deRegion?.regional ? `${professionals.length} DJs a los que les llega tu fiesta de ${cityData.ciudad}` : completa ? `Los ${professionals.length} DJs de ${cityData.ciudad} en XPEAK` : `${catData.keyword} disponibles en ${cityData.ciudad}`}
+                  {deRegion && deLaCiudad < professionals.length && !deRegion?.regional ? `${professionals.length} DJs para tu fiesta en ${cityData.ciudad}` : completa ? `Los ${professionals.length} DJs de ${cityData.ciudad} en XPEAK` : `${catData.keyword} disponibles en ${cityData.ciudad}`}
                 </h2>
                 <p className="text-sm mb-6" style={{ color: '#5b6472' }}>
                   {deRegion && !deRegion?.regional && deLaCiudad < professionals.length
@@ -1324,7 +1328,7 @@ export default function CityLanding() {
 
         {esIbiza && <AtardecerIbiza />}
         {deRegion && <CierreRegion slug={cityData.slug} />}
-        {deRegion && <EnlacesRegion region={deRegion.region} slug={cityData.slug} />}
+        {deRegion && !ads && <EnlacesRegion region={deRegion.region} slug={cityData.slug} />}
 
         <BloqueDesplazan slug={categorySlug} ciudad={deRegion?.regional ? undefined : cityData.ciudad} />
 

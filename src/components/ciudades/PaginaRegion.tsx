@@ -1,4 +1,4 @@
-// Páginas de DJ por región: Andalucía y Valencia (22 dic 2026), con el molde de Ibiza: portada con foto
+// Páginas de DJ por región: Andalucía y Valencia (22 dic 2026), Barcelona (23 dic 2026), con el molde de Ibiza: portada con foto
 // del sitio, tira de fotos que se mueve, color propio y banda final. Fotos reales de
 // Wikimedia Commons con licencia libre; el crédito tiene que verse siempre.
 import { ArrowRight, Camera, MapPin, Music, PartyPopper, Speaker, Truck, UtensilsCrossed, Users, Volume2, type LucideIcon } from 'lucide-react';
@@ -19,6 +19,7 @@ export const TEMA_REGION: Record<string, Tema> = {
   cordoba: { fondo: degradado('#FDEDF6', '#EFFAEF'), ola: '#FDEDF6', fuerte: '#9D174D', etiqueta: '#BE185D', suave: '#F9D0E5' },
   cadiz: { fondo: degradado('#E2F7F6', '#FFF6E3'), ola: '#E2F7F6', fuerte: '#0F5F66', etiqueta: '#0E7490', suave: '#C2ECEA' },
   huelva: { fondo: degradado('#FFF0DE', '#EAF6FB'), ola: '#FFF0DE', fuerte: '#8A3B0C', etiqueta: '#B45309', suave: '#FFDDB5' },
+  barcelona: { fondo: degradado('#E6EEFF', '#FFF1EA'), ola: '#E6EEFF', fuerte: '#1E3A8A', etiqueta: '#C81E4A', suave: '#CFDDFF' },
   valencia: { fondo: degradado('#FFEFDC', '#E6F4FB'), ola: '#FFEFDC', fuerte: '#9A3412', etiqueta: '#C2410C', suave: '#FFD9B0' },
 };
 

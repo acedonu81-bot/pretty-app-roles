@@ -57,6 +57,16 @@ const CIUDADES: Record<string, FotosCiudad> = {
     ],
     cierre: { f: "andalucia/huelva-cierre", sitio: "Atardecer en Punta Umbría", autor: "FJavier GómezL", lic: "CC BY-SA 4.0", pag: "Siluetas_contraluz_paseando_en_la_playa_de_Punta_Umbría.jpg" },
   },
+  barcelona: {
+    portada: { f: "barcelona/barcelona-portada", sitio: "Arc de Triomf, Barcelona", autor: "C messier", lic: "CC BY-SA 4.0", pag: "Arc_de_Triomf,_Barcelona_2716.jpg" },
+    tira: [
+      { f: "barcelona/barcelona-1", sitio: "Parc Güell", autor: "Isiwal", lic: "CC BY-SA 3.0", pag: "Barcelona_parc_Güell_la_placa_benches.jpg" },
+      { f: "barcelona/barcelona-2", sitio: "Plaza Reial de noche", autor: "Mummelgrummel", lic: "CC BY-SA 4.0", pag: "Barcelona_-_Nacht_-_Placa_Reial_004.jpg" },
+      { f: "barcelona/barcelona-3", sitio: "Playa del Somorrostro", autor: "Enric", lic: "CC BY-SA 4.0", pag: "001_Platja_del_Somorrostro_(Barcelona).jpg" },
+      { f: "barcelona/barcelona-4", sitio: "Fuente de Montjuïc y plaza España", autor: "Felix König", lic: "CC BY 3.0", pag: "Avinguda_de_la_Reina_Maria_Cristina_2013.jpg" },
+    ],
+    cierre: { f: "barcelona/barcelona-cierre", sitio: "Atardecer en el Moll de la Fusta, Barcelona", autor: "Enric", lic: "CC BY-SA 4.0", pag: "006_Moll_de_la_Fusta_(Barcelona).jpg" },
+  },
   valencia: {
     portada: { f: "valencia/valencia-portada", sitio: "Plaza de la Virgen al anochecer, Valencia", autor: "Mihael Grmek", lic: "CC BY-SA 3.0", pag: "Valencia_-_Plaza_de_la_Virgen_01.jpg" },
     tira: [

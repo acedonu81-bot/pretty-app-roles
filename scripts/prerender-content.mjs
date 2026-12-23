@@ -119,7 +119,7 @@ function resolveProfilesForCity(allProfiles, ciudad, categorySlug) {
 // DJs de una página de región, igual que useCityProfessionals con `deRegion` en CityLanding.tsx.
 function resolveRegion(allProfiles, pag) {
   const vistos = new Set();
-  const region = ordenarFichas(djsDeRegion(allProfiles.filter(p => profileHasRole(p, ['dj']) && passesPhotoGate(p)), pag)
+  const region = ordenarFichas(djsDeRegion(allProfiles.filter(p => apareceEnRol(p, ['dj']) && passesPhotoGate(p)), pag)
     .sort((a, b) => (b.is_primary === true) - (a.is_primary === true) || (b.score ?? 0) - (a.score ?? 0))
     .filter(p => !vistos.has(p.user_id) && vistos.add(p.user_id)));
   const pagina = djsDePagina(region, pag);
@@ -307,7 +307,7 @@ globalThis.localStorage ??= memStorage();
 globalThis.sessionStorage ??= memStorage();
 globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
 
-const { renderPage, ordenarFichas, profDeFila } = await import(path.join(ROOT, 'dist-ssr', 'entry-prerender.js'));
+const { renderPage, ordenarFichas, profDeFila, apareceEnRol } = await import(path.join(ROOT, 'dist-ssr', 'entry-prerender.js'));
 
 const allProfiles = await fetchAllProfilesForPrerender();
 console.log(`  → ${allProfiles.length} profesionales cargados para resolver contenido de páginas ciudad/categoría`);

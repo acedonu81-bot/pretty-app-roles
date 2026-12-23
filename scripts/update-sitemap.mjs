@@ -463,7 +463,7 @@ async function main() {
     const djs = djsDePagina(djsDeRegion(todosDjs, pag), pag);
     if (!regionIndexable(djs, pag)) { indexableCities.delete(`dj/${slug}`); continue; }
     indexableCities.add(`dj/${slug}`);
-    const fecha = djs.map(p => String(p.updated_at ?? '').slice(0, 10)).sort().pop();
+    const fecha = [pag.cambio ?? '', ...djs.map(p => String(p.updated_at ?? '').slice(0, 10))].sort().pop();
     if (fecha) cityContentDates.set(`dj/${slug}`, fecha);
   }
 
