@@ -375,7 +375,7 @@ export const DashboardSidebarInner = ({ activeView, onViewChange, forceExpanded,
   return (
     <Sidebar collapsible={forceExpanded ? 'none' : 'icon'} style={{ '--sidebar-width': '272px' } as React.CSSProperties}>
       <SidebarHeader className="p-0 overflow-hidden" style={{ background: '#faf9f6' }}>
-        <div className="w-full px-5 pt-[22px] pb-4 flex items-center justify-between group-data-[collapsible=icon]:w-[--sidebar-width-icon] group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-2 group-data-[collapsible=icon]:items-center" style={{ borderBottom: '1px solid rgba(10,9,8,0.05)' }}>
+        <div className="w-full px-5 pb-4 flex items-center justify-between group-data-[collapsible=icon]:w-[--sidebar-width-icon] group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-2 group-data-[collapsible=icon]:items-center" style={{ paddingTop: 'max(22px, calc(env(safe-area-inset-top, 0px) + 14px))', borderBottom: '1px solid rgba(10,9,8,0.05)' }}>
           {/* La marca lleva a la landing pública (no a "Inicio" del dashboard):
               tiene información que no vive dentro del panel (categorías, FAQ,
               cómo funciona...). `?stay=1` evita el redirect automático a

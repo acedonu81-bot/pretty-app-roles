@@ -268,7 +268,7 @@ function DiscoverMenu({ activeRole, onPick, onClose, onClassic, isLogged }: {
       <div className="absolute inset-0" style={{ background: 'rgba(17,17,17,0.45)', backdropFilter: 'blur(3px)' }} onClick={onClose} />
       <div className="absolute top-0 right-0 h-full w-[86%] max-w-sm overflow-y-auto"
         style={{ background: '#FFFDF7', borderLeft: '1px solid rgba(212,175,55,0.35)' }}>
-        <div className="flex items-center justify-between px-5 py-4 sticky top-0 z-10" style={{ background: '#FFFDF7', borderBottom: '1px solid rgba(139,106,0,0.18)' }}>
+        <div className="flex items-center justify-between px-5 pb-4 sticky top-0 z-10" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 1rem)', background: '#FFFDF7', borderBottom: '1px solid rgba(139,106,0,0.18)' }}>
           <span className="text-xs font-black uppercase tracking-widest" style={{ color: '#8B6A00' }}>Explorar</span>
           <button onClick={onClose} aria-label="Cerrar" className="w-11 h-11 rounded-full flex items-center justify-center" style={{ background: 'rgba(0,0,0,0.05)' }}>
             <X size={18} color="#1f2937" />

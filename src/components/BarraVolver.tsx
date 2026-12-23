@@ -33,8 +33,13 @@ export default function BarraVolver() {
     else navigate(user ? '/dashboard' : '/');
   };
 
+  // En la app instalada la página llega hasta el borde de arriba y la hora del iPhone
+  // pisaba "Volver" (23 dic 2026): la franja de la barra de estado se queda fija y con
+  // fondo, también al bajar. En el navegador mide 0.
   return (
-    <div className="w-full" style={{ background: '#FFFDF7', borderBottom: '1px solid rgba(212,175,55,0.25)' }}>
+    <>
+    <div aria-hidden="true" className="fixed inset-x-0 top-0 z-40" style={{ height: 'env(safe-area-inset-top, 0px)', background: '#FFFDF7' }} />
+    <div className="w-full" style={{ paddingTop: 'env(safe-area-inset-top, 0px)', background: '#FFFDF7', borderBottom: '1px solid rgba(212,175,55,0.25)' }}>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-1.5">
         <button type="button" onClick={volver}
           className="inline-flex items-center gap-1.5 min-h-[36px] pr-3 text-sm font-bold"
@@ -43,5 +48,6 @@ export default function BarraVolver() {
         </button>
       </div>
     </div>
+    </>
   );
 }
