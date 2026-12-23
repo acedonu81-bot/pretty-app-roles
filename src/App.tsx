@@ -1,7 +1,7 @@
 import { ReproductorConcursoProvider } from '@/components/concurso/ReproductorConcurso';
 import BarraVolver from '@/components/BarraVolver';
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes, Navigate, useLocation } from "react-router-dom";
+import { BrowserRouter, Route, Navigate, useLocation } from "react-router-dom";
 import { halloweenActivo } from "@/lib/halloween";
 import { movemberActivo } from "@/lib/movember";
 import { dia25nActivo } from "@/lib/dia25n";
@@ -9,7 +9,8 @@ import { HelmetProvider } from "react-helmet-async";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import BlogTablaEnlaces from "@/components/BlogTablaEnlaces";
 import { XPeakToastProvider } from "@/lib/xpeak-toast";
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef } from "react";
+import { lazy, Rutas } from "@/lib/rutas";
 import { metaTrack } from "@/lib/metaPixel";
 // Fuera del bundle principal (límite de 300 KB): solo se descarga durante Halloween.
 const GuirnaldaLuces = lazy(() => import("@/components/halloween/GuirnaldaLuces"));
@@ -494,7 +495,7 @@ const App = () => (
             algo en vez de dejar esto colgado para siempre. */}
         <ReproductorConcursoProvider>
         <Suspense fallback={<div style={{ minHeight: '100vh', background: '#FFFDF7' }} />}>
-          <Routes>
+          <Rutas>
             <Route path="/" element={isNative ? <NativeRootRedirect /> : <Landing />} />
             <Route path="/descubrir" element={<Descubrir />} />
             <Route path="/navidad" element={<NavidadLanding />} />
@@ -1037,7 +1038,7 @@ const App = () => (
             <Route path="/presupuesto-boda" element={<PresupuestoBoda />} />
             <Route path="/checklist-evento-empresa" element={<ChecklistEventoEmpresa />} />
             <Route path="*" element={<NotFound />} />
-          </Routes>
+          </Rutas>
         </Suspense>
         </ReproductorConcursoProvider>
         <CookieBanner />

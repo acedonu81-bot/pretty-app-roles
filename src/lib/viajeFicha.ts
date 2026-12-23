@@ -5,8 +5,8 @@
 import './viajeFicha.css';
 
 export interface PistaFicha { foto: string; nombre: string; dj: boolean }
-/** `alto`: a qué altura de la pantalla estaba la foto. Vale aunque la lista haya cambiado por encima. */
-interface Origen { alto: number; href: string }
+/** `alto`: a qué altura de la pantalla estaba la foto (o la tarjeta del blog). Vale aunque la lista haya cambiado por encima. */
+export interface Origen { alto: number; href: string; articulo?: boolean }
 interface Transicion { finished: Promise<void>; ready: Promise<void> }
 type DocConViaje = Document & { startViewTransition?: (cb: () => Promise<void>) => Transicion };
 
@@ -18,8 +18,8 @@ let pista: PistaFicha | null = null;
 let enCurso: Promise<void> | null = null;
 const origenes = new Map<string, Origen>();
 
-const rutaActual = () => window.location.pathname + window.location.search;
-const esperarMs = (ms: number) => new Promise<void>(r => { window.setTimeout(r, ms); });
+export const rutaActual = () => window.location.pathname + window.location.search;
+export const esperarMs = (ms: number) => new Promise<void>(r => { window.setTimeout(r, ms); });
 
 export const cargarFicha = () => import('@/pages/PublicProfile');
 /** Lo que ya se sabe del profesional mientras llegan sus datos. Solo durante un viaje. */
@@ -35,7 +35,7 @@ export function puedeViajar(): boolean {
 }
 
 // Con el navegador esperando la pantalla nueva no hay requestAnimationFrame: se mira cada 16 ms.
-async function esperarA<T>(buscar: () => T | null, tope: number): Promise<T | null> {
+export async function esperarA<T>(buscar: () => T | null, tope: number): Promise<T | null> {
   const fin = performance.now() + tope;
   for (;;) {
     const r = buscar();
@@ -67,12 +67,12 @@ export function piezasDeTarjeta(a: HTMLAnchorElement): PiezasTarjeta | null {
   return { foto: img.closest<HTMLElement>('.f3d-hero') ?? img, img, nombre: img.alt.split(',')[0].trim(), nombreEl: nombreEl ?? null };
 }
 
-const enPantalla = (el: HTMLElement) => {
+export const enPantalla = (el: HTMLElement) => {
   const r = el.getBoundingClientRect();
   return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
 };
 
-const radio = (el: Element | null) => (el ? getComputedStyle(el).borderTopLeftRadius : '') || '0px';
+export const radio = (el: Element | null) => (el ? getComputedStyle(el).borderTopLeftRadius : '') || '0px';
 function radioDeTarjeta(foto: HTMLElement): string {
   for (let el: HTMLElement | null = foto, i = 0; el && i < 4; el = el.parentElement, i++) {
     const r = radio(el);
@@ -90,16 +90,29 @@ const desnombrar = (p: PiezasTarjeta) => {
   p.nombreEl?.style.removeProperty('view-transition-name');
 };
 const destino = () => document.querySelector<HTMLElement>('[data-viaje="foto"]');
-const irA = (y: number) => window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
-const recolocar = (p: PiezasTarjeta, o: Origen) => irA(window.scrollY + p.foto.getBoundingClientRect().top - o.alto);
+export const irA = (y: number) => window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
+export const recolocar = (el: HTMLElement, o: Origen) => irA(window.scrollY + el.getBoundingClientRect().top - o.alto);
 
-function lanzar(clase: string, cambio: () => Promise<void>, alAcabar: () => void) {
+export const origenDe = (ruta: string) => origenes.get(ruta);
+/** Apunta desde dónde se sale de esta página, para volver al mismo punto. */
+export function anotarOrigen(o: Origen) {
+  origenes.delete(rutaActual());
+  origenes.set(rutaActual(), o);
+  if (origenes.size > MAX_ORIGENES) origenes.delete(origenes.keys().next().value!);
+}
+
+/** Reserva el viaje mientras se prepara (se descarga la página). `salir` devuelve false si al final no hay viaje. */
+export function ocupar(salir: () => Promise<boolean>) {
+  enCurso = salir().then(sale => { if (!sale) enCurso = null; });
+}
+
+export function lanzar(clase: string, cambio: () => Promise<void>, alAcabar: () => void) {
   const html = document.documentElement;
   html.classList.add('viaje', clase);
   const t = (document as DocConViaje).startViewTransition!(cambio);
   t.ready.catch(() => { /* sin animación: el cambio de página se hace igual */ });
   enCurso = t.finished.catch(() => undefined).then(() => {
-    html.classList.remove('viaje', 'viaje-ida', 'viaje-vuelta', 'viaje-ficha');
+    html.classList.remove('viaje', 'viaje-ida', 'viaje-vuelta', 'viaje-ficha', 'viaje-articulo-ida', 'viaje-articulo-vuelta');
     html.style.removeProperty('--viaje-r0');
     html.style.removeProperty('--viaje-r1');
     alAcabar();
@@ -115,18 +128,16 @@ export function viajarAFicha(a: HTMLAnchorElement, navegar: (ruta: string) => vo
 
   const ruta = a.pathname + a.search;
   const html = document.documentElement;
-  origenes.delete(rutaActual());
-  origenes.set(rutaActual(), { alto: p.foto.getBoundingClientRect().top, href: a.getAttribute('href')! });
-  if (origenes.size > MAX_ORIGENES) origenes.delete(origenes.keys().next().value!);
+  anotarOrigen({ alto: p.foto.getBoundingClientRect().top, href: a.getAttribute('href')! });
 
   // La tarjeta puede decirlo (data-ficha-rol); si no, se adivina por la página. Si no acierta, solo cambia la cabecera al cargar.
   pista = { foto: p.img.currentSrc || p.img.src, nombre: p.nombre, dj: a.dataset.fichaRol === 'dj' || /(^|[-/])djs?([-/]|$)/.test(window.location.pathname) };
   html.style.setProperty('--viaje-r0', radioDeTarjeta(p.foto));
 
-  const salir = async () => {
+  ocupar(async () => {
     // El código de la ficha, antes de congelar la pantalla. Suele estar ya: se pide al tocar.
     const listo = await Promise.race([cargarFicha().then(() => true, () => false), esperarMs(1500).then(() => false)]);
-    if (!listo) { pista = null; enCurso = null; window.location.assign(ruta); return; }
+    if (!listo) { pista = null; window.location.assign(ruta); return false; }
     nombrar(p);
     lanzar('viaje-ida', async () => {
       desnombrar(p);
@@ -138,8 +149,8 @@ export function viajarAFicha(a: HTMLAnchorElement, navegar: (ruta: string) => vo
       html.classList.add('viaje-ficha');
       if (foto instanceof HTMLImageElement) await Promise.race([foto.decode().catch(() => undefined), esperarMs(200)]);
     }, () => undefined);
-  };
-  enCurso = salir();
+    return true;
+  });
   return true;
 }
 
@@ -150,6 +161,11 @@ const tarjetaDe = (o: Origen): PiezasTarjeta | null => {
   }
   return null;
 };
+
+/** Lo que hay que dejar a la misma altura al volver: la tarjeta del blog o la foto de la del profesional. */
+export const elementoDe = (o: Origen): HTMLElement | null => (o.articulo
+  ? document.querySelector<HTMLElement>(`a[data-articulo][href="${CSS.escape(o.href)}"]`)
+  : tarjetaDe(o)?.foto ?? null);
 
 /** Botón de volver de la ficha: la foto regresa a su tarjeta. */
 export function volverDeFicha(atras: () => void) {
@@ -168,7 +184,7 @@ export function volverDeFicha(atras: () => void) {
     if (!o) return;
     p = await esperarA(() => tarjetaDe(o), 900);
     if (!p) return;
-    recolocar(p, o);
+    recolocar(p.foto, o);
     html.style.setProperty('--viaje-r1', radioDeTarjeta(p.foto));
     if (enPantalla(p.foto)) nombrar(p);
   }, () => { if (p) desnombrar(p); });
@@ -183,6 +199,6 @@ export function recuperarSitio(): () => void {
   // Si la persona ya se está moviendo por la página, manda ella.
   const gestos = ['wheel', 'touchstart', 'keydown'] as const;
   gestos.forEach(g => window.addEventListener(g, parar, { passive: true, once: true }));
-  void esperarA(() => (vivo ? tarjetaDe(o) : null), 2500).then(p => { if (vivo && p) recolocar(p, o); });
+  void esperarA(() => (vivo ? elementoDe(o) : null), 2500).then(el => { if (vivo && el) recolocar(el, o); });
   return () => { parar(); gestos.forEach(g => window.removeEventListener(g, parar)); };
 }

@@ -85,9 +85,9 @@ export default function HubBodas() {
               <h2 className="text-lg font-black mb-4">Guías por profesional y partida</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {ARTICLES.map(a => (
-                  <a key={a.href} href={a.href} className="block p-4 rounded-xl transition-all hover:scale-[1.02]" style={{ background: 'rgba(0,0,0,0.025)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
+                  <a key={a.href} href={a.href} data-articulo className="block p-4 rounded-xl transition-all hover:scale-[1.02]" style={{ background: 'rgba(0,0,0,0.025)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="inline-block text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded mb-2" style={{ background: 'rgba(219,39,119,0.1)', color: TAG_COLOR[a.tag] || '#DB2777', border: `1px solid ${TAG_COLOR[a.tag] || '#DB2777'}22` }}>{a.tag}</span>
-                    <p className="text-sm font-black leading-snug mb-1">{a.title}</p>
+                    <p data-articulo-titulo className="text-sm font-black leading-snug mb-1">{a.title}</p>
                     <p className="text-xs leading-relaxed" style={{ color: '#333' }}>{a.desc}</p>
                   </a>
                 ))}
