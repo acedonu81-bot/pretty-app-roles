@@ -35,7 +35,7 @@ const CREAM = '#FBF3DD';
 const MUTED = '#4b5563';
 
 const PASOS = [
-  { t: 'Completa tu perfil de DJ', d: 'Gratis. Con foto, bio y tu ciudad de la Comunidad de Madrid: sin perfil completo no se puede entrar al concurso.' },
+  { t: 'Completa tu perfil de DJ', d: 'Con foto, bio y tu ciudad de la Comunidad de Madrid: sin perfil completo no se puede entrar al concurso.' },
   { t: 'Pega tu sesión de SoundCloud', d: 'Una mezcla tuya de entre 30 y 80 minutos, publicada en abierto. La revisamos y la publicamos aquí.' },
   { t: 'Consigue me gusta', d: 'Comparte tu sesión. Las 3 con más me gusta pasan a la final y el jurado elige al ganador.' },
 ];
@@ -63,7 +63,7 @@ const RESUMEN_BASES = [
 ];
 
 const FAQ = [
-  { q: '¿Cuánto cuesta participar?', a: 'Nada. La inscripción es gratis y el perfil de DJ en XPEAK también.' },
+  { q: '¿Cuánto cuesta participar?', a: 'Nada. La inscripción en el concurso no se paga.' },
   { q: '¿Quién puede participar?', a: 'DJs mayores de 18 años con perfil en XPEAK y residencia en la Comunidad de Madrid. Una sesión por persona. Al ganador le pedimos un documento que lo acredite antes de enviarle el premio.' },
   { q: '¿Por qué SoundCloud?', a: 'Porque casi todos los DJs ya suben ahí sus sesiones y se puede escuchar sin salir de XPEAK. El enlace tiene que ser a una sesión concreta y pública.' },
   { q: '¿Cómo se elige al ganador?', a: 'En dos fases. Los me gusta de esta página eligen a los 3 finalistas y, entre ellos, el jurado decide quién gana con los criterios de esta página.' },
@@ -162,7 +162,7 @@ function Inscripcion() {
     return (
       <div className={caja} style={cajaStyle}>
         <p className="text-lg font-bold mb-2">Para inscribirte necesitas un perfil de DJ en XPEAK</p>
-        <p className="mb-5" style={{ color: MUTED }}>Es gratis. Completa tu perfil con foto, bio y tu ciudad y vuelve aquí para pegar tu sesión.</p>
+        <p className="mb-5" style={{ color: MUTED }}>Completa tu perfil con foto, bio y tu ciudad y vuelve aquí para pegar tu sesión.</p>
         <div className="flex flex-wrap gap-3">
           <a href={REGISTRO} className="px-5 py-3 rounded-xl font-bold" style={{ background: `linear-gradient(90deg,${GOLD},#B8941E)`, color: '#111' }}>
             Crear mi perfil de DJ

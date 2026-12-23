@@ -14,9 +14,9 @@ import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 
 // Página de captación de DJs para los anuncios de Google (20 dic 2026, idea de
 // Daniel): enseña fichas reales de DJs de Madrid y Barcelona con sus audios, para
-// que quien llega vea cómo quedará la suya. Solo DJs, de cualquier estilo. Sin mes
-// gratis: crear la ficha es gratis y para contestar solicitudes hay plan, sin
-// permanencia. Death line: con 45 € de anuncios sin ningún alta de DJ, se pausa.
+// que quien llega vea cómo quedará la suya. Solo DJs, de cualquier estilo. En Madrid
+// y Barcelona los DJs entran con un plan (22 dic 2026): aquí no se dice "gratis" en
+// ningún sitio y el precio se ve desde la portada. Sin permanencia. Death line: con 45 € de anuncios sin ningún alta de DJ, se pausa.
 
 interface DjReal {
   user_id: string;
@@ -103,7 +103,7 @@ const TarjetaDj = ({ d, activa, onElige }: { d: DjReal; activa: boolean; onElige
 const ESTILOS = ['House', 'Reggaetón', 'Techno', 'Latino', 'Comercial', 'Remember', 'Flamenco House', 'Open format', 'Trance', 'Dembow', 'Disco', 'Hip hop'];
 
 const PASOS = [
-  { icon: UserPlus, t: 'Crea tu ficha', d: 'Foto, estilos, tarifa y tus sesiones. Registrarte es gratis y lleva unos minutos.' },
+  { icon: UserPlus, t: 'Crea tu ficha', d: 'Foto, estilos, tarifa y tus sesiones. Eliges plan y tu ficha se publica al activarlo.' },
   { icon: MessageCircle, t: 'Te llegan solicitudes', d: 'Cumpleaños, bodas y fiestas de tu ciudad. Tú decides a cuáles contestar.' },
   { icon: FileText, t: 'Cierras con el cliente', d: 'Hablas directamente con quien organiza y acordáis precio y detalles. Cobras del contratante.' },
 ];
@@ -111,7 +111,7 @@ const PASOS = [
 const PREGUNTAS = [
   { q: '¿Hay permanencia?', a: 'No. Pagas mes a mes y te das de baja cuando quieras desde tu cuenta, sin llamadas ni penalizaciones.' },
   { q: '¿Qué estilos de música aceptáis?', a: 'Todos. House, reggaetón, techno, latino, comercial, remember, flamenco, open format… Lo que ponga el cliente en su solicitud es lo que pincharás tú.' },
-  { q: '¿Cuánto cuesta?', a: `Crear tu ficha es gratis. Para contestar solicitudes, el plan ${plan('starter').name} cuesta ${euros(plan('starter').monthlyPrice)} al mes (IVA incluido) y ${plan('business').name} ${euros(plan('business').monthlyPrice)} al mes.` },
+  { q: '¿Cuánto cuesta?', a: `Para que tu ficha se vea y puedas contestar solicitudes hace falta un plan. ${plan('starter').name} cuesta ${euros(plan('starter').monthlyPrice)} al mes (IVA incluido) y ${plan('business').name} ${euros(plan('business').monthlyPrice)} al mes.` },
   { q: '¿Cuántas solicitudes recibiré?', a: 'Depende de tu ciudad, de tu tarifa y de la época del año. No prometemos un número: te enseñamos las solicitudes reales cuando llegan y tú eliges.' },
   { q: '¿Cómo cobro mis bolos?', a: 'Acuerdas el precio y las condiciones con quien organiza la fiesta y cobras directamente del contratante.' },
 ];
@@ -210,7 +210,7 @@ const ParaDjs = () => {
     <div style={{ background: '#FFFDF7', color: '#111' }} className="min-h-screen pb-24 md:pb-0">
       <Helmet>
         <title>Recibe solicitudes de eventos como DJ en Madrid y Barcelona | XPEAK</title>
-        <meta name="description" content="Crea tu ficha de DJ gratis, enseña tus sesiones y recibe solicitudes de cumpleaños, bodas y fiestas en Madrid y Barcelona. Sin permanencia." />
+        <meta name="description" content="Crea tu ficha de DJ, enseña tus sesiones y recibe solicitudes de cumpleaños, bodas y fiestas en Madrid y Barcelona. Sin permanencia." />
         <meta name="robots" content="noindex,follow" />
       </Helmet>
       <style>{`
@@ -240,13 +240,13 @@ const ParaDjs = () => {
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link to={href} onClick={cta('hero')} className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-base font-black shadow-md transition-transform active:scale-[0.98]" style={{ background: '#5C4500', color: '#FFF3C4' }}>
-                Crear mi ficha gratis <ArrowRight className="w-5 h-5" />
+                Crear mi ficha <ArrowRight className="w-5 h-5" />
               </Link>
               <a href="#ficha" className="text-sm font-black underline underline-offset-4" style={{ color: '#8B6A00' }}>Ver cómo queda una ficha</a>
               <a href="#telefono" className="text-sm font-black underline underline-offset-4" style={{ color: '#8B6A00' }}>Prefiero que me llaméis</a>
             </div>
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-bold" style={{ color: 'rgba(0,0,0,0.75)' }}>
-              {['Sin permanencia', 'Cancelas cuando quieras', 'Cobras directo del cliente'].map(t => (
+              {[`Desde ${euros(plan('starter').monthlyPrice)} al mes`, 'Sin permanencia', 'Cancelas cuando quieras', 'Cobras directo del cliente'].map(t => (
                 <li key={t} className="flex items-center gap-1.5"><Check className="w-4 h-4" style={{ color: '#059669' }} />{t}</li>
               ))}
             </ul>
@@ -337,7 +337,7 @@ const ParaDjs = () => {
       {/* Precio */}
       <section className="max-w-5xl mx-auto px-5 py-12 md:py-16">
         <p className="text-xs font-black uppercase tracking-wider" style={{ color: '#8B6A00' }}>Precio claro</p>
-        <h2 className="mt-1 text-2xl md:text-4xl font-black leading-tight">Crear la ficha es gratis. Contestar, sin permanencia.</h2>
+        <h2 className="mt-1 text-2xl md:text-4xl font-black leading-tight">Un plan al mes, sin permanencia</h2>
         <div className="mt-6 grid md:grid-cols-2 gap-4 max-w-3xl">
           {(['starter', 'business'] as const).map(id => (
             <div key={id} className="rounded-2xl p-5" style={{ background: id === 'starter' ? '#FFF3C4' : '#FFFDF7', border: '2px solid rgba(212,175,55,0.6)' }}>
@@ -383,7 +383,7 @@ const ParaDjs = () => {
       <section className="py-12 text-center px-5" style={{ background: 'linear-gradient(160deg,#FFE27A 0%,#FFF3C4 100%)' }}>
         <h2 className="text-2xl md:text-4xl font-black leading-tight max-w-xl mx-auto">Tu próxima fiesta puede estar buscando DJ ahora mismo</h2>
         <Link to={href} onClick={cta('cierre')} className="mt-6 inline-flex items-center gap-2 rounded-full px-7 py-4 text-base font-black shadow-md" style={{ background: '#5C4500', color: '#FFF3C4' }}>
-          Crear mi ficha gratis <ArrowRight className="w-5 h-5" />
+          Crear mi ficha <ArrowRight className="w-5 h-5" />
         </Link>
         <p className="mt-3 text-xs" style={{ color: 'rgba(0,0,0,0.6)' }}>Madrid y Barcelona · todos los estilos · sin permanencia</p>
       </section>
@@ -391,7 +391,7 @@ const ParaDjs = () => {
       {/* Botón fijo en móvil */}
       <div className="md:hidden fixed bottom-0 inset-x-0 z-40 p-3" style={{ background: 'rgba(255,253,247,0.96)', borderTop: '1px solid rgba(212,175,55,0.4)', backdropFilter: 'blur(6px)' }}>
         <Link to={href} onClick={cta('fijo_movil')} className="flex items-center justify-center gap-2 rounded-full py-3.5 text-base font-black" style={{ background: '#D4AF37', color: '#111' }}>
-          Crear mi ficha gratis <ArrowRight className="w-5 h-5" />
+          Crear mi ficha <ArrowRight className="w-5 h-5" />
         </Link>
       </div>
     </div>
