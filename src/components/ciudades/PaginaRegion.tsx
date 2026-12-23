@@ -1,4 +1,4 @@
-// Páginas de DJ por región: Andalucía y Valencia (22 dic 2026), Barcelona (23 dic 2026), con el molde de Ibiza: portada con foto
+// Páginas de DJ por región: Andalucía y Valencia (22 dic 2026), Barcelona y Madrid (23 dic 2026), con el molde de Ibiza: portada con foto
 // del sitio, tira de fotos que se mueve, color propio y banda final. Fotos reales de
 // Wikimedia Commons con licencia libre; el crédito tiene que verse siempre.
 import { ArrowRight, Camera, MapPin, Music, PartyPopper, Speaker, Truck, UtensilsCrossed, Users, Volume2, type LucideIcon } from 'lucide-react';
@@ -20,6 +20,7 @@ export const TEMA_REGION: Record<string, Tema> = {
   cadiz: { fondo: degradado('#E2F7F6', '#FFF6E3'), ola: '#E2F7F6', fuerte: '#0F5F66', etiqueta: '#0E7490', suave: '#C2ECEA' },
   huelva: { fondo: degradado('#FFF0DE', '#EAF6FB'), ola: '#FFF0DE', fuerte: '#8A3B0C', etiqueta: '#B45309', suave: '#FFDDB5' },
   barcelona: { fondo: degradado('#E6EEFF', '#FFF1EA'), ola: '#E6EEFF', fuerte: '#1E3A8A', etiqueta: '#C81E4A', suave: '#CFDDFF' },
+  madrid: { fondo: degradado('#EFE8FF', '#FFF0E2'), ola: '#EFE8FF', fuerte: '#4C1D95', etiqueta: '#C2255C', suave: '#DDD0FF' },
   valencia: { fondo: degradado('#FFEFDC', '#E6F4FB'), ola: '#FFEFDC', fuerte: '#9A3412', etiqueta: '#C2410C', suave: '#FFD9B0' },
 };
 
@@ -50,22 +51,22 @@ function Credito({ foto, className = '' }: { foto: Foto; className?: string }) {
   );
 }
 
-export function PortadaRegion({ slug, titulo, lema }: { slug: string; titulo: string; lema: string }) {
+// `baja` (Madrid): debajo va «¿Qué celebras?» y sus botones tienen que verse en el móvil sin bajar.
+export function PortadaRegion({ slug, titulo, lema, baja = false }: { slug: string; titulo: string; lema: string; baja?: boolean }) {
   const tema = TEMA_REGION[slug];
   const foto = FOTOS_REGION[slug].portada;
   return (
-    <header className="relative overflow-hidden h-[400px] sm:h-[520px]" style={{ background: tema.fuerte }}>
-      <style>{CSS}</style>
-      <img src={`${RUTA}${foto.f}.jpg`} alt={foto.sitio} className="an-foto absolute inset-0 w-full h-full object-cover" />
+    <header className={`relative overflow-hidden ${baja ? 'h-[220px] sm:h-[380px]' : 'h-[400px] sm:h-[520px]'}`} style={{ background: tema.fuerte }}>
+      <img src={`${RUTA}${foto.f}.jpg`} alt={foto.sitio} className="an-foto absolute inset-0 w-full h-full object-cover" style={baja ? { objectPosition: '50% 18%' } : undefined} />
       <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(20,10,0,.05) 25%, rgba(20,10,0,.74) 100%)' }} />
       <div aria-hidden="true" className="absolute right-5 top-6 flex gap-3">
         {['#FFD84D', '#FF4F81', '#FFFFFF'].map((c, i) => (
           <span key={c} className="an-lunar block w-5 h-5 sm:w-7 sm:h-7 rounded-full" style={{ background: c, animationDelay: `${i * .35}s` }} />
         ))}
       </div>
-      <div className="absolute inset-x-0 bottom-16 max-w-5xl mx-auto px-4 sm:px-6">
+      <div className={`absolute inset-x-0 ${baja ? 'bottom-12 sm:bottom-16' : 'bottom-16'} max-w-5xl mx-auto px-4 sm:px-6`}>
         <p className="inline-block text-sm font-black px-3 py-1 rounded-full mb-3 -rotate-2" style={{ background: tema.etiqueta, color: '#fff' }}>{lema}</p>
-        <h1 className="text-4xl sm:text-6xl font-black tracking-tight leading-[1.05]" style={{ ...titular, color: '#fff', textShadow: '0 2px 18px rgba(20,10,0,.6)' }}>{titulo}</h1>
+        <h1 className={`${baja ? 'text-3xl' : 'text-4xl'} sm:text-6xl font-black tracking-tight leading-[1.05]`} style={{ ...titular, color: '#fff', textShadow: '0 2px 18px rgba(20,10,0,.6)' }}>{titulo}</h1>
       </div>
       <Credito foto={foto} className="absolute right-3 bottom-10 text-white" />
       <svg aria-hidden="true" viewBox="0 0 2400 80" preserveAspectRatio="none" className="an-ola absolute -bottom-px left-0 w-[200%] h-9" fill={tema.ola}><path d={OLA} /></svg>
@@ -79,6 +80,7 @@ export function TiraRegion({ slug }: { slug: string }) {
   // Cada mitad del bucle repite las fotos para llenar pantallas anchas; solo la primera serie se lee y lleva crédito.
   return (
     <section aria-label="Fotos del sitio" className="an-marco overflow-hidden py-6">
+      <style>{CSS}</style>
       <div className="an-tira flex w-max">
         {[0, 1, 2, 3].map(vuelta => fotos.map((p, i) => (
           <figure key={`${vuelta}-${p.f}`} aria-hidden={vuelta > 0} className="w-64 sm:w-80 shrink-0 mr-4 p-2 rounded-2xl bg-white"

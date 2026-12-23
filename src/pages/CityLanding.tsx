@@ -1157,10 +1157,10 @@ export default function CityLanding() {
         </nav>
 
         {esIbiza && <PortadaIbiza titulo={h1} />}
-        {deRegion && <PortadaRegion slug={cityData.slug} titulo={h1} lema={deRegion.lema} />}
+        {deRegion && <PortadaRegion slug={cityData.slug} titulo={h1} lema={deRegion.lema} baja={entradaAnuncio} />}
         {conFoto && !entradaAnuncio && <PortadaFiesta>{h1}</PortadaFiesta>}
 
-        <section className={`max-w-5xl mx-auto px-4 sm:px-6 ${esIbiza ? 'pt-4 pb-6' : deRegion ? 'pt-6 pb-10' : entradaAnuncio ? 'pb-10' : conFoto ? 'relative z-10 -mt-5 pb-12 sm:pb-16' : 'pt-10 sm:pt-14 pb-12 sm:pb-16'}`}>
+        <section className={`max-w-5xl mx-auto px-4 sm:px-6 ${esIbiza ? 'pt-4 pb-6' : entradaAnuncio ? 'pb-10' : deRegion ? 'pt-6 pb-10' : conFoto ? 'relative z-10 -mt-5 pb-12 sm:pb-16' : 'pt-10 sm:pt-14 pb-12 sm:pb-16'}`}>
           {!esIbiza && !conFoto && !deRegion && (<>
           <div className="flex items-center gap-2 mb-4">
             <MapPin size={14} style={{ color: '#8B6A00' }} />
@@ -1171,7 +1171,7 @@ export default function CityLanding() {
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">{h1}</h1>
           </>)}
           {!conFoto && intro}
-          {entradaAnuncio && <EntradaAnuncio ciudad={cityData.ciudad} djs={professionals} titulo={ads ? undefined : h1} onElegir={ev => { setEventoAnuncio(ev); setPedir(true); }} />}
+          {entradaAnuncio && <EntradaAnuncio ciudad={cityData.ciudad} djs={professionals} onElegir={ev => { setEventoAnuncio(ev); setPedir(true); }} />}
           {entradaAnuncio && !ads && <div className="mt-8">{intro}</div>}
           {completa && !entradaAnuncio && (
             <div className="mb-3">

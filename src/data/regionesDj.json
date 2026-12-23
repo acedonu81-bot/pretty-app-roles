@@ -164,6 +164,33 @@
           ]
         }
       }
+    },
+    {
+      "nombre": "Madrid y alrededores",
+      "todas": ["Madrid", "Toledo", "Guadalajara"],
+      "enlaces": [
+        { "slug": "alcorcon", "ciudad": "Alcorcón" },
+        { "slug": "toledo", "ciudad": "Toledo" },
+        { "slug": "guadalajara", "ciudad": "Guadalajara" }
+      ],
+      "paginas": {
+        "madrid": {
+          "ciudad": "Madrid",
+          "cambio": "2026-12-23",
+          "cerca": ["Toledo", "Guadalajara"],
+          "titulo": "Contratar DJ en Madrid: precios, fotos y sesiones reales",
+          "desc": "DJs y discos móviles de Madrid con foto, precio por hora y las sesiones que suben ellos mismos. Para cumpleaños, fiestas, bodas y empresas. Pedirlo es gratis.",
+          "intro": "Elige DJ en Madrid para tu cumpleaños, fiesta privada o boda, también si es en Alcalá, Alcorcón, Getafe o la sierra. Mira su foto, su precio por hora y las sesiones que suben ellos mismos. Dices tu fecha, pedirlo es gratis y habláis por el chat de XPEAK.",
+          "lema": "Del piso a la azotea",
+          "tituloPropio": "Una fiesta en Madrid tiene sus cosas",
+          "propio": [
+            { "t": "En un piso, mira la hora", "d": "Con los vecinos al lado, mejor empezar por la tarde y bajar el volumen por la noche. Di los metros y la planta para que el DJ lleve el equipo justo." },
+            { "t": "Azoteas y terrazas", "d": "Pregunta si hay ascensor, un enchufe cerca y un plan por si llueve. Mira también hasta qué hora te dejan poner música." },
+            { "t": "Aparcar en el centro", "d": "El DJ llega cargado con el equipo. Dile si puede parar en la puerta o dónde hay un parking cerca, y montará a tiempo." },
+            { "t": "Fincas y casas de la sierra", "d": "Pregunta si el desplazamiento va incluido y hasta qué hora deja la finca poner música." }
+          ]
+        }
+      }
     }
   ]
 }

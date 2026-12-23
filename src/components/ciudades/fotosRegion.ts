@@ -67,6 +67,16 @@ const CIUDADES: Record<string, FotosCiudad> = {
     ],
     cierre: { f: "barcelona/barcelona-cierre", sitio: "Atardecer en el Moll de la Fusta, Barcelona", autor: "Enric", lic: "CC BY-SA 4.0", pag: "006_Moll_de_la_Fusta_(Barcelona).jpg" },
   },
+  madrid: {
+    portada: { f: "madrid/madrid-portada", sitio: "Edificio Metrópolis al atardecer, Madrid", autor: "Armando545", lic: "CC BY-SA 4.0", pag: "Atardecer_en_Madrid_2.jpg" },
+    tira: [
+      { f: "madrid/madrid-1", sitio: "Cibeles de noche", autor: "ajay_suresh", lic: "CC BY 2.0", pag: "Cybele_Palace_(Palacio_de_Cibeles)_-_Night_(52142126561).jpg" },
+      { f: "madrid/madrid-2", sitio: "Barcas en el Retiro", autor: "Carlos Delgado", lic: "CC BY-SA 4.0", pag: "Estanque_del_Parque_del_Retiro_-_01.jpg" },
+      { f: "madrid/madrid-3", sitio: "Las Tablas y las Cuatro Torres", autor: "Alberto de Francisco", lic: "CC BY 2.0", pag: "Anochecer_en_Las_Tablas_(17654810741).jpg" },
+      { f: "madrid/madrid-4", sitio: "Puerta de Alcalá", autor: "Benjamín Núñez González", lic: "CC BY-SA 4.0", pag: "Puerta_de_Alcalá_por_la_noche,_madrid,_España,_2016_05.jpg" },
+    ],
+    cierre: { f: "madrid/madrid-cierre", sitio: "La Gran Vía desde el Círculo de Bellas Artes, Madrid", autor: "Felipe Gabaldón", lic: "CC BY 2.0", pag: "Vista_de_Madrid_desde_el_Círculo_de_Bellas_Artes_02.jpg" },
+  },
   valencia: {
     portada: { f: "valencia/valencia-portada", sitio: "Plaza de la Virgen al anochecer, Valencia", autor: "Mihael Grmek", lic: "CC BY-SA 3.0", pag: "Valencia_-_Plaza_de_la_Virgen_01.jpg" },
     tira: [

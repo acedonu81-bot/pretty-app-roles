@@ -1,6 +1,6 @@
 import datos from '@/data/regionesDj.json';
 
-// Páginas de DJ por región (22 dic 2026: Andalucía y Valencia; 23 dic: Barcelona). Cada ciudad enseña primero
+// Páginas de DJ por región (22 dic 2026: Andalucía y Valencia; 23 dic: Barcelona y Madrid). Cada ciudad enseña primero
 // a sus DJs y después a los de las ciudades a menos de 150 km, porque el reparto ya les manda
 // a ellos esas solicitudes (RADIO_MAX_KM en _shared/repartoCercania.ts). Nada de DJs
 // que no recibirían la petición. Los textos y las ciudades viven en data/regionesDj.json,
