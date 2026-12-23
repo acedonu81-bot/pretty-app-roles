@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { cargarRuta, vueltaAnimada } from '@/lib/rutas';
 import { seAbrioDesde, viajarAArticulo, volverDeArticulo } from '@/lib/viajeArticulo';
-import { cargarFicha, puedeViajar, recuperarSitio, viajarAFicha } from '@/lib/viajeFicha';
+import { cargarFicha, puedeViajar, recuperarSitio, viajarAFicha, viajeEnCurso } from '@/lib/viajeFicha';
 import '@/lib/viajeArticulo.css';
 
 const enlaceAFicha = (e: Event) =>
@@ -40,6 +40,8 @@ export default function ViajeFicha() {
       const a = ficha ?? enlaceAArticulo(e);
       if (!a || a.hash || a.hasAttribute('download') || (a.target && a.target !== '_self')) return;
       if (document.getElementById('ssr-snapshot')) return;
+      // Doble toque: ya se está abriendo; sin esto el segundo recargaba la página entera.
+      if (viajeEnCurso()) { e.preventDefault(); return; }
       const ir = (ruta: string) => { navigate(ruta); };
       const viaja = ficha ? viajarAFicha(a, ir)
         : a.dataset.articulo !== undefined ? viajarAArticulo(a, ir)
