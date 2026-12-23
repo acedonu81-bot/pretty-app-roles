@@ -34,7 +34,7 @@ function haceCuanto(iso: string): string {
 }
 
 // 23 dic 2026 (Daniel): la solicitud u oferta más reciente, si es de las últimas 48 h, va
-// la primera, con el aro de otro color, y se queda 5 s más que las demás.
+// la primera, con un aro verde por fuera del banner y la etiqueta NUEVA, y se queda 5 s más que las demás.
 const CADA_MS = 5000;
 const NUEVA_MS = 10_000;
 
@@ -96,9 +96,8 @@ const Xpeaky = ({ frase, rota, turno }: { frase: string; rota: boolean; turno: n
   );
 };
 
-// Aro dibujado a mano; en la novedad, verde en vez de rosa.
-const Aro = ({ texto, nueva }: { texto: string; nueva: boolean }) => (
-  <span className={`mov-aro${nueva ? ' mov-aro-nueva' : ''}`}>
+const Aro = ({ texto }: { texto: string }) => (
+  <span className="mov-aro">
     {texto}
     <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
       <path d="M178 12C140-2 40 0 12 18-8 36 30 57 108 56c70-1 100-18 84-36C182 8 130 3 70 7" />
@@ -108,6 +107,10 @@ const Aro = ({ texto, nueva }: { texto: string; nueva: boolean }) => (
 
 const CSS = `
 .mov-banner{position:relative;display:flex;align-items:center;gap:16px;background:#024aee;color:#fff;border-radius:20px;padding:14px 16px 14px 26px;min-height:148px;overflow:hidden}
+.mov-banner{transition:box-shadow .9s ease}
+.mov-banner-nueva{box-shadow:0 0 0 3px #F4ECDD,0 0 0 5px #6FBF9B,0 10px 30px -12px rgba(63,143,110,.45)}
+.mov-nueva{display:flex;align-items:center;gap:7px;margin-bottom:2px;color:#B5E8CF;font-size:11px;font-weight:700;letter-spacing:.2em;line-height:1.4}
+.mov-nueva i{width:6px;height:6px;border-radius:50%;background:#8EDDB6}
 .mov-lista{flex:1;min-width:0}
 .mov-fila{display:block;color:inherit;border-radius:10px}
 .mov-fila:focus-visible{outline:3px solid #FFD84D;outline-offset:3px}
@@ -116,7 +119,6 @@ const CSS = `
 .mov-aro{position:relative;display:inline-block;font:italic 400 33px/1 'Instrument Serif',serif;color:#FFD84D;padding:2px 13px;margin:0 2px;white-space:nowrap}
 .mov-aro svg{position:absolute;left:-4px;top:-4px;width:calc(100% + 8px);height:calc(100% + 8px);overflow:visible}
 .mov-aro path{fill:none;stroke:#FF6FA5;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:700;animation:movTraza .9s .35s ease-out backwards}
-.mov-aro.mov-aro-nueva path{stroke:#4ADE80;stroke-width:4.5}
 .mov-pie{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px;font-size:13px;font-weight:600}
 .mov-boton{background:#fff;color:#024aee;border-radius:999px;padding:7px 17px;font-size:14px;font-weight:800}
 .mov-punto{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;margin-right:8px}
@@ -225,21 +227,20 @@ const MovimientoReciente = () => {
 
   const contenido = (
     <>
+      {esNueva && <span className="mov-nueva"><i aria-hidden="true" />NUEVA</span>}
       <span className="mov-titular" title={f.detalle?.quien}>
         {f.tipo === 'solicitud' ? (
           <>
             {quienBusca(f.lugar, f.creado)}{' '}
-            {esNueva && !evento
-              ? <Aro texto={servicioCorto(f.servicio)} nueva />
-              : <span className="mov-marca">{servicioCorto(f.servicio)}</span>}
+            <span className="mov-marca">{servicioCorto(f.servicio)}</span>
             {evento && (
               <>
                 {` para ${articulo(evento)} `}
-                <Aro texto={evento} nueva={esNueva} />
+                <Aro texto={evento} />
               </>
             )}
           </>
-        ) : esNueva ? <>{titulo('oferta', f.creado)} de organizador: <Aro texto={servicio} nueva />{lugar}</> : texto}
+        ) : texto}
       </span>
       <span className="mov-pie">
         {clicable && <span className="mov-boton">Ver qué piden</span>}
@@ -261,12 +262,12 @@ const MovimientoReciente = () => {
           Ver todo →
         </Link>
       </div>
-      <div className="mov-banner" style={{ '--mov-dura': `${dura}ms` } as CSSProperties}>
+      <div className={`mov-banner${esNueva ? ' mov-banner-nueva' : ''}`} style={{ '--mov-dura': `${dura}ms` } as CSSProperties}>
         <ul className="mov-lista">
           <li key={`${f.tipo}-${f.creado}-${actual}`} className={filas.length > 1 ? 'mov-pasa' : undefined}>
             {clicable ? (
               <Link to="/dashboard?view=movimiento" onClick={() => { void logEvent('cta_click', location.pathname, 'movimiento ver_que_piden'); }}
-                className="mov-fila" aria-label={`Ver qué piden: ${texto}`}>
+                className="mov-fila" aria-label={`${esNueva ? 'Nueva. ' : ''}Ver qué piden: ${texto}`}>
                 {contenido}
               </Link>
             ) : (

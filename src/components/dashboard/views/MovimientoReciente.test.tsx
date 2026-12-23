@@ -18,7 +18,7 @@ describe('MovimientoReciente', () => {
 
   it('una sola fila, Ver qué piden y Ver todo llevan a la página (los datos ya vienen recortados)', async () => {
     render(<MemoryRouter><MovimientoReciente /></MemoryRouter>);
-    expect(await screen.findByRole('link', { name: 'Ver qué piden: Alguien en Benicassim busca DJ para una boda' })).toBeTruthy();
+    expect(await screen.findByRole('link', { name: 'Nueva. Ver qué piden: Alguien en Benicassim busca DJ para una boda' })).toBeTruthy();
     expect(screen.getByText('¡Que se casan! ¿Quién pone la música?')).toBeTruthy();
     expect(document.querySelectorAll('section li')).toHaveLength(1);
     expect(screen.queryByText(/Cliente y DJ ya están hablando/)).toBeNull();
@@ -78,12 +78,14 @@ describe('la novedad (23 dic 2026: va la primera, con el aro verde y 10 s)', () 
     vi.useFakeTimers();
     render(<MemoryRouter><MovimientoReciente /></MemoryRouter>);
     await act(async () => { await vi.advanceTimersByTimeAsync(0); });
-    expect(document.querySelector('.mov-aro.mov-aro-nueva')?.textContent).toContain('boda');
+    expect(document.querySelector('.mov-banner.mov-banner-nueva')).toBeTruthy();
+    expect(screen.getByText('NUEVA')).toBeTruthy();
     act(() => { vi.advanceTimersByTime(9900); });
     expect(screen.getByText(/Benicassim/)).toBeTruthy();
     act(() => { vi.advanceTimersByTime(200); });
     expect(screen.getByText(/Cliente y DJ ya están hablando/)).toBeTruthy();
-    expect(document.querySelector('.mov-aro-nueva')).toBeNull();
+    expect(document.querySelector('.mov-banner-nueva')).toBeNull();
+    expect(screen.queryByText('NUEVA')).toBeNull();
     act(() => { vi.advanceTimersByTime(5000); });
     expect(screen.getByText(/Benicassim/)).toBeTruthy();
     vi.useRealTimers();
