@@ -94,7 +94,9 @@ export async function registrarPushNativo(userId: string): Promise<boolean> {
       auth: 'native',
     }, { onConflict: 'endpoint' });
     // Sin fila guardada no llega ningún aviso: no se puede decir que están activos.
-    if (error) return false;
+    // Puede ser que el móvil siga a nombre de otra cuenta: se da de baja para que
+    // no reciba los avisos de esa persona.
+    if (error) { await PushNotifications.unregister().catch(() => {}); return false; }
     try { localStorage.setItem(CLAVE_TOKEN, JSON.stringify({ endpoint: plataforma + token, userId })); } catch { /* sin almacenamiento */ }
 
     return true;
