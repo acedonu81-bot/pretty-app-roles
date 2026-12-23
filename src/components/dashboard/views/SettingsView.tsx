@@ -217,7 +217,8 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
   const [paisesViaje, setPaisesViaje] = useState<string[]>([]);
 
   // Notification prefs — backed by localStorage + Web Push
-  const [pushEnabled, setPushEnabled] = useState(() => esAppNativa() ? pushNativoActivo() : isPushSubscribed());
+  const [pushEnabled, setPushEnabled] = useState(() => !esAppNativa() && isPushSubscribed());
+  useEffect(() => { if (esAppNativa()) setPushEnabled(pushNativoActivo(user?.id)); }, [user?.id]);
   const [notifMessages, setNotifMessages] = useState(() => localStorage.getItem('xpeak_notif_messages') !== 'false');
   const [notifFlash, setNotifFlash] = useState(() => localStorage.getItem('xpeak_notif_flash') !== 'false');
   const [notifTopWeekend, setNotifTopWeekend] = useState(() => localStorage.getItem('xpeak_notif_topweekend') !== 'false');

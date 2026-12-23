@@ -29,8 +29,12 @@ const PREFIJO = {
 } as const;
 
 const CLAVE_TOKEN = 'xpeak_push_nativo';
-/** Este aparato ya tiene los avisos encendidos (el token se guarda para poder borrarlo luego). */
-export const pushNativoActivo = () => { try { return !!localStorage.getItem(CLAVE_TOKEN); } catch { return false; } };
+type Registro = { endpoint: string; userId: string };
+const leerRegistro = (): Registro | null => {
+  try { return JSON.parse(localStorage.getItem(CLAVE_TOKEN) ?? 'null'); } catch { return null; }
+};
+/** ¿Los avisos de este aparato son de esta cuenta? El token se guarda con su dueño. */
+export const pushNativoActivo = (userId?: string) => !!userId && leerRegistro()?.userId === userId;
 
 export const esAppNativa = () => Capacitor.isNativePlatform();
 
@@ -91,7 +95,7 @@ export async function registrarPushNativo(userId: string): Promise<boolean> {
     }, { onConflict: 'endpoint' });
     // Sin fila guardada no llega ningún aviso: no se puede decir que están activos.
     if (error) return false;
-    try { localStorage.setItem(CLAVE_TOKEN, plataforma + token); } catch { /* sin almacenamiento */ }
+    try { localStorage.setItem(CLAVE_TOKEN, JSON.stringify({ endpoint: plataforma + token, userId })); } catch { /* sin almacenamiento */ }
 
     return true;
   } catch {
@@ -121,6 +125,11 @@ export async function escucharPushNativo(onAbrir?: (ruta: string) => void) {
   try {
     const { PushNotifications } = await import('@capacitor/push-notifications');
 
+    // Sesión caducada o cerrada por otra vía: el móvil deja de recibir igualmente.
+    supabase.auth.onAuthStateChange((evento) => {
+      if (evento === 'SIGNED_OUT' && leerRegistro()) setTimeout(() => { void desregistrarPushNativo(); }, 0);
+    });
+
     // App en primer plano: iOS no muestra el aviso solo, así que sin este
     // listener la notificación se pierde en silencio.
     await PushNotifications.addListener('pushNotificationReceived', () => {
@@ -136,14 +145,28 @@ export async function escucharPushNativo(onAbrir?: (ruta: string) => void) {
   }
 }
 
-/** Quita el registro de este dispositivo (al desactivar avisos o cerrar sesión). */
+/**
+ * Quita el registro de este dispositivo (al desactivar avisos o cerrar sesión).
+ *
+ * Al cerrar sesión hay que llamarla ANTES de supabase.auth.signOut(): borrar la
+ * fila necesita la sesión. Sin esto el móvil seguía recibiendo los mensajes de
+ * quien salió. `unregister` va siempre, aunque falle el borrado: sin él, el
+ * iPhone seguiría aceptando avisos.
+ */
 export async function desregistrarPushNativo(): Promise<void> {
   if (!esAppNativa()) return;
+  const guardado = leerRegistro();
+  try { localStorage.removeItem(CLAVE_TOKEN); } catch { /* sin almacenamiento */ }
   try {
-    const endpoint = localStorage.getItem(CLAVE_TOKEN);
-    localStorage.removeItem(CLAVE_TOKEN);
-    if (endpoint) await supabase.from('push_subscriptions').delete().eq('endpoint', endpoint);
     const { PushNotifications } = await import('@capacitor/push-notifications');
     await PushNotifications.unregister();
-  } catch { /* sin efecto */ }
+  } catch { /* plugin no disponible */ }
+  if (!guardado) return;
+  try {
+    // Con tope: sin cobertura no se puede dejar a nadie sin cerrar sesión.
+    await Promise.race([
+      supabase.from('push_subscriptions').delete().eq('endpoint', guardado.endpoint),
+      new Promise(r => setTimeout(r, 4000)),
+    ]);
+  } catch { /* la fila se limpia sola cuando Apple dice que ya no vale */ }
 }

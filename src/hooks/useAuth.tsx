@@ -1,3 +1,4 @@
+import { isNative } from '@/lib/capacitor';
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import type { Session, User } from '@supabase/supabase-js';
@@ -39,6 +40,8 @@ export const useAuth = () => {
   const signOut = async () => {
     // Sin sesión no hay nada pendiente: fuera el número del icono de la app.
     if ('clearAppBadge' in navigator) navigator.clearAppBadge().catch(() => {});
+    // Antes de salir: borrar el registro de avisos necesita la sesión.
+    if (isNative) await import('@/lib/pushNative').then(m => m.desregistrarPushNativo()).catch(() => {});
     await supabase.auth.signOut();
   };
 
