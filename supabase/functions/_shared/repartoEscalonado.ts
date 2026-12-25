@@ -40,7 +40,10 @@ export function planReparto(elegidos: Elegido[], activo: boolean, tope = MAX_ACT
   const titulares = elegidos.slice(0, tope);
   if (!activo) return { ahora: titulares.map(e => e.user_id), diferidos: [], suplentes: [] };
   // Con tope reducido también hay suplentes (25 dic 2026): el relevo respeta el tope.
-  const suplentes = elegidos.slice(tope, tope + MAX_SUPLENTES).map(e => e.user_id);
+  // Sin confirmar, el total queda en el doble del tope: cada suplente es un correo más
+  // que puede provocar quien escriba una dirección ajena.
+  const maxSuplentes = tope < MAX_ACTIVOS ? tope : MAX_SUPLENTES;
+  const suplentes = elegidos.slice(tope, tope + maxSuplentes).map(e => e.user_id);
   const premium = titulares.filter(e => e.premium);
   if (!premium.length) return { ahora: titulares.map(e => e.user_id), diferidos: [], suplentes };
   return {

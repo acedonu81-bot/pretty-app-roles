@@ -33,6 +33,7 @@ describe('planReparto sin confirmar el correo', () => {
   it('como mucho 3 a la vez y los demás de suplentes', () => {
     const todos = [e('P', true), e('a'), e('b'), e('c'), e('d'), e('s1')];
     expect(planReparto(todos, true, MAX_SIN_CONFIRMAR)).toEqual({ ahora: ['P'], diferidos: ['a', 'b'], suplentes: ['c', 'd', 's1'] });
+    expect(planReparto([...todos, e('s2')], true, MAX_SIN_CONFIRMAR).suplentes).toEqual(['c', 'd', 's1']);
     expect(planReparto(todos, false, MAX_SIN_CONFIRMAR)).toEqual({ ahora: ['P', 'a', 'b'], diferidos: [], suplentes: [] });
   });
 
@@ -41,9 +42,10 @@ describe('planReparto sin confirmar el correo', () => {
     expect(p).toEqual({ ahora: ['P1', 'P2'], diferidos: ['a'], suplentes: ['b'] });
   });
 
-  it('como mucho 10 suplentes', () => {
+  it('como mucho 3 suplentes: nunca más de 6 profesionales por un correo sin confirmar', () => {
     const muchos = Array.from({ length: 20 }, (_, i) => e(`x${i}`));
-    expect(planReparto(muchos, true, MAX_SIN_CONFIRMAR).suplentes).toHaveLength(10);
+    expect(planReparto(muchos, true, MAX_SIN_CONFIRMAR).suplentes).toHaveLength(3);
+    expect(planReparto(muchos, true).suplentes).toHaveLength(10);
   });
 });
 
