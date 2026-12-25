@@ -808,6 +808,7 @@ const descCompleta = (ciudad: string) => esMadrid(ciudad)
   ? 'DJs y discos móviles de Madrid con foto, precio por hora y las sesiones que suben ellos mismos. Para cumpleaños, fiestas, bodas y empresas. Pedirlo es gratis.'
   : `DJs en ${ciudad} con su precio por hora, estilos y fotos. Pide presupuesto para ${paraQue(ciudad)}.`;
 
+const esRegion = (lugar: string) => lugar === 'Andalucía' || lugar === 'Galicia';
 function faqsCompletas(ciudad: string, st: EstadPrecio | null, ambito = ciudad) {
   return [
     {
@@ -831,16 +832,16 @@ function faqsCompletas(ciudad: string, st: EstadPrecio | null, ambito = ciudad) 
       a: 'Para bodas y sábados de mayo a octubre, cuanto antes: los DJs más pedidos se llenan con meses. Para un cumpleaños o una fiesta entre semana suele bastar con una o dos semanas. Si es para ya, pídelo por XPEAK y se avisa al momento a los DJs de la zona.',
     },
     {
-      q: ciudad === 'Andalucía' ? '¿Los DJs se desplazan a otras provincias de Andalucía?' : `¿Los DJs se desplazan fuera de ${ciudad} capital?`,
+      q: esRegion(ciudad) ? `¿Los DJs se desplazan a otras provincias de ${ciudad}?` : `¿Los DJs se desplazan fuera de ${ciudad}${ciudad === 'Vigo' || ciudad.startsWith('Santiago') ? '' : ' capital'}?`,
       a: ciudad === 'Madrid'
         ? `Muchos trabajan en toda la Comunidad: Alcalá de Henares, Torrejón, Getafe, Móstoles, Alcobendas… Pregunta si el desplazamiento va aparte, sobre todo si el evento es lejos o en una finca.`
-        : ciudad === 'Andalucía'
+        : esRegion(ciudad)
         ? 'Depende de cada DJ y de la fecha. Di en qué ciudad es y te contestan los que puedan ir. Pregunta si el desplazamiento va aparte.'
         : `Depende de cada DJ: algunos se mueven por los alrededores y otros solo por la ciudad. Pregunta si el desplazamiento va aparte, sobre todo si el evento es lejos o en una finca.`,
     },
     {
       q: `¿Cómo contrato un DJ en ${ciudad} con XPEAK?`,
-      a: `Pulsa «Pide DJ en ${ciudad}», di la fecha y la ciudad y déjanos tu email. Se lo mandamos a los DJs ${ambito === ciudad && ciudad !== 'Andalucía' ? `de ${ciudad}` : 'que están cerca'} y, cuando uno dice que sí, habláis por el chat de XPEAK. Pedirlo no cuesta nada.`,
+      a: `Pulsa «Pide DJ en ${ciudad}», di la fecha y la ciudad y déjanos tu email. Se lo mandamos a los DJs ${ambito === ciudad && !esRegion(ciudad) ? `de ${ciudad}` : 'que están cerca'} y, cuando uno dice que sí, habláis por el chat de XPEAK. Pedirlo no cuesta nada.`,
     },
   ];
 }

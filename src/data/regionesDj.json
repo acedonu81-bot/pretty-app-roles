@@ -191,6 +191,172 @@
           ]
         }
       }
+    },
+    {
+      "nombre": "Galicia",
+      "todas": [
+        "A Coruña",
+        "Ourense",
+        "Vigo",
+        "Santiago de Compostela",
+        "Pontevedra",
+        "Lugo",
+        "Ferrol"
+      ],
+      "enlaces": [],
+      "paginas": {
+        "galicia": {
+          "ciudad": "Galicia",
+          "cambio": "2026-12-25",
+          "cerca": [],
+          "titulo": "Contratar DJ en Galicia: bodas, cumpleaños y fiestas",
+          "desc": "DJs de A Coruña y Ourense que también reciben fiestas de Vigo, Santiago, Pontevedra y Lugo. Mira quiénes son, di tu fecha y pide presupuesto gratis.",
+          "intro": "DJs de A Coruña y Ourense con foto y estilos. Di dónde y cuándo es tu boda, cumpleaños o fiesta: se lo mandamos a los que están cerca, también si es en Vigo, Santiago, Pontevedra o Lugo, y te contestan los que puedan ir. Pedirlo es gratis.",
+          "lema": "De la romería a la playa",
+          "tituloPropio": "Lo que cambia al montar una fiesta en Galicia",
+          "propio": [
+            {
+              "t": "Ten un plan por si llueve",
+              "d": "Aunque sea julio. Si es al aire libre, mira dónde se puede montar a cubierto y díselo al DJ: el equipo no puede mojarse."
+            },
+            {
+              "t": "Bodas en pazos y casas rurales",
+              "d": "Pregunta hasta qué hora dejan poner música y si hay enchufes cerca de la pista. Muchas casas tienen vecinos más cerca de lo que parece."
+            },
+            {
+              "t": "En verano hay fiesta en cada pueblo",
+              "d": "Entre julio y septiembre coinciden muchas verbenas y bodas. Para un sábado de esos meses, pide con tiempo."
+            },
+            {
+              "t": "El viaje se habla antes",
+              "d": "De A Coruña a Vigo u Ourense hay más de una hora y media de coche. Pregunta si el desplazamiento va incluido y a qué hora puede montar."
+            }
+          ],
+          "regional": true
+        },
+        "coruna": {
+          "ciudad": "A Coruña",
+          "cambio": "2026-12-25",
+          "cerca": [
+            "Ourense"
+          ],
+          "titulo": "Contratar DJ en A Coruña para bodas, cumpleaños y fiestas",
+          "desc": "DJs de A Coruña para tu boda, cumpleaños o fiesta, también en Ferrol, Oleiros o Betanzos. Mira quiénes son, di tu fecha y te contestan los que puedan ir.",
+          "intro": "¿Buscas DJ en A Coruña, Oleiros, Arteixo, Betanzos o Ferrol? Tu petición les llega a los DJs de A Coruña y a los de Ourense. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "Noche de San Juan todo el año",
+          "tituloPropio": "Una fiesta en A Coruña tiene sus cosas",
+          "propio": [
+            {
+              "t": "San Juan se pide con meses",
+              "d": "La noche del 23 de junio la ciudad se va a las hogueras de Riazor y el Orzán. Si tu fiesta es esa noche, cierra el DJ pronto y confirma por dónde se llega."
+            },
+            {
+              "t": "El viento también cuenta",
+              "d": "En una terraza o cerca del mar, el sonido se va y las luces se mueven. Dile al DJ si el sitio está resguardado."
+            },
+            {
+              "t": "Pisos y locales del centro",
+              "d": "Con vecinos al lado, mejor empezar pronto. Di los metros, la planta y si hay ascensor para que lleve el equipo justo."
+            },
+            {
+              "t": "Bodas en As Mariñas",
+              "d": "En Bergondo, Sada u Oleiros hay fincas y pazos. Pregunta si el desplazamiento va incluido y hasta qué hora hay música."
+            }
+          ]
+        },
+        "vigo": {
+          "ciudad": "Vigo",
+          "cambio": "2026-12-25",
+          "cerca": [
+            "Ourense",
+            "A Coruña"
+          ],
+          "titulo": "Contratar DJ en Vigo para bodas, cumpleaños y fiestas",
+          "desc": "DJ para tu boda, cumpleaños o fiesta en Vigo y las Rías Baixas. Tu petición llega a los DJs de Ourense y A Coruña y te contestan los que puedan ir.",
+          "intro": "¿Buscas DJ en Vigo, Nigrán, Baiona, Cangas o Pontevedra? Tu petición les llega a los DJs de Ourense y A Coruña, y te contestan los que puedan ir a tu fecha. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "Luces, ría y fiesta",
+          "tituloPropio": "Una fiesta en Vigo tiene sus cosas",
+          "propio": [
+            {
+              "t": "En Navidad, cuenta con el atasco",
+              "d": "Con las luces encendidas el centro se llena, sobre todo los fines de semana. Queda antes con el DJ y dile dónde puede descargar."
+            },
+            {
+              "t": "Cuestas y calles estrechas",
+              "d": "Avisa de si el coche llega hasta la puerta. Subir altavoces por el Casco Vello lleva su tiempo."
+            },
+            {
+              "t": "Bodas en las Rías Baixas",
+              "d": "Entre Baiona, Cangas y O Salnés, los sábados de verano se piden pronto. Pregunta a la finca hasta qué hora hay música."
+            },
+            {
+              "t": "El DJ viene de fuera",
+              "d": "Todavía no tenemos DJs con base en Vigo. Pregunta por el desplazamiento y por la hora a la que puede llegar a montar."
+            }
+          ]
+        },
+        "santiago": {
+          "ciudad": "Santiago de Compostela",
+          "cambio": "2026-12-25",
+          "cerca": [
+            "A Coruña",
+            "Ourense"
+          ],
+          "titulo": "Contratar DJ en Santiago de Compostela: bodas y fiestas",
+          "desc": "DJ para tu boda, cumpleaños o graduación en Santiago de Compostela. Tu petición llega a los DJs de A Coruña y Ourense. Pedir presupuesto es gratis.",
+          "intro": "¿Buscas DJ en Santiago, Ames, Teo o Lalín? Tu petición les llega a los DJs de A Coruña y Ourense, y te contestan los que puedan ir a tu fecha. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "Donde acaba el Camino, empieza la fiesta",
+          "tituloPropio": "Una fiesta en Santiago tiene sus cosas",
+          "propio": [
+            {
+              "t": "El Apóstol, en julio",
+              "d": "En torno al 25 de julio la ciudad está de fiesta y llena de gente. Si tu celebración cae esos días, pide con tiempo."
+            },
+            {
+              "t": "El casco histórico es de piedra y a pie",
+              "d": "A muchas calles no llega el coche. Dile al DJ dónde puede parar a descargar y a qué hora."
+            },
+            {
+              "t": "Graduaciones y fiestas de estudiantes",
+              "d": "Es ciudad universitaria y mayo y junio vienen cargados. Junta fecha, número de gente y local antes de pedir."
+            },
+            {
+              "t": "El DJ viene de fuera",
+              "d": "Todavía no tenemos DJs con base en Santiago. Pregunta por el desplazamiento y por la hora a la que puede llegar a montar."
+            }
+          ]
+        },
+        "ourense": {
+          "ciudad": "Ourense",
+          "cambio": "2026-12-25",
+          "cerca": [
+            "A Coruña"
+          ],
+          "titulo": "Contratar DJ en Ourense para bodas, cumpleaños y fiestas",
+          "desc": "DJ en Ourense para tu boda, cumpleaños o fiesta, también en O Carballiño, Allariz o Verín. Mira quién es, di tu fecha y te contestan los que puedan ir.",
+          "intro": "¿Buscas DJ en Ourense, O Carballiño, Allariz, Celanova o Verín? Tu petición les llega al DJ de Ourense y a los de A Coruña. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "Termas, vino y verbena",
+          "tituloPropio": "Una fiesta en Ourense tiene sus cosas",
+          "propio": [
+            {
+              "t": "En Entroido, pide pronto",
+              "d": "El carnaval se vive en toda la provincia. Si tu fiesta cae esos días, cierra el DJ con tiempo."
+            },
+            {
+              "t": "En verano aprieta el calor",
+              "d": "Ourense es de los sitios más calurosos de Galicia. Mejor empezar el baile cuando baja el sol y buscar sombra para el equipo."
+            },
+            {
+              "t": "Bodegas del Ribeiro y la Ribeira Sacra",
+              "d": "Hay carreteras estrechas y con curvas. Manda la ubicación exacta y pregunta si el viaje va incluido."
+            },
+            {
+              "t": "Si el DJ viene de A Coruña",
+              "d": "Es más de hora y media de coche. Pregunta a qué hora puede llegar a montar."
+            }
+          ]
+        }
+      }
     }
   ]
 }

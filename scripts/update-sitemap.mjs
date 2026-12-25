@@ -251,7 +251,7 @@ function staticUrls(today, indexableCities, cityContentDates) {
     // Castilla-La Mancha
     'toledo','albacete','cuenca','guadalajara','talavera',
     // Andalucía resto
-    'andalucia','huelva','jaen','almeria','cadiz','jerez','marbella','estepona','fuengirola','torremolinos','benalmadena',
+    'andalucia','galicia','huelva','jaen','almeria','cadiz','jerez','marbella','estepona','fuengirola','torremolinos','benalmadena',
     // Aragón resto
     'huesca','teruel',
     // Cataluña resto

@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { profileHasRole, paginaRegion, djsDeRegion, djsDePagina, regionIndexable } from './city-inventory.mjs';
+import { profileHasRole, PAGINAS_REGION, paginaRegion, djsDeRegion, djsDePagina, regionIndexable } from './city-inventory.mjs';
 
 // Copia de PHOTO_GATE_EXCEPTIONS (src/lib/constants.ts): perfiles sin foto que se publican igual.
 const PHOTO_GATE_EXCEPTIONS = [];
@@ -231,7 +231,10 @@ for (const catSlug of routedCitySlugs) {
     dynamicCount++;
   }
 }
-routes.push({ routePath: '/contratar-dj/andalucia', file: 'CityLanding.tsx', routePattern: '/contratar-dj/:ciudad' });
+// Páginas de región entera (Andalucía, Galicia): no son una ciudad de CITIES.
+for (const [slug, pag] of Object.entries(PAGINAS_REGION)) {
+  if (pag.regional) routes.push({ routePath: `/contratar-dj/${slug}`, file: 'CityLanding.tsx', routePattern: '/contratar-dj/:ciudad' });
+}
 console.log(`  → ${dynamicCount} rutas ciudad/categoría dinámicas añadidas al prerender de contenido`);
 
 // Rutas de ocasión /:ocasion/contratar-:rol → OccasionLanding. Se leen de

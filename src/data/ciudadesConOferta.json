@@ -22,7 +22,9 @@
   ["toledo", "Toledo"],
   ["cadiz", "Cádiz"],
   ["cordoba", "Córdoba"],
-  ["huelva", "Huelva"]
+  ["huelva", "Huelva"],
+  ["santiago", "Santiago de Compostela"],
+  ["vigo", "Vigo"]
  ],
  "camareros": [
   ["madrid", "Madrid"],

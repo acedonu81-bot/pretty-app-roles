@@ -1,4 +1,4 @@
-// Páginas de DJ por región: Andalucía y Valencia (22 dic 2026), Barcelona y Madrid (23 dic 2026), con el molde de Ibiza: portada con foto
+// Páginas de DJ por región: Andalucía y Valencia (22 dic 2026), Barcelona y Madrid (23 dic 2026), Galicia (25 dic 2026), con el molde de Ibiza: portada con foto
 // del sitio, tira de fotos que se mueve, color propio y banda final. Fotos reales de
 // Wikimedia Commons con licencia libre; el crédito tiene que verse siempre.
 import { ArrowRight, Camera, MapPin, Music, PartyPopper, Speaker, Truck, UtensilsCrossed, Users, Volume2, type LucideIcon } from 'lucide-react';
@@ -21,6 +21,11 @@ export const TEMA_REGION: Record<string, Tema> = {
   huelva: { fondo: degradado('#FFF0DE', '#EAF6FB'), ola: '#FFF0DE', fuerte: '#8A3B0C', etiqueta: '#B45309', suave: '#FFDDB5' },
   barcelona: { fondo: degradado('#E6EEFF', '#FFF1EA'), ola: '#E6EEFF', fuerte: '#1E3A8A', etiqueta: '#C81E4A', suave: '#CFDDFF' },
   madrid: { fondo: degradado('#EFE8FF', '#FFF0E2'), ola: '#EFE8FF', fuerte: '#4C1D95', etiqueta: '#C2255C', suave: '#DDD0FF' },
+  galicia: { fondo: degradado('#E3F4F1', '#EAF1FF'), ola: '#E3F4F1', fuerte: '#0B4F6C', etiqueta: '#0F766E', suave: '#C6E9E3' },
+  coruna: { fondo: degradado('#E5F2FF', '#FFF1E3'), ola: '#E5F2FF', fuerte: '#0C4A7A', etiqueta: '#B4410E', suave: '#CBE4FB' },
+  vigo: { fondo: degradado('#FFEDE2', '#E4F3FA'), ola: '#FFEDE2', fuerte: '#9A2C0B', etiqueta: '#BE2A4B', suave: '#FFD5BF' },
+  santiago: { fondo: degradado('#FBF1DC', '#EAF4EC'), ola: '#FBF1DC', fuerte: '#7A4A06', etiqueta: '#A84A0A', suave: '#F5DFB3' },
+  ourense: { fondo: degradado('#F6EAF6', '#EAF6EC'), ola: '#F6EAF6', fuerte: '#6B1F5C', etiqueta: '#8E2A6B', suave: '#E9CDE8' },
   valencia: { fondo: degradado('#FFEFDC', '#E6F4FB'), ola: '#FFEFDC', fuerte: '#9A3412', etiqueta: '#C2410C', suave: '#FFD9B0' },
 };
 
