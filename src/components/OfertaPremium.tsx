@@ -23,7 +23,7 @@ const OfertaPremium = ({ onElegir, abriendo = false, fundador = false, className
     <section aria-label="Oferta de Premium" className={`rounded-[1.75rem] p-5 md:p-7 text-center ${className}`}
       style={{ background: 'linear-gradient(135deg,#FFFDF7 0%,#EFF6FF 55%,#DBEAFE 100%)', border: '2px solid #60A5FA', boxShadow: '0 30px 60px -26px rgba(30,58,138,.55)' }}>
       <p className="text-[11px] font-extrabold uppercase tracking-widest" style={{ color: '#1d4ed8' }}>{fundador ? 'Para ti, que eres fundador' : 'Oferta de bienvenida'}</p>
-      <h3 className="mt-1 text-2xl md:text-3xl font-black leading-tight" style={{ color: '#0b1f44' }}>Premium 2 meses por 6,99 €</h3>
+      <h3 className="mt-1 text-2xl md:text-3xl font-black leading-tight" style={{ color: '#0b1f44' }}>Premium 2 meses <span className="whitespace-nowrap">por 6,99 €</span></h3>
       <p className="mt-1 text-sm font-semibold" style={{ color: '#1e3a6e' }}>Después 14,99 €/mes. Cancela cuando quieras{fundador ? ' y sigues con tu Profesional de fundador' : ''}.</p>
       <p className="mt-4 flex items-center justify-center gap-1.5 text-xs font-bold" style={{ color: '#1e3a6e' }}>
         <Timer size={14} /> La oferta termina en
