@@ -616,6 +616,8 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
       professional_user_id: c.user_id, professional_name: c.display_name, professional_role: c.role,
       tipo: c.tipo, orden: c.orden, escaparate: c.escaparate, enviar_en: c.tipo === 'diferido' ? enviarEn : null,
       fila: { ...base, event_description: descripcion },
+      // El relevo no puede pasar de este número de profesionales a la vez.
+      tope: sinConfirmar ? MAX_SIN_CONFIRMAR : MAX_ACTIVOS,
     })));
     // Sin cola el reparto sigue funcionando (solo el Premium): el admin lo ve en su aviso.
     if (errCola) console.error('[particular-solicitud] cola:', errCola);

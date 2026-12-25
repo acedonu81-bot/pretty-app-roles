@@ -27,17 +27,23 @@ describe('planReparto', () => {
   });
 });
 
-// 14 dic 2026: sin confirmar el correo, la solicitud va como mucho a 3 y sin relevos.
+// 14 dic 2026: sin confirmar el correo, la solicitud va como mucho a 3.
+// 25 dic 2026: con suplentes, para que un "no" o el silencio no dejen al cliente con menos.
 describe('planReparto sin confirmar el correo', () => {
-  it('como mucho 3 y sin suplentes', () => {
+  it('como mucho 3 a la vez y los demás de suplentes', () => {
     const todos = [e('P', true), e('a'), e('b'), e('c'), e('d'), e('s1')];
-    expect(planReparto(todos, true, MAX_SIN_CONFIRMAR)).toEqual({ ahora: ['P'], diferidos: ['a', 'b'], suplentes: [] });
+    expect(planReparto(todos, true, MAX_SIN_CONFIRMAR)).toEqual({ ahora: ['P'], diferidos: ['a', 'b'], suplentes: ['c', 'd', 's1'] });
     expect(planReparto(todos, false, MAX_SIN_CONFIRMAR)).toEqual({ ahora: ['P', 'a', 'b'], diferidos: [], suplentes: [] });
   });
 
   it('el Premium sigue yendo primero y solo él al momento', () => {
     const p = planReparto([e('P1', true), e('P2', true), e('a'), e('b')], true, MAX_SIN_CONFIRMAR);
-    expect(p).toEqual({ ahora: ['P1', 'P2'], diferidos: ['a'], suplentes: [] });
+    expect(p).toEqual({ ahora: ['P1', 'P2'], diferidos: ['a'], suplentes: ['b'] });
+  });
+
+  it('como mucho 10 suplentes', () => {
+    const muchos = Array.from({ length: 20 }, (_, i) => e(`x${i}`));
+    expect(planReparto(muchos, true, MAX_SIN_CONFIRMAR).suplentes).toHaveLength(10);
   });
 });
 
@@ -93,6 +99,24 @@ describe('decidirRelevo', () => {
     expect(decidirRelevo(estado(f, { contesto: true })).entran).toBe(0);
     expect(decidirRelevo(estado(f, { cerrada: true })).entran).toBe(0);
     expect(decidirRelevo(estado(f, { ahora: T0 + FIN_RELEVOS_MS + 1 })).entran).toBe(0);
+  });
+});
+
+describe('decidirRelevo con tope de 3 (sin confirmar el correo)', () => {
+  it('el hueco de un "no" lo llena uno, no hasta 5', () => {
+    const r = decidirRelevo(estado([fila('1', 'disponible'), fila('2', 'rejected'), fila('3', 'pending')],
+      { tope: MAX_SIN_CONFIRMAR, ahora: T0 + 20 * 60_000 }));
+    expect(r).toEqual({ relevar: [], entran: 1 });
+  });
+
+  it('a las 2 h de silencio entra otro en su lugar', () => {
+    const r = decidirRelevo(estado([fila('1', 'disponible'), fila('2', 'disponible'), fila('3', 'pending')], { tope: MAX_SIN_CONFIRMAR }));
+    expect(r).toEqual({ relevar: ['3'], entran: 1 });
+  });
+
+  it('con 3 que han dicho que sí no entra nadie más', () => {
+    const r = decidirRelevo(estado([fila('1', 'disponible'), fila('2', 'disponible'), fila('3', 'disponible')], { tope: MAX_SIN_CONFIRMAR }));
+    expect(r).toMatchObject({ relevar: [], entran: 0 });
   });
 });
 

@@ -39,8 +39,8 @@ export interface Plan {
 export function planReparto(elegidos: Elegido[], activo: boolean, tope = MAX_ACTIVOS): Plan {
   const titulares = elegidos.slice(0, tope);
   if (!activo) return { ahora: titulares.map(e => e.user_id), diferidos: [], suplentes: [] };
-  // Con tope reducido no hay suplentes: el relevo lo ampliaría.
-  const suplentes = tope < MAX_ACTIVOS ? [] : elegidos.slice(MAX_ACTIVOS, MAX_ACTIVOS + MAX_SUPLENTES).map(e => e.user_id);
+  // Con tope reducido también hay suplentes (25 dic 2026): el relevo respeta el tope.
+  const suplentes = elegidos.slice(tope, tope + MAX_SUPLENTES).map(e => e.user_id);
   const premium = titulares.filter(e => e.premium);
   if (!premium.length) return { ahora: titulares.map(e => e.user_id), diferidos: [], suplentes };
   return {
@@ -65,6 +65,7 @@ export interface EstadoSolicitud {
   cerrada: boolean;        // "ya lo tengo resuelto" o acuerdo cerrado
   diferidosPendientes: number; // los que esperan detrás del Premium o acaban de entrar
   quedanSuplentes: number;
+  tope?: number;            // cuántos pueden contestar a la vez (3 sin confirmar el correo)
 }
 
 export type Relevo = { relevar: string[]; entran: number } | { relevar: []; entran: 0; motivo: string };
@@ -84,7 +85,7 @@ export function decidirRelevo(e: EstadoSolicitud): Relevo {
   const caducadas = conPro.filter(f => f.status === 'pending' && e.ahora - new Date(f.created_at).getTime() >= PLAZO_RELEVO_MS);
   const vivas = conPro.filter(f => f.status === 'pending' || f.status === 'disponible').length;
   // Huecos libres (alguien dijo que no) contando los que van detrás del Premium.
-  const libres = Math.max(0, MAX_ACTIVOS - vivas - e.diferidosPendientes);
+  const libres = Math.max(0, (e.tope ?? MAX_ACTIVOS) - vivas - e.diferidosPendientes);
   const porLibres = Math.min(libres, e.quedanSuplentes);
   // Al que no contesta solo se le quita si hay quien le sustituya: mejor tarde
   // que dejar al cliente con menos opciones.
