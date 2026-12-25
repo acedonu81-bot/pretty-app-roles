@@ -9,7 +9,7 @@ export const PROVINCIAS = [
   { nombre: 'A Coruña', media: 574, min: 284, max: 900, href: `${BODAS}/a-coruna`, color: '#0891B2' },
 ];
 const TOPE = 1900;
-const euros = (n: number) => `${n.toLocaleString('es-ES', { useGrouping: 'always' } as Intl.NumberFormatOptions)} €`;
+const euros = (n: number) => `${String(n).replace(/\B(?=(\d{3})+$)/g, '.')} €`;
 
 export function GraficoProvincias() {
   return (
