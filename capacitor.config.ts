@@ -8,7 +8,10 @@ const config: CapacitorConfig = {
     androidScheme: 'https',
   },
   ios: {
-    contentInset: 'automatic',
+    // 'never': las franjas del reloj y de la rayita las reserva solo el CSS
+    // (env(safe-area-inset-*)). Con 'automatic' iOS las reservaba además por su
+    // cuenta y salían franjas negras y huecos dobles (25 dic 2026).
+    contentInset: 'never',
     backgroundColor: '#080808',
     preferredContentMode: 'mobile',
   },

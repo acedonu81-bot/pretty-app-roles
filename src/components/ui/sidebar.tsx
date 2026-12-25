@@ -168,6 +168,9 @@ const Sidebar = React.forwardRef<
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
+              // El cajón ocupa toda la altura: sin esto el reloj pisa el logo.
+              paddingTop: "env(safe-area-inset-top)",
+              paddingBottom: "env(safe-area-inset-bottom)",
             } as React.CSSProperties
           }
           side={side}

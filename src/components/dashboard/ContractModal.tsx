@@ -761,6 +761,7 @@ con renuncia expresa a cualquier otro fuero que pudiera corresponder.</p>
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-4 overflow-y-auto"
+      style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top))' }}
       onClick={onClose}>
       <div className="absolute inset-0" style={{ background: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(10px)' }} />
       <div className="relative w-full max-w-xl my-4 rounded-2xl flex flex-col"
