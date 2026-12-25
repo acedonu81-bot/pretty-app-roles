@@ -27,11 +27,11 @@
 - Dos invitados responden desde el mismo móvil o el mismo nombre desde dos: cada navegador tiene una respuesta y la puede cambiar.
 
 ## Tareas
-- [ ] **1. Base de datos.** `supabase/migrations/20261226100000_invitaciones.sql`. Tablas `servicios_evento`, `invitaciones`, `compras_evento`, `invitacion_respuestas`, `evento_frecuencia`; funciones `evento_activar_compra(p_sesion, p_pago, p_centimos, p_moneda)`, `evento_devolver_compra(p_pago, p_devuelto)`, `invitacion_responder(...)`, `evento_frecuencia_ok(p_clave, p_max, p_minutos)`, `panel_invitaciones(p_dias)`, y `invitacion_paso` en `log_analytics_event`. Prueba: Postgres local, con `anon` y `authenticated` sin acceso.
-- [ ] **2. Reglas.** `supabase/functions/_shared/invitacionReglas.ts` y su test: `calcular(servicios, extras, pagado)`, `validarDatos(datos, hoy)`, `validarRespuesta(r)`, `frase(datos)`, `fechaBorrado(fecha, extras)`, `csvInvitados(respuestas)`, `calendario(datos, url)`.
-- [ ] **3. Servidor.** `_shared/invitacionFirma.ts`, `_shared/invitacionServidor.ts`, funciones `invitacion-compra`, `-publica`, `-panel`, `-limpieza`; `stripe-webhook`, `admin-cobros` y `send-email`.
-- [ ] **4. Plantillas.** `src/invitaciones/plantillas/<id>.ts`, una por diseño, y `Portada.tsx`. Tipografías en `public/fonts/inv/`.
-- [ ] **5. Venta.** Portada, creador, pago y condiciones, con rutas y prerender detrás del interruptor.
-- [ ] **6. Privada.** `invitacion.html`, invitado, panel y vuelta del pago; `api/invitacion.js` y `vercel.json`.
-- [ ] **7. Oferta tras la solicitud, medición y vista en Admin.**
-- [ ] **8. Entorno local y recorrido completo.** `scripts/invitaciones-local/`: Postgres, PostgREST, funciones reales y un Stripe simulado. Recorrido en navegador a 360, 390 y 1280 px.
+- [x] **1. Base de datos.** `supabase/migrations/20261226100000_invitaciones.sql`. Tablas `servicios_evento`, `invitaciones`, `compras_evento`, `invitacion_respuestas`, `evento_frecuencia`; funciones `evento_activar_compra(p_sesion, p_pago, p_centimos, p_moneda)`, `evento_devolver_compra(p_pago, p_devuelto)`, `invitacion_responder(...)`, `evento_frecuencia_ok(p_clave, p_max, p_minutos)`, `panel_invitaciones(p_dias)`, y `invitacion_paso` en `log_analytics_event`. Prueba: Postgres local, con `anon` y `authenticated` sin acceso.
+- [x] **2. Reglas.** `supabase/functions/_shared/invitacionReglas.ts` y su test: `calcular(servicios, extras, pagado)`, `validarDatos(datos, hoy)`, `validarRespuesta(r)`, `frase(datos)`, `fechaBorrado(fecha, extras)`, `csvInvitados(respuestas)`, `calendario(datos, url)`.
+- [x] **3. Servidor.** `_shared/invitacionFirma.ts`, `_shared/invitacionServidor.ts`, funciones `invitacion-compra`, `-publica`, `-panel`, `-limpieza`; `stripe-webhook`, `admin-cobros` y `send-email`.
+- [x] **4. Plantillas.** `src/invitaciones/plantillas/<id>.ts`, una por diseño, y `Portada.tsx`. Tipografías en `public/fonts/inv/`.
+- [x] **5. Venta.** Portada, creador, pago y condiciones, con rutas y prerender detrás del interruptor.
+- [x] **6. Privada.** `invitacion.html`, invitado, panel y vuelta del pago; `api/invitacion.js` y `vercel.json`.
+- [x] **7. Oferta tras la solicitud, medición y vista en Admin.**
+- [x] **8. Entorno local y recorrido completo.** `scripts/invitaciones-local/`: Postgres, PostgREST, funciones reales y un Stripe simulado. Recorrido en navegador a 360, 390 y 1280 px.
