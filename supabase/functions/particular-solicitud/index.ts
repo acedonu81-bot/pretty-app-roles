@@ -4,7 +4,7 @@ import { ocultarContacto } from '../_shared/ocultarContacto.ts';
 import { comprobarEmail } from '../_shared/comprobarEmail.ts';
 import { leerEstilos, nivelEstilo, VARIADA } from '../_shared/musicaSolicitud.ts';
 import { claveLugar,elegirDestinatarios, esDeLaZona, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, type Coords } from '../_shared/repartoCercania.ts';
-import { firmarAcceso } from '../_shared/accesoParticular.ts';
+import { firmarAcceso, firmarRespuesta } from '../_shared/accesoParticular.ts';
 import { MAX_ACTIVOS, MAX_SIN_CONFIRMAR, MAX_SUPLENTES, VENTAJA_PREMIUM_MS, planReparto } from '../_shared/repartoEscalonado.ts';
 
 const cors = {
@@ -645,7 +645,10 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
   const reparto_redes = [...destinatarios.map(p => redesPorUsuario.get(p.user_id) ?? null),
     ...cola.filter(c => c.tipo === 'diferido').map(() => null)];
   const whatsapp = d.canal === 'whatsapp' && telefono ? telefono : undefined;
-  const envios: Promise<unknown>[] = [enviar('flash_booking', { ...payload, reparto, reparto_redes, whatsapp }), enviar('flash_booking_confirm', payload)];
+  // "Cancelar mi solicitud" del correo de confirmación (25 dic 2026). Al cancelar solo cuenta
+  // quién firma; el segundo dato es obligatorio en la firma y no se usa.
+  const cancelar_t = userId ? await firmarRespuesta(userId, destinatarios[0]?.user_id ?? userId) : null;
+  const envios: Promise<unknown>[] = [enviar('flash_booking', { ...payload, reparto, reparto_redes, whatsapp }), enviar('flash_booking_confirm', { ...payload, cancelar_t })];
   // Faltan fecha o lugar (o el lugar es basura): le pedimos los datos por email
   // para que los profesionales puedan contestar con precio.
   if (faltan || location.length < 3) {
