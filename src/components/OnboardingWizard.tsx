@@ -15,7 +15,7 @@ import NightlifeSelect from '@/components/ui/NightlifeSelect';
 import { sanitizeInput } from '@/lib/contentFilter';
 import { logAsistente, resumenAsistente } from '@/lib/asistenteAlta';
 import { normalizarInstagram, esUsuarioInstagram } from '@/lib/instagramUsuario';
-import { ciudadInicial } from '@/lib/ciudadAsistente';
+import { ciudadInicial, ciudadReal } from '@/lib/ciudadAsistente';
 import { cobrosActivos, iniciarPago } from '@/lib/pagos';
 import { restanteOferta } from '@/lib/ofertaPremium';
 import { altaEntraPagando, telefonoValido, zonaDePago } from '@/lib/altaDePago';
@@ -352,6 +352,8 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
   const [customCity, setCustomCity] = useState(ciudadGuardada.customCity);
   const isOtherCity = city === 'Otra ciudad';
   const effectiveCity = isOtherCity ? customCity.trim() : city;
+  // En el paso 0 solo se exige a quien ya tiene un oficio elegido.
+  const ciudadObligatoria = !!selectedRole && selectedRole !== 'empresario';
   const [hourlyRate, setHourlyRate] = useState('');
   // DJ o disco móvil de Madrid o Barcelona: entra pagando y deja su teléfono (16 y 20 dic 2026).
   const [telefono, setTelefono] = useState(profile.phone ?? '');
@@ -387,8 +389,8 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
   // Guardado al momento (17 nov 2026): Instagram y bio solo se guardaban al pulsar
   // "Guardar y continuar", que está bloqueado sin foto. De 38 altas con oficio y
   // sin foto, 0 tenían Instagram: quien lo escribía y se iba sin foto lo perdía
-  // y no quedaba ninguna vía para escribirle. Ciudad NO se guarda aquí: con foto
-  // y ciudad reales WizardGate (Dashboard) cierra el asistente de golpe.
+  // y no quedaba ninguna vía para escribirle. La ciudad, igual desde el 25 dic 2026:
+  // dos DJs eligieron Madrid, se fueron al ver los planes y quedaron como "España".
   const instagramGuardado = useRef(profile.instagram ?? '');
   const bioGuardada = useRef((profile.bio ?? '').trim());
   const guardarInstagram = async () => {
@@ -399,6 +401,16 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
     const ok = await profile.updateField({ instagram: instagramNormalizado });
     if (ok) logAsistente('instagram_ok');
     else instagramGuardado.current = '';
+  };
+  const ciudadEnBD = useRef(ciudadReal(profile.zone));
+  const guardarCiudad = async (elegida: string) => {
+    const c = ciudadReal(elegida);
+    if (!c || c === ciudadEnBD.current) return;
+    const antes = ciudadEnBD.current;
+    ciudadEnBD.current = c;
+    const ok = await profile.updateField({ zone: c });
+    if (ok) logAsistente('ciudad_ok');
+    else ciudadEnBD.current = antes;
   };
   const guardarBio = async () => {
     const texto = bio.trim();
@@ -830,7 +842,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                     <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>Tu ciudad</p>
                     <NightlifeSelect
                       value={city}
-                      onChange={setCity}
+                      onChange={c => { setCity(c); if (c !== 'Otra ciudad') void guardarCiudad(c); }}
                       options={WIZARD_CITIES.map(c => ({ value: c, label: c }))}
                       placeholder="Elige tu ciudad"
                     />
@@ -839,6 +851,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                         type="text"
                         value={customCity}
                         onChange={e => setCustomCity(e.target.value)}
+                        onBlur={() => void guardarCiudad(customCity)}
                         placeholder="Escribe tu ciudad"
                         maxLength={60}
                         className="w-full mt-2 px-3 py-2 rounded-lg text-[0.85rem]"
@@ -1103,9 +1116,10 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
               tapa todo el panel y solo el paso final del organizador tenía
               "Lo haré después"; quien no quería subir foto ahora no podía ni
               mirar el panel. El aviso de perfil incompleto sigue ahí. */}
-          {/* Sin salida para DJ y disco móvil de Madrid o Barcelona, ni mientras no hayan elegido
-              ciudad (16 dic 2026): quien entra está dispuesto a mostrar su trabajo. */}
-          {!entraPagando && !((selectedRole === 'dj' || selectedRole === 'disco-movil') && !effectiveCity) && (
+          {/* Sin salida para DJ y disco móvil de Madrid o Barcelona (16 dic 2026), ni para ningún
+              profesional mientras no elija ciudad (25 dic 2026, Daniel: sí o sí). El organizador
+              no la da aquí, y quien aún no tiene oficio puede salir. */}
+          {!entraPagando && (selectedRole === 'empresario' || (step === 0 && !ciudadObligatoria) || !!ciudadReal(effectiveCity)) && (
             <button type="button" onClick={markDone}
               className="w-full mt-1 min-h-[44px] text-sm font-semibold"
               style={{ color: '#4b5563' }}>
