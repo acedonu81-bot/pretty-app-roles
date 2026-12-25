@@ -12,7 +12,7 @@ const config: CapacitorConfig = {
     // (env(safe-area-inset-*)). Con 'automatic' iOS las reservaba además por su
     // cuenta y salían franjas negras y huecos dobles (25 dic 2026).
     contentInset: 'never',
-    backgroundColor: '#080808',
+    backgroundColor: '#ffffff',
     preferredContentMode: 'mobile',
   },
   android: {
@@ -32,9 +32,13 @@ const config: CapacitorConfig = {
       splashFullScreen: true,
       splashImmersive: true,
     },
+    // La app empieza DEBAJO de la barra del reloj (overlaysWebView: false):
+    // así ninguna pantalla puede meterse debajo de la hora. La franja es blanca
+    // con la hora en negro. Android lo cambia al arrancar (src/lib/capacitor.ts).
     StatusBar: {
-      style: 'Dark',
-      backgroundColor: '#080808',
+      overlaysWebView: false,
+      style: 'LIGHT' as never,
+      backgroundColor: '#ffffff',
     },
     Keyboard: {
       // 'body' no encogía el panel (mide la pantalla, no el body) y el teclado

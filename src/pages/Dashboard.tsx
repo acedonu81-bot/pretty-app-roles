@@ -938,7 +938,10 @@ const DashboardPanel = () => {
 
       {isMobile && (
         <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
-          <SheetContent side="left" className="p-0 w-[272px] max-w-[85vw] border-r-0" style={{ background: '#ffffff' }}>
+          {/* Este es el menú que se ve en el móvil. El relleno deja libres las
+              franjas del reloj y de la rayita; la X (absoluta) baja aparte. */}
+          <SheetContent side="left" className="p-0 w-[272px] max-w-[85vw] border-r-0 [&>button]:top-[calc(env(safe-area-inset-top)+1rem)]"
+            style={{ background: '#ffffff', paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
             {/* Radix exige un título accesible en todo DialogContent/SheetContent
                 para lectores de pantalla; el sidebar ya muestra "XPEAK" visualmente,
                 así que el título solo hace falta para accesibilidad, no visible. */}
