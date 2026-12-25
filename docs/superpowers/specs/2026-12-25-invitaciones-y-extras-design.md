@@ -1,6 +1,6 @@
 # Invitaciones y extras para eventos: diseño
 
-Fecha: 25 dic 2026. Estado: **pendiente de aprobación de Daniel**.
+Fecha: 25 dic 2026. Estado: **aprobado por Daniel el 25 dic 2026, sin lanzar**: se construye en local y no se publica hasta que él lo diga.
 Prototipo de referencia (solo aspecto y recorrido, no es código a reutilizar tal cual): `~/xpeak-invitaciones-prototipo/index.html`.
 
 Las decisiones marcadas **[Daniel]** las ha tomado él. Las marcadas **[propuesta]** son mías y puede cambiarlas al revisar.
