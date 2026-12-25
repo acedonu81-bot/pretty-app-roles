@@ -123,7 +123,7 @@ const telefonoValido = (t: string) => /^(\+?34)?[6-9]\d{8}$/.test(limpiaTelefono
 const FormTelefono = ({ origen }: { origen: string }) => {
   const [nombre, setNombre] = useState('');
   const [tel, setTel] = useState('');
-  const [ciudad, setCiudad] = useState<'Madrid' | 'Barcelona' | 'Otra'>('Madrid');
+  const [ciudad, setCiudad] = useState<'Madrid' | 'Barcelona' | 'Andalucía' | 'Otra'>('Madrid');
   const [ok, setOk] = useState(false);
   const [acepta, setAcepta] = useState(false);
   const [estado, setEstado] = useState<'idle' | 'enviando' | 'error'>('idle');
@@ -158,9 +158,10 @@ const FormTelefono = ({ origen }: { origen: string }) => {
         className={campo} style={borde} aria-label="Tu nombre o nombre artístico" />
       <input value={tel} onChange={e => setTel(e.target.value)} placeholder="Teléfono (WhatsApp)" type="tel" inputMode="tel" autoComplete="tel"
         className={campo} style={borde} aria-label="Teléfono" />
-      <select value={ciudad} onChange={e => setCiudad(e.target.value as 'Madrid' | 'Barcelona' | 'Otra')} className={campo} style={borde} aria-label="Ciudad">
+      <select value={ciudad} onChange={e => setCiudad(e.target.value as 'Madrid' | 'Barcelona' | 'Andalucía' | 'Otra')} className={campo} style={borde} aria-label="Ciudad">
         <option value="Madrid">Madrid</option>
         <option value="Barcelona">Barcelona</option>
+        <option value="Andalucía">Andalucía</option>
         <option value="Otra">Otra ciudad</option>
       </select>
       <label className="flex items-start gap-2 text-xs" style={{ color: 'rgba(0,0,0,0.7)' }}>
@@ -209,8 +210,8 @@ const ParaDjs = () => {
   return (
     <div style={{ background: '#FFFDF7', color: '#111' }} className="min-h-screen pb-24 md:pb-0">
       <Helmet>
-        <title>Recibe solicitudes de eventos como DJ en Madrid y Barcelona | XPEAK</title>
-        <meta name="description" content="Crea tu ficha de DJ, enseña tus sesiones y recibe solicitudes de cumpleaños, bodas y fiestas en Madrid y Barcelona. Sin permanencia." />
+        <title>Recibe solicitudes de eventos como DJ en Madrid, Barcelona y Andalucía | XPEAK</title>
+        <meta name="description" content="Crea tu ficha de DJ, enseña tus sesiones y recibe solicitudes de cumpleaños, bodas y fiestas en Madrid, Barcelona y Andalucía. Sin permanencia." />
         <meta name="robots" content="noindex,follow" />
       </Helmet>
       <style>{`
@@ -233,7 +234,7 @@ const ParaDjs = () => {
             <div className="pdj-eq flex gap-1 h-6 mb-4" aria-hidden><i /><i /><i /><i /><i /></div>
             <h1 className="text-[2rem] md:text-5xl font-black leading-[1.05]">
               Que te encuentren quienes buscan DJ en{' '}
-              <span style={{ background: 'linear-gradient(transparent 62%, rgba(212,175,55,0.55) 62%)' }}>Madrid y Barcelona</span>
+              <span style={{ background: 'linear-gradient(transparent 62%, rgba(212,175,55,0.55) 62%)' }}>Madrid, Barcelona y Andalucía</span>
             </h1>
             <p className="mt-4 text-base md:text-lg" style={{ color: 'rgba(0,0,0,0.7)' }}>
               Crea tu ficha, enseña tus sesiones y recibe solicitudes de cumpleaños, bodas y fiestas. Seas del estilo que seas.
@@ -385,7 +386,7 @@ const ParaDjs = () => {
         <Link to={href} onClick={cta('cierre')} className="mt-6 inline-flex items-center gap-2 rounded-full px-7 py-4 text-base font-black shadow-md" style={{ background: '#5C4500', color: '#FFF3C4' }}>
           Crear mi ficha <ArrowRight className="w-5 h-5" />
         </Link>
-        <p className="mt-3 text-xs" style={{ color: 'rgba(0,0,0,0.6)' }}>Madrid y Barcelona · todos los estilos · sin permanencia</p>
+        <p className="mt-3 text-xs" style={{ color: 'rgba(0,0,0,0.6)' }}>Madrid, Barcelona y Andalucía · todos los estilos · sin permanencia</p>
       </section>
 
       {/* Botón fijo en móvil */}
