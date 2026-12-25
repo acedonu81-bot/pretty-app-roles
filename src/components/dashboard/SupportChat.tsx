@@ -291,7 +291,7 @@ const KB: KBEntry[] = [
   {
     id: 'deleteaccount',
     patterns: [/eliminar.*cuenta|borrar.*cuenta|dar.*baja|darme.*baja|cerrar.*cuenta|dejar.*xpeak/i],
-    answer: 'Para eliminar tu cuenta permanentemente:\n\n1. Ve a **Ajustes** (menú lateral, abajo)\n2. Baja hasta la sección **"Zona de peligro"**\n3. ' + (isNative ? 'Escribe **BORRAR** y pulsa **"Borrar mi cuenta para siempre"**' : 'Pide el código por correo, escríbelo y pulsa **"Eliminar cuenta definitivamente"**') + '\n\n**Qué ocurre al eliminar:**\n• Tu perfil desaparece del directorio inmediatamente\n• Se borran tus mensajes, tus reseñas y los archivos que has subido\n• Es inmediato y no se puede deshacer\n\n**Antes de eliminar considera:**\n• Puedes desactivar la visibilidad del perfil temporalmente (Ajustes → Privacidad) sin borrar la cuenta',
+    answer: 'Para eliminar tu cuenta permanentemente:\n\n1. Ve a **Ajustes** (menú lateral, abajo)\n2. Entra en **"Ayuda y legal"** y abre **"Zona de peligro"**\n3. ' + (isNative ? 'Escribe **BORRAR** y pulsa **"Borrar mi cuenta para siempre"**' : 'Pide el código por correo, escríbelo y pulsa **"Eliminar cuenta definitivamente"**') + '\n\n**Qué ocurre al eliminar:**\n• Tu perfil desaparece del directorio inmediatamente\n• Se borran tus mensajes, tus reseñas y los archivos que has subido\n• Es inmediato y no se puede deshacer\n\n**Antes de eliminar considera:**\n• Puedes desactivar la visibilidad del perfil temporalmente (Ajustes → Privacidad) sin borrar la cuenta',
     followUps: ['¿Puedo reactivar la cuenta después?', '¿Qué pasa con mis estadísticas?'],
   },
 

@@ -13,7 +13,7 @@ export default function AvisoNecesitaOrganizador({ onClose }: { onClose: () => v
       <p className="text-sm mb-4" style={{ color: '#333' }}>
         Tu cuenta es de profesional. Añade un perfil de <strong>Empresa / Sala</strong> en Ajustes (tienes los dos a la vez, el tuyo y el de organizador) y podrás pedir DJs, camareros y más. Así los profesionales saben que la solicitud es real.
       </p>
-      <button type="button" onClick={() => { onClose(); navigate('/dashboard?view=settings'); }}
+      <button type="button" onClick={() => { onClose(); navigate('/dashboard?view=settings&seccion=privacidad'); }}
         className="inline-block px-6 py-2.5 rounded-xl text-sm font-black"
         style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000' }}>
         Crear mi perfil de organizador

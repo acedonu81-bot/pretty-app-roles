@@ -2,7 +2,7 @@ import { isIOS, isNative } from '@/lib/capacitor';
 import { COLUMNAS_FLASH, conContacto } from '@/lib/flashBookings';
 import { useState, useRef, useEffect } from 'react';
 import { compressImage, MAX_RAW_IMAGE_MB } from '@/lib/image';
-import { Camera, Bell, Shield, LogOut, ChevronRight, Trash2, AlertTriangle, Download, FileText, QrCode, Archive, BellOff, Users, Plus, Check, X, Scale, Cookie, UserX, LifeBuoy } from 'lucide-react';
+import { Camera, Bell, Shield, LogOut, ChevronRight, ChevronLeft, Trash2, AlertTriangle, Download, FileText, QrCode, Archive, BellOff, Users, Plus, Check, X, Scale, Cookie, UserX, LifeBuoy } from 'lucide-react';
 import NightlifeSelect from '@/components/ui/NightlifeSelect';
 import { toast } from 'sonner';
 import QRCode from 'qrcode';
@@ -201,10 +201,32 @@ const MultiProfileSection = () => {
   );
 };
 
+// Ajustes en cinco cuadros de color (25 dic 2026, elegido entre 3 opciones):
+// en una sola página larga no se encontraba nada.
+type Grupo = 'cuenta' | 'trabajo' | 'avisos' | 'privacidad' | 'ayuda';
+const GRUPOS: { id: Grupo; titulo: string; desc: string; Icono: typeof Bell; color: string; fondo: string; borde: string }[] = [
+  { id: 'cuenta', titulo: 'Mi cuenta', desc: 'Foto, nombre, correo, teléfono', Icono: Camera, color: '#8A6D0F', fondo: '#FBF4DF', borde: '#EFE2B6' },
+  { id: 'trabajo', titulo: 'Mi trabajo', desc: 'Ciudad, caché, desplazamiento, perfiles', Icono: Users, color: '#0F6F7F', fondo: '#E3F4F6', borde: '#C4E5EA' },
+  { id: 'avisos', titulo: 'Notificaciones', desc: 'Móvil, WhatsApp y correos', Icono: Bell, color: '#3D5BB5', fondo: '#EAEFFB', borde: '#D3DDF5' },
+  { id: 'privacidad', titulo: 'Privacidad', desc: 'Quién me ve y mis datos', Icono: Shield, color: '#2F7A4D', fondo: '#E8F5EC', borde: '#CDE8D6' },
+  { id: 'ayuda', titulo: 'Ayuda y legal', desc: 'Soporte, condiciones, borrar cuenta', Icono: LifeBuoy, color: '#6B6478', fondo: '#F1EFF5', borde: '#E0DCE8' },
+];
+// Enlaces que van directos a un grupo: ?view=settings&seccion=…
+const grupoDeEnlace = (): Grupo | null => {
+  const s = new URLSearchParams(window.location.search).get('seccion');
+  if (s === 'whatsapp') return 'avisos';
+  return GRUPOS.find(g => g.id === s)?.id ?? null;
+};
+
 const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) => {
   const { user, signOut } = useAuth();
   const profile = useProfile();
   const photoRef = useRef<HTMLInputElement>(null);
+
+  const [grupo, setGrupo] = useState<Grupo | null>(grupoDeEnlace);
+  const abierto = GRUPOS.find(g => g.id === grupo);
+  const en = (...g: Grupo[]) => (grupo && g.includes(grupo) ? '' : 'hidden');
+  const abrir = (g: Grupo | null) => { setGrupo(g); document.querySelector('main')?.scrollTo?.({ top: 0 }); };
 
   // Profile fields
   const [localName, setLocalName] = useState<string | null>(null);
@@ -965,10 +987,40 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
       </div>
 
 
-      {/* ── Profile section ── */}
-      <Section title="Cuenta y Perfil" icon={<Camera size={15} />}>
+      {!abierto && (
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
+          {GRUPOS.map(g => (
+            <button key={g.id} type="button" onClick={() => abrir(g.id)}
+              className="rounded-2xl p-4 text-left active:scale-95 transition-transform"
+              style={{ background: g.fondo, border: `1px solid ${g.borde}` }}>
+              <span className="w-9 h-9 rounded-xl bg-white flex items-center justify-center mb-3">
+                <g.Icono size={18} style={{ color: g.color }} />
+              </span>
+              <span className="block text-sm font-bold">{g.titulo}</span>
+              <span className="block text-xs mt-1 leading-snug" style={{ color: '#555' }}>{g.desc}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {abierto && (
+        <div className="mb-4">
+          <button type="button" onClick={() => abrir(null)} className="flex items-center gap-1 text-sm font-bold mb-2 py-1" style={{ color: '#555' }}>
+            <ChevronLeft size={16} /> Ajustes
+          </button>
+          <div className="rounded-2xl p-4 flex items-center gap-3" style={{ background: abierto.fondo, border: `1px solid ${abierto.borde}` }}>
+            <span className="w-9 h-9 rounded-xl bg-white flex items-center justify-center">
+              <abierto.Icono size={18} style={{ color: abierto.color }} />
+            </span>
+            <span className="text-base font-bold">{abierto.titulo}</span>
+          </div>
+        </div>
+      )}
+
+      {/* ── Profile section: repartida entre «Mi cuenta» y «Mi trabajo» ── */}
+      <div className={en('cuenta', 'trabajo')}>
+      <Section title={grupo === 'trabajo' ? 'Cómo trabajo' : 'Datos personales'} icon={<Camera size={15} />}>
         {/* Photo */}
-        <div className="flex items-center gap-4 mb-5">
+        <div className={`${en('cuenta')} flex items-center gap-4 mb-5`}>
           <div className="relative cursor-pointer group" onClick={() => photoRef.current?.click()}>
             <div className="w-16 h-16 rounded-xl overflow-hidden flex items-center justify-center text-xl font-bold"
               style={{ background: photoUrl ? undefined : 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000' }}>
@@ -987,11 +1039,11 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-          <div>
+          <div className={en('cuenta')}>
             <label className="block text-xs text-muted-foreground mb-1.5 font-medium">{isEmpresario ? 'Nombre de la empresa o sala' : 'Nombre artístico'}</label>
             <input type="text" value={displayName ?? ''} onChange={e => setLocalName(e.target.value)} className="nightlife-input text-base sm:text-sm" />
           </div>
-          <div>
+          <div className={en('cuenta')}>
             <label className="block text-xs text-muted-foreground mb-1.5 font-medium">Email</label>
             <input type="email" value={user?.email || ''} className="nightlife-input text-base sm:text-sm opacity-60" readOnly />
             {emailPendiente ? (
@@ -1037,20 +1089,20 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
               </div>
             )}
           </div>
-          <div>
+          <div className={en('trabajo')}>
             <label className="block text-xs text-muted-foreground mb-1.5 font-medium">Ubicación base</label>
             <input type="text" value={city} onChange={e => setLocalCity(e.target.value)} className="nightlife-input text-base sm:text-sm" />
           </div>
-          <div>
+          <div className={en('cuenta')}>
             <label className="block text-xs text-muted-foreground mb-1.5 font-medium">Teléfono</label>
             <input type="tel" value={localPhone ?? profile.phone ?? ''} onChange={e => setLocalPhone(e.target.value)} placeholder="+34 600 000 000" className="nightlife-input text-base sm:text-sm" />
           </div>
-          <div>
+          <div className={en('cuenta')}>
             <label className="block text-xs text-muted-foreground mb-1.5 font-medium">Fecha de cumpleaños</label>
             <input type="date" value={localBirthday ?? profile.birthday ?? ''} onChange={e => setLocalBirthday(e.target.value)} className="nightlife-input text-base sm:text-sm" />
           </div>
           {!isEmpresario && (
-          <div>
+          <div className={en('trabajo')}>
             <label className="block text-xs text-muted-foreground mb-1.5 font-medium" style={{ color: '#8A6D0F' }}>Caché base (€/hora)</label>
             <input type="number" value={rate ?? ''} onChange={e => setLocalRate(Number(e.target.value))} min={20} step={5} className="nightlife-input text-base sm:text-sm font-bold" style={{ color: '#8A6D0F' }} />
           </div>
@@ -1063,7 +1115,7 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
             distintas. Activarlo saca al perfil del directorio normal de DJs
             y lo mete en el directorio "Emergentes". */}
         {isDj && (
-          <div className="mb-4 p-4 rounded-xl" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.15)' }}>
+          <div className={`${en('trabajo')} mb-4 p-4 rounded-xl`} style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.15)' }}>
             <label className="block text-xs font-bold mb-1.5" style={{ color: '#8A6D0F' }}>¿Cómo te consideras?</label>
             <NightlifeSelect
               value={experienceLevel ?? 'profesional'}
@@ -1094,7 +1146,7 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
         )}
 
         {!isEmpresario && (
-          <div id="desplazamiento" className="mb-4 p-4 rounded-xl" style={{ background: '#E6F6F8', border: '1.5px solid #9BD5DD' }}>
+          <div id="desplazamiento" className={`${en('trabajo')} mb-4 p-4 rounded-xl`} style={{ background: '#E6F6F8', border: '1.5px solid #9BD5DD' }}>
             <p className="text-sm font-black mb-2" style={{ color: '#0B4F5E' }}>¿Te desplazas fuera de tu comunidad?</p>
             <div className="flex gap-2">
               {([[true, 'Sí, me desplazo'], [false, 'No']] as const).map(([valor, texto]) => (
@@ -1118,7 +1170,7 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
             los admins para decidir si abrir Francia/Italia/UK. De momento
             solo Europa. */}
         {isDj && (
-          <div className="mb-4 p-4 rounded-xl" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.15)' }}>
+          <div className={`${en('trabajo')} mb-4 p-4 rounded-xl`} style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.15)' }}>
             <label className="block text-xs font-bold mb-1.5" style={{ color: '#8A6D0F' }}>¿Viajarías a pinchar al extranjero?</label>
             <NightlifeSelect
               value={viajaria === null ? '' : viajaria ? 'si' : 'no'}
@@ -1168,7 +1220,7 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
             que decide él si quiere la etiqueta. Solo visible mientras es
             elegible (created_at < 180 días, ver newOnPlatform.ts). */}
         {eligibleForNewBadge && (
-          <div className="mb-4 p-4 rounded-xl" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.15)' }}>
+          <div className={`${en('trabajo')} mb-4 p-4 rounded-xl`} style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.15)' }}>
             <ToggleRow
               label='Mostrar "Nuevo en XPEAK"'
               desc="Si sois nuevos en el sector, esta etiqueta lo indica en el directorio. Si ya tenéis trayectoria fuera de XPEAK, mejor no activarla: no compite por experiencia, solo avisa de que acabáis de llegar aquí."
@@ -1186,7 +1238,7 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
             decía "Idioma guardado", pero la interfaz seguía en español y el
             valor no lo lee nadie. Se deja como preferencia declarada, sin
             prometer un cambio que no ocurre. */}
-        <div className="mb-4">
+        <div className={`${en('cuenta')} mb-4`}>
           <label className="block text-xs text-muted-foreground mb-1.5 font-medium">Idioma preferido</label>
           <NightlifeSelect
             value={localStorage.getItem('xpeak_language') ?? '🇪🇸 Español'}
@@ -1203,8 +1255,10 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
           {saving ? 'Guardando...' : 'Guardar Cambios'}
         </button>
       </Section>
+      </div>
 
       {/* ── Notifications ── */}
+      <div className={en('avisos')}>
       <Section title="Notificaciones" icon={<Bell size={15} />}>
         <div className="rounded-xl p-4 mb-4 flex flex-col sm:flex-row sm:items-center gap-3"
           style={{ background: todoDesactivado ? 'rgba(0,0,0,0.03)' : 'rgba(255,95,86,0.06)', border: `1px solid ${todoDesactivado ? 'rgba(0,0,0,0.08)' : 'rgba(255,95,86,0.25)'}` }}>
@@ -1407,11 +1461,15 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
           {guardandoAvisos ? 'Guardando...' : 'Guardar notificaciones'}
         </button>
       </Section>
+      </div>
 
       {/* ── Mis perfiles ── */}
+      <div className={en('trabajo')}>
       <MultiProfileSection />
+      </div>
 
       {/* ── Privacy ── */}
+      <div className={en('privacidad')}>
       <Section title="Privacidad" icon={<Shield size={15} />}>
         {isEmpresario && (
           <ToggleRow label="Mostrar mi empresa a los profesionales"
@@ -1539,7 +1597,9 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
           </div>
         </div>
       </Section>
+      </div>
 
+      <div className={en('ayuda')}>
       {/* ── Legal y soporte: mismo contenido que las páginas web /privacidad,
           /terminos, /cookies, /eliminar-cuenta y /soporte (que se mantienen
           intactas), abierto aquí como pantalla interna del dashboard para no
@@ -1613,9 +1673,10 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
           </div>
         </div>
       </Section>
+      </div>
 
       {/* ── Sign out ── */}
-      <div className="glass-panel p-4">
+      <div className={`${abierto ? en('ayuda') : ''} glass-panel p-4 mb-4`}>
         <button
           onClick={async () => { await signOut(); toast.info('Sesión cerrada.'); }}
           className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg font-medium text-sm transition-all hover:opacity-80"
@@ -1625,6 +1686,7 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
         </button>
       </div>
 
+      <div className={en('privacidad')}>
       <PersonasBloqueadas yo={user?.id} />
       {isNative && (
         <div className="glass-panel p-5 flex items-center justify-between gap-3">
@@ -1637,8 +1699,10 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
         </div>
       )}
 
+      </div>
+
       {/* ── Zona de peligro — RGPD Art. 17 ── */}
-      <div className="glass-panel p-5" style={{ border: '1px solid rgba(255,95,86,0.12)' }}>
+      <div className={`${en('ayuda')} glass-panel p-5`} style={{ border: '1px solid rgba(255,95,86,0.12)' }}>
         <button
           onClick={() => setShowDeleteZone(!showDeleteZone)}
           className="w-full flex items-center justify-between text-left"
