@@ -1,5 +1,5 @@
 import { ESTILOS_MUSICA, PIDE_MUSICA, alternarEstilo } from '@/lib/musicaSolicitud';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { X, Send, CheckCircle, PartyPopper, Sparkles } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { faltanDatos, mensajeFaltan, detalleSolicitud, SERVICIO_ORGANIZA } from '@/lib/solicitudCompleta';
@@ -10,6 +10,10 @@ import { logEvent } from '@/lib/track';
 import NotaDesplazamiento from '@/components/NotaDesplazamiento';
 import { esTraficoAds, origenAds } from '@/lib/traficoAds';
 import { guardarBorrador } from '@/lib/borradorSolicitud';
+import { invitacionesActivas } from '@/invitaciones/activo';
+
+// Solo se descarga si las invitaciones están en venta.
+const OfertaInvitacion = lazy(() => import('@/invitaciones/venta/OfertaInvitacion'));
 
 /**
  * "Soy particular" de la landing (Ficha XDS 73,6, aprobada 11 oct 2026; reparto
@@ -410,6 +414,12 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                   Cuando uno diga que sí, te escribimos a <strong>{form.email.trim()}</strong> con un botón para hablar con él. No tienes que hacer nada más.
                 </p>
               </>
+            )}
+            {/* Si falta confirmar el correo no sale: la solicitud aún no se ha enviado y no hay que distraer. */}
+            {!organiza && !verificar && invitacionesActivas() && (
+              <Suspense fallback={null}>
+                <OfertaInvitacion solicitud={{ evento: form.eventType, fecha: form.date, ciudad: form.location, hora: form.horario }} />
+              </Suspense>
             )}
             {!enLinea && !incrustado && (
             <button onClick={onClose} className="px-6 py-2.5 rounded-xl text-sm font-bold"

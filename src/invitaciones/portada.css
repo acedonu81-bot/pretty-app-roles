@@ -1,0 +1,9 @@
+/* Marco de las portadas. Lo de cada diseño está en su plantilla. */
+.cov { container-type: inline-size; overflow: hidden; position: relative; -webkit-font-smoothing: antialiased; }
+.cov * { box-sizing: border-box; margin: 0; }
+.cov > .c { height: 182cqw; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.cov p { line-height: 1.3; overflow-wrap: break-word; max-width: 100%; }
+.cov button { border: 0; cursor: pointer; color: inherit; -webkit-tap-highlight-color: transparent; }
+.cov button:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
+.cov .g.pop { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .cov *, .cov *::before, .cov *::after { animation: none !important; transition: none !important; } }

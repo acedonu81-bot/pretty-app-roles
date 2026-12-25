@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { calcular, validarDatos, validarRespuesta, correoValido, fechaBorrado, csvInvitados, calendario, cuentaInvitados, frase, sumaDias, hoyMadrid, type Servicio, type DatosInvitacion } from './invitacionReglas';
+import { readFileSync } from 'node:fs';
+import { PRECIO_INVITACION, calcular, validarDatos, validarRespuesta, correoValido, fechaBorrado, csvInvitados, calendario, cuentaInvitados, frase, sumaDias, hoyMadrid, type Servicio, type DatosInvitacion } from './invitacionReglas';
 
 const servicios = (venta = true): Servicio[] => [
   ['invitacion', 999, null], ['canciones', 399, null], ['album', 599, null], ['dedicatorias', 399, null], ['resumen', 499, 'album'],
@@ -21,6 +22,11 @@ describe('calcular', () => {
     expect(() => calcular(servicios(), ['yate'])).toThrow('servicio_desconocido');
   });
   it('ignora extras repetidos', () => expect(calcular(servicios(), ['canciones', 'canciones']).aCobrar).toBe(1398));
+});
+
+it('el precio que enseña la web es el de la base de datos', () => {
+  const sql = readFileSync('supabase/migrations/20261226100000_invitaciones.sql', 'utf8');
+  expect(sql).toContain(`('invitacion', 'Invitación', ${PRECIO_INVITACION}, null, true`);
 });
 
 describe('validarDatos', () => {

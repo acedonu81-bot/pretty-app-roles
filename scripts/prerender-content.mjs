@@ -154,7 +154,9 @@ function resolveProfilesForDirectorio(allProfiles, dbRole) {
 }
 
 // Routes que nunca deben prerenderizarse con contenido (app privada / auth)
-const SKIP = new Set(['/auth', '/dashboard', '/admin-beta', '/baja-emails', '/solicitud-confirmada', '/pedir', '/acceso', '/responder', '/valorar', '/confirmar-evento', '/acuerdo-cerrado', '/eliminar-cuenta']);
+const SKIP = new Set(['/auth', '/dashboard', '/admin-beta', '/baja-emails', '/solicitud-confirmada', '/pedir', '/acceso', '/responder', '/valorar', '/confirmar-evento', '/acuerdo-cerrado', '/eliminar-cuenta', '/invitaciones/crear', '/invitaciones/pago']);
+// Invitaciones de pago: sin el interruptor no existen (src/invitaciones/activo.ts).
+if (process.env.VITE_INVITACIONES !== '1') { SKIP.add('/invitaciones'); SKIP.add('/condiciones-invitaciones'); }
 
 // name → archivo de página, desde los lazy imports de App.tsx
 const componentFiles = new Map();

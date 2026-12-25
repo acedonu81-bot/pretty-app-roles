@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Users, MessageSquare, LayoutGrid, Building2, UserMinus, Activity, ShieldCheck, LineChart, Sparkles, Trophy, MessageCircleQuestion, Inbox, Megaphone, Music, CreditCard, ClipboardList } from 'lucide-react';
+import { Users, MessageSquare, LayoutGrid, Building2, UserMinus, Activity, ShieldCheck, LineChart, Sparkles, Trophy, MessageCircleQuestion, Inbox, Megaphone, Music, CreditCard, ClipboardList, Mail } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import AdminMetrics from './admin/AdminMetrics';
 import AdminContactosProfesional from './admin/AdminContactosProfesional';
@@ -25,6 +25,8 @@ import AdminComunicados from './admin/AdminComunicados';
 import AdminTablon from './admin/AdminTablon';
 import AdminDirectos from './admin/AdminDirectos';
 import AdminCobros from './admin/AdminCobros';
+import AdminInvitaciones from './admin/AdminInvitaciones';
+import { invitacionesActivas } from '@/invitaciones/activo';
 import AdminVerComo from './admin/AdminVerComo';
 import { useAvisoCobros } from '@/hooks/useAvisoCobros';
 import { useAvisoCantera, type AvisoCantera } from '@/hooks/useAvisoCantera';
@@ -34,6 +36,7 @@ const TABS = [
   { id: 'activity', label: 'Actividad', icon: Activity },
   // Cobros y Negocio fusionados (9 dic 2026) y más a la izquierda: es lo que se mira a diario.
   { id: 'cobros', label: 'Cobros y negocio', icon: CreditCard },
+  ...(invitacionesActivas() ? [{ id: 'invitaciones', label: 'Invitaciones', icon: Mail } as const] : []),
   { id: 'xpeak', label: 'Mensajes XPEAK', icon: Inbox },
   { id: 'comunicados', label: 'Comunicados', icon: Megaphone },
   { id: 'tablon', label: 'Tablón', icon: ClipboardList },
@@ -171,6 +174,7 @@ const AdminView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {})
       </div>
 
       {tab === 'activity' && <AdminActivity />}
+      {tab === 'invitaciones' && <AdminInvitaciones />}
       {tab === 'xpeak' && <AdminBandejaXpeak onSinLeer={setXpeakBadge} />}
       {tab === 'comunicados' && <AdminComunicados />}
       {tab === 'tablon' && <AdminTablon />}

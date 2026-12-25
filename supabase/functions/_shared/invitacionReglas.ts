@@ -4,6 +4,8 @@
 export type ClaveServicio = 'invitacion' | 'canciones' | 'album' | 'dedicatorias' | 'resumen';
 export interface Servicio { clave: string; nombre: string; centimos: number; requiere: string | null; a_la_venta: boolean }
 
+/** Solo para enseñarlo. Lo que se cobra sale de servicios_evento; un test comprueba que coinciden. */
+export const PRECIO_INVITACION = 999;
 export const TOPE = 1999;
 const MINIMO_STRIPE = 50;
 

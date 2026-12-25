@@ -1,7 +1,19 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
+
+/** En local, las direcciones privadas de las invitaciones abren su propia entrada (en producción, vercel.json). */
+const rutasInvitacion = (): Plugin => {
+  const usar = (s: { middlewares: { use: (f: (req: { url?: string }, res: unknown, next: () => void) => void) => void } }) => {
+    s.middlewares.use((req, _res, next) => {
+      const [ruta, q] = (req.url ?? "").split("?");
+      if (/^\/(i\/[\w-]+|mis-invitaciones|invitaciones\/listo)$/.test(ruta)) req.url = "/invitacion.html" + (q ? `?${q}` : "");
+      next();
+    });
+  };
+  return { name: "rutas-invitacion", configureServer: usar, configurePreviewServer: usar };
+};
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode, isSsrBuild }) => ({
@@ -21,6 +33,8 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
     // the chunks it imports.
     modulePreload: false,
     rollupOptions: {
+      // Segunda entrada: invitaciones y su panel, sin Google ni Meta.
+      ...(isSsrBuild ? {} : { input: { index: path.resolve(__dirname, "index.html"), invitacion: path.resolve(__dirname, "invitacion.html") } }),
       output: {
         // Sufijo de versión en TODOS los nombres (17 oct 2026): durante un
         // deploy, navegadores que pidieron los /assets nuevos antes de que
@@ -80,7 +94,7 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
       },
     },
   },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  plugins: [react(), rutasInvitacion(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

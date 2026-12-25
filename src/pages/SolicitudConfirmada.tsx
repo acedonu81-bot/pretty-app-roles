@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle } from 'lucide-react';
@@ -6,6 +6,10 @@ import FeedbackWebForm from '@/components/FeedbackWebForm';
 import { SERVICIO_ORGANIZA } from '@/lib/solicitudCompleta';
 import { confirmarSolicitud, entrarParticular } from '@/lib/entrarParticular';
 import { tokenDeAcceso } from '@/lib/particularAcceso';
+import { invitacionesActivas } from '@/invitaciones/activo';
+
+// Solo se descarga si las invitaciones están en venta.
+const OfertaInvitacion = lazy(() => import('@/invitaciones/venta/OfertaInvitacion'));
 
 /**
  * Botón "Confirmar y enviar" del email del particular (18 oct 2026). Hasta que
@@ -114,6 +118,9 @@ export default function SolicitudConfirmada() {
                   ? <p className="text-sm font-bold text-center" style={{ color: '#111' }}>Gracias, lo leemos todo.</p>
                   : <FeedbackWebForm momento="solicitud" rol="particular" onEnviado={() => setFbHecho(true)} />}
               </div>
+              {!organiza && invitacionesActivas() && (
+                <div className="mb-8"><Suspense fallback={null}><OfertaInvitacion /></Suspense></div>
+              )}
               <a href="/" className="inline-block px-6 py-3 rounded-xl text-sm font-bold"
                 style={{ background: '#FBF3DD', border: '1px solid rgba(122,98,22,0.16)', color: '#374151' }}>
                 Volver a XPEAK

@@ -221,6 +221,11 @@ export function esVisitaNoContable(): boolean {
  * página (14 dic 2026, medir cuánto aguanta quien llega de un anuncio). Sin sesión.
  */
 export function logEventAlSalir(detalle: string, path: string = location.pathname) {
+  logEventDirecto('cta_click', path, detalle);
+}
+
+/** Igual, para cualquier evento y sin cargar el cliente de Supabase. Lo usan las invitaciones. */
+export function logEventDirecto(evento: string, path: string, detalle: string) {
   if (esBot()) return;
   try {
     const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -229,7 +234,7 @@ export function logEventAlSalir(detalle: string, path: string = location.pathnam
       keepalive: true,
       headers: { 'Content-Type': 'application/json', apikey: key, Authorization: `Bearer ${key}` },
       body: JSON.stringify({
-        p_event_name: 'cta_click', p_path: path, p_referrer: referrerHost(),
+        p_event_name: evento, p_path: path, p_referrer: referrerHost(),
         p_device: deviceType(), p_session_id: sessionId(), p_detalle: detalle,
       }),
     }).catch(() => {});
