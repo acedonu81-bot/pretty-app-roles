@@ -14,7 +14,7 @@ export default function Responder() {
   const params = new URLSearchParams(window.location.search);
   const t = params.get('t');
   const elegida = params.get('r') === 'no' ? 'no' : 'si';
-  // "Ya lo tengo resuelto" de la comparativa (30 nov 2026): cierra la solicitud.
+  // "Cancelar mi solicitud" de los correos al cliente (r=resuelto): la cierra.
   const esResuelto = params.get('r') === 'resuelto';
   const [info, setInfo] = useState<Info | null>(null);
   const [estado, setEstado] = useState<'cargando' | 'listo' | 'enviando' | 'hecho' | 'error'>('cargando');
@@ -76,25 +76,25 @@ export default function Responder() {
             <div>
               {resuelto === 'hecho' ? (
                 <>
-                  <h1 className="text-xl font-black mb-3">Hecho, solicitud cerrada</h1>
+                  <h1 className="text-xl font-black mb-3">Solicitud cancelada</h1>
                   <p className="text-sm" style={{ color: '#374151' }}>
                     Hemos avisado a los profesionales para que no te esperen. Gracias por usar XPEAK.
                   </p>
                 </>
               ) : resuelto === 'error' ? (
                 <>
-                  <h1 className="text-xl font-black mb-3">No se ha podido cerrar</h1>
-                  <p className="text-sm" style={{ color: '#374151' }}>Escríbenos a info@xpeak.site y lo cerramos nosotros.</p>
+                  <h1 className="text-xl font-black mb-3">No se ha podido cancelar</h1>
+                  <p className="text-sm" style={{ color: '#374151' }}>Escríbenos a info@xpeak.site y la cancelamos nosotros.</p>
                 </>
               ) : (
                 <>
-                  <h1 className="text-xl font-black mb-3">¿Ya lo tienes resuelto?</h1>
+                  <h1 className="text-xl font-black mb-3">¿Cancelamos tu solicitud?</h1>
                   <p className="text-sm mb-6" style={{ color: '#374151' }}>
-                    Cerramos tu solicitud y avisamos a los profesionales para que no te esperen. No te llegarán más propuestas.
+                    Avisamos a los profesionales para que no te esperen. No te llegarán más propuestas.
                   </p>
                   <button type="button" disabled={resuelto === 'enviando'} onClick={cerrar}
                     className="w-full px-6 py-4 rounded-xl text-base font-black disabled:opacity-60" style={primario}>
-                    {resuelto === 'enviando' ? 'Cerrando…' : 'Sí, ya lo tengo'}
+                    {resuelto === 'enviando' ? 'Cancelando…' : 'Sí, cancelar'}
                   </button>
                 </>
               )}

@@ -109,7 +109,7 @@ serve(async (req) => {
   }
 });
 
-// "Ya lo tengo resuelto" desde la comparativa: cierra lo que seguía abierto de
+// "Cancelar mi solicitud" desde los correos al cliente: cierra lo que seguía abierto de
 // sus solicitudes y avisa a esos profesionales para que no esperen.
 // deno-lint-ignore no-explicit-any
 async function resolver(admin: any, u: string): Promise<Response> {
@@ -118,10 +118,14 @@ async function resolver(admin: any, u: string): Promise<Response> {
     .gte('created_at', new Date(Date.now() - 60 * 86_400_000).toISOString())
     .select('professional_user_id, requester_name, event_date');
   if (error) { console.error('[particular-responder] resolver', error); return json({ error: 'No se pudo cerrar' }, 500); }
+  // Los que aún esperaban turno o de suplentes tampoco la reciben ya, aunque no quedara
+  // ninguna fila abierta que cancelar.
+  const { error: eCola } = await admin.from('reparto_cola').delete().eq('created_by', u);
+  if (eCola) console.warn('[particular-responder] cola', eCola);
   const quien = String(filas?.[0]?.requester_name ?? 'El cliente').trim().slice(0, 60) || 'El cliente';
   const avisos = [...new Set((filas ?? []).map((f: { professional_user_id: string | null }) => f.professional_user_id).filter(Boolean))]
-    .map(p => ({ user_id: p, type: 'solicitud_resuelta', title: `${quien} ya lo tiene resuelto`,
-      body: 'Ha cerrado su solicitud: ya no necesita más propuestas. Gracias por contestar.', link: '/dashboard?view=flashbooking' }));
+    .map(p => ({ user_id: p, type: 'solicitud_resuelta', title: `${quien} ha cancelado su solicitud`,
+      body: 'Ya no necesita más propuestas. Gracias por tu tiempo.', link: '/dashboard?view=flashbooking' }));
   if (avisos.length) {
     const { error: en } = await admin.from('notifications').insert(avisos);
     if (en) console.warn('[particular-responder] avisos resuelto', en);

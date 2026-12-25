@@ -1263,6 +1263,8 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
           ['Lugar', d.event_location],
         ])}
       </div>
+      ${d.cancelar_t ? `<p style="color:#6B7280;font-size:12px;line-height:1.6;text-align:center;margin:18px 0 0">¿Han cambiado los planes? Avísanos y los profesionales no te esperan.</p>
+      <p style="text-align:center;margin:18px 0 6px"><a href="${esc(`https://xpeak.es/responder?r=resuelto&t=${encodeURIComponent(String(d.cancelar_t))}`)}" style="display:inline-block;border:1px solid #d1d5db;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700;color:#4b5563;text-decoration:none">Cancelar mi solicitud</a></p>` : ''}
       <p style="color:#6B7280;font-size:12px;margin-top:20px;text-align:center">
         Si tienes dudas, escríbenos a <a href="mailto:info@xpeak.site" style="color:#D4AF37">info@xpeak.site</a>
       </p>`),
@@ -2734,7 +2736,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         ${tarjetas.map(tarjeta).join('')}
         ${pendientes && modo !== 'recordatorio' && modo !== 'premium' ? `<p style="color:#6B7280;font-size:13px;line-height:1.6;margin:4px 0 0">${pendientes === 1 ? 'Otro profesional aún no ha contestado' : `Otros ${pendientes} profesionales aún no han contestado`}. Si dicen que sí, te los mandamos en un solo correo.</p>` : ''}
         <p style="text-align:center;margin:22px 0 6px;font-size:13px"><a href="${esc(enlaceSeguro(d.action_url, 'https://xpeak.es/auth?acceso=1'))}" style="color:#8B6A00">Ver mis conversaciones</a></p>
-        ${resuelto ? `<p style="text-align:center;margin:0 0 6px;font-size:12px"><a href="${esc(resuelto)}" style="color:#6B7280">Ya lo tengo resuelto, no necesito más propuestas</a></p>` : ''}`,
+        ${resuelto ? `<p style="text-align:center;margin:18px 0 6px"><a href="${esc(resuelto)}" style="display:inline-block;border:1px solid #d1d5db;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700;color:#4b5563;text-decoration:none">Cancelar mi solicitud</a></p>` : ''}`,
         modo === 'premium' ? `Ya tienes precio para ${que}` : `${n} ${quien} para ${que}`),
     };
   },
@@ -3147,7 +3149,7 @@ async function atender(req: Request): Promise<Response> {
     if (data && typeof data === 'object' && !isInternal && !isService) delete data.action_url;
     // reparto (a quién se mandó una solicitud de particular) solo lo pone
     // particular-solicitud con la clave de servicio: cambia el asunto del aviso al admin.
-    if (data && typeof data === 'object' && !isInternal && !isService) { delete data.reparto; delete data.reparto_redes; delete data.lista; delete data.whatsapp; }
+    if (data && typeof data === 'object' && !isInternal && !isService) { delete data.reparto; delete data.reparto_redes; delete data.lista; delete data.whatsapp; delete data.cancelar_t; }
 
     // Quien llama. El gateway ya verifica la firma del JWT (verify_jwt por
     // defecto), asi que el claim role es fiable: anon = visitante sin sesion

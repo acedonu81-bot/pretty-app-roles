@@ -326,6 +326,13 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
               <NotaDesplazamiento nombre={profesional?.nombre} />
             )}
 
+            {form.eventType === 'Cumpleaños' && (paso === 2 || enLinea) && (
+              <p className="text-xs mt-4 rounded-lg px-3 py-2 leading-relaxed" style={{ background: '#FBF3DD', color: '#5c4500' }}>
+                <strong>Al otro lado hay personas</strong> que miran su agenda y preparan un precio para ti.
+                Si vas a celebrarlo, adelante; y si cambian los planes, solo avísales. ¡Gracias!
+              </p>
+            )}
+
             {/* A dónde va lo que se manda: cambia según lo que elige. */}
             <p className="text-xs mt-4 rounded-lg px-3 py-2" style={{ background: 'rgba(22,163,74,0.08)', color: '#14532d' }}>
               {profesional
