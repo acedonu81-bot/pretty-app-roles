@@ -702,7 +702,8 @@ const MessagesView = ({ initialUserId, initialName }: { initialUserId?: string; 
       style={{
         // Respaldo hasta la primera medida.
         height: alto ?? 'calc(100dvh - 120px - var(--mobile-nav-space, 0px) - var(--install-bar-h, 0px))',
-        minHeight: 380,
+        // Con el teclado abierto en un iPhone pequeño no caben 380px.
+        minHeight: chatAbiertoMovil ? 240 : 380,
       }}>
       {/* En móvil, dentro de una conversación, sobra: el chat ya lleva su
           cabecera con el nombre y la flecha de volver. */}

@@ -34,7 +34,9 @@ const config: CapacitorConfig = {
       backgroundColor: '#080808',
     },
     Keyboard: {
-      resize: 'body',
+      // 'body' no encogía el panel (mide la pantalla, no el body) y el teclado
+      // tapaba la caja del chat (25 dic 2026).
+      resize: 'native',
       style: 'dark',
       resizeOnFullScreen: true,
     },
