@@ -21,6 +21,7 @@ import { altaEntraPagando, telefonoValido, zonaDePago } from '@/lib/altaDePago';
 import { listaVentajas, oficiosDe, NOMBRE_PLAN, type Plan } from '@/lib/ventajasPlan';
 import { esBlackFriday } from '@/lib/subscriptions';
 import { isNative } from '@/lib/capacitor';
+import { hayPermisoIA, pedirPermisoIA } from '@/lib/permisoIA';
 import { track } from '@/lib/track';
 
 // Ciudades principales — lista corta a propósito para elegir en segundos
@@ -416,6 +417,17 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
   const [priceOnRequest, setPriceOnRequest] = useState(false);
   const [savingQuick, setSavingQuick] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  // En la app la foto se revisa con IA y Apple no deja exigir ese permiso para
+  // registrarse (25 dic 2026): quien dice que no, termina el alta sin foto.
+  const [rechazoIA, setRechazoIA] = useState(false);
+  const elegirFoto = async () => {
+    if (isNative && !hayPermisoIA()) {
+      const si = await pedirPermisoIA();
+      setRechazoIA(!si);
+      if (!si) { logAsistente('foto_sin_permiso_ia'); return; }
+    }
+    fileInputRef.current?.click();
+  };
 
   // Medición (13 oct 2026, ver asistenteAlta.ts): un evento por paso visto y
   // otro cada vez que la app pasa a segundo plano con lo que le faltaba, así
@@ -551,7 +563,8 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
   // El timeout deja que termine la animación de entrada del step antes de
   // que el selector nativo del sistema tape el modal.
   useEffect(() => {
-    if (step !== 1 || selectedRole === 'empresario' || photoUrl || !abrirSelectorRef.current) return;
+    // En la app no se abre solo: saltaría el aviso de IA sin haber tocado nada.
+    if (isNative || step !== 1 || selectedRole === 'empresario' || photoUrl || !abrirSelectorRef.current) return;
     const timer = setTimeout(() => fileInputRef.current?.click(), 500);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -788,7 +801,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                       estático. Se para en cuanto hay foto: animate={false}
                       con framer-motion no reinicia el bucle, solo congela el
                       último frame en el estado final (verde, foto subida). */}
-                  <motion.button type="button" onClick={() => fileInputRef.current?.click()} disabled={uploadingPhoto}
+                  <motion.button type="button" onClick={elegirFoto} disabled={uploadingPhoto}
                     className="w-full flex items-center gap-3 px-4 py-3 rounded-xl"
                     animate={photoUrl
                       ? { boxShadow: '0 0 0 0 rgba(34,197,94,0)' }
@@ -807,7 +820,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                     )}
                     <div className="text-left">
                       <p className="text-xs font-bold" style={{ color: '#222' }}>
-                        {uploadingPhoto ? 'Subiendo...' : photoUrl ? 'Foto subida ✓' : 'Toca aquí para añadir tu foto (obligatoria)'}
+                        {uploadingPhoto ? 'Subiendo...' : photoUrl ? 'Foto subida ✓' : rechazoIA ? 'Sin foto por ahora: puedes añadirla después' : 'Toca aquí para añadir tu foto (obligatoria)'}
                       </p>
                       <p className="text-xs" style={{ color: '#333' }}>Los perfiles con foto reciben 3× más contactos</p>
                     </div>
@@ -1046,8 +1059,9 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
             // frase genérica/teléfono si se escribe algo (no en blanco).
             const bioTooGeneric = bio.trim().length > 0 && tieneFraseGenerica(bio);
             const telefonoOk = !zonaConPlan || telefonoValido(telefono);
-            const canContinue = !!photoUrl && !!effectiveCity && !bioTooGeneric && telefonoOk;
-            const missingLabel = !photoUrl ? 'Sube tu foto para continuar'
+            const fotoOk = !!photoUrl || rechazoIA;
+            const canContinue = fotoOk && !!effectiveCity && !bioTooGeneric && telefonoOk;
+            const missingLabel = !fotoOk ? 'Sube tu foto para continuar'
               : !effectiveCity ? 'Elige tu ciudad para continuar'
               : !telefonoOk ? 'Escribe tu teléfono para continuar'
               : bioTooGeneric ? 'Cuenta tu experiencia real, no un anuncio genérico'

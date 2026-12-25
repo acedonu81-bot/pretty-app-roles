@@ -8,6 +8,9 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 const estado = { role: 'pending', loading: false, zone: 'España', tier: 'free' };
 const updateField = vi.fn(async (_campos: Record<string, unknown>) => true);
 
+const app = { nativa: false, si: false };
+vi.mock('@/lib/capacitor', () => ({ get isNative() { return app.nativa; }, isIOS: false }));
+vi.mock('@/lib/permisoIA', () => ({ hayPermisoIA: () => false, pedirPermisoIA: async () => app.si }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }));
 vi.mock('@/hooks/useProfile', () => ({
   useProfile: () => ({ role: estado.role, loading: estado.loading, zone: estado.zone, subscription_tier: estado.tier, updateField, photo_url: null }),
@@ -30,6 +33,7 @@ describe('OnboardingWizard', () => {
     updateField.mockClear();
     estado.role = 'pending'; estado.loading = false; estado.zone = 'España'; estado.tier = 'free';
     localStorage.clear();
+    app.nativa = false;
     window.history.replaceState({}, '', '/dashboard');
   });
 
@@ -179,5 +183,17 @@ describe('OnboardingWizard', () => {
     expect(await screen.findByText('¿Cuál es tu perfil?', {}, { timeout: 10000 })).toBeTruthy();
     await new Promise(r => setTimeout(r, 600));
     expect(screen.getByText('¿Cuál es tu perfil?')).toBeTruthy();
+  });
+
+  it('en la app, sin permiso de IA se puede terminar el alta sin foto', async () => {
+    app.nativa = true;
+    estado.role = 'mago'; estado.zone = 'Valencia';
+    montar();
+    const guardar = await screen.findByRole('button', { name: /Sube tu foto para continuar/ }, { timeout: 3000 });
+    expect((guardar as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(await screen.findByText(/Toca aquí para añadir tu foto/, {}, { timeout: 3000 }));
+    const seguir = await screen.findByRole('button', { name: /Guardar y continuar/ });
+    expect((seguir as HTMLButtonElement).disabled).toBe(false);
+    expect(screen.getByText(/Sin foto por ahora/)).toBeTruthy();
   });
 });
