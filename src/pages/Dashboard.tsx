@@ -547,6 +547,15 @@ const DashboardPanel = () => {
   const altaSinPagar = !isNative && !!ocultaPorPago && tuvoPlan === false && vueltaPago !== 'ok';
   const verAsistente = altaSinPagar || (showWizard && !(ocultaPorPago && vueltaPago === 'ok'));
 
+  // En la app, los avisos se piden solos al terminar el alta (25 dic 2026): antes
+  // había que encenderlos en Ajustes y no lo hacía nadie. La espera deja que el
+  // asistente se abra primero, si toca.
+  useEffect(() => {
+    if (!isNative || !user?.id || verAsistente) return;
+    const t = setTimeout(() => { void import('@/lib/pushNative').then(m => m.activarAvisosAlEntrar(user.id)).catch(() => {}); }, 2500);
+    return () => clearTimeout(t);
+  }, [user?.id, verAsistente]);
+
   // Antes usábamos key={activeView} en el contenedor de la vista para
   // disparar la animación de entrada — pero eso fuerza a React a DESMONTAR
   // y volver a montar todo el subárbol en cada cambio (incluye el import()

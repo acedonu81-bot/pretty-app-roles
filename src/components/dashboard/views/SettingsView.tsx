@@ -15,7 +15,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
 import { sanitizeInput, containsPhoneNumber } from '@/lib/contentFilter';
 import { requestPushPermission, revokePushPermission, isPushSubscribed, showLocalNotification, isPushSupported } from '@/lib/pushNotifications';
-import { desregistrarPushNativo, esAppNativa, pushNativoActivo, registrarPushNativo } from '@/lib/pushNative';
+import { desregistrarPushNativo, esAppNativa, pushNativoActivo, recordarAvisosApagados, registrarPushNativo } from '@/lib/pushNative';
 import { isEligibleForNewBadge } from '@/lib/newOnPlatform';
 import WhatsAppAvisos from '@/components/dashboard/WhatsAppAvisos';
 
@@ -335,6 +335,7 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
         .eq('user_id', user.id);
       ['xpeak_notif_messages', 'xpeak_notif_flash', 'xpeak_notif_topweekend', 'xpeak_notif_bolo24h', 'xpeak_email_flash', 'xpeak_email_bolo24h']
         .forEach(k => localStorage.setItem(k, 'false'));
+      if (user) recordarAvisosApagados(user.id, true); // «baja de todo»
       setPushEnabled(false); setNotifMessages(false); setNotifFlash(false); setNotifTopWeekend(false);
       setNotifBolo24h(false); setEmailFlash(false); setEmailBolo24h(false);
       await profile.refresh();
@@ -1297,9 +1298,11 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
                   if (pushEnabled) {
                     await (esAppNativa() ? desregistrarPushNativo() : revokePushPermission());
                     setPushEnabled(false);
+                    if (user) recordarAvisosApagados(user.id, true);
                     toast.success('Notificaciones desactivadas.');
                   } else {
                     if (!user) return;
+                    recordarAvisosApagados(user.id, false);
                     // En la app nativa el push va por APNs/FCM, no por service
                     // worker: la Web Push API de iOS solo funciona con la PWA
                     // instalada desde Safari, nunca dentro de la app.

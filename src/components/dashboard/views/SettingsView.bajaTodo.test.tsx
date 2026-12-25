@@ -40,7 +40,7 @@ vi.mock('@/lib/pushNotifications', () => ({
   requestPushPermission: vi.fn(), revokePushPermission: () => revoke(),
   isPushSubscribed: () => true, showLocalNotification: vi.fn(), isPushSupported: () => true,
 }));
-vi.mock('@/lib/pushNative', () => ({ esAppNativa: () => false, registrarPushNativo: vi.fn() }));
+vi.mock('@/lib/pushNative', () => ({ esAppNativa: () => false, registrarPushNativo: vi.fn(), recordarAvisosApagados: vi.fn() }));
 
 const usuario = { id: 'user-1', email: 'pro@ejemplo.es' };
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: usuario, signOut: vi.fn() }) }));

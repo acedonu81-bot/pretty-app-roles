@@ -105,6 +105,19 @@ export async function registrarPushNativo(userId: string): Promise<boolean> {
   }
 }
 
+// Quien apaga los avisos en Ajustes no vuelve a ver la app encenderlos sola.
+const claveNo = (userId: string) => `xpeak_push_no_${userId}`;
+export const recordarAvisosApagados = (userId: string, apagados: boolean) => {
+  try { if (apagados) localStorage.setItem(claveNo(userId), '1'); else localStorage.removeItem(claveNo(userId)); } catch { /* sin almacenamiento */ }
+};
+
+/** Al entrar en el panel: avisos encendidos por defecto (25 dic 2026). El iPhone
+ *  pide permiso una sola vez; si ya se denegó, no se vuelve a preguntar. */
+export async function activarAvisosAlEntrar(userId: string): Promise<boolean> {
+  try { if (localStorage.getItem(claveNo(userId))) return false; } catch { /* sigue */ }
+  return registrarPushNativo(userId);
+}
+
 /** Ruta interna de un aviso. send-push la manda en `url`, a veces con https://xpeak.es delante. */
 export function rutaDeAviso(data: unknown): string | null {
   const d = data as Record<string, unknown> | undefined;
