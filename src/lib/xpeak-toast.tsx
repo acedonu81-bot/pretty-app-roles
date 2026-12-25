@@ -15,110 +15,44 @@ export interface ToastItem {
 /* ── Module-level add function (live binding for shim) ─────────────────── */
 export let _add: (item: Omit<ToastItem, 'id'>) => void = () => {};
 
-/* ── Pill compacta (7 oct 2026, elegida por el usuario entre 3 opciones) ──
- * Antes: tarjeta ancha negro+dorado con icono de contorno grande (20px) que a
- * tamaño reducido se leía como un bloque de alerta rojo/verde sólido, y un
- * texto "XPEAK" suelto en la esquina. Ahora: pastilla pequeña de una línea,
- * el color del tipo vive solo en una burbuja diminuta (20px) con el icono en
- * blanco encima — discreta, legible de un vistazo, sin perder el negro de
- * marca. */
-const palette: Record<ToastType, { c: string; d: string }> = {
-  success: { c: '#22c55e', d: '#15803d' },
-  error:   { c: '#ef4444', d: '#b91c1c' },
-  info:    { c: '#D4AF37', d: '#92710F' },
-  warning: { c: '#f59e0b', d: '#b45309' },
+/* ── Tarjeta con Xpeaky en el centro (25 dic 2026, elegida entre 3 opciones) ──
+ * Antes: pastilla pegada arriba, que en el iPhone quedaba debajo del reloj y la
+ * cabecera. El color del borde dice si ha ido bien o mal. */
+const borde: Record<ToastType, string> = {
+  success: '#16a34a',
+  error: '#dc2626',
+  info: '#D4AF37',
+  warning: '#f59e0b',
 };
 
-const CheckI = () => (
-  <svg viewBox="0 0 24 24" fill="none" width="12" height="12">
-    <path d="M5 13l4.5 4.5L19.5 7" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const XI = () => (
-  <svg viewBox="0 0 24 24" fill="none" width="12" height="12">
-    <path d="M6 6l12 12M18 6L6 18" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
-  </svg>
-);
-const InfoI = () => (
-  <svg viewBox="0 0 24 24" fill="none" width="12" height="12">
-    <path d="M12 11v5.5" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
-    <circle cx="12" cy="7.5" r="1.1" fill="#fff" />
-  </svg>
-);
-const WarnI = () => (
-  <svg viewBox="0 0 24 24" fill="none" width="12" height="12">
-    <path d="M12 8v4.2" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
-    <circle cx="12" cy="15.4" r="1.1" fill="#fff" />
-  </svg>
-);
-const icons: Record<ToastType, JSX.Element> = { success: <CheckI />, error: <XI />, info: <InfoI />, warning: <WarnI /> };
+// Lo que ha fallado se queda más rato: hay que leerlo.
+const duracion = (item: Omit<ToastItem, 'id'>) =>
+  item.duration ?? (item.type === 'error' || item.type === 'warning' || item.description ? 4000 : 2200);
 
 /* ── Single Toast ──────────────────────────────────────────────────────── */
-const XToast = ({ item, onRemove }: { item: ToastItem; onRemove: () => void }) => {
-  const p = palette[item.type];
-
-  return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: -20, scale: 0.9 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -14, scale: 0.92, transition: { duration: 0.18 } }}
-      transition={{ type: 'spring', stiffness: 440, damping: 30 }}
-      whileHover={{ scale: 1.02 }}
-      style={{
-        display: 'inline-flex',
-        flexDirection: 'column',
-        borderRadius: '999px',
-        background: 'rgba(17,17,17,0.97)',
-        boxShadow: '0 8px 24px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.05) inset',
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
-        maxWidth: '92vw',
-        overflow: 'hidden',
-        cursor: 'pointer',
-      }}
-      onClick={onRemove}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', gap: '9px', padding: '9px 16px 9px 12px' }}>
-        <span style={{
-          flexShrink: 0, width: '20px', height: '20px', borderRadius: '50%',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: `linear-gradient(135deg, ${p.c}, ${p.d})`,
-        }}>
-          {icons[item.type]}
-        </span>
-        <div style={{ minWidth: 0 }}>
-          <p style={{
-            margin: 0, fontWeight: 600, fontSize: '13px', lineHeight: 1.3,
-            color: '#fff', fontFamily: 'Inter, sans-serif', whiteSpace: 'nowrap',
-            overflow: 'hidden', textOverflow: 'ellipsis',
-          }}>
-            {item.title}
-          </p>
-          {item.description && (
-            <p style={{
-              margin: '1px 0 0', fontSize: '12px', lineHeight: 1.4,
-              color: 'rgba(255,255,255,0.5)', fontFamily: 'Inter, sans-serif',
-            }}>
-              {item.description}
-            </p>
-          )}
-        </div>
-      </div>
-      {/* Progress drain bar */}
-      <motion.div
-        initial={{ scaleX: 1, originX: 0 }}
-        animate={{ scaleX: 0 }}
-        transition={{ duration: (item.duration ?? 4000) / 1000, ease: 'linear' }}
-        style={{
-          height: '2px',
-          background: `linear-gradient(90deg, ${p.c}, ${p.d})`,
-          transformOrigin: 'left',
-        }}
-      />
-    </motion.div>
-  );
-};
+const XToast = ({ item, onRemove }: { item: ToastItem; onRemove: () => void }) => (
+  <motion.div
+    initial={{ opacity: 0, scale: 0.8 }}
+    animate={{ opacity: 1, scale: 1 }}
+    exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.18 } }}
+    transition={{ type: 'spring', stiffness: 440, damping: 26 }}
+    role={item.type === 'error' ? 'alert' : 'status'}
+    onClick={onRemove}
+    style={{
+      position: 'relative', width: 'min(260px, 82vw)', marginTop: 56, padding: '50px 18px 20px',
+      background: '#fff', border: `2px solid ${borde[item.type]}`, borderRadius: 20,
+      boxShadow: '0 18px 44px rgba(0,0,0,0.25)', textAlign: 'center', cursor: 'pointer',
+      fontFamily: 'Inter, sans-serif',
+    }}
+  >
+    <img src="/xpeaky/xpeaky.png" alt="" width={104} height={104}
+      style={{ position: 'absolute', top: -62, left: '50%', marginLeft: -52, objectFit: 'contain' }} />
+    <p style={{ margin: 0, fontWeight: 800, fontSize: 17, lineHeight: 1.3, color: '#141414' }}>{item.title}</p>
+    {item.description && (
+      <p style={{ margin: '4px 0 0', fontSize: 13, lineHeight: 1.4, color: '#666' }}>{item.description}</p>
+    )}
+  </motion.div>
+);
 
 /* ── Provider ──────────────────────────────────────────────────────────── */
 export const XPeakToastProvider = ({ children }: { children: ReactNode }) => {
@@ -140,16 +74,17 @@ export const XPeakToastProvider = ({ children }: { children: ReactNode }) => {
       const dupe = prev.find(t => t.type === item.type && t.title === item.title);
       if (dupe) {
         clearTimeout(timers.current.get(dupe.id));
-        const duration = item.duration ?? 4000;
+        const duration = duracion(item);
         const t = setTimeout(() => remove(dupe.id), duration + 300);
         timers.current.set(dupe.id, t);
         return prev;
       }
       const id = crypto.randomUUID();
-      const duration = item.duration ?? 4000;
+      const duration = duracion(item);
       const t = setTimeout(() => remove(id), duration + 300);
       timers.current.set(id, t);
-      return [{ ...item, id }, ...prev].slice(0, 5);
+      // Uno cada vez: apiladas en el centro taparían la pantalla.
+      return [{ ...item, id }];
     });
   }, [remove]);
 
@@ -161,11 +96,9 @@ export const XPeakToastProvider = ({ children }: { children: ReactNode }) => {
 
   const portal = createPortal(
     <div style={{
-      position: 'fixed', top: '20px', left: '50%',
-      transform: 'translateX(-50%)',
-      zIndex: 9999,
-      display: 'flex', flexDirection: 'column', gap: '8px',
-      alignItems: 'center', pointerEvents: 'none',
+      position: 'fixed', inset: 0, zIndex: 9999,
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      pointerEvents: 'none',
     }}>
       <AnimatePresence mode="popLayout">
         {toasts.map(t => (
