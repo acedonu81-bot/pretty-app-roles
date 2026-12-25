@@ -56,9 +56,9 @@ async function getApnsJwt(): Promise<string | null> {
   const now = Math.floor(Date.now() / 1000);
   if (cachedApnsJwt && cachedApnsJwt.exp > now + 60) return cachedApnsJwt.token;
 
-  const keyId = Deno.env.get('APNS_KEY_ID');
-  const teamId = Deno.env.get('APNS_TEAM_ID');
-  const pem = Deno.env.get('APNS_PRIVATE_KEY');
+  const keyId = Deno.env.get('APNS_KEY_ID')?.trim();
+  const teamId = Deno.env.get('APNS_TEAM_ID')?.trim();
+  const pem = Deno.env.get('APNS_PRIVATE_KEY')?.trim();
   if (!keyId || !teamId || !pem) return null;
 
   const header = { alg: 'ES256', kid: keyId };
@@ -83,7 +83,7 @@ async function getApnsJwt(): Promise<string | null> {
  */
 async function sendApns(deviceToken: string, title: string, body: string, url?: string, tag?: string): Promise<'sent' | 'invalid' | 'error'> {
   const jwt = await getApnsJwt();
-  const bundleId = Deno.env.get('APNS_BUNDLE_ID') ?? 'com.xpeak.app';
+  const bundleId = (Deno.env.get('APNS_BUNDLE_ID') ?? 'com.xpeak.app').trim(); // los secretos llevan un salto de línea al final
   // Producción por defecto: la clave se registró con entorno Production en
   // Apple Developer (10 sep 2026). Solo cambia a sandbox con un build de
   // Xcode sin firmar para distribución.
