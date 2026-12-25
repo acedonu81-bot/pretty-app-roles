@@ -1,7 +1,7 @@
 // Panel de quien organiza. Da paso la llave firmada del correo (invitacionFirma.ts).
 // No se entra con la sesión de XPEAK: el alta confirma los correos sola, así que tener
 // cuenta con un correo no prueba que sea suyo.
-import { admin, respuesta, cabeceras, webDe } from '../_shared/cobrosHttp.ts';
+import { admin, respuesta, cabeceras } from '../_shared/cobrosHttp.ts';
 import { correoValido, fechaBorrado, hoyMadrid, plantillaValida, validarDatos } from '../_shared/invitacionReglas.ts';
 import { firmarPanel, leerPanel, resumir } from '../_shared/invitacionFirma.ts';
 import { hayCupo, mandarRecuperar, origenDe } from '../_shared/invitacionServidor.ts';
@@ -20,7 +20,7 @@ Deno.serve(async (req) => {
       if (!correo) return respuesta(req, { error: 'Revisa tu correo.' }, 400);
       // La respuesta es la misma exista o no, también si se pasa del límite.
       if (await hayCupo(db, `recuperar:${await origenDe(req)}`, 5, 10) && await hayCupo(db, `recuperar:${await resumir(correo)}`, 2, 10)) {
-        const envio = mandarRecuperar(db, webDe(req), correo).catch(e => console.error('[invitacion-panel] recuperar', String(e)));
+        const envio = mandarRecuperar(db, correo).catch(e => console.error('[invitacion-panel] recuperar', String(e)));
         // Sin esperar: lo que tarda no debe delatar si ese correo tiene invitaciones.
         // deno-lint-ignore no-explicit-any
         (globalThis as any).EdgeRuntime?.waitUntil?.(envio);

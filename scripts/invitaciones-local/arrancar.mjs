@@ -76,7 +76,7 @@ http.createServer(async (req, res) => {
   const destino = m && FUNCIONES.includes(m[1]) ? [puertoDe(m[1]), '/'] : req.url.startsWith('/rest/v1') ? [P.rest, req.url.slice(8) || '/'] : null;
   if (req.method === 'OPTIONS' && !m) { res.writeHead(200, cors); return res.end(); }
   if (!destino) { res.writeHead(404, cors); return res.end('{}'); }
-  const p = http.request({ host: '127.0.0.1', port: destino[0], path: destino[1], method: req.method, headers: { ...req.headers, host: 'local', 'x-forwarded-for': req.headers['x-forwarded-for'] ?? '127.0.0.1' } }, r => { res.writeHead(r.statusCode, { ...(m ? {} : cors), ...r.headers }); r.pipe(res); });
+  const p = http.request({ host: '127.0.0.1', port: destino[0], path: destino[1], method: req.method, headers: { ...req.headers, host: 'local', 'cf-connecting-ip': req.headers['x-prueba-ip'] ?? '127.0.0.1' } }, r => { res.writeHead(r.statusCode, { ...(m ? {} : cors), ...r.headers }); r.pipe(res); });
   p.on('error', e => { res.writeHead(502, cors); res.end(JSON.stringify({ error: String(e) })); });
   p.end(b);
 }).listen(P.api, '127.0.0.1');

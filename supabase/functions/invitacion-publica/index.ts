@@ -41,6 +41,8 @@ Deno.serve(async (req) => {
       if (!v.ok) return respuesta(req, { error: v.error, campo: v.campo }, 400);
       if (!navegador) return respuesta(req, { error: 'Vuelve a abrir el enlace.' }, 400);
       if (!(await hayCupo(db, `responder:${inv.id}:${await origenDe(req)}`, 10, 10))) return respuesta(req, { error: 'Demasiadas respuestas seguidas. Espera unos minutos.' }, 429);
+      // Segundo freno, por fiesta: no depende de quién diga ser el que llama.
+      if (!(await hayCupo(db, `responder:${inv.id}`, 150, 10))) return respuesta(req, { error: 'Está respondiendo mucha gente a la vez. Prueba en unos minutos.' }, 429);
       const { data: r, error: e } = await db.rpc('invitacion_responder', {
         p_invitacion: inv.id, p_navegador: navegador, p_nombre: v.datos.nombre, p_viene: v.datos.viene, p_acompanantes: v.datos.acompanantes,
       });

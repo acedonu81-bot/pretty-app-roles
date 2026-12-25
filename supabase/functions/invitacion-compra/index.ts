@@ -116,14 +116,15 @@ async function comprobar(req: Request, b: Json) {
   const id = await activarSesion(db, s);
   if (!id) return respuesta(req, { estado: 'correo' });
   // El correo no puede tumbar la entrada de quien ya ha pagado: si falla, lo repite Stripe o la tarea diaria.
-  await mandarAcceso(db, webDe(req), id).catch(e => console.error('[invitacion-compra] correo', id, String(e)));
+  await mandarAcceso(db, id).catch(e => console.error('[invitacion-compra] correo', id, String(e)));
   const [{ data: inv }, { data: c }] = await Promise.all([
     db.from('invitaciones').select('version_acceso, estado').eq('id', id).maybeSingle(),
     db.from('compras_evento').select('pagada_en').eq('stripe_sesion', s.id).maybeSingle(),
   ]);
-  // Esta dirección abre el panel durante 1 hora; después, solo el enlace del correo.
+  // Esta dirección abre el panel durante 1 hora; después, solo el enlace del correo. Tampoco si
+  // ya se cambió la llave: anular los enlaces anteriores incluye este.
   const reciente = c?.pagada_en && Date.now() - Date.parse(c.pagada_en) < 3600_000;
-  if (!inv || inv.estado === 'borrador' || !reciente) return respuesta(req, { estado: 'correo' });
+  if (!inv || inv.estado === 'borrador' || inv.version_acceso !== 1 || !reciente) return respuesta(req, { estado: 'correo' });
   return respuesta(req, { estado: 'pagada', llave: await firmarPanel(id, inv.version_acceso) });
 }
 

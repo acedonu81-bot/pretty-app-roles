@@ -5,8 +5,6 @@ import { esLlamadaInterna, noAutorizado } from '../_shared/soloInterno.ts';
 import { hoyMadrid, sumaDias } from '../_shared/invitacionReglas.ts';
 import { mandarAcceso, mandarAvisoBorrado } from '../_shared/invitacionServidor.ts';
 
-const WEB = Deno.env.get('INVITACIONES_WEB') ?? 'https://xpeak.es';
-
 Deno.serve(async (req) => {
   if (!esLlamadaInterna(req)) return noAutorizado();
   const db = admin();
@@ -22,14 +20,14 @@ Deno.serve(async (req) => {
       // A 3 días o menos ya no se manda además el de 14.
       .gt('borrar_el', dias === 14 ? sumaDias(hoy, 3) : hoy).limit(200)) ?? [];
     for (const f of filas) await intenta(`aviso ${f.id}`, async () => {
-      await mandarAvisoBorrado(db, WEB, f);
+      await mandarAvisoBorrado(db, f);
       mira(await db.from('invitaciones').update({ [marca]: new Date().toISOString() }).eq('id', f.id));
       hecho.avisos++;
     });
   });
   await intenta('accesos', async () => {
     const filas = mira(await db.from('invitaciones').select('id').eq('estado', 'activa').is('correo_enviado_en', null).limit(100)) ?? [];
-    for (const f of filas) await intenta(`acceso ${f.id}`, async () => { await mandarAcceso(db, WEB, f.id); hecho.accesos++; });
+    for (const f of filas) await intenta(`acceso ${f.id}`, async () => { await mandarAcceso(db, f.id); hecho.accesos++; });
   });
   await intenta('vencidas', async () => {
     hecho.borradas = (mira(await db.from('invitaciones').delete().neq('estado', 'borrador').lte('borrar_el', hoy).select('id')) ?? []).length;

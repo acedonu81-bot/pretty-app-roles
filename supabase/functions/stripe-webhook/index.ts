@@ -134,7 +134,7 @@ Deno.serve(async (req) => {
       return Response.json({ resultado: await avisarPrimerCobro(evento) });
     }
     // Pagos de eventos (invitaciones, 26 dic 2026): llevan metadata.tipo = 'evento'. Lo demás sigue igual.
-    const deEvento = await eventoDeInvitacion(evento, admin, Deno.env.get('INVITACIONES_WEB') ?? 'https://xpeak.es', db.registrarEvento);
+    const deEvento = await eventoDeInvitacion(evento, admin, db.registrarEvento);
     if (deEvento) return Response.json({ resultado: deEvento });
     const resultado = await procesarEventoStripe(evento as any, db, env, id => stripe.subscriptions.retrieve(id, { expand: ['default_payment_method', 'customer.invoice_settings.default_payment_method'] }));
     if (resultado === 'procesado') await recalcularReferidos((evento as any).data.object);

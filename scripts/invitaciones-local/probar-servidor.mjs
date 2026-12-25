@@ -8,7 +8,7 @@ let mal = 0, n = 0;
 const ok = (que, v, extra) => { n++; if (!v) { mal++; console.log('MAL', que, extra === undefined ? '' : JSON.stringify(extra)); } };
 let ip = 0;
 const f = async (fn, b, { origen = `10.0.${++ip >> 8}.${ip & 255}`, h = {} } = {}) => {
-  const r = await fetch(`${K.api}/functions/v1/${fn}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'http://localhost:5173', 'x-forwarded-for': origen, ...h }, body: JSON.stringify(b) });
+  const r = await fetch(`${K.api}/functions/v1/${fn}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'http://localhost:5173', 'x-prueba-ip': origen, ...h }, body: JSON.stringify(b) });
   return { s: r.status, ...(await r.json().catch(() => ({}))) };
 };
 const uno = async (q, p) => (await sql.query(q, p)).rows[0];
@@ -94,6 +94,8 @@ const hostil = `<img src=x onerror=alert(1)>'; drop table invitaciones;--`;
 await R({ navegador: 'navegador-de-prueba-2', nombre: hostil });
 let freno = 0; for (let i = 0; i < 12; i++) freno += (await R({ navegador: `navegador-rafaga-${1000 + i}` }, { origen: '9.9.9.9' })).s === 429;
 ok('freno a los 10', freno === 2, freno);
+let falsas = 0; for (let i = 0; i < 12; i++) falsas += (await R({ navegador: `navegador-falso-${1000 + i}` }, { origen: '9.9.9.8', h: { 'x-forwarded-for': `1.1.1.${i}` } })).s === 429;
+ok('inventarse la IP no salta el freno', falsas === 2, falsas);
 ok('código inventado', (await f('invitacion-publica', { accion: 'ver', codigo: 'A'.repeat(22) })).s === 404);
 const vista = await f('invitacion-publica', { accion: 'vista', codigo: cod });
 ok('vista previa sin lugar', vista.titulo === 'Lucía cumple 40' && !JSON.stringify(vista).includes('Finca'), vista);
@@ -111,12 +113,17 @@ const ed = await f('invitacion-panel', { accion: 'editar', llave: L, plantilla: 
 ok('editar mueve el borrado y no el enlace', ed.codigo === cod && ed.plantilla === 'gala' && ed.borrar_el === dia(90), ed);
 ok('desactivar', (await f('invitacion-panel', { accion: 'estado', llave: L, activa: false })).estado === 'desactivada' && (await f('invitacion-publica', { accion: 'ver', codigo: cod })).s === 404 && (await R()).s === 404);
 ok('reactivar', (await f('invitacion-panel', { accion: 'estado', llave: L, activa: true })).estado === 'activa');
+await sql.query("update compras_evento set pagada_en = now() where stripe_sesion = $1", [sesion(c2.url)]);
 const L2 = (await f('invitacion-panel', { accion: 'cambiar_llave', llave: L })).llave;
 ok('llave cambiada', (await f('invitacion-panel', { accion: 'ver', llave: L })).s === 401 && (await f('invitacion-panel', { accion: 'ver', llave: L2 })).s === 200);
+ok('cambiar la llave anula también la dirección del pago', (await f('invitacion-compra', { accion: 'comprobar', sesion: sesion(c2.url) })).estado === 'correo');
 const c0 = correos();
-const r1 = await f('invitacion-panel', { accion: 'recuperar', correo: 'nadie@ejemplo.invalid' }), r2 = await f('invitacion-panel', { accion: 'recuperar', correo: 'OTRA@ejemplo.invalid' });
+const r1 = await f('invitacion-panel', { accion: 'recuperar', correo: 'nadie@ejemplo.invalid' }), r2 = await f('invitacion-panel', { accion: 'recuperar', correo: 'OTRA@ejemplo.invalid' }, { h: { Origin: 'http://localhost:5199' } });
 await new Promise(r => setTimeout(r, 700));
 ok('recuperar responde igual y solo escribe a quien tiene', JSON.stringify(r1) === JSON.stringify(r2) && correos() === c0 + 1, [r1, r2, correos() - c0]);
+
+const ult = fs.readdirSync(new URL('correos/', import.meta.url)).filter(x => x.includes('recuperar')).sort().pop();
+ok('el enlace del correo no sale de la petición', JSON.parse(fs.readFileSync(new URL('correos/' + ult, import.meta.url))).data.lista[0].panel.startsWith('http://localhost:5173/mis-invitaciones#t='));
 
 // 8. Devoluciones
 const dev = q => fetch(`${K.stripe}/devolver/${sesion(c2.url)}${q}`).then(r => r.json());
