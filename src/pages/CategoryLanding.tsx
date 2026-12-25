@@ -34,7 +34,7 @@ const BLOG_LINKS: Record<string, { href: string; title: string; desc: string }[]
     { href: '/blog/cuanto-cuesta-una-boda-en-espana', title: '¿Cuánto cuesta una boda en España?', desc: 'Desglose por partidas: catering, DJ, personal y más.' },
   ],
   'food-truck': [
-    { href: '/blog/cuanto-cuesta-un-food-truck-para-evento', title: '¿Cuánto cuesta un food truck para un evento?', desc: 'Precios por formato, por comensal y por ciudad en 2026.' },
+    { href: '/blog/cuanto-cuesta-un-food-truck-para-evento', title: '¿Cuánto cuesta un food truck para un evento?', desc: 'Precios por provincia en 2026, con su fuente, y qué se paga aparte.' },
     { href: '/blog/catering-para-eventos-de-empresa', title: 'Catering para eventos de empresa 2026', desc: 'Cuándo encaja un food truck y cuándo un catering con servicio de sala.' },
   ],
   fotografo: [
@@ -290,7 +290,7 @@ export const CATEGORY_DATA: Record<string, {
     intro: 'Un food truck convierte la comida en parte del espectáculo: los invitados ven cocinar, eligen lo que quieren y la cola se vuelve punto de encuentro. XPEAK reúne food trucks para bodas, festivales, eventos de empresa y fiestas privadas en toda España. Compara su cocina, su capacidad y su precio, y habla directamente con quien lleva el camión.',
     keyword: 'Food Truck',
     keywords: 'alquilar food truck, contratar food truck, food truck para eventos, food truck boda, food truck precio, food truck evento empresa, food truck madrid, food truck barcelona, food truck valencia, alquiler food truck fiesta',
-    precio: 'desde 350€',
+    precio: 'desde 250€',
     cities: [
       { name: 'Madrid', slug: 'madrid' },
       { name: 'Barcelona', slug: 'barcelona' },
@@ -303,7 +303,7 @@ export const CATEGORY_DATA: Record<string, {
     ],
     roles: ['Hamburguesas gourmet', 'Tacos y cocina mexicana', 'Pizza al horno', 'Barbacoa y brasa', 'Cocina argentina', 'Cocina asiática', 'Vegano y vegetariano', 'Café y coffee truck', 'Postres, crepes y helados', 'Barra móvil y cócteles'],
     faqs: [
-      { q: '¿Cuánto cuesta alquilar un food truck para un evento?', a: 'Un food truck cuesta entre 350€ y 2.000€ por servicio según el formato y el número de comensales. Un camión con un solo producto para 30-60 personas parte de 350€-600€; un menú de 2-3 opciones para 50-100 personas, 600€-1.200€; y un servicio premium con chef, 1.200€-2.000€. Por persona, entre 15€ y 70€.' },
+      { q: '¿Cuánto cuesta alquilar un food truck para un evento?', a: 'En bodas, la media que publica Bodas.net es de 789 € en Madrid, 799 € en Barcelona, 820 € en Sevilla y 595 € en Valencia, contando food trucks y mesas dulces (diciembre de 2026). Los precios de partida de los food trucks consultados allí van de 250 a 650 €. El final depende del menú, los invitados, las horas y el desplazamiento.' },
       { q: '¿El food truck cobra por hora o por evento?', a: 'Casi siempre por evento: un precio cerrado que incluye el vehículo, el personal de cocina y el menú pactado para un número de comensales y unas horas de servicio. El desplazamiento suele ir aparte si el evento está lejos de su base. En XPEAK cada food truck publica su precio desde por evento.' },
       { q: '¿Qué necesita un food truck para montar en mi evento?', a: 'Acceso para el vehículo, una zona llana de unos 4x3 metros y, según el camión, una toma de corriente o espacio para su generador. Si el evento es en una finca o un recinto privado, confirma con el espacio que permite vehículos de cocina. En la ficha de cada food truck verás sus requisitos.' },
       { q: '¿Food truck o catering tradicional?', a: 'Para eventos informales o de menos de 100 personas el food truck suele salir más económico y crea ambiente. Para un banquete sentado con varios platos y servicio en mesa, encaja mejor un catering. En bodas grandes es habitual combinar los dos: catering para la cena y food truck para el recena.' },
