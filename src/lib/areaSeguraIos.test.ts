@@ -1,10 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import config from '../../capacitor.config';
 
 describe('área segura en iPhone', () => {
   it('solo el CSS reserva las franjas: iOS no añade las suyas', () => {
-    expect(config.ios?.contentInset).toBe('never');
+    expect(readFileSync('capacitor.config.ts', 'utf8')).toContain("contentInset: 'never'");
   });
 
   it('el menú lateral no queda bajo el reloj ni bajo la rayita', () => {
