@@ -1631,6 +1631,7 @@ export type Database = {
           annual_billing: boolean | null
           audio_embed_url: string | null
           audio_session_urls: string[] | null
+          sesion_tarjeta_url: string | null
           audio_url: string | null
           available_weekdays: number[] | null
           bg_music_url: string | null
@@ -1731,6 +1732,7 @@ export type Database = {
           annual_billing?: boolean | null
           audio_embed_url?: string | null
           audio_session_urls?: string[] | null
+          sesion_tarjeta_url?: string | null
           audio_url?: string | null
           available_weekdays?: number[] | null
           bg_music_url?: string | null
@@ -1831,6 +1833,7 @@ export type Database = {
           annual_billing?: boolean | null
           audio_embed_url?: string | null
           audio_session_urls?: string[] | null
+          sesion_tarjeta_url?: string | null
           audio_url?: string | null
           available_weekdays?: number[] | null
           bg_music_url?: string | null

@@ -77,6 +77,7 @@ export interface DirProfile {
   genres?: string[] | null;
   audio_embed_url?: string | null;
   audio_session_urls?: string[] | null;
+  sesion_tarjeta_url?: string | null;
 }
 
 export const ROLE_CONFIG: Record<string, {
@@ -457,7 +458,7 @@ export async function fetchDirectorioProfiles(dbRole: string, city: string, expe
   const orFilter = dbRoles.map(r => `role.eq.${r}`).join(',') + ',' + dbRoles.map(r => `roles.cs.{${r}}`).join(',');
   let q = supabase
     .from('profiles')
-    .select('user_id, display_name, role, roles, specialty, zone, photo_url, directorio_ok, bio_video_url, video_session_urls, hourly_rate, bio, is_flash_active, is_verified, is_seed, score, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, fast_responder_count, audio_embed_url, audio_session_urls, production_urls, portfolio_urls, updated_at, created_at, experience_level, show_new_badge')
+    .select('user_id, display_name, role, roles, specialty, zone, photo_url, directorio_ok, bio_video_url, video_session_urls, hourly_rate, bio, is_flash_active, is_verified, is_seed, score, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, fast_responder_count, audio_embed_url, audio_session_urls, sesion_tarjeta_url, production_urls, portfolio_urls, updated_at, created_at, experience_level, show_new_badge')
     .or(orFilter)
     // Un empresario que tenga esta categoria en su array `roles` (segundo
     // oficio marcado por error o dato legacy) hace match por roles.cs — se
@@ -548,7 +549,7 @@ export async function fetchAllDirectorioProfilesByRole(city: string): Promise<Re
   // columna `role` en vez de reintroducir el ORDER BY en BD.
   let q = supabase
     .from('profiles')
-    .select('user_id, display_name, role, roles, genres, specialty, zone, photo_url, directorio_ok, bio_video_url, video_session_urls, hourly_rate, bio, is_flash_active, is_verified, is_seed, score, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, fast_responder_count, audio_embed_url, audio_session_urls, production_urls, portfolio_urls, updated_at, created_at, city_ref')
+    .select('user_id, display_name, role, roles, genres, specialty, zone, photo_url, directorio_ok, bio_video_url, video_session_urls, hourly_rate, bio, is_flash_active, is_verified, is_seed, score, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, fast_responder_count, audio_embed_url, audio_session_urls, sesion_tarjeta_url, production_urls, portfolio_urls, updated_at, created_at, city_ref')
     .not('display_name', 'is', null)
     .limit(1000) as any;
 
@@ -1098,8 +1099,8 @@ function DirectorioPublicoContenido() {
                   {config.dbRole === 'grupo-musical' && !p.is_seed && videoDeFicha(p.bio_video_url, p.video_session_urls) && (
                     <VisorVideo video={videoDeFicha(p.bio_video_url, p.video_session_urls)!} nombre={p.display_name} />
                   )}
-                  {config.dbRole === 'dj' && !setsPodio.has(p.user_id) && !p.is_seed && sesionDeFicha(p.audio_session_urls, p.audio_embed_url) && (
-                    <BotonSesion url={sesionDeFicha(p.audio_session_urls, p.audio_embed_url)!} djUserId={p.user_id} autor={p.display_name} foto={p.photo_url ? fotoOptimizada(p.photo_url, 100) : null} />
+                  {config.dbRole === 'dj' && !setsPodio.has(p.user_id) && !p.is_seed && sesionDeFicha(p.audio_session_urls, p.audio_embed_url, p.sesion_tarjeta_url) && (
+                    <BotonSesion url={sesionDeFicha(p.audio_session_urls, p.audio_embed_url, p.sesion_tarjeta_url)!} djUserId={p.user_id} autor={p.display_name} foto={p.photo_url ? fotoOptimizada(p.photo_url, 100) : null} />
                   )}
                   {fundaUrls.length > 0 && <ProduccionesMovil urls={fundaUrls} djUserId={p.user_id} autor={p.display_name} />}
                   </div>

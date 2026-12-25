@@ -103,7 +103,7 @@ export async function fetchDirectoryProfiles(role: string, roles: string[] | und
   ].join(',');
   let query = supabase
     .from('profiles')
-    .select('id, user_id, display_name, photo_url, zone, region, hourly_rate, specialty, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, genres, rental_equipment, audio_embed_url, audio_session_urls, production_urls, portfolio_urls, bio, languages, tiktok, facebook, instagram, category, is_verified, is_flash_active, priority_badge_until, score, role, roles, seeking_dance_partner, dance_level, dance_role, created_at, experience_level, show_new_badge, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km, bio_video_url, video_session_urls')
+    .select('id, user_id, display_name, photo_url, zone, region, hourly_rate, specialty, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, genres, rental_equipment, audio_embed_url, audio_session_urls, sesion_tarjeta_url, production_urls, portfolio_urls, bio, languages, tiktok, facebook, instagram, category, is_verified, is_flash_active, priority_badge_until, score, role, roles, seeking_dance_partner, dance_level, dance_role, created_at, experience_level, show_new_badge, venue_capacity, allows_overnight, price_per_hour, price_per_event, distance_from_madrid_km, bio_video_url, video_session_urls')
     .or(orFilter)
     // Excluye empresarios que tengan este oficio en `roles` por dato legacy o
     // error de alta — buscan y contratan, no les contratan (caso real: MAGIG
@@ -203,7 +203,7 @@ export async function fetchDirectoryProfiles(role: string, roles: string[] | und
       return {
       id: row.id,
       userId: row.user_id,
-      sesionUrl: sesionDeFicha(row.audio_session_urls, row.audio_embed_url),
+      sesionUrl: sesionDeFicha(row.audio_session_urls, row.audio_embed_url, row.sesion_tarjeta_url),
       produccionesUrls: produccionesDeFicha((row as { production_urls?: string[] | null }).production_urls),
       video: videoDeFicha(row.bio_video_url, row.video_session_urls),
       name: row.display_name || 'Sin nombre',

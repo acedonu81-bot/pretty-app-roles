@@ -26,4 +26,14 @@ describe('sesionDeFicha', () => {
     expect(sesionDeFicha(undefined, 'https://youtube.com/watch?v=1')).toBeNull();
     expect(sesionDeFicha(['no es un enlace'], '')).toBeNull();
   });
+  it('la que elige el DJ manda, mientras siga entre sus sesiones', () => {
+    const a = 'https://soundcloud.com/a/b', b = 'https://hearthis.at/a/c/';
+    expect(sesionDeFicha([a, b], null, a)).toBe(a);
+    expect(sesionDeFicha([a, b], null, null)).toBe(b);
+    expect(sesionDeFicha([b], null, a)).toBe(b);
+    const ruta = '/storage/v1/object/public/audio-sessions/u/sessions/1-a.mp3';
+    expect(sesionDeFicha([`https://ddrqhwravupjzysriblq.supabase.co${ruta}`, b], null, `https://auth.xpeak.es${ruta}`))
+      .toBe(`https://ddrqhwravupjzysriblq.supabase.co${ruta}`);
+    expect(sesionDeFicha(['javascript:alert(1)', b], null, 'javascript:alert(1)')).toBe(b);
+  });
 });
