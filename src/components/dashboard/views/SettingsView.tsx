@@ -309,6 +309,21 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
   // de email miran la fila de cada perfil). Los comunicados solo mandan push si
   // hay push_subscriptions, así que borrarlas también los corta.
   const [bajaEnCurso, setBajaEnCurso] = useState(false);
+  // Cada interruptor ya se guarda al tocarlo, pero sin botón no se sabía (25 dic 2026).
+  const [guardandoAvisos, setGuardandoAvisos] = useState(false);
+  const guardarAvisos = async () => {
+    if (!user) return;
+    setGuardandoAvisos(true);
+    const { error } = await supabase.from('alert_preferences' as any).upsert({
+      user_id: user.id,
+      notif_messages: notifMessages, notif_flash: notifFlash, notif_top_weekend: notifTopWeekend,
+      bolo_24h: notifBolo24h, email_flash: emailFlash, email_bolo_24h: emailBolo24h,
+      updated_at: new Date().toISOString(),
+    });
+    setGuardandoAvisos(false);
+    if (error) toast.error('No se pudo guardar. Inténtalo de nuevo.');
+    else toast.success('Guardado');
+  };
   const todoDesactivado = !pushEnabled && !notifMessages && !notifFlash && !notifTopWeekend
     && !notifBolo24h && !emailFlash && !emailBolo24h && !!profile.email_opt_out && !profile.marketing_consent;
 
@@ -1221,9 +1236,11 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
           const isStandalone = ('standalone' in navigator) && (navigator as any).standalone;
           const permission = supported ? (Notification as any).permission : 'unsupported';
           const isBlocked = permission === 'denied';
+          // En la app nada de «instalar»: el botón de activar va directo (25 dic 2026;
+          // salían las instrucciones en su lugar y no se podía activar ningún aviso).
           const isIosNotPWA = isIOS && !isStandalone;
 
-          if (!supported || isIosNotPWA) {
+          if (!esAppNativa() && (!supported || isIosNotPWA)) {
             return (
               <div className="rounded-xl p-4 mb-4 space-y-3"
                 style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(0,0,0,0.06)' }}>
@@ -1384,6 +1401,11 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
         <ToggleRow label="Email de recordatorio de bolo (24h antes)" desc="Email el día antes de un evento en tu calendario" checked={emailBolo24h}
           onChange={() => { const v = !emailBolo24h; setEmailBolo24h(v); persistNotifPref('email_bolo_24h', 'xpeak_email_bolo24h', v);
           }} />
+        <button type="button" onClick={guardarAvisos} disabled={guardandoAvisos}
+          className="w-full mt-4 py-3 rounded-lg text-sm font-bold disabled:opacity-60"
+          style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+          {guardandoAvisos ? 'Guardando...' : 'Guardar notificaciones'}
+        </button>
       </Section>
 
       {/* ── Mis perfiles ── */}

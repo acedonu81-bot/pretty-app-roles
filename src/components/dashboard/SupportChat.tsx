@@ -307,7 +307,9 @@ const KB: KBEntry[] = [
   {
     id: 'mobile',
     patterns: [/app móvil|app movil|aplicación.*móvil|aplicacion.*movil|ios|android|iphone.*xpeak|play store|app store|descargar.*app/i],
-    answer: 'Actualmente XPEAK es una **aplicación web** (PWA): funciona desde el navegador de tu móvil sin necesidad de descargar nada.\n\n**Cómo usarla en móvil:**\n• Abre **xpeak.es** desde Safari (iPhone) o Chrome (Android)\n• El diseño está optimizado para móvil: interfaz bottom navigation con accesos rápidos\n\n**Para instalarla como app:**\n• **iPhone/Safari:** Compartir → "Añadir a pantalla de inicio" → aparece como icono de app\n• **Android/Chrome:** Menú → "Añadir a pantalla de inicio" o la notificación automática de instalación\n\nUna vez instalada funciona como una app nativa, con acceso directo y sin barra de navegación del navegador.\n\n**App nativa (iOS + Android)** está en el roadmap para 2026.',
+    answer: isNative
+      ? 'Estás usando la **app de XPEAK** para iPhone. No hace falta instalar nada más.\n\nTambién puedes entrar desde el ordenador en **xpeak.es** con la misma cuenta.'
+      : 'Actualmente XPEAK es una **aplicación web** (PWA): funciona desde el navegador de tu móvil sin necesidad de descargar nada.\n\n**Cómo usarla en móvil:**\n• Abre **xpeak.es** desde Safari (iPhone) o Chrome (Android)\n• El diseño está optimizado para móvil: interfaz bottom navigation con accesos rápidos\n\n**Para instalarla como app:**\n• **iPhone/Safari:** Compartir → "Añadir a pantalla de inicio" → aparece como icono de app\n• **Android/Chrome:** Menú → "Añadir a pantalla de inicio" o la notificación automática de instalación\n\nUna vez instalada funciona como una app nativa, con acceso directo y sin barra de navegación del navegador.\n\n**App nativa (iOS + Android)** está en el roadmap para 2026.',
     followUps: ['¿Funciona sin conexión?', '¿Hay notificaciones push?'],
   },
 

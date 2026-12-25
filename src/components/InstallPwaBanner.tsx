@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { useInstallPrompt } from '@/hooks/useInstallPrompt';
 import IosInstallSheet from '@/components/IosInstallSheet';
+import { isNative } from '@/lib/capacitor';
 
 /**
  * Banner sutil para invitar a instalar XPEAK como PWA — solo tiene sentido en
@@ -46,7 +47,7 @@ export default function InstallPwaBanner({ bottomOffset = '1rem' }: { bottomOffs
     return () => { ro.disconnect(); root.style.removeProperty('--install-banner-space'); };
   }, [visible]);
 
-  if (isStandalone || dismissed) return null;
+  if (isNative || isStandalone || dismissed) return null;
   // Solo mostrar si hay algo que ofrecer: prompt nativo de Android, o pasos de iOS.
   if (!canPromptInstall && !isIOS) return null;
 
