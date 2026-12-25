@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { existsSync } from 'node:fs';
 import { TODAS } from './plantillas';
@@ -9,7 +9,7 @@ import { ejemploDe } from './Formulario';
 import { guardarBorrador, guardarSolicitud, leerBorrador, tipoDeSolicitud, vacio, volcarSolicitud } from './borrador';
 import { hoyMadrid, sumaDias, validarDatos } from './reglas';
 import { leerLlaves, ponerLlave, tomarLlave } from './privada/llaves';
-import { ponerVista } from '../../api/invitacion.js';
+import servir, { ponerVista } from '../../api/invitacion.js';
 
 beforeEach(() => { localStorage.clear(); sessionStorage.clear(); });
 
@@ -93,6 +93,17 @@ describe('vista previa de WhatsApp', () => {
     expect(r).not.toContain('<script>');
     expect(r).toContain('$&amp; cumple');
     expect(r).toContain('https://xpeak.es/images/invitaciones/gala.jpg');
+  });
+  it('no se fía de la dirección que manda quien visita', async () => {
+    const pedidas: string[] = [];
+    vi.stubGlobal('fetch', async (u: string) => { pedidas.push(u); return u.endsWith('.html') ? new Response(html) : Response.json({ titulo: 'Ana', dia: 'sábado', plantilla: 'gala' }); });
+    let salida = '';
+    const res = { setHeader() {}, status() { return res; }, send(b: string) { salida = b; } };
+    await servir({ query: { codigo: 'A'.repeat(22) }, headers: { host: 'malo.example' } }, res);
+    vi.unstubAllGlobals();
+    expect(pedidas).toContain('https://xpeak.es/invitacion.html');
+    expect(pedidas.join() + salida).not.toContain('malo.example');
+    expect(salida).toContain('og:title');
   });
   it('sin datos deja la página como estaba', () => expect(ponerVista(html, null, 'https://xpeak.es')).toBe(html));
 });
