@@ -4,6 +4,8 @@ import { useMiPlan } from '@/hooks/useMiPlan';
 import { useNavigate } from 'react-router-dom';
 import TarjetaReferidos from '@/components/dashboard/TarjetaReferidos';
 import AvisoBlackFriday from '@/components/AvisoBlackFriday';
+import OfertaPremium from '@/components/OfertaPremium';
+import { restanteOferta } from '@/lib/ofertaPremium';
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { CheckCircle, Clock, Lock, Minus } from 'lucide-react';
 import { useProfile } from '@/hooks/useProfile';
@@ -161,10 +163,13 @@ const SubscriptionView = () => {
   // 3 meses): se dice la fecha real en vez de la duración.
   const [gratisHasta, setGratisHasta] = useState<string | null>(null);
   useEffect(() => {
-    if (!esFundador || !profileId) return;
+    if ((!esFundador && tier === 'free') || !profileId) return;
     void (supabase as any).rpc('mis_redes_estado', { p_profile: profileId })
       .then(({ data }: { data: { fundador_hasta: string | null }[] | null }) => setGratisHasta(data?.[0]?.fundador_hasta ?? null));
-  }, [esFundador, profileId]);
+  }, [esFundador, tier, profileId]);
+  const fundadorVigente = !!gratisHasta && new Date(gratisHasta) > new Date();
+  // Oferta de Premium: misma condición que aplica crear-checkout al cobrar.
+  const ofertaActiva = venta && !yaTuvoPlan && !!restanteOferta();
   // Quien no tiene plan y puede comprar viene a elegir uno: el título lo dice y las tarjetas van primero (18 dic 2026).
   const titulo = !sinPagar ? (NOMBRE[tier] ?? 'Premium') : esBase ? (venta ? 'Elige tu plan' : 'Nivel base') : 'Profesional';
 
@@ -207,12 +212,12 @@ const SubscriptionView = () => {
   // Un solo pago a la vez: dos toques seguidos hacían fallar el segundo (2 dic 2026).
   const [abriendo, setAbriendo] = useState<PlanPago | null>(null);
   const bloqueo = useRef(false);
-  const elegir = async (p: PlanPago) => {
+  const elegir = async (p: PlanPago, c: Ciclo = ciclo) => {
     if (bloqueo.current) return;
     bloqueo.current = true;
     setAbriendo(p);
-    void logEvent('cta_click', '/dashboard', `mi_plan elegir plan=${p} ciclo=${ciclo}`);
-    try { await iniciarPago(p, ciclo); } finally { bloqueo.current = false; setAbriendo(null); }
+    void logEvent('cta_click', '/dashboard', `mi_plan elegir plan=${p} ciclo=${c}`);
+    try { await iniciarPago(p, c); } finally { bloqueo.current = false; setAbriendo(null); }
   };
 
   const pagoOk = venta && vuelta === 'ok';
@@ -230,7 +235,7 @@ const SubscriptionView = () => {
         {pagoOk && <p className="text-sm font-bold" style={{ color: '#059669' }}>Pago recibido. Tu plan se activa en unos segundos.</p>}
         {pagoCancelado && <p className="text-sm font-bold" style={{ color: '#8B6A00' }}>No has completado el pago. No se te ha cobrado nada.</p>}
         {sus?.cancela_al_final && sus.periodo_fin && (
-          <p className="text-sm" style={{ color: '#8B6A00' }}>Tu plan termina el {new Date(sus.periodo_fin).toLocaleDateString('es-ES')}. Después pierdes las ventajas del plan.</p>
+          <p className="text-sm" style={{ color: '#8B6A00' }}>Tu plan termina el {new Date(sus.periodo_fin).toLocaleDateString('es-ES')}. {fundadorVigente ? 'Después sigues con tu Profesional de fundador.' : 'Después pierdes las ventajas del plan.'}</p>
         )}
       </div>
 
@@ -260,7 +265,9 @@ const SubscriptionView = () => {
             {fecha && (
               <p className="text-sm font-bold" style={{ color: sus?.cancela_al_final ? '#8B6A00' : '#5a4716' }}>
                 {sus?.cancela_al_final
-                  ? `Tu plan termina el ${fecha}. Después pasas al nivel base, sin más cobros.`
+                  ? `Tu plan termina el ${fecha}. ${fundadorVigente ? 'Después vuelves a tu Profesional de fundador' : 'Después pasas al nivel base'}, sin más cobros.`
+                  : sus?.estado === 'trialing'
+                  ? `Primer cobro de ${euros(precio)} el ${fecha}, IVA incluido. Si cancelas antes, no se te cobra.`
                   : `Se renueva el ${fecha} por ${euros(precio)}${anual ? ' al año' : ' al mes'}, IVA incluido.`}
               </p>
             )}
@@ -293,6 +300,9 @@ const SubscriptionView = () => {
             </div>
           ) : (
             <AvisoBlackFriday className="max-w-3xl mx-auto mb-6" />
+          )}
+          {ofertaActiva && (
+            <OfertaPremium fundador={esFundador} className="max-w-3xl mx-auto mb-8" abriendo={abriendo === 'business'} onElegir={() => elegir('business', 'mensual')} />
           )}
           <div className="flex justify-center mb-8">
             <div className="inline-flex items-center gap-3 rounded-full pl-5 pr-2 py-2"
@@ -362,7 +372,7 @@ const SubscriptionView = () => {
                     )}
                   </>}>
                   <p className="text-xs" style={{ color: '#6b6454' }}>
-                    IVA incluido · {!anual ? 'Facturación mensual'
+                    IVA incluido · {!anual ? (p === 'business' && ofertaActiva ? 'Hoy 6,99 € por tus 2 primeros meses; después 14,99 € al mes' : 'Facturación mensual')
                       : bf ? `${euros(PRECIOS_BLACK_FRIDAY[p])} el primer año con el 35 % de Black Friday. Después, ${euros(PRECIOS_ANUALES[p])} al año`
                       : `${euros(PRECIOS_ANUALES[p])} al año: ahorras 2 meses (${euros(ahorroAnual(p))})`}
                   </p>

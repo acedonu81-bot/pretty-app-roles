@@ -3,6 +3,7 @@
 import Stripe from 'npm:stripe@17';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { procesarEventoStripe, type DbStripe } from '../_shared/procesarEventoStripe.ts';
+import { fechaPrimerCobro } from '../_shared/avisoPrimerCobro.ts';
 import { aplicarDescuentoReferidos, cuponesReferido, type DepsReferidos } from '../_shared/referidos.ts';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? '');
@@ -97,6 +98,26 @@ async function recalcularReferidos(s: any) {
   }
 }
 
+// Stripe avisa 3 días antes de que acaben los 2 meses de la oferta: se manda el correo del cobro.
+async function avisarPrimerCobro(evento: any): Promise<string> {
+  const fecha = fechaPrimerCobro(evento);
+  if (!fecha) return 'ignorado';
+  const s = evento.data.object;
+  const userId = s.metadata?.user_id || (await db.userIdDeCustomer(s.customer));
+  if (!userId) return 'ignorado';
+  const { data, error } = await admin.auth.admin.getUserById(userId);
+  if (error) throw error;
+  if (!data.user?.email) return 'ignorado';
+  if (!(await db.registrarEvento(evento.id, evento.type))) return 'duplicado';
+  const r = await admin.functions.invoke('send-email', { body: { type: 'premium_primer_cobro', data: { email: data.user.email, user_id: userId, fecha } } });
+  if (r.error) {
+    // Se borra la marca para que el reintento de Stripe vuelva a mandarlo.
+    await admin.from('stripe_eventos').delete().eq('id', evento.id);
+    throw r.error;
+  }
+  return 'avisado';
+}
+
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return new Response('Método no permitido', { status: 405 });
   const firma = req.headers.get('stripe-signature') ?? '';
@@ -108,6 +129,9 @@ Deno.serve(async (req) => {
     return new Response('Firma no válida', { status: 400 });
   }
   try {
+    if ((evento as any).type === 'customer.subscription.trial_will_end') {
+      return Response.json({ resultado: await avisarPrimerCobro(evento) });
+    }
     const resultado = await procesarEventoStripe(evento as any, db, env, id => stripe.subscriptions.retrieve(id, { expand: ['default_payment_method', 'customer.invoice_settings.default_payment_method'] }));
     if (resultado === 'procesado') await recalcularReferidos((evento as any).data.object);
     return Response.json({ resultado });

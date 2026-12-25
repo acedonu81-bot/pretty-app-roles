@@ -30,7 +30,7 @@ describe('SubscriptionView', () => {
   it('enseña los planes con IVA incluido a un DJ en la web', () => {
     render(<MemoryRouter><SubscriptionView /></MemoryRouter>);
     expect(screen.getAllByText('Profesional').length).toBeGreaterThan(0);
-    expect(screen.getByText(/6,99/)).toBeTruthy();
+    expect(screen.getAllByText(/6,99/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/IVA incluido/).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole('button', { name: /Anual/ }));
     expect(screen.getByText(/69,90 € al año/)).toBeTruthy();

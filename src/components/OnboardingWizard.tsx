@@ -17,6 +17,7 @@ import { logAsistente, resumenAsistente } from '@/lib/asistenteAlta';
 import { normalizarInstagram, esUsuarioInstagram } from '@/lib/instagramUsuario';
 import { ciudadInicial } from '@/lib/ciudadAsistente';
 import { cobrosActivos, iniciarPago } from '@/lib/pagos';
+import { restanteOferta } from '@/lib/ofertaPremium';
 import { altaEntraPagando, telefonoValido, zonaDePago } from '@/lib/altaDePago';
 import { listaVentajas, oficiosDe, NOMBRE_PLAN, type Plan } from '@/lib/ventajasPlan';
 import { esBlackFriday } from '@/lib/subscriptions';
@@ -864,6 +865,11 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                                 <span className="text-sm font-black" style={{ color: '#111' }}>{NOMBRE_PLAN[plan]}</span>
                                 <span className="text-sm font-black" style={{ color: '#111' }}>{precio} €<span className="text-xs font-semibold" style={{ color: '#555' }}>/mes</span></span>
                               </div>
+                              {plan === 'business' && restanteOferta() && (
+                                <p className="mb-1.5 rounded-lg px-2 py-1 text-xs font-bold" style={{ background: '#DBEAFE', color: '#1e3a8a' }}>
+                                  Tus 2 primeros meses por 6,99 €. Después 14,99 €/mes. Hasta el 31 de enero.
+                                </p>
+                              )}
                               <ul className="space-y-1">
                                 {ventajas.map(v => (
                                   <li key={v} className="flex gap-1.5 text-[0.75rem] leading-snug" style={{ color: '#222' }}>

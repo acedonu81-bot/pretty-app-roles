@@ -77,3 +77,24 @@ export function cuponDe(plan: PlanPago, ciclo: Ciclo, ahora: Date, env: Env, yaT
   if (!id) throw new Error(`Falta el secreto ${clave}`);
   return id;
 }
+
+// Oferta de Premium (25 dic 2026), para quien nunca ha tenido plan, fundador o nuevo: 6,99 € al momento por 2 meses de Premium y después
+// 14,99 €/mes. Hasta el 31 ene 2027 23:59 de Madrid. Misma fecha en src/lib/ofertaPremium.ts.
+export const FIN_OFERTA_PREMIUM = new Date('2027-01-31T23:00:00Z');
+
+export function ofertaPremium(e: { plan: PlanPago; ciclo: Ciclo; ahora: Date; yaTuvoPlan: boolean }): boolean {
+  return !e.yaTuvoPlan && e.plan === 'business' && e.ciclo === 'mensual' && e.ahora < FIN_OFERTA_PREMIUM;
+}
+
+// Cargo único que Stripe cobra en la primera factura + 60 días antes de la primera cuota.
+export function extrasOfertaPremium(taxRate: string) {
+  return {
+    linea: {
+      price_data: { currency: 'eur', unit_amount: 699, product_data: { name: 'XPEAK Premium: tus 2 primeros meses' } },
+      quantity: 1,
+      tax_rates: [taxRate],
+    },
+    trial_period_days: 60,
+    mensaje: 'Hoy pagas 6,99 € por tus 2 primeros meses de Premium. Después, 14,99 € al mes. Cancela cuando quieras.',
+  };
+}
