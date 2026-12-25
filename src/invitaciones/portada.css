@@ -3,6 +3,8 @@
 .cov * { box-sizing: border-box; margin: 0; }
 .cov > .c { height: 182cqw; position: relative; overflow: hidden; display: flex; flex-direction: column; }
 .cov p { line-height: 1.3; overflow-wrap: break-word; max-width: 100%; }
+/* La dirección entera va debajo de la portada; aquí, dos líneas como mucho. */
+.cov .lug { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .cov button { border: 0; cursor: pointer; color: inherit; -webkit-tap-highlight-color: transparent; }
 .cov button:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
 .cov .g.pop { opacity: 0; pointer-events: none; }

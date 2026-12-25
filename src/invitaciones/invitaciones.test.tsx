@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { existsSync } from 'node:fs';
 import { TODAS } from './plantillas';
 import Portada from './Portada';
+import { hacerPieza } from './pieza';
 import Invitacion from './Invitacion';
 import { ejemploDe } from './Formulario';
 import { guardarBorrador, guardarSolicitud, leerBorrador, tipoDeSolicitud, vacio, volcarSolicitud } from './borrador';
@@ -27,6 +28,10 @@ describe('plantillas', () => {
     expect(container.innerHTML).not.toContain('undefined');
     expect(container.innerHTML).not.toContain('NaN');
   });
+});
+
+it('una familia de emoji es una letra, no siete', () => {
+  expect(hacerPieza({ ...ejemploDe(TODAS[0]), nombre: '👨‍👩‍👧 Ñ' }, false).letras).toHaveLength(1);
 });
 
 describe('borrador', () => {

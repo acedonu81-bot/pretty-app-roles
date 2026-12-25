@@ -15,7 +15,7 @@ const plantilla: Plantilla = {
   tema: { "--bg": "#2C179C", "--ink": "#fff", "--acc": "#5CF08A", "--ai": "#1B0D6B", "--r": "0", "--hf": "400 18px/1.5 'Press Start 2P'", "--nf": "400 24px/1.6 'Press Start 2P'", "--campo": "#1B0D6B", "--ci": "#fff" },
   html: p => `<p style="font-size:4cqw">Jugador 1</p><p class="n" style="font-size:${p.cuerpo(13, 82)}">${p.nombre}</p><p class="sub">${p.frase}</p><p class="f">${p.fecha}<br>${p.hora}</p>${p.boton('st', 'Saltar', 'Pulsa para saltar')}<div class="jug">${dibujo(ROBOT, { r: '#FFE14D', h: '#1B0D6B', s: '#7DF9FF', b: '#F2F0FF' })}</div><div class="mons">${dibujo(MARCIANO, { m: '#FF7DBB' })}</div><div class="suelo"></div>`,
   css: `
-.t-arcade .c { background:#2C179C;color:#fff;font-family:'Press Start 2P';text-align:center;align-items:center;padding:17cqw 5cqw }
+.t-arcade .c { background:#2C179C;color:#fff;font-family:'Press Start 2P';text-align:center;align-items:center;padding:13cqw 5cqw }
 .t-arcade svg { display:block;shape-rendering:crispEdges }
 .t-arcade .n { line-height:1.25;color:#FFE14D;margin-top:9cqw }
 .t-arcade .sub { font-size:5.4cqw;line-height:1.5;margin-top:5cqw }

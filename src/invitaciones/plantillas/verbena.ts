@@ -11,7 +11,7 @@ const plantilla: Plantilla = {
   ejemplo: { tipo: "Cumpleaños", nombre: "Lucía", edad: '40', hora: '20:30' },
   // Colores y letra de la página del invitado, debajo de la portada.
   tema: { "--bg": "#C42D1A", "--ink": "#FFF1D0", "--acc": "#FFC93C", "--ai": "#5E130A", "--r": "14px", "--bf": "Archivo", "--hf": "400 30px/1.1 Shrikhand", "--nf": "400 42px/1.1 Shrikhand", "--campo": "#FFF1D0" },
-  html: p => `${banderines(0, -5)}${banderines(17, 4)}${banderines(36, -3)}<p class="n" style="font-size:${p.cuerpo(30, 130)}">${p.nombre}</p><p class="sub">${p.frase}</p><p class="f">${p.fecha}, ${p.hora}<br>${p.lugar}</p><div class="bul">${'<i></i>'.repeat(9)}</div>`,
+  html: p => `${banderines(0, -5)}${banderines(17, 4)}${banderines(36, -3)}<p class="n" style="font-size:${p.cuerpo(30, 130)}">${p.nombre}</p><p class="sub">${p.frase}</p><p class="f">${p.fecha}, ${p.hora}<span class="lug">${p.lugar}</span></p><div class="bul">${'<i></i>'.repeat(9)}</div>`,
   css: `
 .t-verbena .c { background:#C42D1A;color:#FFF1D0;font-family:Shrikhand;text-align:center;align-items:center;justify-content:center;padding:50cqw 6cqw 10cqw }
 .t-verbena .row { position:absolute;left:-6cqw;right:-6cqw;display:flex;justify-content:center;border-top:.6cqw solid #6D150C }
