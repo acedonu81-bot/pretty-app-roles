@@ -2105,6 +2105,46 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       ${btn('Ver mi oferta', 'https://xpeak.es/dashboard?view=subscription')}`,
       'Solo para fundadores, hasta el 31 de enero.'),
   }),
+  // Invitaciones de pago (26 dic 2026). Las mandan las funciones invitacion-*, nunca el navegador.
+  invitacion_lista: (d) => ({
+    subject: `Tu invitación está lista: ${String(d.titulo)}`,
+    to: d.email,
+    replyTo: 'info@xpeak.site',
+    html: base(`
+      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu invitación está lista</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px"><strong style="color:#0a0908">${esc(d.titulo)}</strong>, ${esc(d.fecha)}.</p>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">Desde tu panel la mandas por WhatsApp, ves quién viene y cambias lo que haga falta.</p>
+      ${btn('Abrir mi panel', String(d.panel))}
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:14px 0 10px">Guarda este correo: ese botón es tu llave, así que no lo reenvíes. A tus invitados mándales este enlace:<br><a href="${esc(d.enlace)}" style="color:#8B6A00;word-break:break-all">${esc(d.enlace)}</a></p>
+      <p style="color:#4b5563;font-size:13px;line-height:1.7;margin:0">Has pagado ${esc(d.importe)}, IVA incluido, en un solo pago. Pediste que se activara al momento y aceptaste que así pierdes los 14 días de desistimiento. <a href="https://xpeak.es/condiciones-invitaciones" style="color:#8B6A00">Condiciones de compra</a>.</p>`,
+      'Mándala por WhatsApp y mira quién viene.'),
+  }),
+
+  invitacion_recuperar: (d) => ({
+    subject: 'El enlace a tu invitación',
+    to: d.email,
+    replyTo: 'info@xpeak.site',
+    html: base(`
+      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Aquí tienes tu panel</h2>
+      ${(d.lista as { titulo: string; fecha: string; panel: string }[]).map(i => `
+        <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:16px 0 0"><strong style="color:#0a0908">${esc(i.titulo)}</strong>, ${esc(i.fecha)}</p>
+        ${btn('Abrir mi panel', i.panel)}`).join('')}
+      <p style="color:#4b5563;font-size:13px;line-height:1.7;margin:14px 0 0">Ese botón es tu llave: no lo reenvíes. Si no lo has pedido tú, no tienes que hacer nada.</p>`,
+      'El botón para entrar a tu panel.'),
+  }),
+
+  invitacion_borrado: (d) => ({
+    subject: `El ${String(d.dia)} se borra tu invitación`,
+    to: d.email,
+    replyTo: 'info@xpeak.site',
+    html: base(`
+      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu invitación se borra pronto</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">El <strong style="color:#0a0908">${esc(d.dia)}</strong> borramos <strong style="color:#0a0908">${esc(d.titulo)}</strong> y la lista de invitados. No guardamos datos de una fiesta que ya ha pasado.</p>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">Si quieres conservar la lista, descárgala antes desde tu panel.</p>
+      ${btn('Abrir mi panel', String(d.panel))}`,
+      'Descarga tu lista de invitados antes.'),
+  }),
+
   premium_primer_cobro: (d) => ({
     subject: `El ${String(d.fecha)} se cobra tu primera cuota de Premium`,
     to: d.email,
@@ -3672,7 +3712,7 @@ async function atender(req: Request): Promise<Response> {
 
     // Check email opt-out (skip for admin-only emails sent to info@xpeak.site)
     // El aviso de un cobro próximo llega siempre, aunque haya baja de correos.
-    if (to !== ADMIN && type !== 'premium_primer_cobro') {
+    if (to !== ADMIN && type !== 'premium_primer_cobro' && !String(type).startsWith('invitacion_')) {
       const optOutClient = createClient(
         Deno.env.get('SUPABASE_URL') ?? '',
         Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
@@ -3713,7 +3753,8 @@ async function atender(req: Request): Promise<Response> {
         to_email: to,
         type,
         subject,
-        html,
+        // La llave del panel de una invitación no se guarda en el registro.
+        html: String(type).startsWith('invitacion_') ? html.replace(/#t=[A-Za-z0-9_.-]+/g, '#t=oculta') : html,
       });
     } catch (logErr) {
       console.warn('[send-email] log failed:', logErr);

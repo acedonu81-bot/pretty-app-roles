@@ -73,3 +73,19 @@ verify_jwt = false
 # Webhook de Meta, sin sesión: el alta exige WHATSAPP_VERIFY_TOKEN y cada aviso
 # la firma X-Hub-Signature-256 con WHATSAPP_APP_SECRET.
 verify_jwt = false
+
+[functions.invitacion-compra]
+# Compra de una invitación sin cuenta: el servidor calcula el precio y Stripe cobra.
+verify_jwt = false
+
+[functions.invitacion-publica]
+# La abren los invitados sin sesión: da paso el código de 128 bits del enlace.
+verify_jwt = false
+
+[functions.invitacion-panel]
+# Panel de quien organiza, sin sesión: da paso la firma HMAC propia (_shared/invitacionFirma.ts).
+verify_jwt = false
+
+[functions.invitacion-limpieza]
+# La lanza el cron con el secreto interno (esLlamadaInterna), sin sesión.
+verify_jwt = false

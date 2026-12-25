@@ -49,3 +49,12 @@ describe('resumenDelMes', () => {
     expect(r).toMatchObject({ mes: '2026-11', cobrado: 1499, devuelto: 1499, neto: 0, cobros: 1 });
   });
 });
+
+describe('invitaciones y extras', () => {
+  it('no suman en las suscripciones, tampoco su devolución', () => {
+    const c = (id: string, amount: number, tipo?: string): CargoStripe => ({ id, created: 1798200000, amount, status: 'succeeded', customer: null, payment_intent: `pi_${id}`, description: null, metadata: tipo ? { tipo } : {} });
+    const movs = construirMovimientos([c('a', 1499), c('b', 999, 'evento')], [{ id: 're', created: 1798200000, amount: 300, status: 'succeeded', charge: 'b' }], () => null);
+    const r = resumenDelMes(movs, new Date(1798200000_000));
+    expect([r.cobrado, r.devuelto + 0, r.neto, r.cobros, r.eventos]).toEqual([1499, 0, 1499, 1, 699]);
+  });
+});

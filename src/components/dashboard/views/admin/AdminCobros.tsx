@@ -12,7 +12,7 @@ interface Movimiento { id: string; fecha: string; tipo: Tipo; importe: number; c
 interface Suscripcion { user_id: string; plan: string | null; ciclo: string | null; estado: string | null; periodo_fin: string | null; cancela_al_final: boolean; updated_at: string; persona: Persona | null }
 export interface DatosCobros {
   resumen: {
-    mes: string; cobrado: number; devuelto: number; neto: number; cobros: number; fallidos: number; disputas: number;
+    mes: string; cobrado: number; devuelto: number; neto: number; eventos?: number; cobros: number; fallidos: number; disputas: number;
     ingresoMensual: number;
     activas: { starter_mensual: number; starter_anual: number; business_mensual: number; business_anual: number };
     conBaja: number; impagadas: number; fundadores: number; lanzamiento: string | null;
@@ -105,7 +105,7 @@ const AdminCobros = ({ cargar = leerCobros }: { cargar?: () => Promise<DatosCobr
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <Cifra titulo="Ingreso mensual recurrente" valor={eur(r.ingresoMensual)} nota="Suscripciones vivas, anual entre 12, sin cupones" color="#8A6D0F" />
-        <Cifra titulo={`Neto de ${nombreMes}`} valor={eur(r.neto)} nota={`${eur(r.cobrado)} cobrado · ${eur(r.devuelto)} devuelto`} />
+        <Cifra titulo={`Neto de ${nombreMes}`} valor={eur(r.neto)} nota={`${eur(r.cobrado)} cobrado · ${eur(r.devuelto)} devuelto${r.eventos ? `. Aparte, invitaciones: ${eur(r.eventos)}` : ''}`} />
         <Cifra titulo="Suscripciones activas" valor={totalActivas}
           nota={`Profesional ${a.starter_mensual} mes + ${a.starter_anual} año · Premium ${a.business_mensual} mes + ${a.business_anual} año`} />
         <Cifra titulo="A vigilar" valor={r.fallidos + r.impagadas + r.disputas + r.conBaja}

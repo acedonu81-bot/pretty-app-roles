@@ -4,6 +4,7 @@ import Stripe from 'npm:stripe@17';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { procesarEventoStripe, type DbStripe } from '../_shared/procesarEventoStripe.ts';
 import { fechaPrimerCobro } from '../_shared/avisoPrimerCobro.ts';
+import { eventoDeInvitacion } from '../_shared/invitacionServidor.ts';
 import { aplicarDescuentoReferidos, cuponesReferido, type DepsReferidos } from '../_shared/referidos.ts';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? '');
@@ -132,6 +133,9 @@ Deno.serve(async (req) => {
     if ((evento as any).type === 'customer.subscription.trial_will_end') {
       return Response.json({ resultado: await avisarPrimerCobro(evento) });
     }
+    // Pagos de eventos (invitaciones, 26 dic 2026): llevan metadata.tipo = 'evento'. Lo demás sigue igual.
+    const deEvento = await eventoDeInvitacion(evento, admin, Deno.env.get('INVITACIONES_WEB') ?? 'https://xpeak.es', db.registrarEvento);
+    if (deEvento) return Response.json({ resultado: deEvento });
     const resultado = await procesarEventoStripe(evento as any, db, env, id => stripe.subscriptions.retrieve(id, { expand: ['default_payment_method', 'customer.invoice_settings.default_payment_method'] }));
     if (resultado === 'procesado') await recalcularReferidos((evento as any).data.object);
     return Response.json({ resultado });
