@@ -357,7 +357,9 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
   const [hourlyRate, setHourlyRate] = useState('');
   // DJ o disco móvil de Madrid o Barcelona: entra pagando y deja su teléfono (16 y 20 dic 2026).
   const [telefono, setTelefono] = useState(profile.phone ?? '');
-  const [planElegido, setPlanElegido] = useState<Plan>('starter');
+  // Mientras dure la oferta, Premium sale marcado: sus 2 primeros meses cuestan lo que
+  // un mes de Profesional (26 dic 2026).
+  const [planElegido, setPlanElegido] = useState<Plan>(() => (restanteOferta() ? 'business' : 'starter'));
   // Con plan (o Profesional regalado) ya no se le vuelve a pedir.
   const conPlan = (!!profile.subscription_tier && profile.subscription_tier !== 'free')
     || (!!profile.redes_fundador_hasta && new Date(profile.redes_fundador_hasta) > new Date());
@@ -743,9 +745,17 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                     <CheckCircle size={22} style={{ color: '#22c55e' }} />
                   </div>
                   <h2 className="text-lg font-black mb-1" style={{ fontFamily: 'Syne, sans-serif', color: '#111' }}>
-                    {roleData.title}
+                    {entraPagando && cobrosActivos() ? 'Completa tu ficha' : roleData.title}
                   </h2>
-                  <p className="text-xs" style={{ color: '#333' }}>Foto y ciudad para aparecer ya en el directorio. El resto puedes completarlo después.</p>
+                  {/* Que se paga se dice antes de rellenar nada (26 dic 2026): el texto
+                      prometía «aparecer ya» a quien no iba a salir sin plan. */}
+                  <p className="text-xs" style={{ color: '#333' }}>
+                    {!cobrosActivos() || conPlan || (selectedRole !== 'dj' && selectedRole !== 'disco-movil') || (effectiveCity && !entraPagando)
+                      ? 'Foto y ciudad para aparecer ya en el directorio. El resto puedes completarlo después.'
+                      : entraPagando
+                        ? `En ${zonaDePago(effectiveCity)} tu ficha se publica al activar un plan, desde 6,99 €/mes y sin permanencia.`
+                        : 'En Madrid, Barcelona y Andalucía la ficha se publica al activar un plan, desde 6,99 €/mes y sin permanencia.'}
+                  </p>
                   <button type="button" onClick={() => { cambioManual.current = true; setStep(0); }}
                     className="mt-1 min-h-[40px] px-2 text-xs font-semibold underline" style={{ color: '#8B6A00' }}>
                     ¿No es tu oficio? Cambiar

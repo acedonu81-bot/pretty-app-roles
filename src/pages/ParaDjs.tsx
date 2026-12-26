@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, Check, FileText, Headphones, MessageCircle, Phone, UserPlus } from 'lucide-react';
@@ -11,6 +11,8 @@ import SessionAudioPlayer from '@/components/SessionAudioPlayer';
 import { ficha3dDe } from '@/lib/ficha3d';
 import { Ficha3dFoto } from '@/components/Ficha3d';
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
+import OfertaPremium from '@/components/OfertaPremium';
+import { restanteOferta } from '@/lib/ofertaPremium';
 
 // Página de captación de DJs para los anuncios de Google (20 dic 2026, idea de
 // Daniel): enseña fichas reales de DJs de Madrid y Barcelona con sus audios, para
@@ -179,6 +181,7 @@ const FormTelefono = ({ origen }: { origen: string }) => {
 
 const ParaDjs = () => {
   const { search, pathname } = useLocation();
+  const navigate = useNavigate();
   const { data: djs } = useQuery({ queryKey: ['para-djs-fichas'], queryFn: fetchDjs, staleTime: 10 * 60_000 });
   const [sel, setSel] = useState(0);
   const [abierta, setAbierta] = useState<number | null>(0);
@@ -247,7 +250,7 @@ const ParaDjs = () => {
               <a href="#telefono" className="text-sm font-black underline underline-offset-4" style={{ color: '#8B6A00' }}>Prefiero que me llaméis</a>
             </div>
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-bold" style={{ color: 'rgba(0,0,0,0.75)' }}>
-              {[`Desde ${euros(plan('starter').monthlyPrice)} al mes`, 'Sin permanencia', 'Cancelas cuando quieras', 'Cobras directo del cliente'].map(t => (
+              {[`Desde ${euros(plan('starter').monthlyPrice)} al mes`, ...(restanteOferta() ? ['Premium 2 meses por 6,99 €'] : []), 'Sin permanencia', 'Cancelas cuando quieras', 'Cobras directo del cliente'].map(t => (
                 <li key={t} className="flex items-center gap-1.5"><Check className="w-4 h-4" style={{ color: '#059669' }} />{t}</li>
               ))}
             </ul>
@@ -339,6 +342,7 @@ const ParaDjs = () => {
       <section className="max-w-5xl mx-auto px-5 py-12 md:py-16">
         <p className="text-xs font-black uppercase tracking-wider" style={{ color: '#8B6A00' }}>Precio claro</p>
         <h2 className="mt-1 text-2xl md:text-4xl font-black leading-tight">Un plan al mes, sin permanencia</h2>
+        <OfertaPremium className="mt-6 max-w-3xl" onElegir={() => { cta('oferta')(); navigate(href); }} />
         <div className="mt-6 grid md:grid-cols-2 gap-4 max-w-3xl">
           {(['starter', 'business'] as const).map(id => (
             <div key={id} className="rounded-2xl p-5" style={{ background: id === 'starter' ? '#FFF3C4' : '#FFFDF7', border: '2px solid rgba(212,175,55,0.6)' }}>
