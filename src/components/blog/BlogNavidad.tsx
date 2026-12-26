@@ -21,7 +21,7 @@ export type Faq = { q: string; a: string };
 export default function BlogNavidad(props: {
   slug: string; title: string; metaDesc: string; h1: string; entradilla: string; migas: string;
   fecha: string; fechaIso: string; antetitulo: string;
-  precios?: { titulo: string; filas: FilaPrecio[]; nota: string };
+  precios?: { titulo: string; filas: FilaPrecio[]; nota: ReactNode };
   faqs: Faq[]; servicio: string; tipoEvento: string; ctaTitulo: string; ctaTexto: string;
   children: ReactNode;
 }) {

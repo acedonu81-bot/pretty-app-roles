@@ -1,4 +1,7 @@
 import { Helmet } from 'react-helmet-async';
+import PreciosDj from '@/components/PreciosDj';
+import { discoMovilTexto, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
+import { rangoHoras } from '@/data/tarifasDj';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
@@ -10,28 +13,28 @@ import BlogAuthor from '@/components/BlogAuthor';
 import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
 import BlogDJEquipoPrecio from '@/components/BlogDJEquipoPrecio';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para comunión: precio y qué incluye el servicio en España (2026)', description: 'Cuánto cuesta contratar un DJ para una comunión en España. Precios por horas, diferencias con la disco móvil y qué música se pone.', datePublished: '2026-05-27', dateModified: '2026-10-25', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-para-comunion-precio' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para comunión: precio y qué incluye el servicio en España (2026)', description: 'Cuánto cuesta contratar un DJ para una comunión en España. Precios por horas, diferencias con la disco móvil y qué música se pone.', datePublished: '2026-05-27', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-para-comunion-precio' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una comunión?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ para comunión en España cuesta entre 300€ y 700€ para una sesión de 3-4 horas. El precio incluye equipo básico (altavoces, CDJs, luces de ambiente) y gestión de peticiones en directo. La disco móvil es la opción más económica (200-400€) pero ofrece menos personalización.' } },
+  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una comunión?', acceptedAnswer: { '@type': 'Answer', text: `${soloDjTexto(4)}. Si tiene que traer el equipo, ${discoMovilTexto(4)}. Si el restaurante ya tiene sonido, te basta con el DJ.` } },
   { '@type': 'Question', name: '¿Qué música se pone en una comunión?', acceptedAnswer: { '@type': 'Answer', text: 'Lo habitual es dividir la pista en dos momentos: durante el banquete se pone música de fondo suave o pop actual para los adultos; al final de la comida, cuando empieza el baile, se mezclan hits infantiles y juveniles (reggaeton, hits del momento) con música de los 80-90 para que bailen los mayores también.' } },
-  { '@type': 'Question', name: '¿DJ o disco móvil para una comunión?', acceptedAnswer: { '@type': 'Answer', text: 'La disco móvil (250-500€) suele incluir pantalla de vídeo con videoclips, máquina de humo y karaoke: ideal para comuniones con niños de 8-12 años. El DJ profesional (350-700€) ofrece mejor sonido, más personalización y mayor experiencia en gestión de pista. Para menos de 50 invitados, la disco móvil suele ser suficiente.' } },
+  { '@type': 'Question', name: '¿DJ o disco móvil para una comunión?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del sitio. Si el restaurante tiene altavoces y te deja usarlos, basta con el DJ. Si no hay nada montado, pide una disco móvil: es el DJ con el sonido y las luces. La pantalla, el karaoke o el humo no van siempre incluidos: pregúntalo.' } },
   { '@type': 'Question', name: '¿Cuántas horas necesito al DJ en una comunión?', acceptedAnswer: { '@type': 'Answer', text: 'Lo mínimo para una comunión es 3 horas: el cóctel de bienvenida (opcional, fondo suave), el banquete (música de fondo) y la pista de baile (2-3 horas). Si quieres cubrir también la salida de la iglesia o ceremonia civil, añade 30-60 minutos extra.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ para comunión precio', item: 'https://xpeak.es/blog/dj-para-comunion-precio' }] };
 
 const PRECIOS = [
-  { horas: '2 horas', precio: '180-320€', uso: 'Solo pista de baile al final' },
-  { horas: '3 horas', precio: '280-480€', uso: 'Lo más habitual en comuniones' },
-  { horas: '4 horas', precio: '350-600€', uso: 'Cóctel + banquete + pista' },
-  { horas: '5 horas', precio: '450-750€', uso: 'Comunión larga con cena' },
+  { que: 'Solo el DJ, 3 horas', precio: rangoHoras(3) },
+  { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
+  { que: 'Disco móvil, 3 horas', precio: rangoDiscoMovil(3) },
+  { que: 'Disco móvil, 4 horas', precio: rangoDiscoMovil(4) },
 ];
 
 const EXTRAS = [
-  { item: 'Pantalla LED + videoclips', precio: '+80-150€' },
-  { item: 'Micrófono inalámbrico (discursos)', precio: '+40-70€' },
-  { item: 'Máquina de humo / espuma', precio: '+50-100€' },
-  { item: 'Photocall con pantalla', precio: '+100-200€' },
-  { item: 'Karaoke infantil', precio: '+60-120€' },
+  'Pantalla con videoclips',
+  'Micrófono inalámbrico para los discursos',
+  'Máquina de humo o de espuma',
+  'Photocall',
+  'Karaoke para los niños',
 ];
 
 export default function BlogDJComunion() {
@@ -70,33 +73,13 @@ export default function BlogDJComunion() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para comunión: precio y qué incluye el servicio en España (2026)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>La música es lo que hace que los niños sigan bailando a las 5 de la tarde y los abuelos aguanten hasta las 7. Te contamos cuánto cuesta y qué elegir para tu comunión.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>25 octubre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
           </div>
 
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precio de DJ para comunión por horas</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead>
-                    <tr style={{ background: 'rgba(212,175,55,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
-                      <th className="text-left px-4 py-3 font-bold">Duración</th>
-                      <th className="px-4 py-3 font-bold text-center">Precio medio</th>
-                      <th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Uso típico</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {PRECIOS.map((row, i) => (
-                      <tr key={row.horas} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}>
-                        <td className="px-4 py-3 font-medium">{row.horas}</td>
-                        <td className="px-4 py-3 text-center font-bold" style={{ color: '#8B6A00' }}>{row.precio}</td>
-                        <td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.uso}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos España 2026. Equipo básico incluido. Sin IVA.</p>
+              <PreciosDj filas={PRECIOS} fuentes={['xpeak', 'disco']} />
             </section>
 
             <BlogInlineCTA role="dj" articlePath="/blog/dj-para-comunion-precio" />
@@ -104,21 +87,19 @@ export default function BlogDJComunion() {
             <section>
               <h2 className="text-lg font-black mb-3">¿DJ o disco móvil para una comunión?</h2>
               <p className="text-base leading-relaxed mb-4" style={{ color: '#222' }}>
-                La principal diferencia es el enfoque. La disco móvil está pensada específicamente para comuniones: incluye pantalla con videoclips, karaoke infantil, máquina de espuma y photocall. El precio es más ajustado (200-450€) pero la calidad de sonido suele ser inferior.
+                La diferencia es el equipo. Una disco móvil es un DJ que trae el sonido y las luces. Si el restaurante ya tiene altavoces y te deja usarlos, puedes contratar solo al DJ y ahorrarte esa parte.
               </p>
               <p className="text-base leading-relaxed" style={{ color: '#222' }}>
-                Un DJ profesional aporta mejor sonido, más lectura del ambiente y capacidad de adaptarse en tiempo real. Si la comunión tiene más de 60 invitados o quieres que los adultos también disfruten la música, el DJ marca la diferencia. Para comuniones más íntimas o con presupuesto ajustado, la disco móvil es una solución válida.
+                En los dos casos, pregunta si ha hecho comuniones. Tiene que poner música para niños y para mayores en la misma tarde, y eso se nota más que el equipo.
               </p>
             </section>
 
             <section>
-              <h2 className="text-lg font-black mb-4">Extras de equipo más solicitados</h2>
+              <h2 className="text-lg font-black mb-2">Extras que puedes pedir</h2>
+              <p className="text-base leading-relaxed mb-4" style={{ color: '#222' }}>No todos los DJs los tienen. Pide el precio de cada uno por separado para comparar bien.</p>
               <div className="space-y-2">
                 {EXTRAS.map((item, i) => (
-                  <div key={item.item} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{item.item}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#8B6A00' }}>{item.precio}</span>
-                  </div>
+                  <p key={item} className="p-4 rounded-xl text-sm font-medium" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>{item}</p>
                 ))}
               </div>
             </section>

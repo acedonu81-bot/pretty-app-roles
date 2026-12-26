@@ -1,4 +1,7 @@
 import { Helmet } from 'react-helmet-async';
+import PreciosDj from '@/components/PreciosDj';
+import { rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
+import { rangoHoras } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogInlineCTA from '@/components/BlogInlineCTA';
@@ -10,20 +13,19 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogDJEquipoPrecio from '@/components/BlogDJEquipoPrecio';
 
-const slug = 'dj-para-empresa-precio';
+const slug = 'dj-empresa-precio';
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para un evento de empresa?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ para evento corporativo cuesta entre 500€ y 2.000€ dependiendo de la duración, el equipo y la ciudad. Los eventos de empresa suelen ser en horario de tarde-noche con 4-6 horas de servicio. El precio incluye equipo de sonido y desplazamiento local.' } },
+  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para un evento de empresa?', acceptedAnswer: { '@type': 'Answer', text: `${soloDjTexto(4)}. Si el sitio no tiene sonido, el equipo suma. Pide el precio con el equipo y el desplazamiento incluidos.` } },
   { '@type': 'Question', name: '¿Qué tipo de música pone un DJ en una fiesta de empresa?', acceptedAnswer: { '@type': 'Answer', text: 'En eventos corporativos el DJ adapta el repertorio al público: música de fondo durante la cena (pop, soul, jazz), música ambiental durante el cocktail y sesión más movida (pop, electrónica suave, éxitos de distintas décadas) para la pista de baile. El objetivo es que bailen todas las generaciones.' } },
-  { '@type': 'Question', name: '¿Puede el DJ hacer el papel de animador o presentador?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Muchos DJs corporativos ofrecen también servicio de MC (maestro de ceremonias): presentan a los ponentes, dinamizan los premios, animan el cóctel o hacen la cuenta atrás de Año Nuevo. Este perfil mixto tiene un coste un 20-30% mayor que el DJ puro.' } },
+  { '@type': 'Question', name: '¿Puede el DJ hacer el papel de animador o presentador?', acceptedAnswer: { '@type': 'Answer', text: 'Algunos sí: presentan a los ponentes, dan paso a los premios o hacen la cuenta atrás de Año Nuevo. No todos lo hacen, así que dilo al pedir presupuesto y pregunta si va aparte.' } },
   { '@type': 'Question', name: '¿Qué necesita el DJ para montar en el venue de empresa?', acceptedAnswer: { '@type': 'Answer', text: 'Normalmente necesita: espacio mínimo de 2x1,5m para la mesa de mezclas, 2-4 enchufes cerca del área DJ, acceso 1h antes para montaje y autorización del venue. Si el evento es en un hotel, confirma con el hotel si permiten DJs externos o tienen lista de proveedores.' } },
 ] };
 
 const PRECIOS = [
-  { tipo: 'Cocktail o cena (3-4h)', precio: '400-900€' },
-  { tipo: 'Fiesta de empresa completa (5-6h)', precio: '600-1.400€' },
-  { tipo: 'Cena + pista de baile (hasta 8h)', precio: '800-2.000€' },
-  { tipo: 'DJ + MC (presentador corporativo)', precio: '900-2.500€' },
-  { tipo: 'Evento multinacional / incentivos', precio: '1.200-3.500€' },
+  { que: 'Cóctel o cena: solo el DJ, 4 horas', precio: rangoHoras(4) },
+  { que: 'Fiesta de empresa: solo el DJ, 6 horas', precio: rangoHoras(6) },
+  { que: 'Disco móvil con su equipo, 4 horas', precio: rangoDiscoMovil(4) },
+  { que: 'DJ para cualquier evento, lo habitual en España', precio: '350-500 €' },
 ];
 
 export default function BlogDJEmpresa() {
@@ -35,9 +37,9 @@ export default function BlogDJEmpresa() {
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     datePublished: '2026-06-07',
-    dateModified: '2026-10-25',
-    url: "https://xpeak.es/blog/dj-para-empresa-precio",
-    mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/dj-para-empresa-precio" },
+    dateModified: '2026-12-26',
+    url: "https://xpeak.es/blog/dj-empresa-precio",
+    mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/dj-empresa-precio" },
   };
 
   const breadcrumbSchema = {
@@ -46,7 +48,7 @@ export default function BlogDJEmpresa() {
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
       { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: "DJ para eventos de empresa: precio y cómo contratar 2026", item: "https://xpeak.es/blog/dj-para-empresa-precio" },
+      { '@type': 'ListItem', position: 3, name: "DJ para eventos de empresa: precio y cómo contratar 2026", item: "https://xpeak.es/blog/dj-empresa-precio" },
     ],
   };
 
@@ -80,21 +82,13 @@ export default function BlogDJEmpresa() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Empresas · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para eventos de empresa: precio y cómo contratar en 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Desde la cena de Navidad hasta el team building o el incentive de fin de año: el DJ corporativo es uno de los servicios más demandados en eventos de empresa. Te explicamos precios, qué pedir y cómo elegir el perfil correcto. Si ya tienes fecha en la capital, mira <a href="/contratar-dj/madrid" className="underline font-semibold" style={{ color: '#8B6A00' }}>DJs para eventos en Madrid</a> con su tarifa publicada.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>25 octubre 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Desde la cena de Navidad hasta el team building o el incentive de fin de año: el DJ corporativo cambia el ambiente de la noche. Te explicamos precios, qué pedir y cómo elegir el perfil correcto. Si ya tienes fecha en la capital, mira <a href="/contratar-dj/madrid" className="underline font-semibold" style={{ color: '#8B6A00' }}>DJs para eventos en Madrid</a> con su tarifa publicada.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
           </div>
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios de DJ para eventos de empresa (2026)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.tipo} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.tipo}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#8B6A00' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos 2026. Sin IVA. Madrid y Barcelona tienen un 15-20% de sobreprecio.</p>
+              <PreciosDj filas={PRECIOS} fuentes={['xpeak', 'disco', 'cronoshare']} />
             </section>
 
             <BlogEmailCapture variant="presupuestos" intent="contratar-dj" articlePath={`/blog/${slug}`} />

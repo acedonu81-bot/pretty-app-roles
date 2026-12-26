@@ -1,4 +1,7 @@
 import { Helmet } from 'react-helmet-async';
+import PreciosDj from '@/components/PreciosDj';
+import { MUSICA_BODA, soloDjTexto } from '@/data/preciosDjFuentes';
+import { rangoHoras } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogScrollCTA from '@/components/BlogScrollCTA';
@@ -11,12 +14,14 @@ import BlogDJEquipoPrecio from '@/components/BlogDJEquipoPrecio';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para boda civil: precio y qué canciones poner en cada momento (2026)', description: 'Guía completa de música para boda civil: cuánto cuesta el DJ, canciones para la entrada, firma y fiesta. Precios reales en España 2026.', datePublished: '2026-05-04',
-  dateModified: '2026-10-25', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-boda-civil-precio-canciones' };
+const PRECIO = `${soloDjTexto(6)}. El sonido, las luces y la música de la ceremonia pueden ir aparte. En la música de toda la boda, las parejas gastan de media ${MUSICA_BODA.rango} según la zona, contando DJs, grupos y orquestas (Bodas.net).`;
+
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para boda civil: precio y qué canciones poner en cada momento (2026)', description: 'Guía completa de música para boda civil: cuánto cuesta el DJ, canciones para la entrada, firma y fiesta. Precios con su fuente.', datePublished: '2026-05-04',
+  dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-boda-civil-precio-canciones' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda civil en España?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ para boda civil en España cuesta entre 600€ y 1.500€ para el servicio completo (ceremonia + cóctel + cena + pista de baile). Si solo contratas para la pista de baile (4-5h), el precio baja a 350-700€.' } },
+  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda civil en España?', acceptedAnswer: { '@type': 'Answer', text: PRECIO } },
   { '@type': 'Question', name: '¿Qué canciones se ponen en la entrada de la novia en una boda civil?', acceptedAnswer: { '@type': 'Answer', text: 'Las más elegidas para entrada de novia en boda civil: "A Thousand Years" (Christina Perri), "Canon in D" (Pachelbel versión contemporánea), "La vie en rose" (versión jazz), "Perfect" (Ed Sheeran versión instrumental), "Thinking Out Loud" (Ed Sheeran). La ventaja de la boda civil es que no hay restricciones religiosas.' } },
-  { '@type': 'Question', name: '¿El DJ cubre también la ceremonia civil?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, muchos DJs de bodas incluyen un servicio de sonido y música para la ceremonia. Necesitas un equipo más pequeño (bafle + reproductor) y una lista de canciones para entrada, firma y salida. Algunos DJs cobran esto como extra (100-200€), otros lo incluyen en el pack total.' } },
+  { '@type': 'Question', name: '¿El DJ cubre también la ceremonia civil?', acceptedAnswer: { '@type': 'Answer', text: 'Muchos sí. Hace falta un equipo pequeño para la ceremonia y una lista de canciones para la entrada, la firma y la salida. Unos lo incluyen y otros lo cobran aparte, así que pregúntalo al pedir presupuesto.' } },
   { '@type': 'Question', name: '¿Se puede poner reggaeton o música urbana en una boda civil?', acceptedAnswer: { '@type': 'Answer', text: 'En una boda civil puedes poner absolutamente cualquier música: no hay restricciones religiosas. Lo habitual es combinar estilos: música suave o romántica para ceremonia y cóctel, y pasar a música más animada (pop, urbano, años 80-90) a medida que avanza la noche.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ boda civil precio', item: 'https://xpeak.es/blog/dj-boda-civil-precio-canciones' }] };
@@ -59,10 +64,10 @@ export default function BlogDJBodaCivil() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>Bodas · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para boda civil: precio y qué canciones poner en cada momento (2026)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>En una boda civil tienes libertad total con la música. Te contamos cuánto cuesta el DJ y qué poner en cada momento para que fluya perfectamente.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>25 octubre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda civil en España?"
-              answer="Un DJ para una boda civil en España cuesta entre 600€ y 1.500€ para el servicio completo (ceremonia, cóctel, cena y pista de baile). Si solo se contrata para la pista de baile (4-5h), el precio baja a 350-700€. La boda civil no impone restricciones musicales, así que el repertorio es totalmente libre."
+              answer={`${PRECIO} La boda civil no tiene límites con la música: elegís vosotros.`}
             />
           </div>
           <div className="space-y-10">
@@ -74,8 +79,17 @@ export default function BlogDJBodaCivil() {
 
             <section>
               <h2 className="text-lg font-black mb-3">Precio del DJ para boda civil según servicio contratado</h2>
-              <div className="space-y-2">{[{ s: 'Solo pista de baile (4-5h)', p: '350-700€' }, { s: 'Cóctel + pista de baile', p: '500-900€' }, { s: 'Ceremonia + cóctel + cena + pista', p: '700-1.500€' }, { s: 'Pack completo con equipo de luces', p: '900-1.800€' }].map((item, i) => (<div key={item.s} className="flex items-center justify-between p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.025)', border: '1px solid rgba(0,0,0,0.04)' }}><p className="text-xs font-medium">{item.s}</p><span className="text-xs font-bold" style={{ color: '#8B6A00' }}>{item.p}</span></div>))}</div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos España 2026. Sin IVA. Variable según ciudad y experiencia del DJ.</p>
+              <PreciosDj
+                filas={[
+                  { que: 'Solo el DJ, 4 horas (la fiesta)', precio: rangoHoras(4) },
+                  { que: 'Solo el DJ, 6 horas (cóctel y fiesta)', precio: rangoHoras(6) },
+                  { que: 'Solo el DJ, 8 horas (de la ceremonia al baile)', precio: rangoHoras(8) },
+                  { que: 'Música de toda la boda, gasto medio según la zona', precio: MUSICA_BODA.rango },
+                ]}
+                fuentes={['xpeak', 'boda']}
+              >
+                El precio cambia mucho de una provincia a otra. Míralo en la guía de la tuya, al final de <a href="/boda/contratar-dj" className="font-bold underline" style={{ color: '#8B6A00' }}>DJs para bodas</a>.
+              </PreciosDj>
             </section>
             <BlogDJEquipoPrecio contexto="boda-civil" tituloClass="text-lg font-black mb-4" className="" />
             <WarmUpAcademyBanner variante="tira" origen="blog:dj-boda-civil-precio-canciones" className="" />
