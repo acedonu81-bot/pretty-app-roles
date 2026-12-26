@@ -28,6 +28,7 @@ import { useDjsNacional } from '@/components/DjNacionalBloques';
 import { ciudadesConOferta } from '@/lib/ciudadesConOferta';
 import { GUIAS_DJ_BODA } from '@/data/guiasCiudad';
 import { estadisticasPrecio, precioValido, usePrecioReal, type EstadPrecio } from '@/lib/precioReal';
+import { TARIFAS } from '@/data/tarifasDj';
 import { fijarDestacadosDj } from '@/lib/podio';
 
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
@@ -275,9 +276,14 @@ export default function DjOcasionMadrid({ ocasion, ciudad = 'Madrid' }: { ocasio
   return esNacional(ocasion) ? <DjBodaNacional /> : <DjOcasionCiudad ocasion={ocasion} ciudad={ciudad} />;
 }
 
+const TARIFAS_NACIONAL: EstadPrecio = {
+  n: TARIFAS.djs, min: TARIFAS.min, max: TARIFAS.max, p25: TARIFAS.p25, p75: TARIFAS.p75, tipico: TARIFAS.mediana,
+};
+
 function DjBodaNacional() {
   const { profs } = useDjsNacional(true);
-  const st = usePrecioReal(['dj']) ?? estadisticasPrecio(profs.map(p => p.precioHora));
+  // En el prerender la llamada no corre: el HTML lleva las mismas tarifas que el blog y llms.txt.
+  const st = usePrecioReal(['dj']) ?? TARIFAS_NACIONAL;
   return <PaginaOcasion o={DJ_OCASIONES.boda} ciudad={null} profs={profs} st={st} />;
 }
 
