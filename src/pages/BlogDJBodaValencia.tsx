@@ -8,31 +8,26 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
+import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Valencia: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Valencia. Precios reales 2026, zonas de celebración y cómo contratar el mejor DJ en la Comunitat Valenciana.', datePublished: '2026-05-28', dateModified: '2026-06-15', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-valencia' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Valencia: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Valencia. Precios reales 2026, zonas de celebración y cómo contratar el mejor DJ en la Comunitat Valenciana.', datePublished: '2026-05-28', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-valencia' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Valencia?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ para boda en Valencia cuesta entre 700€ y 1.800€ para el servicio completo. Los precios en Valencia están en la media nacional o ligeramente por encima (10-15%), más económicos que Madrid o Barcelona. Para bodas solo con pista de baile (4-5h), el rango es 400-900€.' } },
+  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Valencia?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('valencia') } },
   { '@type': 'Question', name: '¿Cuándo es la temporada alta de bodas en Valencia?', acceptedAnswer: { '@type': 'Answer', text: 'En Valencia la temporada alta es abril-junio y septiembre-octubre. Destaca que abril coincide con el final de Fallas y la Semana Santa, lo que genera mucha competencia por DJs disponibles. Junio es el mes más demandado. El clima mediterráneo permite bodas casi todo el año.' } },
-  { '@type': 'Question', name: '¿Qué diferencia tiene contratar un DJ en Valencia frente a Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'En Valencia el mercado es menos saturado que Madrid y los precios son más competitivos (10-20% menos). Las fincas suelen tener menos restricciones de horario en zonas rurales. Sin embargo, las fincas cerca de l\'Albufera o el Marjal pueden tener normativas ambientales estrictas sobre ruido nocturno.' } },
-  { '@type': 'Question', name: '¿El DJ cobra desplazamiento en fincas fuera de Valencia ciudad?', acceptedAnswer: { '@type': 'Answer', text: 'La mayoría de DJs de Valencia incluyen desplazamiento dentro de un radio de 50 km. Para fincas en la Marina Alta (Dénia, Jávea), la Safor o el interior, suelen cobrar entre 0,20€ y 0,35€/km adicional. Fincas en Alicante o Castellón pueden tener suplementos de 100-200€.' } },
+  { '@type': 'Question', name: '¿Qué diferencia tiene contratar un DJ en Valencia frente a Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'En Valencia las fincas suelen tener menos restricciones de horario en zonas rurales. Sin embargo, las fincas cerca de l\'Albufera o el Marjal pueden tener normativas ambientales estrictas sobre ruido nocturno.' } },
+  { '@type': 'Question', name: '¿El DJ cobra desplazamiento en fincas fuera de Valencia ciudad?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del DJ y de la distancia: unos lo incluyen y otros lo cobran aparte. Di la dirección de la finca al pedir precio y pregunta si el desplazamiento va incluido.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Valencia', item: 'https://xpeak.es/blog/dj-bodas-valencia' }] };
-
-const PRECIOS = [
-  { servicio: 'Solo pista de baile (4-5h)', precio: '400-900€' },
-  { servicio: 'Cóctel + pista de baile', precio: '600-1.200€' },
-  { servicio: 'Servicio completo (ceremonia + cóctel + cena + pista)', precio: '800-1.800€' },
-  { servicio: 'Pack premium con equipo de luces profesional', precio: '1.100-2.200€' },
-];
 
 const ZONAS = [
   { zona: "L'Albufera / Marjal", fincas: 'Cullera, Sueca, Algemesí', nota: 'Vistas al lago, muy fotogénicas' },
   { zona: 'La Safor / Marina Alta', fincas: 'Gandia, Oliva, Dénia, Jávea', nota: 'Ideal para invitados internacionales' },
-  { zona: 'Camp de Túria / Serranos', fincas: 'Llíria, Pedralba, Vilamarxant', nota: 'Fincas rurales, más económicas' },
+  { zona: 'Camp de Túria / Serranos', fincas: 'Llíria, Pedralba, Vilamarxant', nota: 'Fincas rurales' },
   { zona: 'Valencia capital', fincas: 'Jardines, palacios, hoteles 5*', nota: 'Las más exclusivas' },
 ];
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Valencia', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Valencia. Contratos digitales.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Valencia' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-valencia' };
+const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Valencia', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Valencia. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Valencia' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-valencia' };
 
 export default function BlogDJBodaValencia() {
   return (
@@ -70,26 +65,18 @@ export default function BlogDJBodaValencia() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Valencia · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Valencia: precio y cómo contratar en 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Valencia tiene uno de los mercados de bodas más activos de España gracias a su clima mediterráneo y la enorme variedad de fincas. Precios más competitivos que Madrid o Barcelona: te explicamos exactamente cuánto y cómo elegir bien.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>15 junio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Valencia tiene uno de los mercados de bodas más activos de España gracias a su clima mediterráneo y la enorme variedad de fincas. Te explicamos cuánto cuesta y cómo elegir bien.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Valencia?"
-              answer="Un DJ para el servicio completo de una boda en Valencia (ceremonia, cóctel, cena y pista de baile) cuesta entre 800 y 1.800€ en 2026. El precio varía según la duración del evento, el equipo técnico incluido y la experiencia del DJ."
+              answer={respuestaPrecioBoda('valencia')}
             />
           </div>
 
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Valencia (2026)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#8B6A00' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios específicos para la Comunitat Valenciana 2026. Sin IVA. En la media nacional, 10-20% más económico que Madrid o Barcelona.</p>
+              <PreciosBodaCiudad ciudad="valencia" />
             </section>
 
             <BlogInlineCTA role="dj" articlePath="/blog/dj-bodas-valencia" />

@@ -8,28 +8,24 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
+import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Mallorca: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Mallorca. Precios reales 2026, fincas de lujo, bodas internacionales y cómo contratar el mejor DJ en las Islas Baleares.', datePublished: '2026-06-03', dateModified: '2026-09-21', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-mallorca' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Mallorca: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Mallorca. Precios reales 2026, fincas de lujo, bodas internacionales y cómo contratar el mejor DJ en las Islas Baleares.', datePublished: '2026-06-03', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-mallorca' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Mallorca?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ para boda en Mallorca cuesta entre 900€ y 3.000€ para el servicio completo. Mallorca tiene uno de los mercados de bodas de lujo más activos de Europa, con muchas bodas de parejas alemanas, británicas y escandinavas con presupuestos muy altos. Para bodas locales o nacionales el rango es 800-1.800€; para bodas internacionales de lujo puede superar los 3.000€.' } },
+  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Mallorca?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('mallorca') } },
   { '@type': 'Question', name: '¿Cuándo es la temporada de bodas en Mallorca?', acceptedAnswer: { '@type': 'Answer', text: 'La temporada alta de bodas en Mallorca es de mayo a octubre. El mes más popular es septiembre por el calor más suave y la luz dorada del atardecer. Julio y agosto tienen bodas pero el calor puede ser extremo en el interior: las fincas con piscina son las más demandadas en esos meses. El mercado de bodas internacionales funciona incluso en primavera temprana y otoño tardío.' } },
-  { '@type': 'Question', name: '¿El DJ necesita hablar inglés o alemán para bodas en Mallorca?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas internacionales en Mallorca, sí es muy recomendable. Más del 60% de las bodas en Mallorca son de parejas extranjeras (alemanas, británicas, escandinavas). Un DJ con inglés fluido y repertorio internacional puede cobrar un 30-50% más que uno sin esas capacidades. Si tu boda tiene invitados de múltiples países, el DJ necesita gestionar el MC de forma inclusiva.' } },
-  { '@type': 'Question', name: '¿Cómo llega el DJ a las fincas más remotas de Mallorca?', acceptedAnswer: { '@type': 'Answer', text: 'La mayoría de DJs de Mallorca incluyen el desplazamiento dentro de la isla en su precio. Las fincas del interior (Serra de Tramuntana, Randa, Manacor) están a 30-60 minutos de Palma. Para fincas muy remotas en la sierra, algunos DJs añaden suplemento de transporte de equipo de 50-100€ por el acceso complicado a carreteras estrechas.' } },
+  { '@type': 'Question', name: '¿El DJ necesita hablar inglés o alemán para bodas en Mallorca?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas internacionales en Mallorca, sí es muy recomendable. Hay muchas bodas de parejas extranjeras, sobre todo alemanas, británicas y escandinavas. Si tu boda tiene invitados de múltiples países, el DJ necesita gestionar el MC de forma inclusiva.' } },
+  { '@type': 'Question', name: '¿Cómo llega el DJ a las fincas más remotas de Mallorca?', acceptedAnswer: { '@type': 'Answer', text: 'Con su furgoneta y el equipo. Las fincas del interior y de la Serra de Tramuntana tienen a veces carreteras estrechas y accesos difíciles: di la dirección al pedir precio, pregunta si el desplazamiento va incluido y cuánto tiempo necesita para montar.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Mallorca', item: 'https://xpeak.es/blog/dj-bodas-mallorca' }] };
-const PRECIOS = [
-  { servicio: 'Solo pista de baile (4-5h)', precio: '500-1.000€' },
-  { servicio: 'Cóctel + pista de baile', precio: '800-1.500€' },
-  { servicio: 'Servicio completo (ceremonia + cóctel + cena + pista)', precio: '1.000-2.200€' },
-  { servicio: 'Pack premium bodas internacionales de lujo', precio: '1.500-3.500€' },
-];
 const ZONAS = [
   { zona: 'Serra de Tramuntana', fincas: 'Valldemossa, Deià, Sóller', nota: 'UNESCO, máxima exclusividad' },
   { zona: 'Interior / Es Pla', fincas: 'Randa, Algaida, Sineu', nota: 'Fincas rústicas, muy fotogénicas' },
   { zona: 'Levante', fincas: 'Manacor, Felanitx, Porto Cristo', nota: 'Fincas grandes con piscina' },
   { zona: 'Palma y alrededores', fincas: 'Palma, Génova, Son Vida', nota: 'Palacios y hoteles de lujo' },
 ];
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Mallorca', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Mallorca. Contratos digitales.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Mallorca' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-mallorca' };
+const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Mallorca', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Mallorca. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Mallorca' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-mallorca' };
 
 export default function BlogDJBodaMallorca() {
   return (
@@ -64,25 +60,17 @@ export default function BlogDJBodaMallorca() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Mallorca · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Mallorca: precio y cómo contratar en 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Mallorca es el destino de bodas de lujo más internacional de España. Fincas centenarias en la Serra de Tramuntana, atardeceres sobre el Mediterráneo y un mercado con presupuestos muy superiores a la media nacional.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>21 septiembre 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Mallorca es el destino de bodas de lujo más internacional de España. Fincas centenarias en la Serra de Tramuntana, atardeceres sobre el Mediterráneo.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Mallorca?"
-              answer="Un DJ para el servicio completo de una boda en Mallorca (ceremonia, cóctel, cena y pista de baile) cuesta entre 1.000 y 2.200€ en 2026. El precio varía según la duración del evento, el equipo técnico incluido y la experiencia del DJ."
+              answer={respuestaPrecioBoda('mallorca')}
             />
           </div>
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Mallorca (2026)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#8B6A00' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Mallorca 2026. Sin IVA. El mercado internacional de bodas de lujo puede duplicar estos rangos.</p>
+              <PreciosBodaCiudad ciudad="mallorca" />
             </section>
             <BlogInlineCTA role="dj" articlePath="/blog/dj-bodas-mallorca" />
             <section>

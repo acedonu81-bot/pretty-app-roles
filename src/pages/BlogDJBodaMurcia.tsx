@@ -8,31 +8,26 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
+import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Murcia: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Murcia. Precios reales 2026, zonas de celebración y cómo contratar el mejor DJ en la Región de Murcia.', datePublished: '2026-06-03', dateModified: '2026-06-06', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-murcia' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Murcia: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Murcia. Precios reales 2026, zonas de celebración y cómo contratar el mejor DJ en la Región de Murcia.', datePublished: '2026-06-03', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-murcia' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Murcia?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ para boda en Murcia cuesta entre 500€ y 1.500€ para el servicio completo. Para bodas solo de pista (4-5h) el rango es 280-700€. Los servicios en la costa (Cartagena, Mar Menor) tienen precios algo más altos que en el interior.' } },
+  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Murcia?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('murcia') } },
   { '@type': 'Question', name: '¿Cuándo es temporada alta de bodas en Murcia?', acceptedAnswer: { '@type': 'Answer', text: 'En Murcia la temporada alta es abril-junio y septiembre-octubre. Los meses de julio y agosto se evitan por el calor extremo en el interior. El Mar Menor y la costa permiten bodas al aire libre también en verano si hay brisa. Los sábados de primavera se reservan con 10-12 meses de antelación.' } },
   { '@type': 'Question', name: '¿Qué zonas de Murcia tienen más bodas?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más demandadas son: Murcia capital y su huerta (fincas entre limoneros y naranjos), Cartagena y La Manga para bodas con vistas al mar, y el Valle del Ricote con cortijos de interior. La Manga Club es el venue internacional de referencia en la región.' } },
   { '@type': 'Question', name: '¿Los DJs de Murcia tienen experiencia en bodas gitanas?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Murcia y la Región tienen una gran tradición de bodas gitanas y ceremonias con mezcla de géneros (flamenco, rumbas, sesiones de baile). Muchos DJs locales tienen experiencia en este formato y saben gestionar la transición entre estilos durante la misma noche.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Murcia', item: 'https://xpeak.es/blog/dj-bodas-murcia' }] };
 
-const PRECIOS = [
-  { servicio: 'Solo pista de baile (4-5h)', precio: '280-700€' },
-  { servicio: 'Cóctel + pista de baile', precio: '450-1.000€' },
-  { servicio: 'Servicio completo (ceremonia + cóctel + cena + pista)', precio: '600-1.500€' },
-  { servicio: 'Pack La Manga / Costa Cálida premium', precio: '900-2.000€' },
-];
-
 const ZONAS = [
   { zona: 'Murcia capital y Huerta', fincas: 'Fincas entre cítricos, cortijos tradicionales', nota: 'Ambiente auténtico murciano' },
   { zona: 'Cartagena y Mar Menor', fincas: 'La Manga Club, resorts de costa', nota: 'Bodas con vistas al mar' },
   { zona: 'Valle del Ricote', fincas: 'Cortijos de sierra, paisaje volcánico', nota: 'Intimidad y naturaleza' },
-  { zona: 'Lorca y comarca', fincas: 'Haciendas con historia, fincas amplias', nota: 'Bodas grandes, buen precio' },
+  { zona: 'Lorca y comarca', fincas: 'Haciendas con historia, fincas amplias', nota: 'Bodas grandes' },
 ];
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Murcia', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Murcia. Contratos digitales.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Murcia' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-murcia' };
+const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Murcia', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Murcia. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Murcia' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-murcia' };
 
 export default function BlogDJBodaMurcia() {
   return (
@@ -67,25 +62,17 @@ export default function BlogDJBodaMurcia() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Murcia · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Murcia: precio y cómo contratar en 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Murcia tiene una de las temporadas de bodas más activas del sureste español, con fincas en la huerta, haciendas en Lorca y resorts en la Costa Cálida. Te explicamos precios por zona y qué buscar en un DJ para boda en la Región.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>6 junio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Murcia tiene una de las temporadas de bodas más activas del sureste español, con fincas en la huerta, haciendas en Lorca y resorts en la Costa Cálida. Te explicamos los precios y qué buscar en un DJ para boda en la Región.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Murcia?"
-              answer="Un DJ para el servicio completo de una boda en Murcia (ceremonia, cóctel, cena y pista de baile) cuesta entre 600 y 1.500€ en 2026. El precio varía según la duración del evento, el equipo técnico incluido y la experiencia del DJ."
+              answer={respuestaPrecioBoda('murcia')}
             />
           </div>
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Murcia (2026)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#8B6A00' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos 2026. Sin IVA. La Manga y resorts de costa tienen precios un 20-30% más altos.</p>
+              <PreciosBodaCiudad ciudad="murcia" />
             </section>
             <BlogInlineCTA role="dj" variant="upgrade" articlePath="/blog/dj-bodas-murcia" />
             <section>

@@ -8,31 +8,26 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
+import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Valladolid: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Valladolid. Precios reales 2026, bodegas, palacios y fincas de Castilla y cómo contratar el mejor DJ.', datePublished: '2026-06-03', dateModified: '2026-06-06', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-valladolid' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Valladolid: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Valladolid. Precios reales 2026, bodegas, palacios y fincas de Castilla y cómo contratar el mejor DJ.', datePublished: '2026-06-03', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-valladolid' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Valladolid?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ para boda en Valladolid cuesta entre 500€ y 1.400€ para el servicio completo. La provincia tiene precios similares a la media castellana, más económicos que Madrid o Barcelona. Para bodas en bodegas de la Ribera del Duero el rango puede subir hasta 1.800€ por venues de mayor exclusividad.' } },
+  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Valladolid?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('valladolid') } },
   { '@type': 'Question', name: '¿Cuándo es la temporada alta de bodas en Valladolid?', acceptedAnswer: { '@type': 'Answer', text: 'Junio, septiembre y octubre son los meses más demandados. El invierno en Valladolid es frío y los veranos son calurosos pero secos, lo que hace que la primavera tardía y el otoño sean ideales. Las bodegas de Ribera del Duero tienen una demanda especial en época de vendimia (septiembre-octubre).' } },
   { '@type': 'Question', name: '¿Las bodegas de Ribera del Duero organizan bodas con DJ?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Muchas bodegas de la Ribera del Duero (Pesquera, Vega Sicilia, Pago de Carraovejas) tienen salas de eventos y organizan bodas completas. Es un venue muy demandado. Algunos tienen sus propios proveedores de DJ, pero puedes llevar el tuyo propio: confirma con la bodega sus condiciones.' } },
   { '@type': 'Question', name: '¿Hay DJs en Valladolid especializados en bodas?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Valladolid tiene una escena de DJs de boda consolidada, con profesionales especializados en la mezcla pop/variados que funciona para bodas de 150-300 personas con invitados de varias generaciones. También hay DJs jóvenes con perfil más electrónico para bodas más modernas.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Valladolid', item: 'https://xpeak.es/blog/dj-bodas-valladolid' }] };
 
-const PRECIOS = [
-  { servicio: 'Solo pista de baile (4-5h)', precio: '280-680€' },
-  { servicio: 'Cóctel + pista de baile', precio: '450-1.000€' },
-  { servicio: 'Servicio completo (ceremonia + cóctel + cena + pista)', precio: '580-1.400€' },
-  { servicio: 'Pack bodega Ribera del Duero', precio: '900-1.800€' },
-];
-
 const ZONAS = [
   { zona: 'Valladolid capital', fincas: 'Palacios, casas nobles, fincas periurbanas', nota: 'Fácil acceso, buena oferta' },
   { zona: 'Ribera del Duero', fincas: 'Bodegas en Peñafiel, Pesquera, Valbuena', nota: 'Venue único, muy demandado' },
-  { zona: 'Tierra de Campos', fincas: 'Cortijos y palomares restaurados, gran capacidad', nota: 'Espacioso y económico' },
+  { zona: 'Tierra de Campos', fincas: 'Cortijos y palomares restaurados, gran capacidad', nota: 'Espacioso' },
   { zona: 'Pinares de Soria', fincas: 'Fincas rodeadas de pinos, cercanas a Valladolid', nota: 'Íntimo y natural' },
 ];
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Valladolid', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Valladolid. Contratos digitales.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Valladolid' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-valladolid' };
+const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Valladolid', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Valladolid. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Valladolid' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-valladolid' };
 
 export default function BlogDJBodaValladolid() {
   return (
@@ -67,25 +62,17 @@ export default function BlogDJBodaValladolid() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Valladolid · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Valladolid: precio y cómo contratar en 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Valladolid combina palacios históricos en la capital con las bodegas de la Ribera del Duero y las fincas de la Tierra de Campos. Los precios son competitivos y la escena de DJs de boda está bien establecida. Aquí tienes la guía completa para 2026.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>6 junio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Valladolid combina palacios históricos en la capital con las bodegas de la Ribera del Duero y las fincas de la Tierra de Campos. Aquí tienes la guía completa para 2026.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Valladolid?"
-              answer="Un DJ para el servicio completo de una boda en Valladolid (ceremonia, cóctel, cena y pista de baile) cuesta entre 580 y 1.400€ en 2026. El precio varía según la duración del evento, el equipo técnico incluido y la experiencia del DJ."
+              answer={respuestaPrecioBoda('valladolid')}
             />
           </div>
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Valladolid (2026)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#8B6A00' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos 2026. Sin IVA. Bodegas de la Ribera del Duero pueden añadir tasas de venue o restricciones de proveedor.</p>
+              <PreciosBodaCiudad ciudad="valladolid">Algunas bodegas de la Ribera del Duero limitan qué proveedores pueden entrar: pregunta antes.</PreciosBodaCiudad>
             </section>
             <BlogInlineCTA role="dj" variant="upgrade" articlePath="/blog/dj-bodas-valladolid" />
             <section>
@@ -131,8 +118,8 @@ export default function BlogDJBodaValladolid() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Valladolid?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con DJs verificados en toda Castilla y León. Contrato digital opcional.</p>
-              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en Valladolid →</a>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Di la fecha y el lugar de la boda, y te contestan los DJs que pueden ir. Contrato digital opcional.</p>
+              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs →</a>
             </div>
           </div>
                   <DJResourcesAffiliate role="dj" />

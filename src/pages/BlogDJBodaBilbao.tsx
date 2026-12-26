@@ -8,28 +8,24 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
+import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Bilbao: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Bilbao. Precios reales, zonas del País Vasco y cómo contratar el mejor DJ en Euskadi.', datePublished: '2026-06-03', dateModified: '2026-06-06', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-bilbao' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Bilbao: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Bilbao. Precios reales, zonas del País Vasco y cómo contratar el mejor DJ en Euskadi.', datePublished: '2026-06-03', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-bilbao' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ para boda en Bilbao cuesta entre 700€ y 2.000€ para el servicio completo. Los precios en el País Vasco son similares a Barcelona: entre un 15-25% por encima de la media nacional, por la alta demanda y el elevado coste de vida. Para bodas solo con pista de baile (4-5h), el rango es 400-900€.' } },
+  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('bilbao') } },
   { '@type': 'Question', name: '¿Cuándo es temporada alta de bodas en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'Bilbao y el País Vasco tienen bodas durante todo el año gracias al clima templado y lluvioso que evita el calor extremo de verano. Los meses más demandados son junio, septiembre y octubre. Diciembre también tiene bodas en caseríos con ambiente muy especial. Para sábados de junio y septiembre, reserva con 10-12 meses de antelación.' } },
   { '@type': 'Question', name: '¿Qué tipo de venues hay para bodas en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'Bilbao tiene una mezcla única de venues: caseríos vascos (caserío = granja tradicional con mucho encanto), palacios históricos en el casco viejo, hoteles de lujo (Gran Hotel Domine, López de Haro) y fincas en la costa (Getxo, Algorta, Sopelana con vistas al Cantábrico). Los caseríos son el venue más auténtico y demandado en Euskadi.' } },
-  { '@type': 'Question', name: '¿El DJ cobra desplazamiento para bodas fuera de Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'La mayoría de DJs de Bilbao cubren gratis la provincia de Bizkaia. Para bodas en Gipuzkoa (San Sebastián) o Álava (Vitoria), suelen cobrar un suplemento de 50-100€. Para bodas en Cantabria, La Rioja o Navarra limítrofes, el suplemento puede llegar a 100-200€.' } },
+  { '@type': 'Question', name: '¿El DJ cobra desplazamiento para bodas fuera de Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del DJ y de la distancia: unos lo incluyen y otros lo cobran aparte. Di la dirección de la finca al pedir precio y pregunta si el desplazamiento va incluido.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Bilbao', item: 'https://xpeak.es/blog/dj-bodas-bilbao' }] };
-const PRECIOS = [
-  { servicio: 'Solo pista de baile (4-5h)', precio: '400-900€' },
-  { servicio: 'Cóctel + pista de baile', precio: '600-1.200€' },
-  { servicio: 'Servicio completo (ceremonia + cóctel + cena + pista)', precio: '800-1.800€' },
-  { servicio: 'Pack premium con equipo profesional', precio: '1.100-2.200€' },
-];
 const ZONAS = [
   { zona: 'Gran Bilbao', fincas: 'Getxo, Algorta, Sopelana', nota: 'Vistas al Cantábrico' },
   { zona: 'Interior Bizkaia', fincas: 'Durango, Amorebieta, Gernika', nota: 'Caseríos tradicionales' },
   { zona: 'Gipuzkoa', fincas: 'San Sebastián, Zarautz, Tolosa', nota: 'Bodas de alto standing' },
   { zona: 'Álava / Rioja Alavesa', fincas: 'Vitoria, Laguardia, Elciego', nota: 'Bodegas con encanto' },
 ];
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Bilbao', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Bilbao. Contratos digitales.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Bilbao' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-bilbao' };
+const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Bilbao', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Bilbao. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Bilbao' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-bilbao' };
 
 export default function BlogDJBodaBilbao() {
   return (
@@ -65,24 +61,16 @@ export default function BlogDJBodaBilbao() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Bilbao · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Bilbao: precio y cómo contratar en 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El País Vasco tiene uno de los mercados de bodas más activos y exigentes de España. Caseríos centenarios, palacios urbanos y bodegas de la Rioja Alavesa: te contamos cuánto cuesta el DJ y cómo elegir bien en Euskadi.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>6 junio 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Bilbao?"
-              answer="Un DJ para el servicio completo de una boda en Bilbao (ceremonia, cóctel, cena y pista de baile) cuesta entre 800 y 1.800€ en 2026. El precio varía según la duración del evento, el equipo técnico incluido y la experiencia del DJ."
+              answer={respuestaPrecioBoda('bilbao')}
             />
           </div>
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Bilbao (2026)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#8B6A00' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios País Vasco 2026. Sin IVA. Un 15-25% por encima de la media nacional.</p>
+              <PreciosBodaCiudad ciudad="bilbao" />
             </section>
             <BlogInlineCTA role="dj" articlePath="/blog/dj-bodas-bilbao" />
             <section>
@@ -134,8 +122,8 @@ export default function BlogDJBodaBilbao() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Bilbao?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs especializados en bodas en Bilbao, caseríos vascos y todo el País Vasco. Perfiles verificados y contrato digital opcional.</p>
-              <a href="/contratar-dj/bilbao" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en Bilbao →</a>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Di la fecha y el lugar de la boda, y te contestan los DJs que pueden ir. Contrato digital opcional.</p>
+              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs →</a>
             </div>
           </div>
                   <DJResourcesAffiliate role="dj" />

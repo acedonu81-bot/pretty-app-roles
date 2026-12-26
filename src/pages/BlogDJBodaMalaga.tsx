@@ -8,31 +8,26 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
+import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Málaga: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Málaga. Precios reales 2026, zonas de celebración (Costa del Sol, Serranía, Antequera) y cómo contratar el mejor DJ.', datePublished: '2026-06-02', dateModified: '2026-06-15', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-malaga' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Málaga: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Málaga. Precios reales 2026, zonas de celebración (Costa del Sol, Serranía, Antequera) y cómo contratar el mejor DJ.', datePublished: '2026-06-02', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-malaga' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Málaga?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ para boda en Málaga cuesta entre 600€ y 1.800€ para el servicio completo. La Costa del Sol (Marbella, Estepona) tiene precios más altos por la concentración de bodas internacionales y de lujo, llegando hasta 2.500€ para servicios premium. Para bodas solo con pista (4-5h) el rango es 350-800€.' } },
+  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Málaga?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('malaga') } },
   { '@type': 'Question', name: '¿Cuándo es temporada alta de bodas en Málaga?', acceptedAnswer: { '@type': 'Answer', text: 'En Málaga la temporada alta es mayo-junio y septiembre-octubre. El clima permite bodas prácticamente todo el año, aunque julio y agosto son muy calurosos en el interior. La Costa del Sol tiene demanda también en invierno por bodas de extranjeros residentes. Los sábados de septiembre y octubre se reservan con 12-14 meses de antelación.' } },
-  { '@type': 'Question', name: '¿Qué diferencia hay entre contratar un DJ en Marbella vs Málaga capital?', acceptedAnswer: { '@type': 'Answer', text: 'Marbella y la Costa del Sol tienen un mercado de bodas de lujo con clientes internacionales y presupuestos muy altos. Los DJs especializados en esa zona cobran un 30-50% más que en Málaga capital o el interior. Si tu boda es en Marbella, busca DJs con experiencia en bodas internacionales y con capacidad para adaptar el repertorio a distintas culturas.' } },
+  { '@type': 'Question', name: '¿Qué diferencia hay entre contratar un DJ en Marbella vs Málaga capital?', acceptedAnswer: { '@type': 'Answer', text: 'Marbella y la Costa del Sol tienen un mercado de bodas de lujo con clientes internacionales y presupuestos muy altos. Si tu boda es en Marbella, busca DJs con experiencia en bodas internacionales y con capacidad para adaptar el repertorio a distintas culturas.' } },
   { '@type': 'Question', name: '¿El DJ habla inglés para bodas internacionales en la Costa del Sol?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, muchos DJs de la Costa del Sol tienen experiencia con bodas de clientes extranjeros (ingleses, escandinavos, alemanes) y pueden hacer el MC en inglés o bilingüe. Es un diferencial importante en esa zona: especifica en tu búsqueda que necesitas DJ con inglés si es tu caso.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Málaga', item: 'https://xpeak.es/blog/dj-bodas-malaga' }] };
-
-const PRECIOS = [
-  { servicio: 'Solo pista de baile (4-5h)', precio: '350-800€' },
-  { servicio: 'Cóctel + pista de baile', precio: '550-1.200€' },
-  { servicio: 'Servicio completo (ceremonia + cóctel + cena + pista)', precio: '700-1.800€' },
-  { servicio: 'Pack premium Costa del Sol / Marbella', precio: '1.200-2.500€' },
-];
 
 const ZONAS = [
   { zona: 'Costa del Sol Occidental', fincas: 'Marbella, Estepona, Benahavís', nota: 'Bodas de lujo e internacionales' },
   { zona: 'Costa del Sol Oriental', fincas: 'Nerja, Torrox, Frigiliana', nota: 'Más auténtico, vistas al mar' },
   { zona: 'Serranía de Ronda', fincas: 'Ronda, Gaucín, Benaoján', nota: 'Fincas con paisaje espectacular' },
-  { zona: 'Antequera / interior', fincas: 'Antequera, Archidona, Loja', nota: 'Cortijos amplios, más económicos' },
+  { zona: 'Antequera / interior', fincas: 'Antequera, Archidona, Loja', nota: 'Cortijos amplios' },
 ];
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Málaga', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Málaga. Contratos digitales.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Málaga' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-malaga' };
+const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Málaga', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Málaga. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Málaga' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-malaga' };
 
 export default function BlogDJBodaMalaga() {
   return (
@@ -67,25 +62,17 @@ export default function BlogDJBodaMalaga() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Málaga · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Málaga: precio y cómo contratar en 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Málaga tiene dos mercados de bodas muy distintos: la Costa del Sol internacional y de lujo, y el interior con cortijos y fincas tradicionales más accesibles. Te explicamos precios para cada zona y cómo elegir el DJ correcto para cada tipo de boda.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>15 junio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Málaga tiene dos mercados de bodas muy distintos: la Costa del Sol internacional y de lujo, y el interior con cortijos y fincas tradicionales más accesibles. Te explicamos los precios y cómo elegir el DJ correcto para cada tipo de boda.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Málaga?"
-              answer="Un DJ para el servicio completo de una boda en Málaga (ceremonia, cóctel, cena y pista de baile) cuesta entre 700 y 1.800€ en 2026. El precio varía según la duración del evento, el equipo técnico incluido y la experiencia del DJ."
+              answer={respuestaPrecioBoda('malaga')}
             />
           </div>
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Málaga (2026)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#8B6A00' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios para Málaga provincia 2026. Sin IVA. Marbella y Costa del Sol Occidental tienen precios un 30-50% más altos.</p>
+              <PreciosBodaCiudad ciudad="malaga" />
             </section>
             <BlogInlineCTA role="dj" articlePath="/blog/dj-bodas-malaga" />
             <section>

@@ -8,18 +8,19 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
+import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Granada: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Granada. Precios reales 2026, La Alhambra, la Vega y la Sierra Nevada como backdrop único en España.', datePublished: '2026-06-03', dateModified: '2026-06-06', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-granada' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Granada: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Granada. Precios reales 2026, La Alhambra, la Vega y la Sierra Nevada como backdrop único en España.', datePublished: '2026-06-03', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-granada' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Granada?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ para boda en Granada cuesta entre 550€ y 1.500€ para el servicio completo. Granada es uno de los mercados de bodas más económicos de España entre ciudades de su tamaño, hasta un 25% más barato que Sevilla o Málaga. El equilibrio entre calidad y precio es muy bueno.' } },
-  { '@type': 'Question', name: '¿Cuáles son las mejores zonas para bodas en Granada?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más populares para bodas en Granada son: los cortijos de la Vega granadina (La Zubia, Ogíjares, Dílar), las haciendas del Valle de Lecrín (sur de Granada), las fincas del Altiplano (Guadix, Baza) y los hoteles históricos del centro (Palacio de los Córdoba). La Vega concentra el 60% de las bodas.' } },
+  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Granada?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('granada') } },
+  { '@type': 'Question', name: '¿Cuáles son las mejores zonas para bodas en Granada?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más populares para bodas en Granada son: los cortijos de la Vega granadina (La Zubia, Ogíjares, Dílar), las haciendas del Valle de Lecrín (sur de Granada), las fincas del Altiplano (Guadix, Baza) y los hoteles históricos del centro (Palacio de los Córdoba).' } },
   { '@type': 'Question', name: '¿Cuándo es temporada alta de bodas en Granada?', acceptedAnswer: { '@type': 'Answer', text: 'Granada tiene temporada alta en primavera (abril-junio) y otoño (septiembre-octubre). El verano granadino en el interior es muy caluroso. Para bodas en sábados de mayo o junio, reserva con 8-10 meses. La Semana Santa granadina es muy especial pero ocupa muchos DJs: evita las semanas de procesiones si quieres opciones.' } },
-  { '@type': 'Question', name: '¿Qué tener en cuenta al contratar DJ en Granada?', acceptedAnswer: { '@type': 'Answer', text: 'La Universidad de Granada genera una escena musical activa: hay muchos DJs jóvenes de mucho nivel a precios muy competitivos. Para bodas de alto standing cerca de la Alhambra, busca DJs con experiencia en espacios históricos con restricciones de ruido y horario. Los jardines de los hoteles del Albaicín cierran a la 1:00.' } },
+  { '@type': 'Question', name: '¿Qué tener en cuenta al contratar DJ en Granada?', acceptedAnswer: { '@type': 'Answer', text: 'La Universidad de Granada genera una escena musical activa: hay muchos DJs jóvenes. Para bodas de alto standing cerca de la Alhambra, busca DJs con experiencia en espacios históricos con restricciones de ruido y horario. Los jardines de los hoteles del Albaicín cierran a la 1:00.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Granada', item: 'https://xpeak.es/blog/dj-bodas-granada' }] };
-const PRECIOS = [{ servicio: 'Solo pista de baile (4-5h)', precio: '300-700€' }, { servicio: 'Cóctel + pista', precio: '500-1.000€' }, { servicio: 'Servicio completo', precio: '650-1.500€' }, { servicio: 'Pack premium', precio: '900-1.900€' }];
 const ZONAS = [{ zona: 'Vega granadina', fincas: 'La Zubia, Ogíjares, Dílar, Armilla', nota: 'Cortijos con jardín, los más demandados' }, { zona: 'Valle de Lecrín', fincas: 'Vélez de Benaudalla, Padul', nota: 'Fincas entre naranjos y olivos' }, { zona: 'Sierra Nevada / Alpujarras', fincas: 'Capileira, Trevélez, Órgiva', nota: 'Para bodas íntimas en entorno único' }, { zona: 'Granada capital', fincas: 'Alhambra, hoteles históricos', nota: 'Máxima exclusividad, restricciones horario' }];
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Granada', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Granada. Contratos digitales.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Granada' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-granada' };
+const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Granada', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Granada. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Granada' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-granada' };
 
 export default function BlogDJBodaGranada() {
   return (
@@ -54,25 +55,17 @@ export default function BlogDJBodaGranada() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Granada · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Granada: precio y cómo contratar en 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Granada tiene uno de los mercados de bodas más especiales de España: la proximidad de la Alhambra, los cortijos de la Vega granadina y el parque natural de Sierra Nevada crean una oferta única. Los precios son más económicos que las grandes ciudades: ideal para parejas que quieren una boda espectacular sin el presupuesto de Madrid o Marbella.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>6 junio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Granada tiene uno de los mercados de bodas más especiales de España: la proximidad de la Alhambra, los cortijos de la Vega granadina y el parque natural de Sierra Nevada crean una oferta única.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Granada?"
-              answer="Un DJ para el servicio completo de una boda en Granada (ceremonia, cóctel, cena y pista de baile) cuesta entre 650 y 1.500€ en 2026. El precio varía según la duración del evento, el equipo técnico incluido y la experiencia del DJ."
+              answer={respuestaPrecioBoda('granada')}
             />
           </div>
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Granada (2026)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#8B6A00' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Granada 2026. Sin IVA.</p>
+              <PreciosBodaCiudad ciudad="granada" />
             </section>
             <BlogInlineCTA role="dj" articlePath="/blog/dj-bodas-granada" />
             <section>

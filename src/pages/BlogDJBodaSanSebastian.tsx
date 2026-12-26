@@ -8,15 +8,11 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
+import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
 const slug = 'dj-bodas-san-sebastian';
 const ciudad = 'San Sebastián';
-const PRECIOS = [
-  { servicio: 'Solo pista de baile (4-5h)', precio: '400-900€' },
-  { servicio: 'Cóctel + pista de baile', precio: '600-1.300€' },
-  { servicio: 'Servicio completo', precio: '800-2.000€' },
-  { servicio: 'Pack caserío premium', precio: '1.200-2.500€' },
-];
 const ZONAS = [
   { zona: 'San Sebastián capital', fincas: 'Palacios, hoteles con vistas al Cantábrico', nota: 'Bodas urbanas elegantes' },
   { zona: 'Gipuzkoa interior', fincas: 'Caseríos vascos restaurados, fincas verdes', nota: 'Ambiente tradicional vasco' },
@@ -24,14 +20,14 @@ const ZONAS = [
   { zona: 'Zarautz / Costa', fincas: 'Caseríos con vistas al mar', nota: 'Espectacular en verano' },
 ];
 const faq = [
-  { q: `¿Cuánto cuesta un DJ para una boda en ${ciudad}?`, a: `Un DJ para boda en ${ciudad} cuesta entre 600€ y 2.000€. San Sebastián es una de las ciudades con mayor coste de vida de España, lo que se refleja en los precios de los servicios nupciales. Los caseríos del interior de Gipuzkoa ofrecen precios algo más accesibles que los venues de la ciudad.` },
+  { q: `¿Cuánto cuesta un DJ para una boda en ${ciudad}?`, a: respuestaPrecioBoda('san-sebastian') },
   { q: `¿Cuándo es la mejor época para casarse en ${ciudad}?`, a: `Julio y agosto son los meses más seguros por clima, aunque San Sebastián puede tener lluvia en cualquier época. Junio y septiembre son también populares. Los caseríos interiores tienen cobertura para lluvia, lo que permite celebraciones al exterior con plan B garantizado.` },
   { q: `¿Los DJs de ${ciudad} hacen el MC en euskera?`, a: `Algunos DJs locales ofrecen presentaciones en euskera o bilingüe (euskera/español). Es un diferencial muy valorado en bodas en el País Vasco, especialmente en familias con tradición cultural vasca. Pregunta específicamente si ofrece este servicio al solicitar presupuesto.` },
 ];
 const faqPageSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: `DJs para bodas en San Sebastián`, description: `Encuentra y contrata DJs verificados para bodas y eventos en San Sebastián. Contratos digitales.`, serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'San Sebastián' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: `https://xpeak.es/blog/dj-bodas-san-sebastian` };
+const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: `DJs para bodas en San Sebastián`, description: `Encuentra y contrata DJs verificados para bodas y eventos en San Sebastián. Contrato digital opcional.`, serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'San Sebastián' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: `https://xpeak.es/blog/dj-bodas-san-sebastian` };
 export default function BlogDJBodaSanSebastian() {
   return (
     <>
@@ -55,18 +51,17 @@ export default function BlogDJBodaSanSebastian() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · {ciudad} · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en {ciudad}: precio y cómo contratar en 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>{ciudad} combina bodas urbanas de lujo con celebraciones en caseríos vascos del interior de Gipuzkoa. Es una de las ciudades con mayor poder adquisitivo de España y los estándares de calidad son muy altos. Guía de precios real para 2026.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>6 junio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>{ciudad} combina bodas urbanas de lujo con celebraciones en caseríos vascos del interior de Gipuzkoa. Guía de precios para 2026.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en San Sebastián?"
-              answer="Un DJ para el servicio completo de una boda en San Sebastián (ceremonia, cóctel, cena y pista de baile) cuesta entre 800 y 2.000€ en 2026. El precio varía según la duración del evento, el equipo técnico incluido y la experiencia del DJ."
+              answer={respuestaPrecioBoda('san-sebastian')}
             />
           </div>
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios de DJ para boda en {ciudad} (2026)</h2>
-              <div className="space-y-2">{PRECIOS.map((row, i) => (<div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}><p className="text-xs font-medium">{row.servicio}</p><span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#8B6A00' }}>{row.precio}</span></div>))}</div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos 2026. Sin IVA.</p>
+              <PreciosBodaCiudad ciudad="san-sebastian" />
             </section>
             <BlogInlineCTA role="dj" variant="upgrade" articlePath="/blog/dj-bodas-san-sebastian" />
             <section>
@@ -83,8 +78,8 @@ export default function BlogDJBodaSanSebastian() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en {ciudad}?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con DJs verificados en el País Vasco. Contrato digital opcional.</p>
-              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en {ciudad} →</a>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Di la fecha y el lugar de la boda, y te contestan los DJs que pueden ir. Contrato digital opcional.</p>
+              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs →</a>
             </div>
           </div>
                   <DJResourcesAffiliate role="dj" />
