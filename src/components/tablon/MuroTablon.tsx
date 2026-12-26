@@ -71,8 +71,8 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
   ));
   // En móvil el finde y el podio van entre los anuncios.
   if (!ancho) {
-    tarjetas.splice(Math.min(3, tarjetas.length), 0, <div key="podio">{podio}</div>);
-    tarjetas.splice(Math.min(1, anuncios.length), 0, <div key="finde" className="space-y-3">{fiestas}{sesiones}</div>);
+    tarjetas.splice(Math.min(3, tarjetas.length), 0, <div key="podio" className="space-y-3">{podio}{sesiones}</div>);
+    tarjetas.splice(Math.min(1, anuncios.length), 0, <div key="finde">{fiestas}</div>);
     tarjetas.unshift(<div key="trabajos" className="empty:hidden">{trabajos}</div>);
   }
 
@@ -103,6 +103,7 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
             )}
           </div>
           {podio}
+          {sesiones}
         </aside>
       )}
       <div className="min-w-0">
@@ -180,7 +181,6 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
           <EnDirecto />
           {trabajos}
           {fiestas}
-          {sesiones}
         </aside>
       )}
       </div>
