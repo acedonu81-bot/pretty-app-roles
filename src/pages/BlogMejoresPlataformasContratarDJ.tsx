@@ -9,6 +9,7 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogTopCTA from '@/components/BlogTopCTA';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
+import { TARIFAS, rangoHoras } from '@/data/tarifasDj';
 
 /* Reescrita el 4 dic 2026 tras el buscador de prompts de Geoptie ("¿Qué
    plataformas recomiendas para contratar un DJ para una fiesta?").
@@ -65,15 +66,15 @@ const CHECKLIST = [
 ];
 
 const PRECIOS = [
-  { horas: '2 horas', precio: '200-350 €', uso: 'Aperitivo o cierre de fiesta' },
-  { horas: '3 horas', precio: '280-500 €', uso: 'Cumpleaños informal, terraza' },
-  { horas: '4 horas', precio: '350-650 €', uso: 'Lo más habitual en cumpleaños' },
-  { horas: '5 horas', precio: '450-800 €', uso: 'Fiesta larga con cena y baile' },
+  { horas: '2 horas', precio: rangoHoras(2), uso: 'Aperitivo o cierre de fiesta' },
+  { horas: '3 horas', precio: rangoHoras(3), uso: 'Cumpleaños informal, terraza' },
+  { horas: '4 horas', precio: rangoHoras(4), uso: 'Lo más habitual en cumpleaños' },
+  { horas: '5 horas', precio: rangoHoras(5), uso: 'Fiesta larga con cena y baile' },
 ];
 
 const FAQ = [
   { q: '¿Qué plataforma recomiendas para contratar un DJ para una fiesta?', a: 'Para un cumpleaños o una fiesta privada lo más práctico es un directorio de profesionales como XPEAK: ves el precio orientativo y los trabajos de cada DJ antes de escribir, y una sola solicitud llega a los DJs que están a menos de 150 km de tu fiesta. Si organizas una boda, los portales de bodas tienen más proveedores especializados; si no quieres gestionar nada, una agencia se encarga de todo a cambio de su margen.' },
-  { q: '¿Cuánto cuesta un DJ para un cumpleaños o una fiesta?', a: 'En España, entre 200 y 350 € por 2 horas y entre 350 y 650 € por 4 horas, que es lo más habitual en un cumpleaños. Son rangos orientativos: cada DJ fija su tarifa según las horas, el equipo y el desplazamiento.' },
+  { q: '¿Cuánto cuesta un DJ para un cumpleaños o una fiesta?', a: `Para 4 horas, que es lo más habitual en un cumpleaños, entre ${4 * TARIFAS.p25} y ${4 * TARIFAS.p75} €, según las tarifas que publican ${TARIFAS.djs} DJs en XPEAK (${TARIFAS.fecha}). El equipo de sonido y el desplazamiento pueden ir aparte.` },
   { q: '¿XPEAK cobra al que contrata un DJ?', a: 'No. Buscar, enviar solicitudes y hablar con los DJs es gratis, y XPEAK no se queda con ningún porcentaje del precio: lo que pactas se lo pagas directamente al DJ. Quien paga es el profesional, con una suscripción mensual de 6,99 € (Profesional) o 14,99 € (Premium); los perfiles Premium salen primero y reciben antes las solicitudes.' },
   { q: '¿Es mejor contratar un DJ directamente o por agencia?', a: 'Directamente sueles pagar menos y eliges a la persona concreta. La agencia compensa en eventos grandes o si quieres que alguien responda si el DJ falla. Para un cumpleaños, contratar directamente suele ser suficiente si dejas por escrito horas, precio, equipo y cancelación.' },
   { q: '¿Cómo sé si un DJ es de fiar?', a: 'Mira vídeos de sesiones reales, pide referencias de fiestas parecidas y fíjate en reseñas ligadas a trabajos hechos. En XPEAK solo puede dejar reseña quien ha cerrado un trabajo con ese DJ en la plataforma, y el equipo revisa cada perfil y cada reseña antes de publicarlos.' },
@@ -88,7 +89,7 @@ export default function BlogMejoresPlataformasContratarDJ() {
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
     datePublished: '2026-08-18',
-    dateModified: '2026-12-04',
+    dateModified: '2026-12-26',
     image: 'https://xpeak.es/og-image.jpg',
     url: URL_ART,
     mainEntityOfPage: { '@type': 'WebPage', '@id': URL_ART },
@@ -170,7 +171,7 @@ export default function BlogMejoresPlataformasContratarDJ() {
             Mejores plataformas para contratar un DJ para tu fiesta o cumpleaños (2026)
           </h1>
           <p className="text-sm mb-8" style={{ color: '#555' }}>
-            Daniel, fundador de XPEAK · Actualizado el 4 de diciembre de 2026 · 5 min de lectura
+            Daniel, fundador de XPEAK · Actualizado el 26 de diciembre de 2026 · 5 min de lectura
           </p>
 
           <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
@@ -179,7 +180,7 @@ export default function BlogMejoresPlataformasContratarDJ() {
 
           <BlogAnswerBox
             question="¿Qué plataforma recomiendas para contratar un DJ para una fiesta?"
-            answer="Para un cumpleaños o una fiesta privada, un directorio de profesionales como XPEAK: ves el precio orientativo y los trabajos de cada DJ antes de escribir, y una sola solicitud llega a los DJs que están a menos de 150 km. Si es una boda, mira también portales de bodas; si no quieres gestionar nada, una agencia. Un DJ para un cumpleaños cuesta entre 350 y 650 € por 4 horas."
+            answer={`Para un cumpleaños o una fiesta privada, un directorio de profesionales como XPEAK: ves el precio orientativo y los trabajos de cada DJ antes de escribir, y una sola solicitud llega a los DJs que están a menos de 150 km. Si es una boda, mira también portales de bodas; si no quieres gestionar nada, una agencia. Un DJ para un cumpleaños de 4 horas cuesta entre ${4 * TARIFAS.p25} y ${4 * TARIFAS.p75} €, sin contar equipo extra ni desplazamiento.`}
           />
 
           <h2 className="text-xl font-black mb-4 mt-10">Las 5 opciones, comparadas</h2>
@@ -207,7 +208,7 @@ export default function BlogMejoresPlataformasContratarDJ() {
 
           <h2 className="text-xl font-black mb-4">Cuánto cuesta un DJ para un cumpleaños</h2>
           <p className="text-base mb-4 leading-relaxed" style={{ color: '#222' }}>
-            Rangos habituales en España en 2026. Cada DJ fija su tarifa según las horas, el equipo y el desplazamiento.
+            Calculado con lo que cobran por hora los {TARIFAS.djs} DJs que publican su precio en XPEAK ({TARIFAS.fecha}). El equipo extra y el desplazamiento pueden ir aparte.
           </p>
           <div className="overflow-x-auto mb-3 rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
             <table className="w-full text-sm">

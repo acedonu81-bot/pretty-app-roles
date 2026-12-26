@@ -9,7 +9,8 @@ import BlogAuthor from '@/components/BlogAuthor';
 import { urlWarmUp, clicWarmUp } from '@/components/WarmUpAcademyBanner';
 import BlogDJEquipoPrecio from '@/components/BlogDJEquipoPrecio';
 import { trackBlogCtaClick } from '@/lib/blogAnalytics';
-import CalculadoraPrecioDJ, { TARIFAS } from '@/components/CalculadoraPrecioDJ';
+import CalculadoraPrecioDJ from '@/components/CalculadoraPrecioDJ';
+import { TARIFAS } from '@/data/tarifasDj';
 import { ComparaTuTarifa, DatoCurioso, FotoAncha, GanchoPrecio, GraficoTarifas, Subrayado, VideoLigero, medirBlogDJ } from '@/components/blog-dj/Piezas';
 import Platos from '@/components/blog-dj/Platos';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
@@ -36,7 +37,7 @@ const DJS_FOTO_BUENA = [
 const RUTA = '/blog/cuanto-cobra-un-dj-en-espana';
 const HACIENDA = 'https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/7-otras-obligaciones-fiscales-retenciones.html';
 
-const { p25, p75, mediana, djs, fecha } = TARIFAS;
+const { p25, p75, mediana, min, max, djs, fecha } = TARIFAS;
 
 const FAQ = [
   { q: '¿Cuánto cobra un DJ por una hora?', a: `La mitad de los DJs de XPEAK cobra entre ${p25}€ y ${p75}€ la hora, y la tarifa del medio son ${mediana}€ (${djs} DJs, ${fecha}).` },
@@ -94,7 +95,7 @@ export default function BlogDJPrecio() {
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     datePublished: '2026-04-28',
-    dateModified: '2026-12-10',
+    dateModified: '2026-12-26',
     url: 'https://xpeak.es/blog/cuanto-cobra-un-dj-en-espana',
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/cuanto-cobra-un-dj-en-espana' },
   };
@@ -176,7 +177,7 @@ const faqStructured = {
               ¿Cuánto cobra un DJ en España? Tarifas y precios 2026
             </h1>
             <p className="text-lg sm:text-xl leading-snug mb-6 max-w-xl" style={{ color: '#161412' }}>
-              Hay quien cobra 15 € la hora y quien cobra 350 €. Hemos mirado lo que de verdad piden {djs} DJs.
+              Hay quien cobra {min} € la hora y quien cobra {max} €. Hemos mirado lo que de verdad piden {djs} DJs.
             </p>
             <p className="text-sm font-bold" style={{ color: '#161412' }}>Por Daniel, fundador de XPEAK · 10 de diciembre de 2026 · 5 min</p>
           </div>
@@ -301,7 +302,7 @@ const faqStructured = {
               Una sesión de 4 horas no son 4 horas de trabajo: hay que preparar la música, cargar, montar, desmontar y volver. <Subrayado>Si llevas tu equipo, cóbralo</Subrayado>, y di en el presupuesto qué incluye.
             </p>
             <VideoLigero id="kgo_U6gDYUY" titulo="¿CUÁNTO DEBES COBRAR COMO DJ?" canal="Elite Store Dj" />
-            <DatoCurioso color="#047857">Entre el DJ más barato y el más caro de XPEAK hay una diferencia de más de 20 veces: de 15 € a 350 € la hora.</DatoCurioso>
+            <DatoCurioso color="#047857">Entre el DJ más barato y el más caro de XPEAK hay una diferencia de más de 20 veces: de {min} € a {max} € la hora.</DatoCurioso>
 
             <h2 id="impuestos" className="text-2xl font-black mb-3 scroll-mt-4">IVA e IRPF, en cristiano</h2>
             <ul className="space-y-3 mb-3 list-disc pl-5 text-base leading-relaxed" style={{ color: '#222' }}>
