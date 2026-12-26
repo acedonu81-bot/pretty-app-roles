@@ -6,6 +6,8 @@ import FeedbackWebForm from '@/components/FeedbackWebForm';
 import { SERVICIO_ORGANIZA } from '@/lib/solicitudCompleta';
 import { confirmarSolicitud, entrarParticular } from '@/lib/entrarParticular';
 import { tokenDeAcceso } from '@/lib/particularAcceso';
+import { ciudadDelEnlace, esEnMadrid } from '@/lib/localTrasSolicitud';
+import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 
 /**
  * Botón "Confirmar y enviar" del email del particular (18 oct 2026). Hasta que
@@ -30,11 +32,13 @@ export default function SolicitudConfirmada() {
   const [entrando, setEntrando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fbHecho, setFbHecho] = useState(false);
+  const [enMadrid, setEnMadrid] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
     const t = new URLSearchParams(window.location.search).get('t');
     if (!t) { setEstado('error'); return; }
+    setEnMadrid(esEnMadrid(ciudadDelEnlace(t)));
     let vivo = true;
     confirmarSolicitud(t).then(r => {
       if (!vivo) return;
@@ -109,6 +113,7 @@ export default function SolicitudConfirmada() {
                   {entrando ? 'Entrando…' : 'Ir a mis mensajes'}
                 </button>
               )}
+              {!organiza && enMadrid && <KomvoBanner origen="solicitud" trasSolicitud className="mb-6" />}
               <div className="text-left mb-8 p-4 rounded-2xl" style={{ background: '#FBF3DD', border: '1px solid rgba(122,98,22,0.16)' }}>
                 {fbHecho
                   ? <p className="text-sm font-bold text-center" style={{ color: '#111' }}>Gracias, lo leemos todo.</p>
