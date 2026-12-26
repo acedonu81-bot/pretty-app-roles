@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { SESIONES_MEDIDAS, SESION_MINIMA } from '@/lib/sesionesLargas';
+import { SESIONES_MEDIDAS, SESION_MINIMA, esAudioPropio } from '@/lib/sesionesLargas';
 
 export interface SesionRanking {
   set_url: string;
@@ -20,14 +20,12 @@ export const useSesionesRanking = () => {
     (async () => {
       const { data: djs } = await supabase.from('profiles')
         .select('user_id, display_name, photo_url, audio_session_urls')
-        .eq('role', 'dj').eq('is_public', true).eq('validation_status', 'approved')
-        .order('created_at');
+        .eq('role', 'dj').eq('is_public', true).eq('validation_status', 'approved');
       if (cancelado || !djs?.length) return;
-      // Nadie se apunta el audio de otro: un archivo subido lleva el id de su dueño en la
-      // ruta; un enlace externo repetido es del perfil más antiguo, como en el podio.
       const vistas = new Set<string>();
       const todas = djs.flatMap(d => (d.audio_session_urls ?? []).map(url => ({ url, d })))
-        .filter(({ url, d }) => (!url.includes('/audio-sessions/') || url.includes(`/audio-sessions/${d.user_id}/`))
+        // Solo del dueño: el anotado al medir la sesión o, si no, un archivo de su propia carpeta.
+        .filter(({ url, d }) => (SESIONES_MEDIDAS.has(url) ? SESIONES_MEDIDAS.get(url) === d.user_id : esAudioPropio(url, d.user_id))
           && !vistas.has(url) && !!vistas.add(url));
       if (!todas.length) return;
       const urls = todas.map(t => t.url);
