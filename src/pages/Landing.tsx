@@ -756,7 +756,7 @@ const Landing = () => {
       <meta property="og:locale" content="es_ES" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="XPEAK | Contratar DJs y Profesionales para Eventos" />
-      <meta name="twitter:description" content="Flash Booking. Contratos automáticos. Directorio verificado de DJs, staff, fotógrafos y más." />
+      <meta name="twitter:description" content="DJs, magos, animadores, fotógrafos y más para tu fiesta, con su precio y sus fotos." />
       <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
       <script type="application/ld+json">{JSON.stringify({
         "@context": "https://schema.org",

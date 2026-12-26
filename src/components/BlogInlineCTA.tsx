@@ -52,7 +52,7 @@ const CONFIG = {
     upgrade: {
       eyebrow: 'XPEAK · Directorio verificado',
       headline: 'Encuentra maquilladora profesional verificada para tu evento',
-      sub: 'Portfolios reales, tarifas públicas y contrato digital automático. Sin intermediarios.',
+      sub: 'Portfolios reales, tarifas públicas y contrato digital opcional. Sin intermediarios.',
       cta: 'Ver maquilladoras →',
       href: '/auth?mode=register&intent=contratar-makeup',
       badge: 'Directorio verificado',
@@ -64,7 +64,7 @@ const CONFIG = {
     upgrade: {
       eyebrow: 'XPEAK · Directorio verificado',
       headline: 'Encuentra peluquera a domicilio cerca de ti',
-      sub: 'Para tu evento o para el día a día. Portfolios reales, tarifas públicas y contrato digital automático.',
+      sub: 'Para tu evento o para el día a día. Portfolios reales, tarifas públicas y contrato digital opcional.',
       cta: 'Ver peluqueras a domicilio →',
       href: '/auth?mode=register&intent=contratar-peluqueria',
       badge: 'Directorio verificado',
@@ -88,7 +88,7 @@ const CONFIG = {
     upgrade: {
       eyebrow: 'XPEAK · Directorio verificado',
       headline: 'Encuentra bailarín o instructor verificado para tu evento',
-      sub: 'Bailarines para eventos e instructores de salsa/bachata. Portfolios reales y contrato digital automático.',
+      sub: 'Bailarines para eventos e instructores de salsa/bachata. Portfolios reales y contrato digital opcional.',
       cta: 'Ver bailarines disponibles →',
       href: '/auth?mode=register&intent=contratar-bailarin',
       badge: 'Directorio verificado',
@@ -100,7 +100,7 @@ const CONFIG = {
     upgrade: {
       eyebrow: 'XPEAK · Directorio verificado',
       headline: 'Encuentra grupo musical verificado para tu boda o evento',
-      sub: 'Grupos con repertorio real, tarifas públicas y contrato digital automático. Sin intermediarios.',
+      sub: 'Grupos con repertorio real, tarifas públicas y contrato digital opcional. Sin intermediarios.',
       cta: 'Ver grupos disponibles →',
       href: '/auth?mode=register&intent=contratar-grupo-musical',
       badge: 'Directorio verificado',

@@ -42,8 +42,15 @@ export const GANADOR_CONCURSO_ID = 'ab1f4291-68d7-40e7-bde4-9b652151f061';
 export function premioConcursoDe(userId: string | null | undefined): string | null {
   return userId === GANADOR_CONCURSO_ID ? 'Ganador del 1er Concurso DJ XPEAK Madrid' : null;
 }
+/** Nombre y ficha del ganador para las páginas públicas del concurso. */
+export const GANADOR_CONCURSO = { nombre: 'Zulo Creativo', ficha: '/p/zulo-creativo' };
 export const ANUNCIO_GANADOR = new Date('2026-11-09T00:00:00+01:00');
 export const FIN_GANADOR_PANEL = new Date('2026-11-17T00:00:00+01:00');
+
+/** Ya hay ganador: las páginas públicas dejan de invitar a inscribirse y a votar. */
+export function concursoTerminado(ahora: Date = new Date()): boolean {
+  return ahora >= ANUNCIO_GANADOR;
+}
 
 export function ganadorEnPanel(ahora: Date = new Date()): boolean {
   return ahora >= ANUNCIO_GANADOR && ahora < FIN_GANADOR_PANEL;

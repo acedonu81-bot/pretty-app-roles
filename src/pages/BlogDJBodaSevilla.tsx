@@ -138,7 +138,7 @@ export default function BlogDJBodaSevilla() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Sevilla?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs especializados en bodas en Sevilla, haciendas y toda Andalucía. Perfiles verificados, portfolios reales y contrato digital automático.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs especializados en bodas en Sevilla, haciendas y toda Andalucía. Perfiles verificados, portfolios reales y contrato digital opcional.</p>
               <a href="/contratar-dj/sevilla" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en Sevilla →</a>
             </div>
           </div>

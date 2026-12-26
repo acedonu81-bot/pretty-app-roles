@@ -175,7 +175,7 @@ const faqStructured = {
               </span>
               <h2 className="text-xl font-black mb-2 leading-snug">DJs con experiencia corporativa verificada en XPEAK</h2>
               <p className="text-base mb-5 leading-relaxed" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                Tarifas públicas, Flash Booking para fechas urgentes y contratos automáticos.
+                Tarifas públicas, Flash Booking para fechas urgentes y contrato digital opcional.
               </p>
               <a href="/contratar-dj"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105"

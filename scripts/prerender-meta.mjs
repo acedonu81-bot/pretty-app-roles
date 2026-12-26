@@ -715,10 +715,10 @@ const ROUTES = [
   },
   {
     path: '/sobre-nosotros',
-    title: 'Sobre XPEAK: Directorio profesional de ocio nocturno en España',
-    desc: 'XPEAK conecta DJs, staff, fotógrafos y profesionales verificados con salas, promotoras y eventos en toda España. Conoce nuestra misión.',
+    title: 'Sobre XPEAK: directorio de profesionales para fiestas y eventos en España',
+    desc: 'XPEAK es un directorio de DJs, magos, animadores, fotógrafos y otros profesionales para cumpleaños, bodas, fiestas y eventos en España. Quiénes somos y cómo trabajamos.',
     ogTitle: 'Sobre XPEAK',
-    ogDesc: 'La plataforma que conecta al talento del ocio nocturno con las mejores oportunidades en España.',
+    ogDesc: 'Directorio de profesionales para cumpleaños, bodas, fiestas y eventos en España.',
     ogType: 'website',
   },
   {
@@ -740,7 +740,7 @@ const ROUTES = [
   {
     path: '/aviso-legal',
     title: 'Aviso Legal | XPEAK',
-    desc: 'Aviso legal e información corporativa de XPEAK, plataforma profesional para eventos y ocio nocturno en España.',
+    desc: 'Aviso legal e información corporativa de XPEAK, directorio de profesionales para fiestas y eventos en España.',
     ogTitle: 'Aviso Legal | XPEAK',
     ogDesc: 'Información legal de XPEAK.',
     ogType: 'website',
@@ -1464,8 +1464,8 @@ const ROUTES = [
   { path: '/blog/ideas-eventos-empresa-originales',       title: '10 ideas originales para eventos de empresa 2026 | XPEAK', desc: '10 ideas originales para eventos de empresa en España. Team building gastronómico, escape room, magia, DJ privado, flamenco y más. Precios y cuándo encaja cada opción.', ogTitle: '10 ideas para eventos de empresa originales | XPEAK Blog', ogDesc: 'Ideas originales para tu próximo evento de empresa en España, con precios orientativos.', ogType: 'article' },
   ...(ventanas.despedidas.activa ? [{ path: '/despedidas-madrid', title: 'Despedida de soltera o soltero en Madrid: DJ, catering y más | XPEAK', desc: 'Pide para tu fecha el DJ, el catering, los camareros o el equipo de tu despedida en Madrid. Cuéntanos qué necesitas y te responden los profesionales que encajan.', ogTitle: 'Despedida en Madrid: pídelo todo en un sitio | XPEAK', ogDesc: 'DJ, catering, camareros y sonido para tu despedida en Madrid, desde un mismo sitio.', ogType: 'website' }] : []),
   { path: '/healthy-zone', title: 'Healthy Zone: tardeos, afterworks y eventos sin alcohol | XPEAK', desc: 'Ocio de día y consciente en Madrid: tardeos, afterworks de empresa, eventos sin alcohol y jornadas de bienestar. Guías prácticas y profesionales para organizarlos.', ogTitle: 'Healthy Zone: la fiesta, de otra forma | XPEAK', ogDesc: 'Tardeos, afterworks, eventos sin alcohol y jornadas de bienestar en Madrid.', ogType: 'website' },
-  { path: '/concurso-dj-madrid', title: 'Concurso DJ Madrid 2026: sube tu sesión y gana unos cascos | XPEAK', desc: 'Primer concurso DJ de XPEAK en Madrid. Del 13 de octubre al 2 de noviembre de 2026: sube tu sesión de SoundCloud, los me gusta eligen 3 finalistas y el jurado decide. El ganador se lleva unos Pioneer DJ HDJ-X5.', ogTitle: 'Concurso DJ XPEAK Madrid 2026', ogDesc: 'Sube tu sesión de SoundCloud: los me gusta eligen 3 finalistas, el jurado decide y el ganador se lleva unos Pioneer DJ HDJ-X5.', ogType: 'website' },
-  { path: '/concurso-dj-madrid/aspirantes', title: 'Aspirantes del Concurso DJ XPEAK Madrid: escucha y vota | XPEAK', desc: 'Escucha las sesiones de los DJs que participan en el Concurso DJ XPEAK Madrid y vota a tus favoritas. Las 3 con más me gusta el 2 de noviembre pasan a la final.', ogTitle: 'Aspirantes del Concurso DJ XPEAK Madrid', ogDesc: 'Escucha las sesiones de los DJs del concurso y vota a tus favoritas.', ogType: 'website' },
+  { path: '/concurso-dj-madrid', title: 'Concurso DJ Madrid 2026: ganador y bases | XPEAK', desc: 'Primer concurso DJ de XPEAK en Madrid, ya terminado. Lo ganó Zulo Creativo en noviembre de 2026. Cómo se votó, las bases y las sesiones que participaron.', ogTitle: 'Concurso DJ XPEAK Madrid 2026: ganador', ogDesc: 'El primer concurso DJ de XPEAK ya tiene ganador: Zulo Creativo.', ogType: 'website' },
+  { path: '/concurso-dj-madrid/aspirantes', title: 'Sesiones del Concurso DJ XPEAK Madrid 2026 | XPEAK', desc: 'Escucha las sesiones de los DJs que participaron en el Concurso DJ XPEAK Madrid 2026. La votación está cerrada y el ganador fue Zulo Creativo.', ogTitle: 'Aspirantes del Concurso DJ XPEAK Madrid', ogDesc: 'Escucha las sesiones de los DJs que participaron en el concurso.', ogType: 'website' },
   { path: '/blog/despedida-de-soltera-madrid-cuanto-cuesta', title: 'Despedida de soltera en Madrid: cuánto cuesta y cómo organizarla (2026) | XPEAK', desc: 'Qué cuesta una despedida de soltera o de soltero en Madrid: local, actividades, DJ, comida y transporte, con precios publicados y su fuente, y qué preguntar antes de reservar.', ogTitle: 'Despedida de soltera en Madrid: cuánto cuesta y cómo organizarla (2026)', ogDesc: 'Precios publicados con su fuente para local, actividades y música, y qué preguntar antes de reservar.', ogType: 'article' },
   { path: '/blog/tardeo-privado-madrid', title: 'Tardeo privado en Madrid: horario, DJ y cuánto cuesta (2026) | XPEAK', desc: 'Cómo montar un tardeo privado en Madrid: qué horario funciona, cuánto cobra un DJ de tarde, qué local buscar y qué música poner para que la gente no se vaya a las ocho.', ogTitle: 'Tardeo privado en Madrid: horario, DJ y cuánto cuesta (2026) | XPEAK Healthy Zone', ogDesc: 'Cómo montar un tardeo privado en Madrid: qué horario funciona, cuánto cobra un DJ de tarde, qué local buscar y qué música poner para que la gente no se vaya a las ocho.', ogType: 'article' },
   { path: '/blog/afterwork-empresa-madrid', title: 'Afterwork de empresa en Madrid: horario, DJ y cuánto cuesta (2026) | XPEAK', desc: 'Cómo organizar un afterwork de empresa en Madrid: a qué hora empezar, qué local elegir, cuánto cuesta un DJ y qué servir para que vaya todo el equipo y no solo los de siempre.', ogTitle: 'Afterwork de empresa en Madrid: horario, DJ y cuánto cuesta (2026) | XPEAK Healthy Zone', ogDesc: 'Cómo organizar un afterwork de empresa en Madrid: a qué hora empezar, qué local elegir, cuánto cuesta un DJ y qué servir para que vaya todo el equipo y no solo los de siempre.', ogType: 'article' },

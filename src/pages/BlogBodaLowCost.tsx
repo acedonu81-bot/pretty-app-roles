@@ -286,7 +286,7 @@ export default function BlogBodaLowCost() {
                 { n: '02', t: 'Compara 3 presupuestos por servicio', d: 'En DJ, fotógrafo y catering, las 3 partidas grandes, pedir 3 presupuestos con el mismo briefing ahorra entre 15 y 30% de media. La diferencia de calidad entre opciones de precio similar es mínima.' },
                 { n: '03', t: 'Temporada baja: noviembre a marzo', d: 'Los profesionales bajan precios un 20-35% fuera de temporada. Una boda en enero en un hotel con chimenea puede ser más especial (y más barata) que una en junio.' },
                 { n: '04', t: 'DJ en lugar de banda en directo', d: 'Una banda de bodas cuesta entre 2.000 y 6.000€. Un buen DJ con equipo profesional, entre 600 y 1.400€. La diferencia en ambiente percibido por los invitados es menor de lo que crees.' },
-                { n: '05', t: 'Firma contratos digitales con cada proveedor', d: 'Un contrato protege tu señal (30-50%) si el proveedor cancela. Plataformas como XPEAK incluyen contrato automático en cada contratación, sin coste adicional.' },
+                { n: '05', t: 'Firma contratos digitales con cada proveedor', d: 'Un contrato protege tu señal (30-50%) si el proveedor cancela. En XPEAK puedes generar un contrato digital opcional, sin coste para ti.' },
               ].map(item => (
                 <div key={item.n} className="flex gap-4 p-4 rounded-xl"
                   style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>

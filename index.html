@@ -83,12 +83,13 @@
     {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": "https://xpeak.es/#organization",
       "name": "XPEAK",
       "url": "https://xpeak.es",
       "logo": "https://xpeak.es/favicon.png",
-      "description": "Plataforma profesional para contratar DJs, staff, fotógrafos y profesionales verificados para eventos en España.",
+      "description": "Directorio de profesionales para cumpleaños, bodas, fiestas y eventos en España: DJs, magos, animadores, fotógrafos, catering y más, con trato directo.",
       "areaServed": [{"@type": "Country", "name": "ES"}],
-      "founder": {"@type": "Person", "name": "Daniel", "jobTitle": "Fundador y CEO"},
+      "founder": {"@type": "Person", "@id": "https://xpeak.es/autor/daniel#persona", "name": "Daniel", "jobTitle": "Fundador y CEO", "url": "https://xpeak.es/autor/daniel"},
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer support",
@@ -123,7 +124,7 @@
       "@context": "https://schema.org",
       "@type": "Service",
       "name": "XPEAK | Directorio de Talento para Eventos",
-      "provider": {"@type": "Organization", "name": "XPEAK", "url": "https://xpeak.es"},
+      "provider": {"@type": "Organization", "@id": "https://xpeak.es/#organization", "name": "XPEAK", "url": "https://xpeak.es"},
       "description": "Plataforma para contratar DJs, fotógrafos, camareros, maquilladores, maestros de ceremonias y profesionales de eventos en toda España.",
       "areaServed": {"@type": "Country", "name": "ES"},
       "serviceType": "Directorio profesional de talento para eventos"

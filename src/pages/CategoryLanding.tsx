@@ -109,7 +109,7 @@ export const CATEGORY_DATA: Record<string, {
       { q: '¿Es mejor contratar un DJ directamente o a través de una agencia?', a: 'Una agencia suele elegir ella qué DJ va y gestiona la reserva a cambio de un margen sobre la tarifa. En XPEAK ves el perfil de cada DJ, sus fotos, estilos y tarifa por hora, y hablas con él por el chat antes de decidir. El contrato se cierra directamente entre las partes.' },
       { q: '¿Cómo contrato un DJ con XPEAK?', a: 'Pulsa «Pide DJ para tu fecha», di la fecha y la ciudad y déjanos tu email. Se lo mandamos a los DJs de tu zona y, cuando uno dice que sí, habláis por el chat de XPEAK. También puedes abrir el perfil de un DJ concreto y escribirle.' },
       { q: '¿Los DJs se desplazan fuera de su ciudad?', a: 'Depende de cada DJ: algunos se mueven por los alrededores y otros solo por la ciudad. Pregunta si el desplazamiento va aparte, sobre todo si el evento es lejos o en una finca.' },
-      { q: '¿Qué es el Flash Booking?', a: 'Flash Booking es el sistema de ofertas urgentes de XPEAK. Publicas una oferta con fecha, zona y presupuesto, y los DJs disponibles en tu ciudad responden en menos de 60 minutos. Ideal para sustituciones de última hora.' },
+      { q: '¿Qué es el Flash Booking?', a: 'Flash Booking es el sistema de ofertas urgentes de XPEAK. Publicas una oferta con fecha, zona y presupuesto, y avisamos al momento a los DJs de tu zona. Ideal para sustituciones de última hora.' },
       { q: '¿Cómo se gestiona el pago?', a: 'El contrato se cierra directamente entre las partes, sin intermediarios en la transacción.' },
       { q: '¿Los DJs están verificados?', a: 'Verificamos el Instagram de cada profesional y que corresponde a esa persona. En cada perfil ves sus fotos, estilos, tarifa y mezclas de muestra cuando las ha subido.' },
     ],
@@ -732,7 +732,7 @@ export const CATEGORY_DATA: Record<string, {
     steps: [
       { title: 'Busca tu DJ con equipo', body: 'Filtra por ciudad, fecha y tipo de evento. Compara portfolios, valoraciones y equipos incluidos.' },
       { title: 'Flash Booking si es urgente', body: 'Publica tu evento y avisamos al momento a los DJs con disco móvil de tu zona.' },
-      { title: 'Contrato digital incluido', body: 'Cierra el trato con contrato automático: precio, horario, equipo incluido y condiciones de cancelación.' },
+      { title: 'Contrato digital opcional', body: 'Si queréis dejarlo por escrito, el contrato recoge precio, horario, equipo incluido y condiciones de cancelación.' },
     ],
   },
   'tecnico-sonido': {

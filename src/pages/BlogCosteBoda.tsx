@@ -282,7 +282,7 @@ const faqStructured = {
               <span className="text-lg">💡</span>
               <p className="text-sm" style={{ color: '#222' }}>
                 En XPEAK puedes contratar DJs verificados para tu boda con precio cerrado desde el primer mensaje,
-                contrato automático y Flash Booking si necesitas cubrir una fecha urgente.{' '}
+                contrato digital opcional y Flash Booking si necesitas cubrir una fecha urgente.{' '}
                 <a href="/contratar-dj" className="font-bold underline" style={{ color: '#DB2777' }}>Ver DJs disponibles →</a>
               </p>
             </div>

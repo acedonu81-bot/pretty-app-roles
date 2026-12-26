@@ -100,7 +100,7 @@ export default function BlogAntelacionReservasBoda() {
               Si tu boda es en temporada alta (mayo-septiembre) y empiezas a buscar DJ o fotógrafo con menos de 3 meses, lo más probable es que los mejores profesionales ya estén ocupados. Tendrás que elegir entre profesionales menos experimentados o pagar una prima por disponibilidad urgente.
             </p>
             <p style={{ color: '#222', lineHeight: 1.8 }}>
-              Para emergencias reales, un DJ que cancela a última hora, personal de sala que no aparece, existe <a href="/contratar-dj" style={{ color: '#8B6A00', fontWeight: 700 }}>Flash Booking de XPEAK</a>: publicas la necesidad y recibes respuestas de profesionales disponibles en tu zona en menos de 60 minutos.
+              Para emergencias reales, un DJ que cancela a última hora, personal de sala que no aparece, existe <a href="/contratar-dj" style={{ color: '#8B6A00', fontWeight: 700 }}>Flash Booking de XPEAK</a>: publicas la necesidad y avisamos al momento a los profesionales de tu zona.
             </p>
 
             <section className="mt-8">

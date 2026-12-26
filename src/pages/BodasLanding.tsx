@@ -209,7 +209,7 @@ export default function BodasLanding() {
         <section className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
           <h2 className="text-xl sm:text-2xl font-black mb-2">Proveedores de boda en XPEAK</h2>
           <p className="text-sm mb-8" style={{ color: 'rgba(0,0,0,0.6)' }}>
-            Todos los profesionales que necesitas, verificados y con contrato digital automático.
+            Todos los profesionales que necesitas, verificados y con contrato digital opcional.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {SERVICIOS.map(s => (

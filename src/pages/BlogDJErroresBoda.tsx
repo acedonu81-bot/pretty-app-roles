@@ -206,7 +206,7 @@ export default function BlogDJErroresBoda() {
             style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.08)' }}>
             <p className="text-sm font-bold mb-2">¿Buscas DJ para tu boda?</p>
             <p className="text-xs mb-5" style={{ color: '#333' }}>
-              Encuentra DJs verificados con experiencia en bodas. Perfiles con referencias reales, precios públicos y contrato digital automático.
+              Encuentra DJs verificados con experiencia en bodas. Perfiles con referencias reales, precios públicos y contrato digital opcional.
             </p>
             <a href="/contratar-dj"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-black text-sm transition-all hover:scale-105"

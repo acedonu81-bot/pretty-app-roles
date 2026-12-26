@@ -396,7 +396,7 @@ export default function PresupuestoBoda() {
     { q: '¿Cuánto cuesta una boda media en España 2026?', a: 'Entre 20.000€ y 30.000€ para 100-130 invitados. El catering representa el 40-45% del total. En Madrid y Barcelona el coste es un 20-30% superior.' },
     { q: '¿Necesito un wedding planner?', a: 'Lo que recomiendan los expertos es contratar al menos una coordinadora del día (desde 350€). El wedding planner completo (1.500-6.000€) es ideal si no tienes tiempo.' },
     { q: '¿Los precios cambian según la ciudad?', a: 'Sí. Madrid y Barcelona son un 20-30% más caros que la media nacional. Ibiza hasta un 35% más. El interior de Castilla, Galicia y Canarias son un 10-15% más económicos. Usa el selector de ciudad en la calculadora.' },
-    { q: '¿Qué es el Flash Booking de XPEAK?', a: 'Sistema de contratación urgente: publicas tu necesidad y los profesionales disponibles responden en menos de 60 minutos. Ideal para sustituciones de última hora.' },
+    { q: '¿Qué es el Flash Booking de XPEAK?', a: 'Sistema de contratación urgente: publicas tu necesidad y avisamos al momento a los profesionales de tu zona. Ideal para sustituciones de última hora.' },
   ];
 
   const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
