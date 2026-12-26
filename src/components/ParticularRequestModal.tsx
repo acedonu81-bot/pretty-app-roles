@@ -10,6 +10,8 @@ import { logEvent } from '@/lib/track';
 import NotaDesplazamiento from '@/components/NotaDesplazamiento';
 import { esTraficoAds, origenAds } from '@/lib/traficoAds';
 import { guardarBorrador } from '@/lib/borradorSolicitud';
+import { esEnMadrid } from '@/lib/localTrasSolicitud';
+import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 
 /**
  * "Soy particular" de la landing (Ficha XDS 73,6, aprobada 11 oct 2026; reparto
@@ -409,6 +411,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 <p className="text-sm mb-6" style={{ color: '#333' }}>
                   Cuando uno diga que sí, te escribimos a <strong>{form.email.trim()}</strong> con un botón para hablar con él. No tienes que hacer nada más.
                 </p>
+                {/* Solo con la solicitud ya enviada: si falta confirmar el correo, distraería. */}
+                {esEnMadrid(form.location) && <KomvoBanner origen="solicitud" trasSolicitud className="mb-6" />}
               </>
             )}
             {!enLinea && !incrustado && (

@@ -24,8 +24,11 @@ const komvoUrl = (origen: string) =>
  * origen: 'explorar' o 'blog'. Va en la utm_campaign y en el detalle del
  * evento, así se separan los clics del panel de los de cada artículo.
  * compacto: versión baja para el panel del organizador (7 dic 2026).
+ * trasSolicitud: tarjeta estrecha para quien acaba de pedir un profesional en
+ * Madrid (26 dic 2026). Va dentro de columnas de unos 310-400 px también en
+ * escritorio, así que no usa tamaños `sm:`.
  */
-const KomvoBanner = ({ origen = 'explorar', className = '', compacto = false }: { origen?: string; className?: string; compacto?: boolean }) => {
+const KomvoBanner = ({ origen = 'explorar', className = '', compacto = false, trasSolicitud = false }: { origen?: string; className?: string; compacto?: boolean; trasSolicitud?: boolean }) => {
   // En el prerender (Node) no hay `location`: leerlo aquí tiraba el render
   // y los artículos con el banner salían sin texto en el HTML estático.
   const ruta = typeof window === 'undefined' ? '' : window.location.pathname;
@@ -73,8 +76,8 @@ const KomvoBanner = ({ origen = 'explorar', className = '', compacto = false }: 
       target="_blank"
       rel="noopener"
       onClick={() => void logEvent('cta_click', location.pathname, `komvo_banner clic origen=${origen}`)}
-      aria-label="¿Te falta el local para cerrar la fiesta? Reserva local con Komvo, colaborador de XPEAK"
-      className={`group col-span-full relative flex ${compacto ? 'items-center' : 'min-h-[330px] sm:min-h-[230px] items-end'} overflow-hidden rounded-[20px] text-white transition-all duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E2FF00] focus-visible:ring-offset-2 ${className}`}
+      aria-label={trasSolicitud ? '¿Ya tienes local? Mira locales para grupos en Madrid con Komvo, colaborador de XPEAK (se abre en otra pestaña)' : '¿Te falta el local para cerrar la fiesta? Reserva local con Komvo, colaborador de XPEAK'}
+      className={`group col-span-full relative flex ${compacto || trasSolicitud ? 'items-center' : 'min-h-[330px] sm:min-h-[230px] items-end'} overflow-hidden rounded-[20px] text-white transition-all duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E2FF00] focus-visible:ring-offset-2 ${className}`}
       style={{ ...poppins, boxShadow: '0 1px 2px rgba(0,0,0,0.06), 0 12px 32px rgba(16,14,47,0.18)' }}
     >
       <img
@@ -94,7 +97,23 @@ const KomvoBanner = ({ origen = 'explorar', className = '', compacto = false }: 
         style={{ background: 'linear-gradient(90deg, rgba(16,14,47,0.95) 0%, rgba(16,14,47,0.78) 45%, rgba(16,14,47,0.15) 100%)' }}
       />
 
-      {compacto ? (
+      {trasSolicitud && <div className="absolute inset-0" style={{ background: 'rgba(16,14,47,0.5)' }} />}
+      {trasSolicitud ? (
+        <div className="relative z-10 w-full p-4 text-left">
+          <div className="mb-2.5 inline-flex items-center gap-2 rounded-full bg-white px-2.5 py-1">
+            <span className="text-[12px] font-extrabold tracking-wider text-[#0a0908]" style={{ fontFamily: "'Syne', sans-serif" }}>XPEAK</span>
+            <span className="text-[12px] font-semibold text-[#100E2F]">×</span>
+            <img src="/images/colaboraciones/komvo-logo.webp" alt="Komvo" className="h-[12px] w-auto" />
+          </div>
+          <p style={poppins} className="text-[18px] font-extrabold leading-[1.2] tracking-[-0.02em]">
+            ¿Ya tienes <span className="rounded bg-[#E2FF00] px-1.5 text-[#100E2F]">local</span>?
+          </p>
+          <p className="mt-2 text-[13px] leading-snug text-white/90">Si te falta, Komvo tiene locales para grupos en Madrid.</p>
+          <span className="mt-3 inline-block whitespace-nowrap rounded-full bg-[#E2FF00] px-4 py-2.5 text-[13px] font-bold text-[#100E2F]">
+            Ver locales →
+          </span>
+        </div>
+      ) : compacto ? (
         <div className="relative z-10 flex w-full items-center justify-between gap-3 px-4 py-4 sm:px-7 sm:py-5">
           <div className="min-w-0">
             <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-white px-2.5 py-1">
