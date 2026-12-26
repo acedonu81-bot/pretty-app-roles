@@ -34,7 +34,6 @@ const gateNoPhoto = <T extends { photo_url: string | null }>(rows: T[]): T[] =>
 
 // Fecha de última modificación (congelada al renderizar; en prerender = build).
 // Señal de frescura para motores generativos, que penalizan contenido stale.
-const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
 export interface Prof { id: string; display_name: string; photo_url: string | null; bio: string | null; city: string | null; role: string; score: number; slug: string; is_verified: boolean; tier?: string | null; f3dUrl?: string | null; f3dFoto?: string | null; f3dOff?: boolean | null; precioHora?: number | null; estilos?: string[] | null; sesion?: string | null; ref?: string | null; }
 
@@ -363,7 +362,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
       { q: c === 'Ibiza' ? '¿Puedo contratar DJ para una fiesta en villa de Ibiza?' : `¿Cómo funciona el Flash Booking en ${c}?`,
         a: c === 'Ibiza'
           ? 'Sí. XPEAK tiene DJs especializados en eventos privados en villa: conocen la normativa de ruido de Ibiza, trabajan con equipo silencioso o indoor y tienen experiencia con grupos internacionales. Puedes publicar tu oferta de villa y recibir candidaturas de DJs de la zona.'
-          : `Publica una oferta urgente y recibe respuestas de DJs disponibles en ${c} en menos de 60 minutos. Ideal para sustituciones de última hora.` },
+          : `Publica una oferta urgente y avisamos al momento a los DJs de ${c}. Ideal para sustituciones de última hora.` },
       ...(c === 'Ibiza' ? [{ q: '¿Con cuánta antelación hay que contratar DJ en Ibiza en temporada?', a: 'En temporada alta (junio-septiembre) los mejores DJs de Ibiza se agotan con 2-4 semanas de antelación. Si tu evento es en julio o agosto, reserva con al menos 1 mes. Para urgencias, el Flash Booking de XPEAK avisa al momento a los profesionales de tu zona.' }] : []),
     ],
   },
@@ -1063,7 +1062,6 @@ export default function CityLanding() {
     description: descripcion,
     url: `https://xpeak.es${canonicalBase}`,
     serviceType: esAlquiler ? catData.label : `Contratación de ${catData.keyword}`,
-    dateModified: BUILD_DATE,
     termsOfService: 'El precio del profesional se consulta en su perfil y se acuerda directamente entre las partes.',
     ...(st ? { offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: st.min, highPrice: st.max, offerCount: st.n, unitText: 'hora' } } : {}),
   };

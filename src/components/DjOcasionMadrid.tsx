@@ -44,7 +44,6 @@ const encajaFiesta = (estilos?: string[] | null) => (estilos ?? []).slice(0, 3).
 // segundo botón de pedir quedaba a 12.600 px en el móvil.
 const DJS_VISIBLES = 6;
 
-const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
 // Primero los que tienen precio y estilos: es lo que vino a ver quien contrata. Luego
 // el orden comercial (Alvany 1.ª, Luceral 5.º y los de mejores fotos, ver lib/podio.ts)
@@ -332,7 +331,7 @@ function PaginaOcasion({ o, ciudad, profs, st }: { o: DjOcasion; ciudad: CiudadO
     '@context': 'https://schema.org', '@type': 'Service', name: o.h1,
     provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     areaServed: { '@type': ciudad ? 'City' : 'Country', name: donde },
-    description: o.desc, url: canonical, serviceType: o.h1, dateModified: BUILD_DATE,
+    description: o.desc, url: canonical, serviceType: o.h1,
     ...(st ? { offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: st.min, highPrice: st.max, offerCount: st.n, unitText: 'hora' } } : {}),
   };
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
