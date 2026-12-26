@@ -39,7 +39,7 @@ export default function TodasSesiones({ viewerId, onRegistro }: { viewerId?: str
                   ? <img src={fotoOptimizada(img, 80)} alt="" loading="lazy" className="w-10 h-10 flex-none rounded-lg object-cover" />
                   : <span className="w-10 h-10 flex-none rounded-lg" style={{ background: 'linear-gradient(135deg,#E3B54F,#B8941E)' }} />}
                 <span className="flex-1 min-w-0">
-                  <b className="block truncate text-[12.5px]" style={{ color: '#111' }}>{titulo}</b>
+                  <b className="line-clamp-2 text-[12.5px] leading-tight break-words" style={{ color: '#111' }}>{titulo}</b>
                   <small className="block truncate text-[11px]" style={{ color: '#6b7280' }}>
                     {nombre}{s.escuchas > 0 ? ` · ${s.escuchas} ${s.escuchas === 1 ? 'escucha' : 'escuchas'}` : ''}
                   </small>
