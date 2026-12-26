@@ -47,7 +47,7 @@ export const useSesionesRanking = () => {
           escuchas: cuenta.get(`${d.user_id}|${url}`) ?? 0,
         }))
         .sort((a, b) => b.escuchas - a.escuchas || (a.nombre ?? '').localeCompare(b.nombre ?? '', 'es')));
-    })();
+    })().catch(() => { /* sin lista: el tablón sigue igual */ });
     return () => { cancelado = true; };
   }, []);
   return sesiones;
