@@ -371,7 +371,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
     keyword: 'Camareros',
     unidad: '/hora',
     desc: (c) => {
-      if (c === 'Ibiza') return 'Camareros temporada Ibiza: personal extra hostelería Ibiza para villas, yates y pool parties. Contratación por horas, por noches o por temporada. Flash Booking en <1h.';
+      if (c === 'Ibiza') return 'Camareros temporada Ibiza: personal extra hostelería Ibiza para villas, yates y pool parties. Contratación por horas, por noches o por temporada. Con Flash Booking para urgencias.';
       if (c === 'Palma') return 'Camareros temporada Mallorca: personal extra para villas, fincas y resorts. Por horas o por temporada. Flash Booking disponible.';
       return `Camareros profesionales en ${c} para bodas, eventos de empresa y fiestas privadas. Flash Booking para urgencias. Contrato digital automático.`;
     },

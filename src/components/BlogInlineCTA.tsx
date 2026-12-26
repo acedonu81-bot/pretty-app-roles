@@ -19,7 +19,7 @@ const CONFIG = {
       cta: 'Ver DJs disponibles →',
       // El botón dice 'Ver DJs': lleva a verlos, no al registro (19 nov 2026).
       href: '/contratar-dj',
-      badge: 'Flash Booking <1h',
+      badge: 'Flash Booking',
     },
   },
   staff: {
@@ -31,7 +31,7 @@ const CONFIG = {
       sub: 'Personal con experiencia comprobada. Flash Booking para urgencias.',
       cta: 'Ver staff disponible →',
       href: '/auth?mode=register&intent=contratar-staff',
-      badge: 'Flash Booking <1h',
+      badge: 'Flash Booking',
     },
   },
   azafata: {
@@ -43,7 +43,7 @@ const CONFIG = {
       sub: 'Profesionales con experiencia comprobada en ferias, congresos y eventos corporativos. Flash Booking para urgencias.',
       cta: 'Ver azafatas disponibles →',
       href: '/auth?mode=register&intent=contratar-azafata',
-      badge: 'Flash Booking <1h',
+      badge: 'Flash Booking',
     },
   },
   makeup: {
@@ -79,7 +79,7 @@ const CONFIG = {
       sub: 'Portfolios reales, tarifas públicas y contrato digital. Flash Booking disponible para fechas urgentes.',
       cta: 'Ver fotógrafos disponibles →',
       href: '/auth?mode=register&intent=contratar-fotografo',
-      badge: 'Flash Booking <1h',
+      badge: 'Flash Booking',
     },
   },
   bailarin: {
