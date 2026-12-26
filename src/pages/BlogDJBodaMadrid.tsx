@@ -16,7 +16,7 @@ const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', ma
   { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Madrid?', acceptedAnswer: { '@type': 'Answer', text: `Depende de lo que contrates. Solo el DJ para 6 horas de fiesta sale entre ${6 * TARIFAS_MADRID.p25} y ${6 * TARIFAS_MADRID.p75} €, según las tarifas que publican los DJs de Madrid en XPEAK. El servicio completo, con sonido, luces y montaje, va de 900 a 1.500 € en proveedores de Madrid que publican su precio en Bodas.net.` } },
   { '@type': 'Question', name: '¿Dónde se celebran más bodas en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más populares para bodas en Madrid son: fincas en la Sierra Norte y Sierra de Guadarrama (Cercedilla, El Escorial, Miraflores), fincas al sur (Aranjuez, Chinchón) y espacios en la ciudad (palacios, hoteles de lujo, azoteas).' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar el DJ de una boda en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Madrid tiene una altísima demanda de DJs de bodas en primavera y otoño. Para bodas en sábados de mayo, junio, septiembre u octubre, reserva con mínimo 10-12 meses de antelación. Para bodas en julio, agosto o entre semana, 6-8 meses suelen ser suficientes.' } },
-  { '@type': 'Question', name: '¿El DJ cobra desplazamiento en fincas fuera de Madrid capital?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del DJ y la distancia. Muchos DJs de Madrid incluyen el desplazamiento dentro de un radio de 50-60 km. Para fincas más alejadas (Sierra, Toledo, Segovia), es habitual que cobren entre 0,25€ y 0,40€/km adicional o un suplemento fijo de 50-150€.' } },
+  { '@type': 'Question', name: '¿El DJ cobra desplazamiento en fincas fuera de Madrid capital?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del DJ y de la distancia: unos lo incluyen y otros lo cobran aparte. Si la finca está en la Sierra, Toledo o Segovia, di la dirección al pedir precio y pregunta si el desplazamiento va incluido.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Madrid', item: 'https://xpeak.es/blog/dj-bodas-madrid' }] };
 
@@ -126,7 +126,7 @@ export default function BlogDJBodaMadrid() {
                 Madrid tiene un mercado de bodas exigente. Los DJs especializados en bodas en la Comunidad suelen tener experiencia en fincas con limitaciones de horario (muchas cierran a la 1:00 o 2:00), conocimiento de las particularidades acústicas de espacios con piedra o bóveda, y rodaje en coordinación con caterings de alto nivel.
               </p>
               <p className="text-base leading-relaxed" style={{ color: '#222' }}>
-                También es habitual que los DJs de Madrid trabajen con equipos propios de alta gama (L-Acoustics, d&b audiotechnik) capaces de sonar bien en espacios grandes sin distorsión, algo crucial en fincas de más de 200 invitados.
+                Para una finca con muchos invitados, pregunta qué altavoces lleva y si bastan para el espacio y el número de personas.
               </p>
             </section>
 
