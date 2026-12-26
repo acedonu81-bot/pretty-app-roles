@@ -9,6 +9,7 @@ import QRCode from 'qrcode';
 import { supabase } from '@/integrations/supabase/client';
 import ExitSurveyModal from '@/components/dashboard/ExitSurveyModal';
 import PersonasBloqueadas from '@/components/dashboard/PersonasBloqueadas';
+import { darDeBaja } from '@/lib/bajaCuenta';
 import { codigoParaDesconectarApple } from '@/lib/appleNativo';
 import { guardarPermisoIA, hayPermisoIA, pedirPermisoIA } from '@/lib/permisoIA';
 import { useAuth } from '@/hooks/useAuth';
@@ -885,13 +886,14 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
   // inmediato que exige Apple (guideline 5.1.1(v)) en apps con alta de cuenta.
   const finishAccountDeletion = async (codigoApple = '') => {
     setShowExitSurvey(false);
-    const { error } = await supabase.functions.invoke('delete-account', codigoApple ? { body: { codigo_apple: codigoApple } } : undefined);
-    await signOut();
-    if (error) {
-      toast.error('Tus datos se han suprimido, pero hubo un problema dando de baja el acceso. Contacta con soporte para completarlo.');
-    } else {
-      toast.success('Cuenta eliminada por completo (RGPD Art. 17).');
+    // Si falla no se cierra la sesión ni se afirma que se ha borrado: así se puede repetir.
+    if (!(await darDeBaja(codigoApple))) {
+      toast.error('No se ha podido borrar la cuenta. Revisa la conexión y vuelve a intentarlo.');
+      setDeleting(false);
+      return;
     }
+    await signOut();
+    toast.success('Cuenta eliminada por completo (RGPD Art. 17).');
   };
 
   const handlePhotoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
