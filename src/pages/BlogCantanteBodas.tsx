@@ -1,5 +1,8 @@
 import { Helmet } from 'react-helmet-async';
 import { Zap, TrendingUp, Star } from 'lucide-react';
+import PreciosDj from '@/components/PreciosDj';
+import { EN_VIVO } from '@/data/preciosDjFuentes';
+import { rangoHoras } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogScrollCTA from '@/components/BlogScrollCTA';
@@ -8,17 +11,10 @@ import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 
-const TABLE = [
-  { formato: 'Solista voz (sin banda)', momento: 'Ceremonia / cóctel', rango: '300€-700€', notas: 'Piano o backing track de acompañamiento' },
-  { formato: 'Dúo voz + guitarra', momento: 'Ceremonia + cóctel', rango: '500€-1.000€', incluye: 'Repertorio variado, acústico' },
-  { formato: 'Trío jazz / soul', momento: 'Cóctel', rango: '800€-1.800€', notas: 'Voz + bajo + guitarra o piano' },
-  { formato: 'Cantante pop con banda completa', momento: 'Banquete / pista', rango: '1.500€-4.000€', notas: 'Grupo 4-6 músicos, repertorio top40' },
-];
-
 const FAQ = [
-  { q: '¿Cuánto cuesta un cantante para una boda?', a: 'Depende del formato. Un solista para la ceremonia o cóctel cuesta entre 300€ y 700€. Un cantante pop con banda completa para el banquete puede superar los 2.000€. La mayoría de parejas combina cantante en la ceremonia con DJ para la pista.' },
-  { q: '¿Es mejor un cantante o un DJ para la pista de baile?', a: 'Depende del estilo de boda. Una banda en directo aporta energía y exclusividad, pero cuesta entre 3 y 5 veces más que un DJ. La fórmula más habitual en bodas españolas es cantante en ceremonia/cóctel + DJ para la pista de baile.' },
-  { q: '¿Los cantantes de bodas aceptan peticiones de canciones?', a: 'Generalmente sí, dentro de su repertorio. La mayoría comparte una lista de canciones disponibles antes del evento y permite elegir hasta 3-5 temas específicos. Canciones fuera del repertorio pueden implicar un coste adicional por ensayo.' },
+  { q: '¿Cuánto cuesta un cantante para una boda?', a: `Un solista cuesta ${EN_VIVO.solista}, un dúo acústico ${EN_VIVO.duo} y una banda de versiones completa ${EN_VIVO.banda}, según la guía de Musiqua (septiembre de 2026). Puedes poner cantante en la ceremonia y DJ para el baile.` },
+  { q: '¿Es mejor un cantante o un DJ para la pista de baile?', a: `Para el baile, el DJ es más práctico: pone de todo, no descansa y sale por ${rangoHoras(6)} las 6 horas, según las tarifas de XPEAK. Una banda de versiones da más espectáculo y va de ${EN_VIVO.banda}, según Musiqua.` },
+  { q: '¿Los cantantes de bodas aceptan peticiones de canciones?', a: 'Casi siempre, dentro de su repertorio. Pide la lista antes y elige los temas importantes: la entrada, los anillos y la salida. Si quieres una canción que no canta, pregunta si la prepara y si cobra por ello.' },
   { q: '¿Qué equipo necesita un cantante para una boda?', a: 'Un solista necesita micrófono, sistema de PA (altavoces) y monitor de escenario. Algunos lo llevan incluido; otros requieren que el local lo provea. Siempre hay que confirmarlo en el contrato.' },
 ];
 
@@ -27,11 +23,11 @@ export default function BlogCantanteBodas() {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: 'Cantante para bodas: precio y cómo contratar en España (2026)',
-    description: 'Cuánto cuesta un cantante para una boda en España. Precios por formato (solista, dúo, trío, banda), momentos del evento y cómo elegir.',
+    description: 'Cuánto cuesta un cantante para una boda: solista, dúo, trío o banda, con la fuente de cada precio, y cuándo te conviene más un DJ para el baile.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     datePublished: '2026-05-23',
-    dateModified: '2026-10-12',
+    dateModified: '2026-12-27',
     url: 'https://xpeak.es/blog/cantante-para-bodas-precio',
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/cantante-para-bodas-precio' },
   };
@@ -55,11 +51,11 @@ const faqStructured = {
     <>
       <Helmet>
         <title>Cantante para bodas: precio en España 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un cantante para una boda en España 2026. Precios por formato: solista, dúo acústico, trío jazz o banda completa. Guía con precios reales." />
+        <meta name="description" content="Cuánto cuesta un cantante para una boda: solista, dúo, trío o banda, con la fuente de cada precio, y cuándo te conviene más un DJ para el baile." />
         <meta name="keywords" content="cantante para bodas precio, contratar cantante boda España, música en vivo boda precio, solista boda precio 2026" />
         <link rel="canonical" href="https://xpeak.es/blog/cantante-para-bodas-precio" />
         <meta property="og:title" content="Cantante para bodas: precio y cómo contratar en España 2026" />
-        <meta property="og:description" content="Precios por formato de música en vivo para bodas. Solista, dúo, trío jazz o banda completa." />
+        <meta property="og:description" content="Cuánto cuesta un cantante para una boda: solista, dúo, trío o banda, con la fuente de cada precio, y cuándo te conviene más un DJ para el baile." />
         <meta property="og:url" content="https://xpeak.es/blog/cantante-para-bodas-precio" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
@@ -94,43 +90,32 @@ const faqStructured = {
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
             Cantante para bodas: precio y cómo contratar en España (2026)
           </h1>
-          <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · 23 de mayo de 2026 · 5 min de lectura</p>
+          <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · 27 de diciembre de 2026 · 4 min de lectura</p>
 
           <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
-            La música en vivo es uno de los recuerdos más persistentes de una boda. Un cantante bien elegido puede transformar la ceremonia o el cóctel en algo único. Pero los precios varían enormemente según el formato: desde un solista con piano hasta una banda completa de 6 músicos. Esta guía desglosa los rangos reales del mercado español en 2026.
+            Un cantante bien elegido puede transformar la ceremonia o el cóctel en algo único. Pero los precios varían enormemente según el formato: desde un solista con piano hasta una banda completa de 6 músicos. Aquí tienes lo que cuesta cada formato y cuándo encaja.
           </p>
 
           <div className="p-4 rounded-xl mb-8" style={{ background: 'rgba(219,39,119,0.06)', border: '1px solid rgba(219,39,119,0.15)' }}>
             <p className="text-sm font-bold mb-1" style={{ color: '#DB2777' }}>Resumen rápido</p>
             <p className="text-sm leading-relaxed" style={{ color: '#333' }}>
-              Un solista para la ceremonia o cóctel cuesta entre <strong style={{ color: '#111' }}>300€ y 700€</strong>.
-              Una banda completa para el banquete puede llegar a <strong style={{ color: '#111' }}>3.000€-4.000€</strong>.
-              La fórmula más frecuente: cantante en la ceremonia + DJ en la pista de baile.
+              Un solista cuesta <strong style={{ color: '#111' }}>{EN_VIVO.solista}</strong> y una banda de versiones, <strong style={{ color: '#111' }}>{EN_VIVO.banda}</strong>.
+              Una mezcla que funciona: cantante en la ceremonia y DJ para el baile.
             </p>
           </div>
 
-          <h2 className="text-xl font-black mb-4">Precios por formato de música en vivo</h2>
-          <div className="overflow-x-auto mb-10 rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-            <table className="w-full text-xs min-w-[520px]">
-              <thead>
-                <tr style={{ background: 'rgba(0,0,0,0.04)' }}>
-                  {['Formato', 'Momento ideal', 'Precio', 'Notas'].map(h => (
-                    <th key={h} className="px-4 py-3 text-left font-bold uppercase tracking-wider"
-                      style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {TABLE.map((row, i) => (
-                  <tr key={row.formato} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)' }}>
-                    <td className="px-4 py-3 font-bold" style={{ borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.formato}</td>
-                    <td className="px-4 py-3" style={{ color: '#444', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.momento}</td>
-                    <td className="px-4 py-3 font-black whitespace-nowrap" style={{ color: '#DB2777', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.rango}</td>
-                    <td className="px-4 py-3" style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.notas}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <h2 className="text-xl font-black mb-4">Cuánto cuesta cada formato</h2>
+          <div className="mb-10">
+            <PreciosDj
+              filas={[
+                { que: 'Solista, voz con guitarra, piano o bases', precio: EN_VIVO.solista },
+                { que: 'Dúo acústico', precio: EN_VIVO.duo },
+                { que: 'Trío o cuarteto', precio: EN_VIVO.trio },
+                { que: 'Banda de versiones, cinco o más músicos', precio: EN_VIVO.banda },
+                { que: 'Solo el DJ para el baile, 6 horas', precio: rangoHoras(6) },
+              ]}
+              fuentes={['vivo', 'xpeak']}
+            />
           </div>
 
           <BlogInlineCTA role="general" variant="upgrade" articlePath="/blog/cantante-para-bodas-precio" />

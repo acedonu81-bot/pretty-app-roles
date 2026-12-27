@@ -1,0 +1,31 @@
+/* Del blog al artículo (ver viajeArticulo.ts). La tarjeta crece como una hoja en blanco con su título
+   encima; cuando llena la pantalla, la hoja se aclara y aparece el artículo. Al volver, al revés. */
+[data-articulo][data-abriendo]{box-shadow:0 0 0 2px #D4AF37!important}
+
+html:is(.viaje-articulo-ida,.viaje-articulo-vuelta)::view-transition-group(*){animation-duration:.7s;animation-timing-function:cubic-bezier(.45,.05,.15,1)}
+html:is(.viaje-articulo-ida,.viaje-articulo-vuelta)::view-transition-group(articulo-hoja){z-index:1}
+html:is(.viaje-articulo-ida,.viaje-articulo-vuelta)::view-transition-group(articulo-titulo){z-index:2}
+
+html:is(.viaje-articulo-ida,.viaje-articulo-vuelta)::view-transition-image-pair(articulo-hoja){background:#fff;overflow:clip;box-shadow:0 0 0 1.5px #D4AF37,0 18px 60px rgba(90,65,0,.35);animation:viaje-radio .7s cubic-bezier(.45,.05,.15,1) both,articulo-hoja-ida .7s linear both}
+html.viaje-articulo-vuelta::view-transition-image-pair(articulo-hoja){animation-name:viaje-radio,articulo-hoja-vuelta}
+@keyframes articulo-hoja-ida{0%,58%{opacity:1}100%{opacity:0}}
+@keyframes articulo-hoja-vuelta{0%{opacity:0}28%,100%{opacity:1}}
+
+/* Lo escrito en la tarjeta: se va al empezar y vuelve al final. */
+html:is(.viaje-articulo-ida,.viaje-articulo-vuelta)::view-transition-old(articulo-hoja){animation:viaje-sale .18s ease-out both}
+html:is(.viaje-articulo-ida,.viaje-articulo-vuelta)::view-transition-new(articulo-hoja){animation:viaje-entra .22s ease-out .48s both}
+
+/* La página cambia por detrás, cuando la hoja la tapa. */
+html.viaje.viaje-articulo-ida::view-transition-old(root){animation:articulo-sale .7s linear both}
+html.viaje.viaje-articulo-ida::view-transition-new(root){animation:articulo-entra .7s linear both}
+html.viaje.viaje-articulo-vuelta::view-transition-old(root){animation:articulo-entra .7s linear reverse both}
+html.viaje.viaje-articulo-vuelta::view-transition-new(root){animation:articulo-sale .7s linear reverse both}
+@keyframes articulo-sale{0%,48%{opacity:1}72%,100%{opacity:0}}
+@keyframes articulo-entra{0%,48%{opacity:0}72%,100%{opacity:1}}
+
+html:is(.viaje-articulo-ida,.viaje-articulo-vuelta)::view-transition-old(articulo-titulo){animation-duration:.2s}
+html:is(.viaje-articulo-ida,.viaje-articulo-vuelta)::view-transition-new(articulo-titulo){animation-duration:.25s}
+/* El título grande espera a que la hoja tenga sitio para él. */
+html.viaje-articulo-ida::view-transition-new(articulo-titulo){animation-delay:.12s;animation-fill-mode:both}
+/* Si el titular del artículo no se ve entero, el título se queda en la hoja y se va con ella. */
+html.viaje-articulo-ida::view-transition-old(articulo-titulo):only-child{animation:articulo-sale .7s linear both}

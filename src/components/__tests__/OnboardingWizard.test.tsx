@@ -82,8 +82,26 @@ describe('OnboardingWizard', () => {
     expect(screen.getByRole('button', { name: /cerrar sesión/ })).toBeTruthy();
   });
 
-  it('con oficio guardado salta a foto y ciudad, y sigue la salida', async () => {
+  it('ningún profesional sale sin elegir ciudad (25 dic 2026)', async () => {
     estado.role = 'mago';
+    montar();
+    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    await waitFor(() => expect(screen.queryByText('¿Cuál es tu perfil?')).toBeNull());
+    expect(screen.queryByRole('button', { name: 'Lo haré después' })).toBeNull();
+  });
+
+  it('la ciudad se guarda al elegirla, sin pulsar guardar', async () => {
+    estado.role = 'mago';
+    montar();
+    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    fireEvent.click(screen.getByText('Elige tu ciudad'));
+    fireEvent.click(await screen.findByText('Madrid'));
+    await waitFor(() => expect(updateField).toHaveBeenCalledWith({ zone: 'Madrid' }));
+    expect(screen.getByRole('button', { name: 'Lo haré después' })).toBeTruthy();
+  });
+
+  it('con oficio guardado salta a foto y ciudad, y sigue la salida', async () => {
+    estado.role = 'mago'; estado.zone = 'Madrid';
     const onClose = montar();
     expect(await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 })).toBeTruthy();
     await waitFor(() => expect(screen.queryByText('¿Cuál es tu perfil?')).toBeNull());
@@ -183,6 +201,20 @@ describe('OnboardingWizard', () => {
     expect(await screen.findByText('¿Cuál es tu perfil?', {}, { timeout: 10000 })).toBeTruthy();
     await new Promise(r => setTimeout(r, 600));
     expect(screen.getByText('¿Cuál es tu perfil?')).toBeTruthy();
+  });
+
+  it('en la app no sale ningún precio ni plan, con ciudad o sin ella (Apple, 27 dic 2026)', async () => {
+    vi.stubEnv('VITE_COBROS_ACTIVOS', 'true');
+    app.nativa = true;
+    estado.role = 'dj';
+    for (const zona of ['España', 'Madrid']) {
+      estado.zone = zona;
+      const { container, unmount } = render(<OnboardingWizard onClose={() => {}} onNavigate={() => {}} />);
+      await screen.findByText(/Sube tu foto y elige tu ciudad/, {}, { timeout: 3000 });
+      expect(container.ownerDocument.body.textContent).not.toMatch(/€\/mes|activar un plan|Elige tu plan|aparecer ya/);
+      unmount();
+    }
+    vi.unstubAllEnvs();
   });
 
   it('en la app, sin permiso de IA se puede terminar el alta sin foto', async () => {

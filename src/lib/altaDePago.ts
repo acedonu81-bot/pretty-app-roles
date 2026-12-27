@@ -18,6 +18,13 @@ const AREA_BARCELONA = [
   'esplugues de llobregat', 'vilanova i la geltrú', 'vic', 'igualada', 'vilafranca del penedès',
 ];
 
+// 26 dic 2026 (decisión de Daniel): Andalucía también. Las ocho provincias se buscan en
+// todo el texto; los municipios, por nombre exacto («San Fernando de Henares» no es este).
+const AREA_ANDALUCIA = [
+  'andalucia', 'dos hermanas', 'alcala de guadaira', 'utrera', 'mairena del aljarafe', 'ecija', 'la rinconada', 'marbella', 'jerez de la frontera', 'jerez', 'algeciras', 'san fernando', 'el puerto de santa maria', 'chiclana', 'chiclana de la frontera', 'la linea de la concepcion', 'sanlucar de barrameda', 'puerto real', 'fuengirola', 'torremolinos', 'benalmadena', 'estepona', 'mijas', 'velez-malaga', 'rincon de la victoria', 'antequera', 'ronda', 'nerja', 'motril', 'almunecar', 'armilla', 'roquetas de mar', 'el ejido', 'vicar', 'nijar', 'adra', 'linares', 'ubeda', 'andujar', 'lucena', 'puente genil', 'montilla', 'lepe', 'almonte', 'isla cristina', 'ayamonte', 'moguer',
+];
+const RE_ANDALUCIA = /sevilla|malaga|granada|cordoba|cadiz|huelva|jaen|almeria|andaluc/;
+
 // Mismas palabras que city_ref_from_zone en la BD: quien sale en el directorio de Madrid
 // o Barcelona es quien paga. La BD repite esta regla en es_zona_de_pago().
 const RE_MADRID = /mostoles|alcala de henares|getafe|leganes|alcorcon|fuenlabrada|torrejon|parla|alcobendas|las rozas|pozuelo|majadahonda|rivas|madrid/;
@@ -37,9 +44,15 @@ export const esCiudadBarcelona = (ciudad: string): boolean => {
   return RE_BARCELONA.test(c) || AREA_BARCELONA.some(a => quitarTildes(a) === c);
 };
 
+export const esZonaAndalucia = (ciudad: string): boolean => {
+  const c = quitarTildes(ciudad.trim().toLowerCase().replace(/^otra:\s*/, ''));
+  if (!c) return false;
+  return RE_ANDALUCIA.test(c) || AREA_ANDALUCIA.includes(c);
+};
+
 /** Ciudad de pago en la que cae el alta, para el texto y la medición; null si no es de pago. */
-export const zonaDePago = (ciudad: string): 'Madrid' | 'Barcelona' | null =>
-  esCiudadMadrid(ciudad) ? 'Madrid' : esCiudadBarcelona(ciudad) ? 'Barcelona' : null;
+export const zonaDePago = (ciudad: string): 'Madrid' | 'Barcelona' | 'Andalucía' | null =>
+  esCiudadMadrid(ciudad) ? 'Madrid' : esCiudadBarcelona(ciudad) ? 'Barcelona' : esZonaAndalucia(ciudad) ? 'Andalucía' : null;
 
 export const altaEntraPagando = (rol: string, ciudad: string): boolean =>
   (rol === 'dj' || rol === 'disco-movil') && zonaDePago(ciudad) !== null;

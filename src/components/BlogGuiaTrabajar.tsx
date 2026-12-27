@@ -21,6 +21,7 @@ export interface GuiaTrabajar {
   intro: string;
   fecha: string;           // ISO
   fechaTexto: string;
+  modificada?: string;     // ISO, si se ha revisado después
   // Sin datos con fuente, el artículo va sin tabla de precios (tarifas vacío).
   tituloTarifas?: string;
   tarifas: { perfil: string; tarifa: string }[];
@@ -41,7 +42,7 @@ export interface GuiaTrabajar {
 
 export default function BlogGuiaTrabajar({ g }: { g: GuiaTrabajar }) {
   const url = `https://xpeak.es${g.path}`;
-  const article = { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.metaDesc, datePublished: g.fecha, dateModified: g.fecha, author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url };
+  const article = { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.metaDesc, datePublished: g.fecha, dateModified: g.modificada ?? g.fecha, author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url };
   const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
   const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: g.migas, item: url }] };
   const title = `${g.titulo} | XPEAK`;

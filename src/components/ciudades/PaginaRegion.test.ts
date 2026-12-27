@@ -12,6 +12,9 @@ const COORDS: Record<string, { lat: number; lng: number }> = {
   Sevilla: { lat: 37.389, lng: -5.984 }, Málaga: { lat: 36.721, lng: -4.421 }, Granada: { lat: 37.177, lng: -3.599 },
   Córdoba: { lat: 37.888, lng: -4.779 }, Cádiz: { lat: 36.527, lng: -6.289 }, Huelva: { lat: 37.261, lng: -6.945 },
   Valencia: { lat: 39.470, lng: -0.376 }, Castellón: { lat: 39.986, lng: -0.051 }, Alicante: { lat: 38.346, lng: -0.491 },
+  Barcelona: { lat: 41.387, lng: 2.170 }, Tarragona: { lat: 41.119, lng: 1.245 },
+  Madrid: { lat: 40.417, lng: -3.704 }, Toledo: { lat: 39.863, lng: -4.027 }, Guadalajara: { lat: 40.633, lng: -3.167 }, Salamanca: { lat: 40.970, lng: -5.664 },
+  'A Coruña': { lat: 43.362, lng: -8.412 }, Ourense: { lat: 42.336, lng: -7.864 }, Vigo: { lat: 42.241, lng: -8.721 }, 'Santiago de Compostela': { lat: 42.878, lng: -8.545 },
 };
 const dj = (id: string, city_ref: string | null, zone = city_ref) => ({ id, city_ref, zone });
 const TODOS = [dj('g', 'Granada'), dj('s1', 'Sevilla'), dj('m', 'Málaga'), dj('s2', 'Sevilla', 'Dos Hermanas')];
@@ -31,7 +34,7 @@ describe('páginas de DJ por región', () => {
   });
 
   it('las ciudades cercanas son justo las que reciben la solicitud (a menos de 150 km)', () => {
-    const conDjs = ['Sevilla', 'Málaga', 'Granada', 'Valencia', 'Castellón', 'Alicante'];
+    const conDjs = ['Sevilla', 'Málaga', 'Granada', 'Valencia', 'Castellón', 'Alicante', 'Barcelona', 'Tarragona', 'Madrid', 'Toledo', 'Guadalajara', 'Salamanca', 'A Coruña', 'Ourense'];
     for (const slug of slugs.filter(s => !paginaRegion('dj', s)!.regional)) {
       const p = paginaRegion('dj', slug)!;
       const cerca = conDjs.filter(c => c !== p.ciudad && distanciaKm(COORDS[c], COORDS[p.ciudad]) <= RADIO_MAX_KM);
@@ -46,6 +49,11 @@ describe('páginas de DJ por región', () => {
       const p = paginaRegion('dj', slug)!;
       expect(inventario.djsDePagina(TODOS, p)).toEqual(djsDePagina(TODOS, p));
     }
+  });
+
+  it('una ficha oculta no cuenta en el HTML ni en el sitemap', () => {
+    const filas = [dj('m1', 'Madrid'), { ...dj('m2', 'Madrid'), directorio_ok: false }, { ...dj('t', 'Toledo'), directorio_ok: true }];
+    expect(inventario.djsDeRegion(filas, paginaRegion('dj', 'madrid')!).map((p: { id: string }) => p.id)).toEqual(['m1', 't']);
   });
 
   it('sin DJs propios solo se indexa con tres o más cerca', () => {
@@ -64,6 +72,7 @@ describe('páginas de DJ por región', () => {
 
   it('solo cambia las páginas de DJ', () => {
     expect(paginaRegion('fotografo', 'sevilla')).toBeNull();
-    expect(paginaRegion('dj', 'madrid')).toBeNull();
+    expect(paginaRegion('camareros', 'madrid')).toBeNull();
+    expect(paginaRegion('dj', 'bilbao')).toBeNull();
   });
 });

@@ -12,6 +12,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 // La misma ficha y el mismo orden que la página, para prerender-content.mjs.
 export { ordenarFichas, profDeFila } from '@/lib/fichasCiudad';
+export { apareceEnRol } from '@/lib/rolesVisibles';
 
 const pages = import.meta.glob('./pages/*.tsx');
 

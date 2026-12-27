@@ -8,31 +8,24 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Sevilla: guía 2026', description: 'Cuánto cobran los camareros y bartenders para bodas, eventos corporativos y fiestas privadas en Sevilla. Tarifas por perfil 2026.', datePublished: '2026-05-06', dateModified: '2026-07-16', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-sevilla' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Sevilla: guía 2026', description: 'Cuánto cobran los camareros y bartenders para bodas, eventos corporativos y fiestas privadas en Sevilla. Precios 2026 con su fuente.', datePublished: '2026-05-06', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-sevilla' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'En Sevilla un camarero de eventos cobra entre 10€ y 16€/hora bruto, por debajo de la media de Madrid y Barcelona. Los bartenders con experiencia cobran entre 13€ y 20€/hora. Para una boda completa (6-7h), el presupuesto de sala suele estar entre 650€ y 1.600€.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('camareros', 'Sevilla') } },
   { '@type': 'Question', name: '¿Dónde hay más demanda de camareros para eventos en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'Las haciendas y cortijos de la provincia (Carmona, Utrera, Alcalá de Guadaíra) son el escenario más buscado para bodas, sobre todo en primavera. FIBES (Palacio de Congresos y Exposiciones) mueve bastante personal para ferias y congresos, y la época de Feria de Abril dispara la demanda de camareros en toda la ciudad.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar camareros para una boda en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en primavera (abril-junio), la temporada más demandada en Sevilla por el buen clima, reserva con 2-3 meses de antelación. En verano el calor reduce la demanda y suele haber más disponibilidad, aunque los eventos se concentran en horario nocturno.' } },
   { '@type': 'Question', name: '¿Cuántos camareros necesito para una boda en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'La proporción estándar es 1 camarero por cada 10 invitados en cena sentada y 1 por cada 15-20 en formato cóctel. Para una boda de 100 invitados en una hacienda sevillana, lo habitual es contar con 7-9 camareros más 1 bartender.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Camareros Sevilla', item: 'https://xpeak.es/blog/camareros-eventos-sevilla' }] };
 
-const PRECIOS = [
-  { perfil: 'Camarero/a de sala', tarifa: '10-16€/hora', nota: 'Cóctel, cena sentada o buffet' },
-  { perfil: 'Bartender / coctelería', tarifa: '13-20€/hora', nota: 'Barra libre y coctelería de autor' },
-  { perfil: 'Jefe de sala / coordinador', tarifa: '18-26€/hora', nota: 'Gestión del equipo en boda o evento grande' },
-  { perfil: 'Servicio boda completo (6-7h)', tarifa: '100-200€/persona', nota: 'Cóctel + cena + barra' },
-  { perfil: 'Barra libre con bartender (4h)', tarifa: '130-300€', nota: 'Incluye montaje y desmontaje' },
-  { perfil: 'Personal de cocina de apoyo', tarifa: '11-17€/hora', nota: 'Emplatado y logística en directo' },
-];
-
 export default function BlogCamarerosSevilla() {
   return (
     <>
       <Helmet>
         <title>Precio camareros para eventos en Sevilla 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran los camareros y bartenders para bodas y eventos corporativos en Sevilla. Tarifas por perfil 2026." />
+        <meta name="description" content="Cuánto cobran los camareros y bartenders para bodas y eventos corporativos en Sevilla. Precios 2026 con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/camareros-eventos-sevilla" />
         <meta property="og:title" content="Precio camareros eventos Sevilla 2026 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de camareros y bartenders para bodas y eventos corporativos en Sevilla." />
@@ -53,24 +46,18 @@ export default function BlogCamarerosSevilla() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Staff · Sevilla · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Sevilla: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Sevilla tiene tarifas de las más ajustadas de las grandes ciudades españolas, con una temporada de bodas muy marcada por el clima: la primavera concentra la mayor demanda, con haciendas y cortijos como escenario preferido.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>En Sevilla la temporada de bodas la marca el clima: la primavera concentra la mayor demanda, con haciendas y cortijos como escenario preferido.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran los camareros de eventos en Sevilla?"
-              answer="Un camarero de eventos en Sevilla cobra entre 10€ y 16€/hora bruto, y un bartender con experiencia entre 13€ y 20€/hora. Para una boda completa en una hacienda sevillana, el presupuesto de personal de sala suele estar entre 650€ y 1.600€ para 6-7 horas de servicio."
+              answer={respuestaOficio('camareros', 'Sevilla')}
             />
           </div>
           <BlogInlineCTA role="staff" variant="upgrade" articlePath="/blog/camareros-eventos-sevilla" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de camarero en Sevilla</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(37,99,235,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#2563EB' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Sevilla 2026. Sin IVA. Desplazamiento a haciendas fuera del área metropolitana puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta un camarero en Sevilla</h2>
+              <PreciosOficio oficio="camareros" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Sevilla</h2>
@@ -98,7 +85,7 @@ export default function BlogCamarerosSevilla() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(37,99,235,0.04)', border: '1px solid rgba(37,99,235,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas camareros para tu evento en Sevilla?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Sevilla. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Sevilla. Contrato digital opcional.</p>
               <a href="/contratar-staff/sevilla" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#2563EB,#B8941E)', color: '#000' }}>Ver camareros en Sevilla →</a>
             </div>
           </div>

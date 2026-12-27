@@ -257,3 +257,18 @@ describe('Dibujado en la página: siempre se puede enviar', () => {
     expect(screen.getByText(/Pedir mi DJ gratis/)).toBeTruthy();
   });
 });
+
+// 25 dic 2026: en cumpleaños se pide que la solicitud sea real y que se conteste.
+describe('Aviso de solicitud real', () => {
+  const abre = (eventType: string) => render(<ParticularRequestModal onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType, date: '2099-01-10' }} />);
+
+  it('sale en cumpleaños', () => {
+    abre('Cumpleaños');
+    expect(screen.getByText(/Al otro lado hay personas/)).toBeTruthy();
+  });
+
+  it('no sale en otras fiestas', () => {
+    abre('Boda');
+    expect(screen.queryByText(/Al otro lado hay personas/)).toBeNull();
+  });
+});

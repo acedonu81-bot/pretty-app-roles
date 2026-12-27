@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Benalmádena: guía 2026', description: 'Cuánto cobran las azafatas para eventos en Puerto Marina y hoteles de Benalmádena. Tarifas de temporada alta 2026.', datePublished: '2026-03-10', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-benalmadena' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Benalmádena: guía 2026', description: 'Cuánto cobran las azafatas para eventos en Puerto Marina y hoteles de Benalmádena. Precios 2026 con su fuente.', datePublished: '2026-03-10', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-benalmadena' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Benalmádena?', acceptedAnswer: { '@type': 'Answer', text: 'En Benalmádena, una azafata de eventos cobra entre 14€ y 22€/hora bruto, por encima de la media nacional gracias al turismo familiar e internacional que mueve Puerto Marina y los grandes hoteles de la zona. Las agencias facturan al cliente entre 145€ y 235€/día por perfil, cifra que incluye el margen de gestión de la agencia.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Benalmádena?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Benalmádena') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Benalmádena?', acceptedAnswer: { '@type': 'Answer', text: 'Puerto Marina, el puerto deportivo y de ocio de referencia en la zona, concentra buena parte de los eventos y presentaciones dirigidos a público turístico. Los hoteles junto al parque temático Tivoli World y el casino de Benalmádena también generan demanda constante de personal para eventos en temporada alta.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas en Benalmádena?', acceptedAnswer: { '@type': 'Answer', text: 'En temporada alta (junio-septiembre), con Puerto Marina y los hoteles en plena actividad, conviene reservar con 3-4 semanas de antelación. Fuera de temporada, 1-2 semanas suele ser suficiente.' } },
   { '@type': 'Question', name: '¿Qué perfil de azafata se pide más en Benalmádena?', acceptedAnswer: { '@type': 'Answer', text: 'El perfil bilingüe es el más demandado por el turismo internacional que recibe la zona, especialmente en eventos de Puerto Marina y hoteles. También hay demanda de azafatas de imagen para presentaciones y eventos de animación en el entorno turístico.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Benalmádena', item: 'https://xpeak.es/blog/precio-azafatas-benalmadena' }] };
-
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria', tarifa: '145-195€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de imagen', tarifa: '165-250€/día', nota: 'Eventos en Puerto Marina y hoteles' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '180-235€/día', nota: 'Imprescindible por turismo internacional' },
-  { perfil: 'Azafata multilingüe', tarifa: '210-300€/día', nota: 'Eventos de mayor formato en hoteles grandes' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '195-280€/día', nota: 'Gestión de equipo en evento grande' },
-  { perfil: 'Pack evento en Puerto Marina (4h)', tarifa: '95-160€', nota: 'Puerto deportivo y de ocio' },
-];
 
 export default function BlogPrecioAzafatasBenalmadena() {
   return (
@@ -54,23 +47,17 @@ export default function BlogPrecioAzafatasBenalmadena() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Benalmádena · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Benalmádena: guía 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Benalmádena combina Puerto Marina, un referente de ocio y vida marítima en la Costa del Sol, con una amplia oferta hotelera familiar e internacional. El parque temático Tivoli World y el casino completan un destino con actividad de eventos durante toda la temporada.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en Benalmádena?"
-              answer="Una azafata de eventos en Benalmádena cobra entre 14€ y 22€/hora bruto, y las agencias facturan entre 145€ y 235€/día por el servicio completo. Es una tarifa por encima de la media nacional, sostenida por el turismo internacional que mueve Puerto Marina y los hoteles de la zona."
+              answer={respuestaOficio('azafatas', 'Benalmádena')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-benalmadena" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en Benalmádena</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Benalmádena 2026, temporada alta. Sin IVA.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Benalmádena</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Benalmádena</h2>
@@ -98,7 +85,7 @@ export default function BlogPrecioAzafatasBenalmadena() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Benalmádena?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Benalmádena. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Benalmádena. Contrato digital opcional.</p>
               <a href="/contratar-staff/benalmadena" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Benalmádena →</a>
             </div>
           </div>

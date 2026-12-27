@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { profileHasRole, paginaRegion, djsDeRegion, djsDePagina, regionIndexable } from './city-inventory.mjs';
+import { profileHasRole, PAGINAS_REGION, paginaRegion, djsDeRegion, djsDePagina, regionIndexable } from './city-inventory.mjs';
 
 // Copia de PHOTO_GATE_EXCEPTIONS (src/lib/constants.ts): perfiles sin foto que se publican igual.
 const PHOTO_GATE_EXCEPTIONS = [];
@@ -61,7 +61,7 @@ async function fetchAllProfilesForPrerender() {
       console.warn('  ⚠ Sin credenciales Supabase: páginas ciudad/categoría se prerenderizan sin profesionales');
       return [];
     }
-    const url = `${supabaseUrl}/rest/v1/profiles?select=user_id,display_name,photo_url,bio,zone,city_ref,genres,role,roles,specialty,hourly_rate,is_flash_active,is_seed,audio_embed_url,audio_session_urls,portfolio_urls,score,is_verified,is_primary,created_at,subscription_tier,ficha3d_url,ficha3d_foto,ficha3d_off&role=neq.empresario&is_seed=eq.false&or=(is_public.is.null,is_public.eq.true)&limit=1000`;
+    const url = `${supabaseUrl}/rest/v1/profiles?select=user_id,display_name,photo_url,directorio_ok,bio,zone,city_ref,genres,role,roles,specialty,hourly_rate,is_flash_active,is_seed,audio_embed_url,audio_session_urls,sesion_tarjeta_url,portfolio_urls,score,is_verified,is_primary,created_at,subscription_tier,ficha3d_url,ficha3d_foto,ficha3d_off&role=neq.empresario&is_seed=eq.false&or=(is_public.is.null,is_public.eq.true)&limit=1000`;
     const res = await fetch(url, { headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` } });
     if (!res.ok) {
       console.warn('  ⚠ No se pudieron cargar profesionales para el prerender:', res.status);
@@ -119,7 +119,7 @@ function resolveProfilesForCity(allProfiles, ciudad, categorySlug) {
 // DJs de una página de región, igual que useCityProfessionals con `deRegion` en CityLanding.tsx.
 function resolveRegion(allProfiles, pag) {
   const vistos = new Set();
-  const region = ordenarFichas(djsDeRegion(allProfiles.filter(p => profileHasRole(p, ['dj']) && passesPhotoGate(p)), pag)
+  const region = ordenarFichas(djsDeRegion(allProfiles.filter(p => apareceEnRol(p, ['dj']) && passesPhotoGate(p)), pag)
     .sort((a, b) => (b.is_primary === true) - (a.is_primary === true) || (b.score ?? 0) - (a.score ?? 0))
     .filter(p => !vistos.has(p.user_id) && vistos.add(p.user_id)));
   const pagina = djsDePagina(region, pag);
@@ -231,7 +231,10 @@ for (const catSlug of routedCitySlugs) {
     dynamicCount++;
   }
 }
-routes.push({ routePath: '/contratar-dj/andalucia', file: 'CityLanding.tsx', routePattern: '/contratar-dj/:ciudad' });
+// Páginas de región entera (Andalucía, Galicia): no son una ciudad de CITIES.
+for (const [slug, pag] of Object.entries(PAGINAS_REGION)) {
+  if (pag.regional) routes.push({ routePath: `/contratar-dj/${slug}`, file: 'CityLanding.tsx', routePattern: '/contratar-dj/:ciudad' });
+}
 console.log(`  → ${dynamicCount} rutas ciudad/categoría dinámicas añadidas al prerender de contenido`);
 
 // Rutas de ocasión /:ocasion/contratar-:rol → OccasionLanding. Se leen de
@@ -307,7 +310,7 @@ globalThis.localStorage ??= memStorage();
 globalThis.sessionStorage ??= memStorage();
 globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
 
-const { renderPage, ordenarFichas, profDeFila } = await import(path.join(ROOT, 'dist-ssr', 'entry-prerender.js'));
+const { renderPage, ordenarFichas, profDeFila, apareceEnRol } = await import(path.join(ROOT, 'dist-ssr', 'entry-prerender.js'));
 
 const allProfiles = await fetchAllProfilesForPrerender();
 console.log(`  → ${allProfiles.length} profesionales cargados para resolver contenido de páginas ciudad/categoría`);

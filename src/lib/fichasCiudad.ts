@@ -12,7 +12,7 @@ type Fila = {
   user_id: string; display_name?: string | null; photo_url: string | null; bio: string | null; zone: string | null;
   role: string; roles?: string[] | null; score?: number | null; is_verified?: boolean | null; subscription_tier?: string | null;
   ficha3d_url?: string | null; ficha3d_foto?: string | null; ficha3d_off?: boolean | null; hourly_rate?: number | null;
-  genres?: string[] | null; audio_session_urls?: string[] | null; audio_embed_url?: string | null; city_ref?: string | null;
+  genres?: string[] | null; audio_session_urls?: string[] | null; audio_embed_url?: string | null; sesion_tarjeta_url?: string | null; city_ref?: string | null;
 };
 
 export const profDeFila = (p: Fila): Prof => ({
@@ -31,7 +31,7 @@ export const profDeFila = (p: Fila): Prof => ({
   f3dOff: p.ficha3d_off,
   precioHora: p.hourly_rate ?? null,
   estilos: p.genres ?? null,
-  sesion: sesionDeFicha(p.audio_session_urls, p.audio_embed_url),
+  sesion: sesionDeFicha(p.audio_session_urls, p.audio_embed_url, p.sesion_tarjeta_url),
   ref: p.city_ref ?? null,
 });
 

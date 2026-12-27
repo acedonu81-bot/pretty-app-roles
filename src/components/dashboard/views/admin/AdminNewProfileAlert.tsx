@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { UserPlus, Check, AlertTriangle } from 'lucide-react';
 import { ROLE_ES } from '@/lib/constants';
+import { ciudadReal } from '@/lib/ciudadAsistente';
 
 // Aviso de altas nuevas sin revisar, hermano del banner rojo de bajas
 // (AdminDeletionAlert). Nace del caso del 2 sep 2026: una profesional se
@@ -137,7 +138,7 @@ const AdminNewProfileAlert = ({ onOpenUsers, onCount }: { onOpenUsers?: () => vo
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                       <span className="font-bold">{p.display_name || 'Sin nombre'}</span>
                       <span>· {roleLabel(p.role)}</span>
-                      <span>· {p.zone || 'sin zona'}</span>
+                      <span>· {ciudadReal(p.zone) ?? 'sin ciudad'}</span>
                       <span>· {new Date(p.created_at).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
                       {sinZona && (
                         <span className="px-1.5 py-0.5 rounded font-bold inline-flex items-center gap-1" style={{ background: 'rgba(217,119,6,0.14)', color: '#92400e' }}>

@@ -28,7 +28,8 @@ export const PAGINAS_REGION = Object.fromEntries(REGIONES.regiones.flatMap(r =>
   Object.entries(r.paginas).map(([slug, p]) => [slug, { ...p, region: r.nombre, todas: r.todas }])));
 const esDeCiudad = (p, ciudad) => p.city_ref === ciudad || (p.zone ?? '').toLowerCase().includes(ciudad.toLowerCase());
 export const paginaRegion = (cat, slug) => (cat === 'dj' && Object.hasOwn(PAGINAS_REGION, slug) ? PAGINAS_REGION[slug] : null);
-export const djsDeRegion = (djs, pag) => djs.filter(p => pag.todas.some(c => esDeCiudad(p, c)));
+// Una ficha oculta (directorio_ok = false) no sale en la web: tampoco cuenta aquí.
+export const djsDeRegion = (djs, pag) => djs.filter(p => p.directorio_ok !== false && pag.todas.some(c => esDeCiudad(p, c)));
 export function djsDePagina(todos, pag) {
   if (pag.regional) return todos;
   const propios = todos.filter(p => esDeCiudad(p, pag.ciudad));

@@ -9,6 +9,7 @@ import CirculosFiestas from './CirculosFiestas';
 import EnDirecto from './EnDirecto';
 import FiestasFinde from './FiestasFinde';
 import PodioCompacto from './PodioCompacto';
+import TodasSesiones from './TodasSesiones';
 import UltimosTrabajos from './UltimosTrabajos';
 
 const ICONOS: Record<TipoAnuncio, typeof Briefcase> = { trabajo: Briefcase, colaboracion: Handshake, equipo: Speaker, evento: PartyPopper };
@@ -65,6 +66,7 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
 
   const fiestas = <FiestasFinde fiestas={finde} celebrado={ultimoCelebrado(eventos.anuncios, new Date())} tira={!ancho} onVoy={voy} onPublicar={() => publicar('evento')} />;
   const podio = <PodioCompacto viewerId={usuarioId ?? undefined} onRegistro={onRegistro} />;
+  const sesiones = <TodasSesiones viewerId={usuarioId ?? undefined} onRegistro={onRegistro} />;
   const trabajos = <UltimosTrabajos conSesion={!!usuarioId} onRegistro={onRegistro} />;
   const tarjetas = anuncios.map(a => (
     <TarjetaAnuncio key={a.id} anuncio={a} conSesion={!!usuarioId}
@@ -73,7 +75,7 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
   ));
   // En móvil el finde y el podio van entre los anuncios.
   if (!ancho) {
-    tarjetas.splice(Math.min(3, tarjetas.length), 0, <div key="podio">{podio}</div>);
+    tarjetas.splice(Math.min(3, tarjetas.length), 0, <div key="podio" className="space-y-3">{podio}{sesiones}</div>);
     tarjetas.splice(Math.min(1, anuncios.length), 0, <div key="finde">{fiestas}</div>);
     tarjetas.unshift(<div key="trabajos" className="empty:hidden">{trabajos}</div>);
   }
@@ -105,6 +107,7 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
             )}
           </div>
           {podio}
+          {sesiones}
         </aside>
       )}
       <div className="min-w-0">

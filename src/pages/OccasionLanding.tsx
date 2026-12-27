@@ -1,3 +1,4 @@
+import { COMUNION, DISCO_MOVIL, EN_VIVO, MAGO, STAFF, rangoDiscoMovil } from '@/data/preciosDjFuentes';
 import { useParams, useLocation, Navigate } from 'react-router-dom';
 import { apareceEnRol } from '@/lib/rolesVisibles';
 import { Helmet } from 'react-helmet-async';
@@ -32,7 +33,6 @@ const TIPO_FORM: Record<string, string> = {
 
 // Fecha de última modificación (congelada al renderizar; en prerender = build).
 // Señal de frescura para motores generativos, que penalizan contenido stale.
-const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
 interface Prof { id: string; display_name: string; photo_url: string | null; bio: string | null; city: string | null; role: string; score: number; slug: string | null; is_verified: boolean; }
 
@@ -127,36 +127,33 @@ type OccasionInfo = {
   // Contenido por rol: keyword del rol → textos específicos ocasión×rol
   answer: (rol: string) => string;                          // respuesta rápida extraíble
   intro: (rol: string) => string;                           // párrafo intro
-  faqs: (rol: string, precio: string) => { q: string; a: string }[];
-  precio: Record<string, string>;                           // rango orientativo por rol
+  faqs: (rol: string, precio?: Precio) => { q: string; a: string }[];
+  precio: Record<string, Precio>;                           // solo con fuente
 };
 
-// Rango orientativo por rol y ocasión (precio típico, string libre)
-const PRECIO_BODA: Record<string, string> = {
-  DJ: '400€-900€', Fotógrafo: '800€-2.500€', Catering: '60€-140€/persona',
-  Camareros: '120€-180€/servicio', 'Grupo Musical': '900€-3.000€', Animador: '150€-400€', Mago: '250€-600€',
-  'Local para eventos': '3.000€-12.000€', 'Food Truck': '600€-2.000€', 'Disco Móvil': '400€-1.300€',
+// Precio por rol y ocasión: solo cifras con fuente (27 dic 2026). Antes cada
+// ocasión llevaba su tabla escrita a mano y sin fuente. Lo que no está aquí no
+// lleva cifra: se dice que cada profesional pone la suya.
+type Precio = { corto: string; frase: string };
+const horas = (n: number) => `${n} horas`;
+const discoMovil = (h: number): Precio => ({ corto: `${rangoDiscoMovil(h)}, ${horas(h)}`, frase: `sale por ${rangoDiscoMovil(h)} las ${horas(h)}, según las ${DISCO_MOVIL.n} discos móviles que publican su tarifa en XPEAK` });
+const personalSala: Precio = { corto: `${STAFF.rango} la hora`, frase: `cuesta ${STAFF.rango} la hora, según los ${STAFF.n} que publican su tarifa en XPEAK` };
+const magoCualquiera: Precio = { corto: MAGO.rango, frase: `cuesta ${MAGO.rango}, según Cronoshare` };
+const PRECIO_BODA: Record<string, Precio> = {
+  'Disco Móvil': discoMovil(6), Camareros: personalSala,
+  'Grupo Musical': { corto: `${EN_VIVO.duo}, un dúo`, frase: `cuesta ${EN_VIVO.duo} si es un dúo y ${EN_VIVO.banda} si es una banda de versiones, según la guía de Musiqua` },
 };
-const PRECIO_CUMPLE: Record<string, string> = {
-  DJ: '200€-500€', Fotógrafo: '250€-600€', Catering: '25€-50€/persona',
-  Camareros: '100€-150€/servicio', Animador: '100€-250€', Mago: '150€-350€',
-  'Food Truck': '350€-800€', 'Disco Móvil': '400€-900€',
+const PRECIO_CUMPLE: Record<string, Precio> = { 'Disco Móvil': discoMovil(4), 'Mago e Ilusionista': magoCualquiera };
+const PRECIO_EMPRESA: Record<string, Precio> = { Camareros: personalSala };
+const PRECIO_COMUNION: Record<string, Precio> = {
+  'Disco Móvil': discoMovil(4), 'Mago e Ilusionista': { corto: COMUNION.mago, frase: `cuesta ${COMUNION.mago} en una comunión, según Cronoshare` },
+  'Payaso y Animador de Eventos': { corto: COMUNION.animacion, frase: `cuesta ${COMUNION.animacion} en una comunión, según Cronoshare` },
+  Catering: { corto: `${COMUNION.cubiertoRango} por persona`, frase: `cuesta ${COMUNION.cubierto} por persona de media, según la Asociación Española de Consumidores` },
 };
-const PRECIO_EMPRESA: Record<string, string> = {
-  DJ: '350€-800€', Fotógrafo: '400€-1.200€', Catering: '40€-90€/persona',
-  Camareros: '120€-180€/servicio', Speaker: '600€-3.000€', 'Grupo Musical': '800€-2.500€',
-  'Local para eventos': '600€-4.000€', 'Food Truck': '15€-40€/persona',
-};
-const PRECIO_COMUNION: Record<string, string> = {
-  Fotógrafo: '300€-800€', Catering: '30€-65€/persona', Camareros: '100€-160€/servicio',
-  Animador: '120€-300€', Mago: '180€-400€', DJ: '250€-550€',
-  'Food Truck': '350€-900€', 'Disco Móvil': '400€-1.300€',
-};
-const PRECIO_FIESTA: Record<string, string> = {
-  DJ: '250€-700€', Fotógrafo: '250€-600€', Catering: '30€-70€/persona',
-  Camareros: '100€-170€/servicio', Animador: '120€-300€', Mago: '180€-450€',
-  'Local para eventos': '400€-2.500€', 'Food Truck': '350€-1.200€', 'Disco Móvil': '400€-1.200€',
-};
+const PRECIO_FIESTA: Record<string, Precio> = { 'Disco Móvil': discoMovil(4), Camareros: personalSala };
+
+/** "El precio …" para la respuesta rápida y las preguntas. */
+const frasePrecio = (p?: Precio) => (p ? `Como orientación, ${p.frase}.` : 'Cada profesional pone su precio: te lo dice en la propuesta, antes de que decidas.');
 
 // Rol en minúscula para meterlo en una frase, respetando siglas: "DJ" sigue
 // siendo "DJ" (antes salía "dj"), "Grupo Musical" pasa a "grupo musical".
@@ -166,8 +163,8 @@ export const rolEnFrase = (rol: string) => (rol === rol.toUpperCase() ? rol : ro
 // Las frases no dependen del número ni del género del rol: antes salían
 // "¿Los dj de XPEAK…?", "acertar con el camareros", "los técnico de sonido".
 const buildFaqs = (occLabel: string, occLong: string, antelacion: string) =>
-  (rol: string, precio: string) => [
-    { q: `¿Cuánto cuesta contratar ${rolEnFrase(rol)} para ${occLong}?`, a: `El precio orientativo de ${rolEnFrase(rol)} para ${occLong} en España es ${precio}, según experiencia, duración y zona. En XPEAK todos los perfiles muestran su tarifa pública antes de contactar, sin sorpresas.` },
+  (rol: string, precio?: Precio) => [
+    { q: `¿Cuánto cuesta contratar ${rolEnFrase(rol)} para ${occLong}?`, a: `${frasePrecio(precio)} Cambia con las horas, la fecha y la zona. Pide presupuesto a dos o tres con el mismo encargo y compara.` },
     { q: `¿Con cuánta antelación debo contratar ${rolEnFrase(rol)} para ${occLong}?`, a: `${antelacion} Si es urgente, pide presupuesto en XPEAK: avisamos al momento a los profesionales de tu zona.` },
     { q: `¿Los perfiles de ${rolEnFrase(rol)} en XPEAK están verificados?`, a: 'Sí. Cada semana se verifican perfiles: identidad, experiencia y trabajos previos. Puedes ver valoraciones reales antes de contratar.' },
   ];
@@ -177,7 +174,7 @@ export const OCCASIONS: Record<string, OccasionInfo> = {
     label: 'Boda', slug: 'boda', labelLong: 'tu boda',
     precio: PRECIO_BODA,
     answer: (rol) =>
-      `Para contratar ${rolEnFrase(rol)} para una boda en España, publica tu evento en XPEAK y recibe propuestas de profesionales verificados. El precio orientativo es ${PRECIO_BODA[rol] ?? 'variable según el servicio'} y el contrato se firma directamente con el profesional, sin intermediarios.`,
+      `Para contratar ${rolEnFrase(rol)} para una boda en España, publica tu evento en XPEAK y recibe propuestas de profesionales verificados. ${frasePrecio(PRECIO_BODA[rol])}`,
     intro: (rol) =>
       `Una boda es uno de los eventos donde más importa acertar con cada proveedor. En XPEAK conectas directamente con perfiles verificados de ${rolEnFrase(rol)} con experiencia en bodas de toda España: comparas perfiles, precios públicos y valoraciones, y cierras el contrato directamente. Publica tu boda y recibe propuestas reales con Flash Booking.`,
     faqs: buildFaqs('Boda', 'una boda', 'Los mejores profesionales de boda se reservan con 3-6 meses de antelación, sobre todo en temporada alta (mayo-octubre).'),
@@ -186,7 +183,7 @@ export const OCCASIONS: Record<string, OccasionInfo> = {
     label: 'Cumpleaños', slug: 'cumpleanos', labelLong: 'tu cumpleaños',
     precio: PRECIO_CUMPLE,
     answer: (rol) =>
-      `Para contratar ${rolEnFrase(rol)} para un cumpleaños en España, publica tu fiesta en XPEAK y recibe propuestas de profesionales verificados. El precio orientativo es ${PRECIO_CUMPLE[rol] ?? 'variable según el servicio'} y contratas directamente al profesional, sin intermediarios.`,
+      `Para contratar ${rolEnFrase(rol)} para un cumpleaños en España, publica tu fiesta en XPEAK y recibe propuestas de profesionales verificados. ${frasePrecio(PRECIO_CUMPLE[rol])}`,
     intro: (rol) =>
       `Un cumpleaños memorable empieza por elegir bien a quién contratas. En XPEAK encuentras perfiles verificados de ${rolEnFrase(rol)} para fiestas de cumpleaños de todas las edades en toda España: precios públicos, valoraciones reales y contratación directa. Publica tu fiesta y recibe propuestas.`,
     faqs: buildFaqs('Cumpleaños', 'un cumpleaños', 'Para cumpleaños suele bastar con 2-4 semanas de antelación, aunque en fechas señaladas conviene reservar antes.'),
@@ -195,7 +192,7 @@ export const OCCASIONS: Record<string, OccasionInfo> = {
     label: 'Evento de Empresa', slug: 'evento-empresa', labelLong: 'tu evento de empresa',
     precio: PRECIO_EMPRESA,
     answer: (rol) =>
-      `Para contratar ${rolEnFrase(rol)} para un evento de empresa en España, publica tu evento en XPEAK y recibe propuestas de profesionales verificados con factura. El precio orientativo es ${PRECIO_EMPRESA[rol] ?? 'variable según el servicio'}, con contrato y factura directos.`,
+      `Para contratar ${rolEnFrase(rol)} para un evento de empresa en España, publica tu evento en XPEAK y recibe propuestas de profesionales verificados con factura. ${frasePrecio(PRECIO_EMPRESA[rol])}`,
     intro: (rol) =>
       `Los eventos corporativos exigen proveedores fiables y con factura. En XPEAK conectas con perfiles verificados de ${rolEnFrase(rol)} con experiencia en juntas, cenas de empresa, galas y team building por toda España: precios públicos, contrato digital y factura. Publica tu evento y recibe propuestas.`,
     faqs: buildFaqs('Evento de Empresa', 'un evento de empresa', 'Para eventos corporativos recomendamos reservar con 3-8 semanas de antelación según el tamaño del evento.'),
@@ -204,7 +201,7 @@ export const OCCASIONS: Record<string, OccasionInfo> = {
     label: 'Comunión', slug: 'comunion', labelLong: 'tu comunión',
     precio: PRECIO_COMUNION,
     answer: (rol) =>
-      `Para contratar ${rolEnFrase(rol)} para una comunión en España, publica tu celebración en XPEAK y recibe propuestas de profesionales verificados. El precio orientativo es ${PRECIO_COMUNION[rol] ?? 'variable según el servicio'} y contratas directamente al profesional.`,
+      `Para contratar ${rolEnFrase(rol)} para una comunión en España, publica tu celebración en XPEAK y recibe propuestas de profesionales verificados. ${frasePrecio(PRECIO_COMUNION[rol])}`,
     intro: (rol) =>
       `Una comunión reúne a toda la familia y merece acertar con cada proveedor. En XPEAK encuentras perfiles verificados de ${rolEnFrase(rol)} especializados en comuniones por toda España: precios públicos, valoraciones y contratación directa. Publica tu celebración y recibe propuestas.`,
     faqs: buildFaqs('Comunión', 'una comunión', 'La temporada de comuniones (mayo-junio) concentra mucha demanda: reserva con 2-4 meses de antelación.'),
@@ -213,7 +210,7 @@ export const OCCASIONS: Record<string, OccasionInfo> = {
     label: 'Fiesta Privada', slug: 'fiesta-privada', labelLong: 'tu fiesta privada',
     precio: PRECIO_FIESTA,
     answer: (rol) =>
-      `Para contratar ${rolEnFrase(rol)} para una fiesta privada en España, publica tu evento en XPEAK y recibe propuestas de profesionales verificados. El precio orientativo es ${PRECIO_FIESTA[rol] ?? 'variable según el servicio'} y contratas directamente al profesional, sin intermediarios.`,
+      `Para contratar ${rolEnFrase(rol)} para una fiesta privada en España, publica tu evento en XPEAK y recibe propuestas de profesionales verificados. ${frasePrecio(PRECIO_FIESTA[rol])}`,
     intro: (rol) =>
       `Una fiesta privada en villa, ático o local necesita proveedores a la altura. En XPEAK conectas con perfiles verificados de ${rolEnFrase(rol)} con experiencia en eventos privados por toda España, incluidos destinos como Ibiza y Marbella: precios públicos y contrato directo. Publica tu fiesta y recibe propuestas.`,
     faqs: buildFaqs('Fiesta Privada', 'una fiesta privada', 'Para fiestas privadas conviene reservar con 2-4 semanas; en destinos y fechas de temporada alta, con más margen.'),
@@ -261,7 +258,7 @@ export default function OccasionLanding() {
   }
 
   const rol = catData.keyword;                       // "DJ", "Fotógrafo"...
-  const precio = occ.precio[rol] ?? 'variable';
+  const precio = occ.precio[rol];
   const canonical = `/${occ.slug}/contratar-${categorySlug}`;
   const { profs, loaded } = useRoleProfessionals(categorySlug);
   const h1 = `Contratar ${rol} para ${occ.label} en España`;
@@ -282,9 +279,7 @@ export default function OccasionLanding() {
     areaServed: { '@type': 'Country', name: 'España' },
     description: desc, url: `https://xpeak.es${canonical}`,
     serviceType: `Contratación de ${rol} para ${occ.label.toLowerCase()}`,
-    // Señal de frescura: las IAs priorizan contenido con dateModified reciente.
     // En SSR/prerender se congela con la fecha del build (lo que leen los bots).
-    dateModified: BUILD_DATE,
   };
   const breadcrumbData = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -357,8 +352,8 @@ export default function OccasionLanding() {
         <section className="border-y" style={{ borderColor: 'rgba(122,98,22,0.14)', background: '#FBF6E8' }}>
           <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
             {[
-              // "Precio: variable" no dice nada: solo sale si hay un rango orientativo.
-              ...(precio !== 'variable' ? [{ label: 'Precio orientativo', value: precio, icon: <Star size={16} />, tono: '#8B6A00' }] : []),
+              // Solo sale si hay un precio con fuente.
+              ...(precio ? [{ label: 'Precio orientativo', value: precio.corto, icon: <Star size={16} />, tono: '#8B6A00' }] : []),
               { label: 'Para pedir', value: 'Sin registrarte', icon: <Zap size={16} />, tono: '#2563EB' },
               { label: 'Para hablar', value: 'Chat directo con el profesional', icon: <Shield size={16} />, tono: '#059669' },
             ].map(s => (

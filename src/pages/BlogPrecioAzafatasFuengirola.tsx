@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Fuengirola: guía 2026', description: 'Cuánto cobran las azafatas para eventos hoteleros y turismo familiar en Fuengirola. Tarifas de temporada alta 2026.', datePublished: '2026-04-21', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-fuengirola' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Fuengirola: guía 2026', description: 'Cuánto cobran las azafatas para eventos hoteleros y turismo familiar en Fuengirola. Precios 2026 con su fuente.', datePublished: '2026-04-21', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-fuengirola' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Fuengirola?', acceptedAnswer: { '@type': 'Answer', text: 'En Fuengirola, una azafata de eventos cobra entre 14€ y 21€/hora bruto, por encima de la media nacional gracias al gran volumen de turismo familiar e internacional. Las agencias facturan al cliente entre 140€ y 230€/día por perfil, en línea con otras plazas de la Costa del Sol de turismo de volumen, cifra que incluye el margen de gestión de la agencia.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Fuengirola?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Fuengirola') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Fuengirola?', acceptedAnswer: { '@type': 'Answer', text: 'Los grandes hoteles de primera línea de playa concentran gran parte de la demanda, con eventos hoteleros constantes en temporada alta: presentaciones, animación turística y celebraciones para el público internacional. También hay demanda de eventos familiares y celebraciones privadas en el centro de la ciudad.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas en Fuengirola?', acceptedAnswer: { '@type': 'Answer', text: 'En temporada alta (junio-septiembre), cuando los hoteles de primera línea concentran la mayor actividad, conviene reservar con 3-4 semanas de antelación. Fuera de temporada, 1-2 semanas suele ser suficiente por el volumen de agencias en la zona.' } },
   { '@type': 'Question', name: '¿Qué perfil de azafata se pide más en Fuengirola?', acceptedAnswer: { '@type': 'Answer', text: 'El perfil bilingüe o multilingüe es el más solicitado por el peso del turismo internacional, especialmente para eventos hoteleros y de animación. También hay demanda estable de azafatas de imagen para presentaciones de producto en la zona comercial.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Fuengirola', item: 'https://xpeak.es/blog/precio-azafatas-fuengirola' }] };
-
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria', tarifa: '140-190€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de imagen', tarifa: '160-240€/día', nota: 'Eventos hoteleros y de marca' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '175-230€/día', nota: 'Imprescindible por turismo internacional' },
-  { perfil: 'Azafata multilingüe', tarifa: '200-290€/día', nota: 'Animación turística y grandes hoteles' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '190-270€/día', nota: 'Gestión de equipo en evento hotelero' },
-  { perfil: 'Pack evento en hotel (4h)', tarifa: '90-150€', nota: 'Primera línea de playa' },
-];
 
 export default function BlogPrecioAzafatasFuengirola() {
   return (
@@ -54,23 +47,17 @@ export default function BlogPrecioAzafatasFuengirola() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Fuengirola · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Fuengirola: guía 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Fuengirola es uno de los destinos de turismo familiar e internacional más consolidados de la Costa del Sol, con grandes hoteles en primera línea de playa que generan actividad de eventos durante toda la temporada alta.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en Fuengirola?"
-              answer="Una azafata de eventos en Fuengirola cobra entre 14€ y 21€/hora bruto, y las agencias facturan entre 140€ y 230€/día por el servicio completo. Es una tarifa por encima de la media nacional, impulsada por el volumen de eventos hoteleros en temporada alta."
+              answer={respuestaOficio('azafatas', 'Fuengirola')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-fuengirola" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en Fuengirola</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Fuengirola 2026, temporada alta. Sin IVA.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Fuengirola</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Fuengirola</h2>
@@ -98,7 +85,7 @@ export default function BlogPrecioAzafatasFuengirola() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Fuengirola?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Fuengirola. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Fuengirola. Contrato digital opcional.</p>
               <a href="/contratar-staff/fuengirola" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Fuengirola →</a>
             </div>
           </div>

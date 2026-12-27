@@ -15,7 +15,6 @@ import { ROLES_POR_OCASION } from '@/pages/OccasionLanding';
 // no se enseñan cifras de precio (viven en las páginas de DJ de cada ciudad,
 // calculadas con las tarifas reales) para no repetirlas ni inventarlas.
 
-const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const URL_HUB = 'https://xpeak.es/cumpleanos';
 const caja = { background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' };
 
@@ -48,7 +47,7 @@ export default function CumpleanosHub() {
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
   const paginaLd = {
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Cumpleaños en Madrid y Barcelona', url: URL_HUB,
-    description: desc, dateModified: BUILD_DATE,
+    description: desc,
     mainEntity: { '@type': 'ItemList', itemListElement: CIUDADES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: `DJ para cumpleaños en ${c.nombre}`, url: `https://xpeak.es${c.dj}` })) },
   };
   const migas = {

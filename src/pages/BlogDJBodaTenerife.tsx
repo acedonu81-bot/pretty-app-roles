@@ -8,31 +8,26 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
+import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Tenerife: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Tenerife. Precios reales 2026, bodas en el sur y norte de la isla, venues y cómo contratar el mejor DJ.', datePublished: '2026-06-03', dateModified: '2026-06-06', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-tenerife' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Tenerife: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Tenerife. Precios reales 2026, bodas en el sur y norte de la isla, venues y cómo contratar el mejor DJ.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-tenerife' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Tenerife?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ para boda en Tenerife cuesta entre 600€ y 1.800€ para el servicio completo. El sur de la isla (Adeje, Costa Adeje, Los Cristianos) tiene precios más altos por la concentración de bodas de destino internacionales, llegando a 2.500€ para servicios premium. El norte (La Laguna, Puerto de la Cruz) tiene precios más ajustados.' } },
+  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Tenerife?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('tenerife') } },
   { '@type': 'Question', name: '¿Tenerife es un buen destino para bodas de destino?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, es uno de los destinos de bodas más populares de España para parejas internacionales. El sur tiene resorts de 5 estrellas con servicios de boda completos (Ritz-Carlton, Hard Rock, Bahía del Duque). El clima es excelente todo el año, más de 300 días de sol, lo que facilita planificar bodas al exterior sin riesgo de lluvia.' } },
   { '@type': 'Question', name: '¿Los DJs de Tenerife actúan en inglés?', acceptedAnswer: { '@type': 'Answer', text: 'La mayoría de DJs del sur de la isla con experiencia en bodas internacionales actúan perfectamente en inglés o bilingüe. Es un requisito habitual para bodas con invitados de Reino Unido, Alemania o Países Bajos, que son los mercados principales de bodas de destino en Tenerife.' } },
-  { '@type': 'Question', name: '¿Hay que pagar desplazamiento al DJ si la boda es en el sur y vive en el norte?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, normalmente se paga el desplazamiento si el DJ tiene que cruzar la isla (de norte a sur o viceversa son 1-1,5h de viaje). Suma entre 50-100€ y, si la boda acaba tarde, puede ser necesario alojamiento. Pregunta siempre qué incluye el presupuesto.' } },
+  { '@type': 'Question', name: '¿Hay que pagar desplazamiento al DJ si la boda es en el sur y vive en el norte?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, normalmente se paga el desplazamiento si el DJ tiene que cruzar la isla (de norte a sur o viceversa son 1-1,5h de viaje). Además, si la boda acaba tarde, puede ser necesario alojamiento. Pregunta siempre qué incluye el presupuesto.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Tenerife', item: 'https://xpeak.es/blog/dj-bodas-tenerife' }] };
 
-const PRECIOS = [
-  { servicio: 'Solo pista de baile (4-5h)', precio: '350-850€' },
-  { servicio: 'Cóctel + pista de baile', precio: '550-1.200€' },
-  { servicio: 'Servicio completo (ceremonia + cóctel + cena + pista)', precio: '700-1.800€' },
-  { servicio: 'Pack resort 5★ / boda de destino premium', precio: '1.200-2.500€' },
-];
-
 const ZONAS = [
   { zona: 'Costa Adeje / Sur', fincas: 'Ritz-Carlton, Bahía del Duque, Hard Rock Hotel', nota: 'Bodas de destino internacionales' },
-  { zona: 'Santa Cruz / La Laguna', fincas: 'Casas coloniales, espacios urbanos', nota: 'Bodas locales, buen precio' },
+  { zona: 'Santa Cruz / La Laguna', fincas: 'Casas coloniales, espacios urbanos', nota: 'Bodas locales' },
   { zona: 'Puerto de la Cruz / Norte', fincas: 'Haciendas entre plataneras, villas coloniales', nota: 'Clima más fresco, más verde' },
   { zona: 'Teide / interior', fincas: 'Fincas volcánicas con vistas únicas al Teide', nota: 'Espectacular, muy exclusivo' },
 ];
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Tenerife', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Tenerife. Contratos digitales.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Tenerife' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-tenerife' };
+const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Tenerife', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Tenerife. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Tenerife' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-tenerife' };
 
 export default function BlogDJBodaTenerife() {
   return (
@@ -68,24 +63,16 @@ export default function BlogDJBodaTenerife() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Tenerife · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Tenerife: precio y cómo contratar en 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Tenerife es uno de los destinos de boda más demandados de España, con bodas locales en el norte y bodas de destino internacionales en los grandes resorts del sur. Clima perfecto 365 días al año. Guía completa de precios para 2026.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>6 junio 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Tenerife?"
-              answer="Un DJ para el servicio completo de una boda en Tenerife (ceremonia, cóctel, cena y pista de baile) cuesta entre 700 y 1.800€ en 2026. El precio varía según la duración del evento, el equipo técnico incluido y la experiencia del DJ."
+              answer={respuestaPrecioBoda('tenerife')}
             />
           </div>
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Tenerife (2026)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#8B6A00' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos 2026. Sin IVA. Los resorts del sur suelen tener lista de proveedores aprobados: confirma con el venue antes.</p>
+              <PreciosBodaCiudad ciudad="tenerife">Los resorts del sur suelen tener lista de proveedores aprobados: confirma con ellos antes.</PreciosBodaCiudad>
             </section>
             <BlogInlineCTA role="dj" variant="upgrade" articlePath="/blog/dj-bodas-tenerife" />
             <section>
@@ -132,8 +119,8 @@ export default function BlogDJBodaTenerife() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Tenerife?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs especializados en bodas en Tenerife y Canarias, incluyendo servicios bilingües para bodas internacionales. Contrato digital automático.</p>
-              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en Tenerife →</a>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Di la fecha y el lugar de la boda, y te contestan los DJs que pueden ir. Contrato digital opcional.</p>
+              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs →</a>
             </div>
           </div>
                   <DJResourcesAffiliate role="dj" />

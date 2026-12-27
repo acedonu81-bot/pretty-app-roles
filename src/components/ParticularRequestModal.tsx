@@ -10,6 +10,8 @@ import { logEvent } from '@/lib/track';
 import NotaDesplazamiento from '@/components/NotaDesplazamiento';
 import { esTraficoAds, origenAds } from '@/lib/traficoAds';
 import { guardarBorrador } from '@/lib/borradorSolicitud';
+import { esEnMadrid } from '@/lib/localTrasSolicitud';
+import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 
 /**
  * "Soy particular" de la landing (Ficha XDS 73,6, aprobada 11 oct 2026; reparto
@@ -326,6 +328,13 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
               <NotaDesplazamiento nombre={profesional?.nombre} />
             )}
 
+            {form.eventType === 'Cumpleaños' && (paso === 2 || enLinea) && (
+              <p className="text-xs mt-4 rounded-lg px-3 py-2 leading-relaxed" style={{ background: '#FBF3DD', color: '#5c4500' }}>
+                <strong>Al otro lado hay personas</strong> que miran su agenda y preparan un precio para ti.
+                Si vas a celebrarlo, adelante; y si cambian los planes, solo avísales. ¡Gracias!
+              </p>
+            )}
+
             {/* A dónde va lo que se manda: cambia según lo que elige. */}
             <p className="text-xs mt-4 rounded-lg px-3 py-2" style={{ background: 'rgba(22,163,74,0.08)', color: '#14532d' }}>
               {profesional
@@ -402,6 +411,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 <p className="text-sm mb-6" style={{ color: '#333' }}>
                   Cuando uno diga que sí, te escribimos a <strong>{form.email.trim()}</strong> con un botón para hablar con él. No tienes que hacer nada más.
                 </p>
+                {/* Solo con la solicitud ya enviada: si falta confirmar el correo, distraería. */}
+                {esEnMadrid(form.location) && <KomvoBanner origen="solicitud" trasSolicitud className="mb-6" />}
               </>
             )}
             {!enLinea && !incrustado && (

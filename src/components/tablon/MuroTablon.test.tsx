@@ -15,6 +15,7 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 vi.mock('@/hooks/useDirectoAhora', () => ({ useDirectoAhora: () => ({ directos: [] }) }));
 vi.mock('@/hooks/usePodioSets', () => ({ usePodioSets: () => [] }));
+vi.mock('@/hooks/useSesionesRanking', () => ({ useSesionesRanking: () => [] }));
 
 vi.mock('./UltimosTrabajos', () => ({ default: () => null }));
 

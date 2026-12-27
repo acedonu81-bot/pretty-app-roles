@@ -8,30 +8,24 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Cáceres: guía 2026', description: 'Cuánto cobran las azafatas para eventos, ferias y congresos en Cáceres. Tarifas por perfil 2026.', datePublished: '2026-04-20', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-caceres' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Cáceres: guía 2026', description: 'Cuánto cobran las azafatas para eventos, ferias y congresos en Cáceres. Precios 2026 con su fuente.', datePublished: '2026-04-20', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-caceres' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Cáceres?', acceptedAnswer: { '@type': 'Answer', text: 'En Cáceres una azafata de eventos cobra entre 9€ y 15€/hora bruto, por debajo de la media nacional al ser un mercado más pequeño con menos volumen ferial. Las agencias facturan al cliente entre 90€ y 150€/día por el servicio completo, cifra que incluye el margen de gestión de la agencia.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Cáceres?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Cáceres') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de azafatas en Cáceres?', acceptedAnswer: { '@type': 'Answer', text: 'El casco histórico (Patrimonio de la Humanidad) genera demanda de azafatas para eventos culturales e institucionales. También hay demanda puntual ligada a ferias comerciales y congresos en el recinto ferial de la ciudad.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas para un evento en Cáceres?', acceptedAnswer: { '@type': 'Answer', text: 'Para eventos institucionales o culturales en el casco histórico, reserva con 3-4 semanas de antelación. Al ser un mercado más pequeño, la disponibilidad de perfiles suele ser más flexible que en las grandes ciudades.' } },
   { '@type': 'Question', name: '¿Qué perfil de azafata se pide más en Cáceres?', acceptedAnswer: { '@type': 'Answer', text: 'El perfil generalista de azafata de imagen y protocolo es el más solicitado, sobre todo para eventos culturales e institucionales del casco histórico. La demanda de perfiles bilingües es menor que en ciudades con más turismo internacional.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Cáceres', item: 'https://xpeak.es/blog/precio-azafatas-caceres' }] };
 
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria', tarifa: '90-130€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de imagen', tarifa: '100-160€/día', nota: 'Eventos institucionales y culturales' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '110-170€/día', nota: 'Menos demandada que en plazas turísticas' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '120-180€/día', nota: 'Gestión del equipo completo' },
-  { perfil: 'Pack evento corporativo (4h)', tarifa: '55-90€', nota: 'Acto único, media jornada' },
-];
-
 export default function BlogPrecioAzafatasCaceres() {
   return (
     <>
       <Helmet>
         <title>Precio azafatas para eventos en Cáceres 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos, ferias y congresos en Cáceres. Tarifas por perfil 2026." />
+        <meta name="description" content="Cuánto cobran las azafatas para eventos, ferias y congresos en Cáceres. Precios 2026 con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-caceres" />
         <meta property="og:title" content="Precio azafatas eventos Cáceres 2026 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para eventos y ferias en Cáceres." />
@@ -52,24 +46,18 @@ export default function BlogPrecioAzafatasCaceres() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Cáceres · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Cáceres: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Cáceres es un mercado de eventos más pequeño que las grandes capitales, con precios ajustados y una demanda concentrada en eventos culturales del casco histórico y actos institucionales.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Cáceres es un mercado de eventos pequeño, con la demanda concentrada en actos culturales del casco histórico e institucionales.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en Cáceres?"
-              answer="Una azafata de eventos en Cáceres cobra entre 9€ y 15€/hora bruto, y las agencias facturan entre 90€ y 150€/día por el servicio completo. Es un mercado más económico que las grandes capitales, con menos presión de demanda."
+              answer={respuestaOficio('azafatas', 'Cáceres')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-caceres" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en Cáceres</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Cáceres 2026. Sin IVA.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Cáceres</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Cáceres</h2>
@@ -96,7 +84,7 @@ export default function BlogPrecioAzafatasCaceres() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Cáceres?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Cáceres. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Cáceres. Contrato digital opcional.</p>
               <a href="/contratar-staff/caceres" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Cáceres →</a>
             </div>
           </div>

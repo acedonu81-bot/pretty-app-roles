@@ -1,4 +1,7 @@
 import { Helmet } from 'react-helmet-async';
+import PreciosDj from '@/components/PreciosDj';
+import { EN_VIVO } from '@/data/preciosDjFuentes';
+import { rangoHoras } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogAuthor from '@/components/BlogAuthor';
@@ -11,9 +14,9 @@ const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'Cuánto cobra un saxofonista para eventos y bodas en España 2026',
-  description: 'Precios reales de saxofonistas para bodas, cócteles y eventos en España 2026. Tarifas por tipo de actuación y qué incluye el servicio.',
+  description: 'Cuánto cobra un saxofonista en bodas, cócteles y eventos de empresa: precio de solista y dúo con su fuente, qué incluye y cuánto suma un DJ.',
   datePublished: '2026-06-01',
-  dateModified: '2026-10-24',
+  dateModified: '2026-12-27',
   author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
   publisher: {
     '@type': 'Organization',
@@ -34,7 +37,7 @@ const faqStructured = {
       name: '¿Cuánto cobra un saxofonista para una boda?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Un saxofonista para boda en España cobra entre 600€ y 1.000€ por servicio completo (ceremonia + cóctel). Si solo se contrata para el cóctel, el rango habitual es 400-700€. Para bodas de alto nivel en grandes ciudades los precios pueden superar los 1.000€ si el músico va acompañado de DJ o backing track profesional.',
+        text: `No hay una tarifa oficial de saxofonista. Como referencia, la guía de Musiqua da ${EN_VIVO.solista} por un solista y ${EN_VIVO.duo} por un dúo. Tocar en la ceremonia y en el cóctel cuesta más que en un solo momento.`,
       },
     },
     {
@@ -42,7 +45,7 @@ const faqStructured = {
       name: '¿Cuánto dura la actuación de un saxofonista en un cóctel?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Lo habitual es que un saxofonista actúe entre 60 y 90 minutos en el cóctel, con un pequeño descanso a mitad. Algunos ofrecen sets continuos de hasta 2 horas con backing tracks o acompañamiento de DJ en directo. Más de 2 horas suele conllevar suplemento económico.',
+        text: 'Lo normal es que toque lo que dura el cóctel, con un descanso en medio. Cierra la duración antes y pregunta cuánto cuesta alargar.',
       },
     },
     {
@@ -50,7 +53,7 @@ const faqStructured = {
       name: '¿El saxofonista lleva su propio equipo de sonido?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Depende del profesional. La mayoría incluye micrófono para el saxo y altavoz de pequeño formato para espacios de hasta 80-100 personas. Para eventos más grandes, es recomendable contratar sonorización aparte o verificar que el espacio dispone de PA propio. Consúltalo siempre antes de cerrar contrato.',
+        text: 'Depende de cada uno. Muchos llevan micrófono y un altavoz pequeño, que basta para un cóctel. Si sois muchos o es al aire libre, pregunta si hace falta más equipo y quién lo pone.',
       },
     },
     {
@@ -58,7 +61,7 @@ const faqStructured = {
       name: '¿Se puede contratar un saxofonista junto a un DJ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Sí, es una de las combinaciones más populares en bodas y eventos de empresa. El DJ pone la base electrónica o el backing track y el saxofonista improvisa encima en directo. Este formato suele tener un coste de 700-1.500€ dependiendo de la duración y los dos perfiles por separado.',
+        text: `Sí, y queda muy bien. El DJ pone la base y el saxofonista improvisa encima. Son dos profesionales, así que suma los dos precios: ${EN_VIVO.solista} de un solista, según Musiqua, y ${rangoHoras(4)} por 4 horas de DJ, según las tarifas de XPEAK.`,
       },
     },
   ],
@@ -74,15 +77,6 @@ const breadcrumb = {
   ],
 };
 
-const PRECIOS = [
-  { tipo: 'Ceremonia civil o religiosa (solo saxo)', precio: '300-500€' },
-  { tipo: 'Cóctel (60-90 min)', precio: '400-700€' },
-  { tipo: 'Ceremonia + cóctel (paquete boda completo)', precio: '600-1.000€' },
-  { tipo: 'Tarifa por hora (para eventos corporativos)', precio: '80-150€/hora' },
-  { tipo: 'Saxofonista + DJ en directo (combo)', precio: '700-1.500€' },
-  { tipo: 'Gala corporativa o evento premium', precio: '800-1.800€' },
-];
-
 export default function BlogSaxofonistaEventosPrecio() {
   return (
     <>
@@ -90,11 +84,11 @@ export default function BlogSaxofonistaEventosPrecio() {
         <title>Cuánto cobra un saxofonista para eventos y bodas en España 2026 | XPEAK</title>
         <meta
           name="description"
-          content="Precios reales de saxofonistas para bodas y eventos en España 2026. Tarifas por ceremonia, cóctel y boda completa. Qué incluye y cómo contratar."
+          content="Cuánto cobra un saxofonista en bodas, cócteles y eventos de empresa: precio de solista y dúo con su fuente, qué incluye y cuánto suma un DJ."
         />
         <link rel="canonical" href="https://xpeak.es/blog/saxofonista-precio-espana" />
         <meta property="og:title" content="Cuánto cobra un saxofonista para eventos y bodas en España 2026 | XPEAK Blog" />
-        <meta property="og:description" content="Tarifas reales de saxofonistas en España. Ceremonia, cóctel, boda completa y tarifa por hora." />
+        <meta property="og:description" content="Cuánto cobra un saxofonista en bodas, cócteles y eventos de empresa: precio de solista y dúo con su fuente, qué incluye y cuánto suma un DJ." />
         <meta property="og:url" content="https://xpeak.es/blog/saxofonista-precio-espana" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
@@ -134,9 +128,9 @@ export default function BlogSaxofonistaEventosPrecio() {
               Cuánto cobra un saxofonista para eventos y bodas en España 2026
             </h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
-              El saxofón es uno de los instrumentos más solicitados en bodas y eventos de empresa en España. Su sonido cálido y versátil lo convierte en la opción perfecta para cócteles, ceremonias y galas corporativas. En esta guía encontrarás los precios reales para 2026 y todo lo que necesitas saber antes de contratar.
+              El saxofón encaja en casi todo: sirve para cócteles, ceremonias y galas corporativas. Aquí tienes cuánto cuesta y qué preguntar antes de contratarlo.
             </p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>24 octubre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
           </div>
 
           <div className="space-y-10">
@@ -170,38 +164,29 @@ export default function BlogSaxofonistaEventosPrecio() {
 
             {/* PRECIOS */}
             <section>
-              <h2 className="text-lg font-black mb-4">Precios de saxofonista por tipo de evento (España 2026)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div
-                    key={row.tipo}
-                    className="flex items-center justify-between p-4 rounded-xl"
-                    style={{
-                      background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)',
-                      border: '1px solid rgba(0,0,0,0.04)',
-                    }}
-                  >
-                    <p className="text-xs font-medium">{row.tipo}</p>
-                    <span className="text-xs font-black ml-4 shrink-0" style={{ color: '#6D28D9' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>
-                Precios orientativos sin IVA para España 2026. Las ciudades grandes (Madrid, Barcelona, Sevilla) suelen ser un 15-25% más caras.
-              </p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta un saxofonista</h2>
+              <PreciosDj
+                filas={[
+                  { que: 'Solista, por ejemplo saxo con bases', precio: EN_VIVO.solista },
+                  { que: 'Dúo, saxo con piano o guitarra', precio: EN_VIVO.duo },
+                  { que: 'Trío o cuarteto', precio: EN_VIVO.trio },
+                  { que: 'Solo el DJ, 4 horas, para sumarlo al saxo', precio: rangoHoras(4) },
+                ]}
+                fuentes={['vivo', 'xpeak']}
+              />
             </section>
 
             {/* QUÉ INCLUYE */}
             <section>
               <h2 className="text-lg font-black mb-4">Qué incluye el precio de un saxofonista</h2>
               <p className="text-base leading-relaxed mb-3" style={{ color: '#222' }}>
-                En la mayoría de los casos, la tarifa de un saxofonista profesional cubre la actuación en sí, el desplazamiento dentro de un radio razonable (50-80 km del domicilio del músico), el saxo y sus accesorios, y un sistema de amplificación básico para espacios de hasta 80-100 personas.
+                Lo normal es que cubra la actuación, el instrumento y, a veces, un altavoz pequeño. El desplazamiento entra si está cerca: pregunta hasta dónde.
               </p>
               <p className="text-base leading-relaxed mb-3" style={{ color: '#222' }}>
-                Lo que habitualmente no está incluido: desplazamientos de larga distancia (más de 100 km), alojamiento si el evento requiere pernocta, equipo de sonido para grandes espacios o festivales, y las horas de ensayo previo si el cliente pide un repertorio muy específico.
+                Suele ir aparte el viaje largo, el alojamiento, el sonido para mucha gente y los temas que tenga que preparar solo para ti.
               </p>
               <p className="text-base leading-relaxed" style={{ color: '#222' }}>
-                Antes de firmar contrato, confirma siempre: qué equipo de sonido lleva, cuánto espacio necesita para instalarse, si tiene repertorio definido o acepta peticiones, y si exige señal de reserva (habitualmente 30% del total).
+                Antes de firmar contrato, confirma siempre: qué equipo de sonido lleva, cuánto espacio necesita para instalarse, si tiene repertorio definido o acepta peticiones, y si pide señal para reservar.
               </p>
             </section>
 
@@ -269,16 +254,16 @@ export default function BlogSaxofonistaEventosPrecio() {
               className="p-6 rounded-2xl text-center"
               style={{ background: 'rgba(109,40,217,0.04)', border: '1px solid rgba(109,40,217,0.12)' }}
             >
-              <p className="text-sm font-black mb-2">Ver saxofonistas disponibles en tu zona</p>
+              <p className="text-sm font-black mb-2">Busca música para tu evento</p>
               <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>
-                XPEAK tiene músicos verificados con vídeos reales de actuación. Solicita presupuesto y recibe propuestas en 24h.
+                Mira los músicos que hay en XPEAK y escríbeles con tu fecha.
               </p>
               <a
                 href="/directorio/grupo-musical"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105"
                 style={{ background: 'linear-gradient(90deg,#6D28D9,#B8941E)', color: '#000' }}
               >
-                Ver saxofonistas disponibles →
+                Ver músicos →
               </a>
             </div>
           </div>

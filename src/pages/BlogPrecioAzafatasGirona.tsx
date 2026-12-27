@@ -8,31 +8,24 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Girona: guía 2026', description: 'Cuánto cobran las azafatas para eventos, congresos y bodas en Girona. Tarifas de ciudad de patrimonio y gastronomía 2026.', datePublished: '2026-06-22', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-girona' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Girona: guía 2026', description: 'Cuánto cobran las azafatas para eventos, congresos y bodas en Girona. Tarifas de ciudad de patrimonio y gastronomía 2026.', datePublished: '2026-06-22', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-girona' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Girona?', acceptedAnswer: { '@type': 'Answer', text: 'En Girona, una azafata de eventos cobra entre 13€ y 19€/hora bruto, en línea con la media de ciudades medianas catalanas. Las agencias facturan al cliente entre 130€ y 195€/día por perfil, cifra que incluye el margen de gestión de la agencia. El turismo creciente de la ciudad y la demanda gastronómica de la zona sostienen la actividad todo el año.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Girona?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Girona') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Girona?', acceptedAnswer: { '@type': 'Answer', text: 'El Barri Vell y su patrimonio histórico concentran eventos culturales, institucionales y bodas de alto nivel. La zona también cuenta con varios restaurantes de prestigio con estrellas Michelin, lo que genera demanda de personal de imagen para eventos gastronómicos y presentaciones de producto.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas para un evento en Girona?', acceptedAnswer: { '@type': 'Answer', text: 'Para eventos en el Barri Vell y bodas en temporada alta (mayo-septiembre), reserva con 1-2 meses de antelación. Para eventos corporativos o gastronómicos puntuales, 2-3 semanas suele ser suficiente.' } },
   { '@type': 'Question', name: '¿Qué perfil de azafata se pide más en Girona?', acceptedAnswer: { '@type': 'Answer', text: 'El perfil de azafata de imagen para eventos gastronómicos y de producto es muy demandado por el prestigio culinario de la zona. También hay demanda constante de azafatas bilingües por el turismo internacional creciente que recibe la ciudad.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Girona', item: 'https://xpeak.es/blog/precio-azafatas-girona' }] };
 
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria', tarifa: '130-175€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de imagen', tarifa: '160-230€/día', nota: 'Eventos gastronómicos y de producto' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '165-220€/día', nota: 'Muy demandada por turismo internacional' },
-  { perfil: 'Azafata de protocolo', tarifa: '150-225€/día', nota: 'Actos institucionales en el Barri Vell' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '180-260€/día', nota: 'Gestión del equipo completo' },
-  { perfil: 'Pack evento corporativo (4h)', tarifa: '80-135€', nota: 'Acto único, media jornada' },
-];
-
 export default function BlogPrecioAzafatasGirona() {
   return (
     <>
       <Helmet>
         <title>Precio azafatas para eventos en Girona 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos, congresos y bodas en Girona. Tarifas por perfil 2026." />
+        <meta name="description" content="Cuánto cobran las azafatas para eventos, congresos y bodas en Girona. Precios 2026 con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-girona" />
         <meta property="og:title" content="Precio azafatas eventos Girona 2026 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para eventos culturales, gastronómicos y corporativos en Girona." />
@@ -53,24 +46,18 @@ export default function BlogPrecioAzafatasGirona() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Girona · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Girona: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Girona combina un patrimonio histórico reconocido en el Barri Vell con una escena gastronómica de prestigio y un turismo internacional en crecimiento. Esto genera una demanda de azafatas estable durante todo el año, con tarifas en línea con la media catalana.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Girona combina un patrimonio histórico reconocido en el Barri Vell con una escena gastronómica de prestigio y un turismo internacional en crecimiento. Esto genera una demanda de azafatas estable durante todo el año.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en Girona?"
-              answer="Una azafata de eventos en Girona cobra entre 13€ y 19€/hora bruto, y las agencias facturan entre 130€ y 195€/día por el servicio completo. Los eventos gastronómicos y culturales en el Barri Vell son los que más demandan perfiles de imagen."
+              answer={respuestaOficio('azafatas', 'Girona')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-girona" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en Girona</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Girona 2026. Sin IVA. Desplazamiento fuera del área metropolitana puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Girona</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Girona</h2>
@@ -97,7 +84,7 @@ export default function BlogPrecioAzafatasGirona() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Girona?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Girona. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Girona. Contrato digital opcional.</p>
               <a href="/contratar-staff/girona" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Girona →</a>
             </div>
           </div>

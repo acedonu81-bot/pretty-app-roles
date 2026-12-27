@@ -2,7 +2,7 @@ import { ventajasDe } from '@/lib/ventajasPlan';
 import { ALTO_HEARTHIS } from '@/lib/altoHearthis';
 import { useLimitesPlan } from '@/hooks/useLimitesPlan';
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { Upload, Music, X, Plus, Link } from 'lucide-react';
+import { Upload, Music, X, Plus, Link, Volume2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
@@ -13,6 +13,7 @@ import BannerArtistaEditor from '@/components/dashboard/BannerArtistaEditor';
 import { useSetFichas } from '@/hooks/useSetFichas';
 import { fichaTieneContenido } from '@/lib/setFicha';
 import { calcularOnda } from '@/lib/ondaAudio';
+import { sesionDeFicha } from '@/lib/sesionFicha';
 
 const GENRE_GROUPS: { label: string; genres: string[] }[] = [
   { label: 'House', genres: ['Tech House', 'Deep House', 'House', 'Afro House', 'Organic House', 'Funky House', 'Tribal House', 'Progressive House', 'Acid House', 'Chicago House', 'Latin House'] },
@@ -141,6 +142,8 @@ const AudioUpload = ({ legacyEmbedUrl, onMigrated }: AudioUploadProps = {}) => {
   const { user } = useAuth();
   const profile = useProfile();
   const { fichas, recargar: recargarFichas } = useSetFichas(user?.id);
+  const [elegida, setElegida] = useState<string | null>(null);
+  const [guardandoElegida, setGuardandoElegida] = useState(false);
   const [fichaAbierta, setFichaAbierta] = useState<string | null>(null);
   const limites = useLimitesPlan(profile.id);
   const maxSesiones = limites?.sets ?? ventajasDe(profile.subscription_tier).sets;
@@ -173,7 +176,8 @@ const AudioUpload = ({ legacyEmbedUrl, onMigrated }: AudioUploadProps = {}) => {
       }
       // Links externos (SoundCloud/Mixcloud/hearthis) guardados en audio_session_urls
       const { data: prof } = await supabase.from('profiles')
-        .select('audio_session_urls').eq('user_id', user.id).maybeSingle();
+        .select('audio_session_urls, sesion_tarjeta_url').eq('user_id', user.id).maybeSingle();
+      setElegida(prof?.sesion_tarjeta_url ?? null);
       const savedUrls: string[] = (prof as any)?.audio_session_urls ?? [];
       for (const u of savedUrls) {
         const t = detectType(u);
@@ -331,6 +335,21 @@ const AudioUpload = ({ legacyEmbedUrl, onMigrated }: AudioUploadProps = {}) => {
     toast.info('Sesión eliminada.');
   };
 
+  // Qué sesión suena con el play de su tarjeta en el directorio (25 dic 2026).
+  // Sin elegir, la última añadida: el mismo cálculo que hace el directorio.
+  const esDJ = profile.role === 'dj' || !!profile.roles?.includes('dj');
+  const suenaEnTarjeta = sesionDeFicha(sessions.map(s => s.url), null, elegida);
+
+  const elegirParaTarjeta = async (url: string) => {
+    if (!user || guardandoElegida) return;
+    setGuardandoElegida(true);
+    const { error } = await supabase.from('profiles').update({ sesion_tarjeta_url: url }).eq('user_id', user.id);
+    setGuardandoElegida(false);
+    if (error) { toast.error('No se pudo guardar. Inténtalo de nuevo.'); return; }
+    setElegida(url);
+    toast.success('Listo: esta es la sesión que suena en tu tarjeta.');
+  };
+
   const canAdd = sessions.length < maxSesiones;
 
   return (
@@ -345,7 +364,7 @@ const AudioUpload = ({ legacyEmbedUrl, onMigrated }: AudioUploadProps = {}) => {
         Sube un archivo (máx {MAX_FILE_MB}MB) o pega un link de SoundCloud, Mixcloud o hearthis.at
       </p>
 
-      {user && (profile.role === 'dj' || profile.roles?.includes('dj')) && <BannerArtistaEditor userId={user.id} />}
+      {user && esDJ && <BannerArtistaEditor userId={user.id} />}
 
       {/* Genre selector */}
       <div className="mb-3">
@@ -430,6 +449,16 @@ const AudioUpload = ({ legacyEmbedUrl, onMigrated }: AudioUploadProps = {}) => {
                 <button onClick={() => removeSession(s)}><X size={14} className="text-muted-foreground hover:text-white" /></button>
               </div>
               <EmbedPlayer session={s} />
+              {esDJ && sessions.length > 1 && (s.url === suenaEnTarjeta ? (
+                <p className="text-xs font-bold flex items-center gap-1.5 py-1.5" style={{ color: '#15803D' }}>
+                  <Volume2 size={14} aria-hidden="true" /> Suena en tu tarjeta del directorio
+                </p>
+              ) : (
+                <button type="button" onClick={() => elegirParaTarjeta(s.url)} disabled={guardandoElegida}
+                  className="text-xs font-bold py-1.5 underline underline-offset-2 disabled:opacity-50" style={{ color: '#444' }}>
+                  Que suene esta en mi tarjeta
+                </button>
+              ))}
               {user && (fichaAbierta === s.url ? (
                 <SetFichaEditor userId={user.id} setUrl={s.url} ficha={fichas[s.url]} sugerencias={selectedGenres}
                   onGuardada={recargarFichas} onCerrar={() => setFichaAbierta(null)} />

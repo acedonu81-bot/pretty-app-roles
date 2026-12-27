@@ -1,5 +1,8 @@
 import { Helmet } from 'react-helmet-async';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
+import PreciosDj from '@/components/PreciosDj';
+import { MENU_EMPRESA, rangoDiscoMovil, STAFF } from '@/data/preciosDjFuentes';
+import { rangoHoras } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogInlineCTA from '@/components/BlogInlineCTA';
@@ -12,8 +15,8 @@ import BlogAuthor from '@/components/BlogAuthor';
 const article = {
   '@context': 'https://schema.org', '@type': 'Article',
   headline: 'Cómo organizar una fiesta de empresa: guía completa y presupuesto 2026',
-  description: 'Todo lo que necesitas para organizar una fiesta de empresa exitosa. Presupuesto, checklist, proveedores y errores a evitar en eventos corporativos.',
-  datePublished: '2026-06-08', dateModified: '2026-09-28',
+  description: 'Cuánto cuesta organizar una fiesta de empresa: menú por persona en Madrid y Barcelona, DJ y camareros, con fuente, y la lista de qué hacer y cuándo.',
+  datePublished: '2026-06-08', dateModified: '2026-12-27',
   author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
   publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
   url: 'https://xpeak.es/blog/como-organizar-fiesta-de-empresa',
@@ -31,9 +34,9 @@ const breadcrumb = {
 const faqStructured = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: '¿Cuánto cuesta organizar una fiesta de empresa?', acceptedAnswer: { '@type': 'Answer', text: 'Una fiesta de empresa en España cuesta entre 30€ y 150€ por empleado según el nivel. Un evento para 50 personas con catering, DJ y venue oscila entre 2.500€ y 8.000€. Las empresas suelen destinar 50-80€/persona para la cena de Navidad o team building anual.' } },
+    { '@type': 'Question', name: '¿Cuánto cuesta organizar una fiesta de empresa?', acceptedAnswer: { '@type': 'Answer', text: `Lo que más pesa es la cena. En Navidad de 2026, los menús de empresa iban de ${MENU_EMPRESA.madrid} por persona en dos restaurantes de Madrid y de ${MENU_EMPRESA.barcelona} en Barcelona. La música suma poco: solo el DJ, 4 horas salen por ${rangoHoras(4)}, según la tarifa que publican los DJs de XPEAK.` } },
     { '@type': 'Question', name: '¿Qué proveedores necesito para una fiesta de empresa?', acceptedAnswer: { '@type': 'Answer', text: 'Los proveedores básicos son: venue o sala de eventos, catering o restaurante, DJ o música en vivo, fotógrafo/videógrafo (opcional), animación o actividades de team building (opcional). Plataformas como XPEAK permiten contratar DJ, staff y media desde un único lugar.' } },
-    { '@type': 'Question', name: '¿Con cuánta antelación planificar una fiesta de empresa?', acceptedAnswer: { '@type': 'Answer', text: 'Para la cena de Navidad (el evento más demandado), empieza a buscar venue y proveedores en septiembre-octubre. Para otros eventos corporativos, 6-8 semanas suelen ser suficientes. Los DJs de referencia y venues populares se agotan rápido en diciembre.' } },
+    { '@type': 'Question', name: '¿Con cuánta antelación planificar una fiesta de empresa?', acceptedAnswer: { '@type': 'Answer', text: 'Para la cena de Navidad (el evento más demandado), empieza a buscar venue y proveedores en septiembre-octubre. Para otros eventos corporativos, 6-8 semanas suelen ser suficientes. En diciembre todo el mundo busca los mismos viernes.' } },
   ],
 };
 
@@ -49,7 +52,7 @@ export default function BlogOrganizarFiestaEmpresa() {
     <>
       <Helmet>
         <title>Cómo Organizar una Fiesta de Empresa: Guía y Presupuesto 2026 | XPEAK</title>
-        <meta name="description" content="Guía completa para organizar una fiesta de empresa en 2026. Presupuesto por persona, checklist de proveedores, errores a evitar y cómo contratar DJ y staff." />
+        <meta name="description" content="Cuánto cuesta organizar una fiesta de empresa: menú por persona en Madrid y Barcelona, DJ y camareros, con fuente, y la lista de qué hacer y cuándo." />
         <link rel="canonical" href="https://xpeak.es/blog/como-organizar-fiesta-de-empresa" />
         <meta property="og:title" content="Cómo Organizar una Fiesta de Empresa: Guía 2026" />
         <meta property="og:url" content="https://xpeak.es/blog/como-organizar-fiesta-de-empresa" />
@@ -66,43 +69,28 @@ export default function BlogOrganizarFiestaEmpresa() {
             <span className="text-[#333]">Cómo organizar fiesta de empresa</span>
           </nav>
           <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">Cómo Organizar una Fiesta de Empresa:<br />Guía Completa y Presupuesto 2026</h1>
-          <p className="text-[#555] text-sm mb-8">Actualizado junio 2026 · 10 min lectura</p>
+          <p className="text-[#555] text-sm mb-8">Actualizado el 27 de diciembre de 2026 · 4 min de lectura</p>
 
           <BlogAnswerBox question="¿Cuánto cuesta organizar una fiesta de empresa?">
-            Organizar una fiesta de empresa cuesta entre <strong>30€ y 150€ por persona</strong>. Para un evento de 50 personas con venue, catering y DJ el presupuesto típico es 3.000-7.000€. La cena de Navidad suele ser el evento más caro del año para las empresas.
+            {faqStructured.mainEntity[0].acceptedAnswer.text}
           </BlogAnswerBox>
 
-          <p className="text-[#333] mb-6">Una buena fiesta de empresa mejora el clima laboral, refuerza la cultura corporativa y genera recuerdos positivos que fidelizan al equipo. Pero organizarla mal, venue inadecuado, DJ que no conecta, catering con esperas largas, puede tener el efecto contrario.</p>
+          <p className="text-[#333] mb-6">Una fiesta de empresa sale bien cuando la gente se queda. Para eso hacen falta tres cosas: comer sin esperas, un sitio donde se pueda hablar y música que no eche a nadie.</p>
 
-          <BlogInlineCTA role="dj" text="¿Necesitas DJ para tu evento de empresa? Encuentra artistas con tarifa pública y disponibilidad en XPEAK." articlePath="/blog/como-organizar-fiesta-de-empresa" />
+          <BlogInlineCTA role="dj" text="¿Necesitas DJ para tu evento de empresa? Mira precios y escucha sesiones en XPEAK." articlePath="/blog/como-organizar-fiesta-de-empresa" />
 
-          <h2 className="text-2xl font-bold mt-10 mb-4">Presupuesto fiesta de empresa 2026: referencia por persona</h2>
-          <div className="overflow-x-auto mb-8">
-            <table className="w-full text-sm border-collapse">
-              <thead><tr style={{ background: 'rgba(109,40,217,0.08)' }}>
-                <th className="text-left p-3 border border-black/[0.08]">Partida</th>
-                <th className="text-left p-3 border border-black/[0.08]">Básico</th>
-                <th className="text-left p-3 border border-black/[0.08]">Estándar</th>
-                <th className="text-left p-3 border border-black/[0.08]">Premium</th>
-              </tr></thead>
-              <tbody>
-                {[
-                  { p: 'Venue / sala', b: '5-10€', s: '10-20€', pr: '20-40€' },
-                  { p: 'Catering (cena)', b: '25-40€', s: '45-70€', pr: '80-120€' },
-                  { p: 'DJ / música', b: '5-8€', s: '8-15€', pr: '15-30€' },
-                  { p: 'Fotografía', b: '—', s: '3-6€', pr: '8-15€' },
-                  { p: 'Decoración', b: '2-4€', s: '4-8€', pr: '10-20€' },
-                  { p: 'TOTAL/persona', b: '37-62€', s: '70-119€', pr: '133-225€' },
-                ].map((r, i) => (
-                  <tr key={i} style={{ background: r.p === 'TOTAL/persona' ? 'rgba(109,40,217,0.06)' : i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.02)' }}>
-                    <td className={`p-3 border border-black/[0.08] ${r.p === 'TOTAL/persona' ? 'font-bold' : 'font-medium'}`}>{r.p}</td>
-                    <td className="p-3 border border-black/[0.08] text-[#555]">{r.b}</td>
-                    <td className="p-3 border border-black/[0.08]" style={{ color: '#6D28D9' }}>{r.s}</td>
-                    <td className="p-3 border border-black/[0.08] text-[#555]">{r.pr}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <h2 className="text-2xl font-bold mt-10 mb-4">Cuánto cuesta cada cosa</h2>
+          <div className="mb-8">
+            <PreciosDj
+              filas={[
+                { que: 'Menú de empresa en Madrid, por persona', precio: MENU_EMPRESA.madrid },
+                { que: 'Menú de empresa en Barcelona, por persona', precio: MENU_EMPRESA.barcelona },
+                { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
+                { que: 'Disco móvil, el DJ con su equipo, 4 horas', precio: rangoDiscoMovil(4) },
+                { que: 'Camarero o personal de sala, por hora', precio: STAFF.rango },
+              ]}
+              fuentes={['menus', 'xpeak', 'disco', 'staff']}
+            />
           </div>
 
           <h2 className="text-2xl font-bold mt-10 mb-4">Checklist para organizar una fiesta de empresa</h2>

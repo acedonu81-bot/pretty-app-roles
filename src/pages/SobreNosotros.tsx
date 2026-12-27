@@ -7,12 +7,13 @@ import xpeakLogo from '@/assets/xpeak-logo.png';
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://xpeak.es/#organization",
   "name": "XPEAK",
   "url": "https://xpeak.es",
-  "logo": "https://xpeak.es/xpeak-icon-512.png",
+  "logo": "https://xpeak.es/favicon.png",
   "foundingDate": "2026",
   "foundingLocation": "España",
-  "description": "Plataforma profesional para el sector de eventos y entretenimiento en España. Conectamos DJs, fotógrafos, camareros, staff y coordinadores de eventos con salas, promotoras y particulares.",
+  "description": "Directorio de profesionales para cumpleaños, bodas, fiestas y eventos en España: DJs, magos, animadores, fotógrafos, catering y más, con trato directo.",
   "contactPoint": {
     "@type": "ContactPoint",
     "email": "info@xpeak.site",
@@ -20,13 +21,16 @@ const jsonLd = {
     "availableLanguage": "Spanish"
   },
   "sameAs": [
-    "https://www.instagram.com/xpeaksite"
+    "https://www.instagram.com/xpeaksite",
+    "https://www.tiktok.com/@xpeak30",
+    "https://www.linkedin.com/in/xpeak-site-79a8a3436/"
   ],
   "founder": {
     "@type": "Person",
+    "@id": "https://xpeak.es/autor/daniel#persona",
     "name": "Daniel",
     "jobTitle": "Fundador y CEO",
-    "worksFor": { "@type": "Organization", "name": "XPEAK" }
+    "url": "https://xpeak.es/autor/daniel"
   }
 };
 
@@ -34,8 +38,8 @@ const SobreNosotros = () => {
   return (
     <div className="min-h-screen flex flex-col overflow-hidden relative" style={{ background: '#FFFFFF' }}>
       <Helmet>
-        <title>Sobre Nosotros | XPEAK: Plataforma profesional de eventos en España</title>
-        <meta name="description" content="Conoce la historia y el equipo detrás de XPEAK. Fundada en 2026, conectamos más de 31 profesionales verificados del sector de eventos con organizadores en toda España." />
+        <title>Sobre XPEAK: directorio de profesionales para fiestas y eventos en España</title>
+        <meta name="description" content="XPEAK es un directorio de DJs, magos, animadores, fotógrafos y otros profesionales para cumpleaños, bodas, fiestas y eventos en España. Quiénes somos y cómo trabajamos." />
         <link rel="canonical" href="https://xpeak.es/sobre-nosotros" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
@@ -52,7 +56,7 @@ const SobreNosotros = () => {
             <h1 className="text-3xl font-black tracking-tight">
               Sobre <span className="text-gradient">XPEAK</span>
             </h1>
-            <p className="text-xs text-muted-foreground mt-1">La plataforma profesional de eventos en España</p>
+            <p className="text-xs text-muted-foreground mt-1">Directorio de profesionales para fiestas y eventos en España</p>
           </div>
         </div>
 
@@ -61,7 +65,7 @@ const SobreNosotros = () => {
           {/* Stats rápidas */}
           <div className="grid grid-cols-3 gap-3">
             {[
-              ['31+', 'Profesionales verificados'],
+              ['130+', 'Profesionales publicados'],
               ['2026', 'Año de fundación'],
               ['España', 'Mercado principal'],
             ].map(([val, label]) => (
@@ -79,10 +83,10 @@ const SobreNosotros = () => {
               XPEAK nació en 2026 de una frustración real con el sector de eventos en España: los profesionales más talentosos, DJs, fotógrafos, coordinadores, camareros, dependían de contactos informales, grupos de WhatsApp y llamadas de última hora para conseguir trabajo.
             </p>
             <p className="mb-3">
-              Los organizadores de eventos, por su parte, perdían horas buscando profesionales disponibles, sin poder comparar precios ni verificar experiencia. No existía una plataforma específica para el sector.
+              Los organizadores de eventos, por su parte, perdían horas buscando profesionales disponibles, sin poder comparar precios ni ver trabajos anteriores.
             </p>
             <p>
-              Decidimos construirla. XPEAK digitaliza el proceso completo: directorio verificado, Flash Booking para urgencias, contratos digitales y mensajería directa entre profesionales y clientes. Sin intermediarios.
+              Decidimos construirla. XPEAK reúne en un sitio el directorio con fotos y precios, las solicitudes, el chat directo entre cliente y profesional y un contrato digital opcional. Sin intermediarios.
             </p>
           </div>
 
@@ -98,7 +102,7 @@ const SobreNosotros = () => {
                 <p className="font-black text-[#111]">Daniel: Fundador y CEO</p>
                 <p className="text-xs mt-1 mb-2" style={{ color: '#374151' }}>Madrid, España</p>
                 <p style={{ color: '#374151' }}>
-                  Especialista en el sector de eventos y entretenimiento nocturno en España. Con experiencia directa en el ecosistema de salas, festivales y eventos privados, fundó XPEAK para resolver los problemas que él mismo vivió al intentar conectar talento con oportunidades en el sector.
+                  Especialista en el sector de eventos en España. Con experiencia directa en el ecosistema de salas, festivales y eventos privados, fundó XPEAK para resolver los problemas que él mismo vivió al intentar conectar talento con oportunidades en el sector.
                 </p>
                 <p className="mt-2" style={{ color: '#374151' }}>
                   Es el autor de todos los artículos del <Link to="/blog" style={{ color: '#8B6A00' }}>blog de XPEAK</Link>, donde publica guías de precios, contratos y tendencias del sector de eventos en España.
@@ -129,7 +133,7 @@ const SobreNosotros = () => {
                 ['Perfiles verificados', 'Bio, fotos, portfolio y tarifas públicas. Verificación a mano por el equipo de XPEAK: comprobamos su Instagram y que corresponde a esa persona.'],
                 ['Directorio profesional', 'Búsqueda por especialidad, ciudad y disponibilidad. Acceso público.'],
                 ['Flash Booking', 'Sistema de contratación urgente. Avisa al momento a los profesionales de la zona.'],
-                ['Contratos digitales', 'Generación automática de contratos con validez legal en España.'],
+                ['Contrato digital opcional', 'Para dejar por escrito el precio, el horario y las condiciones de cancelación.'],
                 ['Mensajería directa', 'Sin intermediarios. Profesional y cliente se comunican directamente.'],
               ].map(([title, desc]) => (
                 <li key={title} className="flex items-start gap-3">
@@ -144,7 +148,7 @@ const SobreNosotros = () => {
           <div className="glass-panel p-6 md:p-8" style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
             <h2 className="text-lg font-black mb-3" style={{ color: '#111' }}>Cobertura geográfica</h2>
             <p className="mb-3">
-              XPEAK opera actualmente en toda España, con mayor concentración de profesionales en Madrid, Barcelona, Valencia, Sevilla, Bilbao e Ibiza.
+              XPEAK está abierto a toda España. Hoy la mayoría de los profesionales están en Madrid, y después en Barcelona, Alicante y Sevilla. En otras ciudades hay menos, y el directorio enseña los que hay.
             </p>
             <p>
               El plan de expansión incluye Portugal y el sur de Francia en 2027, aprovechando la demanda de eventos internacionales y festivales europeos.
@@ -157,7 +161,7 @@ const SobreNosotros = () => {
             <ul className="space-y-2">
               {[
                 'Verificación manual de cada perfil profesional antes de publicarlo.',
-                'Contratos con validez legal bajo legislación española.',
+                'XPEAK no cobra comisión sobre el precio: lo que pactas se lo pagas directamente al profesional.',
                 'Política de privacidad conforme al RGPD europeo.',
                 'Datos almacenados en servidores europeos (Supabase EU-West).',
               ].map(item => (

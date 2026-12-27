@@ -1,4 +1,6 @@
 import { Helmet } from 'react-helmet-async';
+import PreciosDj from '@/components/PreciosDj';
+import { CONSUEGRA, TUREGANO, discoMovilTexto, rangoDiscoMovil } from '@/data/preciosDjFuentes';
 import CtaProfesional from '@/components/CtaProfesional';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
@@ -14,7 +16,7 @@ const jsonLd = {
   "author": { "@type": "Person", "name": "Daniel" },
   "publisher": { "@type": "Organization", "name": "XPEAK", "url": "https://xpeak.es" },
   "datePublished": "2026-06-10",
-  "dateModified": "2026-06-10",
+  "dateModified": "2026-12-26",
   "url": "https://xpeak.es/blog/disco-movil-verbenas-fiestas-pueblo"
 };
 
@@ -22,9 +24,9 @@ const faqStructured = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: '¿Cuánto cuesta una disco móvil para una verbena?', acceptedAnswer: { '@type': 'Answer', text: 'El precio orientativo de una disco móvil para verbena va de 400€ a 1.200€ según la duración: unos 400€-700€ por 4 horas con equipo básico, 600€-900€ por 6 horas con equipo completo y 800€-1.200€ por una noche completa de 8 horas. Para dos días de fiestas de pueblo el rango sube a 1.200€-2.000€.' } },
-    { '@type': 'Question', name: '¿Qué es mejor para una fiesta de pueblo, disco móvil u orquesta?', acceptedAnswer: { '@type': 'Answer', text: 'La disco móvil (400€-1.200€) es más económica, tiene repertorio ilimitado de cualquier estilo, incluye sonido y luces y se monta en 2-3 horas: ideal para verbenas modernas. La orquesta (2.000€-8.000€) tiene repertorio fijo, necesita técnico aparte y encaja mejor en verbenas clásicas con público de 50 años en adelante.' } },
-    { '@type': 'Question', name: '¿Qué incluye una disco móvil para verbena?', acceptedAnswer: { '@type': 'Answer', text: 'Incluye DJ profesional con experiencia en eventos populares, sistema de sonido (altavoces, amplificadores, subwoofer), iluminación LED de colores y efectos, máquina de humo o cañón de CO₂, mesa de mezclas, cabina completa y montaje y desmontaje, con repertorio adaptable a pop español, flamenco fusión, electrónica, reggaetón y clásicos.' } },
+    { '@type': 'Question', name: '¿Cuánto cuesta una disco móvil para una verbena?', acceptedAnswer: { '@type': 'Answer', text: `Depende del tamaño del montaje. En las fiestas de Turégano (Segovia) de 2024, el ayuntamiento pagó ${TUREGANO.discoMovil} por una disco móvil y entre ${TUREGANO.macroDisco.replace('-', ' y ')} por una macro disco, sin IVA. Para una verbena pequeña, ${discoMovilTexto(6)}.` } },
+    { '@type': 'Question', name: '¿Qué es mejor para una fiesta de pueblo, disco móvil u orquesta?', acceptedAnswer: { '@type': 'Answer', text: `Por precio, la disco móvil. En Turégano, en 2024, la disco móvil costó ${TUREGANO.discoMovil} y la orquesta más cara ${TUREGANO.orquesta}, sin IVA. La orquesta es un espectáculo con músicos en directo y gusta mucho al público mayor. También se pueden juntar: ese año, otra orquesta con disco móvil después costó ${TUREGANO.orquestaConDisco}.` } },
+    { '@type': 'Question', name: '¿Qué incluye una disco móvil para verbena?', acceptedAnswer: { '@type': 'Answer', text: 'Lo normal es el DJ, el sonido, las luces y el montaje. El humo, el CO₂, la pantalla o el escenario dependen de cada empresa. Pide que lo pongan por escrito, junto con la potencia del equipo.' } },
   ],
 };
 
@@ -44,10 +46,10 @@ export default function BlogDiscoMovilVerbenas() {
           <article className="mt-6">
             <span style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.2)', borderRadius: 6, padding: '3px 10px', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1 }}>Disco Móvil · Verbenas</span>
             <h1 className="text-3xl font-black mt-4 mb-4 leading-tight">Fiestas de pueblo y verbenas: cómo contratar disco móvil y orquesta en 2026</h1>
-            <p style={{ color: '#444', fontSize: '0.85rem' }}>Por Daniel · XPEAK · 10 junio 2026</p>
+            <p style={{ color: '#444', fontSize: '0.85rem' }}>Por Daniel · XPEAK · 26 diciembre 2026</p>
 
             <p className="mt-6 mb-4" style={{ color: '#222', lineHeight: 1.8 }}>
-              Las fiestas de pueblo y verbenas de verano son uno de los eventos más demandados en España de junio a septiembre. Si eres el encargado de organizar la música, esta guía te explica todo sobre <strong style={{ color: '#111' }}>disco móvil para verbenas</strong>: qué incluye, cuánto cuesta y si es mejor opción que una orquesta.
+              Las fiestas de pueblo y verbenas de verano llenan los pueblos de España de junio a septiembre. Si eres el encargado de organizar la música, esta guía te explica todo sobre <strong style={{ color: '#111' }}>disco móvil para verbenas</strong>: qué incluye, cuánto cuesta y si es mejor opción que una orquesta.
             </p>
 
             <h2 className="text-xl font-black mt-8 mb-3">Disco móvil vs orquesta para fiestas de pueblo</h2>
@@ -61,10 +63,10 @@ export default function BlogDiscoMovilVerbenas() {
               </thead>
               <tbody>
                 {[
-                  ['Precio orientativo', '400€-1.200€', '2.000€-8.000€'],
+                  ['Turégano, fiestas de 2024 (sin IVA)', TUREGANO.discoMovil, `${TUREGANO.orquesta}; otra, con disco móvil después, ${TUREGANO.orquestaConDisco}`],
                   ['Repertorio', 'Ilimitado (cualquier estilo)', 'Fijo o semifijo'],
-                  ['Equipo', 'Incluido (sonido + luces)', 'Necesita técnico aparte'],
-                  ['Montaje', '2-3 horas', '4-6 horas'],
+                  ['Equipo', 'Suele traer sonido y luces', 'Pregunta si trae sonido y escenario'],
+                  ['Montaje', 'Más rápido', 'Más largo: escenario y pruebas'],
                   ['Ideal para', 'Verbenas modernas, bodas, comuniones', 'Verbenas clásicas, público 50+'],
                   ['Contratación urgente', 'Flash Booking disponible', 'Requiere más antelación'],
                 ].map(([concepto, disco, orq]) => (
@@ -77,7 +79,7 @@ export default function BlogDiscoMovilVerbenas() {
               </tbody>
             </table>
 
-            <h2 className="text-xl font-black mt-8 mb-3">Qué incluye una disco móvil para verbena</h2>
+            <h2 className="text-xl font-black mt-8 mb-3">Qué suele incluir una disco móvil para verbena</h2>
             <ul style={{ color: '#222', lineHeight: 2, paddingLeft: '1.2rem' }}>
               <li>DJ profesional con experiencia en eventos populares</li>
               <li>Sistema de sonido (altavoces, amplificadores, subwoofer)</li>
@@ -88,33 +90,20 @@ export default function BlogDiscoMovilVerbenas() {
               <li>Repertorio adaptable: pop español, flamenco fusión, electrónica, reggaetón, clásicos</li>
             </ul>
 
-            <h2 className="text-xl font-black mt-8 mb-3">Precios de disco móvil para verbenas por duración</h2>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem', marginBottom: '0.5rem' }}>
-              <thead>
-                <tr style={{ borderBottom: '1px solid #777' }}>
-                  <th style={{ textAlign: 'left', padding: '8px 0', color: '#8B6A00' }}>Duración</th>
-                  <th style={{ textAlign: 'left', padding: '8px 0', color: '#8B6A00' }}>Precio orient.</th>
-                  <th style={{ textAlign: 'left', padding: '8px 0', color: '#8B6A00' }}>Incluye</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  ['4 horas', '400€-700€', 'Equipo básico, luces LED'],
-                  ['6 horas', '600€-900€', 'Equipo completo, máquina humo'],
-                  ['8 horas (noche completa)', '800€-1.200€', 'Equipo premium, efectos especiales'],
-                  ['2 días (fiestas pueblo)', '1.200€-2.000€', 'Equipo completo + 2 actuaciones'],
-                ].map(([dur, precio, incl]) => (
-                  <tr key={dur} style={{ borderBottom: '1px solid rgba(0,0,0,0.05)' }}>
-                    <td style={{ padding: '10px 0', fontWeight: 700 }}>{dur}</td>
-                    <td style={{ padding: '10px 0', color: '#8B6A00', fontWeight: 700 }}>{precio}</td>
-                    <td style={{ padding: '10px 0', color: '#333' }}>{incl}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p style={{ color: '#333', fontSize: '0.8rem', marginBottom: '1.5rem' }}>* Precios orientativos para España. Pueden variar según zona geográfica, distancia y temporada.</p>
+            <h2 className="text-xl font-black mt-8 mb-3">Cuánto cuesta una disco móvil para una verbena</h2>
+            <PreciosDj
+              filas={[
+                { que: 'Disco móvil, 4 horas', precio: rangoDiscoMovil(4) },
+                { que: 'Disco móvil, 6 horas', precio: rangoDiscoMovil(6) },
+                { que: 'Disco móvil con DJ animador (Turégano)', precio: TUREGANO.discoMovil },
+                { que: 'Macro disco (Turégano)', precio: TUREGANO.macroDisco },
+                { que: 'Disco móvil, 5 días de ferias (Consuegra)', precio: CONSUEGRA.precio },
+                { que: 'Orquesta grande de Galicia, por actuación', precio: '7.000-35.000 €' },
+              ]}
+              fuentes={['disco', 'pueblos', 'galicia']}
+            />
 
-            <h2 className="text-xl font-black mt-8 mb-3">Ciudades con más demanda de disco móvil para verbenas</h2>
+            <h2 className="text-xl font-black mt-8 mb-3">Disco móvil en tu ciudad</h2>
             <div className="flex flex-wrap gap-2 mb-6">
               {[
                 { c: 'Disco móvil Madrid', h: '/contratar-disco-movil/madrid' },

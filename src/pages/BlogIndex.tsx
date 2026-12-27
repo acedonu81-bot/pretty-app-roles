@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { useState } from 'react';
+import { useNavigationType } from 'react-router-dom';
 import CtaProfesional from '@/components/CtaProfesional';
 import FooterPublic from '@/components/FooterPublic';
 import BlogEmailCapture from '@/components/BlogEmailCapture';
@@ -42,8 +43,13 @@ const ALL_TAGS = ['Todos', ...Array.from(new Set(POSTS.map(p => p.tag)))];
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }] };
 const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Blog XPEAK: Guías para eventos en España', url: 'https://xpeak.es/blog', numberOfItems: POSTS.length, itemListElement: POSTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://xpeak.es${p.slug}`, name: p.title })) };
 
+// Al volver de un artículo se conserva el tema elegido: si no, su tarjeta no estaría en la lista.
+let ultimoTema = 'Todos';
+
 export default function BlogIndex() {
-  const [activeTag, setActiveTag] = useState('Todos');
+  const volviendo = useNavigationType() === 'POP';
+  const [activeTag, setActiveTag] = useState(volviendo ? ultimoTema : 'Todos');
+  ultimoTema = activeTag;
   const filtered = activeTag === 'Todos' ? POSTS : POSTS.filter(p => p.tag === activeTag);
 
   return (
@@ -98,7 +104,7 @@ export default function BlogIndex() {
                 { href: '/blog/comuniones-guia-completa', label: 'Comuniones', desc: '6 guías' },
                 { href: '/blog/staff-para-eventos', label: 'Staff', desc: '9 guías' },
               ].map(hub => (
-                <a key={hub.href} href={hub.href}
+                <a key={hub.href} href={hub.href} data-articulo
                   className="flex items-center gap-3 p-3 rounded-xl transition-all hover:scale-[1.02]"
                   style={{ background: 'rgba(212,175,55,0.05)', border: '1px solid rgba(212,175,55,0.15)', textDecoration: 'none' }}>
                   <div>
@@ -130,7 +136,7 @@ export default function BlogIndex() {
           {/* Posts */}
           <div className="flex flex-col gap-3">
             {filtered.map(post => (
-              <a key={post.slug} href={post.slug}
+              <a key={post.slug} href={post.slug} data-articulo
                 className="group block p-5 rounded-xl transition-all hover:scale-[1.005]"
                 style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.08)', boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
                 <div className="flex items-center justify-between mb-2">
@@ -139,7 +145,7 @@ export default function BlogIndex() {
                     {post.tag}
                   </span>
                 </div>
-                <h2 className="text-sm font-bold mb-1.5 leading-snug transition-colors" style={{ color: '#161412' }}>{post.title}</h2>
+                <h2 data-articulo-titulo className="text-sm font-bold mb-1.5 leading-snug transition-colors" style={{ color: '#161412' }}>{post.title}</h2>
                 <p className="text-sm leading-relaxed" style={{ color: '#555' }}>{post.desc}</p>
               </a>
             ))}

@@ -5,7 +5,7 @@ import FooterPublic from '@/components/FooterPublic';
 import SiguenosRedes from '@/components/concurso/SiguenosRedes';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
-import { estadoInscripcionMadrid, ABRE_CONCURSO as ABRE, CIERRA_CONCURSO as CIERRA } from '@/lib/concursoMadrid';
+import { estadoInscripcionMadrid, ABRE_CONCURSO as ABRE, CIERRA_CONCURSO as CIERRA, GANADOR_CONCURSO, concursoTerminado } from '@/lib/concursoMadrid';
 import { leerEnlaceSoundcloud } from '@/lib/soundcloudEnlace';
 import { inscribirSesion } from '@/lib/concursoInscripcion';
 
@@ -22,8 +22,9 @@ const PATH = '/concurso-dj-madrid';
 const ASPIRANTES = '/concurso-dj-madrid/aspirantes';
 const URL = `https://xpeak.es${PATH}`;
 const CONCURSO = 'dj-madrid-2026';
-const TITLE = 'Concurso DJ Madrid 2026: sube tu sesión y gana unos cascos | XPEAK';
-const DESC = 'Primer concurso DJ de XPEAK en Madrid. Del 13 de octubre al 2 de noviembre de 2026: sube tu sesión de SoundCloud, los me gusta eligen 3 finalistas y el jurado decide. El ganador se lleva unos Pioneer DJ HDJ-X5.';
+const TERMINADO = concursoTerminado();
+const TITLE = TERMINADO ? 'Concurso DJ Madrid 2026: ganador y bases | XPEAK' : 'Concurso DJ Madrid 2026: sube tu sesión y gana unos cascos | XPEAK';
+const DESC = TERMINADO ? `Primer concurso DJ de XPEAK en Madrid, ya terminado. Lo ganó ${GANADOR_CONCURSO.nombre} en noviembre de 2026. Cómo se votó, las bases y las sesiones que participaron.` : 'Primer concurso DJ de XPEAK en Madrid. Del 13 de octubre al 2 de noviembre de 2026: sube tu sesión de SoundCloud, los me gusta eligen 3 finalistas y el jurado decide. El ganador se lleva unos Pioneer DJ HDJ-X5.';
 
 // Fechas en hora de Madrid (CEST hasta el 25 oct, CET después).
 
@@ -35,7 +36,7 @@ const CREAM = '#FBF3DD';
 const MUTED = '#4b5563';
 
 const PASOS = [
-  { t: 'Completa tu perfil de DJ', d: 'Gratis. Con foto, bio y tu ciudad de la Comunidad de Madrid: sin perfil completo no se puede entrar al concurso.' },
+  { t: 'Completa tu perfil de DJ', d: 'Con foto, bio y tu ciudad de la Comunidad de Madrid: sin perfil completo no se puede entrar al concurso.' },
   { t: 'Pega tu sesión de SoundCloud', d: 'Una mezcla tuya de entre 30 y 80 minutos, publicada en abierto. La revisamos y la publicamos aquí.' },
   { t: 'Consigue me gusta', d: 'Comparte tu sesión. Las 3 con más me gusta pasan a la final y el jurado elige al ganador.' },
 ];
@@ -63,7 +64,7 @@ const RESUMEN_BASES = [
 ];
 
 const FAQ = [
-  { q: '¿Cuánto cuesta participar?', a: 'Nada. La inscripción es gratis y el perfil de DJ en XPEAK también.' },
+  { q: '¿Cuánto cuesta participar?', a: 'Nada. La inscripción en el concurso no se paga.' },
   { q: '¿Quién puede participar?', a: 'DJs mayores de 18 años con perfil en XPEAK y residencia en la Comunidad de Madrid. Una sesión por persona. Al ganador le pedimos un documento que lo acredite antes de enviarle el premio.' },
   { q: '¿Por qué SoundCloud?', a: 'Porque casi todos los DJs ya suben ahí sus sesiones y se puede escuchar sin salir de XPEAK. El enlace tiene que ser a una sesión concreta y pública.' },
   { q: '¿Cómo se elige al ganador?', a: 'En dos fases. Los me gusta de esta página eligen a los 3 finalistas y, entre ellos, el jurado decide quién gana con los criterios de esta página.' },
@@ -147,7 +148,9 @@ function Inscripcion() {
         <p style={{ color: MUTED }}>
           {ahora < ABRE
             ? 'Mientras tanto, crea tu perfil de DJ con foto y bio y deja tu sesión preparada en SoundCloud.'
-            : 'Estamos revisando los votos y el jurado escucha a los 3 finalistas. Anunciamos al ganador el 9 de noviembre.'}
+            : TERMINADO
+              ? `El ganador de esta edición fue ${GANADOR_CONCURSO.nombre}.`
+              : 'Estamos revisando los votos y el jurado escucha a los 3 finalistas. Anunciamos al ganador el 9 de noviembre.'}
         </p>
         {ahora < ABRE && !user && (
           <a href={REGISTRO} className="inline-block mt-5 px-5 py-3 rounded-xl font-bold" style={{ background: `linear-gradient(90deg,${GOLD},#B8941E)`, color: '#111' }}>
@@ -162,7 +165,7 @@ function Inscripcion() {
     return (
       <div className={caja} style={cajaStyle}>
         <p className="text-lg font-bold mb-2">Para inscribirte necesitas un perfil de DJ en XPEAK</p>
-        <p className="mb-5" style={{ color: MUTED }}>Es gratis. Completa tu perfil con foto, bio y tu ciudad y vuelve aquí para pegar tu sesión.</p>
+        <p className="mb-5" style={{ color: MUTED }}>Completa tu perfil con foto, bio y tu ciudad y vuelve aquí para pegar tu sesión.</p>
         <div className="flex flex-wrap gap-3">
           <a href={REGISTRO} className="px-5 py-3 rounded-xl font-bold" style={{ background: `linear-gradient(90deg,${GOLD},#B8941E)`, color: '#111' }}>
             Crear mi perfil de DJ
@@ -314,7 +317,7 @@ export default function ConcursoDJMadrid() {
     location: { '@type': 'VirtualLocation', url: URL },
     image: ['https://xpeak.es/concurso/cascos-hdj-x5.webp'],
     organizer: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    offers: { '@type': 'Offer', url: URL, price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock', validFrom: '2026-10-13T00:00:00+02:00' },
+    ...(TERMINADO ? {} : { offers: { '@type': 'Offer', url: URL, price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock', validFrom: '2026-10-13T00:00:00+02:00' } }),
   };
   const breadcrumb = {
     '@context': 'https://schema.org',
@@ -332,7 +335,7 @@ export default function ConcursoDJMadrid() {
         <meta name="description" content={DESC} />
         <link rel="canonical" href={URL} />
         <meta property="og:title" content="Concurso DJ XPEAK Madrid 2026" />
-        <meta property="og:description" content="Sube tu sesión de SoundCloud: los me gusta eligen 3 finalistas, el jurado decide y el ganador se lleva unos Pioneer DJ HDJ-X5. Del 13 de octubre al 2 de noviembre." />
+        <meta property="og:description" content={DESC} />
         <meta property="og:url" content={URL} />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
@@ -353,9 +356,9 @@ export default function ConcursoDJMadrid() {
             <a href={ASPIRANTES} className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold" style={{ border: `1px solid ${GOLD}`, color: GOLD_TEXT }}>
               Aspirantes
             </a>
-            <a href="#inscripcion" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold" style={{ background: `linear-gradient(90deg,${GOLD},#B8941E)`, color: '#111' }}>
+            {!TERMINADO && <a href="#inscripcion" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold" style={{ background: `linear-gradient(90deg,${GOLD},#B8941E)`, color: '#111' }}>
               Inscribirme
-            </a>
+            </a>}
           </div>
         </nav>
 
@@ -364,17 +367,19 @@ export default function ConcursoDJMadrid() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: GOLD_TEXT }}>Primera edición · Madrid · 2026</p>
             <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-4">Concurso DJ XPEAK Madrid</h1>
             <p className="text-lg sm:text-xl leading-relaxed max-w-3xl mb-6" style={{ color: '#222' }}>
-              Sube tu mejor sesión de SoundCloud. Los me gusta eligen a los <strong>3 finalistas</strong>, el jurado decide y el ganador se lleva <strong>unos Pioneer DJ HDJ-X5</strong> y sale destacado en XPEAK.
+              {TERMINADO
+                ? <>El concurso ha terminado. Lo ganó <a href={GANADOR_CONCURSO.ficha} className="font-black underline">{GANADOR_CONCURSO.nombre}</a>, elegido por el jurado entre las 3 sesiones con más me gusta. Se llevó unos Pioneer DJ HDJ-X5.</>
+                : <>Sube tu mejor sesión de SoundCloud. Los me gusta eligen a los <strong>3 finalistas</strong>, el jurado decide y el ganador se lleva <strong>unos Pioneer DJ HDJ-X5</strong> y sale destacado en XPEAK.</>}
             </p>
             <div className="flex flex-wrap gap-3 text-sm font-semibold">
-              <span className="rounded-full px-4 py-2 bg-white" style={{ border: `1px solid ${GOLD}55` }}>Inscripción gratis</span>
+              <span className="rounded-full px-4 py-2 bg-white" style={{ border: `1px solid ${GOLD}55` }}>{TERMINADO ? 'Concurso terminado' : 'Inscripción gratis'}</span>
               <span className="rounded-full px-4 py-2 bg-white" style={{ border: `1px solid ${GOLD}55` }}>Del 13 de octubre al 2 de noviembre</span>
               <span className="rounded-full px-4 py-2 bg-white" style={{ border: `1px solid ${GOLD}55` }}>Me gusta + jurado</span>
             </div>
           </section>
 
           <section className="mb-12">
-            <h2 className="text-2xl sm:text-3xl font-black mb-6">Cómo participar</h2>
+            <h2 className="text-2xl sm:text-3xl font-black mb-6">{TERMINADO ? 'Cómo se participaba' : 'Cómo participar'}</h2>
             <ol className="grid gap-4 md:grid-cols-3">
               {PASOS.map((p, i) => (
                 <li key={p.t} className="rounded-2xl p-5 border bg-white" style={{ borderColor: '#eee' }}>
@@ -457,7 +462,7 @@ export default function ConcursoDJMadrid() {
           <section id="participantes" className="mb-12 scroll-mt-6">
             <a href={ASPIRANTES} className="block rounded-3xl p-6 sm:p-8 transition-transform hover:scale-[1.01]" style={{ background: CREAM, border: `1px solid ${GOLD}66` }}>
               <p className="text-2xl sm:text-3xl font-black mb-2">Aspirantes</p>
-              <p className="mb-5" style={{ color: MUTED }}>Escucha las sesiones subidas y vota a tus favoritas. Puede votar cualquier usuario de XPEAK.</p>
+              <p className="mb-5" style={{ color: MUTED }}>{TERMINADO ? 'Escucha las sesiones que participaron. La votación está cerrada.' : 'Escucha las sesiones subidas y vota a tus favoritas. Puede votar cualquier usuario de XPEAK.'}</p>
               <span className="inline-block px-5 py-3 rounded-xl font-bold" style={{ background: `linear-gradient(90deg,${GOLD},#B8941E)`, color: '#111' }}>Ver aspirantes</span>
             </a>
           </section>

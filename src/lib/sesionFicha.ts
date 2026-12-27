@@ -23,7 +23,18 @@ function seOye(u: string): boolean {
   return PLATAFORMAS.some(d => x.hostname === d || x.hostname.endsWith(`.${d}`)) || esArchivoSubido(u);
 }
 
-export function sesionDeFicha(sesiones: string[] | null | undefined, antigua: string | null | undefined): string | null {
+// El mismo archivo puede estar guardado con un dominio u otro: cuenta la ruta.
+const clave = (u: string) => (esArchivoSubido(u) ? leer(u)!.pathname : u);
+
+/**
+ * `elegida` es la que el DJ marca en su panel (sesion_tarjeta_url, 25 dic 2026).
+ * Solo vale si sigue entre sus sesiones: si la borra, se vuelve a la más nueva.
+ */
+export function sesionDeFicha(
+  sesiones: string[] | null | undefined, antigua: string | null | undefined, elegida?: string | null,
+): string | null {
   // La más nueva: las altas se añaden al final. El enlace antiguo, solo si no hay otra.
-  return [antigua, ...(sesiones ?? [])].filter((u): u is string => !!u && seOye(u)).pop() ?? null;
+  const seOyen = [antigua, ...(sesiones ?? [])].filter((u): u is string => !!u && seOye(u));
+  const marcada = elegida ? seOyen.find(u => clave(u) === clave(elegida)) : undefined;
+  return marcada ?? seOyen.pop() ?? null;
 }

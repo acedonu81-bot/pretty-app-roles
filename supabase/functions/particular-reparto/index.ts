@@ -19,6 +19,7 @@ interface EnCola {
   professional_user_id: string; professional_name: string | null; professional_role: string | null;
   tipo: 'diferido' | 'suplente'; orden: number; enviar_en: string | null; escaparate: boolean;
   fila: Record<string, unknown>;
+  tope?: number;
 }
 interface Fila {
   id: string; created_by: string; event_date: string | null; professional_user_id: string | null;
@@ -109,6 +110,7 @@ async function procesar(admin: any, url: string, key: string, filas: Fila[], col
     // contarlos, se metían además suplentes y la solicitud pasaba de 5.
     diferidosPendientes: diferidos.filter(c => !c.escaparate).length,
     quedanSuplentes: suplentes.length,
+    tope: suplentes[0]?.tope,
   });
   if ('motivo' in r) {
     // Sin más relevos posibles (contestó, cerrada o pasadas 48 h): la cola sobra.

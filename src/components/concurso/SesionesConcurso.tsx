@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
-import { concursoActivo } from '@/lib/concursoMadrid';
+import { GANADOR_CONCURSO_ID, concursoActivo, concursoTerminado } from '@/lib/concursoMadrid';
 import LikeButton from '@/components/LikeButton';
 import { Pencil, Play } from 'lucide-react';
 import { useReproductorConcurso } from '@/components/concurso/ReproductorConcurso';
@@ -334,6 +334,7 @@ export default function SesionesConcurso({ volverA }: { volverA: string }) {
   if (lista === null) return <p style={{ color: HZ.inkSoft, fontFamily: HZ.body }}>Cargando sesiones…</p>;
 
   const activo = concursoActivo();
+  const terminado = concursoTerminado();
   // Puesto por me gusta, de más a menos (empate: quien se inscribió antes).
   // Las tarjetas NO se reordenan en el DOM: mover un iframe lo recarga y
   // cortaría la sesión que alguien esté escuchando. Se colocan con CSS order.
@@ -356,14 +357,14 @@ export default function SesionesConcurso({ volverA }: { volverA: string }) {
         <p className="text-lg" style={{ color: HZ.ink, fontFamily: HZ.display, fontWeight: 800 }}>
           {lista.length === 1 ? '1 sesión publicada' : `${lista.length} sesiones publicadas`}
           <span className="block text-sm mt-0.5" style={{ color: HZ.inkSoft, fontFamily: HZ.body, fontWeight: 600 }}>
-            Cada persona tiene 3 votos. Cuando pones los tres, ya no se pueden cambiar.
+            {terminado ? 'Ordenadas por los me gusta que recibieron.' : 'Cada persona tiene 3 votos. Cuando pones los tres, ya no se pueden cambiar.'}
           </span>
         </p>
-        <div className="flex items-center gap-2 flex-wrap text-xs">
+        {!terminado && <div className="flex items-center gap-2 flex-wrap text-xs">
           <span className="px-3 py-1.5 rounded-full" style={pastilla(TONES.sun.card, TONES.sun.stroke, TONES.sun.rgb)}>Top 3: a la final</span>
           <span className="px-3 py-1.5 rounded-full" style={pastilla(TONES.leaf.card, TONES.leaf.stroke, TONES.leaf.rgb)}>Publicada</span>
           <span className="px-3 py-1.5 rounded-full" style={pastilla(TONES.sky.card, TONES.sky.stroke, TONES.sky.rgb)}>En revisión</span>
-        </div>
+        </div>}
       </div>
 
       {propia && (
@@ -434,7 +435,7 @@ export default function SesionesConcurso({ volverA }: { volverA: string }) {
                       {p.zone && <p className="text-sm" style={{ color: tono.stroke, fontFamily: HZ.body, fontWeight: 700 }}>{p.zone}</p>}
                       <span className="inline-block mt-1.5 text-[0.75rem] px-2.5 py-1 rounded-full whitespace-nowrap"
                         style={enFinal ? pastilla('#FFF7DB', TONES.sun.stroke, TONES.sun.rgb) : pastilla(TONES.leaf.card, TONES.leaf.stroke, TONES.leaf.rgb)}>
-                        {enFinal ? 'Ahora en la final' : 'Publicada'}
+                        {!enFinal ? (terminado ? 'Participante' : 'Publicada') : !terminado ? 'Ahora en la final' : p.user_id === GANADOR_CONCURSO_ID ? 'Ganador' : 'Finalista'}
                       </span>
                     </div>
                   </a>

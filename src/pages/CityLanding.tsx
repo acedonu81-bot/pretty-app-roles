@@ -34,7 +34,6 @@ const gateNoPhoto = <T extends { photo_url: string | null }>(rows: T[]): T[] =>
 
 // Fecha de última modificación (congelada al renderizar; en prerender = build).
 // Señal de frescura para motores generativos, que penalizan contenido stale.
-const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
 export interface Prof { id: string; display_name: string; photo_url: string | null; bio: string | null; city: string | null; role: string; score: number; slug: string; is_verified: boolean; tier?: string | null; f3dUrl?: string | null; f3dFoto?: string | null; f3dOff?: boolean | null; precioHora?: number | null; estilos?: string[] | null; sesion?: string | null; ref?: string | null; }
 
@@ -102,7 +101,7 @@ export function useCityProfessionals(ciudad: string, categorySlug: string, deReg
 
     supabase
       .from('profiles')
-      .select('user_id,display_name,photo_url,directorio_ok,bio,zone,city_ref,role,roles,score,is_verified,audio_embed_url,audio_session_urls,portfolio_urls,created_at,hourly_rate,genres,subscription_tier,ficha3d_url,ficha3d_foto,ficha3d_off')
+      .select('user_id,display_name,photo_url,directorio_ok,bio,zone,city_ref,role,roles,score,is_verified,audio_embed_url,audio_session_urls,sesion_tarjeta_url,portfolio_urls,created_at,hourly_rate,genres,subscription_tier,ficha3d_url,ficha3d_foto,ficha3d_off')
       .or(roleFilter)
       // Un empresario puede tener 'mago' en `roles` (segundo oficio marcado
       // por error o dato legacy) y coincidir con roleFilter via roles.cs — se
@@ -147,7 +146,7 @@ export function useCityProfessionals(ciudad: string, categorySlug: string, deReg
           // No hay en esta ciudad — cargar sugerencias nacionales
           supabase
             .from('profiles')
-            .select('user_id,display_name,photo_url,directorio_ok,bio,zone,role,roles,score,is_verified,audio_embed_url,audio_session_urls,portfolio_urls,created_at,subscription_tier,ficha3d_url,ficha3d_foto,ficha3d_off')
+            .select('user_id,display_name,photo_url,directorio_ok,bio,zone,role,roles,score,is_verified,audio_embed_url,audio_session_urls,sesion_tarjeta_url,portfolio_urls,created_at,subscription_tier,ficha3d_url,ficha3d_foto,ficha3d_off')
             .or(roleFilter)
             .neq('role', 'empresario')
             .or('is_public.is.null,is_public.eq.true')
@@ -363,7 +362,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
       { q: c === 'Ibiza' ? '¿Puedo contratar DJ para una fiesta en villa de Ibiza?' : `¿Cómo funciona el Flash Booking en ${c}?`,
         a: c === 'Ibiza'
           ? 'Sí. XPEAK tiene DJs especializados en eventos privados en villa: conocen la normativa de ruido de Ibiza, trabajan con equipo silencioso o indoor y tienen experiencia con grupos internacionales. Puedes publicar tu oferta de villa y recibir candidaturas de DJs de la zona.'
-          : `Publica una oferta urgente y recibe respuestas de DJs disponibles en ${c} en menos de 60 minutos. Ideal para sustituciones de última hora.` },
+          : `Publica una oferta urgente y avisamos al momento a los DJs de ${c}. Ideal para sustituciones de última hora.` },
       ...(c === 'Ibiza' ? [{ q: '¿Con cuánta antelación hay que contratar DJ en Ibiza en temporada?', a: 'En temporada alta (junio-septiembre) los mejores DJs de Ibiza se agotan con 2-4 semanas de antelación. Si tu evento es en julio o agosto, reserva con al menos 1 mes. Para urgencias, el Flash Booking de XPEAK avisa al momento a los profesionales de tu zona.' }] : []),
     ],
   },
@@ -372,7 +371,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
     keyword: 'Camareros',
     unidad: '/hora',
     desc: (c) => {
-      if (c === 'Ibiza') return 'Camareros temporada Ibiza: personal extra hostelería Ibiza para villas, yates y pool parties. Contratación por horas, por noches o por temporada. Flash Booking en <1h.';
+      if (c === 'Ibiza') return 'Camareros temporada Ibiza: personal extra hostelería Ibiza para villas, yates y pool parties. Contratación por horas, por noches o por temporada. Con Flash Booking para urgencias.';
       if (c === 'Palma') return 'Camareros temporada Mallorca: personal extra para villas, fincas y resorts. Por horas o por temporada. Flash Booking disponible.';
       return `Camareros profesionales en ${c} para bodas, eventos de empresa y fiestas privadas. Flash Booking para urgencias. Contrato digital automático.`;
     },
@@ -808,6 +807,7 @@ const descCompleta = (ciudad: string) => esMadrid(ciudad)
   ? 'DJs y discos móviles de Madrid con foto, precio por hora y las sesiones que suben ellos mismos. Para cumpleaños, fiestas, bodas y empresas. Pedirlo es gratis.'
   : `DJs en ${ciudad} con su precio por hora, estilos y fotos. Pide presupuesto para ${paraQue(ciudad)}.`;
 
+const esRegion = (lugar: string) => lugar === 'Andalucía' || lugar === 'Galicia';
 function faqsCompletas(ciudad: string, st: EstadPrecio | null, ambito = ciudad) {
   return [
     {
@@ -831,16 +831,16 @@ function faqsCompletas(ciudad: string, st: EstadPrecio | null, ambito = ciudad) 
       a: 'Para bodas y sábados de mayo a octubre, cuanto antes: los DJs más pedidos se llenan con meses. Para un cumpleaños o una fiesta entre semana suele bastar con una o dos semanas. Si es para ya, pídelo por XPEAK y se avisa al momento a los DJs de la zona.',
     },
     {
-      q: ciudad === 'Andalucía' ? '¿Los DJs se desplazan a otras provincias de Andalucía?' : `¿Los DJs se desplazan fuera de ${ciudad} capital?`,
+      q: esRegion(ciudad) ? `¿Los DJs se desplazan a otras provincias de ${ciudad}?` : `¿Los DJs se desplazan fuera de ${ciudad}${ciudad === 'Vigo' || ciudad.startsWith('Santiago') ? '' : ' capital'}?`,
       a: ciudad === 'Madrid'
         ? `Muchos trabajan en toda la Comunidad: Alcalá de Henares, Torrejón, Getafe, Móstoles, Alcobendas… Pregunta si el desplazamiento va aparte, sobre todo si el evento es lejos o en una finca.`
-        : ciudad === 'Andalucía'
+        : esRegion(ciudad)
         ? 'Depende de cada DJ y de la fecha. Di en qué ciudad es y te contestan los que puedan ir. Pregunta si el desplazamiento va aparte.'
         : `Depende de cada DJ: algunos se mueven por los alrededores y otros solo por la ciudad. Pregunta si el desplazamiento va aparte, sobre todo si el evento es lejos o en una finca.`,
     },
     {
       q: `¿Cómo contrato un DJ en ${ciudad} con XPEAK?`,
-      a: `Pulsa «Pide DJ en ${ciudad}», di la fecha y la ciudad y déjanos tu email. Se lo mandamos a los DJs ${ambito === ciudad && ciudad !== 'Andalucía' ? `de ${ciudad}` : 'que están cerca'} y, cuando uno dice que sí, habláis por el chat de XPEAK. Pedirlo no cuesta nada.`,
+      a: `Pulsa «Pide DJ en ${ciudad}», di la fecha y la ciudad y déjanos tu email. Se lo mandamos a los DJs ${ambito === ciudad && !esRegion(ciudad) ? `de ${ciudad}` : 'que están cerca'} y, cuando uno dice que sí, habláis por el chat de XPEAK. Pedirlo no cuesta nada.`,
     },
   ];
 }
@@ -1026,9 +1026,13 @@ export default function CityLanding() {
   // En DJs, orden comercial: Alvany 1.ª, Luceral 5.º y los de mejores fotos repartidos (lib/podio.ts).
   const professionals = categorySlug === 'dj' ? fijarDestacadosDj(profsCiudad, p => p.id, { alvanyPrimera: true }) : profsCiudad;
   const completa = !!deRegion || esPaginaCompleta(categorySlug, cityData.ciudad);
-  const deLaCiudad = deRegion ? professionals.filter(p => esDeCiudad({ zone: p.city, city_ref: p.ref }, cityData.ciudad)).length : professionals.length;
-  const ambito = deRegion ? deRegion.region : cityData.ciudad;
-  const conTarifa = deRegion ? djsRegion : professionals;
+  const propios = deRegion ? professionals.filter(p => esDeCiudad({ zone: p.city, city_ref: p.ref }, cityData.ciudad)) : professionals;
+  const deLaCiudad = propios.length;
+  // Una ciudad con tarifas de sobra (Barcelona) habla de sus precios y sus estilos; si no, de los de la región.
+  const conDatosPropios = !!deRegion && !deRegion.regional && !!estadisticasPrecio(propios.map(p => p.precioHora));
+  const usaRegion = !!deRegion && !conDatosPropios;
+  const ambito = usaRegion ? deRegion.region : cityData.ciudad;
+  const conTarifa = usaRegion ? djsRegion : propios;
   // Solo tarifas reales de los perfiles de esta página (sin cuentas propias ni
   // demo): ver src/lib/precioReal.ts. Sin perfiles cargados no se pide nada.
   // En el prerender esa llamada no corre: sin respaldo, Google leía la respuesta
@@ -1058,7 +1062,6 @@ export default function CityLanding() {
     description: descripcion,
     url: `https://xpeak.es${canonicalBase}`,
     serviceType: esAlquiler ? catData.label : `Contratación de ${catData.keyword}`,
-    dateModified: BUILD_DATE,
     termsOfService: 'El precio del profesional se consulta en su perfil y se acuerda directamente entre las partes.',
     ...(st ? { offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: st.min, highPrice: st.max, offerCount: st.n, unitText: 'hora' } } : {}),
   };
@@ -1153,10 +1156,10 @@ export default function CityLanding() {
         </nav>
 
         {esIbiza && <PortadaIbiza titulo={h1} />}
-        {deRegion && <PortadaRegion slug={cityData.slug} titulo={h1} lema={deRegion.lema} />}
+        {deRegion && <PortadaRegion slug={cityData.slug} titulo={h1} lema={deRegion.lema} baja={entradaAnuncio} />}
         {conFoto && !entradaAnuncio && <PortadaFiesta>{h1}</PortadaFiesta>}
 
-        <section className={`max-w-5xl mx-auto px-4 sm:px-6 ${esIbiza ? 'pt-4 pb-6' : deRegion ? 'pt-6 pb-10' : entradaAnuncio ? 'pb-10' : conFoto ? 'relative z-10 -mt-5 pb-12 sm:pb-16' : 'pt-10 sm:pt-14 pb-12 sm:pb-16'}`}>
+        <section className={`max-w-5xl mx-auto px-4 sm:px-6 ${esIbiza ? 'pt-4 pb-6' : entradaAnuncio ? 'pb-10' : deRegion ? 'pt-6 pb-10' : conFoto ? 'relative z-10 -mt-5 pb-12 sm:pb-16' : 'pt-10 sm:pt-14 pb-12 sm:pb-16'}`}>
           {!esIbiza && !conFoto && !deRegion && (<>
           <div className="flex items-center gap-2 mb-4">
             <MapPin size={14} style={{ color: '#8B6A00' }} />
@@ -1167,7 +1170,7 @@ export default function CityLanding() {
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">{h1}</h1>
           </>)}
           {!conFoto && intro}
-          {entradaAnuncio && <EntradaAnuncio ciudad={cityData.ciudad} djs={professionals} titulo={ads ? undefined : h1} onElegir={ev => { setEventoAnuncio(ev); setPedir(true); }} />}
+          {entradaAnuncio && <EntradaAnuncio ciudad={cityData.ciudad} djs={professionals} onElegir={ev => { setEventoAnuncio(ev); setPedir(true); }} />}
           {entradaAnuncio && !ads && <div className="mt-8">{intro}</div>}
           {completa && !entradaAnuncio && (
             <div className="mb-3">
@@ -1262,7 +1265,7 @@ export default function CityLanding() {
         </section>
 
         {deRegion && <PropioRegion pagina={deRegion} slug={cityData.slug} />}
-        {completa && <BloquesCompletos ciudad={cityData.ciudad} ambito={ambito} regional={!!deRegion} profs={professionals} st={st} onPedir={() => setPedir(true)} />}
+        {completa && <BloquesCompletos ciudad={cityData.ciudad} ambito={ambito} regional={usaRegion} profs={conDatosPropios ? propios : professionals} st={st} onPedir={() => setPedir(true)} />}
 
 
         {profsFallo && (
@@ -1278,7 +1281,7 @@ export default function CityLanding() {
             {professionals.length > 0 ? (
               <>
                 <h2 className="text-xl sm:text-2xl font-black mb-2">
-                  {deRegion && deLaCiudad < professionals.length && !deRegion?.regional ? `${professionals.length} DJs a los que les llega tu fiesta de ${cityData.ciudad}` : completa ? `Los ${professionals.length} DJs de ${cityData.ciudad} en XPEAK` : `${catData.keyword} disponibles en ${cityData.ciudad}`}
+                  {deRegion && deLaCiudad < professionals.length && !deRegion?.regional ? `${professionals.length} DJs para tu fiesta en ${cityData.ciudad}` : completa ? `Los ${professionals.length} DJs de ${cityData.ciudad} en XPEAK` : `${catData.keyword} disponibles en ${cityData.ciudad}`}
                 </h2>
                 <p className="text-sm mb-6" style={{ color: '#5b6472' }}>
                   {deRegion && !deRegion?.regional && deLaCiudad < professionals.length
@@ -1324,7 +1327,7 @@ export default function CityLanding() {
 
         {esIbiza && <AtardecerIbiza />}
         {deRegion && <CierreRegion slug={cityData.slug} />}
-        {deRegion && <EnlacesRegion region={deRegion.region} slug={cityData.slug} />}
+        {deRegion && !ads && <EnlacesRegion region={deRegion.region} slug={cityData.slug} />}
 
         <BloqueDesplazan slug={categorySlug} ciudad={deRegion?.regional ? undefined : cityData.ciudad} />
 

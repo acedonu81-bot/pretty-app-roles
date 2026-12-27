@@ -23,14 +23,22 @@ const TODAY = new Date().toISOString().slice(0, 10);
 
 // Fecha real del último commit que tocó un archivo — evita declarar lastmod
 // falso (fecha del build) en páginas cuyo contenido no ha cambiado.
+// deploy-prod.sh compila en una copia SIN .git: ahí `git log` falla y hasta el
+// 26 dic 2026 unas 300 URLs salían con la fecha del deploy. Por eso el script
+// deja antes las fechas en fechas-commit.json. Sin git ni archivo, la URL va
+// sin lastmod: mejor ninguna fecha que una falsa.
+const FECHAS_COMMIT = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'fechas-commit.json'), 'utf8')); } catch { return {}; }
+})();
 const gitDateCache = new Map();
 function lastCommitDate(relPath) {
   if (gitDateCache.has(relPath)) return gitDateCache.get(relPath);
-  let date = TODAY;
-  try {
-    const out = execSync(`git log -1 --format=%ad --date=short -- "${relPath}"`, { cwd: ROOT, encoding: 'utf8' }).trim();
-    if (out) date = out;
-  } catch {}
+  let date = FECHAS_COMMIT[relPath] ?? null;
+  if (!date) {
+    try {
+      date = execSync(`git log -1 --format=%ad --date=short -- "${relPath}"`, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || null;
+    } catch { /* sin git */ }
+  }
   gitDateCache.set(relPath, date);
   return date;
 }
@@ -68,7 +76,7 @@ function abortarPorSupabase(que, detalle) {
 }
 
 async function fetchProfiles(supabaseUrl, anonKey) {
-  const url = `${supabaseUrl}/rest/v1/profiles?select=user_id,display_name,zone,city_ref,updated_at,created_at,role,roles,is_primary,photo_url&role=not.in.%28empresario,pending%29&is_seed=eq.false&or=(is_public.is.null,is_public.eq.true)&order=updated_at.desc&limit=1000`;
+  const url = `${supabaseUrl}/rest/v1/profiles?select=user_id,display_name,zone,city_ref,updated_at,created_at,role,roles,is_primary,photo_url,directorio_ok&role=not.in.%28empresario,pending%29&is_seed=eq.false&or=(is_public.is.null,is_public.eq.true)&order=updated_at.desc&limit=1000`;
   let res;
   try {
     res = await fetch(url, {
@@ -152,7 +160,7 @@ function quitarUrlsQueRedirigen(xml) {
 
 // ─── URL helpers ──────────────────────────────────────────────────────────
 function url(loc, lastmod, changefreq, priority) {
-  return `  <url><loc>${loc}</loc><lastmod>${lastmod}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
+  return `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}<changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
 }
 
 // ─── Blog posts ───────────────────────────────────────────────────────────
@@ -181,7 +189,7 @@ function buildBlogPostEntries() {
       continue;
     }
     const file = importMap[component];
-    const lastmod = file ? lastCommitDate(`src/pages/${file}.tsx`) : TODAY;
+    const lastmod = file ? lastCommitDate(`src/pages/${file}.tsx`) : null;
     entries.push([`https://xpeak.es${slug}`, lastmod, '0.75']);
   }
   return entries;
@@ -251,7 +259,7 @@ function staticUrls(today, indexableCities, cityContentDates) {
     // Castilla-La Mancha
     'toledo','albacete','cuenca','guadalajara','talavera',
     // Andalucía resto
-    'andalucia','huelva','jaen','almeria','cadiz','jerez','marbella','estepona','fuengirola','torremolinos','benalmadena',
+    'andalucia','galicia','huelva','jaen','almeria','cadiz','jerez','marbella','estepona','fuengirola','torremolinos','benalmadena',
     // Aragón resto
     'huesca','teruel',
     // Cataluña resto
@@ -463,7 +471,7 @@ async function main() {
     const djs = djsDePagina(djsDeRegion(todosDjs, pag), pag);
     if (!regionIndexable(djs, pag)) { indexableCities.delete(`dj/${slug}`); continue; }
     indexableCities.add(`dj/${slug}`);
-    const fecha = djs.map(p => String(p.updated_at ?? '').slice(0, 10)).sort().pop();
+    const fecha = [pag.cambio ?? '', ...djs.map(p => String(p.updated_at ?? '').slice(0, 10))].sort().pop();
     if (fecha) cityContentDates.set(`dj/${slug}`, fecha);
   }
 

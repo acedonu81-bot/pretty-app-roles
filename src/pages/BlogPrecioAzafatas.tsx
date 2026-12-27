@@ -1,4 +1,6 @@
 import { Helmet } from 'react-helmet-async';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaAzafatas } from '@/data/preciosOficios';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogInlineCTA from '@/components/BlogInlineCTA';
@@ -11,34 +13,25 @@ import BlogAuthor from '@/components/BlogAuthor';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import BlogPrimerPaso from '@/components/BlogPrimerPaso';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en España: guía completa 2026', description: 'Cuánto cobran las azafatas para eventos, ferias y congresos en España. Tarifas por horas, perfil y ciudad.', datePublished: '2026-05-04',
-  dateModified: '2026-10-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-eventos-espana' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en España: guía completa 2026', description: 'Una azafata de eventos cobra de 14,50 a 23,75 € la hora. Cuánto sale una jornada, qué marca la ley, qué incluye el precio y cómo contratar.', datePublished: '2026-05-04',
+  dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-eventos-espana' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en España?', acceptedAnswer: { '@type': 'Answer', text: 'El precio medio de una azafata para eventos es de 12-18€/hora bruto para el profesional. Para ferias y congresos de varios días el precio suele fijarse por jornada completa (120-180€/día para stand o feria, hasta 300€/día para perfiles trilingües), una cifra que ya incluye el margen de gestión de la agencia.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en España?', acceptedAnswer: { '@type': 'Answer', text: respuestaAzafatas } },
   { '@type': 'Question', name: '¿Qué diferencia hay entre azafata de stand y azafata de imagen?', acceptedAnswer: { '@type': 'Answer', text: 'La azafata de stand trabaja en ferias y exposiciones atendiendo a visitantes, recogiendo contactos y explicando el producto. La azafata de imagen trabaja en eventos de marca, entregas de premios o actos de representación, priorizando la presencia y protocolo sobre las ventas.' } },
-  { '@type': 'Question', name: '¿Se necesita contrato para contratar azafatas?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. El trabajo de azafata tiene cobertura legal bajo el Convenio Colectivo de Empresas de Trabajo Temporal. Si contratas directamente (sin agencia), necesitas dar de alta a la persona en Seguridad Social, incluso para trabajos puntuales de un día. XPEAK genera el contrato digital automáticamente.' } },
+  { '@type': 'Question', name: '¿Se necesita contrato para contratar azafatas?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Si la contratas tú, tienes que darla de alta en la Seguridad Social, aunque sea para un solo día. Si es autónoma, te hace factura. Y si vas con una agencia, el alta la hace la agencia. En XPEAK el contrato digital es opcional.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación debo contratar azafatas para una feria?', acceptedAnswer: { '@type': 'Answer', text: 'Para ferias grandes (FITUR, MWC, IFEMA) reserva con 4-8 semanas de antelación. Para eventos corporativos pequeños con 2-3 semanas suele ser suficiente. Los perfiles más demandados (bilingües, con experiencia en sectores específicos) se agotan antes.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Precio azafatas eventos', item: 'https://xpeak.es/blog/precio-azafatas-eventos-espana' }] };
-
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria', tarifa: '120-180€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de imagen', tarifa: '150-250€/día', nota: 'Eventos de marca y protocolo' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '160-220€/día', nota: '+20-30% sobre tarifa base' },
-  { perfil: 'Azafata trilingüe', tarifa: '200-300€/día', nota: 'Para ferias internacionales' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '180-280€/día', nota: 'Gestión del equipo completo' },
-  { perfil: 'Pack evento corporativo (4h)', tarifa: '80-130€', nota: 'Acto único, media jornada' },
-];
 
 export default function BlogPrecioAzafatas() {
   return (
     <>
       <Helmet>
-        <title>Precio azafatas para eventos 2026: de 12 a 18 €/hora | XPEAK</title>
-        <meta name="description" content="Una azafata de eventos cobra de 12 a 18 €/hora, o de 120 a 180 €/día en feria. Tarifas por perfil y ciudad, qué incluye el precio y cómo contratar." />
+        <title>Precio azafatas para eventos 2026: de 14,50 a 23,75 €/hora | XPEAK</title>
+        <meta name="description" content="Una azafata de eventos cobra de 14,50 a 23,75 € la hora. Cuánto sale una jornada, qué marca la ley, qué incluye el precio y cómo contratar." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-eventos-espana" />
         <meta property="og:title" content="Precio azafatas eventos España 2026 | XPEAK Blog" />
-        <meta property="og:description" content="Cuánto cobran las azafatas para eventos y ferias en España. Tarifas por perfil y ciudad." />
+        <meta property="og:description" content="Una azafata de eventos cobra de 14,50 a 23,75 € la hora. Cuánto sale una jornada, qué marca la ley, qué incluye el precio y cómo contratar." />
         <meta property="og:url" content="https://xpeak.es/blog/precio-azafatas-eventos-espana" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
@@ -57,11 +50,11 @@ export default function BlogPrecioAzafatas() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en España: guía completa 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Tarifas reales de azafatas para ferias, congresos y eventos corporativos. Lo que cobran, lo que se factura y cómo elegir el perfil correcto.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Cuánto cobra una azafata en ferias, congresos y eventos de empresa, de dónde sale cada cifra y cómo elegir el perfil correcto.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en España?"
-              answer="Una azafata de eventos en España cobra entre 12€ y 18€/hora bruto de forma directa. A través de agencia, con el margen de gestión incluido, el precio por jornada completa (8h) va de 120€ a 180€/día para stand o feria, hasta 300€/día para perfiles trilingües. Las azafatas de imagen para eventos premium pueden superar los 250€/día."
+              answer={respuestaAzafatas}
             />
             <picture>
               <source srcSet="/images/blog/precio-azafatas-eventos-espana.webp" type="image/webp" />
@@ -80,14 +73,9 @@ export default function BlogPrecioAzafatas() {
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-eventos-espana" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos 2026. Sin IVA. Desplazamiento fuera de la ciudad de residencia se factura aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata</h2>
+              <PreciosOficio oficio="azafatas" />
+              <p className="text-sm leading-relaxed mt-4" style={{ color: '#222' }}>Los idiomas, la coordinación del equipo y las ferias grandes suben el precio, pero no hay una cifra pública fiable de cuánto. Pide que te lo pongan aparte en el presupuesto y así comparas de verdad.</p>
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Qué incluye el precio de una azafata de eventos</h2>
@@ -133,7 +121,7 @@ export default function BlogPrecioAzafatas() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento o feria?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en toda España. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en toda España. Contrato digital opcional.</p>
               <a href="/contratar-staff" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en XPEAK →</a>
             </div>
           </div>

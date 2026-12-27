@@ -1,4 +1,6 @@
 import { Helmet } from 'react-helmet-async';
+import SueldosConvenio from '@/components/SueldosConvenio';
+import { calleConvenio, rrppConvenio } from '@/data/convenioDiscoteca';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogScrollCTA from '@/components/BlogScrollCTA';
@@ -7,17 +9,17 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 
 const PERFILES = [
-  { perfil: 'Promotor de calle', tarifa: '30€-80€/noche', kpi: 'Personas captadas, flyers distribuidos' },
-  { perfil: 'RRPP con lista propia', tarifa: '100€-400€/noche', kpi: 'Reservas, taquilla atribuida, lista VIP' },
-  { perfil: 'Promotor digital', tarifa: '300€-1.000€/mes', kpi: 'Seguidores, alcance, ventas de entradas online' },
-  { perfil: 'Brand ambassador', tarifa: '150€-350€/evento', kpi: 'Interacciones, contenido generado, leads' },
-  { perfil: 'Promotor de festival', tarifa: '200€-800€/evento', kpi: 'Entradas vendidas, campings, acreditaciones' },
+  { perfil: 'Promotor de calle', kpi: 'Personas captadas, flyers distribuidos' },
+  { perfil: 'RRPP con lista propia', kpi: 'Reservas, taquilla atribuida, lista VIP' },
+  { perfil: 'Promotor digital', kpi: 'Seguidores, alcance, ventas de entradas online' },
+  { perfil: 'Brand ambassador', kpi: 'Interacciones, contenido generado, leads' },
+  { perfil: 'Promotor de festival', kpi: 'Entradas vendidas, campings, acreditaciones' },
 ];
 
 const FAQ = [
-  { q: '¿Cuánto cobra un promotor de discoteca en España?', a: 'Los promotores de discoteca en España cobran entre 100€ y 400€ por noche, dependiendo de la calidad de su lista de clientes y la sala. Los promotores con clientela premium o con historial en clubs reconocidos cobran más porque generan mayor retorno en taquilla y reservas VIP.' },
-  { q: '¿Qué diferencia hay entre un promotor y un relaciones públicas?', a: 'El promotor trabaja principalmente en captación: flyers, redes sociales, grupos de WhatsApp y presencia en calle. El RRPP gestiona relaciones: listas de invitados, reservas de mesa VIP, comunicación con clientes premium y fidelización. Muchos profesionales en XPEAK combinan ambas funciones.' },
-  { q: '¿Cómo mido el rendimiento de un promotor contratado?', a: 'Los contratos de XPEAK permiten incluir métricas acordadas: número mínimo de asistentes traídos, reservas cerradas o taquilla atribuida a su lista. También puedes añadir incentivos por objetivos: por ejemplo, un bono del 10% de la taquilla que supere el mínimo acordado.' },
+  { q: '¿Cuánto cobra un promotor de discoteca en España?', a: `${rrppConvenio}. ${calleConvenio}. Si va a comisión, el precio lo pacta con la sala: no hay cifras oficiales.` },
+  { q: '¿Qué diferencia hay entre un promotor y un relaciones públicas?', a: 'El promotor trabaja principalmente en captación: flyers, redes sociales, grupos de WhatsApp y presencia en calle. El RRPP gestiona relaciones: listas de invitados, reservas de mesa VIP, comunicación con clientes premium y fidelización. Hay quien hace las dos cosas.' },
+  { q: '¿Cómo mido el rendimiento de un promotor contratado?', a: 'Decidid antes de la primera noche qué se va a contar: gente que entra por su lista, reservas cerradas o entradas vendidas con su código. Apuntadlo cada noche y revisadlo juntos. Si añades un incentivo, escribe a partir de qué número se cobra.' },
 ];
 
 export default function BlogPromotoresEventos() {
@@ -25,11 +27,11 @@ export default function BlogPromotoresEventos() {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: 'Promotores de eventos: qué hacen y cuánto cobran en España (2026)',
-    description: 'Guía completa sobre los promotores de eventos en España 2026: tipos de promotores, funciones, tarifas y cómo contratarlos con métricas reales.',
+    description: 'Qué hace un promotor de eventos, tipos que hay, cuánto cobra en una discoteca según el convenio de 2026 y qué dejar por escrito al contratarlo.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     datePublished: '2026-05-03',
-    dateModified: '2026-06-06',
+    dateModified: '2026-12-27',
     url: 'https://xpeak.es/blog/promotores-de-eventos-que-hacen',
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/promotores-de-eventos-que-hacen' },
   };
@@ -57,18 +59,18 @@ const faqStructured = {
     <>
       <Helmet>
         <title>Promotores de eventos: funciones y precio 2026 | XPEAK</title>
-        <meta name="description" content="Guía completa sobre promotores de eventos en España 2026: tipos, funciones, tarifas reales y cómo contratar con métricas medibles." />
+        <meta name="description" content="Qué hace un promotor de eventos, tipos que hay, cuánto cobra en una discoteca según el convenio de 2026 y qué dejar por escrito al contratarlo." />
         <meta name="keywords" content="promotor eventos España, cuánto cobra promotor discoteca, contratar promotor sala, RRPP eventos nocturnos España" />
         <link rel="canonical" href="https://xpeak.es/blog/promotores-de-eventos-que-hacen" />
         <meta property="og:title" content="Promotores de eventos: funciones y tarifas 2026" />
-        <meta property="og:description" content="Tipos de promotores, funciones reales y cuánto cobran en España. Guía completa 2026." />
+        <meta property="og:description" content="Qué hace un promotor de eventos, tipos que hay, cuánto cobra en una discoteca según el convenio de 2026 y qué dejar por escrito al contratarlo." />
         <meta property="og:url" content="https://xpeak.es/blog/promotores-de-eventos-que-hacen" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Promotores de eventos: funciones y tarifas 2026" />
-        <meta name="twitter:description" content="Tipos de promotores, funciones reales y cuánto cobran en España." />
+        <meta name="twitter:description" content="Qué hace un promotor de eventos, tipos que hay, cuánto cobra en una discoteca según el convenio de 2026 y qué dejar por escrito al contratarlo." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
         <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
@@ -87,7 +89,7 @@ const faqStructured = {
 
         <article className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-20 sm:pb-24">
           <header className="mb-10">
-            <time className="text-[0.75rem] font-bold uppercase tracking-wider" style={{ color: '#3d3d4e' }}>3 may 2026</time>
+            <time className="text-[0.75rem] font-bold uppercase tracking-wider" style={{ color: '#3d3d4e' }}>27 diciembre 2026</time>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight mt-2 mb-4 leading-tight">
               Promotores de eventos: qué hacen y cuánto cobran en España (2026)
             </h1>
@@ -97,15 +99,14 @@ const faqStructured = {
           </header>
 
           <section className="mb-10">
-            <h2 className="text-lg font-black mb-4">Tipos de promotores y tarifas</h2>
+            <h2 className="text-lg font-black mb-4">Tipos de promotores y qué medir en cada uno</h2>
             <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
               <table className="w-full" style={{ borderCollapse: 'collapse' }}>
-                <thead><tr><th style={th}>Perfil</th><th style={th}>Tarifa</th><th style={th}>KPI clave</th></tr></thead>
+                <thead><tr><th style={th}>Perfil</th><th style={th}>Qué medir</th></tr></thead>
                 <tbody>
                   {PERFILES.map(r => (
                     <tr key={r.perfil}>
                       <td style={{ ...td, fontWeight: 600 }}>{r.perfil}</td>
-                      <td style={{ ...td, color: '#059669', fontWeight: 700 }}>{r.tarifa}</td>
                       <td style={td}>{r.kpi}</td>
                     </tr>
                   ))}
@@ -115,11 +116,17 @@ const faqStructured = {
           </section>
 
           <section className="mb-10">
+            <h2 className="text-lg font-black mb-4">Cuánto cobra un promotor de discoteca</h2>
+            <SueldosConvenio puestos={['rrpp', 'animadorSala', 'calle']} />
+            <p className="text-sm leading-relaxed mt-4" style={{ color: '#222' }}>Para promotores digitales, de festival o de marca no hemos encontrado ninguna tabla oficial, así que no te damos cifra. Pide presupuesto a dos o tres con el mismo encargo y compara.</p>
+          </section>
+
+          <section className="mb-10">
             <h2 className="text-lg font-black mb-4">Cómo estructurar el contrato con un promotor</h2>
             <div className="space-y-3">
               {[
-                { punto: 'Define el mínimo garantizado', desc: 'Fija el número mínimo de asistentes o reservas que el promotor debe cumplir. Por debajo de ese mínimo, se aplica una penalización o reducción del pago fijo.' },
-                { punto: 'Añade incentivos por objetivos', desc: 'El sistema más eficaz es fijo bajo + variable por resultados. Ejemplo: 100€ fijo + 15% de la taquilla atribuida a su lista. Esto alinea los incentivos del promotor con los tuyos.' },
+                { punto: 'Define el mínimo garantizado', desc: 'Fija el número mínimo de asistentes o reservas que el promotor debe cumplir. Decid también qué pasa si no se llega.' },
+                { punto: 'Añade incentivos por objetivos', desc: 'Un fijo más una parte por resultados os conviene a los dos: el promotor tiene la noche asegurada y gana más si llena. Escribe desde qué número empieza a contar.' },
                 { punto: 'Especifica el territorio', desc: 'Define si el promotor trabaja exclusivamente para tu sala o puede trabajar también con la competencia. La exclusividad de zona tiene un coste adicional.' },
                 { punto: 'Sistema de seguimiento', desc: 'Acordad cómo se mide la atribución: código de descuento propio, nombre en lista, QR personalizado o seguimiento por reservas. Sin seguimiento, no hay forma de medir.' },
               ].map(item => (
@@ -144,8 +151,8 @@ const faqStructured = {
           </section>
 
           <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.05)', border: '1px solid rgba(5,150,105,0.15)' }}>
-            <p className="text-sm font-black mb-1">Encuentra promotores verificados para tu sala</p>
-            <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Contratos con métricas incluidas. Flash Booking para urgencias.</p>
+            <p className="text-sm font-black mb-1">Encuentra promotores para tu sala</p>
+            <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Mira perfiles y escríbeles, también si te hace falta alguien para esta semana.</p>
             <a href="/contratar-promotores" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black transition-all hover:scale-105"
               style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>
               Ver promotores →

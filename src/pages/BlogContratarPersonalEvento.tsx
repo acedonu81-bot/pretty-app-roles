@@ -1,5 +1,8 @@
 import { Helmet } from 'react-helmet-async';
 import CtaProfesional from '@/components/CtaProfesional';
+import PreciosDj from '@/components/PreciosDj';
+import { EN_VIVO, MAGO, rangoDiscoMovil, STAFF } from '@/data/preciosDjFuentes';
+import { rangoHoras } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogScrollCTA from '@/components/BlogScrollCTA';
@@ -7,27 +10,16 @@ import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo contratar personal para un evento en España: guía completa 2026', description: 'Guía paso a paso para contratar personal para eventos en España. Qué perfiles necesitas, precios por categoría y checklist antes de firmar.', datePublished: '2026-05-07',
-  dateModified: '2026-10-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/como-contratar-personal-para-un-evento' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo contratar personal para un evento en España: guía completa 2026', description: 'A quién contratar para un evento, cuánto cobran los camareros y el DJ, qué contrato hace falta y diez cosas que confirmar antes de decir que sí.', datePublished: '2026-05-07',
+  dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/como-contratar-personal-para-un-evento' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta contratar personal para un evento?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del perfil. Un camarero para eventos cuesta entre 15€ y 25€/hora; un DJ entre 300€ y 1.500€ por evento; un fotógrafo entre 500€ y 2.500€; azafatas entre 120€ y 200€ por jornada. El presupuesto total de personal suele representar el 20-35% del coste total del evento.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación hay que contratar al personal para un evento?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas y grandes eventos, con 6-12 meses de antelación para DJs y fotógrafos. El personal de sala (camareros, staff) puede contratarse con 4-8 semanas. Para urgencias, XPEAK Flash Booking permite contratar en menos de 2 horas.' } },
-  { '@type': 'Question', name: '¿Qué contrato hay que hacer al personal de eventos?', acceptedAnswer: { '@type': 'Answer', text: 'Para trabajadores por cuenta ajena, contrato de duración determinada por obra y servicio. Si contratas autónomos, basta con un contrato de prestación de servicios y su factura con IVA. Siempre especifica: fecha, hora, lugar, funciones, precio y condiciones de cancelación.' } },
-  { '@type': 'Question', name: '¿Qué personal necesita un evento de 100 personas?', acceptedAnswer: { '@type': 'Answer', text: 'Para 100 personas: 4-5 camareros (1 por cada 20-25 pax), 1 DJ o amenización musical, 1 fotógrafo/a, y opcionalmente 1-2 azafatas de imagen. Para banquetes formales añade 1 maitre o coordinador de sala. El número varía según el formato (cóctel, sentado, tipo buffet).' } },
-  { '@type': 'Question', name: '¿Cómo pago al personal de un evento en negro?', acceptedAnswer: { '@type': 'Answer', text: 'No se recomienda. El pago en negro genera responsabilidad para el organizador ante la Seguridad Social y Hacienda. Lo correcto es contratar autónomos con factura o trabajadores con contrato temporal. Plataformas como XPEAK facilitan el contacto con profesionales que emiten factura correctamente.' } },
+  { '@type': 'Question', name: '¿Cuánto cuesta contratar personal para un evento?', acceptedAnswer: { '@type': 'Answer', text: `Un camarero o personal de sala cobra ${STAFF.rango} la hora, según los ${STAFF.n} que publican su tarifa en XPEAK. Solo el DJ, 4 horas salen por ${rangoHoras(4)}. Para fotógrafo, azafatas o coordinador, pide dos o tres presupuestos con el mismo encargo.` } },
+  { '@type': 'Question', name: '¿Con cuánta antelación hay que contratar al personal para un evento?', acceptedAnswer: { '@type': 'Answer', text: 'Para una boda en temporada alta, cuanto antes: DJ y fotógrafo con varios meses. El personal de sala se puede cerrar con unas semanas. Si vas tarde, publica la solicitud igualmente y te contesta quien tenga la fecha libre.' } },
+  { '@type': 'Question', name: '¿Qué contrato hay que hacer al personal de eventos?', acceptedAnswer: { '@type': 'Answer', text: 'Si la persona trabaja para ti, un contrato temporal y el alta en la Seguridad Social antes de empezar. El contrato por obra y servicio ya no existe desde la reforma laboral de 2022. Si es autónoma, basta con un contrato de servicios y su factura. Consulta tu caso con una gestoría.' } },
+  { '@type': 'Question', name: '¿Qué personal necesita un evento de 100 personas?', acceptedAnswer: { '@type': 'Answer', text: 'Alguien que sirva, alguien que ponga la música y, si quieres recuerdo, alguien que haga fotos. Cuántos camareros depende de si es cóctel, bufé o mesa: pídele la cuenta al catering y compárala con nuestra guía de camareros.' } },
+  { '@type': 'Question', name: '¿Puedo pagar al personal en mano, sin contrato ni factura?', acceptedAnswer: { '@type': 'Answer', text: 'No. Si pasa algo, respondes tú ante la Seguridad Social y Hacienda. Contrata a un autónomo que te haga factura o da de alta a la persona antes de que empiece.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Contratar personal para un evento', item: 'https://xpeak.es/blog/como-contratar-personal-para-un-evento' }] };
-
-const PERFILES = [
-  { perfil: 'Camarero de sala', precio: '15-25€/h', para: 'Servicio de mesa, buffet, barra libre', ratio: '1 por cada 20-25 pax' },
-  { perfil: 'DJ profesional', precio: '300-1.500€/evento', para: 'Música, animación, ambientación', ratio: '1 por evento' },
-  { perfil: 'Fotógrafo de eventos', precio: '500-2.500€/evento', para: 'Cobertura fotográfica completa', ratio: '1-2 por evento' },
-  { perfil: 'Azafata / Hostess', precio: '120-200€/jornada', para: 'Recepción, entrega de material, imagen', ratio: '1 por cada 50-80 pax' },
-  { perfil: 'Barman / Coctelero', precio: '150-400€/evento', para: 'Barra de cócteles, barra libre', ratio: '1 por cada 40-50 pax' },
-  { perfil: 'Coordinador de eventos', precio: '800-2.500€/evento', para: 'Gestión integral del día', ratio: '1 por evento' },
-  { perfil: 'Maquilladora', precio: '200-600€/sesión', para: 'Bodas, galas, eventos de imagen', ratio: '1-2 según invitadas' },
-  { perfil: 'Fotógrafo/videógrafo', precio: '600-3.000€/evento', para: 'Foto y vídeo combinados', ratio: '1-2 por evento' },
-];
 
 const CHECKLIST = [
   'Confirmar fecha, horario de inicio y fin (con margen de montaje y desmontaje)',
@@ -47,10 +39,10 @@ export default function BlogContratarPersonalEvento() {
     <>
       <Helmet>
         <title>Contratar personal para un evento: guía 2026 | XPEAK</title>
-        <meta name="description" content="Guía paso a paso para contratar personal para eventos en España. Perfiles, precios reales y checklist antes de firmar. Camareros, DJs, fotógrafos, azafatas y más." />
+        <meta name="description" content="A quién contratar para un evento, cuánto cobran los camareros y el DJ, qué contrato hace falta y diez cosas que confirmar antes de decir que sí." />
         <link rel="canonical" href="https://xpeak.es/blog/como-contratar-personal-para-un-evento" />
         <meta property="og:title" content="Cómo contratar personal para un evento | XPEAK Blog" />
-        <meta property="og:description" content="Guía completa para contratar personal de eventos en España. Precios, perfiles y checklist." />
+        <meta property="og:description" content="A quién contratar para un evento, cuánto cobran los camareros y el DJ, qué contrato hace falta y diez cosas que confirmar antes de decir que sí." />
         <meta property="og:url" content="https://xpeak.es/blog/como-contratar-personal-para-un-evento" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
@@ -68,20 +60,24 @@ export default function BlogContratarPersonalEvento() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Eventos · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo contratar personal para un evento en España: guía completa 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Camareros, DJ, fotógrafo, azafatas… contratar el equipo equivocado puede arruinar un evento perfecto. Esta guía te explica qué necesitas, cuánto cuesta y cómo hacerlo bien.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Camareros, DJ, fotógrafo, azafatas… contratar el equipo equivocado puede arruinar un evento perfecto. Te contamos a quién necesitas, cuánto cuesta y qué dejar por escrito.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
           </div>
           <div className="space-y-10">
 
             <section>
-              <h2 className="text-lg font-black mb-4">Precios de personal de eventos por perfil</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Precio orientativo</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Ratio</th></tr></thead>
-                  <tbody>{PERFILES.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.precio}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.ratio}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos para España 2026. Varían según ciudad, temporada y experiencia del profesional.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta cada profesional</h2>
+              <PreciosDj
+                filas={[
+                  { que: 'Camarero o personal de sala, por hora', precio: STAFF.rango },
+                  { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
+                  { que: 'Disco móvil, el DJ con su equipo, 4 horas', precio: rangoDiscoMovil(4) },
+                  { que: 'Solista en directo', precio: EN_VIVO.solista },
+                  { que: 'Mago', precio: MAGO.rango },
+                ]}
+                fuentes={['staff', 'xpeak', 'disco', 'vivo', 'mago']}
+              />
+              <p className="text-base leading-relaxed mt-4" style={{ color: '#222' }}>Para azafatas, fotógrafo, maquillaje o coordinador no te damos cifra, porque no tenemos una fuente que podamos enseñarte. Pide dos o tres presupuestos con el mismo encargo.</p>
             </section>
 
             <section>
@@ -89,15 +85,13 @@ export default function BlogContratarPersonalEvento() {
               <p className="text-base leading-relaxed mb-4" style={{ color: '#3d3d4e' }}>El número de profesionales depende de tres factores: número de invitados, formato del evento y nivel de servicio esperado.</p>
               <div className="grid sm:grid-cols-3 gap-3">
                 {[
-                  { tipo: 'Evento pequeño (hasta 50 pax)', personal: '2 camareros · 1 DJ (opcional) · 1 fotógrafo', precio: '500-1.500€' },
-                  { tipo: 'Evento mediano (50-150 pax)', personal: '4-6 camareros · 1 DJ · 1 fotógrafo · 1-2 azafatas', precio: '2.000-5.000€' },
-                  { tipo: 'Evento grande (+150 pax)', personal: '8+ camareros · 1 DJ + asistente · 1-2 fotógrafos · 3+ azafatas · coordinador', precio: '5.000-15.000€' },
+                  { tipo: 'Evento pequeño (hasta 50 pax)', personal: '2 camareros · 1 DJ (opcional) · 1 fotógrafo' },
+                  { tipo: 'Evento mediano (50-150 pax)', personal: '4-6 camareros · 1 DJ · 1 fotógrafo · 1-2 azafatas' },
+                  { tipo: 'Evento grande (+150 pax)', personal: '8+ camareros · 1 DJ + asistente · 1-2 fotógrafos · 3+ azafatas · coordinador' },
                 ].map(e => (
                   <div key={e.tipo} className="p-4 rounded-xl" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
                     <p className="text-xs font-bold mb-2" style={{ color: '#059669' }}>{e.tipo}</p>
                     <p className="text-xs mb-3" style={{ color: '#3d3d4e' }}>{e.personal}</p>
-                    <p className="text-sm font-black" style={{ color: '#059669' }}>{e.precio}</p>
-                    <p className="text-[0.75rem]" style={{ color: '#666' }}>solo personal</p>
                   </div>
                 ))}
               </div>
@@ -108,9 +102,9 @@ export default function BlogContratarPersonalEvento() {
               <div className="space-y-4">
                 {[
                   { n: '01', title: 'Define el briefing del evento', desc: 'Fecha, ubicación, número de invitados, tipo de evento (boda, corporativo, cumpleaños) y tono (formal, informal, temático). Sin un briefing claro, los presupuestos serán imprecisos.' },
-                  { n: '02', title: 'Identifica qué perfiles necesitas', desc: 'Usa la tabla de arriba como referencia. Distingue entre perfiles imprescindibles (camareros, DJ) y mejoras opcionales (azafatas, maquilladora). Prioriza según presupuesto.' },
+                  { n: '02', title: 'Identifica qué perfiles necesitas', desc: 'Distingue entre perfiles imprescindibles (camareros, DJ) y mejoras opcionales (azafatas, maquilladora). Prioriza según presupuesto.' },
                   { n: '03', title: 'Busca y compara profesionales', desc: 'Plataformas como XPEAK permiten ver perfiles, tarifas y portafolios antes de contactar. Pide siempre 2-3 presupuestos para comparar. Para eventos urgentes, usa Flash Booking.' },
-                  { n: '04', title: 'Negocia y confirma por escrito', desc: 'Precio, horario, funciones y condiciones de cancelación. Aunque sea informal, pide confirmación por email o mensaje. Los malentendidos verbales son la causa nº1 de problemas.' },
+                  { n: '04', title: 'Negocia y confirma por escrito', desc: 'Precio, horario, funciones y condiciones de cancelación. Aunque sea informal, pide confirmación por email o mensaje. Lo que solo se habla se olvida.' },
                   { n: '05', title: 'Coordina el día del evento', desc: 'Comparte el plan del día con todos los proveedores. Define quién es el punto de contacto único. Un coordinador de sala ahorra problemas en eventos medianos y grandes.' },
                 ].map(step => (
                   <div key={step.n} className="flex gap-4 p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.02)', border: '1px solid rgba(0,0,0,0.06)' }}>
@@ -140,8 +134,8 @@ export default function BlogContratarPersonalEvento() {
               <h2 className="text-lg font-black mb-4">¿Agencia o freelance?</h2>
               <div className="grid sm:grid-cols-2 gap-4">
                 {[
-                  { tipo: 'Freelance / Autónomo', pros: ['Precio más ajustado', 'Trato directo', 'Mayor flexibilidad', 'Historial verificable en plataformas'], contras: ['Sin sustituto si enferma', 'Menos garantía formal', 'Tienes que coordinar a cada uno'], precio: 'Ahorro del 20-40% vs agencia' },
-                  { tipo: 'Agencia de eventos', pros: ['Bolsa de sustitutos', 'Un solo interlocutor', 'Gestión de contratos incluida', 'Seguros de responsabilidad'], contras: ['Precio más alto', 'Menos personalización', 'Menor control del perfil asignado'], precio: '+20-40% sobre tarifa de freelance' },
+                  { tipo: 'Freelance / Autónomo', pros: ['Precio más ajustado', 'Trato directo', 'Mayor flexibilidad', 'Puedes ver sus trabajos antes'], contras: ['Sin sustituto si enferma', 'Menos garantía formal', 'Tienes que coordinar a cada uno'] },
+                  { tipo: 'Agencia de eventos', pros: ['Bolsa de sustitutos', 'Un solo interlocutor', 'Gestión de contratos incluida', 'Seguros de responsabilidad'], contras: ['Precio más alto', 'Menos personalización', 'Menor control del perfil asignado'] },
                 ].map(op => (
                   <div key={op.tipo} className="p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.02)', border: '1px solid rgba(0,0,0,0.07)' }}>
                     <p className="text-sm font-black mb-3" style={{ color: '#059669' }}>{op.tipo}</p>
@@ -149,7 +143,6 @@ export default function BlogContratarPersonalEvento() {
                     <ul className="space-y-1 mb-3">{op.pros.map(p => <li key={p} className="text-xs flex items-start gap-1.5"><span style={{ color: '#22c55e' }}>✓</span> <span style={{ color: '#3d3d4e' }}>{p}</span></li>)}</ul>
                     <p className="text-[0.75rem] font-bold uppercase tracking-wider mb-1.5" style={{ color: '#ff5f56' }}>Inconvenientes</p>
                     <ul className="space-y-1 mb-3">{op.contras.map(c => <li key={c} className="text-xs flex items-start gap-1.5"><span style={{ color: '#ff5f56' }}>·</span> <span style={{ color: '#3d3d4e' }}>{c}</span></li>)}</ul>
-                    <p className="text-xs font-bold px-2 py-1 rounded-lg inline-block" style={{ background: 'rgba(5,150,105,0.08)', color: '#059669', border: '1px solid rgba(5,150,105,0.2)' }}>{op.precio}</p>
                   </div>
                 ))}
               </div>

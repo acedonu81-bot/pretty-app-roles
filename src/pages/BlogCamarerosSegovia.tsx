@@ -8,31 +8,24 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Segovia: guía 2026', description: 'Cuánto cobran los camareros para bodas en fincas y eventos en Segovia. Tarifas por perfil 2026.', datePublished: '2026-05-13', dateModified: '2026-07-15', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-segovia' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Segovia: guía 2026', description: 'Cuánto cobran los camareros para bodas en fincas y eventos en Segovia. Precios 2026 con su fuente.', datePublished: '2026-05-13', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-segovia' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Segovia?', acceptedAnswer: { '@type': 'Answer', text: 'En Segovia un camarero de eventos cobra entre 11€ y 17€/hora bruto, algo más que en otros mercados pequeños por la cercanía a Madrid y el volumen de bodas en fincas de la provincia. Los bartenders cobran entre 14€ y 21€/hora. Para una boda completa (6-7h) el presupuesto de sala suele rondar los 650€-1.450€.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Segovia?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('camareros', 'Segovia') } },
   { '@type': 'Question', name: '¿Dónde hay más demanda de camareros para eventos en Segovia?', acceptedAnswer: { '@type': 'Answer', text: 'Las fincas y palacetes de la provincia concentran gran parte de la demanda en temporada alta de bodas (mayo-septiembre). El casco histórico junto al Acueducto también genera eventos institucionales y culturales que requieren servicio de sala.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar camareros para una boda en Segovia?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en fincas de la provincia en temporada alta, reserva con 2-3 meses de antelación. La cercanía a Madrid facilita cubrir equipos grandes, pero las fechas de mayor demanda (junio-julio) se agotan antes.' } },
   { '@type': 'Question', name: '¿Cuántos camareros necesito para una boda en Segovia?', acceptedAnswer: { '@type': 'Answer', text: 'La proporción estándar es 1 camarero por cada 10 invitados en cena sentada y 1 por cada 15-20 en formato cóctel. Para una boda de 110 invitados en una finca segoviana, lo habitual es contar con 7-9 camareros más 1 bartender.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Camareros Segovia', item: 'https://xpeak.es/blog/camareros-eventos-segovia' }] };
 
-const PRECIOS = [
-  { perfil: 'Camarero/a de sala', tarifa: '11-16€/hora', nota: 'Cóctel, cena sentada o buffet' },
-  { perfil: 'Bartender / coctelería', tarifa: '14-21€/hora', nota: 'Barra libre y coctelería básica' },
-  { perfil: 'Jefe de sala / coordinador', tarifa: '18-27€/hora', nota: 'Gestión del equipo en boda o evento grande' },
-  { perfil: 'Servicio boda completo (6-7h)', tarifa: '105-190€/persona', nota: 'Cóctel + cena + barra' },
-  { perfil: 'Barra libre con bartender (4h)', tarifa: '125-270€', nota: 'Incluye montaje y desmontaje' },
-  { perfil: 'Personal de cocina de apoyo', tarifa: '12-18€/hora', nota: 'Emplatado y logística en directo' },
-];
-
 export default function BlogCamarerosSegovia() {
   return (
     <>
       <Helmet>
         <title>Precio camareros para eventos en Segovia 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran los camareros para bodas en fincas y eventos en Segovia. Tarifas por perfil 2026." />
+        <meta name="description" content="Cuánto cobran los camareros para bodas en fincas y eventos en Segovia. Precios 2026 con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/camareros-eventos-segovia" />
         <meta property="og:title" content="Precio camareros eventos Segovia 2026 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de camareros para bodas en fincas y eventos en Segovia." />
@@ -53,24 +46,18 @@ export default function BlogCamarerosSegovia() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Staff · Segovia · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Segovia: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Segovia vive una temporada de bodas muy marcada en fincas de la provincia, con precios más ajustados que Madrid pero sostenidos por la cercanía a la capital. El casco histórico junto al Acueducto suma eventos institucionales todo el año.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Segovia vive una temporada de bodas muy marcada en fincas de la provincia. El casco histórico junto al Acueducto suma eventos institucionales todo el año.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran los camareros de eventos en Segovia?"
-              answer="Un camarero de eventos en Segovia cobra entre 11€ y 17€/hora bruto, y un bartender entre 14€ y 21€/hora. Para una boda completa de 6-7 horas, el presupuesto de personal de sala suele estar entre 650€ y 1.450€ según el número de invitados."
+              answer={respuestaOficio('camareros', 'Segovia')}
             />
           </div>
           <BlogInlineCTA role="staff" variant="upgrade" articlePath="/blog/camareros-eventos-segovia" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de camarero en Segovia</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(37,99,235,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#2563EB' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Segovia 2026. Sin IVA.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta un camarero en Segovia</h2>
+              <PreciosOficio oficio="camareros" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Segovia</h2>
@@ -98,7 +85,7 @@ export default function BlogCamarerosSegovia() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(37,99,235,0.04)', border: '1px solid rgba(37,99,235,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas camareros para tu evento en Segovia?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Segovia. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Segovia. Contrato digital opcional.</p>
               <a href="/contratar-staff/segovia" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#2563EB,#B8941E)', color: '#000' }}>Ver camareros en Segovia →</a>
             </div>
           </div>

@@ -1,4 +1,7 @@
 import { Helmet } from 'react-helmet-async';
+import PreciosDj from '@/components/PreciosDj';
+import { discoMovilTexto, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
+import { rangoHoras } from '@/data/tarifasDj';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 import { Zap, TrendingUp, Star } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
@@ -11,15 +14,16 @@ import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
 import BlogDJEquipoPrecio from '@/components/BlogDJEquipoPrecio';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
-const TABLE = [
-  { tipo: 'Cumpleaños íntimo (< 30 p.)', horas: '3-4 h', rango: '150€-350€', incluye: 'Equipo básico, listas o mezcla' },
-  { tipo: 'Fiesta privada (30-80 p.)', horas: '4-5 h', rango: '300€-600€', incluye: 'Setup completo, micro, luces básicas' },
-  { tipo: 'Evento privado grande (80-200 p.)', horas: '5-6 h', rango: '600€-1.200€', incluye: 'Equipo profesional, técnico incluido' },
-  { tipo: 'Fiesta de empresa / evento premium', horas: '4-6 h', rango: '800€-2.000€', incluye: 'DJ de referencia + producción' },
+const PRECIOS = [
+  { que: 'Solo el DJ, 3 horas', precio: rangoHoras(3) },
+  { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
+  { que: 'Solo el DJ, 5 horas', precio: rangoHoras(5) },
+  { que: 'Disco móvil con su equipo, 4 horas', precio: rangoDiscoMovil(4) },
+  { que: 'DJ para cualquier evento, lo habitual en España', precio: '350-500 €' },
 ];
 
 const FAQ = [
-  { q: '¿Cuánto cuesta un DJ para una fiesta privada?', a: 'Entre 150€ y 600€ para eventos hasta 80 personas. El precio depende de las horas, si el DJ lleva equipo propio y el nivel de experiencia. Para fiestas más grandes con DJ de nombre, puede superar los 1.200€.' },
+  { q: '¿Cuánto cuesta un DJ para una fiesta privada?', a: `${soloDjTexto(4)}. Si no hay sonido en el sitio, ${discoMovilTexto(4)}.` },
   { q: '¿El DJ tiene que llevar su propio equipo?', a: 'Depende del acuerdo. Los DJs emergentes a menudo no llevan equipo y necesitan que el local lo ponga. Los profesionales suelen llevar setup completo (controladora, altavoces, subwoofer, luces). Compruébalo siempre antes de contratar.' },
   { q: '¿Con cuánta antelación hay que contratar el DJ?', a: 'Para fiestas en fines de semana en temporada alta (mayo-octubre), al menos 4-6 semanas de antelación. En temporada baja puedes cerrar con 1-2 semanas. El Flash Booking de XPEAK cubre disponibilidad de última hora.' },
   { q: '¿El DJ acepta peticiones de canciones?', a: 'La mayoría sí, especialmente para fiestas privadas. Es habitual preparar una lista de reproducción base y compartirla antes del evento para que el DJ la adapte al ambiente y los gustos del grupo.' },
@@ -30,11 +34,11 @@ export default function BlogDJFiestaPrivada() {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: 'DJ para fiesta privada: precios y qué incluye en España (2026)',
-    description: 'Cuánto cuesta contratar un DJ para una fiesta privada en España. Precios por número de personas, horas y tipo de evento.',
+    description: 'Cuánto cuesta contratar un DJ para una fiesta privada en España. Precios por horas, con y sin equipo.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     datePublished: '2026-05-23',
-    dateModified: '2026-10-25',
+    dateModified: '2026-12-26',
     url: 'https://xpeak.es/blog/dj-para-fiesta-privada-precio',
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/dj-para-fiesta-privada-precio' },
   };
@@ -58,11 +62,11 @@ const faqStructured = {
     <>
       <Helmet>
         <title>DJ fiesta privada: precio y qué incluye 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una fiesta privada en España. Precios según el número de invitados, horas y equipo incluido. Guía completa 2026." />
+        <meta name="description" content="Cuánto cuesta un DJ para una fiesta privada en España. Precios por horas, con y sin equipo, y su fuente. Guía completa 2026." />
         <meta name="keywords" content="DJ fiesta privada precio, cuánto cuesta DJ fiesta, DJ cumpleaños precio, contratar DJ fiesta privada España" />
         <link rel="canonical" href="https://xpeak.es/blog/dj-para-fiesta-privada-precio" />
         <meta property="og:title" content="DJ para fiesta privada: precios 2026" />
-        <meta property="og:description" content="Cuánto cuesta un DJ para una fiesta privada en España. Precios según invitados, horas y equipo." />
+        <meta property="og:description" content="Cuánto cuesta un DJ para una fiesta privada en España. Precios por horas, con y sin equipo." />
         <meta property="og:url" content="https://xpeak.es/blog/dj-para-fiesta-privada-precio" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
@@ -97,46 +101,25 @@ const faqStructured = {
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
             DJ para fiesta privada: precios y qué incluye en España (2026)
           </h1>
-          <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · 23 de mayo de 2026 · 4 min de lectura</p>
+          <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · Actualizado el 26 de diciembre de 2026 · 4 min de lectura</p>
 
           <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
-            Contratar un DJ para una fiesta privada es una de las decisiones que más impacto tienen en el ambiente del evento, y también una de las que más dudas genera: <strong style={{ color: '#111' }}>¿cuánto cobran? ¿tienen que llevar su propio equipo? ¿aceptan peticiones?</strong> Esta guía responde todas esas preguntas con precios reales del mercado español en 2026.
+            Contratar un DJ para una fiesta privada es una de las decisiones que más impacto tienen en el ambiente del evento, y también una de las que más dudas genera: <strong style={{ color: '#111' }}>¿cuánto cobran? ¿tienen que llevar su propio equipo? ¿aceptan peticiones?</strong> Esta guía responde todas esas preguntas con precios publicados y su fuente.
           </p>
 
           <div className="p-4 rounded-xl mb-8" style={{ background: 'rgba(212,175,55,0.06)', border: '1px solid rgba(212,175,55,0.15)' }}>
             <p className="text-sm font-bold mb-1" style={{ color: '#D4AF37' }}>Resumen rápido</p>
             <p className="text-sm leading-relaxed" style={{ color: '#333' }}>
-              Un DJ para fiesta privada en España cuesta entre <strong style={{ color: '#111' }}>150€ y 600€</strong> para eventos de hasta 80 personas.
+              Solo el DJ para 4 horas sale por <strong style={{ color: '#111' }}>{rangoHoras(4)}</strong>, según la tarifa que publican los DJs en XPEAK.
               El precio sube según las horas, el equipo incluido y la experiencia del DJ.
             </p>
           </div>
 
-          <h2 className="text-xl font-black mb-4">Precios de DJ para fiesta privada por tipo de evento</h2>
+          <h2 className="text-xl font-black mb-4">Precio de un DJ para fiesta privada por horas</h2>
           <p className="text-base mb-5 leading-relaxed" style={{ color: '#222' }}>
-            El número de invitados y la duración son los dos factores que más determinan el presupuesto:
+            Lo que más cambia el presupuesto son las horas y si el DJ tiene que traer el equipo:
           </p>
-          <div className="overflow-x-auto mb-10 rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-            <table className="w-full text-xs min-w-[520px]">
-              <thead>
-                <tr style={{ background: 'rgba(0,0,0,0.04)' }}>
-                  {['Tipo de evento', 'Duración', 'Precio total', 'Qué incluye'].map(h => (
-                    <th key={h} className="px-4 py-3 text-left font-bold uppercase tracking-wider"
-                      style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {TABLE.map((row, i) => (
-                  <tr key={row.tipo} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)' }}>
-                    <td className="px-4 py-3 font-bold" style={{ borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.tipo}</td>
-                    <td className="px-4 py-3 whitespace-nowrap" style={{ color: '#444', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.horas}</td>
-                    <td className="px-4 py-3 font-black whitespace-nowrap" style={{ color: '#D4AF37', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.rango}</td>
-                    <td className="px-4 py-3" style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.incluye}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <div className="mb-10"><PreciosDj filas={PRECIOS} fuentes={['xpeak', 'disco', 'cronoshare']} /></div>
 
           <h2 className="text-xl font-black mb-4">¿Qué debe incluir el presupuesto del DJ?</h2>
           <p className="text-base mb-4 leading-relaxed" style={{ color: '#222' }}>
@@ -144,9 +127,9 @@ const faqStructured = {
           </p>
           <ul className="space-y-3 mb-10">
             {[
-              { label: 'Equipo de sonido', text: 'Altavoces, subwoofer y mesa de mezclas. Muchos DJs emergentes no lo llevan y hay que alquilarlo aparte (100-300€ extra).' },
+              { label: 'Equipo de sonido', text: 'Altavoces, subwoofer y mesa de mezclas. Muchos DJs emergentes no lo llevan y hay que alquilarlo aparte.' },
               { label: 'Iluminación básica', text: 'Algunos DJs incluyen focos LED o strobe. Para fiestas grandes conviene contratar un técnico de iluminación separado.' },
-              { label: 'Desplazamiento', text: 'En zonas alejadas de la ciudad puede aplicarse un suplemento de 20-50€ por gastos de transporte y montaje.' },
+              { label: 'Desplazamiento', text: 'Si la fiesta es lejos, puede haber un suplemento. Pídelo cerrado antes de firmar.' },
               { label: 'Horas de prueba de sonido', text: 'El montaje y prueba suele tardar 1-2 horas antes del evento. Confirma si eso está incluido o se cobra aparte.' },
             ].map(item => (
               <li key={item.label} className="flex gap-3">

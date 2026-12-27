@@ -9,31 +9,26 @@ import BlogAuthor from '@/components/BlogAuthor';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import BlogTopCTA from '@/components/BlogTopCTA';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
+import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Barcelona: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Barcelona. Precios reales, zonas de celebración (Maresme, Penedès, Costa) y cómo contratar el mejor DJ en Cataluña.', datePublished: '2026-05-28', dateModified: '2026-06-15', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-barcelona' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Barcelona: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Barcelona. Precios reales, zonas de celebración (Maresme, Penedès, Costa) y cómo contratar el mejor DJ en Cataluña.', datePublished: '2026-05-28', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-barcelona' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ para boda en Barcelona cuesta entre 800€ y 2.500€ para el servicio completo (ceremonia + cóctel + cena + pista). Los precios en Barcelona son comparables a Madrid, un 20-30% por encima de la media nacional. Para bodas solo con pista de baile (4-5h), el rango es 500-1.000€.' } },
-  { '@type': 'Question', name: '¿Cuáles son las mejores zonas para casarse en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más populares para bodas en Barcelona son: el Maresme (fincas con vistas al mar), el Penedès y Garraf (fincas entre viñedos, muy fotogénicas), la Costa Daurada (Tarragona, más económica) y Barcelona capital (palacios, hoteles de lujo, rooftops). El Maresme y el Penedès concentran el 65% de las bodas en la provincia.' } },
+  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('barcelona') } },
+  { '@type': 'Question', name: '¿Cuáles son las mejores zonas para casarse en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más populares para bodas en Barcelona son: el Maresme (fincas con vistas al mar), el Penedès y Garraf (fincas entre viñedos, muy fotogénicas), la Costa Daurada (Tarragona) y Barcelona capital (palacios, hoteles de lujo, rooftops).' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar el DJ de una boda en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'Barcelona tiene temporada alta muy marcada en junio y septiembre. Para bodas en sábados de mayo, junio, septiembre u octubre, reserva con mínimo 10-12 meses de antelación. El Maresme se agota antes que ninguna otra zona. Para bodas en julio, agosto o entre semana, 6-8 meses suelen ser suficientes.' } },
-  { '@type': 'Question', name: '¿El DJ cobra desplazamiento en fincas fuera de Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'La mayoría de DJs de Barcelona cubren gratis desplazamientos dentro de la provincia (hasta 60-70 km). Para fincas en la Costa Daurada, el Penedès profundo o Girona, suelen cobrar entre 0,25€ y 0,40€/km adicional o un suplemento fijo de 50-150€. Siempre consulta antes de firmar.' } },
+  { '@type': 'Question', name: '¿El DJ cobra desplazamiento en fincas fuera de Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del DJ y de la distancia: unos lo incluyen y otros lo cobran aparte. Di la dirección de la finca al pedir precio y pregunta si el desplazamiento va incluido.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Barcelona', item: 'https://xpeak.es/blog/dj-bodas-barcelona' }] };
-
-const PRECIOS = [
-  { servicio: 'Solo pista de baile (4-5h)', precio: '500-1.000€' },
-  { servicio: 'Cóctel + pista de baile', precio: '700-1.300€' },
-  { servicio: 'Servicio completo (ceremonia + cóctel + cena + pista)', precio: '900-2.000€' },
-  { servicio: 'Pack premium con equipo de luces profesional', precio: '1.200-2.500€' },
-];
 
 const ZONAS = [
   { zona: 'Maresme', fincas: 'Calella, Mataró, Blanes, Arenys', nota: 'Vistas al mar, muy demandadas' },
   { zona: 'Penedès / Garraf', fincas: 'Sitges, Vilafranca, El Vendrell', nota: 'Fincas entre viñedos' },
-  { zona: 'Costa Daurada', fincas: 'Tarragona, Salou, Cambrils', nota: 'Más accesibles en precio' },
+  { zona: 'Costa Daurada', fincas: 'Tarragona, Salou, Cambrils', nota: 'Playa y resorts' },
   { zona: 'Barcelona capital', fincas: 'Palacios, hoteles 5*, rooftops', nota: 'Las más exclusivas' },
 ];
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Barcelona', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Barcelona. Contratos digitales.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Barcelona' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-barcelona' };
+const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Barcelona', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Barcelona. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Barcelona' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-barcelona' };
 
 export default function BlogDJBodaBarcelona() {
   return (
@@ -72,25 +67,17 @@ export default function BlogDJBodaBarcelona() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Barcelona · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Barcelona: precio y cómo contratar en 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Barcelona es el segundo mercado de bodas más grande de España. El Maresme, el Penedès y los rooftops de la ciudad mueven miles de bodas cada año: te contamos cuánto cuesta un DJ y cómo encontrar el correcto.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>15 junio 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Barcelona?"
-              answer="Un DJ para el servicio completo de una boda en Barcelona (ceremonia, cóctel, cena y pista de baile) cuesta entre 900 y 2.000€ en 2026. El precio varía según la duración del evento, el equipo técnico incluido y la experiencia del DJ."
+              answer={respuestaPrecioBoda('barcelona')}
             />
           </div>
 
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Barcelona (2026)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#8B6A00' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios específicos para la provincia de Barcelona 2026. Sin IVA. Un 20-30% por encima de la media nacional.</p>
+              <PreciosBodaCiudad ciudad="barcelona" />
             </section>
 
             <BlogInlineCTA role="dj" articlePath="/blog/dj-bodas-barcelona" />
@@ -153,7 +140,7 @@ export default function BlogDJBodaBarcelona() {
 
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Barcelona?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs especializados en bodas en Barcelona, Maresme, Penedès y toda Cataluña. Perfiles verificados, portfolios reales y contrato digital automático.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs especializados en bodas en Barcelona, Maresme, Penedès y toda Cataluña. Perfiles verificados, portfolios reales y contrato digital opcional.</p>
               <a href="/contratar-dj/barcelona" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en Barcelona →</a>
             </div>
           </div>

@@ -24,6 +24,7 @@ const FOOTER_LINKS = {
     { label: 'DJ en Barcelona', href: '/contratar-dj/barcelona' },
     { label: 'DJ en Valencia', href: '/contratar-dj/valencia' },
     { label: 'DJ en Andalucía', href: '/contratar-dj/andalucia' },
+    { label: 'DJ en Galicia', href: '/contratar-dj/galicia' },
     { label: 'Todo para un cumpleaños', href: '/cumpleanos' },
     { label: 'DJ para cumpleaños', href: '/cumpleanos/contratar-dj' },
     // Páginas de DJ por ocasión para organizadores (25 nov 2026): sin enlaces, Google no las visitaba desde agosto.

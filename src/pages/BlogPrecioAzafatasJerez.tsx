@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Jerez de la Frontera: guía 2026', description: 'Cuánto cobran las azafatas para catas de bodega, la Feria de Jerez y eventos ecuestres. Tarifas por perfil 2026.', datePublished: '2026-05-12', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-jerez' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Jerez de la Frontera: guía 2026', description: 'Cuánto cobran las azafatas para catas de bodega, la Feria de Jerez y eventos ecuestres. Precios 2026 con su fuente.', datePublished: '2026-05-12', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-jerez' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Jerez de la Frontera?', acceptedAnswer: { '@type': 'Answer', text: 'En Jerez de la Frontera, una azafata de eventos cobra entre 12€ y 18€/hora bruto, en línea con la media nacional o algo por debajo, como corresponde a una plaza comercial de interior de Cádiz. Las agencias facturan al cliente entre 120€ y 190€/día por perfil, cifra que incluye el margen de gestión de la agencia. En la Feria de Jerez (mayo) la demanda sube notablemente.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Jerez de la Frontera?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Jerez de la Frontera') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Jerez?', acceptedAnswer: { '@type': 'Answer', text: 'Las bodegas de jerez (sherry), uno de los grandes diferenciadores de la ciudad, generan demanda constante de azafatas para catas y visitas guiadas de grupo. La Feria de Jerez en mayo y los eventos ligados a la tradición ecuestre, con la Real Escuela Andaluza del Arte Ecuestre como referencia, también concentran actividad relevante.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas para la Feria de Jerez?', acceptedAnswer: { '@type': 'Answer', text: 'Para la Feria de Jerez en mayo, uno de los momentos de mayor demanda del año, conviene reservar con 4-6 semanas de antelación. Para catas de bodega y eventos corporativos puntuales, 1-2 semanas suele ser suficiente.' } },
   { '@type': 'Question', name: '¿Qué perfil de azafata se pide más en Jerez?', acceptedAnswer: { '@type': 'Answer', text: 'El perfil de azafata para catas y visitas de bodega es muy característico de Jerez, a menudo con conocimientos básicos del proceso del sherry. También hay demanda de azafatas bilingües por el turismo internacional que atraen las bodegas y la Real Escuela Andaluza del Arte Ecuestre.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Jerez', item: 'https://xpeak.es/blog/precio-azafatas-jerez' }] };
-
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria', tarifa: '120-165€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de cata / bodega', tarifa: '130-180€/día', nota: 'Catas de sherry y visitas de grupo' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '150-200€/día', nota: 'Turismo internacional de bodegas' },
-  { perfil: 'Azafata de imagen', tarifa: '140-195€/día', nota: 'Eventos corporativos y de marca' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '160-220€/día', nota: 'Feria de Jerez y eventos grandes' },
-  { perfil: 'Pack evento corporativo (4h)', tarifa: '75-120€', nota: 'Acto único, media jornada' },
-];
 
 export default function BlogPrecioAzafatasJerez() {
   return (
@@ -53,24 +46,18 @@ export default function BlogPrecioAzafatasJerez() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Jerez de la Frontera · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Jerez de la Frontera: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Jerez de la Frontera es una plaza comercial de interior con un sector vitivinícola propio las bodegas de jerez y una fuerte tradición ecuestre. Sus tarifas de azafatas están en línea con la media nacional, con picos de demanda en la Feria de Jerez de mayo.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Jerez de la Frontera tiene un sector propio, el de las bodegas, y una fuerte tradición ecuestre. Las dos cosas mueven eventos todo el año.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en Jerez?"
-              answer="Una azafata de eventos en Jerez de la Frontera cobra entre 12€ y 18€/hora bruto, y las agencias facturan entre 120€ y 190€/día por el servicio completo. Es una tarifa en línea con la media nacional, aunque sube en fechas de la Feria de Jerez en mayo."
+              answer={respuestaOficio('azafatas', 'Jerez de la Frontera')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-jerez" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en Jerez</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Jerez 2026. Sin IVA. En Feria de Jerez (mayo) la tarifa puede subir un 10-15%.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Jerez de la Frontera</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Jerez</h2>
@@ -97,7 +84,7 @@ export default function BlogPrecioAzafatasJerez() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Jerez?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Jerez de la Frontera. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Jerez de la Frontera. Contrato digital opcional.</p>
               <a href="/contratar-staff/jerez" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Jerez →</a>
             </div>
           </div>

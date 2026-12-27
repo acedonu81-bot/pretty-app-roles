@@ -57,6 +57,66 @@ const CIUDADES: Record<string, FotosCiudad> = {
     ],
     cierre: { f: "andalucia/huelva-cierre", sitio: "Atardecer en Punta Umbría", autor: "FJavier GómezL", lic: "CC BY-SA 4.0", pag: "Siluetas_contraluz_paseando_en_la_playa_de_Punta_Umbría.jpg" },
   },
+  barcelona: {
+    portada: { f: "barcelona/barcelona-portada", sitio: "Arc de Triomf, Barcelona", autor: "C messier", lic: "CC BY-SA 4.0", pag: "Arc_de_Triomf,_Barcelona_2716.jpg" },
+    tira: [
+      { f: "barcelona/barcelona-1", sitio: "Parc Güell", autor: "Isiwal", lic: "CC BY-SA 3.0", pag: "Barcelona_parc_Güell_la_placa_benches.jpg" },
+      { f: "barcelona/barcelona-2", sitio: "Plaza Reial de noche", autor: "Mummelgrummel", lic: "CC BY-SA 4.0", pag: "Barcelona_-_Nacht_-_Placa_Reial_004.jpg" },
+      { f: "barcelona/barcelona-3", sitio: "Playa del Somorrostro", autor: "Enric", lic: "CC BY-SA 4.0", pag: "001_Platja_del_Somorrostro_(Barcelona).jpg" },
+      { f: "barcelona/barcelona-4", sitio: "Fuente de Montjuïc y plaza España", autor: "Felix König", lic: "CC BY 3.0", pag: "Avinguda_de_la_Reina_Maria_Cristina_2013.jpg" },
+    ],
+    cierre: { f: "barcelona/barcelona-cierre", sitio: "Atardecer en el Moll de la Fusta, Barcelona", autor: "Enric", lic: "CC BY-SA 4.0", pag: "006_Moll_de_la_Fusta_(Barcelona).jpg" },
+  },
+  madrid: {
+    portada: { f: "madrid/madrid-portada", sitio: "Edificio Metrópolis al atardecer, Madrid", autor: "Armando545", lic: "CC BY-SA 4.0", pag: "Atardecer_en_Madrid_2.jpg" },
+    tira: [
+      { f: "madrid/madrid-1", sitio: "Cibeles de noche", autor: "ajay_suresh", lic: "CC BY 2.0", pag: "Cybele_Palace_(Palacio_de_Cibeles)_-_Night_(52142126561).jpg" },
+      { f: "madrid/madrid-2", sitio: "Barcas en el Retiro", autor: "Carlos Delgado", lic: "CC BY-SA 4.0", pag: "Estanque_del_Parque_del_Retiro_-_01.jpg" },
+      { f: "madrid/madrid-3", sitio: "Las Tablas y las Cuatro Torres", autor: "Alberto de Francisco", lic: "CC BY 2.0", pag: "Anochecer_en_Las_Tablas_(17654810741).jpg" },
+      { f: "madrid/madrid-4", sitio: "Puerta de Alcalá", autor: "Benjamín Núñez González", lic: "CC BY-SA 4.0", pag: "Puerta_de_Alcalá_por_la_noche,_madrid,_España,_2016_05.jpg" },
+    ],
+    cierre: { f: "madrid/madrid-cierre", sitio: "La Gran Vía desde el Círculo de Bellas Artes, Madrid", autor: "Felipe Gabaldón", lic: "CC BY 2.0", pag: "Vista_de_Madrid_desde_el_Círculo_de_Bellas_Artes_02.jpg" },
+  },
+  coruna: {
+    portada: { f: "galicia/coruna-portada", sitio: "Plaza de María Pita de noche, A Coruña", autor: "José Antonio Gil Martínez from Vigo, Spain", lic: "CC BY 2.0", pag: "Plaza_de_María_Pita_(457836204).jpg" },
+    tira: [
+      { f: "galicia/coruna-1", sitio: "Hogueras de San Juan en Riazor", autor: "Javier Branas", lic: "CC BY 3.0", pag: "Hogueras_de_San_Juan_en_la_playa_de_Riazor_-_panoramio.jpg" },
+      { f: "galicia/coruna-2", sitio: "Torre de Hércules", autor: "Arturo Nikolai", lic: "CC BY-SA 2.0", pag: "Parque_de_la_Torre_de_Hercules_(05).jpg" },
+      { f: "galicia/coruna-3", sitio: "Galerías de la Marina", autor: "C messier", lic: "CC BY-SA 4.0", pag: "Avenida_da_Mariña,_A_Coruña_2026-08-10_3008.jpg" },
+      { f: "galicia/coruna-4", sitio: "Playa de Riazor", autor: "Diego Delso", lic: "CC BY-SA 4.0", pag: "Playa_de_Riazor,_La_Coruña,_España,_2015-09-24,_DD_06.JPG" },
+    ],
+    cierre: { f: "galicia/coruna-cierre", sitio: "A Coruña al atardecer desde Bastiagueiro", autor: "Jose Luis Cernadas Iglesias", lic: "CC BY 2.0", pag: "A_Coruña_desde_Bastiagueiro._Solpor_2.jpg" },
+  },
+  vigo: {
+    portada: { f: "galicia/vigo-portada", sitio: "Puente de Rande al atardecer, ría de Vigo", autor: "juantiagues", lic: "CC BY-SA 2.0", pag: "Dos_barcas_y_el_puente_(15788227523).jpg" },
+    tira: [
+      { f: "galicia/vigo-1", sitio: "Luces de Navidad en Vigo", autor: "Contando Estrelas", lic: "CC BY-SA 2.0", pag: "Vigo-_Luces_de_Navidad_2017.jpg" },
+      { f: "galicia/vigo-2", sitio: "Playa de Rodas, islas Cíes", autor: "ManuMaldo", lic: "CC BY-SA 4.0", pag: "IslasciesManuMaldo_03.jpg" },
+      { f: "galicia/vigo-3", sitio: "Vigo y su puerto", autor: "Zarateman", lic: "CC0", pag: "Vigo_-_Panorámica_01.jpg" },
+      { f: "galicia/vigo-4", sitio: "Playa de Samil", autor: "Luis Miguel Bugallo Sánchez (Lmbuga)", lic: "CC BY-SA 4.0", pag: "2018._Samil._Vigo._Galiza.jpg" },
+    ],
+    cierre: { f: "galicia/vigo-cierre", sitio: "Anochece en Samil, Vigo", autor: "nito", lic: "CC BY 3.0", pag: "Anochece_en_Samil_-_panoramio_-_nito.jpg" },
+  },
+  santiago: {
+    portada: { f: "galicia/santiago-portada", sitio: "Atardecer en el Obradoiro, Santiago de Compostela", autor: "Ramon Canivell", lic: "CC BY-SA 3.0 es", pag: "Atardecer_en_el_Obradoiro.jpg" },
+    tira: [
+      { f: "galicia/santiago-1", sitio: "Plaza del Obradoiro de noche", autor: "C messier", lic: "CC BY-SA 4.0", pag: "Πλατεία_Ομπραδόριο,_Σαντιάγο_ντε_Κομποστέλα_2026-08-08_2296.jpg" },
+      { f: "galicia/santiago-2", sitio: "La catedral entre los árboles", autor: "miketnorton", lic: "CC BY 2.0", pag: "Santiago_de_Compostela2.jpg" },
+      { f: "galicia/santiago-3", sitio: "Rúa do Vilar", autor: "Bernardo Baggio", lic: "CC BY 2.0", pag: "Portugal_e_Espanha_DSC04161_(26006719846).jpg" },
+      { f: "galicia/santiago-4", sitio: "La catedral desde Belvís", autor: "Luis Miguel Bugallo Sánchez", lic: "CC BY-SA 4.0", pag: "2026._Vista_dende_a_Rúa_de_Belvís-2.jpg" },
+    ],
+    cierre: { f: "galicia/santiago-cierre", sitio: "Atardecer en Santiago de Compostela", autor: "Sergio Carlos Moreale", lic: "CC BY-SA 3.0", pag: "Atardecer_en_santiago_de_compostela.JPG" },
+  },
+  ourense: {
+    portada: { f: "galicia/ourense-portada", sitio: "Puente del Milenio al anochecer, Ourense", autor: "Gregorio Puga Bailón from A Coruña, Spain", lic: "CC BY 2.0", pag: "Ponte_do_Milenio,_Ourense_(27636947530).jpg" },
+    tira: [
+      { f: "galicia/ourense-1", sitio: "Puente Romano sobre el Miño", autor: "Roberto Chamoso G", lic: "CC BY-SA 3.0 es", pag: "Puente_Romano-Ponte_Romana_y_Puente_del_Milenio-Ponte_do_Milenio._Ourense..JPG" },
+      { f: "galicia/ourense-2", sitio: "Plaza Mayor de Ourense", autor: "JCNazza", lic: "CC BY 3.0", pag: "Orense_-_panoramio_(17).jpg" },
+      { f: "galicia/ourense-3", sitio: "Aguas termales de As Burgas", autor: "farrangallo", lic: "CC BY-SA 3.0", pag: "As_Burgas_Ourense_piscina_termal_-_panoramio.jpg" },
+      { f: "galicia/ourense-4", sitio: "Viñas de la Ribeira Sacra", autor: "Gabriel Conde Arias-Camison", lic: "CC BY-SA 4.0", pag: "Mirador_Pena_do_Castelo_IMG_2523.jpg" },
+    ],
+    cierre: { f: "galicia/ourense-cierre", sitio: "El cañón del Sil desde el mirador del Duque", autor: "Gabriel Conde Arias-Camison", lic: "CC BY-SA 4.0", pag: "Mirador_del_Duque_IMG_2529.jpg" },
+  },
   valencia: {
     portada: { f: "valencia/valencia-portada", sitio: "Plaza de la Virgen al anochecer, Valencia", autor: "Mihael Grmek", lic: "CC BY-SA 3.0", pag: "Valencia_-_Plaza_de_la_Virgen_01.jpg" },
     tira: [
@@ -76,5 +136,10 @@ export const FOTOS_REGION: Record<string, FotosCiudad> = {
     portada: CIUDADES.granada.cierre,
     tira: [CIUDADES.sevilla.tira[0], CIUDADES.malaga.tira[0], CIUDADES.cordoba.tira[0], CIUDADES.cadiz.tira[0], CIUDADES.huelva.tira[1], CIUDADES.granada.tira[0]],
     cierre: CIUDADES.cadiz.cierre,
+  },
+  galicia: {
+    portada: CIUDADES.coruna.cierre,
+    tira: [CIUDADES.coruna.tira[1], CIUDADES.vigo.tira[1], CIUDADES.santiago.tira[0], CIUDADES.ourense.tira[0], CIUDADES.coruna.tira[0], CIUDADES.ourense.tira[3]],
+    cierre: CIUDADES.ourense.cierre,
   },
 };

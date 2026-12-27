@@ -15,8 +15,9 @@ import NightlifeSelect from '@/components/ui/NightlifeSelect';
 import { sanitizeInput } from '@/lib/contentFilter';
 import { logAsistente, resumenAsistente } from '@/lib/asistenteAlta';
 import { normalizarInstagram, esUsuarioInstagram } from '@/lib/instagramUsuario';
-import { ciudadInicial } from '@/lib/ciudadAsistente';
+import { ciudadInicial, ciudadReal } from '@/lib/ciudadAsistente';
 import { cobrosActivos, iniciarPago } from '@/lib/pagos';
+import { restanteOferta } from '@/lib/ofertaPremium';
 import { altaEntraPagando, telefonoValido, zonaDePago } from '@/lib/altaDePago';
 import { listaVentajas, oficiosDe, NOMBRE_PLAN, type Plan } from '@/lib/ventajasPlan';
 import { esBlackFriday } from '@/lib/subscriptions';
@@ -352,10 +353,14 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
   const [customCity, setCustomCity] = useState(ciudadGuardada.customCity);
   const isOtherCity = city === 'Otra ciudad';
   const effectiveCity = isOtherCity ? customCity.trim() : city;
+  // En el paso 0 solo se exige a quien ya tiene un oficio elegido.
+  const ciudadObligatoria = !!selectedRole && selectedRole !== 'empresario';
   const [hourlyRate, setHourlyRate] = useState('');
   // DJ o disco móvil de Madrid o Barcelona: entra pagando y deja su teléfono (16 y 20 dic 2026).
   const [telefono, setTelefono] = useState(profile.phone ?? '');
-  const [planElegido, setPlanElegido] = useState<Plan>('starter');
+  // Mientras dure la oferta, Premium sale marcado: sus 2 primeros meses cuestan lo que
+  // un mes de Profesional (26 dic 2026).
+  const [planElegido, setPlanElegido] = useState<Plan>(() => (restanteOferta() ? 'business' : 'starter'));
   // Con plan (o Profesional regalado) ya no se le vuelve a pedir.
   const conPlan = (!!profile.subscription_tier && profile.subscription_tier !== 'free')
     || (!!profile.redes_fundador_hasta && new Date(profile.redes_fundador_hasta) > new Date());
@@ -389,8 +394,8 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
   // Guardado al momento (17 nov 2026): Instagram y bio solo se guardaban al pulsar
   // "Guardar y continuar", que está bloqueado sin foto. De 38 altas con oficio y
   // sin foto, 0 tenían Instagram: quien lo escribía y se iba sin foto lo perdía
-  // y no quedaba ninguna vía para escribirle. Ciudad NO se guarda aquí: con foto
-  // y ciudad reales WizardGate (Dashboard) cierra el asistente de golpe.
+  // y no quedaba ninguna vía para escribirle. La ciudad, igual desde el 25 dic 2026:
+  // dos DJs eligieron Madrid, se fueron al ver los planes y quedaron como "España".
   const instagramGuardado = useRef(profile.instagram ?? '');
   const bioGuardada = useRef((profile.bio ?? '').trim());
   const guardarInstagram = async () => {
@@ -401,6 +406,16 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
     const ok = await profile.updateField({ instagram: instagramNormalizado });
     if (ok) logAsistente('instagram_ok');
     else instagramGuardado.current = '';
+  };
+  const ciudadEnBD = useRef(ciudadReal(profile.zone));
+  const guardarCiudad = async (elegida: string) => {
+    const c = ciudadReal(elegida);
+    if (!c || c === ciudadEnBD.current) return;
+    const antes = ciudadEnBD.current;
+    ciudadEnBD.current = c;
+    const ok = await profile.updateField({ zone: c });
+    if (ok) logAsistente('ciudad_ok');
+    else ciudadEnBD.current = antes;
   };
   const guardarBio = async () => {
     const texto = bio.trim();
@@ -745,9 +760,20 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                     <CheckCircle size={22} style={{ color: '#22c55e' }} />
                   </div>
                   <h2 className="text-lg font-black mb-1" style={{ fontFamily: 'Syne, sans-serif', color: '#111' }}>
-                    {roleData.title}
+                    {entraPagando && cobrosActivos() ? 'Completa tu ficha' : roleData.title}
                   </h2>
-                  <p className="text-xs" style={{ color: '#333' }}>Foto y ciudad para aparecer ya en el directorio. El resto puedes completarlo después.</p>
+                  {/* Que se paga se dice antes de rellenar nada (26 dic 2026): el texto
+                      prometía «aparecer ya» a quien no iba a salir sin plan. */}
+                  <p className="text-xs" style={{ color: '#333' }}>
+                    {isNative
+                      // En la app, ni precios escritos a mano ni promesas de salir ya (Apple 3.1.1).
+                      ? 'Sube tu foto y elige tu ciudad. El resto puedes completarlo después.'
+                      : !cobrosActivos() || conPlan || (selectedRole !== 'dj' && selectedRole !== 'disco-movil') || (effectiveCity && !entraPagando)
+                      ? 'Foto y ciudad para aparecer ya en el directorio. El resto puedes completarlo después.'
+                      : entraPagando
+                        ? `En ${zonaDePago(effectiveCity)} tu ficha se publica al activar un plan, desde 6,99 €/mes y sin permanencia.`
+                        : 'En Madrid, Barcelona y Andalucía la ficha se publica al activar un plan, desde 6,99 €/mes y sin permanencia. En el resto de España se publica sin plan.'}
+                  </p>
                   <button type="button" onClick={() => { cambioManual.current = true; setStep(0); }}
                     className="mt-1 min-h-[40px] px-2 text-xs font-semibold underline" style={{ color: '#8B6A00' }}>
                     ¿No es tu oficio? Cambiar
@@ -844,7 +870,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                     <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>Tu ciudad</p>
                     <NightlifeSelect
                       value={city}
-                      onChange={setCity}
+                      onChange={c => { setCity(c); if (c !== 'Otra ciudad') void guardarCiudad(c); }}
                       options={WIZARD_CITIES.map(c => ({ value: c, label: c }))}
                       placeholder="Elige tu ciudad"
                     />
@@ -853,6 +879,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                         type="text"
                         value={customCity}
                         onChange={e => setCustomCity(e.target.value)}
+                        onBlur={() => void guardarCiudad(customCity)}
                         placeholder="Escribe tu ciudad"
                         maxLength={60}
                         className="w-full mt-2 px-3 py-2 rounded-lg text-[0.85rem]"
@@ -879,6 +906,11 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                                 <span className="text-sm font-black" style={{ color: '#111' }}>{NOMBRE_PLAN[plan]}</span>
                                 <span className="text-sm font-black" style={{ color: '#111' }}>{precio} €<span className="text-xs font-semibold" style={{ color: '#555' }}>/mes</span></span>
                               </div>
+                              {plan === 'business' && restanteOferta() && (
+                                <p className="mb-1.5 rounded-lg px-2 py-1 text-xs font-bold" style={{ background: '#DBEAFE', color: '#1e3a8a' }}>
+                                  Tus 2 primeros meses por 6,99 €. Después 14,99 €/mes. Hasta el 31 de enero.
+                                </p>
+                              )}
                               <ul className="space-y-1">
                                 {ventajas.map(v => (
                                   <li key={v} className="flex gap-1.5 text-[0.75rem] leading-snug" style={{ color: '#222' }}>
@@ -1113,9 +1145,10 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
               tapa todo el panel y solo el paso final del organizador tenía
               "Lo haré después"; quien no quería subir foto ahora no podía ni
               mirar el panel. El aviso de perfil incompleto sigue ahí. */}
-          {/* Sin salida para DJ y disco móvil de Madrid o Barcelona, ni mientras no hayan elegido
-              ciudad (16 dic 2026): quien entra está dispuesto a mostrar su trabajo. */}
-          {!entraPagando && !((selectedRole === 'dj' || selectedRole === 'disco-movil') && !effectiveCity) && (
+          {/* Sin salida para DJ y disco móvil de Madrid o Barcelona (16 dic 2026), ni para ningún
+              profesional mientras no elija ciudad (25 dic 2026, Daniel: sí o sí). El organizador
+              no la da aquí, y quien aún no tiene oficio puede salir. */}
+          {!entraPagando && (selectedRole === 'empresario' || (step === 0 && !ciudadObligatoria) || !!ciudadReal(effectiveCity)) && (
             <button type="button" onClick={markDone}
               className="w-full mt-1 min-h-[44px] text-sm font-semibold"
               style={{ color: '#4b5563' }}>

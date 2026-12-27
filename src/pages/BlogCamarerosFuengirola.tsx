@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Fuengirola: guía 2026', description: 'Cuánto cobran los camareros y bartenders para eventos hoteleros y celebraciones en Fuengirola. Tarifas 2026.', datePublished: '2026-06-05', dateModified: '2026-06-28', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-fuengirola' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Fuengirola: guía 2026', description: 'Cuánto cobran los camareros y bartenders para eventos hoteleros y celebraciones en Fuengirola. Tarifas 2026.', datePublished: '2026-06-05', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-fuengirola' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Fuengirola?', acceptedAnswer: { '@type': 'Answer', text: 'En Fuengirola, un camarero de eventos cobra entre 12€ y 18€/hora bruto, por encima de la media nacional por el volumen de eventos hoteleros de la zona. Los bartenders con experiencia cobran entre 16€ y 23€/hora. Para una boda completa (6-7h) el presupuesto de sala suele rondar los 850€-1.950€.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Fuengirola?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('camareros', 'Fuengirola') } },
   { '@type': 'Question', name: '¿Dónde hay más demanda de camareros para eventos en Fuengirola?', acceptedAnswer: { '@type': 'Answer', text: 'Los grandes hoteles de primera línea de playa concentran la mayor parte de la demanda, con banquetes, cócteles y servicio de barra libre constante en temporada alta. También hay actividad en salones de celebraciones del centro de la ciudad para bodas y eventos familiares.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar camareros para un evento en Fuengirola?', acceptedAnswer: { '@type': 'Answer', text: 'En temporada alta (junio-septiembre), cuando los hoteles concentran la mayor actividad, conviene reservar con 3-4 semanas de antelación. Fuera de temporada, 1-2 semanas suele ser suficiente.' } },
   { '@type': 'Question', name: '¿Cuántos camareros necesito para una boda en Fuengirola?', acceptedAnswer: { '@type': 'Answer', text: 'La proporción estándar es 1 camarero por cada 10 invitados en cena sentada y 1 por cada 15-20 en formato cóctel. Para una boda de 100 invitados en un hotel de Fuengirola, lo habitual es contar con 7-9 camareros más 1-2 bartenders.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Camareros Fuengirola', item: 'https://xpeak.es/blog/camareros-eventos-fuengirola' }] };
-
-const PRECIOS = [
-  { perfil: 'Camarero/a de sala', tarifa: '12-18€/hora', nota: 'Cóctel, cena sentada o buffet' },
-  { perfil: 'Bartender / coctelería', tarifa: '16-23€/hora', nota: 'Barra libre en hoteles y eventos' },
-  { perfil: 'Jefe de sala / coordinador', tarifa: '22-31€/hora', nota: 'Gestión del equipo en evento grande' },
-  { perfil: 'Servicio boda completo (6-7h)', tarifa: '135-250€/persona', nota: 'Cóctel + cena + barra' },
-  { perfil: 'Barra libre con bartender (4h)', tarifa: '165-370€', nota: 'Incluye montaje y desmontaje' },
-  { perfil: 'Personal de cocina de apoyo', tarifa: '13€-21€/hora', nota: 'Emplatado y logística en directo' },
-];
 
 export default function BlogCamarerosFuengirola() {
   return (
@@ -54,23 +47,17 @@ export default function BlogCamarerosFuengirola() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Staff · Fuengirola · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Fuengirola: guía 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Fuengirola concentra un turismo familiar e internacional de gran volumen, con hoteles grandes en primera línea de playa que mantienen la demanda de camareros y bartenders alta durante toda la temporada.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran los camareros de eventos en Fuengirola?"
-              answer="Un camarero de eventos en Fuengirola cobra entre 12€ y 18€/hora bruto, y un bartender con experiencia entre 16€ y 23€/hora. Para una boda completa de 6-7 horas, el presupuesto de personal de sala suele estar entre 850€ y 1.950€."
+              answer={respuestaOficio('camareros', 'Fuengirola')}
             />
           </div>
           <BlogInlineCTA role="staff" variant="upgrade" articlePath="/blog/camareros-eventos-fuengirola" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de camarero en Fuengirola</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(37,99,235,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#2563EB' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Fuengirola 2026, temporada alta. Sin IVA.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta un camarero en Fuengirola</h2>
+              <PreciosOficio oficio="camareros" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Fuengirola</h2>
@@ -98,7 +85,7 @@ export default function BlogCamarerosFuengirola() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(37,99,235,0.04)', border: '1px solid rgba(37,99,235,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas camareros para tu evento en Fuengirola?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Fuengirola. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Fuengirola. Contrato digital opcional.</p>
               <a href="/contratar-staff/fuengirola" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#2563EB,#B8941E)', color: '#000' }}>Ver camareros en Fuengirola →</a>
             </div>
           </div>

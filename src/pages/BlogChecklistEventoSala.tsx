@@ -1,5 +1,9 @@
 import { Helmet } from 'react-helmet-async';
 import CtaProfesional from '@/components/CtaProfesional';
+import { Camera, Headphones, UtensilsCrossed, Users } from 'lucide-react';
+import PreciosDj from '@/components/PreciosDj';
+import { EN_VIVO, rangoDiscoMovil, STAFF } from '@/data/preciosDjFuentes';
+import { rangoHoras } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogShare from '@/components/BlogShare';
@@ -10,11 +14,11 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Checklist para organizar un evento en una sala: todo lo que necesitas contratar",
-  "description": "Lista completa con todos los proveedores y pasos para organizar un evento en sala. DJ, camareros, catering, seguridad y más. Descargable.",
+  "description": "Lista completa con todos los proveedores y pasos para organizar un evento en sala. DJ, camareros, catering, seguridad y más.",
   "author": { "@type": "Person", "name": "Daniel" },
   "publisher": { "@type": "Organization", "name": "XPEAK", "url": "https://xpeak.es" },
   "datePublished": "2026-06-10",
-  "dateModified": "2026-06-10",
+  "dateModified": "2026-12-27",
   "url": "https://xpeak.es/blog/checklist-organizar-evento-sala"
 };
 
@@ -24,7 +28,7 @@ const faqLd = {
   "mainEntity": [
     { "@type": "Question", "name": "¿Qué proveedores necesito para organizar un evento en sala?", "acceptedAnswer": { "@type": "Answer", "text": "Los proveedores esenciales son: DJ o grupo musical, camareros y bartenders, seguridad, técnico de sonido, fotógrafo/videógrafo y, si el local no tiene cocina, catering o barra de cócteles. Para eventos corporativos añade azafatas y producción audiovisual." } },
     { "@type": "Question", "name": "¿Con cuánta antelación hay que contratar los proveedores para un evento?", "acceptedAnswer": { "@type": "Answer", "text": "DJ y catering: 1-3 meses de antelación para fechas populares. Camareros: pueden contratarse con 1-2 semanas. Con Flash Booking de XPEAK puedes avisar al momento a los profesionales de tu zona." } },
-    { "@type": "Question", "name": "¿Cuánto cuesta organizar un evento en sala completo?", "acceptedAnswer": { "@type": "Answer", "text": "Depende del tamaño. Para 100 personas: DJ desde 300€, camareros 4-6 personas × 8h × 15€ = 480-720€, barra y consumición variable. Presupuesto orientativo total desde 1.500€ para un evento sencillo." } },
+    { "@type": "Question", "name": "¿Cuánto cuesta organizar un evento en sala completo?", "acceptedAnswer": { "@type": "Answer", "text": `Depende de lo que incluya la sala. La música: solo el DJ, 4 horas salen por ${rangoHoras(4)}, según las tarifas que publican los DJs de XPEAK. El personal de sala cobra ${STAFF.rango} la hora. Pide a la sala el precio con sonido, barra, limpieza y seguridad.` } },
   ]
 };
 
@@ -33,7 +37,7 @@ export default function BlogChecklistEventoSala() {
     <>
       <Helmet>
         <title>Checklist para Organizar un Evento en Sala: Guía Completa 2026 | XPEAK</title>
-        <meta name="description" content="Lista completa de proveedores y pasos para organizar un evento en sala: DJ, camareros, catering, seguridad. Checklist descargable y precios orientativos 2026." />
+        <meta name="description" content="Checklist para organizar un evento en una sala: a quién contratar, con cuánto tiempo, qué preguntar a la sala y cuánto cuestan el DJ y el personal." />
         <link rel="canonical" href="https://xpeak.es/blog/checklist-organizar-evento-sala" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
         <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
@@ -44,7 +48,7 @@ export default function BlogChecklistEventoSala() {
           <article className="mt-6">
             <span style={{ background: 'rgba(109,40,217,0.1)', color: '#6D28D9', border: '1px solid rgba(109,40,217,0.2)', borderRadius: 6, padding: '3px 10px', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1 }}>Organización · Checklist</span>
             <h1 className="text-3xl font-black mt-4 mb-4 leading-tight">Checklist para organizar un evento en sala: todo lo que necesitas contratar</h1>
-            <p style={{ color: '#444', fontSize: '0.85rem' }}>Por Daniel · XPEAK · 10 junio 2026</p>
+            <p style={{ color: '#444', fontSize: '0.85rem' }}>Por Daniel · XPEAK · 27 diciembre 2026</p>
 
             <p className="mt-6 mb-4" style={{ color: '#222', lineHeight: 1.8 }}>
               Organizar un evento en sala implica coordinar muchos proveedores a la vez. Si se te olvida uno, puede arruinar la noche. Esta guía te da el checklist completo con todos los profesionales que necesitas contratar, en qué orden y con cuánta antelación.
@@ -54,48 +58,47 @@ export default function BlogChecklistEventoSala() {
 
             {[
               {
-                cat: '🎧 Música y entretenimiento',
+                icon: Headphones, cat: 'Música y entretenimiento',
                 items: [
-                  { nombre: 'DJ principal', antelacion: '1-3 meses', precio: 'desde 150€', link: '/contratar-dj' },
-                  { nombre: 'DJ de apertura / soporte', antelacion: '2-4 semanas', precio: 'desde 80€', link: '/contratar-dj' },
-                  { nombre: 'Artista en vivo (saxo, percusión)', antelacion: '1-2 meses', precio: 'desde 200€', link: '/contratar-dj' },
-                  { nombre: 'Técnico de sonido', antelacion: '1-2 semanas', precio: 'desde 80€', link: '/contratar-staff' },
+                  { nombre: 'DJ principal', antelacion: '1-3 meses', link: '/contratar-dj' },
+                  { nombre: 'DJ de apertura / soporte', antelacion: '2-4 semanas', link: '/contratar-dj' },
+                  { nombre: 'Artista en vivo (saxo, percusión)', antelacion: '1-2 meses', link: '/contratar-dj' },
+                  { nombre: 'Técnico de sonido', antelacion: '1-2 semanas', link: '/contratar-staff' },
                 ]
               },
               {
-                cat: '🍽️ Servicio y hostelería',
+                icon: UtensilsCrossed, cat: 'Servicio y hostelería',
                 items: [
-                  { nombre: 'Camareros de barra', antelacion: '1-2 semanas', precio: 'desde 12€/h', link: '/contratar-camareros' },
-                  { nombre: 'Bartenders / Coctelería', antelacion: '1-2 semanas', precio: 'desde 15€/h', link: '/contratar-camareros' },
-                  { nombre: 'Catering / finger food', antelacion: '3-4 semanas', precio: 'desde 15€/persona', link: '/contratar-catering' },
-                  { nombre: 'Jefe de sala / Coordinador', antelacion: '1-2 semanas', precio: 'desde 20€/h', link: '/contratar-camareros' },
+                  { nombre: 'Camareros de barra', antelacion: '1-2 semanas', link: '/contratar-camareros' },
+                  { nombre: 'Bartenders / Coctelería', antelacion: '1-2 semanas', link: '/contratar-camareros' },
+                  { nombre: 'Catering / finger food', antelacion: '3-4 semanas', link: '/contratar-catering' },
+                  { nombre: 'Jefe de sala / Coordinador', antelacion: '1-2 semanas', link: '/contratar-camareros' },
                 ]
               },
               {
-                cat: '📸 Imagen y contenido',
+                icon: Camera, cat: 'Imagen y contenido',
                 items: [
-                  { nombre: 'Fotógrafo de evento', antelacion: '2-4 semanas', precio: 'desde 150€', link: '/contratar-fotografo' },
-                  { nombre: 'Videógrafo / Reels', antelacion: '2-4 semanas', precio: 'desde 200€', link: '/contratar-fotografo' },
+                  { nombre: 'Fotógrafo de evento', antelacion: '2-4 semanas', link: '/contratar-fotografo' },
+                  { nombre: 'Videógrafo / Reels', antelacion: '2-4 semanas', link: '/contratar-fotografo' },
                 ]
               },
               {
-                cat: '🎪 Personal de apoyo',
+                icon: Users, cat: 'Personal de apoyo',
                 items: [
-                  { nombre: 'Relaciones públicas / RRPP', antelacion: '1-2 semanas', precio: 'desde 80€/noche', link: '/contratar-promotores' },
-                  { nombre: 'Azafatas / Control de lista', antelacion: '1-2 semanas', precio: 'desde 15€/h', link: '/contratar-staff' },
-                  { nombre: 'Seguridad / Control de acceso', antelacion: '1-2 semanas', precio: 'desde 18€/h', link: '/contratar-staff' },
+                  { nombre: 'Relaciones públicas / RRPP', antelacion: '1-2 semanas', link: '/contratar-promotores' },
+                  { nombre: 'Azafatas / Control de lista', antelacion: '1-2 semanas', link: '/contratar-staff' },
+                  { nombre: 'Seguridad / Control de acceso', antelacion: '1-2 semanas', link: '/contratar-staff' },
                 ]
               },
             ].map(section => (
               <div key={section.cat} className="mb-6">
-                <h3 className="text-base font-black mb-3">{section.cat}</h3>
+                <h3 className="flex items-center gap-2 text-base font-black mb-3"><section.icon size={18} style={{ color: '#6D28D9' }} />{section.cat}</h3>
                 <div className="overflow-x-auto">
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                     <thead>
                       <tr style={{ borderBottom: '1px solid #777' }}>
                         <th style={{ textAlign: 'left', padding: '8px 0', color: '#333', fontWeight: 600 }}>Proveedor</th>
                         <th style={{ textAlign: 'left', padding: '8px 0', color: '#333', fontWeight: 600 }}>Antelación</th>
-                        <th style={{ textAlign: 'left', padding: '8px 0', color: '#333', fontWeight: 600 }}>Precio orient.</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -105,7 +108,6 @@ export default function BlogChecklistEventoSala() {
                             <a href={item.link} style={{ color: '#6D28D9', fontWeight: 700 }}>{item.nombre}</a>
                           </td>
                           <td style={{ padding: '10px 0', color: '#333' }}>{item.antelacion}</td>
-                          <td style={{ padding: '10px 0', color: '#333' }}>{item.precio}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -122,37 +124,24 @@ export default function BlogChecklistEventoSala() {
               <li><strong style={{ color: '#6D28D9' }}>Última hora:</strong> Usa <a href="/contratar-dj" style={{ color: '#6D28D9' }}>Flash Booking</a>: aviso al momento a los profesionales de la zona.</li>
             </ol>
 
-            <h2 className="text-xl font-black mt-8 mb-3">Presupuesto orientativo por tamaño de evento</h2>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem', marginBottom: '1.5rem' }}>
-              <thead>
-                <tr style={{ borderBottom: '1px solid #777' }}>
-                  <th style={{ textAlign: 'left', padding: '8px 0', color: '#6D28D9' }}>Tamaño</th>
-                  <th style={{ textAlign: 'left', padding: '8px 0', color: '#6D28D9' }}>Personas</th>
-                  <th style={{ textAlign: 'left', padding: '8px 0', color: '#6D28D9' }}>Presupuesto orient.</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  ['Evento íntimo', '50 pax', '800€-1.500€'],
-                  ['Evento mediano', '100-150 pax', '1.500€-3.000€'],
-                  ['Evento grande', '200-300 pax', '3.000€-6.000€'],
-                  ['Macro evento / festival', '+500 pax', '+10.000€'],
-                ].map(([size, pax, budget]) => (
-                  <tr key={size} style={{ borderBottom: '1px solid rgba(0,0,0,0.05)' }}>
-                    <td style={{ padding: '10px 0', fontWeight: 700 }}>{size}</td>
-                    <td style={{ padding: '10px 0', color: '#333' }}>{pax}</td>
-                    <td style={{ padding: '10px 0', color: '#6D28D9', fontWeight: 700 }}>{budget}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p style={{ color: '#333', fontSize: '0.8rem' }}>* Precios orientativos. No incluyen alquiler de sala, producción de escenario ni caché de artistas headliners.</p>
+            <h2 className="text-xl font-black mt-8 mb-3">Cuánto cuesta la música y el servicio</h2>
+            <PreciosDj
+              filas={[
+                { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
+                { que: 'Solo el DJ, 6 horas', precio: rangoHoras(6) },
+                { que: 'Disco móvil, el DJ con su equipo, 6 horas', precio: rangoDiscoMovil(6) },
+                { que: 'Solista en directo', precio: EN_VIVO.solista },
+                { que: 'Camarero o personal de sala, por hora', precio: STAFF.rango },
+              ]}
+              fuentes={['xpeak', 'disco', 'vivo', 'staff']}
+            />
+            <p className="mt-4" style={{ color: '#222', lineHeight: 1.8 }}>Pregunta a la sala qué incluye el alquiler: sonido, luces, barra, limpieza y seguridad. Ahí es donde más cambian los presupuestos.</p>
 
             <h2 className="text-xl font-black mt-8 mb-3">Preguntas frecuentes</h2>
             {[
               { q: '¿Qué proveedores necesito para organizar un evento en sala?', a: 'Los esenciales son DJ o música en vivo, camareros y bartenders, seguridad, técnico de sonido y fotógrafo. Para eventos corporativos añade azafatas y producción audiovisual.' },
               { q: '¿Con cuánta antelación hay que contratar los proveedores?', a: 'DJ y catering con 1-3 meses de antelación para fechas populares. Camareros y seguridad con 1-2 semanas. Con Flash Booking de XPEAK puedes avisar al momento a los profesionales de tu zona.' },
-              { q: '¿Cuánto cuesta organizar un evento en sala completo?', a: 'Para 100 personas: DJ desde 300€, 4-6 camareros × 8h × 15€ = 480-720€, más barra. Presupuesto orientativo total desde 1.500€ para un evento sencillo sin artistas headliners.' },
+              { q: '¿Cuánto cuesta organizar un evento en sala completo?', a: `Depende de lo que incluya la sala. La música: solo el DJ, 4 horas salen por ${rangoHoras(4)}, según las tarifas que publican los DJs de XPEAK. El personal de sala cobra ${STAFF.rango} la hora. Pide a la sala el precio con sonido, barra, limpieza y seguridad.` },
             ].map(({ q, a }) => (
               <div key={q} className="mb-4 p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.08)' }}>
                 <p className="font-black mb-2">{q}</p>
@@ -170,7 +159,7 @@ export default function BlogChecklistEventoSala() {
             <BlogShare />
           </article>
         </div>
-        <BlogRelatedPosts currentSlug='/blog/checklist-organizar-evento-sala' tag='Eventos' />
+        <div className="max-w-5xl mx-auto px-4"><BlogRelatedPosts currentSlug='/blog/checklist-organizar-evento-sala' tag='Eventos' /></div>
         <CtaProfesional slug="" origen="blog" />
         <FooterPublic />
         <BlogScrollCTA role="empresario" storageKey="xpeak_scrollcta_checklist_sala" articlePath="/blog/checklist-organizar-evento-sala" />

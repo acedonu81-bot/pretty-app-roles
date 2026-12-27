@@ -1263,6 +1263,8 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
           ['Lugar', d.event_location],
         ])}
       </div>
+      ${d.cancelar_t ? `<p style="color:#6B7280;font-size:12px;line-height:1.6;text-align:center;margin:18px 0 0">¿Han cambiado los planes? Avísanos y los profesionales no te esperan.</p>
+      <p style="text-align:center;margin:18px 0 6px"><a href="${esc(`https://xpeak.es/responder?r=resuelto&t=${encodeURIComponent(String(d.cancelar_t))}`)}" style="display:inline-block;border:1px solid #d1d5db;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700;color:#4b5563;text-decoration:none">Cancelar mi solicitud</a></p>` : ''}
       <p style="color:#6B7280;font-size:12px;margin-top:20px;text-align:center">
         Si tienes dudas, escríbenos a <a href="mailto:info@xpeak.site" style="color:#D4AF37">info@xpeak.site</a>
       </p>`),
@@ -2089,6 +2091,32 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   // Concurso DJ XPEAK Madrid (13 oct 2026). Aviso al admin de cada
   // inscripción nueva: antes nadie se enteraba y quedaban "pendiente" para
   // siempre. Los datos los rellena la verificación de abajo desde la BD.
+  // Oferta de fundadores (25 dic 2026). Las dos solo con la clave de servicio.
+  oferta_fundadores: (d) => ({
+    subject: 'Fundadores: Premium 2 meses por 6,99 €',
+    to: d.email,
+    replyTo: 'info@xpeak.site',
+    html: base(`
+      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Premium 2 meses por 6,99 €</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">Hola${d.name ? ` <strong style="color:#0a0908">${esc(d.name)}</strong>` : ''}, estás en XPEAK desde el principio y esta oferta es solo para quienes estabais entonces.</p>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">Pagas <strong style="color:#0a0908">6,99 € por tus 2 primeros meses</strong> de Premium. Después, 14,99 € al mes.</p>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">Cancela cuando quieras desde Mi plan y sigues con tu Profesional de fundador.</p>
+      <p style="color:#0a0908;font-size:14px;font-weight:700;line-height:1.7;margin:0">La oferta termina el 31 de enero de 2027 a las 23:59.</p>
+      ${btn('Ver mi oferta', 'https://xpeak.es/dashboard?view=subscription')}`,
+      'Solo para fundadores, hasta el 31 de enero.'),
+  }),
+  premium_primer_cobro: (d) => ({
+    subject: `El ${String(d.fecha)} se cobra tu primera cuota de Premium`,
+    to: d.email,
+    replyTo: 'info@xpeak.site',
+    html: base(`
+      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tus 2 meses de Premium terminan pronto</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">El <strong style="color:#0a0908">${esc(d.fecha)}</strong> se cobrará en tu tarjeta la primera cuota de <strong style="color:#0a0908">14,99 €</strong>, y después cada mes.</p>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0">Si quieres seguir, no tienes que hacer nada. Si no, cancela antes de ese día desde Mi plan y no se te cobra.</p>
+      ${btn('Ir a Mi plan', 'https://xpeak.es/dashboard?view=subscription')}`,
+      'Si no quieres seguir, puedes cancelar antes.'),
+  }),
+
   concurso_inscripcion: (d) => ({
     subject: `Concurso DJ: nueva inscripción de ${esc(d.dj_name)}`,
     to: ADMIN,
@@ -2708,7 +2736,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         ${tarjetas.map(tarjeta).join('')}
         ${pendientes && modo !== 'recordatorio' && modo !== 'premium' ? `<p style="color:#6B7280;font-size:13px;line-height:1.6;margin:4px 0 0">${pendientes === 1 ? 'Otro profesional aún no ha contestado' : `Otros ${pendientes} profesionales aún no han contestado`}. Si dicen que sí, te los mandamos en un solo correo.</p>` : ''}
         <p style="text-align:center;margin:22px 0 6px;font-size:13px"><a href="${esc(enlaceSeguro(d.action_url, 'https://xpeak.es/auth?acceso=1'))}" style="color:#8B6A00">Ver mis conversaciones</a></p>
-        ${resuelto ? `<p style="text-align:center;margin:0 0 6px;font-size:12px"><a href="${esc(resuelto)}" style="color:#6B7280">Ya lo tengo resuelto, no necesito más propuestas</a></p>` : ''}`,
+        ${resuelto ? `<p style="text-align:center;margin:18px 0 6px"><a href="${esc(resuelto)}" style="display:inline-block;border:1px solid #d1d5db;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700;color:#4b5563;text-decoration:none">Cancelar mi solicitud</a></p>` : ''}`,
         modo === 'premium' ? `Ya tienes precio para ${que}` : `${n} ${quien} para ${que}`),
     };
   },
@@ -3121,7 +3149,7 @@ async function atender(req: Request): Promise<Response> {
     if (data && typeof data === 'object' && !isInternal && !isService) delete data.action_url;
     // reparto (a quién se mandó una solicitud de particular) solo lo pone
     // particular-solicitud con la clave de servicio: cambia el asunto del aviso al admin.
-    if (data && typeof data === 'object' && !isInternal && !isService) { delete data.reparto; delete data.reparto_redes; delete data.lista; delete data.whatsapp; }
+    if (data && typeof data === 'object' && !isInternal && !isService) { delete data.reparto; delete data.reparto_redes; delete data.lista; delete data.whatsapp; delete data.cancelar_t; }
 
     // Quien llama. El gateway ya verifica la firma del JWT (verify_jwt por
     // defecto), asi que el claim role es fiable: anon = visitante sin sesion
@@ -3643,7 +3671,8 @@ async function atender(req: Request): Promise<Response> {
     }
 
     // Check email opt-out (skip for admin-only emails sent to info@xpeak.site)
-    if (to !== ADMIN) {
+    // El aviso de un cobro próximo llega siempre, aunque haya baja de correos.
+    if (to !== ADMIN && type !== 'premium_primer_cobro') {
       const optOutClient = createClient(
         Deno.env.get('SUPABASE_URL') ?? '',
         Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',

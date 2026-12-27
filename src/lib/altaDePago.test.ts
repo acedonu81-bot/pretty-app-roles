@@ -17,7 +17,18 @@ describe('altaDePago', () => {
     expect(altaEntraPagando('dj', 'Castelldefels')).toBe(true);
     expect(altaEntraPagando('mago', 'Barcelona')).toBe(false);
     expect(altaEntraPagando('dj', 'Girona')).toBe(false);
-    expect(altaEntraPagando('dj', 'Vícar')).toBe(false);
+    expect(altaEntraPagando('dj', 'Vic de Mentira')).toBe(false);
+  });
+  it('DJ y disco móvil de Andalucía también (26 dic 2026)', () => {
+    for (const c of ['Sevilla', 'Málaga', 'Granada', 'Córdoba', 'Cádiz', 'Huelva', 'Jaén', 'Almería',
+      'Dos Hermanas', 'Jerez de la Frontera', 'Marbella', 'Vícar', 'San Fernando', 'Otra: Motril']) {
+      expect(altaEntraPagando('dj', c), c).toBe(true);
+      expect(zonaDePago(c), c).toBe('Andalucía');
+    }
+    expect(altaEntraPagando('disco-movil', 'Sevilla')).toBe(true);
+    expect(altaEntraPagando('mago', 'Sevilla')).toBe(false);
+    expect(zonaDePago('San Fernando de Henares')).toBe(null);
+    expect(zonaDePago('Murcia')).toBe(null);
   });
   it('dice qué ciudad es', () => {
     expect(zonaDePago('Getafe')).toBe('Madrid');

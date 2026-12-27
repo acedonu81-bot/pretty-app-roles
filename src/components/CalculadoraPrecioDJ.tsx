@@ -2,6 +2,7 @@ import { lazy, Suspense, useState } from 'react';
 import { Calculator, Zap } from 'lucide-react';
 import { logEvent, track } from '@/lib/track';
 
+import { TARIFAS } from '@/data/tarifasDj';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 
 /**
@@ -9,17 +10,13 @@ import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
  *
  * El rango sale de las tarifas por hora que han puesto los propios DJs de
  * XPEAK, no de multiplicadores inventados (la calculadora anterior, de junio,
- * usaba "boda = 1.000 €" fijo y tuvo 4 visitas en 4 meses). Foto fija de la
- * base del 10 dic 2026: 39 DJs con tarifa real; se quitan los perfiles a 0 y
- * los 40 €/h, que es el valor por defecto del alta (handle_new_user) y no una
- * tarifa elegida. Al actualizar, rehacer la consulta y cambiar TARIFAS.
+ * usaba "boda = 1.000 €" fijo y tuvo 4 visitas en 4 meses). Las cifras están en
+ * src/data/tarifasDj.ts.
  *
  * Death line: 15 dic 2026, menos de 100 usos o 0 solicitudes enviadas desde
  * aquí, se quita. Se mide en analytics_events (event_name 'cta_click', detalle
  * 'calculadora_dj uso|pedir|enviada ...'): GA4 no recibe los eventos propios.
  */
-export const TARIFAS = { p25: 55, mediana: 75, p75: 100, djs: 39, fecha: 'diciembre de 2026' };
-
 // Horas habituales por tipo de evento, solo para el valor inicial del selector.
 const EVENTOS = [
   { id: 'boda', label: 'Boda', horas: 6, modal: 'Boda' },

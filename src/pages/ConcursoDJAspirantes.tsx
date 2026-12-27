@@ -3,6 +3,7 @@ import FooterPublic from '@/components/FooterPublic';
 import SesionesConcurso from '@/components/concurso/SesionesConcurso';
 import SiguenosRedes from '@/components/concurso/SiguenosRedes';
 import { ProximaEdicionDJ } from '@/components/concurso/CaptacionConcurso';
+import { GANADOR_CONCURSO, concursoTerminado } from '@/lib/concursoMadrid';
 import { HZ, TONES, clay, clayButton } from '@/components/healthy-zone/clay';
 
 /**
@@ -13,8 +14,9 @@ import { HZ, TONES, clay, clayButton } from '@/components/healthy-zone/clay';
  */
 const PATH = '/concurso-dj-madrid/aspirantes';
 const URL = `https://xpeak.es${PATH}`;
-const TITLE = 'Aspirantes del Concurso DJ XPEAK Madrid: escucha y vota | XPEAK';
-const DESC = 'Escucha las sesiones de los DJs que participan en el Concurso DJ XPEAK Madrid y vota a tus favoritas. Las 3 con más me gusta el 2 de noviembre pasan a la final.';
+const TERMINADO = concursoTerminado();
+const TITLE = TERMINADO ? 'Sesiones del Concurso DJ XPEAK Madrid 2026 | XPEAK' : 'Aspirantes del Concurso DJ XPEAK Madrid: escucha y vota | XPEAK';
+const DESC = TERMINADO ? `Escucha las sesiones de los DJs que participaron en el Concurso DJ XPEAK Madrid 2026. La votación está cerrada y el ganador fue ${GANADOR_CONCURSO.nombre}.` : 'Escucha las sesiones de los DJs que participan en el Concurso DJ XPEAK Madrid y vota a tus favoritas. Las 3 con más me gusta el 2 de noviembre pasan a la final.';
 
 const GOLD = '#D4AF37';
 
@@ -54,10 +56,10 @@ export default function ConcursoDJAspirantes() {
               style={{ background: HZ.surface, color: TONES.sun.stroke, fontFamily: HZ.body, fontWeight: 800, boxShadow: clay(TONES.sun.rgb, 'sm') }}>
               Bases
             </a>
-            <a href="/concurso-dj-madrid#inscripcion" className="px-4 py-2 rounded-full text-sm transition-transform hover:-translate-y-0.5"
+            {!TERMINADO && <a href="/concurso-dj-madrid#inscripcion" className="px-4 py-2 rounded-full text-sm transition-transform hover:-translate-y-0.5"
               style={{ background: `linear-gradient(135deg,${GOLD},#B8941E)`, color: '#2a1d00', fontFamily: HZ.body, fontWeight: 800, boxShadow: clayButton('184,148,30') }}>
               Participar
-            </a>
+            </a>}
           </div>
         </nav>
 
@@ -71,11 +73,13 @@ export default function ConcursoDJAspirantes() {
             <span aria-hidden className="absolute -left-10 top-[92%] h-[3px] w-[140%] -rotate-[20deg] opacity-40" style={{ background: '#f08cff', filter: 'blur(2px)' }} />
             <div className="relative flex-1 min-w-0">
               <p className="text-[0.75rem] uppercase tracking-[0.2em] mb-2" style={{ color: '#bfe8ff', fontFamily: HZ.body, fontWeight: 800 }}>
-                Concurso DJ XPEAK Madrid · hasta el 2 nov
+                Concurso DJ XPEAK Madrid · {TERMINADO ? 'terminado' : 'hasta el 2 nov'}
               </p>
               <h1 className="text-4xl sm:text-6xl leading-none text-white mb-3" style={{ fontFamily: HZ.display, fontWeight: 800 }}>Aspirantes</h1>
               <p className="text-base sm:text-lg max-w-xl" style={{ color: 'rgba(255,255,255,0.9)', fontFamily: HZ.body, fontWeight: 600 }}>
-                Escucha las sesiones y vota a tus 3 favoritas. Puede votar cualquier usuario de XPEAK. Las 3 con más me gusta el 2 de noviembre pasan a la final.
+                {TERMINADO
+                  ? <>Escucha las sesiones que participaron. Ganó <a href={GANADOR_CONCURSO.ficha} className="underline">{GANADOR_CONCURSO.nombre}</a>.</>
+                  : 'Escucha las sesiones y vota a tus 3 favoritas. Puede votar cualquier usuario de XPEAK. Las 3 con más me gusta el 2 de noviembre pasan a la final.'}
               </p>
             </div>
             <img src="/concurso/cascos-hdj-x5.webp" alt="Auriculares Pioneer DJ HDJ-X5, el premio" width={360} height={358}

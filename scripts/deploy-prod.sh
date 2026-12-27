@@ -31,6 +31,8 @@ trap 'rm -rf "$TMP" "$LOG"' EXIT
 cp .env "$TMP/"
 [ -f .env.production ] && cp .env.production "$TMP/"
 cp -R .vercel "$TMP/"
+# La copia no lleva .git: sin esto el sitemap pondría a todo la fecha de hoy.
+node scripts/fechas-commit.mjs "$TMP/fechas-commit.json"
 
 # Tests y tipos sobre la copia de HEAD, no sobre la carpeta de trabajo: se
 # comprueba exactamente lo que va a salir. node_modules se enlaza para no

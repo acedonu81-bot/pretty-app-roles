@@ -1,10 +1,9 @@
-import { lazy, Suspense, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { Headphones, Play, X } from 'lucide-react';
+import { useState } from 'react';
+import { Headphones, Play } from 'lucide-react';
 import { usePodioSets } from '@/hooks/usePodioSets';
 import { fotoOptimizada } from '@/lib/imagen';
+import ReproductorFlotante from './ReproductorFlotante';
 
-const SetFilaArtista = lazy(() => import('@/components/SetFilaArtista'));
 
 const ORDEN: (1 | 2 | 3)[] = [2, 1, 3];
 const ESCALON = { 1: { alto: 84, fondo: 'linear-gradient(#D4AF37,#a9871f)' }, 2: { alto: 60, fondo: 'linear-gradient(#9ca3af,#6b7280)' }, 3: { alto: 44, fondo: 'linear-gradient(#c2814b,#8a5528)' } };
@@ -47,20 +46,8 @@ export default function PodioCompacto({ viewerId, onRegistro }: { viewerId?: str
           );
         })}
       </div>
-      {/* La columna es estrecha: el reproductor va en una barra flotante. */}
-      {sonando && createPortal(
-        <div className="fixed left-1/2 -translate-x-1/2 bottom-24 sm:bottom-4 z-[60] w-[min(600px,calc(100vw-24px))] max-h-[60vh] overflow-y-auto rounded-2xl bg-white p-2 pt-8 shadow-2xl"
-          style={{ border: '1px solid rgba(212,175,55,0.4)' }}>
-          <button type="button" aria-label="Cerrar reproductor" onClick={() => setAbierto(null)} className="absolute right-2 top-1.5 p-1" style={{ color: '#6b7280' }}>
-            <X size={16} />
-          </button>
-          <Suspense fallback={<p className="text-xs text-center py-4" style={{ color: '#888' }}>Cargando…</p>}>
-            <SetFilaArtista key={sonando.set_url} url={sonando.set_url} autor={sonando.nombre ?? 'DJ'} ficha={null} numero={sonando.puesto}
-              destacado={false} estiloPorDefecto={null} djUserId={sonando.dj_user_id} viewerId={viewerId} onIniciarSesion={onRegistro} />
-          </Suspense>
-        </div>,
-        document.body,
-      )}
+      {sonando && <ReproductorFlotante url={sonando.set_url} djUserId={sonando.dj_user_id} nombre={sonando.nombre ?? 'DJ'}
+        numero={sonando.puesto} viewerId={viewerId} onRegistro={onRegistro} onCerrar={() => setAbierto(null)} />}
     </section>
   );
 }
