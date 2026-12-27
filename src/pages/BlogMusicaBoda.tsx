@@ -1,4 +1,7 @@
 import { Helmet } from 'react-helmet-async';
+import { EN_VIVO, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
+import { rangoHoras } from '@/data/tarifasDj';
+import PreciosDj from '@/components/PreciosDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogInlineCTA from '@/components/BlogInlineCTA';
@@ -12,9 +15,9 @@ const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'Música para bodas: DJ, banda en directo o lista de reproducción, guía 2026',
-  description: 'Comparativa completa entre DJ, banda en directo y música grabada para bodas en España. Precios, ventajas y cuándo elegir cada opción.',
+  description: 'DJ, banda, cuarteto o lista de Spotify para tu boda: qué cuesta cada opción, con su fuente, ventajas, pegas y cuándo elegir cada una.',
   datePublished: '2026-05-03',
-  dateModified: '2026-07-06',
+  dateModified: '2026-12-27',
   author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
   publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
   image: 'https://xpeak.es/og-image.jpg',
@@ -25,7 +28,7 @@ const faqStructured = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: '¿Qué es mejor para una boda, DJ o banda en directo?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del presupuesto y la atmósfera que buscas. Un DJ ofrece más versatilidad musical, ocupa menos espacio y cuesta entre 600-1.500€. Una banda en directo da un toque exclusivo y memorable, pero cuesta entre 2.500-6.000€ y necesita más espacio y logística.' } },
+    { '@type': 'Question', name: '¿Qué es mejor para una boda, DJ o banda en directo?', acceptedAnswer: { '@type': 'Answer', text: `Un DJ pone de todo, ocupa poco y aguanta toda la noche. ${soloDjTexto(6)}. Una banda da más espectáculo, pero pide más sitio y va de ${EN_VIVO.banda}, según Musiqua. También puedes juntar las dos cosas: música en directo en el cóctel y DJ para el baile.` } },
     { '@type': 'Question', name: '¿Qué música se pone en la ceremonia civil?', acceptedAnswer: { '@type': 'Answer', text: 'En ceremonias civiles puedes elegir cualquier música, no hay restricciones religiosas. Las opciones más elegidas: entrada de la novia (instrumentales: Canon in D, A Thousand Years, La vie en rose), firma del acta (música de fondo suave) y salida de la pareja (algo más animado).' } },
     { '@type': 'Question', name: '¿Cuándo empieza a tocar el DJ en una boda?', acceptedAnswer: { '@type': 'Answer', text: 'El DJ suele arrancar con música de fondo durante el cóctel de bienvenida (sin volumen alto), luego transita a música más animada durante la cena y abre la pista de baile después del vals. La pista de baile suele durar 3-4 horas.' } },
     { '@type': 'Question', name: '¿Puedo dar una lista de canciones al DJ de mi boda?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, y es muy recomendable. Prepara: una lista de canciones que sí quieres (peticiones), una lista negra de canciones que bajo ningún concepto quieres escuchar, y algunas canciones especiales para momentos concretos (entrada, vals, final de noche). Un buen DJ las integrará de forma natural.' } },
@@ -45,28 +48,28 @@ const breadcrumb = {
 const COMPARATIVA = [
   {
     opcion: 'DJ de bodas',
-    precio: '600-1.500€',
-    ventajas: ['Versatilidad musical total', 'Ocupa poco espacio', 'Gestión de peticiones en directo', 'Incluye equipo de sonido', 'Cubre toda la jornada (8h+)'],
+    precio: `${rangoHoras(6)}, 6 horas`,
+    ventajas: ['Versatilidad musical total', 'Ocupa poco espacio', 'Gestión de peticiones en directo', 'Puede traer el equipo', 'Cubre toda la noche'],
     desventajas: ['Menos espectacular visualmente', 'Depende de grabaciones'],
     ideal: 'La mayoría de bodas, especialmente si quieres variedad musical',
   },
   {
     opcion: 'Banda en directo',
-    precio: '2.500-6.000€',
+    precio: EN_VIVO.banda,
     ventajas: ['Impacto visual y emocional', 'Toque exclusivo y memorable', 'Interacción con los invitados', 'Perfecta para bodas de lujo'],
     desventajas: ['Coste elevado', 'Necesita espacio y camerino', 'Repertorio limitado', 'Descansos entre actuaciones'],
-    ideal: 'Bodas de más de 100 invitados con presupuesto alto',
+    ideal: 'Bodas con sitio para un escenario y presupuesto alto',
   },
   {
     opcion: 'Cuarteto / Trío',
-    precio: '800-2.000€',
+    precio: EN_VIVO.trio,
     ventajas: ['Elegante para ceremonia y cóctel', 'Más asequible que banda completa', 'Repertorio clásico y pop versiones'],
     desventajas: ['Limitado para pista de baile', 'Suele complementar, no reemplazar al DJ'],
     ideal: 'Ceremonia, cocktail o entrada de la novia',
   },
   {
     opcion: 'Spotify / Lista propia',
-    precio: '0-80€',
+    precio: 'Lo que cueste tu suscripción',
     ventajas: ['Control total del repertorio', 'Sin coste de artista', 'Simple'],
     desventajas: ['Sin gestión en vivo', 'Problemas técnicos frecuentes', 'Sin lectura del ambiente', 'Nada especial'],
     ideal: 'Solo para bodas muy íntimas o con presupuesto extremadamente ajustado',
@@ -78,17 +81,17 @@ export default function BlogMusicaBoda() {
     <>
       <Helmet>
         <title>Música para bodas: DJ, banda o playlist 2026 | XPEAK</title>
-        <meta name="description" content="Comparativa DJ vs banda en directo vs música grabada para bodas. Precios, ventajas y cuándo elegir cada opción para tu boda en España." />
+        <meta name="description" content="DJ, banda, cuarteto o lista de Spotify para tu boda: qué cuesta cada opción, con su fuente, ventajas, pegas y cuándo elegir cada una." />
         <link rel="canonical" href="https://xpeak.es/blog/musica-para-bodas-guia" />
         <meta property="og:title" content="Música para bodas: guía completa 2026 | XPEAK Blog" />
-        <meta property="og:description" content="DJ vs banda en directo vs lista propia para bodas. Precios, ventajas y cuándo elegir cada opción." />
+        <meta property="og:description" content="DJ, banda, cuarteto o lista de Spotify para tu boda: qué cuesta cada opción, con su fuente, ventajas, pegas y cuándo elegir cada una." />
         <meta property="og:url" content="https://xpeak.es/blog/musica-para-bodas-guia" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Música para bodas: DJ vs banda 2026 | XPEAK Blog" />
-        <meta name="twitter:description" content="Comparativa DJ vs banda en directo para tu boda. Guía de precios y cuándo elegir cada opción." />
+        <meta name="twitter:description" content="DJ, banda, cuarteto o lista de Spotify para tu boda: qué cuesta cada opción, con su fuente, ventajas, pegas y cuándo elegir cada una." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(article)}</script>
         <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
@@ -118,12 +121,12 @@ export default function BlogMusicaBoda() {
               Música para bodas: DJ, banda en directo o lista de reproducción, guía 2026
             </h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
-              La música es lo que hace bailar a tus invitados a las 3 de la mañana. Comparativa honesta de todas las opciones con precios reales y cuándo elegir cada una.
+              La música es lo que hace bailar a tus invitados a las 3 de la mañana. Te comparamos las cuatro opciones, con su precio y cuándo elegir cada una.
             </p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>6 julio 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Qué música poner en una boda?"
-              answer="Una boda tiene cuatro momentos musicales: ceremonia (música clásica o acústica), cóctel (jazz o lounge suave), cena (ambiente discreto de fondo) y baile (pop, latino o el género favorito de los novios). La diferencia entre DJ y banda en directo está en el presupuesto: 600-1.200€ vs 2.000-5.000€, con resultados muy similares para los invitados."
+              answer="Una boda tiene cuatro momentos musicales: ceremonia (música clásica o acústica), cóctel (jazz o lounge suave), cena (ambiente discreto de fondo) y baile (pop, latino o el género favorito de los novios). Puedes resolver los cuatro con un DJ, o poner música en directo al principio y DJ para el baile."
             />
             <picture>
               <source srcSet="/images/blog/musica-para-bodas-dj-banda.webp" type="image/webp" />
@@ -172,12 +175,25 @@ export default function BlogMusicaBoda() {
                   </div>
                 ))}
               </div>
+              <div className="mt-6">
+                <PreciosDj
+                  filas={[
+                    { que: 'Solo el DJ, 6 horas de fiesta', precio: rangoHoras(6) },
+                    { que: 'Disco móvil, el DJ con su equipo, 6 horas', precio: rangoDiscoMovil(6) },
+                    { que: 'Solista', precio: EN_VIVO.solista },
+                    { que: 'Dúo acústico', precio: EN_VIVO.duo },
+                    { que: 'Trío o cuarteto', precio: EN_VIVO.trio },
+                    { que: 'Banda de versiones', precio: EN_VIVO.banda },
+                  ]}
+                  fuentes={['xpeak', 'disco', 'vivo']}
+                />
+              </div>
             </section>
 
             <section>
               <h2 className="text-lg font-black mb-3">La combinación perfecta: DJ + cuarteto</h2>
               <p className="text-base leading-relaxed mb-3" style={{ color: '#222' }}>
-                La opción más popular en bodas con presupuesto medio-alto es combinar un cuarteto de cuerda para la ceremonia y el cóctel (música clásica o versiones instrumentales de pop) con un DJ para la cena y pista de baile.
+                Si te llega el presupuesto, queda muy bien juntar un cuarteto de cuerda para la ceremonia y el cóctel (música clásica o versiones instrumentales de pop) y un DJ para la cena y pista de baile.
                 Para saber cuánto presupuestar, consulta{' '}
                 <a href="/blog/cuanto-cobra-un-dj-en-espana" style={{ color: '#8B6A00' }}>cuánto cobra un DJ en España</a>{' '}
                 o usa la <a href="/blog/cuanto-cobra-un-dj-en-espana#calculadora" style={{ color: '#8B6A00' }}>calculadora de tarifa DJ</a>.
@@ -255,7 +271,7 @@ export default function BlogMusicaBoda() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>En XPEAK encuentras DJs especializados en bodas con portfolios verificados. Compara perfiles y contrata, con contrato digital opcional.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>En XPEAK encuentras DJs con su precio por hora y sesiones para escuchar. Compara y escríbeles. El contrato digital es opcional.</p>
               <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105"
                 style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
                 Ver DJs de bodas en XPEAK →

@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Valladolid: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Valladolid. Precios reales 2026, bodegas, palacios y fincas de Castilla y cómo contratar el mejor DJ.', datePublished: '2026-06-03', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-valladolid' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Valladolid: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Valladolid. Precios reales 2026, bodegas, palacios y fincas de Castilla y cómo contratar el mejor DJ.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-valladolid' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Valladolid?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('valladolid') } },
   { '@type': 'Question', name: '¿Cuándo es la temporada alta de bodas en Valladolid?', acceptedAnswer: { '@type': 'Answer', text: 'Junio, septiembre y octubre son los meses más demandados. El invierno en Valladolid es frío y los veranos son calurosos pero secos, lo que hace que la primavera tardía y el otoño sean ideales. Las bodegas de Ribera del Duero tienen una demanda especial en época de vendimia (septiembre-octubre).' } },
@@ -63,7 +63,7 @@ export default function BlogDJBodaValladolid() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Valladolid · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Valladolid: precio y cómo contratar en 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Valladolid combina palacios históricos en la capital con las bodegas de la Ribera del Duero y las fincas de la Tierra de Campos. Aquí tienes la guía completa para 2026.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Valladolid?"
               answer={respuestaPrecioBoda('valladolid')}

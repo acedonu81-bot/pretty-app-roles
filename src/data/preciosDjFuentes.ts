@@ -1,5 +1,4 @@
-import { PRECIOS_BODA, euros } from '@/data/preciosBodaCiudad';
-import { TARIFAS, rangoHoras } from '@/data/tarifasDj';
+import { TARIFAS, euros, rangoHoras } from '@/data/tarifasDj';
 
 /**
  * Cifras de las guías de DJ que no son la tarifa por hora (26 dic 2026).
@@ -32,12 +31,38 @@ export const CONSUEGRA = {
   url: 'https://aytoconsuegra.es/wp-content/uploads/2024/09/20240912_DECRETO-2024-1292-Resolucion-PR_2024_1386-equipos-sonido-ferias.pdf',
 };
 
-/** Gasto medio en la música de la boda, provincia a provincia (Bodas.net). */
-const medios = Object.values(PRECIOS_BODA).map(p => p.medio);
-export const MUSICA_BODA = { rango: `${euros(Math.min(...medios))}-${euros(Math.max(...medios))} €`, zonas: medios.length };
-
 /** Frase corta para las preguntas frecuentes: siempre la misma cifra. */
 export const soloDjTexto = (h: number) =>
   `Solo el DJ, ${h} horas salen por ${rangoHoras(h)}, según la tarifa que publican ${TARIFAS.djs} DJs en XPEAK (${TARIFAS.fecha})`;
 export const discoMovilTexto = (h: number) =>
   `una disco móvil sale por ${rangoDiscoMovil(h)} las ${h} horas, según las ${DISCO_MOVIL.n} que publican precio en XPEAK`;
+
+/** Música en directo: guía de Musiqua, actualizada el 9 sep 2026. */
+export const EN_VIVO = {
+  solista: '400-700 €', duo: '600-1.000 €', trio: '1.000-2.000 €', banda: '2.000-4.000 €',
+  url: 'https://www.musiqua.es/blog/cuanto-cuesta-dj-grupo-musica',
+};
+/** Boda completa: encuesta de Raisin a 1.500 personas, contada por Euronews (27 jun 2026). */
+export const BODA_TOTAL = {
+  media: '32.355 €', catering: '7.126 €',
+  url: 'https://es.euronews.com/cultura/2026/06/27/el-precio-del-si-quiero-en-espana-las-bodas-cuestan-10000-euros-mas-en-2026',
+};
+/** Comuniones 2026: Asociación Española de Consumidores y, para los extras,
+ *  Cronoshare, las dos contadas por Vozpópuli. Leído el 27 dic 2026. */
+export const COMUNION = {
+  media: '6.800 €', cubierto: '90 €', cubiertoRango: '50-220 €', mago: '150-250 €', animacion: '180-250 €', mesaDulce: '110-230 €',
+  url: 'https://www.vozpopuli.com/sociedad/las-comuniones-se-convierten-en-eventos-de-lujo-el-gasto-medio-ya-supera-los-6800-euros-al-mes.html',
+};
+/** Menús de empresa por persona. Madrid: carta de Navidad de 2026 de dos
+ *  restaurantes. Barcelona: seis sitios con vino incluido. Leído el 27 dic 2026. */
+export const MENU_EMPRESA = {
+  madrid: '65-105 €', barcelona: '45-120 €',
+  urlMadrid: 'https://www.vozpopuli.com/gastropoli/menus-de-navidad-2026-en-madrid-donde-celebrar-una-comida-o-cena-de-empresa-desde-65-euros-.html',
+  urlBarcelona: 'https://barcelonaurbana.com/blog/cena-empresa-navidad-barcelona',
+};
+
+/** Camareros y personal de sala de XPEAK con precio publicado: función
+ *  tarifas_publicas, 26 dic 2026 (14,5 / 18 / 23,75 €/h). Con menos de 5 no se publicaría. */
+export const STAFF = { rango: '14,50-23,75 €', n: 6 };
+/** Mago: guía de Cronoshare, la misma que enlaza /blog/mago-precio-eventos-espana. */
+export const MAGO = { rango: '120-250 €', url: 'https://www.cronoshare.com/cuanto-cuesta/contratar-mago' };

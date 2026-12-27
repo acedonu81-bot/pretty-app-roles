@@ -30,13 +30,5 @@ export const TARIFAS_MADRID = { p25: 50, p75: 90, djs: 25, fecha: 'diciembre de 
 /** "200-400 €": horas por la tarifa de la mitad central de los DJs. */
 export const rangoHoras = (horas: number) => `${horas * TARIFAS.p25}-${horas * TARIFAS.p75} €`;
 
-/**
- * Servicio completo de boda (DJ con sonido, luces y montaje) en fichas de
- * Bodas.net de la Comunidad de Madrid, leídas el 26 dic 2026. Es otra cosa que
- * la tarifa por hora: por eso cuesta más y se dice siempre con su fuente.
- */
-export const BODA_COMPLETA_MADRID = [
-  { nombre: 'LI4M Eventos, Alcalá de Henares', precio: 'de 900 a 1.500 €', nota: 'El máximo, con sonido, iluminación y montaje', url: 'https://www.bodas.net/musica/li4m-eventos--e307125' },
-  { nombre: 'ProDj Madrid, San Sebastián de los Reyes', precio: 'desde 900 €', nota: 'DJ, sonido, cabina, iluminación, montaje y transporte', url: 'https://www.bodas.net/musica/prodj-madrid--e74147' },
-  { nombre: 'David del Moral DJ, Madrid', precio: 'desde 400 €', nota: 'Varios packs, desde solo el DJ', url: 'https://www.bodas.net/musica/david-del-moral-dj--e245346' },
-];
+/** Miles con punto siempre: toLocaleString('es-ES') deja «1250» sin él. */
+export const euros = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');

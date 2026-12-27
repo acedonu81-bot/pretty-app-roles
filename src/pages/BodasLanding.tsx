@@ -3,6 +3,8 @@ import {
   Zap, Star, Shield, ArrowRight, Headphones, Wine, Camera, UtensilsCrossed,
   Sparkles, Music2, Mic2, Disc3,
 } from 'lucide-react';
+import { BODA_TOTAL, DISCO_MOVIL, STAFF } from '@/data/preciosDjFuentes';
+import { TARIFAS } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 
 const SERVICIOS = [
@@ -11,7 +13,7 @@ const SERVICIOS = [
     title: 'DJ de boda',
     desc: 'Profesionales con experiencia en bodas, no en clubs. Saben gestionar ceremonia, cóctel, cena y baile.',
     href: '/contratar-dj',
-    precio: 'desde 400€',
+    precio: `${TARIFAS.p25}-${TARIFAS.p75} € la hora`,
     tag: 'Más solicitado',
   },
   {
@@ -19,7 +21,7 @@ const SERVICIOS = [
     title: 'Catering de boda',
     desc: 'Banquetes sentados, cócteles, barra libre y menús personalizados. Opciones vegetarianas y sin gluten.',
     href: '/contratar-catering',
-    precio: 'desde 50€/persona',
+    precio: 'Pide presupuesto',
     tag: 'Imprescindible',
   },
   {
@@ -27,7 +29,7 @@ const SERVICIOS = [
     title: 'Fotógrafo de boda',
     desc: 'Cobertura completa: ceremonia, reportaje de pareja y banquete. Con o sin videógrafo incluido.',
     href: '/contratar-fotografo',
-    precio: 'desde 800€',
+    precio: 'Pide presupuesto',
     tag: '',
   },
   {
@@ -35,7 +37,7 @@ const SERVICIOS = [
     title: 'Camareros de boda',
     desc: 'Personal de sala profesional para el cóctel y el banquete. Ratio correcto según tus invitados.',
     href: '/contratar-camareros',
-    precio: 'desde 12€/hora',
+    precio: `${STAFF.rango} la hora`,
     tag: '',
   },
   {
@@ -43,7 +45,7 @@ const SERVICIOS = [
     title: 'Maquillaje nupcial',
     desc: 'Maquilladores especializados en novias. Incluye prueba previa y servicio el día del evento.',
     href: '/contratar-maquillaje',
-    precio: 'desde 150€',
+    precio: 'Pide presupuesto',
     tag: '',
   },
   {
@@ -51,7 +53,7 @@ const SERVICIOS = [
     title: 'Música en vivo',
     desc: 'Solistas, cuartetos de cuerda, grupos de jazz o bandas. Para la ceremonia o el cóctel.',
     href: '/blog/musica-en-vivo-para-bodas',
-    precio: 'desde 300€',
+    precio: 'Pide presupuesto',
     tag: '',
   },
   {
@@ -59,7 +61,7 @@ const SERVICIOS = [
     title: 'Maestro de ceremonias',
     desc: 'El MC conduce el evento, anima los discursos y mantiene el ritmo de la noche.',
     href: '/blog/maestro-de-ceremonias-boda-precio-guia',
-    precio: 'desde 500€',
+    precio: 'Pide presupuesto',
     tag: '',
   },
   {
@@ -67,7 +69,7 @@ const SERVICIOS = [
     title: 'Disco móvil',
     desc: 'DJ + equipo completo de sonido, luces y efectos. Ideal para fincas sin instalación propia.',
     href: '/contratar-disco-movil',
-    precio: 'desde 400€',
+    precio: `${DISCO_MOVIL.p25}-${DISCO_MOVIL.p75} € la hora`,
     tag: '',
   },
 ];
@@ -75,7 +77,7 @@ const SERVICIOS = [
 const FAQS = [
   {
     q: '¿Cuánto cuesta una boda en España en 2026?',
-    a: 'El presupuesto medio de una boda en España es de 20.000€ a 30.000€. Las partidas principales son catering (40-50%), fotografía (10-15%), DJ o música en vivo (8-12%), camareros (8-10%) y maquillaje (3-5%). En ciudades como Madrid o Barcelona el coste es un 20-30% superior a la media nacional.',
+    a: `De media, ${BODA_TOTAL.media}, según una encuesta de Raisin a 1.500 personas. Lo más caro es el catering, con ${BODA_TOTAL.catering} de media. Un DJ para 6 horas sale entre ${6 * TARIFAS.p25} y ${6 * TARIFAS.p75} €, según la tarifa que publican ${TARIFAS.djs} DJs en XPEAK.`,
   },
   {
     q: '¿Con cuánta antelación debo contratar los proveedores?',
@@ -83,7 +85,7 @@ const FAQS = [
   },
   {
     q: '¿Cuántos camareros necesito para mi boda?',
-    a: 'La regla general es 1 camarero por cada 15-20 invitados en servicio de cóctel, y 1 por cada 10 en cena sentada con servicio completo. Para un banquete de 100 personas necesitarás entre 5 y 8 camareros más 1 jefe de sala.',
+    a: 'Depende de si sirves en mesa, pones bufé o haces cóctel. Pregunta primero si ya van incluidos en el catering. En nuestra guía de camareros tienes la cuenta según tus invitados.',
   },
   {
     q: '¿Puedo contratar varios proveedores a la vez?',
@@ -188,7 +190,7 @@ export default function BodasLanding() {
           <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-8">
             {[
               { label: 'Flash Booking', value: 'Aviso al momento', icon: <Zap size={16} /> },
-              { label: 'Presupuesto medio boda', value: '20.000-30.000€', icon: <Star size={16} /> },
+              { label: 'Boda media en España (Raisin)', value: BODA_TOTAL.media, icon: <Star size={16} /> },
               { label: 'Contrato', value: 'Opcional', icon: <Shield size={16} /> },
             ].map(s => (
               <div key={s.label} className="flex items-center gap-3">

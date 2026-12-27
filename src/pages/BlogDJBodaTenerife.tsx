@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Tenerife: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Tenerife. Precios reales 2026, bodas en el sur y norte de la isla, venues y cómo contratar el mejor DJ.', datePublished: '2026-06-03', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-tenerife' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Tenerife: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Tenerife. Precios reales 2026, bodas en el sur y norte de la isla, venues y cómo contratar el mejor DJ.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-tenerife' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Tenerife?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('tenerife') } },
   { '@type': 'Question', name: '¿Tenerife es un buen destino para bodas de destino?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, es uno de los destinos de bodas más populares de España para parejas internacionales. El sur tiene resorts de 5 estrellas con servicios de boda completos (Ritz-Carlton, Hard Rock, Bahía del Duque). El clima es excelente todo el año, más de 300 días de sol, lo que facilita planificar bodas al exterior sin riesgo de lluvia.' } },
@@ -63,7 +63,7 @@ export default function BlogDJBodaTenerife() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Tenerife · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Tenerife: precio y cómo contratar en 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Tenerife es uno de los destinos de boda más demandados de España, con bodas locales en el norte y bodas de destino internacionales en los grandes resorts del sur. Clima perfecto 365 días al año. Guía completa de precios para 2026.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Tenerife?"
               answer={respuestaPrecioBoda('tenerife')}

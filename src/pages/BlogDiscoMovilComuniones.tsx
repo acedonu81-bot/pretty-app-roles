@@ -13,7 +13,6 @@ const PRECIOS = [
   { que: 'Disco móvil, 3 horas', precio: rangoDiscoMovil(3) },
   { que: 'Disco móvil, 4 horas', precio: rangoDiscoMovil(4) },
   { que: 'Disco móvil, 6 horas', precio: rangoDiscoMovil(6) },
-  { que: 'Disco móvil anunciada para bodas, desde', precio: '250-900 €' },
 ];
 
 const FAQ = [
@@ -32,7 +31,7 @@ export default function BlogDiscoMovilComuniones() {
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     datePublished: '2026-05-03',
-    dateModified: '2026-12-26',
+    dateModified: '2026-12-27',
     url: 'https://xpeak.es/blog/disco-movil-para-comuniones',
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/disco-movil-para-comuniones' },
   };
@@ -102,7 +101,7 @@ const faqStructured = {
 
           <section className="mb-10">
             <h2 className="text-lg font-black mb-4">Precio por horas</h2>
-            <PreciosDj filas={PRECIOS} fuentes={['disco', 'anuncios']} />
+            <PreciosDj filas={PRECIOS} fuentes={['disco']} />
           </section>
 
           <section className="mb-10">

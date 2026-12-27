@@ -1,6 +1,9 @@
 import { Helmet } from 'react-helmet-async';
 import { Zap, TrendingUp, Star } from 'lucide-react';
 import CtaProfesional from '@/components/CtaProfesional';
+import PreciosDj from '@/components/PreciosDj';
+import { COMUNION, discoMovilTexto, rangoDiscoMovil } from '@/data/preciosDjFuentes';
+import { euros, rangoHoras } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogScrollCTA from '@/components/BlogScrollCTA';
@@ -8,22 +11,14 @@ import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 
-const TABLE = [
-  { partida: 'Catering (comida + bebida)', rango: '40€-80€/persona', notas: 'Banquete completo en restaurante o finca' },
-  { partida: 'DJ / Disco móvil', rango: '300€-700€', notas: 'Equipo + sesión 4-5 horas' },
-  { partida: 'Fotógrafo', rango: '400€-900€', notas: 'Ceremonia + banquete + álbum digital' },
-  { partida: 'Videógrafo', rango: '400€-800€', notas: 'Vídeo resumen editado del día' },
-  { partida: 'Animación infantil', rango: '200€-500€', notas: 'Monitor + taller + juegos 2-3 horas' },
-  { partida: 'Flores y decoración', rango: '200€-600€', notas: 'Iglesia, mesa presidencial y centro' },
-  { partida: 'Traje / Vestido', rango: '200€-800€', notas: 'Amplio rango según diseñador' },
-  { partida: 'Invitaciones + detalles', rango: '100€-350€', notas: 'Por 80-120 invitados' },
-];
+/** Solo la comida, con el cubierto medio de la Asociación Española de Consumidores. */
+const COMIDA = [30, 50, 80].map(n => ({ que: `Comida para ${n} personas, a ${COMUNION.cubierto}`, precio: `${euros(n * parseInt(COMUNION.cubierto))} €` }));
 
 const FAQ = [
-  { q: '¿Cuánto cuesta una comunión de media en España?', a: 'Una comunión para 80-100 personas tiene un coste total de entre 6.000€ y 15.000€. La partida más cara es siempre el catering, que puede representar el 40-50% del presupuesto total.' },
-  { q: '¿Cuántos invitados es lo habitual en una comunión?', a: 'La media en España está entre 60 y 120 invitados. Las comuniones íntimas (familiares) tienen entre 20 y 40 personas, lo que reduce considerablemente el presupuesto.' },
-  { q: '¿Se puede ahorrar en el DJ de la comunión?', a: 'Sí. Una disco móvil básica para comunión cuesta entre 300€ y 500€ y suele incluir equipo y animación para niños. Es una opción más económica que contratar un DJ de sala.' },
-  { q: '¿El fotógrafo de la comunión también hace vídeo?', a: 'Depende. Muchos fotógrafos ofrecen paquetes combinados foto+vídeo con descuento frente a contratar por separado. Es la opción más común en comuniones para reducir coordinación y coste.' },
+  { q: '¿Cuánto cuesta una comunión de media en España?', a: `De media, ${COMUNION.media} en 2026, según la Asociación Española de Consumidores. La comida es lo que más pesa: el cubierto sale por ${COMUNION.cubierto} de media.` },
+  { q: '¿Cuántos invitados es lo habitual en una comunión?', a: 'No hay un número oficial. Haz la lista en dos partes, familia cercana y el resto, y calcula el cubierto con cada una. Verás enseguida cuánto te cuesta la segunda.' },
+  { q: '¿Se puede ahorrar en el DJ de la comunión?', a: `Sí. Pregunta al restaurante si ya tiene altavoces: así contratas solo al DJ. Si no hay, ${discoMovilTexto(4)}, con el equipo puesto.` },
+  { q: '¿El fotógrafo de la comunión también hace vídeo?', a: 'Algunos sí. Si quieres las dos cosas, pide un solo presupuesto y compáralo con el de contratarlas por separado.' },
 ];
 
 export default function BlogComunionCosto() {
@@ -31,11 +26,11 @@ export default function BlogComunionCosto() {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: '¿Cuánto cuesta una comunión en España? Presupuesto completo 2026',
-    description: 'Desglose real del coste de una comunión en España. Catering, DJ, fotógrafo, animación y decoración: precios por partida para 2026.',
+    description: 'Una comunión cuesta de media 6.800 € en 2026. Cuánto sale la comida según los invitados, el DJ, la animación y el mago, con la fuente de cada precio.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     datePublished: '2026-05-23',
-    dateModified: '2026-10-26',
+    dateModified: '2026-12-27',
     url: 'https://xpeak.es/blog/cuanto-cuesta-una-comunion-en-espana',
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/cuanto-cuesta-una-comunion-en-espana' },
   };
@@ -59,11 +54,11 @@ const faqStructured = {
     <>
       <Helmet>
         <title>Cuánto cuesta una comunión en España 2026 | XPEAK</title>
-        <meta name="description" content="Desglose real del coste de una comunión en España 2026. Catering, DJ, fotógrafo, animación y decoración: precios por partida para 80-100 invitados." />
+        <meta name="description" content="Una comunión cuesta de media 6.800 € en 2026. Cuánto sale la comida según los invitados, el DJ, la animación y el mago, con la fuente de cada precio." />
         <meta name="keywords" content="cuánto cuesta una comunión, precio comunión España, presupuesto comunión 2026, comunión precio total" />
         <link rel="canonical" href="https://xpeak.es/blog/cuanto-cuesta-una-comunion-en-espana" />
         <meta property="og:title" content="¿Cuánto cuesta una comunión en España? Presupuesto 2026" />
-        <meta property="og:description" content="Desglose del coste de una comunión en España. Catering, DJ, fotógrafo, animación y decoración." />
+        <meta property="og:description" content="Una comunión cuesta de media 6.800 € en 2026. Cuánto sale la comida según los invitados, el DJ, la animación y el mago, con la fuente de cada precio." />
         <meta property="og:url" content="https://xpeak.es/blog/cuanto-cuesta-una-comunion-en-espana" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
@@ -98,52 +93,36 @@ const faqStructured = {
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
             ¿Cuánto cuesta una comunión en España? Presupuesto completo 2026
           </h1>
-          <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · 23 de mayo de 2026 · 5 min de lectura</p>
+          <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · 27 de diciembre de 2026 · 4 min de lectura</p>
 
           <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
-            Organizar una comunión en España en 2026 tiene un coste que puede ir de <strong style={{ color: '#111' }}>4.000€ a más de 20.000€</strong> dependiendo del número de invitados, la ciudad y las partidas que se contraten. Esta guía desglosa cada partida con precios reales para que puedas planificar sin sorpresas.
+            De media, <strong style={{ color: '#111' }}>{COMUNION.media}</strong>, según la Asociación Española de Consumidores. La mayor parte se va en la comida, así que el número de invitados lo decide casi todo.
           </p>
 
-          <div className="p-4 rounded-xl mb-8" style={{ background: 'rgba(109,40,217,0.06)', border: '1px solid rgba(109,40,217,0.15)' }}>
-            <p className="text-sm font-bold mb-1" style={{ color: '#6D28D9' }}>Resumen rápido</p>
-            <p className="text-sm leading-relaxed" style={{ color: '#333' }}>
-              Una comunión para <strong style={{ color: '#111' }}>80-100 invitados</strong> cuesta entre <strong style={{ color: '#111' }}>8.000€ y 15.000€</strong> de media.
-              El catering es la partida más cara (40-50% del total). DJ, fotógrafo y animación suman entre 1.000€ y 2.500€.
-            </p>
-          </div>
-
-          <h2 className="text-xl font-black mb-4">Desglose de costes por partida</h2>
-          <p className="text-base mb-5 leading-relaxed" style={{ color: '#222' }}>
-            Estos son los rangos reales de cada partida para una comunión de 80-100 personas en España:
-          </p>
-          <div className="overflow-x-auto mb-10 rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-            <table className="w-full text-xs min-w-[480px]">
-              <thead>
-                <tr style={{ background: 'rgba(0,0,0,0.04)' }}>
-                  {['Partida', 'Precio estimado', 'Notas'].map(h => (
-                    <th key={h} className="px-4 py-3 text-left font-bold uppercase tracking-wider"
-                      style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {TABLE.map((row, i) => (
-                  <tr key={row.partida} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)' }}>
-                    <td className="px-4 py-3 font-bold" style={{ borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.partida}</td>
-                    <td className="px-4 py-3 font-black whitespace-nowrap" style={{ color: '#6D28D9', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.rango}</td>
-                    <td className="px-4 py-3" style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.notas}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <h2 className="text-xl font-black mb-4">Cuánto cuesta cada cosa</h2>
+          <div className="mb-10">
+            <PreciosDj
+              filas={[
+                { que: 'Comunión completa, gasto medio', precio: COMUNION.media },
+                ...COMIDA,
+                { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
+                { que: 'Disco móvil, el DJ con su equipo, 4 horas', precio: rangoDiscoMovil(4) },
+                { que: 'Animación infantil', precio: COMUNION.animacion },
+                { que: 'Mago', precio: COMUNION.mago },
+                { que: 'Mesa dulce', precio: COMUNION.mesaDulce },
+              ]}
+              fuentes={['comunion', 'xpeak', 'disco']}
+            >
+              El cubierto va de {COMUNION.cubiertoRango} según el sitio y el menú. Para fotógrafo, traje y recordatorios no tenemos una fuente fiable: pide dos o tres presupuestos con el mismo encargo.
+            </PreciosDj>
           </div>
 
           <h2 className="text-xl font-black mb-4">Cómo ahorrar sin sacrificar calidad</h2>
           <ul className="space-y-3 mb-10">
             {[
-              { label: 'Fecha de temporada baja', text: 'Las comuniones en octubre o noviembre tienen precios de catering y DJ un 20-30% más bajos que en mayo, la temporada alta.' },
-              { label: 'Paquetes combinados', text: 'Muchos fotógrafos ofrecen foto+vídeo con descuento. Algunos DJs también hacen paquetes con animación para niños.' },
-              { label: 'Menú cerrado vs. a la carta', text: 'Un menú cerrado negociado con el restaurante es siempre más económico que un servicio a la carta o personalizado.' },
+              { label: 'Huye de los domingos de mayo', text: 'Es cuando todo el mundo celebra. Un sábado, o una fecha fuera de mayo y junio, te da más sitios donde elegir y más margen para negociar.' },
+              { label: 'Junta servicios', text: 'Pregunta al DJ si también anima a los niños, y al fotógrafo si hace vídeo. Un solo encargo da pie a pedir mejor precio.' },
+              { label: 'Menú aparte para los niños', text: 'Comen menos y quieren otra cosa. Pide precio de menú infantil y no pagues por ellos un cubierto de adulto.' },
             ].map(item => (
               <li key={item.label} className="flex gap-3">
                 <Star size={13} className="flex-shrink-0 mt-0.5" style={{ color: '#6D28D9' }} />
@@ -171,9 +150,9 @@ const faqStructured = {
                 style={{ background: 'rgba(109,40,217,0.12)', color: '#6D28D9', border: '1px solid rgba(109,40,217,0.25)' }}>
                 Profesionales para comuniones
               </span>
-              <h2 className="text-xl font-black mb-2 leading-snug">DJ, fotógrafo y animadores verificados para tu comunión</h2>
+              <h2 className="text-xl font-black mb-2 leading-snug">DJ, fotógrafo y animadores para tu comunión</h2>
               <p className="text-base mb-5 leading-relaxed" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                Encuentra todos los profesionales que necesitas en XPEAK. Tarifas públicas, perfiles verificados y Flash Booking para reservar en minutos.
+                Mira perfiles y precios, y escríbeles con tu fecha.
               </p>
               <a href="/auth?mode=register&role=empresario"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105"

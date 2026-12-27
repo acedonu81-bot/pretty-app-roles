@@ -9,11 +9,12 @@ import BlogAuthor from '@/components/BlogAuthor';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import BlogTopCTA from '@/components/BlogTopCTA';
-import { BODA_COMPLETA_MADRID, TARIFAS_MADRID } from '@/data/tarifasDj';
+import { DISCO_MOVIL, rangoDiscoMovil } from '@/data/preciosDjFuentes';
+import { TARIFAS_MADRID } from '@/data/tarifasDj';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Madrid: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Madrid. Precios reales, zonas de celebración y cómo elegir el mejor DJ para tu boda en la Comunidad de Madrid.', datePublished: '2026-05-28', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-madrid' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Madrid: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Madrid. Precios reales, zonas de celebración y cómo elegir el mejor DJ para tu boda en la Comunidad de Madrid.', datePublished: '2026-05-28', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-madrid' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Madrid?', acceptedAnswer: { '@type': 'Answer', text: `Depende de lo que contrates. Solo el DJ para 6 horas de fiesta sale entre ${6 * TARIFAS_MADRID.p25} y ${6 * TARIFAS_MADRID.p75} €, según las tarifas que publican los DJs de Madrid en XPEAK. El servicio completo, con sonido, luces y montaje, va de 900 a 1.500 € en proveedores de Madrid que publican su precio en Bodas.net.` } },
+  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Madrid?', acceptedAnswer: { '@type': 'Answer', text: `Depende de lo que contrates. Solo el DJ para 6 horas de fiesta sale entre ${6 * TARIFAS_MADRID.p25} y ${6 * TARIFAS_MADRID.p75} €, según las tarifas que publican los DJs de Madrid en XPEAK. Con su equipo, una disco móvil sale por ${rangoDiscoMovil(6)} las 6 horas, según las ${DISCO_MOVIL.n} de toda España que publican precio en XPEAK. La ceremonia, el cóctel y el desplazamiento pueden ir aparte.` } },
   { '@type': 'Question', name: '¿Dónde se celebran más bodas en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más populares para bodas en Madrid son: fincas en la Sierra Norte y Sierra de Guadarrama (Cercedilla, El Escorial, Miraflores), fincas al sur (Aranjuez, Chinchón) y espacios en la ciudad (palacios, hoteles de lujo, azoteas).' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar el DJ de una boda en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Madrid tiene una altísima demanda de DJs de bodas en primavera y otoño. Para bodas en sábados de mayo, junio, septiembre u octubre, reserva con mínimo 10-12 meses de antelación. Para bodas en julio, agosto o entre semana, 6-8 meses suelen ser suficientes.' } },
   { '@type': 'Question', name: '¿El DJ cobra desplazamiento en fincas fuera de Madrid capital?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del DJ y de la distancia: unos lo incluyen y otros lo cobran aparte. Si la finca está en la Sierra, Toledo o Segovia, di la dirección al pedir precio y pregunta si el desplazamiento va incluido.' } },
@@ -23,7 +24,8 @@ const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList'
 const PRECIOS = [
   { servicio: 'Solo el DJ, 4 horas de fiesta', precio: `${4 * TARIFAS_MADRID.p25}-${4 * TARIFAS_MADRID.p75} €` },
   { servicio: 'Solo el DJ, 6 horas de fiesta', precio: `${6 * TARIFAS_MADRID.p25}-${6 * TARIFAS_MADRID.p75} €` },
-  { servicio: 'Servicio completo, con sonido, luces y montaje', precio: '900-1.500 €' },
+  { servicio: 'Solo el DJ, 8 horas, con ceremonia y cóctel', precio: `${8 * TARIFAS_MADRID.p25}-${8 * TARIFAS_MADRID.p75} €` },
+  { servicio: 'Disco móvil, el DJ con su equipo, 6 horas', precio: rangoDiscoMovil(6) },
 ];
 
 const ZONAS = [
@@ -71,11 +73,11 @@ export default function BlogDJBodaMadrid() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Madrid · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Madrid: precio y cómo contratar en 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Lo que más cambia el precio es si contratas solo al DJ o el servicio completo con sonido y luces. Te contamos cuánto cuesta cada cosa.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Lo que más cambia el precio es si contratas solo al DJ o al DJ con su equipo de sonido y luces. Te contamos cuánto cuesta cada cosa.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Madrid?"
-              answer={`Depende de lo que contrates. Solo el DJ para 6 horas de fiesta sale entre ${6 * TARIFAS_MADRID.p25} y ${6 * TARIFAS_MADRID.p75} €, según las tarifas que publican los DJs de Madrid en XPEAK. El servicio completo, con sonido, luces y montaje, va de 900 a 1.500 € en proveedores de Madrid que publican su precio en Bodas.net.`}
+              answer={`Depende de lo que contrates. Solo el DJ para 6 horas de fiesta sale entre ${6 * TARIFAS_MADRID.p25} y ${6 * TARIFAS_MADRID.p75} €, según las tarifas que publican los DJs de Madrid en XPEAK. Con su equipo, una disco móvil sale por ${rangoDiscoMovil(6)} las 6 horas, según las ${DISCO_MOVIL.n} de toda España que publican precio en XPEAK. La ceremonia, el cóctel y el desplazamiento pueden ir aparte.`}
             />
           </div>
 
@@ -91,15 +93,7 @@ export default function BlogDJBodaMadrid() {
                 ))}
               </div>
               <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Solo el DJ: horas por la tarifa de los {TARIFAS_MADRID.djs} DJs de Madrid que publican su precio en XPEAK ({TARIFAS_MADRID.fecha}), sin desplazamiento ni equipo extra. La ceremonia y el cóctel suman horas y, a veces, un segundo equipo.</p>
-              <p className="text-sm font-bold mt-5 mb-2">De dónde sale el precio del servicio completo</p>
-              <ul className="space-y-2">
-                {BODA_COMPLETA_MADRID.map(f => (
-                  <li key={f.url} className="text-sm leading-relaxed" style={{ color: '#222' }}>
-                    <a href={f.url} target="_blank" rel="noopener noreferrer" className="font-bold underline" style={{ color: '#8B6A00' }}>{f.nombre}</a>: {f.precio}. {f.nota}.
-                  </li>
-                ))}
-              </ul>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Fichas de Bodas.net consultadas el 26 de diciembre de 2026. Son precios de cada proveedor, no una tarifa oficial.</p>
+              <p className="text-xs mt-2" style={{ color: '#3d3d4e' }}>Disco móvil: la tarifa por hora de las {DISCO_MOVIL.n} de toda España que publican precio en XPEAK, redondeada a decenas. Son pocas: tómalo como orientación.</p>
             </section>
 
             <BlogInlineCTA role="dj" articlePath="/blog/dj-bodas-madrid" />

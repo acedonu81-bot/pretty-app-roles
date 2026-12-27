@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Bilbao: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Bilbao. Precios reales, zonas del País Vasco y cómo contratar el mejor DJ en Euskadi.', datePublished: '2026-06-03', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-bilbao' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Bilbao: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Bilbao. Precios reales, zonas del País Vasco y cómo contratar el mejor DJ en Euskadi.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-bilbao' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('bilbao') } },
   { '@type': 'Question', name: '¿Cuándo es temporada alta de bodas en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'Bilbao y el País Vasco tienen bodas durante todo el año gracias al clima templado y lluvioso que evita el calor extremo de verano. Los meses más demandados son junio, septiembre y octubre. Diciembre también tiene bodas en caseríos con ambiente muy especial. Para sábados de junio y septiembre, reserva con 10-12 meses de antelación.' } },
@@ -61,7 +61,7 @@ export default function BlogDJBodaBilbao() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Bilbao · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Bilbao: precio y cómo contratar en 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El País Vasco tiene uno de los mercados de bodas más activos y exigentes de España. Caseríos centenarios, palacios urbanos y bodegas de la Rioja Alavesa: te contamos cuánto cuesta el DJ y cómo elegir bien en Euskadi.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Bilbao?"
               answer={respuestaPrecioBoda('bilbao')}

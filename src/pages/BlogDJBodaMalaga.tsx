@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Málaga: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Málaga. Precios reales 2026, zonas de celebración (Costa del Sol, Serranía, Antequera) y cómo contratar el mejor DJ.', datePublished: '2026-06-02', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-malaga' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Málaga: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Málaga. Precios reales 2026, zonas de celebración (Costa del Sol, Serranía, Antequera) y cómo contratar el mejor DJ.', datePublished: '2026-06-02', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-malaga' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Málaga?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('malaga') } },
   { '@type': 'Question', name: '¿Cuándo es temporada alta de bodas en Málaga?', acceptedAnswer: { '@type': 'Answer', text: 'En Málaga la temporada alta es mayo-junio y septiembre-octubre. El clima permite bodas prácticamente todo el año, aunque julio y agosto son muy calurosos en el interior. La Costa del Sol tiene demanda también en invierno por bodas de extranjeros residentes. Los sábados de septiembre y octubre se reservan con 12-14 meses de antelación.' } },
@@ -63,7 +63,7 @@ export default function BlogDJBodaMalaga() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Málaga · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Málaga: precio y cómo contratar en 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Málaga tiene dos mercados de bodas muy distintos: la Costa del Sol internacional y de lujo, y el interior con cortijos y fincas tradicionales más accesibles. Te explicamos los precios y cómo elegir el DJ correcto para cada tipo de boda.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Málaga?"
               answer={respuestaPrecioBoda('malaga')}

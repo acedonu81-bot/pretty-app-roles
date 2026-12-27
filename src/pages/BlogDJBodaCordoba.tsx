@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Córdoba: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Córdoba. Precios reales 2026, haciendas, cortijos y cómo contratar el mejor DJ en la provincia.', datePublished: '2026-06-03', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-cordoba' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Córdoba: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Córdoba. Precios reales 2026, haciendas, cortijos y cómo contratar el mejor DJ en la provincia.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-cordoba' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('cordoba') } },
   { '@type': 'Question', name: '¿Cuándo es la temporada alta de bodas en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'Córdoba tiene una de las temperaturas más altas de España en verano (hasta 45°C en julio). Por eso la temporada alta se concentra en abril-junio y septiembre-noviembre. Los patios de mayo son el marco perfecto para bodas íntimas de primavera. Evita julio y agosto para celebraciones al exterior.' } },
@@ -63,7 +63,7 @@ export default function BlogDJBodaCordoba() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Córdoba · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Córdoba: precio y cómo contratar en 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Córdoba ofrece algunos de los venues más impresionantes de Andalucía: haciendas históricas, patios con naranjos y cortijos en la campiña. Esta guía te explica qué esperar en 2026.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Córdoba?"
               answer={respuestaPrecioBoda('cordoba')}

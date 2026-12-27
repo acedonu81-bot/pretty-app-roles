@@ -12,7 +12,7 @@ import BlogTopCTA from '@/components/BlogTopCTA';
 import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Barcelona: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Barcelona. Precios reales, zonas de celebración (Maresme, Penedès, Costa) y cómo contratar el mejor DJ en Cataluña.', datePublished: '2026-05-28', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-barcelona' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Barcelona: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Barcelona. Precios reales, zonas de celebración (Maresme, Penedès, Costa) y cómo contratar el mejor DJ en Cataluña.', datePublished: '2026-05-28', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-barcelona' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('barcelona') } },
   { '@type': 'Question', name: '¿Cuáles son las mejores zonas para casarse en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más populares para bodas en Barcelona son: el Maresme (fincas con vistas al mar), el Penedès y Garraf (fincas entre viñedos, muy fotogénicas), la Costa Daurada (Tarragona) y Barcelona capital (palacios, hoteles de lujo, rooftops).' } },
@@ -67,7 +67,7 @@ export default function BlogDJBodaBarcelona() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Barcelona · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Barcelona: precio y cómo contratar en 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Barcelona es el segundo mercado de bodas más grande de España. El Maresme, el Penedès y los rooftops de la ciudad mueven miles de bodas cada año: te contamos cuánto cuesta un DJ y cómo encontrar el correcto.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Barcelona?"
               answer={respuestaPrecioBoda('barcelona')}

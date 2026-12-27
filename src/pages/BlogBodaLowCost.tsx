@@ -1,4 +1,8 @@
 import { Helmet } from 'react-helmet-async';
+import { Camera, ClipboardList, Flower2, Music, Sparkles, UtensilsCrossed } from 'lucide-react';
+import PreciosDj from '@/components/PreciosDj';
+import { BODA_TOTAL, discoMovilTexto, EN_VIVO, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
+import { rangoHoras } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogInlineCTA from '@/components/BlogInlineCTA';
@@ -14,11 +18,11 @@ const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'Boda low cost: checklist completo de todo lo que necesitas contratar',
-  description: 'Guía completa para organizar una boda con presupuesto ajustado en España 2026. Checklist de DJ, fotógrafo, catering, flores, maquillaje y más. Ahorra sin renunciar a calidad.',
+  description: 'Boda con poco presupuesto: checklist de qué contratar, dónde se puede ahorrar de verdad y cuánto cuesta la música, con precios de DJs reales.',
   author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
   publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
   datePublished: '2026-06-07',
-  dateModified: '2026-06-15',
+  dateModified: '2026-12-27',
   url: `https://xpeak.es/blog/${slug}`,
   mainEntityOfPage: { '@type': 'WebPage', '@id': `https://xpeak.es/blog/${slug}` },
 };
@@ -40,17 +44,17 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: '¿Cuánto cuesta una boda low cost en España?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Una boda low cost en España cuesta entre 8.000 y 18.000€ para 80-100 invitados. Los mayores ahorros vienen de elegir viernes o domingo en vez de sábado (ahorra hasta un 30%), contratar en temporada baja (noviembre-marzo) y comparar al menos 3 presupuestos por servicio.' },
+      acceptedAnswer: { '@type': 'Answer', text: `No hay una cifra oficial. Como referencia, la boda media sale por ${BODA_TOTAL.media}, según una encuesta de Raisin a 1.500 personas. Para bajar de ahí, lo que más ayuda es invitar a menos gente, evitar el sábado de verano y comparar dos o tres presupuestos iguales.` },
     },
     {
       '@type': 'Question',
       name: '¿En qué servicios de boda puedo ahorrar más?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Las mayores palancas de ahorro son: 1) DJ vs banda en directo (ahorra 1.000-3.000€), 2) menú reducido con catering de calidad vs restaurante exclusivo (ahorra 20-40%), 3) fotógrafo emergente verificado vs nombre conocido (ahorra 800-2.000€), 4) flores de temporada vs importadas (ahorra 30-50%).' },
+      acceptedAnswer: { '@type': 'Answer', text: `En el catering, porque se paga por persona. En la música también: ${soloDjTexto(6)}, y una banda de versiones completa va de ${EN_VIVO.banda}, según Musiqua. Las flores de temporada y las invitaciones digitales también ayudan.` },
     },
     {
       '@type': 'Question',
       name: '¿Cómo contratar todo lo necesario para una boda sin intermediarios?',
-      acceptedAnswer: { '@type': 'Answer', text: 'La forma más eficiente es usar plataformas como XPEAK donde los profesionales publican sus tarifas públicamente. Así comparas sin hacer decenas de llamadas, ves valoraciones reales y firmas contrato digital directamente con cada profesional.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Habla directamente con cada profesional. En XPEAK ves perfiles, precios y trabajos, les escribes y cerráis entre vosotros. Si quieres, podéis firmar un contrato digital.' },
     },
     {
       '@type': 'Question',
@@ -61,84 +65,33 @@ const faqSchema = {
 };
 
 const CHECKLIST = [
-  {
-    categoria: 'Música & Ambiente',
-    emoji: '🎵',
-    presupuesto: '500-1.400€',
-    items: [
-      { servicio: 'DJ para boda (6h)', precio: '600-1.200€', ahorro: 'Busca DJs con +10 bodas en su historial: calidad sin sobreprecio de "nombre".' },
-      { servicio: 'Equipo de sonido incluido', precio: '0€ extra', ahorro: 'Confirma que el DJ lleva altavoces, CDJs y micro. Evita alquilar equipo aparte.' },
-      { servicio: 'Hilo musical ceremonia', precio: '0-150€', ahorro: 'Muchos DJs incluyen 1h de ceremonia en el precio base. Pregúntalo antes.' },
-    ],
-    consejo: 'Un DJ verificado con buen equipo propio cuesta lo mismo que alquilar el equipo de un DJ sin experiencia.',
-  },
-  {
-    categoria: 'Foto & Vídeo',
-    emoji: '📸',
-    presupuesto: '900-2.200€',
-    items: [
-      { servicio: 'Fotógrafo de boda (8h)', precio: '900-1.800€', ahorro: 'Fotógrafos con 2-3 años de experiencia tienen portfolios excelentes a la mitad que los "consagrados".' },
-      { servicio: 'Álbum impreso', precio: '200-500€', ahorro: 'Pídelo como add-on separado. Sin álbum, el pack base baja 300-400€.' },
-      { servicio: 'Vídeo (opcional)', precio: '600-1.200€', ahorro: 'Si ajustas, prescinde del vídeo. Las fotos bien hechas cubren el recuerdo.' },
-    ],
-    consejo: 'La foto es la única partida donde no recomendamos ir al más barato. Busca equilibrio: experiencia verificada + portfolio que te guste.',
-  },
-  {
-    categoria: 'Catering & Menú',
-    emoji: '🍽️',
-    presupuesto: '55-95€/persona',
-    items: [
-      { servicio: 'Menú boda completo (aperitivo + cena)', precio: '65-90€/persona', ahorro: 'Reduce entrantes (2 en vez de 4) y elige vinos de denominación de origen española vs importados.' },
-      { servicio: 'Tarta de boda', precio: '150-400€', ahorro: 'Pastelerías locales: igual de bonitas, precio 40% menor que proveedores "de bodas".' },
-      { servicio: 'Barra libre (3h)', precio: '15-30€/persona', ahorro: 'Limita la barra libre a 2-3h. El consumo de las primeras horas es casi el total.' },
-    ],
-    consejo: 'El catering es el 35-45% del presupuesto total. Aquí está el mayor margen de ahorro real.',
-  },
-  {
-    categoria: 'Imagen & Belleza',
-    emoji: '💄',
-    presupuesto: '150-600€',
-    items: [
-      { servicio: 'Maquillaje novia + peinado', precio: '200-450€', ahorro: 'Maquilladora freelance vs salón especializado: misma calidad, 30% menos.' },
-      { servicio: 'Prueba de maquillaje', precio: '60-100€', ahorro: 'Incluye la prueba en el pack. Es imprescindible y muchas lo cobran aparte.' },
-      { servicio: 'Maquillaje damas honor', precio: '60-100€/persona', ahorro: 'Opcional. Cada dama puede pagarse el suyo si quiere.' },
-    ],
-    consejo: 'Una maquilladora con portfolio en Instagram y valoraciones reales ofrece resultados igual de buenos que una agencia.',
-  },
-  {
-    categoria: 'Flores & Decoración',
-    emoji: '🌸',
-    presupuesto: '400-1.500€',
-    items: [
-      { servicio: 'Ramo de novia', precio: '80-200€', ahorro: 'Flores de temporada española: rosas, girasoles, lavanda. 40-50% más baratas que importadas.' },
-      { servicio: 'Centros de mesa (10-12 mesas)', precio: '200-600€', ahorro: 'Combina flores naturales con elementos no florales (velas, eucalipto) para reducir coste.' },
-      { servicio: 'Arco floral ceremonia', precio: '150-400€', ahorro: 'Muchos floristas lo alquilan. No hace falta comprarlo.' },
-    ],
-    consejo: 'La decoración floral es la partida más fácil de optimizar sin que los invitados lo noten.',
-  },
-  {
-    categoria: 'Staff & Coordinación',
-    emoji: '👥',
-    presupuesto: '200-800€',
-    items: [
-      { servicio: 'Camareros para boda (ratio 1/20)', precio: '120-180€/camarero', ahorro: 'Con 80 invitados necesitas 4 camareros. Contrátalos directamente, sin agencia.' },
-      { servicio: 'Coordinador día de la boda', precio: '300-600€', ahorro: 'Si tienes la logística clara, puedes prescindir. Si no, vale cada euro.' },
-      { servicio: 'Personal de parking/accesos', precio: '100-200€', ahorro: 'Solo necesario si la finca es grande. Muchas lo incluyen en el alquiler.' },
-    ],
-    consejo: 'Contratar camareros directamente (sin ETT de intermediario) ahorra entre 20 y 40% por persona.',
-  },
-];
-
-const RESUMEN_PRESUPUESTO = [
-  { partida: 'Finca / Espacio', rango: '1.500-5.000€', peso: '15-25%' },
-  { partida: 'Catering (90 pax)', rango: '5.400-8.100€', peso: '35-45%' },
-  { partida: 'Foto & Vídeo', rango: '900-2.200€', peso: '8-12%' },
-  { partida: 'Música (DJ)', rango: '600-1.200€', peso: '4-7%' },
-  { partida: 'Flores & Decoración', rango: '400-1.500€', peso: '3-8%' },
-  { partida: 'Imagen & Belleza', rango: '150-600€', peso: '1-3%' },
-  { partida: 'Staff & Camareros', rango: '480-720€', peso: '3-5%' },
-  { partida: 'Invitaciones & Papelería', rango: '100-400€', peso: '1-2%' },
-  { partida: 'Imprevistos (10%)', rango: '900-1.900€', peso: '10%' },
+  { categoria: 'Música', icon: Music, items: [
+    { servicio: 'DJ para el baile', ahorro: 'Si el sitio ya tiene altavoces y luces, contrata solo al DJ. Si no, una disco móvil trae el equipo.' },
+    { servicio: 'Música de la ceremonia', ahorro: 'Pregunta al DJ si puede ponerla él antes de contratar a otra persona.' },
+    { servicio: 'Horas', ahorro: 'Cierra las horas justas y pregunta cuánto cuesta alargar. Lo caro es decidirlo esa noche.' },
+  ] },
+  { categoria: 'Foto y vídeo', icon: Camera, items: [
+    { servicio: 'Fotógrafo', ahorro: 'Pide ver una boda entera, no solo las diez mejores fotos. Ahí se nota si es regular.' },
+    { servicio: 'Álbum', ahorro: 'Pídelo aparte. Puedes imprimirlo más adelante, sin prisa.' },
+    { servicio: 'Vídeo', ahorro: 'Si hay que quitar algo, quita el vídeo antes que las fotos.' },
+  ] },
+  { categoria: 'Comida', icon: UtensilsCrossed, items: [
+    { servicio: 'Menú', ahorro: 'Quita entrantes antes que calidad. Nadie se queja de que haya dos menos.' },
+    { servicio: 'Tarta', ahorro: 'Pregunta en la pastelería de tu barrio, sin decir de entrada que es para una boda.' },
+    { servicio: 'Barra libre', ahorro: 'Ponle hora de cierre desde el principio.' },
+  ] },
+  { categoria: 'Maquillaje y peluquería', icon: Sparkles, items: [
+    { servicio: 'Prueba', ahorro: 'Pregunta si va incluida o se cobra aparte.' },
+    { servicio: 'Desplazamiento', ahorro: 'Si va a tu casa o a la finca, pide el precio total por escrito.' },
+  ] },
+  { categoria: 'Flores y decoración', icon: Flower2, items: [
+    { servicio: 'Ramo y centros', ahorro: 'Elige flor de temporada y mézclala con velas o eucalipto.' },
+    { servicio: 'Arco de la ceremonia', ahorro: 'Hay floristas que lo alquilan. Pregunta antes de comprarlo.' },
+  ] },
+  { categoria: 'Personal', icon: ClipboardList, items: [
+    { servicio: 'Camareros', ahorro: 'Mira si ya van dentro del catering para no pagarlos dos veces.' },
+    { servicio: 'Alguien que coordine', ahorro: 'Un amigo tranquilo con el horario impreso puede bastar en una boda pequeña.' },
+  ] },
 ];
 
 export default function BlogBodaLowCost() {
@@ -146,10 +99,10 @@ export default function BlogBodaLowCost() {
     <>
       <Helmet>
         <title>Boda low cost: checklist completo de todo lo que necesitas contratar | XPEAK</title>
-        <meta name="description" content="Guía completa para organizar una boda con presupuesto ajustado. Checklist de DJ, fotógrafo, catering, flores y staff con precios reales 2026. Ahorra sin perder calidad." />
+        <meta name="description" content="Boda con poco presupuesto: checklist de qué contratar, dónde se puede ahorrar de verdad y cuánto cuesta la música, con precios de DJs reales." />
         <link rel="canonical" href={`https://xpeak.es/blog/${slug}`} />
         <meta property="og:title" content="Boda low cost: checklist completo 2026 | XPEAK" />
-        <meta property="og:description" content="Todo lo que necesitas contratar para tu boda con precios reales y consejos para ahorrar. DJ, fotógrafo, catering, maquillaje y más." />
+        <meta property="og:description" content="Boda con poco presupuesto: checklist de qué contratar, dónde se puede ahorrar de verdad y cuánto cuesta la música, con precios de DJs reales." />
         <meta property="og:url" content={`https://xpeak.es/blog/${slug}`} />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
@@ -183,10 +136,10 @@ export default function BlogBodaLowCost() {
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
               Organizar una boda bonita sin arruinarse es posible. La clave está en saber exactamente qué contratar, en qué orden y dónde está el margen real de ahorro en cada partida.
             </p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>7 junio 2026 · 8 min de lectura</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta una boda low cost en España?"
-              answer="Una boda low cost para 80-100 invitados en España cuesta entre 8.000 y 18.000€. Las 5 palancas de ahorro reales son: celebrar en viernes o domingo (ahorra 800-2.000€ en la finca), contratar en temporada baja (noviembre-marzo), comparar 3 presupuestos por servicio, elegir DJ en vez de banda, y contratar directamente sin agencia organizadora."
+              answer={faqSchema.mainEntity[0].acceptedAnswer.text}
             />
             <picture>
               <source srcSet="/images/blog/boda-low-cost-presupuesto-completo.webp" type="image/webp" />
@@ -204,100 +157,50 @@ export default function BlogBodaLowCost() {
 
           <BlogEmailCapture variant="presupuestos" intent="contratar-dj" articlePath={`/blog/${slug}`} />
 
-          {/* Resumen presupuesto */}
           <section className="mb-10">
-            <h2 className="text-lg font-black mb-2">¿Cuánto cuesta una boda low cost en España?</h2>
-            <p className="text-base leading-relaxed mb-5" style={{ color: '#222' }}>
-              Para 80-100 invitados en 2026, el rango realista es <strong style={{ color: '#DB2777' }}>8.000-18.000€</strong>. La diferencia entre el mínimo y el máximo depende casi por completo de tres decisiones: día de la semana, mes del año y si contratas cada proveedor directamente o a través de una agencia organizadora.
-            </p>
-
-            <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid rgba(0,0,0,0.06)' }}>
-              <div className="px-4 py-3 text-xs font-black uppercase tracking-widest" style={{ background: 'rgba(219,39,119,0.08)', color: '#DB2777' }}>
-                Distribución del presupuesto: 90 invitados
-              </div>
-              {RESUMEN_PRESUPUESTO.map((r, i) => (
-                <div key={r.partida} className="flex items-center justify-between px-4 py-3 gap-4"
-                  style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', borderTop: '1px solid rgba(0,0,0,0.04)' }}>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs font-semibold truncate">{r.partida}</p>
-                    <p className="text-[0.75rem] mt-0.5" style={{ color: '#333' }}>{r.peso} del total</p>
-                  </div>
-                  <span className="text-xs font-black shrink-0" style={{ color: '#DB2777' }}>{r.rango}</span>
-                </div>
-              ))}
-            </div>
-
-            <p className="text-sm mt-4 leading-relaxed" style={{ color: '#333' }}>
-              💡 <strong>Truco número 1:</strong> Cambiar de sábado a viernes o domingo ahorra entre 800 y 2.000€ solo en la finca. Nadie de tus invitados lo recordará al día siguiente.
-            </p>
+            <h2 className="text-lg font-black mb-2">Cuánto cuesta la música, que es donde podemos ayudarte</h2>
+            <p className="text-base leading-relaxed mb-5" style={{ color: '#222' }}>Un DJ llena la pista por mucho menos que una banda. Estos son los precios que podemos demostrar.</p>
+            <PreciosDj
+              filas={[
+                { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
+                { que: 'Solo el DJ, 6 horas', precio: rangoHoras(6) },
+                { que: 'Disco móvil, el DJ con su equipo, 6 horas', precio: rangoDiscoMovil(6) },
+                { que: 'Solista para la ceremonia', precio: EN_VIVO.solista },
+                { que: 'Banda de versiones, cinco o más músicos', precio: EN_VIVO.banda },
+              ]}
+              fuentes={['xpeak', 'disco', 'vivo']}
+            />
           </section>
 
           <BlogInlineCTA role="dj" variant="upgrade" articlePath="/blog/boda-low-cost-checklist-completo" />
 
-          {/* Checklist por categoría */}
           <section className="mb-10">
-            <h2 className="text-lg font-black mb-6">Checklist completo: qué contratar y cuánto pagar</h2>
-
-            <div className="space-y-6">
-              {CHECKLIST.map((cat) => (
-                <div key={cat.categoria} className="rounded-2xl overflow-hidden" style={{ border: '1px solid rgba(0,0,0,0.07)' }}>
-                  {/* Header categoría */}
-                  <div className="flex items-center justify-between px-4 py-3.5"
-                    style={{ background: 'rgba(0,0,0,0.04)' }}>
-                    <div className="flex items-center gap-2">
-                      <span className="text-lg">{cat.emoji}</span>
-                      <span className="font-black text-sm">{cat.categoria}</span>
-                    </div>
-                    <span className="text-xs font-bold px-3 py-1 rounded-full"
-                      style={{ background: 'rgba(219,39,119,0.1)', color: '#DB2777', border: '1px solid rgba(219,39,119,0.2)' }}>
-                      {cat.presupuesto}
-                    </span>
-                  </div>
-
-                  {/* Items */}
-                  {cat.items.map((item, i) => (
-                    <div key={item.servicio} className="px-4 py-3 grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-1"
-                      style={{ borderTop: '1px solid rgba(0,0,0,0.04)', background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.01)' }}>
-                      <div>
-                        <p className="text-xs font-bold">{item.servicio}</p>
-                        <p className="text-[0.75rem] mt-0.5 leading-relaxed" style={{ color: '#333' }}>{item.ahorro}</p>
-                      </div>
-                      <span className="text-xs font-black self-start mt-0.5 sm:text-right whitespace-nowrap" style={{ color: '#DB2777' }}>{item.precio}</span>
-                    </div>
-                  ))}
-
-                  {/* Consejo */}
-                  <div className="px-4 py-3" style={{ background: 'rgba(219,39,119,0.04)', borderTop: '1px solid rgba(219,39,119,0.1)' }}>
-                    <p className="text-sm leading-relaxed" style={{ color: '#444' }}>
-                      <span className="font-bold" style={{ color: '#DB2777' }}>Consejo: </span>{cat.consejo}
-                    </p>
-                  </div>
+            <h2 className="text-lg font-black mb-6">Checklist: qué contratar y dónde ahorrar</h2>
+            <div className="space-y-8">
+              {CHECKLIST.map(cat => (
+                <div key={cat.categoria}>
+                  <p className="flex items-center gap-2 text-base font-black mb-3"><cat.icon size={18} style={{ color: '#DB2777' }} />{cat.categoria}</p>
+                  <ul className="space-y-2">
+                    {cat.items.map(item => (
+                      <li key={item.servicio} className="pl-4 text-sm leading-relaxed" style={{ color: '#333', borderLeft: '2px solid rgba(219,39,119,0.25)' }}>
+                        <strong style={{ color: '#111' }}>{item.servicio}.</strong> {item.ahorro}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
           </section>
 
-          {/* Las 5 palancas de ahorro */}
           <section className="mb-10">
-            <h2 className="text-lg font-black mb-5">Las 5 palancas de ahorro reales</h2>
-            <div className="space-y-3">
-              {[
-                { n: '01', t: 'Contrata directamente, sin agencia organizadora', d: 'Una wedding planner cobra entre 800 y 3.000€. Si tienes tiempo y organización, puedes coordinarlo tú usando plataformas como XPEAK donde los profesionales publican sus tarifas públicamente.' },
-                { n: '02', t: 'Compara 3 presupuestos por servicio', d: 'En DJ, fotógrafo y catering, las 3 partidas grandes, pedir 3 presupuestos con el mismo briefing ahorra entre 15 y 30% de media. La diferencia de calidad entre opciones de precio similar es mínima.' },
-                { n: '03', t: 'Temporada baja: noviembre a marzo', d: 'Los profesionales bajan precios un 20-35% fuera de temporada. Una boda en enero en un hotel con chimenea puede ser más especial (y más barata) que una en junio.' },
-                { n: '04', t: 'DJ en lugar de banda en directo', d: 'Una banda de bodas cuesta entre 2.000 y 6.000€. Un buen DJ con equipo profesional, entre 600 y 1.400€. La diferencia en ambiente percibido por los invitados es menor de lo que crees.' },
-                { n: '05', t: 'Firma contratos digitales con cada proveedor', d: 'Un contrato protege tu señal (30-50%) si el proveedor cancela. En XPEAK puedes generar un contrato digital opcional, sin coste para ti.' },
-              ].map(item => (
-                <div key={item.n} className="flex gap-4 p-4 rounded-xl"
-                  style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                  <span className="text-2xl font-black shrink-0 leading-none" style={{ color: 'rgba(219,39,119,0.3)' }}>{item.n}</span>
-                  <div>
-                    <p className="text-sm font-black mb-1">{item.t}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#444' }}>{item.d}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <h2 className="text-lg font-black mb-4">Lo que de verdad baja la cuenta</h2>
+            <ol className="list-decimal pl-5 space-y-3 text-base leading-relaxed" style={{ color: '#222' }}>
+              <li><strong>Menos invitados.</strong> Baja a la vez la comida, el sitio y el personal.</li>
+              <li><strong>Otro día.</strong> Un viernes, un domingo o un mes frío tienen menos demanda, y ahí se puede negociar.</li>
+              <li><strong>El mismo encargo a dos o tres.</strong> Si cada uno te presupuesta cosas distintas, no estás comparando.</li>
+              <li><strong>DJ en vez de banda.</strong> Es la diferencia de precio más clara de toda la lista.</li>
+              <li><strong>Todo por escrito.</strong> Horario, precio, qué incluye y qué pasa con la señal si se cancela.</li>
+            </ol>
           </section>
 
           {/* FAQ */}
@@ -338,7 +241,7 @@ export default function BlogBodaLowCost() {
           {/* CTA final */}
           <div className="mt-8 p-6 rounded-2xl text-center" style={{ background: 'rgba(219,39,119,0.04)', border: '1px solid rgba(219,39,119,0.12)' }}>
             <p className="text-sm font-black mb-2">Contrata DJ, fotógrafo y catering directamente</p>
-            <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta con profesionales verificados en toda España. Tarifas públicas y contrato digital opcional.</p>
+            <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Mira perfiles y precios, escríbeles y cerrad entre vosotros. El contrato digital es opcional.</p>
             <a href="/auth?mode=register&role=empresario"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105"
               style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>

@@ -1,6 +1,9 @@
 import { Helmet } from 'react-helmet-async';
 import { Zap, TrendingUp, Star } from 'lucide-react';
 import CtaProfesional from '@/components/CtaProfesional';
+import PreciosDj from '@/components/PreciosDj';
+import { EN_VIVO } from '@/data/preciosDjFuentes';
+import { rangoHoras } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogScrollCTA from '@/components/BlogScrollCTA';
@@ -8,15 +11,8 @@ import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 
-const TABLE = [
-  { momento: 'Ceremonia (entrada + firma + salida)', duracion: '30-60 min', rango: '250€-500€', estilo: 'Clásico, jazz, pop en versión saxo' },
-  { momento: 'Cóctel de bienvenida', duracion: '60-90 min', rango: '300€-600€', estilo: 'Jazz, bossa nova, lounge' },
-  { momento: 'Ceremonia + cóctel', duracion: '2-2.5 h', rango: '450€-850€', estilo: 'Pack más contratado en bodas' },
-  { momento: 'Sesión junto a DJ en pista', duracion: '2-3 h', rango: '400€-700€', estilo: 'House, deep house, nu disco con saxo en directo' },
-];
-
 const FAQ = [
-  { q: '¿Cuánto cuesta un saxofonista para una boda?', a: 'Entre 250€ y 850€ dependiendo del momento del día y la duración. El pack más habitual (ceremonia + cóctel) ronda los 500€-700€. Los saxofonistas que actúan en directo sobre bases de DJ cuestan un poco más por la complejidad técnica.' },
+  { q: '¿Cuánto cuesta un saxofonista para una boda?', a: `No hay una tarifa oficial de saxofonista. Como referencia, un solista cuesta ${EN_VIVO.solista} y un dúo ${EN_VIVO.duo}, según la guía de Musiqua. Si lo juntas con un DJ, suma ${rangoHoras(4)} por 4 horas de DJ, con la tarifa que publican los DJs de XPEAK.` },
   { q: '¿Es mejor un saxofonista solo o con DJ?', a: 'Depende del momento. Para ceremonia y cóctel, el saxo solo (o con piano/guitarra) es perfecto. Para animar la pista de baile, la combinación saxo + DJ es muy efectiva: aporta la energía del directo sobre la potencia de la música electrónica.' },
   { q: '¿Qué géneros toca un saxofonista de bodas?', a: 'Jazz, bossa nova, pop en versión instrumental, soul y deep house son los géneros más demandados. Muchos saxofonistas de bodas tienen también un repertorio de canciones románticas adaptadas para la ceremonia.' },
   { q: '¿El saxofonista necesita equipo de sonido?', a: 'Para bodas en espacios grandes o al aire libre, sí. El saxo lleva micro y el sistema de PA puede ser del propio músico o del local. Para ceremonias en iglesias o espacios acústicos, muchas veces no hace falta amplificación.' },
@@ -27,11 +23,11 @@ export default function BlogSaxofonistaBodas() {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: 'Saxofonista para bodas: precio y repertorio en España (2026)',
-    description: 'Cuánto cuesta contratar un saxofonista para una boda en España. Precios por momento del evento, qué géneros toca y si es mejor solo o con DJ.',
+    description: 'Cuánto cuesta un saxofonista para una boda: precio de un solista y de un dúo, cuánto suma el DJ y en qué momento del día merece más la pena.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     datePublished: '2026-05-23',
-    dateModified: '2026-10-26',
+    dateModified: '2026-12-27',
     url: 'https://xpeak.es/blog/saxofonista-para-bodas-precio',
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/saxofonista-para-bodas-precio' },
   };
@@ -55,11 +51,11 @@ const faqStructured = {
     <>
       <Helmet>
         <title>Saxofonista para bodas: precio 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un saxofonista para una boda en España 2026. Precios por momento (ceremonia, cóctel, pista), géneros y si combinarlo con DJ." />
+        <meta name="description" content="Cuánto cuesta un saxofonista para una boda: precio de un solista y de un dúo, cuánto suma el DJ y en qué momento del día merece más la pena." />
         <meta name="keywords" content="saxofonista para bodas precio, contratar saxofonista boda España, saxo boda precio 2026, saxofonista DJ boda" />
         <link rel="canonical" href="https://xpeak.es/blog/saxofonista-para-bodas-precio" />
         <meta property="og:title" content="Saxofonista para bodas: precio 2026" />
-        <meta property="og:description" content="Cuánto cuesta un saxofonista para una boda. Precios por ceremonia, cóctel y pista de baile." />
+        <meta property="og:description" content="Cuánto cuesta un saxofonista para una boda: precio de un solista y de un dúo, cuánto suma el DJ y en qué momento del día merece más la pena." />
         <meta property="og:url" content="https://xpeak.es/blog/saxofonista-para-bodas-precio" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
@@ -94,49 +90,36 @@ const faqStructured = {
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
             Saxofonista para bodas: precio y repertorio en España (2026)
           </h1>
-          <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · 23 de mayo de 2026 · 4 min de lectura</p>
+          <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · 27 de diciembre de 2026 · 4 min de lectura</p>
 
           <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
-            El saxofón es el instrumento que más se ha popularizado en bodas españolas en los últimos años. Su sonido aporta elegancia en la ceremonia, ambiente en el cóctel y energía en la pista de baile. Esta guía desglosa los precios reales para 2026 y explica en qué momento del día vale más la pena contratarlo.
+            El saxofón queda bien en casi cualquier momento de una boda. Su sonido aporta elegancia en la ceremonia, ambiente en el cóctel y energía en la pista de baile. Aquí tienes cuánto cuesta y en qué momento del día vale más la pena.
           </p>
 
           <div className="p-4 rounded-xl mb-8" style={{ background: 'rgba(219,39,119,0.06)', border: '1px solid rgba(219,39,119,0.15)' }}>
             <p className="text-sm font-bold mb-1" style={{ color: '#DB2777' }}>Resumen rápido</p>
             <p className="text-sm leading-relaxed" style={{ color: '#333' }}>
-              Un saxofonista para boda cuesta entre <strong style={{ color: '#111' }}>250€ y 850€</strong> según el momento del día y la duración.
-              El pack más habitual (ceremonia + cóctel) ronda los <strong style={{ color: '#111' }}>500€-700€</strong>.
+              Como referencia, un solista cuesta <strong style={{ color: '#111' }}>{EN_VIVO.solista}</strong>. Pregunta si el precio es para un momento del día o para dos: tocar en la ceremonia y en el cóctel suele salir mejor en un solo encargo.
             </p>
           </div>
 
-          <h2 className="text-xl font-black mb-4">Precios por momento del evento</h2>
-          <div className="overflow-x-auto mb-10 rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-            <table className="w-full text-xs min-w-[520px]">
-              <thead>
-                <tr style={{ background: 'rgba(0,0,0,0.04)' }}>
-                  {['Momento', 'Duración', 'Precio', 'Estilo musical'].map(h => (
-                    <th key={h} className="px-4 py-3 text-left font-bold uppercase tracking-wider"
-                      style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {TABLE.map((row, i) => (
-                  <tr key={row.momento} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)' }}>
-                    <td className="px-4 py-3 font-bold" style={{ borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.momento}</td>
-                    <td className="px-4 py-3 whitespace-nowrap" style={{ color: '#444', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.duracion}</td>
-                    <td className="px-4 py-3 font-black whitespace-nowrap" style={{ color: '#DB2777', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.rango}</td>
-                    <td className="px-4 py-3" style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.estilo}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <h2 className="text-xl font-black mb-4">Cuánto cuesta, con y sin DJ</h2>
+          <div className="mb-10">
+            <PreciosDj
+              filas={[
+                { que: 'Solista, por ejemplo saxo con bases', precio: EN_VIVO.solista },
+                { que: 'Dúo, saxo con piano o guitarra', precio: EN_VIVO.duo },
+                { que: 'Solo el DJ, 4 horas, para sumarlo al saxo', precio: rangoHoras(4) },
+              ]}
+              fuentes={['vivo', 'xpeak']}
+            />
           </div>
 
           <h2 className="text-xl font-black mb-4">Saxo solo vs. saxo + DJ: ¿qué funciona mejor?</h2>
           <ul className="space-y-3 mb-10">
             {[
               { label: 'Saxo solo: perfecto para ceremonia y cóctel', text: 'La pureza del saxo en un espacio con buena acústica es difícil de superar. Para momentos de emoción (entrada de la novia, firma) el instrumento en solitario tiene más impacto que cualquier producción electrónica.' },
-              { label: 'Saxo + DJ: la fórmula ganadora en la pista', text: 'Un DJ que va subiendo el BPM mientras el saxofonista improvisa encima crea un ambiente único. Es la combinación más demandada para la primera hora de baile en bodas premium.' },
+              { label: 'Saxo + DJ: la fórmula ganadora en la pista', text: 'Un DJ que va subiendo el BPM mientras el saxofonista improvisa encima crea un ambiente único. Funciona muy bien en la primera hora de baile.' },
               { label: 'Saxo + piano o guitarra: para cócteles íntimos', text: 'Para bodas de menor aforo o cócteles en espacios íntimos, un dúo saxo + instrumento de acompañamiento tiene más calidez que el format solo.' },
             ].map(item => (
               <li key={item.label} className="flex gap-3">
@@ -178,7 +161,7 @@ const faqStructured = {
             <div className="p-6 flex flex-col sm:flex-row items-center justify-between gap-4" style={{ background: 'rgba(0,0,0,0.02)' }}>
               <div>
                 <p className="text-sm font-black mb-0.5">¿Organizas una boda?</p>
-                <p className="text-xs" style={{ color: '#333' }}>Encuentra músicos verificados con tarifas públicas</p>
+                <p className="text-xs" style={{ color: '#333' }}>Mira músicos y DJs y escríbeles</p>
               </div>
               <a href="/auth?mode=register&role=empresario"
                 className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-xs transition-all hover:scale-105"

@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { MUSICA_BODA, soloDjTexto } from '@/data/preciosDjFuentes';
+import { discoMovilTexto, soloDjTexto } from '@/data/preciosDjFuentes';
 import { ArrowLeft, Zap } from 'lucide-react';
 import CtaProfesional from '@/components/CtaProfesional';
 import FooterPublic from '@/components/FooterPublic';
@@ -10,7 +10,7 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
-const PRECIO = `${soloDjTexto(6)}. En la música de toda la boda, las parejas gastan de media ${MUSICA_BODA.rango} según la zona, contando DJs, grupos y orquestas (Bodas.net).`;
+const PRECIO = `${soloDjTexto(6)}. Con su equipo, ${discoMovilTexto(6)}.`;
 
 const breadcrumb = {
   '@context': 'https://schema.org',
@@ -38,7 +38,7 @@ export default function BlogDJErroresBoda() {
     '@type': 'Article',
     headline: 'Los 10 errores al contratar un DJ para una boda (y cómo evitarlos)',
     datePublished: '2026-05-18',
-    dateModified: '2026-12-26',
+    dateModified: '2026-12-27',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     description: 'Guía para novios: los 10 errores más comunes al contratar un DJ para la boda y cómo evitarlos para que la noche salga perfecta.',

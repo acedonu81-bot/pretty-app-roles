@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import PreciosDj from '@/components/PreciosDj';
-import { CONVENIO_DJ, MUSICA_BODA, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
+import { CONVENIO_DJ, discoMovilTexto, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
 import { TARIFAS, rangoHoras } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
@@ -19,13 +19,13 @@ const ARTICLES = [
 ];
 
 const FAQ = [
-  { q: '¿Cuánto cuesta contratar un DJ para un evento en España?', a: `${soloDjTexto(4)}. Para 6 horas, ${rangoHoras(6)}. El sonido, las luces y el desplazamiento pueden ir aparte. En una boda, las parejas gastan de media ${MUSICA_BODA.rango} en toda la música, según la zona (Bodas.net).` },
+  { q: '¿Cuánto cuesta contratar un DJ para un evento en España?', a: `${soloDjTexto(4)}. Para 6 horas, ${rangoHoras(6)}. El sonido, las luces y el desplazamiento pueden ir aparte. Con su equipo, ${discoMovilTexto(6)}.` },
   { q: '¿Qué diferencia hay entre un DJ de bodas y un DJ de discoteca?', a: 'Un DJ de bodas gestiona una variedad musical amplia, adapta el repertorio a distintas generaciones, gestiona peticiones en directo y cubre toda la jornada (8-10h). Un DJ de discoteca está especializado en un género concreto y en mantener un piso de baile uniforme.' },
   { q: '¿Qué equipo incluye el DJ normalmente?', a: 'Depende. Unos dan el precio solo por pinchar y otros traen altavoces, mesa, micro y luces. Pregúntalo antes de comparar presupuestos, y di cuánta gente va para que calculen el sonido.' },
   { q: '¿Con cuánta antelación hay que contratar al DJ?', a: 'Para bodas y eventos de fin de semana, lo ideal es reservar con 3-6 meses. Para eventos entre semana o cumpleaños informales, 4-8 semanas suelen ser suficientes. El Flash Booking de XPEAK avisa al momento a los DJs de la zona si es urgente.' },
 ];
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para eventos en España: guía completa de precios y tipos (2026)', description: 'Guía definitiva sobre cómo contratar un DJ para cualquier evento en España. Precios reales, diferencias entre tipos de DJ y qué pedir en tu contrato.', datePublished: '2026-05-27', dateModified: '2026-12-26', author: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-para-eventos' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para eventos en España: guía completa de precios y tipos (2026)', description: 'Guía definitiva sobre cómo contratar un DJ para cualquier evento en España. Precios reales, diferencias entre tipos de DJ y qué pedir en tu contrato.', datePublished: '2026-05-27', dateModified: '2026-12-27', author: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-para-eventos' };
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ para eventos', item: 'https://xpeak.es/blog/dj-para-eventos' }] };
 
@@ -67,7 +67,7 @@ export default function HubDJ() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para eventos en España: guía completa de precios y tipos (2026)</h1>
             <p className="text-sm leading-relaxed" style={{ color: '#3d3d4e' }}>Todo lo que necesitas saber antes de contratar un DJ: precios reales por tipo de evento, diferencias entre perfiles y qué debe incluir el contrato.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
           </div>
 
           <div className="space-y-10">
@@ -100,10 +100,9 @@ export default function HubDJ() {
                   { que: 'Fiesta privada o cumpleaños: solo el DJ, 4 horas', precio: rangoHoras(4) },
                   { que: 'Fiesta de empresa o boda: solo el DJ, 6 horas', precio: rangoHoras(6) },
                   { que: 'Comunión o fiesta: disco móvil, 4 horas', precio: rangoDiscoMovil(4) },
-                  { que: 'Música de toda la boda, gasto medio según la zona', precio: MUSICA_BODA.rango },
                   { que: 'Discoteca: DJ residente contratado, mínimo por día', precio: CONVENIO_DJ.residenteDia },
                 ]}
-                fuentes={['xpeak', 'disco', 'boda', 'convenio']}
+                fuentes={['xpeak', 'disco', 'convenio']}
               />
             </section>
 

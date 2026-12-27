@@ -26,7 +26,7 @@ export default function BlogDJBodaSantander() {
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     datePublished: '2026-06-07',
-    dateModified: '2026-12-26',
+    dateModified: '2026-12-27',
     url: "https://xpeak.es/blog/dj-bodas-santander",
     mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/dj-bodas-santander" },
   };
@@ -47,7 +47,7 @@ export default function BlogDJBodaSantander() {
     <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto"><a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a><div className="flex items-center gap-3"><a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a><a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Unirse</a></div></nav>
     <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
       <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-      <div className="mb-8"><p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · {ciudad} · XPEAK Blog</p><h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en {ciudad}: precio y cómo contratar en 2026</h1><p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>{ciudad} y Cantabria ofrecen bodas entre prados verdes, casonas históricas y vistas al Cantábrico. Una combinación única para parejas que buscan naturaleza y elegancia. Precios reales de 2026.</p><time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time><BlogAnswerBox question={`¿Cuánto cuesta un DJ para una boda en ${ciudad}?`} answer={respuestaPrecioBoda('santander')} /></div>
+      <div className="mb-8"><p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · {ciudad} · XPEAK Blog</p><h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en {ciudad}: precio y cómo contratar en 2026</h1><p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>{ciudad} y Cantabria ofrecen bodas entre prados verdes, casonas históricas y vistas al Cantábrico. Una combinación única para parejas que buscan naturaleza y elegancia. Precios reales de 2026.</p><time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time><BlogAnswerBox question={`¿Cuánto cuesta un DJ para una boda en ${ciudad}?`} answer={respuestaPrecioBoda('santander')} /></div>
       <div className="space-y-10">
         <section><h2 className="text-lg font-black mb-4">Precios DJ boda en {ciudad} (2026)</h2><PreciosBodaCiudad ciudad="santander" /></section>
         <BlogInlineCTA role="dj" variant="upgrade" articlePath="/blog/dj-bodas-santander" />

@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import PreciosDj from '@/components/PreciosDj';
-import { CONVENIO_DJ, MUSICA_BODA, soloDjTexto } from '@/data/preciosDjFuentes';
+import { CONVENIO_DJ, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
 import { rangoHoras } from '@/data/tarifasDj';
 import { Zap, ArrowLeft, Headphones, Heart } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
@@ -51,7 +51,7 @@ export default function BlogDJBodaVsDiscoteca() {
     '@type': 'Article',
     headline: 'DJ para bodas vs DJ para discoteca: diferencias, precios y cómo elegir en 2026',
     datePublished: '2026-04-20',
-    dateModified: '2026-12-26',
+    dateModified: '2026-12-27',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     description: 'Diferencias entre un DJ de boda y un DJ de discoteca: habilidades, equipamiento, precios y cómo elegir el perfil correcto para tu evento.',
@@ -166,9 +166,9 @@ export default function BlogDJBodaVsDiscoteca() {
                   { que: 'DJ en una actuación suelta en sala, mínimo', precio: CONVENIO_DJ.bolo },
                   { que: 'Solo el DJ para un evento, 4 horas', precio: rangoHoras(4) },
                   { que: 'Solo el DJ para una boda, 6 horas', precio: rangoHoras(6) },
-                  { que: 'Música de toda la boda, gasto medio según la zona', precio: MUSICA_BODA.rango },
+                  { que: 'Disco móvil, el DJ con su equipo, 6 horas', precio: rangoDiscoMovil(6) },
                 ]}
-                fuentes={['convenio', 'xpeak', 'boda']}
+                fuentes={['convenio', 'xpeak', 'disco']}
               />
             </section>
 

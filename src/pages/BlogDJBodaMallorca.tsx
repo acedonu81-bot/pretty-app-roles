@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Mallorca: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Mallorca. Precios reales 2026, fincas de lujo, bodas internacionales y cómo contratar el mejor DJ en las Islas Baleares.', datePublished: '2026-06-03', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-mallorca' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Mallorca: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Mallorca. Precios reales 2026, fincas de lujo, bodas internacionales y cómo contratar el mejor DJ en las Islas Baleares.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-mallorca' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Mallorca?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('mallorca') } },
   { '@type': 'Question', name: '¿Cuándo es la temporada de bodas en Mallorca?', acceptedAnswer: { '@type': 'Answer', text: 'La temporada alta de bodas en Mallorca es de mayo a octubre. El mes más popular es septiembre por el calor más suave y la luz dorada del atardecer. Julio y agosto tienen bodas pero el calor puede ser extremo en el interior: las fincas con piscina son las más demandadas en esos meses. El mercado de bodas internacionales funciona incluso en primavera temprana y otoño tardío.' } },
@@ -61,7 +61,7 @@ export default function BlogDJBodaMallorca() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Mallorca · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Mallorca: precio y cómo contratar en 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Mallorca es el destino de bodas de lujo más internacional de España. Fincas centenarias en la Serra de Tramuntana, atardeceres sobre el Mediterráneo.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Mallorca?"
               answer={respuestaPrecioBoda('mallorca')}

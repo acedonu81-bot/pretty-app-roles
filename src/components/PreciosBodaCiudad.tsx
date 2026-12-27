@@ -1,15 +1,16 @@
 import type { ReactNode } from 'react';
 import { TARIFAS } from '@/data/tarifasDj';
-import { FECHA_BODASNET, PRECIOS_BODA, euros, soloDj, urlBodasnet, type CiudadBoda, type PreciosBoda } from '@/data/preciosBodaCiudad';
+import { DISCO_MOVIL, rangoDiscoMovil } from '@/data/preciosDjFuentes';
+import { PRECIOS_BODA, soloDj, type CiudadBoda, type TarifaZona } from '@/data/preciosBodaCiudad';
 
 /** Tabla de precios de las guías de boda por ciudad, con su fuente debajo. */
 export default function PreciosBodaCiudad({ ciudad, children }: { ciudad: CiudadBoda; children?: ReactNode }) {
-  const p: PreciosBoda = PRECIOS_BODA[ciudad];
+  const t: TarifaZona = PRECIOS_BODA[ciudad];
   const filas = [
-    { que: 'Solo el DJ, 4 horas de fiesta', precio: soloDj(p.dj, 4) },
-    { que: 'Solo el DJ, 6 horas de fiesta', precio: soloDj(p.dj, 6) },
-    { que: `Música de la boda en ${p.zona}, lo más habitual`, precio: `${euros(p.desde)}-${euros(p.hasta)} €` },
-    { que: `Música de la boda en ${p.zona}, gasto medio`, precio: `${euros(p.medio)} €` },
+    { que: 'Solo el DJ, 4 horas de fiesta', precio: soloDj(t, 4) },
+    { que: 'Solo el DJ, 6 horas de fiesta', precio: soloDj(t, 6) },
+    { que: 'Solo el DJ, 8 horas, con ceremonia y cóctel', precio: soloDj(t, 8) },
+    { que: 'Disco móvil, el DJ con su equipo, 6 horas', precio: rangoDiscoMovil(6) },
   ];
   return (
     <>
@@ -22,12 +23,10 @@ export default function PreciosBodaCiudad({ ciudad, children }: { ciudad: Ciudad
         ))}
       </div>
       <p className="text-xs leading-relaxed mt-3" style={{ color: '#3d3d4e' }}>
-        Solo el DJ: horas por la tarifa que publican {p.dj.djs} {p.dj.quienes} en XPEAK ({TARIFAS.fecha}), sin desplazamiento ni equipo extra. La ceremonia y el cóctel suman horas y, a veces, un segundo equipo.
+        Solo el DJ: horas por la tarifa que publican {t.djs} {t.quienes} en XPEAK ({TARIFAS.fecha}), sin desplazamiento ni equipo extra. La ceremonia y el cóctel suman horas y, a veces, un segundo equipo.
       </p>
       <p className="text-xs leading-relaxed mt-2" style={{ color: '#3d3d4e' }}>
-        Música de la boda: datos de las parejas de{' '}
-        <a href={urlBodasnet(p)} target="_blank" rel="noopener noreferrer" className="font-bold underline" style={{ color: '#8B6A00' }}>Bodas.net</a>
-        , que cuentan DJs, grupos y orquestas. Consultado el {FECHA_BODASNET}.
+        Disco móvil: la tarifa por hora de las {DISCO_MOVIL.n} de toda España que publican precio en XPEAK, redondeada a decenas. Son pocas: tómalo como orientación.
       </p>
       {children && <p className="text-xs leading-relaxed mt-2" style={{ color: '#3d3d4e' }}>{children}</p>}
     </>

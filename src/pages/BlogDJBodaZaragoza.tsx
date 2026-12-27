@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Zaragoza: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Zaragoza. Precios reales 2026, Aragón, la ribera del Ebro y los palacios mudéjares de la capital aragonesa.', datePublished: '2026-06-03', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-zaragoza' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Zaragoza: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Zaragoza. Precios reales 2026, Aragón, la ribera del Ebro y los palacios mudéjares de la capital aragonesa.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-zaragoza' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Zaragoza?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('zaragoza') } },
   { '@type': 'Question', name: '¿Cuáles son las mejores zonas para bodas en Zaragoza?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más populares son: el entorno del Canal Imperial y la Ribera del Ebro (fincas con jardines junto al agua), las Cinco Villas (masías aragonesas en el norte), el Prepirineo (fincas rurales en Huesca limítrofe) y el casco histórico de Zaragoza (palacios y salones en La Aljafería). Las masías tienen mucha demanda en primavera.' } },
@@ -56,7 +56,7 @@ export default function BlogDJBodaZaragoza() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Zaragoza · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Zaragoza: precio y cómo contratar en 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Zaragoza es una ciudad grande con muchas bodas. Los venues más demandados son las masías aragonesas en los alrededores, el Canal Imperial y los palacios del casco histórico.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Zaragoza?"
               answer={respuestaPrecioBoda('zaragoza')}

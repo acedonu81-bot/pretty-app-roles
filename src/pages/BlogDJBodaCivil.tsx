@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import PreciosDj from '@/components/PreciosDj';
-import { MUSICA_BODA, soloDjTexto } from '@/data/preciosDjFuentes';
+import { discoMovilTexto, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
 import { rangoHoras } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
@@ -14,10 +14,10 @@ import BlogDJEquipoPrecio from '@/components/BlogDJEquipoPrecio';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 
-const PRECIO = `${soloDjTexto(6)}. El sonido, las luces y la música de la ceremonia pueden ir aparte. En la música de toda la boda, las parejas gastan de media ${MUSICA_BODA.rango} según la zona, contando DJs, grupos y orquestas (Bodas.net).`;
+const PRECIO = `${soloDjTexto(6)}. Con su equipo, ${discoMovilTexto(6)}. La música de la ceremonia puede ir aparte.`;
 
 const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para boda civil: precio y qué canciones poner en cada momento (2026)', description: 'Guía completa de música para boda civil: cuánto cuesta el DJ, canciones para la entrada, firma y fiesta. Precios con su fuente.', datePublished: '2026-05-04',
-  dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-boda-civil-precio-canciones' };
+  dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-boda-civil-precio-canciones' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda civil en España?', acceptedAnswer: { '@type': 'Answer', text: PRECIO } },
   { '@type': 'Question', name: '¿Qué canciones se ponen en la entrada de la novia en una boda civil?', acceptedAnswer: { '@type': 'Answer', text: 'Las más elegidas para entrada de novia en boda civil: "A Thousand Years" (Christina Perri), "Canon in D" (Pachelbel versión contemporánea), "La vie en rose" (versión jazz), "Perfect" (Ed Sheeran versión instrumental), "Thinking Out Loud" (Ed Sheeran). La ventaja de la boda civil es que no hay restricciones religiosas.' } },
@@ -64,7 +64,7 @@ export default function BlogDJBodaCivil() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>Bodas · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para boda civil: precio y qué canciones poner en cada momento (2026)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>En una boda civil tienes libertad total con la música. Te contamos cuánto cuesta el DJ y qué poner en cada momento para que fluya perfectamente.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda civil en España?"
               answer={`${PRECIO} La boda civil no tiene límites con la música: elegís vosotros.`}
@@ -84,9 +84,9 @@ export default function BlogDJBodaCivil() {
                   { que: 'Solo el DJ, 4 horas (la fiesta)', precio: rangoHoras(4) },
                   { que: 'Solo el DJ, 6 horas (cóctel y fiesta)', precio: rangoHoras(6) },
                   { que: 'Solo el DJ, 8 horas (de la ceremonia al baile)', precio: rangoHoras(8) },
-                  { que: 'Música de toda la boda, gasto medio según la zona', precio: MUSICA_BODA.rango },
+                  { que: 'Disco móvil, el DJ con su equipo, 6 horas', precio: rangoDiscoMovil(6) },
                 ]}
-                fuentes={['xpeak', 'boda']}
+                fuentes={['xpeak', 'disco']}
               >
                 El precio cambia mucho de una provincia a otra. Míralo en la guía de la tuya, al final de <a href="/boda/contratar-dj" className="font-bold underline" style={{ color: '#8B6A00' }}>DJs para bodas</a>.
               </PreciosDj>

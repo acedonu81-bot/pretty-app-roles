@@ -95,7 +95,7 @@ export default function BlogDJPrecio() {
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     datePublished: '2026-04-28',
-    dateModified: '2026-12-26',
+    dateModified: '2026-12-27',
     url: 'https://xpeak.es/blog/cuanto-cobra-un-dj-en-espana',
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/cuanto-cobra-un-dj-en-espana' },
   };
@@ -249,10 +249,9 @@ const faqStructured = {
             </p>
             <p className="text-base leading-relaxed mb-8" style={{ color: '#222' }}>
               <strong>¿Y fuera de XPEAK?</strong> Para una boda, otras guías dan cifras parecidas: de 200 a 675 € por un DJ solo, para 3 o 4 horas, según{' '}
-              <a href="https://www.cronoshare.com/cuanto-cuesta/musica-boda" target="_blank" rel="noopener noreferrer" className="underline">Cronoshare</a>;
-              de 150 a 600 € según <a href="https://donporque.com/djs-profesionales-para-bodas/" target="_blank" rel="noopener noreferrer" className="underline">Don Porqué</a>;
-              y de 300 a 800 € en la ficha de <a href="https://www.bodas.net/musica/lcg-dj-eventos--e293427" target="_blank" rel="noopener noreferrer" className="underline">un proveedor de A Coruña en Bodas.net</a>.
-              Son comparadores y fichas de proveedores, no tarifas oficiales. Una boda con luces, equipo propio y ceremonia suele quedarse en la parte alta.
+              <a href="https://www.cronoshare.com/cuanto-cuesta/musica-boda" target="_blank" rel="noopener noreferrer" className="underline">Cronoshare</a>,
+              y de 150 a 600 € según <a href="https://donporque.com/djs-profesionales-para-bodas/" target="_blank" rel="noopener noreferrer" className="underline">Don Porqué</a>.
+              Son orientaciones, no tarifas oficiales. Una boda con luces, equipo propio y ceremonia suele quedarse en la parte alta.
             </p>
 
             <FotoAncha src="/images/pexels/544961.jpg" alt="Amigos brindando con copas en una fiesta" pie="La música es lo que hace que la gente se quede después del brindis." />
