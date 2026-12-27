@@ -1,6 +1,7 @@
 import UIKit
 import Capacitor
 import AuthenticationServices
+import StoreKit
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -64,6 +65,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 class MainViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(AppleLoginPlugin())
+        bridge?.registerPluginInstance(ComprasPlugin())
     }
 }
 
@@ -118,5 +120,142 @@ class AppleLoginPlugin: CAPPlugin, CAPBridgedPlugin, ASAuthorizationControllerDe
         let cancelado = (error as? ASAuthorizationError)?.code == .canceled
         llamada?.reject(error.localizedDescription, cancelado ? "CANCELADO" : "ERROR", error)
         llamada = nil
+    }
+}
+
+/// Compra de los planes con Apple (StoreKit 2). La parte web está en src/lib/comprasApple.ts.
+/// Una compra se da por terminada solo cuando el servidor la ha guardado (terminar): si algo
+/// falla antes, Apple la vuelve a entregar la próxima vez.
+@objc(ComprasPlugin)
+class ComprasPlugin: CAPPlugin, CAPBridgedPlugin {
+    let identifier = "ComprasPlugin"
+    let jsName = "Compras"
+    let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "productos", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "comprar", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "pendientes", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "restaurar", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "terminar", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "gestionar", returnType: CAPPluginReturnPromise)
+    ]
+    private var escucha: Task<Void, Never>?
+
+    override func load() {
+        // Compras aprobadas más tarde (p. ej. por el banco o por un familiar) y renovaciones.
+        escucha = Task { [weak self] in
+            for await resultado in Transaction.updates {
+                guard case .verified = resultado else { continue }
+                self?.notifyListeners("transaccion", data: Self.datos(resultado), retainUntilConsumed: true)
+            }
+        }
+    }
+
+    deinit { escucha?.cancel() }
+
+    private static func datos(_ r: VerificationResult<Transaction>) -> [String: Any] {
+        return ["firma": r.jwsRepresentation, "transaccion": String(r.unsafePayloadValue.id)]
+    }
+
+    private static func vigentes() async -> [[String: Any]] {
+        var lista: [String: [String: Any]] = [:]
+        for await r in Transaction.unfinished {
+            if case .verified(let t) = r { lista[String(t.id)] = datos(r) }
+        }
+        for await r in Transaction.currentEntitlements {
+            if case .verified(let t) = r { lista[String(t.id)] = datos(r) }
+        }
+        return Array(lista.values)
+    }
+
+    @objc func productos(_ call: CAPPluginCall) {
+        let ids = call.getArray("ids", String.self) ?? []
+        Task {
+            do {
+                let lista = try await Product.products(for: ids)
+                call.resolve(["productos": lista.map { p in
+                    ["id": p.id, "precio": p.displayPrice, "nombre": p.displayName]
+                }])
+            } catch {
+                call.reject(error.localizedDescription, "ERROR", error)
+            }
+        }
+    }
+
+    @objc func comprar(_ call: CAPPluginCall) {
+        guard let id = call.getString("id"),
+              let usuario = call.getString("usuario").flatMap({ UUID(uuidString: $0) }) else {
+            call.reject("Faltan datos de la compra")
+            return
+        }
+        Task { @MainActor in
+            do {
+                guard let producto = try await Product.products(for: [id]).first else {
+                    call.reject("Producto no disponible", "NO_DISPONIBLE")
+                    return
+                }
+                switch try await producto.purchase(options: [.appAccountToken(usuario)]) {
+                case .success(let resultado):
+                    guard case .verified = resultado else {
+                        call.reject("Compra sin verificar", "ERROR")
+                        return
+                    }
+                    var datos = Self.datos(resultado)
+                    datos["estado"] = "comprada"
+                    call.resolve(datos)
+                case .pending:
+                    call.resolve(["estado": "pendiente"])
+                case .userCancelled:
+                    call.resolve(["estado": "cancelada"])
+                @unknown default:
+                    call.reject("Respuesta desconocida de Apple", "ERROR")
+                }
+            } catch {
+                call.reject(error.localizedDescription, "ERROR", error)
+            }
+        }
+    }
+
+    /// Compras en vigor o sin cerrar que ya conoce el iPhone. No pide contraseña.
+    @objc func pendientes(_ call: CAPPluginCall) {
+        Task { call.resolve(["compras": await Self.vigentes()]) }
+    }
+
+    /// Solo al pulsar «Restaurar compras»: puede pedir la contraseña de Apple.
+    @objc func restaurar(_ call: CAPPluginCall) {
+        Task {
+            do {
+                try await AppStore.sync()
+                call.resolve(["compras": await Self.vigentes()])
+            } catch StoreKitError.userCancelled {
+                call.reject("Cancelado", "CANCELADO")
+            } catch {
+                call.reject(error.localizedDescription, "ERROR", error)
+            }
+        }
+    }
+
+    @objc func terminar(_ call: CAPPluginCall) {
+        let id = call.getString("transaccion")
+        Task {
+            for await r in Transaction.unfinished where String(r.unsafePayloadValue.id) == id {
+                await r.unsafePayloadValue.finish()
+            }
+            call.resolve()
+        }
+    }
+
+    @objc func gestionar(_ call: CAPPluginCall) {
+        Task { @MainActor in
+            guard let escena = self.bridge?.viewController?.view.window?.windowScene else {
+                call.reject("Sin ventana")
+                return
+            }
+            do {
+                try await AppStore.showManageSubscriptions(in: escena)
+                call.resolve()
+            } catch {
+                call.reject(error.localizedDescription, "ERROR", error)
+            }
+        }
     }
 }

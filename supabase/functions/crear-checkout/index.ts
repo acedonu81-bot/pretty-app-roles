@@ -27,7 +27,11 @@ Deno.serve(async (req) => {
     fundador = count === pros.length;
   }
 
+  const { data: planApple, error: errorApple } = await db.rpc('plan_apple', { p_user: user.id });
+  if (errorApple) return respuesta(req, { error: 'no_disponible' }, 500);
+
   const decision = decidirCheckout({
+    planApple,
     cobrosActivos: Deno.env.get('COBROS_ACTIVOS') === 'true',
     perfiles: perfiles ?? [],
     suscripcion,

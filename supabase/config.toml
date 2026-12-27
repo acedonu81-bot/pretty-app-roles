@@ -50,6 +50,11 @@ verify_jwt = false
 # firma HMAC propia (firmarValoracion en _shared/accesoParticular.ts).
 verify_jwt = false
 
+[functions.apple-avisos]
+# Lo llama Apple (renovaciones, bajas, reembolsos), sin sesión: da paso la firma de
+# Apple, comprobada en la propia función.
+verify_jwt = false
+
 [functions.stripe-webhook]
 # Lo llama Stripe directamente, sin sesión de usuario. Lo que da paso es la
 # firma del evento (STRIPE_WEBHOOK_SECRET), comprobada en la propia función.

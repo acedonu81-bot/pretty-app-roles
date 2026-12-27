@@ -3,10 +3,13 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const ORIGENES = ['https://xpeak.es', 'https://www.xpeak.es', 'http://localhost:5173'];
 
+// La app de iPhone solo entra en las compras de Apple; no cuenta como web a la que volver.
+const ORIGEN_APP = 'capacitor://localhost';
+
 export function cabeceras(req: Request): Record<string, string> {
   const origen = req.headers.get('Origin') ?? '';
   return {
-    'Access-Control-Allow-Origin': ORIGENES.includes(origen) ? origen : ORIGENES[0],
+    'Access-Control-Allow-Origin': origen === ORIGEN_APP || ORIGENES.includes(origen) ? origen : ORIGENES[0],
     'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
     'Content-Type': 'application/json',
     Vary: 'Origin',

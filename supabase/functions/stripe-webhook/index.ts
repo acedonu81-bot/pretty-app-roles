@@ -34,6 +34,11 @@ const db: DbStripe = {
     const { error } = await admin.from('profiles').update({ subscription_tier: tier }).eq('user_id', userId);
     if (error) throw error;
   },
+  async planApple(userId) {
+    const { data, error } = await admin.rpc('plan_apple', { p_user: userId });
+    if (error) throw error;
+    return data ?? null;
+  },
   // Regalo de Premium en curso (premium_regalos, por usuario). Best effort: el caller captura errores.
   async regaloPremium(userId, tier) {
     const { data } = await admin.from('premium_regalos').select('user_id').eq('user_id', userId).maybeSingle();
