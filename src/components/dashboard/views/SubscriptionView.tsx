@@ -10,12 +10,17 @@ import { useProfile } from '@/hooks/useProfile';
 import { useOfertasMes } from '@/hooks/useOfertasMes';
 import { soloConPlan } from '@/lib/ofertasMes';
 import { isNative } from '@/lib/capacitor';
-import { iniciarPago, abrirPortal, leerMiSuscripcion, cobrosActivos, type Ciclo, type MiSuscripcion, type PlanPago } from '@/lib/pagos';
+import PlanesApple from '@/components/dashboard/PlanesApple';
+import { useAuth } from '@/hooks/useAuth';
+import { leerPlanApple } from '@/lib/comprasApple';
+import { iniciarPago, abrirPortal, leerMiSuscripcion, cobrosActivos, ventaVisible, type Ciclo, type MiSuscripcion, type PlanPago } from '@/lib/pagos';
 import { logEvent, track } from '@/lib/track';
 import { supabase } from '@/integrations/supabase/client';
 import { subscriptionPlans, PRECIOS_ANUALES, PRECIOS_BLACK_FRIDAY, esBlackFriday, ahorroAnual } from '@/lib/subscriptions';
 
 const euros = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+
+const VIVA = ['active', 'trialing', 'past_due'];
 
 const NOMBRE: Record<string, string> = { starter: 'Profesional', business: 'Premium', agency: 'Premium' };
 
@@ -147,6 +152,14 @@ const SubscriptionView = () => {
   const oficios = oficiosDe(todos);
   const profesional = oficios.profesional;
   const venta = profesional && !isNative && cobrosActivos();
+  const ventaApple = profesional && isNative && ventaVisible();
+  // En la web: quien paga en la app de iPhone lo gestiona allí, no en Stripe.
+  const { user } = useAuth();
+  const [pagaApple, setPagaApple] = useState(false);
+  useEffect(() => {
+    if (!venta || !user?.id) return;
+    leerPlanApple(user.id).then(a => setPagaApple(!!a)).catch(() => {});
+  }, [venta, user?.id, tier]);
   const ventajas = (p: PlanPago) => listaVentajas(planDe(p), oficios, { cobros: cobrosActivos() });
   // Plan efectivo según la BD (lanzamiento, fundador o pago). Sin pagar: antes del
   // lanzamiento ('pre') y los fundadores tienen Profesional; el resto, el nivel base.
@@ -242,6 +255,7 @@ const SubscriptionView = () => {
             : <Lista items={ventajas(tier === 'business' ? 'business' : 'starter')} proximos={proximamente(planDe(tier), oficios)} />}
         </div>
       )}
+      {ventaApple && <PlanesApple tier={tier} esFundador={esFundador} ventajas={ventajas} alActivar={refresh} />}
 
       {venta && tier !== 'free' && (() => {
         const p: PlanPago = tier === 'starter' ? 'starter' : 'business';
@@ -268,11 +282,15 @@ const SubscriptionView = () => {
               <p className="text-[11px] font-extrabold uppercase tracking-widest mb-3" style={{ color: '#8A6D0F' }}>Incluido en tu plan</p>
               <Lista items={ventajas(p)} proximos={proximamente(planDe(p), oficios)} />
             </div>
+            {pagaApple && !VIVA.includes(sus?.estado ?? '') ? (
+              <p className="text-sm text-center font-bold" style={{ color: '#5a4716' }}>Lo pagas en la app de iPhone. Se cambia o se cancela en Ajustes del iPhone → tu nombre → Suscripciones.</p>
+            ) : (<>
             <button type="button" onClick={() => { void logEvent('cta_click', '/dashboard', `mi_plan gestionar tier=${tier}`); abrirPortal(); }} className="rounded-xl py-3 font-bold transition-all duration-150 hover:brightness-105"
               style={{ background: 'linear-gradient(180deg,#E6C75A 0%,#CFA52B 100%)', color: '#1d1a12', boxShadow: '0 10px 20px -6px rgba(120,90,0,.6)' }}>
               Gestionar mi plan
             </button>
             <p className="text-xs text-center" style={{ color: '#6b6454' }}>Cambiar de plan, pasar a anual, cambiar la tarjeta, ver facturas o cancelar.</p>
+            </>)}
             {p === 'business' && (
               <button type="button" onClick={() => navigate(`/dashboard?view=messages&con=${CUENTA_XPEAK_ID}&nombre=${encodeURIComponent('Equipo XPEAK')}`)}
                 className="rounded-xl py-3 font-bold transition-all duration-150 hover:brightness-105"

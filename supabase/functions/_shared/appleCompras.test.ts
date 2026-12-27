@@ -21,6 +21,9 @@ describe('compras de Apple', () => {
   it('recoge el reembolso y la baja', () => {
     expect(argsDeCompra({ ...tx, revocationDate: 3000 }, null, { autoRenewStatus: 0 })).toMatchObject({ p_user: null, p_revocada: new Date(3000).toISOString(), p_renueva: false });
   });
+  it('rechaza un entorno que no sea de Apple o que falte', () => {
+    for (const environment of [undefined, 'Xcode', 'LocalTesting']) expect(argsDeCompra({ ...tx, environment }, U)).toEqual({ error: 'compra_incompleta' });
+  });
   it('rechaza otra app, otro producto, la sustituida y la incompleta', () => {
     expect(argsDeCompra({ ...tx, bundleId: 'com.otra' }, U)).toEqual({ error: 'otra_app' });
     expect(argsDeCompra({ ...tx, productId: 'x' }, U)).toEqual({ error: 'producto_desconocido' });

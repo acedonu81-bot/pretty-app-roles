@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import TarjetaReferidos from '@/components/dashboard/TarjetaReferidos';
 import { cobrosActivos, ventaVisible } from '@/lib/pagos';
+import { isNative } from '@/lib/capacitor';
 import { Trash2, Camera, Star, Radio, ChevronDown, X, Download, ShoppingBag, Plus, Package, Tag, Image as ImageIcon, Music, Shirt, Sparkles, Copy, Check, Share2 } from 'lucide-react';
 import NightlifeSelect from '@/components/ui/NightlifeSelect';
 import { toast } from 'sonner';
@@ -670,7 +671,7 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
           )}
 
           {/* — Invita y paga menos (con cobros) — */}
-          {user && profile.role !== 'empresario' && ventaVisible() && (
+          {user && profile.role !== 'empresario' && ventaVisible() && !isNative && (
             <TarjetaReferidos suscrito={profile.subscription_tier === 'starter' || profile.subscription_tier === 'business'} />
           )}
           {/* — Invita y gana prioridad (sin cobros: sistema antiguo hasta el lanzamiento) — */}

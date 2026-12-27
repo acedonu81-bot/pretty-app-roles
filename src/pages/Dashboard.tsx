@@ -91,7 +91,8 @@ const ConsejosPanel = lazy(() => import('@/components/dashboard/ConsejosPanel'))
 const OnboardingWizard = lazy(() => import('@/components/OnboardingWizard'));
 const AmbientBackground = lazy(() => import('@/components/AmbientBackground'));
 import { logProfileView, track } from '@/lib/track';
-import { leerMiSuscripcion } from '@/lib/pagos';
+import { appSinVenta, leerMiSuscripcion } from '@/lib/pagos';
+import { useComprasApple } from '@/hooks/useComprasApple';
 import { computeProfileCompleteness } from '@/hooks/useProfileCompleteness';
 import FuegosArtificiales from '@/components/FuegosArtificiales';
 import HalloweenPanel from '@/components/halloween/HalloweenPanel';
@@ -122,9 +123,9 @@ const ProfileIncompleteBanner = ({ onNavigate, activeView }: { onNavigate: (v: s
       <div role="status" className="clay-card mx-4 mt-3 mb-0 flex items-center gap-3 px-4 py-3 rounded-xl text-xs"
         style={{ background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.25)' }}>
         <span className="flex-1 min-w-0" style={{ color: '#222' }}>
-          <strong>Tu ficha todavía no se ve.</strong> {isNative ? 'La hemos guardado con todos tus datos.' : 'En Madrid y Barcelona, DJs y discos móviles entran con un plan. En cuanto lo actives, sale publicada.'}
+          <strong>Tu ficha todavía no se ve.</strong> {appSinVenta() ? 'La hemos guardado con todos tus datos.' : 'En Madrid y Barcelona, DJs y discos móviles entran con un plan. En cuanto lo actives, sale publicada.'}
         </span>
-        {activeView !== 'subscription' && !isNative && (
+        {activeView !== 'subscription' && !appSinVenta() && (
           <button onClick={() => { track('plan_base_ver_planes', { origen: 'ficha_oculta' }); onNavigate('subscription'); }}
             className="clay-btn flex-shrink-0 px-3 py-1.5 rounded-lg font-bold transition-all hover:scale-105"
             style={{ background: 'rgba(212,175,55,0.15)', color: '#8a6d12', border: '1px solid rgba(212,175,55,0.25)' }}>
@@ -149,7 +150,7 @@ const ProfileIncompleteBanner = ({ onNavigate, activeView }: { onNavigate: (v: s
       <div className="clay-card mx-4 mt-3 mb-0 flex items-center gap-3 px-4 py-3 rounded-xl text-xs"
         style={{ background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.25)' }}>
         <span className="flex-1 min-w-0" style={{ color: '#222' }}>
-          <strong>No sales en el directorio.</strong> Te falta una bio de al menos 40 caracteres ({bioLen}/40).{isNative ? '' : ' Con Profesional sales aunque no la tengas.'}
+          <strong>No sales en el directorio.</strong> Te falta una bio de al menos 40 caracteres ({bioLen}/40).{appSinVenta() ? '' : ' Con Profesional sales aunque no la tengas.'}
         </span>
         <button onClick={() => onNavigate('profile')}
           className="clay-btn flex-shrink-0 px-3 py-1.5 rounded-lg font-bold transition-all hover:scale-105"
@@ -529,7 +530,8 @@ const DashboardPanel = () => {
   const { user, loading } = useAuth();
   // Apunta al padrino del enlace de invitación (?ref=) una vez, ya con sesión.
   useEffect(() => { if (user) registrarPadrinoPendiente(user).catch(() => {}); }, [user?.id]);
-  const { role: profileRole, loading: profileLoading, oculta_por_pago: ocultaPorPago } = useProfile();
+  const { role: profileRole, loading: profileLoading, oculta_por_pago: ocultaPorPago, refresh: refrescarPerfil } = useProfile();
+  useComprasApple(user?.id, refrescarPerfil);
   // Alta de pago (22 dic 2026, Daniel): si no pagan, no siguen. El asistente, con los planes,
   // se queda puesto hasta que hay plan. Quien ya tuvo plan y canceló sí entra al panel (tiene
   // conversaciones y facturas); su ficha sigue oculta. Si la consulta falla no se cierra el paso.

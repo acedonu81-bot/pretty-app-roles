@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, Crown, X } from 'lucide-react';
 import { useProfile } from '@/hooks/useProfile';
 import { isNative } from '@/lib/capacitor';
-import { cobrosActivos, leerMiSuscripcion } from '@/lib/pagos';
+import { ventaVisible, leerMiSuscripcion } from '@/lib/pagos';
 import { diasRestantesBlackFriday, esBlackFriday } from '@/lib/subscriptions';
 import { oficiosDe } from '@/lib/ventajasPlan';
 import { logEvent } from '@/lib/track';
@@ -10,7 +10,7 @@ import { logEvent } from '@/lib/track';
 // 25 nov 2026: en una semana nadie ajeno al equipo entró en Mi plan. Este aviso lleva
 // los planes a donde el profesional ya está (cualquier pantalla del panel, también justo
 // después de registrarse). Solo a profesionales sin plan de pago y con los cobros
-// activos; no sale en la app nativa. Se puede cerrar y vuelve a las 24 h.
+// activos; en la app de iPhone, sin precio (lo pone Apple). Se puede cerrar y vuelve a las 24 h.
 // La oferta de Black Friday es solo para la primera suscripción (como crear-checkout):
 // quien ya tuvo plan ve el aviso sin la oferta.
 const OCULTO_MS = 24 * 3600 * 1000;
@@ -23,7 +23,7 @@ const BannerPlanes = ({ onVer, activeView }: { onVer: () => void; activeView: st
     try { return Date.now() - Number(localStorage.getItem(clave(id ?? '')) ?? 0) < OCULTO_MS; } catch { return false; }
   });
 
-  const aplica = !loading && !!id && !isNative && cobrosActivos() && (subscription_tier ?? 'free') === 'free'
+  const aplica = !loading && !!id && ventaVisible() && (subscription_tier ?? 'free') === 'free'
     && oficiosDe([role, ...(roles ?? [])]).profesional;
 
   useEffect(() => {
@@ -36,7 +36,7 @@ const BannerPlanes = ({ onVer, activeView }: { onVer: () => void; activeView: st
   }, [id]);
 
   if (!aplica || oculto || yaTuvoPlan === null || activeView === 'subscription') return null;
-  const oferta = esBlackFriday() && !yaTuvoPlan;
+  const oferta = !isNative && esBlackFriday() && !yaTuvoPlan;
 
   return (
     <div role="note" aria-label="Planes de XPEAK"
@@ -58,7 +58,7 @@ const BannerPlanes = ({ onVer, activeView }: { onVer: () => void; activeView: st
           )}
         </span>
         <span className="block text-[13px] mt-0.5" style={{ color: '#5b4a1a' }}>
-          {oferta ? '35 % menos el primer año. Hasta el 30 de noviembre.' : (<>Perfil verificado, estadísticas y todo sin tope desde <b style={{ color: '#15803d' }}>6,99 €/mes</b>.</>)}
+          {oferta ? '35 % menos el primer año. Hasta el 30 de noviembre.' : (<>Perfil verificado, estadísticas y todo sin tope{isNative ? '' : <> desde <b style={{ color: '#15803d' }}>6,99 €/mes</b></>}.</>)}
         </span>
       </button>
       <button type="button" className="order-3 md:order-2 basis-full md:basis-auto shrink-0 inline-flex items-center justify-center gap-2 rounded-full px-4 md:px-[18px] py-2.5 text-sm font-bold transition-transform hover:scale-[1.03]"

@@ -1,4 +1,5 @@
 import { isIOS, isNative } from '@/lib/capacitor';
+import { ventaVisible } from '@/lib/pagos';
 import { COLUMNAS_FLASH, conContacto } from '@/lib/flashBookings';
 import { useState, useRef, useEffect } from 'react';
 import { compressImage, MAX_RAW_IMAGE_MB } from '@/lib/image';
@@ -1731,6 +1732,11 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
 
             {isNative ? (
               <>
+                {ventaVisible() && (
+                  <p className="text-sm" style={{ color: '#374151' }}>
+                    Si pagas un plan con Apple, cancélalo antes en Ajustes del iPhone → tu nombre → Suscripciones: borrar la cuenta no detiene los cobros de Apple.
+                  </p>
+                )}
                 <label className="block text-sm" style={{ color: '#374151' }}>
                   Para confirmarlo, escribe <b>BORRAR</b>:
                   <input value={textoBorrar} onChange={e => setTextoBorrar(e.target.value)} autoCapitalize="characters" autoCorrect="off" spellCheck={false} maxLength={10}

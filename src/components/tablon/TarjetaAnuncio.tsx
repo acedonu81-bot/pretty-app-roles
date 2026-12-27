@@ -1,4 +1,4 @@
-import { isNative } from '@/lib/capacitor';
+import { appSinVenta } from '@/lib/pagos';
 import MenuDenunciar from '@/components/MenuDenunciar';
 import { useState } from 'react';
 import { Calendar, Euro, Heart, Lock, Clock, MapPin, Trash2 } from 'lucide-react';
@@ -66,7 +66,7 @@ export default function TarjetaAnuncio({ anuncio: a, conSesion, onContactar, onV
           <Clock size={15} /> Disponible pronto
         </button>
       );
-    } else if (a.tipo === 'trabajo' && a.bloqueado && isNative) {
+    } else if (a.tipo === 'trabajo' && a.bloqueado && appSinVenta()) {
       accion = <span className="ml-auto inline-flex items-center gap-1.5 text-sm font-bold" style={{ color: '#4b5563' }}><Lock size={15} /> No disponible en tu cuenta</span>;
     } else if (a.tipo === 'trabajo' && a.bloqueado) {
       accion = (

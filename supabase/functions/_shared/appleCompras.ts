@@ -23,6 +23,9 @@ export function argsDeCompra(tx: any, usuario: string | null, renovacion?: any):
   // Al subir de Profesional a Premium, Apple marca así la compra vieja: manda la nueva.
   if (tx.isUpgraded) return { error: 'sustituida' };
   const expira = fecha(tx.expiresDate), comprada = fecha(tx.purchaseDate), firmada = fecha(tx.signedDate);
+  // Sandbox se admite a propósito: la revisión de Apple y TestFlight compran ahí, con cualquier
+  // cuenta. Solo lo puede usar quien tenga la app por esas vías y caduca en horas o días.
+  if (!['Production', 'Sandbox'].includes(tx.environment)) return { error: 'compra_incompleta' };
   if (!tx.originalTransactionId || !expira || !comprada || !firmada) return { error: 'compra_incompleta' };
   return {
     p_user: usuario,
@@ -34,7 +37,7 @@ export function argsDeCompra(tx: any, usuario: string | null, renovacion?: any):
     p_expira: expira,
     p_revocada: fecha(tx.revocationDate),
     p_renueva: typeof renovacion?.autoRenewStatus === 'number' ? renovacion.autoRenewStatus === 1 : null,
-    p_entorno: tx.environment ?? 'Production',
+    p_entorno: tx.environment,
     p_comprada: comprada,
     p_firmada: firmada,
   };

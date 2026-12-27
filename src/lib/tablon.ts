@@ -1,10 +1,10 @@
-import { isNative } from '@/lib/capacitor';
+import { appSinVenta } from '@/lib/pagos';
 import { containsPhoneNumber } from '@/lib/contentFilter';
 
 // Tablón de la Comunidad (13 dic 2026). Solo "Trabajo" es de pago: quien no
 // tiene plan lo lee, pero no ve quién lo pide ni puede contestar.
 export const TIPOS_ANUNCIO = [
-  { id: 'trabajo', label: 'Trabajo', corto: 'Trabajo', color: '#2563EB', dePago: true, ayuda: isNative ? 'Pagas o te pagan' : 'Pagas o te pagan (plan Profesional)' },
+  { id: 'trabajo', label: 'Trabajo', corto: 'Trabajo', color: '#2563EB', dePago: true, ayuda: appSinVenta() ? 'Pagas o te pagan' : 'Pagas o te pagan (plan Profesional)' },
   { id: 'colaboracion', label: 'Colaboración', corto: 'Colaboración', color: '#059669', dePago: false, ayuda: 'Busco socio, ayudante o sustituto' },
   { id: 'equipo', label: 'Equipo y material', corto: 'Equipo', color: '#D97706', dePago: false, ayuda: 'Vendo o alquilo' },
   { id: 'evento', label: 'Evento', corto: 'Evento', color: '#DB2777', dePago: false, ayuda: 'Fiesta, showcase, jornada' },
@@ -67,7 +67,7 @@ export function validarBorrador(b: Borrador, hoy: string): string | null {
 }
 
 const ERRORES: Record<string, string> = {
-  requiere_plan: isNative ? 'No disponible en tu cuenta.' : 'Publicar y contestar trabajos es del plan Profesional.',
+  requiere_plan: appSinVenta() ? 'No disponible en tu cuenta.' : 'Publicar y contestar trabajos es del plan Profesional.',
   sin_rol: 'Completa tu perfil (elige tu oficio) para publicar.',
   sin_sesion: 'Entra en tu cuenta para participar.',
   solo_profesionales: 'Los trabajos los publican profesionales. Para contratar, usa el formulario de solicitud.',

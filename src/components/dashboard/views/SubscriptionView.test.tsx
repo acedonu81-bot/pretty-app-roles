@@ -9,15 +9,22 @@ vi.mock('@/hooks/useMiPlan', () => ({ useMiPlan: () => efectivo.plan }));
 vi.mock('@/hooks/useProfile', () => ({ useProfile: () => perfil }));
 const iniciarPago = vi.fn();
 const abrirPortal = vi.fn();
-vi.mock('@/lib/pagos', () => ({ iniciarPago: (...a: unknown[]) => iniciarPago(...a), abrirPortal: () => abrirPortal(), leerMiSuscripcion: async () => null, cobrosActivos: () => import.meta.env.VITE_COBROS_ACTIVOS === 'true' }));
-const nativo = vi.hoisted(() => ({ isNative: false }));
+vi.mock('@/lib/pagos', () => {
+  const cobrosActivos = () => import.meta.env.VITE_COBROS_ACTIVOS === 'true';
+  return { iniciarPago: (...a: unknown[]) => iniciarPago(...a), abrirPortal: () => abrirPortal(), leerMiSuscripcion: async () => null, cobrosActivos, appSinVenta: () => nativo.isNative && !nativo.isIOS, ventaVisible: () => cobrosActivos() && (!nativo.isNative || nativo.isIOS) };
+});
+const planApple = vi.hoisted(() => ({ fila: null as unknown }));
+vi.mock('@/lib/comprasApple', () => ({ leerPlanApple: async () => planApple.fila }));
+vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }));
+vi.mock('@/components/dashboard/PlanesApple', () => ({ default: () => <div data-testid="planes-apple" /> }));
+const nativo = vi.hoisted(() => ({ isNative: false, isIOS: false }));
 vi.mock('@/lib/capacitor', () => ({ get isNative() { return nativo.isNative; } }));
 
 import SubscriptionView from './SubscriptionView';
 
 beforeEach(() => {
   perfil.role = 'dj'; perfil.roles = ['dj']; perfil.subscription_tier = 'free'; efectivo.plan = 'pre';
-  nativo.isNative = false;
+  nativo.isNative = false; nativo.isIOS = false; planApple.fila = null;
   iniciarPago.mockReset();
   vi.stubEnv('VITE_COBROS_ACTIVOS', 'true');
   // Fuera del Black Friday (25 al 30 nov 2026): estas pruebas no dependen del reloj real.
@@ -107,11 +114,26 @@ describe('SubscriptionView', () => {
     expect(screen.queryByRole('button', { name: 'Elegir Premium' })).toBeNull();
   });
 
-  it('en la app nativa no enseña precios ni botones de pago', () => {
+  it('en iPhone enseña los planes de Apple y ningún precio de la web', () => {
+    nativo.isNative = true; nativo.isIOS = true;
+    render(<MemoryRouter><SubscriptionView /></MemoryRouter>);
+    expect(screen.getByTestId('planes-apple')).toBeTruthy();
+    expect(screen.queryByText(/€/)).toBeNull();
+  });
+
+  it('en la web, quien paga en el iPhone no ve el portal de Stripe', async () => {
+    perfil.subscription_tier = 'business'; planApple.fila = { plan: 'business' };
+    render(<MemoryRouter><SubscriptionView /></MemoryRouter>);
+    expect(await screen.findByText(/Lo pagas en la app de iPhone/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Gestionar mi plan' })).toBeNull();
+  });
+
+  it('en Android no enseña precios ni botones de pago', () => {
     nativo.isNative = true;
     render(<MemoryRouter><SubscriptionView /></MemoryRouter>);
     expect(screen.queryByText(/€/)).toBeNull();
     expect(screen.queryByRole('button', { name: /Elegir/ })).toBeNull();
+    expect(screen.queryByTestId('planes-apple')).toBeNull();
   });
 
   it('con los cobros apagados no enseña precios', () => {

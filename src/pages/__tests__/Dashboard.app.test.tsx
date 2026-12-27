@@ -16,6 +16,7 @@ import { HelmetProvider } from 'react-helmet-async';
 
 const datos = vi.hoisted(() => ({
   fila: {} as Record<string, unknown>,
+  iphone: true,
 }));
 
 vi.mock('@/hooks/useAuth', () => ({
@@ -84,7 +85,7 @@ vi.mock('@/components/dashboard/views/StaffView', () => ({ default: () => null }
 vi.mock('@/components/OnboardingWizard', () => ({ default: () => <div data-testid="asistente-alta" /> }));
 vi.mock('@/components/FeedbackWebCard', () => ({ default: ({ rol }: { rol?: string }) => <div data-testid="rol-en-dashboard">{rol}</div> }));
 
-vi.mock('@/lib/capacitor', async (orig) => ({ ...(await orig<object>()), isNative: true, isIOS: true }));
+vi.mock('@/lib/capacitor', async (orig) => ({ ...(await orig<object>()), isNative: true, get isIOS() { return datos.iphone; } }));
 
 import Dashboard from '@/pages/Dashboard';
 
@@ -103,15 +104,27 @@ const perfilNuevo = (cambios: Record<string, unknown> = {}) => ({
   ...cambios,
 });
 
-describe('Dashboard en la app: sin venta de planes (norma 3.1.1 de Apple)', () => {
-  it('DJ de Madrid sin plan: entra al panel, sabe que no se ve y no se le habla de pagar', async () => {
+describe('Dashboard en la app: DJ de Madrid sin plan', () => {
+  beforeEach(() => {
+    vi.stubEnv('VITE_COBROS_ACTIVOS', 'true');
     localStorage.setItem('xpeak_onboarded_u1', '1');
     datos.fila = perfilNuevo({ role: 'dj', roles: ['dj'], zone: 'Madrid', photo_url: 'https://x.test/f.jpg', subscription_tier: 'free', is_public: false, oculta_por_pago: true });
+  });
+
+  it('en Android entra al panel, sabe que no se ve y no se le habla de pagar', async () => {
+    datos.iphone = false;
     montar();
     const aviso = await screen.findByText('Tu ficha todavía no se ve.', {}, { timeout: 3000 });
     expect(aviso.parentElement?.textContent).not.toMatch(/plan|pag/i);
     expect(screen.queryByRole('button', { name: 'Elegir plan' })).toBeNull();
     await new Promise(r => setTimeout(r, 300));
+    expect(screen.queryByTestId('asistente-alta')).toBeNull();
+  });
+
+  it('en iPhone puede ir a los planes, que se compran con Apple, y el asistente no le tapa', async () => {
+    datos.iphone = true;
+    montar();
+    expect(await screen.findByRole('button', { name: 'Elegir plan' }, { timeout: 3000 })).toBeTruthy();
     expect(screen.queryByTestId('asistente-alta')).toBeNull();
   });
 });

@@ -27,6 +27,17 @@ REVOKE ALL ON public.apple_suscripciones FROM anon, authenticated;
 GRANT SELECT ON public.apple_suscripciones TO authenticated;
 GRANT ALL ON public.apple_suscripciones TO service_role;
 
+-- Reembolsos, sin datos personales y sin borrarse con la cuenta: así nadie presenta en otra
+-- cuenta un recibo antiguo de algo que Apple ya le devolvió.
+CREATE TABLE IF NOT EXISTS public.apple_reembolsos (
+  original_transaction_id text PRIMARY KEY,
+  comprada_at timestamptz NOT NULL,
+  firmada_at timestamptz NOT NULL
+);
+ALTER TABLE public.apple_reembolsos ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.apple_reembolsos FROM anon, authenticated;
+GRANT ALL ON public.apple_reembolsos TO service_role;
+
 -- Plan de Apple en vigor, o NULL.
 CREATE OR REPLACE FUNCTION public.plan_apple(p_user uuid)
 RETURNS text LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public' AS $$
@@ -81,6 +92,15 @@ DECLARE
   v_previo text;
 BEGIN
   PERFORM pg_advisory_xact_lock(hashtextextended('apple:' || p_original, 0));
+  IF p_revocada IS NOT NULL THEN
+    INSERT INTO public.apple_reembolsos AS a VALUES (p_original, p_comprada, p_firmada)
+    ON CONFLICT (original_transaction_id) DO UPDATE SET comprada_at = excluded.comprada_at, firmada_at = excluded.firmada_at
+      WHERE (excluded.comprada_at, excluded.firmada_at) > (a.comprada_at, a.firmada_at);
+  -- Un recibo firmado antes del reembolso no vale. Si Apple lo anula, la firma nueva es posterior.
+  ELSIF EXISTS (SELECT 1 FROM public.apple_reembolsos a WHERE a.original_transaction_id = p_original
+                AND (p_comprada, p_firmada) <= (a.comprada_at, a.firmada_at)) THEN
+    RETURN 'viejo';
+  END IF;
   SELECT * INTO v_fila FROM public.apple_suscripciones WHERE original_transaction_id = p_original;
 
   IF FOUND THEN

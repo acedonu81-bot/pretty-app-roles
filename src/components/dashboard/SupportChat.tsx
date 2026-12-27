@@ -12,7 +12,7 @@ import {
 import { useIsMobile } from '@/hooks/use-mobile';
 import { logEvent } from '@/lib/track';
 import { abrirFeedback } from '@/components/FeedbackWebCard';
-import { cobrosActivos } from '@/lib/pagos';
+import { cobrosActivos, ventaVisible } from '@/lib/pagos';
 import { listaVentajas } from '@/lib/ventajasPlan';
 import { subscriptionPlans } from '@/lib/subscriptions';
 
@@ -204,7 +204,7 @@ const KB: KBEntry[] = [
     id: 'subscription',
     patterns: [/suscripci|precio.*plan|plan.*precio|cuánto.*cuesta|cuanto.*cuesta|gratis.*qué incluye|free.*plan|starter|business.*plan|elite.*plan|agency.*plan|diferencia.*planes/i],
     answer: isNative
-      ? 'Las dudas sobre tu cuenta te las resolvemos en **info@xpeak.site**.'
+      ? (ventaVisible() ? 'Los planes, su precio y lo que incluye cada uno están en **Mi plan**, en el menú. Ahí también se cambian o se cancelan.\n\nPara cualquier duda, escríbenos a **info@xpeak.site**.' : 'Las dudas sobre tu cuenta te las resolvemos en **info@xpeak.site**.')
       : cobrosActivos()
       ? textoPlanesSoporte()
       : 'Tu plan incluye:\n\n• Perfil activo y visible en el directorio europeo\n• Flash Booking, contratación en tiempo real\n• Mensajería directa con clientes y profesionales\n• Calendario y gestión de disponibilidad\n• Generación de contratos legales en PDF\n• Estadísticas de visitas a tu perfil\n\nSin tarjeta de crédito · Sin contratos.',
@@ -216,7 +216,7 @@ const KB: KBEntry[] = [
     id: 'billing',
     patterns: [/cancelar.*plan|cancelar.*suscripci|reembolso|devoluci|cobro.*incorrecto|método de pago|tarjeta.*pago|cambiar.*tarjeta|factura.*suscripci|stripe/i],
     answer: isNative
-      ? 'Las dudas sobre tu cuenta te las resolvemos en **info@xpeak.site**.'
+      ? (ventaVisible() ? 'Los planes, su precio y lo que incluye cada uno están en **Mi plan**, en el menú. Ahí también se cambian o se cancelan.\n\nPara cualquier duda, escríbenos a **info@xpeak.site**.' : 'Las dudas sobre tu cuenta te las resolvemos en **info@xpeak.site**.')
       : cobrosActivos()
       ? 'Puedes cancelar tu plan cuando quieras desde **Mi plan**, en *Gestionar mi plan*: sigue activo hasta el último día que ya has pagado, sin devolución del periodo en curso. Desde ahí también cambias la tarjeta y descargas tus facturas.\n\nDentro de los 14 días desde que contratas puedes desistir; si el servicio ya había empezado, se descuenta la parte disfrutada (lo detallan las Condiciones de suscripción).\n\nPara cualquier duda de cobros, escríbenos a **info@xpeak.site**.'
       : 'No se requiere tarjeta de crédito. No hay suscripciones ni cargos periódicos.\n\nSi tienes alguna duda sobre pagos o cobros, escríbenos a **info@xpeak.site**: lo aclaramos enseguida.',

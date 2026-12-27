@@ -1,4 +1,4 @@
-import { isNative } from '@/lib/capacitor';
+import { appSinVenta } from '@/lib/pagos';
 import { useState, useEffect, useRef } from 'react';
 import { fechasDeOferta, fechasOcupadasEnOferta, parsePrecio } from '@/lib/ofertaPrecioFechas';
 import { createPortal } from 'react-dom';
@@ -602,12 +602,12 @@ const EventRequestsSection = ({ foco, onMessage }: EventRequestsSectionProps = {
       if (String((error as { message?: string }).message ?? '').includes('limite_ofertas_mes')) {
         track('plan_base_tope', { origen: 'intento' });
         setOfertasRecarga(n => n + 1);
-        toast.info(isNative ? 'No disponible en tu cuenta.' : 'Ya has usado tu oferta de este mes. Con Profesional te apuntas a todas.');
+        toast.info(appSinVenta() ? 'No disponible en tu cuenta.' : 'Ya has usado tu oferta de este mes. Con Profesional te apuntas a todas.');
         return;
       }
       if (String((error as { message?: string }).message ?? '').includes('oferta_adelanto_premium')) {
         setRequests(prev => prev.filter(r => r.id !== req.id));
-        toast.info(isNative ? 'Esta oferta te llega en unos minutos.' : 'Los profesionales Premium ven esta oferta antes. En unos minutos te llega a ti.');
+        toast.info(appSinVenta() ? 'Esta oferta te llega en unos minutos.' : 'Los profesionales Premium ven esta oferta antes. En unos minutos te llega a ti.');
         return;
       }
       if (String((error as { message?: string }).message ?? '').includes('oferta_cerrada')) {
@@ -1340,7 +1340,7 @@ const EventRequestsSection = ({ foco, onMessage }: EventRequestsSectionProps = {
                               </p>
                             );
                           })()}
-                          {avisoOfertas && !isNative && (
+                          {avisoOfertas && !appSinVenta() && (
                             <p className="text-xs leading-snug px-3 py-2 rounded-xl" style={{ background: sinOfertas ? 'rgba(212,175,55,0.14)' : 'rgba(0,0,0,0.04)', color: '#444', border: sinOfertas ? '1px solid rgba(212,175,55,0.45)' : 'none' }}>
                               {avisoOfertas}{' '}
                               <a href="/dashboard?view=subscription" className="font-bold underline"
@@ -1355,7 +1355,7 @@ const EventRequestsSection = ({ foco, onMessage }: EventRequestsSectionProps = {
                             disabled={applying === req.id || sinOfertas}
                             className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-all hover:scale-105 disabled:opacity-60"
                             style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000' }}>
-                            <Send size={11} /> {applying === req.id ? 'Enviando…' : soloConPlan(ofertasMes) ? (isNative ? 'No disponible en tu cuenta' : 'Necesitas un plan para apuntarte') : 'Me interesa esta oferta'}
+                            <Send size={11} /> {applying === req.id ? 'Enviando…' : soloConPlan(ofertasMes) ? (appSinVenta() ? 'No disponible en tu cuenta' : 'Necesitas un plan para apuntarte') : 'Me interesa esta oferta'}
                           </button>
                         </div>
                       )}
