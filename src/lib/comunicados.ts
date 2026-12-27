@@ -179,3 +179,7 @@ export function resumenSinTitulo(cuerpo: string, titulo: string): string {
   const t = titulo.trim().toLowerCase();
   return t && plano.toLowerCase().startsWith(t) ? plano.slice(t.length).trim() : plano;
 }
+
+/** En la app no se puede anunciar ningún plan de pago (Apple 3.1.1): esas noticias no se enseñan allí. */
+export const mencionaPlanes = (c: { titulo?: string | null; cuerpo?: string | null; cta_texto?: string | null; cta_url?: string | null }): boolean =>
+  /\bpremium\b|\b(plan|con) profesional\b|\bsuscri|\bmi plan\b|\/precios\b/i.test([c.titulo, c.cuerpo, c.cta_texto, c.cta_url].join(' '));

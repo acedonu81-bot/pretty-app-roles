@@ -1,3 +1,4 @@
+import { isNative } from '@/lib/capacitor';
 import { Star } from 'lucide-react';
 
 // Posición destacada de Premium (18 nov 2026): aro dorado en la tarjeta y la
@@ -7,7 +8,7 @@ import { Star } from 'lucide-react';
 
 export const ANILLO_DESTACADO = '0 0 0 2px #D4AF37, 0 8px 26px rgba(212,175,55,0.32)';
 
-export const TEXTO_DESTACADO = 'Perfil Premium: aparece destacado en el directorio';
+export const TEXTO_DESTACADO = isNative ? 'Perfil destacado' : 'Perfil Premium: aparece destacado en el directorio';
 
 export const EtiquetaDestacado = ({ className = '' }: { className?: string }) => (
   <span title={TEXTO_DESTACADO}

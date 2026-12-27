@@ -516,7 +516,7 @@ const App = () => (
             {!isNative && (
               <>
             <Route path="/sobre-nosotros" element={<SobreNosotros />} />
-            <Route path="/como-funciona" element={<ComoFunciona />} />
+            <Route path="/como-funciona" element={isNative ? <Navigate to="/dashboard" replace /> : <ComoFunciona />} />
             <Route path="/autor/daniel" element={<AutorDaniel />} />
               </>
             )}
@@ -524,7 +524,7 @@ const App = () => (
             {/* Enlace corto para mandar por chat (Wallapop): directo al formulario. */}
             <Route path="/pedir" element={<Pedir />} />
             <Route path="/aviso-legal" element={<AvisoLegal />} />
-            <Route path="/condiciones-suscripcion" element={<CondicionesSuscripcion />} />
+            <Route path="/condiciones-suscripcion" element={isNative ? <Navigate to="/dashboard" replace /> : <CondicionesSuscripcion />} />
             {/* Category landings */}
             {!isNative && (
               <>
@@ -839,7 +839,7 @@ const App = () => (
             <Route path="/blog/dj-boda-civil-precio-canciones" element={<BlogDJBodaCivil />} />
               </>
             )}
-            <Route path="/precios" element={<Precios />} />
+            <Route path="/precios" element={isNative ? <Navigate to="/dashboard" replace /> : <Precios />} />
             <Route path="/para-djs" element={<ParaDjs />} />
             <Route path="/baja-emails" element={<BajaEmails />} />
             <Route path="/solicitud-confirmada" element={<SolicitudConfirmada />} />

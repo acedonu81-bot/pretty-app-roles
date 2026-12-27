@@ -66,6 +66,9 @@ export default function WhatsAppAvisos({ userId, tier }: Props) {
     );
   };
 
+  // En la app, sin Premium no se enseña: solo serviría para nombrar un plan de pago (Apple 3.1.1).
+  if (isNative && !premium) return null;
+
   return (
     <div className="rounded-xl p-4 mt-2" style={{ background: 'rgba(5,150,105,0.05)', border: '1px solid rgba(5,150,105,0.2)' }}>
       <p className="text-sm font-bold">Avisos por WhatsApp</p>

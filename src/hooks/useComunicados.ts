@@ -1,7 +1,8 @@
+import { isNative } from '@/lib/capacitor';
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
-import { type Comunicado, type Interaccion, ordenarComunicados } from '@/lib/comunicados';
+import { type Comunicado, type Interaccion, ordenarComunicados, mencionaPlanes } from '@/lib/comunicados';
 
 // Comunicados vigentes del usuario + lo que ya ha leído + sus contadores
 // (me gusta, comentarios, votos). La RLS ya filtra por categoría y caducidad.
@@ -41,7 +42,7 @@ export function useComunicados(limite = 30) {
       if (!vivo) return;
       // El admin ve también los caducados (para gestionarlos); aquí no.
       const ahora = Date.now();
-      setLista(ordenarComunicados(((data ?? []) as Comunicado[]).filter(c => new Date(c.caduca_at).getTime() > ahora)));
+      setLista(ordenarComunicados(((data ?? []) as Comunicado[]).filter(c => new Date(c.caduca_at).getTime() > ahora && !(isNative && mencionaPlanes(c)))));
       setLeidos(new Set(((lect ?? []) as { comunicado_id: string }[]).map(l => l.comunicado_id)));
       setCargado(true);
       const ids = ((data ?? []) as Comunicado[]).map(c => c.id);
@@ -79,14 +80,14 @@ export function useNovedadesSinLeer(): boolean {
     let vivo = true;
     const comprobar = async () => {
       const [{ data }, { data: lect }] = await Promise.all([
-        db.from('comunicados').select('id, caduca_at').order('created_at', { ascending: false }).limit(20),
+        db.from('comunicados').select('id, caduca_at, titulo, cuerpo, cta_texto, cta_url').order('created_at', { ascending: false }).limit(20),
         db.from('comunicado_lecturas').select('comunicado_id').eq('user_id', user.id),
       ]);
       if (!vivo) return;
       const leidos = new Set(((lect ?? []) as { comunicado_id: string }[]).map(l => l.comunicado_id));
       const ahora = Date.now();
-      setHay(((data ?? []) as { id: string; caduca_at: string }[])
-        .some(c => new Date(c.caduca_at).getTime() > ahora && !leidos.has(c.id)));
+      setHay(((data ?? []) as { id: string; caduca_at: string; titulo?: string; cuerpo?: string; cta_texto?: string; cta_url?: string }[])
+        .some(c => new Date(c.caduca_at).getTime() > ahora && !leidos.has(c.id) && !(isNative && mencionaPlanes(c))));
     };
     void comprobar();
     // Al abrir un comunicado, el punto del menú se apaga sin recargar.

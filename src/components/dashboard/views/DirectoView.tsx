@@ -1,3 +1,4 @@
+import { isNative } from '@/lib/capacitor';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
@@ -139,7 +140,7 @@ export default function DirectoView() {
             {[
               'Si emites por Twitch o YouTube, sales en la portada de XPEAK mientras emites (con Hearthis, solo subes al 4.º puesto).',
               'Subes al 4.º puesto del directorio durante el directo.',
-              `Sumas ${PUNTOS_POR_DIRECTO} puntos por directo y, al llegar a ${META_PUNTOS}, recibes un regalo de XPEAK: «Rey del directo» y 2 meses de Premium.`,
+              `Sumas ${PUNTOS_POR_DIRECTO} puntos por directo y, al llegar a ${META_PUNTOS}, recibes un regalo de XPEAK: «Rey del directo»${isNative ? '' : ' y 2 meses de Premium'}.`,
             ].map(t => (
               <li key={t} className="flex items-start gap-2">
                 <Check size={16} className="flex-shrink-0 mt-0.5" style={{ color: '#8B6A00' }} />

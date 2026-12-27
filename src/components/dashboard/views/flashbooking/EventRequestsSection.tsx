@@ -602,12 +602,12 @@ const EventRequestsSection = ({ foco, onMessage }: EventRequestsSectionProps = {
       if (String((error as { message?: string }).message ?? '').includes('limite_ofertas_mes')) {
         track('plan_base_tope', { origen: 'intento' });
         setOfertasRecarga(n => n + 1);
-        toast.info('Ya has usado tu oferta de este mes. Con Profesional te apuntas a todas.');
+        toast.info(isNative ? 'No disponible en tu cuenta.' : 'Ya has usado tu oferta de este mes. Con Profesional te apuntas a todas.');
         return;
       }
       if (String((error as { message?: string }).message ?? '').includes('oferta_adelanto_premium')) {
         setRequests(prev => prev.filter(r => r.id !== req.id));
-        toast.info('Los profesionales Premium ven esta oferta antes. En unos minutos te llega a ti.');
+        toast.info(isNative ? 'Esta oferta te llega en unos minutos.' : 'Los profesionales Premium ven esta oferta antes. En unos minutos te llega a ti.');
         return;
       }
       if (String((error as { message?: string }).message ?? '').includes('oferta_cerrada')) {

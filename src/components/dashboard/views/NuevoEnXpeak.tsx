@@ -1,3 +1,4 @@
+import { isNative } from '@/lib/capacitor';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
@@ -92,7 +93,7 @@ const NuevoEnXpeak = () => {
               )}
               <div className="min-w-0 flex-1 pr-10 sm:pr-0">
                 <p className="truncate text-[0.68rem] font-black uppercase tracking-[0.2em] sm:text-[0.72rem]" style={{ color: '#8B6A00' }}>
-                  {esPremium ? 'Profesional Premium' : `Nuevo en XPEAK${alta ? ` · ${alta}` : ''}`}
+                  {esPremium ? (isNative ? 'Destacado' : 'Profesional Premium') : `Nuevo en XPEAK${alta ? ` · ${alta}` : ''}`}
                 </p>
                 <p className="mt-0.5 truncate font-display text-lg font-black leading-tight sm:text-xl" style={{ color: '#0a0908', letterSpacing: '-0.01em' }}>
                   {p.display_name}

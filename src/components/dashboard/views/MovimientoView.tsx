@@ -135,7 +135,7 @@ export function Tarjeta({ f, nivel }: { f: FilaPagina; nivel: Nivel }) {
           {(bloque === 'apuntarse' || bloque === 'candado') && (
             <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[.1em]"
               style={{ background: '#0a0908', color: '#E9C766' }}>
-              <Clock size={12} aria-hidden /> Abierta a Premium
+              <Clock size={12} aria-hidden /> {isNative ? 'Pocas respuestas' : 'Abierta a Premium'}
             </span>
           )}
           {f.muestra && (

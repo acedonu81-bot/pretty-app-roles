@@ -1,3 +1,4 @@
+import { isNative } from '@/lib/capacitor';
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { useProfile } from '@/hooks/useProfile';
@@ -15,7 +16,7 @@ const MENSAJES: Record<string, string> = {
   limite_diario: 'No se puede enviar la solicitud ahora mismo. Inténtalo más tarde.',
   ya_pendiente: 'Ya le enviamos la solicitud hace poco. Dale un día.',
   evento_futuro: 'Solo se puede pedir confirmación de eventos que ya han pasado.',
-  no_premium: 'Pedir confirmación es una ventaja de Premium.',
+  no_premium: isNative ? 'No disponible en tu cuenta.' : 'Pedir confirmación es una ventaja de Premium.',
   cobros_apagados: 'Todavía no está disponible.',
 };
 
