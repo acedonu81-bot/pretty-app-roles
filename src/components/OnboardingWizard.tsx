@@ -754,7 +754,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                       ? 'Foto y ciudad para aparecer ya en el directorio. El resto puedes completarlo después.'
                       : entraPagando
                         ? `En ${zonaDePago(effectiveCity)} tu ficha se publica al activar un plan, desde 6,99 €/mes y sin permanencia.`
-                        : 'En Madrid, Barcelona y Andalucía la ficha se publica al activar un plan, desde 6,99 €/mes y sin permanencia.'}
+                        : 'En Madrid, Barcelona y Andalucía la ficha se publica al activar un plan, desde 6,99 €/mes y sin permanencia. En el resto de España se publica sin plan.'}
                   </p>
                   <button type="button" onClick={() => { cambioManual.current = true; setStep(0); }}
                     className="mt-1 min-h-[40px] px-2 text-xs font-semibold underline" style={{ color: '#8B6A00' }}>

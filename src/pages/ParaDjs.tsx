@@ -88,16 +88,21 @@ const Poster = ({ d, activa, onElige }: { d: DjReal; activa: boolean; onElige: (
 const OCASIONES = ['Cumpleaños', 'Bodas', 'Fiestas privadas', 'Terrazas', 'Comuniones', 'Fiestas de empresa'];
 const ESTILOS = ['House', 'Reggaetón', 'Techno', 'Latino', 'Comercial', 'Remember', 'Flamenco House', 'Open format', 'Trance', 'Dembow', 'Disco', 'Hip hop'];
 
+// 27 dic 2026 (Daniel): nombrar solo las tres zonas de pago echaba a los DJs de otras ciudades.
+// La regla está en lib/altaDePago.ts. No se dice que estén «completas»: siguen entrando DJs.
+const ZONAS = 'En Madrid, Barcelona y Andalucía, donde ya hay más DJs, tu ficha se publica al activar un plan. En el resto de España se publica sin plan, y lo activas cuando quieras contestar solicitudes.';
+
 const PASOS = [
-  { icon: UserPlus, t: 'Crea tu ficha', d: 'Foto, estilos, tarifa y tus sesiones. Eliges plan y tu ficha se publica al activarlo.' },
+  { icon: UserPlus, t: 'Crea tu ficha', d: 'Foto, estilos, tarifa y tus sesiones, desde cualquier ciudad de España.' },
   { icon: MessageCircle, t: 'Te llegan solicitudes', d: 'Cumpleaños, bodas y fiestas de tu ciudad. Tú decides a cuáles contestar.' },
   { icon: FileText, t: 'Cierras con el cliente', d: 'Hablas directamente con quien organiza y acordáis precio y detalles. Cobras del contratante.' },
 ];
 
 const PREGUNTAS = [
+  { q: '¿Puedo entrar si no soy de Madrid, Barcelona o Andalucía?', a: `Sí, desde cualquier ciudad de España. ${ZONAS}` },
   { q: '¿Hay permanencia?', a: 'No. Pagas mes a mes y te das de baja cuando quieras desde tu cuenta, sin llamadas ni penalizaciones.' },
   { q: '¿Qué estilos de música aceptáis?', a: 'Todos. House, reggaetón, techno, latino, comercial, remember, flamenco, open format… Lo que ponga el cliente en su solicitud es lo que pincharás tú.' },
-  { q: '¿Cuánto cuesta?', a: `Para que tu ficha se vea y puedas contestar solicitudes hace falta un plan. ${plan('starter').name} cuesta ${euros(plan('starter').monthlyPrice)} al mes (IVA incluido) y ${plan('business').name} ${euros(plan('business').monthlyPrice)} al mes.` },
+  { q: '¿Cuánto cuesta?', a: `Para contestar solicitudes hace falta un plan, en cualquier ciudad. En Madrid, Barcelona y Andalucía también para que tu ficha se publique. ${plan('starter').name} cuesta ${euros(plan('starter').monthlyPrice)} al mes (IVA incluido) y ${plan('business').name} ${euros(plan('business').monthlyPrice)} al mes.` },
   { q: '¿Cuántas solicitudes recibiré?', a: 'Depende de tu ciudad, de tu tarifa y de la época del año. No prometemos un número: te enseñamos las solicitudes reales cuando llegan y tú eliges.' },
   { q: '¿Cómo cobro mis bolos?', a: 'Acuerdas el precio y las condiciones con quien organiza la fiesta y cobras directamente del contratante.' },
 ];
@@ -148,7 +153,7 @@ const FormTelefono = ({ origen }: { origen: string }) => {
         <option value="Madrid">Madrid</option>
         <option value="Barcelona">Barcelona</option>
         <option value="Andalucía">Andalucía</option>
-        <option value="Otra">Otra ciudad</option>
+        <option value="Otra">Otra ciudad de España</option>
       </select>
       <label className="flex items-start gap-2 text-xs" style={{ color: 'rgba(0,0,0,0.7)' }}>
         <input type="checkbox" checked={acepta} onChange={e => setAcepta(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0" />
@@ -197,8 +202,8 @@ const ParaDjs = () => {
   return (
     <div style={{ background: '#FFFDF7', color: '#111' }} className="min-h-screen pb-24 md:pb-0">
       <Helmet>
-        <title>Recibe solicitudes de eventos como DJ en Madrid, Barcelona y Andalucía | XPEAK</title>
-        <meta name="description" content="Crea tu ficha de DJ, enseña tus sesiones y recibe solicitudes de cumpleaños, bodas y fiestas en Madrid, Barcelona y Andalucía. Sin permanencia." />
+        <title>Recibe solicitudes de eventos como DJ en toda España | XPEAK</title>
+        <meta name="description" content="Crea tu ficha de DJ, enseña tus sesiones y recibe solicitudes de cumpleaños, bodas y fiestas en tu ciudad, estés donde estés de España. Sin permanencia." />
         <meta name="robots" content="noindex,follow" />
       </Helmet>
       <style>{`
@@ -224,7 +229,7 @@ const ParaDjs = () => {
               Pincha tú<span className="block" style={{ color: '#E0391B' }}>en la próxima</span>
             </h1>
             <p className="mt-4 text-base md:text-xl font-bold max-w-2xl mx-auto">
-              Que te encuentren quienes buscan DJ en Madrid, Barcelona y Andalucía. Todos los estilos.
+              Que te encuentren quienes buscan DJ en tu ciudad, estés donde estés de España. Todos los estilos.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <Link to={href} onClick={cta('hero')} className="inline-flex items-center gap-2 rounded-full px-7 py-4 text-base font-black transition-transform active:scale-[0.98]" style={{ background: '#2563EB', color: '#fff', boxShadow: '6px 6px 0 #17120A' }}>
@@ -235,6 +240,7 @@ const ParaDjs = () => {
             <p className="mt-5 text-sm font-bold" style={{ color: 'rgba(0,0,0,0.75)' }}>
               Desde {euros(plan('starter').monthlyPrice)} al mes · Sin permanencia{restanteOferta() ? ' · Premium 2 meses por 6,99 €' : ''}
             </p>
+            <p className="mt-2 text-sm max-w-xl mx-auto" style={{ color: 'rgba(0,0,0,0.75)' }}>{ZONAS}</p>
           </div>
         </div>
 
@@ -371,7 +377,7 @@ const ParaDjs = () => {
         <Link to={href} onClick={cta('cierre')} className="mt-6 inline-flex items-center gap-2 rounded-full px-7 py-4 text-base font-black shadow-md" style={{ background: '#5C4500', color: '#FFF3C4' }}>
           Crear mi ficha <ArrowRight className="w-5 h-5" />
         </Link>
-        <p className="mt-3 text-xs" style={{ color: 'rgba(0,0,0,0.6)' }}>Madrid, Barcelona y Andalucía · todos los estilos · sin permanencia</p>
+        <p className="mt-3 text-xs" style={{ color: 'rgba(0,0,0,0.6)' }}>Toda España · todos los estilos · sin permanencia</p>
       </section>
 
       {/* Botón fijo en móvil */}

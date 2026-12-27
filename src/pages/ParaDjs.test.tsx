@@ -10,4 +10,13 @@ describe('/para-djs', () => {
     expect(meta).toHaveLength(1);
     expect(pagina + meta[0]).not.toMatch(/gratis|gratuit/i);
   });
+
+  // 27 dic 2026 (Daniel): nombrar solo las zonas de pago espantaba a los DJs de otras ciudades.
+  it('se dirige a toda España, no solo a las zonas de pago', () => {
+    const pagina = readFileSync('src/pages/ParaDjs.tsx', 'utf8');
+    const meta = readFileSync('scripts/prerender-meta.mjs', 'utf8').split('\n').find(l => l.includes("path: '/para-djs'")) ?? '';
+    expect(meta).toContain('toda España');
+    expect(meta).not.toMatch(/Barcelona|Andalucía/);
+    expect(pagina).toContain('En el resto de España se publica sin plan');
+  });
 });
