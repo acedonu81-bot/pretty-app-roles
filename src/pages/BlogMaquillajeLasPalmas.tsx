@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Las Palmas: guía 2026', description: 'Cuánto cobra una maquilladora para bodas y eventos corporativos en Las Palmas de Gran Canaria. Tarifas por servicio 2026.', datePublished: '2026-06-23', dateModified: '2026-08-03', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-laspalmas' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Las Palmas: guía 2026', description: 'Cuánto cobra una maquilladora para bodas y eventos corporativos en Las Palmas de Gran Canaria. Precios 2026 con su fuente.', datePublished: '2026-06-23', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-laspalmas' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Las Palmas?', acceptedAnswer: { '@type': 'Answer', text: 'En Las Palmas de Gran Canaria una maquilladora para novia cobra entre 120€ y 290€, por encima de la media nacional por la logística de archipiélago y el turismo internacional activo todo el año. Para eventos corporativos, el precio por persona ronda 38€-80€.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Las Palmas?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Las Palmas') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Las Palmas?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas hoteleras del sur de Gran Canaria concentran bodas con clientela internacional durante todo el año. El Puerto de La Luz y el centro de Las Palmas generan demanda de maquillaje corporativo ligado a la actividad marítima y de negocios de la ciudad.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Las Palmas?', acceptedAnswer: { '@type': 'Answer', text: 'En Las Palmas, al no haber una temporada baja marcada gracias al clima, conviene reservar con 3 meses de antelación durante todo el año, sobre todo en fechas de alta ocupación hotelera en el sur de Gran Canaria.' } },
-  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Las Palmas?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. El maquillaje de novia incluye prueba previa y una sesión más larga (60-90 min), por lo que cuesta entre 120€ y 290€. El de madrina o invitada especial es más rápido (45-60 min) y ronda los 70€-140€ en Las Palmas.' } },
+  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Las Palmas?', acceptedAnswer: { '@type': 'Answer', text: respuestaNoviaInvitada } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Las Palmas', item: 'https://xpeak.es/blog/maquillaje-eventos-laspalmas' }] };
-
-const PRECIOS = [
-  { perfil: 'Maquillaje novia (solo)', tarifa: '120-290€', nota: 'Incluye prueba previa' },
-  { perfil: 'Maquillaje novia + peinado', tarifa: '240-500€', nota: 'Servicio integral más demandado' },
-  { perfil: 'Madrina / invitada especial', tarifa: '70-140€', nota: 'Sin prueba previa habitualmente' },
-  { perfil: 'Pack boda (novia + 3 personas)', tarifa: '410-790€', nota: 'Desplazamiento a hotel/finca incluido' },
-  { perfil: 'Evento corporativo / azafata', tarifa: '38-80€/persona', nota: 'Maquillaje fast-track profesional' },
-  { perfil: 'Sesión foto / vídeo', tarifa: '95-235€', nota: 'HD, flash-friendly, retoque incluido' },
-];
 
 export default function BlogMaquillajeLasPalmas() {
   return (
@@ -53,24 +46,18 @@ export default function BlogMaquillajeLasPalmas() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Las Palmas · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Las Palmas: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Las Palmas de Gran Canaria mantiene un mercado de bodas y eventos activo todo el año gracias al turismo internacional y a la actividad del Puerto de La Luz, con tarifas de maquillaje por encima de la media nacional.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Las Palmas de Gran Canaria mantiene un mercado de bodas y eventos activo todo el año gracias al turismo internacional y a la actividad del Puerto de La Luz.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Las Palmas?"
-              answer="Una maquilladora de novia en Las Palmas cobra entre 120€ y 290€, incluyendo prueba previa. El pack boda completo (novia + 3 personas) ronda los 410€-790€. Para eventos corporativos, el precio por persona está entre 38€ y 80€."
+              answer={respuestaOficio('maquillaje', 'Las Palmas')}
             />
           </div>
           <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-laspalmas" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas de maquillaje para eventos en Las Palmas</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(219,39,119,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Servicio</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Las Palmas 2026. Desplazamiento fuera del área metropolitana puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Las Palmas</h2>
+              <PreciosOficio oficio="maquillaje" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Las Palmas</h2>

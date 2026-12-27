@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Alicante: guía 2026', description: 'Cuánto cobra una maquilladora para bodas en la Costa Blanca y eventos corporativos en Alicante. Tarifas 2026.', datePublished: '2026-03-06', dateModified: '2026-04-13', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-alicante' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Alicante: guía 2026', description: 'Cuánto cobra una maquilladora para bodas en la Costa Blanca y eventos corporativos en Alicante. Tarifas 2026.', datePublished: '2026-03-06', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-alicante' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Alicante?', acceptedAnswer: { '@type': 'Answer', text: 'En Alicante una maquilladora para novia cobra entre 95€ y 230€, en línea con la media nacional. Para eventos corporativos, el precio por persona ronda 32€-68€. La temporada de bodas de playa (abril-octubre) sube la demanda de maquillaje resistente al calor.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Alicante?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Alicante') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Alicante?', acceptedAnswer: { '@type': 'Answer', text: 'Las fincas y villas del interior de la Costa Blanca concentran gran parte de las bodas en temporada alta. También hay demanda de maquillaje resistente al agua para bodas de playa y eventos en beach clubs de la costa, además de maquillaje corporativo en el centro de Alicante capital.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en la Costa Blanca?', acceptedAnswer: { '@type': 'Answer', text: 'En la Costa Blanca, temporada alta (abril-octubre), reserva con 2-3 meses de antelación, especialmente si quieres una prueba de maquillaje previa. Fuera de temporada, 3-4 semanas suele ser suficiente.' } },
-  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Alicante?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. El maquillaje de novia incluye prueba previa y una sesión más larga (60-90 min), por lo que cuesta entre 95€ y 230€. El de madrina o invitada especial es más rápido (45-60 min) y ronda los 58€-115€ en Alicante.' } },
+  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Alicante?', acceptedAnswer: { '@type': 'Answer', text: respuestaNoviaInvitada } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Alicante', item: 'https://xpeak.es/blog/maquillaje-eventos-alicante' }] };
-
-const PRECIOS = [
-  { perfil: 'Maquillaje novia (solo)', tarifa: '95-230€', nota: 'Incluye prueba previa' },
-  { perfil: 'Maquillaje novia + peinado', tarifa: '190-420€', nota: 'Servicio integral más demandado' },
-  { perfil: 'Madrina / invitada especial', tarifa: '58-115€', nota: 'Sin prueba previa habitualmente' },
-  { perfil: 'Pack boda (novia + 3 personas)', tarifa: '320-650€', nota: 'Desplazamiento a finca o playa incluido' },
-  { perfil: 'Evento corporativo / azafata', tarifa: '32-68€/persona', nota: 'Maquillaje fast-track profesional' },
-  { perfil: 'Sesión foto / vídeo', tarifa: '80-190€', nota: 'HD, flash-friendly, retoque incluido' },
-];
 
 export default function BlogMaquillajeAlicante() {
   return (
@@ -54,23 +47,17 @@ export default function BlogMaquillajeAlicante() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Alicante · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Alicante: guía 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Alicante combina un centro urbano activo con la fuerte temporada de bodas de la Costa Blanca, entre abril y octubre, donde el maquillaje resistente al calor y la humedad es muy demandado para celebraciones junto al mar.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Alicante?"
-              answer="Una maquilladora de novia en Alicante cobra entre 95€ y 230€, incluyendo prueba previa. El pack boda completo (novia + 3 personas) ronda los 320€-650€. Para eventos corporativos, el precio por persona está entre 32€ y 68€."
+              answer={respuestaOficio('maquillaje', 'Alicante')}
             />
           </div>
           <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-alicante" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas de maquillaje para eventos en Alicante</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(219,39,119,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Servicio</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Alicante 2026. Desplazamiento fuera del área metropolitana puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Alicante</h2>
+              <PreciosOficio oficio="maquillaje" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Alicante</h2>

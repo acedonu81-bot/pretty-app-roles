@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Pamplona: guía 2026', description: 'Cuánto cobra una maquilladora para bodas en fincas de Navarra y eventos en Pamplona, con el pico de demanda de San Fermín en julio. Tarifas 2026.', datePublished: '2026-06-25', dateModified: '2026-07-03', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-pamplona' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Pamplona: guía 2026', description: 'Cuánto cobra una maquilladora para bodas en fincas de Navarra y eventos en Pamplona, con el pico de demanda de San Fermín en julio. Tarifas 2026.', datePublished: '2026-06-25', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-pamplona' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Pamplona?', acceptedAnswer: { '@type': 'Answer', text: 'En Pamplona una maquilladora para novia cobra entre 95€ y 235€, en línea con la media nacional. Para eventos corporativos, el precio por persona ronda 30€-68€. Durante San Fermín (julio), la demanda de maquillaje para fiestas y eventos privados se dispara y conviene reservar con mucha antelación.' } },
-  { '@type': 'Question', name: '¿Se dispara el precio del maquillaje en Pamplona durante San Fermín?', acceptedAnswer: { '@type': 'Answer', text: 'Durante los Sanfermines (6-14 julio), la demanda de maquillaje para peñas, eventos privados y celebraciones sube mucho, lo que puede reducir la disponibilidad de las profesionales más solicitadas. El resto del año la demanda se concentra en bodas de fincas de Navarra, con precios más estables.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Pamplona?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Pamplona') } },
+  { '@type': 'Question', name: '¿Se dispara el precio del maquillaje en Pamplona durante San Fermín?', acceptedAnswer: { '@type': 'Answer', text: 'Durante los Sanfermines (6-14 julio), la demanda de maquillaje para peñas, eventos privados y celebraciones sube mucho, lo que puede reducir la disponibilidad de las profesionales más solicitadas. El resto del año la demanda se concentra en bodas de fincas de Navarra.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Pamplona?', acceptedAnswer: { '@type': 'Answer', text: 'En Pamplona, temporada alta de bodas (mayo-septiembre), reserva con 2-3 meses de antelación, especialmente si quieres una prueba de maquillaje previa. Si tu evento cae en fechas cercanas a San Fermín, adelanta la reserva a 4-5 meses.' } },
-  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Pamplona?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. El maquillaje de novia incluye prueba previa y una sesión más larga (60-90 min), por lo que cuesta entre 95€ y 235€. El de madrina o invitada especial es más rápido (45-60 min) y ronda los 55€-115€ en Pamplona.' } },
+  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Pamplona?', acceptedAnswer: { '@type': 'Answer', text: respuestaNoviaInvitada } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Pamplona', item: 'https://xpeak.es/blog/maquillaje-eventos-pamplona' }] };
-
-const PRECIOS = [
-  { perfil: 'Maquillaje novia (solo)', tarifa: '95-235€', nota: 'Incluye prueba previa' },
-  { perfil: 'Maquillaje novia + peinado', tarifa: '195-420€', nota: 'Servicio integral más demandado' },
-  { perfil: 'Madrina / invitada especial', tarifa: '55-115€', nota: 'Sin prueba previa habitualmente' },
-  { perfil: 'Pack boda (novia + 3 personas)', tarifa: '330-650€', nota: 'Desplazamiento a finca de Navarra incluido' },
-  { perfil: 'Evento corporativo / azafata', tarifa: '30-68€/persona', nota: 'Maquillaje fast-track profesional' },
-  { perfil: 'Peña / evento San Fermín', tarifa: '45-90€', nota: 'Julio: reserva con máxima antelación' },
-];
 
 export default function BlogMaquillajePamplona() {
   return (
@@ -54,23 +47,17 @@ export default function BlogMaquillajePamplona() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Pamplona · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Pamplona: guía 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Pamplona reparte su demanda de maquillaje entre bodas en fincas de Navarra durante la primavera y el verano, y el pico intenso de San Fermín en julio, cuando peñas y eventos privados disparan las reservas.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Pamplona?"
-              answer="Una maquilladora de novia en Pamplona cobra entre 95€ y 235€, incluyendo prueba previa. El pack boda completo (novia + 3 personas) ronda los 330€-650€. Durante San Fermín, la demanda de maquillaje para eventos privados y peñas sube considerablemente."
+              answer={respuestaOficio('maquillaje', 'Pamplona')}
             />
           </div>
           <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-pamplona" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas de maquillaje para eventos en Pamplona</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(219,39,119,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Servicio</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Pamplona 2026. Desplazamiento a fincas de Navarra fuera del área urbana puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Pamplona</h2>
+              <PreciosOficio oficio="maquillaje" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Pamplona</h2>

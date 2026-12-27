@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Torremolinos: guía 2026', description: 'Cuánto cobran las azafatas para eventos en hoteles y clubs de playa en Torremolinos. Tarifas de temporada alta 2026.', datePublished: '2026-05-17', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-torremolinos' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Torremolinos: guía 2026', description: 'Cuánto cobran las azafatas para eventos en hoteles y clubs de playa en Torremolinos. Precios 2026 con su fuente.', datePublished: '2026-05-17', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-torremolinos' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Torremolinos?', acceptedAnswer: { '@type': 'Answer', text: 'En Torremolinos, una azafata de eventos cobra entre 14€ y 22€/hora bruto, por encima de la media nacional gracias a ser uno de los destinos turísticos más consolidados de la Costa del Sol. Las agencias facturan al cliente entre 145€ y 235€/día por perfil, cifra que incluye el margen de gestión de la agencia.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Torremolinos?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Torremolinos') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Torremolinos?', acceptedAnswer: { '@type': 'Answer', text: 'La amplia oferta hotelera de Torremolinos, uno de los destinos más antiguos de la Costa del Sol, concentra gran parte de la demanda de eventos y animación turística. Los clubs de playa y la zona de La Carihuela también acogen eventos y fiestas, con una fuerte presencia de turismo internacional, incluida una comunidad LGTB+ reconocida en la zona.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas en Torremolinos?', acceptedAnswer: { '@type': 'Answer', text: 'En temporada alta (junio-septiembre), cuando hoteles y clubs de playa concentran la mayor actividad, conviene reservar con 3-4 semanas de antelación. Fuera de temporada, 1-2 semanas suele ser suficiente por la amplia oferta de agencias en la zona.' } },
   { '@type': 'Question', name: '¿Qué perfil de azafata se pide más en Torremolinos?', acceptedAnswer: { '@type': 'Answer', text: 'El perfil bilingüe o multilingüe es el más solicitado por el fuerte peso del turismo internacional consolidado en Torremolinos. También hay demanda constante de azafatas de imagen para eventos en hoteles y clubs de playa durante toda la temporada.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Torremolinos', item: 'https://xpeak.es/blog/precio-azafatas-torremolinos' }] };
-
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria', tarifa: '145-195€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de imagen', tarifa: '165-250€/día', nota: 'Eventos hoteleros y de club de playa' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '180-235€/día', nota: 'Imprescindible por turismo internacional' },
-  { perfil: 'Azafata multilingüe', tarifa: '210-300€/día', nota: 'Eventos internacionales en hoteles grandes' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '195-280€/día', nota: 'Gestión de equipo en evento hotelero' },
-  { perfil: 'Pack evento en club de playa (4h)', tarifa: '95-160€', nota: 'La Carihuela y alrededores' },
-];
 
 export default function BlogPrecioAzafatasTorremolinos() {
   return (
@@ -54,23 +47,17 @@ export default function BlogPrecioAzafatasTorremolinos() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Torremolinos · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Torremolinos: guía 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Torremolinos es uno de los destinos turísticos más antiguos y consolidados de la Costa del Sol, con una amplísima oferta hotelera y un turismo internacional constante que genera actividad de eventos durante toda la temporada.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en Torremolinos?"
-              answer="Una azafata de eventos en Torremolinos cobra entre 14€ y 22€/hora bruto, y las agencias facturan entre 145€ y 235€/día por el servicio completo. Es una tarifa por encima de la media nacional, sostenida por la consolidada oferta hotelera y turística de la zona."
+              answer={respuestaOficio('azafatas', 'Torremolinos')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-torremolinos" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en Torremolinos</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Torremolinos 2026, temporada alta. Sin IVA.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Torremolinos</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Torremolinos</h2>
@@ -98,7 +85,7 @@ export default function BlogPrecioAzafatasTorremolinos() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Torremolinos?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Torremolinos. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Torremolinos. Contrato digital opcional.</p>
               <a href="/contratar-staff/torremolinos" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Torremolinos →</a>
             </div>
           </div>

@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Vitoria-Gasteiz: guía 2026', description: 'Cuánto cobran las azafatas para eventos institucionales, corporativos y bodas en Vitoria-Gasteiz. Tarifas por perfil 2026.', datePublished: '2026-05-02', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-vitoria' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Vitoria-Gasteiz: guía 2026', description: 'Cuánto cobran las azafatas para eventos institucionales, corporativos y bodas en Vitoria-Gasteiz. Precios 2026 con su fuente.', datePublished: '2026-05-02', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-vitoria' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Vitoria-Gasteiz?', acceptedAnswer: { '@type': 'Answer', text: 'En Vitoria-Gasteiz, una azafata de eventos cobra entre 12€ y 19€/hora bruto, en línea con la media nacional. Las agencias facturan al cliente entre 130€ y 185€/día por perfil, cifra que incluye el margen de gestión de la agencia. El perfil de protocolo institucional tiene tarifas algo superiores por ser sede de instituciones vascas.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Vitoria-Gasteiz?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Vitoria-Gasteiz') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Vitoria-Gasteiz?', acceptedAnswer: { '@type': 'Answer', text: 'Como sede de las instituciones del Gobierno Vasco, Vitoria-Gasteiz concentra un volumen importante de eventos institucionales y corporativos durante todo el año. El casco medieval y el centro son escenario habitual de bodas, y la Semana Santa y las fiestas de La Blanca en agosto marcan los momentos de mayor actividad cultural de la ciudad.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas para un evento en Vitoria-Gasteiz?', acceptedAnswer: { '@type': 'Answer', text: 'Para eventos institucionales o corporativos en Vitoria-Gasteiz, reserva con 3-4 semanas de antelación, ya que la agenda institucional puede ser exigente. Para bodas en temporada alta (mayo-septiembre), 2-3 meses de antelación es lo habitual.' } },
   { '@type': 'Question', name: '¿Qué perfil de azafata se pide más en Vitoria-Gasteiz?', acceptedAnswer: { '@type': 'Answer', text: 'El perfil de protocolo institucional es el más demandado por el peso de las instituciones vascas en la ciudad. También hay demanda constante de azafatas bilingües (euskera/castellano) para eventos oficiales y corporativos.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Vitoria-Gasteiz', item: 'https://xpeak.es/blog/precio-azafatas-vitoria' }] };
-
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria', tarifa: '130-180€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de imagen', tarifa: '150-220€/día', nota: 'Eventos corporativos y bodas' },
-  { perfil: 'Azafata de protocolo institucional', tarifa: '165-235€/día', nota: 'Sede de instituciones vascas' },
-  { perfil: 'Azafata bilingüe (euskera/castellano)', tarifa: '160-215€/día', nota: 'Muy valorada en eventos oficiales' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '175-250€/día', nota: 'Gestión del equipo completo' },
-  { perfil: 'Pack evento corporativo (4h)', tarifa: '80-130€', nota: 'Acto único, media jornada' },
-];
 
 export default function BlogPrecioAzafatasVitoria() {
   return (
@@ -54,23 +47,17 @@ export default function BlogPrecioAzafatasVitoria() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Vitoria-Gasteiz · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Vitoria-Gasteiz: guía 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Como sede de las instituciones del País Vasco, Vitoria-Gasteiz tiene un mercado de eventos institucionales y corporativos muy activo durante todo el año, con picos culturales en Semana Santa y las fiestas de La Blanca en agosto.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en Vitoria-Gasteiz?"
-              answer="Una azafata de eventos en Vitoria-Gasteiz cobra entre 12€ y 19€/hora bruto, y las agencias facturan entre 130€ y 185€/día por el servicio completo. El perfil de protocolo institucional, muy demandado por ser sede de instituciones vascas, tiene tarifas algo superiores."
+              answer={respuestaOficio('azafatas', 'Vitoria-Gasteiz')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-vitoria" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en Vitoria-Gasteiz</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Vitoria-Gasteiz 2026. Sin IVA. Desplazamiento fuera del área urbana puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Vitoria-Gasteiz</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Vitoria-Gasteiz</h2>
@@ -98,7 +85,7 @@ export default function BlogPrecioAzafatasVitoria() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Vitoria-Gasteiz?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Vitoria-Gasteiz. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Vitoria-Gasteiz. Contrato digital opcional.</p>
               <a href="/contratar-staff/vitoria" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Vitoria-Gasteiz →</a>
             </div>
           </div>

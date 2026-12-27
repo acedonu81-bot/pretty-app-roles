@@ -8,31 +8,24 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Oviedo: guía 2026', description: 'Cuánto cobran las azafatas para eventos corporativos, institucionales y bodas en el casco histórico de Oviedo. Tarifas por perfil 2026.', datePublished: '2026-03-08', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-oviedo' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Oviedo: guía 2026', description: 'Cuánto cobran las azafatas para eventos corporativos, institucionales y bodas en el casco histórico de Oviedo. Precios 2026 con su fuente.', datePublished: '2026-03-08', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-oviedo' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Oviedo?', acceptedAnswer: { '@type': 'Answer', text: 'En Oviedo, una azafata de eventos cobra entre 12€ y 18€/hora bruto, en línea con la media nacional. Las agencias facturan al cliente entre 125€ y 180€/día por perfil, cifra que incluye el margen de gestión de la agencia. El perfil de protocolo institucional tiene una tarifa algo superior por el peso de eventos oficiales en la capital asturiana.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Oviedo?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Oviedo') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Oviedo?', acceptedAnswer: { '@type': 'Answer', text: 'Como capital administrativa de Asturias, Oviedo concentra eventos corporativos e institucionales en el entorno del centro y la zona de negocios. El casco histórico y las fincas del entorno son el escenario habitual de bodas, y la gastronomía asturiana es un diferenciador fuerte en eventos de empresa y presentaciones.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas para un evento en Oviedo?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en el casco histórico o fincas del entorno de Oviedo, reserva con 2-3 meses de antelación en temporada alta (mayo-septiembre). Para eventos corporativos o institucionales puntuales, 2-3 semanas suele ser suficiente.' } },
   { '@type': 'Question', name: '¿Qué perfil de azafata se pide más en Oviedo?', acceptedAnswer: { '@type': 'Answer', text: 'El perfil de protocolo institucional es muy demandado por el volumen de eventos oficiales y corporativos de la capital asturiana. También hay demanda de azafatas de imagen para bodas en el casco histórico y presentaciones de empresa ligadas a la gastronomía local.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Oviedo', item: 'https://xpeak.es/blog/precio-azafatas-oviedo' }] };
 
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria', tarifa: '125-175€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de imagen', tarifa: '145-215€/día', nota: 'Bodas en casco histórico y fincas' },
-  { perfil: 'Azafata de protocolo institucional', tarifa: '160-230€/día', nota: 'Eventos oficiales y corporativos' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '150-205€/día', nota: 'Congresos y eventos empresariales' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '170-245€/día', nota: 'Gestión del equipo completo' },
-  { perfil: 'Pack evento corporativo (4h)', tarifa: '78-125€', nota: 'Acto único, media jornada' },
-];
-
 export default function BlogPrecioAzafatasOviedo() {
   return (
     <>
       <Helmet>
         <title>Precio azafatas para eventos en Oviedo 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos corporativos e institucionales en Oviedo. Tarifas por perfil 2026." />
+        <meta name="description" content="Cuánto cobran las azafatas para eventos corporativos e institucionales en Oviedo. Precios 2026 con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-oviedo" />
         <meta property="og:title" content="Precio azafatas eventos Oviedo 2026 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para eventos institucionales y bodas en Oviedo." />
@@ -53,24 +46,18 @@ export default function BlogPrecioAzafatasOviedo() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Oviedo · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Oviedo: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Como capital administrativa de Asturias, Oviedo mueve un volumen constante de eventos corporativos e institucionales durante todo el año, además de bodas en su casco histórico. Las tarifas se mantienen en línea con la media nacional.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Como capital administrativa de Asturias, Oviedo mueve un volumen constante de eventos corporativos e institucionales durante todo el año, además de bodas en su casco histórico.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en Oviedo?"
-              answer="Una azafata de eventos en Oviedo cobra entre 12€ y 18€/hora bruto, y las agencias facturan entre 125€ y 180€/día por el servicio completo. El perfil de protocolo institucional, muy demandado por el volumen de eventos oficiales de la capital asturiana, tiene una tarifa algo superior."
+              answer={respuestaOficio('azafatas', 'Oviedo')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-oviedo" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en Oviedo</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Oviedo 2026. Sin IVA. Desplazamiento fuera del área urbana puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Oviedo</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Oviedo</h2>
@@ -98,7 +85,7 @@ export default function BlogPrecioAzafatasOviedo() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Oviedo?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Oviedo. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Oviedo. Contrato digital opcional.</p>
               <a href="/contratar-staff/oviedo" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Oviedo →</a>
             </div>
           </div>

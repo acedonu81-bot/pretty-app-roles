@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Pamplona: guía 2026', description: 'Cuánto cobran las azafatas para eventos corporativos, bodas en fincas de Navarra y ferias en Pamplona. Tarifas por perfil 2026.', datePublished: '2026-05-31', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-pamplona' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Pamplona: guía 2026', description: 'Cuánto cobran las azafatas para eventos corporativos, bodas en fincas de Navarra y ferias en Pamplona. Precios 2026 con su fuente.', datePublished: '2026-05-31', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-pamplona' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Pamplona?', acceptedAnswer: { '@type': 'Answer', text: 'En Pamplona, una azafata de eventos cobra entre 12€ y 19€/hora bruto durante el año estándar, en línea con la media nacional. Las agencias facturan al cliente entre 130€ y 185€/día por perfil, cifra que incluye el margen de gestión de la agencia. Fuera de esta guía general, conviene saber que San Fermín (julio) es un pico de demanda de personal muy marcado en la ciudad.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Pamplona?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Pamplona') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Pamplona?', acceptedAnswer: { '@type': 'Answer', text: 'Pamplona tiene un tejido empresarial fuerte ligado a la industria y el sector agroalimentario de Navarra, lo que genera demanda constante de eventos corporativos todo el año. Las fincas de Navarra en el entorno de la ciudad son el escenario habitual de bodas fuera de la temporada de San Fermín, que en julio convierte a la ciudad en el mayor polo de demanda de personal de hostelería y eventos del norte de España.' } },
   { '@type': 'Question', name: '¿Es San Fermín un buen momento para contratar azafatas en Pamplona?', acceptedAnswer: { '@type': 'Answer', text: 'San Fermín (6-14 julio) dispara la demanda de personal de hostelería y eventos en Pamplona hasta niveles muy por encima del resto del año, por lo que conviene reservar con mucha antelación si necesitas personal en esas fechas concretas. Para eventos corporativos o bodas fuera de esas fechas, el mercado funciona con la normalidad habitual del resto de plazas medianas.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas para un evento en Pamplona?', acceptedAnswer: { '@type': 'Answer', text: 'Para eventos corporativos o bodas en fincas de Navarra fuera de San Fermín, 3-4 semanas de antelación suele ser suficiente. Si el evento cae en fechas cercanas a San Fermín, reserva con 2-3 meses de margen porque la disponibilidad de personal se reduce mucho.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Pamplona', item: 'https://xpeak.es/blog/precio-azafatas-pamplona' }] };
-
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria', tarifa: '130-180€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de imagen', tarifa: '150-220€/día', nota: 'Bodas en fincas de Navarra' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '155-210€/día', nota: 'Eventos corporativos y agroalimentarios' },
-  { perfil: 'Azafata de protocolo', tarifa: '160-225€/día', nota: 'Eventos institucionales y de empresa' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '175-250€/día', nota: 'Gestión del equipo completo' },
-  { perfil: 'Pack evento corporativo (4h)', tarifa: '80-130€', nota: 'Acto único, media jornada, fuera de San Fermín' },
-];
 
 export default function BlogPrecioAzafatasPamplona() {
   return (
@@ -54,23 +47,17 @@ export default function BlogPrecioAzafatasPamplona() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Pamplona · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Pamplona: guía 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Pamplona combina un tejido corporativo sólido ligado a la industria agroalimentaria de Navarra con un calendario de bodas en fincas del entorno. San Fermín, en julio, es aparte: dispara la demanda de personal de hostelería y eventos muy por encima del resto del año.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en Pamplona?"
-              answer="Una azafata de eventos en Pamplona cobra entre 12€ y 19€/hora bruto durante el año estándar, y las agencias facturan entre 130€ y 185€/día por el servicio completo. San Fermín (julio) es un pico de demanda de personal aparte, con disponibilidad muy reducida si no se reserva con antelación."
+              answer={respuestaOficio('azafatas', 'Pamplona')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-pamplona" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en Pamplona</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Pamplona 2026 (año estándar, fuera de San Fermín). Sin IVA.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Pamplona</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Pamplona</h2>
@@ -98,7 +85,7 @@ export default function BlogPrecioAzafatasPamplona() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Pamplona?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Pamplona. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Pamplona. Contrato digital opcional.</p>
               <a href="/contratar-staff/pamplona" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Pamplona →</a>
             </div>
           </div>

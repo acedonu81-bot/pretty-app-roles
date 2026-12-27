@@ -8,31 +8,24 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Gandía: guía 2026', description: 'Cuánto cobra una maquilladora para bodas y eventos de playa en Gandía. Tarifas por servicio 2026.', datePublished: '2026-03-10', dateModified: '2026-07-24', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-gandia' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Gandía: guía 2026', description: 'Cuánto cobra una maquilladora para bodas y eventos de playa en Gandía. Precios 2026 con su fuente.', datePublished: '2026-03-10', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-gandia' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Gandía?', acceptedAnswer: { '@type': 'Answer', text: 'En Gandía, una maquilladora para novia cobra entre 110€ y 260€, en línea con la media nacional y algo más alto en pleno verano por la fuerte demanda turística de playa. Para eventos corporativos, el precio por persona ronda 35€-70€.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Gandía?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Gandía') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Gandía?', acceptedAnswer: { '@type': 'Answer', text: 'Las fincas de bodas cercanas a la playa de Gandía concentran gran parte de las reservas entre mayo y septiembre. El casco histórico acoge bodas urbanas todo el año, y el campus de la UPV genera demanda de maquillaje para eventos académicos y actos institucionales durante el curso.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Gandía?', acceptedAnswer: { '@type': 'Answer', text: 'En temporada alta de playa (julio-agosto), reserva con 3-4 meses de antelación, ya que la demanda de maquilladoras se dispara junto con el turismo. Fuera de temporada, 4-6 semanas suele ser suficiente.' } },
-  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Gandía?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. El maquillaje de novia incluye prueba previa y una sesión más larga, por lo que cuesta entre 110€ y 260€. El de madrina o invitada especial es más rápido y ronda los 65€-125€ en Gandía.' } },
+  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Gandía?', acceptedAnswer: { '@type': 'Answer', text: respuestaNoviaInvitada } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Gandía', item: 'https://xpeak.es/blog/maquillaje-eventos-gandia' }] };
-
-const PRECIOS = [
-  { perfil: 'Maquillaje novia (solo)', tarifa: '110-260€', nota: 'Incluye prueba previa' },
-  { perfil: 'Maquillaje novia + peinado', tarifa: '220-460€', nota: 'Servicio integral más demandado, sube en verano' },
-  { perfil: 'Madrina / invitada especial', tarifa: '65-125€', nota: 'Sin prueba previa habitualmente' },
-  { perfil: 'Pack boda (novia + 3 personas)', tarifa: '370-720€', nota: 'Desplazamiento a finca incluido' },
-  { perfil: 'Evento corporativo / azafata', tarifa: '35-70€/persona', nota: 'Maquillaje fast-track profesional' },
-  { perfil: 'Maquillaje evento de playa', tarifa: '50-100€', nota: 'Resistente al agua, temporada alta' },
-];
 
 export default function BlogMaquillajeGandia() {
   return (
     <>
       <Helmet>
         <title>Precio maquilladora para eventos en Gandía 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobra una maquilladora para bodas y eventos de playa en Gandía. Tarifas por servicio 2026." />
+        <meta name="description" content="Cuánto cobra una maquilladora para bodas y eventos de playa en Gandía. Precios 2026 con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/maquillaje-eventos-gandia" />
         <meta property="og:title" content="Precio maquilladora eventos Gandía 2026 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de maquilladoras para bodas y eventos de playa en Gandía." />
@@ -53,24 +46,18 @@ export default function BlogMaquillajeGandia() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Gandía · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Gandía: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Gandía tiene un mercado de maquillaje de eventos marcado por el turismo de playa valenciano, con tarifas en línea con la media nacional que suben en julio y agosto. El campus de la UPV mantiene demanda estable durante el curso.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Gandía tiene un mercado de maquillaje de eventos marcado por el turismo de playa valenciano. El campus de la UPV mantiene demanda estable durante el curso.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Gandía?"
-              answer="Una maquilladora de novia en Gandía cobra entre 110€ y 260€, incluyendo prueba previa. El pack boda completo (novia + 3 personas) ronda los 370€-720€. Para eventos corporativos, el precio por persona está entre 35€ y 70€."
+              answer={respuestaOficio('maquillaje', 'Gandía')}
             />
           </div>
           <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-gandia" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas de maquillaje para eventos en Gandía</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(219,39,119,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Servicio</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Gandía 2026. Tarifas de temporada alta (julio-agosto) pueden subir un 10-15%.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Gandía</h2>
+              <PreciosOficio oficio="maquillaje" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Gandía</h2>

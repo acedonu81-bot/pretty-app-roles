@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Benalmádena: guía 2026', description: 'Cuánto cobran los camareros y bartenders para eventos en Puerto Marina y hoteles de Benalmádena. Tarifas 2026.', datePublished: '2026-05-27', dateModified: '2026-06-29', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-benalmadena' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Benalmádena: guía 2026', description: 'Cuánto cobran los camareros y bartenders para eventos en Puerto Marina y hoteles de Benalmádena. Tarifas 2026.', datePublished: '2026-05-27', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-benalmadena' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Benalmádena?', acceptedAnswer: { '@type': 'Answer', text: 'En Benalmádena, un camarero de eventos cobra entre 12€ y 19€/hora bruto, por encima de la media nacional gracias al turismo que mueve Puerto Marina y los grandes hoteles de la zona. Los bartenders con experiencia cobran entre 16€ y 24€/hora.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Benalmádena?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('camareros', 'Benalmádena') } },
   { '@type': 'Question', name: '¿Dónde hay más demanda de camareros para eventos en Benalmádena?', acceptedAnswer: { '@type': 'Answer', text: 'Puerto Marina, el puerto deportivo y de ocio de referencia, concentra restaurantes y eventos con alta rotación de personal de sala. Los hoteles junto a Tivoli World y el casino de Benalmádena también generan demanda de camareros y bartenders en temporada alta.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar camareros para un evento en Benalmádena?', acceptedAnswer: { '@type': 'Answer', text: 'En temporada alta (junio-septiembre), con Puerto Marina y los hoteles en plena actividad, conviene reservar con 3-4 semanas de antelación. Fuera de temporada, 1-2 semanas suele ser suficiente.' } },
   { '@type': 'Question', name: '¿Cuántos camareros necesito para un evento en Benalmádena?', acceptedAnswer: { '@type': 'Answer', text: 'La proporción estándar es 1 camarero por cada 10 invitados en cena sentada y 1 por cada 15-20 en formato cóctel. Para un evento de 100 personas en Benalmádena, lo habitual es contar con 7-9 camareros más 1-2 bartenders.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Camareros Benalmádena', item: 'https://xpeak.es/blog/camareros-eventos-benalmadena' }] };
-
-const PRECIOS = [
-  { perfil: 'Camarero/a de sala', tarifa: '12-19€/hora', nota: 'Cóctel, cena sentada o buffet' },
-  { perfil: 'Bartender / coctelería', tarifa: '16-24€/hora', nota: 'Barra libre en Puerto Marina y hoteles' },
-  { perfil: 'Jefe de sala / coordinador', tarifa: '23-32€/hora', nota: 'Gestión del equipo en evento grande' },
-  { perfil: 'Servicio boda completo (6-7h)', tarifa: '140-260€/persona', nota: 'Cóctel + cena + barra' },
-  { perfil: 'Barra libre con bartender (4h)', tarifa: '170-380€', nota: 'Incluye montaje y desmontaje' },
-  { perfil: 'Personal de cocina de apoyo', tarifa: '13€-22€/hora', nota: 'Emplatado y logística en directo' },
-];
 
 export default function BlogCamarerosBenalmadena() {
   return (
@@ -53,24 +46,18 @@ export default function BlogCamarerosBenalmadena() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Staff · Benalmádena · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Benalmádena: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Benalmádena combina Puerto Marina, epicentro de ocio y restauración, con una oferta hotelera familiar e internacional consolidada. El resultado es una demanda estable de camareros y bartenders, con tarifas por encima de la media nacional.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Benalmádena combina Puerto Marina, epicentro de ocio y restauración, con una oferta hotelera familiar e internacional consolidada. El resultado es una demanda estable de camareros y bartenders.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran los camareros de eventos en Benalmádena?"
-              answer="Un camarero de eventos en Benalmádena cobra entre 12€ y 19€/hora bruto, y un bartender con experiencia entre 16€ y 24€/hora. Para una boda completa de 6-7 horas, el presupuesto de personal de sala suele estar entre 900€ y 2.050€."
+              answer={respuestaOficio('camareros', 'Benalmádena')}
             />
           </div>
           <BlogInlineCTA role="staff" variant="upgrade" articlePath="/blog/camareros-eventos-benalmadena" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de camarero en Benalmádena</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(37,99,235,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#2563EB' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Benalmádena 2026, temporada alta. Sin IVA.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta un camarero en Benalmádena</h2>
+              <PreciosOficio oficio="camareros" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Benalmádena</h2>
@@ -98,7 +85,7 @@ export default function BlogCamarerosBenalmadena() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(37,99,235,0.04)', border: '1px solid rgba(37,99,235,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas camareros para tu evento en Benalmádena?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Benalmádena. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Benalmádena. Contrato digital opcional.</p>
               <a href="/contratar-staff/benalmadena" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#2563EB,#B8941E)', color: '#000' }}>Ver camareros en Benalmádena →</a>
             </div>
           </div>

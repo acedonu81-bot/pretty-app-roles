@@ -8,31 +8,24 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaComparar, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Ibiza: guía 2026', description: 'Cuánto cobran las azafatas para eventos, clubes y fiestas privadas en Ibiza. Tarifas de temporada alta 2026.', datePublished: '2026-05-20', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-ibiza' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Ibiza: guía 2026', description: 'Cuánto cobran las azafatas para eventos, clubes y fiestas privadas en Ibiza. Precios 2026 con su fuente.', datePublished: '2026-05-20', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-ibiza' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Ibiza?', acceptedAnswer: { '@type': 'Answer', text: 'En Ibiza, una azafata de eventos cobra entre 20€ y 35€/hora bruto, la tarifa más alta de España, por el peso del turismo de lujo internacional. Las agencias facturan al cliente entre 220€ y 400€/día por perfil, cifra que incluye el margen de gestión de la agencia. En temporada alta (mayo-septiembre) la demanda se dispara y hay que reservar con mucha antelación.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Ibiza?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Ibiza') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Ibiza?', acceptedAnswer: { '@type': 'Answer', text: 'La demanda se concentra en villas privadas del interior y la costa para fiestas exclusivas, en superyates fondeados en Ibiza y Formentera para eventos náuticos, y en clubes de playa (beach clubs) de Playa d\'en Bossa y Talamanca para eventos de marca durante toda la temporada.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas en Ibiza?', acceptedAnswer: { '@type': 'Answer', text: 'En Ibiza la reserva con antelación es crítica: para eventos en temporada alta (mayo-septiembre) conviene cerrar el equipo con 2-3 meses de margen, ya que los perfiles bilingües y trilingües se agotan pronto por la alta rotación de eventos privados y de clubes.' } },
-  { '@type': 'Question', name: '¿Por qué Ibiza es la plaza más cara de España para contratar azafatas?', acceptedAnswer: { '@type': 'Answer', text: 'La combinación de clientela internacional de muy alto poder adquisitivo, una temporada extremadamente concentrada (mayo-septiembre) y el coste de vida elevado de la isla sitúan las tarifas de Ibiza entre un 40% y un 60% por encima de Madrid o Barcelona en plena temporada.' } },
+  { '@type': 'Question', name: '¿Se cobra más en Ibiza que en otras ciudades?', acceptedAnswer: { '@type': 'Answer', text: respuestaComparar('Ibiza') } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Ibiza', item: 'https://xpeak.es/blog/precio-azafatas-ibiza' }] };
-
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria', tarifa: '220-300€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de imagen', tarifa: '260-400€/día', nota: 'Eventos de marca en clubes y beach clubs' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '270-380€/día', nota: 'Imprescindible por clientela internacional' },
-  { perfil: 'Azafata trilingüe', tarifa: '320-480€/día', nota: 'Eventos en villas y superyates' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '300-450€/día', nota: 'Gestión de equipo en fiesta privada grande' },
-  { perfil: 'Pack evento en villa/yate (4h)', tarifa: '150-260€', nota: 'Desplazamiento dentro de la isla incluido' },
-];
 
 export default function BlogPrecioAzafatasIbiza() {
   return (
     <>
       <Helmet>
         <title>Precio azafatas para eventos en Ibiza 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos, clubes y fiestas privadas en Ibiza. Tarifas de temporada alta 2026." />
+        <meta name="description" content="Cuánto cobran las azafatas para eventos, clubes y fiestas privadas en Ibiza. Precios 2026 con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-ibiza" />
         <meta property="og:title" content="Precio azafatas eventos Ibiza 2026 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para clubes, villas y eventos privados en Ibiza." />
@@ -53,24 +46,18 @@ export default function BlogPrecioAzafatasIbiza() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Ibiza · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Ibiza: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Ibiza es la plaza más cara de España para contratar azafatas: clientela internacional de alto poder adquisitivo, temporada muy concentrada (mayo-septiembre) y una altísima rotación de eventos en villas, clubes y superyates.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>En Ibiza la temporada va de mayo a septiembre, con eventos seguidos en villas, clubes y barcos. Los idiomas se piden casi siempre.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en Ibiza?"
-              answer="Una azafata de eventos en Ibiza cobra entre 20€ y 35€/hora bruto, y las agencias facturan entre 220€ y 400€/día por el servicio completo. Es la tarifa más alta de España, impulsada por el turismo de lujo y la corta duración de la temporada."
+              answer={respuestaOficio('azafatas', 'Ibiza')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-ibiza" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en Ibiza</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Ibiza 2026, temporada alta. Sin IVA. Desplazamiento a fincas o embarcaciones puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Ibiza</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Ibiza</h2>
@@ -97,7 +84,7 @@ export default function BlogPrecioAzafatasIbiza() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Ibiza?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Ibiza. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Ibiza. Contrato digital opcional.</p>
               <a href="/contratar-staff/ibiza" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Ibiza →</a>
             </div>
           </div>

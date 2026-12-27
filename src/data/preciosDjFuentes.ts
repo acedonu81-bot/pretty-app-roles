@@ -64,5 +64,7 @@ export const MENU_EMPRESA = {
 /** Camareros y personal de sala de XPEAK con precio publicado: función
  *  tarifas_publicas, 26 dic 2026 (14,5 / 18 / 23,75 €/h). Con menos de 5 no se publicaría. */
 export const STAFF = { rango: '14,50-23,75 €', n: 6 };
+/** Las mismas tarifas en número, para multiplicar por horas. */
+export const STAFF_HORA = { p25: 14.5, p75: 23.75, n: STAFF.n };
 /** Mago: guía de Cronoshare, la misma que enlaza /blog/mago-precio-eventos-espana. */
 export const MAGO = { rango: '120-250 €', url: 'https://www.cronoshare.com/cuanto-cuesta/contratar-mago' };

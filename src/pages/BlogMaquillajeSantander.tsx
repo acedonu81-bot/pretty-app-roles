@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Santander: guía 2026', description: 'Cuánto cobra una maquilladora para bodas en fincas de la costa cántabra y eventos en Santander. Tarifas por servicio 2026.', datePublished: '2026-04-19', dateModified: '2026-06-15', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-santander' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Santander: guía 2026', description: 'Cuánto cobra una maquilladora para bodas en fincas de la costa cántabra y eventos en Santander. Precios 2026 con su fuente.', datePublished: '2026-04-19', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-santander' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Santander?', acceptedAnswer: { '@type': 'Answer', text: 'En Santander una maquilladora para novia cobra entre 105€ y 250€, en línea con la media nacional. Para eventos corporativos, el precio por persona ronda 35€-70€. El turismo de verano en Cantabria eleva la demanda de bodas en fincas de la costa entre julio y septiembre.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Santander?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Santander') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Santander?', acceptedAnswer: { '@type': 'Answer', text: 'Las fincas de la costa cántabra concentran gran parte de las reservas de bodas en temporada de verano, cuando el turismo eleva la actividad de toda la región. El Palacio de Festivales genera demanda de maquillaje para eventos institucionales y corporativos durante todo el año.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Santander?', acceptedAnswer: { '@type': 'Answer', text: 'En Santander, temporada alta de bodas (julio-septiembre), reserva con 3 meses de antelación. Las maquilladoras más solicitadas de fincas de la costa se agotan primero en los fines de semana de verano.' } },
-  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Santander?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. El maquillaje de novia incluye prueba previa y una sesión más larga (60-90 min), por lo que cuesta entre 105€ y 250€. El de madrina o invitada especial es más rápido (45-60 min) y ronda los 60€-120€ en Santander.' } },
+  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Santander?', acceptedAnswer: { '@type': 'Answer', text: respuestaNoviaInvitada } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Santander', item: 'https://xpeak.es/blog/maquillaje-eventos-santander' }] };
-
-const PRECIOS = [
-  { perfil: 'Maquillaje novia (solo)', tarifa: '105-250€', nota: 'Incluye prueba previa' },
-  { perfil: 'Maquillaje novia + peinado', tarifa: '210-450€', nota: 'Servicio integral más demandado' },
-  { perfil: 'Madrina / invitada especial', tarifa: '60-120€', nota: 'Sin prueba previa habitualmente' },
-  { perfil: 'Pack boda (novia + 3 personas)', tarifa: '360-700€', nota: 'Desplazamiento a finca de la costa incluido' },
-  { perfil: 'Evento corporativo / azafata', tarifa: '35-70€/persona', nota: 'Maquillaje fast-track profesional' },
-  { perfil: 'Sesión foto / vídeo', tarifa: '85-200€', nota: 'HD, flash-friendly, retoque incluido' },
-];
 
 export default function BlogMaquillajeSantander() {
   return (
@@ -53,24 +46,18 @@ export default function BlogMaquillajeSantander() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Santander · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Santander: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Santander tiene un mercado de maquillaje de novia con fuerte estacionalidad de verano, cuando el turismo de Cantabria eleva la actividad de bodas en fincas de la costa. Los precios se mantienen en línea con la media nacional.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Santander tiene un mercado de maquillaje de novia con fuerte estacionalidad de verano, cuando el turismo de Cantabria eleva la actividad de bodas en fincas de la costa.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Santander?"
-              answer="Una maquilladora de novia en Santander cobra entre 105€ y 250€, incluyendo prueba previa. El pack boda completo (novia + 3 personas) ronda los 360€-700€. Para eventos corporativos, el precio por persona está entre 35€ y 70€."
+              answer={respuestaOficio('maquillaje', 'Santander')}
             />
           </div>
           <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-santander" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas de maquillaje para eventos en Santander</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(219,39,119,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Servicio</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Santander 2026. Tarifas de verano algo superiores por el pico de turismo.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Santander</h2>
+              <PreciosOficio oficio="maquillaje" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Santander</h2>

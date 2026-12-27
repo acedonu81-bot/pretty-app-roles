@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaComparar, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Estepona: guía 2026', description: 'Cuánto cobran las azafatas para bodas en villas, eventos hoteleros y actos en Estepona. Tarifas 2026.', datePublished: '2026-06-14', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-estepona' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Estepona: guía 2026', description: 'Cuánto cobran las azafatas para bodas en villas, eventos hoteleros y actos en Estepona. Tarifas 2026.', datePublished: '2026-06-14', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-estepona' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Estepona?', acceptedAnswer: { '@type': 'Answer', text: 'En Estepona, una azafata de eventos cobra entre 15€ y 23€/hora bruto, por encima de la media nacional gracias al perfil de turismo de calidad creciente de la zona. Las agencias facturan al cliente entre 150€ y 250€/día por perfil, algo por debajo de Marbella pero claramente en la franja alta de la Costa del Sol, cifra que incluye el margen de gestión de la agencia.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Estepona?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Estepona') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Estepona?', acceptedAnswer: { '@type': 'Answer', text: 'Las villas y fincas privadas del entorno de Estepona, conocida como el "jardín de la Costa del Sol" por sus murales y flores, son el escenario habitual de bodas de gama alta. Los hoteles de la zona también acogen eventos corporativos y celebraciones en temporada alta, con el paseo marítimo y el casco antiguo como puntos de referencia para actos más pequeños.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas en Estepona?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en villas de Estepona en temporada alta (mayo-septiembre) conviene reservar con 2-3 meses de antelación, sobre todo si se necesitan perfiles bilingües por la clientela internacional. Para eventos hoteleros puntuales, 2-3 semanas suele ser suficiente.' } },
-  { '@type': 'Question', name: '¿Por qué Estepona es más cara que otras plazas de interior?', acceptedAnswer: { '@type': 'Answer', text: 'El crecimiento del turismo de calidad en Estepona, con villas y fincas de alto standing, ha elevado las tarifas por encima de la media nacional. Aun así, se mantiene por debajo de Marbella, que concentra un volumen mayor de eventos de lujo internacional.' } },
+  { '@type': 'Question', name: '¿Se cobra más en Estepona que en otras ciudades?', acceptedAnswer: { '@type': 'Answer', text: respuestaComparar('Estepona') } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Estepona', item: 'https://xpeak.es/blog/precio-azafatas-estepona' }] };
-
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria', tarifa: '150-200€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de imagen', tarifa: '170-260€/día', nota: 'Eventos de marca y hoteleros' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '190-250€/día', nota: 'Muy solicitada por turismo internacional' },
-  { perfil: 'Azafata trilingüe', tarifa: '220-320€/día', nota: 'Bodas y eventos de villas' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '210-300€/día', nota: 'Gestión de equipo en boda o evento grande' },
-  { perfil: 'Pack evento en villa/hotel (4h)', tarifa: '100-170€', nota: 'Estepona y alrededores' },
-];
 
 export default function BlogPrecioAzafatasEstepona() {
   return (
@@ -53,24 +46,18 @@ export default function BlogPrecioAzafatasEstepona() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Estepona · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Estepona: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Estepona, conocida como el "jardín de la Costa del Sol" por sus murales y jardines, vive un crecimiento sostenido del turismo de calidad. Esto ha traído más bodas en villas y fincas privadas, con tarifas de azafatas por encima de la media nacional aunque algo por debajo de Marbella.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Estepona, conocida como el "jardín de la Costa del Sol" por sus murales y jardines, vive un crecimiento sostenido del turismo de calidad.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en Estepona?"
-              answer="Una azafata de eventos en Estepona cobra entre 15€ y 23€/hora bruto, y las agencias facturan entre 150€ y 250€/día por el servicio completo. Es una tarifa por encima de la media nacional gracias al turismo de calidad de la zona, aunque algo por debajo de Marbella."
+              answer={respuestaOficio('azafatas', 'Estepona')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-estepona" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en Estepona</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Estepona 2026, temporada alta. Sin IVA. Desplazamiento a villas fuera del núcleo urbano puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Estepona</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Estepona</h2>
@@ -97,7 +84,7 @@ export default function BlogPrecioAzafatasEstepona() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Estepona?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Estepona. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Estepona. Contrato digital opcional.</p>
               <a href="/contratar-staff/estepona" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Estepona →</a>
             </div>
           </div>

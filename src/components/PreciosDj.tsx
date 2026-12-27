@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { BODA_TOTAL, COMUNION, CONSUEGRA, CONVENIO_DJ, DISCO_MOVIL, EN_VIVO, MAGO, MENU_EMPRESA, STAFF, TUREGANO } from '@/data/preciosDjFuentes';
+import { MAQUILLAJE, MINIMO_JORNADA, NOVIA, NOVIA_MADRID } from '@/data/preciosOficios';
 import { TARIFAS, TARIFAS_MADRID } from '@/data/tarifasDj';
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => (
@@ -20,6 +21,11 @@ const FUENTES = {
   comunion: <>Comunión completa y cubierto: Asociación Española de Consumidores, 2026. Animación, mago y mesa dulce: Cronoshare. Las dos, en <A href={COMUNION.url}>Vozpópuli</A>.</>,
   menus: <>Menús de empresa por persona: en Madrid, dos restaurantes en la Navidad de 2026 (<A href={MENU_EMPRESA.urlMadrid}>Vozpópuli</A>); en Barcelona, seis sitios con vino incluido (<A href={MENU_EMPRESA.urlBarcelona}>Barcelona Urbana</A>).</>,
   staff: <>Camareros y personal de sala: la tarifa por hora de los {STAFF.n} que publican precio en XPEAK ({TARIFAS.fecha}), la mitad central. Son pocos: tómalo como orientación.</>,
+  personal: <>Por horas: la tarifa de las {STAFF.n} personas de sala y azafatas que la publican en XPEAK ({TARIFAS.fecha}), la mitad central y de toda España. Son pocas: tómalo como orientación.</>,
+  discoteca: <>Discoteca: mínimo en bruto del convenio estatal, tablas de 2026, <A href={CONVENIO_DJ.url}>BOE del 20 de mayo de 2026</A>.</>,
+  minimo: <>Mínimo legal: salario mínimo por jornada completa en contratos de hasta 120 días, con pagas y festivos incluidos. En 2026 son {MINIMO_JORNADA.a2026}. Real Decreto 1013/2026, <A href={MINIMO_JORNADA.url}>BOE</A>. La Seguridad Social va aparte.</>,
+  fresha: <>Lo que publican los salones en Fresha en <A href={MAQUILLAJE.urls.Madrid}>Madrid</A>, <A href={MAQUILLAJE.urls.Barcelona}>Barcelona</A> y <A href={MAQUILLAJE.urls.Valencia}>Valencia</A>, leído el 27 de diciembre de 2026. Novia: la mitad central de {NOVIA.length} salones. Prueba e invitada: de menos a más, con pocos salones.</>,
+  freshaMadrid: <>Lo que publican los salones en <A href={MAQUILLAJE.urls.Madrid}>Fresha</A>, leído el 27 de diciembre de 2026. Novia: la mitad central de {NOVIA_MADRID.length} salones de Madrid. Prueba e invitada: de menos a más, con pocos salones de Madrid y Barcelona.</>,
   mago: <>Mago: lo habitual según <A href={MAGO.url}>Cronoshare</A>, para cualquier evento.</>,
 };
 

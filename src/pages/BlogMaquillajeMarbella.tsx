@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaComparar, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Marbella: guía 2026', description: 'Cuánto cobra una maquilladora para bodas de lujo en villas y hoteles 5* de Marbella. Tarifas 2026.', datePublished: '2026-04-26', dateModified: '2026-06-07', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-marbella' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Marbella: guía 2026', description: 'Cuánto cobra una maquilladora para bodas de lujo en villas y hoteles 5* de Marbella. Tarifas 2026.', datePublished: '2026-04-26', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-marbella' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Marbella?', acceptedAnswer: { '@type': 'Answer', text: 'En Marbella una maquilladora para novia cobra entre 160€ y 380€, muy por encima de la media nacional por el peso del turismo de lujo internacional. Para eventos corporativos y de marca en Puerto Banús, el precio por persona ronda 55€-110€. El desplazamiento a villas de la Milla de Oro suele facturarse aparte.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Marbella?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Marbella') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Marbella?', acceptedAnswer: { '@type': 'Answer', text: 'Las villas privadas de la Milla de Oro y los hoteles 5 estrellas concentran gran parte de las bodas de alto presupuesto, especialmente en verano. Puerto Banús también genera demanda de maquillaje para eventos de marca dirigidos a clientela internacional durante toda la temporada.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Marbella?', acceptedAnswer: { '@type': 'Answer', text: 'En Marbella, temporada alta de bodas (junio-septiembre), reserva con 3-4 meses de antelación, especialmente si quieres prueba de maquillaje previa. Las maquilladoras con experiencia en bodas de lujo internacionales se agotan primero.' } },
-  { '@type': 'Question', name: '¿Por qué el maquillaje cuesta más en Marbella que en Málaga?', acceptedAnswer: { '@type': 'Answer', text: 'La combinación de clientela internacional de alto poder adquisitivo, bodas en villas de lujo y una exigencia de acabado muy alta sitúa las tarifas de Marbella entre un 30% y un 50% por encima de Málaga o Madrid, con maquilladoras especializadas en HD y larga duración especialmente valoradas.' } },
+  { '@type': 'Question', name: '¿Se cobra más en Marbella que en otras ciudades?', acceptedAnswer: { '@type': 'Answer', text: respuestaComparar('Marbella') } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Marbella', item: 'https://xpeak.es/blog/maquillaje-eventos-marbella' }] };
-
-const PRECIOS = [
-  { perfil: 'Maquillaje novia (solo)', tarifa: '160-380€', nota: 'Incluye prueba previa' },
-  { perfil: 'Maquillaje novia + peinado', tarifa: '320-650€', nota: 'Servicio integral en villas y hoteles 5*' },
-  { perfil: 'Madrina / invitada especial', tarifa: '90-180€', nota: 'Sin prueba previa habitualmente' },
-  { perfil: 'Pack boda (novia + 3 personas)', tarifa: '550-1.050€', nota: 'Desplazamiento a villa de la Milla de Oro incluido' },
-  { perfil: 'Evento Puerto Banús / marca', tarifa: '55-110€/persona', nota: 'Maquillaje fast-track para clientela internacional' },
-  { perfil: 'Sesión foto / vídeo', tarifa: '130-280€', nota: 'HD premium, flash-friendly, retoque incluido' },
-];
 
 export default function BlogMaquillajeMarbella() {
   return (
@@ -54,23 +47,17 @@ export default function BlogMaquillajeMarbella() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Marbella · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Marbella: guía 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Marbella tiene uno de los mercados de maquillaje de novia más exclusivos de España, con bodas en villas de la Milla de Oro y hoteles 5 estrellas para clientela internacional de alto poder adquisitivo.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Marbella?"
-              answer="Una maquilladora de novia en Marbella cobra entre 160€ y 380€, incluyendo prueba previa. El pack boda completo (novia + 3 personas) ronda los 550€-1.050€. Para eventos de marca en Puerto Banús, el precio por persona está entre 55€ y 110€."
+              answer={respuestaOficio('maquillaje', 'Marbella')}
             />
           </div>
           <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-marbella" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas de maquillaje para eventos en Marbella</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(219,39,119,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Servicio</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Marbella 2026, temporada alta. Desplazamiento a villas de la Milla de Oro puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Marbella</h2>
+              <PreciosOficio oficio="maquillaje" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Marbella</h2>

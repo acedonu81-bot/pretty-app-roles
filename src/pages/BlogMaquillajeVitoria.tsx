@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Vitoria-Gasteiz: guía 2026', description: 'Cuánto cobra una maquilladora para bodas y eventos institucionales en Vitoria-Gasteiz. Tarifas por servicio 2026.', datePublished: '2026-06-13', dateModified: '2026-07-06', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-vitoria' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Vitoria-Gasteiz: guía 2026', description: 'Cuánto cobra una maquilladora para bodas y eventos institucionales en Vitoria-Gasteiz. Precios 2026 con su fuente.', datePublished: '2026-06-13', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-vitoria' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Vitoria-Gasteiz?', acceptedAnswer: { '@type': 'Answer', text: 'En Vitoria-Gasteiz una maquilladora para novia cobra entre 100€ y 240€, en línea con la media nacional. Para eventos corporativos e institucionales, el precio por persona ronda 32€-70€. El peso de las instituciones vascas mantiene una demanda constante todo el año.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Vitoria-Gasteiz?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Vitoria-Gasteiz') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Vitoria-Gasteiz?', acceptedAnswer: { '@type': 'Answer', text: 'Como sede de las instituciones vascas, Vitoria-Gasteiz tiene una demanda constante de maquillaje para eventos institucionales y corporativos. El casco medieval y las fincas del entorno son el escenario habitual de bodas, con picos culturales en Semana Santa y las fiestas de La Blanca en agosto.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Vitoria-Gasteiz?', acceptedAnswer: { '@type': 'Answer', text: 'En Vitoria-Gasteiz, temporada alta de bodas (mayo-septiembre), reserva con 2-3 meses de antelación, especialmente si quieres una prueba de maquillaje previa. Para eventos institucionales puntuales, 3-4 semanas suele ser suficiente.' } },
-  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Vitoria-Gasteiz?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. El maquillaje de novia incluye prueba previa y una sesión más larga (60-90 min), por lo que cuesta entre 100€ y 240€. El de madrina o invitada especial es más rápido (45-60 min) y ronda los 58€-120€ en Vitoria-Gasteiz.' } },
+  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Vitoria-Gasteiz?', acceptedAnswer: { '@type': 'Answer', text: respuestaNoviaInvitada } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Vitoria-Gasteiz', item: 'https://xpeak.es/blog/maquillaje-eventos-vitoria' }] };
-
-const PRECIOS = [
-  { perfil: 'Maquillaje novia (solo)', tarifa: '100-240€', nota: 'Incluye prueba previa' },
-  { perfil: 'Maquillaje novia + peinado', tarifa: '200-430€', nota: 'Servicio integral más demandado' },
-  { perfil: 'Madrina / invitada especial', tarifa: '58-120€', nota: 'Sin prueba previa habitualmente' },
-  { perfil: 'Pack boda (novia + 3 personas)', tarifa: '340-660€', nota: 'Desplazamiento a finca incluido' },
-  { perfil: 'Evento institucional / corporativo', tarifa: '32-70€/persona', nota: 'Maquillaje fast-track profesional' },
-  { perfil: 'Sesión foto / vídeo', tarifa: '85-200€', nota: 'HD, flash-friendly, retoque incluido' },
-];
 
 export default function BlogMaquillajeVitoria() {
   return (
@@ -54,23 +47,17 @@ export default function BlogMaquillajeVitoria() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Vitoria-Gasteiz · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Vitoria-Gasteiz: guía 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Vitoria-Gasteiz combina una demanda constante de maquillaje para eventos institucionales, propia de su papel como sede de las instituciones vascas, con bodas en su casco medieval y fincas del entorno en temporada alta.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Vitoria-Gasteiz?"
-              answer="Una maquilladora de novia en Vitoria-Gasteiz cobra entre 100€ y 240€, incluyendo prueba previa. El pack boda completo (novia + 3 personas) ronda los 340€-660€. Para eventos institucionales y corporativos, el precio por persona está entre 32€ y 70€."
+              answer={respuestaOficio('maquillaje', 'Vitoria-Gasteiz')}
             />
           </div>
           <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-vitoria" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas de maquillaje para eventos en Vitoria-Gasteiz</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(219,39,119,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Servicio</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Vitoria-Gasteiz 2026. Desplazamiento a fincas fuera del área urbana puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Vitoria-Gasteiz</h2>
+              <PreciosOficio oficio="maquillaje" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Vitoria-Gasteiz</h2>

@@ -8,31 +8,24 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Bilbao: guía 2026', description: 'Cuánto cobran las azafatas para eventos, ferias del BEC y congresos en Bilbao. Tarifas por perfil 2026.', datePublished: '2026-04-17', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-bilbao' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Bilbao: guía 2026', description: 'Cuánto cobran las azafatas para eventos, ferias del BEC y congresos en Bilbao. Precios 2026 con su fuente.', datePublished: '2026-04-17', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-bilbao' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'En Bilbao una azafata de eventos cobra entre 12€ y 18€/hora bruto, en línea con la media nacional o algo por encima en fechas de feria grande. Las agencias facturan al cliente entre 115€ y 175€/día por perfil, cifra que incluye el margen de gestión de la agencia. El BEC (Bilbao Exhibition Centre) concentra la mayoría de la demanda industrial y sectorial.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Bilbao') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos y ferias en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'El BEC (Bilbao Exhibition Centre), en Barakaldo, es el gran recinto ferial del País Vasco: acoge ferias industriales, tecnológicas y del sector naval, entre otras. También hay demanda de azafatas de imagen en el Palacio Euskalduna para congresos y eventos corporativos, y en el eje financiero de Abandoibarra.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'Para ferias industriales grandes del BEC reserva con 4-6 semanas de antelación, especialmente si necesitas perfiles técnicos o con idiomas. Para eventos corporativos en el Palacio Euskalduna, 2-3 semanas suele ser suficiente.' } },
   { '@type': 'Question', name: '¿Qué perfil de azafata se pide más en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'El perfil técnico-industrial (con conocimiento del sector metalúrgico, naval o energético) tiene más salida en Bilbao que en otras ciudades por el carácter de las ferias del BEC. El bilingüe con inglés sigue siendo el más solicitado en congresos y eventos corporativos.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Bilbao', item: 'https://xpeak.es/blog/precio-azafatas-bilbao' }] };
 
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria BEC', tarifa: '115-165€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de imagen', tarifa: '145-225€/día', nota: 'Eventos de marca y protocolo' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '155-210€/día', nota: 'Demandada en ferias industriales' },
-  { perfil: 'Azafata trilingüe', tarifa: '190-275€/día', nota: 'Ferias con presencia internacional' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '170-255€/día', nota: 'Gestión del equipo completo' },
-  { perfil: 'Pack evento corporativo (4h)', tarifa: '75-125€', nota: 'Acto único, media jornada' },
-];
-
 export default function BlogPrecioAzafatasBilbao() {
   return (
     <>
       <Helmet>
         <title>Precio azafatas para eventos en Bilbao 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos, ferias del BEC y congresos en Bilbao. Tarifas por perfil 2026." />
+        <meta name="description" content="Cuánto cobran las azafatas para eventos, ferias del BEC y congresos en Bilbao. Precios 2026 con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-bilbao" />
         <meta property="og:title" content="Precio azafatas eventos Bilbao 2026 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para el BEC y eventos corporativos en Bilbao." />
@@ -54,23 +47,17 @@ export default function BlogPrecioAzafatasBilbao() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Bilbao · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Bilbao: guía 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Bilbao tiene un perfil de demanda distinto al resto de grandes ciudades: el BEC concentra ferias industriales y sectoriales que piden azafatas con conocimiento técnico, no solo perfiles de imagen. Esto hace que el mercado sea algo más especializado.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en Bilbao?"
-              answer="Una azafata de eventos en Bilbao cobra entre 12€ y 18€/hora bruto, y las agencias facturan entre 115€ y 175€/día por el servicio completo. Las ferias industriales del BEC pueden subir la tarifa de perfiles técnicos o bilingües en fechas de máxima actividad."
+              answer={respuestaOficio('azafatas', 'Bilbao')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-bilbao" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en Bilbao</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Bilbao 2026. Sin IVA. Desplazamiento fuera del área metropolitana puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Bilbao</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Bilbao</h2>
@@ -97,7 +84,7 @@ export default function BlogPrecioAzafatasBilbao() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Bilbao?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Bilbao. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Bilbao. Contrato digital opcional.</p>
               <a href="/contratar-staff/bilbao" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Bilbao →</a>
             </div>
           </div>

@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Ávila: guía 2026', description: 'Cuánto cobra una maquilladora para bodas y eventos institucionales en Ávila. Tarifas 2026.', datePublished: '2026-05-27', dateModified: '2026-06-06', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-avila' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Ávila: guía 2026', description: 'Cuánto cobra una maquilladora para bodas y eventos institucionales en Ávila. Tarifas 2026.', datePublished: '2026-05-27', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-avila' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Ávila?', acceptedAnswer: { '@type': 'Answer', text: 'En Ávila una maquilladora para novia cobra entre 70€ y 165€, uno de los precios más bajos de Castilla y León por tratarse de un mercado pequeño. Para eventos corporativos, el precio por persona ronda 25€-50€.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Ávila?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Ávila') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Ávila?', acceptedAnswer: { '@type': 'Answer', text: 'Las bodas y celebraciones en el entorno de las murallas medievales (Patrimonio de la Humanidad) concentran buena parte de las reservas. La cercanía a Madrid también permite que maquilladoras de la capital cubran picos de demanda en fechas señaladas.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Ávila?', acceptedAnswer: { '@type': 'Answer', text: 'En Ávila, temporada alta de bodas (mayo-septiembre), reserva con 2 meses de antelación. Al ser un mercado pequeño, la disponibilidad suele ser más flexible que en las grandes capitales.' } },
-  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Ávila?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. El maquillaje de novia incluye prueba previa y sesión más larga, por lo que cuesta entre 70€ y 165€. El de madrina o invitada especial ronda los 40€-85€ en Ávila.' } },
+  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Ávila?', acceptedAnswer: { '@type': 'Answer', text: respuestaNoviaInvitada } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Ávila', item: 'https://xpeak.es/blog/maquillaje-eventos-avila' }] };
-
-const PRECIOS = [
-  { perfil: 'Maquillaje novia (solo)', tarifa: '70-165€', nota: 'Incluye prueba previa' },
-  { perfil: 'Maquillaje novia + peinado', tarifa: '145-300€', nota: 'Servicio integral más demandado' },
-  { perfil: 'Madrina / invitada especial', tarifa: '40-85€', nota: 'Sin prueba previa habitualmente' },
-  { perfil: 'Pack boda (novia + 3 personas)', tarifa: '230-440€', nota: 'Desplazamiento incluido en la zona' },
-  { perfil: 'Evento corporativo / azafata', tarifa: '25-50€/persona', nota: 'Maquillaje fast-track profesional' },
-  { perfil: 'Sesión foto / vídeo', tarifa: '55-130€', nota: 'Retoque incluido' },
-];
 
 export default function BlogMaquillajeAvila() {
   return (
@@ -53,24 +46,18 @@ export default function BlogMaquillajeAvila() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Ávila · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Ávila: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Ávila es un mercado de maquillaje de novia reducido, con demanda ligada a bodas en el entorno de las murallas medievales y precios claramente por debajo de la media nacional.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Ávila es un mercado de maquillaje de novia reducido, con la demanda ligada a las bodas en el entorno de las murallas medievales.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Ávila?"
-              answer="Una maquilladora de novia en Ávila cobra entre 70€ y 165€, incluyendo prueba previa. El pack boda (novia + 3 personas) ronda los 230€-440€. Para eventos corporativos, el precio por persona está entre 25€ y 50€."
+              answer={respuestaOficio('maquillaje', 'Ávila')}
             />
           </div>
           <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-avila" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas de maquillaje para eventos en Ávila</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(219,39,119,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Servicio</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Ávila 2026.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Ávila</h2>
+              <PreciosOficio oficio="maquillaje" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Ávila</h2>

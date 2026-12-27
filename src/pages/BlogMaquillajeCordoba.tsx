@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Córdoba: guía 2026', description: 'Cuánto cobra una maquilladora para bodas en cortijos y eventos en Córdoba, incluido el Festival de los Patios. Tarifas 2026.', datePublished: '2026-06-18', dateModified: '2026-07-24', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-cordoba' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Córdoba: guía 2026', description: 'Cuánto cobra una maquilladora para bodas en cortijos y eventos en Córdoba, incluido el Festival de los Patios. Tarifas 2026.', datePublished: '2026-06-18', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-cordoba' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'En Córdoba una maquilladora para novia cobra entre 90€ y 220€, por debajo de la media nacional. Para eventos corporativos, el precio por persona ronda 30€-60€. Durante el Festival de los Patios en mayo la demanda de maquillaje para eventos culturales y turísticos sube de forma puntual.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Córdoba') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'Los cortijos del entorno de Córdoba concentran gran parte de las reservas de bodas en primavera y otoño. El Festival de los Patios en mayo genera demanda puntual de maquillaje para eventos culturales, y el centro de la ciudad mueve maquillaje corporativo durante todo el año.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'En Córdoba, temporada alta de bodas (primavera y otoño), reserva con 2-3 meses de antelación. Si tu boda coincide con el Festival de los Patios en mayo, conviene reservar con más margen por la alta ocupación de proveedores esas fechas.' } },
-  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. El maquillaje de novia incluye prueba previa y una sesión más larga (60-90 min), por lo que cuesta entre 90€ y 220€. El de madrina o invitada especial es más rápido (45-60 min) y ronda los 55€-105€ en Córdoba.' } },
+  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: respuestaNoviaInvitada } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Córdoba', item: 'https://xpeak.es/blog/maquillaje-eventos-cordoba' }] };
-
-const PRECIOS = [
-  { perfil: 'Maquillaje novia (solo)', tarifa: '90-220€', nota: 'Incluye prueba previa' },
-  { perfil: 'Maquillaje novia + peinado', tarifa: '180-400€', nota: 'Servicio integral más demandado' },
-  { perfil: 'Madrina / invitada especial', tarifa: '55-105€', nota: 'Sin prueba previa habitualmente' },
-  { perfil: 'Pack boda (novia + 3 personas)', tarifa: '310-620€', nota: 'Desplazamiento a cortijo incluido' },
-  { perfil: 'Evento corporativo / azafata', tarifa: '30-60€/persona', nota: 'Maquillaje fast-track profesional' },
-  { perfil: 'Sesión foto / vídeo', tarifa: '75-180€', nota: 'HD, flash-friendly, retoque incluido' },
-];
 
 export default function BlogMaquillajeCordoba() {
   return (
@@ -53,24 +46,18 @@ export default function BlogMaquillajeCordoba() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Córdoba · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Córdoba: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Córdoba tiene un mercado de maquillaje de novia estable en cortijos del entorno rural, con un pico de actividad cultural en mayo por el Festival de los Patios. Los precios quedan algo por debajo de la media nacional.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Córdoba tiene un mercado de maquillaje de novia estable en cortijos del entorno rural, con un pico de actividad cultural en mayo por el Festival de los Patios.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Córdoba?"
-              answer="Una maquilladora de novia en Córdoba cobra entre 90€ y 220€, incluyendo prueba previa. El pack boda completo (novia + 3 personas) ronda los 310€-620€. Para eventos corporativos, el precio por persona está entre 30€ y 60€."
+              answer={respuestaOficio('maquillaje', 'Córdoba')}
             />
           </div>
           <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-cordoba" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas de maquillaje para eventos en Córdoba</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(219,39,119,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Servicio</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Córdoba 2026. Tarifas más ajustadas durante el Festival de los Patios en mayo.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Córdoba</h2>
+              <PreciosOficio oficio="maquillaje" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Córdoba</h2>

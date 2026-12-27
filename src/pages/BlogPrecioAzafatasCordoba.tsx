@@ -8,31 +8,24 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Córdoba: guía 2026', description: 'Cuánto cobran las azafatas para eventos, congresos y bodas en cortijos en Córdoba. Tarifas por perfil 2026.', datePublished: '2026-05-08', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-cordoba' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Córdoba: guía 2026', description: 'Cuánto cobran las azafatas para eventos, congresos y bodas en cortijos en Córdoba. Precios 2026 con su fuente.', datePublished: '2026-05-08', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-cordoba' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'En Córdoba, una azafata de eventos cobra entre 10€ y 15€/hora bruto, por debajo de la media nacional. Las agencias facturan al cliente entre 95€ y 150€/día por perfil, cifra que incluye el margen de gestión de la agencia. El Festival de los Patios en mayo y el turismo del entorno de la Mezquita-Catedral generan picos puntuales de demanda.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Córdoba') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'El casco histórico y el entorno de la Mezquita-Catedral concentran eventos culturales y turísticos, especialmente en mayo durante el Festival de los Patios. Los cortijos del entorno rural son muy solicitados para bodas, y el centro de negocios genera demanda moderada de eventos corporativos todo el año.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas para un evento en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'Para el Festival de los Patios en mayo, reserva con 6-8 semanas de antelación por el pico de demanda turística. Para bodas en cortijos en temporada alta (primavera y otoño), 2-3 meses. Para eventos corporativos puntuales, 2 semanas suele bastar.' } },
   { '@type': 'Question', name: '¿Qué perfil de azafata se pide más en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'El perfil generalista para eventos culturales y turísticos es el más habitual, especialmente en mayo con el Festival de los Patios. También hay demanda de azafatas de protocolo para bodas en cortijos del entorno de Córdoba.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Córdoba', item: 'https://xpeak.es/blog/precio-azafatas-cordoba' }] };
 
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria', tarifa: '95-140€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de imagen', tarifa: '115-175€/día', nota: 'Eventos culturales y de marca' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '130-175€/día', nota: 'Turismo internacional, Festival de los Patios' },
-  { perfil: 'Azafata de protocolo', tarifa: '130-190€/día', nota: 'Bodas en cortijos del entorno' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '140-210€/día', nota: 'Gestión del equipo completo' },
-  { perfil: 'Pack evento corporativo (4h)', tarifa: '60-100€', nota: 'Acto único, media jornada' },
-];
-
 export default function BlogPrecioAzafatasCordoba() {
   return (
     <>
       <Helmet>
         <title>Precio azafatas para eventos en Córdoba 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos, congresos y bodas en cortijos en Córdoba. Tarifas por perfil 2026." />
+        <meta name="description" content="Cuánto cobran las azafatas para eventos, congresos y bodas en cortijos en Córdoba. Precios 2026 con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-cordoba" />
         <meta property="og:title" content="Precio azafatas eventos Córdoba 2026 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para el Festival de los Patios, bodas y eventos en Córdoba." />
@@ -53,24 +46,18 @@ export default function BlogPrecioAzafatasCordoba() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Córdoba · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Córdoba: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Córdoba vive un pico de actividad turística en mayo con el Festival de los Patios, junto a un mercado estable de bodas en cortijos del entorno rural. Las tarifas quedan algo por debajo de la media nacional el resto del año.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Córdoba vive un pico de actividad turística en mayo con el Festival de los Patios, junto a un mercado estable de bodas en cortijos del entorno rural.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en Córdoba?"
-              answer="Una azafata de eventos en Córdoba cobra entre 10€ y 15€/hora bruto, y las agencias facturan entre 95€ y 150€/día por el servicio completo. En mayo, con el Festival de los Patios, la demanda de perfiles turísticos y bilingües sube de forma notable."
+              answer={respuestaOficio('azafatas', 'Córdoba')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-cordoba" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en Córdoba</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Córdoba 2026. Sin IVA. Tarifas más altas durante el Festival de los Patios en mayo.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Córdoba</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Córdoba</h2>
@@ -97,7 +84,7 @@ export default function BlogPrecioAzafatasCordoba() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Córdoba?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Córdoba. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Córdoba. Contrato digital opcional.</p>
               <a href="/contratar-staff/cordoba" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Córdoba →</a>
             </div>
           </div>

@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: "Precio de camareros para eventos en L'Hospitalet: guía 2026", description: "Cuánto cobran los camareros y bartenders para eventos corporativos y bodas en L'Hospitalet de Llobregat. Tarifas 2026.", datePublished: '2026-04-28', dateModified: '2026-08-10', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-hospitalet' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: "Precio de camareros para eventos en L'Hospitalet: guía 2026", description: "Cuánto cobran los camareros y bartenders para eventos corporativos y bodas en L'Hospitalet de Llobregat. Tarifas 2026.", datePublished: '2026-04-28', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-hospitalet' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: "¿Cuánto cobra un camarero de eventos en L'Hospitalet?", acceptedAnswer: { '@type': 'Answer', text: "En L'Hospitalet de Llobregat, un camarero de eventos cobra entre 13€ y 19€/hora bruto, prácticamente igualado a Barcelona capital por la cercanía y el recinto de Fira Gran Via. Los bartenders con experiencia en coctelería cobran entre 17€ y 23€/hora." } },
-  { '@type': 'Question', name: "¿Dónde hay más demanda de camareros en L'Hospitalet?", acceptedAnswer: { '@type': 'Answer', text: "Los eventos corporativos ligados a Fira de Barcelona Gran Via generan buena parte de la demanda de personal de sala y catering. También hay actividad constante en las torres de oficinas y espacios de eventos de la Ciutat de la Justícia." } },
-  { '@type': 'Question', name: "¿Con cuánta antelación reservar camareros para un evento en L'Hospitalet?", acceptedAnswer: { '@type': 'Answer', text: 'Para eventos vinculados a ferias grandes de Gran Via, reserva con 4-5 semanas de antelación porque los equipos de catering se comparten con el resto de eventos del recinto. Para actos corporativos puntuales, 2 semanas suele bastar.' } },
-  { '@type': 'Question', name: "¿Cuántos camareros necesito para un evento en L'Hospitalet?", acceptedAnswer: { '@type': 'Answer', text: 'La proporción estándar es 1 camarero por cada 10 invitados en cena sentada y 1 por cada 15-20 en formato cóctel, igual que en Barcelona capital al compartir el mismo mercado de catering.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en L\'Hospitalet?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('camareros', 'L\'Hospitalet') } },
+  { '@type': 'Question', name: '¿Dónde hay más demanda de camareros en L\'Hospitalet?', acceptedAnswer: { '@type': 'Answer', text: 'Los eventos corporativos ligados a Fira de Barcelona Gran Via generan buena parte de la demanda de personal de sala y catering. También hay actividad constante en las torres de oficinas y espacios de eventos de la Ciutat de la Justícia.' } },
+  { '@type': 'Question', name: '¿Con cuánta antelación reservar camareros para un evento en L\'Hospitalet?', acceptedAnswer: { '@type': 'Answer', text: 'Para eventos vinculados a ferias grandes de Gran Via, reserva con 4-5 semanas de antelación porque los equipos de catering se comparten con el resto de eventos del recinto. Para actos corporativos puntuales, 2 semanas suele bastar.' } },
+  { '@type': 'Question', name: '¿Cuántos camareros necesito para un evento en L\'Hospitalet?', acceptedAnswer: { '@type': 'Answer', text: 'La proporción estándar es 1 camarero por cada 10 invitados en cena sentada y 1 por cada 15-20 en formato cóctel, igual que en Barcelona capital al compartir el mismo mercado de catering.' } },
 ] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: "Camareros L'Hospitalet", item: 'https://xpeak.es/blog/camareros-eventos-hospitalet' }] };
-
-const PRECIOS = [
-  { perfil: 'Camarero/a de sala', tarifa: '13-18€/hora', nota: 'Cóctel, cena sentada o buffet' },
-  { perfil: 'Bartender / coctelería', tarifa: '17-23€/hora', nota: 'Barra libre y coctelería de autor' },
-  { perfil: 'Jefe de sala / coordinador', tarifa: '21-30€/hora', nota: 'Gestión del equipo en evento grande' },
-  { perfil: 'Servicio evento completo (6-7h)', tarifa: '135-245€/persona', nota: 'Cóctel + cena + barra' },
-  { perfil: 'Barra libre con bartender (4h)', tarifa: '165-360€', nota: 'Incluye montaje y desmontaje' },
-  { perfil: 'Personal de apoyo cocina', tarifa: '13-20€/hora', nota: 'Emplatado y logística en directo' },
-];
+const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Camareros L\'Hospitalet', item: 'https://xpeak.es/blog/camareros-eventos-hospitalet' }] };
 
 export default function BlogCamarerosHospitalet() {
   return (
@@ -54,23 +47,17 @@ export default function BlogCamarerosHospitalet() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Staff · L'Hospitalet · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en L'Hospitalet: guía 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>L'Hospitalet, sede del recinto ferial de Fira Gran Via, genera un volumen alto de eventos corporativos con servicio de catering. El mercado de camareros y bartenders comparte prácticamente las mismas agencias que Barcelona capital.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran los camareros de eventos en L'Hospitalet?"
-              answer="Un camarero de eventos en L'Hospitalet cobra entre 13€ y 19€/hora bruto, y un bartender con experiencia en coctelería entre 17€ y 23€/hora. Los precios están prácticamente igualados a Barcelona capital por la cercanía y el recinto ferial de Gran Via."
+              answer={respuestaOficio('camareros', 'L\'Hospitalet')}
             />
           </div>
           <BlogInlineCTA role="staff" variant="upgrade" articlePath="/blog/camareros-eventos-hospitalet" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de camarero en L'Hospitalet</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(37,99,235,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#2563EB' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios L'Hospitalet 2026. Sin IVA.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta un camarero en L'Hospitalet</h2>
+              <PreciosOficio oficio="camareros" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en L'Hospitalet</h2>
@@ -97,7 +84,7 @@ export default function BlogCamarerosHospitalet() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(37,99,235,0.04)', border: '1px solid rgba(37,99,235,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas camareros para tu evento en L'Hospitalet?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en L'Hospitalet. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en L'Hospitalet. Contrato digital opcional.</p>
               <a href="/contratar-staff/hospitalet" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#2563EB,#B8941E)', color: '#000' }}>Ver camareros en L'Hospitalet →</a>
             </div>
           </div>

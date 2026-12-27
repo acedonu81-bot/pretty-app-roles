@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Logroño: guía 2026', description: 'Cuánto cobra una maquilladora para bodas en bodegas riojanas y catas de vino en Logroño. Tarifas por servicio 2026.', datePublished: '2026-04-28', dateModified: '2026-07-06', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-logrono' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Logroño: guía 2026', description: 'Cuánto cobra una maquilladora para bodas en bodegas riojanas y catas de vino en Logroño. Precios 2026 con su fuente.', datePublished: '2026-04-28', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-logrono' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Logroño?', acceptedAnswer: { '@type': 'Answer', text: 'En Logroño una maquilladora para novia cobra entre 90€ y 220€, algo por debajo de la media nacional al tratarse de un mercado más boutique. Para eventos corporativos y catas de bodega, el precio por persona ronda 28€-62€.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Logroño?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Logroño') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Logroño?', acceptedAnswer: { '@type': 'Answer', text: 'Las bodegas riojanas del entorno de Logroño son el escenario predilecto para bodas y eventos corporativos, incluidas catas de vino y presentaciones de producto ligadas al sector vitivinícola. El mercado es más pequeño que en otras capitales, lo que favorece un trato más cercano con las profesionales.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Logroño?', acceptedAnswer: { '@type': 'Answer', text: 'En Logroño, temporada alta de bodas (mayo-septiembre), reserva con 2-3 meses de antelación. Al ser un mercado boutique con menos profesionales disponibles que en grandes capitales, para fechas de bodega muy solicitadas conviene anticiparse algo más.' } },
-  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Logroño?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. El maquillaje de novia incluye prueba previa y una sesión más larga (60-90 min), por lo que cuesta entre 90€ y 220€. El de madrina o invitada especial es más rápido (45-60 min) y ronda los 50€-105€ en Logroño.' } },
+  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Logroño?', acceptedAnswer: { '@type': 'Answer', text: respuestaNoviaInvitada } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Logroño', item: 'https://xpeak.es/blog/maquillaje-eventos-logrono' }] };
-
-const PRECIOS = [
-  { perfil: 'Maquillaje novia (solo)', tarifa: '90-220€', nota: 'Incluye prueba previa' },
-  { perfil: 'Maquillaje novia + peinado', tarifa: '185-400€', nota: 'Servicio integral más demandado' },
-  { perfil: 'Madrina / invitada especial', tarifa: '50-105€', nota: 'Sin prueba previa habitualmente' },
-  { perfil: 'Pack boda (novia + 3 personas)', tarifa: '310-620€', nota: 'Desplazamiento a bodega incluido' },
-  { perfil: 'Cata / evento vitivinícola', tarifa: '28-62€/persona', nota: 'Maquillaje fast-track para presentaciones' },
-  { perfil: 'Sesión foto / vídeo', tarifa: '75-185€', nota: 'HD, retoque incluido' },
-];
 
 export default function BlogMaquillajeLogrono() {
   return (
@@ -53,24 +46,18 @@ export default function BlogMaquillajeLogrono() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Logroño · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Logroño: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Logroño, capital de La Rioja, combina bodas en bodegas del entorno con un flujo constante de catas y presentaciones ligadas al sector vitivinícola. Al ser un mercado más boutique, las tarifas se sitúan algo por debajo de la media nacional.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Logroño, capital de La Rioja, combina bodas en bodegas del entorno con un flujo constante de catas y presentaciones ligadas al sector vitivinícola.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Logroño?"
-              answer="Una maquilladora de novia en Logroño cobra entre 90€ y 220€, incluyendo prueba previa. El pack boda completo (novia + 3 personas) ronda los 310€-620€. Para catas y eventos vitivinícolas, el precio por persona está entre 28€ y 62€."
+              answer={respuestaOficio('maquillaje', 'Logroño')}
             />
           </div>
           <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-logrono" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas de maquillaje para eventos en Logroño</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(219,39,119,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Servicio</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Logroño 2026. Desplazamiento a bodegas fuera del área urbana puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Logroño</h2>
+              <PreciosOficio oficio="maquillaje" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Logroño</h2>

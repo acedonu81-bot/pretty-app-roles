@@ -8,31 +8,24 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Girona: guía 2026', description: 'Cuánto cobra una maquilladora para bodas y eventos en Girona. Tarifas por servicio 2026.', datePublished: '2026-05-22', dateModified: '2026-06-08', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-girona' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Girona: guía 2026', description: 'Cuánto cobra una maquilladora para bodas y eventos en Girona. Precios 2026 con su fuente.', datePublished: '2026-05-22', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-girona' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Girona?', acceptedAnswer: { '@type': 'Answer', text: 'En Girona una maquilladora de novia cobra entre 100€ y 250€, en línea con la media catalana y algo por encima en fechas de temporada alta por el turismo creciente de la ciudad. Para eventos corporativos, el precio por persona ronda 32€-70€.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Girona?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Girona') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Girona?', acceptedAnswer: { '@type': 'Answer', text: 'El Barri Vell (casco histórico) concentra bodas urbanas con encanto medieval, mientras que las masías del entorno de la Garrotxa y el Empordà acaparan las bodas en finca. La gastronomía de prestigio de la zona también genera eventos y presentaciones con demanda de maquillaje.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Girona?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en temporada alta (mayo-septiembre) en masías del Empordà, reserva con 3 meses de antelación. El turismo creciente de la ciudad hace que las maquilladoras con mejor reputación se agoten antes en fin de semana.' } },
-  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Girona?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. El maquillaje de novia incluye prueba previa y una sesión más larga, por lo que cuesta entre 100€ y 250€. El de madrina o invitada especial es más rápido y ronda los 60€-115€ en Girona.' } },
+  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Girona?', acceptedAnswer: { '@type': 'Answer', text: respuestaNoviaInvitada } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Girona', item: 'https://xpeak.es/blog/maquillaje-eventos-girona' }] };
-
-const PRECIOS = [
-  { perfil: 'Maquillaje novia (solo)', tarifa: '100-250€', nota: 'Incluye prueba previa' },
-  { perfil: 'Maquillaje novia + peinado', tarifa: '200-440€', nota: 'Servicio integral más demandado' },
-  { perfil: 'Madrina / invitada especial', tarifa: '60-115€', nota: 'Sin prueba previa habitualmente' },
-  { perfil: 'Pack boda (novia + 3 personas)', tarifa: '340-680€', nota: 'Desplazamiento a masía incluido' },
-  { perfil: 'Evento corporativo', tarifa: '32-70€/persona', nota: 'Maquillaje fast-track profesional' },
-  { perfil: 'Sesión foto / vídeo', tarifa: '85-200€', nota: 'HD, flash-friendly, retoque incluido' },
-];
 
 export default function BlogMaquillajeGirona() {
   return (
     <>
       <Helmet>
         <title>Precio maquilladora para eventos en Girona 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobra una maquilladora para bodas y eventos en Girona. Tarifas por servicio 2026." />
+        <meta name="description" content="Cuánto cobra una maquilladora para bodas y eventos en Girona. Precios 2026 con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/maquillaje-eventos-girona" />
         <meta property="og:title" content="Precio maquilladora eventos Girona 2026 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de maquilladoras para bodas y eventos en Girona." />
@@ -53,24 +46,18 @@ export default function BlogMaquillajeGirona() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Girona · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Girona: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Girona vive un turismo creciente que está subiendo la demanda de maquilladoras para bodas en el Barri Vell y masías del Empordà, con precios en línea con la media catalana.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Girona vive un turismo creciente que está subiendo la demanda de maquilladoras para bodas en el Barri Vell y masías del Empordà.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Girona?"
-              answer="Una maquilladora de novia en Girona cobra entre 100€ y 250€, incluyendo prueba previa. El pack boda completo (novia + 3 personas) ronda los 340€-680€. Para eventos corporativos, el precio por persona está entre 32€ y 70€."
+              answer={respuestaOficio('maquillaje', 'Girona')}
             />
           </div>
           <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-girona" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas de maquillaje para eventos en Girona</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(219,39,119,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Servicio</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Girona 2026. Desplazamiento fuera del Gironès puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Girona</h2>
+              <PreciosOficio oficio="maquillaje" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Girona</h2>

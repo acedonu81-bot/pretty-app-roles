@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en A Coruña: guía 2026', description: 'Cuánto cobran las azafatas para eventos corporativos, bodas en pazos y ferias en A Coruña. Tarifas por perfil 2026.', datePublished: '2026-05-06', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-coruna' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en A Coruña: guía 2026', description: 'Cuánto cobran las azafatas para eventos corporativos, bodas en pazos y ferias en A Coruña. Precios 2026 con su fuente.', datePublished: '2026-05-06', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-coruna' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en A Coruña?', acceptedAnswer: { '@type': 'Answer', text: 'En A Coruña, una azafata de eventos cobra entre 11€ y 17€/hora bruto, algo por debajo de la media nacional. Las agencias facturan al cliente entre 105€ y 165€/día por perfil, cifra que incluye el margen de gestión de la agencia. La industria textil y naval de la zona genera una demanda corporativa estable durante todo el año.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en A Coruña?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'A Coruña') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en A Coruña?', acceptedAnswer: { '@type': 'Answer', text: 'El eje empresarial de A Coruña, ligado a la industria textil y naval, mueve buena parte de los eventos corporativos y presentaciones. Los pazos gallegos del entorno son el destino preferido para bodas, y el Palexco acoge congresos y ferias profesionales.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas para un evento en A Coruña?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en pazos gallegos en temporada alta (junio-septiembre) reserva con 2-3 meses de antelación, y ten en cuenta el clima atlántico: casi todos los pazos ofrecen plan B cubierto. Para eventos corporativos puntuales, 2-3 semanas suele bastar.' } },
   { '@type': 'Question', name: '¿Qué perfil de azafata se pide más en A Coruña?', acceptedAnswer: { '@type': 'Answer', text: 'El perfil corporativo para presentaciones y ferias del sector textil es el más habitual. Para bodas en pazos gallegos se busca sobre todo el perfil de protocolo, con experiencia gestionando el plan B en caso de lluvia.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas A Coruña', item: 'https://xpeak.es/blog/precio-azafatas-coruna' }] };
-
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria', tarifa: '105-150€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de imagen', tarifa: '125-185€/día', nota: 'Eventos corporativos y de marca' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '140-190€/día', nota: 'Ferias y congresos del sector naval/textil' },
-  { perfil: 'Azafata de protocolo', tarifa: '140-200€/día', nota: 'Bodas en pazos gallegos' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '150-220€/día', nota: 'Gestión del equipo completo' },
-  { perfil: 'Pack evento corporativo (4h)', tarifa: '65-110€', nota: 'Acto único, media jornada' },
-];
 
 export default function BlogPrecioAzafatasCoruna() {
   return (
@@ -53,24 +46,18 @@ export default function BlogPrecioAzafatasCoruna() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · A Coruña · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en A Coruña: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>A Coruña combina una industria textil y naval muy activa con un calendario de bodas en pazos gallegos donde el clima atlántico obliga a tener siempre un plan B. Las tarifas se mantienen algo por debajo de la media nacional.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>A Coruña combina una industria textil y naval muy activa con un calendario de bodas en pazos gallegos donde el clima atlántico obliga a tener siempre un plan B.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en A Coruña?"
-              answer="Una azafata de eventos en A Coruña cobra entre 11€ y 17€/hora bruto, y las agencias facturan entre 105€ y 165€/día por el servicio completo. La demanda corporativa ligada a la industria textil y naval mantiene el mercado activo todo el año."
+              answer={respuestaOficio('azafatas', 'A Coruña')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-coruna" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en A Coruña</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios A Coruña 2026. Sin IVA. Desplazamiento a pazos fuera del área metropolitana puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en A Coruña</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en A Coruña</h2>
@@ -97,7 +84,7 @@ export default function BlogPrecioAzafatasCoruna() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en A Coruña?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en A Coruña. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en A Coruña. Contrato digital opcional.</p>
               <a href="/contratar-staff/coruna" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en A Coruña →</a>
             </div>
           </div>

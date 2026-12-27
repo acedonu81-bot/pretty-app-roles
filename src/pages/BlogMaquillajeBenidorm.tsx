@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Benidorm: guía 2026', description: 'Cuánto cobra una maquilladora para bodas en hoteles y eventos turísticos en Benidorm. Tarifas 2026.', datePublished: '2026-06-25', dateModified: '2026-07-10', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-benidorm' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Benidorm: guía 2026', description: 'Cuánto cobra una maquilladora para bodas en hoteles y eventos turísticos en Benidorm. Tarifas 2026.', datePublished: '2026-06-25', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-benidorm' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Benidorm?', acceptedAnswer: { '@type': 'Answer', text: 'En Benidorm una maquilladora para novia cobra entre 100€ y 240€, en línea con la media nacional, con subidas en temporada alta por el volumen de bodas y eventos en hoteles. Para eventos turísticos y de marca, el precio por persona ronda 35€-70€.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Benidorm?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Benidorm') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Benidorm?', acceptedAnswer: { '@type': 'Answer', text: 'Los grandes hoteles de la Costa Blanca concentran la mayoría de las bodas y eventos con servicio de maquillaje, especialmente entre abril y octubre. La zona de playa también genera demanda de maquillaje para sesiones de foto y eventos turísticos en verano.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Benidorm?', acceptedAnswer: { '@type': 'Answer', text: 'En Benidorm, temporada alta (junio-agosto), reserva con 2-3 meses de antelación, especialmente si quieres prueba de maquillaje previa, ya que coincide con la máxima ocupación hotelera de la Costa Blanca.' } },
-  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Benidorm?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. El maquillaje de novia incluye prueba previa y una sesión más larga (60-90 min), por lo que cuesta entre 100€ y 240€. El de madrina o invitada especial es más rápido (45-60 min) y ronda los 55€-115€ en Benidorm.' } },
+  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Benidorm?', acceptedAnswer: { '@type': 'Answer', text: respuestaNoviaInvitada } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Benidorm', item: 'https://xpeak.es/blog/maquillaje-eventos-benidorm' }] };
-
-const PRECIOS = [
-  { perfil: 'Maquillaje novia (solo)', tarifa: '100-240€', nota: 'Incluye prueba previa' },
-  { perfil: 'Maquillaje novia + peinado', tarifa: '200-420€', nota: 'Servicio integral más demandado' },
-  { perfil: 'Madrina / invitada especial', tarifa: '55-115€', nota: 'Sin prueba previa habitualmente' },
-  { perfil: 'Pack boda (novia + 3 personas)', tarifa: '340-650€', nota: 'Desplazamiento a hotel incluido' },
-  { perfil: 'Evento turístico / marca', tarifa: '35-70€/persona', nota: 'Maquillaje fast-track profesional' },
-  { perfil: 'Sesión foto / vídeo', tarifa: '80-190€', nota: 'HD, flash-friendly, retoque incluido' },
-];
 
 export default function BlogMaquillajeBenidorm() {
   return (
@@ -53,24 +46,18 @@ export default function BlogMaquillajeBenidorm() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Benidorm · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Benidorm: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Benidorm combina un mercado de bodas en grandes hoteles con una intensa actividad turística de abril a octubre en la Costa Blanca. Las tarifas de maquillaje están en línea con la media nacional.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Benidorm combina un mercado de bodas en grandes hoteles con una intensa actividad turística de abril a octubre en la Costa Blanca.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Benidorm?"
-              answer="Una maquilladora de novia en Benidorm cobra entre 100€ y 240€, incluyendo prueba previa. El pack boda completo (novia + 3 personas) ronda los 340€-650€. Para eventos turísticos y de marca, el precio por persona está entre 35€ y 70€."
+              answer={respuestaOficio('maquillaje', 'Benidorm')}
             />
           </div>
           <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-benidorm" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas de maquillaje para eventos en Benidorm</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(219,39,119,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Servicio</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Benidorm 2026. Tarifas de temporada alta (junio-agosto) pueden subir un 10-15%.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Benidorm</h2>
+              <PreciosOficio oficio="maquillaje" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Benidorm</h2>

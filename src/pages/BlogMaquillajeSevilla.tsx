@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Sevilla: guía 2026', description: 'Cuánto cobra una maquilladora para bodas, eventos corporativos y sesiones de foto en Sevilla. Tarifas por servicio 2026.', datePublished: '2026-04-01', dateModified: '2026-04-19', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-sevilla' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Sevilla: guía 2026', description: 'Cuánto cobra una maquilladora para bodas, eventos corporativos y sesiones de foto en Sevilla. Precios 2026 con su fuente.', datePublished: '2026-04-01', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-sevilla' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'En Sevilla una maquilladora para novia cobra entre 85€ y 220€, de las tarifas más ajustadas entre las grandes ciudades. Para eventos corporativos, el precio por persona ronda 28€-60€. La Feria de Abril genera un pico de demanda de maquillaje flamenco muy específico de la ciudad.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Sevilla') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'Las haciendas y cortijos de Carmona y Utrera concentran la mayoría de bodas con maquillaje a domicilio, sobre todo en primavera. La Feria de Abril dispara la demanda de maquillaje para trajes de flamenca en toda la ciudad durante esa semana.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en primavera (abril-junio), la temporada más demandada en Sevilla, reserva con 2-3 meses de antelación. Si necesitas maquillaje para la Feria de Abril, reserva con al menos 1-2 meses, ya que muchas maquilladoras se especializan solo en esa semana.' } },
-  { '@type': 'Question', name: '¿Hacen las maquilladoras de Sevilla maquillaje para trajes de flamenca?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, es un servicio muy habitual en la ciudad, especialmente en las semanas previas a la Feria de Abril. El maquillaje flamenco (ojos marcados, labios definidos) suele tener un precio similar al de invitada de boda, entre 45€ y 100€.' } },
+  { '@type': 'Question', name: '¿Hacen las maquilladoras de Sevilla maquillaje para trajes de flamenca?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, es muy habitual, sobre todo en las semanas previas a la Feria de Abril: ojos marcados y labios definidos. Di al pedir presupuesto que es para la feria y a qué hora tienes que estar lista.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Sevilla', item: 'https://xpeak.es/blog/maquillaje-eventos-sevilla' }] };
-
-const PRECIOS = [
-  { perfil: 'Maquillaje novia (solo)', tarifa: '85-220€', nota: 'Incluye prueba previa' },
-  { perfil: 'Maquillaje novia + peinado', tarifa: '170-390€', nota: 'Servicio integral más demandado' },
-  { perfil: 'Madrina / invitada especial', tarifa: '45-100€', nota: 'Sin prueba previa habitualmente' },
-  { perfil: 'Pack boda (novia + 3 personas)', tarifa: '290-590€', nota: 'Desplazamiento a hacienda incluido' },
-  { perfil: 'Evento corporativo / azafata', tarifa: '28-60€/persona', nota: 'Maquillaje fast-track profesional' },
-  { perfil: 'Maquillaje Feria de Abril', tarifa: '45-100€', nota: 'Estilo flamenco, muy demandado en abril' },
-];
 
 export default function BlogMaquillajeSevilla() {
   return (
@@ -53,24 +46,18 @@ export default function BlogMaquillajeSevilla() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Sevilla · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Sevilla: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Sevilla tiene tarifas de maquillaje ajustadas y un calendario muy particular: la Feria de Abril concentra una semana de demanda altísima de maquillaje flamenco, mientras que la primavera es la temporada fuerte de bodas en haciendas.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Sevilla tiene un calendario muy suyo: en la Feria de Abril se dispara el maquillaje flamenco, y la primavera es la temporada fuerte de bodas en haciendas.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Sevilla?"
-              answer="Una maquilladora de novia en Sevilla cobra entre 85€ y 220€, incluyendo prueba previa. El pack boda completo (novia + 3 personas) ronda los 290€-590€. Para maquillaje de Feria de Abril, el precio está entre 45€ y 100€ por persona."
+              answer={respuestaOficio('maquillaje', 'Sevilla')}
             />
           </div>
           <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-sevilla" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas de maquillaje para eventos en Sevilla</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(219,39,119,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Servicio</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Sevilla 2026. Desplazamiento a haciendas fuera del área metropolitana puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Sevilla</h2>
+              <PreciosOficio oficio="maquillaje" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Sevilla</h2>

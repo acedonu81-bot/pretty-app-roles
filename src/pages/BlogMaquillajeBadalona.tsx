@@ -8,31 +8,24 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Badalona: guía 2026', description: 'Cuánto cobra una maquilladora para bodas y eventos corporativos en Badalona. Tarifas por servicio 2026.', datePublished: '2026-05-12', dateModified: '2026-05-22', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-badalona' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Badalona: guía 2026', description: 'Cuánto cobra una maquilladora para bodas y eventos corporativos en Badalona. Precios 2026 con su fuente.', datePublished: '2026-05-12', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-badalona' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Badalona?', acceptedAnswer: { '@type': 'Answer', text: 'En Badalona una maquilladora de novia cobra entre 100€ y 250€, en línea con Barcelona por compartir el mismo área metropolitana y mercado de profesionales. Para eventos corporativos, el precio por persona ronda 32€-70€.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Badalona?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Badalona') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Badalona?', acceptedAnswer: { '@type': 'Answer', text: 'La cercanía con Barcelona hace que muchas maquilladoras trabajen indistintamente en ambas ciudades. La zona de la playa de Badalona concentra bodas y eventos de verano, mientras que el eje empresarial del Barcelonès Nord genera demanda corporativa constante.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Badalona?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en temporada alta (mayo-septiembre), reserva con 2-3 meses de antelación, similar a Barcelona por compartir mercado de profesionales. Para eventos corporativos puntuales, 2-3 semanas suele bastar.' } },
-  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Badalona?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. El maquillaje de novia incluye prueba previa y una sesión más larga, por lo que cuesta entre 100€ y 250€. El de madrina o invitada especial es más rápido y ronda los 60€-115€ en Badalona.' } },
+  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Badalona?', acceptedAnswer: { '@type': 'Answer', text: respuestaNoviaInvitada } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Badalona', item: 'https://xpeak.es/blog/maquillaje-eventos-badalona' }] };
-
-const PRECIOS = [
-  { perfil: 'Maquillaje novia (solo)', tarifa: '100-250€', nota: 'Incluye prueba previa' },
-  { perfil: 'Maquillaje novia + peinado', tarifa: '200-440€', nota: 'Servicio integral más demandado' },
-  { perfil: 'Madrina / invitada especial', tarifa: '60-115€', nota: 'Sin prueba previa habitualmente' },
-  { perfil: 'Pack boda (novia + 3 personas)', tarifa: '340-680€', nota: 'Desplazamiento incluido en el área metropolitana' },
-  { perfil: 'Evento corporativo', tarifa: '32-70€/persona', nota: 'Maquillaje fast-track profesional' },
-  { perfil: 'Sesión foto / vídeo', tarifa: '85-200€', nota: 'HD, flash-friendly, retoque incluido' },
-];
 
 export default function BlogMaquillajeBadalona() {
   return (
     <>
       <Helmet>
         <title>Precio maquilladora para eventos en Badalona 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobra una maquilladora para bodas y eventos corporativos en Badalona. Tarifas por servicio 2026." />
+        <meta name="description" content="Cuánto cobra una maquilladora para bodas y eventos corporativos en Badalona. Precios 2026 con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/maquillaje-eventos-badalona" />
         <meta property="og:title" content="Precio maquilladora eventos Badalona 2026 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de maquilladoras para bodas y eventos corporativos en Badalona." />
@@ -53,24 +46,18 @@ export default function BlogMaquillajeBadalona() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Badalona · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Badalona: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Badalona comparte mercado de profesionales con Barcelona por su cercanía, con precios muy similares y una demanda que combina bodas de playa con eventos corporativos del eje empresarial del Barcelonès Nord.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Badalona comparte profesionales con Barcelona por su cercanía. La demanda mezcla bodas de playa y eventos de empresa del Barcelonès Nord.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Badalona?"
-              answer="Una maquilladora de novia en Badalona cobra entre 100€ y 250€, incluyendo prueba previa. El pack boda completo (novia + 3 personas) ronda los 340€-680€. Para eventos corporativos, el precio por persona está entre 32€ y 70€."
+              answer={respuestaOficio('maquillaje', 'Badalona')}
             />
           </div>
           <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-badalona" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas de maquillaje para eventos en Badalona</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(219,39,119,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Servicio</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Badalona 2026. Desplazamiento fuera del área metropolitana de Barcelona puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Badalona</h2>
+              <PreciosOficio oficio="maquillaje" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Badalona</h2>

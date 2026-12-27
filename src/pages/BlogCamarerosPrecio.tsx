@@ -1,5 +1,8 @@
 import { Helmet } from 'react-helmet-async';
 import { Zap, ArrowLeft } from 'lucide-react';
+import PreciosOficio from '@/components/PreciosOficio';
+import { CONVENIO } from '@/data/convenioDiscoteca';
+import { rangoPersonal, respuestaCamareros } from '@/data/preciosOficios';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import FichasRealesTira from '@/components/FichasRealesTira';
@@ -31,8 +34,8 @@ const faqStructured = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos por horas en España?', acceptedAnswer: { '@type': 'Answer', text: 'Un camarero de eventos en España cobra entre 10€ y 22€/hora según experiencia, zona y tipo de evento. En Madrid y Barcelona los precios suelen ser un 15-20% más altos que la media nacional.' } },
-      { '@type': 'Question', name: '¿Cuánto cobra un barman para una boda?', acceptedAnswer: { '@type': 'Answer', text: 'Un bartender profesional para bodas cobra entre 120€ y 280€ por servicio completo (4-6 horas), incluyendo barra y montaje. Los barmanes con especialidad en cócteles o barra libre premium pueden cobrar más.' } },
+      { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos por horas en España?', acceptedAnswer: { '@type': 'Answer', text: respuestaCamareros } },
+      { '@type': 'Question', name: '¿Cuánto cobra un barman para una boda?', acceptedAnswer: { '@type': 'Answer', text: `No hay una tarifa pública de barman para bodas. Como referencia oficial, el convenio estatal de discotecas marca un mínimo de ${CONVENIO.cocteleria.dia} brutos por día para un bartender de coctelería en 2026. Pregunta si la barra, el hielo y la cristalería van incluidos.` } },
       { '@type': 'Question', name: '¿Cuántos camareros necesito para mi boda?', acceptedAnswer: { '@type': 'Answer', text: 'La regla estándar es 1 camarero por cada 10 personas en cena sentada, y 1 por cada 15-20 en formato cóctel. Para una boda de 100 personas necesitas entre 5 y 10 camareros.' } },
     ],
   };
@@ -97,33 +100,18 @@ const faqStructured = {
             Cuánto cobra un camarero de eventos por horas en España (2026)
           </h1>
           <p className="text-base sm:text-base mb-8 leading-relaxed" style={{ color: '#333' }}>
-            Si estás organizando una boda, un evento de empresa o una fiesta privada y necesitas personal de sala, esta guía te da los precios reales del mercado en 2026, sin intermediarios, sin letra pequeña.
+            Si estás organizando una boda, un evento de empresa o una fiesta privada y necesitas personal de sala, aquí tienes cuánto cuesta y de dónde sale cada cifra.
           </p>
 
-          <div className="p-5 rounded-xl mb-8" style={{ background: 'rgba(37,99,235,0.05)', border: '1px solid rgba(37,99,235,0.15)' }}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Resumen orientativo 2026, sin fuente publicada</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {[
-                ['Camarero/a de sala', '10€-18€/hora'],
-                ['Barman / Bartender', '15€-22€/hora'],
-                ['Jefe de sala', '20€-30€/hora'],
-                ['Servicio boda completo (4-6h)', '120€-250€/persona'],
-                ['Barra libre con bartender', '150€-350€ (4h)'],
-                ['Personal de cocina', '12€-20€/hora'],
-              ].map(([rol, precio]) => (
-                <div key={rol} className="flex items-center justify-between p-3 rounded-lg"
-                  style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                  <span className="text-xs font-bold">{rol}</span>
-                  <span className="text-xs font-black" style={{ color: '#2563EB' }}>{precio}</span>
-                </div>
-              ))}
-            </div>
+          <div className="mb-8">
+            <h2 className="text-xl sm:text-2xl font-black mb-3">Cuánto cuesta un camarero</h2>
+            <PreciosOficio oficio="camareros" />
           </div>
 
           <section className="mb-8">
             <h2 className="text-xl sm:text-2xl font-black mb-3">Qué dicen las fuentes publicadas</h2>
             <p className="text-base leading-relaxed mb-4" style={{ color: '#333' }}>
-              Casi ninguna empresa de personal para eventos publica su tarifa por hora. Estas son las referencias con fuente que hemos podido verificar, y qué miden exactamente:
+              Casi ninguna empresa de personal para eventos publica su tarifa por hora. Además de las nuestras, estas son las que hemos podido comprobar, y qué miden:
             </p>
             <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
               <table className="w-full text-xs">
@@ -140,25 +128,23 @@ const faqStructured = {
               </table>
             </div>
             <p className="text-xs mt-3 leading-relaxed" style={{ color: '#666' }}>
-              Revisado el 27 de octubre de 2026. Los sueldos son lo que cobra el camarero, no lo que paga el cliente: el precio al cliente suma la empresa, los costes laborales y el margen. Los rangos del resumen de arriba y de las tablas de más abajo son orientativos y no tienen una fuente publicada.
+              Revisado el 27 de octubre de 2026. Los sueldos son lo que cobra el camarero, no lo que paga el cliente: el precio al cliente suma la empresa, los costes laborales y el margen.
             </p>
           </section>
 
           <div className="space-y-8">
             <section>
               <h2 className="text-xl sm:text-2xl font-black mb-3">¿Cuánto cobra un camarero de eventos en España?</h2>
-              <p className="text-base leading-relaxed mb-4" style={{ color: '#333' }}>
-                En 2026, el precio medio de un camarero de eventos en España está entre <strong style={{ color: '#111' }}>10€ y 18€/hora</strong> para personal sin especialización, y entre <strong style={{ color: '#111' }}>15€ y 22€/hora</strong> para barmanes y personal con más de 3 años de experiencia.
-              </p>
+              <p className="text-base leading-relaxed mb-4" style={{ color: '#333' }}>{respuestaCamareros}</p>
               <p className="text-base leading-relaxed" style={{ color: '#333' }}>
-                Las zonas con precios más altos son Madrid, Barcelona e Ibiza, donde el coste puede ser un 20-30% superior a la media. Ciudades como Murcia, Zaragoza o Valladolid tienen tarifas más ajustadas.
+                No damos una cifra por ciudad porque todavía no hay bastantes tarifas publicadas en cada una. Pide presupuesto a dos o tres con el mismo encargo y lo sabrás para la tuya.
               </p>
             </section>
 
             <section>
               <h2 className="text-xl sm:text-2xl font-black mb-3">Precio de camareros para bodas</h2>
               <p className="text-base leading-relaxed mb-4" style={{ color: '#333' }}>
-                Las bodas son el evento donde más se nota la diferencia entre un camarero genérico y uno especializado. El precio habitual para una boda incluye:
+                Las bodas son el evento donde más se nota la diferencia entre un camarero genérico y uno especializado. Cuenta así el personal:
               </p>
               <ul className="space-y-2 mb-4">
                 {[
@@ -173,7 +159,7 @@ const faqStructured = {
                 ))}
               </ul>
               <p className="text-base leading-relaxed" style={{ color: '#333' }}>
-                Para una boda de 100 personas, el presupuesto de personal de sala suele estar entre <strong style={{ color: '#111' }}>800€ y 2.000€</strong> para un servicio completo de 6-7 horas.
+                Para una cena sentada de 100 personas hacen falta unos 10 camareros. Seis horas de los 10 salen por <strong style={{ color: '#111' }}>{rangoPersonal(60)}</strong> con esa tarifa.
               </p>
             </section>
 
@@ -181,16 +167,16 @@ const faqStructured = {
             <BlogInlineCTA role="staff" articlePath="/blog/cuanto-cobra-un-camarero-de-eventos" />
 
             <section>
-              <h2 className="text-xl sm:text-2xl font-black mb-3">Precio de camareros para eventos de empresa</h2>
+              <h2 className="text-xl sm:text-2xl font-black mb-3">Camareros para eventos de empresa</h2>
               <p className="text-base leading-relaxed mb-4" style={{ color: '#333' }}>
-                En eventos corporativos (presentaciones, cenas de empresa, coffee breaks), el precio varía según el formato:
+                En eventos corporativos (presentaciones, cenas de empresa, coffee breaks), lo que cambia es cuánta gente necesitas:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
                 {[
-                  { tipo: 'Coffee break corporativo', precio: '1 camarero/50 personas · 50-100€/evento' },
-                  { tipo: 'Cóctel de empresa', precio: '1 camarero/20 personas · 15-20€/h' },
-                  { tipo: 'Cena de gala', precio: '1 camarero/8 personas · 18-25€/h' },
-                  { tipo: 'Jornada de empresa (8h)', precio: '1 camarero/30 personas · 120-180€/día' },
+                  { tipo: 'Coffee break corporativo', precio: '1 camarero por cada 50 personas' },
+                  { tipo: 'Cóctel de empresa', precio: '1 camarero por cada 20 personas' },
+                  { tipo: 'Cena de gala', precio: '1 camarero por cada 8 personas' },
+                  { tipo: 'Jornada de empresa (8h)', precio: '1 camarero por cada 30 personas' },
                 ].map(({ tipo, precio }) => (
                   <div key={tipo} className="p-3 rounded-lg" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
                     <p className="text-xs font-bold mb-1">{tipo}</p>
@@ -257,7 +243,7 @@ const faqStructured = {
             <div className="mt-12 rounded-2xl p-7 text-center" style={{ background: 'rgba(37,99,235,0.05)', border: '1px solid rgba(37,99,235,0.15)' }}>
             <h2 className="text-xl font-black mb-2">Encuentra camareros para tu evento</h2>
             <p className="text-sm mb-5" style={{ color: '#444' }}>
-              Flash Booking para urgencias · Contrato digital automático
+              Flash Booking para urgencias · Contrato digital opcional
             </p>
             <a href="/contratar-camareros"
               className="inline-flex items-center gap-2 px-7 py-3 rounded-xl font-black text-sm transition-all hover:scale-105"
