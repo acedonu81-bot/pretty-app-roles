@@ -241,12 +241,15 @@ async function logQuery(entry: {
 }
 
 // Coordenadas para buscar por cercanía. El sitio que escribe el agente solo se
-// busca en el mapa si no se han buscado ya muchos nuevos desde la misma IP.
+// busca en el mapa si no se han buscado ya muchos nuevos: por IP y, como la IP
+// se puede falsear, también en total.
 async function mapaPara(ciudad: string, pros: { zone: string | null; city_ref: string | null }[], ip: string) {
   if (esTodaEspana(ciudad)) return new Map();
   const lugares = [ciudad, ...pros.flatMap(p => [p.zone, p.city_ref])];
   const guardadas = await coordenadas(supabase, lugares, false);
-  if (guardadas.has(claveLugar(ciudad)) || await isRateLimited(ip, 'mcp-mapa', 20)) return guardadas;
+  if (guardadas.has(claveLugar(ciudad))
+    || await isRateLimited(ip, 'mcp-mapa', 20)
+    || await isRateLimited('global', 'mcp-mapa-global', 40)) return guardadas;
   return await coordenadas(supabase, lugares);
 }
 
@@ -356,6 +359,16 @@ async function consultarPrecioMedio(args: Record<string, unknown>, sessionId: st
 async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: string, origen: string) {
   const pedido = prepararSolicitud(args, origen);
   if (!pedido.ok) return { content: [{ type: 'text', text: pedido.error }], isError: true };
+
+  // particular-solicitud solo mira que esté aprobado. Aquí además tiene que ser
+  // visible: quien se ocultó del directorio no recibe solicitudes de una IA.
+  if (pedido.body.profesional_id) {
+    const { data: visible } = await supabase.from('profiles').select('user_id')
+      .eq('user_id', pedido.body.profesional_id).eq('is_public', true).limit(1);
+    if (!visible?.length) {
+      return { content: [{ type: 'text', text: 'Ese profesional no existe o no está visible en XPEAK. Vuelve a buscar con buscar_profesionales.' }], isError: true };
+    }
+  }
 
   const res = await fetch(`${SUPABASE_URL}/functions/v1/particular-solicitud`, {
     method: 'POST',
