@@ -17,6 +17,9 @@
 
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <!-- Mismo crema que el icono: sin esto Android 12+ pone un gris y la X
+             sale dentro de un recuadro. -->
+        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
         <item name="android:background">@drawable/splash</item>
     </style>
 </resources>
