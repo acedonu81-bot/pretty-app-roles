@@ -899,3 +899,9 @@ html.app-instalada .clay-tab-alerta {
   .dj-portada { animation: dj-portada-entra 0.7s cubic-bezier(.22,.9,.25,1) backwards; }
 }
 @keyframes dj-portada-entra { from { opacity: 0; transform: translateX(90px) rotate(3deg); } }
+
+/* Laterales del final de la portada (CierrePortada): tarjetas y fotos que flotan despacio. */
+@media (prefers-reduced-motion: no-preference) {
+  .lateral-flota { animation: lateral-flota 6s ease-in-out infinite; }
+}
+@keyframes lateral-flota { 50% { transform: translateY(-10px); } }

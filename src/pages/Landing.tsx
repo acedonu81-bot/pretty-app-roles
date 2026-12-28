@@ -8,7 +8,6 @@ import { navidadActiva, faseNavidad } from '@/lib/navidad';
 import { HeroNavidad, Estrella } from '@/components/navidad/Navidad';
 import { usePrecioReal } from '@/lib/precioReal';
 import { cobrosActivos } from '@/lib/pagos';
-import { subscriptionPlans } from '@/lib/subscriptions';
 import { ROLE_MAP } from '@/lib/rolesPorCategoria';
 import { Cinta25N, Bloque25N, Lazo } from '@/components/dia25n/Dia25N';
 import { MovemberPastilla, MovemberCinta, Bigote } from '@/components/movember/Movember';
@@ -118,7 +117,7 @@ import LegalFooter from '@/components/LegalFooter';
 import DemoVideoModal from '@/components/DemoVideoModal';
 import GigWonPopup from '@/components/GigWonPopup';
 import BlackFridayPortada from '@/components/BlackFridayPortada';
-import OfertaPremium from '@/components/OfertaPremium';
+import { PlanesPortada, PreguntasPortada, CierrePortada } from '@/components/portada/CierrePortada';
 import BarraDirecto from '@/components/directo/BarraDirecto';
 import { useDirectoAhora } from '@/hooks/useDirectoAhora';
 import { useEspectadoresDirecto } from '@/hooks/useEspectadoresDirecto';
@@ -426,47 +425,6 @@ const FAQ_ITEMS = [
   { q: '¿Qué significa que un perfil está verificado?', a: 'Antes de publicar un perfil, el equipo de XPEAK comprueba a mano que su Instagram es real, está activo y es de quien dice ser, que la ficha muestra trabajos reales en eventos y habla con el profesional por el chat de XPEAK. Los criterios completos están en xpeak.es/como-funciona. La verificación no sustituye a que el organizador confirme referencias, disponibilidad, precio y condiciones para su evento.', enlace: { href: '/como-funciona#verificacion', texto: 'Ver los criterios de verificación' } },
   { q: '¿Puedo cancelar mi suscripción?', a: 'Las condiciones dependen del plan contratado. Revisa el apartado «Plan» de tu perfil para consultar el ciclo de facturación, la fecha efectiva de cancelación y el acceso que conservarás; si necesitas ayuda, contacta con soporte antes de renovar.' },
 ];
-
-
-
-const FaqSection = () => {
-  return (
-    <section className="max-w-[800px] mx-auto px-6 md:px-8 pb-16 md:pb-24">
-      <FadeIn className="text-center mb-10">
-        <p className="text-[0.75rem] font-bold uppercase tracking-[0.25em] mb-4" style={{ color: '#7A5800' }}>Preguntas frecuentes</p>
-        <h2 className="text-3xl md:text-4xl font-black tracking-tight font-display">
-          Todo lo que necesitas <span className="text-gradient">saber</span>
-        </h2>
-      </FadeIn>
-      <div className="flex flex-col gap-2">
-        {FAQ_ITEMS.map((item, i) => (
-          <FadeIn key={i} delay={i * 0.04}>
-            <details
-              key={item.q}
-              className="group glass-panel overflow-hidden transition-all"
-              style={{ background: '#FFFFFF', border: '1px solid rgba(0,0,0,0.08)', boxShadow: '0 1px 6px rgba(0,0,0,0.05)' }}
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 gap-3 [&::-webkit-details-marker]:hidden">
-                <span className="text-sm font-bold leading-snug text-[#333] group-open:text-[#8B6A00]">
-                  {item.q}
-                </span>
-                <span className="flex-shrink-0 text-lg font-light leading-none text-[#444] transition-transform group-open:rotate-45" aria-hidden="true">
-                  +
-                </span>
-              </summary>
-              <p className="px-5 pb-5 text-sm leading-relaxed text-[#444]">
-                {item.a}
-                {'enlace' in item && item.enlace && (
-                  <>{' '}<a href={item.enlace.href} className="font-bold underline decoration-dotted underline-offset-4" style={{ color: '#8B6A00' }}>{item.enlace.texto}</a></>
-                )}
-              </p>
-            </details>
-          </FadeIn>
-        ))}
-      </div>
-    </section>
-  );
-};
 
 // Dispara estas dos queries en cuanto este módulo se evalúa (import del
 // chunk lazy), no cuando React monta <Landing> y corre el useEffect —
@@ -1387,83 +1345,10 @@ const Landing = () => {
         </p>
       )}
 
-      {/* ─ Planes para profesionales (solo con cobros activos, igual que /precios) ─ */}
-      {cobrosActivos() && (() => {
-        const eur = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
-        const plan = (id: 'starter' | 'business') => subscriptionPlans.find(p => p.id === id)!;
-        const tarjetas = [
-          { nombre: 'Profesional', precio: eur(plan('starter').monthlyPrice), nota: 'al mes, IVA incluido', destacado: false },
-          { nombre: 'Premium', precio: eur(plan('business').monthlyPrice), nota: 'al mes, IVA incluido', destacado: true },
-        ];
-        return (
-          <section id="planes" className="max-w-[1000px] mx-auto px-6 md:px-8 pb-16 md:pb-20" style={{ scrollMarginTop: 80 }}>
-            <FadeIn>
-              <div className="text-center mb-8">
-                <p className="uppercase tracking-[0.3em] text-xs font-semibold mb-3" style={{ color: '#8b6a00' }}>Para DJs, fotógrafos, camareros y staff</p>
-                <h2 className="text-2xl md:text-4xl font-black tracking-tight font-display" style={{ color: '#111' }}>Planes para profesionales</h2>
-                <p className="mt-3 max-w-[600px] mx-auto text-sm leading-relaxed" style={{ color: 'rgba(0,0,0,0.65)' }}>
-                  Sin permanencia. Y si traes a otros profesionales, tu cuota baja un 10 % con un amigo y hasta un 20 % con dos.
-                </p>
-              </div>
-            </FadeIn>
-            {/* La misma oferta que en /precios y /para-djs; desaparece sola al acabar el plazo. */}
-            <OfertaPremium className="max-w-[640px] mx-auto mb-6 [&_h3]:text-xl md:[&_h3]:text-3xl" onElegir={() => navigate('/auth?mode=register&role=profesional')} />
-            <div className="grid grid-cols-1 sm:grid-cols-2 max-w-[640px] mx-auto gap-4">
-              {tarjetas.map(t => (
-                <div key={t.nombre} className="rounded-2xl p-6 text-center"
-                  style={{ background: t.destacado ? '#fff8e1' : '#fff', border: t.destacado ? '1.5px solid #D4AF37' : '1px solid rgba(0,0,0,0.08)', boxShadow: '0 2px 12px rgba(0,0,0,0.05)' }}>
-                  <p className="text-sm font-black uppercase tracking-widest" style={{ color: '#8b6a00' }}>{t.nombre}</p>
-                  <p className="mt-2 text-3xl font-black font-display" style={{ color: '#111' }}>{t.precio}</p>
-                  <p className="mt-1 text-xs" style={{ color: 'rgba(0,0,0,0.6)' }}>{t.nota}</p>
-                </div>
-              ))}
-            </div>
-            <p className="text-center mt-6">
-              <a href="/precios" className="inline-block py-3 px-2 text-sm font-bold underline decoration-dotted underline-offset-4" style={{ color: '#333' }}>
-                Ver qué incluye cada plan →
-              </a>
-            </p>
-          </section>
-        );
-      })()}
-
-      {/* ─ FAQ ─ */}
-      <div id="faq" style={{ scrollMarginTop: 80 }}><FaqSection /></div>
-
-      {/* ─ CTA final limpio ─ */}
-      <FadeIn>
-        <div className="max-w-[1200px] mx-auto px-6 md:px-8 py-16 md:py-20 text-center">
-          <p className="text-[0.75rem] font-bold uppercase tracking-[0.25em] mb-4" style={{ color: '#D4AF37' }}>
-            Sé de los primeros en publicarte
-          </p>
-          <h2 className="text-2xl md:text-4xl font-black mb-4 tracking-tight font-display" style={{ color: '#111', lineHeight: 1.3, overflow: 'visible', clipPath: 'none', WebkitClipPath: 'none' }}>
-            <span style={{ display: 'block', paddingBottom: '0.05em' }}>Publica tu tarifa.</span>
-            <span style={{ display: 'inline-block', paddingBottom: '0.35em' }}>Recibe bookings.</span>
-          </h2>
-          <p className="text-sm mb-8 max-w-sm mx-auto" style={{ color: '#333' }}>
-            Los organizadores ven tu perfil, tu tarifa y te contactan directamente. Sin intermediarios.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-3">
-            <motion.button
-              whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.98 }}
-              onClick={() => navigate('/auth?mode=register&role=profesional')}
-              className="inline-flex items-center justify-center gap-2 text-sm font-black px-8 py-4 rounded-xl transition-all"
-              style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000', boxShadow: '0 8px 30px rgba(212,175,55,0.25)' }}>
-              <Headphones size={16} /> Soy Profesional
-            </motion.button>
-            <motion.button
-              whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.98 }}
-              onClick={() => navigate('/auth?mode=register&role=empresario')}
-              className="inline-flex items-center justify-center gap-2 text-sm font-black px-8 py-4 rounded-xl transition-all"
-              style={{ background: 'rgba(22,20,18,0.06)', border: '1px solid rgba(22,20,18,0.12)', color: '#333' }}>
-              <Building2 size={16} /> Organizo un Evento
-            </motion.button>
-          </div>
-          <p className="mt-5 text-xs" style={{ color: '#444' }}>
-            Sin tarjeta de crédito
-          </p>
-        </div>
-      </FadeIn>
+      {/* ─ Planes (solo con cobros activos, igual que /precios), preguntas y cierre ─ */}
+      {cobrosActivos() && <PlanesPortada ir={navigate} />}
+      <PreguntasPortada preguntas={FAQ_ITEMS} />
+      <CierrePortada ir={navigate} />
 
       </main>
       <LegalFooter />
