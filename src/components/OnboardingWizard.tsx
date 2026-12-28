@@ -297,6 +297,13 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
   const validRoles = [...ROLES.map(r => r.value), 'empresario'];
   const prefilledRole = validRoles.includes(urlRole) ? urlRole : (validRoles.includes(profile.role ?? '') ? profile.role ?? '' : '');
   const [step, setStep] = useState(0);
+  // El aviso de cookies espera a que el alta termine, igual que en /auth: en el móvil
+  // tapaba «Continuar» (28 dic 2026). Ver .aviso-cookies en index.css. Sin responder
+  // no se carga nada opcional, así que retrasarlo no cambia el consentimiento.
+  useEffect(() => {
+    document.documentElement.dataset.asistente = 'abierto';
+    return () => { delete document.documentElement.dataset.asistente; };
+  }, []);
   const [selectedRole, setSelectedRole] = useState<string>(prefilledRole);
   const [saving, setSaving] = useState(false);
 

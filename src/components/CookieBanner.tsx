@@ -145,7 +145,7 @@ const CookieBanner = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: compacto ? -120 : 120, opacity: 0 }}
           transition={{ type: 'spring', damping: 26, stiffness: 200 }}
-          className={`fixed left-3 right-3 z-[9999] max-w-xl mx-auto ${enPanel
+          className={`aviso-cookies fixed left-3 right-3 z-[9999] max-w-xl mx-auto ${enPanel
             ? 'bottom-[calc(var(--mobile-nav-space)+var(--reproductor-h,0px)+0.5rem)] md:bottom-[max(1rem,calc(var(--sab)+var(--reproductor-h,0px)))]'
             : compacto ? 'top-2' : 'bottom-[max(0.75rem,calc(var(--sab)+var(--reproductor-h,0px)))]'}`}
         >

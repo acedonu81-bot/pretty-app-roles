@@ -807,15 +807,19 @@ const Auth = () => {
               captchaToken,
             },
           });
-        if (error) {
+        // Correo ya registrado: no se creó nada ni se envió ningún enlace. Se
+        // lleva a entrar, con recuperar contraseña a un toque, y no se cuenta
+        // como alta. Con "Confirm email" encendido (como está hoy) Supabase lo dice con
+        // identities vacío; si se apagase, con el error user_already_exists.
+        const correoConCuenta = error
+          ? (error as { code?: string }).code === 'user_already_exists' || /already (been )?registered/i.test(error.message)
+          : !!signUpData?.user && Array.isArray(signUpData.user.identities) && signUpData.user.identities.length === 0;
+        if (error && !correoConCuenta) {
           track('auth_error', { mode: 'register', message: error.message });
           throw error;
         }
-
-        // Correo ya registrado: no se creó nada ni se envió ningún enlace. Se
-        // lleva a entrar, con recuperar contraseña a un toque, y no se cuenta
-        // como alta.
-        if (signUpData?.user && Array.isArray(signUpData.user.identities) && signUpData.user.identities.length === 0) {
+        if (correoConCuenta) {
+          renewCaptcha();
           track('auth_correo_ya_existe', { role: roleParam || 'pending' });
           isRegistering.current = false;
           setFieldError(null);
@@ -1488,7 +1492,7 @@ const Auth = () => {
                           ? 'Entrar'
                           : roleParam === 'empresario'
                             ? 'Empezar a contratar →'
-                            : 'Publicar mi perfil →'}
+                            : 'Crear mi cuenta →'}
                   </button>
                 )}
                 {!isLogin && <AceptacionLegal accion="Al registrarte" />}
