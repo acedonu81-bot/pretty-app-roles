@@ -307,7 +307,8 @@ const BentoCard = ({
         {children && (
           <div className="mb-2 md:mb-3">{children}</div>
         )}
-        <h3 className="text-base leading-tight md:text-xl font-bold text-gradient mb-1">{title}</h3>
+        {/* Dorado claro y no text-gradient: en la portada ese es oscuro (para fondo blanco) y aquí no se leía. */}
+        <h3 className="text-base leading-tight md:text-xl font-bold mb-1" style={{ color: '#FFE9A8', textShadow: '0 1px 10px rgba(0,0,0,0.75)' }}>{title}</h3>
         <p className="hidden md:block text-sm" style={{ color: 'rgba(255,255,255,0.85)' }}>{subtitle}</p>
         <p className="text-xs font-bold mt-1 md:mt-2 tracking-widest uppercase transition-transform duration-300 group-hover:translate-x-1" style={{ color: '#D4AF37' }}>
           <span className="md:hidden">Ver →</span><span className="hidden md:inline">¿Quién hay aquí? →</span>
