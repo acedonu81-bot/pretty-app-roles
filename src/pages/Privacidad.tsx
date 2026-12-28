@@ -22,7 +22,7 @@ const Privacidad = () => {
         <h1 className="text-3xl font-bold mb-2">
           🔐 Política de <span className="text-gradient">Privacidad</span>
         </h1>
-        <p className="text-xs mb-8" style={{ color: '#333' }}>Última actualización: 6 de diciembre de 2026</p>
+        <p className="text-xs mb-8" style={{ color: '#333' }}>Última actualización: 28 de diciembre de 2026</p>
 
         <PrivacidadContent />
       </div>

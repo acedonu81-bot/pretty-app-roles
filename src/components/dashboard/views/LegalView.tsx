@@ -20,8 +20,8 @@ const TITLES: Record<LegalViewProps['document'], string> = {
 // (src/pages/{Privacidad,Terminos,Cookies}.tsx) — eliminar-cuenta y soporte
 // no llevan fecha allí tampoco.
 const LAST_UPDATED: Partial<Record<LegalViewProps['document'], string>> = {
-  privacidad: 'Última actualización: 9 de septiembre de 2026',
-  terminos: 'Última actualización: 9 de septiembre de 2026',
+  privacidad: 'Última actualización: 28 de diciembre de 2026',
+  terminos: 'Última actualización: 28 de diciembre de 2026',
   cookies: 'Última actualización: 9 de septiembre de 2026',
 };
 
