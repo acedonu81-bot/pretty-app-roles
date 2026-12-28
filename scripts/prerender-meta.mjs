@@ -7,6 +7,7 @@
  * Run after `vite build`:  node scripts/prerender-meta.mjs
  */
 import { PAGINAS_REGION } from './city-inventory.mjs';
+import { cabeceraFicha } from './cabecera-ficha.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -1997,14 +1998,17 @@ try {
           // React real (fotoOptimizada, 1200px) — así el navegador empieza
           // a descargarla al parsear el <head>, sin esperar a que cargue el
           // JS ni a que React monte y pida la imagen por su cuenta.
-          preloadImg: p.photo_url ? fotoOptimizadaMeta(p.photo_url, 1200) : null,
-          bodyHtml: `<div style="max-width:720px;margin:0 auto;padding:48px 24px;color:#111">` +
-            `<h1>${escHtml(p.display_name)}</h1>` +
+          // (28 dic 2026) En los DJs la cabecera usa la de 400: la de 1200 se bajaba para nada.
+          preloadImg: p.photo_url ? fotoOptimizadaMeta(p.photo_url, p.role === 'dj' ? 400 : 1200) : null,
+          bodyHtml: `<div style="background:#fff;color:#222">` +
+            // Misma cabecera, tamaños y URL de foto que pinta React: ver cabecera-ficha.mjs.
+            cabeceraFicha({
+              rol: p.role, nombre: p.display_name, zona: p.zone ?? 'España', estilos: Array.isArray(p.genres) ? p.genres.filter(Boolean) : [],
+              especialidad: p.specialty, verificado: p.is_verified, esc: escHtml,
+              foto: ancho => ((p.photo_url ?? '').trim().length > 5 ? fotoOptimizadaMeta(p.photo_url, ancho) : null),
+            }) +
+            `<div class="max-w-6xl mx-auto px-4 sm:px-5 py-6"><div style="max-width:720px">` +
             `<p><strong>${escHtml(roleLabel)}${escHtml(where)}</strong>${p.specialty ? ` · ${escHtml(p.specialty)}` : ''}${p.is_verified ? ' · Perfil verificado' : ''}${antiguedad ? ` · ${escHtml(antiguedad)}` : ''}</p>` +
-            // Misma URL que pide React (fotoOptimizada en src/lib/imagen.ts): así la foto
-            // del HTML inicial es la que se queda y no se descarga dos veces. Es el
-            // LCP de la ficha, de ahí eager + fetchpriority alta.
-            (p.photo_url ? `<img src="${escHtml(fotoOptimizadaMeta(p.photo_url, 1200))}" alt="${escHtml(p.display_name)}" style="width:100%;max-height:70vh;object-fit:cover;object-position:50% 15%;border-radius:12px" loading="eager" fetchpriority="high" />` : '') +
             (p.bio ? `<p>${escHtml(p.bio)}</p>` : '') +
             datosHtml +
             mediosHtml +
@@ -2014,7 +2018,7 @@ try {
             `<p><a href="${categoryLink}">Ver más ${escHtml(roleLabel.toLowerCase())}s${zone ? '' : ' en España'}</a>` +
             (cityLink ? ` · <a href="${cityLink}">${escHtml(roleLabel)} en ${escHtml(zone)}</a>` : '') +
             ` · <a href="https://xpeak.es/directorio/dj">Directorio completo</a></p>` +
-            `</div>`,
+            `</div></div></div>`,
         });
         existingPaths.add(routePath);
         profileCount++;

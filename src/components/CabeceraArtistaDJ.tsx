@@ -47,7 +47,9 @@ const CabeceraArtistaDJ = ({ nombre, foto, banner, zona, estilos, verificado, ac
       <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl min-h-[14rem] sm:min-h-[14.5rem] flex flex-col justify-end"
         style={{ background: 'linear-gradient(120deg,#E3B54F 0%,#B8941E 55%,#8B6A00 100%)' }}>
         {banner && (
-          <img src={fotoOptimizada(banner, 1600)} alt="" aria-hidden="true"
+          // Desenfocada no se nota el tamaño: se reutiliza la de 400 del avatar, que ya viene
+          // en el HTML (scripts/cabecera-ficha.mjs), y no se baja otra de 1600.
+          <img src={fotoOptimizada(banner, bannerEsFoto ? 400 : 1600)} alt="" aria-hidden="true"
             className={`absolute inset-0 w-full h-full object-cover ${bannerEsFoto ? 'scale-110' : ''}`}
             style={bannerEsFoto ? { filter: 'blur(10px) saturate(1.1)' } : undefined} />
         )}

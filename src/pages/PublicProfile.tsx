@@ -1011,7 +1011,7 @@ const PublicProfile = () => {
           {/* Contenido sobre la foto — anclado abajo */}
           <motion.div className="relative z-10 flex flex-col justify-end px-5 md:px-8 pb-8 md:pb-12"
             style={{ minHeight: 'min(80vw, 75vh)' }}
-            initial={fotoPrevia ? false : 'hidden'} animate="show" variants={stagger}>
+            initial={fotoPrevia || window.__SSR_HTML__?.ruta === window.location.pathname ? false : 'hidden'} animate="show" variants={stagger}>
 
             <motion.div variants={fadeUp}>
               <div className="hidden md:block">
