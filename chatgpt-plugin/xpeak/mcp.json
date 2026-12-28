@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "xpeak": {
+      "type": "streamable-http",
+      "url": "https://auth.xpeak.es/functions/v1/mcp-server",
+      "extensions": { "com.openai": { "auth": { "type": "none" } } }
+    }
+  }
+}
