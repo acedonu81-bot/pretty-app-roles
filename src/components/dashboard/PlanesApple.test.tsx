@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 const m = vi.hoisted(() => ({ comprar: vi.fn(), restaurar: vi.fn(), precios: vi.fn(), apple: vi.fn(), web: vi.fn(), toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() } }));
@@ -46,6 +46,22 @@ describe('PlanesApple', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: 'Elegir Profesional' })).not.toBeDisabled());
     expect(m.toast.error).not.toHaveBeenCalled();
     expect(alActivar).not.toHaveBeenCalled();
+  });
+  it('si Apple tarda en abrir su ventana, dice qué hacer; al terminar se quita', async () => {
+    let fin: (r: string) => void = () => {};
+    m.comprar.mockReturnValue(new Promise(r => { fin = r; }));
+    pinta();
+    const boton = await screen.findByRole('button', { name: 'Elegir Profesional' });
+    vi.useFakeTimers();
+    try {
+      fireEvent.click(boton);
+      act(() => { vi.advanceTimersByTime(29000); });
+      expect(screen.queryByText(/Apple está tardando/)).toBeNull();
+      act(() => { vi.advanceTimersByTime(2000); });
+      expect(screen.getByRole('status').textContent).toMatch(/Apple está tardando/);
+      await act(async () => { fin('cancelada'); });
+      expect(screen.queryByText(/Apple está tardando/)).toBeNull();
+    } finally { vi.useRealTimers(); }
   });
   it('quien ya paga en la web no ve botones de compra', async () => {
     m.web.mockResolvedValue({ estado: 'active' });

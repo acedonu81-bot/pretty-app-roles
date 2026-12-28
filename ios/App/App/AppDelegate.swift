@@ -139,6 +139,8 @@ class ComprasPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "gestionar", returnType: CAPPluginReturnPromise)
     ]
     private var escucha: Task<Void, Never>?
+    /// Los planes que ya ha dado Apple al abrir Mi plan, para no volver a pedirlos al comprar.
+    @MainActor private var cargados: [String: Product] = [:]
 
     override func load() {
         // Compras aprobadas más tarde (p. ej. por el banco o por un familiar) y renovaciones.
@@ -172,6 +174,7 @@ class ComprasPlugin: CAPPlugin, CAPBridgedPlugin {
         Task {
             do {
                 let lista = try await Product.products(for: ids)
+                await MainActor.run { for p in lista { self.cargados[p.id] = p } }
                 call.resolve(["productos": lista.map { p in
                     ["id": p.id, "precio": p.displayPrice, "nombre": p.displayName]
                 }])
@@ -189,11 +192,13 @@ class ComprasPlugin: CAPPlugin, CAPBridgedPlugin {
         }
         Task { @MainActor in
             do {
-                guard let producto = try await Product.products(for: [id]).first else {
+                var encontrado = self.cargados[id]
+                if encontrado == nil { encontrado = try await Product.products(for: [id]).first }
+                guard let producto = encontrado else {
                     call.reject("Producto no disponible", "NO_DISPONIBLE")
                     return
                 }
-                switch try await producto.purchase(options: [.appAccountToken(usuario)]) {
+                switch try await self.pagar(producto, [.appAccountToken(usuario)]) {
                 case .success(let resultado):
                     guard case .verified = resultado else {
                         call.reject("Compra sin verificar", "ERROR")
@@ -213,6 +218,20 @@ class ComprasPlugin: CAPPlugin, CAPBridgedPlugin {
                 call.reject(error.localizedDescription, "ERROR", error)
             }
         }
+    }
+
+    /// Hay que decirle a Apple en qué pantalla sale su ventana de pago. Es lo que pide
+    /// para apps UIKit; la versión 14 no lo hacía y la compra se quedaba esperando (28 dic 2026).
+    @MainActor
+    private func pagar(_ producto: Product, _ opciones: Set<Product.PurchaseOption>) async throws -> Product.PurchaseResult {
+        let pantalla = bridge?.viewController
+        if #available(iOS 18.2, *), let pantalla {
+            return try await producto.purchase(confirmIn: pantalla, options: opciones)
+        }
+        if #available(iOS 17.0, *), let escena = pantalla?.view.window?.windowScene {
+            return try await producto.purchase(confirmIn: escena, options: opciones)
+        }
+        return try await producto.purchase(options: opciones)
     }
 
     /// Compras en vigor o sin cerrar que ya conoce el iPhone. No pide contraseña.

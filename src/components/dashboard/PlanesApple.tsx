@@ -24,6 +24,15 @@ const PlanesApple = ({ tier, esFundador, ventajas, alActivar }: Props) => {
   const [pagaEnWeb, setPagaEnWeb] = useState<boolean | null | 'error'>(null);
   const [ciclo, setCiclo] = useState<Ciclo>('mensual');
   const [ocupado, setOcupado] = useState<PlanPago | 'restaurar' | null>(null);
+  const [tarda, setTarda] = useState(false);
+
+  // Apple a veces no llega a contestar: que no se quede en «Un momento…» sin explicación.
+  useEffect(() => {
+    setTarda(false);
+    if (!ocupado) return;
+    const t = setTimeout(() => setTarda(true), 30000);
+    return () => clearTimeout(t);
+  }, [ocupado]);
 
   const cargarPrecios = useCallback(() => {
     setPrecios(null);
@@ -149,6 +158,11 @@ const PlanesApple = ({ tier, esFundador, ventajas, alActivar }: Props) => {
             })}
           </div>
         </>
+      )}
+      {tarda && (
+        <p role="status" className="text-sm mt-5 text-center font-bold" style={{ color: '#5a4716' }}>
+          Apple está tardando en contestar. Si no ves su ventana, cierra la app, ábrela y prueba otra vez.
+        </p>
       )}
       <p className="text-xs leading-relaxed mt-6 text-center" style={{ color: '#6b6454' }}>
         El pago se carga a tu cuenta de Apple. La suscripción se renueva sola por el mismo periodo y precio,
