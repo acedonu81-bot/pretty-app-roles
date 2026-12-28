@@ -229,7 +229,7 @@ function staticUrls(today, indexableCities, cityContentDates) {
 
   // Directorio público — páginas core de producto
   lines.push('\n  <!-- Directorio público -->');
-  const dirSlugs = ['dj','fotografo','staff','azafata','camareros','maquillaje','promotores','catering','grupo-musical','animador','mago','humorista','bailarin','speaker','vestuario','photo-booth','food-truck','disco-movil','wedding-planner','diseno-grafico','tecnico-sonido','alquiler-equipos','djs-emergentes','locales-eventos','navidad'];
+  const dirSlugs = ['dj','fotografo','staff','azafata','camareros','maquillaje','promotores','catering','grupo-musical','animador','mago','humorista','bailarin','speaker','vestuario','photo-booth','food-truck','disco-movil','wedding-planner','diseno-grafico','tecnico-sonido','alquiler-equipos','djs-emergentes','locales-eventos','navidad','limpieza'];
   for (const s of dirSlugs) {
     lines.push(url(`https://xpeak.es/directorio/${s}`, directorioDate, 'daily', '0.9'));
   }
@@ -350,6 +350,7 @@ function staticUrls(today, indexableCities, cityContentDates) {
   lines.push(url('https://xpeak.es/presupuesto-boda', lastCommitDate('src/pages/PresupuestoBoda.tsx'), 'monthly', '0.85'));
   lines.push(url('https://xpeak.es/checklist-evento-empresa', lastCommitDate('src/pages/ChecklistEventoEmpresa.tsx'), 'monthly', '0.82'));
   lines.push(url('https://xpeak.es/organizar-eventos', lastCommitDate('src/pages/OrganizadoresLanding.tsx'), 'weekly', '0.90'));
+  lines.push(url('https://xpeak.es/plantilla-contrato-dj', lastCommitDate('src/pages/PlantillaContratoDJ.tsx'), 'monthly', '0.6'));
   lines.push(url('https://xpeak.es/precios', lastCommitDate('src/pages/Precios.tsx'), 'monthly', '0.7'));
   // Cumpleaños (17 dic 2026): el hub y las páginas de DJ por ocasión de Barcelona.
   lines.push(url('https://xpeak.es/cumpleanos', lastCommitDate('src/pages/CumpleanosHub.tsx'), 'weekly', '0.90'));
