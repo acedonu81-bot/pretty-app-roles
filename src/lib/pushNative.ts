@@ -39,6 +39,15 @@ export const pushNativoActivo = (userId?: string) => !!userId && leerRegistro()?
 export const esAppNativa = () => Capacitor.isNativePlatform();
 
 /**
+ * ¿Puede este aparato usar el plugin de avisos? En Android hace falta Firebase
+ * (google-services.json). Sin él, `register` y `unregister` lanzan en el hilo
+ * nativo y cierran la app de golpe: un try/catch de aquí no lo evita, así que no
+ * se llaman. __FCM_LISTO__ lo pone vite.config.ts al compilar.
+ */
+const avisosDisponibles = () => esAppNativa()
+  && (Capacitor.getPlatform() !== 'android' || (typeof __FCM_LISTO__ !== 'undefined' && __FCM_LISTO__));
+
+/**
  * Registra el dispositivo para push nativo y guarda el token.
  *
  * Devuelve false —sin lanzar— si no es app nativa, si el usuario deniega el
@@ -46,7 +55,7 @@ export const esAppNativa = () => Capacitor.isNativePlatform();
  * una notificación.
  */
 export async function registrarPushNativo(userId: string): Promise<boolean> {
-  if (!esAppNativa() || !userId) return false;
+  if (!avisosDisponibles() || !userId) return false;
 
   try {
     // Import dinámico: en web el plugin no existe y un import estático
@@ -169,7 +178,7 @@ export async function escucharPushNativo(onAbrir?: (ruta: string) => void) {
  * iPhone seguiría aceptando avisos.
  */
 export async function desregistrarPushNativo(): Promise<void> {
-  if (!esAppNativa()) return;
+  if (!avisosDisponibles()) return;
   const guardado = leerRegistro();
   try { localStorage.removeItem(CLAVE_TOKEN); } catch { /* sin almacenamiento */ }
   try {

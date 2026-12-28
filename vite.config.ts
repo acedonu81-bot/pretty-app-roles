@@ -1,11 +1,14 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import { existsSync } from "fs";
 import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode, isSsrBuild }) => ({
   base: "/",
+  // Sin google-services.json, tocar el plugin de avisos cierra la app de Android (src/lib/pushNative.ts).
+  define: { __FCM_LISTO__: JSON.stringify(existsSync(path.resolve(__dirname, "android/app/google-services.json"))) },
   server: {
     host: "::",
     port: 8080,
