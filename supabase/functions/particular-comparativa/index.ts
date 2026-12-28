@@ -153,8 +153,6 @@ async function avisarPorWhatsApp(admin: any, filas: Fila[], convDe: Map<string, 
   ofertas.sort((a, b) => Number(esPrem(b)) - Number(esPrem(a))); // Premium se nombra primero
   const { data: auth } = await admin.auth.admin.getUserById(u);
   if (auth?.user?.user_metadata?.particular !== 'true') return;
-  const url = await firmarAcceso(u, '/dashboard?view=messages');
-  if (!url) return;
 
   // El nombre público sale del perfil, como en el correo.
   const nombres = new Map<string, string>(lista
@@ -164,7 +162,7 @@ async function avisarPorWhatsApp(admin: any, filas: Fila[], convDe: Map<string, 
     user_id: u,
     nombre: (filas[0].requester_name ?? '').trim() || 'Hola',
     resumen: resumenOfertas(ofertas.map(f => nombres.get(f.professional_user_id!) ?? (f.professional_name ?? 'Un profesional').trim())),
-    url,
+    url: tel => firmarAcceso(u, '/dashboard?view=messages', tel),
     desde,
   }, () => escribirOfertasEnChat(admin, u, ofertas, convDe));
 }

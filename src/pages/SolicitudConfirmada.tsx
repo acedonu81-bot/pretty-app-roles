@@ -29,6 +29,7 @@ export default function SolicitudConfirmada() {
   // Solicitud directa desde un perfil (10 dic 2026): solo le llega a esta persona.
   const [profesional, setProfesional] = useState<string | null>(null);
   const [acceso, setAcceso] = useState<string | null>(null);
+  const [claveAnulada, setClaveAnulada] = useState(false);
   const [entrando, setEntrando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fbHecho, setFbHecho] = useState(false);
@@ -52,6 +53,7 @@ export default function SolicitudConfirmada() {
       setYa(r.ya);
       setProfesional(r.profesional);
       setAcceso(tokenDeAcceso(r.acceso));
+      setClaveAnulada(r.claveAnulada);
       setEstado('ok');
       if (!r.ya) (window as any).gtag?.('event', 'generate_lead', { lead_type: 'particular_confirmado' });
     });
@@ -60,6 +62,8 @@ export default function SolicitudConfirmada() {
 
   const irAMensajes = async () => {
     (window as any).gtag?.('event', 'particular_ir_mensajes');
+    // Su contraseña de antes ya no vale: entra con su correo, sin contraseña.
+    if (claveAnulada) { navigate('/auth?acceso=1'); return; }
     // Sin acceso firmado (cuenta que ya existía con contraseña): el panel le pide entrar.
     if (!acceso) { navigate('/dashboard?view=messages'); return; }
     setEntrando(true);
@@ -103,6 +107,11 @@ export default function SolicitudConfirmada() {
                   ? `${profesional} te contestará por Mensajes. Si puedes, quédate pendiente; si no, te avisamos por correo cuando te escriba.`
                   : 'Los profesionales suelen contestar por Mensajes, a veces en pocos minutos. Si puedes, quédate pendiente; si no, te avisamos por correo cuando uno diga que sí.'}
               </p>
+              {claveAnulada && (
+                <p className="text-sm mb-6" style={{ color: '#374151' }}>
+                  Ya tenías cuenta con este correo. Por seguridad, su contraseña ha dejado de valer. Pulsa el botón y te mandamos un enlace para entrar.
+                </p>
+              )}
               {/* 30 nov 2026: Maria (boda Benicàssim) confirmó a las 15:06 y DjPTC
                   le escribió por el chat a las 15:08. "No tienes que hacer nada
                   más" invitaba a cerrar la pestaña justo cuando llega la respuesta. */}

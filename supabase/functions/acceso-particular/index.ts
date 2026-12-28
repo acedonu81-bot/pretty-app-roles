@@ -1,6 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { leerAcceso } from '../_shared/accesoParticular.ts';
+import { accesoVale, leerAcceso } from '../_shared/accesoParticular.ts';
+import { normalizarTelefono } from '../_shared/whatsapp.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -25,6 +26,10 @@ serve(async (req) => {
     const { data: u } = await admin.auth.admin.getUserById(d.u);
     const email = u?.user?.email;
     if (!email || u?.user?.user_metadata?.particular !== 'true') return json({ error: 'El enlace no es válido' }, 400);
+
+    // Ni los mandados a un correo que ya no es el de la cuenta, ni los de WhatsApp cuando ha
+    // aparecido el dueño del correo y ese número no es suyo. La página ofrece entrar con el correo.
+    if (!await accesoVale(admin, d, normalizarTelefono)) return json({ error: 'El enlace ha caducado' }, 400);
 
     const enlace = await admin.auth.admin.generateLink({ type: 'magiclink', email, options: { redirectTo: `https://xpeak.es${d.d}` } });
     const url = enlace.data?.properties?.action_link;
