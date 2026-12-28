@@ -294,6 +294,26 @@ try {
 }
 console.log(`  → ${socialEvents.length} rutas de evento añadidas al prerender de contenido`);
 
+// Tablón /novedades: su lista también sale de Supabase. Mismas columnas que pide
+// Novedades.tsx. Si falla no aborta: se queda la lista sencilla de prerender-meta.mjs.
+let novedades = [];
+try {
+  const env = loadEnv();
+  const supabaseUrl = env.SUPABASE_URL || env.VITE_SUPABASE_URL;
+  const anonKey = env.SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  if (supabaseUrl && anonKey) {
+    const res = await fetch(
+      `${supabaseUrl}/rest/v1/comunicados?select=id,titulo,cuerpo,imagen_url,video_url,cta_texto,cta_url,categoria,tipo,fijado,created_at,comentarios_on,encuesta_pregunta,encuesta_opciones,encuesta_cierra_at&publico=eq.true&order=created_at.desc&limit=200`,
+      { headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` }, signal: AbortSignal.timeout(15000) }
+    );
+    if (res.ok) novedades = await res.json();
+    else console.warn('  ⚠ No se pudieron cargar las novedades para el prerender:', res.status);
+  }
+} catch (e) {
+  console.warn('  ⚠ Prerender de /novedades omitido:', e.message);
+}
+console.log(`  → ${novedades.length} novedades para el tablón /novedades`);
+
 // Shims mínimos de navegador para componentes que los tocan durante el render
 const memStorage = () => {
   const s = new Map();
@@ -322,6 +342,8 @@ for (const { routePath, file, routePattern, roleSlug: occRoleSlug } of routes) {
     ? path.join(DIST, 'index.html')
     : path.join(DIST, routePath.slice(1), 'index.html');
   if (!fs.existsSync(htmlFile)) { missing++; continue; }
+  // Sin la lista el componente pinta una caja vacía y borraría la de prerender-meta.mjs.
+  if (routePath === '/novedades' && !novedades.length) continue;
   try {
     let preloadedProfiles;
     let preloadedSocialEvent;
@@ -380,7 +402,8 @@ for (const { routePath, file, routePattern, roleSlug: occRoleSlug } of routes) {
       const organizer = found ? allProfiles.find(p => p.user_id === found.event.user_id) : null;
       preloadedSocialEvent = found ? { ...found.event, organizer_name: organizer?.display_name ?? null } : null;
     }
-    const { html, headScripts } = await renderPage(file, routePath, routePattern, preloadedProfiles, preloadedSocialEvent, preloadedDirectorio);
+    const { html, headScripts } = await renderPage(file, routePath, routePattern, preloadedProfiles, preloadedSocialEvent, preloadedDirectorio,
+      routePath === '/novedades' ? novedades : undefined);
     let doc = fs.readFileSync(htmlFile, 'utf8');
     // Sustituye el shell vacío (incluido el texto oculto legacy) por contenido real
     doc = doc.replace(/<div id="root">[\s\S]*?<\/div>\s*(?=<\/body>|\n\s*<\/body>)/, `<div id="root">${html}</div>\n  `);
@@ -423,6 +446,10 @@ for (const { routePath, file, routePattern, roleSlug: occRoleSlug } of routes) {
         ...(preloadedProfiles.region ? { region: preloadedProfiles.region.map(corta) } : {}) };
       const json = JSON.stringify(datos).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
       doc = doc.replace('</head>', () => `  <script>window.__DATOS_PAGINA__=${json}</script>\n  </head>`);
+    }
+    if (routePath === '/novedades') {
+      const json = JSON.stringify(novedades).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+      doc = doc.replace('</head>', () => `  <script>window.__NOVEDADES__=${json}</script>\n  </head>`);
     }
     // Una página ciudad×categoría sin profesionales renderiza "Aún no hay":
     // es thin content y no debe indexarse. index.html trae un robots global
