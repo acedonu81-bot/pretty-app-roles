@@ -34,6 +34,7 @@ import { useSetFichas } from '@/hooks/useSetFichas';
 import { useSetOndas } from '@/hooks/useSetOndas';
 import ProductionLink from '@/components/ProductionLink';
 import { profiles, toSlug } from '@/data/profiles';
+import { elegirFichaPorSlug } from '@/lib/elegirFicha';
 import { useAuth } from '@/hooks/useAuth';
 import { useScarcitySignal } from '@/hooks/useScarcitySignal';
 import PublicContactModal from '@/components/PublicContactModal';
@@ -337,8 +338,7 @@ const PublicProfile = () => {
             // matchea "Mar~I\u00f1a" porque \u00f1\u2260n para SQL) \u2014 comparamos en JS con
             // la misma normalizaci\u00f3n que genera el slug (toSlug), fiable
             // para cualquier car\u00e1cter no-ASCII del nombre real.
-            const match = (data ?? []).find(p => toSlug(p.display_name ?? '') === slug);
-            return { data: match ?? null, error };
+            return { data: elegirFichaPorSlug(data ?? [], slug), error };
           });
 
     (query as Promise<{ data: SupabaseProfile | null; error: unknown }>)

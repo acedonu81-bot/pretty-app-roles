@@ -8,12 +8,9 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { hasInventory, contentDate, extractObjectLiteral, profileHasRole, PAGINAS_REGION, djsDeRegion, djsDePagina, regionIndexable } from './city-inventory.mjs';
+import { fichaAbierta } from './ficha-abierta.mjs';
 
 const ventanas = JSON.parse(fs.readFileSync(new URL('../src/config/ventanasPrueba.json', import.meta.url), 'utf8'));
-
-// Copia de PHOTO_GATE_EXCEPTIONS (src/lib/constants.ts): perfiles sin foto que se publican igual.
-const PHOTO_GATE_EXCEPTIONS = [];
-const passesPhotoGate = p => !!p.photo_url || PHOTO_GATE_EXCEPTIONS.includes(p.user_id);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -91,7 +88,7 @@ async function fetchProfiles(supabaseUrl, anonKey) {
   }
   if (!res.ok) abortarPorSupabase('profiles', `HTTP ${res.status}`);
   const rows = await res.json();
-  const visibles = rows.filter(p => passesPhotoGate(p));
+  const visibles = rows.filter(fichaAbierta);
   // Responder 200 con una lista vacía también es anómalo: hay 40+ perfiles
   // reales publicados. Si algún día no quedara ninguno de verdad, este guard
   // salta y se quita a mano, que es justo la revisión que uno querría.

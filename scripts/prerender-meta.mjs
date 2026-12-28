@@ -8,6 +8,7 @@
  */
 import { PAGINAS_REGION } from './city-inventory.mjs';
 import { cabeceraFicha } from './cabecera-ficha.mjs';
+import { fichaAbierta, abiertasPrimero } from './ficha-abierta.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -1581,6 +1582,9 @@ for (const [slug, p] of Object.entries(PAGINAS_REGION)) {
 }
 
 const existingPaths = new Set(ROUTES.map(r => r.path));
+// Hasta aquí las únicas /p/ de ROUTES son los perfiles de ejemplo (Luna Deep, Marcos Ríos…):
+// no son personas reales, así que no van a Google (28 dic 2026).
+for (const r of ROUTES) if (r.path.startsWith('/p/')) r.noindex = true;
 let generated = 0;
 
 // Páginas de categoría genérica sin ciudad (/contratar-humorista, etc.)
@@ -1846,9 +1850,10 @@ try {
       process.exit(1);
     }
     {
-      const profiles = await res.json();
+      const profiles = abiertasPrimero(await res.json());
       const usedSlugs = new Set();
       let profileCount = 0;
+      let cerradas = 0;
       for (const p of profiles) {
         if (!p.user_id || p.user_id.startsWith('11111111-')) continue;
         // Perfiles a medio completar (display_name null, ej. registro OAuth
@@ -1993,6 +1998,7 @@ try {
           ogTitle: `${p.display_name} · ${roleLabel}${where}`,
           ogDesc: desc.slice(0, 200),
           ogType: 'profile',
+          noindex: !fichaAbierta(p),
           jsonLd: personSchema,
           // LCP de la ficha. La misma URL que pide después el componente
           // React real (fotoOptimizada, 1200px) — así el navegador empieza
@@ -2022,8 +2028,9 @@ try {
         });
         existingPaths.add(routePath);
         profileCount++;
+        if (!fichaAbierta(p)) cerradas++;
       }
-      console.log(`  → ${profileCount} perfiles reales con meta tags únicos`);
+      console.log(`  → ${profileCount} perfiles reales con meta tags únicos (${cerradas} sin foto u oficio, cerrados a Google)`);
     }
   } else {
     console.warn('  ⚠ Sin credenciales Supabase en .env: se omite el prerender de /p/');
@@ -2242,6 +2249,7 @@ for (const route of ROUTES) {
   html = replaceTitle(html, route.title);
   html = replaceMeta(html, 'name', 'description', route.desc);
   html = replaceCanonical(html, url);
+  if (route.noindex) html = replaceMeta(html, 'name', 'robots', 'noindex, follow');
   html = replaceOgProp(html, 'og:title', route.ogTitle);
   html = replaceOgProp(html, 'og:description', route.ogDesc);
   html = replaceOgProp(html, 'og:url', url);
