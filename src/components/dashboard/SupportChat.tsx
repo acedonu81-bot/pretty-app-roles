@@ -81,7 +81,7 @@ const KB: KBEntry[] = [
   {
     id: 'register',
     patterns: [/registr|crear cuenta|cuenta nueva|sign up|cómo me uno|como me uno|acceder|login|iniciar sesión|contraseña olvidada|password|recuperar.*cuenta/i],
-    answer: 'Para crear tu cuenta en XPEAK:\n\n1. Ve a la pantalla de inicio → **"Entrar"**\n2. Regístrate con **email + contraseña** o con **Google** (un clic)\n3. Elige tu **rol profesional** (DJ, Staff, Makeup, Media…)\n4. Confirma tu email si es por correo\n\n**Si no puedes entrar:**\n• Contraseña incorrecta → usa **"¿Olvidaste tu contraseña?"** en el login\n• No recibes el email → revisa la carpeta de spam\n• Cuenta bloqueada → escribe a info@xpeak.site\n\nNo hay verificación manual al registrarse: accedes al instante.',
+    answer: 'Para crear tu cuenta en XPEAK:\n\n1. Ve a la pantalla de inicio → **"Entrar"**\n2. Regístrate con **email + contraseña** o con **Google** (un clic)\n3. Elige tu **rol profesional** (DJ, Staff, Makeup, Media…)\n\n**Si no puedes entrar:**\n• Contraseña incorrecta → usa **"¿Olvidaste tu contraseña?"** en el login\n• No te llega el email para cambiarla → revisa la carpeta de spam\n• Cuenta bloqueada → escribe a info@xpeak.site\n\nNo hay verificación manual al registrarse: accedes al instante.',
     followUps: ['¿Cómo completo mi perfil?', '¿Puedo cambiar mi rol después?'],
   },
 
