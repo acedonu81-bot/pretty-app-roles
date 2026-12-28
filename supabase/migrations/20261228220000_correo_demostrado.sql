@@ -132,6 +132,12 @@ begin
          where p.user_id = p_user and p.phone is not null
         on conflict (user_id) do nothing;
       end if;
+    else
+      -- El número se queda, pero como heredado. Esa fecha la puede escribir quien estuviera
+      -- dentro: con una futura, su enlace de WhatsApp pasaría por puesto por el dueño.
+      update public.alert_preferences a
+         set whatsapp_optin_at = least(a.whatsapp_optin_at, now() - interval '1 second')
+       where a.user_id = p_user and a.whatsapp_optin_at is not null;
     end if;
 
     insert into public.correos_demostrados as x (user_id, email, via, sesiones_cerradas_at)

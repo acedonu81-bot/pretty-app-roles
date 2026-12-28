@@ -126,12 +126,15 @@ BEGIN
   ASSERT public.acceso_sin_correo_vale(u, now()), '4: sin dueño a la vista, el enlace de WhatsApp vale (como hoy)';
   s1 := pg_temp.entrar(u, 'otp');
   ASSERT NOT pg_temp.demostrada(u), '4: el enlace de WhatsApp ha demostrado el correo';
+  -- Y dentro se pone una fecha futura, para que su número parezca posterior a la dueña.
+  UPDATE public.alert_preferences SET whatsapp_optin_at = now() + interval '1 minute' WHERE user_id = u;
   -- La dueña entra con Google: conserva el WhatsApp del formulario, pero sus enlaces ya no abren.
   PERFORM pg_temp.con_google(u, 'victima4@example.invalid');
   s2 := pg_temp.entrar(u, 'oauth');
   ASSERT NOT pg_temp.abierta(s1), '4: sigue abierta la sesión de WhatsApp';
   ASSERT (SELECT whatsapp_activo FROM public.alert_preferences WHERE user_id = u), '4: la clienta del formulario ha perdido su WhatsApp';
   ASSERT NOT public.acceso_sin_correo_vale(u, now()), '4: el enlace de WhatsApp heredado sigue abriendo';
+  ASSERT NOT public.acceso_sin_correo_vale(u, now() + interval '1 hour'), '4: con una fecha futura, su enlace sigue abriendo';
   ASSERT NOT EXISTS (SELECT 1 FROM public.notifications WHERE user_id = u AND type = 'seguridad'), '4: aviso de una contraseña que nadie puso';
   -- Y si confirma otra solicitud, el número heredado se va.
   r := public.demostrar_correo(u, 'formulario');
