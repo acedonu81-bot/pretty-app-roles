@@ -221,10 +221,12 @@ export const OCCASIONS: Record<string, OccasionInfo> = {
 // 'alquiler-equipos' NO va aquí: las plantillas de arriba hablan de personas
 // ("¿Los ${rol} están verificados?", "acertar con el ${rol}") y con un
 // servicio de alquiler el texto sale roto. Lo cubren su landing y las de ciudad.
+// Cada combinación necesita su <Route> en App.tsx: de aquí salen también el sitemap y los
+// enlaces entre páginas (src/test/rutasOcasion.test.ts lo comprueba).
 export const ROLES_POR_OCASION: Record<string, string[]> = {
-  boda: ['dj', 'fotografo', 'catering', 'food-truck', 'camareros', 'grupo-musical', 'disco-movil', 'animador', 'tecnico-sonido', 'locales-eventos'],
+  boda: ['dj', 'fotografo', 'catering', 'food-truck', 'camareros', 'grupo-musical', 'disco-movil', 'animador', 'locales-eventos'],
   cumpleanos: ['dj', 'fotografo', 'catering', 'food-truck', 'animador', 'mago', 'disco-movil'],
-  'evento-empresa': ['dj', 'fotografo', 'catering', 'food-truck', 'camareros', 'speaker', 'tecnico-sonido', 'locales-eventos'],
+  'evento-empresa': ['dj', 'fotografo', 'catering', 'food-truck', 'camareros', 'speaker', 'locales-eventos'],
   comunion: ['fotografo', 'catering', 'food-truck', 'animador', 'mago', 'dj', 'disco-movil'],
   'fiesta-privada': ['dj', 'fotografo', 'catering', 'food-truck', 'camareros', 'animador', 'locales-eventos', 'disco-movil'],
 };
