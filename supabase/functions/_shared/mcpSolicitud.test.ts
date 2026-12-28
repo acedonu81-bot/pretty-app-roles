@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import { origenIA, paraLog, prepararSolicitud, ROLES_REPARTIBLES, textoSolicitud } from './mcpSolicitud';
+import { CORREO_REVISION, esRevision, origenIA, paraLog, prepararSolicitud, ROLES_REPARTIBLES, TEXTO_REVISION, textoSolicitud } from './mcpSolicitud';
 
 const DJ_ID = '9c94a53b-0532-45ac-af69-488329a5d73f';
 const base = {
@@ -120,5 +120,22 @@ describe('origenIA', () => {
     expect(origenIA('openai-mcp/1.0.0')).toBe('ia|chatgpt');
     expect(origenIA('Claude-User')).toBe('ia|claude');
     expect(origenIA(null)).toBe('ia|otra');
+  });
+});
+
+describe('esRevision', () => {
+  it('reconoce el correo de revisión aunque llegue con espacios o mayúsculas', () => {
+    expect(esRevision(CORREO_REVISION)).toBe(true);
+    expect(esRevision(`  ${CORREO_REVISION.toUpperCase()} `)).toBe(true);
+  });
+
+  it('ningún otro correo cuenta como revisión: esas solicitudes sí se envían', () => {
+    for (const otro of ['marta@example.com', `x${CORREO_REVISION}`, `${CORREO_REVISION}.es`, CORREO_REVISION.replace('@', '+1@'), '', null, undefined, 7]) {
+      expect(esRevision(otro)).toBe(false);
+    }
+  });
+
+  it('el texto dice que no se ha avisado a nadie', () => {
+    expect(TEXTO_REVISION).toMatch(/no se ha (enviado|avisado) a ningún profesional/);
   });
 });

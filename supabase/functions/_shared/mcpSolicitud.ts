@@ -67,6 +67,14 @@ export function textoSolicitud(status: number, r: Record<string, unknown> | null
   return bien(`Solicitud enviada a ${n} ${n === 1 ? 'profesional' : 'profesionales'} de la zona.${despues}`);
 }
 
+// Las tiendas de plugins (ChatGPT) prueban la app con casos escritos por nosotros.
+// Con este correo la solicitud se comprueba igual, pero no sale: así una revisión
+// no avisa a profesionales reales. Se dice tal cual en la respuesta y en los casos.
+export const CORREO_REVISION = 'revision@xpeak.es';
+export const TEXTO_REVISION = 'Datos completos y correctos. Este es el correo de revisión de XPEAK, así que es una comprobación: no se ha avisado a ningún profesional. Con el correo de un usuario, la solicitud sale de verdad y las respuestas y los precios le llegan por correo. No hay nada reservado ni pagado.';
+export const esRevision = (correo: unknown): boolean =>
+  typeof correo === 'string' && correo.trim().toLowerCase() === CORREO_REVISION;
+
 const DATOS_PERSONALES = ['nombre_solicitante', 'contacto_solicitante', 'descripcion', 'professional_name'];
 
 /** Registro de uso: qué se busca, sin quién lo pide. */

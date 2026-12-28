@@ -4,7 +4,7 @@ import { coordenadas } from '../_shared/coordenadas.ts';
 import { elegirParaBusqueda, esTodaEspana } from '../_shared/mcpBusqueda.ts';
 import { claveLugar } from '../_shared/repartoCercania.ts';
 import { responderProtocolo } from '../_shared/mcpProtocolo.ts';
-import { origenIA, paraLog, prepararSolicitud, ROLES_REPARTIBLES, textoSolicitud } from '../_shared/mcpSolicitud.ts';
+import { esRevision, origenIA, paraLog, prepararSolicitud, ROLES_REPARTIBLES, TEXTO_REVISION, textoSolicitud } from '../_shared/mcpSolicitud.ts';
 import { ESTILOS_VALIDOS } from '../_shared/musicaSolicitud.ts';
 import { textoSeguro } from '../_shared/textoSeguro.ts';
 
@@ -374,6 +374,16 @@ async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: st
     }
   }
 
+  // Con el correo de revisión no sale nada: ni solicitud, ni cuenta, ni correos.
+  if (esRevision(pedido.body.email)) {
+    await logQuery({
+      session_id: sessionId, action: 'solicitar_presupuesto_revision',
+      role_requested: typeof args.rol === 'string' ? args.rol.slice(0, 40) : undefined,
+      city_requested: pedido.body.location.slice(0, 80), raw_params: args,
+    });
+    return { content: [{ type: 'text', text: TEXTO_REVISION }], isError: false };
+  }
+
   const res = await fetch(`${SUPABASE_URL}/functions/v1/particular-solicitud`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SERVICE_ROLE_KEY}` },
@@ -553,7 +563,8 @@ serve(async (req) => {
             ? (await isRateLimited(email, 'mcp-solicitar-voz-email'))
               || (await isRateLimited('global', 'mcp-solicitar-voz-global'))
             : (await isRateLimited(ip, 'mcp-solicitar', MCP_RATE_LIMIT_MAX_IP))
-              || (await isRateLimited(email, 'mcp-solicitar-email'));
+              // El de revisión no manda nada y lo comparten todos los revisores.
+              || (!esRevision(email) && await isRateLimited(email, 'mcp-solicitar-email'));
           if (limitado) {
             return respond({ content: [{ type: 'text', text: 'Se ha alcanzado el límite de solicitudes recientes. Espera unos minutos antes de volver a intentarlo.' }], isError: true });
           }
