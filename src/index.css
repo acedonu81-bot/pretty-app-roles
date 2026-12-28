@@ -898,3 +898,7 @@ html.app-instalada .clay-tab-alerta {
   .dj-portada { animation: dj-portada-entra 0.7s cubic-bezier(.22,.9,.25,1) backwards; }
 }
 @keyframes dj-portada-entra { from { opacity: 0; transform: translateX(90px) rotate(3deg); } }
+
+/* Alta a medias (28 dic 2026): el aviso de cookies sale al cerrar el asistente,
+   porque en el móvil tapaba su botón. Lo marca OnboardingWizard. */
+html[data-asistente] .aviso-cookies { display: none; }
