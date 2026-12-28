@@ -153,7 +153,7 @@ async function avisarPorWhatsApp(admin: any, filas: Fila[], convDe: Map<string, 
   ofertas.sort((a, b) => Number(esPrem(b)) - Number(esPrem(a))); // Premium se nombra primero
   const { data: auth } = await admin.auth.admin.getUserById(u);
   if (auth?.user?.user_metadata?.particular !== 'true') return;
-  const url = await firmarAcceso(u, '/dashboard?view=messages');
+  const url = await firmarAcceso(u, '/dashboard?view=messages', 'w'); // va por WhatsApp, no a su correo
   if (!url) return;
 
   // El nombre público sale del perfil, como en el correo.

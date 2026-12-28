@@ -20,15 +20,17 @@ const clave = async () => {
   return crypto.subtle.importKey('raw', derivada, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
 };
 
-export interface DatosAcceso { u: string; d: string; iat: number }
+// c: por dónde se manda. 'e' solo a su correo; 'w' por WhatsApp, a un teléfono que puso quien
+// rellenó el formulario (28 dic 2026). Sin c: firmado antes de distinguirlos, cuenta como 'w'.
+export interface DatosAcceso { u: string; d: string; iat: number; c?: 'e' | 'w' }
 
 // Solo rutas del panel, sin escapar de xpeak.es.
 const DESTINO = /^\/dashboard(\?[A-Za-z0-9=&%._~!'()*-]*)?$/;
 export const destinoValido = (d: string) => DESTINO.test(d);
 
-export async function firmarAcceso(userId: string, destino: string): Promise<string | null> {
+export async function firmarAcceso(userId: string, destino: string, canal: 'e' | 'w' = 'e'): Promise<string | null> {
   if (!destinoValido(destino)) return null;
-  const datos = enc.encode(JSON.stringify({ u: userId, d: destino, iat: Date.now() } satisfies DatosAcceso));
+  const datos = enc.encode(JSON.stringify({ u: userId, d: destino, iat: Date.now(), c: canal } satisfies DatosAcceso));
   const firma = new Uint8Array(await crypto.subtle.sign('HMAC', await clave(), datos));
   return `https://xpeak.es/acceso?t=${b64url(datos)}.${b64url(firma)}`;
 }

@@ -6,7 +6,8 @@
 
 export type ResultadoConfirmar =
   // profesional: nombre del único destinatario de una solicitud directa (10 dic 2026).
-  | { estado: 'ok'; enviadas: number | null; servicio: string | null; acceso: string | null; ya: boolean; profesional: string | null }
+  // claveAnulada: ya tenía cuenta con contraseña y ha dejado de valer (28 dic 2026).
+  | { estado: 'ok'; enviadas: number | null; servicio: string | null; acceso: string | null; ya: boolean; profesional: string | null; claveAnulada: boolean }
   | { estado: 'error'; motivo: string | null }
   // Fallo de red o del servidor: se puede volver a pedir. Si el reparto sí se hizo,
   // la función lo detecta ("ya") y no reparte dos veces.
@@ -25,6 +26,7 @@ export function leerRespuestaConfirmar(status: number, cuerpo: unknown): Resulta
       acceso: typeof o.acceso === 'string' ? o.acceso : null,
       ya: o.ya === true,
       profesional: typeof o.profesional === 'string' && o.profesional.trim() ? o.profesional.trim().slice(0, 60) : null,
+      claveAnulada: o.clave_anulada === true,
     };
   }
   if (status >= 400 && status < 500) return { estado: 'error', motivo };
