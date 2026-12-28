@@ -25,6 +25,7 @@ import EventCartWidget from "./components/EventCartWidget";
 import { logPageView, logPwaInstalled, logPwaSessionIfStandalone } from "@/lib/track";
 import { NativeRootRedirect, useNativeGuardedPath } from "./lib/nativeEntry";
 import { isNative } from "./lib/capacitor";
+import { EnlacesApp } from "./components/EnlacesApp";
 import PermisoIA from "./components/PermisoIA";
 import { ventanaActiva } from "./config/ventanasPrueba";
 
@@ -485,6 +486,7 @@ const App = () => (
         <RastreadorDeRutas />
         <Suspense fallback={null}><ViajeFicha /></Suspense>
         {/* En la app no: iOS la cierra de golpe si se pide el micrófono sin declararlo. */}
+        {isNative && <EnlacesApp />}
         {isNative ? <PermisoIA /> : <Suspense fallback={null}><AgenteVoz /></Suspense>}
         <BlogTablaEnlaces />
         {halloweenActivo() && <Suspense fallback={null}><GuirnaldaLuces /></Suspense>}
