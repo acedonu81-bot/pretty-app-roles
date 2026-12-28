@@ -4,6 +4,7 @@
 import type { ReactNode } from 'react';
 import { BadgeCheck, BarChart3, Building2, Crown, Headphones, MessageCircle, Star } from 'lucide-react';
 import OfertaPremium from '@/components/OfertaPremium';
+import { Foto, Lateral } from '@/components/portada/Laterales';
 import { subscriptionPlans } from '@/lib/subscriptions';
 
 export type Pregunta = { q: string; a: string; enlace?: { href: string; texto: string } };
@@ -22,15 +23,7 @@ const Titulo = ({ children }: { children: ReactNode }) => (
   <h2 className="text-2xl md:text-4xl font-black tracking-tight font-display" style={{ color: '#111', lineHeight: 1.15 }}>{children}</h2>
 );
 
-/* ── Laterales (solo adorno: aria-hidden, no se pueden pulsar) ── */
-// El ancho del lateral es lo que deja libre la columna central, así nada se mete debajo de ella.
-const Lateral = ({ lado, columna, children }: { lado: 'izq' | 'der'; columna: number; children: ReactNode }) => (
-  <div aria-hidden="true" className={`pointer-events-none hidden xl:flex absolute inset-y-0 flex-col items-center justify-center gap-10 ${lado === 'izq' ? 'left-0' : 'right-0'}`}
-    style={{ width: `calc(50% - ${columna / 2}px)` }}>
-    {children}
-  </div>
-);
-
+/* ── Tarjetas que flotan a los lados de los planes ── */
 const Pieza = ({ giro, dx = 0, retraso = 0, premium = false, children }: { giro: number; dx?: number; retraso?: number; premium?: boolean; children: ReactNode }) => (
   <div className="w-[232px] 2xl:w-[260px]" style={{ transform: `translateX(${dx}%) rotate(${giro}deg)` }}>
     <div className="lateral-flota relative rounded-2xl p-4" style={{ background: '#fff', border: '1px solid rgba(212,175,55,0.45)', boxShadow: '0 22px 44px -20px rgba(90,65,0,0.45)', animationDelay: `${retraso}s` }}>
@@ -49,13 +42,6 @@ const Ventaja = ({ Icono, color, titulo, texto }: { Icono: typeof Star; color: s
       <p className="text-sm font-black" style={{ color: '#111' }}>{titulo}</p>
       <p className="mt-0.5 text-xs leading-snug" style={{ color: '#4b5563' }}>{texto}</p>
     </div>
-  </div>
-);
-
-const Foto = ({ src, ancho, alto, giro, retraso = 0 }: { src: string; ancho: number; alto: number; giro: number; retraso?: number }) => (
-  <div style={{ width: ancho, height: alto, maxWidth: '82%', transform: `rotate(${giro}deg)` }}>
-    <img src={src} alt="" width={ancho} height={alto} loading="lazy" decoding="async" className="lateral-flota w-full h-full object-cover rounded-3xl"
-      style={{ border: '6px solid #fff', boxShadow: '0 24px 50px -20px rgba(60,40,0,0.5)', animationDelay: `${retraso}s` }} />
   </div>
 );
 

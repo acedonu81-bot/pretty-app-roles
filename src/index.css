@@ -905,3 +905,7 @@ html.app-instalada .clay-tab-alerta {
   .lateral-flota { animation: lateral-flota 6s ease-in-out infinite; }
 }
 @keyframes lateral-flota { 50% { transform: translateY(-10px); } }
+/* Luz de color detrás de las piezas, solo donde se pintan (secciones anchas: desde 1440 px). */
+@media (min-width: 1440px) {
+  .lateral-luz { background: radial-gradient(420px 480px at 0% 57%, #FFF1C2 0%, transparent 70%), radial-gradient(420px 480px at 100% 57%, var(--luz-der, #DCE9FF) 0%, transparent 70%); }
+}

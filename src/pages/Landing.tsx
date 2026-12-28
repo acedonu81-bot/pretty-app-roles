@@ -118,6 +118,7 @@ import DemoVideoModal from '@/components/DemoVideoModal';
 import GigWonPopup from '@/components/GigWonPopup';
 import BlackFridayPortada from '@/components/BlackFridayPortada';
 import { PlanesPortada, PreguntasPortada, CierrePortada } from '@/components/portada/CierrePortada';
+import { LateralesCategorias, LateralesResenas } from '@/components/portada/Laterales';
 import BarraDirecto from '@/components/directo/BarraDirecto';
 import { useDirectoAhora } from '@/hooks/useDirectoAhora';
 import { useEspectadoresDirecto } from '@/hooks/useEspectadoresDirecto';
@@ -1153,6 +1154,8 @@ const Landing = () => {
       </section>
 
       {/* ─ Bento Grid ─ */}
+      <div className="relative lateral-luz" style={{ ['--luz-der' as string]: '#FFE4D6' }}>
+      <LateralesCategorias />
       <section id="categorias" className="hidden md:block max-w-[1200px] mx-auto px-6 md:px-8 pb-10 md:pb-16" style={{ scrollMarginTop: 80 }}>
         <FadeIn>
           <div className="text-center mb-14">
@@ -1195,11 +1198,13 @@ const Landing = () => {
           })}
         </div>
       </section>
+      </div>
 
 
       {/* ─ Testimonios (solo si hay reseñas reales aprobadas) ─ */}
       {communityReviews.length > 0 && (
         <section className="relative overflow-hidden pb-16 pt-16" style={{ background: '#f8f7f4' }}>
+          <LateralesResenas />
           <div className="relative max-w-[1200px] mx-auto px-6 md:px-8">
           <FadeIn className="text-center mb-10">
             <p className="text-[0.75rem] font-bold uppercase tracking-[0.25em] mb-4" style={{ color: '#8b5cf6' }}>Lo que dicen los profesionales</p>
