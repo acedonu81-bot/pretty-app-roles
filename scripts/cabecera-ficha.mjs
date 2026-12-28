@@ -48,8 +48,10 @@ export function cabeceraFicha({ rol, nombre, zona, estilos, especialidad, verifi
       // El hueco de 15 px es el del icono de ubicación, para que la línea parta por el mismo sitio.
       (zona ? `<span aria-hidden="true">·</span><span aria-hidden="true" style="width:15px"></span>${esc(zona)}` : '') +
       (estilos.length ? `<span aria-hidden="true">·</span>${esc(estilos.slice(0, 3).join(', '))}` : '') +
-      // Sitio de los botones (Escríbele, Seguir, Compartir): los pone React.
-      `</p><div class="mt-3" style="height:40px"></div></div></div></div></header>`;
+      // Sitio de los botones (Escríbele, Seguir, Compartir): los pone React. 42 px justos: si la
+      // cabecera de React sale más alta, el navegador cuenta su foto como nueva y el LCP pasa
+      // de ~1,2 s a cuando arranca la app (~5,5 s en 4G lento, medido el 28 dic 2026).
+      `</p><div class="mt-3" style="height:42px"></div></div></div></div></header>`;
   }
   const src = foto(1200);
   return NAV + `<div class="${CLASES_HERO.marco}" style="min-height:min(80vw, 75vh)">` +
@@ -59,5 +61,6 @@ export function cabeceraFicha({ rol, nombre, zona, estilos, especialidad, verifi
     `<div class="absolute inset-0 z-1" style="background:linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.6) 70%, rgba(0,0,0,0.9) 100%)"></div>` +
     `<div class="${CLASES_HERO.contenido}" style="min-height:min(80vw, 75vh)"><h1 class="${CLASES_HERO.nombre}" style="font-size:clamp(1.8rem, 8vw, 5rem);line-height:1.05;letter-spacing:-0.03em;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,0.4)">${esc(nombre)}</h1>` +
     (especialidad ? `<div class="mb-3 max-w-[85vw] md:max-w-[80vw]"><p class="text-xs sm:text-sm font-semibold line-clamp-2 md:truncate" style="color:rgba(255,255,255,0.75)">${esc(especialidad)}</p></div>` : '') +
-    `</div></div>`;
+    // En ordenador React pone debajo etiquetas y botones: sin su sitio, el nombre daba un salto.
+    `<div class="hidden md:block" style="height:108px"></div></div></div>`;
 }
