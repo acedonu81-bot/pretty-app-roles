@@ -3,7 +3,8 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { ocultarContacto } from '../_shared/ocultarContacto.ts';
 import { comprobarEmail } from '../_shared/comprobarEmail.ts';
 import { leerEstilos, nivelEstilo, VARIADA } from '../_shared/musicaSolicitud.ts';
-import { claveLugar,elegirDestinatarios, esDeLaZona, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, type Coords } from '../_shared/repartoCercania.ts';
+import { coordenadas } from '../_shared/coordenadas.ts';
+import { claveLugar,elegirDestinatarios, esDeLaZona, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, visibleEnDirectorio } from '../_shared/repartoCercania.ts';
 import { firmarAcceso, firmarRespuesta } from '../_shared/accesoParticular.ts';
 import { MAX_ACTIVOS, MAX_SIN_CONFIRMAR, MAX_SUPLENTES, VENTAJA_PREMIUM_MS, planReparto } from '../_shared/repartoEscalonado.ts';
 
@@ -79,6 +80,7 @@ type Perfil = {
   city_ref: string | null; is_seed: boolean | null; is_seed_profile: boolean | null; viaja_fuera?: boolean | null;
   genres?: string[] | null;
   subscription_tier?: string | null;
+  is_public?: boolean | null;
 };
 
 type Datos = {
@@ -152,36 +154,6 @@ async function leerToken(t: string): Promise<Datos | null> {
     const d = JSON.parse(new TextDecoder().decode(datos)) as Datos;
     return Date.now() - d.iat > CADUCA_MS ? null : d;
   } catch { return null; }
-}
-
-// Coordenadas por clave de lugar (tabla geo_lugares). Si el lugar del evento no
-// está, se busca una vez en OpenStreetMap (solo el nombre del sitio, nada del
-// cliente) y se guarda, también si no existe (lat NULL) para no repetir.
-// deno-lint-ignore no-explicit-any
-async function coordenadas(admin: any, lugares: (string | null)[]): Promise<Map<string, Coords>> {
-  const claves = [...new Set(lugares.map(claveLugar).filter(c => c.length >= 3))];
-  const out = new Map<string, Coords>();
-  if (!claves.length) return out;
-  const { data } = await admin.from('geo_lugares').select('clave, lat, lng').in('clave', claves);
-  const vistas = new Set<string>();
-  for (const r of (data ?? []) as { clave: string; lat: number | null; lng: number | null }[]) {
-    vistas.add(r.clave);
-    if (r.lat !== null && r.lng !== null) out.set(r.clave, { lat: r.lat, lng: r.lng });
-  }
-  const evento = claveLugar(lugares[0]);
-  if (evento.length >= 3 && !vistas.has(evento)) {
-    try {
-      const url = 'https://nominatim.openstreetmap.org/search?' + new URLSearchParams({ q: `${evento}, España`, format: 'json', limit: '1', countrycodes: 'es' });
-      const r = await fetch(url, { headers: { 'User-Agent': 'xpeak-reparto/1.0' }, signal: AbortSignal.timeout(4000) });
-      const j = r.ok ? await r.json() as { lat: string; lon: string }[] : null;
-      if (j) {
-        const c = j[0] ? { lat: Number(j[0].lat), lng: Number(j[0].lon) } : null;
-        await admin.from('geo_lugares').upsert({ clave: evento, lat: c?.lat ?? null, lng: c?.lng ?? null });
-        if (c) out.set(evento, c);
-      }
-    } catch (e) { console.warn('[particular-solicitud] sin coordenadas de', evento, e); }
-  }
-  return out;
 }
 
 // Teclazos, repeticiones o palabras de prueba (mismo criterio que src/lib/solicitudCompleta.ts).
@@ -496,13 +468,13 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
   const escalonado = await interruptor(admin, 'reparto_premium_relevo');
   if (roles.length && userId) {
     const { data: perfiles } = await admin.from('profiles')
-      .select('user_id, display_name, role, roles, zone, region, city_ref, is_seed, is_seed_profile, genres, subscription_tier, viaja_fuera')
+      .select('user_id, display_name, role, roles, zone, region, city_ref, is_seed, is_seed_profile, genres, subscription_tier, viaja_fuera, is_public')
       .eq('validation_status', 'approved')
       // Oficio principal o cualquiera de su lista (antes solo el principal, 3 dic 2026).
       .or(filtroOficios(roles));
     const vistos = new Set<string>();
     const todos = ((perfiles ?? []) as Perfil[]).filter(p => {
-      if (p.is_seed || p.is_seed_profile || vistos.has(p.user_id)) return false;
+      if (p.is_seed || p.is_seed_profile || !visibleEnDirectorio(p) || vistos.has(p.user_id)) return false;
       vistos.add(p.user_id);
       return true;
     });

@@ -909,3 +909,7 @@ html.app-instalada .clay-tab-alerta {
 @media (min-width: 1440px) {
   .lateral-luz { background: radial-gradient(420px 480px at 0% 57%, #FFF1C2 0%, transparent 70%), radial-gradient(420px 480px at 100% 57%, var(--luz-der, #DCE9FF) 0%, transparent 70%); }
 }
+
+/* Alta a medias (28 dic 2026): el aviso de cookies sale al cerrar el asistente,
+   porque en el móvil tapaba su botón. Lo marca OnboardingWizard. */
+html[data-asistente] .aviso-cookies { display: none; }

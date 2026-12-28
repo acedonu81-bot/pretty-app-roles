@@ -52,6 +52,7 @@ export function PrivacidadContent() {
           <Item t="Contratos y valoraciones">los datos que pongas en un contrato generado en XPEAK (nombre, DNI/NIF, empresa, fecha y precio del servicio) y las valoraciones que hagas o recibas.</Item>
           <Item t="Ubicación">aproximada, para enseñarte eventos y profesionales cerca.</Item>
           <Item t="Asistentes">si usas el asistente de voz, lo que le cuentas; si usas el chat de soporte, tus preguntas.</Item>
+          <Item t="ChatGPT, Claude y otros asistentes de IA">si nos pides un profesional desde uno, los mismos datos que en el formulario, después de que los confirmes allí. De lo que el asistente busca en XPEAK guardamos el oficio, la ciudad, el presupuesto y los datos del evento, sin tu nombre, tu correo ni tu mensaje, para saber qué se pide.</Item>
           <Item t="Navegación">datos técnicos de conexión y, si lo aceptas en el banner de cookies, datos de analítica y publicidad.</Item>
           <Item t="Concurso DJ XPEAK Madrid">solo si te inscribes: tu sesión, tu nombre de DJ y tu foto, y al ganador un documento de residencia y una dirección de envío.</Item>
           <PrivacidadDatosPago />
@@ -98,6 +99,7 @@ export function PrivacidadContent() {
           <Item t="Meta Platforms Ireland Ltd. (WhatsApp)">solo si eres Premium y activas los avisos por WhatsApp: tu número y el aviso.</Item>
           <Item t="Anthropic (asistente de soporte y revisión de imágenes)">procesa tus preguntas al chat de soporte y las fotos de perfil y portfolio para la revisión automática, por cuenta de XPEAK. EE. UU., con cláusulas contractuales tipo.</Item>
           <Item t="ElevenLabs, Inc. (asistente de voz)">si pulsas el botón del asistente procesa tu voz para responderte. No se guarda el audio; la transcripción y los datos de tu solicitud se conservan 30 días. Base: tu consentimiento al usarlo y la gestión de tu solicitud. EE. UU., con cláusulas contractuales tipo.</Item>
+          <Item t="ChatGPT (OpenAI), Claude (Anthropic) y otros asistentes de IA">solo si usas XPEAK desde uno de ellos. Le devolvemos lo que es público en el directorio y el resultado de tu solicitud, nunca un acceso a tu cuenta. Tu conversación con el asistente la trata esa empresa según su propia política, no XPEAK.</Item>
           <Item t="Cloudflare, Inc. (antibots)">IP y datos técnicos del navegador al entrar y registrarte, por seguridad. Marco de Privacidad de Datos UE-EE. UU.</Item>
           <Item t="Google Ireland Ltd. (Analytics y Tag Manager) y Microsoft Ireland (Clarity)">solo si aceptas la analítica: páginas vistas, origen de la visita, clics y mapas de calor, con el texto de los formularios oculto.</Item>
           <Item t="Meta Platforms Ireland Ltd. (Meta Pixel)">solo si aceptas el marketing: medir los resultados de nuestros anuncios. Más en la <Link to="/cookies" className="underline font-bold" style={oro}>Política de Cookies</Link>.</Item>
@@ -111,7 +113,7 @@ export function PrivacidadContent() {
 
       <section>
         <h2 className={h2} style={oro}>8. Cuánto tiempo los guardamos</h2>
-        <p>Mientras tengas la cuenta. Si la eliminas desde <em>Ajustes → Eliminar cuenta</em>, se borran tu perfil, tus conversaciones y mensajes, tus contratos y tus valoraciones. Los datos del asistente de voz se borran a los 30 días. Los del concurso, al terminar; los del ganador, al entregar el premio. Lo que la ley obligue a guardar se guarda bloqueado el tiempo que marque.<PrivacidadConservacionPago /></p>
+        <p>Mientras tengas la cuenta. Si la eliminas desde <em>Ajustes → Eliminar cuenta</em>, se borran tu perfil, tus conversaciones y mensajes, tus contratos y tus valoraciones. Los datos del asistente de voz se borran a los 30 días. El registro de búsquedas hechas desde asistentes de IA, a los 12 meses. Los del concurso, al terminar; los del ganador, al entregar el premio. Lo que la ley obligue a guardar se guarda bloqueado el tiempo que marque.<PrivacidadConservacionPago /></p>
       </section>
 
       <section>

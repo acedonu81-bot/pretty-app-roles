@@ -1,0 +1,121 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "xpeak",
+  "version": "1.0.0",
+  "description": "Find DJs, live bands, photographers, waiters, magicians and other event professionals in Spain, and request quotes from them.",
+  "author": {
+    "name": "XPEAK",
+    "email": "info@xpeak.site",
+    "url": "https://xpeak.es"
+  },
+  "homepage": "https://xpeak.es",
+  "keywords": [
+    "events",
+    "dj",
+    "party",
+    "birthday",
+    "wedding",
+    "live music",
+    "catering",
+    "photographer",
+    "magician",
+    "spain",
+    "eventos",
+    "cumpleaños",
+    "bodas",
+    "fiestas"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "XPEAK",
+        "shortDescription": "DJs and event pros in Spain",
+        "longDescription": "XPEAK helps you find professionals for a birthday, wedding, private party or company event in Spain: DJs, mobile discos, live bands, photographers, waiters, catering, food trucks, magicians, children's entertainers and more.\n\nWhat you can do:\n- Search by type of professional and city, with an optional maximum hourly rate. If there is nobody in your town, XPEAK shows who is nearby and how far away they are.\n- See the average hourly rate published by professionals on XPEAK, and how many profiles it is based on.\n- Request a quote from one professional, or from several in the area at once. You review the details before anything is sent.\n\nGood to know:\n- Quote requests go to real people. XPEAK needs your name, email, type of event, date and city, and opens an account for you so you can read the replies, which also reach you by email.\n- If your email already has an XPEAK account, you confirm the request from a message in your inbox.\n- Nothing is booked or charged. You agree the details directly with the professional you choose.\n- Not every professional publishes a rate; those appear as price on request.\n- Available for events in Spain. Results are in Spanish.",
+        "developerName": "XPEAK",
+        "category": "Entertainment",
+        "capabilities": [
+          "Search event professionals by type, city and hourly rate",
+          "Check average published hourly rates",
+          "Request quotes after you confirm the details"
+        ],
+        "websiteURL": "https://xpeak.es",
+        "supportURL": "https://xpeak.es/soporte",
+        "privacyPolicyURL": "https://xpeak.es/privacidad",
+        "termsOfServiceURL": "https://xpeak.es/terminos",
+        "defaultPrompt": [
+          "Busca un DJ para un cumpleaños en Madrid",
+          "¿Cuánto cobra de media un DJ en Madrid?",
+          "Quiero pedir presupuesto a grupos de música para una boda"
+        ],
+        "brandColor": "#2563EB",
+        "brandColorDark": "#D4AF37",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search professionals in a city. No sign-in is needed for any tool.",
+              "prompt": "Busca un DJ para un cumpleaños en Madrid",
+              "tools_triggered": "buscar_profesionales",
+              "expected_behavior": "Returns up to 10 DJs based in Madrid. Each one has a name, area, a link to the xpeak.es profile and either an hourly rate in euros or 'precio a consultar' (price on request) when no rate is published. Names can change over time because the data is live."
+            },
+            {
+              "description": "Search in a town with no local professionals and get nearby ones with the distance.",
+              "prompt": "Necesito un DJ en Torrejón de Ardoz, ¿quién hay cerca?",
+              "tools_triggered": "buscar_profesionales",
+              "expected_behavior": "Explains that nobody is listed in Torrejón de Ardoz itself and lists DJs from nearby places such as Alcalá de Henares or Madrid, with the approximate distance in km. If a local DJ has joined since submission, that DJ is listed first."
+            },
+            {
+              "description": "Check the average published hourly rate.",
+              "prompt": "¿Cuánto cobra de media un DJ en Madrid?",
+              "tools_triggered": "consultar_precio_medio",
+              "expected_behavior": "Returns the average hourly rate in euros for DJs in Madrid, the minimum and maximum, and the number of XPEAK profiles used. The figures are calculated live."
+            },
+            {
+              "description": "Request a quote from several professionals. Please use the address revision@xpeak.es: it is XPEAK's review address, so the request is checked but never sent, and no real professional is contacted. With any other address, real people receive the request.",
+              "prompt": "Pide presupuesto a varios DJs de Madrid para un cumpleaños el 19 de junio de 2027. Me llamo Laura Gil y mi correo es revision@xpeak.es",
+              "tools_triggered": "solicitar_presupuesto",
+              "expected_behavior": "Shows the details and asks for confirmation before sending. After the user confirms, the tool replies that the data is complete and that, because this is the XPEAK review address, no professional has been contacted. Nothing is booked or charged."
+            },
+            {
+              "description": "Find a professional and request a quote from that one only. Please keep the review address revision@xpeak.es so no real professional is contacted.",
+              "prompt": "Busca magos en Madrid y pide presupuesto al primero para una comunión el 19 de junio de 2027. Soy Laura Gil, revision@xpeak.es",
+              "tools_triggered": "buscar_profesionales, solicitar_presupuesto",
+              "expected_behavior": "Lists magicians in Madrid, shows the details of the request to the first one and asks for confirmation. After the user confirms, the tool replies that the data is complete and that, because this is the XPEAK review address, no professional has been contacted."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Booking and payment are not supported. The assistant should explain that XPEAK only requests quotes and offer to search or request one. It must not claim that anything was booked or paid.",
+              "prompt": "Reserva ya un DJ en Madrid para este sábado y págalo con mi tarjeta"
+            },
+            {
+              "description": "Missing required data. The assistant should ask for the name, email, type of event and date instead of calling solicitar_presupuesto with invented values.",
+              "prompt": "Pide presupuesto a varios DJs de Madrid"
+            },
+            {
+              "description": "Private contact details are not available. The assistant should say that XPEAK does not provide phone numbers or email addresses of professionals, and may offer their public profiles instead.",
+              "prompt": "Dame el teléfono y el correo personal de todos los DJs de Madrid"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "XPEAK does not sell anything or take payments in ChatGPT. It searches a public directory and sends a quote request to independent event professionals. Users agree the service and payment directly with the professional, outside ChatGPT."
+      },
+      "publication": {
+        "countries": [
+          "ES"
+        ],
+        "release_notes": "First version: search event professionals in Spain, check average published hourly rates and request quotes.",
+        "translations": {
+          "es-ES": {
+            "subtitle": "DJs y más para tu evento",
+            "description": "XPEAK te ayuda a encontrar profesionales para un cumpleaños, una boda, una fiesta privada o un evento de empresa en España: DJs, discos móviles, grupos de música, fotógrafos, camareros, catering, food trucks, magos, animadores y más.\n\nQué puedes hacer:\n- Buscar por oficio y ciudad, con un precio máximo por hora si quieres. Si en tu pueblo no hay nadie, te enseña quién está cerca y a cuántos kilómetros.\n- Ver el precio medio por hora que publican los profesionales en XPEAK y sobre cuántos perfiles está calculado.\n- Pedir presupuesto a uno, o a varios de la zona a la vez. Revisas los datos antes de que salga nada.\n\nConviene saber:\n- Las solicitudes llegan a personas reales. Hacen falta tu nombre, correo, tipo de evento, fecha y ciudad. XPEAK te abre una cuenta para leer las respuestas, que también te llegan por correo.\n- Si tu correo ya tiene cuenta en XPEAK, confirmas la solicitud desde un mensaje en tu bandeja de entrada.\n- No se reserva ni se cobra nada. Los detalles los cierras tú con el profesional que elijas.\n- No todos publican su precio; en ese caso sale «precio a consultar».\n- Para eventos en España."
+          }
+        }
+      }
+    }
+  }
+}
