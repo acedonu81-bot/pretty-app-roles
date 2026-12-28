@@ -118,6 +118,7 @@ import LegalFooter from '@/components/LegalFooter';
 import DemoVideoModal from '@/components/DemoVideoModal';
 import GigWonPopup from '@/components/GigWonPopup';
 import BlackFridayPortada from '@/components/BlackFridayPortada';
+import OfertaPremium from '@/components/OfertaPremium';
 import BarraDirecto from '@/components/directo/BarraDirecto';
 import { useDirectoAhora } from '@/hooks/useDirectoAhora';
 import { useEspectadoresDirecto } from '@/hooks/useEspectadoresDirecto';
@@ -1405,6 +1406,8 @@ const Landing = () => {
                 </p>
               </div>
             </FadeIn>
+            {/* La misma oferta que en /precios y /para-djs; desaparece sola al acabar el plazo. */}
+            <OfertaPremium className="max-w-[640px] mx-auto mb-6 [&_h3]:text-xl md:[&_h3]:text-3xl" onElegir={() => navigate('/auth?mode=register&role=profesional')} />
             <div className="grid grid-cols-1 sm:grid-cols-2 max-w-[640px] mx-auto gap-4">
               {tarjetas.map(t => (
                 <div key={t.nombre} className="rounded-2xl p-6 text-center"
