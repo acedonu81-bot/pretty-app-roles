@@ -57,12 +57,9 @@
 
     <!-- Permisos: solo los que se usan. Fotos y vídeos se eligen con el selector del
          sistema, que no necesita permiso (Google rechaza READ_MEDIA_* sin motivo), y la
-         cámara la abre su propia app. El micrófono es para el asistente de voz. -->
+         cámara la abre su propia app. El micrófono no se pide: el asistente de voz solo
+         está en la web (ver App.tsx). -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-
-    <uses-feature android:name="android.hardware.microphone" android:required="false" />
 </manifest>
