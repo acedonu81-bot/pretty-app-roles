@@ -242,14 +242,16 @@ async function logQuery(entry: {
 
 // Coordenadas para buscar por cercanía. El sitio que escribe el agente solo se
 // busca en el mapa si no se han buscado ya muchos nuevos: por IP y, como la IP
-// se puede falsear, también en total.
+// se puede falsear, también en total. Los intentos rechazados no cuentan: si
+// contaran, uno solo insistiendo dejaría el mapa cerrado para todos. Con el tope
+// lleno la búsqueda sigue funcionando con los lugares ya guardados.
 async function mapaPara(ciudad: string, pros: { zone: string | null; city_ref: string | null }[], ip: string) {
   if (esTodaEspana(ciudad)) return new Map();
   const lugares = [ciudad, ...pros.flatMap(p => [p.zone, p.city_ref])];
   const guardadas = await coordenadas(supabase, lugares, false);
   if (guardadas.has(claveLugar(ciudad))
-    || await isRateLimited(ip, 'mcp-mapa', 20)
-    || await isRateLimited('global', 'mcp-mapa-global', 40)) return guardadas;
+    || await isRateLimited(ip, 'mcp-mapa', 20, false)
+    || await isRateLimited('global', 'mcp-mapa-global', 40, false)) return guardadas;
   return await coordenadas(supabase, lugares);
 }
 
@@ -361,11 +363,13 @@ async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: st
   if (!pedido.ok) return { content: [{ type: 'text', text: pedido.error }], isError: true };
 
   // particular-solicitud solo mira que esté aprobado. Aquí además tiene que ser
-  // visible: quien se ocultó del directorio no recibe solicitudes de una IA.
+  // visible: quien se ocultó del directorio no recibe solicitudes de una IA. Se
+  // mira el mismo perfil que usará profesionalDirecto (aprobado y principal).
   if (pedido.body.profesional_id) {
-    const { data: visible } = await supabase.from('profiles').select('user_id')
-      .eq('user_id', pedido.body.profesional_id).eq('is_public', true).limit(1);
-    if (!visible?.length) {
+    const { data: perfil } = await supabase.from('profiles').select('is_public')
+      .eq('user_id', pedido.body.profesional_id).eq('validation_status', 'approved')
+      .order('is_primary', { ascending: false }).limit(1);
+    if (!perfil?.[0]?.is_public) {
       return { content: [{ type: 'text', text: 'Ese profesional no existe o no está visible en XPEAK. Vuelve a buscar con buscar_profesionales.' }], isError: true };
     }
   }
@@ -480,7 +484,7 @@ const MCP_RATE_LIMIT_MAX = 4;
 const MCP_RATE_LIMIT_MAX_IP = 20;
 const MCP_RATE_LIMIT_WINDOW_MIN = 10;
 
-async function isRateLimited(clientIp: string, endpoint: string, max = MCP_RATE_LIMIT_MAX): Promise<boolean> {
+async function isRateLimited(clientIp: string, endpoint: string, max = MCP_RATE_LIMIT_MAX, contarRechazados = true): Promise<boolean> {
   const since = new Date(Date.now() - MCP_RATE_LIMIT_WINDOW_MIN * 60 * 1000).toISOString();
   const { count } = await supabase
     .from('edge_function_rate_limit_log' as any)
@@ -488,12 +492,14 @@ async function isRateLimited(clientIp: string, endpoint: string, max = MCP_RATE_
     .eq('endpoint', endpoint)
     .eq('client_ip', clientIp)
     .gte('created_at', since);
+  const limitado = typeof count === 'number' && count >= max;
+  if (limitado && !contarRechazados) return true;
   // Registrar el intento ANTES de cualquier corte, para que fallos repetidos
   // no impidan que el contador suba (mismo criterio que chat-ai).
   try {
     await supabase.from('edge_function_rate_limit_log' as any).insert({ endpoint, client_ip: clientIp });
   } catch { /* no crítico */ }
-  return typeof count === 'number' && count >= max;
+  return limitado;
 }
 
 serve(async (req) => {
