@@ -92,6 +92,8 @@ jobs:
           xcrun simctl install "$id" build-sim/Build/Products/Debug-iphonesimulator/App.app
           mkdir -p capturas
           xcrun simctl launch "$id" com.xpeak.app
+          # La pantalla de arranque dura unos segundos: varias fotos seguidas.
+          for n in 1 2 3 4 5 6; do xcrun simctl io "$id" screenshot "capturas/0-inicio-$n.png"; sleep 1; done
           sleep 60; xcrun simctl io "$id" screenshot capturas/1-arranque.png
           sleep 60; xcrun simctl io "$id" screenshot capturas/2-entrada.png
           # Las máquinas Intel tardan mucho en pintar la app: se vuelve a traer delante y otra foto.
