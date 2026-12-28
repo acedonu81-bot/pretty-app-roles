@@ -40,6 +40,7 @@ BEGIN
   PERFORM set_config('role', 'authenticated', true);
   EXECUTE p_sql INTO n;
   PERFORM set_config('role', 'postgres', true);
+  PERFORM set_config('request.jwt.claims', '', true); PERFORM set_config('request.jwt.claim.sub', '', true);
   RETURN n;
 EXCEPTION WHEN OTHERS THEN
   PERFORM set_config('role', 'postgres', true);
@@ -80,7 +81,10 @@ BEGIN
   INSERT INTO public.profile_private_data (user_id, phone) VALUES (u, '+34611111111') ON CONFLICT (user_id) DO UPDATE SET phone = excluded.phone;
   INSERT INTO public.conversations (participant_a, participant_b) VALUES (least(u, pro), greatest(u, pro));
   INSERT INTO public.notifications (user_id, type, title) VALUES (u, 'message', 'x');
+  INSERT INTO public.solicitud_texto_completo (created_by, texto) VALUES (u, 'privado');
   FOREACH ok IN ARRAY ARRAY[
+    pg_temp.ve(u, s1, 'select count(*) from public.solicitud_texto_completo') = 0,
+    pg_temp.ve(u, s1, 'with x as (update public.profiles set display_name = ''z'' where user_id = auth.uid() returning 1) select count(*) from x') = 0,
     pg_temp.ve(u, s1, 'select count(*) from public.conversations') = 0,
     pg_temp.ve(u, s1, 'select count(*) from public.profile_private_data') = 0,
     pg_temp.ve(u, s1, 'select count(*) from public.notifications') = 0,
@@ -93,10 +97,22 @@ BEGIN
     ASSERT false, '1: el pase viejo puede volver a poner avisos';
   EXCEPTION WHEN insufficient_privilege THEN NULL;
   END;
+  -- La comprobación al guardar, sin contar con la regla de la tabla.
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', u, 'session_id', s1, 'role', 'authenticated')::text, true);
+  PERFORM set_config('request.jwt.claim.sub', u::text, true);
+  BEGIN
+    UPDATE public.alert_preferences SET whatsapp_activo = true, whatsapp_phone = '+34600000000' WHERE user_id = u;
+    ASSERT false, '1: el pase viejo vuelve a poner su WhatsApp';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  PERFORM set_config('request.jwt.claims', '', true); PERFORM set_config('request.jwt.claim.sub', '', true);
   -- La víctima entra por el enlace de su correo (/acceso) y lo ve todo.
   s2 := pg_temp.entrar(u, 'otp');
   ASSERT pg_temp.ve(u, s2, 'select count(*) from public.conversations') = 1, '1: la víctima no ve su chat';
   ASSERT pg_temp.ve(u, s2, 'select count(public.my_profile())') = 1, '1: la víctima no ve su perfil';
+  -- Pone su WhatsApp en Ajustes: la fecha la decide el servidor.
+  ASSERT pg_temp.ve(u, s2, 'with x as (update public.alert_preferences set whatsapp_activo = true, whatsapp_phone = ''+34611111111'', whatsapp_optin_at = now() + interval ''1 year'' where user_id = auth.uid() returning 1) select count(*) from x') = 1, '1: la víctima no puede poner su WhatsApp';
+  ASSERT (SELECT whatsapp_optin_at = now() FROM public.alert_preferences WHERE user_id = u), '1: la fecha la ha puesto el navegador';
   -- Segunda solicitud: no se cierra nada otra vez.
   r := public.demostrar_correo(u, 'formulario');
   ASSERT r = r || '{"ok":true,"nueva":false,"clave_anulada":false}', '1: segunda vez ' || r;
@@ -123,7 +139,7 @@ BEGIN
   -- 4. ATAQUE: solicitud con el correo de otro y mi teléfono; entro por el enlace de WhatsApp.
   u := pg_temp.alta('victima4@example.invalid', '{"particular":"true"}', '{"provider":"email","alta":"formulario"}');
   INSERT INTO public.alert_preferences (user_id, whatsapp_activo, whatsapp_phone, whatsapp_optin_at) VALUES (u, true, '+34600000000', now() - interval '1 hour');
-  ASSERT public.acceso_sin_correo_vale(u, now()), '4: sin dueño a la vista, el enlace de WhatsApp vale (como hoy)';
+  ASSERT public.acceso_enlace(u, now(), 'w') = '*', '4: sin dueño a la vista, el enlace de WhatsApp vale (como hoy)';
   s1 := pg_temp.entrar(u, 'otp');
   ASSERT NOT pg_temp.demostrada(u), '4: el enlace de WhatsApp ha demostrado el correo';
   -- Y dentro se pone una fecha futura, para que su número parezca posterior a la dueña.
@@ -133,8 +149,8 @@ BEGIN
   s2 := pg_temp.entrar(u, 'oauth');
   ASSERT NOT pg_temp.abierta(s1), '4: sigue abierta la sesión de WhatsApp';
   ASSERT (SELECT whatsapp_activo FROM public.alert_preferences WHERE user_id = u), '4: la clienta del formulario ha perdido su WhatsApp';
-  ASSERT NOT public.acceso_sin_correo_vale(u, now()), '4: el enlace de WhatsApp heredado sigue abriendo';
-  ASSERT NOT public.acceso_sin_correo_vale(u, now() + interval '1 hour'), '4: con una fecha futura, su enlace sigue abriendo';
+  ASSERT public.acceso_enlace(u, now(), 'w') IS NULL, '4: el enlace de WhatsApp heredado sigue abriendo';
+  ASSERT public.acceso_enlace(u, now() + interval '1 hour', 'w') IS NULL, '4: con una fecha futura, su enlace sigue abriendo';
   ASSERT NOT EXISTS (SELECT 1 FROM public.notifications WHERE user_id = u AND type = 'seguridad'), '4: aviso de una contraseña que nadie puso';
   -- Y si confirma otra solicitud, el número heredado se va.
   r := public.demostrar_correo(u, 'formulario');
@@ -142,8 +158,14 @@ BEGIN
   ASSERT NOT (SELECT whatsapp_activo FROM public.alert_preferences WHERE user_id = u), '4: sigue el WhatsApp heredado';
   ASSERT pg_temp.abierta(s2), '4: ha cerrado la sesión buena';
   UPDATE public.alert_preferences SET whatsapp_activo = true, whatsapp_phone = '+34611111111', whatsapp_optin_at = (r ->> 'desde')::timestamptz WHERE user_id = u;
-  ASSERT public.acceso_sin_correo_vale(u, now() + interval '1 minute'), '4: el WhatsApp puesto por la dueña no abre';
-  ASSERT NOT public.acceso_sin_correo_vale(u, now() - interval '1 minute'), '4: un enlace anterior abre';
+  ASSERT public.acceso_enlace(u, now() + interval '1 minute', 'w') = '+34611111111', '4: el WhatsApp puesto por la dueña no abre';
+  ASSERT public.acceso_enlace(u, now() - interval '1 minute', 'w') IS NULL, '4: un enlace anterior abre';
+
+  ASSERT public.acceso_enlace(u, now(), 'e') = '*', '4: el enlace de su correo no abre';
+  -- Cambia de correo: los enlaces que se mandaron al anterior dejan de abrir.
+  UPDATE auth.users SET email = 'otra4@example.invalid' WHERE id = u;
+  ASSERT public.acceso_enlace(u, now() - interval '1 minute', 'e') IS NULL, '4: abre un enlace del correo anterior';
+  ASSERT public.acceso_enlace(u, now() + interval '1 minute', 'e') = '*', '4: no abre un enlace del correo nuevo';
 
   -- 5. Recuperar la contraseña: fuera la vieja y las otras sesiones; no avisa (está poniendo otra).
   u := pg_temp.alta('victima5@example.invalid');
@@ -201,7 +223,7 @@ BEGIN
   -- 10. Nadie de fuera puede llamar a esto ni leer la tabla.
   ASSERT NOT has_function_privilege('authenticated', 'public.demostrar_correo(uuid,text,uuid)', 'EXECUTE')
      AND NOT has_function_privilege('anon', 'public.demostrar_correo(uuid,text,uuid)', 'EXECUTE')
-     AND NOT has_function_privilege('authenticated', 'public.acceso_sin_correo_vale(uuid,timestamptz)', 'EXECUTE')
+     AND NOT has_function_privilege('authenticated', 'public.acceso_enlace(uuid,timestamptz,text)', 'EXECUTE')
      AND NOT has_function_privilege('anon', 'public.sesion_vigente()', 'EXECUTE')
      AND has_function_privilege('authenticated', 'public.sesion_vigente()', 'EXECUTE')
      AND has_function_privilege('service_role', 'public.demostrar_correo(uuid,text,uuid)', 'EXECUTE')

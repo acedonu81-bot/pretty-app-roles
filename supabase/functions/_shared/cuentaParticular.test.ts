@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { cuentaParticular, datosCuenta } from './cuentaParticular';
-import { firmarAcceso, leerAcceso } from './accesoParticular';
+import { accesoVale, firmarAcceso, leerAcceso } from './accesoParticular';
+import { enviarWhatsAppCliente, normalizarTelefono } from './whatsapp';
 
 // 28 dic 2026: nada de la persona (solicitud, teléfono) puede ir a una cuenta que abrió otro
 // con su correo sin haber cerrado antes lo que ese otro dejó.
@@ -73,17 +74,44 @@ describe('cuentaParticular', () => {
   });
 });
 
-describe('enlace de acceso: por dónde se mandó', () => {
-  beforeEach(() => { vi.stubGlobal('Deno', { env: { get: () => 'clave-de-prueba' } }); });
-  const token = async (canal?: 'e' | 'w') => new URL((await firmarAcceso('u1', '/dashboard', canal))!).searchParams.get('t')!;
-  it('por defecto, correo; el de WhatsApp queda marcado', async () => {
+describe('enlace de acceso: a dónde se mandó', () => {
+  beforeEach(() => { vi.stubGlobal('Deno', { env: { get: (k: string) => k.includes('PHONE') ? '1' : 'clave-de-prueba' } }); });
+  const token = async (tel?: string) => new URL((await firmarAcceso('u1', '/dashboard', tel))!).searchParams.get('t')!;
+  const base = (data: unknown, error: unknown = null) => ({ rpc: async () => ({ data, error }) });
+  it('por defecto, correo; el de WhatsApp queda marcado y sin el número a la vista', async () => {
     expect((await leerAcceso(await token()))?.c).toBe('e');
-    expect((await leerAcceso(await token('w')))?.c).toBe('w');
+    const t = await token('34611111111');
+    expect((await leerAcceso(t))?.c).toBe('w');
+    expect(atob(t.split('.')[0].replace(/-/g, '+').replace(/_/g, '/'))).not.toContain('611111111');
   });
   it('cambiar la marca rompe la firma', async () => {
-    const [datos, firma] = (await token('w')).split('.');
+    const [datos, firma] = (await token('34611111111')).split('.');
     const otro = btoa(atob(datos.replace(/-/g, '+').replace(/_/g, '/')).replace('"c":"w"', '"c":"e"')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     expect(otro).not.toBe(datos);
     expect(await leerAcceso(`${otro}.${firma}`)).toBeNull();
+  });
+  it('por WhatsApp solo abre el que se mandó al teléfono de la dueña', async () => {
+    const suyo = (await leerAcceso(await token('34611111111')))!;
+    const ajeno = (await leerAcceso(await token('34600000000')))!;
+    expect(await accesoVale(base('+34 611 111 111'), suyo, normalizarTelefono)).toBe(true);
+    expect(await accesoVale(base('+34 611 111 111'), ajeno, normalizarTelefono)).toBe(false);
+    expect(await accesoVale(base('+34 611 111 111'), { u: 'u1', iat: 1 }, normalizarTelefono)).toBe(false);
+    expect(await accesoVale(base(null), suyo, normalizarTelefono)).toBe(false);
+    expect(await accesoVale(base('*'), ajeno, normalizarTelefono)).toBe(true);
+    await expect(accesoVale(base(null, { message: 'x' }), suyo, normalizarTelefono)).rejects.toThrow();
+  });
+  it('el WhatsApp al cliente va al número que puso ella, no al del primer formulario', async () => {
+    const f = falso({ pref: { whatsapp_activo: true, whatsapp_phone: '611111111' }, priv: { phone: '+34600000000' } });
+    const otras = f.admin.from;
+    const admin = { from: (t: string) => t === 'whatsapp_envios'
+      ? { select: () => ({ eq: () => ({ eq: () => ({ gte: async () => ({ count: 0, error: null }) }) }) }), insert: async () => ({}) } : otras(t) };
+    const pedir = vi.fn(async (_u: string, _o: { body: string }) => ({ ok: true, json: async () => ({}) }));
+    vi.stubGlobal('fetch', pedir);
+    const url = vi.fn(async () => 'https://xpeak.es/acceso?t=a.b');
+    // deno-lint-ignore no-explicit-any
+    expect(await enviarWhatsAppCliente(admin as any, { user_id: 'u1', nombre: 'Ana', resumen: 'x', url, desde: '2020-01-01' }, async () => {})).toEqual({ enviado: true });
+    expect(url).toHaveBeenCalledWith('34611111111');
+    expect(pedir.mock.calls[0][1].body).toContain('34611111111');
+    expect(pedir.mock.calls[0][1].body).not.toContain('600000000');
   });
 });

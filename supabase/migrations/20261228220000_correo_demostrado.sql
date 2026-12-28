@@ -251,13 +251,60 @@ do $$
 declare
   t text;
 begin
+  -- Todo lo privado de una persona. Lo público del directorio y la comunidad no hace falta.
   foreach t in array array['conversations', 'messages', 'flash_bookings', 'notifications',
-                           'profile_private_data', 'alert_preferences', 'push_subscriptions'] loop
+                           'profile_private_data', 'alert_preferences', 'push_subscriptions',
+                           'solicitud_texto_completo', 'event_requests', 'event_request_responses',
+                           'event_request_slots', 'acuerdo_respuestas', 'contracts', 'calendar_events',
+                           'availability', 'fan_messages', 'suscripciones', 'apple_suscripciones',
+                           'redes_profesional', 'trayectoria_eventos', 'viaje_extranjero'] loop
     execute format('drop policy if exists "sesion vigente" on public.%I', t);
     execute format('create policy "sesion vigente" on public.%I as restrictive for all to authenticated '
                    'using ((select public.sesion_vigente())) with check ((select public.sesion_vigente()))', t);
   end loop;
+  -- La ficha se lee en el directorio; lo que se corta es cambiarla.
+  drop policy if exists "sesion vigente" on public.profiles;
+  create policy "sesion vigente" on public.profiles as restrictive for update to authenticated
+    using ((select public.sesion_vigente())) with check ((select public.sesion_vigente()));
 end $$;
+
+-- A dónde se mandan los avisos se comprueba además al guardar: un cambio enviado justo
+-- mientras se cierran las sesiones pasaría la regla de arriba con la foto de antes.
+-- "for key share" choca solo con el "for update" de demostrar_correo: si se está cerrando
+-- ahora mismo, este cambio se rechaza (nowait, para no esperarse el uno al otro).
+create or replace function public.avisos_con_sesion_vigente()
+returns trigger
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+begin
+  if coalesce(auth.jwt() ->> 'role', '') <> 'authenticated' then
+    return new;
+  end if;
+  perform 1 from auth.users u where u.id = new.user_id for key share nowait;
+  if not public.sesion_vigente() then
+    raise exception 'Sesión cerrada' using errcode = '42501';
+  end if;
+  -- Cuándo se puso el WhatsApp lo dice el servidor, no el navegador: de esa fecha depende
+  -- que sus enlaces abran la cuenta.
+  if tg_table_name = 'alert_preferences' then
+    if tg_op = 'INSERT' then
+      if new.whatsapp_optin_at is not null then new.whatsapp_optin_at := now(); end if;
+    elsif (new.whatsapp_optin_at, new.whatsapp_phone, new.whatsapp_activo)
+          is distinct from (old.whatsapp_optin_at, old.whatsapp_phone, old.whatsapp_activo) then
+      new.whatsapp_optin_at := case when new.whatsapp_activo then now() else old.whatsapp_optin_at end;
+    end if;
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.avisos_con_sesion_vigente() from public, anon, authenticated;
+create or replace trigger avisos_con_sesion_vigente before insert or update on public.alert_preferences
+  for each row execute function public.avisos_con_sesion_vigente();
+create or replace trigger avisos_con_sesion_vigente before insert or update on public.push_subscriptions
+  for each row execute function public.avisos_con_sesion_vigente();
 
 -- Estas dos se saltan las reglas de las tablas y devuelven datos privados.
 create or replace function public.my_profile()
@@ -286,25 +333,63 @@ as $$
           and f.status in ('disponible', 'confirmed', 'accepted', 'completed', 'closed')))
 $$;
 
--- 5. Enlace de acceso que llegó por WhatsApp ---------------------------------
+-- 5. Enlaces firmados de acceso ---------------------------------------------
 
--- Vale mientras el dueño del correo no haya aparecido. Después, solo si el WhatsApp lo ha
--- puesto él (posterior a demostrar el correo) y el enlace es de después.
-create or replace function public.acceso_sin_correo_vale(p_user uuid, p_firmado timestamptz)
-returns boolean
+-- Los enlaces de los correos llevan la cuenta, no el buzón. Si la cuenta cambia de correo,
+-- los que se mandaron al anterior dejan de valer.
+create table if not exists public.correos_cambiados (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  cambiado_at timestamptz not null default now()
+);
+alter table public.correos_cambiados enable row level security;
+revoke all on public.correos_cambiados from public, anon, authenticated;
+
+create or replace function public.anotar_cambio_de_correo()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.correos_cambiados (user_id, cambiado_at) values (new.id, now())
+  on conflict (user_id) do update set cambiado_at = excluded.cambiado_at;
+  return new;
+end;
+$$;
+revoke all on function public.anotar_cambio_de_correo() from public, anon, authenticated;
+
+create or replace trigger anotar_cambio_de_correo
+  after update of email on auth.users
+  for each row
+  when (lower(old.email) is distinct from lower(new.email))
+  execute function public.anotar_cambio_de_correo();
+
+-- Si un enlace firmado puede abrir la cuenta. Devuelve null (no), '*' (sí) o el único
+-- teléfono desde el que vale; quien llama comprueba que el enlace se mandó a ese.
+-- p_canal: 'e' = mandado a su correo. Cualquier otro, por WhatsApp: vale mientras el dueño
+-- del correo no haya aparecido; después, solo si el número lo ha puesto él (posterior a
+-- demostrar el correo) y el enlace es de después.
+create or replace function public.acceso_enlace(p_user uuid, p_firmado timestamptz, p_canal text)
+returns text
 language sql
 stable
 security definer
 set search_path = ''
 as $$
-  select not exists (select 1 from public.correos_demostrados d where d.user_id = p_user)
-      or exists (select 1 from public.correos_demostrados d
-                   join public.alert_preferences a on a.user_id = d.user_id
-                  where d.user_id = p_user and a.whatsapp_activo
-                    and a.whatsapp_optin_at >= d.demostrado_at and p_firmado >= a.whatsapp_optin_at);
+  select case
+    when exists (select 1 from public.correos_cambiados c
+                  where c.user_id = p_user and p_firmado <= c.cambiado_at) then null
+    when p_canal = 'e' then '*'
+    when not exists (select 1 from public.correos_demostrados d where d.user_id = p_user) then '*'
+    else (select a.whatsapp_phone
+            from public.correos_demostrados d
+            join public.alert_preferences a on a.user_id = d.user_id
+           where d.user_id = p_user and a.whatsapp_activo
+             and a.whatsapp_optin_at >= d.demostrado_at and p_firmado >= a.whatsapp_optin_at)
+  end;
 $$;
-revoke all on function public.acceso_sin_correo_vale(uuid, timestamptz) from public, anon, authenticated;
-grant execute on function public.acceso_sin_correo_vale(uuid, timestamptz) to service_role;
+revoke all on function public.acceso_enlace(uuid, timestamptz, text) from public, anon, authenticated;
+grant execute on function public.acceso_enlace(uuid, timestamptz, text) to service_role;
 
 -- 6. Cuentas que ya existen --------------------------------------------------
 

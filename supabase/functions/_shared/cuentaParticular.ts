@@ -62,7 +62,7 @@ export async function cuentaParticular(
       ]);
       if ((perfil?.role === 'pending' || perfil?.role === 'particular') && (telefonoLibre || !previo?.whatsapp_phone)) {
         // Nunca anterior a la comprobación de arriba (reloj de la base): los enlaces de WhatsApp
-        // solo valen si el número es posterior (acceso_sin_correo_vale).
+        // solo valen si el número es posterior (acceso_enlace).
         const alta = new Date(Math.max(Date.now(), desde)).toISOString();
         await admin.from('alert_preferences').upsert(
           { user_id: userId, whatsapp_phone: telefono, whatsapp_activo: true, whatsapp_optin_at: alta },
