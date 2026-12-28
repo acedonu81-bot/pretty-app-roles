@@ -20,6 +20,13 @@ export const filtroOficios = (oficios: string[]): string =>
 export const oficioPedido = (p: { role: string; roles?: string[] | null }, pedidos: string[]): string | null =>
   pedidos.includes(p.role) ? p.role : (pedidos.find(r => (p.roles ?? []).includes(r)) ?? null);
 
+/**
+ * Ficha visible en el directorio. Desde el 28 dic 2026 las ocultas (is_public =
+ * false: vacías, retiradas o sin pagar) no entran en el reparto (decisión de
+ * Daniel): el cliente no puede ver la ficha de quien le contesta.
+ */
+export const visibleEnDirectorio = (p: { is_public?: boolean | null }): boolean => p.is_public !== false;
+
 export type Coords = { lat: number; lng: number };
 
 /** Clave de búsqueda de un lugar: minúsculas, sin tildes ni "(Provincia)". */

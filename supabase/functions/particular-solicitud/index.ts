@@ -4,7 +4,7 @@ import { ocultarContacto } from '../_shared/ocultarContacto.ts';
 import { comprobarEmail } from '../_shared/comprobarEmail.ts';
 import { leerEstilos, nivelEstilo, VARIADA } from '../_shared/musicaSolicitud.ts';
 import { coordenadas } from '../_shared/coordenadas.ts';
-import { claveLugar,elegirDestinatarios, esDeLaZona, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad } from '../_shared/repartoCercania.ts';
+import { claveLugar,elegirDestinatarios, esDeLaZona, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, visibleEnDirectorio } from '../_shared/repartoCercania.ts';
 import { firmarAcceso, firmarRespuesta } from '../_shared/accesoParticular.ts';
 import { MAX_ACTIVOS, MAX_SIN_CONFIRMAR, MAX_SUPLENTES, VENTAJA_PREMIUM_MS, planReparto } from '../_shared/repartoEscalonado.ts';
 
@@ -80,6 +80,7 @@ type Perfil = {
   city_ref: string | null; is_seed: boolean | null; is_seed_profile: boolean | null; viaja_fuera?: boolean | null;
   genres?: string[] | null;
   subscription_tier?: string | null;
+  is_public?: boolean | null;
 };
 
 type Datos = {
@@ -467,13 +468,13 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
   const escalonado = await interruptor(admin, 'reparto_premium_relevo');
   if (roles.length && userId) {
     const { data: perfiles } = await admin.from('profiles')
-      .select('user_id, display_name, role, roles, zone, region, city_ref, is_seed, is_seed_profile, genres, subscription_tier, viaja_fuera')
+      .select('user_id, display_name, role, roles, zone, region, city_ref, is_seed, is_seed_profile, genres, subscription_tier, viaja_fuera, is_public')
       .eq('validation_status', 'approved')
       // Oficio principal o cualquiera de su lista (antes solo el principal, 3 dic 2026).
       .or(filtroOficios(roles));
     const vistos = new Set<string>();
     const todos = ((perfiles ?? []) as Perfil[]).filter(p => {
-      if (p.is_seed || p.is_seed_profile || vistos.has(p.user_id)) return false;
+      if (p.is_seed || p.is_seed_profile || !visibleEnDirectorio(p) || vistos.has(p.user_id)) return false;
       vistos.add(p.user_id);
       return true;
     });

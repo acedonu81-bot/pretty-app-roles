@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-import { claveLugar, distanciaKm, elegirDestinatarios, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, type Candidato } from './repartoCercania';
+import { claveLugar, distanciaKm, elegirDestinatarios, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, visibleEnDirectorio, type Candidato } from './repartoCercania';
 import { nivelEstilo } from './musicaSolicitud';
 
 const BENICASSIM = { lat: 40.055, lng: 0.064 };
@@ -13,6 +13,14 @@ const c = (user_id: string, coords: Candidato['coords'], extra: Partial<Candidat
   ({ user_id, coincideTexto: false, coords, nivelEstilo: 1, ritmo: 0.5, azar: 0, ...extra });
 
 const BODA = ['Comercial y éxitos actuales', 'Reggaetón y urbano', 'Remember, disco y pachanga'];
+
+describe('visibleEnDirectorio', () => {
+  it('fuera del reparto quien tiene la ficha oculta; sin marca cuenta como visible, igual que en el directorio', () => {
+    expect(visibleEnDirectorio({ is_public: false })).toBe(false);
+    expect(visibleEnDirectorio({ is_public: true })).toBe(true);
+    expect(visibleEnDirectorio({ is_public: null })).toBe(true);
+  });
+});
 
 describe('claveLugar', () => {
   it('quita tildes, provincia entre paréntesis y mayúsculas', () => {
