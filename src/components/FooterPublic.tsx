@@ -1,4 +1,5 @@
 import { Instagram, Linkedin, Facebook } from 'lucide-react';
+import { isNative } from '@/lib/capacitor';
 import BloqueDesplazan, { esArticuloDeBlog } from '@/components/BloqueDesplazan';
 
 export function TikTokIcon({ className }: { className?: string }) {
@@ -64,6 +65,9 @@ const FOOTER_LINKS = {
 
 export default function FooterPublic() {
   const enArticulo = typeof window !== 'undefined' && esArticuloDeBlog(window.location.pathname);
+  // En la app no: enlaza a páginas que allí no existen (blog, precios) y en Android
+  // no se puede llevar a pagar fuera de Google Play (28 dic 2026).
+  if (isNative) return null;
   return (
     <>
     {enArticulo && <BloqueDesplazan />}

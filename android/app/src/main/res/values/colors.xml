@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dorado de marca, el tono oscuro que se lee sobre blanco -->
+    <color name="colorAviso">#8A6D0F</color>
+</resources>

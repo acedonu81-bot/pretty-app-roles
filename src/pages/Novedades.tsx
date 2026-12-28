@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import FalloCarga from '@/components/FalloCarga';
 import { ChevronRight, Heart, MessageCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { isNative } from '@/lib/capacitor';
 import { useAuth } from '@/hooks/useAuth';
 import FooterPublic from '@/components/FooterPublic';
 import CompartirComunicado from '@/components/comunicados/CompartirComunicado';
@@ -12,7 +13,7 @@ import {
   CuerpoConMenciones, MetaComunicado, ORO, Portada, StatsComunicado, TituloComunicado,
 } from '@/components/comunicados/ComunicadoPartes';
 import {
-  type Comunicado, esEnlaceInterno, idCortoDeSlug, ordenarComunicados, porcentajes, resumenSinTitulo, slugNovedad, textoPlano,
+  type Comunicado, esEnlaceInterno, idCortoDeSlug, mencionaPlanes, ordenarComunicados, porcentajes, resumenSinTitulo, slugNovedad, textoPlano,
 } from '@/lib/comunicados';
 
 // Tablón público de XPEAK (6 nov 2026): lo ve cualquiera, sin cuenta, para que
@@ -92,7 +93,7 @@ export default function Novedades() {
       .eq('publico', true).order('created_at', { ascending: false }).limit(200)
       .then(async ({ data, error }) => {
         if (error) { setFallo(true); return; }
-        const filas = ordenarComunicados((data ?? []) as Publico[]);
+        const filas = ordenarComunicados(((data ?? []) as Publico[]).filter(c => !(isNative && mencionaPlanes(c))));
         setLista(filas);
         if (filas.length) {
           const { data: k } = await db.rpc('comunicados_publicos_interaccion', { p_ids: filas.map(f => f.id) });

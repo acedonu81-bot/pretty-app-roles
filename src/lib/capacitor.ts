@@ -29,17 +29,12 @@ export async function initCapacitor(onBack?: () => boolean, waitFor?: Promise<un
   // que ninguna pantalla quede tapada por la barra de estado (overlay:true).
   document.body.classList.add('is-native-app');
 
-  // Barra del reloj. iPhone: la app empieza DEBAJO (overlaysWebView: false en
-  // capacitor.config.ts), con franja blanca. Android: overlay TRUE y los
-  // controles respetan el safe-area (var(--sat)).
+  // Barra del reloj: la app empieza DEBAJO, con franja blanca y la hora en oscuro.
+  // iPhone: overlaysWebView: false en capacitor.config.ts. Android 15+ ignora ese
+  // ajuste: el hueco lo reserva MainActivity.java (28 dic 2026).
   try {
-    // En iPhone las pantallas son blancas: hora y batería en oscuro para que se lean.
-    await StatusBar.setStyle({ style: isAndroid ? Style.Dark : Style.Light });
-    if (isAndroid) {
-      await StatusBar.setOverlaysWebView({ overlay: true });
-    } else {
-      await StatusBar.setBackgroundColor({ color: '#ffffff' });
-    }
+    await StatusBar.setStyle({ style: Style.Light });
+    await StatusBar.setBackgroundColor({ color: '#ffffff' });
   } catch { /* ignore on web */ }
 
   // Keyboard — push content up instead of overlapping

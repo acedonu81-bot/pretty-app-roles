@@ -16,7 +16,7 @@ const config: CapacitorConfig = {
     preferredContentMode: 'mobile',
   },
   android: {
-    backgroundColor: '#080808',
+    backgroundColor: '#ffffff',
     allowMixedContent: false,
   },
   plugins: {
@@ -34,11 +34,16 @@ const config: CapacitorConfig = {
     },
     // La app empieza DEBAJO de la barra del reloj (overlaysWebView: false):
     // así ninguna pantalla puede meterse debajo de la hora. La franja es blanca
-    // con la hora en negro. Android lo cambia al arrancar (src/lib/capacitor.ts).
+    // con la hora en negro. En Android 15+ el hueco lo pone MainActivity.java.
     StatusBar: {
       overlaysWebView: false,
       style: 'LIGHT' as never,
       backgroundColor: '#ffffff',
+    },
+    // Android: hora y batería siempre en oscuro. Con el valor por defecto, un móvil
+    // en modo noche las ponía en blanco sobre la franja blanca.
+    SystemBars: {
+      style: 'LIGHT' as never,
     },
     Keyboard: {
       // 'body' no encogía el panel (mide la pantalla, no el body) y el teclado
