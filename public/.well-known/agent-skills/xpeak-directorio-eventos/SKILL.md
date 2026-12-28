@@ -10,7 +10,7 @@ camareros, catering, maquilladoras, animadores, magos, humoristas, bailarines, s
 photo booth). Contratación directa entre organizador y profesional.
 
 Esta skill no requiere instalación de código: describe cómo llamar al servidor MCP público
-de XPEAK, que expone dos herramientas por JSON-RPC 2.0.
+de XPEAK, que expone sus herramientas por JSON-RPC 2.0.
 
 ## Endpoint
 
@@ -26,8 +26,8 @@ Sin autenticación (`auth.type: none`).
 Busca profesionales por rol, ciudad y presupuesto máximo por hora.
 
 **Parámetros:**
-- `rol` (string, requerido): uno de: `dj`, `staff`, `makeup`, `promotor`, `media`, `catering`, `mago`, `humorista`, `animador`, `bailarin`, `speaker`, `vestuario`, `photo-booth`, `food-truck`, `disco-movil`, `tecnico`, `local_eventos`
-- `ciudad` (string, opcional): ciudad o zona de España, ej. `"Madrid"`
+- `rol` (string, requerido): uno de: `dj`, `disco-movil`, `grupo-musical`, `media`, `staff`, `azafata`, `catering`, `food-truck`, `animador`, `mago`, `humorista`, `bailarin`, `speaker`, `photo-booth`, `makeup`, `peluqueria`, `tecnico`, `alquiler`, `promotor`, `local_eventos`
+- `ciudad` (string, opcional): ciudad o zona de España, ej. `"Madrid"`. Si allí hay pocos o ninguno, se añaden los que están cerca, con los kilómetros
 - `presupuesto_max` (number, opcional): presupuesto máximo por hora en euros
 
 **Ejemplo de llamada:**
@@ -44,30 +44,34 @@ Busca profesionales por rol, ciudad y presupuesto máximo por hora.
 - RUBEN TRIAS (CDJ-3000 + DJM-900NXS2. Monitor lateral), Madrid, 100€/hora
   user_id: 9c94a53b-... · perfil: https://xpeak.es/p/9c94a53b-...
 
-Para solicitar presupuesto a uno, usa la herramienta solicitar_presupuesto con su professional_user_id.
+Para pedir presupuesto usa solicitar_presupuesto: con el professional_user_id de uno va solo a ese; sin él, va a varios de la zona a la vez.
 ```
 
 ## Herramienta 2: `solicitar_presupuesto`
 
-Crea una solicitud real de presupuesto ("Flash Booking") a un profesional concreto. El
-profesional la recibe por email y contacta directamente al organizador. **No reserva ni
-cobra nada automáticamente**: solo inicia el contacto, igual que el botón "Solicitar
-presupuesto" de la web.
+Envía una solicitud real de presupuesto, igual que el formulario de xpeak.es. Sin
+`professional_user_id` llega a varios profesionales del rol que estén en la zona; con
+`professional_user_id`, solo a ese. **No reserva ni cobra nada.** El nombre y el correo se
+guardan en XPEAK, que abre una cuenta para leer las respuestas (https://xpeak.es/privacidad).
 
-**Parámetros requeridos:** `professional_user_id`, `professional_name`, `professional_role`
-(los tres obtenidos de `buscar_profesionales`), `nombre_solicitante`, `contacto_solicitante`
-(email o teléfono real), `fecha_evento`.
+**Parámetros requeridos:** `nombre_solicitante`, `contacto_solicitante` (email real),
+`tipo_evento` (concreto: `Cumpleaños`, `Boda`, `Fiesta privada`...), `fecha_evento`
+(`AAAA-MM-DD`), `ubicacion_evento`, y además `rol` o `professional_user_id`.
 
-**Parámetros opcionales:** `ubicacion_evento`, `descripcion` (tipo de evento, horas, público
-esperado).
+**Parámetros opcionales:** `personas`, `horario`, `estilos_musica`, `descripcion`.
+
+A varios a la vez se puede pedir: `dj`, `disco-movil`, `grupo-musical`, `media`, `staff`,
+`catering`, `food-truck`, `animador`, `mago`, `azafata` y `alquiler`. Para el resto hay que
+elegir a un profesional.
 
 ## Flujo recomendado
 
 1. Llamar a `buscar_profesionales` con el rol y ciudad que pida el usuario.
-2. Mostrar los resultados (nombre, precio, perfil) y dejar que el usuario elija.
-3. Pedir al usuario los datos de contacto reales que exige `solicitar_presupuesto`.
-4. Llamar a `solicitar_presupuesto` con el `professional_user_id` elegido.
-5. Confirmar al usuario que el profesional recibirá la solicitud por email y contactará
-   directamente. XPEAK no gestiona pago ni reserva automática.
+2. Mostrar los resultados (nombre, precio, perfil) y preguntar si quiere pedírselo a uno o a
+   varios de la zona.
+3. Pedir al usuario los datos que falten. No inventar ninguno.
+4. Enseñarle lo que se va a enviar y esperar su visto bueno: avisa a personas reales.
+5. Llamar a `solicitar_presupuesto` y contarle lo que responda. Si ya tenía cuenta en XPEAK,
+   tiene que confirmar en el correo antes de que la solicitud salga.
 
 Más info: https://xpeak.es · MCP Server Card: https://xpeak.es/.well-known/mcp/server-card.json

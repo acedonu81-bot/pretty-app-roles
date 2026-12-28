@@ -1,5 +1,12 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { coordenadas } from '../_shared/coordenadas.ts';
+import { elegirParaBusqueda, esTodaEspana } from '../_shared/mcpBusqueda.ts';
+import { claveLugar } from '../_shared/repartoCercania.ts';
+import { responderProtocolo } from '../_shared/mcpProtocolo.ts';
+import { origenIA, paraLog, prepararSolicitud, ROLES_REPARTIBLES, textoSolicitud } from '../_shared/mcpSolicitud.ts';
+import { ESTILOS_VALIDOS } from '../_shared/musicaSolicitud.ts';
+import { textoSeguro } from '../_shared/textoSeguro.ts';
 
 /**
  * MCP server de XPEAK — expone el directorio de profesionales de eventos
@@ -9,15 +16,14 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
  *   - consultar_precio_medio: promedio en vivo sobre profiles.hourly_rate,
  *     sin dataset propio — cubre el patrón de búsqueda "cuánto cuesta un
  *     DJ en Madrid" directamente vía tool-use (auditoría GEO 22 sep 2026).
- *   - solicitar_presupuesto: mismo insert en flash_bookings que ya usa
- *     el formulario web (mismos emails). Rate-limit propio, más estricto
- *     que el del formulario web: este endpoint no puede exigir el registro
- *     que sí exige el resto de la web desde el 09 sep 2026 (un agente de IA
- *     no tiene forma de autenticarse como un usuario XPEAK real), así que
- *     se trata como lead sin calificar — email obligatorio, origen marcado.
+ *   - solicitar_presupuesto: desde el 28 dic 2026 entra por particular-solicitud,
+ *     la misma función que el formulario de la web: a varios profesionales de
+ *     la zona o a uno en concreto, con sus límites, su comprobación del correo
+ *     y sus avisos. Antes hacía un insert propio que solo iba a uno.
  *
  * Cada llamada queda registrada en mcp_query_log — es el activo de
- * retroalimentación: qué pregunta la gente vía IA, si eso convierte.
+ * retroalimentación: qué pregunta la gente vía IA, si eso convierte. Sin el
+ * nombre, el correo ni el mensaje de quien pide (ver paraLog).
  */
 
 const corsHeaders = {
@@ -49,7 +55,7 @@ const TOOLS = [
   {
     name: 'buscar_profesionales',
     title: 'Buscar profesionales de eventos en XPEAK',
-    description: 'Busca profesionales de eventos disponibles en XPEAK (DJs, fotógrafos, staff, catering, animación, etc.) por rol, ciudad y presupuesto. Devuelve perfiles reales con precio por hora, valoración y disponibilidad inmediata (Flash Booking).',
+    description: 'Busca profesionales de eventos en XPEAK (DJs, fotógrafos, staff, catering, animación, etc.) por rol, ciudad y presupuesto. Devuelve perfiles reales con su precio por hora, si lo tienen publicado, y si tienen disponibilidad inmediata (Flash Booking). Si en la ciudad hay pocos o ninguno, añade los que están cerca y dice a cuántos kilómetros.',
     annotations: {
       title: 'Buscar profesionales de eventos en XPEAK',
       readOnlyHint: true,
@@ -68,28 +74,31 @@ const TOOLS = [
   },
   {
     name: 'solicitar_presupuesto',
-    title: 'Solicitar presupuesto a un profesional de XPEAK',
-    description: 'Crea una solicitud real de presupuesto ("Flash Booking") a un profesional concreto de XPEAK. El profesional recibe la solicitud por email y contacta directamente al organizador: esto NO reserva ni cobra nada automáticamente, solo inicia el contacto, igual que el botón "Solicitar presupuesto" de la web.',
+    title: 'Pedir presupuesto a profesionales de XPEAK',
+    description: 'Envía una solicitud real de presupuesto, igual que el formulario de xpeak.es. Sin professional_user_id llega a varios profesionales del rol que estén en la zona; con professional_user_id, solo a ese. No reserva ni cobra nada. Antes de usarla, enseña al usuario los datos que se van a enviar y espera su visto bueno: avisa a personas reales y no se puede deshacer. Su nombre y su correo se guardan en XPEAK, que le abre una cuenta para leer las respuestas (https://xpeak.es/privacidad).',
     annotations: {
-      title: 'Solicitar presupuesto a un profesional de XPEAK',
+      title: 'Pedir presupuesto a profesionales de XPEAK',
       readOnlyHint: false,
-      destructiveHint: false,
+      // Manda correos a personas reales y no se puede deshacer.
+      destructiveHint: true,
       openWorldHint: true,
     },
     inputSchema: {
       type: 'object',
       properties: {
-        professional_user_id: { type: 'string', description: 'user_id del profesional elegido, obtenido de buscar_profesionales' },
-        professional_name: { type: 'string', description: 'Nombre del profesional, obtenido de buscar_profesionales' },
-        professional_role: { type: 'string', description: 'Rol del profesional, obtenido de buscar_profesionales' },
-        nombre_solicitante: { type: 'string', description: 'Nombre de la persona u organización que pide el presupuesto' },
-        contacto_solicitante: { type: 'string', description: 'Email o teléfono real donde el profesional puede contactar al solicitante' },
-        fecha_evento: { type: 'string', description: 'Fecha del evento (formato libre, ej. "2026-09-12" o "próximo sábado")' },
-        ubicacion_evento: { type: 'string', description: 'Ciudad o lugar del evento' },
-        descripcion: { type: 'string', description: 'Detalles adicionales del evento (tipo, horas, público esperado...)' },
-        pagina_origen: { type: 'string', description: 'Opcional. Página de xpeak.es desde la que se hace la solicitud, si se conoce.' },
+        rol: { type: 'string', description: `Tipo de profesional que se busca. Para pedir a varios a la vez, uno de: ${ROLES_REPARTIBLES.join(', ')}. Mándalo también si se manda professional_user_id.` },
+        professional_user_id: { type: 'string', description: 'Opcional. user_id de un profesional obtenido de buscar_profesionales, solo si el usuario quiere pedírselo a ese en concreto.' },
+        nombre_solicitante: { type: 'string', description: 'Nombre real de la persona que pide el presupuesto' },
+        contacto_solicitante: { type: 'string', description: 'Email real de esa persona: ahí le llegan las respuestas' },
+        tipo_evento: { type: 'string', description: 'Tipo de evento, concreto: Cumpleaños, Fiesta privada, Boda, Comunión, Bautizo, Despedida, Aniversario, Navidad / Nochevieja, Cena de empresa...' },
+        fecha_evento: { type: 'string', description: 'Fecha del evento como AAAA-MM-DD, por ejemplo 2027-03-14' },
+        ubicacion_evento: { type: 'string', description: 'Ciudad o pueblo del evento' },
+        personas: { type: 'string', description: 'Opcional. Cuántas personas van, aproximado' },
+        horario: { type: 'string', description: 'Opcional. Horario aproximado, por ejemplo "21:00 a 02:00"' },
+        estilos_musica: { type: 'array', items: { type: 'string', enum: ESTILOS_VALIDOS }, description: 'Opcional, para DJ, disco móvil o música en directo. Hasta 3 estilos.' },
+        descripcion: { type: 'string', description: 'Opcional. Otros detalles que quiera contar. Sin teléfonos ni correos.' },
       },
-      required: ['professional_user_id', 'professional_name', 'professional_role', 'nombre_solicitante', 'contacto_solicitante', 'fecha_evento'],
+      required: ['nombre_solicitante', 'contacto_solicitante', 'tipo_evento', 'fecha_evento', 'ubicacion_evento'],
     },
   },
   {
@@ -112,6 +121,36 @@ const TOOLS = [
     },
   },
 ];
+
+// El asistente de voz sigue con la solicitud a un solo profesional para la que
+// se configuró: no cambia nada hasta que se actualicen sus instrucciones.
+const SOLICITAR_VOZ = {
+  name: 'solicitar_presupuesto',
+  title: 'Solicitar presupuesto a un profesional de XPEAK',
+  description: 'Crea una solicitud real de presupuesto ("Flash Booking") a un profesional concreto de XPEAK. El profesional recibe la solicitud por email y contacta directamente al organizador: esto NO reserva ni cobra nada automáticamente, solo inicia el contacto, igual que el botón "Solicitar presupuesto" de la web.',
+  annotations: {
+    title: 'Solicitar presupuesto a un profesional de XPEAK',
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: true,
+  },
+  inputSchema: {
+    type: 'object',
+    properties: {
+      professional_user_id: { type: 'string', description: 'user_id del profesional elegido, obtenido de buscar_profesionales' },
+      professional_name: { type: 'string', description: 'Nombre del profesional, obtenido de buscar_profesionales' },
+      professional_role: { type: 'string', description: 'Rol del profesional, obtenido de buscar_profesionales' },
+      nombre_solicitante: { type: 'string', description: 'Nombre de la persona u organización que pide el presupuesto' },
+      contacto_solicitante: { type: 'string', description: 'Email o teléfono real donde el profesional puede contactar al solicitante' },
+      fecha_evento: { type: 'string', description: 'Fecha del evento (formato libre, ej. "2026-09-12" o "próximo sábado")' },
+      ubicacion_evento: { type: 'string', description: 'Ciudad o lugar del evento' },
+      descripcion: { type: 'string', description: 'Detalles adicionales del evento (tipo, horas, público esperado...)' },
+      pagina_origen: { type: 'string', description: 'Opcional. Página de xpeak.es desde la que se hace la solicitud, si se conoce.' },
+    },
+    required: ['professional_user_id', 'professional_name', 'professional_role', 'nombre_solicitante', 'contacto_solicitante', 'fecha_evento'],
+  },
+};
+const TOOLS_VOZ = TOOLS.map(t => t.name === 'solicitar_presupuesto' ? SOLICITAR_VOZ : t);
 
 // --- Asistente de voz de XPEAK (ElevenLabs, piloto 4 dic 2026) ----------
 // El agente de voz llama a este mismo servidor con la cabecera
@@ -192,34 +231,28 @@ async function avisarConversacionVoz(sessionId: string, rol: string, ciudad: str
 
 async function logQuery(entry: {
   session_id?: string; action: string; role_requested?: string; city_requested?: string;
-  budget_requested?: number; result_count?: number; raw_params: unknown;
+  budget_requested?: number; result_count?: number; raw_params: Record<string, unknown>;
 }) {
   try {
-    await supabase.from('mcp_query_log').insert(entry);
+    await supabase.from('mcp_query_log').insert({ ...entry, raw_params: paraLog(entry.raw_params) });
   } catch (err) {
     console.warn('[mcp-server] log failed (non-fatal):', err);
   }
 }
 
-// Los textos de perfil los escribe cada profesional: se limpian antes de
-// dárselos a un agente de IA para que no puedan colarle instrucciones
-// (saltos de línea, marcas de formato) y se recortan.
-function textoSeguro(v: unknown, max = 80): string {
-  return String(v ?? '')
-    .normalize('NFKC')
-    // Fuera caracteres de control, de formato (incl. invisibles y etiquetas
-    // Unicode), de uso privado y sustitutos.
-    .replace(/[\p{Cc}\p{Cf}\p{Co}\p{Cs}]/gu, ' ')
-    // Fuera marcas de formato y los separadores que usa el listado, para que
-    // un texto de perfil no pueda imitar otro campo (user_id, perfil...).
-    .replace(/user[\s_-]*id|perfil|https?/gi, ' ')
-    .replace(/[`#*_>\[\]{}<:·|=\\/]/g, ' ')
-    .replace(/\s+/g, ' ').trim().slice(0, max);
+// Coordenadas para buscar por cercanía. El sitio que escribe el agente solo se
+// busca en el mapa si no se han buscado ya muchos nuevos desde la misma IP.
+async function mapaPara(ciudad: string, pros: { zone: string | null; city_ref: string | null }[], ip: string) {
+  if (esTodaEspana(ciudad)) return new Map();
+  const lugares = [ciudad, ...pros.flatMap(p => [p.zone, p.city_ref])];
+  const guardadas = await coordenadas(supabase, lugares, false);
+  if (guardadas.has(claveLugar(ciudad)) || await isRateLimited(ip, 'mcp-mapa', 20)) return guardadas;
+  return await coordenadas(supabase, lugares);
 }
 
-async function buscarProfesionales(args: Record<string, unknown>, sessionId: string, voz = false) {
+async function buscarProfesionales(args: Record<string, unknown>, sessionId: string, ip: string, voz = false) {
   const rol = typeof args.rol === 'string' ? args.rol.toLowerCase().trim() : '';
-  const ciudad = typeof args.ciudad === 'string' ? args.ciudad.trim() : '';
+  const ciudad = typeof args.ciudad === 'string' ? args.ciudad.trim().slice(0, 80) : '';
   if (voz) await avisarConversacionVoz(sessionId, rol, ciudad);
   const presupuestoMax = typeof args.presupuesto_max === 'number' ? args.presupuesto_max : null;
 
@@ -228,85 +261,81 @@ async function buscarProfesionales(args: Record<string, unknown>, sessionId: str
   }
 
   let query = supabase.from('profiles')
-    .select('user_id, display_name, role, specialty, zone, city_ref, hourly_rate, is_flash_active, is_verified, photo_url')
+    .select('user_id, display_name, role, specialty, zone, city_ref, region, hourly_rate, is_flash_active, is_verified')
     .in('role', expandRole(rol))
     // Un profesional que se ocultó del directorio (is_public=false) no debe
     // aparecer tampoco vía agentes de IA — mismo filtro que fetchDirectorioProfiles
     // en DirectorioPublico.tsx. Bug real encontrado el 10 sep 2026: el MCP
     // exponía y permitía "reservar" un perfil que su dueño había ocultado.
     .eq('is_public', true)
-    .order('is_flash_active', { ascending: false })
-    .limit(10);
+    .limit(1000);
 
-  // Coincide por la zona literal o por city_ref, la ciudad grande de referencia
-  // que deriva la BD. Con solo el ilike el bot respondia "no hay nadie en X" a
-  // ciudades donde si hay profesionales de pueblos cercanos.
-  // ciudad es texto libre de un agente de IA (sin whitelist, a diferencia de
-  // DirectorioPublico.tsx/CityLanding.tsx) y se interpola dentro de un filtro
-  // .or() de PostgREST: sin sanear, una coma o paréntesis en el valor inyecta
-  // condiciones extra al filtro (auditoría de seguridad 17 sep 2026).
-  const ciudadSegura = ciudad.replace(/[,()."*]/g, '').slice(0, 80);
-  if (ciudadSegura) query = query.or(`zone.ilike.%${ciudadSegura}%,city_ref.eq.${ciudadSegura}`);
   if (presupuestoMax) query = query.lte('hourly_rate', presupuestoMax);
 
-  const { data, error } = await query;
+  const { data: todos, error } = await query;
+  const data = elegirParaBusqueda(todos ?? [], ciudad, await mapaPara(ciudad, todos ?? [], ip), 10);
 
   await logQuery({
     session_id: sessionId, action: 'buscar_profesionales',
     role_requested: rol, city_requested: ciudad || undefined,
     budget_requested: presupuestoMax ?? undefined,
-    result_count: data?.length ?? 0, raw_params: args,
+    result_count: data.length, raw_params: args,
   });
 
   if (error) {
     return { content: [{ type: 'text', text: 'Error buscando profesionales. Inténtalo de nuevo.' }], isError: true };
   }
-  if (!data || data.length === 0) {
-    return { content: [{ type: 'text', text: `No se encontraron profesionales de tipo "${rol}"${ciudad ? ` en "${ciudad}"` : ''}. Prueba con otra ciudad o amplía el presupuesto.` }] };
+  if (data.length === 0) {
+    return { content: [{ type: 'text', text: `No se encontraron profesionales de tipo "${rol}"${ciudad ? ` en "${ciudad}" ni cerca` : ''}. Prueba con otra ciudad o amplía el presupuesto.` }] };
   }
 
-  const resumen = data.map(p =>
-    `- ${textoSeguro(p.display_name, 60)} (${textoSeguro(p.specialty || p.role, 90)}): ${textoSeguro(p.zone, 40)} · ${Number(p.hourly_rate) > 0 ? `${p.hourly_rate}€/hora` : 'precio a consultar (no lo tiene publicado)'}` +
+  const sitio = textoSeguro(ciudad, 60);
+  const resumen = data.map(({ p, km }) =>
+    `- ${textoSeguro(p.display_name, 60)} (${textoSeguro(p.specialty || p.role, 90)}): ${textoSeguro(p.zone, 40)}${km === null ? '' : `, a unos ${km} km de ${sitio}`} · ${Number(p.hourly_rate) > 0 ? `${p.hourly_rate}€/hora` : 'precio a consultar (no lo tiene publicado)'}` +
     `${p.is_flash_active ? ' · disponibilidad inmediata (Flash Booking)' : ''}` +
     `${p.is_verified ? ' · verificado' : ''}: user_id: ${p.user_id}` +
     ` · perfil: https://xpeak.es/p/${p.user_id}`
   ).join('\n');
+  const deCerca = data.every(x => x.km !== null) ? `En ${sitio} no hay ninguno, pero estos están cerca. ` : '';
+  const siguiente = voz
+    ? 'Para solicitar presupuesto a uno, usa la herramienta solicitar_presupuesto con su professional_user_id.'
+    : `Para pedir presupuesto usa solicitar_presupuesto: con el professional_user_id de uno va solo a ese${ROLES_REPARTIBLES.includes(rol) ? '; sin él, va a varios de la zona a la vez' : ''}.`;
 
-  return { content: [{ type: 'text', text: `${data.length} profesionales encontrados:\n\n${resumen}\n\nPara solicitar presupuesto a uno, usa la herramienta solicitar_presupuesto con su professional_user_id.` }] };
+  return { content: [{ type: 'text', text: `${deCerca}${data.length === 1 ? '1 profesional encontrado' : `${data.length} profesionales encontrados`}:\n\n${resumen}\n\n${siguiente}` }] };
 }
 
-async function consultarPrecioMedio(args: Record<string, unknown>, sessionId: string) {
+async function consultarPrecioMedio(args: Record<string, unknown>, sessionId: string, ip: string) {
   const rol = typeof args.rol === 'string' ? args.rol.toLowerCase().trim() : '';
-  const ciudad = typeof args.ciudad === 'string' ? args.ciudad.trim() : '';
+  const ciudad = typeof args.ciudad === 'string' ? args.ciudad.trim().slice(0, 80) : '';
 
   if (!rol || !KNOWN_ROLES.includes(rol)) {
     return { content: [{ type: 'text', text: `Rol no reconocido. Roles válidos: ${KNOWN_ROLES.join(', ')}` }], isError: true };
   }
 
-  let query = supabase.from('profiles')
-    .select('hourly_rate')
+  const { data: todos, error } = await supabase.from('profiles')
+    .select('hourly_rate, zone, city_ref, region')
     .in('role', expandRole(rol))
     .eq('is_public', true)
     .not('hourly_rate', 'is', null)
-    .gt('hourly_rate', 0);
+    .gt('hourly_rate', 0)
+    .limit(1000);
 
-  // Mismo saneado que buscarProfesionales — ciudad es texto libre de un
-  // agente de IA interpolado en un filtro .or() de PostgREST.
-  const ciudadSegura = ciudad.replace(/[,()."*]/g, '').slice(0, 80);
-  if (ciudadSegura) query = query.or(`zone.ilike.%${ciudadSegura}%,city_ref.eq.${ciudadSegura}`);
-
-  const { data, error } = await query;
+  // Con alguno en la ciudad, la media es solo de la ciudad; si no hay ninguno,
+  // de los que están cerca.
+  const elegidos = elegirParaBusqueda(todos ?? [], ciudad, await mapaPara(ciudad, todos ?? [], ip), 1000);
+  const deCerca = elegidos.length > 0 && elegidos.every(x => x.km !== null);
+  const data = elegidos.filter(x => deCerca || x.km === null).map(x => x.p);
 
   await logQuery({
     session_id: sessionId, action: 'consultar_precio_medio',
     role_requested: rol, city_requested: ciudad || undefined,
-    result_count: data?.length ?? 0, raw_params: args,
+    result_count: data.length, raw_params: args,
   });
 
   if (error) {
     return { content: [{ type: 'text', text: 'Error consultando precios. Inténtalo de nuevo.' }], isError: true };
   }
-  if (!data || data.length === 0) {
+  if (data.length === 0) {
     return { content: [{ type: 'text', text: `No hay perfiles de tipo "${rol}"${ciudad ? ` en "${ciudad}"` : ''} con tarifa publicada. Prueba sin ciudad o con otro rol.` }] };
   }
 
@@ -316,14 +345,35 @@ async function consultarPrecioMedio(args: Record<string, unknown>, sessionId: st
   const max = Math.max(...rates);
   const muestraPequena = rates.length < 3;
 
-  const texto = `Precio medio de "${rol}"${ciudad ? ` en "${ciudad}"` : ' en España'}: ${avg}€/hora ` +
+  const texto = `Precio medio de "${rol}"${ciudad ? ` ${deCerca ? 'cerca de' : 'en'} "${ciudad}"` : ' en España'}: ${avg}€/hora ` +
     `(rango ${min}€-${max}€/hora, calculado sobre ${rates.length} perfil${rates.length === 1 ? '' : 'es'} publicado${rates.length === 1 ? '' : 's'} en XPEAK).` +
     (muestraPequena ? ' Aviso: con menos de 3 perfiles la muestra es pequeña, trátalo como orientativo, no como precio de mercado.' : '');
 
   return { content: [{ type: 'text', text: texto }] };
 }
 
-async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: string, voz = false) {
+// Por la misma puerta que el formulario de la web (particular-solicitud).
+async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: string, origen: string) {
+  const pedido = prepararSolicitud(args, origen);
+  if (!pedido.ok) return { content: [{ type: 'text', text: pedido.error }], isError: true };
+
+  const res = await fetch(`${SUPABASE_URL}/functions/v1/particular-solicitud`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SERVICE_ROLE_KEY}` },
+    body: JSON.stringify(pedido.body),
+  });
+  const { text, isError } = textoSolicitud(res.status, await res.json().catch(() => null));
+
+  await logQuery({
+    session_id: sessionId, action: isError ? 'solicitar_presupuesto_error' : 'solicitar_presupuesto',
+    role_requested: typeof args.rol === 'string' ? args.rol.slice(0, 40) : undefined,
+    city_requested: pedido.body.location.slice(0, 80), raw_params: args,
+  });
+  return { content: [{ type: 'text', text }], isError };
+}
+
+// Asistente de voz: la solicitud a un solo profesional de siempre.
+async function solicitarPorVoz(args: Record<string, unknown>, sessionId: string) {
   const required = ['professional_user_id', 'professional_name', 'professional_role', 'nombre_solicitante', 'contacto_solicitante', 'fecha_evento'];
   for (const key of required) {
     if (!args[key] || typeof args[key] !== 'string' || !(args[key] as string).trim()) {
@@ -365,10 +415,10 @@ async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: st
     requester_contact: contacto.slice(0, 150),
     event_date: String(args.fecha_evento).trim().slice(0, 100),
     event_location: typeof args.ubicacion_evento === 'string' ? args.ubicacion_evento.trim().slice(0, 150) : '',
-    event_description: `${voz ? '[Lead vía asistente de voz XPEAK, sin verificar]' : '[Lead vía agente IA, sin verificar]'} ${typeof args.descripcion === 'string' ? args.descripcion.trim().slice(0, 480) : ''}${voz && typeof args.pagina_origen === 'string' && args.pagina_origen.trim() ? ` (desde ${args.pagina_origen.trim().slice(0, 120)})` : ''}`.trim(),
+    event_description: `[Lead vía asistente de voz XPEAK, sin verificar] ${typeof args.descripcion === 'string' ? args.descripcion.trim().slice(0, 480) : ''}${typeof args.pagina_origen === 'string' && args.pagina_origen.trim() ? ` (desde ${args.pagina_origen.trim().slice(0, 120)})` : ''}`.trim(),
     status: 'pending',
     created_by: null,
-    source: voz ? 'agente_voz' : 'mcp_agent',
+    source: 'agente_voz',
   };
 
   const { error } = await supabase.from('flash_bookings').insert(payload);
@@ -388,11 +438,9 @@ async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: st
 
   supabase.functions.invoke('send-email', { body: { type: 'flash_booking', data: payload } })
     .catch((err: unknown) => console.warn('[mcp-server] admin email failed:', err));
-  if (voz) {
-    const rolTxt = ROL_LEGIBLE[payload.professional_role] ?? textoSeguro(payload.professional_role, 30);
-    await avisarAdmin('Nueva solicitud por el asistente de voz',
-      `${textoSeguro(payload.requester_name, 40)} pide ${rolTxt} (${textoSeguro(payload.professional_name, 40)}) para el ${textoSeguro(payload.event_date, 30)}${payload.event_location ? ` en ${textoSeguro(payload.event_location, 40)}` : ''}.`);
-  }
+  const rolTxt = ROL_LEGIBLE[payload.professional_role] ?? textoSeguro(payload.professional_role, 30);
+  await avisarAdmin('Nueva solicitud por el asistente de voz',
+    `${textoSeguro(payload.requester_name, 40)} pide ${rolTxt} (${textoSeguro(payload.professional_name, 40)}) para el ${textoSeguro(payload.event_date, 30)}${payload.event_location ? ` en ${textoSeguro(payload.event_location, 40)}` : ''}.`);
   if (payload.requester_contact.includes('@')) {
     supabase.functions.invoke('send-email', { body: { type: 'flash_booking_confirm', data: payload } })
       .catch((err: unknown) => console.warn('[mcp-server] confirm email failed:', err));
@@ -412,10 +460,14 @@ async function solicitarPresupuesto(args: Record<string, unknown>, sessionId: st
 // exige el resto de la web desde el 09 sep, así que el límite por IP es la
 // única barrera real contra abuso — se aprieta a la vez que se añade el
 // requisito de email válido.
+// 28 dic 2026: todas las personas que usan ChatGPT llegan desde las IP de OpenAI,
+// así que por IP se deja un tope mayor. El de 4 sigue por correo, y
+// particular-solicitud tiene además los suyos (por correo y globales).
 const MCP_RATE_LIMIT_MAX = 4;
+const MCP_RATE_LIMIT_MAX_IP = 20;
 const MCP_RATE_LIMIT_WINDOW_MIN = 10;
 
-async function isRateLimited(clientIp: string, endpoint = 'mcp-solicitar'): Promise<boolean> {
+async function isRateLimited(clientIp: string, endpoint: string, max = MCP_RATE_LIMIT_MAX): Promise<boolean> {
   const since = new Date(Date.now() - MCP_RATE_LIMIT_WINDOW_MIN * 60 * 1000).toISOString();
   const { count } = await supabase
     .from('edge_function_rate_limit_log' as any)
@@ -428,11 +480,14 @@ async function isRateLimited(clientIp: string, endpoint = 'mcp-solicitar'): Prom
   try {
     await supabase.from('edge_function_rate_limit_log' as any).insert({ endpoint, client_ip: clientIp });
   } catch { /* no crítico */ }
-  return typeof count === 'number' && count >= MCP_RATE_LIMIT_MAX;
+  return typeof count === 'number' && count >= max;
 }
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+
+  // Sin GET (canal de avisos) ni DELETE (cerrar sesión): no hay sesiones que guardar.
+  if (req.method !== 'POST') return new Response(null, { status: 405, headers: { ...corsHeaders, Allow: 'POST, OPTIONS' } });
 
   let body: any;
   try {
@@ -442,31 +497,28 @@ serve(async (req) => {
       { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
   }
 
-  const { id, method, params } = body ?? {};
   const sessionId = req.headers.get('mcp-session-id') || crypto.randomUUID();
+  const cabeceras = { ...corsHeaders, 'Content-Type': 'application/json', 'mcp-session-id': sessionId };
 
-  const respond = (result: unknown) =>
-    new Response(JSON.stringify({ jsonrpc: '2.0', id, result }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json', 'mcp-session-id': sessionId } });
+  const servicio = responderProtocolo(body);
+  if (servicio) return new Response(servicio.body ? JSON.stringify(servicio.body) : null, { status: servicio.status, headers: cabeceras });
+
+  const { id, method, params } = body;
+  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? req.headers.get('x-real-ip') ?? 'unknown';
+
+  const respond = (result: unknown) => new Response(JSON.stringify({ jsonrpc: '2.0', id, result }), { headers: cabeceras });
 
   try {
     switch (method) {
-      case 'initialize':
-        return respond({
-          protocolVersion: '2024-11-05',
-          capabilities: { tools: {} },
-          serverInfo: { name: 'xpeak-mcp', version: '1.0.0' },
-        });
-
       case 'tools/list':
-        return respond({ tools: TOOLS });
+        return respond({ tools: esAgenteVoz(req) ? TOOLS_VOZ : TOOLS });
 
       case 'tools/call': {
         const toolName = params?.name;
         const voz = esAgenteVoz(req);
         const args: Record<string, unknown> = { ...argsLimpios(params?.arguments), ...(voz ? { _origen: 'agente-voz' } : {}) };
-        if (toolName === 'buscar_profesionales') return respond(await buscarProfesionales(args, sessionId, voz));
-        if (toolName === 'consultar_precio_medio') return respond(await consultarPrecioMedio(args, sessionId));
+        if (toolName === 'buscar_profesionales') return respond(await buscarProfesionales(args, sessionId, ip, voz));
+        if (toolName === 'consultar_precio_medio') return respond(await consultarPrecioMedio(args, sessionId, ip));
         if (toolName === 'solicitar_presupuesto') {
           // Todas las llamadas del asistente de voz salen de las mismas IPs de
           // ElevenLabs: para él el límite se cuenta por email de contacto y,
@@ -481,23 +533,19 @@ serve(async (req) => {
           const limitado = voz
             ? (await isRateLimited(email, 'mcp-solicitar-voz-email'))
               || (await isRateLimited('global', 'mcp-solicitar-voz-global'))
-            : (await isRateLimited(req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
-                ?? req.headers.get('x-real-ip')
-                ?? 'unknown'))
+            : (await isRateLimited(ip, 'mcp-solicitar', MCP_RATE_LIMIT_MAX_IP))
               || (await isRateLimited(email, 'mcp-solicitar-email'));
           if (limitado) {
             return respond({ content: [{ type: 'text', text: 'Se ha alcanzado el límite de solicitudes recientes. Espera unos minutos antes de volver a intentarlo.' }], isError: true });
           }
-          return respond(await solicitarPresupuesto(args, sessionId, voz));
+          return respond(voz
+            ? await solicitarPorVoz(args, sessionId)
+            : await solicitarPresupuesto(args, sessionId, origenIA(req.headers.get('user-agent'))));
         }
-        return new Response(JSON.stringify({ jsonrpc: '2.0', id, error: { code: -32601, message: `Herramienta desconocida: ${toolName}` } }),
-          { status: 404, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+        return new Response(JSON.stringify({ jsonrpc: '2.0', id, error: { code: -32602, message: `Herramienta desconocida: ${toolName}` } }), { headers: cabeceras });
       }
-
-      default:
-        return new Response(JSON.stringify({ jsonrpc: '2.0', id, error: { code: -32601, message: `Método no soportado: ${method}` } }),
-          { status: 404, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     }
+    return new Response(JSON.stringify({ jsonrpc: '2.0', id, error: { code: -32601, message: `Método no soportado: ${method}` } }), { headers: cabeceras });
   } catch (err) {
     console.error('[mcp-server] error:', err);
     return new Response(JSON.stringify({ jsonrpc: '2.0', id, error: { code: -32603, message: 'Internal error' } }),
