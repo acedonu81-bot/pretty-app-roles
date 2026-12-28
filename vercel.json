@@ -1,6 +1,7 @@
 {
   "routes": [
     { "src": "/blog/calculadora-tarifa-dj", "status": 301, "headers": { "Location": "/blog/cuanto-cobra-un-dj-en-espana" } },
+    { "src": "/(boda|evento-empresa)/contratar-tecnico-sonido/?", "status": 301, "headers": { "Location": "/contratar-tecnico-sonido" } },
     { "src": "/contratar-animadores/?", "status": 301, "headers": { "Location": "/contratar-animador" } },
     { "src": "/contratar-payasos/?", "status": 301, "headers": { "Location": "/contratar-payaso" } },
     { "src": "/contratar-animadores/(.+)", "status": 301, "headers": { "Location": "/contratar-animador/$1" } },
@@ -257,7 +258,7 @@
       "continue": true
     },
     {
-      "src": "/(.*\\.(?:mp4|webm|mov|jpg|jpeg|png|webp|avif|svg|ico|woff2))",
+      "src": "/((?!assets/).*\\.(?:mp4|webm|mov|jpg|jpeg|png|webp|avif|svg|ico|woff2))",
       "headers": { "Cache-Control": "public, max-age=0, s-maxage=31536000, stale-while-revalidate=86400" },
       "continue": true
     },

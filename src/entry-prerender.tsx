@@ -25,7 +25,8 @@ export async function renderPage(
   routePattern?: string,
   preloadedProfiles?: unknown,
   preloadedSocialEvent?: unknown,
-  preloadedDirectorio?: unknown
+  preloadedDirectorio?: unknown,
+  preloadedNovedades?: unknown
 ) {
   const loader = pages[`./pages/${componentFile}`];
   if (!loader) throw new Error(`Page not found: ${componentFile}`);
@@ -39,6 +40,7 @@ export async function renderPage(
   globalThis.__PRERENDER_SOCIAL_EVENT__ = preloadedSocialEvent;
   // @ts-expect-error — solo existe durante el prerender de build, ver DirectorioPublico.tsx
   globalThis.__PRERENDER_DIRECTORIO__ = preloadedDirectorio;
+  (globalThis as Record<string, unknown>).__NOVEDADES__ = preloadedNovedades;
   const html = renderToString(
     <HelmetProvider context={helmetContext}>
       <QueryClientProvider client={queryClient}>
@@ -63,5 +65,6 @@ export async function renderPage(
   globalThis.__PRERENDER_SOCIAL_EVENT__ = undefined;
   // @ts-expect-error — limpiar para no filtrar entre renders de rutas distintas
   globalThis.__PRERENDER_DIRECTORIO__ = undefined;
+  (globalThis as Record<string, unknown>).__NOVEDADES__ = undefined;
   return { html, headScripts };
 }

@@ -22,6 +22,17 @@ import {
 
 type Publico = Pick<Comunicado, 'id' | 'titulo' | 'cuerpo' | 'imagen_url' | 'video_url' | 'cta_texto' | 'cta_url' | 'categoria' | 'tipo' | 'fijado'
   | 'created_at' | 'comentarios_on' | 'encuesta_pregunta' | 'encuesta_opciones' | 'encuesta_cierra_at'>;
+// La lista que ya va pintada en el HTML de /novedades viaja también como dato
+// (scripts/prerender-content.mjs), igual que datosPagina.ts: sin ella Google recibía la
+// página vacía. Solo en el tablón: en el detalle, una noticia más nueva que el último
+// despliegue daría un «ya no está publicada» falso mientras llega la consulta.
+declare global {
+  // eslint-disable-next-line no-var
+  var __NOVEDADES__: Publico[] | undefined;
+}
+const listaDelHtml = (): Publico[] | null =>
+  typeof globalThis !== 'undefined' && globalThis.__NOVEDADES__?.length ? ordenarComunicados(globalThis.__NOVEDADES__) : null;
+
 interface Contadores { comunicado_id: string; likes: number; comentarios: number; votos: number[] | null }
 
 const db = supabase as unknown as {
@@ -71,7 +82,7 @@ function Invitacion({ id }: { id?: string }) {
 
 export default function Novedades() {
   const { slug } = useParams<{ slug?: string }>();
-  const [lista, setLista] = useState<Publico[] | null>(null);
+  const [lista, setLista] = useState<Publico[] | null>(() => (slug ? null : listaDelHtml()));
   const [fallo, setFallo] = useState(false);
   const [cuentas, setCuentas] = useState<Record<string, Contadores>>({});
 
@@ -92,7 +103,7 @@ export default function Novedades() {
       });
   }, []);
 
-  if (fallo) return <FalloCarga que="las novedades" />;
+  if (fallo && !lista) return <FalloCarga que="las novedades" />;
   if (lista === null) return <div className="min-h-screen" style={{ background: '#FFFDF7' }} />;
 
   // ── Detalle ──────────────────────────────────────────────────────────────

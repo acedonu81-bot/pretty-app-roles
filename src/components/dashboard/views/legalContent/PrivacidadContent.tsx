@@ -94,7 +94,7 @@ export function PrivacidadContent() {
           <Item t="Supabase (base de datos)">servidores en la Unión Europea (Irlanda), con cláusulas contractuales tipo de la Comisión Europea (art. 46.2.c RGPD).</Item>
           <Item t="Vercel Inc. (alojamiento web)">datos técnicos de conexión (IP, navegador). EE. UU., con el Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo.</Item>
           <Item t="Hostinger International Ltd. (correo)">envío de los correos de la plataforma, desde la Unión Europea.</Item>
-          <Item t="Google (notificaciones push)">entrega de las notificaciones si las activas. Marco de Privacidad de Datos UE-EE. UU.</Item>
+          <Item t="Google y Apple (notificaciones push)">entrega de las notificaciones si las activas; en el iPhone, a través de Apple. Google está en el Marco de Privacidad de Datos UE-EE. UU.</Item>
           <Item t="Meta Platforms Ireland Ltd. (WhatsApp)">solo si eres Premium y activas los avisos por WhatsApp: tu número y el aviso.</Item>
           <Item t="Anthropic (asistente de soporte y revisión de imágenes)">procesa tus preguntas al chat de soporte y las fotos de perfil y portfolio para la revisión automática, por cuenta de XPEAK. EE. UU., con cláusulas contractuales tipo.</Item>
           <Item t="ElevenLabs, Inc. (asistente de voz)">si pulsas el botón del asistente procesa tu voz para responderte. No se guarda el audio; la transcripción y los datos de tu solicitud se conservan 30 días. Base: tu consentimiento al usarlo y la gestión de tu solicitud. EE. UU., con cláusulas contractuales tipo.</Item>

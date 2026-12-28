@@ -8,12 +8,9 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { hasInventory, contentDate, extractObjectLiteral, profileHasRole, PAGINAS_REGION, djsDeRegion, djsDePagina, regionIndexable } from './city-inventory.mjs';
+import { fichaAbierta } from './ficha-abierta.mjs';
 
 const ventanas = JSON.parse(fs.readFileSync(new URL('../src/config/ventanasPrueba.json', import.meta.url), 'utf8'));
-
-// Copia de PHOTO_GATE_EXCEPTIONS (src/lib/constants.ts): perfiles sin foto que se publican igual.
-const PHOTO_GATE_EXCEPTIONS = [];
-const passesPhotoGate = p => !!p.photo_url || PHOTO_GATE_EXCEPTIONS.includes(p.user_id);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -91,7 +88,7 @@ async function fetchProfiles(supabaseUrl, anonKey) {
   }
   if (!res.ok) abortarPorSupabase('profiles', `HTTP ${res.status}`);
   const rows = await res.json();
-  const visibles = rows.filter(p => passesPhotoGate(p));
+  const visibles = rows.filter(fichaAbierta);
   // Responder 200 con una lista vacía también es anómalo: hay 40+ perfiles
   // reales publicados. Si algún día no quedara ninguno de verdad, este guard
   // salta y se quita a mano, que es justo la revisión que uno querría.
@@ -229,7 +226,7 @@ function staticUrls(today, indexableCities, cityContentDates) {
 
   // Directorio público — páginas core de producto
   lines.push('\n  <!-- Directorio público -->');
-  const dirSlugs = ['dj','fotografo','staff','azafata','camareros','maquillaje','promotores','catering','grupo-musical','animador','mago','humorista','bailarin','speaker','vestuario','photo-booth','food-truck','disco-movil','wedding-planner','diseno-grafico','tecnico-sonido','alquiler-equipos','djs-emergentes','locales-eventos','navidad'];
+  const dirSlugs = ['dj','fotografo','staff','azafata','camareros','maquillaje','promotores','catering','grupo-musical','animador','mago','humorista','bailarin','speaker','vestuario','photo-booth','food-truck','disco-movil','wedding-planner','diseno-grafico','tecnico-sonido','alquiler-equipos','djs-emergentes','locales-eventos','navidad','limpieza'];
   for (const s of dirSlugs) {
     lines.push(url(`https://xpeak.es/directorio/${s}`, directorioDate, 'daily', '0.9'));
   }
@@ -350,6 +347,7 @@ function staticUrls(today, indexableCities, cityContentDates) {
   lines.push(url('https://xpeak.es/presupuesto-boda', lastCommitDate('src/pages/PresupuestoBoda.tsx'), 'monthly', '0.85'));
   lines.push(url('https://xpeak.es/checklist-evento-empresa', lastCommitDate('src/pages/ChecklistEventoEmpresa.tsx'), 'monthly', '0.82'));
   lines.push(url('https://xpeak.es/organizar-eventos', lastCommitDate('src/pages/OrganizadoresLanding.tsx'), 'weekly', '0.90'));
+  lines.push(url('https://xpeak.es/plantilla-contrato-dj', lastCommitDate('src/pages/PlantillaContratoDJ.tsx'), 'monthly', '0.6'));
   lines.push(url('https://xpeak.es/precios', lastCommitDate('src/pages/Precios.tsx'), 'monthly', '0.7'));
   // Cumpleaños (17 dic 2026): el hub y las páginas de DJ por ocasión de Barcelona.
   lines.push(url('https://xpeak.es/cumpleanos', lastCommitDate('src/pages/CumpleanosHub.tsx'), 'weekly', '0.90'));

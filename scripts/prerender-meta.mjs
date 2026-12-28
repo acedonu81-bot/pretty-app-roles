@@ -7,6 +7,8 @@
  * Run after `vite build`:  node scripts/prerender-meta.mjs
  */
 import { PAGINAS_REGION } from './city-inventory.mjs';
+import { cabeceraFicha } from './cabecera-ficha.mjs';
+import { fichaAbierta, abiertasPrimero } from './ficha-abierta.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -1580,6 +1582,9 @@ for (const [slug, p] of Object.entries(PAGINAS_REGION)) {
 }
 
 const existingPaths = new Set(ROUTES.map(r => r.path));
+// Hasta aquí las únicas /p/ de ROUTES son los perfiles de ejemplo (Luna Deep, Marcos Ríos…):
+// no son personas reales, así que no van a Google (28 dic 2026).
+for (const r of ROUTES) if (r.path.startsWith('/p/')) r.noindex = true;
 let generated = 0;
 
 // Páginas de categoría genérica sin ciudad (/contratar-humorista, etc.)
@@ -1845,9 +1850,10 @@ try {
       process.exit(1);
     }
     {
-      const profiles = await res.json();
+      const profiles = abiertasPrimero(await res.json());
       const usedSlugs = new Set();
       let profileCount = 0;
+      let cerradas = 0;
       for (const p of profiles) {
         if (!p.user_id || p.user_id.startsWith('11111111-')) continue;
         // Perfiles a medio completar (display_name null, ej. registro OAuth
@@ -1992,19 +1998,23 @@ try {
           ogTitle: `${p.display_name} · ${roleLabel}${where}`,
           ogDesc: desc.slice(0, 200),
           ogType: 'profile',
+          noindex: !fichaAbierta(p),
           jsonLd: personSchema,
           // LCP de la ficha. La misma URL que pide después el componente
           // React real (fotoOptimizada, 1200px) — así el navegador empieza
           // a descargarla al parsear el <head>, sin esperar a que cargue el
           // JS ni a que React monte y pida la imagen por su cuenta.
-          preloadImg: p.photo_url ? fotoOptimizadaMeta(p.photo_url, 1200) : null,
-          bodyHtml: `<div style="max-width:720px;margin:0 auto;padding:48px 24px;color:#111">` +
-            `<h1>${escHtml(p.display_name)}</h1>` +
+          // (28 dic 2026) En los DJs la cabecera usa la de 400: la de 1200 se bajaba para nada.
+          preloadImg: p.photo_url ? fotoOptimizadaMeta(p.photo_url, p.role === 'dj' ? 400 : 1200) : null,
+          bodyHtml: `<div style="background:#fff;color:#222">` +
+            // Misma cabecera, tamaños y URL de foto que pinta React: ver cabecera-ficha.mjs.
+            cabeceraFicha({
+              rol: p.role, nombre: p.display_name, zona: p.zone ?? 'España', estilos: Array.isArray(p.genres) ? p.genres.filter(Boolean) : [],
+              especialidad: p.specialty, verificado: p.is_verified, esc: escHtml,
+              foto: ancho => ((p.photo_url ?? '').trim().length > 5 ? fotoOptimizadaMeta(p.photo_url, ancho) : null),
+            }) +
+            `<div class="max-w-6xl mx-auto px-4 sm:px-5 py-6"><div style="max-width:720px">` +
             `<p><strong>${escHtml(roleLabel)}${escHtml(where)}</strong>${p.specialty ? ` · ${escHtml(p.specialty)}` : ''}${p.is_verified ? ' · Perfil verificado' : ''}${antiguedad ? ` · ${escHtml(antiguedad)}` : ''}</p>` +
-            // Misma URL que pide React (fotoOptimizada en src/lib/imagen.ts): así la foto
-            // del HTML inicial es la que se queda y no se descarga dos veces. Es el
-            // LCP de la ficha, de ahí eager + fetchpriority alta.
-            (p.photo_url ? `<img src="${escHtml(fotoOptimizadaMeta(p.photo_url, 1200))}" alt="${escHtml(p.display_name)}" style="width:100%;max-height:70vh;object-fit:cover;object-position:50% 15%;border-radius:12px" loading="eager" fetchpriority="high" />` : '') +
             (p.bio ? `<p>${escHtml(p.bio)}</p>` : '') +
             datosHtml +
             mediosHtml +
@@ -2014,12 +2024,13 @@ try {
             `<p><a href="${categoryLink}">Ver más ${escHtml(roleLabel.toLowerCase())}s${zone ? '' : ' en España'}</a>` +
             (cityLink ? ` · <a href="${cityLink}">${escHtml(roleLabel)} en ${escHtml(zone)}</a>` : '') +
             ` · <a href="https://xpeak.es/directorio/dj">Directorio completo</a></p>` +
-            `</div>`,
+            `</div></div></div>`,
         });
         existingPaths.add(routePath);
         profileCount++;
+        if (!fichaAbierta(p)) cerradas++;
       }
-      console.log(`  → ${profileCount} perfiles reales con meta tags únicos`);
+      console.log(`  → ${profileCount} perfiles reales con meta tags únicos (${cerradas} sin foto u oficio, cerrados a Google)`);
     }
   } else {
     console.warn('  ⚠ Sin credenciales Supabase en .env: se omite el prerender de /p/');
@@ -2238,6 +2249,7 @@ for (const route of ROUTES) {
   html = replaceTitle(html, route.title);
   html = replaceMeta(html, 'name', 'description', route.desc);
   html = replaceCanonical(html, url);
+  if (route.noindex) html = replaceMeta(html, 'name', 'robots', 'noindex, follow');
   html = replaceOgProp(html, 'og:title', route.ogTitle);
   html = replaceOgProp(html, 'og:description', route.ogDesc);
   html = replaceOgProp(html, 'og:url', url);
