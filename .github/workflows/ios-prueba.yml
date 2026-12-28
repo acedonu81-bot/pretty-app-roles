@@ -91,9 +91,12 @@ jobs:
           xcrun simctl bootstatus "$id" -b
           xcrun simctl install "$id" build-sim/Build/Products/Debug-iphonesimulator/App.app
           mkdir -p capturas
+          # La pantalla de arranque dura unos segundos y las fotos llegan tarde: se graba en vídeo.
+          xcrun simctl io "$id" recordVideo --codec h264 --force capturas/arranque.mov & video=$!
+          sleep 8
           xcrun simctl launch "$id" com.xpeak.app
-          # La pantalla de arranque dura unos segundos: varias fotos seguidas.
-          for n in 1 2 3 4 5 6; do xcrun simctl io "$id" screenshot "capturas/0-inicio-$n.png"; sleep 1; done
+          sleep 25
+          kill -INT "$video"; wait "$video" || true
           sleep 60; xcrun simctl io "$id" screenshot capturas/1-arranque.png
           sleep 60; xcrun simctl io "$id" screenshot capturas/2-entrada.png
           # Las máquinas Intel tardan mucho en pintar la app: se vuelve a traer delante y otra foto.
