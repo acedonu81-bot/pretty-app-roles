@@ -16,7 +16,7 @@ export const TerminosEconomicas = () => cobrosActivos() ? (
   <>
     <p>El acceso a XPEAK, con perfil en el directorio, mensajes y reseñas, se ofrece sin cuota a profesionales y a empresarios/organizadores. Además, XPEAK ofrece planes de pago opcionales para profesionales (Profesional y Premium), cuyo precio, renovación, cancelación y derecho de desistimiento se detallan en las{' '}
       <Link to="/condiciones-suscripcion" className="underline font-bold" style={{ color: '#8B6A00' }}>Condiciones de suscripción</Link>, que forman parte de estos Términos para quien contrate un plan.</p>
-    <p className="mt-2">Los pagos se tramitan a través de Stripe, que actúa como procesador de pagos: XPEAK no recibe ni almacena los datos de la tarjeta. XPEAK actúa como intermediario tecnológico: el precio de los servicios que profesionales y empresarios pacten entre sí se acuerda y se paga directamente entre ellos, no a través de XPEAK.</p>
+    <p className="mt-2">Los pagos se tramitan a través de Stripe, que actúa como procesador de pagos: XPEAK no recibe ni almacena los datos de la tarjeta. En la app de iPhone los planes se contratan y se cobran a través de Apple, y se cancelan en Ajustes del iPhone, en Suscripciones. XPEAK actúa como intermediario tecnológico: el precio de los servicios que profesionales y empresarios pacten entre sí se acuerda y se paga directamente entre ellos, no a través de XPEAK.</p>
     <p className="mt-2">XPEAK puede modificar los precios de los planes avisando por correo con 30 días de antelación, conforme a las Condiciones de suscripción y a la sección 13 (Modificaciones). Quien no esté de acuerdo puede cancelar antes de que el nuevo precio se aplique.</p>
   </>
 ) : (
@@ -56,6 +56,7 @@ export const PrivacidadConservacionPago = () => cobrosActivos() ? (
 ) : null;
 
 /** Sección 6: destinatarios (viñeta nueva; nada si no hay cobros). */
-export const PrivacidadDestinatarioStripe = () => cobrosActivos() ? (
+export const PrivacidadDestinatarioStripe = () => cobrosActivos() ? (<>
+  <li><strong style={fuerte}>Apple (compras en la app de iPhone):</strong> si contratas un plan en la app, Apple cobra y factura con tu cuenta de Apple. A XPEAK solo le llega qué plan es, hasta cuándo dura y un número de compra, sin datos de tu tarjeta.</li>
   <li><strong style={fuerte}>Stripe Payments Europe, Ltd. (pagos):</strong> procesa los cobros, las suscripciones y las facturas de los planes de pago y trata los datos de pago y facturación. Puede transferir datos a Stripe, Inc. en EE. UU., con las garantías del Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo. Más información en stripe.com/es/privacy.</li>
-) : null;
+</>) : null;

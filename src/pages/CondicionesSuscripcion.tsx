@@ -59,6 +59,11 @@ const CondicionesSuscripcion = () => (
         <p>Las facturas de cada cobro se pueden descargar desde "Mi plan", en el portal de cliente.</p>
       </Section>
 
+      <Section title="Compras en la app de iPhone">
+        <p>Los planes también se pueden contratar en la app de iPhone. En ese caso el pago lo cobra Apple en la cuenta de Apple del usuario, al precio que muestra la app, y XPEAK no recibe los datos de la tarjeta. La suscripción se renueva sola salvo que se cancele al menos 24 horas antes de que termine el periodo. Se cambia o se cancela en Ajustes del iPhone, en Suscripciones; las facturas y los reembolsos los gestiona Apple. El regalo de bienvenida, el descuento por amigos y las ofertas de la web no se aplican a las compras hechas con Apple.</p>
+        <p>Borrar la cuenta de XPEAK no cancela la suscripción de Apple: hay que cancelarla antes en el iPhone.</p>
+      </Section>
+
       <Section title="5. Cómo cancelar">
         <p>Se puede cancelar en cualquier momento desde "Mi plan", en el portal de cliente, sin permanencia. La cancelación surte efecto al final del periodo ya pagado: hasta ese último día se mantienen las ventajas del plan. No hay devolución proporcional del periodo ya iniciado.</p>
         <p>Al terminar, el perfil pierde las ventajas del plan. Lo que el plan ya no incluye se oculta, no se borra, y reaparece si se vuelve a suscribir.</p>
