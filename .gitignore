@@ -42,3 +42,6 @@ scratch/
 
 # Listas de captacion con contactos y estado: el repo es publico (25 nov 2026)
 marketing/captacion-salas-navidad-2026/
+
+# Firebase de Android: el repositorio es público, el archivo se queda en el Mac
+android/app/google-services.json
