@@ -1274,8 +1274,10 @@ const Landing = () => {
               })(),
               fecha: fechaEvento(r.event_date),
             })).map((t, i) => (
-              <FadeIn key={t.id} delay={(i % 3) * 0.08}>
-                <div className="relative rounded-2xl flex flex-col gap-3.5 p-6 transition-transform hover:-translate-y-1"
+              <FadeIn key={t.id} delay={(i % 3) * 0.08} className="h-full">
+                {/* h-full: todas las tarjetas de una fila miden lo mismo y el
+                    nombre queda alineado abajo, sea cual sea el largo del texto. */}
+                <div className="relative h-full rounded-2xl flex flex-col gap-3.5 p-6 transition-transform hover:-translate-y-1"
                   style={{
                     background: '#fff',
                     border: '2px solid #111',
