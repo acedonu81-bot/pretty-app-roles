@@ -25,7 +25,7 @@ export const TARIFAS = {
 
 /** Solo los DJs de Madrid: lo mismo que enseña /contratar-dj/madrid, para que el
  *  blog de bodas en Madrid dé la misma cifra. Misma función y fecha. */
-export const TARIFAS_MADRID = { p25: 50, p75: 90, djs: 25, fecha: 'diciembre de 2026' };
+export const TARIFAS_MADRID = { p25: 50, mediana: 65, p75: 90, djs: 24, fecha: 'diciembre de 2026' };
 
 /** "200-400 €": horas por la tarifa de la mitad central de los DJs. */
 export const rangoHoras = (horas: number) => `${horas * TARIFAS.p25}-${horas * TARIFAS.p75} €`;
