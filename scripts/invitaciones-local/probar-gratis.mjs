@@ -46,8 +46,12 @@ await sql.query("update invitaciones set borrar_el = current_date + 10 where cor
 await f('invitacion-limpieza', {}, undefined, { 'x-internal-secret': 'interno-local' });
 for (let i = 0; i < 4; i++) { await sql.query("insert into invitaciones (codigo, intento, correo, estado, plantilla, datos, fecha, borrar_el) select substr(md5($1) || md5($1), 1, 22), gen_random_uuid(), $1, 'activa', plantilla, datos, fecha, borrar_el from invitaciones limit 1", [`ana+${i}@ejemplo.invalid`]); await f('invitacion-panel', { accion: 'recuperar', correo: `ana+${i}@ejemplo.invalid` }); }
 await new Promise(r => setTimeout(r, 700));
+const rec = () => correos().filter(c => c.includes('recuperar')).length, pide = async o => { await sql.query("update evento_frecuencia set creada_en = creada_en - interval '11 minutes'"); await f('invitacion-panel', { accion: 'recuperar', correo: 'ana+0@ejemplo.invalid' }, o); await new Promise(r => setTimeout(r, 250)); };
+const r0 = rec(); for (let i = 0; i < 9; i++) await pide('10.9.9.9');
+const r1 = rec(); await pide('10.9.9.8');
+ok('insistir desde un sitio se frena y no bloquea al dueño', r1 - r0 === 6 && rec() === r1 + 1, [r0, r1, rec()]);
 const todos = correos().map(c => fs.readFileSync(new URL('correos/' + c, import.meta.url), 'utf8'));
-ok('recuperar cuenta el buzón, no sus variantes', correos().filter(c => c.includes('recuperar')).length === 2, correos());
+ok('recuperar cuenta el buzón, no sus variantes', r0 === 2, r0);
 ok('salen los tres correos y ninguno lleva lo escrito', ['lista', 'recuperar', 'borrado'].every(t => todos.some(c => c.includes(`invitacion_${t}`))) && todos.every(c => c.includes('Cumpleaños') && !c.includes('Lucía')), todos.map(c => c.slice(0, 60)));
 const adm = await (await fetch(`${K.api}/rest/v1/rpc/panel_invitaciones`, { method: 'POST', headers: { apikey: K.admin, Authorization: `Bearer ${K.admin}`, 'Content-Type': 'application/json' }, body: '{"p_dias":30}' })).json();
 ok('admin: gratis, no ventas', adm.gratis === 7 && adm.ventas === 0 && adm.cobrado === 0, adm);

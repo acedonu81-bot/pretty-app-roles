@@ -19,8 +19,9 @@ Deno.serve(async (req) => {
       const correo = correoValido(b.correo);
       if (!correo) return respuesta(req, { error: 'Revisa tu correo.' }, 400);
       // La respuesta es la misma exista o no, también si se pasa del límite.
-      const suyo = await resumir(buzon(correo));
-      if (await hayCupo(db, `recuperar:${await origenDe(req)}`, 5, 10) && await hayCupo(db, `recuperar:${suyo}`, 2, 10) && await hayCupo(db, `recuperar-dia:${suyo}`, 10, 24 * 60)) {
+      // El máximo diario es por conexión y buzón: si fuera solo por buzón, un tercero podría gastárselo al dueño.
+      const suyo = await resumir(buzon(correo)), origen = await origenDe(req);
+      if (await hayCupo(db, `recuperar:${origen}`, 5, 10) && await hayCupo(db, `recuperar-dia:${origen}:${suyo}`, 6, 24 * 60) && await hayCupo(db, `recuperar:${suyo}`, 2, 10)) {
         const envio = mandarRecuperar(db, correo).catch(e => console.error('[invitacion-panel] recuperar', String(e)));
         // Sin esperar: lo que tarda no debe delatar si ese correo tiene invitaciones.
         // deno-lint-ignore no-explicit-any
