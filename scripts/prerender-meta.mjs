@@ -1314,9 +1314,9 @@ const ROUTES = [
   {
     path: '/blog/como-trabajar-de-animador-infantil',
     title: 'Cómo trabajar de animador infantil en comuniones y cumpleaños (2026) | XPEAK',
-    desc: 'Certificado obligatorio, sueldo según Indeed y precio de una animación por ciudad.',
+    desc: 'Cómo empezar de animador infantil: el certificado obligatorio, cuánto se gana contratado y cuánto paga una familia por una animación, con fuentes.',
     ogTitle: 'Cómo trabajar de animador infantil en comuniones y cumpleaños (2026) | XPEAK',
-    ogDesc: 'Certificado obligatorio, sueldo según Indeed y precio de una animación por ciudad.',
+    ogDesc: 'Cómo empezar de animador infantil: el certificado obligatorio, cuánto se gana contratado y cuánto paga una familia por una animación, con fuentes.',
     ogType: 'article',
   },
   {
