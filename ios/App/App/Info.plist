@@ -41,7 +41,9 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>XPEAK necesita acceso a tu cámara para subir fotos a tu perfil profesional.</string>
+	<string>XPEAK necesita acceso a tu cámara para hacer fotos y grabar vídeos para tu perfil profesional.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>XPEAK necesita acceso al micrófono para grabar el sonido de los vídeos de tu perfil.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>XPEAK necesita acceso a tus fotos para subir imágenes a tu perfil y portafolio.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
