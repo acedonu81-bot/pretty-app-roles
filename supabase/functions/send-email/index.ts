@@ -2120,6 +2120,17 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       ${btn('Ir a Mi plan', 'https://xpeak.es/dashboard?view=subscription')}`,
       'Si no quieres seguir, puedes cancelar antes.'),
   }),
+  prueba_no_valida: (d) => ({
+    subject: 'Tu mes de prueba no se ha activado',
+    to: d.email,
+    replyTo: 'info@xpeak.site',
+    html: base(`
+      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu mes de prueba no se ha activado</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">La tarjeta que has puesto ya se usó en otra cuenta de XPEAK, y el mes de prueba es uno por persona. <strong style="color:#0a0908">No se te ha cobrado nada.</strong></p>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0">Puedes activar un plan cuando quieras desde Mi plan. Si crees que es un error, responde a este correo y lo miramos.</p>
+      ${btn('Ir a Mi plan', 'https://xpeak.es/dashboard?view=subscription')}`,
+      'No se te ha cobrado nada.'),
+  }),
 
   concurso_inscripcion: (d) => ({
     subject: `Concurso DJ: nueva inscripción de ${esc(d.dj_name)}`,
@@ -3685,7 +3696,7 @@ async function atender(req: Request): Promise<Response> {
 
     // Check email opt-out (skip for admin-only emails sent to info@xpeak.site)
     // El aviso de un cobro próximo llega siempre, aunque haya baja de correos.
-    if (to !== ADMIN && type !== 'premium_primer_cobro') {
+    if (to !== ADMIN && type !== 'premium_primer_cobro' && type !== 'prueba_no_valida') {
       const optOutClient = createClient(
         Deno.env.get('SUPABASE_URL') ?? '',
         Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',

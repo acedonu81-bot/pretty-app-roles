@@ -2,7 +2,8 @@
 // Sin JWT (lo llama Stripe); lo que da paso es la firma del evento.
 import Stripe from 'npm:stripe@17';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { procesarEventoStripe, type DbStripe } from '../_shared/procesarEventoStripe.ts';
+import { procesarEventoStripe, huellaTarjeta, type DbStripe } from '../_shared/procesarEventoStripe.ts';
+import { huellaDePrueba, esPagoReal } from '../_shared/pruebaTarjeta.ts';
 import { fechaPrimerCobro } from '../_shared/avisoPrimerCobro.ts';
 import { aplicarDescuentoReferidos, cuponesReferido, type DepsReferidos } from '../_shared/referidos.ts';
 
@@ -34,6 +35,11 @@ const db: DbStripe = {
   async ponerTierEnPerfiles(userId, tier) {
     const { error } = await admin.from('profiles').update({ subscription_tier: tier }).eq('user_id', userId);
     if (error) throw error;
+  },
+  async planApple(userId) {
+    const { data, error } = await admin.rpc('plan_apple', { p_user: userId });
+    if (error) throw error;
+    return data ?? null;
   },
   // Regalo de Premium en curso (premium_regalos, por usuario). Best effort: el caller captura errores.
   async regaloPremium(userId, tier) {
@@ -118,6 +124,50 @@ async function avisarPrimerCobro(evento: any): Promise<string> {
   return 'avisado';
 }
 
+const EXPANDIR = ['default_payment_method', 'customer.invoice_settings.default_payment_method', 'latest_invoice'];
+const leerSub = (id: string) => stripe.subscriptions.retrieve(id, { expand: EXPANDIR });
+const usuarioDeSub = async (s: any): Promise<string | null> =>
+  s.metadata?.user_id || (await db.userIdDeCustomer(typeof s.customer === 'object' ? s.customer?.id : s.customer));
+
+// Una tarjeta, un mes de prueba. Si ya la usó otra cuenta se cancela la prueba SIN cobrar:
+// la pantalla le ha dicho «hoy pagas 0 €». Va antes de dar el plan y de registrar el evento:
+// si algo falla, Stripe reintenta entero. Después puede contratar pagando desde Mi plan.
+async function frenarPruebaRepetida(s: any): Promise<void> {
+  const huella = huellaDePrueba(s, env);
+  if (!huella) return;
+  const userId = await usuarioDeSub(s);
+  if (!userId) return;
+  const { data: esSuya, error } = await admin.rpc('apuntar_tarjeta', { p_huella: huella, p_user: userId });
+  if (error) throw error;
+  if (esSuya !== false) return;
+  const { error: e2 } = await admin.from('suscripciones').update({ prueba_rechazada_at: new Date().toISOString() }).eq('user_id', userId);
+  if (e2) throw e2;
+  await stripe.subscriptions.cancel(s.id);
+  console.log('[prueba] tarjeta ya usada en otra cuenta, cancelada', s.id);
+  try {
+    const { data } = await admin.auth.admin.getUserById(userId);
+    if (data.user?.email) await admin.functions.invoke('send-email', { body: { type: 'prueba_no_valida', data: { email: data.user.email, user_id: userId } } });
+  } catch (e) { console.error('[prueba] correo', e); }
+}
+
+// Apunta el primer cobro de verdad: desde entonces cuenta como amigo que paga.
+async function apuntarPrimerPago(userId: string): Promise<void> {
+  const { error } = await admin.from('suscripciones').update({ primer_pago_at: new Date().toISOString() })
+    .eq('user_id', userId).is('primer_pago_at', null);
+  if (error) throw error;
+}
+
+async function facturaPagada(f: any): Promise<string> {
+  if (!esPagoReal(f)) return 'ignorado';
+  const { data: fila, error } = await admin.from('suscripciones').select('user_id, stripe_subscription_id')
+    .eq('stripe_customer_id', typeof f.customer === 'object' ? f.customer?.id : f.customer).maybeSingle();
+  if (error) throw error;
+  if (!fila) return 'ignorado';
+  await apuntarPrimerPago(fila.user_id);
+  if (fila.stripe_subscription_id) await recalcularReferidos({ id: fila.stripe_subscription_id, metadata: { user_id: fila.user_id } });
+  return 'procesado';
+}
+
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return new Response('Método no permitido', { status: 405 });
   const firma = req.headers.get('stripe-signature') ?? '';
@@ -132,7 +182,24 @@ Deno.serve(async (req) => {
     if ((evento as any).type === 'customer.subscription.trial_will_end') {
       return Response.json({ resultado: await avisarPrimerCobro(evento) });
     }
-    const resultado = await procesarEventoStripe(evento as any, db, env, id => stripe.subscriptions.retrieve(id, { expand: ['default_payment_method', 'customer.invoice_settings.default_payment_method'] }));
+    if ((evento as any).type === 'invoice.paid') {
+      return Response.json({ resultado: await facturaPagada((evento as any).data.object) });
+    }
+    const tipo = (evento as any).type;
+    const esAlta = tipo === 'customer.subscription.created' || tipo === 'customer.subscription.updated';
+    if (esAlta) await frenarPruebaRepetida(await leerSub((evento as any).data.object.id));
+    const resultado = await procesarEventoStripe(evento as any, db, env, leerSub);
+    if (resultado === 'procesado' && esAlta) {
+      const s: any = await leerSub((evento as any).data.object.id);
+      const userId = await usuarioDeSub(s);
+      const huella = huellaTarjeta(s);
+      // Toda tarjeta con plan queda apuntada, también la de quien paga desde el primer día.
+      if (userId && huella) {
+        const { error } = await admin.rpc('apuntar_tarjeta', { p_huella: huella, p_user: userId });
+        if (error) console.error('[tarjeta]', error.message);
+      }
+      if (userId && esPagoReal(s.latest_invoice)) await apuntarPrimerPago(userId);
+    }
     if (resultado === 'procesado') await recalcularReferidos((evento as any).data.object);
     return Response.json({ resultado });
   } catch (e) {

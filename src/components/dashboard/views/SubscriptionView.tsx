@@ -208,7 +208,10 @@ const SubscriptionView = () => {
     if (!venta) return;
     leerMiSuscripcion().then(s => { setSus(s); setSusLeida(true); }).catch(() => setSus(null));
     if (vuelta !== 'ok') return;
-    const t = [3000, 8000, 20000, 45000].map(ms => setTimeout(refresh, ms));
+    const t = [3000, 8000, 20000, 45000].map(ms => setTimeout(() => {
+      refresh();
+      leerMiSuscripcion().then(s => { if (s) setSus(s); }).catch(() => {});
+    }, ms));
     return () => t.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [venta, refresh]);
@@ -224,7 +227,9 @@ const SubscriptionView = () => {
     try { await iniciarPago(p, c, conPrueba && p === 'starter' && c === 'mensual'); } finally { bloqueo.current = false; setAbriendo(null); }
   };
 
-  const pagoOk = venta && vuelta === 'ok';
+  // La tarjeta ya se usó en otra cuenta: la prueba se cancela sin cobrar (stripe-webhook).
+  const pruebaRechazada = venta && sinPagar && sus?.estado === 'canceled' && !!sus.prueba_rechazada_at && !sus.primer_pago_at;
+  const pagoOk = venta && vuelta === 'ok' && !pruebaRechazada;
   const pagoCancelado = venta && vuelta === 'cancelado';
 
   return (
@@ -236,6 +241,7 @@ const SubscriptionView = () => {
         <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#8A6D0F' }}>{esBase && venta ? 'Para contestar a clientes' : 'Tu plan'}</p>
         <h2 className="text-3xl font-black mb-2">{titulo}</h2>
         {esFundador && <p className="text-sm font-bold" style={{ color: '#8B6A00' }}>Eres fundador: tienes Profesional sin pagar{gratisHasta ? ` hasta el ${new Date(gratisHasta).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' })}` : ''}.</p>}
+        {pruebaRechazada && <p role="status" className="text-sm font-bold" style={{ color: '#8B6A00' }}>Tu mes de prueba no se ha activado: esa tarjeta ya se usó en otra cuenta. No se te ha cobrado nada.</p>}
         {pagoOk && <p className="text-sm font-bold" style={{ color: '#059669' }}>Pago recibido. Tu plan se activa en unos segundos.</p>}
         {pagoCancelado && <p className="text-sm font-bold" style={{ color: '#8B6A00' }}>No has completado el pago. No se te ha cobrado nada.</p>}
         {sus?.cancela_al_final && sus.periodo_fin && (

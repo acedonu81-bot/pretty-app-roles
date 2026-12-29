@@ -29,6 +29,8 @@ export interface DbStripe {
   userIdDeCustomer(customerId: string): Promise<string | null>;
   guardarSuscripcion(fila: FilaSuscripcion): Promise<void>;
   ponerTierEnPerfiles(userId: string, tier: string): Promise<void>;
+  /** Plan que paga hoy en la app de iPhone: una baja en la web no se lo quita. */
+  planApple?(userId: string): Promise<string | null>;
   /** Regalo de Premium en curso. Con plan 'business' borra el regalo; con uno menor anota el plan
    *  nuevo como tier_previo. Devuelve true si el regalo sigue protegiendo el plan (no bajar perfiles). */
   regaloPremium?(userId: string, tier: string): Promise<boolean>;
@@ -72,6 +74,8 @@ export async function procesarEventoStripe(
   const userId = s.metadata?.user_id || (await db.userIdDeCustomer(customerId));
   if (!userId) throw new Error(`Sin usuario para el cliente ${s.customer}`);
 
+  const planApple = (await db.planApple?.(userId)) ?? null;
+
   // Se registra después de validar: si falla, Stripe reintenta y se vuelve a procesar.
   if (!(await db.registrarEvento(evento.id, evento.type))) return 'duplicado';
 
@@ -93,7 +97,8 @@ export async function procesarEventoStripe(
     stripe_evento_at: eventoAt,
     ...(huellaTarjeta(s) ? { tarjeta_huella: huellaTarjeta(s)! } : {}),
   });
-  const tier = tierDesdeEstado(estado, plan.plan);
+  const tierWeb = tierDesdeEstado(estado, plan.plan);
+  const tier = planApple && tierWeb !== 'business' ? planApple : tierWeb;
   let regaloProtege = false;
   try { regaloProtege = (await db.regaloPremium?.(userId, tier)) ?? false; }
   catch (e) { console.error('premium_regalos: fallo al ajustar el regalo', e); }

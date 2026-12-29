@@ -29,9 +29,9 @@ export const iniciarPago = (plan: PlanPago, ciclo: Ciclo, prueba = false) =>
   abrir('crear-checkout', { plan, ciclo, ...(prueba ? { prueba: 'si' } : {}) });
 export const abrirPortal = () => abrir('portal-cliente');
 
-export interface MiSuscripcion { estado: string | null; periodo_fin: string | null; cancela_al_final: boolean; plan: PlanPago | null; ciclo: Ciclo | null }
+export interface MiSuscripcion { estado: string | null; periodo_fin: string | null; cancela_al_final: boolean; plan: PlanPago | null; ciclo: Ciclo | null; prueba_rechazada_at?: string | null; primer_pago_at?: string | null }
 
 export async function leerMiSuscripcion(): Promise<MiSuscripcion | null> {
-  const { data } = await (supabase as any).from('suscripciones').select('estado, periodo_fin, cancela_al_final, plan, ciclo').maybeSingle();
+  const { data } = await (supabase as any).from('suscripciones').select('estado, periodo_fin, cancela_al_final, plan, ciclo, prueba_rechazada_at, primer_pago_at').maybeSingle();
   return data ?? null;
 }

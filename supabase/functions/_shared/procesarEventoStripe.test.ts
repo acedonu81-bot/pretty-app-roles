@@ -109,6 +109,23 @@ describe('procesarEventoStripe', () => {
     await expect(procesarEventoStripe(e, t.db, env)).rejects.toThrow();
   });
 
+  it('una baja en la web no quita el plan que se paga en el iPhone', async () => {
+    const t = dbFalsa();
+    t.db.planApple = async () => 'starter';
+    await procesarEventoStripe(sub('evt_1', 100, 'active'), t.db, env);
+    expect(t.perfiles[0].tier).toBe('business');
+    await procesarEventoStripe(sub('evt_2', 200, 'canceled'), t.db, env);
+    expect(t.perfiles[0].tier).toBe('starter');
+  });
+
+  it('si no se puede saber el plan del iPhone, no da el aviso por procesado', async () => {
+    const t = dbFalsa();
+    t.db.planApple = async () => { throw new Error('sin base de datos'); };
+    await expect(procesarEventoStripe(sub('evt_1', 100, 'active'), t.db, env)).rejects.toThrow();
+    t.db.planApple = async () => null;
+    expect(await procesarEventoStripe(sub('evt_1', 100, 'active'), t.db, env)).toBe('procesado');
+  });
+
   it('ignora otros tipos y el pago fallido', async () => {
     const t = dbFalsa();
     expect(await procesarEventoStripe({ id: 'e1', type: 'invoice.payment_failed', created: 1, data: { object: {} } }, t.db, env)).toBe('ignorado');
