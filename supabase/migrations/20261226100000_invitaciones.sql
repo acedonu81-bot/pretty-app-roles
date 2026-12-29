@@ -51,7 +51,7 @@ create table public.compras_evento (
   stripe_sesion text unique,
   stripe_pago text unique,
   devuelto_centimos integer not null default 0,
-  consentimiento_en timestamptz not null,
+  consentimiento_en timestamptz check (centimos = 0 or consentimiento_en is not null), -- renuncia al desistimiento: solo si se paga
   creada_en timestamptz not null default now(),
   pagada_en timestamptz,
   devuelta_en timestamptz
@@ -106,6 +106,17 @@ begin
   return c.invitacion_id;
 end $$;
 
+-- Gratis: deja una compra de 0 céntimos y activa. Repetirla no cambia nada.
+create or replace function public.evento_activar_gratis(p_invitacion uuid, p_conceptos text[])
+returns void language plpgsql security definer set search_path to 'public' as $$
+begin
+  perform 1 from invitaciones where id = p_invitacion and estado = 'borrador' for update;
+  if not found then return; end if;
+  update compras_evento set estado = 'caducada' where invitacion_id = p_invitacion and estado = 'pendiente';
+  insert into compras_evento (invitacion_id, conceptos, centimos, estado, pagada_en) values (p_invitacion, p_conceptos, 0, 'pagada', now());
+  update invitaciones set estado = 'activa', activada_en = now() where id = p_invitacion;
+end $$;
+
 -- Devolución: completa quita lo comprado (y apaga la invitación si era la suya);
 -- parcial solo se anota.
 create or replace function public.evento_devolver_compra(p_pago text, p_devuelto integer)
@@ -156,11 +167,13 @@ returns void language sql security definer set search_path to 'public' as $$
 $$;
 
 revoke all on function public.evento_activar_compra(text, text, integer, text) from public, anon, authenticated;
+revoke all on function public.evento_activar_gratis(uuid, text[]) from public, anon, authenticated;
 revoke all on function public.evento_devolver_compra(text, integer) from public, anon, authenticated;
 revoke all on function public.evento_frecuencia_ok(text, integer, integer) from public, anon, authenticated;
 revoke all on function public.invitacion_responder(uuid, text, text, boolean, integer) from public, anon, authenticated;
 revoke all on function public.invitacion_visita(uuid) from public, anon, authenticated;
 grant execute on function public.evento_activar_compra(text, text, integer, text) to service_role;
+grant execute on function public.evento_activar_gratis(uuid, text[]) to service_role;
 grant execute on function public.evento_devolver_compra(text, integer) to service_role;
 grant execute on function public.evento_frecuencia_ok(text, integer, integer) to service_role;
 grant execute on function public.invitacion_responder(uuid, text, text, boolean, integer) to service_role;
@@ -194,11 +207,12 @@ begin
     'pasos', (select coalesce(jsonb_object_agg(d, n), '{}') from (
       select detalle d, count(distinct session_id) n from analytics_events
       where event_name = 'invitacion_paso' and created_at >= desde group by 1) x),
-    'ventas', (select count(*) from compras_evento where pagada_en >= desde),
+    'ventas', (select count(*) from compras_evento where pagada_en >= desde and centimos > 0),
+    'gratis', (select count(*) from compras_evento where pagada_en >= desde and centimos = 0),
     'cobrado', (select coalesce(sum(centimos), 0) from compras_evento where pagada_en >= desde),
     'devuelto', (select coalesce(sum(devuelto_centimos), 0) from compras_evento where pagada_en >= desde),
     'productos', (select coalesce(jsonb_agg(jsonb_build_object('conceptos', conceptos, 'ventas', n, 'centimos', c) order by c desc), '[]') from (
-      select conceptos, count(*) n, sum(centimos) c from compras_evento where pagada_en >= desde group by 1) x),
+      select conceptos, count(*) n, sum(centimos) c from compras_evento where pagada_en >= desde and centimos > 0 group by 1) x),
     'activas', (select count(*) from invitaciones where estado = 'activa'),
     'visitas', (select coalesce(sum(visitas), 0) from invitaciones where activada_en >= desde),
     'respuestas', (select count(*) from invitacion_respuestas where creada_en >= desde));

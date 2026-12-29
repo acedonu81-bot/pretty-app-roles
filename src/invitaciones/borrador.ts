@@ -1,6 +1,6 @@
 import { hoyMadrid, sumaDias, TIPOS, plantillaValida, type DatosInvitacion, type IdPlantilla, type Tipo } from './reglas';
 
-/** Lo que se está creando. Vive en este navegador: al servidor no llega nada hasta pagar. */
+/** Lo que se está creando. Vive en este navegador: al servidor no llega nada hasta crearla. */
 export interface Borrador { plantilla: IdPlantilla; datos: DatosInvitacion; intento: string; origen: 'web' | 'solicitud'; correo: string }
 const CLAVE = 'xpeak_invitacion';
 const CLAVE_SOLICITUD = 'xpeak_invitacion_solicitud';

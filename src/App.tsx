@@ -535,7 +535,7 @@ const App = () => (
               <>
             <Route path="/invitaciones" element={<Invitaciones />} />
             <Route path="/invitaciones/crear" element={<InvitacionesCrear />} />
-            <Route path="/invitaciones/pago" element={<InvitacionesPago />} />
+            <Route path="/invitaciones/ultimo-paso" element={<InvitacionesPago />} />
             <Route path="/condiciones-invitaciones" element={<CondicionesInvitaciones />} />
               </>
             )}

@@ -1,4 +1,4 @@
-// Recorrido del servidor contra el entorno local (npm start en otra terminal).
+// Recorrido del servidor CON cobro (COBRAR=1 al arrancar). El gratuito: probar-gratis.mjs.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import pg from 'pg';
@@ -151,6 +151,6 @@ const rpc = (n, b, k) => fetch(`${K.api}/rest/v1/rpc/${n}`, { method: 'POST', he
 for (const e of ['invitacion_paso', 'inventado', 'page_view']) await rpc('log_analytics_event', { p_event_name: e, p_path: '/i', p_detalle: 'abierta', p_session_id: 's' }, K.ANON);
 ok('solo eventos conocidos', (await uno('select count(*)::int c from analytics_events')).c === 2);
 const adm = await (await rpc('panel_invitaciones', { p_dias: 30 }, K.admin)).json();
-ok('vista de admin', adm.ventas === 2 && adm.cobrado === 1998 && adm.devuelto === 999 && adm.pasos.abierta === 1, adm);
+ok('vista de admin', adm.ventas === 2 && adm.gratis === 0 && adm.cobrado === 1998 && adm.devuelto === 999 && adm.pasos.abierta === 1, adm);
 console.log(`${n - mal} de ${n} bien`);
 await sql.end(); process.exit(mal ? 1 : 0);

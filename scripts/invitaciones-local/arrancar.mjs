@@ -54,7 +54,7 @@ const FUNCIONES = ['invitacion-compra', 'invitacion-publica', 'invitacion-panel'
 const puertoDe = f => P.funciones + FUNCIONES.indexOf(f);
 for (const f of FUNCIONES) lanza('deno', ['run', '--quiet', '--no-lock', '--node-modules-dir=none', '--allow-net', '--allow-env', '--allow-read', '--allow-sys', path.join(RAIZ, 'supabase/functions', f, 'index.ts')], {
   DENO_SERVE_ADDRESS: `tcp:127.0.0.1:${puertoDe(f)}`, SUPABASE_URL: `http://127.0.0.1:${P.api}`, SUPABASE_SERVICE_ROLE_KEY: SERVICIO, INTERNAL_SECRET: 'interno-local',
-  STRIPE_SECRET_KEY: 'sk_test_local', STRIPE_WEBHOOK_SECRET: FIRMA, STRIPE_LOCAL_PUERTO: String(P.stripe), STRIPE_TAX_RATE_IVA: 'txr_local', INVITACIONES_ACTIVAS: 'true', INVITACIONES_WEB: WEB,
+  STRIPE_SECRET_KEY: 'sk_test_local', STRIPE_WEBHOOK_SECRET: FIRMA, STRIPE_LOCAL_PUERTO: String(P.stripe), STRIPE_TAX_RATE_IVA: 'txr_local', INVITACIONES_ACTIVAS: 'true', INVITACIONES_COBRAR: process.env.COBRAR === '1' ? 'true' : '', INVITACIONES_WEB: WEB,
 }, f);
 
 const cuerpo = req => new Promise(r => { const c = []; req.on('data', d => c.push(d)); req.on('end', () => r(Buffer.concat(c))); });
@@ -123,6 +123,6 @@ http.createServer(async (req, res) => {
 fs.writeFileSync(path.join(AQUI, 'datos', 'claves.json'), JSON.stringify({ ANON, SERVICIO, URL_BD, api: `http://127.0.0.1:${P.api}`, stripe: `http://localhost:${P.stripe}`, admin: jwt('authenticated', { sub: '00000000-0000-4000-8000-000000000001' }) }));
 await sql.query("insert into user_roles values ('00000000-0000-4000-8000-000000000001','admin')");
 for (const f of FUNCIONES) for (let i = 0; i < 120; i++) { try { await fetch(`http://127.0.0.1:${puertoDe(f)}`, { method: 'OPTIONS' }); break; } catch { await new Promise(r => setTimeout(r, 500)); } }
-console.log(`LISTO. En otra terminal, desde la raíz:\nVITE_INVITACIONES=1 VITE_SUPABASE_URL=http://127.0.0.1:${P.api} VITE_SUPABASE_PUBLISHABLE_KEY=${ANON} npx vite --port ${P.web}`);
+console.log(`LISTO. En otra terminal, desde la raíz:\nVITE_INVITACIONES=1 VITE_INVITACIONES_COBRAR=${process.env.COBRAR ?? ''} VITE_SUPABASE_URL=http://127.0.0.1:${P.api} VITE_SUPABASE_PUBLISHABLE_KEY=${ANON} npx vite --port ${P.web}`);
 const fin = async () => { hijos.forEach(h => h.kill()); await sql.end().catch(() => {}); await bd.stop().catch(() => {}); process.exit(0); };
 process.on('SIGINT', fin); process.on('SIGTERM', fin);

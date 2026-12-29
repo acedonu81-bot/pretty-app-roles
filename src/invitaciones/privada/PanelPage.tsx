@@ -1,3 +1,4 @@
+import { seCobra } from '../cobro';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Bell, Copy, Download, Eye, KeyRound, Pencil, Power, Share2, X } from 'lucide-react';
 import Portada from '../Portada';
@@ -39,8 +40,8 @@ function Entrar({ aviso }: { aviso?: string }) {
         ? <p role="status">Si ese correo tiene alguna invitación, te acaba de llegar el botón para entrar. Mira también en spam.</p>
         : (
           <form onSubmit={enviar} noValidate>
-            <p style={{ marginBottom: 20 }}>{aviso ?? 'Se entra con el botón del correo que te mandamos al pagar. Si no lo encuentras, te lo enviamos otra vez.'}</p>
-            <label className="l">El correo con el que pagaste<input type="email" inputMode="email" autoComplete="email" value={correo} onChange={e => setCorreo(e.target.value)} /></label>
+            <p style={{ marginBottom: 20 }}>{aviso ?? 'Se entra con el botón del correo que te mandamos al crearla. Si no lo encuentras, te lo enviamos otra vez.'}</p>
+            <label className="l">El correo que pusiste al crearla<input type="email" inputMode="email" autoComplete="email" value={correo} onChange={e => setCorreo(e.target.value)} /></label>
             <p className="err" role="alert">{error}</p>
             <button className="btn full" disabled={estado === 'enviando'}>{estado === 'enviando' ? 'Enviando…' : 'Enviarme el enlace'}</button>
           </form>
@@ -140,7 +141,7 @@ function ConLlave({ llave, cambiar }: { llave: string; cambiar: (l: string | nul
             try { const r = await llamar<{ llave: string }>('panel', { accion: 'cambiar_llave', llave }); ponerLlave(r.llave, titulo(d)); cambiar(r.llave); } catch (e) { avisar(mensajeDe(e)); }
           }}><KeyRound className="i" aria-hidden />Anular los enlaces anteriores a este panel</button>
           <button className="peligro" disabled={ocupado} onClick={async () => {
-            if (!window.confirm('Se borran la invitación y la lista de invitados para siempre, sin devolución. ¿Borrar?')) return;
+            if (!window.confirm('Se borran la invitación y la lista de invitados para siempre' + (seCobra() ? ', sin devolución' : '') + '. ¿Borrar?')) return;
             try { await llamar('panel', { accion: 'borrar', llave }); quitarLlave(llave); cambiar(leerLlaves()[0]?.llave ?? null); } catch (e) { avisar(mensajeDe(e)); }
           }}>Borrar para siempre</button>
         </div>

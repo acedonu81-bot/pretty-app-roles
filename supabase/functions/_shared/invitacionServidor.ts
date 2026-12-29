@@ -62,7 +62,7 @@ export async function mandarAcceso(db: Db, id: string): Promise<void> {
   try {
     const { data: c } = await db.from('compras_evento').select('centimos').eq('invitacion_id', id).eq('estado', 'pagada').order('pagada_en').limit(1).maybeSingle();
     await correo(db, 'invitacion_lista', {
-      email: inv.correo, titulo: titulo(inv.datos), fecha: fechaLarga(inv.datos.fecha), importe: euros(c?.centimos ?? 0),
+      email: inv.correo, titulo: titulo(inv.datos), fecha: fechaLarga(inv.datos.fecha), importe: c?.centimos ? euros(c.centimos) : '',
       panel: await enlacePanel(inv.id, inv.version_acceso), enlace: `${WEB}/i/${inv.codigo}`,
     });
   } catch (e) {

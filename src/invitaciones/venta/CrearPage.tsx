@@ -24,7 +24,7 @@ export default function CrearPage() {
   const seguir = () => {
     const v = validarDatos(datos, hoyMadrid());
     if (v.ok === false) { setFallo(v); setViendo(false); irAlCampo(v.campo); return; }
-    navigate('/invitaciones/pago');
+    navigate('/invitaciones/ultimo-paso');
   };
   return (
     <div className="iv">

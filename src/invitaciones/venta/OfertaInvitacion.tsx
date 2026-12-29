@@ -3,6 +3,7 @@ import Portada from '../Portada';
 import { PLANTILLA } from '../plantillas';
 import { ejemploDe } from '../Formulario';
 import { guardarSolicitud, type DeSolicitud } from '../borrador';
+import { seCobra } from '../cobro';
 import { euros, PRECIO_INVITACION } from '../reglas';
 import { medir } from '../medir';
 
@@ -20,7 +21,7 @@ export default function OfertaInvitacion({ solicitud }: { solicitud?: DeSolicitu
       <h4 className="text-lg font-black">¿Ya tienes las invitaciones?</h4>
       <p className="mb-4 mt-1 text-sm">Elige un diseño, mándalo por WhatsApp y sabrás quién viene.</p>
       <a href="/invitaciones/crear" onClick={() => guardarSolicitud(solicitud ?? { evento: '' }, !solicitud)} className="block rounded-xl px-5 py-3 text-sm font-bold" style={{ background: '#D4AF37', color: '#17130A' }}>Crear mi invitación</a>
-      <p className="mt-2 text-xs" style={{ color: '#5C543F' }}>{euros(PRECIO_INVITACION)} por evento. Verla antes no cuesta nada.</p>
+      <p className="mt-2 text-xs" style={{ color: '#5C543F' }}>{seCobra() ? `${euros(PRECIO_INVITACION)} por evento. Verla antes no cuesta nada.` : 'Gratis.'}</p>
       <button type="button" className="mt-1 min-h-[44px] px-4 text-sm font-bold underline"
         onClick={() => { medir('ahora_no'); try { localStorage.setItem(CLAVE, String(Date.now())); } catch { /* nada */ } setFuera(true); }}>Ahora no</button>
     </aside>

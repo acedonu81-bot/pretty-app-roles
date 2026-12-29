@@ -16,18 +16,19 @@ async function recorrido(w,h,n){
   await p.goto(W+'/invitaciones?interno=1');await p.waitForSelector('.tpls');await ancho('portada');
   const r=p.getByRole('button',{name:'Rechazar'});try{await r.click({timeout:4000})}catch{}
   // pago sin borrador → crear
-  await p.goto(W+'/invitaciones/pago');await p.waitForURL('**/crear');ok(T+'pago sin datos vuelve a crear',true);
+  await p.goto(W+'/invitaciones/ultimo-paso');await p.waitForURL('**/crear');ok(T+'pago sin datos vuelve a crear',true);
   await p.goto(W+'/invitaciones');await p.locator('.tpls button',{hasText:'Globos'}).click();await p.waitForURL('**/crear');
   await p.waitForSelector('.pick');ok(T+'entra con el diseño elegido',(await p.locator('.pick button.on > span').innerText())==='Globos');
   await p.getByRole('button',{name:'Continuar'}).click();
-  ok(T+'avisa de lo que falta',(await p.locator('#inv-fallo').innerText()).length>5);ok(T+'lleva al campo',await p.evaluate(()=>document.activeElement?.dataset.campo)==='nombre',await p.evaluate(()=>document.activeElement?.outerHTML.slice(0,80)));
+  ok(T+'avisa de lo que falta',(await p.locator('#inv-fallo').innerText()).length>5);ok(T+'lleva al campo',await p.waitForFunction(()=>document.activeElement?.dataset.campo==='nombre',null,{timeout:1000}).then(()=>1,()=>0),await p.evaluate(()=>document.activeElement?.outerHTML.slice(0,80)));
   await p.getByLabel('Nombre',{exact:true}).fill('Lucía');await p.getByLabel('Años que cumple').fill('40');
   await p.getByLabel('Fecha').fill(dia(30));await p.getByLabel('Hora').fill('20:30');await p.getByLabel('Lugar').fill('Finca El Olivar, Calle Mayor 3, Madrid');
   await p.getByLabel(/Mensaje/).fill('Trae ganas de bailar.\nHay aparcamiento.');
   await ancho('crear');await foto('crear');
   if(n!=='d'){await p.getByRole('button',{name:'Ver',exact:true}).click();await p.waitForTimeout(300);await foto('ver',false);await p.getByRole('button',{name:'Editar'}).click()}
   await p.reload();await p.waitForSelector('.pick');ok(T+'recargar no pierde nada',await p.getByLabel('Nombre',{exact:true}).inputValue()==='Lucía');
-  await p.getByRole('button',{name:'Continuar'}).click();await p.waitForURL('**/pago');
+  await p.getByRole('button',{name:'Continuar'}).click();await p.waitForURL('**/ultimo-paso');
+  if(process.env.COBRAR){
   await p.waitForSelector('text=Último paso');ok(T+'casilla sin marcar',!(await p.getByRole('checkbox').isChecked()));
   await p.getByRole('button',{name:/Pagar/}).click();ok(T+'pide correo',/correo/i.test(await p.getByRole('alert').first().innerText()));
   await p.getByLabel('Tu correo').fill(`prueba-${n}@ejemplo.invalid`);
@@ -36,7 +37,14 @@ async function recorrido(w,h,n){
   await p.getByRole('button',{name:/Pagar/}).click();await p.waitForURL('**/pagar/**',{timeout:15000});
   await p.locator('#cancelar').click();await p.waitForURL('**cancelado=1**');ok(T+'cancelar lo dice',await p.getByText('No se ha cobrado nada').isVisible().catch(()=>0)||await p.waitForSelector('text=No se ha cobrado nada',{timeout:5000}).then(()=>1));
   await p.getByRole('checkbox').check();await p.getByRole('button',{name:/Pagar/}).click();await p.waitForURL('**/pagar/**');
-  await p.locator('#pagar').click();await p.waitForURL('**/mis-invitaciones**',{timeout:25000});await p.waitForSelector('.num',{timeout:15000});
+  await p.locator('#pagar').click();await p.waitForURL('**/mis-invitaciones**',{timeout:25000});
+  }else{
+  await p.waitForSelector('text=Último paso');ok(T+'sin casilla ni precio',await p.getByRole('checkbox').count()===0&&!/€|tarjeta|pag(o|ar)/i.test(await p.locator('main').innerText()),await p.locator('main').innerText());
+  const crear=p.getByRole('button',{name:'Crear mi invitación'});await crear.click();ok(T+'pide correo',/correo/i.test(await p.getByRole('alert').first().innerText()));
+  await p.getByLabel('Tu correo').fill(`prueba-${n}@ejemplo.invalid`);await ancho('último paso');await foto('ultimo');
+  await crear.click();await p.waitForURL('**/mis-invitaciones**',{timeout:25000});
+  }
+  await p.waitForSelector('.num',{timeout:15000});
   ok(T+'barra limpia',!/[?#]/.test(p.url()),p.url());await ancho('panel');await foto('panel0');
   ok(T+'borrador olvidado',!(await p.evaluate(()=>localStorage.getItem('xpeak_invitacion'))));
   const enlace=await p.getByRole('link',{name:'Verla'}).getAttribute('href');
@@ -79,7 +87,9 @@ async function recorrido(w,h,n){
   const priv=fuera.filter(([a])=>/^\/(i$|i\/|mis-inv|invitaciones\/listo)/.test(a));ok(T+'parte privada sin peticiones fuera',priv.length===0,priv);
   console.log(n,'errores consola',[...new Set(err)]);
 }
+setTimeout(()=>{console.log('TOPE');process.exit(1)},75000);
 const t0=Date.now();
 const res=await Promise.allSettled([recorrido(390,844,'m'),recorrido(1280,900,'d'),recorrido(360,640,'s')]);
 res.forEach((r,i)=>r.status==='rejected'&&console.log('ROTO',i,r.reason.message.slice(0,700)));
 console.log((Date.now()-t0)/1000,'s');await b.close();
+process.exit(0);

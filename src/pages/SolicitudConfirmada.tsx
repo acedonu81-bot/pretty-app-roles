@@ -127,14 +127,14 @@ export default function SolicitudConfirmada() {
                 </button>
               )}
               {!organiza && enMadrid && <KomvoBanner origen="solicitud" trasSolicitud className="mb-6" />}
+              {!organiza && invitacionesActivas() && (
+                <div className="mb-8"><Suspense fallback={null}><OfertaInvitacion /></Suspense></div>
+              )}
               <div className="text-left mb-8 p-4 rounded-2xl" style={{ background: '#FBF3DD', border: '1px solid rgba(122,98,22,0.16)' }}>
                 {fbHecho
                   ? <p className="text-sm font-bold text-center" style={{ color: '#111' }}>Gracias, lo leemos todo.</p>
                   : <FeedbackWebForm momento="solicitud" rol="particular" onEnviado={() => setFbHecho(true)} />}
               </div>
-              {!organiza && invitacionesActivas() && (
-                <div className="mb-8"><Suspense fallback={null}><OfertaInvitacion /></Suspense></div>
-              )}
               <a href="/" className="inline-block px-6 py-3 rounded-xl text-sm font-bold"
                 style={{ background: '#FBF3DD', border: '1px solid rgba(122,98,22,0.16)', color: '#374151' }}>
                 Volver a XPEAK

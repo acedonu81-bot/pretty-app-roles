@@ -6,6 +6,7 @@ import Portada from '../Portada';
 import { PLANTILLA, TODAS } from '../plantillas';
 import { ejemploDe } from '../Formulario';
 import { guardarBorrador, leerBorrador } from '../borrador';
+import { seCobra } from '../cobro';
 import { euros, PRECIO_INVITACION, type IdPlantilla } from '../reglas';
 import '../comun.css';
 import '../venta.css';
@@ -24,7 +25,7 @@ export default function InvitacionesPage() {
     <div className="iv">
       <Helmet>
         <title>Invitaciones digitales con confirmación por WhatsApp | XPEAK</title>
-        <meta name="description" content="Crea la invitación de tu cumpleaños o fiesta, mándala por WhatsApp y mira quién viene. Diez diseños animados, sin apps ni registros. 9,99 € por evento." />
+        <meta name="description" content={`Crea la invitación de tu cumpleaños o fiesta, mándala por WhatsApp y mira quién viene. Diez diseños animados, sin apps ni registros. ${seCobra() ? '9,99 € por evento.' : 'Gratis.'}`} />
         <link rel="canonical" href="https://xpeak.es/invitaciones" />
       </Helmet>
       <Cabecera panel />
@@ -35,7 +36,7 @@ export default function InvitacionesPage() {
               <h1>Tu fiesta empieza en la invitación</h1>
               <p className="p">Elige un diseño, mándalo por WhatsApp y mira quién viene sin perseguir a nadie.</p>
               <Link className="btn" to="/invitaciones/crear">Crear mi invitación</Link>
-              <p className="mut" style={{ marginTop: 12 }}>Pruébala entera antes de pagar. {euros(PRECIO_INVITACION)} por evento.</p>
+              <p className="mut" style={{ marginTop: 12 }}>{seCobra() ? `Pruébala entera antes de pagar. ${euros(PRECIO_INVITACION)} por evento.` : 'Es gratis y no hace falta tarjeta.'}</p>
             </div>
             <div className="fan">{(['tarta', 'verbena', 'cabina'] as const).map(k => <Portada key={k} plantilla={k} datos={ejemploDe(PLANTILLA[k])} />)}</div>
           </div>
@@ -55,7 +56,7 @@ export default function InvitacionesPage() {
           </section>
         </div>
         <section className="band"><div className="w">
-          <div><p className="price">{euros(PRECIO_INVITACION)}</p><span>Un pago por evento, IVA incluido. Mándala a quien quieras: admite hasta 300 respuestas.</span></div>
+          <div><p className="price">{seCobra() ? euros(PRECIO_INVITACION) : 'Gratis'}</p><span>{seCobra() && 'Un pago por evento, IVA incluido. '}Mándala a quien quieras: admite hasta 300 respuestas.</span></div>
           <Link className="btn" style={{ background: '#17130A', color: '#fff' }} to="/invitaciones/crear">Crear mi invitación</Link>
         </div></section>
       </main>
