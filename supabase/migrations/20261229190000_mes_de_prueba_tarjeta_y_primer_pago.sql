@@ -6,9 +6,12 @@ ALTER TABLE public.suscripciones
   ADD COLUMN IF NOT EXISTS primer_pago_at timestamptz,
   ADD COLUMN IF NOT EXISTS prueba_rechazada_at timestamptz;
 
--- Quien ya tenía plan antes de existir la prueba pagó al contratarlo.
-UPDATE public.suscripciones SET primer_pago_at = now()
- WHERE primer_pago_at IS NULL AND stripe_subscription_id IS NOT NULL AND estado IS NOT NULL;
+-- Quien ya tenía plan antes de existir la prueba pagó al contratarlo. La fecha límite evita que,
+-- si esto se vuelve a ejecutar, se dé por pagada una prueba; los demás los apunta stripe-webhook.
+UPDATE public.suscripciones SET primer_pago_at = stripe_evento_at
+ WHERE primer_pago_at IS NULL AND stripe_subscription_id IS NOT NULL
+   AND estado IN ('active', 'past_due', 'canceled')
+   AND stripe_evento_at < timestamptz '2026-12-29T19:00:00Z';
 
 -- Sin clave ajena a auth.users a propósito: tiene que sobrevivir a la baja de la cuenta.
 -- Solo guarda la huella que da Stripe (no es el número de la tarjeta).
