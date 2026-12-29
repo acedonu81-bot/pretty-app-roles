@@ -6,11 +6,11 @@ import FeedbackWebForm from '@/components/FeedbackWebForm';
 import { SERVICIO_ORGANIZA } from '@/lib/solicitudCompleta';
 import { confirmarSolicitud, entrarParticular } from '@/lib/entrarParticular';
 import { tokenDeAcceso } from '@/lib/particularAcceso';
-import { invitacionesActivas } from '@/invitaciones/activo';
+import { invitacionesAnunciadas } from '@/invitaciones/activo';
 import { ciudadDelEnlace, esEnMadrid } from '@/lib/localTrasSolicitud';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 
-// Solo se descarga si las invitaciones están activas.
+// Solo se descarga si las invitaciones están anunciadas.
 const OfertaInvitacion = lazy(() => import('@/invitaciones/venta/OfertaInvitacion'));
 
 /**
@@ -127,7 +127,7 @@ export default function SolicitudConfirmada() {
                 </button>
               )}
               {!organiza && enMadrid && <KomvoBanner origen="solicitud" trasSolicitud className="mb-6" />}
-              {!organiza && invitacionesActivas() && (
+              {!organiza && invitacionesAnunciadas() && (
                 <div className="mb-8"><Suspense fallback={null}><OfertaInvitacion /></Suspense></div>
               )}
               <div className="text-left mb-8 p-4 rounded-2xl" style={{ background: '#FBF3DD', border: '1px solid rgba(122,98,22,0.16)' }}>

@@ -1,5 +1,5 @@
--- Invitaciones de pago para eventos, fase 1 (26 dic 2026). SIN APLICAR en producción:
--- espera el visto bueno de Daniel. Diseño en docs/superpowers/specs/2026-12-25-*.
+-- Invitaciones de pago para eventos, fase 1 (26 dic 2026). Aplicada en producción el 29 dic 2026,
+-- gratis y sin anunciar. Diseño en docs/superpowers/specs/2026-12-25-*.
 -- Ninguna tabla se lee ni se escribe con la clave pública: solo entran las funciones
 -- invitacion-* y stripe-webhook, con la clave de servicio.
 

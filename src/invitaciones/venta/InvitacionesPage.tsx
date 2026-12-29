@@ -6,6 +6,7 @@ import Portada from '../Portada';
 import { PLANTILLA, TODAS } from '../plantillas';
 import { ejemploDe } from '../Formulario';
 import { guardarBorrador, leerBorrador } from '../borrador';
+import { invitacionesAnunciadas } from '../activo';
 import { seCobra } from '../cobro';
 import { euros, PRECIO_INVITACION, type IdPlantilla } from '../reglas';
 import '../comun.css';
@@ -27,6 +28,7 @@ export default function InvitacionesPage() {
         <title>Invitaciones digitales con confirmación por WhatsApp | XPEAK</title>
         <meta name="description" content={`Crea la invitación de tu cumpleaños o fiesta, mándala por WhatsApp y mira quién viene. Diez diseños animados, sin apps ni registros. ${seCobra() ? '9,99 € por evento.' : 'Gratis.'}`} />
         <link rel="canonical" href="https://xpeak.es/invitaciones" />
+        {!invitacionesAnunciadas() && <meta name="robots" content="noindex, follow" />}
       </Helmet>
       <Cabecera panel />
       <main>

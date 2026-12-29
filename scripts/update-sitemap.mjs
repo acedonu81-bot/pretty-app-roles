@@ -208,7 +208,7 @@ function staticUrls(today, indexableCities, cityContentDates) {
   lines.push('  <!-- Core -->');
   lines.push(url('https://xpeak.es/', landingDate, 'weekly', '1.0'));
   lines.push(url('https://xpeak.es/sobre-nosotros', sobreNosotrosDate, 'monthly', '0.6'));
-  if (process.env.VITE_INVITACIONES === '1') lines.push(url('https://xpeak.es/invitaciones', lastCommitDate('src/invitaciones/venta/InvitacionesPage.tsx'), 'monthly', '0.8'));
+  if (process.env.VITE_INVITACIONES === '1' && process.env.VITE_INVITACIONES_ANUNCIADAS === '1') lines.push(url('https://xpeak.es/invitaciones', lastCommitDate('src/invitaciones/venta/InvitacionesPage.tsx'), 'monthly', '0.8'));
   lines.push(url('https://xpeak.es/como-funciona', lastCommitDate('src/pages/ComoFunciona.tsx'), 'monthly', '0.7'));
   lines.push(url('https://xpeak.es/autor/daniel', autorDanielDate, 'monthly', '0.4'));
   lines.push(url('https://xpeak.es/soporte', soporteDate, 'monthly', '0.5'));

@@ -12,6 +12,6 @@ for _ in $(seq 60); do grep -q LISTO local.log && break; sleep 1; done
 grep -q LISTO local.log || { echo "No ha arrancado:"; tail local.log; exit 1; }
 ANON=$(node -p "JSON.parse(require('fs').readFileSync('datos/claves.json')).ANON")
 cd ../..
-VITE_INVITACIONES=1 VITE_INVITACIONES_COBRAR="$COBRAR" VITE_SUPABASE_URL=http://127.0.0.1:54399 VITE_SUPABASE_PUBLISHABLE_KEY="$ANON" node_modules/.bin/vite --port 5173 --strictPort & WEB=$!
+VITE_INVITACIONES=1 VITE_INVITACIONES_ANUNCIADAS=1 VITE_INVITACIONES_COBRAR="$COBRAR" VITE_SUPABASE_URL=http://127.0.0.1:54399 VITE_SUPABASE_PUBLISHABLE_KEY="$ANON" node_modules/.bin/vite --port 5173 --strictPort & WEB=$!
 sleep 4; [ -n "$SIN_ABRIR" ] || open "http://localhost:5173/invitaciones?interno=1"
 wait $WEB

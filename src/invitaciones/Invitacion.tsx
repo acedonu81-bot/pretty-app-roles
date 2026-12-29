@@ -117,6 +117,7 @@ function Responder({ admite, mia, responder }: { admite: boolean; mia: MiRespues
         <button className="ib" disabled={enviando !== null} tabIndex={responder ? undefined : -1}><Check className="i" aria-hidden />{enviando === true ? 'Enviando…' : 'Sí, voy'}</button>
         <button type="button" className="ib o" disabled={enviando !== null} tabIndex={responder ? undefined : -1} onClick={() => void mandar(false)}>{enviando === false ? 'Enviando…' : 'No puedo ir'}</button>
       </form>
+      <p style={{ fontSize: 14, marginTop: 14 }}>Tu respuesta solo la ve quien organiza y se borra 30 días después de la fiesta. {responder ? <a href="/privacidad" target="_blank" rel="noopener" style={{ textDecoration: 'underline' }}>Privacidad</a> : 'Privacidad'}</p>
     </section>
   );
 }

@@ -10,11 +10,11 @@ import { logEvent } from '@/lib/track';
 import NotaDesplazamiento from '@/components/NotaDesplazamiento';
 import { esTraficoAds, origenAds } from '@/lib/traficoAds';
 import { guardarBorrador } from '@/lib/borradorSolicitud';
-import { invitacionesActivas } from '@/invitaciones/activo';
+import { invitacionesAnunciadas } from '@/invitaciones/activo';
 import { esEnMadrid } from '@/lib/localTrasSolicitud';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 
-// Solo se descarga si las invitaciones están activas.
+// Solo se descarga si las invitaciones están anunciadas.
 const OfertaInvitacion = lazy(() => import('@/invitaciones/venta/OfertaInvitacion'));
 
 /**
@@ -420,7 +420,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
               </>
             )}
             {/* Si falta confirmar el correo no sale: la solicitud aún no se ha enviado y no hay que distraer. */}
-            {!organiza && !verificar && invitacionesActivas() && (
+            {!organiza && !verificar && invitacionesAnunciadas() && (
               <Suspense fallback={null}>
                 <OfertaInvitacion solicitud={{ evento: form.eventType, fecha: form.date, ciudad: form.location, hora: form.horario }} />
               </Suspense>
