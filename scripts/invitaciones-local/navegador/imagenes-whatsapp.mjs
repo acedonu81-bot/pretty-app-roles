@@ -4,7 +4,9 @@ const b=await chromium.launch({channel:'chrome'});
 const p=await b.newPage({viewport:{width:1200,height:630}});
 await p.goto('http://localhost:5173/invitaciones?interno=1');await p.waitForSelector('.tpls');await p.waitForTimeout(3000);
 const ids=await p.$$eval('.tpls .cov',e=>e.map(x=>x.className.match(/t-(\w+)/)[1]));
-for(const id of ids){
+// Sin argumentos, todas; con nombres detrás, solo esas.
+const solo=process.argv.slice(2);
+for(const id of ids.filter(i=>!solo.length||solo.includes(i))){
   await p.evaluate(async id=>{
     const m=await import('/src/invitaciones/plantillas/index.ts');const {hacerPieza}=await import('/src/invitaciones/pieza.ts');
     const T=m.PLANTILLA[id];document.getElementById('og')?.remove();
@@ -17,6 +19,7 @@ for(const id of ids){
     const w=document.createTreeWalker(o.querySelector('.c'),4);const n=[];while(w.nextNode())n.push(w.currentNode);
     for(const x of n){const t=x.textContent.trim();
       if(id==='cartel'&&t==='6'){x.textContent='Ven';x.parentElement.style.fontSize='44cqw';continue}
+      if(id==='eclipse'&&t==='6'){x.textContent='Ven';x.parentElement.style.fontSize='34cqw';continue}
       if(/febrero|feb|sábado|20:30|LUGARX|^Día$|^Embarque$|^Destino$|Sesión|a las|^Hora$/i.test(t)||/fiesta/i.test(t)&&t!=='Fiesta'&&t!=='Fiesta ')x.textContent='\u00a0';}
     await document.fonts.ready;await new Promise(r=>setTimeout(r,400));
   },id);

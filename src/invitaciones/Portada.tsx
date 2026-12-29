@@ -16,8 +16,16 @@ interface Props {
 
 /** Al tocar: los globos explotan (y vuelven cuando no queda ninguno), las velas se apagan, el robot salta. */
 function alTocar(e: MouseEvent<HTMLElement>) {
-  const pieza = (e.target as HTMLElement).closest<HTMLElement>('.g, .v, .st, .sobre');
+  const pieza = (e.target as HTMLElement).closest<HTMLElement>('.g, .v, .st, .toca, .sobre');
   if (!pieza) return;
+  // Las piezas `.toca` repiten su animación cada vez que se tocan.
+  if (pieza.matches('.toca')) {
+    const c = e.currentTarget.querySelector<HTMLElement>('.c')!;
+    c.classList.remove('tocada');
+    void c.offsetWidth;
+    c.classList.add('tocada');
+    return;
+  }
   if (pieza.matches('.v')) pieza.classList.toggle('off');
   else if (pieza.matches('.g')) {
     pieza.classList.add('pop');

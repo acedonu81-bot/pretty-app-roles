@@ -22,7 +22,7 @@ export const TIPOS = {
 } as const;
 export type Tipo = keyof typeof TIPOS;
 
-export const PLANTILLAS = ['gala', 'cabina', 'globos', 'cartel', 'verbena', 'tarta', 'piscina', 'embarque', 'marquesina', 'arcade'] as const;
+export const PLANTILLAS = ['espejos', 'hinchable', 'eclipse', 'bodegon', 'papel', 'gala', 'cabina', 'globos', 'cartel', 'verbena', 'tarta', 'piscina', 'embarque', 'marquesina', 'arcade'] as const;
 export type IdPlantilla = typeof PLANTILLAS[number];
 
 export interface DatosInvitacion {

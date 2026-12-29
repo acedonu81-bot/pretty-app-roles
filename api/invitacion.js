@@ -2,7 +2,7 @@
 // función pública; el lugar y la lista no pasan por aquí. Nada se guarda en caché ni se indexa.
 const URL_SB = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || 'https://ddrqhwravupjzysriblq.supabase.co';
 const CLAVE = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY || '';
-const PLANTILLAS = ['gala', 'cabina', 'globos', 'cartel', 'verbena', 'tarta', 'piscina', 'embarque', 'marquesina', 'arcade'];
+const PLANTILLAS = ['espejos', 'hinchable', 'eclipse', 'bodegon', 'papel', 'gala', 'cabina', 'globos', 'cartel', 'verbena', 'tarta', 'piscina', 'embarque', 'marquesina', 'arcade'];
 // Nunca de la cabecera Host: la manda quien visita, y la página se guarda en memoria para todos.
 const ORIGEN = process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://xpeak.es';
 

@@ -26,7 +26,7 @@ export default function InvitacionesPage() {
     <div className="iv">
       <Helmet>
         <title>Invitaciones digitales con confirmación por WhatsApp | XPEAK</title>
-        <meta name="description" content={`Crea la invitación de tu cumpleaños o fiesta, mándala por WhatsApp y mira quién viene. Diez diseños animados, sin apps ni registros. ${seCobra() ? '9,99 € por evento.' : 'Gratis.'}`} />
+        <meta name="description" content={`Crea la invitación de tu cumpleaños o fiesta, mándala por WhatsApp y mira quién viene. Quince diseños animados, sin apps ni registros. ${seCobra() ? '9,99 € por evento.' : 'Gratis.'}`} />
         <link rel="canonical" href="https://xpeak.es/invitaciones" />
         {!invitacionesAnunciadas() && <meta name="robots" content="noindex, follow" />}
       </Helmet>
@@ -43,7 +43,7 @@ export default function InvitacionesPage() {
             <div className="fan">{(['tarta', 'verbena', 'cabina'] as const).map(k => <Portada key={k} plantilla={k} datos={ejemploDe(PLANTILLA[k])} />)}</div>
           </div>
           <section className="sec" style={{ paddingTop: 10 }}>
-            <h2>Diez diseños, y seguiremos sumando</h2>
+            <h2>Quince diseños, y seguiremos sumando</h2>
             <div className="tpls">
               {TODAS.map(p => (
                 <button type="button" key={p.id} onClick={() => usar(p.id)}>

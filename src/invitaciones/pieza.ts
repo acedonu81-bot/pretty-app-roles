@@ -19,6 +19,7 @@ export function hacerPieza(d: DatosInvitacion, viva: boolean): Pieza {
   return {
     nombre: escapar(nombre),
     frase: escapar(frase(d)),
+    edad: d.tipo === 'Cumpleaños' && /^\d{1,3}$/.test(d.edad) ? d.edad : '',
     fecha: escapar(mayuscula(fechaLarga(d.fecha)) || 'Fecha por poner'),
     hora: escapar(d.hora || '--:--'),
     lugar: escapar(d.lugar.trim() || 'Lugar por poner'),
@@ -26,6 +27,7 @@ export function hacerPieza(d: DatosInvitacion, viva: boolean): Pieza {
     letras: (cabe ? trocear(palabras[0]) : palabras.slice(0, 3).map(p => trocear(p)[0])).map(c => escapar(c.toUpperCase())),
     resto: escapar(cabe ? (palabras.length > 1 ? `${palabras.slice(1).join(' ')} ` : '') : `${nombre} `),
     cuerpo: (max, ancho) => `${Math.min(max, ancho / Math.max(larga, 1), max * (trocear(nombre).length > 24 ? 0.6 : trocear(nombre).length > 16 ? 0.72 : 1)).toFixed(1)}cqw`,
+    segun: (una, dos, mas) => [una, dos, mas][Math.min(palabras.length, 3) - 1],
     dia,
     boton: (clase, etiqueta, contenido, estilo = '') => viva
       ? `<button type="button" class="${clase}" aria-label="${escapar(etiqueta)}" style="${estilo}">${contenido}</button>`

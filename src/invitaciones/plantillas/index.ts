@@ -10,6 +10,11 @@ import cartel from './cartel';
 import embarque from './embarque';
 import marquesina from './marquesina';
 import arcade from './arcade';
+import espejos from './espejos';
+import hinchable from './hinchable';
+import eclipse from './eclipse';
+import bodegon from './bodegon';
+import papel from './papel';
 
-export const PLANTILLA: Record<IdPlantilla, Plantilla> = { tarta, verbena, cabina, globos, gala, piscina, cartel, embarque, marquesina, arcade };
+export const PLANTILLA: Record<IdPlantilla, Plantilla> = { espejos, hinchable, eclipse, bodegon, papel, tarta, verbena, cabina, globos, gala, piscina, cartel, embarque, marquesina, arcade };
 export const TODAS = Object.values(PLANTILLA);

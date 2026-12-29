@@ -14,8 +14,8 @@ import servir, { ponerVista } from '../../api/invitacion.js';
 beforeEach(() => { localStorage.clear(); sessionStorage.clear(); });
 
 describe('plantillas', () => {
-  it('son diez, con ejemplo válido e imagen para WhatsApp', () => {
-    expect(TODAS).toHaveLength(10);
+  it('son quince, con ejemplo válido e imagen para WhatsApp', () => {
+    expect(TODAS).toHaveLength(15);
     for (const p of TODAS) {
       expect(validarDatos(ejemploDe(p), hoyMadrid()).ok, p.id).toBe(true);
       expect(existsSync(`public/images/invitaciones/${p.id}.jpg`), p.id).toBe(true);
