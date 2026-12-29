@@ -110,6 +110,8 @@ const AdminView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {})
   return (
     <div ref={panelRef} className="animate-[fadeIn_0.4s_ease]">
       <RotulosAdmin contenedor={panelRef} />
+      {/* En el móvil se esconde con un chat de XPEAK abierto (index.css, data-chat-abierto). */}
+      <div data-admin-cabecera>
       {/* Fuera del sistema de pestañas a propósito: un alta o una baja hay que
           verlas entres por donde entres, no solo en la pestaña que toque.
           El alta va primero porque es la accionable: revisar rol y zona a
@@ -168,6 +170,7 @@ const AdminView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {})
             )}
           </button>
         ))}
+      </div>
       </div>
 
       {tab === 'activity' && <AdminActivity />}
