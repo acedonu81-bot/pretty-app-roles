@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { MapPin, Pencil, Share2, Users } from 'lucide-react';
 import Cabecera from './Cabecera';
 import Portada from '../Portada';
-import { PLANTILLA, TODAS } from '../plantillas';
+import { PLANTILLA, EN_LISTA } from '../plantillas';
 import { ejemploDe } from '../Formulario';
 import { guardarBorrador, leerBorrador } from '../borrador';
 import { invitacionesAnunciadas } from '../activo';
@@ -26,7 +26,7 @@ export default function InvitacionesPage() {
     <div className="iv">
       <Helmet>
         <title>Invitaciones digitales con confirmación por WhatsApp | XPEAK</title>
-        <meta name="description" content={`Crea la invitación de tu cumpleaños o fiesta, mándala por WhatsApp y mira quién viene. Quince diseños animados, sin apps ni registros. ${seCobra() ? '9,99 € por evento.' : 'Gratis.'}`} />
+        <meta name="description" content={`Crea la invitación de tu cumpleaños o fiesta, mándala por WhatsApp y mira quién viene. Once diseños animados, sin apps ni registros. ${seCobra() ? '9,99 € por evento.' : 'Gratis.'}`} />
         <link rel="canonical" href="https://xpeak.es/invitaciones" />
         {!invitacionesAnunciadas() && <meta name="robots" content="noindex, follow" />}
       </Helmet>
@@ -40,12 +40,12 @@ export default function InvitacionesPage() {
               <Link className="btn" to="/invitaciones/crear">Crear mi invitación</Link>
               <p className="mut" style={{ marginTop: 12 }}>{seCobra() ? `Pruébala entera antes de pagar. ${euros(PRECIO_INVITACION)} por evento.` : 'Es gratis y no hace falta tarjeta.'}</p>
             </div>
-            <div className="fan">{(['tarta', 'verbena', 'cabina'] as const).map(k => <Portada key={k} plantilla={k} datos={ejemploDe(PLANTILLA[k])} />)}</div>
+            <div className="fan">{(['hinchable', 'espejos', 'bodegon'] as const).map(k => <Portada key={k} plantilla={k} datos={ejemploDe(PLANTILLA[k])} />)}</div>
           </div>
           <section className="sec" style={{ paddingTop: 10 }}>
-            <h2>Quince diseños, y seguiremos sumando</h2>
+            <h2>Once diseños, y seguiremos sumando</h2>
             <div className="tpls">
-              {TODAS.map(p => (
+              {EN_LISTA.map(p => (
                 <button type="button" key={p.id} onClick={() => usar(p.id)}>
                   <Portada plantilla={p.id} datos={ejemploDe(p)} /><b>{p.nombre}</b><span className="mut">{p.resumen}</span>
                 </button>

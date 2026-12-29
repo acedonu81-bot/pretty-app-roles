@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { existsSync } from 'node:fs';
-import { TODAS } from './plantillas';
+import { EN_LISTA, TODAS } from './plantillas';
 import Portada from './Portada';
 import { hacerPieza } from './pieza';
 import Invitacion from './Invitacion';
@@ -16,6 +16,7 @@ beforeEach(() => { localStorage.clear(); sessionStorage.clear(); });
 describe('plantillas', () => {
   it('son quince, con ejemplo válido e imagen para WhatsApp', () => {
     expect(TODAS).toHaveLength(15);
+    expect(EN_LISTA).toHaveLength(11);
     for (const p of TODAS) {
       expect(validarDatos(ejemploDe(p), hoyMadrid()).ok, p.id).toBe(true);
       expect(existsSync(`public/images/invitaciones/${p.id}.jpg`), p.id).toBe(true);
@@ -39,7 +40,9 @@ describe('borrador', () => {
     localStorage.setItem('xpeak_invitacion', '{mal');
     expect(leerBorrador().datos.nombre).toBe('');
     localStorage.setItem('xpeak_invitacion', JSON.stringify({ plantilla: 'nada', datos: { tipo: 'Boda', edad: 7, nombre: 'Ana' } }));
-    expect(leerBorrador()).toMatchObject({ plantilla: 'verbena', datos: { tipo: 'Cumpleaños', edad: '', nombre: 'Ana' } });
+    expect(leerBorrador()).toMatchObject({ plantilla: 'espejos', datos: { tipo: 'Cumpleaños', edad: '', nombre: 'Ana' } });
+    localStorage.setItem('xpeak_invitacion', JSON.stringify({ plantilla: 'globos', datos: { nombre: 'Ana' } }));
+    expect(leerBorrador().plantilla, 'un diseño retirado no se queda elegido').toBe('espejos');
   });
   it('vuelca la solicitud una sola vez', () => {
     const fecha = sumaDias(hoyMadrid(), 20);

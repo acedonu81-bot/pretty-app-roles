@@ -40,7 +40,7 @@
   .iv .hero { grid-template-columns: 1.05fr 1fr; align-items: center; min-height: 620px; }
   .iv .fan .cov { margin: 0 -34px; }
   .iv .does { grid-template-columns: 1fr 1fr; }
-  .iv .tpls { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); gap: 30px 18px; overflow: visible; margin: 0; padding: 0; }
+  .iv .tpls { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); gap: 34px 22px; overflow: visible; margin: 0; padding: 0; }
   .iv .ed { grid-template-columns: 1fr 390px; gap: 60px; }
   .iv .ed .prev, .iv .ed.ver .prev, .iv .ed.ver .form { display: block; }
   .iv .prev > div { position: sticky; top: 20px; }

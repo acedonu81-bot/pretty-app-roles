@@ -760,7 +760,7 @@ const ROUTES = [
     path: '/invitaciones',
     noindex: process.env.VITE_INVITACIONES_ANUNCIADAS !== '1',
     title: 'Invitaciones digitales con confirmación por WhatsApp | XPEAK',
-    desc: 'Crea la invitación de tu cumpleaños o fiesta, mándala por WhatsApp y mira quién viene. Quince diseños animados, sin apps ni registros. ' + (process.env.VITE_INVITACIONES_COBRAR === '1' ? '9,99 € por evento.' : 'Gratis.'),
+    desc: 'Crea la invitación de tu cumpleaños o fiesta, mándala por WhatsApp y mira quién viene. Once diseños animados, sin apps ni registros. ' + (process.env.VITE_INVITACIONES_COBRAR === '1' ? '9,99 € por evento.' : 'Gratis.'),
     ogTitle: 'Tu fiesta empieza en la invitación',
     ogDesc: 'Elige un diseño, mándalo por WhatsApp y mira quién viene.',
     ogType: 'website',

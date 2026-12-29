@@ -17,7 +17,7 @@ export default function OfertaInvitacion({ solicitud }: { solicitud?: DeSolicitu
   if (fuera) return null;
   return (
     <aside aria-label="Invitaciones" className="mt-6 rounded-2xl p-5 text-center" style={{ background: '#FBF3DD', border: '1px solid rgba(122,98,22,0.16)', color: '#17130A' }}>
-      <div className="mx-auto mb-4 overflow-hidden rounded-lg" style={{ width: 104, rotate: '-3deg', boxShadow: '0 8px 20px #17130a30' }}><Portada plantilla="verbena" datos={ejemploDe(PLANTILLA.verbena)} /></div>
+      <div className="mx-auto mb-4 overflow-hidden rounded-lg" style={{ width: 104, rotate: '-3deg', boxShadow: '0 8px 20px #17130a30' }}><Portada plantilla="espejos" datos={ejemploDe(PLANTILLA.espejos)} /></div>
       <h4 className="text-lg font-black">¿Ya tienes las invitaciones?</h4>
       <p className="mb-4 mt-1 text-sm">Elige un diseño, mándalo por WhatsApp y sabrás quién viene.</p>
       <a href="/invitaciones/crear" onClick={() => guardarSolicitud(solicitud ?? { evento: '' }, !solicitud)} className="block rounded-xl px-5 py-3 text-sm font-bold" style={{ background: '#D4AF37', color: '#17130A' }}>Crear mi invitación</a>

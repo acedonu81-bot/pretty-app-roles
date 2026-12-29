@@ -1,4 +1,4 @@
-import { hoyMadrid, sumaDias, TIPOS, plantillaValida, type DatosInvitacion, type IdPlantilla, type Tipo } from './reglas';
+import { hoyMadrid, sumaDias, TIPOS, plantillaValida, RETIRADAS, type DatosInvitacion, type IdPlantilla, type Tipo } from './reglas';
 
 /** Lo que se está creando. Vive en este navegador: al servidor no llega nada hasta crearla. */
 export interface Borrador { plantilla: IdPlantilla; datos: DatosInvitacion; intento: string; origen: 'web' | 'solicitud'; correo: string }
@@ -9,7 +9,7 @@ const nuevoId = (): string => crypto.randomUUID?.() ?? '10000000-1000-4000-8000-
   (Number(c) ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (Number(c) / 4)))).toString(16));
 
 export const vacio = (): Borrador => ({
-  plantilla: 'verbena', intento: nuevoId(), origen: 'web', correo: '',
+  plantilla: 'espejos', intento: nuevoId(), origen: 'web', correo: '',
   datos: { tipo: 'Cumpleaños', nombre: '', edad: '', fecha: '', hora: '', lugar: '', mensaje: '', acompanantes: true },
 });
 
@@ -18,7 +18,7 @@ export function leerBorrador(): Borrador {
   try {
     const g = JSON.parse(localStorage.getItem(CLAVE) ?? 'null');
     if (g && typeof g === 'object') {
-      Object.assign(b, { plantilla: plantillaValida(g.plantilla) ? g.plantilla : b.plantilla, intento: g.intento || b.intento, origen: g.origen === 'solicitud' ? 'solicitud' : 'web', correo: String(g.correo ?? '') });
+      Object.assign(b, { plantilla: plantillaValida(g.plantilla) && !RETIRADAS.includes(g.plantilla) ? g.plantilla : b.plantilla, intento: g.intento || b.intento, origen: g.origen === 'solicitud' ? 'solicitud' : 'web', correo: String(g.correo ?? '') });
       for (const k of Object.keys(b.datos) as (keyof DatosInvitacion)[]) if (typeof g.datos?.[k] === typeof b.datos[k]) (b.datos as unknown as Record<string, unknown>)[k] = g.datos[k];
       if (!(b.datos.tipo in TIPOS)) b.datos.tipo = 'Cumpleaños';
     }

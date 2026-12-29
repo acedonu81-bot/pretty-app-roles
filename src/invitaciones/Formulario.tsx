@@ -1,6 +1,6 @@
-import type { Dispatch, SetStateAction } from 'react';
+import { useState, type Dispatch, type SetStateAction } from 'react';
 import { hoyMadrid, sumaDias, LIMITES, TIPOS, type DatosInvitacion, type IdPlantilla, type Tipo } from './reglas';
-import { TODAS } from './plantillas';
+import { EN_LISTA, TODAS } from './plantillas';
 import Portada from './Portada';
 
 export interface Error { campo: string; error: string }
@@ -28,11 +28,13 @@ export const irAlCampo = (campo: string) => requestAnimationFrame(() => {
 export default function Formulario({ plantilla, elegir, datos, cambiar, fallo }: Props) {
   const pon = <K extends keyof DatosInvitacion>(k: K, v: DatosInvitacion[K]) => cambiar(d => ({ ...d, [k]: v }));
   const c = (k: string) => ({ 'data-campo': k, 'aria-invalid': fallo?.campo === k || undefined, 'aria-describedby': fallo?.campo === k ? 'inv-fallo' : undefined });
+  // Quien edita una invitación con un diseño retirado lo sigue viendo y puede volver a él.
+  const [elegida] = useState(plantilla);
   const hoy = hoyMadrid();
   return (
     <>
       <div className="pick" role="group" aria-label="Diseño">
-        {TODAS.map(p => (
+        {TODAS.filter(p => p.id === elegida || EN_LISTA.includes(p)).map(p => (
           <button type="button" key={p.id} className={plantilla === p.id ? 'on' : ''} aria-pressed={plantilla === p.id} onClick={() => elegir(p.id)}>
             <Portada plantilla={p.id} datos={ejemploDe(p)} /><span>{p.nombre}</span>
           </button>

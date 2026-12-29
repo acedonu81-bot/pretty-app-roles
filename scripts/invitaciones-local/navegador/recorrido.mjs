@@ -17,8 +17,8 @@ async function recorrido(w,h,n){
   const r=p.getByRole('button',{name:'Rechazar'});try{await r.click({timeout:4000})}catch{}
   // pago sin borrador → crear
   await p.goto(W+'/invitaciones/ultimo-paso');await p.waitForURL('**/crear');ok(T+'pago sin datos vuelve a crear',true);
-  await p.goto(W+'/invitaciones');await p.locator('.tpls button',{hasText:'Globos'}).click();await p.waitForURL('**/crear');
-  await p.waitForSelector('.pick');ok(T+'entra con el diseño elegido',(await p.locator('.pick button.on > span').innerText())==='Globos');
+  await p.goto(W+'/invitaciones');await p.locator('.tpls button',{hasText:'Globo gigante'}).click();await p.waitForURL('**/crear');
+  await p.waitForSelector('.pick');ok(T+'entra con el diseño elegido',(await p.locator('.pick button.on > span').innerText())==='Globo gigante');
   await p.getByRole('button',{name:'Continuar'}).click();
   ok(T+'avisa de lo que falta',(await p.locator('#inv-fallo').innerText()).length>5);ok(T+'lleva al campo',await p.waitForFunction(()=>document.activeElement?.dataset.campo==='nombre',null,{timeout:1000}).then(()=>1,()=>0),await p.evaluate(()=>document.activeElement?.outerHTML.slice(0,80)));
   await p.getByLabel('Nombre',{exact:true}).fill('Lucía');await p.getByLabel('Años que cumple').fill('40');
