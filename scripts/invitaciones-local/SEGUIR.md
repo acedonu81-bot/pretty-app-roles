@@ -3,7 +3,7 @@
 Fase 1 terminada y probada en local. **Nada publicado, nada subido, nada tocado en producción.**
 
 - Abrir: `bash scripts/invitaciones-local/abrir.sh` (Ctrl+C para cerrar). Cada arranque empieza con la base vacía.
-- Pruebas: con lo anterior recién abierto, `node scripts/invitaciones-local/probar-gratis.mjs` (20); luego `navegador/recorrido.mjs`, `navegador/oferta.mjs` y `navegador/textos-largos.mjs`. Las capturas van a `capturas/`.
+- Pruebas: con lo anterior recién abierto, `node scripts/invitaciones-local/probar-gratis.mjs` (21); luego `navegador/recorrido.mjs`, `navegador/oferta.mjs` y `navegador/textos-largos.mjs`. Las capturas van a `capturas/`.
 - Compilar pide un `.env` con las claves públicas `VITE_SUPABASE_*` (no va en git).
 - Diseño y plan: `docs/superpowers/specs/2026-12-25-invitaciones-y-extras-design.md` y `docs/superpowers/plans/2026-12-25-invitaciones-fase-1.md`
 - Interruptores: `VITE_INVITACIONES=1` (web) e `INVITACIONES_ACTIVAS=true` (servidor). Apagados no se ve nada.

@@ -50,6 +50,8 @@ const rec = () => correos().filter(c => c.includes('recuperar')).length, pide = 
 const r0 = rec(); for (let i = 0; i < 9; i++) await pide('10.9.9.9');
 const r1 = rec(); await pide('10.9.9.8');
 ok('insistir desde un sitio se frena y no bloquea al dueño', r1 - r0 === 6 && rec() === r1 + 1, [r0, r1, rec()]);
+for (let i = 0; i < 16; i++) await pide(`10.8.0.${i}`);
+ok('20 al día por buzón desde muchos sitios', rec() === 20, rec());
 const todos = correos().map(c => fs.readFileSync(new URL('correos/' + c, import.meta.url), 'utf8'));
 ok('recuperar cuenta el buzón, no sus variantes', r0 === 2, r0);
 ok('salen los tres correos y ninguno lleva lo escrito', ['lista', 'recuperar', 'borrado'].every(t => todos.some(c => c.includes(`invitacion_${t}`))) && todos.every(c => c.includes('Cumpleaños') && !c.includes('Lucía')), todos.map(c => c.slice(0, 60)));
