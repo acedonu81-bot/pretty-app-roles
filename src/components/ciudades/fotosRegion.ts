@@ -77,6 +77,16 @@ const CIUDADES: Record<string, FotosCiudad> = {
     ],
     cierre: { f: "madrid/madrid-cierre", sitio: "La Gran Vía desde el Círculo de Bellas Artes, Madrid", autor: "Felipe Gabaldón", lic: "CC BY 2.0", pag: "Vista_de_Madrid_desde_el_Círculo_de_Bellas_Artes_02.jpg" },
   },
+  'torrejon-de-ardoz': {
+    portada: { f: "torrejon/torrejon-portada", sitio: "El lago del Parque Europa, Torrejón de Ardoz", autor: "Tiia Monto", lic: "CC BY-SA 3.0", pag: "Parque_de_Europa_4.jpg" },
+    tira: [
+      { f: "torrejon/torrejon-1", sitio: "Teatro griego del Parque Europa", autor: "Rodelar", lic: "CC BY-SA 4.0", pag: "Parque_Europa,_Torrejón_de_Ardoz,_teatro_griego.jpg" },
+      { f: "torrejon/torrejon-2", sitio: "La cascada del Parque Europa", autor: "Rodelar", lic: "CC BY-SA 4.0", pag: "Parque_Europa,_Torrejón_de_Ardoz,_cascada.jpg" },
+      { f: "torrejon/torrejon-3", sitio: "Un mural de Torrejón", autor: "Zarateman", lic: "CC BY-SA 4.0", pag: "Torrejón_de_Ardoz_06.jpg" },
+      { f: "torrejon/torrejon-4", sitio: "Plaza Europa", autor: "Rodelar", lic: "CC BY-SA 4.0", pag: "Parque_Europa,_Torrejón_de_Ardoz,_plaza_Europa.jpg" },
+    ],
+    cierre: { f: "torrejon/torrejon-cierre", sitio: "Torrejón y Alcalá de Henares desde el avión", autor: "Emmeff", lic: "CC BY-SA 3.0", pag: "Torrejón_de_Ardoz_&_Alcalá_de_Henares.jpg" },
+  },
   coruna: {
     portada: { f: "galicia/coruna-portada", sitio: "Plaza de María Pita de noche, A Coruña", autor: "José Antonio Gil Martínez from Vigo, Spain", lic: "CC BY 2.0", pag: "Plaza_de_María_Pita_(457836204).jpg" },
     tira: [

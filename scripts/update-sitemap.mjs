@@ -315,6 +315,13 @@ function staticUrls(today, indexableCities, cityContentDates) {
       lines.push(url(`https://xpeak.es/contratar-${cat}/${city}`, lm, 'weekly', adjusted));
     }
   }
+  // Páginas de DJ de una localidad sin entrada propia en CITIES (Torrejón): el bucle
+  // de arriba no las recorre.
+  for (const slug of Object.keys(PAGINAS_REGION)) {
+    if (cities.includes(slug) || !indexableCities.has(`dj/${slug}`)) continue;
+    const contenido = cityContentDates.get(`dj/${slug}`) || cityLandingDate;
+    lines.push(url(`https://xpeak.es/contratar-dj/${slug}`, contenido > ARREGLO_NOINDEX ? contenido : ARREGLO_NOINDEX, 'weekly', '0.70'));
+  }
   console.log(`   combinaciones indexables: ${indexableCities.size} · ${skippedCities} URLs ciudad×categoría omitidas por falta de inventario`);
 
   // Occasion landings — eje ocasión × rol (GEO/AEO). Fuente: ROLES_POR_OCASION

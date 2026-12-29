@@ -189,6 +189,38 @@
             { "t": "Aparcar en el centro", "d": "El DJ llega cargado con el equipo. Dile si puede parar en la puerta o dónde hay un parking cerca, y montará a tiempo." },
             { "t": "Fincas y casas de la sierra", "d": "Pregunta si el desplazamiento va incluido y hasta qué hora deja la finca poner música." }
           ]
+        },
+        "torrejon-de-ardoz": {
+          "ciudad": "Torrejón de Ardoz",
+          "cambio": "2026-12-29",
+          "cerca": [
+            "Madrid",
+            "Guadalajara",
+            "Toledo"
+          ],
+          "titulo": "Contratar DJ en Torrejón de Ardoz: precios y fotos",
+          "desc": "DJs de Madrid y Alcalá que llegan a Torrejón, con foto y precio por hora. Para cumpleaños, fiestas privadas y bodas. Pedirlo es gratis.",
+          "intro": "Elige DJ para tu cumpleaños, fiesta o boda en Torrejón de Ardoz entre los de Madrid, Alcalá y alrededores. Mira su foto, su precio por hora y sus sesiones. Di dónde y cuándo es: pedirlo es gratis y habláis por el chat de XPEAK.",
+          "lema": "Fiesta a un paso de Alcalá",
+          "tituloPropio": "Antes de montar una fiesta en Torrejón",
+          "propio": [
+            {
+              "t": "Di si es piso, chalé o local",
+              "d": "Cambia el equipo que hace falta. Cuenta cuánta gente va y a qué hora empieza para que el DJ lleve lo justo."
+            },
+            {
+              "t": "Junio se llena",
+              "d": "En junio coinciden las Fiestas Populares, las comuniones y las primeras bodas. Si tu fiesta cae esos días, pide con más tiempo."
+            },
+            {
+              "t": "Pregunta por el desplazamiento",
+              "d": "El DJ puede venir desde Alcalá o desde Madrid. Antes de cerrar, pregunta si el viaje va incluido en el precio."
+            },
+            {
+              "t": "Equipo de sonido y luces",
+              "d": "No todos lo llevan. Si el sitio no tiene altavoces, dilo al pedirlo y confírmalo en el chat."
+            }
+          ]
         }
       }
     },
