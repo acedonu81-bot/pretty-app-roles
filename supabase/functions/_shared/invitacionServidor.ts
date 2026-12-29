@@ -45,9 +45,16 @@ export async function activarSesion(db: Db, s: Stripe.Checkout.Session): Promise
 
 const enlacePanel = async (id: string, version: number) => `${WEB}/mis-invitaciones#t=${await firmarPanel(id, version)}`;
 
-async function correo(db: Db, type: string, data: Record<string, unknown>) {
-  const r = await db.functions.invoke('send-email', { body: { type, data } });
-  if (r.error) throw r.error;
+// Llamada directa, como el resto de funciones: functions.invoke de supabase-js llegaba sin
+// Authorization en producción y send-email contestaba 401 (29 dic 2026).
+async function correo(type: string, data: Record<string, unknown>) {
+  const r = await fetch(`${Deno.env.get('SUPABASE_URL')}/functions/v1/send-email`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`, 'x-internal-secret': Deno.env.get('INTERNAL_SECRET') ?? '' },
+    body: JSON.stringify({ type, data }),
+  });
+  if (!r.ok) throw new Error(`send-email ${r.status}`);
+  await r.body?.cancel();
 }
 
 /**
@@ -72,7 +79,7 @@ export async function mandarAcceso(db: Db, id: string): Promise<void> {
   if (!inv) return;
   try {
     const { data: c } = await db.from('compras_evento').select('centimos').eq('invitacion_id', id).eq('estado', 'pagada').order('pagada_en').limit(1).maybeSingle();
-    await correo(db, 'invitacion_lista', {
+    await correo('invitacion_lista', {
       email: inv.correo, titulo: (await nombresParaCorreo(db, [inv])).get(inv.id), fecha: fechaLarga(inv.datos.fecha), importe: c?.centimos ? euros(c.centimos) : '',
       panel: await enlacePanel(inv.id, inv.version_acceso), enlace: `${WEB}/i/${inv.codigo}`,
     });
@@ -89,11 +96,11 @@ export async function mandarRecuperar(db: Db, destino: string): Promise<void> {
   if (!data?.length) return;
   const nombres = await nombresParaCorreo(db, data);
   const lista = await Promise.all(data.map(async (i: Db) => ({ titulo: nombres.get(i.id), fecha: fechaLarga(i.datos.fecha), panel: await enlacePanel(i.id, i.version_acceso) })));
-  await correo(db, 'invitacion_recuperar', { email: destino, lista });
+  await correo('invitacion_recuperar', { email: destino, lista });
 }
 
 export async function mandarAvisoBorrado(db: Db, inv: Db): Promise<void> {
-  await correo(db, 'invitacion_borrado', {
+  await correo('invitacion_borrado', {
     email: inv.correo, titulo: (await nombresParaCorreo(db, [inv])).get(inv.id), dia: fechaLarga(inv.borrar_el), panel: await enlacePanel(inv.id, inv.version_acceso),
   });
 }
