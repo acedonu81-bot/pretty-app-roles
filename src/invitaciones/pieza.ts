@@ -10,10 +10,17 @@ const trocear = (s: string): string[] => {
   return S ? Array.from(new S('es', { granularity: 'grapheme' }).segment(s), x => x.segment) : [...s];
 };
 
+// Lo que ocupa una palabra, en letras normales: Gemma tiene cinco letras y ocupa como seis.
+const ANCHAS: Record<string, number> = { m: 1.5, w: 1.4, M: 1.4, W: 1.5, G: 1.15, O: 1.15, Q: 1.15, D: 1.1, N: 1.1, H: 1.1, i: 0.6, l: 0.6, j: 0.6, I: 0.6 };
+const ocupa = (palabra: string): number => {
+  const letras = trocear(palabra.normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+  return Math.max(letras.length, letras.reduce((t, c) => t + (ANCHAS[c] ?? 1), 0));
+};
+
 export function hacerPieza(d: DatosInvitacion, viva: boolean): Pieza {
   const nombre = d.nombre.trim() || 'Tu nombre';
   const palabras = nombre.split(/\s+/);
-  const larga = Math.max(...palabras.map(p => trocear(p).length));
+  const larga = Math.max(...palabras.map(ocupa));
   const cabe = trocear(palabras[0]).length <= 12;
   const dia: Pieza['dia'] = (o, may) => escapar((may ? mayuscula : (x: string) => x)(fechaLarga(d.fecha, o) || '?'));
   return {

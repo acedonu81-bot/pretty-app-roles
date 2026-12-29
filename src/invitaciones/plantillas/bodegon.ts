@@ -9,7 +9,7 @@ const plantilla: Plantilla = {
   tema: { '--bg': '#124232', '--ink': '#FFF3E4', '--acc': '#FF6A4D', '--ai': '#2B0A05', '--r': '2px', '--bf': "'Gloock'", '--hf': "400 34px/1.05 'Gloock'", '--nf': "400 46px/1.05 'Gloock'", '--campo': '#FFF9F1', '--ci': '#123' },
   html: p => {
     // La amapola tapa el pie de un nombre grande; con letra pequeña no lo toca, para que se lea.
-    const letra = p.cuerpo(p.segun(38, 19, 14), 158), alto = parseFloat(letra);
+    const letra = p.cuerpo(p.segun(38, 19, 14), 142), alto = parseFloat(letra);
     return `${p.boton('toca cua', 'Mover las flores', '<span class="fl"></span>')}<p class="n" style="font-size:${letra};bottom:${(alto > 17 ? 147.5 - 0.22 * alto : 151).toFixed(1)}cqw">${p.nombre}</p><span class="ama"></span><div class="tx"><p class="s">${p.frase}</p><p class="f">${p.fecha}, ${p.hora}</p><p class="cr">Abraham Mignon, h. 1670. Mauritshuis</p></div>`;
   },
   css: `

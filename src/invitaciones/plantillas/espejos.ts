@@ -12,7 +12,7 @@ const plantilla: Plantilla = {
   resumen: 'Para bailar. Tócala y se enciende la pista.',
   ejemplo: { tipo: 'Cumpleaños', nombre: 'Irene', edad: '30', hora: '22:30' },
   tema: { '--bg': '#B70D24', '--ink': '#FFF1E6', '--acc': '#FFF1E6', '--ai': '#A00A1F', '--r': '4px', '--bf': "'Barlow Condensed'", '--hf': "400 44px/1 'League Gothic'", '--nf': "400 72px/.95 'League Gothic'", '--campo': '#fff', '--ci': '#4A0410' },
-  html: p => `<div class="luz">${REFLEJOS}</div><span class="hilo"></span>${p.boton('toca bola', 'Encender la bola de espejos', '<span></span>')}<div class="tx"><p class="s">${p.frase}</p><p class="n" style="font-size:${p.cuerpo(p.segun(74, 43, 29), 252)}">${p.nombre}</p><p class="f">${p.fecha}, ${p.hora}</p></div>`,
+  html: p => `<div class="luz">${REFLEJOS}</div><span class="hilo"></span>${p.boton('toca bola', 'Encender la bola de espejos', '<span></span>')}<div class="tx"><p class="s">${p.frase}</p><p class="n" style="font-size:${p.cuerpo(p.segun(74, 43, 29), 226)}">${p.nombre}</p><p class="f">${p.fecha}, ${p.hora}</p></div>`,
   apertura: () => '<button type="button" class="sobre" aria-label="Abrir la invitación"><span>Toca para encender la bola</span></button>',
   css: `
 .t-espejos .c { background:radial-gradient(circle at 50% 24%,#F0343F,#C81229 45%,#8E071C);color:#FFF1E6;font-family:'Barlow Condensed' }
