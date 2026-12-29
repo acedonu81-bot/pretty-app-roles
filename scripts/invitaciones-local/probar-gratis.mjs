@@ -42,6 +42,13 @@ ok('5 al día por correo, aunque use +1, +2', est.filter(s => s === 200).length 
 await sql.query("insert into evento_frecuencia (clave) select 'gratis:todas' from generate_series(1, 300)");
 ok('tope de todos al día', (await f(C, pedido())).s === 429);
 ok('repetir una ya creada no gasta cupo', (await f(C, p)).s === 200);
+await sql.query("update invitaciones set borrar_el = current_date + 10 where correo = 'roto@ejemplo.invalid'");
+await f('invitacion-limpieza', {}, undefined, { 'x-internal-secret': 'interno-local' });
+for (let i = 0; i < 4; i++) { await sql.query("insert into invitaciones (codigo, intento, correo, estado, plantilla, datos, fecha, borrar_el) select substr(md5($1) || md5($1), 1, 22), gen_random_uuid(), $1, 'activa', plantilla, datos, fecha, borrar_el from invitaciones limit 1", [`ana+${i}@ejemplo.invalid`]); await f('invitacion-panel', { accion: 'recuperar', correo: `ana+${i}@ejemplo.invalid` }); }
+await new Promise(r => setTimeout(r, 700));
+const todos = correos().map(c => fs.readFileSync(new URL('correos/' + c, import.meta.url), 'utf8'));
+ok('recuperar cuenta el buzón, no sus variantes', correos().filter(c => c.includes('recuperar')).length === 2, correos());
+ok('salen los tres correos y ninguno lleva lo escrito', ['lista', 'recuperar', 'borrado'].every(t => todos.some(c => c.includes(`invitacion_${t}`))) && todos.every(c => c.includes('Cumpleaños') && !c.includes('Lucía')), todos.map(c => c.slice(0, 60)));
 const adm = await (await fetch(`${K.api}/rest/v1/rpc/panel_invitaciones`, { method: 'POST', headers: { apikey: K.admin, Authorization: `Bearer ${K.admin}`, 'Content-Type': 'application/json' }, body: '{"p_dias":30}' })).json();
 ok('admin: gratis, no ventas', adm.gratis === 7 && adm.ventas === 0 && adm.cobrado === 0, adm);
 await sql.query('delete from evento_frecuencia'); // si no, el tope de prueba deja la web sin poder crear

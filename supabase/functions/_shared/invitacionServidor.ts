@@ -51,6 +51,17 @@ async function correo(db: Db, type: string, data: Record<string, unknown>) {
 }
 
 /**
+ * Cómo se nombra una fiesta en un correo. Gratis, cualquiera puede poner un correo ajeno: ahí
+ * solo va el tipo («Cumpleaños»), nunca lo que escribió. Lo usan todos los correos de aquí.
+ */
+async function nombresParaCorreo(db: Db, invs: Db[]): Promise<Map<string, string>> {
+  const { data, error } = await db.from('compras_evento').select('invitacion_id').in('invitacion_id', invs.map(i => i.id)).gt('centimos', 0).in('estado', ['pagada', 'devuelta']);
+  if (error) throw new Error(error.message);
+  const pagadas = new Set((data ?? []).map((c: Db) => c.invitacion_id));
+  return new Map(invs.map(i => [i.id, pagadas.has(i.id) ? titulo(i.datos) : i.datos.tipo]));
+}
+
+/**
  * Correo «tu invitación está lista», una sola vez aunque el aviso de Stripe y la vuelta del
  * cliente lleguen a la vez: quien pone la marca lo manda, y si falla la quita.
  */
@@ -62,8 +73,7 @@ export async function mandarAcceso(db: Db, id: string): Promise<void> {
   try {
     const { data: c } = await db.from('compras_evento').select('centimos').eq('invitacion_id', id).eq('estado', 'pagada').order('pagada_en').limit(1).maybeSingle();
     await correo(db, 'invitacion_lista', {
-      // Gratis, cualquiera puede poner un correo ajeno: el nombre que escribió no va en el mensaje.
-      email: inv.correo, titulo: c?.centimos ? titulo(inv.datos) : '', fecha: fechaLarga(inv.datos.fecha), importe: c?.centimos ? euros(c.centimos) : '',
+      email: inv.correo, titulo: (await nombresParaCorreo(db, [inv])).get(inv.id), fecha: fechaLarga(inv.datos.fecha), importe: c?.centimos ? euros(c.centimos) : '',
       panel: await enlacePanel(inv.id, inv.version_acceso), enlace: `${WEB}/i/${inv.codigo}`,
     });
   } catch (e) {
@@ -77,13 +87,14 @@ export async function mandarRecuperar(db: Db, destino: string): Promise<void> {
     .eq('correo', destino).neq('estado', 'borrador').order('fecha', { ascending: false }).limit(50);
   if (error) throw new Error(error.message);
   if (!data?.length) return;
-  const lista = await Promise.all(data.map(async (i: Db) => ({ titulo: titulo(i.datos), fecha: fechaLarga(i.datos.fecha), panel: await enlacePanel(i.id, i.version_acceso) })));
+  const nombres = await nombresParaCorreo(db, data);
+  const lista = await Promise.all(data.map(async (i: Db) => ({ titulo: nombres.get(i.id), fecha: fechaLarga(i.datos.fecha), panel: await enlacePanel(i.id, i.version_acceso) })));
   await correo(db, 'invitacion_recuperar', { email: destino, lista });
 }
 
 export async function mandarAvisoBorrado(db: Db, inv: Db): Promise<void> {
   await correo(db, 'invitacion_borrado', {
-    email: inv.correo, titulo: titulo(inv.datos), dia: fechaLarga(inv.borrar_el), panel: await enlacePanel(inv.id, inv.version_acceso),
+    email: inv.correo, titulo: (await nombresParaCorreo(db, [inv])).get(inv.id), dia: fechaLarga(inv.borrar_el), panel: await enlacePanel(inv.id, inv.version_acceso),
   });
 }
 

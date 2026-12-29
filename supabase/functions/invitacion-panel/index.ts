@@ -2,7 +2,7 @@
 // No se entra con la sesión de XPEAK: el alta confirma los correos sola, así que tener
 // cuenta con un correo no prueba que sea suyo.
 import { admin, respuesta, cabeceras } from '../_shared/cobrosHttp.ts';
-import { correoValido, fechaBorrado, hoyMadrid, plantillaValida, validarDatos } from '../_shared/invitacionReglas.ts';
+import { buzon, correoValido, fechaBorrado, hoyMadrid, plantillaValida, validarDatos } from '../_shared/invitacionReglas.ts';
 import { firmarPanel, leerPanel, resumir } from '../_shared/invitacionFirma.ts';
 import { hayCupo, mandarRecuperar, origenDe } from '../_shared/invitacionServidor.ts';
 
@@ -19,7 +19,8 @@ Deno.serve(async (req) => {
       const correo = correoValido(b.correo);
       if (!correo) return respuesta(req, { error: 'Revisa tu correo.' }, 400);
       // La respuesta es la misma exista o no, también si se pasa del límite.
-      if (await hayCupo(db, `recuperar:${await origenDe(req)}`, 5, 10) && await hayCupo(db, `recuperar:${await resumir(correo)}`, 2, 10)) {
+      const suyo = await resumir(buzon(correo));
+      if (await hayCupo(db, `recuperar:${await origenDe(req)}`, 5, 10) && await hayCupo(db, `recuperar:${suyo}`, 2, 10) && await hayCupo(db, `recuperar-dia:${suyo}`, 10, 24 * 60)) {
         const envio = mandarRecuperar(db, correo).catch(e => console.error('[invitacion-panel] recuperar', String(e)));
         // Sin esperar: lo que tarda no debe delatar si ese correo tiene invitaciones.
         // deno-lint-ignore no-explicit-any
