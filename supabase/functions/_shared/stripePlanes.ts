@@ -86,6 +86,23 @@ export function ofertaPremium(e: { plan: PlanPago; ciclo: Ciclo; ahora: Date; ya
   return !e.yaTuvoPlan && e.plan === 'business' && e.ciclo === 'mensual' && e.ahora < FIN_OFERTA_PREMIUM;
 }
 
+// Mes de prueba de Profesional (29 dic 2026, Daniel): DJs y discos móviles de las zonas de
+// pago (es_zona_de_pago en la BD) que nunca han tenido plan. La tarjeta se pone el primer día,
+// se cobra 0 € y a los 30 días empieza la cuota de 6,99 €. Mismas fechas y días en
+// src/lib/pruebaProfesional.ts.
+export const FIN_PRUEBA_PROFESIONAL = new Date('2027-01-31T23:00:00Z');
+export const DIAS_PRUEBA_PROFESIONAL = 30;
+
+export function tieneOficioDePago(p: { role: string | null; roles: string[] | null }): boolean {
+  return [p.role, ...(p.roles ?? [])].some(r => r === 'dj' || r === 'disco-movil');
+}
+
+export function pruebaProfesional(e: { plan: PlanPago; ciclo: Ciclo; ahora: Date; yaTuvoPlan: boolean; enZona: boolean }): boolean {
+  return e.enZona && !e.yaTuvoPlan && e.plan === 'starter' && e.ciclo === 'mensual' && e.ahora < FIN_PRUEBA_PROFESIONAL;
+}
+
+export const MENSAJE_PRUEBA_PROFESIONAL = 'Hoy pagas 0 €. Tienes un mes de prueba de Profesional (30 días) y después se cobran 6,99 € al mes en esta tarjeta. Si cancelas antes, no se cobra nada.';
+
 // Cargo único que Stripe cobra en la primera factura + 60 días antes de la primera cuota.
 export function extrasOfertaPremium(taxRate: string) {
   return {

@@ -2,7 +2,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 
-const perfil = { id: 'perfil-1', role: 'dj', roles: ['dj'], subscription_tier: 'free', refresh: vi.fn() };
+const perfil: { zone?: string } & Record<string, unknown> = { id: 'perfil-1', role: 'dj', roles: ['dj'], subscription_tier: 'free', refresh: vi.fn() };
 const efectivo: { plan: string | null | undefined } = { plan: 'pre' };
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc: async () => ({ data: [{ fundador_hasta: '2027-03-09T10:00:00Z' }] }), from: () => ({}) } }));
 vi.mock('@/hooks/useMiPlan', () => ({ useMiPlan: () => efectivo.plan }));
@@ -36,6 +36,20 @@ describe('SubscriptionView', () => {
     expect(screen.getByText(/69,90 € al año/)).toBeTruthy();
     expect(screen.getByText(/149,90 € al año/)).toBeTruthy();
     expect(screen.getAllByText(/ahorras 2 meses/i).length).toBeGreaterThan(0);
+  });
+
+  it('a un DJ de Madrid sin plan le ofrece el mes de prueba, y a uno de Vigo no', async () => {
+    efectivo.plan = 'free'; perfil.zone = 'Madrid';
+    const { unmount } = render(<MemoryRouter><SubscriptionView /></MemoryRouter>);
+    fireEvent.click(await screen.findByRole('button', { name: 'Empezar mi mes de prueba' }));
+    expect(iniciarPago).toHaveBeenCalledWith('starter', 'mensual', true);
+    expect(screen.getByText(/hoy pagas 0 €; el 4 de enero empieza la cuota de 6,99 € al mes/)).toBeTruthy();
+    unmount();
+    perfil.zone = 'Vigo';
+    render(<MemoryRouter><SubscriptionView /></MemoryRouter>);
+    await Promise.resolve();
+    expect(screen.queryByRole('button', { name: 'Empezar mi mes de prueba' })).toBeNull();
+    perfil.zone = undefined;
   });
 
   it('el anual enseña el regalo de bienvenida y el mensual no', () => {
@@ -85,7 +99,7 @@ describe('SubscriptionView', () => {
     render(<MemoryRouter><SubscriptionView /></MemoryRouter>);
     fireEvent.click(screen.getByRole('button', { name: /Anual/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Elegir Premium' }));
-    expect(iniciarPago).toHaveBeenCalledWith('business', 'anual');
+    expect(iniciarPago).toHaveBeenCalledWith('business', 'anual', false);
   });
 
   it('dos toques seguidos abren un solo pago y, si falla, se puede reintentar', async () => {

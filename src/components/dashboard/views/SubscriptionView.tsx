@@ -6,6 +6,7 @@ import TarjetaReferidos from '@/components/dashboard/TarjetaReferidos';
 import AvisoBlackFriday from '@/components/AvisoBlackFriday';
 import OfertaPremium from '@/components/OfertaPremium';
 import { restanteOferta } from '@/lib/ofertaPremium';
+import { tocaPrueba, fechaPrimerCobro } from '@/lib/pruebaProfesional';
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { CheckCircle, Clock, Lock, Minus } from 'lucide-react';
 import { useProfile } from '@/hooks/useProfile';
@@ -135,11 +136,12 @@ const LEMA: Record<PlanPago, string> = {
 };
 
 const SubscriptionView = () => {
-  const { id: profileId, role, roles, subscription_tier, refresh } = useProfile();
+  const { id: profileId, role, roles, zone, subscription_tier, refresh } = useProfile();
   const navigate = useNavigate();
   // En Black Friday la oferta es del anual: se abre ya marcado.
   const [ciclo, setCiclo] = useState<Ciclo>(() => (esBlackFriday() ? 'anual' : 'mensual'));
   const [sus, setSus] = useState<MiSuscripcion | null>(null);
+  const [susLeida, setSusLeida] = useState(false);
   const tier = subscription_tier ?? 'free';
   // El descuento de Black Friday es solo para la primera suscripción (lo aplica crear-checkout):
   // quien ya tuvo plan ve los precios normales y un aviso.
@@ -170,6 +172,8 @@ const SubscriptionView = () => {
   const fundadorVigente = !!gratisHasta && new Date(gratisHasta) > new Date();
   // Oferta de Premium: misma condición que aplica crear-checkout al cobrar.
   const ofertaActiva = venta && !yaTuvoPlan && !!restanteOferta();
+  // Mes de prueba de Profesional en las zonas de pago (29 dic 2026); lo decide crear-checkout.
+  const conPrueba = venta && susLeida && sinPagar && !esFundador && tocaPrueba(todos, zone, yaTuvoPlan);
   // Quien no tiene plan y puede comprar viene a elegir uno: el título lo dice y las tarjetas van primero (18 dic 2026).
   const titulo = !sinPagar ? (NOMBRE[tier] ?? 'Premium') : esBase ? (venta ? 'Elige tu plan' : 'Nivel base') : 'Profesional';
 
@@ -202,7 +206,7 @@ const SubscriptionView = () => {
 
   useEffect(() => {
     if (!venta) return;
-    leerMiSuscripcion().then(setSus).catch(() => setSus(null));
+    leerMiSuscripcion().then(s => { setSus(s); setSusLeida(true); }).catch(() => setSus(null));
     if (vuelta !== 'ok') return;
     const t = [3000, 8000, 20000, 45000].map(ms => setTimeout(refresh, ms));
     return () => t.forEach(clearTimeout);
@@ -217,7 +221,7 @@ const SubscriptionView = () => {
     bloqueo.current = true;
     setAbriendo(p);
     void logEvent('cta_click', '/dashboard', `mi_plan elegir plan=${p} ciclo=${c}`);
-    try { await iniciarPago(p, c); } finally { bloqueo.current = false; setAbriendo(null); }
+    try { await iniciarPago(p, c, conPrueba && p === 'starter' && c === 'mensual'); } finally { bloqueo.current = false; setAbriendo(null); }
   };
 
   const pagoOk = venta && vuelta === 'ok';
@@ -367,12 +371,12 @@ const SubscriptionView = () => {
                       <button type="button" disabled={!!abriendo} onClick={() => elegir(p)}
                         className="mt-1 rounded-full py-3 font-bold transition-all duration-150 hover:brightness-110 active:translate-y-px disabled:opacity-60"
                         style={t.boton}>
-                        {abriendo === p ? 'Abriendo el pago…' : `Elegir ${NOMBRE[p]}`}
+                        {abriendo === p ? 'Abriendo el pago…' : conPrueba && p === 'starter' && !anual ? 'Empezar mi mes de prueba' : `Elegir ${NOMBRE[p]}`}
                       </button>
                     )}
                   </>}>
                   <p className="text-xs" style={{ color: '#6b6454' }}>
-                    IVA incluido · {!anual ? (p === 'business' && ofertaActiva ? 'Hoy 6,99 € por tus 2 primeros meses; después 14,99 € al mes' : 'Facturación mensual')
+                    IVA incluido · {!anual ? (p === 'business' && ofertaActiva ? 'Hoy 6,99 € por tus 2 primeros meses; después 14,99 € al mes' : p === 'starter' && conPrueba ? `Un mes de prueba: hoy pagas 0 €; el ${fechaPrimerCobro()} empieza la cuota de 6,99 € al mes. Si cancelas antes, no se cobra nada` : 'Facturación mensual')
                       : bf ? `${euros(PRECIOS_BLACK_FRIDAY[p])} el primer año con el 35 % de Black Friday. Después, ${euros(PRECIOS_ANUALES[p])} al año`
                       : `${euros(PRECIOS_ANUALES[p])} al año: ahorras 2 meses (${euros(ahorroAnual(p))})`}
                   </p>

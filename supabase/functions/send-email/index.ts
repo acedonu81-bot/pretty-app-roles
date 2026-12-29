@@ -2110,12 +2110,12 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       'Solo para fundadores, hasta el 31 de enero.'),
   }),
   premium_primer_cobro: (d) => ({
-    subject: `El ${String(d.fecha)} se cobra tu primera cuota de Premium`,
+    subject: `El ${String(d.fecha)} se cobra tu primera cuota de ${d.plan === 'starter' ? 'Profesional' : 'Premium'}`,
     to: d.email,
     replyTo: 'info@xpeak.site',
     html: base(`
-      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tus 2 meses de Premium terminan pronto</h2>
-      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">El <strong style="color:#0a0908">${esc(d.fecha)}</strong> se cobrará en tu tarjeta la primera cuota de <strong style="color:#0a0908">14,99 €</strong>, y después cada mes.</p>
+      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">${d.plan === 'starter' ? 'Tu mes de prueba de Profesional termina' : 'Tus 2 meses de Premium terminan'} pronto</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">El <strong style="color:#0a0908">${esc(d.fecha)}</strong> se cobrará en tu tarjeta la primera cuota de <strong style="color:#0a0908">${d.plan === 'starter' ? '6,99' : '14,99'} €</strong>, y después cada mes.</p>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0">Si quieres seguir, no tienes que hacer nada. Si no, cancela antes de ese día desde Mi plan y no se te cobra.</p>
       ${btn('Ir a Mi plan', 'https://xpeak.es/dashboard?view=subscription')}`,
       'Si no quieres seguir, puedes cancelar antes.'),
@@ -3482,6 +3482,15 @@ async function atender(req: Request): Promise<Response> {
         }
       }
     }
+    // El aviso del primer cobro vale para Premium (oferta) y para el mes de prueba de Profesional:
+    // el plan y su importe se leen de la suscripción, no se suponen.
+    if (type === 'premium_primer_cobro' && data?.user_id) {
+      const { data: sus, error: eSus } = await createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '')
+        .from('suscripciones').select('plan').eq('user_id', data.user_id).maybeSingle();
+      if (eSus) throw eSus;
+      data.plan = sus?.plan;
+    }
+
     const tmpl = TEMPLATES[type];
     if (!tmpl) return new Response(JSON.stringify({ error: `Unknown type: ${type}` }), { status: 400, headers: corsHeaders });
 

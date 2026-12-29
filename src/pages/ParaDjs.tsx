@@ -11,6 +11,7 @@ import SessionAudioPlayer from '@/components/SessionAudioPlayer';
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 import OfertaPremium from '@/components/OfertaPremium';
 import { restanteOferta } from '@/lib/ofertaPremium';
+import { pruebaVigente } from '@/lib/pruebaProfesional';
 
 // Página de captación de DJs para los anuncios de Google (20 dic 2026, idea de
 // Daniel): enseña fichas reales de DJs de Madrid y Barcelona con sus audios, para
@@ -91,6 +92,7 @@ const ESTILOS = ['House', 'Reggaetón', 'Techno', 'Latino', 'Comercial', 'Rememb
 // 27 dic 2026 (Daniel): nombrar solo las tres zonas de pago echaba a los DJs de otras ciudades.
 // La regla está en lib/altaDePago.ts. No se dice que estén «completas»: siguen entrando DJs.
 const ZONAS = 'En Madrid, Barcelona y Andalucía, donde ya hay más DJs, tu ficha se publica al activar un plan. En el resto de España se publica sin plan, y lo activas cuando quieras contestar solicitudes.';
+const PRUEBA = 'En esas tres zonas, tu primer mes de Profesional es de prueba: pones la tarjeta, hoy pagas 0 € y a los 30 días empieza la cuota de 6,99 €. Cancelas antes y no se cobra nada.';
 
 const PASOS = [
   { icon: UserPlus, t: 'Crea tu ficha', d: 'Foto, estilos, tarifa y tus sesiones, desde cualquier ciudad de España.' },
@@ -240,7 +242,7 @@ const ParaDjs = () => {
             <p className="mt-5 text-sm font-bold" style={{ color: 'rgba(0,0,0,0.75)' }}>
               Desde {euros(plan('starter').monthlyPrice)} al mes · Sin permanencia{restanteOferta() ? ' · Premium 2 meses por 6,99 €' : ''}
             </p>
-            <p className="mt-2 text-sm max-w-xl mx-auto" style={{ color: 'rgba(0,0,0,0.75)' }}>{ZONAS}</p>
+            <p className="mt-2 text-sm max-w-xl mx-auto" style={{ color: 'rgba(0,0,0,0.75)' }}>{ZONAS}{pruebaVigente() && <strong> {PRUEBA}</strong>}</p>
           </div>
         </div>
 
