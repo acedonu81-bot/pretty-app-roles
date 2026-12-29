@@ -1,5 +1,8 @@
 import { Helmet } from 'react-helmet-async';
-import { Zap, ArrowLeft } from 'lucide-react';
+import PreciosDj from '@/components/PreciosDj';
+import { CONVENIO_DJ, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
+import { rangoHoras } from '@/data/tarifasDj';
+import { Zap, ArrowLeft, Headphones, Heart } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogScrollCTA from '@/components/BlogScrollCTA';
@@ -22,7 +25,7 @@ const faqStructured = {
     {
       '@type': 'Question',
       name: '¿Cuánto cobra un DJ de boda frente a un DJ residente de discoteca?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Un DJ residente de club cobra entre 200€ y 800€ por una noche completa (5-6h). Un DJ de boda (ceremonia, cena y fiesta, 6-8h) cobra entre 400€ y 1.500€, y hasta 800€-3.000€ en versión premium con animación y luces incluidas: el precio es mayor porque el servicio incluye más horas, más versatilidad musical y equipo propio de sonido e iluminación.' },
+      acceptedAnswer: { '@type': 'Answer', text: `Un DJ residente contratado por una discoteca cobra como mínimo ${CONVENIO_DJ.residenteDia} brutos al día, según el convenio estatal de 2026. En un evento el precio va por horas. ${soloDjTexto(6)}. En una boda suelen sumarse el equipo de sonido, las luces y la ceremonia, que en la discoteca ya pone la sala.` },
     },
     {
       '@type': 'Question',
@@ -48,7 +51,7 @@ export default function BlogDJBodaVsDiscoteca() {
     '@type': 'Article',
     headline: 'DJ para bodas vs DJ para discoteca: diferencias, precios y cómo elegir en 2026',
     datePublished: '2026-04-20',
-    dateModified: '2026-09-17',
+    dateModified: '2026-12-27',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     description: 'Diferencias entre un DJ de boda y un DJ de discoteca: habilidades, equipamiento, precios y cómo elegir el perfil correcto para tu evento.',
@@ -111,13 +114,13 @@ export default function BlogDJBodaVsDiscoteca() {
 
           <BlogAnswerBox
             question="¿Es lo mismo un DJ de boda que un DJ de discoteca?"
-            answer="No. Un DJ residente de club cobra entre 200€ y 800€ por noche y se centra en mezclar sin hablar por micro. Un DJ de boda cobra entre 400€ y 1.500€ (hasta 3.000€ en versión premium) porque además de pinchar actúa como animador, gestiona peticiones en directo y coordina con catering y protocolo."
+            answer={`No. El de discoteca se centra en mezclar con el equipo de la sala. El de boda pone música para todas las edades, habla por el micro, atiende peticiones y suele traer su equipo. En precio, solo el DJ para 6 horas sale por ${rangoHoras(6)} (tarifas publicadas en XPEAK); el mínimo de un residente contratado es de ${CONVENIO_DJ.residenteDia} brutos al día.`}
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
             {[
               {
-                tipo: '🎧 DJ de Discoteca / Club',
+                tipo: 'DJ de discoteca o club', Icono: Headphones,
                 puntos: [
                   'Especialista en un género (techno, house, reggaeton)',
                   'Lector de pista: sube/baja la energía según el baile',
@@ -129,20 +132,20 @@ export default function BlogDJBodaVsDiscoteca() {
                 color: '#4285F4',
               },
               {
-                tipo: '💍 DJ de Boda / Evento',
+                tipo: 'DJ de boda o evento', Icono: Heart,
                 puntos: [
                   'Versátil: pop, latina, flamenco, comercial en la misma noche',
                   'Animador: presenta momentos especiales al micro',
                   'Gestiona solicitudes en tiempo real',
                   'Coordina con el equipo de catering y protocolo',
                   'Adapta el volumen según las fases del evento',
-                  'Suele incluir iluminación y sonido básico en el precio',
+                  'Suele traer su equipo: pregunta si va en el precio',
                 ],
                 color: '#8B6A00',
               },
-            ].map(({ tipo, puntos, color }) => (
+            ].map(({ tipo, Icono, puntos, color }) => (
               <div key={tipo} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: `1px solid ${color}22` }}>
-                <p className="text-sm font-black mb-4" style={{ color }}>{tipo}</p>
+                <p className="text-sm font-black mb-4 flex items-center gap-2" style={{ color }}><Icono size={16} /> {tipo}</p>
                 <ul className="space-y-2">
                   {puntos.map(p => (
                     <li key={p} className="flex items-start gap-2 text-xs" style={{ color: '#333' }}>
@@ -157,22 +160,16 @@ export default function BlogDJBodaVsDiscoteca() {
           <div className="space-y-8">
             <section>
               <h2 className="text-xl sm:text-2xl font-black mb-3">¿Cuánto cobra cada tipo de DJ?</h2>
-              <div className="space-y-3">
-                {[
-                  { tipo: 'DJ residente de club (noche completa, 5-6h)', precio: '200€-800€' },
-                  { tipo: 'DJ de sala para evento especial (2-3h)', precio: '150€-500€' },
-                  { tipo: 'DJ de boda (ceremonia + cena + fiesta, 6-8h)', precio: '400€-1.500€' },
-                  { tipo: 'DJ de boda premium (con animación y luces)', precio: '800€-3.000€' },
-                  { tipo: 'DJ para evento corporativo (3-4h)', precio: '300€-1.000€' },
-                  { tipo: 'DJ internacional / conocido', precio: '+2.000€' },
-                ].map(({ tipo, precio }) => (
-                  <div key={tipo} className="flex items-center justify-between p-3 rounded-lg text-sm"
-                    style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <span style={{ color: '#222' }}>{tipo}</span>
-                    <span className="font-black text-xs ml-4 flex-shrink-0" style={{ color: '#8B6A00' }}>{precio}</span>
-                  </div>
-                ))}
-              </div>
+              <PreciosDj
+                filas={[
+                  { que: 'DJ residente contratado, mínimo por día', precio: CONVENIO_DJ.residenteDia },
+                  { que: 'DJ en una actuación suelta en sala, mínimo', precio: CONVENIO_DJ.bolo },
+                  { que: 'Solo el DJ para un evento, 4 horas', precio: rangoHoras(4) },
+                  { que: 'Solo el DJ para una boda, 6 horas', precio: rangoHoras(6) },
+                  { que: 'Disco móvil, el DJ con su equipo, 6 horas', precio: rangoDiscoMovil(6) },
+                ]}
+                fuentes={['convenio', 'xpeak', 'disco']}
+              />
             </section>
 
             <BlogInlineCTA role="dj" articlePath="/blog/dj-para-bodas-vs-discoteca" />

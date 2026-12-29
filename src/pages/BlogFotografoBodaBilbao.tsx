@@ -107,7 +107,7 @@ export default function BlogFotografoBodaBilbao() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(79,70,229,0.04)', border: '1px solid rgba(79,70,229,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Buscas fotógrafo para tu boda en Bilbao?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene fotógrafos verificados para bodas en Bilbao y el País Vasco. Portfolios reales y contrato digital automático.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene fotógrafos verificados para bodas en Bilbao y el País Vasco. Portfolios reales y contrato digital opcional.</p>
               <a href="/contratar-fotografo/bilbao" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#4F46E5,#B8941E)', color: '#000' }}>Ver fotógrafos en Bilbao →</a>
             </div>
           </div>

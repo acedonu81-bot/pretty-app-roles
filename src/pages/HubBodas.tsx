@@ -1,10 +1,13 @@
 import { Helmet } from 'react-helmet-async';
+import PreciosDj from '@/components/PreciosDj';
+import { BODA_TOTAL, EN_VIVO, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
+import { rangoHoras } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 
 const ARTICLES = [
-  { href: '/boda/contratar-dj', tag: 'Música', title: 'DJ para bodas: contratar DJ para tu boda', desc: 'Compara DJs verificados con experiencia en bodas, mira precios y pide propuestas.' },
-  { href: '/blog/cuanto-cuesta-una-boda-en-espana', tag: 'Presupuesto', title: 'Cuánto cuesta una boda en España 2026', desc: 'Desglose por partidas: catering, DJ, fotógrafo, camareros, flores y más.' },
+  { href: '/boda/contratar-dj', tag: 'Música', title: 'DJ para bodas: contratar DJ para tu boda', desc: 'Compara DJs con experiencia en bodas, mira precios y pide propuestas.' },
+  { href: '/blog/cuanto-cuesta-una-boda-en-espana', tag: 'Presupuesto', title: 'Cuánto cuesta una boda en España 2026', desc: 'La media en España, cuánto vale la música y cómo gastar menos.' },
   { href: '/blog/musica-para-bodas-guia', tag: 'Música', title: 'Música para bodas: DJ, banda o playlist 2026', desc: 'Comparativa DJ vs banda en directo vs lista propia. Precios y cuándo elegir cada opción.' },
   { href: '/blog/dj-boda-civil-precio-canciones', tag: 'Música', title: 'DJ boda civil: precio y canciones 2026', desc: 'Cuánto cuesta el DJ y qué música poner en la entrada, firma, cóctel y pista.' },
   { href: '/blog/fotografo-boda', tag: 'Fotografía', title: 'Contratar fotógrafo de bodas: guía y precios', desc: 'Precios reales por ciudad. Qué incluye y cómo elegir el fotógrafo perfecto.' },
@@ -23,13 +26,13 @@ const ARTICLES = [
 ];
 
 const FAQ = [
-  { q: '¿Cuánto cuesta una boda en España en 2026?', a: 'El presupuesto medio de una boda en España en 2026 ronda los 20.000-35.000€ para 100-150 invitados. Las partidas principales son catering (40-50%), música (8-12%), fotografía (8-10%), flores/decoración (6-10%) y personal de sala (5-8%).' },
+  { q: '¿Cuánto cuesta una boda en España en 2026?', a: `De media, ${BODA_TOTAL.media}, según una encuesta de Raisin a 1.500 personas. Lo más caro es el catering, con ${BODA_TOTAL.catering} de media.` },
   { q: '¿Qué profesionales necesito para mi boda?', a: 'Los básicos son: catering (o restaurante), DJ o música en directo, fotógrafo y personal de sala (camareros). Opcionales pero recomendados: videógrafo, maquilladora para la novia, maestro de ceremonias y wedding planner para coordinación.' },
   { q: '¿Cuándo contratar a los proveedores de la boda?', a: 'El catering y la finca: 12-18 meses antes. DJ y fotógrafo: 8-12 meses. Maquilladora y videógrafo: 6 meses. Personal de sala: 1-3 meses. Con XPEAK puedes hacer reservas Flash con menos de 1 semana de antelación para perfiles específicos.' },
-  { q: '¿Es mejor DJ o banda en directo para la boda?', a: 'Depende del presupuesto y la atmósfera. Un DJ (700-1.500€) ofrece versatilidad total, ocupa poco espacio y cubre toda la jornada. Una banda en directo (2.500-6.000€) da un toque más exclusivo pero es más cara y limitada en repertorio.' },
+  { q: '¿Es mejor DJ o banda en directo para la boda?', a: `Un DJ sirve para toda la noche, ocupa poco y pone de todo. ${soloDjTexto(6)}. Una banda de versiones da más espectáculo, pero va de ${EN_VIVO.banda}, según Musiqua. Puedes juntar las dos cosas: música en directo en el cóctel y DJ para el baile.` },
 ];
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Guía completa para organizar tu boda: profesionales y precios (2026)', description: 'Todo lo que necesitas saber para contratar los mejores profesionales para tu boda en España. Precios reales, guías por partida y consejos de expertos.', datePublished: '2026-05-27', dateModified: '2026-05-27', author: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/profesionales-bodas' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Guía completa para organizar tu boda: profesionales y precios (2026)', description: 'Guías para contratar DJ, música en directo, fotógrafo, camareros, catering y maquillaje para tu boda, con lo que cuesta la música y qué preguntar.', datePublished: '2026-05-27', dateModified: '2026-12-27', author: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/profesionales-bodas' };
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Profesionales para bodas', item: 'https://xpeak.es/blog/profesionales-bodas' }] };
 
@@ -40,10 +43,10 @@ export default function HubBodas() {
     <>
       <Helmet>
         <title>Profesionales para bodas España: guía 2026 | XPEAK</title>
-        <meta name="description" content="Guía completa para contratar DJ, fotógrafo, camareros, catering y maquilladora para tu boda en España. Precios reales y consejos por partida." />
+        <meta name="description" content="Guías para contratar DJ, música en directo, fotógrafo, camareros, catering y maquillaje para tu boda, con lo que cuesta la música y qué preguntar." />
         <link rel="canonical" href="https://xpeak.es/blog/profesionales-bodas" />
         <meta property="og:title" content="Profesionales para bodas España: guía completa 2026 | XPEAK" />
-        <meta property="og:description" content="DJ, fotógrafo, camareros, catering y más para tu boda. Precios reales y guías por partida." />
+        <meta property="og:description" content="Guías para contratar DJ, música en directo, fotógrafo, camareros, catering y maquillaje para tu boda, con lo que cuesta la música y qué preguntar." />
         <meta property="og:url" content="https://xpeak.es/blog/profesionales-bodas" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
@@ -70,14 +73,14 @@ export default function HubBodas() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Bodas · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Guía completa para organizar tu boda: profesionales y precios (2026)</h1>
-            <p className="text-sm leading-relaxed" style={{ color: '#3d3d4e' }}>Todas las guías de XPEAK sobre profesionales para bodas en un solo lugar. Precios reales, ratios de personal y consejos prácticos para tomar las mejores decisiones.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 mayo 2026</time>
+            <p className="text-sm leading-relaxed" style={{ color: '#3d3d4e' }}>Todas nuestras guías de boda en un solo sitio: música, foto, comida y personal. Empieza por la que más te preocupe.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
           </div>
 
           <div className="space-y-10">
             <section>
               <p className="text-sm leading-relaxed mb-4" style={{ color: '#222' }}>
-                Organizar una boda en España en 2026 implica coordinar entre 6 y 10 proveedores distintos. Cada partida tiene sus propios precios, sus propios ratios y sus propias trampas. Esta guía centraliza todo lo que necesitas saber: desde el presupuesto total hasta qué preguntar a cada proveedor antes de firmar.
+                Una boda son muchas decisiones seguidas. Aquí tienes una guía para cada una y qué preguntar antes de decir que sí.
               </p>
             </section>
 
@@ -95,25 +98,17 @@ export default function HubBodas() {
             </section>
 
             <section>
-              <h2 className="text-lg font-black mb-4">Presupuesto orientativo por partida (100 invitados)</h2>
-              <div className="space-y-2">
-                {[
-                  { partida: 'Catering (menú + servicio)', precio: '8.000-18.000€' },
-                  { partida: 'DJ + equipo de sonido e iluminación', precio: '700-1.500€' },
-                  { partida: 'Fotógrafo de bodas', precio: '1.500-3.500€' },
-                  { partida: 'Camareros de sala (6-8 personas)', precio: '600-1.200€' },
-                  { partida: 'Videógrafo', precio: '1.000-2.500€' },
-                  { partida: 'Maquillaje y peluquería', precio: '400-900€' },
-                  { partida: 'Flores y decoración', precio: '1.500-4.000€' },
-                  { partida: 'Wedding planner (coordinación del día)', precio: '800-2.000€' },
-                ].map((row, i) => (
-                  <div key={row.partida} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.partida}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#DB2777' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Rangos orientativos para una boda de 100 invitados en España 2026. Sin IVA.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta la música de una boda</h2>
+              <PreciosDj
+                filas={[
+                  { que: 'Solo el DJ, 6 horas de fiesta', precio: rangoHoras(6) },
+                  { que: 'Disco móvil, el DJ con su equipo, 6 horas', precio: rangoDiscoMovil(6) },
+                  { que: 'Solista para la ceremonia', precio: EN_VIVO.solista },
+                  { que: 'Dúo acústico', precio: EN_VIVO.duo },
+                  { que: 'Banda de versiones, cinco o más músicos', precio: EN_VIVO.banda },
+                ]}
+                fuentes={['xpeak', 'disco', 'vivo']}
+              />
             </section>
 
             <section>

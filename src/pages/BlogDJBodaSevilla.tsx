@@ -8,22 +8,17 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
+import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Sevilla: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Sevilla. Precios reales 2026, zonas de celebración y cómo contratar el mejor DJ en Andalucía.', datePublished: '2026-06-02', dateModified: '2026-06-15', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-sevilla' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Sevilla: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Sevilla. Precios reales 2026, zonas de celebración y cómo contratar el mejor DJ en Andalucía.', datePublished: '2026-06-02', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-sevilla' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ para boda en Sevilla cuesta entre 600€ y 1.800€ para el servicio completo. Los precios en Sevilla están ligeramente por debajo de Madrid y Barcelona: en la media nacional o un 5-10% por encima. Para bodas solo con pista de baile (4-5h), el rango es 350-800€.' } },
+  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('sevilla') } },
   { '@type': 'Question', name: '¿Cuándo es la temporada alta de bodas en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'En Sevilla la temporada alta es primavera tardía y otoño: octubre, noviembre, marzo y abril. El verano sevillano (julio-agosto) es muy caluroso y muchas parejas lo evitan. Septiembre tiene mucha demanda. Para bodas en octubre o noviembre, reserva con 10-12 meses de antelación.' } },
   { '@type': 'Question', name: '¿Qué zonas son más populares para bodas en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más populares son: fincas de la campiña sevillana (Carmona, Écija, Utrera), cortijos con jardín en la Sierra Norte (Cazalla, Constantina), haciendas en el Aljarafe (Castilleja, Bollullos) y palacios y hoteles en el centro de Sevilla. Las haciendas son el formato más tradicional y demandado.' } },
-  { '@type': 'Question', name: '¿El DJ cobra desplazamiento en fincas fuera de Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'La mayoría de DJs sevillanos cubren desplazamientos dentro de un radio de 60 km sin coste adicional. Para fincas en Huelva, Cádiz o Córdoba, suelen cobrar entre 0,20€ y 0,35€/km adicional. Las fincas de la Sierra Norte (80-100 km) suelen incluir suplemento de 50-100€.' } },
+  { '@type': 'Question', name: '¿El DJ cobra desplazamiento en fincas fuera de Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del DJ y de la distancia: unos lo incluyen y otros lo cobran aparte. Di la dirección de la finca al pedir precio y pregunta si el desplazamiento va incluido.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Sevilla', item: 'https://xpeak.es/blog/dj-bodas-sevilla' }] };
-
-const PRECIOS = [
-  { servicio: 'Solo pista de baile (4-5h)', precio: '350-800€' },
-  { servicio: 'Cóctel + pista de baile', precio: '550-1.100€' },
-  { servicio: 'Servicio completo (ceremonia + cóctel + cena + pista)', precio: '700-1.600€' },
-  { servicio: 'Pack premium con equipo de luces profesional', precio: '1.000-2.000€' },
-];
 
 const ZONAS = [
   { zona: 'Campiña sevillana', fincas: 'Carmona, Écija, Utrera, Marchena', nota: 'Haciendas tradicionales' },
@@ -32,7 +27,7 @@ const ZONAS = [
   { zona: 'Sevilla capital', fincas: 'Palacios, hoteles 5*, patios', nota: 'Las más exclusivas' },
 ];
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Sevilla', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Sevilla. Contratos digitales.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Sevilla' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-sevilla' };
+const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Sevilla', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Sevilla. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Sevilla' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-sevilla' };
 
 export default function BlogDJBodaSevilla() {
   return (
@@ -67,25 +62,17 @@ export default function BlogDJBodaSevilla() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Sevilla · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Sevilla: precio y cómo contratar en 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Sevilla es la capital de la boda andaluza. Haciendas, cortijos y patios coloniales concentran algunos de los eventos más espectaculares de España. Precios más competitivos que Madrid: te contamos exactamente cuánto y cómo elegir bien.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>15 junio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Sevilla es la capital de la boda andaluza. Haciendas, cortijos y patios coloniales concentran algunos de los eventos más espectaculares de España. Te contamos cuánto cuesta y cómo elegir bien.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Sevilla?"
-              answer="Un DJ para el servicio completo de una boda en Sevilla (ceremonia, cóctel, cena y pista de baile) cuesta entre 700 y 1.600€ en 2026. El precio varía según la duración del evento, el equipo técnico incluido y la experiencia del DJ."
+              answer={respuestaPrecioBoda('sevilla')}
             />
           </div>
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Sevilla (2026)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#8B6A00' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios para Sevilla y provincia 2026. Sin IVA. En la media nacional, más económico que Madrid o Barcelona.</p>
+              <PreciosBodaCiudad ciudad="sevilla" />
             </section>
             <BlogInlineCTA role="dj" articlePath="/blog/dj-bodas-sevilla" />
             <section>
@@ -138,7 +125,7 @@ export default function BlogDJBodaSevilla() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Sevilla?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs especializados en bodas en Sevilla, haciendas y toda Andalucía. Perfiles verificados, portfolios reales y contrato digital automático.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs especializados en bodas en Sevilla, haciendas y toda Andalucía. Perfiles verificados, portfolios reales y contrato digital opcional.</p>
               <a href="/contratar-dj/sevilla" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en Sevilla →</a>
             </div>
           </div>

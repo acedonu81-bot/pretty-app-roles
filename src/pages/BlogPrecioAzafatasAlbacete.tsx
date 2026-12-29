@@ -8,31 +8,24 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Albacete: guía 2026', description: 'Cuánto cobran las azafatas para eventos, la Feria de Albacete y bodas en Albacete. Tarifas por perfil 2026.', datePublished: '2026-06-14', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-albacete' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Albacete: guía 2026', description: 'Cuánto cobran las azafatas para eventos, la Feria de Albacete y bodas en Albacete. Precios 2026 con su fuente.', datePublished: '2026-06-14', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-albacete' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Albacete?', acceptedAnswer: { '@type': 'Answer', text: 'En Albacete, una azafata de eventos cobra entre 10€ y 15€/hora bruto, claramente por debajo de la media nacional al tratarse de un mercado más local. Las agencias facturan al cliente entre 90€ y 135€/día por perfil, cifra que incluye el margen de gestión de la agencia. La Feria de Albacete en septiembre es el pico de demanda del año.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Albacete?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Albacete') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Albacete?', acceptedAnswer: { '@type': 'Answer', text: 'La Feria de Albacete, celebrada en septiembre, es la referencia cultural y de eventos más importante de la ciudad y concentra gran parte de la demanda de azafatas del año. El resto del año, el mercado se mueve con bodas locales, eventos corporativos moderados y actos institucionales en el centro de la ciudad.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas para la Feria de Albacete?', acceptedAnswer: { '@type': 'Answer', text: 'Para la Feria de Albacete en septiembre, reserva con 4-6 semanas de antelación: es el evento con mayor demanda del año y los perfiles disponibles se agotan antes que en otras fechas. Para bodas y eventos corporativos puntuales, 2-3 semanas suele ser suficiente.' } },
   { '@type': 'Question', name: '¿Qué perfil de azafata se pide más en Albacete?', acceptedAnswer: { '@type': 'Answer', text: 'El perfil generalista de azafata de stand y recepción es el más demandado, especialmente durante la Feria de Albacete. El mercado es más local que en las grandes capitales, con menos demanda de perfiles bilingües o trilingües.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Albacete', item: 'https://xpeak.es/blog/precio-azafatas-albacete' }] };
 
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria', tarifa: '90-130€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de imagen', tarifa: '110-160€/día', nota: 'Eventos de marca y protocolo' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '120-150€/día', nota: 'Demanda puntual en congresos' },
-  { perfil: 'Azafata Feria de Albacete', tarifa: '110-150€/día', nota: 'Septiembre, pico de demanda' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '140-190€/día', nota: 'Gestión del equipo completo' },
-  { perfil: 'Pack evento corporativo (4h)', tarifa: '60-90€', nota: 'Acto único, media jornada' },
-];
-
 export default function BlogPrecioAzafatasAlbacete() {
   return (
     <>
       <Helmet>
         <title>Precio azafatas para eventos en Albacete 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para la Feria de Albacete, bodas y eventos corporativos. Tarifas por perfil 2026." />
+        <meta name="description" content="Cuánto cobran las azafatas para la Feria de Albacete, bodas y eventos corporativos. Precios 2026 con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-albacete" />
         <meta property="og:title" content="Precio azafatas eventos Albacete 2026 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para la Feria de Albacete y eventos locales." />
@@ -53,24 +46,18 @@ export default function BlogPrecioAzafatasAlbacete() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Albacete · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Albacete: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Albacete es un mercado de eventos más local y económico, con la Feria de Albacete de septiembre como gran cita del año. Las tarifas de azafatas están claramente por debajo de la media nacional durante todo el año.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Albacete es un mercado de eventos local, con la Feria de septiembre como gran cita del año. Si tu fecha cae esos días, reserva antes que nadie.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en Albacete?"
-              answer="Una azafata de eventos en Albacete cobra entre 10€ y 15€/hora bruto, y las agencias facturan entre 90€ y 135€/día por el servicio completo. Es una de las tarifas más económicas de España, propia de un mercado de eventos más local, con la Feria de Albacete en septiembre como principal pico de demanda."
+              answer={respuestaOficio('azafatas', 'Albacete')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-albacete" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en Albacete</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Albacete 2026. Sin IVA. Tarifas suben en la semana de la Feria de Albacete por alta demanda.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Albacete</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Albacete</h2>
@@ -97,7 +84,7 @@ export default function BlogPrecioAzafatasAlbacete() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Albacete?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Albacete. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Albacete. Contrato digital opcional.</p>
               <a href="/contratar-staff/albacete" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Albacete →</a>
             </div>
           </div>

@@ -14,7 +14,7 @@ const jsonLd = {
   "author": { "@type": "Person", "name": "Daniel" },
   "publisher": { "@type": "Organization", "name": "XPEAK", "url": "https://xpeak.es" },
   "datePublished": "2026-06-10",
-  "dateModified": "2026-06-10",
+  "dateModified": "2026-12-26",
   "url": "https://xpeak.es/blog/como-funciona-flash-booking-xpeak"
 };
 
@@ -22,7 +22,7 @@ const faqLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "¿Qué es el Flash Booking de XPEAK?", "acceptedAnswer": { "@type": "Answer", "text": "Flash Booking es el sistema de contratación urgente de XPEAK. Publicas una oferta con fecha, ciudad y presupuesto y los profesionales disponibles en tu zona responden en menos de 60 minutos." } },
+    { "@type": "Question", "name": "¿Qué es el Flash Booking de XPEAK?", "acceptedAnswer": { "@type": "Answer", "text": "Flash Booking es el sistema de contratación urgente de XPEAK. Publicas una oferta con fecha, ciudad y presupuesto y avisamos al momento a los profesionales de tu zona; responde quien está libre." } },
     { "@type": "Question", "name": "¿Cuánto tarda en responder un profesional con Flash Booking?", "acceptedAnswer": { "@type": "Answer", "text": "Depende de la fecha y de la zona: al publicar, avisamos al momento a los profesionales disponibles y cada uno responde cuando lo ve. Los profesionales con disponibilidad activa reciben una notificación inmediata y pueden aceptar la oferta directamente desde la app." } },
   ]
 };
@@ -46,7 +46,7 @@ export default function BlogFlashBookingComoFunciona() {
             <p style={{ color: '#444', fontSize: '0.85rem' }}>Por Daniel · XPEAK · 10 junio 2026</p>
 
             <p className="mt-6 mb-4" style={{ color: '#222', lineHeight: 1.8 }}>
-              El Flash Booking es el sistema de contratación urgente de XPEAK. Diseñado para cuando necesitas un DJ para esta noche, camareros para mañana o un fotógrafo para el fin de semana. Sin llamadas, sin grupos de WhatsApp, sin esperas. Publicás la oferta y recibes respuestas de profesionales verificados disponibles en tu zona en menos de 60 minutos.
+              El Flash Booking es el sistema de contratación urgente de XPEAK. Diseñado para cuando necesitas un DJ para esta noche, camareros para mañana o un fotógrafo para el fin de semana. Sin llamadas, sin grupos de WhatsApp, sin esperas. Publicas la oferta y avisamos al momento a los profesionales de tu zona.
             </p>
 
             <h2 className="text-xl font-black mt-8 mb-4">Cómo funciona paso a paso</h2>
@@ -55,7 +55,7 @@ export default function BlogFlashBookingComoFunciona() {
               { n: '02', title: 'Publica tu oferta', body: 'Describe el evento: categoría profesional que necesitas (DJ, camareros, fotógrafo…), ciudad, fecha y hora, duración estimada y presupuesto orientativo.' },
               { n: '03', title: 'Los profesionales reciben la notificación', body: 'Todos los profesionales verificados con disponibilidad activa en tu zona reciben una notificación inmediata en la app. Pueden ver los detalles y aceptar o declinar la oferta en segundos.' },
               { n: '04', title: 'Recibes las candidaturas', body: 'Las respuestas llegan en tiempo real a tu panel. Puedes ver el perfil completo de cada profesional: portfolio, valoraciones, tarifas y disponibilidad confirmada.' },
-              { n: '05', title: 'Elige y firma el contrato digital', body: 'Selecciona al profesional que mejor se adapta. Con un clic se genera el contrato digital automático con todos los datos acordados. PDF listo para facturación.' },
+              { n: '05', title: 'Elige y firma el contrato digital', body: 'Selecciona al profesional que mejor se adapta. Si queréis dejarlo por escrito, el contrato digital es opcional y se genera con los datos acordados.' },
             ].map(step => (
               <div key={step.n} className="flex gap-4 mb-5">
                 <div className="text-3xl font-black flex-shrink-0 w-10" style={{ color: 'rgba(109,40,217,0.25)' }}>{step.n}</div>
@@ -95,7 +95,7 @@ export default function BlogFlashBookingComoFunciona() {
 
             <h2 className="text-xl font-black mt-8 mb-3">Preguntas frecuentes</h2>
             {[
-              { q: '¿Qué es el Flash Booking de XPEAK?', a: 'Flash Booking es el sistema de contratación urgente de XPEAK. Publicas una oferta con fecha, ciudad y presupuesto y los profesionales disponibles en tu zona responden en menos de 60 minutos.' },
+              { q: '¿Qué es el Flash Booking de XPEAK?', a: 'Flash Booking es el sistema de contratación urgente de XPEAK. Publicas una oferta con fecha, ciudad y presupuesto y avisamos al momento a los profesionales de tu zona; responde quien está libre.' },
               { q: '¿Cuánto tarda en responder un profesional?', a: 'Depende de la fecha y de la zona: al publicar, avisamos al momento a los profesionales disponibles y cada uno responde cuando lo ve. Los profesionales con disponibilidad activa reciben una notificación inmediata y pueden aceptar desde la app.' },
             ].map(({ q, a }) => (
               <div key={q} className="mb-4 p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.08)' }}>

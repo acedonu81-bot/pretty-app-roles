@@ -51,6 +51,11 @@ describe('textos legales con los cobros activados', () => {
     expect(texto(<PrivacidadConservacionPago />)).toMatch(/seis años/);
     expect(texto(<PrivacidadDestinatarioStripe />)).toMatch(/Stripe Payments Europe, Ltd\./);
   });
+  it('nombra a Apple para las compras hechas en la app de iPhone', () => {
+    vi.stubEnv('VITE_COBROS_ACTIVOS', 'true');
+    expect(texto(<TerminosEconomicas />)).toMatch(/app de iPhone los planes se contratan y se cobran a través de Apple/);
+    expect(texto(<PrivacidadDestinatarioStripe />)).toMatch(/Apple \(compras en la app de iPhone\)/);
+  });
   it('sin rayas largas ni "gratis" en ningún texto nuevo', () => {
     vi.stubEnv('VITE_COBROS_ACTIVOS', 'true');
     const todo = [<TerminosEconomicas />, <TerminosLimitacion />, <PrivacidadDatosPago />, <PrivacidadFinalidadPago />, <PrivacidadBasePago />, <PrivacidadConservacionPago />, <PrivacidadDestinatarioStripe />]

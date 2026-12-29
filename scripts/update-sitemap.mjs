@@ -8,12 +8,9 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { hasInventory, contentDate, extractObjectLiteral, profileHasRole, PAGINAS_REGION, djsDeRegion, djsDePagina, regionIndexable } from './city-inventory.mjs';
+import { fichaAbierta } from './ficha-abierta.mjs';
 
 const ventanas = JSON.parse(fs.readFileSync(new URL('../src/config/ventanasPrueba.json', import.meta.url), 'utf8'));
-
-// Copia de PHOTO_GATE_EXCEPTIONS (src/lib/constants.ts): perfiles sin foto que se publican igual.
-const PHOTO_GATE_EXCEPTIONS = [];
-const passesPhotoGate = p => !!p.photo_url || PHOTO_GATE_EXCEPTIONS.includes(p.user_id);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -23,14 +20,22 @@ const TODAY = new Date().toISOString().slice(0, 10);
 
 // Fecha real del último commit que tocó un archivo — evita declarar lastmod
 // falso (fecha del build) en páginas cuyo contenido no ha cambiado.
+// deploy-prod.sh compila en una copia SIN .git: ahí `git log` falla y hasta el
+// 26 dic 2026 unas 300 URLs salían con la fecha del deploy. Por eso el script
+// deja antes las fechas en fechas-commit.json. Sin git ni archivo, la URL va
+// sin lastmod: mejor ninguna fecha que una falsa.
+const FECHAS_COMMIT = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'fechas-commit.json'), 'utf8')); } catch { return {}; }
+})();
 const gitDateCache = new Map();
 function lastCommitDate(relPath) {
   if (gitDateCache.has(relPath)) return gitDateCache.get(relPath);
-  let date = TODAY;
-  try {
-    const out = execSync(`git log -1 --format=%ad --date=short -- "${relPath}"`, { cwd: ROOT, encoding: 'utf8' }).trim();
-    if (out) date = out;
-  } catch {}
+  let date = FECHAS_COMMIT[relPath] ?? null;
+  if (!date) {
+    try {
+      date = execSync(`git log -1 --format=%ad --date=short -- "${relPath}"`, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || null;
+    } catch { /* sin git */ }
+  }
   gitDateCache.set(relPath, date);
   return date;
 }
@@ -83,7 +88,7 @@ async function fetchProfiles(supabaseUrl, anonKey) {
   }
   if (!res.ok) abortarPorSupabase('profiles', `HTTP ${res.status}`);
   const rows = await res.json();
-  const visibles = rows.filter(p => passesPhotoGate(p));
+  const visibles = rows.filter(fichaAbierta);
   // Responder 200 con una lista vacía también es anómalo: hay 40+ perfiles
   // reales publicados. Si algún día no quedara ninguno de verdad, este guard
   // salta y se quita a mano, que es justo la revisión que uno querría.
@@ -152,7 +157,7 @@ function quitarUrlsQueRedirigen(xml) {
 
 // ─── URL helpers ──────────────────────────────────────────────────────────
 function url(loc, lastmod, changefreq, priority) {
-  return `  <url><loc>${loc}</loc><lastmod>${lastmod}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
+  return `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}<changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
 }
 
 // ─── Blog posts ───────────────────────────────────────────────────────────
@@ -181,7 +186,7 @@ function buildBlogPostEntries() {
       continue;
     }
     const file = importMap[component];
-    const lastmod = file ? lastCommitDate(`src/pages/${file}.tsx`) : TODAY;
+    const lastmod = file ? lastCommitDate(`src/pages/${file}.tsx`) : null;
     entries.push([`https://xpeak.es${slug}`, lastmod, '0.75']);
   }
   return entries;
@@ -222,7 +227,7 @@ function staticUrls(today, indexableCities, cityContentDates) {
 
   // Directorio público — páginas core de producto
   lines.push('\n  <!-- Directorio público -->');
-  const dirSlugs = ['dj','fotografo','staff','azafata','camareros','maquillaje','promotores','catering','grupo-musical','animador','mago','humorista','bailarin','speaker','vestuario','photo-booth','food-truck','disco-movil','wedding-planner','diseno-grafico','tecnico-sonido','alquiler-equipos','djs-emergentes','locales-eventos','navidad'];
+  const dirSlugs = ['dj','fotografo','staff','azafata','camareros','maquillaje','promotores','catering','grupo-musical','animador','mago','humorista','bailarin','speaker','vestuario','photo-booth','food-truck','disco-movil','wedding-planner','diseno-grafico','tecnico-sonido','alquiler-equipos','djs-emergentes','locales-eventos','navidad','limpieza'];
   for (const s of dirSlugs) {
     lines.push(url(`https://xpeak.es/directorio/${s}`, directorioDate, 'daily', '0.9'));
   }
@@ -311,6 +316,13 @@ function staticUrls(today, indexableCities, cityContentDates) {
       lines.push(url(`https://xpeak.es/contratar-${cat}/${city}`, lm, 'weekly', adjusted));
     }
   }
+  // Páginas de DJ de una localidad sin entrada propia en CITIES (Torrejón): el bucle
+  // de arriba no las recorre.
+  for (const slug of Object.keys(PAGINAS_REGION)) {
+    if (cities.includes(slug) || !indexableCities.has(`dj/${slug}`)) continue;
+    const contenido = cityContentDates.get(`dj/${slug}`) || cityLandingDate;
+    lines.push(url(`https://xpeak.es/contratar-dj/${slug}`, contenido > ARREGLO_NOINDEX ? contenido : ARREGLO_NOINDEX, 'weekly', '0.70'));
+  }
   console.log(`   combinaciones indexables: ${indexableCities.size} · ${skippedCities} URLs ciudad×categoría omitidas por falta de inventario`);
 
   // Occasion landings — eje ocasión × rol (GEO/AEO). Fuente: ROLES_POR_OCASION
@@ -343,6 +355,7 @@ function staticUrls(today, indexableCities, cityContentDates) {
   lines.push(url('https://xpeak.es/presupuesto-boda', lastCommitDate('src/pages/PresupuestoBoda.tsx'), 'monthly', '0.85'));
   lines.push(url('https://xpeak.es/checklist-evento-empresa', lastCommitDate('src/pages/ChecklistEventoEmpresa.tsx'), 'monthly', '0.82'));
   lines.push(url('https://xpeak.es/organizar-eventos', lastCommitDate('src/pages/OrganizadoresLanding.tsx'), 'weekly', '0.90'));
+  lines.push(url('https://xpeak.es/plantilla-contrato-dj', lastCommitDate('src/pages/PlantillaContratoDJ.tsx'), 'monthly', '0.6'));
   lines.push(url('https://xpeak.es/precios', lastCommitDate('src/pages/Precios.tsx'), 'monthly', '0.7'));
   // Cumpleaños (17 dic 2026): el hub y las páginas de DJ por ocasión de Barcelona.
   lines.push(url('https://xpeak.es/cumpleanos', lastCommitDate('src/pages/CumpleanosHub.tsx'), 'weekly', '0.90'));

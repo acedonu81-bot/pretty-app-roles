@@ -83,12 +83,13 @@
     {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": "https://xpeak.es/#organization",
       "name": "XPEAK",
       "url": "https://xpeak.es",
       "logo": "https://xpeak.es/favicon.png",
-      "description": "Plataforma profesional para contratar DJs, staff, fotógrafos y profesionales verificados para eventos en España.",
+      "description": "Directorio de profesionales para cumpleaños, bodas, fiestas y eventos en España: DJs, magos, animadores, fotógrafos, catering y más, con trato directo.",
       "areaServed": [{"@type": "Country", "name": "ES"}],
-      "founder": {"@type": "Person", "name": "Daniel", "jobTitle": "Fundador y CEO"},
+      "founder": {"@type": "Person", "@id": "https://xpeak.es/autor/daniel#persona", "name": "Daniel", "jobTitle": "Fundador y CEO", "url": "https://xpeak.es/autor/daniel"},
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer support",
@@ -123,7 +124,7 @@
       "@context": "https://schema.org",
       "@type": "Service",
       "name": "XPEAK | Directorio de Talento para Eventos",
-      "provider": {"@type": "Organization", "name": "XPEAK", "url": "https://xpeak.es"},
+      "provider": {"@type": "Organization", "@id": "https://xpeak.es/#organization", "name": "XPEAK", "url": "https://xpeak.es"},
       "description": "Plataforma para contratar DJs, fotógrafos, camareros, maquilladores, maestros de ceremonias y profesionales de eventos en toda España.",
       "areaServed": {"@type": "Country", "name": "ES"},
       "serviceType": "Directorio profesional de talento para eventos"
@@ -274,24 +275,16 @@
     <script>window.__xpeakTracking(function(){ gtag('js', new Date()); gtag('config', 'AW-18308337697'); });</script>
     <!-- End Google Tag Manager -->
 
-    <!-- Preconnect: Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <!-- Preload critical fonts to remove them from the render-blocking chain -->
-    <link rel="preload" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2BL9G78HEY.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Fuentes propias (28 dic 2026). La hoja de Google Fonts frenaba el primer pintado
+         ~0,8 s en móvil y sus archivos cambian de versión: la precarga apuntaba a Inter v20
+         cuando Google ya servía la v21, así que se bajaba dos veces. Los @font-face están
+         en src/index.css. -->
+    <link rel="preload" href="/src/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin />
     <!-- (El preload del poster del hero se añade SOLO en '/' desde
          scripts/prerender-meta.mjs: aquí estaba en la plantilla común y todas
          las páginas, blog y fichas incluidas, descargaban con prioridad alta
          una imagen que no usan, compitiendo con su propio LCP. 30 sep 2026.) -->
-
-    <!-- Hoja de estilos de las fuentes. Estaba como @import dentro de
-         src/index.css, lo que encadenaba las descargas: la petición no salía
-         hasta haber bajado y parseado el CSS del bundle (ms ~1.234 en móvil
-         4G). Declarada aquí, el navegador la descubre en el HTML inicial y la
-         descarga en paralelo con el resto. -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" />
 
     <!-- Preconnect: Supabase (API calls on mount) -->
     <link rel="preconnect" href="https://ddrqhwravupjzysriblq.supabase.co" />

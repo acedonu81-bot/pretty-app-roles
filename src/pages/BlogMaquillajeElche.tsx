@@ -8,31 +8,24 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Elche: guía 2026', description: 'Cuánto cobra una maquilladora para bodas y eventos corporativos en Elche. Tarifas por servicio 2026.', datePublished: '2026-06-29', dateModified: '2026-08-03', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-elche' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Elche: guía 2026', description: 'Cuánto cobra una maquilladora para bodas y eventos corporativos en Elche. Precios 2026 con su fuente.', datePublished: '2026-06-29', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-elche' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Elche?', acceptedAnswer: { '@type': 'Answer', text: 'En Elche, una maquilladora para novia cobra entre 90€ y 230€, algo por debajo de la media de las grandes capitales. Para eventos corporativos, el precio por persona ronda 30€-65€. El Misteri d\'Elx en agosto también genera demanda puntual de maquillaje para participantes y actos vinculados.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Elche?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Elche') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Elche?', acceptedAnswer: { '@type': 'Answer', text: 'Las fincas de bodas del extenso término municipal, con zonas de huerta tradicional, concentran gran parte de las reservas en temporada alta. El centro histórico junto al Palmeral de Elche acoge bodas urbanas, y el Misteri d\'Elx en agosto moviliza maquillaje para actos culturales.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Elche?', acceptedAnswer: { '@type': 'Answer', text: 'En temporada alta de bodas (mayo-septiembre), reserva con 2-3 meses de antelación. Si tu evento coincide con las fechas del Misteri d\'Elx en agosto, conviene anticiparse un poco más porque hay mucha actividad cultural esos días.' } },
-  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Elche?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. El maquillaje de novia incluye prueba previa y una sesión más larga, por lo que cuesta entre 90€ y 230€. El de madrina o invitada especial es más rápido y ronda los 55€-110€ en Elche.' } },
+  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Elche?', acceptedAnswer: { '@type': 'Answer', text: respuestaNoviaInvitada } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Elche', item: 'https://xpeak.es/blog/maquillaje-eventos-elche' }] };
-
-const PRECIOS = [
-  { perfil: 'Maquillaje novia (solo)', tarifa: '90-230€', nota: 'Incluye prueba previa' },
-  { perfil: 'Maquillaje novia + peinado', tarifa: '190-420€', nota: 'Servicio integral más demandado' },
-  { perfil: 'Madrina / invitada especial', tarifa: '55-110€', nota: 'Sin prueba previa habitualmente' },
-  { perfil: 'Pack boda (novia + 3 personas)', tarifa: '320-650€', nota: 'Desplazamiento a finca incluido' },
-  { perfil: 'Evento corporativo / azafata', tarifa: '30-65€/persona', nota: 'Maquillaje fast-track profesional' },
-  { perfil: 'Sesión foto / vídeo', tarifa: '75-190€', nota: 'HD, flash-friendly, retoque incluido' },
-];
 
 export default function BlogMaquillajeElche() {
   return (
     <>
       <Helmet>
         <title>Precio maquilladora para eventos en Elche 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobra una maquilladora para bodas y eventos corporativos en Elche. Tarifas por servicio 2026." />
+        <meta name="description" content="Cuánto cobra una maquilladora para bodas y eventos corporativos en Elche. Precios 2026 con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/maquillaje-eventos-elche" />
         <meta property="og:title" content="Precio maquilladora eventos Elche 2026 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de maquilladoras para bodas y eventos en Elche." />
@@ -53,24 +46,18 @@ export default function BlogMaquillajeElche() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Elche · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Elche: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Elche combina bodas en fincas de su extenso término municipal con un patrimonio cultural único, el Palmeral, Patrimonio de la Humanidad. Las tarifas de maquillaje están algo por debajo de la media de las grandes capitales.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Elche combina bodas en fincas de su extenso término municipal con un patrimonio cultural único, el Palmeral, Patrimonio de la Humanidad.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Elche?"
-              answer="Una maquilladora de novia en Elche cobra entre 90€ y 230€, incluyendo prueba previa. El pack boda completo (novia + 3 personas) ronda los 320€-650€. Para eventos corporativos, el precio por persona está entre 30€ y 65€."
+              answer={respuestaOficio('maquillaje', 'Elche')}
             />
           </div>
           <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-elche" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas de maquillaje para eventos en Elche</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(219,39,119,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Servicio</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Elche 2026. Desplazamiento a fincas fuera del casco urbano puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Elche</h2>
+              <PreciosOficio oficio="maquillaje" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Elche</h2>
@@ -97,7 +84,7 @@ export default function BlogMaquillajeElche() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(219,39,119,0.04)', border: '1px solid rgba(219,39,119,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas maquilladora para tu evento en Elche?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con maquilladoras profesionales verificadas en Elche. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con maquilladoras profesionales verificadas en Elche. Contrato digital opcional.</p>
               <a href="/contratar-maquillaje/elche" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>Ver maquilladoras en Elche →</a>
             </div>
           </div>

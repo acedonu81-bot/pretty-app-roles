@@ -1,18 +1,10 @@
 import { useState, type ReactNode } from 'react';
 import { Lightbulb, Play } from 'lucide-react';
 import { logEvent } from '@/lib/track';
-import { TARIFAS } from '@/components/CalculadoraPrecioDJ';
+import { TARIFAS, TARIFAS_DJS } from '@/data/tarifasDj';
 
 const ARTICULO = '/blog/cuanto-cobra-un-dj-en-espana';
 export const medirBlogDJ = (que: string) => void logEvent('cta_click', ARTICULO, `blog_dj ${que}`);
-
-/**
- * Tarifa por hora de cada DJ de XPEAK, sin nombres. Consulta del 10 dic 2026:
- * perfiles dj/disco-movil públicos, sin demos ni admins, quitando los 0 y los
- * 40 €/h (valor por defecto del alta). Al actualizar, cambiar también TARIFAS
- * en CalculadoraPrecioDJ.
- */
-export const TARIFAS_DJS = [15, 20, 25, 30, 35, 50, 50, 50, 50, 50, 60, 60, 60, 60, 60, 65, 65, 65, 70, 75, 75, 80, 80, 80, 80, 90, 97, 100, 100, 100, 100, 100, 100, 120, 150, 150, 150, 200, 350];
 
 const TRAMOS = [
   { label: 'Menos de 50 €', min: 0, max: 49 },

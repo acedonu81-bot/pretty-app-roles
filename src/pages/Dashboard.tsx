@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
+import { ciudadReal } from '@/lib/ciudadAsistente';
 import { registrarPadrinoPendiente } from '@/lib/referidos';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -265,10 +266,14 @@ const MarketingConsentBanner = () => {
 const WizardGate = ({ showWizard, setShowWizard, sinPagar }: { showWizard: boolean; setShowWizard: (v: boolean) => void; sinPagar: boolean }) => {
   const { user } = useAuth();
   const { role, display_name, photo_url, zone, loading } = useProfile();
+  // Se decide una vez, con lo que trae el perfil al abrirse. El asistente guarda la foto y la
+  // ciudad según se eligen: mirándolo otra vez se cerraría con la persona a medio rellenar.
+  const decidido = useRef(false);
   useEffect(() => {
-    if (!showWizard || loading || !user || sinPagar) return;
+    if (!showWizard || loading || !user || sinPagar || decidido.current) return;
+    decidido.current = true;
     const hasPhoto = !!photo_url && photo_url.length > 10;
-    const hasRealZone = !!zone?.trim() && zone !== 'España';
+    const hasRealZone = !!ciudadReal(zone);
     const isComplete = !!role && role !== 'pending' && !!display_name?.trim()
       && (role === 'empresario' || (hasPhoto && hasRealZone));
     if (isComplete) {
@@ -529,7 +534,7 @@ const DashboardPanel = () => {
   const { user, loading } = useAuth();
   // Apunta al padrino del enlace de invitación (?ref=) una vez, ya con sesión.
   useEffect(() => { if (user) registrarPadrinoPendiente(user).catch(() => {}); }, [user?.id]);
-  const { role: profileRole, loading: profileLoading, oculta_por_pago: ocultaPorPago } = useProfile();
+  const { role: profileRole, loading: profileLoading, oculta_por_pago: ocultaPorPago, zone: profileZone } = useProfile();
   // Alta de pago (22 dic 2026, Daniel): si no pagan, no siguen. El asistente, con los planes,
   // se queda puesto hasta que hay plan. Quien ya tuvo plan y canceló sí entra al panel (tiene
   // conversaciones y facturas); su ficha sigue oculta. Si la consulta falla no se cierra el paso.
@@ -587,6 +592,14 @@ const DashboardPanel = () => {
       setShowWizard(true);
     }
   }, [user]);
+
+  // Un profesional sin ciudad la elige sí o sí (25 dic 2026, Daniel), aunque este aparato
+  // ya diera el asistente por visto. Quien viene a una conversación sigue sin interrumpirse.
+  useEffect(() => {
+    if (!user || profileLoading || !profileRole || ['pending', 'empresario'].includes(profileRole) || ciudadReal(profileZone)) return;
+    if (new URLSearchParams(location.search).has('con') || user.user_metadata?.particular === 'true') return;
+    setShowWizard(true);
+  }, [user, profileLoading, profileRole, profileZone]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Vista inicial según el ROL del usuario (no siempre 'dj'): un camarero debe
   // ver su listado, no el de DJs. Solo ajusta si el usuario no eligió otra vista

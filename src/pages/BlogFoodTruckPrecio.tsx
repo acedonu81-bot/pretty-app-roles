@@ -1,349 +1,287 @@
+import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Zap, TrendingUp, MapPin, Star } from 'lucide-react';
+import { Search, Truck, Zap } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogShare from '@/components/BlogShare';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import BlogAuthor from '@/components/BlogAuthor';
-import BlogTopCTA from '@/components/BlogTopCTA';
+import { DatoCurioso, FotoAncha, Subrayado, VideoLigero } from '@/components/blog-dj/Piezas';
+import Plancha from '@/components/blog-foodtruck/Plancha';
+import { GraficoProvincias, TrucksXpeak } from '@/components/blog-foodtruck/Piezas';
+import { logEvent } from '@/lib/track';
 
-const TABLE = [
-  { formato: 'Food truck básico (1 producto)', comensales: '30-60 pax', rango: '350€-600€', nota: 'Cumpleaños, eventos pequeños' },
-  { formato: 'Food truck estándar (menú 2-3 opciones)', comensales: '50-100 pax', rango: '600€-1.200€', nota: 'Bodas medianas, evento de empresa' },
-  { formato: 'Food truck premium (cocina en directo, chef)', comensales: '80-150 pax', rango: '1.200€-2.000€', nota: 'Bodas grandes, catering gourmet' },
-  { formato: 'Varios food trucks / street food market', comensales: '150+ pax', rango: '2.000€-3.000€+', nota: 'Festivales, corporativo grande' },
-];
+/**
+ * Precio de un food truck, rehecho con el molde de revista (25 dic 2026).
+ * Todos los precios salen de Bodas.net y llevan enlace; se quitaron los rangos sin fuente.
+ */
+const RUTA = '/blog/cuanto-cuesta-un-food-truck-para-evento';
+const FICHAS = 'https://www.bodas.net/food-truck-y-mesas-dulces';
+const medir = (que: string) => void logEvent('cta_click', RUTA, `blog_foodtruck ${que}`);
 
-const CITIES = [
-  { ciudad: 'Madrid', rango: '350€-1.500€', note: 'Mayor oferta, food trucks tematizados y con imagen de marca' },
-  { ciudad: 'Barcelona', rango: '264€-1.683€', note: 'Precio medio en bodas: 799€ (mesas dulces y food truck)' },
-  { ciudad: 'Valencia', rango: '300€-1.200€', note: 'Mercado en crecimiento, buena oferta de street food mediterránea' },
-  { ciudad: 'Sevilla', rango: '250€-1.000€', note: 'Precios más ajustados que en capitales grandes' },
-  { ciudad: 'Bilbao / País Vasco', rango: '300€-1.300€', note: 'Fuerte cultura gastronómica, propuestas de autor' },
-  { ciudad: 'Málaga / Costa del Sol', rango: '300€-1.400€', note: 'Temporada alta junio-septiembre, bodas en fincas' },
+type Camino = 'busco' | 'soy';
+
+const PUBLICADOS = [
+  { nombre: 'Glotón', que: 'Hamburguesas smash', zona: 'Barcelona', desde: '650 €', invitados: '25 a 600', href: `${FICHAS}/gloton--e254937` },
+  { nombre: 'Delicias y Sueños', que: 'Caravana y catering', zona: 'Madrid', desde: '400 €', invitados: 'No lo indica', href: `${FICHAS}/delicias-y-suenos-catering--e85112` },
+  { nombre: 'AristoTrucks', que: 'Food truck', zona: 'Madrid', desde: '300 €', invitados: '50 a 600', href: `${FICHAS}/aristotrucks--e274015` },
+  { nombre: 'La Canalla', que: 'Food truck', zona: 'Málaga', desde: '300 €', invitados: 'No lo indica', href: `${FICHAS}/la-canalla-foodtruck--e77723` },
+  { nombre: 'Eventos con Sabor', que: 'Food truck', zona: 'Madrid', desde: '250 €', invitados: '50 a 800', href: `${FICHAS}/eventos-con-sabor--e282193` },
 ];
 
 const FAQ = [
-  { q: '¿El food truck cobra por hora o por evento?', a: 'A diferencia de otros proveedores de eventos, el food truck casi nunca se cobra por hora. Lo habitual es un precio cerrado por servicio (que incluye un número de horas ya pactado, normalmente 3-4h) o un precio por persona/menú. Pregunta siempre qué incluye antes de comparar presupuestos.' },
-  { q: '¿Qué incluye el precio del food truck?', a: 'El precio base suele incluir el vehículo, el personal de cocina y el menú pactado. El desplazamiento (150€-200€ aprox.) casi siempre va aparte si el evento está a más de 30-40 km de la base del food truck. Confirma también si incluye vajilla, menaje o barra de bebidas.' },
-  { q: '¿Necesito permiso municipal para un food truck en mi boda?', a: 'Si el evento es en un espacio privado (finca, jardín particular, salón), normalmente no hace falta permiso municipal específico. El food truck sí debe tener en regla su documentación sanitaria y el seguro de responsabilidad civil, algo que puedes pedir ver antes de contratar.' },
-  { q: '¿Cuánto cuesta un food truck para una boda de 100 invitados?', a: 'Para 100 invitados, con un menú de 2-3 opciones, el rango habitual está entre 600€ y 1.200€, más el desplazamiento si aplica. Si el menú es más elaborado (cocina en directo, producto premium), puede subir hasta 2.000€.' },
-  { q: '¿Cuánto cuesta un food truck para un evento de empresa?', a: 'Los eventos corporativos suelen tener presupuesto por persona (15€-40€/pax según el menú) más un coste fijo de montaje. Para 50-80 asistentes, el total habitual ronda entre 800€ y 1.500€.' },
-  { q: '¿Es más barato un food truck que un catering tradicional?', a: 'Depende del formato. Para eventos de menos de 100 personas, el food truck suele salir más económico que un catering con servicio de sala completo. Para banquetes sentados grandes, el catering tradicional puede ajustar mejor el precio por persona.' },
-  { q: '¿Puedo contratar varios food trucks para el mismo evento?', a: 'Sí, es habitual en festivales, bodas grandes o eventos corporativos con más de 150 asistentes montar un "street food market" con 2-4 food trucks de propuestas distintas (salado, dulce, bebidas). El coste conjunto suele ir desde 2.000€.' },
+  { q: '¿Cuánto cuesta un food truck para un evento?', a: 'En bodas, la media que publica Bodas.net es de 789 € en Madrid, 799 € en Barcelona, 820 € en Sevilla y 595 € en Valencia, contando food trucks y mesas dulces. Los precios de partida de los food trucks consultados van de 250 a 650 €. El final depende del menú, los invitados, las horas y el desplazamiento.' },
+  { q: '¿Cuánto cuesta un food truck para una boda de 100 invitados?', a: 'No hay una tarifa única. Como referencia, Glotón, un food truck de hamburguesas de Barcelona, parte de 650 € y trabaja de 25 a 600 invitados. Ese «desde» no es el precio para 100 personas: pide un presupuesto cerrado con tu número de invitados y tu menú.' },
+  { q: '¿El food truck cobra por hora o por evento?', a: 'Lo habitual es un precio cerrado por servicio o un precio por persona. Las horas de más pueden ir aparte: Eventos con Sabor, por ejemplo, publica 30 € por hora extra. Pregunta cuántas horas entran antes de comparar.' },
+  { q: '¿El desplazamiento está incluido?', a: 'Depende de cada food truck y de la distancia. Delicias y Sueños publica un transporte desde 50 € y Rousse52 cobra 350 € fuera de Barcelona, Tarragona y Gerona. Pide que aparezca en el presupuesto.' },
+  { q: '¿Hace falta permiso para poner un food truck en mi evento?', a: 'Si es en la calle o en un espacio público, pregunta al ayuntamiento, porque cada municipio pone sus normas. En una finca o un jardín privado, confirma con el dueño que deja entrar el vehículo. En los dos casos, pide al food truck su registro sanitario y su seguro de responsabilidad civil.' },
+  { q: '¿Un food truck o varios?', a: 'Con muchos invitados comiendo a la vez, dos food trucks reparten la cola y dan variedad. Si solo contratas uno, pregúntale cuántas raciones saca por hora.' },
 ];
 
-const PUBLICADOS = [
-  { nombre: 'Eventos con Sabor', href: 'https://www.bodas.net/food-truck-y-mesas-dulces/eventos-con-sabor--e282193', zona: 'Madrid', desde: '250 €', invitados: '50 a 800', extras: 'Hora extra: 30 €. Cargo de desplazamiento fuera de la Comunidad de Madrid, sin importe publicado' },
-  { nombre: 'AristoTrucks', href: 'https://www.bodas.net/food-truck-y-mesas-dulces/aristotrucks--e274015', zona: 'Madrid', desde: '300 €', invitados: '50 a 600', extras: 'Desplazamiento y horas extra a convenir con el cliente' },
-  { nombre: 'Delicias y Sueños Catering', href: 'https://www.bodas.net/food-truck-y-mesas-dulces/delicias-y-suenos-catering--e85112', zona: 'Pedrezuela, Madrid', desde: '400 €', invitados: 'No indicado', extras: 'Transporte de la caravana desde 50 €. 50 % al reservar y 50 % una semana antes. Antelación mínima de 15 días' },
-  { nombre: 'Chik Plant Based', href: 'https://www.bodas.net/bodas/proveedores/food-truck-y-mesas-dulces/barcelona/terrassa', zona: 'Terrassa, Barcelona', desde: '500 €', invitados: '50', extras: 'No publica' },
-  { nombre: 'Jappi Foods', href: 'https://www.bodas.net/bodas/proveedores/food-truck-y-mesas-dulces/barcelona/terrassa', zona: 'Terrassa, Barcelona', desde: '250 €', invitados: '20 a 5.000', extras: 'No publica' },
-  { nombre: 'Arte en Lonchas', href: 'https://www.bodas.net/bodas/proveedores/food-truck-y-mesas-dulces/barcelona/terrassa', zona: 'Terrassa, Barcelona', desde: '120 €', invitados: '20 a 500', extras: 'No publica' },
+const INDICE: { id: string; label: string; camino?: Camino }[] = [
+  { id: 'plancha', label: 'Dales la vuelta' },
+  { id: 'precio', label: 'El precio, en una cifra' },
+  { id: 'ciudades', label: 'Por provincias' },
+  { id: 'tarifas', label: 'Cinco tarifas publicadas' },
+  { id: 'elegir', label: 'Qué preguntar antes', camino: 'busco' },
+  { id: 'soy', label: 'Si tienes un food truck', camino: 'soy' },
+  { id: 'preguntas', label: 'Preguntas frecuentes' },
 ];
+
+const enlace = 'underline underline-offset-4';
 
 export default function BlogFoodTruckPrecio() {
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: '¿Cuánto cuesta un food truck para tu evento? Precios 2026',
-    description: 'Guía completa de precios de food trucks para bodas y eventos en España: por formato, por persona y por ciudad. Qué incluye el precio y qué va aparte.',
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-09-24',
-    dateModified: '2026-10-27',
-    url: 'https://xpeak.es/blog/cuanto-cuesta-un-food-truck-para-evento',
-    mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/cuanto-cuesta-un-food-truck-para-evento' },
+  const [camino, setCamino] = useState<Camino>('busco');
+
+  useEffect(() => {
+    if (window.location.hash === '#soy') setCamino('soy');
+  }, []);
+
+  const irA = (id: string, c?: Camino) => {
+    if (c) setCamino(c);
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }));
   };
 
+  const url = `https://xpeak.es${RUTA}`;
+  const foto = 'https://xpeak.es/images/blog/foodtruck/portada.jpg';
+  const titulo = '¿Cuánto cuesta un food truck para tu evento? Precios 2026';
+  const descripcion = 'Cuánto cuesta un food truck para una boda o un evento: 789 € de media en Madrid y 595 € en Valencia. Precios con su fuente y qué se paga aparte.';
+  const structuredData = {
+    '@context': 'https://schema.org', '@type': 'Article', headline: titulo, description: descripcion, image: foto,
+    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
+    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
+    datePublished: '2026-09-24', dateModified: '2026-12-25', url, mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  };
   const breadcrumb = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
       { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: '¿Cuánto cuesta un food truck para tu evento? Precios 2026', item: 'https://xpeak.es/blog/cuanto-cuesta-un-food-truck-para-evento' },
+      { '@type': 'ListItem', position: 3, name: titulo, item: url },
     ],
   };
-
   const faqStructured = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ.map(f => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   };
+
+  const indice = (
+    <nav aria-label="Índice del artículo" className="my-10 lg:my-0 py-1 pl-5" style={{ borderLeft: '4px solid #EA580C' }}>
+      <p className="text-xs font-black uppercase tracking-widest mb-3" style={{ color: '#C2410C' }}>En este artículo</p>
+      <ul className="space-y-2.5">
+        {INDICE.map(i => (
+          <li key={i.id}>
+            <a href={`#${i.id}`} onClick={e => { e.preventDefault(); irA(i.id, i.camino); }} className="text-base lg:text-sm font-bold hover:underline underline-offset-4" style={{ color: '#161412' }}>{i.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
 
   return (
     <>
       <Helmet>
-        <title>¿Cuánto Cuesta un Food Truck? Precio Real 350€-2.000€ (2026) | XPEAK</title>
-        <meta name="description" content="Un food truck para boda o evento cuesta entre 350€ y 2.000€ según formato y comensales (15€-70€/persona). Tabla de precios reales 2026, por formato y por ciudad." />
-        <meta name="keywords" content="cuánto cuesta un food truck, precio food truck boda, food truck eventos España, food truck precio por persona, contratar food truck 2026" />
-        <link rel="canonical" href="https://xpeak.es/blog/cuanto-cuesta-un-food-truck-para-evento" />
-        <meta property="og:title" content="¿Cuánto Cuesta un Food Truck? Precio Real 350€-2.000€ (2026)" />
-        <meta property="og:description" content="Un food truck para boda o evento cuesta entre 350€ y 2.000€. Tabla de precios reales 2026, por formato y por ciudad." />
-        <meta property="og:url" content="https://xpeak.es/blog/cuanto-cuesta-un-food-truck-para-evento" />
+        <title>¿Cuánto cuesta un food truck para un evento? Precios 2026 | XPEAK</title>
+        <meta name="description" content={descripcion} />
+        <link rel="canonical" href={url} />
+        <meta property="og:title" content={titulo} />
+        <meta property="og:description" content={descripcion} />
+        <meta property="og:url" content={url} />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
+        <meta property="og:image" content={foto} />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="¿Cuánto Cuesta un Food Truck? Precio Real 350€-2.000€ (2026)" />
-        <meta name="twitter:description" content="Un food truck para boda o evento cuesta entre 350€ y 2.000€. Tabla de precios reales 2026, por formato y por ciudad." />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
+        <meta name="twitter:image" content={foto} />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
         <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
       </Helmet>
 
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-
-        {/* Nav */}
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
+        <nav className="flex items-center justify-between px-4 sm:px-6 lg:px-8 py-4 max-w-7xl mx-auto">
           <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#D4AF37' }}>XPEAK</a>
-          <a href="/auth?mode=register"
-            className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
-            style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-            Unirse
-          </a>
+          <a href="/auth?mode=register&role=food-truck" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
+            style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Unirse</a>
         </nav>
+        <a href="/blog" className="block px-4 sm:px-6 lg:px-8 pb-2 max-w-7xl mx-auto text-xs" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
 
-        <a href="/blog" className="block px-4 sm:px-6 pb-2 max-w-5xl mx-auto text-xs" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-        <article className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-20 sm:pb-24">
-          <BlogTopCTA href="/contratar-catering" label="Ver proveedores →" articlePath="/blog/cuanto-cuesta-un-food-truck-para-evento" />
-
-          {/* Breadcrumb */}
-          <p className="text-xs mb-6 font-bold" style={{ color: '#666' }}>
-            <a href="/" className="hover:text-[#8A6D0F] transition-colors">XPEAK</a>
-            {' '}›{' '}
-            <a href="/contratar-catering" className="hover:text-[#8A6D0F] transition-colors">Contratar catering</a>
-            {' '}›{' '}
-            <span>Food truck: precios 2026</span>
-          </p>
-
-          {/* Cabecera */}
-          <div className="flex items-center gap-2 mb-4">
-            <TrendingUp size={14} style={{ color: '#D4AF37' }} />
-            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#D4AF37' }}>Blog · Guía de precios</span>
+        <header className="grid lg:grid-cols-2" style={{ background: '#FFD84D' }}>
+          <div className="flex flex-col justify-center px-5 sm:px-10 py-10 lg:py-8 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+            <p className="text-xs font-bold mb-5" style={{ color: '#161412' }}>
+              <a href="/">XPEAK</a> › <a href="/contratar-food-truck">Contratar food truck</a> › <span>Precios 2026</span>
+            </p>
+            <h1 className="text-3xl sm:text-4xl xl:text-5xl font-black tracking-tight leading-[1.1] mb-5" style={{ color: '#161412' }}>
+              ¿Cuánto cuesta un food truck para tu evento?
+            </h1>
+            <p className="text-lg sm:text-xl leading-snug mb-6 max-w-xl" style={{ color: '#161412' }}>
+              La cocina llega sobre ruedas, huele desde la entrada y todo el mundo acaba en la cola. Aquí tienes lo que se paga y lo que casi nadie pregunta.
+            </p>
+            <p className="text-sm font-bold" style={{ color: '#161412' }}>Por Daniel, fundador de XPEAK · 25 de diciembre de 2026 · 5 min</p>
           </div>
-          <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            ¿Cuánto cuesta un food truck para tu evento? Precios 2026
-          </h1>
-          <p className="text-sm mb-8" style={{ color: '#555' }}>
-            XPEAK · Actualizado el 27 de octubre de 2026 · 6 min de lectura
-          </p>
+          <img src="/images/blog/foodtruck/portada.jpg" alt="Una cocinera atiende a la gente desde la ventana de un food truck azul con bombillas" width={1600} height={1066}
+            className="w-full h-64 lg:h-full lg:min-h-[30rem] object-cover order-first lg:order-none" />
+        </header>
 
-          {/* Intro */}
-          <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
-            Cada vez más bodas, eventos de empresa y fiestas privadas cambian el banquete clásico por un food truck, pero la pregunta de siempre sigue sin respuesta clara en la mayoría de webs: <strong style={{ color: '#111' }}>¿cuánto cuesta realmente?</strong> A diferencia de otros proveedores, el food truck no suele cobrarse por hora, sino por servicio cerrado o por persona, y el rango va de 350€ para un evento pequeño hasta más de 2.000€ para menús elaborados. Esta guía desglosa esos números a partir de tarifas reales del sector.
-          </p>
+        <Plancha articlePath={RUTA} />
 
-          <BlogAnswerBox
-            question="¿Cuánto cuesta un food truck en España en 2026?"
-            answer="Un food truck para boda o evento cuesta entre 350€ y 2.000€ por servicio, o entre 15€ y 70€ por persona según el menú. El precio depende del número de comensales, el tipo de comida (básico o cocina en directo) y si hay que sumar desplazamiento. Para festivales o eventos grandes con varios food trucks, el presupuesto conjunto empieza en 2.000€."
-          />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
+          <article className="min-w-0 pt-12 pb-12">
+            <p className="text-xl leading-relaxed mb-10 first-letter:float-left first-letter:text-7xl first-letter:font-black first-letter:leading-[0.85] first-letter:mr-3 first-letter:mt-1 first-letter:text-[#EA580C]" style={{ color: '#222' }}>
+              Con un food truck no pagas solo la comida. Pagas una cocina que viaja, quien la lleva y un rato de plancha delante de tus invitados. Por eso <Subrayado>casi todos dan un precio «desde»</Subrayado>, y el final sale de cuatro cosas: el menú, la gente, las horas y los kilómetros.
+            </p>
 
-          {/* Precios publicados con fuente (27 oct 2026) */}
-          <h2 className="text-xl font-black mb-4">Precios publicados por food trucks, con su fuente</h2>
-          <p className="text-base mb-5 leading-relaxed" style={{ color: '#222' }}>
-            Estos son precios que cada empresa publica en su ficha de Bodas.net. Son precios «desde»: el presupuesto final cambia con el menú, los invitados, las horas y el desplazamiento.
-          </p>
-          <div className="overflow-x-auto mb-4 rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-            <table className="w-full text-xs">
-              <thead><tr style={{ background: 'rgba(37,99,235,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Empresa</th><th className="text-left px-4 py-3 font-bold">Zona</th><th className="text-left px-4 py-3 font-bold">Precio desde</th><th className="text-left px-4 py-3 font-bold">Invitados</th><th className="text-left px-4 py-3 font-bold">Extras que publican</th></tr></thead>
-              <tbody>
-                {PUBLICADOS.map((f, i) => (
-                  <tr key={f.nombre} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}>
-                    <td className="px-4 py-3 font-medium align-top"><a href={f.href} target="_blank" rel="noopener noreferrer nofollow" style={{ color: '#2563EB' }}>{f.nombre}</a></td>
-                    <td className="px-4 py-3 align-top">{f.zona}</td>
-                    <td className="px-4 py-3 font-bold align-top whitespace-nowrap">{f.desde}</td>
-                    <td className="px-4 py-3 align-top">{f.invitados}</td>
-                    <td className="px-4 py-3 align-top">{f.extras}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-xs mb-10 leading-relaxed" style={{ color: '#666' }}>
-            Datos de las fichas de Bodas.net revisados el 27 de octubre de 2026. Las fichas no indican si el precio lleva IVA. No son tarifas cerradas ni comparables uno a uno: cada empresa define distinto qué entra en el «desde».
-          </p>
-
-          {/* Tabla por formato */}
-          <h2 className="text-xl font-black mb-4">Precio de un food truck por formato</h2>
-          <p className="text-base mb-5 leading-relaxed" style={{ color: '#222' }}>
-            El factor que más influye en el precio es el tipo de menú y el número de comensales. Los rangos de esta tabla y de la de ciudades son orientativos y no tienen una fuente publicada; para precios con fuente mira la tabla de arriba:
-          </p>
-          <div className="overflow-x-auto mb-10 rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-            <table className="w-full text-xs min-w-[560px]">
-              <thead>
-                <tr style={{ background: 'rgba(0,0,0,0.04)' }}>
-                  {['Formato', 'Comensales', 'Precio', 'Típico en'].map(h => (
-                    <th key={h} className="px-2 sm:px-4 py-3 text-left font-bold uppercase tracking-wider whitespace-nowrap"
-                      style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {TABLE.map((row, i) => (
-                  <tr key={row.formato} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)' }}>
-                    <td className="px-2 sm:px-4 py-3 font-bold" style={{ borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.formato}</td>
-                    <td className="px-2 sm:px-4 py-3 whitespace-nowrap" style={{ color: '#444', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.comensales}</td>
-                    <td className="px-2 sm:px-4 py-3 font-black whitespace-nowrap" style={{ color: '#D4AF37', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.rango}</td>
-                    <td className="px-2 sm:px-4 py-3" style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.nota}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <BlogEmailCapture variant="presupuestos" intent="general" articlePath="/blog/cuanto-cuesta-un-food-truck-para-evento" />
-
-          {/* Por ciudad */}
-          <h2 className="text-xl font-black mb-4">Precio de un food truck por ciudad</h2>
-          <p className="text-base mb-5 leading-relaxed" style={{ color: '#222' }}>
-            La oferta y la demanda también varían según la ciudad. Las capitales con más bodas y eventos de empresa suelen tener más variedad de propuestas, pero también precios más altos en los formatos premium.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
-            {CITIES.map(c => (
-              <div key={c.ciudad} className="p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
-                <div className="flex items-center gap-2 mb-1">
-                  <MapPin size={12} style={{ color: '#D4AF37' }} />
-                  <span className="text-sm font-black">{c.ciudad}</span>
-                  <span className="ml-auto text-sm font-bold" style={{ color: '#D4AF37' }}>{c.rango}</span>
-                </div>
-                <p className="text-xs" style={{ color: '#333' }}>{c.note}</p>
-              </div>
-            ))}
-          </div>
-
-          <DJResourcesAffiliate role="catering" />
-
-          {/* Lo que no te dicen */}
-          <h2 className="text-xl font-black mb-4">Lo que no te dicen en otros artículos</h2>
-          <p className="text-base mb-4 leading-relaxed" style={{ color: '#222' }}>
-            El precio que ves anunciado en una web casi nunca es el precio final. Antes de comparar presupuestos, ten en cuenta:
-          </p>
-          <ul className="space-y-3 mb-8">
-            {[
-              { label: 'Desplazamiento aparte', text: 'Si el evento está a más de 30-40 km de la base del food truck, se suele sumar entre 150€ y 200€ de desplazamiento. Pregunta siempre si el presupuesto ya lo incluye.' },
-              { label: 'Precio por persona vs precio cerrado', text: 'Algunos food trucks cobran un precio fijo por el servicio (independiente de cuánta gente coma), otros cobran por persona o por ticket consumido. Compara presupuestos con el mismo criterio o no serán comparables.' },
-              { label: 'Documentación en regla', text: 'Cualquier food truck que opere en un evento debe tener seguro de responsabilidad civil y carné/registro sanitario. Pídelo antes de firmar, sobre todo si el evento es en vía pública y requiere permiso municipal.' },
-            ].map(item => (
-              <li key={item.label} className="flex gap-3">
-                <Star size={13} className="flex-shrink-0 mt-0.5" style={{ color: '#D4AF37' }} />
-                <div>
-                  <span className="text-xs font-bold">{item.label}: </span>
-                  <span className="text-xs" style={{ color: '#222' }}>{item.text}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          {/* Cómo ahorrar */}
-          <h2 className="text-xl font-black mb-4">¿Cómo conseguir el mejor precio?</h2>
-          <p className="text-base mb-4 leading-relaxed" style={{ color: '#222' }}>
-            Tres consejos prácticos para organizadores:
-          </p>
-          <ol className="space-y-3 mb-10">
-            {[
-              { n: '01', text: 'Pide siempre el precio "todo incluido": desplazamiento, personal, menaje y horas de servicio. Comparar solo el precio base lleva a sorpresas el día del evento.' },
-              { n: '02', text: 'Si el evento es grande (150+ invitados), valora contratar 2-3 food trucks distintos en vez de uno solo: reduce colas y suele salir mejor de precio por persona que un único proveedor sobrecargado.' },
-              { n: '03', text: 'Contrata con al menos 2-3 meses de antelación en temporada alta (mayo-septiembre). Los mejores food trucks de cada ciudad se reservan con mucha anticipación para bodas de fin de semana.' },
-            ].map(item => (
-              <li key={item.n} className="flex gap-3">
-                <span className="text-2xl font-black flex-shrink-0" style={{ color: 'rgba(212,175,55,0.2)', lineHeight: '1.1' }}>{item.n}</span>
-                <p className="text-base leading-relaxed pt-0.5" style={{ color: '#333' }}>{item.text}</p>
-              </li>
-            ))}
-          </ol>
-
-          {/* FAQs */}
-          <h2 className="text-xl font-black mb-5">Preguntas frecuentes sobre precios de food trucks</h2>
-          <div className="space-y-4 mb-12">
-            {FAQ.map(faq => (
-              <div key={faq.q} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
-                <p className="text-sm font-bold mb-2">{faq.q}</p>
-                <p className="text-base leading-relaxed" style={{ color: '#444' }}>{faq.a}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* CTA dual — Food truck + Organizador */}
-          <div className="rounded-2xl overflow-hidden mb-2" style={{ border: '1px solid rgba(212,175,55,0.2)' }}>
-            {/* CTA Food truck */}
-            <div className="p-8" style={{ background: 'linear-gradient(135deg,#0e0e14 0%,#181410 100%)', color: '#fff', borderBottom: '1px solid rgba(212,175,55,0.15)' }}>
-              <div className="flex items-center gap-2 mb-3">
-                <span className="text-[0.75rem] font-black uppercase tracking-widest px-2.5 py-1 rounded-full"
-                  style={{ background: 'rgba(212,175,55,0.12)', color: '#D4AF37', border: '1px solid rgba(212,175,55,0.25)' }}>
-                  ¿Tienes un food truck?
-                </span>
-              </div>
-              <h2 className="text-xl font-black mb-2 leading-snug">
-                Publica tu perfil y empieza a recibir solicitudes
-              </h2>
-              <p className="text-base mb-5 leading-relaxed" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                Da de alta tu food truck en XPEAK dentro de la categoría Catering. Perfil con precio público, zona de trabajo y contacto directo con quien organiza el evento, sin intermediarios.
-              </p>
-              <div className="flex flex-wrap gap-3 mb-5">
-                {['Tarifas públicas', 'Contratos automáticos'].map(f => (
-                  <span key={f} className="flex items-center gap-1.5 text-xs font-bold"
-                    style={{ color: 'rgba(212,175,55,0.8)' }}>
-                    <Star size={10} style={{ color: '#D4AF37' }} /> {f}
-                  </span>
-                ))}
-              </div>
-              <a href="/auth?mode=register&role=food-truck"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105 hover:shadow-lg"
-                style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-                <Zap size={15} /> Crear mi perfil
-              </a>
-            </div>
-
-            {/* CTA Organizador */}
-            <div className="p-6 flex flex-col sm:flex-row items-center justify-between gap-4"
-              style={{ background: 'rgba(0,0,0,0.02)' }}>
+            <div id="precio" className="sm:flex items-center gap-8 py-8 mb-12 scroll-mt-4" style={{ borderTop: '4px solid #161412', borderBottom: '4px solid #161412' }}>
+              <p className="text-7xl sm:text-8xl font-black tracking-tight leading-none whitespace-nowrap mb-4 sm:mb-0" style={{ color: '#DC2626' }}>789 €</p>
               <div>
-                <p className="text-sm font-black mb-0.5">¿Buscas food truck para tu evento?</p>
-                <p className="text-xs" style={{ color: '#333' }}>
-                  Directorio con tarifas públicas · Contacto directo sin intermediarios
-                </p>
+                <p className="text-sm font-black mb-1">¿Cuánto cuesta un food truck?</p>
+                <p className="text-lg leading-snug">Es <Subrayado>la media en una boda en Madrid</Subrayado>, según <a href="https://www.bodas.net/bodas/proveedores/food-truck-y-mesas-dulces/madrid" target="_blank" rel="noopener noreferrer nofollow" className={enlace}>Bodas.net</a>, que cuenta juntos food trucks y mesas dulces. El precio va de 191 a 1.766 €.</p>
               </div>
-              <a href="/contratar-food-truck"
-                className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-xs transition-all hover:scale-105"
-                style={{ background: 'rgba(212,175,55,0.1)', color: '#D4AF37', border: '1px solid rgba(212,175,55,0.25)', whiteSpace: 'nowrap' }}>
-                Ver food trucks disponibles →
+            </div>
+
+            <div className="lg:hidden">{indice}</div>
+
+            <GraficoProvincias />
+
+            <FotoAncha src="/images/blog/foodtruck/furgoneta.jpg" alt="Furgoneta Citroën HY convertida en food truck de hamburguesas junto a una playa" pie="Una Citroën HY, la furgoneta clásica de los food trucks, vendiendo hamburguesas junto al mar en Dinard (Francia)." />
+
+            <h2 id="tarifas" className="text-2xl sm:text-4xl font-black mt-14 mb-3 scroll-mt-4">Cinco tarifas publicadas</h2>
+            <p className="text-lg leading-relaxed mb-6" style={{ color: '#222' }}>Son precios de partida que cada empresa enseña en su ficha. <Subrayado>«Desde» no es lo que vas a pagar</Subrayado>: es donde empieza la conversación.</p>
+            <ul style={{ borderTop: '2px solid #161412' }}>
+              {PUBLICADOS.map(p => (
+                <li key={p.nombre} className="flex items-center justify-between gap-4 py-4" style={{ borderBottom: '1px solid #E7E2D6' }}>
+                  <div className="min-w-0">
+                    <a href={p.href} target="_blank" rel="noopener noreferrer nofollow" className="text-lg sm:text-xl font-black hover:underline underline-offset-4" style={{ color: '#161412' }}>{p.nombre}</a>
+                    <p className="text-sm sm:text-base" style={{ color: '#4b5563' }}>{p.que}, {p.zona} · Invitados: {p.invitados}</p>
+                  </div>
+                  <p className="text-right whitespace-nowrap"><span className="block text-xs font-bold" style={{ color: '#4b5563' }}>desde</span><span className="text-2xl sm:text-4xl font-black" style={{ color: '#C2410C' }}>{p.desde}</span></p>
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs mt-4" style={{ color: '#4b5563' }}>Fuente: fichas de cada empresa en Bodas.net, consultadas entre octubre y diciembre de 2026. No indican si el precio lleva IVA.</p>
+
+            <DatoCurioso titulo="Ojo con los kilómetros" color="#DC2626">
+              Traer el camión puede sumar 50 € o 350 €. Pregúntalo antes que el menú.
+            </DatoCurioso>
+            <p className="text-base leading-relaxed" style={{ color: '#222' }}>
+              <a href={`${FICHAS}/delicias-y-suenos-catering--e85112`} target="_blank" rel="noopener noreferrer nofollow" className={enlace}>Delicias y Sueños</a> publica un transporte desde 50 €. <a href={`${FICHAS}/rousse52--e238202`} target="_blank" rel="noopener noreferrer nofollow" className={enlace}>Rousse52</a> cobra 350 € si sale de Barcelona, Tarragona y Gerona. Y la hora extra también cuenta: <a href={`${FICHAS}/eventos-con-sabor--e282193`} target="_blank" rel="noopener noreferrer nofollow" className={enlace}>Eventos con Sabor</a> la pone a 30 €.
+            </p>
+          </article>
+          <aside className="hidden lg:block pt-12">
+            <div className="sticky top-20">{indice}</div>
+          </aside>
+        </div>
+
+        <TrucksXpeak alPulsar={medir} />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20">
+          <div className="grid lg:grid-cols-[1fr_1.4fr] gap-x-12 items-center">
+            <div>
+              <h2 className="text-2xl sm:text-4xl font-black mb-3">Hasta la alta cocina se sube a uno</h2>
+              <p className="text-lg leading-relaxed" style={{ color: '#222' }}>Dabiz Muñoz montó el suyo en un aparcamiento de Madrid. En este vídeo prueban todas sus hamburguesas.</p>
+            </div>
+            <VideoLigero id="rGBJRa1JXyo" titulo="Probamos todas las hamburguesas de GOXO, el nuevo foodtruck de Dabiz Muñoz en Madrid" canal="Two On Trip" alVer={() => medir('video goxo')} />
+          </div>
+
+          <h2 className="text-3xl sm:text-4xl font-black mt-12 mb-4">¿Y tú quién eres?</h2>
+          <div className="flex gap-5 sm:gap-10 mb-8" role="tablist" style={{ borderBottom: '2px solid #E7E2D6' }}>
+            {([
+              { id: 'busco', titulo: 'Busco food truck', Icon: Search, color: '#2563EB' },
+              { id: 'soy', titulo: 'Tengo uno', Icon: Truck, color: '#047857' },
+            ] as const).map(({ id, titulo: t, Icon, color }) => (
+              <button key={id} type="button" role="tab" aria-selected={camino === id} aria-controls={`camino-${id}`}
+                onClick={() => { setCamino(id); medir(`camino ${id}`); }} className="flex items-center gap-2 pb-3 -mb-[2px] text-lg sm:text-2xl font-black whitespace-nowrap"
+                style={{ color: camino === id ? color : '#6B7280', borderBottom: `6px solid ${camino === id ? color : 'transparent'}` }}>
+                <Icon size={24} /> {t}
+              </button>
+            ))}
+          </div>
+
+          {/* Los dos caminos van siempre en el HTML (Google los lee); solo se oculta uno. */}
+          <div id="camino-busco" role="tabpanel" hidden={camino !== 'busco'}>
+            <h2 id="elegir" className="text-2xl sm:text-3xl font-black mb-6 scroll-mt-4">Cinco preguntas antes de decir que sí</h2>
+            <ol className="grid sm:grid-cols-2 gap-x-12 gap-y-7 mb-8">
+              {[
+                ['¿Cuántas raciones sacáis por hora?', 'Es la pregunta que decide la cola. Si no llegan, mejor dos food trucks que uno agobiado.'],
+                ['¿Qué entra en ese precio?', 'Horas, personal, platos, servilletas, bebida y transporte. Todo por escrito.'],
+                ['¿Cabe y puede entrar?', 'Mide el camino y la puerta de la finca. Pregunta también qué suelo necesita.'],
+                ['¿Necesitáis enchufe?', 'Unos traen generador y otros piden una toma. Que lo hable con el sitio antes del día.'],
+                ['¿Me enseñáis los papeles?', 'Registro sanitario y seguro de responsabilidad civil. Quien trabaja bien los enseña sin problema.'],
+              ].map(([q, a], i) => (
+                <li key={q} className="flex gap-4">
+                  <span className="text-5xl font-black leading-none" style={{ color: '#2563EB' }}>{i + 1}</span>
+                  <div>
+                    <p className="text-xl font-black leading-tight mb-1">{q}</p>
+                    <p className="text-base leading-relaxed" style={{ color: '#374151' }}>{a}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="text-base leading-relaxed" style={{ color: '#222' }}>¿Dudas entre food truck y catering? Mira <a href="/blog/catering-para-eventos-de-empresa" className={enlace}>cómo funciona el catering de empresa</a> o <a href="/blog/cuanto-cuesta-una-boda-en-espana" className={enlace}>cuánto cuesta una boda entera</a>.</p>
+            <div className="rounded-3xl p-8 my-10 text-center" style={{ background: '#2563EB', color: '#fff' }}>
+              <p className="text-2xl sm:text-3xl font-black mb-1">¿Ya tienes fecha?</p>
+              <p className="text-base mb-5">Mira los food trucks de XPEAK y cuéntales tu evento.</p>
+              <a href="/contratar-food-truck" onClick={() => medir('busco')} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-base" style={{ background: '#fff', color: '#1D4ED8' }}>
+                <Zap size={17} /> Ver food trucks
               </a>
             </div>
           </div>
 
-          <div className="mt-12">
-            <h2 className="text-lg font-black mb-5" style={{ color: '#111' }}>Artículos relacionados</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {[
-                { href: '/blog/catering-para-eventos-de-empresa', tag: 'Catering', title: 'Catering para eventos de empresa 2026', desc: 'Formatos, precios por persona y cómo elegir el servicio correcto.' },
-                { href: '/blog/cuanto-cuesta-una-boda-en-espana', tag: 'Bodas', title: '¿Cuánto cuesta una boda en España en 2026?', desc: 'Presupuesto completo por partida: catering, música, fotos y más.' },
-                { href: '/blog/cuanto-cobra-un-dj-en-espana', tag: 'Música', title: '¿Cuánto cobra un DJ en España? Precios 2026', desc: 'Tarifas reales por tipo de evento, duración y ciudad.' },
-              ].map(p => (
-                <a key={p.href} href={p.href}
-                  className="block p-5 rounded-2xl transition-all hover:scale-[1.02]"
-                  style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.08)' }}>
-                  <span className="inline-block text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded mb-2"
-                    style={{ background: 'rgba(212,175,55,0.1)', color: '#D4AF37', border: '1px solid rgba(212,175,55,0.18)' }}>{p.tag}</span>
-                  <p className="text-sm font-black leading-snug mb-1">{p.title}</p>
-                  <p className="text-base leading-relaxed" style={{ color: '#333' }}>{p.desc}</p>
-                </a>
-              ))}
+          <div id="camino-soy" role="tabpanel" hidden={camino !== 'soy'}>
+            <h2 id="soy" className="text-2xl sm:text-3xl font-black mb-3 scroll-mt-4">Que tu ficha conteste antes de que llamen</h2>
+            <p className="text-lg leading-relaxed mb-4" style={{ color: '#222' }}>
+              Quien organiza compara varios a la vez. <Subrayado>Pon tu «desde», para cuánta gente cocinas y hasta dónde vas</Subrayado>, y te escribirá quien de verdad encaja contigo.
+            </p>
+            <p className="text-lg leading-relaxed" style={{ color: '#222' }}>
+              Sigue por aquí: <a href="/blog/como-conseguir-eventos-food-truck" className={enlace}>cómo conseguir eventos con tu food truck</a> y <a href="/blog/donde-publicar-food-truck-eventos" className={enlace}>dónde publicarlo</a>.
+            </p>
+            <DatoCurioso titulo="Truco" color="#047857">Una foto con la ventana abierta y gente delante cuenta más que diez del camión aparcado.</DatoCurioso>
+            <div className="rounded-3xl p-8 my-10 text-center" style={{ background: '#047857', color: '#fff' }}>
+              <p className="text-2xl sm:text-3xl font-black mb-1">Pon tu food truck en XPEAK</p>
+              <p className="text-base mb-5">Con tus fotos, tu carta y tu zona.</p>
+              <a href="/auth?mode=register&role=food-truck" onClick={() => medir('soy')} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-base" style={{ background: '#fff', color: '#047857' }}>
+                <Zap size={17} /> Crear mi perfil
+              </a>
             </div>
           </div>
+
+          <FotoAncha src="/images/blog/foodtruck/navidad.jpg" alt="Food truck rojo decorado de Navidad sobre una alfombra roja, visto desde arriba" pie="También en Navidad: un food truck en San Sebastián de los Reyes (Madrid), en diciembre de 2024." />
+
+          <h2 id="preguntas" className="text-2xl sm:text-3xl font-black mb-4 mt-10 scroll-mt-4">Preguntas frecuentes</h2>
+          <div className="mb-8" style={{ borderTop: '1px solid #E7E2D6' }}>
+            {FAQ.map(f => (
+              <details key={f.q} className="py-4" style={{ borderBottom: '1px solid #E7E2D6' }}>
+                <summary className="text-lg font-bold cursor-pointer">{f.q}</summary>
+                <p className="text-base leading-relaxed mt-2 max-w-4xl" style={{ color: '#374151' }}>{f.a}</p>
+              </details>
+            ))}
+          </div>
+
+          <p className="text-xs mt-6 leading-relaxed" style={{ color: '#4b5563' }}>
+            Fotos de Wikimedia Commons, redimensionadas: <a href="https://commons.wikimedia.org/wiki/File:2022_-_Food_Summit_PO1_5628_(52472315136).jpg" target="_blank" rel="noopener" className="underline">portada</a>, Piaras Ó Mídheach / Web Summit (CC BY 2.0); <a href="https://commons.wikimedia.org/wiki/File:Citroen-HY-FoodTruck-Dinard-Plage-du-Prieure-byRundvald.jpg" target="_blank" rel="noopener" className="underline">Citroën HY</a>, Rundvald (CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:M-the-style-outlets-san-sebastian-de-los-reyes-diciembre-2024-i.jpg" target="_blank" rel="noopener" className="underline">Navidad</a>, MottaW (CC BY 4.0). Las de los food trucks de XPEAK son de cada uno de ellos.
+          </p>
           <BlogAuthor />
           <BlogShare />
-          <DJResourcesAffiliate role="catering" />
-        </article>
-        <BlogRelatedPosts currentSlug='/blog/cuanto-cuesta-un-food-truck-para-evento' tag='Catering' />
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><BlogRelatedPosts currentSlug={RUTA} tag="Catering" /></div>
         <FooterPublic />
       </div>
     </>

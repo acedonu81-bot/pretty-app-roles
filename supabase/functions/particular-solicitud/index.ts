@@ -3,8 +3,10 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { ocultarContacto } from '../_shared/ocultarContacto.ts';
 import { comprobarEmail } from '../_shared/comprobarEmail.ts';
 import { leerEstilos, nivelEstilo, VARIADA } from '../_shared/musicaSolicitud.ts';
-import { claveLugar,elegirDestinatarios, esDeLaZona, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, type Coords } from '../_shared/repartoCercania.ts';
+import { coordenadas } from '../_shared/coordenadas.ts';
+import { claveLugar,elegirDestinatarios, esDeLaZona, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, visibleEnDirectorio } from '../_shared/repartoCercania.ts';
 import { firmarAcceso, firmarRespuesta } from '../_shared/accesoParticular.ts';
+import { cuentaParticular, datosCuenta } from '../_shared/cuentaParticular.ts';
 import { MAX_ACTIVOS, MAX_SIN_CONFIRMAR, MAX_SUPLENTES, VENTAJA_PREMIUM_MS, planReparto } from '../_shared/repartoEscalonado.ts';
 
 const cors = {
@@ -79,6 +81,7 @@ type Perfil = {
   city_ref: string | null; is_seed: boolean | null; is_seed_profile: boolean | null; viaja_fuera?: boolean | null;
   genres?: string[] | null;
   subscription_tier?: string | null;
+  is_public?: boolean | null;
 };
 
 type Datos = {
@@ -152,36 +155,6 @@ async function leerToken(t: string): Promise<Datos | null> {
     const d = JSON.parse(new TextDecoder().decode(datos)) as Datos;
     return Date.now() - d.iat > CADUCA_MS ? null : d;
   } catch { return null; }
-}
-
-// Coordenadas por clave de lugar (tabla geo_lugares). Si el lugar del evento no
-// está, se busca una vez en OpenStreetMap (solo el nombre del sitio, nada del
-// cliente) y se guarda, también si no existe (lat NULL) para no repetir.
-// deno-lint-ignore no-explicit-any
-async function coordenadas(admin: any, lugares: (string | null)[]): Promise<Map<string, Coords>> {
-  const claves = [...new Set(lugares.map(claveLugar).filter(c => c.length >= 3))];
-  const out = new Map<string, Coords>();
-  if (!claves.length) return out;
-  const { data } = await admin.from('geo_lugares').select('clave, lat, lng').in('clave', claves);
-  const vistas = new Set<string>();
-  for (const r of (data ?? []) as { clave: string; lat: number | null; lng: number | null }[]) {
-    vistas.add(r.clave);
-    if (r.lat !== null && r.lng !== null) out.set(r.clave, { lat: r.lat, lng: r.lng });
-  }
-  const evento = claveLugar(lugares[0]);
-  if (evento.length >= 3 && !vistas.has(evento)) {
-    try {
-      const url = 'https://nominatim.openstreetmap.org/search?' + new URLSearchParams({ q: `${evento}, España`, format: 'json', limit: '1', countrycodes: 'es' });
-      const r = await fetch(url, { headers: { 'User-Agent': 'xpeak-reparto/1.0' }, signal: AbortSignal.timeout(4000) });
-      const j = r.ok ? await r.json() as { lat: string; lon: string }[] : null;
-      if (j) {
-        const c = j[0] ? { lat: Number(j[0].lat), lng: Number(j[0].lon) } : null;
-        await admin.from('geo_lugares').upsert({ clave: evento, lat: c?.lat ?? null, lng: c?.lng ?? null });
-        if (c) out.set(evento, c);
-      }
-    } catch (e) { console.warn('[particular-solicitud] sin coordenadas de', evento, e); }
-  }
-  return out;
 }
 
 // Teclazos, repeticiones o palabras de prueba (mismo criterio que src/lib/solicitudCompleta.ts).
@@ -350,10 +323,7 @@ serve(async (req) => {
 // "no es nueva": se pide confirmar, como antes.
 // deno-lint-ignore no-explicit-any
 async function esCorreoNuevo(admin: any, d: Datos): Promise<boolean> {
-  const { data } = await admin.auth.admin.createUser({
-    email: d.email, email_confirm: true,
-    user_metadata: { display_name: d.name, particular: 'true', role: 'pending' },
-  });
+  const { data } = await admin.auth.admin.createUser(datosCuenta(d));
   return !!data?.user;
 }
 
@@ -427,60 +397,14 @@ async function avisarSinPrioridad(admin: any, uid: string, servicio: string, lug
   } catch (e) { console.warn('[particular-solicitud] aviso de prioridad', uid, e); }
 }
 
-// Cuenta del particular, confirmada y sin contraseña. Como ya ha demostrado
-// que el email es suyo (pulsó el enlace), si ya tenía cuenta se usa esa.
-// null = no se pudo crear (error 500 para quien llama).
-// deno-lint-ignore no-explicit-any
-async function cuentaParticular(admin: any, d: Datos): Promise<{ userId: string | null; telefono: string | null } | null> {
-  let userId: string | null = null;
-  const creado = await admin.auth.admin.createUser({
-    email: d.email, email_confirm: true,
-    user_metadata: { display_name: d.name, particular: 'true', role: 'pending' },
-  });
-  if (creado.data?.user) userId = creado.data.user.id;
-  else if (/already|registered|exists/i.test(creado.error?.message ?? '')) {
-    const { data: link } = await admin.auth.admin.generateLink({ type: 'magiclink', email: d.email });
-    userId = link?.user?.id ?? null;
-  } else {
-    console.error('[particular-solicitud] createUser:', creado.error);
-    return null;
-  }
-  // Teléfono opcional: se guarda en la tabla privada (solo lo lee el dueño y el admin) y
-  // solo si esa cuenta no tenía ya uno. Un fallo aquí nunca debe tumbar la solicitud.
-  const telefono = d.telefono ? await descifrar(d.telefono) : null;
-  // Pidió que se le conteste por WhatsApp (16 dic 2026): lo que diga el profesional le llega
-  // por ahí (send-push → enviarWhatsApp). Elegirlo en el formulario es su consentimiento.
-  if (userId && telefono && d.canal === 'whatsapp') {
-    try {
-      // Nunca se pisa un WhatsApp ya guardado ni se toca una cuenta de profesional: el formulario
-      // lo puede mandar cualquiera con el correo de otro. Solo cuentas de particular sin número.
-      const [{ data: perfil }, { data: previo }] = await Promise.all([
-        admin.from('profiles').select('role').eq('user_id', userId).maybeSingle(),
-        admin.from('alert_preferences').select('whatsapp_phone').eq('user_id', userId).maybeSingle(),
-      ]);
-      if ((perfil?.role === 'pending' || perfil?.role === 'particular') && !previo?.whatsapp_phone) {
-        await admin.from('alert_preferences').upsert(
-          { user_id: userId, whatsapp_phone: telefono, whatsapp_activo: true, whatsapp_optin_at: new Date().toISOString() },
-          { onConflict: 'user_id' });
-      }
-    } catch (e) { console.warn('[particular-solicitud] opt-in WhatsApp no guardado', e); }
-  }
-  if (userId && telefono) {
-    try {
-      const { data: previo } = await admin.from('profile_private_data').select('phone').eq('user_id', userId).maybeSingle();
-      if (!previo?.phone) await admin.from('profile_private_data').upsert({ user_id: userId, phone: telefono }, { onConflict: 'user_id' });
-    } catch (e) { console.warn('[particular-solicitud] teléfono no guardado', e); }
-  }
-  return { userId, telefono };
-}
-
 // deno-lint-ignore no-explicit-any
 async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Response> {
   const { name, email, eventType, service, date, location, budget, message } = d;
 
-  const cuenta = await cuentaParticular(admin, d);
+  const telefono = d.telefono ? await descifrar(d.telefono) : null;
+  const cuenta = await cuentaParticular(admin, d, telefono, !sinConfirmar);
   if (!cuenta) return json({ error: 'No se pudo registrar la solicitud' }, 500);
-  const { userId, telefono } = cuenta;
+  const { userId } = cuenta;
   // Profesionales del oficio.
   const roles = ROLES_POR_SERVICIO[service] ?? [];
   let destinatarios: { user_id: string; display_name: string; role: string }[] = [];
@@ -496,13 +420,13 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
   const escalonado = await interruptor(admin, 'reparto_premium_relevo');
   if (roles.length && userId) {
     const { data: perfiles } = await admin.from('profiles')
-      .select('user_id, display_name, role, roles, zone, region, city_ref, is_seed, is_seed_profile, genres, subscription_tier, viaja_fuera')
+      .select('user_id, display_name, role, roles, zone, region, city_ref, is_seed, is_seed_profile, genres, subscription_tier, viaja_fuera, is_public')
       .eq('validation_status', 'approved')
       // Oficio principal o cualquiera de su lista (antes solo el principal, 3 dic 2026).
       .or(filtroOficios(roles));
     const vistos = new Set<string>();
     const todos = ((perfiles ?? []) as Perfil[]).filter(p => {
-      if (p.is_seed || p.is_seed_profile || vistos.has(p.user_id)) return false;
+      if (p.is_seed || p.is_seed_profile || !visibleEnDirectorio(p) || vistos.has(p.user_id)) return false;
       vistos.add(p.user_id);
       return true;
     });
@@ -673,7 +597,7 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
   for (const uid of sinPrioridad) envios.push(avisarSinPrioridad(admin, uid, service, location, recibida.has(uid)));
   await Promise.all(envios);
 
-  return json({ ok: true, enviadas: destinatarios.length, manual: destinatarios.length === 0, servicio: service, acceso: sinConfirmar ? null : await accesoMensajes(admin, userId) });
+  return json({ ok: true, enviadas: destinatarios.length, manual: destinatarios.length === 0, servicio: service, clave_anulada: cuenta.claveAnulada, acceso: sinConfirmar ? null : await accesoMensajes(admin, userId) });
 }
 
 // ── Solicitud directa a UN profesional (10 dic 2026) ─────────────────────────
@@ -727,14 +651,15 @@ async function enviarDirecta(admin: any, d: Datos, sinConfirmar = false): Promis
   // Se vuelve a mirar: en las 48 h del enlace el perfil puede haber cambiado.
   const pro = await profesionalDirecto(admin, d.profesional ?? '');
   if (!pro) return json({ error: 'Este profesional ya no puede recibir solicitudes. Pide presupuesto a otros en xpeak.es/directorio' }, 400);
-  const cuenta = await cuentaParticular(admin, d);
+  const telefono = d.telefono ? await descifrar(d.telefono) : null;
+  const cuenta = await cuentaParticular(admin, d, telefono, !sinConfirmar);
   if (!cuenta?.userId) return json({ error: 'No se pudo registrar la solicitud' }, 500);
-  const { userId, telefono } = cuenta;
+  const { userId } = cuenta;
   if (userId === pro.user_id) return json({ error: 'Este perfil es tuyo' }, 400);
 
   const alChat = `/dashboard?view=messages&con=${pro.user_id}&nombre=${encodeURIComponent(pro.display_name)}`;
   const respuesta = async (ya: boolean) => json({
-    ok: true, ya, enviadas: 1, servicio: d.service, profesional: pro.display_name,
+    ok: true, ya, enviadas: 1, servicio: d.service, profesional: pro.display_name, clave_anulada: cuenta.claveAnulada,
     acceso: sinConfirmar ? null : await accesoMensajes(admin, userId, alChat),
   });
 

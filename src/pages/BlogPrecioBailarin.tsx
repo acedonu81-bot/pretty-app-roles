@@ -83,7 +83,7 @@ export default function BlogPrecioBailarin() {
             <section>
               <h2 className="text-lg font-black mb-3">Por qué contratar bailarín o instructor en XPEAK</h2>
               <p className="text-base leading-relaxed mb-3" style={{ color: '#222' }}>
-                Para eventos con fecha urgente, el <strong style={{ color: '#111' }}>Flash Booking</strong> conecta con bailarines disponibles en horas, no días. Y cada contratación incluye <strong style={{ color: '#111' }}>contrato digital automático</strong>, sin que tengas que redactarlo tú.
+                Para eventos con fecha urgente, el <strong style={{ color: '#111' }}>Flash Booking</strong> conecta con bailarines disponibles en horas, no días. Y en cada contratación tenéis un <strong style={{ color: '#111' }}>contrato digital opcional</strong>, sin que tengas que redactarlo tú.
               </p>
             </section>
             <section>
@@ -116,7 +116,7 @@ export default function BlogPrecioBailarin() {
             </div>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(219,39,119,0.04)', border: '1px solid rgba(219,39,119,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Buscas bailarín para tu evento o instructor de salsa/bachata?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con bailarines e instructores verificados en toda España. Contrato digital automático.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con bailarines e instructores verificados en toda España. Contrato digital opcional.</p>
               <a href="/contratar-bailarin" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>Ver bailarines en XPEAK →</a>
             </div>
           </div>

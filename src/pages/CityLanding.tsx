@@ -34,7 +34,6 @@ const gateNoPhoto = <T extends { photo_url: string | null }>(rows: T[]): T[] =>
 
 // Fecha de última modificación (congelada al renderizar; en prerender = build).
 // Señal de frescura para motores generativos, que penalizan contenido stale.
-const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
 export interface Prof { id: string; display_name: string; photo_url: string | null; bio: string | null; city: string | null; role: string; score: number; slug: string; is_verified: boolean; tier?: string | null; f3dUrl?: string | null; f3dFoto?: string | null; f3dOff?: boolean | null; precioHora?: number | null; estilos?: string[] | null; sesion?: string | null; ref?: string | null; }
 
@@ -363,7 +362,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
       { q: c === 'Ibiza' ? '¿Puedo contratar DJ para una fiesta en villa de Ibiza?' : `¿Cómo funciona el Flash Booking en ${c}?`,
         a: c === 'Ibiza'
           ? 'Sí. XPEAK tiene DJs especializados en eventos privados en villa: conocen la normativa de ruido de Ibiza, trabajan con equipo silencioso o indoor y tienen experiencia con grupos internacionales. Puedes publicar tu oferta de villa y recibir candidaturas de DJs de la zona.'
-          : `Publica una oferta urgente y recibe respuestas de DJs disponibles en ${c} en menos de 60 minutos. Ideal para sustituciones de última hora.` },
+          : `Publica una oferta urgente y avisamos al momento a los DJs de ${c}. Ideal para sustituciones de última hora.` },
       ...(c === 'Ibiza' ? [{ q: '¿Con cuánta antelación hay que contratar DJ en Ibiza en temporada?', a: 'En temporada alta (junio-septiembre) los mejores DJs de Ibiza se agotan con 2-4 semanas de antelación. Si tu evento es en julio o agosto, reserva con al menos 1 mes. Para urgencias, el Flash Booking de XPEAK avisa al momento a los profesionales de tu zona.' }] : []),
     ],
   },
@@ -372,7 +371,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
     keyword: 'Camareros',
     unidad: '/hora',
     desc: (c) => {
-      if (c === 'Ibiza') return 'Camareros temporada Ibiza: personal extra hostelería Ibiza para villas, yates y pool parties. Contratación por horas, por noches o por temporada. Flash Booking en <1h.';
+      if (c === 'Ibiza') return 'Camareros temporada Ibiza: personal extra hostelería Ibiza para villas, yates y pool parties. Contratación por horas, por noches o por temporada. Con Flash Booking para urgencias.';
       if (c === 'Palma') return 'Camareros temporada Mallorca: personal extra para villas, fincas y resorts. Por horas o por temporada. Flash Booking disponible.';
       return `Camareros profesionales en ${c} para bodas, eventos de empresa y fiestas privadas. Flash Booking para urgencias. Contrato digital automático.`;
     },
@@ -832,7 +831,7 @@ function faqsCompletas(ciudad: string, st: EstadPrecio | null, ambito = ciudad) 
       a: 'Para bodas y sábados de mayo a octubre, cuanto antes: los DJs más pedidos se llenan con meses. Para un cumpleaños o una fiesta entre semana suele bastar con una o dos semanas. Si es para ya, pídelo por XPEAK y se avisa al momento a los DJs de la zona.',
     },
     {
-      q: esRegion(ciudad) ? `¿Los DJs se desplazan a otras provincias de ${ciudad}?` : `¿Los DJs se desplazan fuera de ${ciudad}${ciudad === 'Vigo' || ciudad.startsWith('Santiago') ? '' : ' capital'}?`,
+      q: esRegion(ciudad) ? `¿Los DJs se desplazan a otras provincias de ${ciudad}?` : `¿Los DJs se desplazan fuera de ${ciudad}${ciudad === 'Vigo' || ciudad.startsWith('Torrejón') || ciudad.startsWith('Santiago') ? '' : ' capital'}?`,
       a: ciudad === 'Madrid'
         ? `Muchos trabajan en toda la Comunidad: Alcalá de Henares, Torrejón, Getafe, Móstoles, Alcobendas… Pregunta si el desplazamiento va aparte, sobre todo si el evento es lejos o en una finca.`
         : esRegion(ciudad)
@@ -1004,7 +1003,7 @@ export default function CityLanding() {
   // Página regional de DJs: no es una ciudad de CITIES (crearía /contratar-camareros/andalucia y demás).
   const slugCiudad = ciudad?.toLowerCase() ?? '';
   const deRegion = paginaRegion(dirPropio, slugCiudad);
-  const cityData: CityInfo | null = deRegion?.regional
+  const cityData: CityInfo | null = deRegion && (deRegion.regional || !CITIES[slugCiudad])
     ? { ciudad: deRegion.ciudad, slug: slugCiudad, venues: [], precioMin: '', precioMax: '' }
     : CITIES[slugCiudad] ?? null;
   if (!cityData) {
@@ -1063,7 +1062,6 @@ export default function CityLanding() {
     description: descripcion,
     url: `https://xpeak.es${canonicalBase}`,
     serviceType: esAlquiler ? catData.label : `Contratación de ${catData.keyword}`,
-    dateModified: BUILD_DATE,
     termsOfService: 'El precio del profesional se consulta en su perfil y se acuerda directamente entre las partes.',
     ...(st ? { offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: st.min, highPrice: st.max, offerCount: st.n, unitText: 'hora' } } : {}),
   };
@@ -1367,7 +1365,7 @@ export default function CityLanding() {
         </section>
 
         {/* Otras categorías en la misma ciudad — enlazado interno cruzado */}
-        {!deRegion?.regional && <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-12 sm:pb-14">
+        {!deRegion?.regional && CITIES[cityData.slug] && <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-12 sm:pb-14">
           <h2 className="text-xl sm:text-2xl font-black mb-6">Otros profesionales en {cityData.ciudad}</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {Object.keys(CATEGORIES)

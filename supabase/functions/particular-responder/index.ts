@@ -1,6 +1,6 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { firmarAcceso, leerRespuesta } from '../_shared/accesoParticular.ts';
+import { accesoVale, firmarAcceso, leerRespuesta } from '../_shared/accesoParticular.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -41,6 +41,9 @@ serve(async (req) => {
 
     const { data: u } = await admin.auth.admin.getUserById(d.u);
     if (u?.user?.user_metadata?.particular !== 'true') return json({ error: 'El enlace no es válido' }, 400);
+
+    // Estos botones solo van por correo: si la cuenta ha cambiado de correo, los viejos no valen.
+    if (!await accesoVale(admin, { u: d.u, iat: d.iat, c: 'e' }, () => null)) return json({ error: 'El enlace ha caducado' }, 400);
 
     if (accion === 'resuelto') return await resolver(admin, d.u);
     // Por qué no (un toque tras "No, gracias"). No se le dice al profesional: es para

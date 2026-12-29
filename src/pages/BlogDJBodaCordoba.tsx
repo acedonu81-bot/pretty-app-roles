@@ -8,31 +8,26 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
+import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Córdoba: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Córdoba. Precios reales 2026, haciendas, cortijos y cómo contratar el mejor DJ en la provincia.', datePublished: '2026-06-03', dateModified: '2026-06-06', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-cordoba' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Córdoba: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Córdoba. Precios reales 2026, haciendas, cortijos y cómo contratar el mejor DJ en la provincia.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-cordoba' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ para boda en Córdoba cuesta entre 500€ y 1.400€ para el servicio completo. Las haciendas y cortijos del Valle del Guadalquivir tienen precios muy competitivos comparados con Madrid o Barcelona. Para bodas solo de pista (4-5h) el rango es 270-650€.' } },
+  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('cordoba') } },
   { '@type': 'Question', name: '¿Cuándo es la temporada alta de bodas en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'Córdoba tiene una de las temperaturas más altas de España en verano (hasta 45°C en julio). Por eso la temporada alta se concentra en abril-junio y septiembre-noviembre. Los patios de mayo son el marco perfecto para bodas íntimas de primavera. Evita julio y agosto para celebraciones al exterior.' } },
   { '@type': 'Question', name: '¿Hay DJs con experiencia en flamenco y música andaluza en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Córdoba tiene una escena musical muy rica en raíces flamencas y sevillanas. Muchos DJs locales saben integrar flamenco, copla y rumbas en la primera parte de la noche y transicionar a pop, dance o electrónica después. Es un diferencial importante en bodas con invitados mayores y jóvenes a la vez.' } },
-  { '@type': 'Question', name: '¿Qué venues de boda son los más famosos en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'Destacan las haciendas del Valle del Guadalquivir (Hornachuelos, Palma del Río), el casco histórico de Córdoba con patios privados y palacios, y los cortijos de la Campiña hacia Lucena o Montilla. Las haciendas ofrecen capacidad para 200-600 personas y precios más accesibles que en Sevilla o Málaga.' } },
+  { '@type': 'Question', name: '¿Qué venues de boda son los más famosos en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'Destacan las haciendas del Valle del Guadalquivir (Hornachuelos, Palma del Río), el casco histórico de Córdoba con patios privados y palacios, y los cortijos de la Campiña hacia Lucena o Montilla. Las haciendas ofrecen mucha capacidad.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Córdoba', item: 'https://xpeak.es/blog/dj-bodas-cordoba' }] };
 
-const PRECIOS = [
-  { servicio: 'Solo pista de baile (4-5h)', precio: '270-650€' },
-  { servicio: 'Cóctel + pista de baile', precio: '420-950€' },
-  { servicio: 'Servicio completo (ceremonia + cóctel + cena + pista)', precio: '550-1.400€' },
-  { servicio: 'Pack hacienda o cortijo premium', precio: '800-1.800€' },
-];
-
 const ZONAS = [
   { zona: 'Casco histórico de Córdoba', fincas: 'Patios privados, palacios, casa-palacio', nota: 'Ambiente único, aforo limitado' },
-  { zona: 'Valle del Guadalquivir', fincas: 'Haciendas en Hornachuelos, Palma del Río', nota: 'Gran capacidad, buen precio' },
+  { zona: 'Valle del Guadalquivir', fincas: 'Haciendas en Hornachuelos, Palma del Río', nota: 'Gran capacidad' },
   { zona: 'Campiña cordobesa', fincas: 'Cortijos en Lucena, Montilla, Aguilar', nota: 'Espacios amplios, tradición vinícola' },
   { zona: 'Sierra de Córdoba', fincas: 'Fincas en Espiel, Obejo, Villaviciosa', nota: 'Fresco en verano, muy íntimo' },
 ];
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Córdoba', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Córdoba. Contratos digitales.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Córdoba' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-cordoba' };
+const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Córdoba', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Córdoba. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Córdoba' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-cordoba' };
 
 export default function BlogDJBodaCordoba() {
   return (
@@ -67,25 +62,17 @@ export default function BlogDJBodaCordoba() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Córdoba · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Córdoba: precio y cómo contratar en 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Córdoba ofrece algunos de los venues más impresionantes de Andalucía: haciendas históricas, patios con naranjos y cortijos en la campiña. Y los precios de DJ son más competitivos que en Sevilla o Málaga. Esta guía te explica qué esperar en 2026.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>6 junio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Córdoba ofrece algunos de los venues más impresionantes de Andalucía: haciendas históricas, patios con naranjos y cortijos en la campiña. Esta guía te explica qué esperar en 2026.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Córdoba?"
-              answer="Un DJ para el servicio completo de una boda en Córdoba (ceremonia, cóctel, cena y pista de baile) cuesta entre 550 y 1.400€ en 2026. El precio varía según la duración del evento, el equipo técnico incluido y la experiencia del DJ."
+              answer={respuestaPrecioBoda('cordoba')}
             />
           </div>
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Córdoba (2026)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#8B6A00' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos 2026. Sin IVA. Venues históricos en el casco antiguo pueden requerir equipos de sonido específicos (limitaciones acústicas).</p>
+              <PreciosBodaCiudad ciudad="cordoba">Los espacios históricos del casco antiguo pueden pedir equipos de sonido específicos por sus límites acústicos.</PreciosBodaCiudad>
             </section>
             <BlogInlineCTA role="dj" variant="upgrade" articlePath="/blog/dj-bodas-cordoba" />
             <section>
@@ -131,7 +118,7 @@ export default function BlogDJBodaCordoba() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Córdoba?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con DJs verificados en toda Andalucía. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con DJs verificados en toda Andalucía. Contrato digital opcional.</p>
               <a href="/contratar-dj/cordoba" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en Córdoba →</a>
             </div>
           </div>

@@ -5,6 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAdminActivityAlert } from '@/hooks/useAdminActivityAlert';
 import { UserPlus, CalendarClock, UserMinus, Star, Phone, RefreshCw, AlertTriangle, X, HelpCircle, Mail, CheckCheck, Megaphone, Hand, UserCheck, Handshake } from 'lucide-react';
 import { toast } from 'sonner';
+import { ciudadReal } from '@/lib/ciudadAsistente';
 import AdminSolicitudesColumnas from './AdminSolicitudesColumnas';
 
 // Línea temporal de TODO lo que pasa en XPEAK, en un solo sitio.
@@ -449,7 +450,7 @@ const AdminActivity = () => {
                     )}
                     {m.user_id && <EmailsTooltip userId={m.user_id} />}
                     {m.detalle && <span className="text-xs" style={{ color: '#555' }}>· {m.detalle}</span>}
-                    {m.lugar && m.lugar !== '—' && <span className="text-xs" style={{ color: '#777' }}>· {m.lugar}</span>}
+                    {m.lugar && m.lugar !== '—' && <span className="text-xs" style={{ color: '#777' }}>· {ciudadReal(m.lugar) ?? 'sin ciudad'}</span>}
                     {/* La fecha del evento es el dato que decide si esto corre
                         prisa o no, así que va arriba y en negrita, no perdida
                         entre el resto. */}

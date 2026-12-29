@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Las Palmas: guía 2026', description: 'Cuánto cobran los camareros y bartenders para bodas y eventos corporativos en Las Palmas de Gran Canaria. Tarifas por perfil 2026.', datePublished: '2026-04-12', dateModified: '2026-06-20', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-laspalmas' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Las Palmas: guía 2026', description: 'Cuánto cobran los camareros y bartenders para bodas y eventos corporativos en Las Palmas de Gran Canaria. Precios 2026 con su fuente.', datePublished: '2026-04-12', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-laspalmas' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Las Palmas?', acceptedAnswer: { '@type': 'Answer', text: 'En Las Palmas de Gran Canaria, un camarero de eventos cobra entre 12€ y 20€/hora bruto, por encima de la media nacional por la logística de archipiélago y la actividad turística durante todo el año. Los bartenders con experiencia en coctelería cobran entre 16€ y 25€/hora. Para una boda completa (6-7h) el presupuesto de sala suele rondar los 950€-2.300€.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Las Palmas?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('camareros', 'Las Palmas') } },
   { '@type': 'Question', name: '¿Dónde hay más demanda de camareros para eventos en Las Palmas?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas hoteleras del sur de Gran Canaria concentran bodas y eventos con clientela internacional durante todo el año. El Puerto de La Luz genera demanda de personal para eventos corporativos ligados a la actividad marítima, y el centro de Las Palmas acoge celebraciones privadas y actos institucionales.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar camareros para una boda en Las Palmas?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en hoteles y fincas del sur de Gran Canaria reserva con 2-3 meses de antelación. Al no depender de una temporada estival estricta, también hay demanda relevante en invierno, cuando el clima sigue permitiendo eventos al aire libre.' } },
   { '@type': 'Question', name: '¿Cuántos camareros necesito para una boda en Las Palmas?', acceptedAnswer: { '@type': 'Answer', text: 'La proporción estándar es 1 camarero por cada 10 invitados en cena sentada y 1 por cada 15-20 en formato cóctel. Para una boda de 100 invitados en un hotel del sur de Gran Canaria, lo habitual es contar con 7-9 camareros más 1-2 bartenders para la barra libre.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Camareros Las Palmas', item: 'https://xpeak.es/blog/camareros-eventos-laspalmas' }] };
-
-const PRECIOS = [
-  { perfil: 'Camarero/a de sala', tarifa: '12-18€/hora', nota: 'Cóctel, cena sentada o buffet' },
-  { perfil: 'Bartender / coctelería', tarifa: '16-25€/hora', nota: 'Barra libre y coctelería de autor' },
-  { perfil: 'Jefe de sala / coordinador', tarifa: '22-32€/hora', nota: 'Gestión del equipo en boda o evento grande' },
-  { perfil: 'Servicio boda completo (6-7h)', tarifa: '145-265€/persona', nota: 'Cóctel + cena + barra' },
-  { perfil: 'Barra libre con bartender (4h)', tarifa: '175-390€', nota: 'Incluye montaje y desmontaje' },
-  { perfil: 'Personal de cocina de apoyo', tarifa: '13-21€/hora', nota: 'Emplatado y logística en directo' },
-];
 
 export default function BlogCamarerosLasPalmas() {
   return (
@@ -53,24 +46,18 @@ export default function BlogCamarerosLasPalmas() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Staff · Las Palmas · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Las Palmas: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Las Palmas de Gran Canaria mantiene un mercado de eventos activo todo el año gracias al turismo internacional y al Puerto de La Luz, con tarifas de camareros y bartenders por encima de la media nacional por la logística propia del archipiélago.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Las Palmas de Gran Canaria mantiene un mercado de eventos activo todo el año gracias al turismo internacional y al Puerto de La Luz.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran los camareros de eventos en Las Palmas?"
-              answer="Un camarero de eventos en Las Palmas cobra entre 12€ y 20€/hora bruto, y un bartender con experiencia en coctelería entre 16€ y 25€/hora. Para una boda completa de 6-7 horas, el presupuesto de personal de sala suele estar entre 950€ y 2.300€ según el número de invitados."
+              answer={respuestaOficio('camareros', 'Las Palmas')}
             />
           </div>
           <BlogInlineCTA role="staff" variant="upgrade" articlePath="/blog/camareros-eventos-laspalmas" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de camarero en Las Palmas</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(37,99,235,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#2563EB' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Las Palmas 2026. Sin IVA. Desplazamiento fuera del área metropolitana puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta un camarero en Las Palmas</h2>
+              <PreciosOficio oficio="camareros" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Las Palmas</h2>
@@ -98,7 +85,7 @@ export default function BlogCamarerosLasPalmas() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(37,99,235,0.04)', border: '1px solid rgba(37,99,235,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas camareros para tu evento en Las Palmas?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Las Palmas. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Las Palmas. Contrato digital opcional.</p>
               <a href="/contratar-staff/laspalmas" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#2563EB,#B8941E)', color: '#000' }}>Ver camareros en Las Palmas →</a>
             </div>
           </div>

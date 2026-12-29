@@ -1,4 +1,7 @@
 import { Helmet } from 'react-helmet-async';
+import PreciosDj from '@/components/PreciosDj';
+import { COMUNION, discoMovilTexto, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
+import { rangoHoras } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 
@@ -12,13 +15,13 @@ const ARTICLES = [
 ];
 
 const FAQ = [
-  { q: '¿Cuánto cuesta una comunión en España en 2026?', a: 'El presupuesto medio de una comunión en España ronda los 6.000-15.000€ para 80-100 invitados. Las partidas principales son: catering (50-60%), fotografía (8-12%), música/DJ (5-10%), animación infantil (4-8%) y decoración (5-10%). En Madrid y Barcelona los precios son un 20-30% más altos.' },
-  { q: '¿DJ o disco móvil para una comunión?', a: 'La disco móvil (250-500€) incluye pantalla, karaoke y máquina de espuma: perfecta para niños de 8-12 años. El DJ profesional (350-700€) tiene mejor sonido y más personalización. Para más de 60 invitados o si quieres que los adultos también disfruten, el DJ marca la diferencia.' },
-  { q: '¿Qué animación se contrata para una comunión?', a: 'Lo más habitual: animadores con talleres de magia, gymkanas, hinchables y bailes. Para menos de 20 niños, un animador es suficiente. Para más, lo ideal es 1 animador por cada 10-15 niños. El coste varía entre 150-400€ para una sesión de 2-3 horas.' },
+  { q: '¿Cuánto cuesta una comunión en España en 2026?', a: `De media, ${COMUNION.media}, según la Asociación Española de Consumidores. El cubierto sale por ${COMUNION.cubierto} de media, entre ${COMUNION.cubiertoRango}, así que lo que más cuenta es cuánta gente invitas.` },
+  { q: '¿DJ o disco móvil para una comunión?', a: `Si el restaurante tiene sonido, basta con el DJ. Si no, pide una disco móvil, que trae altavoces y luces. ${soloDjTexto(4)}, y ${discoMovilTexto(4)}.` },
+  { q: '¿Qué animación se contrata para una comunión?', a: `Un animador con juegos, un mago o un hinchable. Según Cronoshare, la animación cuesta ${COMUNION.animacion} y un mago ${COMUNION.mago}. Di cuántos niños van y de qué edad: con muchos, pide más de una persona.` },
   { q: '¿Con cuánta antelación organizar una comunión?', a: 'Las comuniones se celebran mayoritariamente en mayo y junio. Empieza a reservar los proveedores principales (finca o restaurante, fotógrafo, catering) con 8-12 meses de antelación. DJ, animadores y decoración pueden reservarse con 3-4 meses.' },
 ];
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Comuniones en España: guía completa de presupuesto y profesionales (2026)', description: 'Todo lo que necesitas para organizar una comunión en España. Presupuesto real por partidas, DJ, fotógrafo, catering y animación. Guía completa 2026.', datePublished: '2026-05-28', dateModified: '2026-05-28', author: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/comuniones-guia-completa' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Comuniones en España: guía completa de presupuesto y profesionales (2026)', description: 'Organizar una comunión en España: cuesta de media 6.800 €. Precio del cubierto, el DJ, la disco móvil, la animación y el mago, con su fuente.', datePublished: '2026-05-28', dateModified: '2026-12-27', author: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/comuniones-guia-completa' };
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Comuniones guía completa', item: 'https://xpeak.es/blog/comuniones-guia-completa' }] };
 
@@ -29,10 +32,10 @@ export default function HubComuniones() {
     <>
       <Helmet>
         <title>Comuniones España: guía completa presupuesto 2026 | XPEAK</title>
-        <meta name="description" content="Todo para organizar una comunión en España. Presupuesto real por partidas, DJ, fotógrafo, catering y animación infantil. Guía completa 2026." />
+        <meta name="description" content="Organizar una comunión en España: cuesta de media 6.800 €. Precio del cubierto, el DJ, la disco móvil, la animación y el mago, con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/comuniones-guia-completa" />
         <meta property="og:title" content="Comuniones España: guía completa presupuesto 2026 | XPEAK" />
-        <meta property="og:description" content="DJ, fotógrafo, catering y animación para tu comunión. Presupuesto real y guías por partida." />
+        <meta property="og:description" content="Organizar una comunión en España: cuesta de media 6.800 €. Precio del cubierto, el DJ, la disco móvil, la animación y el mago, con su fuente." />
         <meta property="og:url" content="https://xpeak.es/blog/comuniones-guia-completa" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
@@ -56,8 +59,8 @@ export default function HubComuniones() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#6D28D9' }}>Comuniones · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Comuniones en España: guía completa de presupuesto y profesionales (2026)</h1>
-            <p className="text-sm leading-relaxed" style={{ color: '#3d3d4e' }}>Todo lo que necesitas para organizar una comunión memorable: presupuesto real por partidas, qué profesionales contratar y cómo no llevarte sorpresas el día del evento.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>28 mayo 2026</time>
+            <p className="text-sm leading-relaxed" style={{ color: '#3d3d4e' }}>Cuánto cuesta, a quién necesitas y cómo no llevarte sorpresas ese día.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
           </div>
           <div className="space-y-10">
             <section>
@@ -76,26 +79,19 @@ export default function HubComuniones() {
               </div>
             </section>
             <section>
-              <h2 className="text-lg font-black mb-4">Presupuesto orientativo comunión 80-100 invitados</h2>
-              <div className="space-y-2">
-                {[
-                  { partida: 'Catering (menú + servicio)', precio: '4.000-10.000€', pct: '55%' },
-                  { partida: 'Fotografía (reportaje completo)', precio: '500-1.200€', pct: '10%' },
-                  { partida: 'DJ o disco móvil', precio: '300-700€', pct: '6%' },
-                  { partida: 'Animación infantil', precio: '200-500€', pct: '5%' },
-                  { partida: 'Decoración y detalles', precio: '300-800€', pct: '7%' },
-                  { partida: 'Invitaciones y recordatorios', precio: '150-400€', pct: '3%' },
-                ].map((row, i) => (
-                  <div key={row.partida} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <div>
-                      <p className="text-xs font-medium">{row.partida}</p>
-                      <p className="text-[0.75rem] mt-0.5" style={{ color: '#3d3d4e' }}>~{row.pct} del total</p>
-                    </div>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#6D28D9' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Rangos orientativos para una comunión de 80-100 invitados en España 2026. Sin IVA.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta cada cosa</h2>
+              <PreciosDj
+                filas={[
+                  { que: 'Comunión completa, gasto medio', precio: COMUNION.media },
+                  { que: 'Cubierto por persona, media', precio: COMUNION.cubierto },
+                  { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
+                  { que: 'Disco móvil, el DJ con su equipo, 4 horas', precio: rangoDiscoMovil(4) },
+                  { que: 'Animación infantil', precio: COMUNION.animacion },
+                  { que: 'Mago', precio: COMUNION.mago },
+                  { que: 'Mesa dulce', precio: COMUNION.mesaDulce },
+                ]}
+                fuentes={['comunion', 'xpeak', 'disco']}
+              />
             </section>
             <section>
               <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
@@ -110,7 +106,7 @@ export default function HubComuniones() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(109,40,217,0.04)', border: '1px solid rgba(109,40,217,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Organizas una comunión?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs, fotógrafos, animadores y camareros verificados para comuniones en toda España. Flash Booking para urgencias.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs, fotógrafos, animadores y camareros para comuniones en toda España. Flash Booking para urgencias.</p>
               <a href="/auth?mode=register&role=empresario" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#6D28D9,#B8941E)', color: '#000' }}>Buscar profesionales para mi comunión →</a>
             </div>
           </div>

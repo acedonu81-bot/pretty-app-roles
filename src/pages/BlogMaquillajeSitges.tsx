@@ -8,31 +8,24 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Sitges: guía 2026', description: 'Cuánto cobra una maquilladora para bodas y eventos en Sitges. Tarifas por servicio 2026.', datePublished: '2026-04-23', dateModified: '2026-07-25', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-sitges' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Sitges: guía 2026', description: 'Cuánto cobra una maquilladora para bodas y eventos en Sitges. Precios 2026 con su fuente.', datePublished: '2026-04-23', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-sitges' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Sitges?', acceptedAnswer: { '@type': 'Answer', text: 'En Sitges una maquilladora de novia cobra entre 140€ y 320€, por encima de la media catalana por el perfil de bodas en villas de la costa y la clientela internacional de la zona. Para eventos corporativos y de marca, el precio por persona ronda 40€-90€.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Sitges?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Sitges') } },
   { '@type': 'Question', name: '¿Cuándo hay más demanda de maquilladoras en Sitges?', acceptedAnswer: { '@type': 'Answer', text: 'El Carnaval de Sitges en febrero y el Festival de Cine Fantástico de Sitges en octubre generan picos puntuales de demanda de maquillaje de personaje y de imagen. La temporada de bodas (mayo-septiembre) es el pico principal, con villas de la costa reservadas con meses de antelación.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Sitges?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en villas de la costa en temporada alta (mayo-septiembre), reserva con 3-4 meses de antelación. Las maquilladoras con experiencia en clientela internacional y bodas de lujo se agotan primero.' } },
-  { '@type': 'Question', name: '¿Se puede contratar maquillaje a domicilio en villas de Sitges?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, es el formato más habitual para bodas en la zona. La mayoría de maquilladoras de Sitges se desplazan a villas y fincas de la costa, normalmente incluido en el precio dentro del área de Garraf y con suplemento fuera de ella.' } },
+  { '@type': 'Question', name: '¿Se puede contratar maquillaje a domicilio en villas de Sitges?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, es lo más habitual para bodas en la zona. Pregunta hasta dónde llega el desplazamiento incluido y cuánto cuesta si la villa está más lejos.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Sitges', item: 'https://xpeak.es/blog/maquillaje-eventos-sitges' }] };
-
-const PRECIOS = [
-  { perfil: 'Maquillaje novia (solo)', tarifa: '140-320€', nota: 'Incluye prueba previa' },
-  { perfil: 'Maquillaje novia + peinado', tarifa: '260-540€', nota: 'Servicio integral más demandado' },
-  { perfil: 'Madrina / invitada especial', tarifa: '75-150€', nota: 'Sin prueba previa habitualmente' },
-  { perfil: 'Pack boda (novia + 3 personas)', tarifa: '440-820€', nota: 'Desplazamiento a villa incluido en Garraf' },
-  { perfil: 'Evento corporativo / marca', tarifa: '40-90€/persona', nota: 'Maquillaje fast-track profesional' },
-  { perfil: 'Sesión foto / vídeo', tarifa: '100-240€', nota: 'HD, flash-friendly, retoque incluido' },
-];
 
 export default function BlogMaquillajeSitges() {
   return (
     <>
       <Helmet>
         <title>Precio maquilladora para eventos en Sitges 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobra una maquilladora para bodas y eventos en Sitges. Tarifas por servicio 2026." />
+        <meta name="description" content="Cuánto cobra una maquilladora para bodas y eventos en Sitges. Precios 2026 con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/maquillaje-eventos-sitges" />
         <meta property="og:title" content="Precio maquilladora eventos Sitges 2026 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de maquilladoras para bodas y eventos en Sitges." />
@@ -53,24 +46,18 @@ export default function BlogMaquillajeSitges() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Sitges · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Sitges: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Sitges combina bodas en villas de la costa con un calendario de eventos internacionales que dispara la demanda de maquillaje en fechas concretas del año. Los precios reflejan esa mezcla de clientela local y turismo de alto nivel.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Sitges combina bodas en villas de la costa con un calendario de eventos internacionales que dispara la demanda de maquillaje en fechas concretas del año.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Sitges?"
-              answer="Una maquilladora de novia en Sitges cobra entre 140€ y 320€, incluyendo prueba previa. El pack boda completo (novia + 3 personas) ronda los 440€-820€. Para eventos corporativos, el precio por persona está entre 40€ y 90€."
+              answer={respuestaOficio('maquillaje', 'Sitges')}
             />
           </div>
           <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-sitges" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas de maquillaje para eventos en Sitges</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(219,39,119,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Servicio</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Sitges 2026. Desplazamiento fuera de la comarca del Garraf puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Sitges</h2>
+              <PreciosOficio oficio="maquillaje" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Sitges</h2>
@@ -97,7 +84,7 @@ export default function BlogMaquillajeSitges() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(219,39,119,0.04)', border: '1px solid rgba(219,39,119,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas maquilladora para tu evento en Sitges?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con maquilladoras profesionales verificadas en Sitges. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con maquilladoras profesionales verificadas en Sitges. Contrato digital opcional.</p>
               <a href="/contratar-maquillaje/sitges" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>Ver maquilladoras en Sitges →</a>
             </div>
           </div>

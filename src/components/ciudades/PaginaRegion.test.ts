@@ -14,6 +14,7 @@ const COORDS: Record<string, { lat: number; lng: number }> = {
   Valencia: { lat: 39.470, lng: -0.376 }, Castellón: { lat: 39.986, lng: -0.051 }, Alicante: { lat: 38.346, lng: -0.491 },
   Barcelona: { lat: 41.387, lng: 2.170 }, Tarragona: { lat: 41.119, lng: 1.245 },
   Madrid: { lat: 40.417, lng: -3.704 }, Toledo: { lat: 39.863, lng: -4.027 }, Guadalajara: { lat: 40.633, lng: -3.167 }, Salamanca: { lat: 40.970, lng: -5.664 },
+  'Torrejón de Ardoz': { lat: 40.459, lng: -3.478 },
   'A Coruña': { lat: 43.362, lng: -8.412 }, Ourense: { lat: 42.336, lng: -7.864 }, Vigo: { lat: 42.241, lng: -8.721 }, 'Santiago de Compostela': { lat: 42.878, lng: -8.545 },
 };
 const dj = (id: string, city_ref: string | null, zone = city_ref) => ({ id, city_ref, zone });
@@ -49,6 +50,13 @@ describe('páginas de DJ por región', () => {
       const p = paginaRegion('dj', slug)!;
       expect(inventario.djsDePagina(TODOS, p)).toEqual(djsDePagina(TODOS, p));
     }
+  });
+
+  it('Torrejón no tiene DJs propios: enseña los de Madrid y cercanos y entra en Google', () => {
+    const t = paginaRegion('dj', 'torrejon-de-ardoz')!;
+    const filas = [dj('t', 'Toledo'), dj('m1', 'Madrid'), dj('a', 'Madrid', 'Alcalá de Henares')];
+    expect(djsDePagina(filas, t).map(p => p.id)).toEqual(['m1', 'a', 't']);
+    expect(inventario.regionIndexable(djsDePagina(filas, t), t)).toBe(true);
   });
 
   it('una ficha oculta no cuenta en el HTML ni en el sitemap', () => {

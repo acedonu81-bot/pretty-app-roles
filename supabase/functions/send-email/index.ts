@@ -322,9 +322,10 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     // perfil se crea como 'pending' en vez de inventar un oficio. Sin este
     // caso, el texto de abajo diría "Tu perfil como Pendiente de elegir ya
     // está activo" — nada está activo de verdad hasta que elige su oficio.
-    // 19 oct 2026: quien entra así casi siempre viene a votar en el concurso
-    // (30 de 33 cuentas pending han votado). Solo bienvenida: sin pedirle
-    // que elija oficio ni rellene nada. Los recordatorios ya excluyen 'pending'.
+    // 28 dic 2026: hasta hoy decía "tu voto cuenta" (de cuando casi todos los
+    // que entraban sin oficio venían a votar en el Concurso DJ, cerrado el 2 nov).
+    // El alta con correo sin ?role= también llega como 'pending', y el correo sale
+    // al confirmar, antes de que elija oficio: es el caso normal de un profesional.
     const sinRolTodavia = !esEmpresa && (!d.role || d.role === 'pending');
     return {
     // 21 oct 2026: con la verificación de email esto sale al CONFIRMAR el correo
@@ -344,9 +345,12 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       </p>
       <p style="font-size:14px;margin:0 0 20px"><a href="https://xpeak.es/dashboard?completar=1" style="color:#8B6A00;font-weight:700">Completar mis datos →</a></p>` : sinRolTodavia ? `
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">
-        Tu cuenta ya está creada y tu voto cuenta. Gracias por unirte a XPEAK.${Date.now() < Date.UTC(2026, 10, 2, 23) ? ' Puedes seguir escuchando las sesiones del Concurso DJ y repartir tus 3 votos hasta el 2 de noviembre.' : ''}
+        Tu cuenta ya está creada. Falta un paso: elige a qué te dedicas y añade tu foto y tu ciudad. Es lo primero que mira un cliente antes de escribirte.
       </p>
-      ${Date.now() < Date.UTC(2026, 10, 2, 23) ? btn('Ver las sesiones →', 'https://xpeak.es/concurso-dj-madrid/aspirantes') : btn('Entrar en XPEAK →', 'https://xpeak.es/dashboard')}` : `
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">
+        Si lo que buscas es contratar para tu fiesta o tu local, elige «Busco talento». Y si ya lo has rellenado todo, no tienes que hacer nada más.
+      </p>
+      ${btn('Completar mis datos →', 'https://xpeak.es/dashboard?completar=1')}` : `
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 6px">
         Tu email está confirmado y tu cuenta como <strong style="color:#8B6A00">${esc(rolLegible(d.role))}</strong>, activada. Falta un paso: rellena tus datos obligatorios (foto de perfil y ciudad) para aparecer en el directorio y que los organizadores puedan encontrarte.
       </p>

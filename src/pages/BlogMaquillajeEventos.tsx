@@ -1,5 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { Zap, TrendingUp, Star } from 'lucide-react';
+import PreciosOficio from '@/components/PreciosOficio';
+import { MAQUILLAJE, respuestaMaquillaje } from '@/data/preciosOficios';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogScrollCTA from '@/components/BlogScrollCTA';
@@ -8,19 +10,10 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
-const TABLE = [
-  { servicio: 'Maquillaje novia (solo)', duracion: '60-90 min', rango: '100€-250€', notas: 'Incluye prueba previa' },
-  { servicio: 'Maquillaje novia + peinado', duracion: '2-3 h', rango: '200€-450€', notas: 'Servicio integral más demandado' },
-  { servicio: 'Madrina / invitada especial', duracion: '45-60 min', rango: '60€-120€', notas: 'Sin prueba previa habitualmente' },
-  { servicio: 'Pack boda (novia + 3 personas)', duracion: '4-5 h', rango: '350€-700€', notas: 'Maquilladora se desplaza al domicilio' },
-  { servicio: 'Evento corporativo / azafata', duracion: '20-30 min/persona', rango: '30€-70€/persona', notas: 'Maquillaje fast-track profesional' },
-  { servicio: 'Sesión foto / vídeo', duracion: '60-90 min', rango: '80€-200€', notas: 'HD, flash-friendly, retoque incluido' },
-];
-
 const FAQ = [
-  { q: '¿Cuánto cuesta una maquilladora para eventos?', a: 'Depende del tipo de evento. Para bodas, el precio de la novia oscila entre 100€ y 250€. Para eventos corporativos o sesiones de foto, entre 30€ y 70€ por persona. El desplazamiento puede suponer un suplemento de 20-50€ según la distancia.' },
+  { q: '¿Cuánto cuesta una maquilladora para eventos?', a: respuestaMaquillaje },
   { q: '¿La maquilladora lleva sus propios productos?', a: 'Sí, siempre. Una maquilladora profesional lleva su maletín completo con productos de marcas profesionales (MAC, NARS, Charlotte Tilbury, etc.). Solo debes comunicar alergias o preferencias de acabado (natural, glam, smoky).' },
-  { q: '¿Es necesaria la prueba de maquillaje para una boda?', a: 'Se recomienda siempre, especialmente para la novia. La prueba (incluida habitualmente en el precio de boda) permite ajustar colores, comprobar la durabilidad y resolver nervios antes del gran día.' },
+  { q: '¿Es necesaria la prueba de maquillaje para una boda?', a: 'Se recomienda siempre, sobre todo para la novia. Sirve para ajustar colores y ver cuánto aguanta. Pregunta si va incluida, porque muchos salones la cobran aparte.' },
   { q: '¿Con cuánta antelación hay que reservar la maquilladora?', a: 'Para bodas en temporada alta (mayo-julio, septiembre-octubre), al menos 3-4 meses. Para eventos corporativos o sesiones de foto, con 1-2 semanas suele ser suficiente.' },
 ];
 
@@ -29,11 +22,11 @@ export default function BlogMaquillajeEventos() {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: 'Maquilladora para eventos: precios y qué incluye en España (2026)',
-    description: 'Cuánto cobra una maquilladora para bodas, eventos corporativos y sesiones de foto en España. Precios por servicio y qué incluye cada paquete.',
+    description: 'Cuánto cobra una maquilladora para bodas y eventos en 2026: novia, invitada y prueba, con precios publicados por salones y qué incluye el servicio.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     datePublished: '2026-05-23',
-    dateModified: '2026-10-05',
+    dateModified: '2026-12-27',
     url: 'https://xpeak.es/blog/maquilladora-para-eventos-precio',
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/maquilladora-para-eventos-precio' },
   };
@@ -57,11 +50,11 @@ const faqStructured = {
     <>
       <Helmet>
         <title>Maquilladora para eventos: precios 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobra una maquilladora para bodas, eventos corporativos y sesiones de foto en España 2026. Precios por servicio, duración y qué incluye cada paquete." />
+        <meta name="description" content="Cuánto cobra una maquilladora para bodas y eventos en 2026: novia, invitada y prueba, con precios publicados por salones y qué incluye el servicio." />
         <meta name="keywords" content="maquilladora eventos precio, maquilladora boda precio, contratar maquilladora evento España, precio maquillaje profesional 2026" />
         <link rel="canonical" href="https://xpeak.es/blog/maquilladora-para-eventos-precio" />
         <meta property="og:title" content="Maquilladora para eventos: precios 2026" />
-        <meta property="og:description" content="Cuánto cobra una maquilladora para bodas, eventos corporativos y sesiones de foto en España." />
+        <meta property="og:description" content="Cuánto cobra una maquilladora para bodas y eventos en 2026: novia, invitada y prueba, con precios publicados por salones y qué incluye el servicio." />
         <meta property="og:url" content="https://xpeak.es/blog/maquilladora-para-eventos-precio" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
@@ -96,43 +89,21 @@ const faqStructured = {
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
             Maquilladora para eventos: precios y qué incluye en España (2026)
           </h1>
-          <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · 23 de mayo de 2026 · 4 min de lectura</p>
+          <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · 27 de diciembre de 2026 · 4 min de lectura</p>
 
           <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
-            Contratar una maquilladora profesional para un evento no es solo cosa de novias. Bodas, comuniones, galas corporativas, sesiones de foto y vídeo: en todos estos contextos la imagen importa y el maquillaje profesional marca la diferencia. Esta guía recoge los precios reales del mercado español en 2026.
+            Contratar una maquilladora profesional para un evento no es solo cosa de novias. Bodas, comuniones, galas corporativas, sesiones de foto y vídeo: en todos estos contextos la imagen importa y el maquillaje profesional marca la diferencia. Aquí tienes cuánto cuesta y de dónde sale cada cifra.
           </p>
 
           <div className="p-4 rounded-xl mb-8" style={{ background: 'rgba(219,39,119,0.06)', border: '1px solid rgba(219,39,119,0.15)' }}>
             <p className="text-sm font-bold mb-1" style={{ color: '#DB2777' }}>Resumen rápido</p>
             <p className="text-sm leading-relaxed" style={{ color: '#333' }}>
-              Maquillaje de novia: <strong style={{ color: '#111' }}>100€-250€</strong>. Pack boda completo (4 personas): <strong style={{ color: '#111' }}>350€-700€</strong>.
-              Eventos corporativos por persona: <strong style={{ color: '#111' }}>30€-70€</strong>. Todas las profesionales llevan su propio maletín.
+              Maquillaje de novia: <strong style={{ color: '#111' }}>{MAQUILLAJE.novia}</strong>. Invitada o madrina: <strong style={{ color: '#111' }}>{MAQUILLAJE.invitada}</strong>. La prueba, aparte: <strong style={{ color: '#111' }}>{MAQUILLAJE.prueba}</strong>. Son precios de salón; a domicilio suele costar más.
             </p>
           </div>
 
-          <h2 className="text-xl font-black mb-4">Precios de maquilladora por tipo de servicio</h2>
-          <div className="overflow-x-auto mb-10 rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-            <table className="w-full text-xs min-w-[520px]">
-              <thead>
-                <tr style={{ background: 'rgba(0,0,0,0.04)' }}>
-                  {['Servicio', 'Duración', 'Precio', 'Notas'].map(h => (
-                    <th key={h} className="px-4 py-3 text-left font-bold uppercase tracking-wider"
-                      style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {TABLE.map((row, i) => (
-                  <tr key={row.servicio} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)' }}>
-                    <td className="px-4 py-3 font-bold" style={{ borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.servicio}</td>
-                    <td className="px-4 py-3 whitespace-nowrap" style={{ color: '#444', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.duracion}</td>
-                    <td className="px-4 py-3 font-black whitespace-nowrap" style={{ color: '#DB2777', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.rango}</td>
-                    <td className="px-4 py-3" style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.notas}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <h2 className="text-xl font-black mb-4">Cuánto cuesta una maquilladora</h2>
+          <div className="mb-10"><PreciosOficio oficio="maquillaje" /></div>
 
           <h2 className="text-xl font-black mb-4">Qué incluye el servicio de maquillaje profesional</h2>
           <ul className="space-y-3 mb-10">
@@ -140,7 +111,7 @@ const faqStructured = {
               { label: 'Maletín profesional completo', text: 'Productos de gama alta (primers, bases, correctores, sombras, labiales, fixers). No necesitas llevar nada.' },
               { label: 'Adaptación al tipo de piel', text: 'Maquillaje adaptado a piel seca, grasa o mixta, y al tono natural. Las buenas profesionales hacen una breve consulta antes de empezar.' },
               { label: 'Durabilidad larga jornada', text: 'El maquillaje de evento está formulado para durar 8-12 horas con fijadores profesionales, resistente a la humedad y al calor.' },
-              { label: 'Desplazamiento', text: 'Muchas maquilladores se desplazan al domicilio o al hotel. Confirma si el desplazamiento tiene suplemento (habitualmente 20-50€ fuera de un radio de 20km).' },
+              { label: 'Desplazamiento', text: 'Muchas maquilladores se desplazan al domicilio o al hotel. Confirma si el desplazamiento tiene suplemento.' },
             ].map(item => (
               <li key={item.label} className="flex gap-3">
                 <Star size={13} className="flex-shrink-0 mt-0.5" style={{ color: '#DB2777' }} />

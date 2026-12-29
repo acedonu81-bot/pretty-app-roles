@@ -4,6 +4,7 @@ import { compressImage, MAX_RAW_IMAGE_MB } from '@/lib/image';
 import { Camera, Bell, Shield, LogOut, ChevronRight, Trash2, AlertTriangle, Download, FileText, QrCode, Archive, BellOff, Users, Plus, Check, X, Scale, Cookie, UserX, LifeBuoy } from 'lucide-react';
 import NightlifeSelect from '@/components/ui/NightlifeSelect';
 import { toast } from 'sonner';
+import { ciudadReal } from '@/lib/ciudadAsistente';
 import QRCode from 'qrcode';
 import { supabase } from '@/integrations/supabase/client';
 import ExitSurveyModal from '@/components/dashboard/ExitSurveyModal';
@@ -117,6 +118,8 @@ const MultiProfileSection = () => {
 
   const handleCreate = async () => {
     if (!newName.trim()) { toast.error('Introduce un nombre'); return; }
+    const ciudad = ciudadReal(newZone);
+    if (!ciudad) { toast.error('Escribe tu ciudad'); return; }
     // Un perfil nuevo con el mismo oficio no edita el existente: crea una
     // copia vacía que sale repetida en el directorio (Dj eloy creó dos así
     // el 14 oct 2026 intentando cambiar su ficha).
@@ -125,7 +128,7 @@ const MultiProfileSection = () => {
       return;
     }
     setSaving(true);
-    const ok = await createProfile({ display_name: newName.trim(), role: newRole, zone: newZone || 'España', hourly_rate: 40 });
+    const ok = await createProfile({ display_name: newName.trim(), role: newRole, zone: ciudad, hourly_rate: 40 });
     setSaving(false);
     if (ok) { setAdding(false); setNewName(''); setNewRole('dj'); setNewZone(''); }
   };
@@ -179,7 +182,7 @@ const MultiProfileSection = () => {
           <input value={newName} onChange={e => setNewName(e.target.value)} placeholder="Nombre artístico o profesional"
             maxLength={60} className="nightlife-input !py-2.5 text-base sm:text-sm w-full" />
           <NightlifeSelect value={newRole} onChange={setNewRole} options={ROLE_OPTIONS} active />
-          <input value={newZone} onChange={e => setNewZone(e.target.value)} placeholder="Ciudad (ej. Barcelona)"
+          <input value={newZone} onChange={e => setNewZone(e.target.value)} placeholder="Ciudad, obligatoria (ej. Barcelona)"
             maxLength={80} className="nightlife-input !py-2.5 text-base sm:text-sm w-full" />
           <div className="flex gap-2">
             <button onClick={() => setAdding(false)} className="flex-1 py-2 rounded-lg text-xs font-bold transition-all"

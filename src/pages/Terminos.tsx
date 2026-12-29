@@ -22,7 +22,7 @@ const Terminos = () => {
         <h1 className="text-3xl font-bold mb-2">
           📜 Términos y <span className="text-gradient">Condiciones</span>
         </h1>
-        <p className="text-xs mb-8" style={{ color: '#333' }}>Última actualización: 30 de septiembre de 2026</p>
+        <p className="text-xs mb-8" style={{ color: '#333' }}>Última actualización: 28 de diciembre de 2026</p>
 
         <div className="glass-panel p-6 md:p-8 space-y-6 text-sm leading-relaxed" style={{ color: 'rgba(22,20,18,0.78)' }}>
           <section>

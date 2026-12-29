@@ -8,31 +8,24 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Valladolid: guía 2026', description: 'Cuánto cobran las azafatas para eventos, la Feria de Valladolid y bodas en fincas de Castilla. Tarifas por perfil 2026.', datePublished: '2026-04-21', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-valladolid' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Valladolid: guía 2026', description: 'Cuánto cobran las azafatas para eventos, la Feria de Valladolid y bodas en fincas de Castilla. Precios 2026 con su fuente.', datePublished: '2026-04-21', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-valladolid' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Valladolid?', acceptedAnswer: { '@type': 'Answer', text: 'En Valladolid, una azafata de eventos cobra entre 10€ y 15€/hora bruto, por debajo de la media nacional. Las agencias facturan al cliente entre 95€ y 150€/día por perfil, cifra que incluye el margen de gestión de la agencia. Los eventos ligados al recinto ferial y la Semana Santa como referencia turística generan picos puntuales de demanda.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Valladolid?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Valladolid') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Valladolid?', acceptedAnswer: { '@type': 'Answer', text: 'El recinto de la Feria de Valladolid concentra congresos y eventos corporativos durante todo el año. El casco histórico atrae eventos culturales y turísticos ligados a la Semana Santa, y las fincas de Castilla en el entorno rural son muy solicitadas para bodas en primavera y otoño.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas para un evento en Valladolid?', acceptedAnswer: { '@type': 'Answer', text: 'Para congresos y ferias en el recinto ferial de Valladolid, reserva con 4-6 semanas de antelación. Para bodas en fincas de Castilla en temporada alta, 2-3 meses. Para eventos corporativos puntuales, 2 semanas suele bastar.' } },
   { '@type': 'Question', name: '¿Qué perfil de azafata se pide más en Valladolid?', acceptedAnswer: { '@type': 'Answer', text: 'El perfil generalista para congresos y ferias del recinto ferial es el más habitual. También hay demanda de azafatas de protocolo para bodas en fincas de Castilla y eventos culturales vinculados a la Semana Santa.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Valladolid', item: 'https://xpeak.es/blog/precio-azafatas-valladolid' }] };
 
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria', tarifa: '95-140€/día', nota: 'Recinto Feria de Valladolid' },
-  { perfil: 'Azafata de imagen', tarifa: '115-175€/día', nota: 'Eventos de marca y presentaciones' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '130-175€/día', nota: 'Congresos y ferias' },
-  { perfil: 'Azafata de protocolo', tarifa: '130-190€/día', nota: 'Bodas en fincas de Castilla' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '140-210€/día', nota: 'Gestión del equipo completo' },
-  { perfil: 'Pack evento corporativo (4h)', tarifa: '60-100€', nota: 'Acto único, media jornada' },
-];
-
 export default function BlogPrecioAzafatasValladolid() {
   return (
     <>
       <Helmet>
         <title>Precio azafatas para eventos en Valladolid 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos, la Feria de Valladolid y bodas en fincas de Castilla. Tarifas por perfil 2026." />
+        <meta name="description" content="Cuánto cobran las azafatas para eventos, la Feria de Valladolid y bodas en fincas de Castilla. Precios 2026 con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-valladolid" />
         <meta property="og:title" content="Precio azafatas eventos Valladolid 2026 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para el recinto ferial y bodas en fincas de Castilla en Valladolid." />
@@ -53,24 +46,18 @@ export default function BlogPrecioAzafatasValladolid() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Valladolid · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Valladolid: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Valladolid combina el peso del recinto ferial con un mercado estable de bodas en fincas de Castilla y un fuerte atractivo turístico ligado a la Semana Santa. Las tarifas quedan algo por debajo de la media nacional.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Valladolid combina el peso del recinto ferial con un mercado estable de bodas en fincas de Castilla y un fuerte atractivo turístico ligado a la Semana Santa.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en Valladolid?"
-              answer="Una azafata de eventos en Valladolid cobra entre 10€ y 15€/hora bruto, y las agencias facturan entre 95€ y 150€/día por el servicio completo. Los congresos y ferias del recinto ferial y las bodas en fincas de Castilla concentran la mayor parte de la demanda."
+              answer={respuestaOficio('azafatas', 'Valladolid')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-valladolid" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en Valladolid</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Valladolid 2026. Sin IVA. Desplazamiento fuera del área metropolitana puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Valladolid</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Valladolid</h2>
@@ -97,7 +84,7 @@ export default function BlogPrecioAzafatasValladolid() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Valladolid?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Valladolid. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Valladolid. Contrato digital opcional.</p>
               <a href="/contratar-staff/valladolid" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Valladolid →</a>
             </div>
           </div>

@@ -8,18 +8,19 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
+import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Zaragoza: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Zaragoza. Precios reales 2026, Aragón, la ribera del Ebro y los palacios mudéjares de la capital aragonesa.', datePublished: '2026-06-03', dateModified: '2026-06-06', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-zaragoza' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Zaragoza: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Zaragoza. Precios reales 2026, Aragón, la ribera del Ebro y los palacios mudéjares de la capital aragonesa.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-zaragoza' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Zaragoza?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ para boda en Zaragoza cuesta entre 600€ y 1.600€ para el servicio completo. Los precios en Zaragoza son un 10-15% más económicos que en Madrid o Barcelona, lo que la convierte en uno de los mercados de bodas con mejor relación calidad-precio de España.' } },
+  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Zaragoza?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('zaragoza') } },
   { '@type': 'Question', name: '¿Cuáles son las mejores zonas para bodas en Zaragoza?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más populares son: el entorno del Canal Imperial y la Ribera del Ebro (fincas con jardines junto al agua), las Cinco Villas (masías aragonesas en el norte), el Prepirineo (fincas rurales en Huesca limítrofe) y el casco histórico de Zaragoza (palacios y salones en La Aljafería). Las masías tienen mucha demanda en primavera.' } },
-  { '@type': 'Question', name: '¿Cuándo es temporada alta de bodas en Zaragoza?', acceptedAnswer: { '@type': 'Answer', text: 'En Zaragoza la temporada alta es mayo-junio y septiembre-octubre. Los sábados de estos meses se reservan con 8-10 meses de antelación. Julio y agosto son menos populares por el calor extremo del Valle del Ebro. Diciembre y enero tienen menos bodas pero los venues ofrecen mejores precios.' } },
-  { '@type': 'Question', name: '¿Qué tener en cuenta al contratar DJ en Zaragoza?', acceptedAnswer: { '@type': 'Answer', text: 'La gran mayoría de DJs de Zaragoza cubren el desplazamiento dentro de la provincia sin coste adicional. Para bodas en Huesca, Teruel o La Rioja, suelen cobrar un suplemento de 50-100€. Los DJs de Madrid o Barcelona también trabajan en Zaragoza con frecuencia: compara precios incluyendo desplazamiento.' } },
+  { '@type': 'Question', name: '¿Cuándo es temporada alta de bodas en Zaragoza?', acceptedAnswer: { '@type': 'Answer', text: 'En Zaragoza la temporada alta es mayo-junio y septiembre-octubre. Los sábados de estos meses se reservan con 8-10 meses de antelación. Julio y agosto son menos populares por el calor extremo del Valle del Ebro. En diciembre y enero hay menos bodas.' } },
+  { '@type': 'Question', name: '¿Qué tener en cuenta al contratar DJ en Zaragoza?', acceptedAnswer: { '@type': 'Answer', text: 'El lugar y el horario. Di la dirección de la finca al pedir precio, sobre todo si está en Huesca, Teruel o La Rioja, y pregunta si el desplazamiento va incluido y hasta qué hora se permite la música.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Zaragoza', item: 'https://xpeak.es/blog/dj-bodas-zaragoza' }] };
-const PRECIOS = [{ servicio: 'Solo pista de baile (4-5h)', precio: '350-750€' }, { servicio: 'Cóctel + pista', precio: '550-1.100€' }, { servicio: 'Servicio completo', precio: '700-1.600€' }, { servicio: 'Pack premium', precio: '1.000-2.000€' }];
 const ZONAS = [{ zona: 'Valle del Ebro / Canal Imperial', fincas: 'Utebo, La Muela, Épila', nota: 'Fincas con jardines junto al agua' }, { zona: 'Cinco Villas', fincas: 'Ejea, Sos del Rey Católico', nota: 'Masías aragonesas tradicionales' }, { zona: 'Prepirineo aragonés', fincas: 'Huesca limítrofe, Monzón', nota: 'Fincas rurales espectaculares' }, { zona: 'Zaragoza capital', fincas: 'Aljafería, hoteles 5*', nota: 'Palacios históricos y modernos' }];
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Zaragoza', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Zaragoza. Contratos digitales.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Zaragoza' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-zaragoza' };
+const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Zaragoza', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Zaragoza. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Zaragoza' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-zaragoza' };
 
 export default function BlogDJBodaZaragoza() {
   return (
@@ -54,25 +55,17 @@ export default function BlogDJBodaZaragoza() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Zaragoza · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Zaragoza: precio y cómo contratar en 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Zaragoza es una ciudad grande con mercado de bodas activo y precios muy competitivos: entre un 10-20% más económica que Madrid o Barcelona. Los venues más demandados son las masías aragonesas en los alrededores, el Canal Imperial y los palacios del casco histórico.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>6 junio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Zaragoza es una ciudad grande con muchas bodas. Los venues más demandados son las masías aragonesas en los alrededores, el Canal Imperial y los palacios del casco histórico.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Zaragoza?"
-              answer="Un DJ para el servicio completo de una boda en Zaragoza (ceremonia, cóctel, cena y pista de baile) cuesta entre 700 y 1.600€ en 2026. El precio varía según la duración del evento, el equipo técnico incluido y la experiencia del DJ."
+              answer={respuestaPrecioBoda('zaragoza')}
             />
           </div>
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Zaragoza (2026)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#8B6A00' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Zaragoza 2026. Sin IVA.</p>
+              <PreciosBodaCiudad ciudad="zaragoza" />
             </section>
             <BlogInlineCTA role="dj" articlePath="/blog/dj-bodas-zaragoza" />
             <section>
@@ -119,8 +112,8 @@ export default function BlogDJBodaZaragoza() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Zaragoza?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs especializados en bodas en Zaragoza y alrededores. Perfiles verificados y contrato digital automático.</p>
-              <a href="/contratar-dj/zaragoza" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en Zaragoza →</a>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Di la fecha y el lugar de la boda, y te contestan los DJs que pueden ir. Contrato digital opcional.</p>
+              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs →</a>
             </div>
           </div>
                   <DJResourcesAffiliate role="dj" />

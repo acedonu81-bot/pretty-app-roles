@@ -11,8 +11,10 @@ import NotaDesplazamiento from '@/components/NotaDesplazamiento';
 import { esTraficoAds, origenAds } from '@/lib/traficoAds';
 import { guardarBorrador } from '@/lib/borradorSolicitud';
 import { invitacionesActivas } from '@/invitaciones/activo';
+import { esEnMadrid } from '@/lib/localTrasSolicitud';
+import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 
-// Solo se descarga si las invitaciones están en venta.
+// Solo se descarga si las invitaciones están activas.
 const OfertaInvitacion = lazy(() => import('@/invitaciones/venta/OfertaInvitacion'));
 
 /**
@@ -413,6 +415,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 <p className="text-sm mb-6" style={{ color: '#333' }}>
                   Cuando uno diga que sí, te escribimos a <strong>{form.email.trim()}</strong> con un botón para hablar con él. No tienes que hacer nada más.
                 </p>
+                {/* Solo con la solicitud ya enviada: si falta confirmar el correo, distraería. */}
+                {esEnMadrid(form.location) && <KomvoBanner origen="solicitud" trasSolicitud className="mb-6" />}
               </>
             )}
             {/* Si falta confirmar el correo no sale: la solicitud aún no se ha enviado y no hay que distraer. */}

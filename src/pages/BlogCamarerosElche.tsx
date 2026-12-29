@@ -8,31 +8,24 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Elche: guía 2026', description: 'Cuánto cobran los camareros y bartenders para bodas y eventos corporativos en Elche. Tarifas por perfil 2026.', datePublished: '2026-05-12', dateModified: '2026-07-06', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-elche' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Elche: guía 2026', description: 'Cuánto cobran los camareros y bartenders para bodas y eventos corporativos en Elche. Precios 2026 con su fuente.', datePublished: '2026-05-12', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-elche' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Elche?', acceptedAnswer: { '@type': 'Answer', text: 'En Elche, un camarero de eventos cobra entre 11€ y 17€/hora bruto, algo por debajo de la media de las grandes capitales. Los bartenders con experiencia cobran entre 14€ y 21€/hora. Para una boda completa (6-7h) el presupuesto de sala suele rondar los 800€-1.900€.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Elche?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('camareros', 'Elche') } },
   { '@type': 'Question', name: '¿Dónde hay más demanda de camareros para eventos en Elche?', acceptedAnswer: { '@type': 'Answer', text: 'Las fincas de bodas del término municipal, muy extenso y con zonas de huerta tradicional, concentran buena parte de la demanda en temporada alta. El centro histórico, junto al Palmeral de Elche, acoge bodas urbanas y eventos vinculados al Misteri d\'Elx en agosto.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar camareros para una boda en Elche?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en temporada alta (mayo-septiembre) reserva con 2-3 meses de antelación. Si tu evento coincide con las fechas del Misteri d\'Elx en agosto, conviene anticiparse un poco más porque hay mucho personal ocupado en el evento cultural.' } },
   { '@type': 'Question', name: '¿Cuántos camareros necesito para una boda en Elche?', acceptedAnswer: { '@type': 'Answer', text: 'La proporción estándar es 1 camarero por cada 10 invitados en cena sentada y 1 por cada 15-20 en formato cóctel. Para una boda de 100 invitados en una finca de la zona, lo habitual es contar con 7-9 camareros más 1 bartender.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Camareros Elche', item: 'https://xpeak.es/blog/camareros-eventos-elche' }] };
 
-const PRECIOS = [
-  { perfil: 'Camarero/a de sala', tarifa: '11-16€/hora', nota: 'Cóctel, cena sentada o buffet' },
-  { perfil: 'Bartender / coctelería', tarifa: '14-21€/hora', nota: 'Barra libre y coctelería de autor' },
-  { perfil: 'Jefe de sala / coordinador', tarifa: '19-28€/hora', nota: 'Gestión del equipo en boda o evento grande' },
-  { perfil: 'Servicio boda completo (6-7h)', tarifa: '120-220€/persona', nota: 'Cóctel + cena + barra' },
-  { perfil: 'Barra libre con bartender (4h)', tarifa: '150-320€', nota: 'Incluye montaje y desmontaje' },
-  { perfil: 'Personal de apoyo en cocina', tarifa: '12-19€/hora', nota: 'Emplatado y logística en directo' },
-];
-
 export default function BlogCamarerosElche() {
   return (
     <>
       <Helmet>
         <title>Precio camareros para eventos en Elche 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran los camareros y bartenders para bodas y eventos corporativos en Elche. Tarifas por perfil 2026." />
+        <meta name="description" content="Cuánto cobran los camareros y bartenders para bodas y eventos corporativos en Elche. Precios 2026 con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/camareros-eventos-elche" />
         <meta property="og:title" content="Precio camareros eventos Elche 2026 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de camareros y bartenders para bodas y eventos en Elche." />
@@ -53,24 +46,18 @@ export default function BlogCamarerosElche() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Staff · Elche · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Elche: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Elche combina un extenso término municipal con fincas de huerta tradicional para bodas y un centro histórico junto al Palmeral, Patrimonio de la Humanidad. Las tarifas de camareros están algo por debajo de la media de las grandes capitales.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Elche combina un extenso término municipal con fincas de huerta tradicional para bodas y un centro histórico junto al Palmeral, Patrimonio de la Humanidad.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran los camareros de eventos en Elche?"
-              answer="Un camarero de eventos en Elche cobra entre 11€ y 17€/hora bruto, y un bartender con experiencia entre 14€ y 21€/hora. Para una boda completa de 6-7 horas, el presupuesto de personal de sala suele estar entre 800€ y 1.900€ según el número de invitados."
+              answer={respuestaOficio('camareros', 'Elche')}
             />
           </div>
           <BlogInlineCTA role="staff" variant="upgrade" articlePath="/blog/camareros-eventos-elche" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de camarero en Elche</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(37,99,235,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#2563EB' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Elche 2026. Sin IVA. Desplazamiento a fincas fuera del casco urbano puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta un camarero en Elche</h2>
+              <PreciosOficio oficio="camareros" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Elche</h2>
@@ -98,7 +85,7 @@ export default function BlogCamarerosElche() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(37,99,235,0.04)', border: '1px solid rgba(37,99,235,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas camareros para tu evento en Elche?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Elche. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Elche. Contrato digital opcional.</p>
               <a href="/contratar-staff/elche" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#2563EB,#B8941E)', color: '#000' }}>Ver camareros en Elche →</a>
             </div>
           </div>

@@ -9,7 +9,8 @@ import BlogAuthor from '@/components/BlogAuthor';
 import { urlWarmUp, clicWarmUp } from '@/components/WarmUpAcademyBanner';
 import BlogDJEquipoPrecio from '@/components/BlogDJEquipoPrecio';
 import { trackBlogCtaClick } from '@/lib/blogAnalytics';
-import CalculadoraPrecioDJ, { TARIFAS } from '@/components/CalculadoraPrecioDJ';
+import CalculadoraPrecioDJ from '@/components/CalculadoraPrecioDJ';
+import { TARIFAS, TARIFAS_MADRID as MAD } from '@/data/tarifasDj';
 import { ComparaTuTarifa, DatoCurioso, FotoAncha, GanchoPrecio, GraficoTarifas, Subrayado, VideoLigero, medirBlogDJ } from '@/components/blog-dj/Piezas';
 import Platos from '@/components/blog-dj/Platos';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
@@ -36,10 +37,11 @@ const DJS_FOTO_BUENA = [
 const RUTA = '/blog/cuanto-cobra-un-dj-en-espana';
 const HACIENDA = 'https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/7-otras-obligaciones-fiscales-retenciones.html';
 
-const { p25, p75, mediana, djs, fecha } = TARIFAS;
+const { p25, p75, mediana, min, max, djs, fecha } = TARIFAS;
 
 const FAQ = [
   { q: '¿Cuánto cobra un DJ por una hora?', a: `La mitad de los DJs de XPEAK cobra entre ${p25}€ y ${p75}€ la hora, y la tarifa del medio son ${mediana}€ (${djs} DJs, ${fecha}).` },
+  { q: '¿Cuánto cuesta un DJ en Madrid?', a: `La mitad de los ${MAD.djs} DJs de Madrid que publican su precio en XPEAK cobra entre ${MAD.p25}€ y ${MAD.p75}€ la hora, y lo más habitual son ${MAD.mediana}€ (${MAD.fecha}). Para 4 horas, entre ${4 * MAD.p25}€ y ${4 * MAD.p75}€, sin desplazamiento ni extras.` },
   { q: '¿Cuánto vale un DJ para una boda en España?', a: `Seis horas de música salen entre ${6 * p25}€ y ${6 * p75}€ con las tarifas de los DJs de XPEAK, para un DJ solo con equipo básico. La ceremonia, el cóctel, las luces y el desplazamiento suelen ir aparte, y en las fichas de proveedores de bodas los paquetes con equipo propio llegan a unos 800€.` },
   { q: '¿Cuánto cobra un DJ para un cumpleaños?', a: `Para 4 horas, entre ${4 * p25}€ y ${4 * p75}€ con las tarifas de los DJs de XPEAK. Pregunta si el equipo de sonido y las luces van incluidos.` },
   { q: '¿El precio incluye equipo de sonido?', a: 'Depende de cada DJ. Antes de comparar presupuestos pregunta si lleva altavoces, controladora y luces, y si cobra el montaje aparte.' },
@@ -94,7 +96,7 @@ export default function BlogDJPrecio() {
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     datePublished: '2026-04-28',
-    dateModified: '2026-12-10',
+    dateModified: '2026-12-29',
     url: 'https://xpeak.es/blog/cuanto-cobra-un-dj-en-espana',
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/cuanto-cobra-un-dj-en-espana' },
   };
@@ -176,7 +178,7 @@ const faqStructured = {
               ¿Cuánto cobra un DJ en España? Tarifas y precios 2026
             </h1>
             <p className="text-lg sm:text-xl leading-snug mb-6 max-w-xl" style={{ color: '#161412' }}>
-              Hay quien cobra 15 € la hora y quien cobra 350 €. Hemos mirado lo que de verdad piden {djs} DJs.
+              Hay quien cobra {min} € la hora y quien cobra {max} €. Hemos mirado lo que de verdad piden {djs} DJs.
             </p>
             <p className="text-sm font-bold" style={{ color: '#161412' }}>Por Daniel, fundador de XPEAK · 10 de diciembre de 2026 · 5 min</p>
           </div>
@@ -242,16 +244,15 @@ const faqStructured = {
             </div>
             <p className="text-xs mb-4" style={{ color: '#4b5563' }}>Horas por la tarifa de los DJs de XPEAK. Sin IVA, desplazamiento ni extras.</p>
             <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
-              Si tu fiesta es en Madrid, que es donde más DJs hay en XPEAK, puedes{' '}
+              Si tu fiesta es en Madrid, que es donde más DJs hay en XPEAK, <Subrayado>la mitad cobra entre {MAD.p25} y {MAD.p75} € la hora</Subrayado> y lo más habitual son {MAD.mediana} € ({MAD.djs} DJs, {MAD.fecha}). Puedes{' '}
               <a href="/contratar-dj/madrid" onClick={() => trackBlogCtaClick({ component: 'inline', role: 'dj_org', href: '/contratar-dj/madrid', article_path: RUTA })} className="font-bold underline" style={{ color: '#1D4ED8' }}>contratar DJ en Madrid</a>{' '}
               viendo antes la foto, la tarifa por hora y una sesión de cada uno.
             </p>
             <p className="text-base leading-relaxed mb-8" style={{ color: '#222' }}>
               <strong>¿Y fuera de XPEAK?</strong> Para una boda, otras guías dan cifras parecidas: de 200 a 675 € por un DJ solo, para 3 o 4 horas, según{' '}
-              <a href="https://www.cronoshare.com/cuanto-cuesta/musica-boda" target="_blank" rel="noopener noreferrer" className="underline">Cronoshare</a>;
-              de 150 a 600 € según <a href="https://donporque.com/djs-profesionales-para-bodas/" target="_blank" rel="noopener noreferrer" className="underline">Don Porqué</a>;
-              y de 300 a 800 € en la ficha de <a href="https://www.bodas.net/musica/lcg-dj-eventos--e293427" target="_blank" rel="noopener noreferrer" className="underline">un proveedor de A Coruña en Bodas.net</a>.
-              Son comparadores y fichas de proveedores, no tarifas oficiales. Una boda con luces, equipo propio y ceremonia suele quedarse en la parte alta.
+              <a href="https://www.cronoshare.com/cuanto-cuesta/musica-boda" target="_blank" rel="noopener noreferrer" className="underline">Cronoshare</a>,
+              y de 150 a 600 € según <a href="https://donporque.com/djs-profesionales-para-bodas/" target="_blank" rel="noopener noreferrer" className="underline">Don Porqué</a>.
+              Son orientaciones, no tarifas oficiales. Una boda con luces, equipo propio y ceremonia suele quedarse en la parte alta.
             </p>
 
             <FotoAncha src="/images/pexels/544961.jpg" alt="Amigos brindando con copas en una fiesta" pie="La música es lo que hace que la gente se quede después del brindis." />
@@ -301,7 +302,7 @@ const faqStructured = {
               Una sesión de 4 horas no son 4 horas de trabajo: hay que preparar la música, cargar, montar, desmontar y volver. <Subrayado>Si llevas tu equipo, cóbralo</Subrayado>, y di en el presupuesto qué incluye.
             </p>
             <VideoLigero id="kgo_U6gDYUY" titulo="¿CUÁNTO DEBES COBRAR COMO DJ?" canal="Elite Store Dj" />
-            <DatoCurioso color="#047857">Entre el DJ más barato y el más caro de XPEAK hay una diferencia de más de 20 veces: de 15 € a 350 € la hora.</DatoCurioso>
+            <DatoCurioso color="#047857">Entre el DJ más barato y el más caro de XPEAK hay una diferencia de más de 20 veces: de {min} € a {max} € la hora.</DatoCurioso>
 
             <h2 id="impuestos" className="text-2xl font-black mb-3 scroll-mt-4">IVA e IRPF, en cristiano</h2>
             <ul className="space-y-3 mb-3 list-disc pl-5 text-base leading-relaxed" style={{ color: '#222' }}>

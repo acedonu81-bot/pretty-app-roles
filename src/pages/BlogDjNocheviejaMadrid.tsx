@@ -1,10 +1,11 @@
+import { TARIFAS_MADRID as M } from '@/data/tarifasDj';
 import BlogNavidad, { Seccion, Tarjetas } from '@/components/blog/BlogNavidad';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 
-// 1 dic 2026. Cifras: tarifas por hora que publican los DJs de Madrid en XPEAK
-// (20 perfiles con tarifa, consulta del 1 dic 2026), media de Cronoshare para
-// España y entradas de cotillón de la Guía del Ocio. Nada inventado.
-const NOTA = 'Tarifa por hora: lo que publican 20 DJs de Madrid en XPEAK (diciembre de 2026); la franja es la mitad central, la mediana es 62,5 €/h. Media con equipo: Cronoshare, para toda España y todo el año, no solo Nochevieja. Entradas: Guía del Ocio de Madrid. En Nochevieja muchos profesionales suben la tarifa: pide siempre el presupuesto cerrado por escrito.';
+// Cifras: tarifas por hora de los DJs de Madrid en XPEAK (tarifasDj.ts), media
+// de Cronoshare para España y entradas de cotillón según la Guía del Ocio
+// (consulta del 1 dic 2026). Nada inventado.
+const NOTA = <>Tarifa por hora: la mitad central de lo que publican {M.djs} DJs de Madrid en XPEAK ({M.fecha}). Lo habitual en España: <a href="https://www.cronoshare.com/servicios/djs-profesionales" target="_blank" rel="noopener noreferrer" className="font-bold underline">Cronoshare</a>, para todo el año, no solo Nochevieja. Entradas: Guía del Ocio de Madrid. En Nochevieja muchos profesionales suben la tarifa: pide siempre el presupuesto cerrado por escrito.</>;
 
 export default function BlogDjNocheviejaMadrid() {
   return (
@@ -20,13 +21,13 @@ export default function BlogDjNocheviejaMadrid() {
       ctaTitulo="¿Buscas DJ para tu Nochevieja en Madrid?"
       ctaTexto="Cuéntanos dónde es, cuántos seréis y a qué hora empieza la fiesta. Te llegan propuestas de DJs de Madrid, sin registrarte."
       precios={{ titulo: 'Cuánto cuesta un DJ en Madrid', nota: NOTA, filas: [
-        { tipo: 'DJ por horas (tarifa en XPEAK)', precio: '47-83 €/h', incluye: 'Lo que publican los DJs de Madrid en su ficha. El equipo de sonido puede ir aparte' },
-        { tipo: 'DJ con equipo, media en España', precio: '350-500 €', incluye: 'Media de 425 € según Cronoshare, para una sesión normal' },
+        { tipo: 'DJ por horas (tarifa en XPEAK)', precio: `${M.p25}-${M.p75} €/h`, incluye: 'Lo que publican los DJs de Madrid en su ficha. El equipo de sonido puede ir aparte' },
+        { tipo: 'DJ, lo habitual en España', precio: '350-500 €', incluye: 'Media de 425 € según Cronoshare. Pregunta si incluye el equipo' },
         { tipo: 'Entrada a un cotillón en discoteca', precio: '50-200 €/persona', incluye: 'Para comparar: es lo que cuesta salir en Madrid esa noche' },
       ] }}
       faqs={[
-        { q: '¿Cuánto cobra un DJ por hora en Madrid?', a: 'Los DJs de Madrid que publican tarifa en XPEAK cobran sobre todo entre 47 y 83 euros la hora, con una mediana de 62,5 euros. En Nochevieja muchos la suben, así que pide el precio de esa noche en concreto.' },
-        { q: '¿Sale más barato un DJ que ir de cotillón?', a: 'Depende de cuántos seáis. Las entradas de cotillón en Madrid van de unos 50 a 200 euros por persona. Con un grupo de 15, solo las entradas suman entre 750 y 3.000 euros; un DJ para la fiesta en casa o en un local suele quedarse por debajo, aunque tengáis que poner la bebida y el sitio.' },
+        { q: '¿Cuánto cobra un DJ por hora en Madrid?', a: `La mitad de los ${M.djs} DJs de Madrid que publican tarifa en XPEAK cobra entre ${M.p25} y ${M.p75} euros la hora. En Nochevieja muchos la suben, así que pide el precio de esa noche en concreto.` },
+        { q: '¿Sale más barato un DJ que ir de cotillón?', a: `Depende de cuántos seáis. Las entradas de cotillón en Madrid van de unos 50 a 200 euros por persona: para 15 personas, entre 750 y 3.000 euros. Un DJ de Madrid para 4 horas sale por ${4 * M.p25}-${4 * M.p75} euros a su tarifa normal. En Nochevieja puede subir, y faltan la bebida y el sitio.` },
         { q: '¿Cuántas horas se contrata un DJ en Nochevieja?', a: 'Lo habitual es empezar después de las uvas y pinchar entre 4 y 5 horas. Si queréis música también durante la cena, dilo al pedir presupuesto, porque son horas extra.' },
         { q: '¿El equipo de sonido va incluido?', a: 'No siempre. Algunos DJs dan el precio solo de la sesión y el equipo va aparte. Pregunta si incluye altavoces, mesa, micro para las uvas y luces, y quién lo monta y lo recoge.' },
       ]}>

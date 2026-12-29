@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: "Precio de azafatas para eventos en L'Hospitalet: guía 2026", description: "Cuánto cobran las azafatas para ferias y eventos corporativos en L'Hospitalet de Llobregat. Tarifas por perfil 2026.", datePublished: '2026-03-13', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-hospitalet' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: "Precio de azafatas para eventos en L'Hospitalet: guía 2026", description: "Cuánto cobran las azafatas para ferias y eventos corporativos en L'Hospitalet de Llobregat. Precios 2026 con su fuente.", datePublished: '2026-03-13', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-hospitalet' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: "¿Cuánto cobran las azafatas de eventos en L'Hospitalet?", acceptedAnswer: { '@type': 'Answer', text: "En L'Hospitalet de Llobregat, una azafata de eventos cobra entre 14€ y 20€/hora bruto, prácticamente en línea con Barcelona capital por la cercanía directa. Las agencias facturan al cliente entre 140€ y 200€/día por perfil, cifra que incluye el margen de gestión de la agencia. La presencia de Fira de Barcelona Gran Via en su término municipal empuja la demanda al alza en fechas de feria." } },
-  { '@type': 'Question', name: "¿Dónde se concentran los eventos y ferias en L'Hospitalet?", acceptedAnswer: { '@type': 'Answer', text: "Fira de Barcelona Gran Via, uno de los recintos feriales más grandes de España, está ubicado en el término municipal de L'Hospitalet y concentra buena parte de la demanda de azafatas de la ciudad. También hay eventos corporativos vinculados a las torres de oficinas de la zona de la Ciutat de la Justícia y el eje del Llobregat." } },
-  { '@type': 'Question', name: "¿Con cuánta antelación reservar azafatas para una feria en Gran Via?", acceptedAnswer: { '@type': 'Answer', text: 'Para ferias grandes en Fira Gran Via reserva con 4-6 semanas de antelación, ya que muchas agencias comparten los mismos perfiles bilingües que trabajan también en el recinto de Montjuïc. Para eventos corporativos puntuales en la ciudad, 2 semanas suele bastar.' } },
-  { '@type': 'Question', name: "¿Es lo mismo contratar azafatas en L'Hospitalet que en Barcelona?", acceptedAnswer: { '@type': 'Answer', text: "Prácticamente sí. Al compartir el mismo recinto ferial (Gran Via) y estar a minutos del centro de Barcelona, el mercado de azafatas de L'Hospitalet usa las mismas agencias y perfiles que la capital catalana, con tarifas muy similares." } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en L\'Hospitalet?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'L\'Hospitalet') } },
+  { '@type': 'Question', name: '¿Dónde se concentran los eventos y ferias en L\'Hospitalet?', acceptedAnswer: { '@type': 'Answer', text: 'Fira de Barcelona Gran Via, uno de los recintos feriales más grandes de España, está ubicado en el término municipal de L\'Hospitalet y concentra buena parte de la demanda de azafatas de la ciudad. También hay eventos corporativos vinculados a las torres de oficinas de la zona de la Ciutat de la Justícia y el eje del Llobregat.' } },
+  { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas para una feria en Gran Via?', acceptedAnswer: { '@type': 'Answer', text: 'Para ferias grandes en Fira Gran Via reserva con 4-6 semanas de antelación, ya que muchas agencias comparten los mismos perfiles bilingües que trabajan también en el recinto de Montjuïc. Para eventos corporativos puntuales en la ciudad, 2 semanas suele bastar.' } },
+  { '@type': 'Question', name: '¿Es lo mismo contratar azafatas en L\'Hospitalet que en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'En la práctica, sí: comparten el recinto de Gran Via, las agencias y muchos de los perfiles. Lo que cambia es el desplazamiento, así que di en qué puerta y a qué hora empieza el evento.' } },
 ] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: "Azafatas L'Hospitalet", item: 'https://xpeak.es/blog/precio-azafatas-hospitalet' }] };
-
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria Gran Via', tarifa: '145-195€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de imagen', tarifa: '165-250€/día', nota: 'Eventos de marca y presentaciones' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '175-225€/día', nota: 'Muy demandada en ferias de Gran Via' },
-  { perfil: 'Azafata trilingüe', tarifa: '210-295€/día', nota: 'Ferias internacionales del recinto' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '185-275€/día', nota: 'Gestión del equipo completo' },
-  { perfil: 'Pack evento corporativo (4h)', tarifa: '85-130€', nota: 'Acto único, media jornada' },
-];
+const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas L\'Hospitalet', item: 'https://xpeak.es/blog/precio-azafatas-hospitalet' }] };
 
 export default function BlogPrecioAzafatasHospitalet() {
   return (
@@ -54,23 +47,17 @@ export default function BlogPrecioAzafatasHospitalet() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · L'Hospitalet · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en L'Hospitalet: guía 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>L'Hospitalet de Llobregat, segunda ciudad más poblada de Cataluña, alberga en su término municipal el recinto de Fira de Barcelona Gran Via. Esto la convierte en un polo ferial propio que comparte mercado de azafatas prácticamente al completo con Barcelona capital.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en L'Hospitalet?"
-              answer="Una azafata de eventos en L'Hospitalet cobra entre 14€ y 20€/hora bruto, y las agencias facturan entre 140€ y 200€/día por el servicio completo. Al compartir el recinto de Fira Gran Via con Barcelona, las tarifas están prácticamente igualadas a las de la capital."
+              answer={respuestaOficio('azafatas', 'L\'Hospitalet')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-hospitalet" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en L'Hospitalet</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios L'Hospitalet 2026. Sin IVA. Servicio en Fira Gran Via suele incluir acreditación de recinto.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en L'Hospitalet</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en L'Hospitalet</h2>
@@ -97,7 +84,7 @@ export default function BlogPrecioAzafatasHospitalet() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en L'Hospitalet?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en L'Hospitalet. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en L'Hospitalet. Contrato digital opcional.</p>
               <a href="/contratar-staff/hospitalet" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en L'Hospitalet →</a>
             </div>
           </div>

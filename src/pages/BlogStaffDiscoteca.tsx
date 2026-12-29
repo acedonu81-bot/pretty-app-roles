@@ -1,4 +1,6 @@
 import { Helmet } from 'react-helmet-async';
+import SueldosConvenio from '@/components/SueldosConvenio';
+import { CONVENIO } from '@/data/convenioDiscoteca';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogScrollCTA from '@/components/BlogScrollCTA';
@@ -7,19 +9,11 @@ import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 
-const PERFILES = [
-  { perfil: 'Hostess / Azafata', tarifa: '15€-22€/h', turno: '40€-80€/noche', nota: 'Recepción, lista de invitados, mesa VIP' },
-  { perfil: 'Relaciones Públicas (RRPP)', tarifa: '80€-300€/noche', turno: '+ % taquilla', nota: 'Captación de público con lista propia' },
-  { perfil: 'Camarero/a de sala', tarifa: '12€-18€/h', turno: '50€-90€/noche', nota: 'Barra y mesas VIP, servicio nocturno' },
-  { perfil: 'Coordinador/a de sala', tarifa: '20€-35€/h', turno: '80€-150€/noche', nota: 'Gestión del personal y operativa del evento' },
-  { perfil: 'Seguridad / Control de acceso', tarifa: '18€-28€/h', turno: '60€-120€/noche', nota: 'Requiere TIP (Tarjeta de Identificación Profesional)' },
-  { perfil: 'Promotor/a de calle', tarifa: '10€-15€/h', turno: '30€-60€/noche', nota: 'Distribución de flyers y captación presencial' },
-];
-
 const FAQ = [
-  { q: '¿Cuánto staff necesito para una discoteca con aforo de 500 personas?', a: 'Para 500 personas en un club nocturno necesitas aproximadamente: 2-3 hostesses en acceso, 6-8 camareros de sala, 1-2 coordinadores, 3-4 personas de seguridad y 1 bartender por cada 50 personas en la barra. Total estimado: 15-20 personas de staff.' },
-  { q: '¿Los RRPPs de XPEAK tienen lista propia de clientes?', a: 'Sí. Los perfiles de relaciones públicas en XPEAK especifican el tipo de clientela que manejan, el historial de salas donde han trabajado y los resultados medibles (número de reservas, taquilla atribuida). Puedes filtrar por sala o tipo de evento.' },
-  { q: '¿Puedo contratar staff de sala para un evento de una sola noche?', a: 'Sí. XPEAK permite contrataciones puntuales para una noche. El Flash Booking notifica al instante a los profesionales disponibles en tu ciudad. Ideal para eventos especiales, sustituciones de última hora o refuerzos de temporada.' },
+  { q: '¿Cuánto cobra el personal de una discoteca?', a: `El convenio estatal de discotecas marca los mínimos de 2026, en bruto: ${CONVENIO.bartender.dia} por día suelto en barra, ${CONVENIO.rrpp.dia} en relaciones públicas, admisión o taquilla y ${CONVENIO.jefeSala.dia} como jefe o jefa de sala. La sala puede pagar más.` },
+  { q: '¿Cuánto personal necesita una discoteca?', a: 'Depende de cuántas barras, puertas y reservados abras esa noche, no solo del aforo. Haz la lista por puestos: barra, sala, puerta, taquilla, guardarropa y una persona que coordine. Con eso sabrás a quién te falta.' },
+  { q: '¿Cómo sé si un relaciones públicas trae gente?', a: 'Pregúntale en qué salas ha trabajado, qué noches y cuánta gente entró por su lista, y pide poder comprobarlo con la sala. Después acordad cómo se va a contar: nombre en lista, código propio o QR.' },
+  { q: '¿Puedo contratar staff de sala para un evento de una sola noche?', a: 'Sí. Pon la fecha, la ciudad y el puesto en tu solicitud y te escriben los profesionales que estén libres. Para un día suelto, el convenio tiene su propio precio por día, algo más alto porque ya lleva la parte de las pagas extra.' },
 ];
 
 export default function BlogStaffDiscoteca() {
@@ -27,11 +21,11 @@ export default function BlogStaffDiscoteca() {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: 'Staff de discoteca: funciones, sueldos y cómo contratar (2026)',
-    description: 'Guía completa del personal de sala para discotecas y clubs: hostesses, RRPPs, camareros y coordinadores. Funciones, tarifas y cómo contratar.',
+    description: 'Qué hace cada puesto de una discoteca y su sueldo mínimo en 2026 según el convenio estatal: barra, sala, puerta, relaciones públicas y DJ residente.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     datePublished: '2026-05-03',
-    dateModified: '2026-10-19',
+    dateModified: '2026-12-27',
     url: 'https://xpeak.es/blog/staff-de-discoteca-funciones-y-salario',
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/staff-de-discoteca-funciones-y-salario' },
   };
@@ -52,25 +46,23 @@ const faqStructured = {
     mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   };
 
-  const th = { padding: '10px 14px', textAlign: 'left' as const, fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase' as const, letterSpacing: '0.5px', color: '#059669', borderBottom: '1px solid rgba(5,150,105,0.25)', background: 'rgba(5,150,105,0.04)' };
-  const td = { padding: '10px 14px', borderBottom: '1px solid rgba(0,0,0,0.05)', color: '#111', fontSize: '0.87rem', verticalAlign: 'top' as const };
 
   return (
     <>
       <Helmet>
         <title>Staff discoteca: funciones y sueldos 2026 | XPEAK</title>
-        <meta name="description" content="Guía completa del personal de sala para discotecas en España 2026: hostesses, RRPPs, camareros y coordinadores. Tarifas reales por perfil." />
+        <meta name="description" content="Qué hace cada puesto de una discoteca y su sueldo mínimo en 2026 según el convenio estatal: barra, sala, puerta, relaciones públicas y DJ residente." />
         <meta name="keywords" content="staff discoteca España, hostess eventos nocturnos, relaciones públicas discoteca, personal sala nocturna, contratar staff sala" />
         <link rel="canonical" href="https://xpeak.es/blog/staff-de-discoteca-funciones-y-salario" />
         <meta property="og:title" content="Staff de discoteca: funciones y sueldos 2026" />
-        <meta property="og:description" content="Guía completa del personal de sala: hostesses, RRPPs, camareros y coordinadores. Tarifas reales por perfil." />
+        <meta property="og:description" content="Funciones y sueldos mínimos de 2026 según el convenio de discotecas: barra, sala, puerta, relaciones públicas y DJ." />
         <meta property="og:url" content="https://xpeak.es/blog/staff-de-discoteca-funciones-y-salario" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Staff de discoteca: funciones y sueldos 2026" />
-        <meta name="twitter:description" content="Hostesses, RRPPs, camareros y coordinadores. Tarifas reales por perfil en España." />
+        <meta name="twitter:description" content="Funciones y sueldos mínimos de 2026 según el convenio de discotecas: barra, sala, puerta, relaciones públicas y DJ." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
         <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
@@ -89,33 +81,19 @@ const faqStructured = {
 
         <article className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-20 sm:pb-24">
           <header className="mb-10">
-            <time className="text-[0.75rem] font-bold uppercase tracking-wider" style={{ color: '#3d3d4e' }}>3 may 2026</time>
+            <time className="text-[0.75rem] font-bold uppercase tracking-wider" style={{ color: '#3d3d4e' }}>27 diciembre 2026</time>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight mt-2 mb-4 leading-tight">
               Staff de discoteca: funciones, sueldos y cómo contratar (2026)
             </h1>
             <p className="text-base leading-relaxed" style={{ color: '#222' }}>
-              Montar el equipo humano correcto es lo que diferencia una noche memorable de una operación caótica. Esta guía cubre todos los perfiles, sus funciones reales y cuánto cobran en España.
+              Montar el equipo humano correcto es lo que diferencia una noche memorable de una operación caótica. Aquí tienes qué hace cada puesto y el sueldo mínimo que marca el convenio de discotecas para 2026.
             </p>
           </header>
 
           <section className="mb-10">
-            <h2 className="text-lg font-black mb-4">Tarifas por perfil de staff</h2>
-            <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-              <table className="w-full" style={{ borderCollapse: 'collapse' }}>
-                <thead><tr><th style={th}>Perfil</th><th style={th}>Tarifa/hora</th><th style={th}>Por noche</th><th style={th}>Funciones</th></tr></thead>
-                <tbody>
-                  {PERFILES.map(r => (
-                    <tr key={r.perfil}>
-                      <td style={{ ...td, fontWeight: 600 }}>{r.perfil}</td>
-                      <td style={{ ...td, color: '#059669', fontWeight: 700 }}>{r.tarifa}</td>
-                      <td style={td}>{r.turno}</td>
-                      <td style={td}>{r.nota}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs mt-2" style={{ color: '#3d3d4e' }}>Los RRPPs suelen cobrar fijo + porcentaje de la taquilla atribuida a su lista.</p>
+            <h2 className="text-lg font-black mb-4">Cuánto se cobra en cada puesto</h2>
+            <SueldosConvenio puestos={['jefeSala', 'segundoJefe', 'bartender', 'cocteleria', 'rrpp', 'control', 'jefeAdmision', 'calle', 'guardarropa', 'sonido', 'djResidente']} />
+            <p className="text-sm leading-relaxed mt-4" style={{ color: '#222' }}>Los vigilantes de seguridad no están en esta tabla: los pone una empresa de seguridad y van por otro convenio. Y si un relaciones públicas va a comisión, esa parte se pacta con la sala. No hay cifras oficiales.</p>
           </section>
 
           <BlogInlineCTA role="staff" articlePath="/blog/staff-de-discoteca-funciones-y-salario" />
@@ -169,7 +147,7 @@ const faqStructured = {
               </div>
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.05)', border: '1px solid rgba(5,150,105,0.15)' }}>
-            <p className="text-sm font-black mb-1">Encuentra staff verificado para tu sala</p>
+            <p className="text-sm font-black mb-1">Encuentra personal para tu sala</p>
             <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Hostesses, RRPPs, camareros y coordinadores. Flash Booking para urgencias.</p>
             <a href="/contratar-staff" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black transition-all hover:scale-105"
               style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>

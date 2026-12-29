@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Huesca: guía 2026', description: 'Cuánto cobra una maquilladora para bodas en el Somontano y eventos en Huesca. Tarifas 2026.', datePublished: '2026-04-03', dateModified: '2026-08-10', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-huesca' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Huesca: guía 2026', description: 'Cuánto cobra una maquilladora para bodas en el Somontano y eventos en Huesca. Tarifas 2026.', datePublished: '2026-04-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-huesca' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Huesca?', acceptedAnswer: { '@type': 'Answer', text: 'En Huesca una maquilladora para novia cobra entre 80€ y 185€, algo más que en otros mercados pequeños por la actividad turística del Pirineo. Para eventos corporativos, el precio por persona ronda 27€-58€.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Huesca?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Huesca') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Huesca?', acceptedAnswer: { '@type': 'Answer', text: 'Las fincas del Somontano concentran gran parte de las bodas en temporada alta. El turismo de montaña del Pirineo aragonés también genera demanda puntual de maquillaje para eventos y sesiones de foto vinculadas al sector.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Huesca?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en fincas del Somontano en temporada alta (mayo-septiembre), reserva con 2-3 meses de antelación. Fuera de esas fechas, la disponibilidad en este mercado pequeño suele ser buena.' } },
-  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Huesca?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. El maquillaje de novia incluye prueba previa y sesión más larga, por lo que cuesta entre 80€ y 185€. El de madrina o invitada especial ronda los 45€-95€ en Huesca.' } },
+  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Huesca?', acceptedAnswer: { '@type': 'Answer', text: respuestaNoviaInvitada } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Huesca', item: 'https://xpeak.es/blog/maquillaje-eventos-huesca' }] };
-
-const PRECIOS = [
-  { perfil: 'Maquillaje novia (solo)', tarifa: '80-185€', nota: 'Incluye prueba previa' },
-  { perfil: 'Maquillaje novia + peinado', tarifa: '160-330€', nota: 'Servicio integral más demandado' },
-  { perfil: 'Madrina / invitada especial', tarifa: '45-95€', nota: 'Sin prueba previa habitualmente' },
-  { perfil: 'Pack boda (novia + 3 personas)', tarifa: '260-500€', nota: 'Desplazamiento a finca incluido' },
-  { perfil: 'Evento corporativo / azafata', tarifa: '27-58€/persona', nota: 'Maquillaje fast-track profesional' },
-  { perfil: 'Sesión foto / vídeo', tarifa: '60-140€', nota: 'Retoque incluido' },
-];
 
 export default function BlogMaquillajeHuesca() {
   return (
@@ -53,24 +46,18 @@ export default function BlogMaquillajeHuesca() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Huesca · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Huesca: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Huesca combina bodas en fincas rurales del Somontano con la estacionalidad del turismo de montaña del Pirineo, lo que sostiene precios algo más altos que otros mercados pequeños en determinadas fechas.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Huesca combina bodas en fincas rurales del Somontano con la estacionalidad del turismo de montaña del Pirineo.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Huesca?"
-              answer="Una maquilladora de novia en Huesca cobra entre 80€ y 185€, incluyendo prueba previa. El pack boda (novia + 3 personas) ronda los 260€-500€. Para eventos corporativos, el precio por persona está entre 27€ y 58€."
+              answer={respuestaOficio('maquillaje', 'Huesca')}
             />
           </div>
           <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-huesca" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas de maquillaje para eventos en Huesca</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(219,39,119,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Servicio</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Huesca 2026.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Huesca</h2>
+              <PreciosOficio oficio="maquillaje" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Huesca</h2>
@@ -97,7 +84,7 @@ export default function BlogMaquillajeHuesca() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(219,39,119,0.04)', border: '1px solid rgba(219,39,119,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas maquilladora para tu evento en Huesca?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con maquilladoras profesionales verificadas en Huesca. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con maquilladoras profesionales verificadas en Huesca. Contrato digital opcional.</p>
               <a href="/contratar-maquillaje/huesca" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>Ver maquilladoras en Huesca →</a>
             </div>
           </div>

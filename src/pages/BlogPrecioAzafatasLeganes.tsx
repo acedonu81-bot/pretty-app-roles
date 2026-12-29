@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Leganés: guía 2026', description: 'Cuánto cobran las azafatas para congresos universitarios y eventos tecnológicos en Leganés. Tarifas por perfil 2026.', datePublished: '2026-05-15', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-leganes' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Leganés: guía 2026', description: 'Cuánto cobran las azafatas para congresos universitarios y eventos tecnológicos en Leganés. Precios 2026 con su fuente.', datePublished: '2026-05-15', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-leganes' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Leganés?', acceptedAnswer: { '@type': 'Answer', text: 'En Leganés, una azafata de eventos cobra entre 12€ y 17€/hora bruto, algo por debajo de Madrid capital. Las agencias facturan al cliente entre 110€ y 170€/día por perfil, cifra que incluye el margen de gestión de la agencia. El campus principal de la Universidad Carlos III y el entorno tecnológico de la zona generan demanda constante de perfiles cualificados.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Leganés?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Leganés') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Leganés?', acceptedAnswer: { '@type': 'Answer', text: 'El campus principal de la Universidad Carlos III de Madrid, ubicado en Leganés, concentra gran parte de la demanda: congresos académicos, jornadas de escuelas de ingeniería y actos institucionales. El parque científico y tecnológico de la zona también genera eventos corporativos ligados a empresas de base tecnológica.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas en Leganés?', acceptedAnswer: { '@type': 'Answer', text: 'Para congresos universitarios de cierto tamaño en el campus de la Carlos III, reserva con 4-6 semanas de antelación, especialmente si necesitas perfiles bilingües para ponentes internacionales. Para eventos corporativos puntuales, 2 semanas suele ser suficiente.' } },
   { '@type': 'Question', name: '¿Qué perfil de azafata se pide más en Leganés?', acceptedAnswer: { '@type': 'Answer', text: 'El perfil de azafata de congresos académicos es el más demandado por el peso del campus universitario. También hay demanda de azafatas bilingües para eventos del sector tecnológico con participación internacional.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Leganés', item: 'https://xpeak.es/blog/precio-azafatas-leganes' }] };
-
-const PRECIOS = [
-  { perfil: 'Azafata de congresos universitarios', tarifa: '110-160€/día', nota: 'Campus Universidad Carlos III' },
-  { perfil: 'Azafata de imagen', tarifa: '130-190€/día', nota: 'Presentaciones corporativas y tecnológicas' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '150-200€/día', nota: 'Congresos con ponentes internacionales' },
-  { perfil: 'Azafata de protocolo institucional', tarifa: '140-200€/día', nota: 'Actos del ayuntamiento y organismos públicos' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '160-230€/día', nota: 'Gestión del equipo completo' },
-  { perfil: 'Pack evento corporativo (4h)', tarifa: '70-110€', nota: 'Acto único, media jornada' },
-];
 
 export default function BlogPrecioAzafatasLeganes() {
   return (
@@ -53,24 +46,18 @@ export default function BlogPrecioAzafatasLeganes() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Leganés · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Leganés: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Leganés alberga el campus principal de la Universidad Carlos III de Madrid, lo que la convierte en un polo de congresos académicos y eventos del sector tecnológico. Las tarifas de azafatas se sitúan algo por debajo de Madrid capital, con picos de demanda ligados al calendario universitario.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Leganés alberga el campus principal de la Universidad Carlos III de Madrid, lo que la convierte en un polo de congresos académicos y eventos del sector tecnológico.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en Leganés?"
-              answer="Una azafata de eventos en Leganés cobra entre 12€ y 17€/hora bruto, y las agencias facturan entre 110€ y 170€/día por el servicio completo. El campus de la Universidad Carlos III concentra buena parte de la demanda durante el curso académico."
+              answer={respuestaOficio('azafatas', 'Leganés')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-leganes" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en Leganés</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Leganés 2026. Sin IVA. Desplazamiento fuera del municipio puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Leganés</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Leganés</h2>
@@ -97,7 +84,7 @@ export default function BlogPrecioAzafatasLeganes() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Leganés?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Leganés. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Leganés. Contrato digital opcional.</p>
               <a href="/contratar-staff/leganes" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Leganés →</a>
             </div>
           </div>

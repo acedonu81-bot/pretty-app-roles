@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowLeft, Send, PenSquare, Search, Check, CheckCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
@@ -157,9 +158,13 @@ export default function AdminBandejaXpeak({ onSinLeer }: { onSinLeer?: (n: numbe
   }
 
   const enHilo = !!(activa || nuevo);
+  // En el móvil la conversación ocupa toda la pantalla (29 dic 2026): dentro del
+  // panel, con el teclado abierto, la barra inferior tapaba la caja de escribir
+  // y los mensajes salían cortados por la derecha.
+  const aPantalla = enHilo && !!window.matchMedia?.('(max-width: 767px)').matches;
 
   return (
-    <div className="rounded-3xl bg-white border-2 overflow-hidden grid md:grid-cols-[300px_1fr]" style={{ borderColor: '#67D3DF', minHeight: 480, boxShadow: '0 18px 40px -18px rgba(8,145,178,0.5)' }}>
+    <div className="rounded-3xl bg-white border-2 overflow-hidden grid grid-cols-[minmax(0,1fr)] md:grid-cols-[300px_minmax(0,1fr)]" style={{ borderColor: '#67D3DF', minHeight: 480, boxShadow: '0 18px 40px -18px rgba(8,145,178,0.5)' }}>
       {/* Lista */}
       <div className={`${enHilo ? 'hidden md:flex' : 'flex'} flex-col border-r`} style={{ borderColor: 'rgba(0,0,0,0.08)' }}>
         <div className="flex items-center justify-between px-4 py-3" style={{ background: 'linear-gradient(100deg, #FFE3A3, #FFC9B5)' }}>
@@ -224,7 +229,10 @@ export default function AdminBandejaXpeak({ onSinLeer }: { onSinLeer?: (n: numbe
       </div>
 
       {/* Hilo */}
-      <div className={`${enHilo ? 'flex' : 'hidden md:flex'} flex-col`}>
+      {(() => { const hilo = (
+      <div data-chat-pantalla={aPantalla || undefined}
+        className={aPantalla ? 'fixed inset-0 z-[60] flex flex-col bg-white' : `${enHilo ? 'flex' : 'hidden md:flex'} flex-col min-w-0`}
+        style={aPantalla ? { paddingTop: 'var(--sat, env(safe-area-inset-top))', paddingBottom: 'env(safe-area-inset-bottom)' } : undefined}>
         {!enHilo ? (
           <div className="m-auto flex flex-col items-center gap-3 px-6 text-center">
             <img src="/xpeaky/xpeaky.png" alt="" className="h-32 w-32 object-contain motion-safe:animate-[bounce_2.4s_ease-in-out_infinite]" />
@@ -242,7 +250,7 @@ export default function AdminBandejaXpeak({ onSinLeer }: { onSinLeer?: (n: numbe
                 <span className="rounded-full px-2 py-0.5 text-xs font-bold" style={{ background: '#FFD84D', color: '#1f2937' }}>{activa?.rol ?? nuevo?.role}</span>
               )}
             </div>
-            <div ref={hiloRef} className="flex-1 overflow-y-auto px-4 py-3 space-y-2" style={{ maxHeight: 480, background: 'linear-gradient(180deg, #CFF4F7 0%, #E8FAF6 45%, #FFF1D6 100%)' }}>
+            <div ref={hiloRef} className="flex-1 min-h-0 overflow-y-auto px-4 py-3 space-y-2" style={{ maxHeight: aPantalla ? undefined : 480, background: 'linear-gradient(180deg, #CFF4F7 0%, #E8FAF6 45%, #FFF1D6 100%)' }}>
               {nuevo && <p className="text-xs text-center" style={{ color: '#6b7280' }}>Conversación nueva. El primer mensaje la abre.</p>}
               {mensajes.map(m => (
                 <div key={m.id} className={`flex ${m.de_xpeak ? 'justify-end' : 'justify-start'}`}>
@@ -266,22 +274,23 @@ export default function AdminBandejaXpeak({ onSinLeer }: { onSinLeer?: (n: numbe
             </div>
             <div className="flex items-end gap-2 px-3 py-3 border-t" style={{ borderColor: 'rgba(0,0,0,0.06)' }}>
               {/* La caja crece con el texto: una copia invisible marca la altura. */}
-              <div className="grid flex-1 min-w-0 max-h-60 overflow-y-auto rounded-2xl border-2 bg-white transition-shadow focus-within:shadow-[0_0_0_4px_rgba(37,99,235,0.2)]" style={{ borderColor: '#0891B2' }}>
-                <div aria-hidden className="invisible whitespace-pre-wrap break-words px-3 py-2 text-sm [grid-area:1/1] min-h-[4.75rem]">{texto + ' '}</div>
+              <div className="grid flex-1 min-w-0 max-h-32 md:max-h-60 overflow-y-auto rounded-2xl border-2 bg-white transition-shadow focus-within:shadow-[0_0_0_4px_rgba(37,99,235,0.2)]" style={{ borderColor: '#0891B2' }}>
+                <div aria-hidden className="invisible whitespace-pre-wrap break-words px-3 py-2 text-sm [grid-area:1/1] md:min-h-[4.75rem]">{texto + ' '}</div>
                 <textarea value={texto} onChange={e => setTexto(e.target.value)} rows={1} maxLength={4000}
                   placeholder="Escribe como XPEAK…"
                   onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) enviar(); }}
                   className="resize-none overflow-hidden bg-transparent px-3 py-2 text-sm outline-none [grid-area:1/1]" />
               </div>
               <button onClick={enviar} disabled={!texto.trim() || enviando}
-                className="flex items-center gap-1 rounded-full px-5 py-2.5 text-sm font-bold text-white transition-transform enabled:hover:scale-105 disabled:opacity-40"
+                className="flex items-center gap-1 rounded-full px-4 md:px-5 py-2.5 text-sm font-bold text-white transition-transform enabled:hover:scale-105 disabled:opacity-40"
                 style={{ background: 'linear-gradient(100deg, #C2410C, #E11D48)' }}>
-                <Send size={14} /> Enviar
+                <Send size={14} /> <span className="sr-only md:not-sr-only">Enviar</span>
               </button>
             </div>
           </>
         )}
       </div>
+      ); return aPantalla ? createPortal(hilo, document.body) : hilo; })()}
     </div>
   );
 }

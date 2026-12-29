@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { MetaComunicado, Portada, StatsComunicado, TituloComunicado } from './ComunicadoPartes';
+import { LateralesNovedades } from '@/components/portada/Laterales';
 import { type Comunicado, ordenarComunicados, resumenSinTitulo, slugNovedad } from '@/lib/comunicados';
 
 // Franja "Novedades de la comunidad" de la portada pública (6 nov 2026): las 3
@@ -44,7 +45,9 @@ export default function NovedadesFranja() {
   if (!lista.length) return null;
 
   return (
-    <section className="max-w-[1200px] mx-auto px-6 md:px-8 pb-16 md:pb-20" aria-label="Novedades de la comunidad">
+    <section className="relative lateral-luz pt-12 md:pt-16 pb-16 md:pb-20" aria-label="Novedades de la comunidad">
+      <LateralesNovedades />
+      <div className="max-w-[1200px] mx-auto px-6 md:px-8">
       <div className="flex items-end justify-between gap-4 mb-8">
         <div>
           <p className="uppercase tracking-[0.3em] text-xs font-semibold mb-3" style={{ color: '#8a6a00' }}>Lo que pasa en XPEAK</p>
@@ -81,6 +84,7 @@ export default function NovedadesFranja() {
         <Link to="/novedades" className="inline-flex items-center gap-1 text-sm font-bold" style={{ color: '#8a6a00' }}>
           Ver todas las novedades <ChevronRight size={15} />
         </Link>
+      </div>
       </div>
     </section>
   );

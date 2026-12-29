@@ -105,9 +105,10 @@ export default function LineaTemporal({ lista, hrefDe, inter = {}, leidos, filtr
                     <TituloComunicado className="text-lg line-clamp-2 group-hover:underline underline-offset-2">{c.titulo}</TituloComunicado>
                     {resumen && <p className="text-sm leading-[1.45] line-clamp-3" style={{ color: '#4b5563' }}>{resumen}</p>}
                     {conMedia && (c.imagen_url ? (
-                      // Imagen entera, sin recortar: esquemas y fichas llevan texto.
-                      <div className="flex justify-center rounded-xl overflow-hidden" style={{ background: '#FBF3DD' }}>
-                        <img src={c.imagen_url} alt={c.titulo} loading="lazy" className="max-h-[340px] w-auto max-w-full object-contain" />
+                      // Imagen entera, sin recortar: esquemas y fichas llevan texto. El hueco va
+                      // reservado (16:9, hasta 340 px): sin él, al llegar empujaba lo de abajo.
+                      <div className="flex justify-center w-full aspect-video max-h-[340px] rounded-xl overflow-hidden" style={{ background: '#FBF3DD' }}>
+                        <img src={c.imagen_url} alt={c.titulo} loading="lazy" className="h-full w-auto max-w-full object-contain" />
                       </div>
                     ) : (
                       <div className="relative aspect-[16/7] rounded-xl overflow-hidden" style={{ background: '#FBF3DD' }}>

@@ -8,31 +8,24 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaComparar, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Marbella: guía 2026', description: 'Cuánto cobran las azafatas para eventos, bodas de lujo y Puerto Banús en Marbella. Tarifas de temporada alta 2026.', datePublished: '2026-03-31', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-marbella' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Marbella: guía 2026', description: 'Cuánto cobran las azafatas para eventos, bodas de lujo y Puerto Banús en Marbella. Precios 2026 con su fuente.', datePublished: '2026-03-31', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-marbella' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Marbella?', acceptedAnswer: { '@type': 'Answer', text: 'En Marbella, una azafata de eventos cobra entre 17€ y 28€/hora bruto, muy por encima de la media nacional gracias al turismo internacional de lujo de Puerto Banús. Las agencias facturan al cliente entre 180€ y 320€/día por perfil, cifra que incluye el margen de gestión de la agencia. En temporada alta (junio-septiembre) la demanda se dispara con bodas en villas y hoteles 5 estrellas.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Marbella?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Marbella') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Marbella?', acceptedAnswer: { '@type': 'Answer', text: 'Puerto Banús concentra gran parte de los eventos de marca y presentaciones de lujo dirigidos a clientela internacional. Las villas privadas de la Milla de Oro y los hoteles 5 estrellas del entorno son el escenario principal de bodas de alto presupuesto, especialmente en los meses de verano.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas en Marbella?', acceptedAnswer: { '@type': 'Answer', text: 'En Marbella la temporada alta (junio-septiembre) concentra la mayoría de bodas y eventos de lujo, por lo que conviene reservar con 2-3 meses de antelación para asegurar perfiles bilingües y trilingües, muy solicitados por la clientela internacional.' } },
-  { '@type': 'Question', name: '¿Por qué Marbella tiene tarifas más altas que Málaga o Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'La combinación de clientela internacional de alto poder adquisitivo en Puerto Banús, villas de lujo y hoteles 5 estrellas, junto a una temporada muy concentrada en verano, sitúa las tarifas de Marbella entre un 25% y un 40% por encima de Madrid o Málaga, aunque por debajo de plazas como Ibiza.' } },
+  { '@type': 'Question', name: '¿Se cobra más en Marbella que en otras ciudades?', acceptedAnswer: { '@type': 'Answer', text: respuestaComparar('Marbella') } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Marbella', item: 'https://xpeak.es/blog/precio-azafatas-marbella' }] };
-
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria', tarifa: '180-240€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de imagen', tarifa: '210-320€/día', nota: 'Eventos de marca en Puerto Banús' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '220-290€/día', nota: 'Imprescindible por clientela internacional' },
-  { perfil: 'Azafata trilingüe', tarifa: '260-380€/día', nota: 'Bodas y eventos de villas de lujo' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '250-360€/día', nota: 'Gestión de equipo en boda o evento grande' },
-  { perfil: 'Pack evento en villa/hotel 5* (4h)', tarifa: '120-200€', nota: 'Milla de Oro y alrededores' },
-];
 
 export default function BlogPrecioAzafatasMarbella() {
   return (
     <>
       <Helmet>
         <title>Precio azafatas para eventos en Marbella 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para bodas de lujo y eventos en Puerto Banús, Marbella. Tarifas de temporada alta 2026." />
+        <meta name="description" content="Cuánto cobran las azafatas para bodas de lujo y eventos en Puerto Banús, Marbella. Precios 2026 con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-marbella" />
         <meta property="og:title" content="Precio azafatas eventos Marbella 2026 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para Puerto Banús, villas y bodas de lujo en Marbella." />
@@ -53,24 +46,18 @@ export default function BlogPrecioAzafatasMarbella() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Marbella · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Marbella: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Marbella es una de las plazas más caras de España para contratar azafatas: clientela internacional de alto poder adquisitivo en Puerto Banús, villas de lujo en la Milla de Oro y una temporada de verano muy intensa.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>En Marbella los eventos se concentran en Puerto Banús, las villas de la Milla de Oro y los hoteles, con el verano como temporada fuerte.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en Marbella?"
-              answer="Una azafata de eventos en Marbella cobra entre 17€ y 28€/hora bruto, y las agencias facturan entre 180€ y 320€/día por el servicio completo. Es una tarifa muy por encima de la media nacional, impulsada por el turismo de lujo de Puerto Banús, aunque algo por debajo de plazas como Ibiza."
+              answer={respuestaOficio('azafatas', 'Marbella')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-marbella" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en Marbella</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Marbella 2026, temporada alta. Sin IVA. Desplazamiento a villas fuera del núcleo urbano puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Marbella</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Marbella</h2>
@@ -97,7 +84,7 @@ export default function BlogPrecioAzafatasMarbella() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Marbella?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Marbella. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Marbella. Contrato digital opcional.</p>
               <a href="/contratar-staff/marbella" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Marbella →</a>
             </div>
           </div>

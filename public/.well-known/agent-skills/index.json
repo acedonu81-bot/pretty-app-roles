@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Busca profesionales de eventos verificados en España (DJs, fotógrafos, camareros, catering, maquilladoras, animadores, magos, humoristas, bailarines, speakers, photo booth) y solicita presupuesto real vía el MCP público de XPEAK.",
       "url": "https://xpeak.es/.well-known/agent-skills/xpeak-directorio-eventos/SKILL.md",
-      "digest": "sha256:bc6f2f933f6d51b0325c1ac0e584e2193064d5965dd85094abf4d4e953cfcf30"
+      "digest": "sha256:ef3c85d1f216309368f017a77e9d25532657da68df8d8f9ed4205a47b3f92b90"
     }
   ]
 }

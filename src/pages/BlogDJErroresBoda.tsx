@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { discoMovilTexto, soloDjTexto } from '@/data/preciosDjFuentes';
 import { ArrowLeft, Zap } from 'lucide-react';
 import CtaProfesional from '@/components/CtaProfesional';
 import FooterPublic from '@/components/FooterPublic';
@@ -8,6 +9,8 @@ import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+
+const PRECIO = `${soloDjTexto(6)}. Con su equipo, ${discoMovilTexto(6)}.`;
 
 const breadcrumb = {
   '@context': 'https://schema.org',
@@ -24,8 +27,8 @@ const faqStructured = {
   '@type': 'FAQPage',
   mainEntity: [
     { '@type': 'Question', name: '¿Con cuánta antelación hay que reservar un DJ de boda?', acceptedAnswer: { '@type': 'Answer', text: 'Los buenos DJs de boda se reservan con 6 a 12 meses de antelación. Si tu boda es en temporada alta (mayo a octubre), esperar a 3 meses antes significa quedarte sin las primeras opciones. Empieza a buscar en cuanto tengas fecha y finca.' } },
-    { '@type': 'Question', name: '¿Cuánto cobra un DJ para una boda en España?', acceptedAnswer: { '@type': 'Answer', text: 'Los precios en España varían entre 400€ y 1.500€ para DJs de boda según experiencia, equipamiento y ciudad. Elegir solo por precio suele salir caro: un ahorro de 200€ en el DJ puede costar el doble en disgusto si la noche falla.' } },
-    { '@type': 'Question', name: '¿Qué debe incluir el contrato de un DJ de boda?', acceptedAnswer: { '@type': 'Answer', text: 'El contrato debe incluir fecha, horario, equipamiento incluido, precio cerrado, política de cancelación y datos fiscales. Un acuerdo de palabra no vale nada si el DJ cancela o el precio sube el día del evento. En XPEAK el contrato digital se genera automáticamente al confirmar la contratación.' } },
+    { '@type': 'Question', name: '¿Cuánto cobra un DJ para una boda en España?', acceptedAnswer: { '@type': 'Answer', text: `${PRECIO} Compara también el equipo, las horas y la experiencia en bodas.` } },
+    { '@type': 'Question', name: '¿Qué debe incluir el contrato de un DJ de boda?', acceptedAnswer: { '@type': 'Answer', text: 'El contrato debe incluir fecha, horario, equipamiento incluido, precio cerrado, política de cancelación y datos fiscales. Un acuerdo de palabra no vale nada si el DJ cancela o el precio sube el día del evento. En XPEAK tenéis un contrato digital opcional.' } },
   ],
 };
 
@@ -35,7 +38,7 @@ export default function BlogDJErroresBoda() {
     '@type': 'Article',
     headline: 'Los 10 errores al contratar un DJ para una boda (y cómo evitarlos)',
     datePublished: '2026-05-18',
-    dateModified: '2026-10-26',
+    dateModified: '2026-12-27',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     description: 'Guía para novios: los 10 errores más comunes al contratar un DJ para la boda y cómo evitarlos para que la noche salga perfecta.',
@@ -52,7 +55,7 @@ export default function BlogDJErroresBoda() {
       num: '02',
       titulo: 'No firmar contrato',
       texto:
-        'Es el error que más duele. Un acuerdo de palabra no vale nada si el DJ cancela tres semanas antes, si el equipo falla, o si el precio sube el día del evento. El contrato debe incluir: fecha, horario, equipamiento incluido, precio cerrado, política de cancelación y datos fiscales. En XPEAK el contrato digital se genera automáticamente al confirmar la contratación.',
+        'Es el error que más duele. Un acuerdo de palabra no vale nada si el DJ cancela tres semanas antes, si el equipo falla, o si el precio sube el día del evento. El contrato debe incluir: fecha, horario, equipamiento incluido, precio cerrado, política de cancelación y datos fiscales. En XPEAK tenéis un contrato digital opcional.',
     },
     {
       num: '03',
@@ -70,7 +73,7 @@ export default function BlogDJErroresBoda() {
       num: '05',
       titulo: 'Ignorar el equipo técnico incluido',
       texto:
-        'Un DJ puede venir con su portátil y unos altavoces Bluetooth de 200€, o con un sistema de PA profesional, mesa Pioneer NXS2 y equipo de iluminación LED. La diferencia en precio es grande, pero también en calidad sonora. Pregunta exactamente qué equipo incluye y si necesitas alquilar aparte algún elemento del local. Para fincas rurales sin instalación propia, una disco móvil completa suele ser la opción más práctica.',
+        'Un DJ puede venir con su portátil y unos altavoces Bluetooth de casa, o con un sistema de PA profesional, mesa Pioneer NXS2 y equipo de iluminación LED. La diferencia en precio es grande, pero también en calidad sonora. Pregunta exactamente qué equipo incluye y si necesitas alquilar aparte algún elemento del local. Para fincas rurales sin instalación propia, una disco móvil completa suele ser la opción más práctica.',
     },
     {
       num: '06',
@@ -88,7 +91,7 @@ export default function BlogDJErroresBoda() {
       num: '08',
       titulo: 'Elegir por precio, no por calidad',
       texto:
-        'El DJ de boda más barato raramente es la mejor elección. Un ahorro de 200€ en el DJ puede costar el doble en disgusto si la noche falla. Busca un equilibrio entre presupuesto y calidad: pide referencias, escucha grabaciones de bodas anteriores y compara. Los precios en España varían entre 400€ y 1.500€ para DJs de boda según experiencia, equipamiento y ciudad.',
+        'El precio más bajo puede dejar fuera el equipo, las luces o la ceremonia. Busca un equilibrio entre presupuesto y calidad: pide referencias, escucha grabaciones de bodas anteriores y compara lo mismo con lo mismo.',
     },
     {
       num: '09',
@@ -206,7 +209,7 @@ export default function BlogDJErroresBoda() {
             style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.08)' }}>
             <p className="text-sm font-bold mb-2">¿Buscas DJ para tu boda?</p>
             <p className="text-xs mb-5" style={{ color: '#333' }}>
-              Encuentra DJs verificados con experiencia en bodas. Perfiles con referencias reales, precios públicos y contrato digital automático.
+              Encuentra DJs verificados con experiencia en bodas. Perfiles con referencias reales, precios públicos y contrato digital opcional.
             </p>
             <a href="/contratar-dj"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-black text-sm transition-all hover:scale-105"

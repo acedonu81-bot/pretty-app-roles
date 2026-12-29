@@ -8,31 +8,24 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Castellón: guía 2026', description: 'Cuánto cobran las azafatas para eventos, ferias y actos corporativos en Castellón de la Plana. Tarifas por perfil 2026.', datePublished: '2026-04-24', dateModified: '2026-10-12', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-castellon' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Castellón: guía 2026', description: 'Cuánto cobran las azafatas para eventos, ferias y actos corporativos en Castellón de la Plana. Precios 2026 con su fuente.', datePublished: '2026-04-24', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-castellon' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Castellón?', acceptedAnswer: { '@type': 'Answer', text: 'En Castellón, una azafata de eventos cobra entre 12€ y 17€/hora bruto, algo por debajo de la media de las grandes capitales al ser un mercado más comercial e industrial que ferial. Las agencias facturan al cliente entre 110€ y 165€/día por perfil, cifra que incluye el margen de gestión de la agencia. Marzo, con las Fiestas de la Magdalena, es el mes de mayor actividad.' } },
+  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Castellón?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Castellón') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Castellón?', acceptedAnswer: { '@type': 'Answer', text: 'El centro de Castellón y su recinto ferial acogen presentaciones comerciales y actos vinculados al sector cerámico de la zona, uno de los motores económicos de la Plana. Las Fiestas de la Magdalena en marzo movilizan a mucho personal de imagen y protocolo, y los hoteles del Grao concentran actos corporativos y presentaciones de empresa durante el resto del año.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas en Castellón?', acceptedAnswer: { '@type': 'Answer', text: 'Para las Fiestas de la Magdalena y eventos comerciales del sector cerámico conviene reservar con 4-6 semanas de antelación, ya que se concentra buena parte de la demanda anual en pocas fechas. Para actos corporativos puntuales el resto del año, 2 semanas suele bastar.' } },
   { '@type': 'Question', name: '¿Qué perfil de azafata se pide más en Castellón?', acceptedAnswer: { '@type': 'Answer', text: 'El perfil comercial y de protocolo es el más solicitado, ligado a presentaciones de producto del sector cerámico e industrial de la zona. También hay demanda estable de azafatas para actos institucionales y desfiles durante las Fiestas de la Magdalena.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Castellón', item: 'https://xpeak.es/blog/precio-azafatas-castellon' }] };
 
-const PRECIOS = [
-  { perfil: 'Azafata de stand / feria comercial', tarifa: '110-150€/día', nota: 'Jornada completa 8h' },
-  { perfil: 'Azafata de imagen', tarifa: '130-190€/día', nota: 'Presentaciones y actos de empresa' },
-  { perfil: 'Azafata bilingüe (inglés)', tarifa: '145-180€/día', nota: 'Ferias del sector cerámico con visitantes extranjeros' },
-  { perfil: 'Azafata de protocolo / Magdalena', tarifa: '120-170€/día', nota: 'Actos institucionales y desfiles en marzo' },
-  { perfil: 'Coordinadora de azafatas', tarifa: '160-220€/día', nota: 'Gestión de equipo en eventos grandes' },
-  { perfil: 'Pack evento corporativo (4h)', tarifa: '70-115€', nota: 'Acto único, media jornada' },
-];
-
 export default function BlogPrecioAzafatasCastellon() {
   return (
     <>
       <Helmet>
         <title>Precio azafatas para eventos en Castellón 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos y ferias comerciales en Castellón de la Plana. Tarifas por perfil 2026." />
+        <meta name="description" content="Cuánto cobran las azafatas para eventos y ferias comerciales en Castellón de la Plana. Precios 2026 con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-castellon" />
         <meta property="og:title" content="Precio azafatas eventos Castellón 2026 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para ferias y eventos corporativos en Castellón." />
@@ -53,24 +46,18 @@ export default function BlogPrecioAzafatasCastellon() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Castellón · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Castellón: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Castellón de la Plana tiene un mercado de eventos más comercial e industrial que turístico, ligado al sector cerámico de la zona. Las tarifas son algo más ajustadas que en las grandes capitales, con un pico de actividad en marzo por las Fiestas de la Magdalena.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>12 octubre 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Castellón de la Plana tiene un mercado de eventos más comercial e industrial que turístico, ligado al sector cerámico de la zona.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran las azafatas en Castellón?"
-              answer="Una azafata de eventos en Castellón cobra entre 12€ y 17€/hora bruto, y las agencias facturan entre 110€ y 165€/día por el servicio completo. En marzo, coincidiendo con las Fiestas de la Magdalena, la demanda de perfiles de protocolo sube notablemente."
+              answer={respuestaOficio('azafatas', 'Castellón')}
             />
           </div>
           <BlogInlineCTA role="azafata" variant="upgrade" articlePath="/blog/precio-azafatas-castellon" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de azafata en Castellón</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(5,150,105,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#059669' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Castellón 2026. Sin IVA. Desplazamiento fuera del área metropolitana puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Castellón</h2>
+              <PreciosOficio oficio="azafatas" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Castellón</h2>
@@ -97,7 +84,7 @@ export default function BlogPrecioAzafatasCastellon() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Castellón?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Castellón. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Castellón. Contrato digital opcional.</p>
               <a href="/contratar-staff/castellon" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Castellón →</a>
             </div>
           </div>

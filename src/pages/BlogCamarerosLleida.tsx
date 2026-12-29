@@ -8,24 +8,17 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import PreciosOficio from '@/components/PreciosOficio';
+import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Lleida: guía 2026', description: 'Cuánto cobran los camareros y bartenders para bodas en el Segrià y eventos en Lleida. Tarifas económicas 2026.', datePublished: '2026-05-20', dateModified: '2026-05-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-lleida' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Lleida: guía 2026', description: 'Cuánto cobran los camareros y bartenders para bodas en el Segrià y eventos en Lleida. Tarifas económicas 2026.', datePublished: '2026-05-20', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-lleida' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Lleida?', acceptedAnswer: { '@type': 'Answer', text: 'En Lleida, un camarero de eventos cobra entre 11€ y 16€/hora bruto, por debajo de la media catalana al ser un mercado de interior con menos volumen de eventos. Los bartenders cobran entre 14€ y 20€/hora. Para una boda completa (6-7h) el presupuesto de sala suele rondar los 700€-1.600€.' } },
+  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Lleida?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('camareros', 'Lleida') } },
   { '@type': 'Question', name: '¿Dónde hay más demanda de camareros para eventos en Lleida?', acceptedAnswer: { '@type': 'Answer', text: 'Las fincas de bodas del Segrià, la comarca agrícola que rodea la ciudad, concentran gran parte de la demanda en temporada alta. En el centro de Lleida también se organizan eventos institucionales y ferias sectoriales que requieren personal de sala puntual.' } },
   { '@type': 'Question', name: '¿Con cuánta antelación reservar camareros para una boda en Lleida?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en fincas del Segrià en temporada alta (mayo-septiembre), reserva con 1-2 meses de antelación: al ser un mercado más pequeño hay menos margen de maniobra en fechas concretas de fin de semana. Para eventos puntuales, 2 semanas suele bastar.' } },
   { '@type': 'Question', name: '¿Cuántos camareros necesito para una boda en una finca del Segrià?', acceptedAnswer: { '@type': 'Answer', text: 'La proporción estándar es 1 camarero por cada 10 invitados en cena sentada y 1 por cada 15-20 en formato cóctel. Para una boda de 90 invitados en una finca del Segrià, lo habitual es contar con 6-8 camareros más 1 bartender.' } },
 ] };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Camareros Lleida', item: 'https://xpeak.es/blog/camareros-eventos-lleida' }] };
-
-const PRECIOS = [
-  { perfil: 'Camarero/a de sala', tarifa: '11-15€/hora', nota: 'Cóctel, cena sentada o buffet' },
-  { perfil: 'Bartender / coctelería', tarifa: '14-20€/hora', nota: 'Barra libre en fincas del Segrià' },
-  { perfil: 'Jefe de sala / coordinador', tarifa: '18-26€/hora', nota: 'Gestión del equipo en boda o evento grande' },
-  { perfil: 'Servicio boda completo (6-7h)', tarifa: '110-190€/persona', nota: 'Cóctel + cena + barra' },
-  { perfil: 'Barra libre con bartender (4h)', tarifa: '135-290€', nota: 'Incluye montaje y desmontaje' },
-  { perfil: 'Personal de apoyo feria/evento', tarifa: '12-18€/hora', nota: 'Ferias sectoriales del recinto ferial' },
-];
 
 export default function BlogCamarerosLleida() {
   return (
@@ -53,24 +46,18 @@ export default function BlogCamarerosLleida() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Staff · Lleida · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Lleida: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Lleida tiene un mercado de eventos más pequeño y económico que el resto de Cataluña. Las bodas en fincas del Segrià marcan la temporada alta, con tarifas de camareros y bartenders por debajo de la media catalana.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>8 julio 2026</time>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Lleida tiene un mercado de eventos pequeño. Las bodas en fincas del Segrià marcan la temporada alta.</p>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cobran los camareros de eventos en Lleida?"
-              answer="Un camarero de eventos en Lleida cobra entre 11€ y 16€/hora bruto, y un bartender entre 14€ y 20€/hora. Para una boda completa de 6-7 horas en una finca del Segrià, el presupuesto de personal de sala suele estar entre 700€ y 1.600€."
+              answer={respuestaOficio('camareros', 'Lleida')}
             />
           </div>
           <BlogInlineCTA role="staff" variant="upgrade" articlePath="/blog/camareros-eventos-lleida" />
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil de camarero en Lleida</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(37,99,235,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Perfil</th><th className="px-4 py-3 font-bold text-right">Tarifa</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Nota</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#2563EB' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Lleida 2026. Sin IVA. Desplazamiento a fincas del Segrià puede facturarse aparte.</p>
+              <h2 className="text-lg font-black mb-4">Cuánto cuesta un camarero en Lleida</h2>
+              <PreciosOficio oficio="camareros" />
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Lleida</h2>
@@ -98,7 +85,7 @@ export default function BlogCamarerosLleida() {
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(37,99,235,0.04)', border: '1px solid rgba(37,99,235,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Necesitas camareros para tu evento en Lleida?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Lleida. Contrato digital automático incluido.</p>
+              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Lleida. Contrato digital opcional.</p>
               <a href="/contratar-staff/lleida" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#2563EB,#B8941E)', color: '#000' }}>Ver camareros en Lleida →</a>
             </div>
           </div>

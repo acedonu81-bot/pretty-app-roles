@@ -10,11 +10,12 @@ import LegalFooter from '@/components/LegalFooter';
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": "https://xpeak.es/autor/daniel#persona",
   "name": "Daniel",
   "jobTitle": "Fundador de XPEAK",
   "url": "https://xpeak.es/autor/daniel",
   "sameAs": ["https://danieltorrez.es"],
-  "worksFor": { "@type": "Organization", "name": "XPEAK", "url": "https://xpeak.es" },
+  "worksFor": { "@type": "Organization", "@id": "https://xpeak.es/#organization", "name": "XPEAK", "url": "https://xpeak.es" },
 };
 
 const AutorDaniel = () => {

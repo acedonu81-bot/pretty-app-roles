@@ -1,4 +1,7 @@
 import { Helmet } from 'react-helmet-async';
+import PreciosDj from '@/components/PreciosDj';
+import { CONVENIO_DJ } from '@/data/preciosDjFuentes';
+import { TARIFAS_MADRID as M } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogInlineCTA from '@/components/BlogInlineCTA';
@@ -9,11 +12,14 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
+const h = (n: number) => `${n * M.p25}-${n * M.p75} €`;
+const PRECIO = `La mitad de los ${M.djs} DJs de Madrid que publican tarifa en XPEAK cobra entre ${M.p25} y ${M.p75} € la hora (${M.fecha}): ${h(4)} por 4 horas. Son DJs de todos los estilos, no solo de techno. Si una sala lo contrata para una actuación suelta, el mínimo del convenio es de ${CONVENIO_DJ.bolo}.`;
+
 const article = {
   '@context': 'https://schema.org', '@type': 'Article',
   headline: 'DJ de Techno en Madrid: tarifas, escena y cómo contratar 2026',
-  description: 'Guía completa para contratar un DJ de techno en Madrid. Precios reales 2026, los clubs más activos, la escena underground y qué piden las salas.',
-  datePublished: '2026-06-08', dateModified: '2026-09-28',
+  description: 'Guía completa para contratar un DJ de techno en Madrid. Precios con su fuente, los clubs más activos, la escena underground y qué piden las salas.',
+  datePublished: '2026-06-08', dateModified: '2026-12-26',
   author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
   publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
   url: 'https://xpeak.es/blog/dj-techno-madrid',
@@ -31,17 +37,17 @@ const breadcrumb = {
 const faqStructured = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: '¿Cuánto cobra un DJ de techno en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ de techno en Madrid cobra entre 100€ y 800€ por sesión de 3-4 horas en clubs underground. Los DJs con bookings internacionales o residencias en clubs top cobran 500€-1.500€. Para eventos privados los precios son negociables.' } },
+    { '@type': 'Question', name: '¿Cuánto cobra un DJ de techno en Madrid?', acceptedAnswer: { '@type': 'Answer', text: PRECIO } },
     { '@type': 'Question', name: '¿Cuáles son los mejores clubs de techno en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'La escena techno madrileña tiene referentes como Fabrik, Teatro Kapital (planta techno), Mondo Disko, Sala Caracol y Sala El Sol. El circuito underground de salas medianas (200-600 personas) es muy activo los viernes y sábados.' } },
     { '@type': 'Question', name: '¿Cómo consigo un DJ de techno para un evento privado en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Plataformas como XPEAK permiten buscar DJs especializados en techno en Madrid con tarifas públicas y disponibilidad en tiempo real. También puedes contactar directamente con los residentes de los clubs o con agencias de booking especializadas.' } },
   ],
 };
 
-const TARIFAS = [
-  { nivel: 'DJ emergente (< 2 años)', escenario: 'Afterhour, sala pequeña', tarifa: '80€-200€', nota: 'Sesiones de 3-4h' },
-  { nivel: 'DJ semi-profesional', escenario: 'Sala mediana, evento privado', tarifa: '200€-500€', nota: 'Portfolio sólido, redes activas' },
-  { nivel: 'DJ residente reconocido', escenario: 'Club top, festival local', tarifa: '500€-1.200€', nota: 'Colaboraciones, publicaciones' },
-  { nivel: 'DJ artista internacional', escenario: 'Macrofestival, booking exclusivo', tarifa: '1.500€-5.000€+', nota: 'Rider técnico, management' },
+const PRECIOS = [
+  { que: 'DJ de Madrid, por hora', precio: `${M.p25}-${M.p75} €` },
+  { que: 'DJ de Madrid para tu fiesta, 3 horas', precio: h(3) },
+  { que: 'DJ de Madrid para tu fiesta, 4 horas', precio: h(4) },
+  { que: 'Actuación suelta en sala, mínimo por convenio', precio: CONVENIO_DJ.bolo },
 ];
 
 export default function BlogDJTechnoMadrid() {
@@ -49,7 +55,7 @@ export default function BlogDJTechnoMadrid() {
     <>
       <Helmet>
         <title>DJ de Techno en Madrid: Tarifas y Guía 2026 | XPEAK</title>
-        <meta name="description" content="¿Cuánto cobra un DJ de techno en Madrid? Precios reales 2026, mejores clubs underground, escena madrileña y cómo contratar un DJ de techno para tu evento." />
+        <meta name="description" content="¿Cuánto cobra un DJ de techno en Madrid? Precios publicados, mejores clubs underground, escena madrileña y cómo contratar un DJ de techno para tu evento." />
         <link rel="canonical" href="https://xpeak.es/blog/dj-techno-madrid" />
         <meta property="og:title" content="DJ de Techno en Madrid: Tarifas y Guía 2026" />
         <meta property="og:url" content="https://xpeak.es/blog/dj-techno-madrid" />
@@ -66,11 +72,9 @@ export default function BlogDJTechnoMadrid() {
             <span className="text-[#333]">DJ Techno Madrid</span>
           </nav>
           <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">DJ de Techno en Madrid:<br />Tarifas y Guía 2026</h1>
-          <p className="text-[#555] text-sm mb-8">Actualizado junio 2026 · 8 min lectura</p>
+          <p className="text-[#555] text-sm mb-8">Actualizado el 26 de diciembre de 2026 · 8 min lectura</p>
 
-          <BlogAnswerBox question="¿Cuánto cobra un DJ de techno en Madrid?">
-            Un DJ de techno en Madrid cobra entre <strong>100€ y 800€</strong> por sesión en clubs. Los artistas con booking internacional o residencias en salas top pueden facturar 500€-1.500€ por noche. Para eventos privados o corporativos los precios dependen de la duración y el perfil.
-          </BlogAnswerBox>
+          <BlogAnswerBox question="¿Cuánto cobra un DJ de techno en Madrid?" answer={PRECIO} />
 
           <p className="text-[#333] mb-6">
             Madrid tiene una de las escenas techno más activas de Europa. Clubs como Fabrik programan artistas de referencia internacional todas las semanas, mientras el circuito underground de salas medianas alimenta una generación de DJs locales de primer nivel. Si buscas techno para tu evento o sala, aquí tienes todo lo que necesitas saber.
@@ -79,32 +83,19 @@ export default function BlogDJTechnoMadrid() {
           <BlogInlineCTA role="dj" text="¿Buscas DJ de techno en Madrid para tu sala o evento? Encuentra artistas con tarifa pública en XPEAK." articlePath="/blog/dj-techno-madrid" />
 
           <h2 className="text-2xl font-bold mt-10 mb-4">Tarifas DJ techno Madrid 2026</h2>
-          <div className="overflow-x-auto mb-8">
-            <table className="w-full text-sm border-collapse">
-              <thead><tr style={{ background: 'rgba(212,175,55,0.08)' }}>
-                <th className="text-left p-3 border border-black/[0.08]">Nivel</th>
-                <th className="text-left p-3 border border-black/[0.08]">Escenario</th>
-                <th className="text-left p-3 border border-black/[0.08]">Tarifa</th>
-                <th className="text-left p-3 border border-black/[0.08]">Notas</th>
-              </tr></thead>
-              <tbody>{TARIFAS.map((t, i) => (
-                <tr key={i} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.02)' }}>
-                  <td className="p-3 border border-black/[0.08] font-medium">{t.nivel}</td>
-                  <td className="p-3 border border-black/[0.08] text-[#555]">{t.escenario}</td>
-                  <td className="p-3 border border-black/[0.08] font-bold" style={{ color: '#8B6A00' }}>{t.tarifa}</td>
-                  <td className="p-3 border border-black/[0.08] text-[#555]">{t.nota}</td>
-                </tr>
-              ))}</tbody>
-            </table>
+          <div className="mb-8">
+            <PreciosDj filas={PRECIOS} fuentes={['madrid', 'convenio']}>
+              Los artistas internacionales negocian su caché con su agencia y casi nunca lo publican, así que aquí no damos una cifra.
+            </PreciosDj>
           </div>
 
           <h2 className="text-2xl font-bold mt-10 mb-4">La escena techno de Madrid en 2026</h2>
-          <p className="text-[#333] mb-4">Madrid concentra el mayor mercado nocturno de España. La escena techno local tiene varias capas:</p>
+          <p className="text-[#333] mb-4">La escena techno local tiene varias capas:</p>
           <ul className="space-y-3 mb-8 text-[#333]">
-            <li><strong className="text-[#111]">Clubs mainstream-techno</strong> (Fabrik, Kapital): Programación internacional, 1.500-5.000 asistentes, DJs con cachés de 2.000€+.</li>
+            <li><strong className="text-[#111]">Clubs mainstream-techno</strong> (Fabrik, Kapital): Programación con artistas internacionales y grandes aforos.</li>
             <li><strong className="text-[#111]">Salas medianas underground</strong> (200-600 pax): El corazón de la escena local. Residentes que empujan subgéneros: dark techno, industrial, hypnotic.</li>
-            <li><strong className="text-[#111]">Afterhours y lofts privados</strong>: Sesiones de 06:00 a 14:00. Muy activo en invierno. Precios competitivos (100-300€/sesión).</li>
-            <li><strong className="text-[#111]">Eventos de marca / corporativos</strong>: Empresas tech y agencias de moda contratan DJs techno de imagen. Precios 500-1.500€/noche.</li>
+            <li><strong className="text-[#111]">Afterhours y lofts privados</strong>: Sesiones de 06:00 a 14:00. Muy activo en invierno.</li>
+            <li><strong className="text-[#111]">Eventos de marca / corporativos</strong>: Empresas tech y agencias de moda contratan DJs de techno para dar imagen a su evento.</li>
           </ul>
 
           <h2 className="text-2xl font-bold mt-10 mb-4">Qué piden las salas a un DJ de techno</h2>

@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { rangoHoras } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogInlineCTA from '@/components/BlogInlineCTA';
@@ -14,15 +15,15 @@ const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', ma
   { '@type': 'Question', name: '¿Con cuánta antelación debo contratar un DJ?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas, reserva el DJ con 8-12 meses de antelación. Para eventos corporativos o fiestas privadas, 1-3 meses es suficiente. Los sábados de mayo, junio, septiembre y octubre se agotan muy rápido.' } },
   { '@type': 'Question', name: '¿Qué preguntas hacerle a un DJ antes de contratarlo?', acceptedAnswer: { '@type': 'Answer', text: '1) ¿Tienes experiencia en este tipo de evento? 2) ¿Qué equipo llevas incluido? 3) ¿Cuál es tu política de cancelación? 4) ¿Tienes seguro de responsabilidad civil? 5) ¿Puedes hacer una sesión de prueba o tienes mixes de referencia?' } },
   { '@type': 'Question', name: '¿Qué diferencia hay entre un DJ de bodas y un DJ de discoteca?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ de bodas sabe gestionar el flujo emocional del evento: música de ceremonia, ambiente de cóctel, cena y pista de baile para distintas generaciones. Un DJ de discoteca está especializado en una sola noche de baile continuo. Para bodas, necesitas un perfil mixto con experiencia de eventos.' } },
-  { '@type': 'Question', name: '¿Qué incluye el precio de un DJ?', acceptedAnswer: { '@type': 'Answer', text: 'El precio estándar incluye: equipo de sonido (altavoces, CDJs o controlador, micro), sesión completa según horas acordadas y desplazamiento hasta cierta distancia. No suele incluir: iluminación extra, fotocabina, percusionista en directo, equipo adicional o desplazamiento largo.' } },
+  { '@type': 'Question', name: '¿Qué incluye el precio de un DJ?', acceptedAnswer: { '@type': 'Answer', text: 'No hay un estándar. Unos dan el precio solo por pinchar y otros incluyen altavoces, micro y luces. Pregunta por el equipo, el montaje, el desplazamiento y cuánto cuesta la hora extra, y compara presupuestos que incluyan lo mismo.' } },
 ] };
 
 const PASOS = [
-  { n: '1', t: 'Define el tipo de evento y presupuesto', d: 'Boda, cumpleaños, fiesta de empresa o evento público tienen necesidades muy distintas. Un DJ de boda cuesta 600-1.800€; uno para una fiesta privada, 300-700€.' },
+  { n: '1', t: 'Define el tipo de evento y presupuesto', d: `Boda, cumpleaños, fiesta de empresa o evento público tienen necesidades muy distintas. Solo el DJ, según la tarifa que publican en XPEAK, sale por ${rangoHoras(4)} para 4 horas y ${rangoHoras(6)} para 6. El equipo puede ir aparte.` },
   { n: '2', t: 'Busca referencias y escucha mixes', d: 'Pide que te envíen grabaciones de actuaciones anteriores similares a tu evento. Un DJ de bodas debe mostrar cómo gestiona la transición de ambient a pista de baile.' },
   { n: '3', t: 'Compara 3 presupuestos', d: 'No te quedes con el primero. Pide al menos 3 presupuestos con el mismo briefing (fecha, tipo de evento, horas, equipo requerido) para comparar en igualdad.' },
   { n: '4', t: 'Verifica el equipo incluido', d: 'Pregunta exactamente qué trae: CDJs o controlador, altavoces (marca y potencia), subwoofer, luces, micro inalámbrico. El equipo marca una diferencia enorme en el resultado.' },
-  { n: '5', t: 'Firma un contrato con cláusulas de cancelación', d: 'Nunca contrates sin contrato. Debe incluir señal (30-50%), cláusula de cancelación, equipo detallado, hora de inicio y fin, y precio cerrado.' },
+  { n: '5', t: 'Firma un contrato con cláusulas de cancelación', d: 'Nunca contrates sin contrato. Debe incluir la señal, la cláusula de cancelación, el equipo detallado, la hora de inicio y fin, y el precio cerrado.' },
   { n: '6', t: 'Reunión previa al evento', d: 'Con 1-2 semanas de antelación, reúnete (presencial o videollamada) para hablar de la playlist, canciones prohibidas, momentos especiales y logística del venue.' },
 ];
 
@@ -35,7 +36,7 @@ export default function BlogComoContratarDJ() {
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     datePublished: '2026-06-07',
-    dateModified: '2026-06-07',
+    dateModified: '2026-12-26',
     url: "https://xpeak.es/blog/como-contratar-un-dj",
     mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/como-contratar-un-dj" },
   };
@@ -81,7 +82,7 @@ export default function BlogComoContratarDJ() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Guía · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo contratar un DJ para tu evento: guía completa 2026</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Contratar un DJ parece sencillo pero hay muchas variables que pueden arruinar tu evento si no las controlas. Esta guía te explica los 6 pasos exactos, qué preguntar y qué errores evitar.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>7 junio 2026</time>
+            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
           </div>
 
           <DJResourcesAffiliate role="dj" />

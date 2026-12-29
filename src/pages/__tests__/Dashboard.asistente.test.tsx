@@ -121,6 +121,28 @@ describe('Dashboard: asistente de alta', () => {
   });
 });
 
+describe('Dashboard: la ciudad es obligatoria (25 dic 2026)', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    localStorage.setItem('xpeak_onboarded_u1', '1');
+    window.history.replaceState({}, '', '/dashboard');
+  });
+
+  it('un profesional sin ciudad vuelve al asistente aunque el aparato lo diera por visto', async () => {
+    datos.fila = perfilNuevo({ role: 'mago', roles: ['mago'], photo_url: 'https://x.test/f.jpg' });
+    montar();
+    expect(await screen.findByTestId('asistente-alta', {}, { timeout: 3000 })).toBeTruthy();
+  });
+
+  it.each([['mago', 'Toledo'], ['empresario', 'España']])('no molesta a %s con zona %s', async (role, zone) => {
+    datos.fila = perfilNuevo({ role, roles: [role], zone });
+    montar();
+    await waitFor(() => expect(screen.getByTestId('rol-en-dashboard').textContent).toBe(role), { timeout: 3000 });
+    await new Promise(r => setTimeout(r, 200));
+    expect(screen.queryByTestId('asistente-alta')).toBeNull();
+  });
+});
+
 describe('Dashboard: alta de pago sin terminar (22 dic 2026)', () => {
   beforeEach(() => {
     localStorage.clear();

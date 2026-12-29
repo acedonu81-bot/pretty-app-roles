@@ -1,5 +1,8 @@
 import { Helmet } from 'react-helmet-async';
 import { Zap, TrendingUp, Star } from 'lucide-react';
+import SueldosConvenio from '@/components/SueldosConvenio';
+import { CONVENIO } from '@/data/convenioDiscoteca';
+import { rangoDiscoMovil } from '@/data/preciosDjFuentes';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogScrollCTA from '@/components/BlogScrollCTA';
@@ -7,18 +10,11 @@ import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 
-const TABLE = [
-  { evento: 'Boda o comunión (sala con PA)', horas: '6-10 h', rango: '200€-400€', notas: 'Montaje, prueba, ceremonia y recepción' },
-  { evento: 'Concierto o evento musical en sala', horas: '8-12 h', rango: '300€-600€', notas: 'FOH + monitor, según riders' },
-  { evento: 'Evento corporativo / convención', horas: '6-8 h', rango: '250€-500€', notas: 'Micros de solapa, PA, línea para vídeo' },
-  { evento: 'Festival (técnico de escenario)', horas: '10-14 h', rango: '400€-800€', notas: 'Gestión de múltiples riders de artista' },
-  { evento: 'Sesión club / discoteca', horas: '4-6 h', rango: '150€-300€', notas: 'Asistencia a DJ, control de volumen' },
-];
-
 const FAQ = [
-  { q: '¿Cuándo necesito contratar un técnico de sonido?', a: 'Siempre que el evento supere las 100 personas o incluya actuaciones en directo (bandas, cantantes, DJ con backline). Para eventos pequeños en locales con PA instalado, el DJ o el venue pueden encargarse. Para conciertos, festivales o galas de empresa, el técnico es imprescindible.' },
+  { q: '¿Cuánto cuesta un técnico de sonido para un evento?', a: `No hay una tarifa oficial para eventos: depende de las horas, del montaje y de quién pone el equipo. La única referencia pública es el convenio de discotecas, que marca ${CONVENIO.sonido.dia} brutos por día suelto para un oficial de sonido. A eso se suman el equipo y el montaje.` },
+  { q: '¿Cuándo necesito contratar un técnico de sonido?', a: 'Cuando hay música en directo, varios micrófonos o mucha gente. En una fiesta pequeña con un DJ no hace falta: el propio DJ controla su sonido. En un concierto, una gala o un congreso, no te la juegues.' },
   { q: '¿Qué diferencia hay entre técnico FOH y técnico de monitor?', a: 'El técnico FOH (Front of House) mezcla el sonido que escucha el público desde la mesa principal. El técnico de monitor mezcla el sonido que escuchan los artistas en el escenario. En eventos grandes se necesitan ambos; en eventos medianos, uno puede hacer las dos funciones.' },
-  { q: '¿El técnico de sonido lleva su propio equipo?', a: 'Depende del acuerdo. Algunos técnicos trabajan con el PA del venue; otros son autónomos y llevan su propio sistema (PA, mesa, procesadores). Un técnico con equipo propio cuesta más pero da más garantías de calidad.' },
+  { q: '¿El técnico de sonido lleva su propio equipo?', a: 'Depende del acuerdo. Algunos técnicos trabajan con el PA del venue; otros son autónomos y llevan su propio sistema (PA, mesa, procesadores). Pregunta siempre quién pone el equipo: cambia mucho el precio.' },
   { q: '¿Con cuánta antelación hay que contratar el técnico de sonido?', a: 'Para bodas y eventos corporativos, con 2-4 semanas es suficiente. Para festivales y conciertos, al menos 1-2 meses para coordinar riders de artistas y confirmaciones técnicas con el venue.' },
 ];
 
@@ -27,11 +23,11 @@ export default function BlogTecnicoSonido() {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: 'Técnico de sonido para eventos: funciones y precios en España (2026)',
-    description: 'Cuánto cuesta un técnico de sonido para bodas, conciertos y eventos corporativos en España. Funciones, diferencias FOH/monitor y cuándo es necesario.',
+    description: 'Qué hace un técnico de sonido en un evento, cuándo te hace falta, cuánto marca el convenio de 2026 y qué tiene que incluir el presupuesto.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     datePublished: '2026-05-23',
-    dateModified: '2026-10-12',
+    dateModified: '2026-12-27',
     url: 'https://xpeak.es/blog/tecnico-de-sonido-para-eventos',
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/tecnico-de-sonido-para-eventos' },
   };
@@ -55,11 +51,11 @@ const faqStructured = {
     <>
       <Helmet>
         <title>Técnico de sonido eventos: precios 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un técnico de sonido para bodas, conciertos y eventos corporativos en España 2026. Funciones, tipos (FOH/monitor) y cuándo contratarlo." />
+        <meta name="description" content="Qué hace un técnico de sonido en un evento, cuándo te hace falta, cuánto marca el convenio de 2026 y qué tiene que incluir el presupuesto." />
         <meta name="keywords" content="técnico de sonido precio, técnico sonido eventos España, cuánto cobra técnico sonido, contratar técnico sonido boda" />
         <link rel="canonical" href="https://xpeak.es/blog/tecnico-de-sonido-para-eventos" />
         <meta property="og:title" content="Técnico de sonido para eventos: precios 2026" />
-        <meta property="og:description" content="Cuánto cuesta un técnico de sonido para bodas, conciertos y eventos corporativos en España." />
+        <meta property="og:description" content="Qué hace un técnico de sonido en un evento, cuándo te hace falta, cuánto marca el convenio de 2026 y qué tiene que incluir el presupuesto." />
         <meta property="og:url" content="https://xpeak.es/blog/tecnico-de-sonido-para-eventos" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
@@ -94,42 +90,23 @@ const faqStructured = {
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
             Técnico de sonido para eventos: funciones y precios en España (2026)
           </h1>
-          <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · 23 de mayo de 2026 · 4 min de lectura</p>
+          <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · 27 de diciembre de 2026 · 4 min de lectura</p>
 
           <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
-            El técnico de sonido es el profesional invisible que hace que todo suene bien: mezcla las voces, controla los graves, evita los acoples y garantiza que el artista se escuche con claridad desde cualquier punto del espacio. Sin él, incluso el mejor DJ o la mejor banda pueden sonar mal. Esta guía explica qué hace, cuándo necesitas uno y cuánto cuesta en España en 2026.
+            El técnico de sonido es el profesional invisible que hace que todo suene bien: mezcla las voces, controla los graves, evita los acoples y garantiza que el artista se escuche con claridad desde cualquier punto del espacio. Sin él, incluso el mejor DJ o la mejor banda pueden sonar mal. Te contamos qué hace, cuándo te hace falta y qué referencia hay de precio.
           </p>
 
           <div className="p-4 rounded-xl mb-8" style={{ background: 'rgba(109,40,217,0.06)', border: '1px solid rgba(109,40,217,0.15)' }}>
             <p className="text-sm font-bold mb-1" style={{ color: '#6D28D9' }}>Resumen rápido</p>
             <p className="text-sm leading-relaxed" style={{ color: '#333' }}>
-              Un técnico de sonido para eventos cuesta entre <strong style={{ color: '#111' }}>150€ y 800€</strong> según el tipo y duración del evento.
-              Para bodas: <strong style={{ color: '#111' }}>200€-400€</strong>. Para festivales y conciertos: <strong style={{ color: '#111' }}>400€-800€</strong> o más.
+              Si solo va a pinchar un DJ, no lo necesitas. Si hay banda, discursos o varios micros, sí. No hay tarifa oficial para eventos, así que pide el precio con el equipo y el montaje incluidos.
             </p>
           </div>
 
-          <h2 className="text-xl font-black mb-4">Precios por tipo de evento</h2>
-          <div className="overflow-x-auto mb-10 rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-            <table className="w-full text-xs min-w-[520px]">
-              <thead>
-                <tr style={{ background: 'rgba(0,0,0,0.04)' }}>
-                  {['Tipo de evento', 'Jornada', 'Precio', 'Notas'].map(h => (
-                    <th key={h} className="px-4 py-3 text-left font-bold uppercase tracking-wider"
-                      style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {TABLE.map((row, i) => (
-                  <tr key={row.evento} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)' }}>
-                    <td className="px-4 py-3 font-bold" style={{ borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.evento}</td>
-                    <td className="px-4 py-3 whitespace-nowrap" style={{ color: '#444', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.horas}</td>
-                    <td className="px-4 py-3 font-black whitespace-nowrap" style={{ color: '#6D28D9', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.rango}</td>
-                    <td className="px-4 py-3" style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.notas}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <h2 className="text-xl font-black mb-4">Cuánto cobra</h2>
+          <div className="mb-10">
+            <SueldosConvenio puestos={['sonido']} color="#6D28D9" />
+            <p className="text-base leading-relaxed mt-4" style={{ color: '#222' }}>Es un sueldo, no el precio de un evento. Al presupuesto se le suman el equipo, el transporte y el montaje. Si lo que quieres es música con su propio sonido, una disco móvil lo trae todo por {rangoDiscoMovil(6)} las 6 horas, según las que publican precio en XPEAK.</p>
           </div>
 
           <h2 className="text-xl font-black mb-4">Qué hace exactamente un técnico de sonido</h2>
