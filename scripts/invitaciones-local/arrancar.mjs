@@ -123,6 +123,7 @@ http.createServer(async (req, res) => {
 fs.writeFileSync(path.join(AQUI, 'datos', 'claves.json'), JSON.stringify({ ANON, SERVICIO, URL_BD, api: `http://127.0.0.1:${P.api}`, stripe: `http://localhost:${P.stripe}`, admin: jwt('authenticated', { sub: '00000000-0000-4000-8000-000000000001' }) }));
 await sql.query("insert into user_roles values ('00000000-0000-4000-8000-000000000001','admin')");
 for (const f of FUNCIONES) for (let i = 0; i < 120; i++) { try { await fetch(`http://127.0.0.1:${puertoDe(f)}`, { method: 'OPTIONS' }); break; } catch { await new Promise(r => setTimeout(r, 500)); } }
+for (let i = 0; i < 60; i++) { try { if ((await fetch(`http://127.0.0.1:${P.rest}/`)).status < 500) break; } catch { /* aún no */ } await new Promise(r => setTimeout(r, 500)); }
 console.log(`LISTO. En otra terminal, desde la raíz:\nVITE_INVITACIONES=1 VITE_INVITACIONES_COBRAR=${process.env.COBRAR ?? ''} VITE_SUPABASE_URL=http://127.0.0.1:${P.api} VITE_SUPABASE_PUBLISHABLE_KEY=${ANON} npx vite --port ${P.web}`);
 const fin = async () => { hijos.forEach(h => h.kill()); await sql.end().catch(() => {}); await bd.stop().catch(() => {}); process.exit(0); };
 process.on('SIGINT', fin); process.on('SIGTERM', fin);

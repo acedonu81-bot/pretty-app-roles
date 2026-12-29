@@ -2,7 +2,7 @@
 // Sin sesión: quien paga no tiene cuenta. El precio lo calcula siempre este servidor.
 import Stripe from 'npm:stripe@17';
 import { admin, respuesta, cabeceras, webDe, URL_WEB } from '../_shared/cobrosHttp.ts';
-import { calcular, correoValido, fechaBorrado, hoyMadrid, plantillaValida, validarDatos, type Servicio } from '../_shared/invitacionReglas.ts';
+import { buzon, calcular, correoValido, fechaBorrado, hoyMadrid, plantillaValida, validarDatos, type Servicio } from '../_shared/invitacionReglas.ts';
 import { firmarPanel, nuevoCodigo, resumir } from '../_shared/invitacionFirma.ts';
 import { activarSesion, hayCupo, mandarAcceso, nuevoStripe, origenDe } from '../_shared/invitacionServidor.ts';
 
@@ -33,17 +33,6 @@ async function crear(req: Request, b: Json, vuelta = 0): Promise<Response> {
   try { calculo = calcular(servicios as Servicio[], Array.isArray(b.extras) ? b.extras.slice(0, 10).map(String) : []); }
   catch { return mal('Alguno de los extras no está disponible.', 'extras'); }
 
-  // Sin pago de por medio, estos topes son lo que impide mandar correos en masa a otros.
-  if (!COBRAR && vuelta === 0) {
-    const dia = 24 * 60;
-    if (!(await hayCupo(db, `gratis:${await origenDe(req)}`, 20, dia)) || !(await hayCupo(db, `gratis:${await resumir(`${hoy}|${correo}`)}`, 10, dia)))
-      return mal('Has creado muchas invitaciones hoy. Prueba mañana.', undefined, 429);
-    if (!(await hayCupo(db, 'gratis:todas', 300, dia))) {
-      console.error('[invitacion-compra] tope diario de gratis alcanzado');
-      return mal('Hoy no podemos crear más invitaciones. Prueba mañana.', undefined, 429);
-    }
-  }
-
   const web = webDe(req);
   const listo = (sesion: string) => `${web}/invitaciones/listo?s=${sesion}`;
   const campos = {
@@ -60,6 +49,17 @@ async function crear(req: Request, b: Json, vuelta = 0): Promise<Response> {
     return c?.stripe_sesion ? respuesta(req, { url: listo(c.stripe_sesion) }) : mal('Esta invitación ya no se puede pagar. Empieza una nueva.', 'intento', 409);
   }
   if (!inv) {
+    // Sin pago de por medio, estos topes impiden mandar correos en masa a otros. Solo gastan las
+    // invitaciones nuevas: repetir una petición no. El total va el último, para que nadie lo agote solo.
+    if (!COBRAR && vuelta === 0) {
+      const dia = 24 * 60;
+      if (!(await hayCupo(db, `gratis:${await origenDe(req)}`, 20, dia)) || !(await hayCupo(db, `gratis:${await resumir(`${hoy}|${buzon(correo)}`)}`, 5, dia)))
+        return mal('Has creado muchas invitaciones hoy. Prueba mañana.', undefined, 429);
+      if (!(await hayCupo(db, 'gratis:todas', 300, dia))) {
+        console.error('[invitacion-compra] tope diario de gratis alcanzado');
+        return mal('Hoy no podemos crear más invitaciones. Prueba mañana.', undefined, 429);
+      }
+    }
     const r = await db.from('invitaciones').insert({ ...campos, intento: b.intento, codigo: nuevoCodigo() }).select('id, estado').single();
     if (r.error?.code === '23505' && vuelta < 6) { await espera(400); return crear(req, b, vuelta + 1); }
     falla(r.error);

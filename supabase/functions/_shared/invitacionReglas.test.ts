@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { PRECIO_INVITACION, calcular, validarDatos, validarRespuesta, correoValido, fechaBorrado, csvInvitados, calendario, cuentaInvitados, frase, sumaDias, hoyMadrid, type Servicio, type DatosInvitacion } from './invitacionReglas';
+import { buzon, redDe, PRECIO_INVITACION, calcular, validarDatos, validarRespuesta, correoValido, fechaBorrado, csvInvitados, calendario, cuentaInvitados, frase, sumaDias, hoyMadrid, type Servicio, type DatosInvitacion } from './invitacionReglas';
 
 const servicios = (venta = true): Servicio[] => [
   ['invitacion', 999, null], ['canciones', 399, null], ['album', 599, null], ['dedicatorias', 399, null], ['resumen', 499, 'album'],
@@ -80,4 +80,12 @@ describe('utilidades', () => {
     expect(cuentaInvitados([{ nombre: 'a', viene: true, acompanantes: 2 }, { nombre: 'b', viene: false, acompanantes: 0 }])).toEqual({ personas: 3, si: 1, no: 1 });
     expect([frase({ tipo: 'Cumpleaños', edad: '40' }), frase({ tipo: 'Cumpleaños', edad: '' })]).toEqual(['cumple 40', 'celebra su cumpleaños']);
   });
+});
+
+it('cuenta igual el mismo buzón y la misma red', () => {
+  expect(new Set(['ana.p@gmail.com', 'anap+1@gmail.com', 'a.nap@googlemail.com'].map(buzon)).size).toBe(1);
+  expect(buzon('a.b+x@hotmail.com')).toBe('a.b@hotmail.com');
+  expect(redDe('2001:db8:0:1::5')).toBe(redDe('2001:0db8:0:1:aaaa:bbbb:cccc:dddd'));
+  expect(redDe('2001:db8:0:2::5')).not.toBe(redDe('2001:db8:0:1::5'));
+  expect(redDe('10.0.0.1')).toBe('10.0.0.1');
 });

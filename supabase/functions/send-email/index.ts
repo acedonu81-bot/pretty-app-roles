@@ -2111,16 +2111,16 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   }),
   // Invitaciones de pago (26 dic 2026). Las mandan las funciones invitacion-*, nunca el navegador.
   invitacion_lista: (d) => ({
-    subject: `Tu invitación está lista: ${String(d.titulo)}`,
+    subject: d.titulo ? `Tu invitación está lista: ${String(d.titulo)}` : 'Tu invitación está lista',
     to: d.email,
     replyTo: 'info@xpeak.site',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu invitación está lista</h2>
-      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px"><strong style="color:#0a0908">${esc(d.titulo)}</strong>, ${esc(d.fecha)}.</p>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">${d.titulo ? `<strong style="color:#0a0908">${esc(d.titulo)}</strong>, ` : 'Para el '}${esc(d.fecha)}.</p>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">Desde tu panel la mandas por WhatsApp, ves quién viene y cambias lo que haga falta.</p>
       ${btn('Abrir mi panel', String(d.panel))}
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:14px 0 10px">Guarda este correo: ese botón es tu llave, así que no lo reenvíes. A tus invitados mándales este enlace:<br><a href="${esc(d.enlace)}" style="color:#8B6A00;word-break:break-all">${esc(d.enlace)}</a></p>
-      <p style="color:#4b5563;font-size:13px;line-height:1.7;margin:0">${d.importe ? `Has pagado ${esc(d.importe)}, IVA incluido, en un solo pago. Pediste que se activara al momento y aceptaste que así pierdes los 14 días de desistimiento.` : 'No has pagado nada: es gratis.'} <a href="https://xpeak.es/condiciones-invitaciones" style="color:#8B6A00">Condiciones</a>.</p>`,
+      <p style="color:#4b5563;font-size:13px;line-height:1.7;margin:0">${d.importe ? `Has pagado ${esc(d.importe)}, IVA incluido, en un solo pago. Pediste que se activara al momento y aceptaste que así pierdes los 14 días de desistimiento.` : 'No has pagado nada: es gratis. Si no la has creado tú, ignora este correo.'} <a href="https://xpeak.es/condiciones-invitaciones" style="color:#8B6A00">Condiciones</a>.</p>`,
       'Mándala por WhatsApp y mira quién viene.'),
   }),
 

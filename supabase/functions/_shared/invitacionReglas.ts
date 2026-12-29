@@ -82,6 +82,23 @@ export function correoValido(v: unknown): string | null {
   return c.length <= 254 && /^[^\s@<>"',;:\\]+@[^\s@<>"',;:\\]+\.[^\s@<>"',;:\\.]{2,}$/.test(c) ? c : null;
 }
 
+/** El mismo buzón escrito de otra forma (ana+1@, a.n.a@gmail.com). Solo para contar, nunca para escribir. */
+export function buzon(correo: string): string {
+  const [u, d] = correo.split('@');
+  const gmail = d === 'gmail.com' || d === 'googlemail.com';
+  const base = u.split('+')[0];
+  return `${gmail ? base.replace(/\./g, '') : base}@${gmail ? 'gmail.com' : d}`;
+}
+
+/** Una conexión IPv6 tiene millones de direcciones: se cuenta su red (/64), no cada una. */
+export function redDe(ip: string): string {
+  if (!ip.includes(':') || ip.includes('.')) return ip;
+  const [a, b] = ip.toLowerCase().split('::');
+  const izq = a ? a.split(':') : [], der = b ? b.split(':') : [];
+  const todo = b === undefined ? izq : [...izq, ...Array(Math.max(0, 8 - izq.length - der.length)).fill('0'), ...der];
+  return todo.slice(0, 4).map(x => x.replace(/^0+(?=.)/, '')).join(':');
+}
+
 export function validarRespuesta(v: unknown, admiteAcompanantes: boolean): Validacion<{ nombre: string; viene: boolean; acompanantes: number }> {
   const r = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>;
   const nombre = limpiar(r.nombre, LIMITES.invitado);

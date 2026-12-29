@@ -1,7 +1,7 @@
 // Lo común de las funciones invitacion-* y del aviso de Stripe (26 dic 2026).
 import Stripe from 'npm:stripe@17';
 import { firmarPanel, resumir } from './invitacionFirma.ts';
-import { fechaLarga, hoyMadrid, titulo, euros } from './invitacionReglas.ts';
+import { fechaLarga, hoyMadrid, redDe, titulo, euros } from './invitacionReglas.ts';
 
 // deno-lint-ignore no-explicit-any
 type Db = any;
@@ -21,7 +21,7 @@ export const WEB = Deno.env.get('INVITACIONES_WEB') ?? 'https://xpeak.es';
  */
 export async function origenDe(req: Request): Promise<string> {
   const ip = req.headers.get('cf-connecting-ip')?.trim() || 'sin-ip';
-  return resumir(`${hoyMadrid()}|${ip}`);
+  return resumir(`${hoyMadrid()}|${redDe(ip)}`);
 }
 
 export async function hayCupo(db: Db, clave: string, max: number, minutos: number): Promise<boolean> {
@@ -62,7 +62,8 @@ export async function mandarAcceso(db: Db, id: string): Promise<void> {
   try {
     const { data: c } = await db.from('compras_evento').select('centimos').eq('invitacion_id', id).eq('estado', 'pagada').order('pagada_en').limit(1).maybeSingle();
     await correo(db, 'invitacion_lista', {
-      email: inv.correo, titulo: titulo(inv.datos), fecha: fechaLarga(inv.datos.fecha), importe: c?.centimos ? euros(c.centimos) : '',
+      // Gratis, cualquiera puede poner un correo ajeno: el nombre que escribió no va en el mensaje.
+      email: inv.correo, titulo: c?.centimos ? titulo(inv.datos) : '', fecha: fechaLarga(inv.datos.fecha), importe: c?.centimos ? euros(c.centimos) : '',
       panel: await enlacePanel(inv.id, inv.version_acceso), enlace: `${WEB}/i/${inv.codigo}`,
     });
   } catch (e) {
@@ -73,7 +74,7 @@ export async function mandarAcceso(db: Db, id: string): Promise<void> {
 
 export async function mandarRecuperar(db: Db, destino: string): Promise<void> {
   const { data, error } = await db.from('invitaciones').select('id, datos, version_acceso')
-    .eq('correo', destino).neq('estado', 'borrador').order('fecha', { ascending: false }).limit(10);
+    .eq('correo', destino).neq('estado', 'borrador').order('fecha', { ascending: false }).limit(50);
   if (error) throw new Error(error.message);
   if (!data?.length) return;
   const lista = await Promise.all(data.map(async (i: Db) => ({ titulo: titulo(i.datos), fecha: fechaLarga(i.datos.fecha), panel: await enlacePanel(i.id, i.version_acceso) })));
