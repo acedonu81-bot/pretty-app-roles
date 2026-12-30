@@ -408,12 +408,14 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
               <>
                 <h3 className="text-lg font-black mb-2" style={{ color: '#111' }}>Enviado, {form.name.trim().split(' ')[0]}</h3>
                 <p className="text-sm mb-2" style={{ color: '#333' }}>
-                  {enviadas
+                  {profesional
+                    ? <>Se lo hemos mandado a <strong>{profesional.nombre}</strong>.</>
+                    : enviadas
                     ? `Se lo hemos mandado a ${enviadas} ${enviadas === 1 ? 'profesional' : 'profesionales'}${destino ? ` (${destino})` : ''}.`
                     : 'Estamos buscando a quién mandárselo.'}
                 </p>
                 <p className="text-sm mb-6" style={{ color: '#333' }}>
-                  Cuando uno diga que sí, te escribimos a <strong>{form.email.trim()}</strong> con un botón para hablar con él. No tienes que hacer nada más.
+                  {profesional ? 'Cuando te conteste' : 'Cuando uno diga que sí'}, te escribimos a <strong>{form.email.trim()}</strong> con un botón para {profesional ? 'hablar por el chat' : 'hablar con él'}. No tienes que hacer nada más.
                 </p>
                 {/* Solo con la solicitud ya enviada: si falta confirmar el correo, distraería. */}
                 {esEnMadrid(form.location) && <KomvoBanner origen="solicitud" trasSolicitud className="mb-6" />}
@@ -426,7 +428,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
               </Suspense>
             )}
             {!enLinea && !incrustado && (
-            <button onClick={onClose} className="px-6 py-2.5 rounded-xl text-sm font-bold"
+            <button onClick={onClose} className="mt-5 px-6 py-2.5 rounded-xl text-sm font-bold"
               style={{ background: '#f5f4f0', border: '1px solid rgba(0,0,0,0.08)', color: '#222' }}>
               Cerrar
             </button>

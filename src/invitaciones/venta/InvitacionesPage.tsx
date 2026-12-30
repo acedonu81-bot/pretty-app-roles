@@ -58,7 +58,7 @@ export default function InvitacionesPage() {
           </section>
         </div>
         <section className="band"><div className="w">
-          <div><p className="price">{seCobra() ? euros(PRECIO_INVITACION) : 'Gratis'}</p><span>{seCobra() && 'Un pago por evento, IVA incluido. '}Mándala a quien quieras: admite hasta 300 respuestas.</span></div>
+          <div><p className="price">{seCobra() ? euros(PRECIO_INVITACION) : 'Gratis'}</p><span>{seCobra() && 'Un pago por evento, IVA incluido. '}Mándala a quien quieras: admite hasta 1.000 respuestas.</span></div>
           <Link className="btn" style={{ background: '#17130A', color: '#fff' }} to="/invitaciones/crear">Crear mi invitación</Link>
         </div></section>
       </main>

@@ -92,15 +92,15 @@ await R({ navegador: 'robot-de-prueba-0001', web: 'x' }); await R({ navegador: '
 ok('los robots no entran', (await uno('select count(*)::int c from invitacion_respuestas')).c === 1);
 const hostil = `<img src=x onerror=alert(1)>'; drop table invitaciones;--`;
 await R({ navegador: 'navegador-de-prueba-2', nombre: hostil });
-let freno = 0; for (let i = 0; i < 42; i++) freno += (await R({ navegador: `navegador-rafaga-${1000 + i}` }, { origen: '9.9.9.9' })).s === 429;
-ok('freno a los 40', freno === 2, freno);
-let falsas = 0; for (let i = 0; i < 42; i++) falsas += (await R({ navegador: `navegador-falso-${1000 + i}` }, { origen: '9.9.9.8', h: { 'x-forwarded-for': `1.1.1.${i}` } })).s === 429;
+let freno = 0; for (let i = 0; i < 302; i++) freno += (await R({ navegador: `navegador-rafaga-${1000 + i}` }, { origen: '9.9.9.9' })).s === 429;
+ok('freno a los 300', freno === 2, freno);
+let falsas = 0; for (let i = 0; i < 302; i++) falsas += (await R({ navegador: `navegador-falso-${1000 + i}` }, { origen: '9.9.9.8', h: { 'x-forwarded-for': `1.1.1.${i}` } })).s === 429;
 ok('inventarse la IP no salta el freno', falsas === 2, falsas);
 ok('código inventado', (await f('invitacion-publica', { accion: 'ver', codigo: 'A'.repeat(22) })).s === 404);
 const vista = await f('invitacion-publica', { accion: 'vista', codigo: cod });
 ok('vista previa sin lugar', vista.titulo === 'Lucía cumple 40' && !JSON.stringify(vista).includes('Finca'), vista);
-await sql.query(`insert into invitacion_respuestas (invitacion_id, navegador, nombre, viene) select id, 'r'||g, 'Relleno', true from invitaciones, generate_series(1, 300) g where codigo = $1`, [cod]);
-ok('tope de 300', (await R({ navegador: 'navegador-de-prueba-3' })).s === 409);
+await sql.query(`insert into invitacion_respuestas (invitacion_id, navegador, nombre, viene) select id, 'r'||g, 'Relleno', true from invitaciones, generate_series(1, 1000) g where codigo = $1`, [cod]);
+ok('tope de 1.000', (await R({ navegador: 'navegador-de-prueba-3' })).s === 409);
 ok('quien ya estaba puede cambiar', (await R({ viene: true })).s === 200);
 await sql.query("delete from invitacion_respuestas where nombre = 'Relleno'");
 

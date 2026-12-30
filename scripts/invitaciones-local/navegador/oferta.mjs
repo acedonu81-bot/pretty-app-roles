@@ -17,15 +17,15 @@ async function pedir(resp,n){
   if(!mandado)console.log('no enviado:',await p.locator('form').innerText().catch(()=>''));
   return{c,p,pe,mandado};
 }
-const x=await pedir({ok:true,verificar:true},'verif');ok('se envía',!!x.mandado);ok('sin confirmar correo no hay oferta',!(await x.p.getByText('¿Ya tienes las invitaciones?').isVisible()));
-const y=await pedir({ok:true,enviadas:3},'env');const h=y.p.getByText('¿Ya tienes las invitaciones?');ok('enviada: sale la oferta',await h.isVisible());await h.scrollIntoViewIfNeeded().catch(()=>{});await y.p.screenshot({path:`${S}/of-env.png`});
-await y.p.getByRole('link',{name:'Crear mi invitación'}).click();await y.p.waitForSelector('.pick');
+const x=await pedir({ok:true,verificar:true},'verif');ok('se envía',!!x.mandado);ok('sin confirmar correo no hay oferta',!(await x.p.getByText('Ahora, invita a tu gente').isVisible()));
+const y=await pedir({ok:true,enviadas:3},'env');const h=y.p.getByText('Ahora, invita a tu gente');ok('enviada: sale la oferta',await h.isVisible());await h.scrollIntoViewIfNeeded().catch(()=>{});await y.p.screenshot({path:`${S}/of-env.png`});
+await y.p.getByRole('link',{name:'Hacer la invitación gratis'}).click();await y.p.waitForSelector('.pick');
 ok('datos volcados',await y.p.getByLabel('Fecha').inputValue()===f&&await y.p.getByLabel('Lugar').inputValue()==='Madrid',[await y.p.getByLabel('Fecha').inputValue(),await y.p.getByLabel('Lugar').inputValue()]);
 ok('sin errores',!x.pe.length&&!y.pe.length,[x.pe,y.pe]);
 const c=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await c.newPage();p.setDefaultTimeout(9000);
 for(const serv of ['DJ','Organización completa']){}
 await p.route('**/functions/v1/particular-solicitud',r=>r.request().method()==='OPTIONS'?r.fulfill({status:200,headers:H}):r.fulfill({status:200,headers:H,body:JSON.stringify({ok:true,enviadas:3,servicio:'DJ'})}));
-await p.goto(W+'/solicitud-confirmada?t=abc&interno=1');await p.waitForSelector('text=Solicitud enviada');ok('confirmada: sale la oferta',await p.waitForSelector('text=¿Ya tienes las invitaciones?',{timeout:6000}).then(()=>1,()=>0));
+await p.goto(W+'/solicitud-confirmada?t=abc&interno=1');await p.waitForSelector('text=Solicitud enviada');ok('confirmada: sale la oferta',await p.waitForSelector('text=Ahora, invita a tu gente',{timeout:6000}).then(()=>1,()=>0));
 await p.waitForTimeout(800);await p.screenshot({path:`${S}/of-conf.png`,fullPage:true});
-await p.getByRole('button',{name:'Ahora no'}).click();await p.reload();await p.waitForSelector('text=Solicitud enviada');await p.waitForTimeout(1500);ok('«Ahora no» la esconde',!(await p.getByText('¿Ya tienes las invitaciones?').isVisible()));
-await b.close();process.exit(0);
+await p.getByRole('button',{name:'Ahora no'}).click();await p.reload();await p.waitForSelector('text=Solicitud enviada');await p.waitForTimeout(1500);ok('«Ahora no» la esconde',!(await p.getByText('Ahora, invita a tu gente').isVisible()));
+process.exit(0);

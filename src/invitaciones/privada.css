@@ -55,7 +55,7 @@
 .iv .cara.mas { background: #17130A; color: #fff; font-size: 13px; }
 .iv .cara.hueca { background: #FFFDF7; border: 2px dashed #D9CDA6; }
 .iv .hacer { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin: 22px 0 26px; }
-.iv .hacer > * { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 70px; padding: 13px 4px 11px; border-radius: 16px; background: #F7F0DC; font-size: 13.5px; line-height: 1.2; font-weight: 600; text-align: center; text-decoration: none; }
+.iv .hacer > * { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 70px; padding: 13px 4px 11px; border-radius: 16px; background: #F7F0DC; font-size: 13px; line-height: 1.25; font-weight: 600; text-align: center; text-decoration: none; }
 .iv .hacer svg { width: 22px; height: 22px; color: #7A5D00; }
 .iv .hacer > :hover { background: #F1E6C6; }
 .iv .hacer > :active, .iv .pan .btn:active { scale: .97; }
@@ -83,7 +83,7 @@
 .iv .otra { width: 100%; min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; font-weight: 600; border-bottom: 1px solid #EFE6CB; padding: 0; overflow-wrap: anywhere; }
 .iv .borrado { font-size: 14px; }
 .iv .enviar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 12px max(20px, calc(50% - 340px)) calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(#FFFDF700, #FFFDF7 26%); }
-.iv .enviar .btn { min-height: 56px; border-radius: 16px; font-size: 17px; box-shadow: 0 6px 18px #8b6a0038; }
+.iv .enviar .btn { min-height: 56px; border-radius: 16px; font-size: 16.5px; padding: 0 12px; box-shadow: 0 6px 18px #8b6a0038; }
 .iv .rojo { background: #B42318; color: #fff; } .iv .rojo:hover { background: #991B12; }
 .iv .sube { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 520px; background: #FFFDF7; color: #17130A; border-radius: 24px 24px 0 0; max-height: 88dvh; animation: iv-sube .28s cubic-bezier(.2, .8, .3, 1); }
 .iv .sube::backdrop { background: #17130a80; }
@@ -97,7 +97,7 @@
 .iv .pan .toast { bottom: calc(92px + env(safe-area-inset-bottom)); }
 .iv .ed-cab h1 { margin: 0; }
 @keyframes iv-sube { from { transform: translateY(60px); opacity: 0; } }
-@media (max-width: 370px) { .iv .caras:not(.vacio .caras) { display: none; } }
+@media (max-width: 370px) { .iv .enviar .btn { font-size: 15px; gap: 6px; padding: 0 8px; white-space: nowrap; } .iv .hacer > * { font-size: 11.5px; letter-spacing: -.02em; } .iv .caras:not(.vacio .caras) { display: none; } }
 @media (max-width: 350px) { .iv .cab-cuerpo { grid-template-columns: minmax(0, 1fr) 96px; } .iv .filtro button { font-size: 13.5px; } }
 @media (min-width: 720px) {
   .iv .cab-cuerpo { grid-template-columns: minmax(0, 1fr) 190px; gap: 50px; }

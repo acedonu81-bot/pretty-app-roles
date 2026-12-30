@@ -8,5 +8,5 @@ await p.goto('http://localhost:5173/mis-invitaciones#t='+M[id].llave);await p.wa
 const r=await p.evaluate(()=>({x:document.documentElement.scrollWidth-innerWidth,peq:[...document.querySelectorAll('.pan a,.pan button')].filter(e=>{const q=e.getBoundingClientRect();return q.width&&(q.height<44||q.width<44)}).map(e=>e.className+':'+(e.innerText||e.ariaLabel)).join('|')}));if(r.x>0||r.peq)console.log(id,JSON.stringify(r));
 await p.screenshot({path:S+`pn-${w}-${id}.png`});
 if(id===ids[0]){await p.screenshot({path:S+`pn-${w}-entero.png`,fullPage:true});await p.getByRole('button',{name:'Ajustes'}).click();await p.waitForTimeout(400);await p.screenshot({path:S+`pn-${w}-ajustes.png`});await p.getByRole('button',{name:'Cerrar',exact:true}).click();
-await p.getByRole('button',{name:'Editar'}).click();await p.waitForSelector('.pick');await p.waitForTimeout(500);await p.screenshot({path:S+`pn-${w}-editar.png`})}
+await p.getByRole('button',{name:'Cambiar datos'}).click();await p.waitForSelector('.pick');await p.waitForTimeout(500);await p.screenshot({path:S+`pn-${w}-editar.png`})}
 }));process.exit(0);

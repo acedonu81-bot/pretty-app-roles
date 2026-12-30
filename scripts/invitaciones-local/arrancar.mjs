@@ -59,6 +59,7 @@ for (const f of FUNCIONES) lanza('deno', ['run', '--quiet', '--no-lock', '--node
 
 const cuerpo = req => new Promise(r => { const c = []; req.on('data', d => c.push(d)); req.on('end', () => r(Buffer.concat(c))); });
 
+const DJ = { id: '00000000-0000-4000-8000-0000000000d1', user_id: '00000000-0000-4000-8000-0000000000d1', display_name: 'DJ de prueba', role: 'dj', roles: ['dj'], specialty: 'Open format', zone: 'Madrid', bio: 'Ficha inventada para probar en local.', photo_url: null, hourly_rate: 60, genres: ['House', 'Comercial'], created_at: '2026-01-01', is_seed: false, is_verified: true, languages: ['es'] };
 // --- Puerta de entrada, como la de Supabase ---
 let correoRoto = false;
 http.createServer(async (req, res) => {
@@ -73,6 +74,10 @@ http.createServer(async (req, res) => {
     console.log(`[correo] ${j.type} para ${j.data.email}${j.data.panel ? `\n         ${j.data.panel}` : ''}`);
     res.writeHead(200, { ...cors, 'Content-Type': 'application/json' }); return res.end('{"ok":true}');
   }
+  // Pedir un DJ desde la web, simulado: contesta que se ha enviado y no manda nada a nadie.
+  const json = o => { res.writeHead(200, { ...cors, 'Content-Type': 'application/json' }); res.end(JSON.stringify(o)); };
+  if (m?.[1] === 'particular-solicitud') return req.method === 'OPTIONS' ? json({}) : json({ ok: true, enviadas: 3, servicio: 'DJ' });
+  if (req.method === 'GET' && /^\/rest\/v1\/profiles\?.*(display_name=not\.is\.null|0000000000d1)/i.test(decodeURIComponent(req.url))) return json(/pgrst\.object/.test(req.headers.accept ?? '') ? DJ : [DJ]);
   const destino = m && FUNCIONES.includes(m[1]) ? [puertoDe(m[1]), '/'] : req.url.startsWith('/rest/v1') ? [P.rest, req.url.slice(8) || '/'] : null;
   if (req.method === 'OPTIONS' && !m) { res.writeHead(200, cors); return res.end(); }
   if (!destino) { res.writeHead(404, cors); return res.end('{}'); }

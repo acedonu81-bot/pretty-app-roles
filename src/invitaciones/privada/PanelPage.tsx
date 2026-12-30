@@ -131,7 +131,7 @@ function ConLlave({ llave, cambiar }: { llave: string; cambiar: (l: string | nul
       </header>
 
       <div className="hoja">
-        {nueva && activa && <p className="lista-ya" role="status"><b>Ya está lista.</b> Mándala por WhatsApp y verás aquí quién viene. En tu correo tienes el botón para volver a este panel.</p>}
+        {nueva && activa && <p className="lista-ya" role="status"><b>Ya está lista.</b> Mándasela a tus invitados con el botón de abajo y aquí verás quién viene. En tu correo tienes el botón para volver a este panel.</p>}
         {!activa && <div className="parada" role="status"><p><b>Ahora nadie puede abrirla.</b> La lista sigue guardada.</p><button className="btn" disabled={ocupado} onClick={() => void hacer({ accion: 'estado', activa: true }, 'Activa otra vez')}>Activar</button></div>}
 
         <section className="cuenta" aria-label="Resumen">
@@ -140,19 +140,19 @@ function ConLlave({ llave, cambiar }: { llave: string; cambiar: (l: string | nul
         </section>
 
         <nav className="hacer" aria-label="Acciones">
-          <a target="_blank" rel="noopener" href={url}><Eye className="i" aria-hidden />Ver</a>
-          <button onClick={() => { setEditando(true); window.scrollTo(0, 0); }}><Pencil className="i" aria-hidden />Editar</button>
-          {activa && !pasada && <a target="_blank" rel="noopener noreferrer" href={wa(`Recuerda: ${titulo(d)}, el ${fechaLarga(d.fecha)} a las ${d.hora}. Si aún no has dicho si vienes, es un toque: ${url}`)}><Bell className="i" aria-hidden />Recordar</a>}
-          {activa && <button onClick={copiar}><Link2 className="i" aria-hidden />Copiar</button>}
+          <a target="_blank" rel="noopener" href={url}><Eye className="i" aria-hidden />Ver invitación</a>
+          <button onClick={() => { setEditando(true); window.scrollTo(0, 0); }}><Pencil className="i" aria-hidden />Cambiar datos</button>
+          {activa && !pasada && <a target="_blank" rel="noopener noreferrer" href={wa(`Recuerda: ${titulo(d)}, el ${fechaLarga(d.fecha)} a las ${d.hora}. Si aún no has dicho si vienes, es un toque: ${url}`)}><Bell className="i" aria-hidden />Enviar recordatorio</a>}
+          {activa && <button onClick={copiar}><Link2 className="i" aria-hidden />Copiar enlace</button>}
         </nav>
 
         <section className="gente">
           <div className="gente-cab">
             <h2>Invitados</h2>
-            {p.respuestas.length > 0 && <button className="suave" onClick={() => descargar('invitados.csv', csvInvitados(p.respuestas), 'text/csv;charset=utf-8')}><Download className="i" aria-hidden />Descargar</button>}
+            {p.respuestas.length > 0 && <button className="suave" onClick={() => descargar('invitados.csv', csvInvitados(p.respuestas), 'text/csv;charset=utf-8')}><Download className="i" aria-hidden />Descargar lista</button>}
           </div>
           {p.respuestas.length === 0
-            ? <div className="vacio"><div className="caras" aria-hidden>{[0, 1, 2, 3].map(i => <i key={i} className="cara hueca" />)}</div><p><b>Aún no ha respondido nadie</b><br />{activa ? 'Manda la invitación y los nombres irán apareciendo aquí.' : 'Actívala para que puedan responder.'}</p></div>
+            ? <div className="vacio"><div className="caras" aria-hidden>{[0, 1, 2, 3].map(i => <i key={i} className="cara hueca" />)}</div><p><b>Aún no ha respondido nadie</b><br />{activa ? 'Envía la invitación a tus invitados. Cuando contesten, saldrán aquí.' : 'Actívala para que puedan responder.'}</p></div>
             : <>
               <div className="filtro" role="group" aria-label="Qué respuestas ver">
                 {([['todos', 'Todos', p.respuestas.length], ['si', 'Vienen', n.si], ['no', 'No pueden', n.no]] as const).map(([k, t, c]) =>
@@ -176,7 +176,7 @@ function ConLlave({ llave, cambiar }: { llave: string; cambiar: (l: string | nul
         <p className="mut borrado">La invitación y la lista se borran solas el {fechaLarga(p.borrar_el)}. Te avisamos antes por correo.</p>
       </div>
 
-      {activa && !pasada && <div className="enviar"><a className="btn full" target="_blank" rel="noopener noreferrer" onClick={() => medir('compartida', '/i')} href={enviar}><Send className="i" aria-hidden />Enviar por WhatsApp</a></div>}
+      {activa && !pasada && <div className="enviar"><a className="btn full" target="_blank" rel="noopener noreferrer" onClick={() => medir('compartida', '/i')} href={enviar}><Send className="i" aria-hidden />Enviar la invitación por WhatsApp</a></div>}
 
       {hoja && typeof hoja === 'object' && (
         <Hoja titulo={`¿Quitar a ${hoja.nombre}?`} cerrar={() => setHoja(null)}>

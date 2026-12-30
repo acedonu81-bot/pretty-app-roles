@@ -20,7 +20,7 @@ export default function CondicionesInvitaciones() {
         <h2>Quién la ofrece</h2>
         <p>Daniel Acedo Núñez, NIF 53022503M. Contacto: info@xpeak.site. Más datos en el <Link to="/aviso-legal">Aviso legal</Link>.</p>
         <h2>Qué incluye</h2>
-        <p>Una invitación digital para un evento: su página, las confirmaciones de los invitados y un panel para ver la lista, cambiar los datos o desactivarla. Admite hasta 300 respuestas.</p>
+        <p>Una invitación digital para un evento: su página, las confirmaciones de los invitados y un panel para ver la lista, cambiar los datos o desactivarla. Admite hasta 1.000 respuestas.</p>
         <h2>Precio</h2>
         <p>{seCobra() ? `${euros(PRECIO_INVITACION)}, IVA incluido. Es un solo pago por evento, con tarjeta en Stripe. No es una suscripción y no se renueva.` : 'Gratis. No pedimos tarjeta.'}</p>
         <h2>Hasta cuándo funciona</h2>

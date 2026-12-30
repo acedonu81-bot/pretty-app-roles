@@ -7,7 +7,7 @@ const ok=(t,v,x)=>console.log(v?'ok ':'MAL',t,v?'':JSON.stringify(x)??'');
 async function recorrido(w,h,n){
   const T=n+' ';
   const c=await b.newContext({viewport:{width:w,height:h},serviceWorkers:'block',acceptDownloads:true,extraHTTPHeaders:{}});
-  await c.addInitScript(()=>{try{localStorage.setItem('xpeak_cookie_consent',localStorage.getItem('xpeak_cookie_consent')??'')}catch{}});
+  await c.addInitScript(()=>{try{localStorage.setItem('xpeak-cookie-consent',localStorage.getItem('xpeak_cookie_consent')??'')}catch{}});
   const fuera=[],err=[];
   c.on('request',r=>{const u=new URL(r.url());if(!/localhost|127\.0\.0\.1/.test(u.hostname)&&!/^(blob|data):/.test(r.url())){const pg=r.frame()?.page()?.url?.()??'';fuera.push([new URL(pg||'http://x').pathname,u.hostname])}});
   const p=await c.newPage();const oye=p=>{p.on('console',m=>m.type()==='error'&&err.push(m.text().slice(0,250)));p.on('response',r=>r.status()>=400&&err.push(r.status()+' '+r.url().slice(0,120)));p.on('pageerror',e=>err.push('PE '+e.message))};oye(p);
@@ -47,7 +47,7 @@ async function recorrido(w,h,n){
   await p.waitForSelector('.cuenta',{timeout:15000});
   ok(T+'barra limpia',!/[?#]/.test(p.url()),p.url());await ancho('panel');await foto('panel0');
   ok(T+'borrador olvidado',!(await p.evaluate(()=>localStorage.getItem('xpeak_invitacion'))));
-  const enlace=await p.getByRole('link',{name:'Ver',exact:true}).getAttribute('href');
+  const enlace=await p.getByRole('link',{name:'Ver invitación',exact:true}).getAttribute('href');
   // invitados
   const invit=async(nom,viene,extra)=>{
     const ci=await b.newContext({viewport:{width:w,height:h},serviceWorkers:'block'});const q=await ci.newPage();oye(q);
@@ -67,9 +67,9 @@ async function recorrido(w,h,n){
   const ajuste=async t=>{await p.getByRole('button',{name:'Ajustes'}).click();await p.locator('dialog .fila',{hasText:t}).click()};
   const [ci,q]=await invit('Marta Ruiz',true,2);await (await invit('Pablo',false,0))[0].close();
   await p.reload();await p.waitForSelector('.li');ok(T+'cuentas: 2 personas, 1 sí, 1 no',await cifras()==='2,1,1',await cifras());await foto('panel');await ancho('panel lleno');
-  const [csv]=await Promise.all([p.waitForEvent('download'),p.getByRole('button',{name:'Descargar'}).click()]);ok(T+'csv',/Marta Ruiz/.test(fs.readFileSync(await csv.path(),'utf8')));
+  const [csv]=await Promise.all([p.waitForEvent('download'),p.getByRole('button',{name:'Descargar lista'}).click()]);ok(T+'csv',/Marta Ruiz/.test(fs.readFileSync(await csv.path(),'utf8')));
   // editar
-  await p.getByRole('button',{name:'Editar'}).click();await p.waitForSelector('.pick');await p.getByLabel('Hora').fill('21:15');await p.getByRole('button',{name:'Arcade'}).click();await foto('editar',false);if(n!=='d'){await p.getByRole('button',{name:'Ver',exact:true}).click();ok(T+'editar se puede ver',await p.locator('.phone .t-arcade').isVisible())}
+  await p.getByRole('button',{name:'Cambiar datos'}).click();await p.waitForSelector('.pick');await p.getByLabel('Hora').fill('21:15');await p.getByRole('button',{name:'Arcade'}).click();await foto('editar',false);if(n!=='d'){await p.getByRole('button',{name:'Ver',exact:true}).click();ok(T+'editar se puede ver',await p.locator('.phone .t-arcade').isVisible())}
   await p.getByRole('button',{name:'Guardar',exact:true}).click();await p.waitForSelector('.cuenta');await q.reload();await q.waitForSelector('.t-arcade');ok(T+'el invitado ve el cambio',(await q.locator('.inv').innerText()).includes('21:15'));
   // desactivar
   await ajuste('Desactivar');await p.waitForSelector('text=nadie puede abrirla');await q.reload();ok(T+'desactivada no se abre',await q.waitForSelector('text=ya no está disponible',{timeout:8000}).then(()=>1,()=>0));
