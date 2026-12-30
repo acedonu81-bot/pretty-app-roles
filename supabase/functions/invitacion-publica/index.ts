@@ -42,6 +42,8 @@ Deno.serve(async (req) => {
       if (!navegador) return respuesta(req, { error: 'Vuelve a abrir el enlace.' }, 400);
       // Holgado a propósito: en una oficina o una boda todos salen por el mismo wifi. Solo frena robots.
       if (!(await hayCupo(db, `responder:${inv.id}:${await origenDe(req)}`, 300, 10))) return respuesta(req, { error: 'Demasiadas respuestas seguidas. Espera unos minutos.' }, 429);
+      // En un día, desde un mismo sitio no se puede llenar la lista entera (tope 1.000).
+      if (!(await hayCupo(db, `responder-dia:${inv.id}:${await origenDe(req)}`, 500, 24 * 60))) return respuesta(req, { error: 'Desde esta conexión ya han contestado muchas personas hoy. Prueba con los datos del móvil.' }, 429);
       // Segundo freno, por fiesta: no depende de quién diga ser el que llama.
       if (!(await hayCupo(db, `responder:${inv.id}`, 1000, 10))) return respuesta(req, { error: 'Está respondiendo mucha gente a la vez. Prueba en unos minutos.' }, 429);
       const { data: r, error: e } = await db.rpc('invitacion_responder', {

@@ -57,6 +57,13 @@ ok('recuperar cuenta el buzón, no sus variantes', r0 === 2, r0);
 ok('salen los tres correos y ninguno lleva lo escrito', ['lista', 'recuperar', 'borrado'].every(t => todos.some(c => c.includes(`invitacion_${t}`))) && todos.every(c => c.includes('Cumpleaños') && !c.includes('Lucía')), todos.map(c => c.slice(0, 60)));
 const adm = await (await fetch(`${K.api}/rest/v1/rpc/panel_invitaciones`, { method: 'POST', headers: { apikey: K.admin, Authorization: `Bearer ${K.admin}`, 'Content-Type': 'application/json' }, body: '{"p_dias":30}' })).json();
 ok('admin: gratis, no ventas', adm.gratis === 7 && adm.ventas === 0 && adm.cobrado === 0, adm);
+// Tope diario desde un mismo sitio: 500 aunque se espere entre tandas; desde otro sitio se sigue pudiendo contestar.
+await sql.query('delete from evento_frecuencia');
+const fiesta = (await uno("select codigo from invitaciones where estado = 'activa' limit 1")).codigo;
+const di = (i, origen) => f('invitacion-publica', { accion: 'responder', codigo: fiesta, navegador: `navegador-diario-${1000 + i}`, nombre: 'Ana', viene: true, acompanantes: 0, ms: 5000 }, origen);
+let entran = 0; for (let i = 0; i < 510; i++) { if (i % 250 === 0) await sql.query("delete from evento_frecuencia where clave like 'responder:%'"); entran += (await di(i, '10.7.7.7')).s === 200; }
+ok('500 al día desde un mismo sitio', entran === 500, entran);
+ok('desde otro sitio se sigue contestando', (await di(9999, '10.7.7.8')).s === 200);
 await sql.query('delete from evento_frecuencia'); // si no, el tope de prueba deja la web sin poder crear
 console.log(`${n - mal} de ${n} bien`);
 await sql.end(); process.exit(mal ? 1 : 0);

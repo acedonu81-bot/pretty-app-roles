@@ -7,7 +7,6 @@ const ok=(t,v,x)=>console.log(v?'ok ':'MAL',t,v?'':JSON.stringify(x)??'');
 async function recorrido(w,h,n){
   const T=n+' ';
   const c=await b.newContext({viewport:{width:w,height:h},serviceWorkers:'block',acceptDownloads:true,extraHTTPHeaders:{}});
-  await c.addInitScript(()=>{try{localStorage.setItem('xpeak-cookie-consent',localStorage.getItem('xpeak_cookie_consent')??'')}catch{}});
   const fuera=[],err=[];
   c.on('request',r=>{const u=new URL(r.url());if(!/localhost|127\.0\.0\.1/.test(u.hostname)&&!/^(blob|data):/.test(r.url())){const pg=r.frame()?.page()?.url?.()??'';fuera.push([new URL(pg||'http://x').pathname,u.hostname])}});
   const p=await c.newPage();const oye=p=>{p.on('console',m=>m.type()==='error'&&err.push(m.text().slice(0,250)));p.on('response',r=>r.status()>=400&&err.push(r.status()+' '+r.url().slice(0,120)));p.on('pageerror',e=>err.push('PE '+e.message))};oye(p);
