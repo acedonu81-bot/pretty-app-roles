@@ -71,6 +71,7 @@ const e3 = await M({ llave: nueva2.llave, accion: 'enlace' }); ok('y el siguient
 let ll = nueva2.llave, colados = 0;
 for (let i = 0; i < 8; i++) { const [, , c] = await Promise.all([M({ llave: ll, accion: 'enlace' }), M({ llave: ll, accion: 'enlace' }), f('invitacion-panel', { accion: 'cambiar_llave', llave: ll }), M({ llave: ll, accion: 'enlace' })]); ll = c.llave; colados += (await M({ llave: ll, accion: 'ver' })).codigo_dj ? 1 : 0; }
 ok('cerrar accesos y pedir enlace a la vez: la llave vieja no deja ninguno', !!ll && colados === 0, colados);
-await f('invitacion-panel', { accion: 'borrar', llave: ll }); ok('borrar la fiesta se lo lleva todo', (await sql.query("select (select count(*) from invitacion_canciones) + (select count(*) from invitacion_votos) c")).rows[0].c === '0', (await sql.query('select titulo from invitacion_canciones')).rows);
+const suya = (await sql.query('select id from invitaciones where codigo = $1', [A.codigo])).rows[0].id, suyas = (await sql.query('select id from invitacion_canciones where invitacion_id = $1', [suya])).rows.map(x => x.id);
+await f('invitacion-panel', { accion: 'borrar', llave: ll }); ok('borrar la fiesta se lo lleva todo', suyas.length > 0 && (await sql.query('select (select count(*) from invitacion_canciones where invitacion_id = $1) + (select count(*) from invitacion_votos where cancion_id = any($2)) c', [suya, suyas])).rows[0].c === '0', suyas.length);
 await sql.query('delete from evento_frecuencia');
 console.log(`${n - mal} de ${n} bien`); await sql.end(); process.exit(mal ? 1 : 0);

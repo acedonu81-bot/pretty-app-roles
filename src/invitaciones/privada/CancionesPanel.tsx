@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { Ban, Link2, Pin, RotateCcw, Send, Trash2, X } from 'lucide-react';
+import { Ban, Check, Link2, MessageCircle, Pin, RotateCcw, Send, Trash2, X } from 'lucide-react';
 import { llamar, mensajeDe } from '../api';
 import { medir } from '../medir';
 import { fechaLarga, titulo, type DatosInvitacion } from '../reglas';
 import { MAX_NO, type CancionPanel, type Hallada } from '../../../supabase/functions/_shared/cancionesReglas';
+import type { Contacto } from './chatXpeak';
 import Buscador, { Nota } from './Buscador';
 import '../canciones.css';
 
@@ -79,23 +80,77 @@ export default function CancionesPanel({ llave, m, error, pedir, cargar, avisar,
   );
 }
 
+type Cara = (p: { nombre: string }) => JSX.Element;
+/** ¿Ha entrado en XPEAK en este navegador? Sin esto no se carga el chat. */
+const conCuenta = () => { try { return Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k)); } catch { return false; } };
+const ENTRAR = `/auth?mode=login&acceso=1&redirect=${encodeURIComponent('/mis-invitaciones?dj=1')}`;
+const POCOS = 4;
+
 /** El enlace del DJ se crea al abrir esta hoja; así el toque de WhatsApp es un enlace normal y no lo frena el navegador. */
-export function EnviarDj({ m, pedir, datos, avisar }: { m: Musica; pedir: Pedir; datos: DatosInvitacion; avisar: (t: string) => void }) {
+export function EnviarDj({ m, pedir, datos, avisar, Cara }: { m: Musica; pedir: Pedir; datos: DatosInvitacion; avisar: (t: string) => void; Cara: Cara }) {
   const [error, setError] = useState('');
+  // undefined: mirando. null: sin entrar en su cuenta. 'fallo': no se han podido leer.
+  const [chats, setChats] = useState<Contacto[] | null | 'fallo' | undefined>(() => (conCuenta() ? undefined : null));
+  const [para, setPara] = useState<Contacto | null>(null);
+  const [todos, setTodos] = useState(false);
+  const [enviando, setEnviando] = useState(false);
   const crear = useCallback(() => { setError(''); pedir({ accion: 'enlace' }).catch(e => setError(mensajeDe(e))); }, [pedir]);
   useEffect(() => { if (!m.codigo_dj) crear(); }, [m.codigo_dj, crear]);
+  const mirar = useCallback(() => {
+    if (!m.codigo_dj || !conCuenta()) return;
+    setChats(undefined);
+    import('./chatXpeak').then(x => x.contactos(m.codigo_dj!)).then(setChats).catch(() => setChats('fallo'));
+  }, [m.codigo_dj]);
+  useEffect(mirar, [mirar]);
+
   const url = m.codigo_dj && `${window.location.origin}/canciones/${m.codigo_dj}`;
-  const texto = `Hola. Estas son las canciones para la fiesta del ${fechaLarga(datos.fecha)} (${titulo(datos)}): las que tienen que sonar, las más pedidas y las que no. ${url}`;
+  const fiesta = `la fiesta del ${fechaLarga(datos.fecha)} (${titulo(datos)})`;
+  const texto = `Hola. Estas son las canciones para ${fiesta}: las que tienen que sonar, las más pedidas y las que no. ${url}`;
+  const mensaje = `Te mando las canciones para ${fiesta}: las que tienen que sonar, las más pedidas y las que no. Si cambio algo, lo verás en el mismo enlace.`;
   const copiar = () => { medir('dj_enviado', '/i'); (navigator.clipboard?.writeText(url ?? '') ?? Promise.reject()).then(() => avisar('Enlace copiado'), () => window.prompt('Copia el enlace:', url ?? '')); };
+  const enviar = async () => {
+    if (!para || enviando) return;
+    setEnviando(true); setError('');
+    try {
+      const { mandar } = await import('./chatXpeak');
+      await mandar(para, `${mensaje}\n${url}`);
+      medir('dj_enviado', '/i');
+      setChats(l => (Array.isArray(l) ? l.map(c => (c.id === para.id ? { ...c, enviada: true } : c)) : l));
+      setPara({ ...para, enviada: true });
+    } catch { setError('No se ha podido enviar. Prueba otra vez.'); } finally { setEnviando(false); }
+  };
+
+  if (error && !url) return <><p role="alert">{error}</p><button className="btn s full" onClick={crear}>Probar otra vez</button></>;
+  if (!url) return <p role="status">Preparando el enlace…</p>;
+  if (para) return para.enviada
+    ? <>
+      <p role="status" className="fila-ok"><Check className="i" aria-hidden /><span><b>{para.nombre} ya la tiene en su chat.</b> Si cambias alguna canción, la verá en el mismo enlace.</span></p>
+      <a className="btn full" href={`/dashboard?view=messages&con=${para.id}`}>Abrir el chat</a>
+      <button className="btn s full" onClick={() => setPara(null)}>Volver</button>
+    </>
+    : <>
+      <p>Le llegará este mensaje tuyo, con un botón para abrir la lista:</p>
+      <blockquote className="globo">{mensaje}</blockquote>
+      {error && <p role="alert">{error}</p>}
+      <button className="btn full" disabled={enviando} onClick={() => void enviar()}><Send className="i" aria-hidden />{enviando ? 'Enviando…' : `Enviar a ${para.nombre}`}</button>
+      <button className="btn s full" disabled={enviando} onClick={() => { setPara(null); setError(''); }}>Volver</button>
+    </>;
+  const lista = Array.isArray(chats) ? chats : [];
   return (
     <>
       <p>Recibe un enlace con las canciones, también las que no quieres oír. Si cambias algo después, lo verá en el mismo enlace.</p>
-      {error ? <><p role="alert">{error}</p><button className="btn s full" onClick={crear}>Probar otra vez</button></>
-        : !url ? <p role="status">Preparando el enlace…</p>
-        : <>
-          <a className="fila" target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${encodeURIComponent(texto)}`} onClick={() => medir('dj_enviado', '/i')}><Send className="i" aria-hidden /><span><b>Por WhatsApp</b>Eliges a tu DJ y se lo mandas.</span></a>
-          <button className="fila" onClick={copiar}><Link2 className="i" aria-hidden /><span><b>Copiar el enlace</b>Para pegarlo en el chat de XPEAK o donde habléis.</span></button>
-        </>}
+      {chats === undefined && <p role="status" className="mut">Buscando tus chats de XPEAK…</p>}
+      {chats === 'fallo' && <button className="fila" onClick={mirar}><RotateCcw className="i" aria-hidden /><span><b>No se han podido abrir tus chats</b>Toca para probar otra vez.</span></button>}
+      {chats === null && <a className="fila" href={ENTRAR}><MessageCircle className="i" aria-hidden /><span><b>Por el chat de XPEAK</b>Entra en tu cuenta y elige a tu DJ.</span></a>}
+      {lista.length > 0 && <div className="chats">
+        <h3>Por el chat de XPEAK</h3>
+        <ul>{(todos ? lista : lista.slice(0, POCOS)).map(c => (
+          <li key={c.id}><button className="fila" onClick={() => setPara(c)}><Cara nombre={c.nombre} /><span><b>{c.nombre}</b>{c.enviada ? <span className="ya"><Check className="i" aria-hidden />Ya se la has mandado</span> : c.oficio}</span></button></li>
+        ))}</ul>
+        {!todos && lista.length > POCOS && <button className="btn s full" onClick={() => setTodos(true)}>Ver los {lista.length}</button>}
+      </div>}
+      <a className="fila" target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${encodeURIComponent(texto)}`} onClick={() => medir('dj_enviado', '/i')}><Send className="i" aria-hidden /><span><b>Por WhatsApp</b>Eliges a tu DJ y se lo mandas.</span></a>
+      <button className="fila" onClick={copiar}><Link2 className="i" aria-hidden /><span><b>Copiar el enlace</b>Para pegarlo donde habléis.</span></button>
     </>
   );
 }

@@ -24,5 +24,6 @@ describe('leerRecuperacion', () => {
     expect(en('/auth?confirmado=1#error=access_denied&error_code=otp_expired')).toBeNull();
     expect(en('/dashboard#access_token=a&refresh_token=r&type=recovery')).toBeNull();
     expect(en('/auth?mode=register')).toBeNull();
+    expect(en('/auth?mode=login&acceso=1&redirect=%2Fmis-invitaciones%3Fdj%3D1&code=abc')).toBeNull();
   });
 });

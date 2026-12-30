@@ -1,4 +1,6 @@
+import { ListMusic } from 'lucide-react';
 import { trocearCuerpo } from '@/lib/comunicados';
+import { leerEnlaceCanciones } from '@/lib/enlaceCanciones';
 
 /**
  * Mensajes de la cuenta oficial de XPEAK con los enlaces pulsables (29 dic 2026).
@@ -18,3 +20,19 @@ export const TextoXpeak = ({ texto }: { texto: string }) => (
     )}
   </>
 );
+
+/** Mensajes de usuarios: texto tal cual. Solo la lista de canciones de una fiesta, que es una página nuestra, sale como botón. */
+export const TextoUsuario = ({ texto }: { texto: string }) => {
+  const c = leerEnlaceCanciones(texto);
+  if (!c) return <>{texto}</>;
+  return (
+    <>
+      {c.texto}
+      <a href={c.url} target="_blank" rel="noopener noreferrer"
+        className="mt-2.5 flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-4 font-bold no-underline"
+        style={{ background: '#D4AF37', color: '#17130A' }}>
+        <ListMusic size={19} aria-hidden /> Ver las canciones
+      </a>
+    </>
+  );
+};

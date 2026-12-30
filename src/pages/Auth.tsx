@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense, useCallback } from 'react';
 import { guardarRefPendiente } from '@/lib/referidos';
 import { halloweenActivo } from '@/lib/halloween';
 import { movemberActivo } from '@/lib/movember';
@@ -162,6 +162,11 @@ const Auth = () => {
   // antes de salir hacia Google y se recupera aquí.
   const [redirectGoogle] = useState(leerRedirectGoogle);
   const redirectParam = searchParams.get('redirect') ?? redirectGoogle ?? '/descubrir';
+  // «Mis invitaciones» es otra página, fuera de esta aplicación: se carga de verdad.
+  const irA = useCallback((ruta: string) => {
+    if (ruta.startsWith('/mis-invitaciones')) window.location.replace(ruta);
+    else navigate(ruta, { replace: true });
+  }, [navigate]);
   const refParam = searchParams.get('ref') ?? '';
   useEffect(() => { if (refParam) guardarRefPendiente(refParam); }, [refParam]);
   const confirmadoParam = searchParams.get('confirmado') === '1';
@@ -338,7 +343,7 @@ const Auth = () => {
     const goAfterLogin = async (_userId: string) => {
       loggedInNavigated.current = true;
       limpiarGoogleDesdeLogin();
-      if (redirectParam !== '/descubrir') { navigate(redirectParam, { replace: true }); return; }
+      if (redirectParam !== '/descubrir') { irA(redirectParam); return; }
       navigate('/dashboard', { replace: true, state: { view: VISTA_TRAS_LOGIN } });
     };
 
@@ -421,7 +426,7 @@ const Auth = () => {
     });
     return () => { urlOpenHandle?.remove(); subscription.unsubscribe(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [navigate, redirectParam]);
+  }, [navigate, redirectParam, irA]);
 
   // Google bloquea OAuth en navegadores integrados (TikTok, Instagram, FB) con
   // "disallowed_useragent" — en esos casos solo ofrecemos registro por email.
@@ -463,7 +468,7 @@ const Auth = () => {
     trackLead('registro', { role: 'pending' });
     logSignup('pending');
     setGoogleNuevo(null);
-    if (redirectParam !== '/descubrir') { navigate(redirectParam, { replace: true }); return; }
+    if (redirectParam !== '/descubrir') { irA(redirectParam); return; }
     navigate('/dashboard', { replace: true, state: { view: VISTA_TRAS_LOGIN } });
   };
 
@@ -540,7 +545,7 @@ const Auth = () => {
     setAccesoLoading(true);
     const { error } = await supabase.auth.signInWithOtp({
       email: correo,
-      options: { shouldCreateUser: false, emailRedirectTo: `${SITE_URL}/dashboard?view=messages`, captchaToken: accesoCaptcha },
+      options: { shouldCreateUser: false, emailRedirectTo: redirectParam.startsWith('/mis-invitaciones') ? `${SITE_URL}/auth?mode=login&acceso=1&redirect=${encodeURIComponent(redirectParam)}` : `${SITE_URL}/dashboard?view=messages`, captchaToken: accesoCaptcha },
     });
     setAccesoLoading(false);
     // Un correo sin cuenta recibe el mismo mensaje que uno con cuenta: así no se
@@ -755,10 +760,8 @@ const Auth = () => {
         // una segunda vez si goAfterLogin ya lo hizo (el caso normal).
         setTimeout(() => {
           if (!isRegistering.current && !loggedInNavigated.current) {
-            navigate(redirectParam !== '/descubrir' ? redirectParam : '/dashboard', {
-              replace: true,
-              state: redirectParam === '/descubrir' ? { view: VISTA_TRAS_LOGIN } : undefined,
-            });
+            if (redirectParam !== '/descubrir') irA(redirectParam);
+            else navigate('/dashboard', { replace: true, state: { view: VISTA_TRAS_LOGIN } });
           }
         }, 2500);
       } else {
@@ -894,7 +897,7 @@ const Auth = () => {
           // ahí; si no, el borrador guardado en sessionStorage se queda
           // huérfano y la solicitud que el usuario creía enviar nunca sale.
           const explicitRedirect = searchParams.get('redirect');
-          navigate(explicitRedirect || '/dashboard', { replace: true });
+          irA(explicitRedirect || '/dashboard');
         } else {
           setShowWelcome(true);
         }

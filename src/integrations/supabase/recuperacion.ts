@@ -26,6 +26,8 @@ export function leerRecuperacion(
   const q = new URLSearchParams(url.search);
   // La confirmación del alta tiene su propio recorrido en Auth.tsx.
   if (q.get('confirmado') === '1') return null;
+  // Y «entrar sin contraseña» también: abierto en otro navegador, se pide otro ahí mismo.
+  if (q.get('acceso') === '1') return null;
   const h = new URLSearchParams(url.hash.replace(/^#/, ''));
 
   const access_token = h.get('access_token');

@@ -1,4 +1,4 @@
-import { TextoXpeak } from './TextoXpeak';
+import { TextoUsuario, TextoXpeak } from './TextoXpeak';
 import { CUENTA_XPEAK_ID } from '@/lib/ventajasPlan';
 import { fechaLegible, type SolicitudChat } from '@/lib/solicitudChat';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
@@ -407,7 +407,7 @@ const ChatWindow = ({
                         // Saltos de línea como se escribieron (la solicitud directa llega en varias líneas).
                         whiteSpace: 'pre-line',
                       }}>
-                      {msg.sender_id === CUENTA_XPEAK_ID ? <TextoXpeak texto={msg.content} /> : msg.content}
+                      {msg.sender_id === CUENTA_XPEAK_ID ? <TextoXpeak texto={msg.content} /> : <TextoUsuario texto={msg.content} />}
                     </div>
                   )}
                   <div className={`flex items-center gap-1 mt-1 px-1 ${isMe ? 'flex-row-reverse' : 'flex-row'}`}>

@@ -74,6 +74,15 @@ http.createServer(async (req, res) => {
     console.log(`[correo] ${j.type} para ${j.data.email}${j.data.panel ? `\n         ${j.data.panel}` : ''}`);
     res.writeHead(200, { ...cors, 'Content-Type': 'application/json' }); return res.end('{"ok":true}');
   }
+  // Cuenta de prueba: quien trae una sesión firmada por este entorno (la crea sembrar-chat.mjs).
+  if (req.url.startsWith('/auth/v1/') && req.method === 'OPTIONS') { res.writeHead(200, cors); return res.end(); }
+  if (req.url.startsWith('/auth/v1/user')) {
+    const [c, d, firma] = (req.headers.authorization ?? '').replace('Bearer ', '').split('.');
+    const bien = d && crypto.createHmac('sha256', SECRETO).update(`${c}.${d}`).digest('base64url') === firma;
+    const u = bien ? JSON.parse(Buffer.from(d, 'base64url')) : {};
+    res.writeHead(u.sub ? 200 : 403, { ...cors, 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify(u.sub ? { id: u.sub, aud: 'authenticated', role: 'authenticated', email: u.email, app_metadata: {}, user_metadata: {} } : { code: 403, error_code: 'session_not_found', msg: 'Session not found' }));
+  }
   // Pedir un DJ desde la web, simulado: contesta que se ha enviado y no manda nada a nadie.
   const json = o => { res.writeHead(200, { ...cors, 'Content-Type': 'application/json' }); res.end(JSON.stringify(o)); };
   if (m?.[1] === 'particular-solicitud') return req.method === 'OPTIONS' ? json({}) : json({ ok: true, enviadas: 3, servicio: 'DJ' });
@@ -81,7 +90,7 @@ http.createServer(async (req, res) => {
   const destino = m && FUNCIONES.includes(m[1]) ? [puertoDe(m[1]), '/'] : req.url.startsWith('/rest/v1') ? [P.rest, req.url.slice(8) || '/'] : null;
   if (req.method === 'OPTIONS' && !m) { res.writeHead(200, cors); return res.end(); }
   if (!destino) { res.writeHead(404, cors); return res.end('{}'); }
-  const p = http.request({ host: '127.0.0.1', port: destino[0], path: destino[1], method: req.method, headers: { ...req.headers, host: 'local', 'cf-connecting-ip': req.headers['x-prueba-ip'] ?? '127.0.0.1' } }, r => { res.writeHead(r.statusCode, { ...(m ? {} : cors), ...r.headers }); r.pipe(res); });
+  const p = http.request({ host: '127.0.0.1', port: destino[0], path: destino[1], method: req.method, headers: { ...req.headers, host: 'local', 'cf-connecting-ip': req.headers['x-prueba-ip'] ?? '127.0.0.1' } }, r => { const h = { ...r.headers }; if (!m) for (const k of Object.keys(h)) if (k.startsWith('access-control-')) delete h[k]; res.writeHead(r.statusCode, { ...(m ? {} : cors), ...h }); r.pipe(res); });
   p.on('error', e => { res.writeHead(502, cors); res.end(JSON.stringify({ error: String(e) })); });
   p.end(b);
 }).listen(P.api, '127.0.0.1');

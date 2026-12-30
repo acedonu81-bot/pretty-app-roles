@@ -65,9 +65,11 @@ function ConLlave({ llave, cambiar }: { llave: string; cambiar: (l: string | nul
   const [ocupado, setOcupado] = useState(false);
   const [filtro, setFiltro] = useState<'todos' | 'si' | 'no'>('todos');
   const [busca, setBusca] = useState('');
-  const [ver, setVer] = useState<'gente' | 'musica'>('gente');
+  // Vuelve de entrar en su cuenta para mandar la lista por el chat.
+  const [conDj] = useState(() => new URLSearchParams(window.location.search).has('dj'));
+  const [ver, setVer] = useState<'gente' | 'musica'>(conDj ? 'musica' : 'gente');
   const { m: musica, error: errorMusica, pedir: pedirMusica, cargar: cargarMusica } = useMusica(llave);
-  const [hoja, setHoja] = useState<null | 'dj' | 'ajustes' | 'llave' | 'borrar' | Panel['respuestas'][number]>(null);
+  const [hoja, setHoja] = useState<null | 'dj' | 'ajustes' | 'llave' | 'borrar' | Panel['respuestas'][number]>(conDj ? 'dj' : null);
   const vistos = useRef<Set<string>>();
   const reloj = useRef<number>();
   const [nueva] = useState(() => new URLSearchParams(window.location.search).has('nueva'));
@@ -87,7 +89,7 @@ function ConLlave({ llave, cambiar }: { llave: string; cambiar: (l: string | nul
   }), [pedir, llave]);
 
   useEffect(() => {
-    if (nueva) window.history.replaceState(null, '', window.location.pathname);
+    if (nueva || conDj) window.history.replaceState(null, '', window.location.pathname);
     void cargar();
     // Al volver de WhatsApp, la lista se pone al día sola.
     cargarMusica();
@@ -95,7 +97,7 @@ function ConLlave({ llave, cambiar }: { llave: string; cambiar: (l: string | nul
     document.addEventListener('visibilitychange', f);
     const cada = window.setInterval(f, 60_000);
     return () => { document.removeEventListener('visibilitychange', f); window.clearInterval(cada); };
-  }, [cargar, cargarMusica, nueva]);
+  }, [cargar, cargarMusica, nueva, conDj]);
 
   const hacer = async (cuerpo: Record<string, unknown>, hecho: string) => {
     if (ocupado) return;
@@ -199,7 +201,7 @@ function ConLlave({ llave, cambiar }: { llave: string; cambiar: (l: string | nul
           <button className="btn s full" onClick={() => setHoja(null)}>Cancelar</button>
         </Hoja>
       )}
-      {hoja === 'dj' && musica && <Hoja titulo="Enviar al DJ" cerrar={() => setHoja(null)}><EnviarDj m={musica} pedir={pedirMusica} datos={d} avisar={avisar} /></Hoja>}
+      {hoja === 'dj' && musica && <Hoja titulo="Enviar al DJ" cerrar={() => setHoja(null)}><EnviarDj m={musica} pedir={pedirMusica} datos={d} avisar={avisar} Cara={Cara} /></Hoja>}
       {hoja === 'ajustes' && (
         <Hoja titulo="Ajustes" cerrar={() => setHoja(null)}>
           <a className="fila" href="/invitaciones/crear"><Plus className="i" aria-hidden /><span><b>Crear otra invitación</b></span></a>
