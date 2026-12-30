@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, it, expect } from 'vitest';
 import { ficha3dDe, paletaDe, RECORTES_3D, PRUEBA_FICHA_3D, PRUEBA_HASTA } from './ficha3d';
 import { GANADOR_CONCURSO_ID } from './concursoMadrid';

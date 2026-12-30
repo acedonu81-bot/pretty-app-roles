@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, it, expect } from 'vitest';
 import { avisoOfertasMes, ofertasMesDesdeBD, sinOfertasEsteMes, soloConPlan } from './ofertasMes';
 

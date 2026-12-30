@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buzon, redDe, PRECIO_INVITACION, calcular, validarDatos, validarRespuesta, correoValido, fechaBorrado, csvInvitados, calendario, cuentaInvitados, frase, sumaDias, hoyMadrid, type Servicio, type DatosInvitacion } from './invitacionReglas';
