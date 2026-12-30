@@ -70,7 +70,7 @@ Deno.serve(async (req) => {
         break;
       case 'cambiar_llave': {
         const v = inv.version_acceso + 1;
-        falla((await db.from('invitaciones').update({ version_acceso: v }).eq('id', inv.id)).error);
+        falla((await db.from('invitaciones').update({ version_acceso: v, codigo_dj: null }).eq('id', inv.id)).error);
         return respuesta(req, { llave: await firmarPanel(inv.id, v) });
       }
       case 'borrar':

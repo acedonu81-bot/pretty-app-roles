@@ -50,7 +50,7 @@ const lib = fs.readdirSync(path.join(AQUI, 'node_modules/@embedded-postgres')).m
 lanza(rest, [], { DYLD_LIBRARY_PATH: lib, PGRST_DB_URI: `postgres://authenticator:local@127.0.0.1:${P.bd}/xpeak`, PGRST_DB_SCHEMAS: 'public', PGRST_DB_ANON_ROLE: 'anon', PGRST_JWT_SECRET: SECRETO, PGRST_SERVER_PORT: String(P.rest), PGRST_SERVER_HOST: '127.0.0.1' }, 'rest');
 
 // --- Funciones reales ---
-const FUNCIONES = ['invitacion-compra', 'invitacion-publica', 'invitacion-panel', 'invitacion-limpieza', 'stripe-webhook'];
+const FUNCIONES = ['invitacion-compra', 'invitacion-publica', 'invitacion-panel', 'invitacion-musica', 'invitacion-limpieza', 'stripe-webhook'];
 const puertoDe = f => P.funciones + FUNCIONES.indexOf(f);
 for (const f of FUNCIONES) lanza('deno', ['run', '--quiet', '--no-lock', '--node-modules-dir=none', '--allow-net', '--allow-env', '--allow-read', '--allow-sys', path.join(RAIZ, 'supabase/functions', f, 'index.ts')], {
   DENO_SERVE_ADDRESS: `tcp:127.0.0.1:${puertoDe(f)}`, SUPABASE_URL: `http://127.0.0.1:${P.api}`, SUPABASE_SERVICE_ROLE_KEY: SERVICIO, INTERNAL_SECRET: 'interno-local',

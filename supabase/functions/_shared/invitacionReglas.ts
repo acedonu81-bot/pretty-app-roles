@@ -36,7 +36,7 @@ export const frase = (d: Pick<DatosInvitacion, 'tipo' | 'edad'>): string => (TIP
 export const titulo = (d: DatosInvitacion): string => `${d.nombre} ${frase(d)}`;
 
 // Quita caracteres de control y los que dan la vuelta al texto; junta espacios.
-const limpiar = (v: unknown, max: number, saltos = false): string => {
+export const limpiar = (v: unknown, max: number, saltos = false): string => {
   let s = String(v ?? '').normalize('NFC').replace(/[\u200B\u200E\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '');
   // eslint-disable-next-line no-control-regex
   s = saltos ? s.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, ' ').replace(/\n{3,}/g, '\n\n') : s.replace(/[\u0000-\u001F\u007F]/g, ' ');

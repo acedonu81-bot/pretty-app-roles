@@ -62,7 +62,7 @@ async function recorrido(w,h,n){
       await q.getByRole('button',{name:'Cambiar mi respuesta'}).click();await q.waitForTimeout(1300);await q.getByLabel('Quitar uno').click();await q.getByRole('button',{name:'Sí, voy'}).click();await q.waitForSelector('text=y 1 más')}
     return [ci,q];
   };
-  const cifras=()=>p.evaluate(()=>[document.querySelector('.grande b'),...[...document.querySelectorAll('.filtro b')].slice(1)].map(x=>x?.innerText).join());
+  const cifras=()=>p.evaluate(()=>[document.querySelector('.cuenta b'),...[...document.querySelectorAll('.filtro b')].slice(1)].map(x=>x?.innerText).join());
   const ajuste=async t=>{await p.getByRole('button',{name:'Ajustes'}).click();await p.locator('dialog .fila',{hasText:t}).click()};
   const [ci,q]=await invit('Marta Ruiz',true,2);await (await invit('Pablo',false,0))[0].close();
   await p.reload();await p.waitForSelector('.li');ok(T+'cuentas: 2 personas, 1 sí, 1 no',await cifras()==='2,1,1',await cifras());await foto('panel');await ancho('panel lleno');

@@ -53,7 +53,7 @@ export function PrivacidadContent() {
           <Item t="Ubicación">aproximada, para enseñarte eventos y profesionales cerca.</Item>
           <Item t="Asistentes">si usas el asistente de voz, lo que le cuentas; si usas el chat de soporte, tus preguntas.</Item>
           <Item t="ChatGPT, Claude y otros asistentes de IA">si nos pides un profesional desde uno, los mismos datos que en el formulario, después de que los confirmes allí. De lo que el asistente busca en XPEAK guardamos el oficio, la ciudad, el presupuesto y los datos del evento, sin tu nombre, tu correo ni tu mensaje, para saber qué se pide.</Item>
-          <Item t="Invitaciones digitales">si creas una: tu correo y lo que pongas en ella (nombre de quien celebra, edad si quieres, fecha, hora, lugar y mensaje). De cada invitado que responde: su nombre, si va y cuántos acompañantes lleva, con un identificador cifrado de su navegador para que pueda cambiar la respuesta. No hace falta tener cuenta.</Item>
+          <Item t="Invitaciones digitales">si creas una: tu correo y lo que pongas en ella (nombre de quien celebra, edad si quieres, fecha, hora, lugar y mensaje). De cada invitado que responde: su nombre, si va y cuántos acompañantes lleva, con un identificador cifrado de su navegador para que pueda cambiar la respuesta. Si pide canciones para la fiesta, cuáles pide y cuáles vota. No hace falta tener cuenta.</Item>
           <Item t="Navegación">datos técnicos de conexión y, si lo aceptas en el banner de cookies, datos de analítica y publicidad.</Item>
           <Item t="Concurso DJ XPEAK Madrid">solo si te inscribes: tu sesión, tu nombre de DJ y tu foto, y al ganador un documento de residencia y una dirección de envío.</Item>
           <PrivacidadDatosPago />
@@ -94,7 +94,7 @@ export function PrivacidadContent() {
         <h2 className={h2} style={oro}>7. Quién más tiene acceso a tus datos</h2>
         <ul className="list-disc list-inside space-y-1" style={fuerte}>
           <Item t="Otros usuarios">tu perfil profesional es público en el directorio. Los mensajes solo los ven las personas de esa conversación.</Item>
-          <Item t="Invitaciones digitales">quien tenga el enlace puede ver la invitación, con su lugar y su hora. La lista de invitados solo la ve quien la organiza.</Item>
+          <Item t="Invitaciones digitales">quien tenga el enlace puede ver la invitación, con su lugar y su hora. La lista de invitados solo la ve quien la organiza. Las canciones pedidas las ven los demás invitados sin el nombre de quien las pide; el nombre solo lo ve quien organiza. Si quien organiza manda el enlace al DJ, este ve las canciones, los datos de la fiesta y cuántas personas van, sin nombres. Para buscar una canción, nuestro servidor consulta el catálogo de Apple solo con el texto buscado, sin nada que identifique a quien busca.</Item>
           <Item t="Supabase (base de datos)">servidores en la Unión Europea (Irlanda), con cláusulas contractuales tipo de la Comisión Europea (art. 46.2.c RGPD).</Item>
           <Item t="Vercel Inc. (alojamiento web)">datos técnicos de conexión (IP, navegador). EE. UU., con el Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo.</Item>
           <Item t="Hostinger International Ltd. (correo)">envío de los correos de la plataforma, desde la Unión Europea.</Item>

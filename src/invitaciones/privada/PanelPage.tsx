@@ -1,6 +1,6 @@
 import { seCobra } from '../cobro';
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
-import { Bell, CalendarDays, ChevronRight, Download, Eye, KeyRound, Link2, MapPin, Pencil, Plus, Power, Search, Send, Settings2, Trash2, X } from 'lucide-react';
+import { Bell, CalendarDays, ChevronRight, Download, Eye, KeyRound, Link2, ListMusic, MapPin, Pencil, Plus, Power, Search, Send, Settings2, Trash2, X } from 'lucide-react';
 import Portada from '../Portada';
 import { PLANTILLA } from '../plantillas';
 import Formulario, { irAlCampo, type Error as Fallo } from '../Formulario';
@@ -11,6 +11,7 @@ import { hacerPieza, mayuscula } from '../pieza';
 import { medir } from '../medir';
 import { leerLlaves, ponerLlave, quitarLlave } from './llaves';
 import PideMusica from './PideMusica';
+import CancionesPanel, { EnviarDj, useMusica } from './CancionesPanel';
 import '../venta.css';
 import '../privada.css';
 
@@ -64,7 +65,9 @@ function ConLlave({ llave, cambiar }: { llave: string; cambiar: (l: string | nul
   const [ocupado, setOcupado] = useState(false);
   const [filtro, setFiltro] = useState<'todos' | 'si' | 'no'>('todos');
   const [busca, setBusca] = useState('');
-  const [hoja, setHoja] = useState<null | 'ajustes' | 'llave' | 'borrar' | Panel['respuestas'][number]>(null);
+  const [ver, setVer] = useState<'gente' | 'musica'>('gente');
+  const { m: musica, error: errorMusica, pedir: pedirMusica, cargar: cargarMusica } = useMusica(llave);
+  const [hoja, setHoja] = useState<null | 'dj' | 'ajustes' | 'llave' | 'borrar' | Panel['respuestas'][number]>(null);
   const vistos = useRef<Set<string>>();
   const reloj = useRef<number>();
   const [nueva] = useState(() => new URLSearchParams(window.location.search).has('nueva'));
@@ -87,11 +90,12 @@ function ConLlave({ llave, cambiar }: { llave: string; cambiar: (l: string | nul
     if (nueva) window.history.replaceState(null, '', window.location.pathname);
     void cargar();
     // Al volver de WhatsApp, la lista se pone al día sola.
-    const f = () => { if (document.visibilityState === 'visible') void cargar(); };
+    cargarMusica();
+    const f = () => { if (document.visibilityState === 'visible') { void cargar(); cargarMusica(); } };
     document.addEventListener('visibilitychange', f);
     const cada = window.setInterval(f, 60_000);
     return () => { document.removeEventListener('visibilitychange', f); window.clearInterval(cada); };
-  }, [cargar, nueva]);
+  }, [cargar, cargarMusica, nueva]);
 
   const hacer = async (cuerpo: Record<string, unknown>, hecho: string) => {
     if (ocupado) return;
@@ -111,7 +115,7 @@ function ConLlave({ llave, cambiar }: { llave: string; cambiar: (l: string | nul
   const copiar = () => { medir('compartida', '/i'); (navigator.clipboard?.writeText(url) ?? Promise.reject()).then(() => avisar('Enlace copiado'), () => window.prompt('Copia el enlace:', url)); };
   const enviar = wa(`${titulo(d)}. Mira la invitación y dime si vienes: ${url}`);
   const vienen = p.respuestas.filter(r => r.viene), noVienen = p.respuestas.filter(r => !r.viene);
-  const caras = n.personas > 99 ? 2 : 4;
+  const canciones = musica?.canciones.filter(c => c.estado !== 'fuera').length;
   const lista = (filtro === 'si' ? vienen : filtro === 'no' ? noVienen : p.respuestas).filter(r => sinTildes(r.nombre).includes(sinTildes(busca)));
   return (
     <main className="pan" style={PLANTILLA[p.plantilla].tema as CSSProperties}>
@@ -137,11 +141,13 @@ function ConLlave({ llave, cambiar }: { llave: string; cambiar: (l: string | nul
         {nueva && activa && <p className="lista-ya" role="status"><b>Ya está lista.</b> Mándasela a tus invitados con el botón de abajo y aquí verás quién viene. En tu correo tienes el botón para volver a este panel.</p>}
         {!activa && <div className="parada" role="status"><p><b>Ahora nadie puede abrirla.</b> La lista sigue guardada.</p><button className="btn" disabled={ocupado} onClick={() => void hacer({ accion: 'estado', activa: true }, 'Activa otra vez')}>Activar</button></div>}
 
-        <section className="cuenta" aria-label="Resumen">
-          <p className="grande"><b>{n.personas}</b><span>{n.personas === 1 ? 'persona' : 'personas'}<br />{n.personas === 1 ? 'viene' : 'vienen'}</span></p>
-          {vienen.length > 0 && <div className="caras" aria-hidden>{vienen.slice(0, caras).map(r => <Cara key={r.id} nombre={r.nombre} />)}{vienen.length > caras && <i className="cara mas">+{vienen.length - caras}</i>}</div>}
-        </section>
+        <nav className="cuenta pest" aria-label="Partes del panel">
+          <button aria-pressed={ver === 'gente'} onClick={() => setVer('gente')}><b>{n.personas}</b>{n.personas === 1 ? 'Viene' : 'Vienen'}</button>
+          <button aria-pressed={ver === 'musica'} onClick={() => setVer('musica')}><b>{canciones ?? '…'}</b>{canciones === 1 ? 'Canción' : 'Canciones'}</button>
+        </nav>
 
+        {ver === 'musica' && <CancionesPanel llave={llave} m={musica} error={errorMusica} pedir={pedirMusica} cargar={cargarMusica} avisar={avisar} Hoja={Hoja} />}
+        {ver === 'gente' && <>
         <nav className="hacer" aria-label="Acciones">
           <a target="_blank" rel="noopener" href={url}><Eye className="i" aria-hidden />Ver invitación</a>
           <button onClick={() => { setEditando(true); window.scrollTo(0, 0); }}><Pencil className="i" aria-hidden />Cambiar datos</button>
@@ -179,10 +185,12 @@ function ConLlave({ llave, cambiar }: { llave: string; cambiar: (l: string | nul
         {activa && !pasada && p.origen !== 'solicitud' && <PideMusica codigo={p.codigo} datos={d} />}
 
         {otras.length > 0 && <section className="gente"><h2>Tus otras invitaciones</h2><ul>{otras.map(o => <li key={o.llave}><button className="otra" onClick={() => { cambiar(o.llave); window.scrollTo(0, 0); }}><span>{o.titulo}</span><ChevronRight className="i" aria-hidden /></button></li>)}</ul></section>}
+        </>}
         <p className="mut borrado">La invitación y la lista se borran solas el {fechaLarga(p.borrar_el)}. Te avisamos antes por correo.</p>
       </div>
 
-      {activa && !pasada && <div className="enviar"><a className="btn full" target="_blank" rel="noopener noreferrer" onClick={() => medir('compartida', '/i')} href={enviar}><Send className="i" aria-hidden />Enviar la invitación por WhatsApp</a></div>}
+      {ver === 'musica' && !!(canciones || musica?.no.length) && !pasada && <div className="enviar"><button className="btn full" onClick={() => setHoja('dj')}><ListMusic className="i" aria-hidden />Enviar las canciones al DJ</button></div>}
+      {ver === 'gente' && activa && !pasada && <div className="enviar"><a className="btn full" target="_blank" rel="noopener noreferrer" onClick={() => medir('compartida', '/i')} href={enviar}><Send className="i" aria-hidden />Enviar la invitación por WhatsApp</a></div>}
 
       {hoja && typeof hoja === 'object' && (
         <Hoja titulo={`¿Quitar a ${hoja.nombre}?`} cerrar={() => setHoja(null)}>
@@ -191,17 +199,18 @@ function ConLlave({ llave, cambiar }: { llave: string; cambiar: (l: string | nul
           <button className="btn s full" onClick={() => setHoja(null)}>Cancelar</button>
         </Hoja>
       )}
+      {hoja === 'dj' && musica && <Hoja titulo="Enviar al DJ" cerrar={() => setHoja(null)}><EnviarDj m={musica} pedir={pedirMusica} datos={d} avisar={avisar} /></Hoja>}
       {hoja === 'ajustes' && (
         <Hoja titulo="Ajustes" cerrar={() => setHoja(null)}>
           <a className="fila" href="/invitaciones/crear"><Plus className="i" aria-hidden /><span><b>Crear otra invitación</b></span></a>
           <button className="fila" disabled={ocupado} onClick={() => { setHoja(null); void hacer({ accion: 'estado', activa: !activa }, activa ? 'Desactivada' : 'Activa otra vez'); }}><Power className="i" aria-hidden /><span><b>{activa ? 'Desactivar' : 'Activar'}</b>{activa ? 'Nadie podrá abrirla hasta que la actives otra vez.' : 'Se podrá abrir otra vez con el mismo enlace.'}</span></button>
-          <button className="fila" onClick={() => setHoja('llave')}><KeyRound className="i" aria-hidden /><span><b>Cerrar los accesos anteriores</b>Por si alguien más tiene el botón de tu correo.</span></button>
+          <button className="fila" onClick={() => setHoja('llave')}><KeyRound className="i" aria-hidden /><span><b>Cerrar los accesos anteriores</b>Por si alguien más tiene tus enlaces.</span></button>
           <button className="fila peligro" onClick={() => setHoja('borrar')}><Trash2 className="i" aria-hidden /><span><b>Borrar para siempre</b>La invitación y la lista de invitados.</span></button>
         </Hoja>
       )}
       {hoja === 'llave' && (
         <Hoja titulo="¿Cerrar los accesos anteriores?" cerrar={() => setHoja(null)}>
-          <p>El botón de tu correo dejará de valer. Podrás entrar desde este navegador o pidiendo un enlace nuevo.</p>
+          <p>El botón de tu correo y el enlace del DJ dejarán de valer. Podrás entrar desde este navegador o pidiendo un enlace nuevo.</p>
           <button className="btn full" disabled={ocupado} onClick={async () => {
             setOcupado(true);
             try { const r = await llamar<{ llave: string }>('panel', { accion: 'cambiar_llave', llave }); ponerLlave(r.llave, titulo(d)); cambiar(r.llave); } catch (e) { setHoja(null); avisar(mensajeDe(e)); setOcupado(false); }

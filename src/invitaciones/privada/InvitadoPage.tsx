@@ -4,6 +4,7 @@ import { ErrorInvitacion, llamar, mensajeDe } from '../api';
 import { titulo, type DatosInvitacion, type IdPlantilla } from '../reglas';
 import { medir } from '../medir';
 import { navegador } from './llaves';
+import CancionesInvitado from './CancionesInvitado';
 
 interface Vista { plantilla: IdPlantilla; datos: DatosInvitacion; pasada: boolean; mia: MiRespuesta | null }
 
@@ -29,8 +30,8 @@ export default function InvitadoPage({ codigo }: { codigo: string }) {
   if (!v) return <main className="box"><p role="status">Abriendo la invitación…</p></main>;
   return (
     <main>
-      <Invitacion {...v} url={`${window.location.origin}/i/${codigo}`}
-        responder={async r => { const x = await llamar<{ mia?: MiRespuesta }>('publica', { accion: 'responder', codigo, navegador: navegador(), ...r }); medir('responde', '/i'); return x.mia ?? r; }} />
+      <Invitacion {...v} extra={v.mia?.viene && !v.pasada && <CancionesInvitado codigo={codigo} />} url={`${window.location.origin}/i/${codigo}`}
+        responder={async r => { const x = await llamar<{ mia?: MiRespuesta }>('publica', { accion: 'responder', codigo, navegador: navegador(), ...r }); medir('responde', '/i'); if (x.mia) setV(a => a && { ...a, mia: x.mia! }); return x.mia ?? r; }} />
     </main>
   );
 }

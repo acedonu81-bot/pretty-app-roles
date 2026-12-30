@@ -3,7 +3,7 @@ export class ErrorInvitacion extends Error {
   constructor(mensaje: string, public estado = 0, public campo?: string) { super(mensaje); }
 }
 
-export async function llamar<T>(funcion: 'compra' | 'publica' | 'panel', cuerpo: Record<string, unknown>): Promise<T> {
+export async function llamar<T>(funcion: 'compra' | 'publica' | 'panel' | 'musica', cuerpo: Record<string, unknown>): Promise<T> {
   let r: Response;
   try {
     r = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/invitacion-${funcion}`, {

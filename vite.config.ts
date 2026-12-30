@@ -8,7 +8,7 @@ const rutasInvitacion = (): Plugin => {
   const usar = (s: { middlewares: { use: (f: (req: { url?: string }, res: unknown, next: () => void) => void) => void } }) => {
     s.middlewares.use((req, _res, next) => {
       const [ruta, q] = (req.url ?? "").split("?");
-      if (/^\/(i\/[\w-]+|mis-invitaciones|invitaciones\/listo)$/.test(ruta)) req.url = "/invitacion.html" + (q ? `?${q}` : "");
+      if (/^\/((i|canciones)\/[\w-]+|mis-invitaciones|invitaciones\/listo)$/.test(ruta)) req.url = "/invitacion.html" + (q ? `?${q}` : "");
       if (ruta === "/mi-fiesta") req.url = "/mi-fiesta.html" + (q ? `?${q}` : "");
       next();
     });
