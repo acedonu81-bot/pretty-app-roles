@@ -23,7 +23,22 @@ const FAQ = [
   { q: '¿Cuánto cuesta una disco móvil para una comunión?', a: `Como orientación, ${discoMovilTexto(4)}. El confeti, las pompas o la pantalla pueden ir aparte.` },
   { q: '¿Qué diferencia hay entre contratar un DJ suelto y una disco móvil para la comunión?', a: 'Un DJ suelto solo pone la música. Una disco móvil es el DJ con su equipo: altavoces, mesa de mezclas y luces. El confeti o las pompas dependen de cada una. Si el local no tiene sonido propio, necesitas una disco móvil.' },
   { q: '¿Puede el DJ de disco móvil poner música para todas las edades?', a: 'Sí. Los DJs de disco móvil para comuniones están especializados en adaptarse a diferentes públicos en el mismo evento: canciones actuales para los niños, clásicos para los adultos y una selección de baile para el final de la noche. Especifica en tu solicitud las preferencias musicales al contratar.' },
+  { q: '¿Puedo pedir presupuesto a varios a la vez?', a: 'Sí. En XPEAK tocas el «+» en las fichas que te gusten, se guardan en «Mi evento» (hasta 8) y envías un solo formulario. Sirve para comparar varias disco móviles o para juntar disco móvil, animador, mago y fotógrafo para el mismo día. Cada uno recibe su solicitud y te contacta directamente.' },
   { q: '¿La disco móvil incluye montaje y desmontaje?', a: 'Lo normal es que sí, pero confírmalo en el presupuesto. Suelen llegar con una o dos horas de margen para montar y lo recogen todo al terminar. Tú solo necesitas el espacio y un enchufe cerca.' },
+];
+
+const PASOS = [
+  { titulo: 'Guarda a los que te gusten', texto: 'En cada ficha del directorio, toca el «+» de la foto. Se van juntando en «Mi evento», hasta 8 profesionales.' },
+  { titulo: 'Abre la bolsa dorada', texto: 'Es el botón redondo de abajo a la derecha. Verás tu lista y puedes quitar a quien quieras.' },
+  { titulo: 'Rellena un solo formulario', texto: 'Nombre, contacto, fecha, sitio, horas y cuántos seréis. Para enviarlo se crea una cuenta gratis de organizador, y lo que hayas escrito se guarda.' },
+  { titulo: 'Cada uno te contesta', texto: 'A cada profesional le llega su propia solicitud y te contacta directamente. Comparas y eliges.' },
+];
+
+const OFICIOS = [
+  { slug: 'disco-movil', nombre: 'Disco móviles' },
+  { slug: 'animador', nombre: 'Animadores' },
+  { slug: 'mago', nombre: 'Magos' },
+  { slug: 'fotografo', nombre: 'Fotógrafos' },
 ];
 
 type Camino = 'busco' | 'soy';
@@ -43,6 +58,7 @@ const INDICE: { id: string; label: string; camino?: Camino }[] = [
   { id: 'mesa', label: 'Haz tú la fiesta' },
   { id: 'precio', label: 'Precio por horas' },
   { id: 'incluye', label: 'Qué incluye' },
+  { id: 'varios', label: 'Pedir a varios a la vez', camino: 'busco' },
   { id: 'pedir', label: 'Qué contarle', camino: 'busco' },
   { id: 'tuya', label: 'Si tienes disco móvil', camino: 'soy' },
   { id: 'preguntas', label: 'Preguntas frecuentes' },
@@ -173,12 +189,25 @@ const faqStructured = {
 
             {/* Los dos caminos van siempre en el HTML (Google los lee); solo se oculta uno. */}
             <div id="camino-busco" role="tabpanel" hidden={camino !== 'busco'}>
+              <h2 id="varios" className="text-2xl sm:text-3xl font-black mb-3 scroll-mt-4">Cómo pedir presupuesto a varios a la vez</h2>
+              <P>Sirve para <Subrayado>comparar varias disco móviles</Subrayado> o para juntar en la misma comunión música, animación, magia y fotos, sin escribir a cada uno.</P>
+              <ol className="mb-6">{PASOS.map((p, i) => (
+                <li key={p.titulo} className="flex gap-5 py-4" style={{ borderTop: '1px solid #E7E2D6' }}>
+                  <span className="text-4xl font-black leading-none w-7 shrink-0" style={{ color: '#BE185D' }}>{i + 1}</span>
+                  <span>
+                    <span className="block text-xl font-black mb-1">{p.titulo}</span>
+                    <span className="block text-lg leading-relaxed" style={{ color: '#222' }}>{p.texto}</span>
+                  </span>
+                </li>))}</ol>
+              <p className="text-base font-bold mb-12">Empieza por aquí: {OFICIOS.map((o, i) => (
+                <span key={o.slug}>{i > 0 && ' · '}<a href={`/directorio/${o.slug}`} className="underline underline-offset-4" style={{ color: '#7E22CE' }}>{o.nombre}</a></span>))}</p>
+
               <h2 id="pedir" className="text-2xl sm:text-3xl font-black mb-4 scroll-mt-4">Qué contarle para que te dé precio</h2>
               <P><Subrayado>La fecha, el sitio, las horas, cuántos niños y cuántos adultos.</Subrayado> Y si el local tiene enchufes, horario límite de música o escaleras.</P>
               <DatoCurioso titulo="Antes de pagar la señal" color="#7E22CE">Pide por escrito qué entra: horas, confeti, pompas y desplazamiento.</DatoCurioso>
               <div className="p-7 sm:p-10 my-10 text-center" style={{ background: '#6B21A8', color: '#fff' }}>
                 <p className="text-3xl font-black mb-5">¿Buscas quién ponga la fiesta?</p>
-                <a href="/contratar-disco-movil" onClick={() => trackBlogCtaClick({ component: 'inline', role: 'disco_org', href: '/contratar-disco-movil', article_path: RUTA })}
+                <a href="/directorio/disco-movil" onClick={() => trackBlogCtaClick({ component: 'inline', role: 'disco_org', href: '/directorio/disco-movil', article_path: RUTA })}
                   className="inline-block px-7 py-3.5 rounded-xl font-black" style={{ background: '#FFD84D', color: '#161412' }}>Ver disco móviles</a>
               </div>
             </div>
