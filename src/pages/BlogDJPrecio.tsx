@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useState } from 'react';
+import UnEvento from '@/components/UnEvento';
 import { Helmet } from 'react-helmet-async';
 import { Headphones, Search, Zap } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
@@ -313,6 +314,8 @@ const faqStructured = {
             <p className="text-xs mb-8" style={{ color: '#4b5563' }}>
               Fuente: <a href={HACIENDA} target="_blank" rel="noopener" className="underline">Agencia Tributaria, retenciones en actividades económicas</a>. Hay casos especiales; confírmalo con tu gestor.
             </p>
+
+            <UnEvento className="my-10" />
 
             <div className="rounded-3xl p-6 my-8 text-center" style={{ background: '#047857', color: '#fff' }}>
               <p className="text-2xl font-black mb-1">Que te encuentren con tu precio puesto</p>

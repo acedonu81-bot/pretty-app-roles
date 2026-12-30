@@ -8,6 +8,7 @@ import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import BlogPrimerPaso from '@/components/BlogPrimerPaso';
 import CalculadoraBoloNeto from '@/components/CalculadoraBoloNeto';
+import UnEvento from '@/components/UnEvento';
 import { usePrecioReal } from '@/lib/precioReal';
 
 // La URL antigua (con "bolos") redirige con 301 a esta; nadie busca esa palabra (Search Console, 5 nov 2026: 0 impresiones).
@@ -225,6 +226,8 @@ export default function BlogConseguirBolosDJ() {
                 ))}
               </div>
             </section>
+
+            <UnEvento />
 
             <div className="p-6 sm:p-8 rounded-2xl text-center" style={{ background: '#FBF3DD', border: '2px solid #D4AF37' }}>
               <p className="text-xl font-black mb-2">Tu escaparate, en un solo enlace</p>

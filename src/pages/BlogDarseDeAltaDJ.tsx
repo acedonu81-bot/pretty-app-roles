@@ -7,6 +7,7 @@ import BlogAuthor from '@/components/BlogAuthor';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import BlogPrimerPaso from '@/components/BlogPrimerPaso';
 import CalculadoraBoloNeto from '@/components/CalculadoraBoloNeto';
+import UnEvento from '@/components/UnEvento';
 
 const PATH = '/blog/darse-de-alta-como-dj-autonomo';
 const TITULO = 'Cómo darse de alta como DJ en España (2026): autónomo, IAE, IVA y facturas';
@@ -240,6 +241,8 @@ export default function BlogDarseDeAltaDJ() {
                 ))}
               </div>
             </section>
+
+            <UnEvento />
 
             <div className="p-6 sm:p-8 rounded-2xl text-center" style={{ background: '#FBF3DD', border: '2px solid #D4AF37' }}>
               <p className="text-xl font-black mb-2">Tu escaparate, en un solo enlace</p>

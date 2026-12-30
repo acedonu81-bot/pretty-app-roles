@@ -36,6 +36,7 @@ const ROLE_CONTENT: Record<string, { tagline: string; sub: string; bullets: { ic
     tagline: 'Publica tu tarifa y que te encuentren salas y promotoras.',
     sub: 'Crea tu perfil y aparece cuando busquen un DJ en tu zona.',
     bullets: [
+      { icon: Wallet, text: 'Con un solo evento pagas todo el año' },
       { icon: Target, text: 'Tu perfil visible en Google y en el directorio' },
       { icon: FileText, text: 'Contratos digitales automáticos' },
       { icon: Wallet, text: 'Cobras directamente del contratante' },

@@ -4,6 +4,7 @@
 import type { ReactNode } from 'react';
 import { BadgeCheck, BarChart3, Building2, Crown, Headphones, MessageCircle, Star } from 'lucide-react';
 import MesDePrueba from '@/components/MesDePrueba';
+import UnEvento from '@/components/UnEvento';
 import { Foto, Lateral } from '@/components/portada/Laterales';
 import { subscriptionPlans } from '@/lib/subscriptions';
 
@@ -72,9 +73,10 @@ export const PlanesPortada = ({ ir }: { ir: Ir }) => (
         <Antetitulo>Para DJs, fotógrafos, camareros y staff</Antetitulo>
         <Titulo>Planes para profesionales</Titulo>
         <p className="mt-3 text-sm leading-relaxed" style={{ color: 'rgba(0,0,0,0.65)' }}>
-          <strong style={{ color: '#111' }}>Si eres DJ, con un solo evento pagas todo el año. Y te sobra.</strong> Sin permanencia. Y si traes a otros profesionales, tu cuota baja un 10 % con un amigo y hasta un 20 % con dos.
+          Sin permanencia. Y si traes a otros profesionales, tu cuota baja un 10 % con un amigo y hasta un 20 % con dos.
         </p>
       </div>
+      <UnEvento className="mb-10" />
       {/* El mismo aviso que en /precios y /para-djs; no tiene fecha de fin. */}
       <MesDePrueba className="mb-6 [&_h3]:text-xl md:[&_h3]:text-3xl" onElegir={() => ir(ALTA_PROFESIONAL)} />
       <div className="grid sm:grid-cols-2 gap-4">
