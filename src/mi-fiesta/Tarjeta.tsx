@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { fotoOptimizada } from '@/lib/imagen';
 import type { Pro } from './api';
+import { Avance } from './Avance';
 import { Pausa, Play } from './iconos';
 import { euros } from './reglas';
 import { MUSICA, fuenteDe } from './sonido';
@@ -54,9 +55,9 @@ function Trae({ texto }: { texto: string }) {
 export interface AccionesTarjeta {
   suena: (p: Pro) => void; elige: (p: Pro) => void; duda: (p: Pro, con?: string) => void; ajuste: (p: Pro) => void; ninguno: () => void; verElegido: (p: Pro) => void;
 }
-interface Props extends AccionesTarjeta { p: Pro; activa: boolean; sonando: boolean; cargando: boolean; falla: boolean; ocupado: boolean; unico: boolean; elegido: string | null }
+interface Props extends AccionesTarjeta { p: Pro; activa: boolean; sonando: boolean; cargando: boolean; falla: boolean; ocupado: boolean; unico: boolean; elegido: string | null; audio: HTMLAudioElement | null }
 
-export function Tarjeta({ p, activa, sonando, cargando, falla, ocupado, unico, elegido, ...a }: Props) {
+export function Tarjeta({ p, activa, sonando, cargando, falla, ocupado, unico, elegido, audio, ...a }: Props) {
   const fuente = fuenteDe(p);
   const hecho = p.situacion === 'confirmado' || p.situacion === 'elegido';
   const largo = p.nombre.length;
@@ -74,12 +75,15 @@ export function Tarjeta({ p, activa, sonando, cargando, falla, ocupado, unico, e
         {linea && <Trae texto={linea.endsWith('.') || p.situacion !== 'propone' ? linea : `${linea}.`} />}
         {p.mensaje?.de === 'pro' && !hecho && <button className="dice" onClick={() => a.duda(p)}><b>Te ha escrito</b><span>{p.mensaje.texto}</span></button>}
         {fuente ? (
-          <button className={`play${sonando ? ' on' : ''}`} aria-pressed={sonando} onClick={() => a.suena(p)}>
-            <span className="bo">{sonando ? <Pausa /> : <Play />}</span>
-            <span className="tx">{falla ? 'No carga ahora' : cargando ? 'Cargando…' : sonando ? 'Sonando' : p.rol === 'dj' ? 'Escucha cómo pincha' : 'Escucha cómo suena'}</span><Ondas />
-          </button>
+          <div className={`play${sonando ? ' on' : ''}`}>
+            <button className="pulsa" aria-label={sonando ? `Parar la sesión de ${p.nombre}` : undefined} onClick={() => a.suena(p)}>
+              <span className="bo">{sonando ? <Pausa /> : <Play />}</span>
+              {(!sonando || cargando || !audio) && <><span className="tx">{falla ? 'No carga ahora' : cargando ? 'Cargando…' : p.rol === 'dj' ? 'Escucha cómo pincha' : 'Escucha cómo suena'}</span><Ondas /></>}
+            </button>
+            {sonando && !cargando && audio && <Avance audio={audio} nombre={p.nombre} />}
+          </div>
         ) : MUSICA.includes(p.rol) && !hecho && !p.mensaje && !p.cubierto && (
-          <button className="play" onClick={() => a.duda(p, 'muestra')}><span className="bo"><Play /></span><span className="tx">Pídele una muestra</span></button>
+          <div className="play"><button className="pulsa" onClick={() => a.duda(p, 'muestra')}><span className="bo"><Play /></span><span className="tx">Pídele una muestra</span></button></div>
         )}
         {hecho ? <button className="oro" onClick={() => a.verElegido(p)}>{p.situacion === 'confirmado' ? 'Ver mi fiesta' : 'Le has elegido. Ver'}</button>
           : p.cubierto ? <><p className="cub">Ya tienes a {elegido ?? 'otro profesional'} para esto.</p><button className="oro claro" onClick={() => a.duda(p)}>Escribirle</button></>

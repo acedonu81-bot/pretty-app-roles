@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
+import { minuto, punto } from './Avance';
 import { alAbrir } from './MiFiesta';
 import type { Fiesta, Pro } from './api';
 import { archivoCalendario, citaDe, enlaceCalendario } from './reglas';
@@ -31,6 +32,11 @@ describe('textos', () => {
 describe('sesión', () => {
   it('solo de quien hace música', () => { const s = { sesiones: ['https://soundcloud.com/a/b'] }; expect(fuenteDe(pro(s))).toEqual({ url: s.sesiones[0], archivo: false }); expect(fuenteDe(pro({ ...s, rol: 'mago' }))).toBeNull(); expect(fuenteDe(pro())).toBeNull(); });
   it('un enlace que no es de música no se abre', () => expect(fuenteDe(pro({ sesiones: ['https://malo.example/x.mp3'] }))).toBeNull());
+});
+
+describe('avanzar la sesión', () => {
+  it('minutos', () => expect([0, 65.9, 3600, 5566].map(minuto)).toEqual(['0:00', '1:05', '1:00:00', '1:32:46']));
+  it('el dedo fuera de la onda se queda en el borde', () => expect([punto(50, 100, 200), punto(200, 100, 200), punto(900, 100, 200), punto(5, 0, 0)]).toEqual([0, 0.5, 1, 0]));
 });
 
 describe('calendario', () => {

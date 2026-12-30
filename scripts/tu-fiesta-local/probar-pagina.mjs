@@ -127,9 +127,17 @@ const juntas = [
   }],
   ['sonido', async () => {
     const m = await monta(), p = await entra(m.url); while (await actual(p) !== 'jonny') await arrastra(p, -200);
-    await p.click(`${A} .play`); await p.waitForFunction(() => /Sonando/.test(document.querySelector('.pan:not([inert]) .tx').textContent), null, { timeout: 15000 }); ok(true, 'sonido: suena');
-    await p.click('.inf button'); await quieto(p); ok(!(await p.locator('.play.on').count()), 'sonido: al irse se para');
-    await p.locator('.fi', { hasText: 'Alvany' }).locator('.im').click(); await quieto(p); await p.click(`${A} .play`); await p.waitForSelector('.fuera iframe', { timeout: 12000 });
+    await p.click(`${A} .pulsa`); await p.waitForSelector(`${A} .avance`, { timeout: 15000 }); ok(true, 'sonido: suena');
+    const av = p.locator(`${A} .avance`), ahora = async () => Number(await av.getAttribute('aria-valuenow')), total = Number(await av.getAttribute('aria-valuemax')), caja = await av.boundingBox(), y = caja.y + caja.height / 2;
+    const cerca = async (parte, que) => { await p.waitForTimeout(500); const v = await ahora(); ok(Math.abs(v / total - parte) < 0.04, que, [v, total]); };
+    await p.mouse.click(caja.x + caja.width * 0.6, y); await cerca(0.6, 'sonido: tocar en la onda avanza');
+    await p.touchscreen.tap(caja.x + caja.width * 0.3, y); await cerca(0.3, 'sonido: con el dedo vuelve atrás');
+    await p.mouse.move(caja.x + caja.width * 0.3, y); await p.mouse.down(); for (const k of [0.4, 0.6, 0.8]) await p.mouse.move(caja.x + caja.width * k, y); await foto(p, `${n}avance`); await p.mouse.up(); await cerca(0.8, 'sonido: arrastrar avanza');
+    ok(await actual(p) === 'jonny', 'sonido: arrastrar la onda no cambia de DJ'); const antes = await ahora(); await p.waitForFunction(x => Number(document.querySelector('.pan:not([inert]) .avance').getAttribute('aria-valuenow')) > x, antes, { timeout: 12000 }); ok(true, 'sonido: sigue sonando desde ahí');
+    await p.click(`${A} .pulsa`); await quieto(p); await p.click(`${A} .pulsa`); await p.waitForSelector(`${A} .avance`, { timeout: 9000 }); await cerca(0.8, 'sonido: tras la pausa sigue donde estaba');
+    await arrastra(p, -200); ok(!(await p.locator('.play.on').count()), 'sonido: pasar de DJ lo para');
+    await p.click('.inf button'); await quieto(p);
+    await p.locator('.fi', { hasText: 'Alvany' }).locator('.im').click(); await quieto(p); await p.click(`${A} .pulsa`); await p.waitForSelector('.fuera iframe', { timeout: 12000 });
     ok(/w\.soundcloud\.com\/player/.test(await p.locator('.fuera iframe').getAttribute('src')), 'sonido: SoundCloud en su reproductor'); await p.waitForTimeout(3000); await foto(p, `${n}soundcloud`); await p.click('.cerrar'); ok(!(await p.locator('iframe').count()), 'sonido: al cerrar se quita');
     limpia(p, 'sonido', /soundcloud|sndcdn|cookie|third-party|w\.sound|Permissions|ERR_|403|401|404/i); await p.context().close();
   }],

@@ -29,6 +29,7 @@ export default function MiFiesta({ t }: { t: string }) {
   const [antes, setAntes] = useState(false); // ver otra vez a los apartados
   const [son, setSon] = useState<{ id: string; estado: 'carga' | 'suena' | 'falla' } | null>(null);
   const enCurso = useRef(false), actual = useRef<Fiesta | null>(null), mando = useRef<Mando>(null), audio = useRef<HTMLAudioElement | null>(null);
+  const cargada = useRef('');
   const posRef = useRef(0); posRef.current = pos;
   const libre = useRef(true); libre.current = !hoja && !ocupado;
   const oidas = useRef(new Set<string>());
@@ -139,7 +140,8 @@ export default function MiFiesta({ t }: { t: string }) {
     a.onplaying = () => setSon({ id: p.id, estado: 'suena' });
     a.onended = () => setSon(null);
     a.onerror = () => setSon({ id: p.id, estado: 'falla' });
-    a.src = s.url;
+    // Tras una pausa sigue donde estaba; solo se carga de nuevo si es otra sesión o si falló.
+    if (cargada.current !== s.url || a.error) { a.src = s.url; cargada.current = s.url; }
     setSon({ id: p.id, estado: 'carga' });
     a.play().catch((e: DOMException) => { if (e.name !== 'AbortError') setSon({ id: p.id, estado: 'falla' }); });
   };
@@ -172,7 +174,7 @@ export default function MiFiesta({ t }: { t: string }) {
   const suyo = f.pros.find(p => p.situacion === 'elegido');
   return (
     <div className="app">
-      <Carrusel ref={mando} f={f} pos={pos} ir={ir} quieto={!!hoja || !!elegido} son={son} ocupado={ocupado}
+      <Carrusel ref={mando} f={f} pos={pos} ir={ir} quieto={!!hoja || !!elegido} son={son} ocupado={ocupado} audio={audio.current}
         suena={suena} elige={elige} duda={(p, con) => abre('duda', p, con)} ajuste={p => abre('ajuste', p)} ninguno={() => abre('ninguno')} verElegido={p => { para(); setFin(p.id); }} />
       {elegido && <Elegido t={t} p={elegido} f={f} otros={f.pros.length > 1} volver={() => setFin(null)} escribir={() => abre('duda', elegido)} ninguno={() => abre('ninguno')} />}
       {hoja && (hoja.tipo === 'ninguno' || deHoja) && <Hoja key={`${hoja.tipo}${hoja.id}`} h={hoja} p={deHoja} f={f} ocupado={ocupado} elegido={suyo?.nombre ?? null} cerrar={cerrar} enviar={enviar} elige={quiere} />}

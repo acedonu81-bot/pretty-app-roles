@@ -7,11 +7,11 @@ import { cuantos, faltan, fechaCorta, fechaLarga, mayuscula, trae, trasPrecio, t
 
 export interface Mando { mueve: (d: 1 | -1) => void }
 interface Props extends AccionesTarjeta {
-  f: Fiesta; pos: number; ir: (n: number) => void; quieto: boolean; ocupado: boolean;
+  f: Fiesta; pos: number; ir: (n: number) => void; quieto: boolean; ocupado: boolean; audio: HTMLAudioElement | null;
   son: { id: string; estado: 'carga' | 'suena' | 'falla' } | null;
 }
 
-export const Carrusel = forwardRef<Mando, Props>(function Carrusel({ f, pos, ir, quieto, son, ocupado, ...a }, ref) {
+export const Carrusel = forwardRef<Mando, Props>(function Carrusel({ f, pos, ir, quieto, son, ocupado, audio, ...a }, ref) {
   const N = f.pros.length, varios = N > 1, ultimo = varios ? N : 0;
   const app = useRef<HTMLDivElement>(null), pista = useRef<HTMLDivElement>(null);
   const g = useRef({ x: 0, y: 0, dx: 0, lado: '' as '' | 'x' | 'y', cogido: false, movido: false, primera: true });
@@ -71,7 +71,7 @@ export const Carrusel = forwardRef<Mando, Props>(function Carrusel({ f, pos, ir,
         {f.pros.map((p, i) => (
           <section key={p.id} className="pan" aria-label={p.nombre} style={{ '--c': COLORES[i % COLORES.length] } as React.CSSProperties}>
             <Tarjeta p={p} activa={i === pos && !quieto} sonando={son?.id === p.id && son.estado !== 'falla'} cargando={son?.id === p.id && son.estado === 'carga'}
-              falla={son?.id === p.id && son.estado === 'falla'} ocupado={ocupado} unico={!varios} elegido={elegido} {...a} />
+              falla={son?.id === p.id && son.estado === 'falla'} ocupado={ocupado} unico={!varios} elegido={elegido} audio={audio} {...a} />
           </section>
         ))}
         {varios && (

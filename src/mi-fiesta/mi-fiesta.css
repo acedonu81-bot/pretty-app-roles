@@ -65,7 +65,15 @@ button.inc u { text-underline-offset: 3px; font-weight: 700; }
 .dice { display: block; width: 100%; margin-top: 11px; padding: 10px 14px; border-radius: 15px; background: #EAF5F0; color: #1f4d3b; text-align: left; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
 .dice b, .ult b { display: block; font-weight: 800; }
 .dice span, .ult span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.play { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; margin-top: 13px; padding: 7px 15px 7px 7px; border-radius: 18px; background: rgba(255, 255, 255, .15); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); text-align: left; }
+.play { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; margin-top: 13px; border-radius: 18px; background: rgba(255, 255, 255, .15); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); text-align: left; }
+.pulsa { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; align-self: stretch; padding: 7px 15px 7px 7px; text-align: left; }
+.pulsa:has(.bo:only-child) { flex: none; padding-right: 0; }
+.min, .total { font-variant-numeric: tabular-nums; }
+.total { padding-right: 14px; font-size: 12px; color: rgba(255, 255, 255, .8); }
+.avance { position: relative; flex: 1; min-width: 0; align-self: stretch; min-height: 54px; padding: 11px 0; display: flex; align-items: center; justify-content: space-between; cursor: pointer; touch-action: none; }
+.avance i { flex: 0 0 2.5px; border-radius: 2px; background: rgba(255, 255, 255, .45); pointer-events: none; }
+.avance i.ya { background: var(--c); }
+.avance b { position: absolute; top: 7px; bottom: 7px; width: 4px; margin-left: -2px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 3px rgba(0, 0, 0, .25); pointer-events: none; }
 .bo { width: 46px; height: 46px; border-radius: 50%; background: var(--c); color: #14100a; display: grid; place-items: center; flex: none; }
 .tx { font-size: 14px; font-weight: 750; white-space: nowrap; }
 .ondas { flex: 1; min-width: 0; height: 34px; display: flex; align-items: center; gap: 3px; overflow: hidden; }
