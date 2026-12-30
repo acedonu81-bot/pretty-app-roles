@@ -417,8 +417,6 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 <p className="text-sm mb-6" style={{ color: '#333' }}>
                   {profesional ? 'Cuando te conteste' : 'Cuando uno diga que sí'}, te escribimos a <strong>{form.email.trim()}</strong> con un botón para {profesional ? 'hablar por el chat' : 'hablar con él'}. No tienes que hacer nada más.
                 </p>
-                {/* Solo con la solicitud ya enviada: si falta confirmar el correo, distraería. */}
-                {esEnMadrid(form.location) && <KomvoBanner origen="solicitud" trasSolicitud className="mb-6" />}
               </>
             )}
             {/* Si falta confirmar el correo no sale: la solicitud aún no se ha enviado y no hay que distraer. */}
@@ -427,6 +425,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 <OfertaInvitacion solicitud={{ evento: form.eventType, fecha: form.date, ciudad: form.location, hora: form.horario }} />
               </Suspense>
             )}
+            {/* Debajo de la invitación (Daniel, 30 dic 2026). Tampoco sale si falta confirmar el correo. */}
+            {!organiza && !verificar && esEnMadrid(form.location) && <KomvoBanner origen="solicitud" trasSolicitud className="mt-5 mb-6" />}
             {!enLinea && !incrustado && (
             <button onClick={onClose} className="mt-5 px-6 py-2.5 rounded-xl text-sm font-bold"
               style={{ background: '#f5f4f0', border: '1px solid rgba(0,0,0,0.08)', color: '#222' }}>

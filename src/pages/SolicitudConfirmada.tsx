@@ -126,10 +126,10 @@ export default function SolicitudConfirmada() {
                   {entrando ? 'Entrando…' : 'Ir a mis mensajes'}
                 </button>
               )}
-              {!organiza && enMadrid && <KomvoBanner origen="solicitud" trasSolicitud className="mb-6" />}
               {!organiza && invitacionesAnunciadas() && (
-                <div className="mb-8"><Suspense fallback={null}><OfertaInvitacion /></Suspense></div>
+                <div className="mb-5"><Suspense fallback={null}><OfertaInvitacion /></Suspense></div>
               )}
+              {!organiza && enMadrid && <KomvoBanner origen="solicitud" trasSolicitud className="mb-8" />}
               <div className="text-left mb-8 p-4 rounded-2xl" style={{ background: '#FBF3DD', border: '1px solid rgba(122,98,22,0.16)' }}>
                 {fbHecho
                   ? <p className="text-sm font-bold text-center" style={{ color: '#111' }}>Gracias, lo leemos todo.</p>
