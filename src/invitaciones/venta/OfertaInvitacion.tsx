@@ -6,13 +6,12 @@ import { guardarSolicitud, type DeSolicitud } from '../borrador';
 import { seCobra } from '../cobro';
 import { euros, PRECIO_INVITACION, type IdPlantilla } from '../reglas';
 import { medir } from '../medir';
+import { esconderOferta, ofertaEscondida } from '../oferta';
 
-const CLAVE = 'xpeak_invitacion_ahora_no';
-const escondida = () => { try { return Date.now() - Number(localStorage.getItem(CLAVE) ?? 0) < 30 * 864e5; } catch { return false; } };
 
 /** Debajo de «Enviado»: la solicitud ya ha salido, esto no la frena. Se monta solo con el interruptor encendido. */
 export default function OfertaInvitacion({ solicitud }: { solicitud?: DeSolicitud }) {
-  const [fuera, setFuera] = useState(escondida);
+  const [fuera, setFuera] = useState(ofertaEscondida);
   useEffect(() => { if (!fuera) medir('oferta_vista'); }, [fuera]);
   if (fuera) return null;
   const muestras: IdPlantilla[] = /empresa|congreso/i.test(solicitud?.evento ?? '') ? ['eclipse', 'cartel', 'espejos'] : ['hinchable', 'espejos', 'bodegon'];
@@ -28,7 +27,7 @@ export default function OfertaInvitacion({ solicitud }: { solicitud?: DeSolicitu
       <a href="/invitaciones/crear" onClick={() => guardarSolicitud(solicitud ?? { evento: '' }, !solicitud)} className="flex min-h-[50px] items-center justify-center rounded-xl px-5 text-base font-bold" style={{ background: '#D4AF37', color: '#17130A' }}>{seCobra() ? 'Hacer la invitación' : 'Hacer la invitación gratis'}</a>
       {seCobra() && <p className="mt-2 text-xs" style={{ color: '#5C543F' }}>{euros(PRECIO_INVITACION)} por evento. Verla antes no cuesta nada.</p>}
       <button type="button" className="mt-1 min-h-[44px] px-4 text-sm font-bold underline"
-        onClick={() => { medir('ahora_no'); try { localStorage.setItem(CLAVE, String(Date.now())); } catch { /* nada */ } setFuera(true); }}>Ahora no</button>
+        onClick={() => { medir('ahora_no'); esconderOferta(); setFuera(true); }}>Ahora no</button>
     </aside>
   );
 }

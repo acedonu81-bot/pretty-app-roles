@@ -11,6 +11,8 @@ import NotaDesplazamiento from '@/components/NotaDesplazamiento';
 import { esTraficoAds, origenAds } from '@/lib/traficoAds';
 import { guardarBorrador } from '@/lib/borradorSolicitud';
 import { invitacionesAnunciadas } from '@/invitaciones/activo';
+import { ofertaEscondida } from '@/invitaciones/oferta';
+import AvisoInvitacion from '@/invitaciones/venta/AvisoInvitacion';
 import { esEnMadrid } from '@/lib/localTrasSolicitud';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 
@@ -126,6 +128,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
   const [enviadas, setEnviadas] = useState<number | null>(null);
   // La función pide confirmar el email antes de repartir (18 oct 2026).
+  const [avisaInvitacion] = useState(() => !enLinea && invitacionesAnunciadas() && !ofertaEscondida());
   const [verificar, setVerificar] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   // Abierto desde una página de un oficio (p. ej. un anuncio de DJ, 1 dic 2026): se
@@ -453,6 +456,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
             <p className="text-xs mb-4" style={{ color: '#333' }}>
               {enLinea ? `Te contestan ${inicial?.service === 'DJ' ? 'los DJs' : 'los profesionales'} que tienen la fecha libre.` : profesional ? `Paso ${paso} de 2 · Sin registrarte. Cuéntale tu fiesta y te contesta por el chat.` : `Paso ${paso} de 2 · Gratis, sin registro ni compromiso.`}
             </p>
+
+            {avisaInvitacion && paso === 1 && <AvisoInvitacion trasEnviar={!organiza} />}
 
             {/* 1. Qué necesita: botones grandes, un toque. */}
             {paso === 1 && !verOficios && !profesional && (

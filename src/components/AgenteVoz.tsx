@@ -340,6 +340,7 @@ const AgenteVoz = () => {
       {!enCabecera && !enLlamada && estado !== 'conectando' && saludo && (
         <button
           type="button"
+          data-agente-saludo
           onClick={() => { setSaludo(false); void empezar(); }}
           className="ml-1 rounded-2xl rounded-bl-sm border px-3 py-2 text-left text-sm leading-snug shadow-lg animate-in fade-in slide-in-from-bottom-2"
           style={{ background: '#FFFFFF', borderColor: '#EADFC0', color: '#141414', maxWidth: 240 }}

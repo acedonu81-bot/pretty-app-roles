@@ -117,6 +117,7 @@ import LegalFooter from '@/components/LegalFooter';
 import DemoVideoModal from '@/components/DemoVideoModal';
 import GigWonPopup from '@/components/GigWonPopup';
 import BlackFridayPortada from '@/components/BlackFridayPortada';
+import { invitacionesAnunciadas } from '@/invitaciones/activo';
 import { PlanesPortada, PreguntasPortada, CierrePortada } from '@/components/portada/CierrePortada';
 import { LateralesCategorias, LateralesResenas } from '@/components/portada/Laterales';
 import BarraDirecto from '@/components/directo/BarraDirecto';
@@ -132,6 +133,7 @@ const HeroDirecto = lazy(() => import('@/components/directo/HeroDirecto'));
 const SupportChat = lazy(() => import('@/components/dashboard/SupportChat'));
 const NovedadesFranja = lazy(() => import('@/components/comunicados/NovedadesFranja'));
 const FilaDjsPortada = lazy(() => import('@/components/FilaDjsPortada'));
+const FilaInvitaciones = lazy(() => import('@/components/portada/FilaInvitaciones'));
 import type { DjPortada } from '@/lib/djsPortada';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 
@@ -890,6 +892,12 @@ const Landing = () => {
           <Suspense fallback={<HeroDirectoReserva />}><HeroDirecto directo={directoPortada} onPedir={() => setShowParticular(true)} /></Suspense>
         )}
         {navidad && !concursoEnCurso && !heroDirecto && <HeroNavidad fase={faseNavidad()} onPedir={() => setShowParticular(true)} />}
+        {/* Invitaciones (30 dic 2026): encima de los DJs, opción elegida por Daniel. Alto reservado para que nada salte. */}
+        {invitacionesAnunciadas() && (
+          <div className="-mx-5 md:-mx-8 mt-4 md:mt-6 min-h-[278px] md:min-h-[351px]">
+            <Suspense fallback={null}><FilaInvitaciones /></Suspense>
+          </div>
+        )}
         {/* Fila de DJs (23 dic 2026): aquí arriba por decisión de Daniel, para que se vea sin bajar. */}
         <div className="-mx-5 md:-mx-8 mt-4 md:mt-6 mb-8 min-h-[312px] md:min-h-[384px]">
           <Suspense fallback={null}><FilaDjsPortada datos={homeDataPromise} /></Suspense>
