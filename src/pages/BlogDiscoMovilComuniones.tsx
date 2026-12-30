@@ -20,15 +20,15 @@ const PRECIOS = [
 ];
 
 const FAQ = [
-  { q: '¿Cuánto cuesta una disco móvil para una comunión?', a: `Como orientación, ${discoMovilTexto(4)}. El humo, la pantalla o el confeti pueden ir aparte.` },
-  { q: '¿Qué diferencia hay entre contratar un DJ suelto y una disco móvil para la comunión?', a: 'Un DJ suelto solo pone la música. Una disco móvil es el DJ con su equipo: altavoces, mesa de mezclas y luces. El humo o el confeti dependen de cada una. Si el local no tiene sonido propio, necesitas una disco móvil.' },
+  { q: '¿Cuánto cuesta una disco móvil para una comunión?', a: `Como orientación, ${discoMovilTexto(4)}. El confeti, las pompas o la pantalla pueden ir aparte.` },
+  { q: '¿Qué diferencia hay entre contratar un DJ suelto y una disco móvil para la comunión?', a: 'Un DJ suelto solo pone la música. Una disco móvil es el DJ con su equipo: altavoces, mesa de mezclas y luces. El confeti o las pompas dependen de cada una. Si el local no tiene sonido propio, necesitas una disco móvil.' },
   { q: '¿Puede el DJ de disco móvil poner música para todas las edades?', a: 'Sí. Los DJs de disco móvil para comuniones están especializados en adaptarse a diferentes públicos en el mismo evento: canciones actuales para los niños, clásicos para los adultos y una selección de baile para el final de la noche. Especifica en tu solicitud las preferencias musicales al contratar.' },
   { q: '¿La disco móvil incluye montaje y desmontaje?', a: 'Lo normal es que sí, pero confírmalo en el presupuesto. Suelen llegar con una o dos horas de margen para montar y lo recogen todo al terminar. Tú solo necesitas el espacio y un enchufe cerca.' },
 ];
 
 type Camino = 'busco' | 'soy';
 const RUTA = '/blog/disco-movil-para-comuniones';
-const FOTO = '/images/blog/discomovil/confeti.jpg';
+const FOTO = '/images/blog/discomovil/comunion.jpg';
 
 const INCLUYE = [
   { que: 'DJ', como: 'Con experiencia en fiestas familiares, para niños y mayores a la vez.' },
@@ -40,7 +40,7 @@ const INCLUYE = [
 ];
 
 const INDICE: { id: string; label: string; camino?: Camino }[] = [
-  { id: 'mesa', label: 'Monta tú la fiesta' },
+  { id: 'mesa', label: 'Haz tú la fiesta' },
   { id: 'precio', label: 'Precio por horas' },
   { id: 'incluye', label: 'Qué incluye' },
   { id: 'pedir', label: 'Qué contarle', camino: 'busco' },
@@ -132,7 +132,7 @@ const faqStructured = {
             <p className="text-lg sm:text-xl leading-snug mb-6 max-w-xl">Después de la tarta viene el baile. Cuánto cuesta, qué trae y qué preguntar antes de reservar.</p>
             <p className="text-sm font-bold">Por Daniel, fundador de XPEAK · Actualizado el <time dateTime="2026-12-30">30 de diciembre de 2026</time></p>
           </div>
-          <img src={FOTO} alt="Niños lanzan confeti de colores en una fiesta" className="block w-full h-64 sm:h-96 lg:h-full lg:min-h-[32rem] object-cover order-first lg:order-none" />
+          <img src={FOTO} alt="Una niña sonríe con su vestido de comunión en un jardín" className="block w-full h-96 sm:h-[30rem] lg:h-full lg:min-h-[32rem] lg:max-h-[40rem] object-cover order-first lg:order-none" style={{ objectPosition: '50% 22%' }} />
         </header>
 
         <MesaFiesta articulo={RUTA} />
@@ -175,7 +175,7 @@ const faqStructured = {
             <div id="camino-busco" role="tabpanel" hidden={camino !== 'busco'}>
               <h2 id="pedir" className="text-2xl sm:text-3xl font-black mb-4 scroll-mt-4">Qué contarle para que te dé precio</h2>
               <P><Subrayado>La fecha, el sitio, las horas, cuántos niños y cuántos adultos.</Subrayado> Y si el local tiene enchufes, horario límite de música o escaleras.</P>
-              <DatoCurioso titulo="Antes de pagar la señal" color="#7E22CE">Pide por escrito qué entra: horas, humo, confeti y desplazamiento.</DatoCurioso>
+              <DatoCurioso titulo="Antes de pagar la señal" color="#7E22CE">Pide por escrito qué entra: horas, confeti, pompas y desplazamiento.</DatoCurioso>
               <div className="p-7 sm:p-10 my-10 text-center" style={{ background: '#6B21A8', color: '#fff' }}>
                 <p className="text-3xl font-black mb-5">¿Buscas quién ponga la fiesta?</p>
                 <a href="/contratar-disco-movil" onClick={() => trackBlogCtaClick({ component: 'inline', role: 'disco_org', href: '/contratar-disco-movil', article_path: RUTA })}
