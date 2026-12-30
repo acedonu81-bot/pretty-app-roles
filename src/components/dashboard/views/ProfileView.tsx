@@ -78,7 +78,7 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
   const irAPaso = (label: string) => {
     const destino: Record<string, string> = {
       'Bio': 'ps-bio', 'Ciudad': 'ps-ciudad', 'Instagram': 'ps-instagram',
-      'Mix / Audio': 'ps-audio', 'Portfolio': 'ps-portfolio', 'Especialidad': 'ps-mas',
+      'Mix / Audio': 'ps-audio', 'Portfolio': 'ps-portfolio', 'Especialidad': profile.role === 'dj' ? 'ps-estilos' : 'ps-mas',
     };
     if (label === 'Especialidad') setShowMore(true);
     const id = destino[label];
@@ -484,6 +484,128 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
                 );
               })()}
             </div>
+  );
+
+  // Los estilos de un DJ salen en su tarjeta y son el filtro del directorio: a la vista, no
+  // dentro de "Añadir más detalles" (30 dic 2026: 6 de los 10 DJs de Barcelona no los tenían).
+  const generosArriba = profile.role === 'dj';
+  // Lo único que le queda a un DJ en el plegable es el equipo que alquila.
+  const hayMasDetalles = !generosArriba || activeRoles.includes('alquiler');
+  const generosBloque = roleTagConfig && (
+                <div className="mb-3" id="ps-estilos">
+                  <label className="text-xs text-muted-foreground font-bold uppercase tracking-wider">{roleTagConfig.label}</label>
+
+                  {/* Selected chips */}
+                  {activeGenres.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mt-2 mb-2">
+                      {activeGenres.map(g => (
+                        <span key={g} className="flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-lg"
+                          style={{ background: 'rgba(226,190,80,0.12)', border: '1px solid rgba(226,190,80,0.35)', color: '#E2BE50' }}>
+                          {g}
+                          <button type="button" onClick={() => toggleGenre(g)} className="ml-0.5 opacity-60 hover:opacity-100 transition-opacity">
+                            <X size={10} />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Dropdown trigger */}
+                  <button
+                    type="button"
+                    onClick={() => setGenreOpen(v => !v)}
+                    className="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-sm transition-all"
+                    style={{
+                      background: 'rgba(0,0,0,0.03)',
+                      border: '1px solid rgba(0,0,0,0.08)',
+                      color: '#222',
+                    }}
+                  >
+                    <span>{activeGenres.length > 0 ? `${activeGenres.length} seleccionado${activeGenres.length > 1 ? 's' : ''}` : 'Seleccionar...'}</span>
+                    <ChevronDown size={14} className="transition-transform duration-200" style={{ transform: genreOpen ? 'rotate(180deg)' : 'none' }} />
+                  </button>
+
+                  {/* Dropdown panel */}
+                  {genreOpen && (() => {
+                    const isDJ = profile.role === 'dj';
+                    const DJ_GROUPS: { label: string; items: string[] }[] = [
+                      { label: 'House', items: ['Tech House','Deep House','House','Afro House','Organic House','Funky House','Tribal House','Progressive House','Latin House'] },
+                      { label: 'Techno', items: ['Techno','Melodic Techno','Minimal','Hard Techno','Industrial','Dub Techno'] },
+                      { label: 'Flamenco & Fusión', items: ['Techno Flamenco','Flamenco House'] },
+                      { label: 'Trance & Psy', items: ['Trance','Progressive Trance','Psytrance'] },
+                      { label: 'Bass Music', items: ['Drum & Bass','Dubstep','Jungle','UK Garage','Breakbeat'] },
+                      { label: 'Urban & Latino', items: ['Reggaetón','Dembow','Moombahton','Dancehall','R&B','Hip Hop','Trap','Afrobeats','Amapiano'] },
+                      { label: 'Comercial & Fiesta', items: ['Todo tipo de música','Comercial','Top 40','Hits actuales','Remember','Pop Rock','Pachanga'] },
+                      { label: 'Disco & Funk', items: ['Disco','Nu-Disco','Funk','Electro','Synthwave'] },
+                      { label: 'Chill & Ambiental', items: ['Ambient','Downtempo','Chillout'] },
+                      { label: 'Hard & Rave', items: ['Hardstyle','Hardcore','EDM'] },
+                    ];
+                    const availableTags = new Set(roleTagConfig.tags);
+                    const groups = isDJ ? DJ_GROUPS.map(g => ({ ...g, items: g.items.filter(i => availableTags.has(i)) })).filter(g => g.items.length > 0) : null;
+                    return (
+                    <div className="mt-1 rounded-xl overflow-hidden animate-[fadeIn_0.15s_ease]"
+                      style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.1)', boxShadow: '0 8px 32px rgba(0,0,0,0.12)' }}>
+                      <div className="p-3 max-h-64 overflow-y-auto space-y-3"
+                        style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(212,175,55,0.3) transparent' }}>
+                        {groups ? groups.map(group => (
+                          <div key={group.label}>
+                            <p className="text-[0.75rem] font-black uppercase tracking-widest mb-1.5" style={{ color: 'rgba(212,175,55,0.45)' }}>{group.label}</p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {group.items.map(g => (
+                                <button key={g} type="button" onClick={() => toggleGenre(g)}
+                                  className="text-xs font-semibold px-2.5 py-1 rounded-lg transition-all hover:scale-105"
+                                  style={{
+                                    background: activeGenres.includes(g) ? 'rgba(212,175,55,0.15)' : 'rgba(0,0,0,0.04)',
+                                    border: `1px solid ${activeGenres.includes(g) ? 'rgba(212,175,55,0.5)' : 'rgba(0,0,0,0.08)'}`,
+                                    color: activeGenres.includes(g) ? '#8A6D0F' : '#333',
+                                  }}>
+                                  {g}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )) : roleTagConfig.tags.map(g => (
+                          <button key={g} type="button" onClick={() => toggleGenre(g)}
+                            className="text-xs font-semibold px-2.5 py-1 rounded-lg transition-all hover:scale-105"
+                            style={{
+                              background: activeGenres.includes(g) ? 'rgba(226,190,80,0.15)' : 'rgba(0,0,0,0.05)',
+                              border: `1px solid ${activeGenres.includes(g) ? 'rgba(226,190,80,0.4)' : 'rgba(0,0,0,0.06)'}`,
+                              color: activeGenres.includes(g) ? '#E2BE50' : '#333',
+                            }}>
+                            {g}
+                          </button>
+                        ))}
+                      </div>
+                      {/* Hueco libre: lo que no esté en la lista lo escribe el propio profesional. */}
+                      <div className="flex items-center gap-2 px-3 py-2" style={{ borderTop: '1px solid rgba(0,0,0,0.05)' }}>
+                        <input
+                          type="text"
+                          value={customTag}
+                          onChange={e => setCustomTag(e.target.value)}
+                          onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addCustomTag(); } }}
+                          maxLength={40}
+                          placeholder="¿Algo que no está en la lista? Escríbelo"
+                          className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg text-base sm:text-xs"
+                          style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.08)', color: '#222' }}
+                        />
+                        <button type="button" onClick={addCustomTag} disabled={!customTag.trim()}
+                          className="text-xs font-bold px-3 py-1.5 rounded-lg transition-all disabled:opacity-40"
+                          style={{ background: 'rgba(212,175,55,0.1)', color: '#8A6D0F', border: '1px solid rgba(212,175,55,0.2)' }}>
+                          Añadir
+                        </button>
+                      </div>
+                      <div className="flex items-center justify-between px-3 py-2" style={{ borderTop: '1px solid rgba(0,0,0,0.05)' }}>
+                        <span className="text-xs text-muted-foreground">{activeGenres.length} seleccionados</span>
+                        <button type="button" onClick={() => setGenreOpen(false)}
+                          className="text-xs font-bold px-3 py-1 rounded-lg transition-all"
+                          style={{ background: 'rgba(212,175,55,0.1)', color: '#8A6D0F', border: '1px solid rgba(212,175,55,0.2)' }}>
+                          Cerrar
+                        </button>
+                      </div>
+                    </div>
+                    );
+                  })()}
+                </div>
   );
 
   return (
@@ -933,147 +1055,34 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
               </div>
             )}
 
+            {generosArriba && <div className="mt-5">{generosBloque}</div>}
             {equipoArriba && <div className="mt-5">{equipoBloque}</div>}
 
             {/* — Más detalles (opcional): todo lo secundario plegado para que la
                 ficha no abrume. Lo esencial (foto, nombre, ciudad, precio, bio)
                 queda siempre visible arriba. — */}
-            <button type="button" onClick={() => setShowMore(s => !s)}
+            {hayMasDetalles && <button type="button" onClick={() => setShowMore(s => !s)}
               className="mt-5 w-full flex items-center justify-between py-3 px-1 transition-all"
               style={{ borderTop: '1px solid rgba(0,0,0,0.06)' }}>
               <span className="text-sm font-bold" style={{ color: '#8A6D0F' }}>
                 {showMore ? 'Ocultar detalles' : 'Añadir más detalles (opcional)'}
               </span>
               <ChevronDown size={16} style={{ color: '#8A6D0F', transform: showMore ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
-            </button>
-            {!showMore && (
+            </button>}
+            {hayMasDetalles && !showMore && (
               <p className="text-xs text-muted-foreground mb-2 px-1">
                 {['staff','camarero','azafata','catering'].includes(profile.role)
                   ? 'Tus especialidades (coctelería, sumiller, barista, protocolo…), equipamiento y más. Opcional.'
+                  : generosArriba ? 'El equipo que alquilas. Opcional.'
                   : 'Géneros, clases, rider técnico y más. Opcional: puedes completarlo luego.'}
               </p>
             )}
-            <div id="ps-mas" style={{ display: showMore ? 'block' : 'none' }}>
+            <div id="ps-mas" style={{ display: showMore && hayMasDetalles ? 'block' : 'none' }}>
             {/* — Habilidades — */}
             <div className="mt-2 mb-3">
               <p className="text-[0.75rem] font-bold uppercase tracking-widest mb-3" style={{ color: 'rgba(212,175,55,0.4)' }}>Habilidades</p>
             </div>
-            {roleTagConfig && (
-                <div className="mb-3">
-                  <label className="text-xs text-muted-foreground font-bold uppercase tracking-wider">{roleTagConfig.label}</label>
-
-                  {/* Selected chips */}
-                  {activeGenres.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 mt-2 mb-2">
-                      {activeGenres.map(g => (
-                        <span key={g} className="flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-lg"
-                          style={{ background: 'rgba(226,190,80,0.12)', border: '1px solid rgba(226,190,80,0.35)', color: '#E2BE50' }}>
-                          {g}
-                          <button type="button" onClick={() => toggleGenre(g)} className="ml-0.5 opacity-60 hover:opacity-100 transition-opacity">
-                            <X size={10} />
-                          </button>
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Dropdown trigger */}
-                  <button
-                    type="button"
-                    onClick={() => setGenreOpen(v => !v)}
-                    className="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-sm transition-all"
-                    style={{
-                      background: 'rgba(0,0,0,0.03)',
-                      border: '1px solid rgba(0,0,0,0.08)',
-                      color: '#222',
-                    }}
-                  >
-                    <span>{activeGenres.length > 0 ? `${activeGenres.length} seleccionado${activeGenres.length > 1 ? 's' : ''}` : 'Seleccionar...'}</span>
-                    <ChevronDown size={14} className="transition-transform duration-200" style={{ transform: genreOpen ? 'rotate(180deg)' : 'none' }} />
-                  </button>
-
-                  {/* Dropdown panel */}
-                  {genreOpen && (() => {
-                    const isDJ = profile.role === 'dj';
-                    const DJ_GROUPS: { label: string; items: string[] }[] = [
-                      { label: 'House', items: ['Tech House','Deep House','House','Afro House','Organic House','Funky House','Tribal House','Progressive House','Latin House'] },
-                      { label: 'Techno', items: ['Techno','Melodic Techno','Minimal','Hard Techno','Industrial','Dub Techno'] },
-                      { label: 'Flamenco & Fusión', items: ['Techno Flamenco','Flamenco House'] },
-                      { label: 'Trance & Psy', items: ['Trance','Progressive Trance','Psytrance'] },
-                      { label: 'Bass Music', items: ['Drum & Bass','Dubstep','Jungle','UK Garage','Breakbeat'] },
-                      { label: 'Urban & Latino', items: ['Reggaetón','Dembow','Moombahton','Dancehall','R&B','Hip Hop','Trap','Afrobeats','Amapiano'] },
-                      { label: 'Comercial & Fiesta', items: ['Comercial','Top 40','Hits actuales','Remember','Pachanga'] },
-                      { label: 'Disco & Funk', items: ['Disco','Nu-Disco','Funk','Electro','Synthwave'] },
-                      { label: 'Chill & Ambiental', items: ['Ambient','Downtempo','Chillout'] },
-                      { label: 'Hard & Rave', items: ['Hardstyle','Hardcore','EDM'] },
-                    ];
-                    const availableTags = new Set(roleTagConfig.tags);
-                    const groups = isDJ ? DJ_GROUPS.map(g => ({ ...g, items: g.items.filter(i => availableTags.has(i)) })).filter(g => g.items.length > 0) : null;
-                    return (
-                    <div className="mt-1 rounded-xl overflow-hidden animate-[fadeIn_0.15s_ease]"
-                      style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.1)', boxShadow: '0 8px 32px rgba(0,0,0,0.12)' }}>
-                      <div className="p-3 max-h-64 overflow-y-auto space-y-3"
-                        style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(212,175,55,0.3) transparent' }}>
-                        {groups ? groups.map(group => (
-                          <div key={group.label}>
-                            <p className="text-[0.75rem] font-black uppercase tracking-widest mb-1.5" style={{ color: 'rgba(212,175,55,0.45)' }}>{group.label}</p>
-                            <div className="flex flex-wrap gap-1.5">
-                              {group.items.map(g => (
-                                <button key={g} type="button" onClick={() => toggleGenre(g)}
-                                  className="text-xs font-semibold px-2.5 py-1 rounded-lg transition-all hover:scale-105"
-                                  style={{
-                                    background: activeGenres.includes(g) ? 'rgba(212,175,55,0.15)' : 'rgba(0,0,0,0.04)',
-                                    border: `1px solid ${activeGenres.includes(g) ? 'rgba(212,175,55,0.5)' : 'rgba(0,0,0,0.08)'}`,
-                                    color: activeGenres.includes(g) ? '#8A6D0F' : '#333',
-                                  }}>
-                                  {g}
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-                        )) : roleTagConfig.tags.map(g => (
-                          <button key={g} type="button" onClick={() => toggleGenre(g)}
-                            className="text-xs font-semibold px-2.5 py-1 rounded-lg transition-all hover:scale-105"
-                            style={{
-                              background: activeGenres.includes(g) ? 'rgba(226,190,80,0.15)' : 'rgba(0,0,0,0.05)',
-                              border: `1px solid ${activeGenres.includes(g) ? 'rgba(226,190,80,0.4)' : 'rgba(0,0,0,0.06)'}`,
-                              color: activeGenres.includes(g) ? '#E2BE50' : '#333',
-                            }}>
-                            {g}
-                          </button>
-                        ))}
-                      </div>
-                      {/* Hueco libre: lo que no esté en la lista lo escribe el propio profesional. */}
-                      <div className="flex items-center gap-2 px-3 py-2" style={{ borderTop: '1px solid rgba(0,0,0,0.05)' }}>
-                        <input
-                          type="text"
-                          value={customTag}
-                          onChange={e => setCustomTag(e.target.value)}
-                          onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addCustomTag(); } }}
-                          maxLength={40}
-                          placeholder="¿Algo que no está en la lista? Escríbelo"
-                          className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg text-base sm:text-xs"
-                          style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.08)', color: '#222' }}
-                        />
-                        <button type="button" onClick={addCustomTag} disabled={!customTag.trim()}
-                          className="text-xs font-bold px-3 py-1.5 rounded-lg transition-all disabled:opacity-40"
-                          style={{ background: 'rgba(212,175,55,0.1)', color: '#8A6D0F', border: '1px solid rgba(212,175,55,0.2)' }}>
-                          Añadir
-                        </button>
-                      </div>
-                      <div className="flex items-center justify-between px-3 py-2" style={{ borderTop: '1px solid rgba(0,0,0,0.05)' }}>
-                        <span className="text-xs text-muted-foreground">{activeGenres.length} seleccionados</span>
-                        <button type="button" onClick={() => setGenreOpen(false)}
-                          className="text-xs font-bold px-3 py-1 rounded-lg transition-all"
-                          style={{ background: 'rgba(212,175,55,0.1)', color: '#8A6D0F', border: '1px solid rgba(212,175,55,0.2)' }}>
-                          Cerrar
-                        </button>
-                      </div>
-                    </div>
-                    );
-                  })()}
-                </div>
-            )}
+            {!generosArriba && generosBloque}
             {/* Equipo en alquiler: sale si 'alquiler' es oficio principal O
                 secundario (un DJ que alquila su equipo). Va en rental_equipment,
                 separado de genres, para no mezclar géneros con altavoces. */}
