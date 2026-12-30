@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { cuentaParticular, datosCuenta } from './cuentaParticular';
 import { accesoVale, firmarAcceso, leerAcceso } from './accesoParticular';
