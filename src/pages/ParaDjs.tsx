@@ -10,6 +10,7 @@ import { subscriptionPlans, PRECIOS_ANUALES } from '@/lib/subscriptions';
 import SessionAudioPlayer from '@/components/SessionAudioPlayer';
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 import MesDePrueba from '@/components/MesDePrueba';
+import UnEvento from '@/components/UnEvento';
 import { pruebaVigente } from '@/lib/mesDePrueba';
 
 // Página de captación de DJs para los anuncios de Google (20 dic 2026, idea de
@@ -330,7 +331,8 @@ const ParaDjs = () => {
         <p className="text-xs font-black uppercase tracking-wider" style={{ color: '#8B6A00' }}>Precio claro</p>
         <h2 className="mt-1 text-2xl md:text-4xl font-black leading-tight">Un plan al mes, sin permanencia</h2>
         <MesDePrueba className="mt-6 max-w-3xl" onElegir={() => { cta('mes_prueba')(); navigate(href); }} />
-        <div className="mt-6 grid md:grid-cols-2 gap-4 max-w-3xl">
+        <UnEvento className="mt-8 max-w-3xl" />
+        <div className="mt-8 grid md:grid-cols-2 gap-4 max-w-3xl">
           {(['starter', 'business'] as const).map(id => (
             <div key={id} className="rounded-2xl p-5" style={{ background: id === 'starter' ? '#FFF3C4' : '#FFFDF7', border: '2px solid rgba(212,175,55,0.6)' }}>
               <p className="text-sm font-black uppercase tracking-wider" style={{ color: '#8B6A00' }}>{plan(id).name}</p>

@@ -23,6 +23,7 @@ import { listaVentajas, oficiosDe, NOMBRE_PLAN, type Plan } from '@/lib/ventajas
 import { esBlackFriday } from '@/lib/subscriptions';
 import { isNative } from '@/lib/capacitor';
 import { track } from '@/lib/track';
+import { FIESTA_EJEMPLO } from '@/lib/unEvento';
 
 // Ciudades principales — lista corta a propósito para elegir en segundos
 // dentro del wizard. Quien necesite un barrio/ciudad más específico lo
@@ -889,6 +890,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                         <p role="status" className="text-xs font-bold mb-2" style={{ color: '#8B6A00' }}>No has completado el pago. No se te ha cobrado nada.</p>
                       )}
                       <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>Elige tu plan <span className="font-normal" style={{ color: '#555' }}>(sin permanencia, IVA incluido)</span></p>
+                      <p className="text-xs font-bold mb-2" style={{ color: '#065f46' }}>Con una sola fiesta de {FIESTA_EJEMPLO.total} € pagas el año entero, en cualquiera de los dos.</p>
                       <div className="space-y-2">
                         {([['starter', '6,99'], ['business', '14,99']] as [Plan, string][]).map(([plan, precio]) => {
                           const activo = planElegido === plan;

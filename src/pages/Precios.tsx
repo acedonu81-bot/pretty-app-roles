@@ -6,6 +6,7 @@ import { listaVentajas, ventajasAnual } from '@/lib/ventajasPlan';
 import { subscriptionPlans, PRECIOS_ANUALES } from '@/lib/subscriptions';
 import AvisoBlackFriday from '@/components/AvisoBlackFriday';
 import MesDePrueba from '@/components/MesDePrueba';
+import UnEvento from '@/components/UnEvento';
 import { TablaComparativaPlanes, NotasPlanes } from '@/components/NotasPlanes';
 
 type PlanPublico = {
@@ -250,6 +251,7 @@ export default function Precios() {
           {LANZADO && <MesDePrueba className="max-w-3xl mx-auto mb-8" onElegir={() => window.location.assign('/auth?mode=register&role=profesional')} />}
           {LANZADO ? (
             <>
+              <UnEvento className="max-w-3xl mx-auto mb-12" />
               <PlanesNuevos planes={PLANES} />
               <BloqueAmigos />
               <div className="mb-16" />

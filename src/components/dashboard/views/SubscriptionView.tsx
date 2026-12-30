@@ -13,6 +13,7 @@ import { soloConPlan } from '@/lib/ofertasMes';
 import { isNative } from '@/lib/capacitor';
 import { iniciarPago, abrirPortal, leerMiSuscripcion, cobrosActivos, type Ciclo, type MiSuscripcion, type PlanPago } from '@/lib/pagos';
 import { logEvent, track } from '@/lib/track';
+import { FIESTA_EJEMPLO } from '@/lib/unEvento';
 import { supabase } from '@/integrations/supabase/client';
 import { subscriptionPlans, PRECIOS_ANUALES, PRECIOS_BLACK_FRIDAY, esBlackFriday, ahorroAnual } from '@/lib/subscriptions';
 
@@ -308,6 +309,12 @@ const SubscriptionView = () => {
             </div>
           ) : (
             <AvisoBlackFriday className="max-w-3xl mx-auto mb-6" />
+          )}
+          {todos.some(r => r === 'dj' || r === 'disco-movil') && (
+            <p className="text-center text-lg font-black mb-4" style={{ color: '#111' }}>
+              Con un solo evento pagas todo el año.
+              <span className="block text-xs font-semibold mt-0.5" style={{ color: '#6b6454' }}>Una fiesta de {FIESTA_EJEMPLO.horas} horas a {FIESTA_EJEMPLO.hora} € la hora son {FIESTA_EJEMPLO.total} €. El año de Premium, {euros(PRECIOS_ANUALES.business)}; el de Profesional, {euros(PRECIOS_ANUALES.starter)}.</span>
+            </p>
           )}
           <div className="flex justify-center mb-8">
             <div className="inline-flex items-center gap-3 rounded-full pl-5 pr-2 py-2"
