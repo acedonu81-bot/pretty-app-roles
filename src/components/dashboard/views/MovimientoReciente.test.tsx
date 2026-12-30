@@ -58,7 +58,7 @@ describe('MovimientoReciente', () => {
   });
 });
 
-describe('la novedad (23 dic 2026: va la primera, con el aro verde y 10 s)', () => {
+describe('la novedad (23 dic 2026: va la primera y 10 s; 30 dic: en verde y solo un día)', () => {
   const hace = (h: number) => new Date(Date.now() - h * 3_600_000).toISOString();
   const f = (tipo: string, h: number, servicio = 'dj') => ({ tipo, servicio, creado: hace(h) }) as never;
   it('pone delante la solicitud u oferta más reciente y deja 5 en total', async () => {
@@ -69,12 +69,12 @@ describe('la novedad (23 dic 2026: va la primera, con el aro verde y 10 s)', () 
     expect(r[0]).toMatchObject({ tipo: 'oferta', servicio: 'mago' });
     expect(r.slice(1).every(x => x.tipo === 'contacto')).toBe(true);
   });
-  it('sin nada de las últimas 48 h no hay novedad y el orden no cambia', async () => {
+  it('sin nada de las últimas 24 h no hay novedad y el orden no cambia', async () => {
     const { ordenarFilas } = await import('./MovimientoReciente');
-    const lista = [f('contacto', 1), f('solicitud', 49)];
+    const lista = [f('contacto', 1), f('solicitud', 25)];
     expect(ordenarFilas(lista)).toEqual({ filas: lista, hayNueva: false });
   });
-  it('se queda 10 s, con el aro de otro color; las demás, 5 s y sin él', async () => {
+  it('se queda 10 s, con el banner de otro color; las demás, 5 s y sin él', async () => {
     vi.useFakeTimers();
     render(<MemoryRouter><MovimientoReciente /></MemoryRouter>);
     await act(async () => { await vi.advanceTimersByTimeAsync(0); });
@@ -104,16 +104,16 @@ describe('textoContacto (1 dic 2026: una fila por cliente)', () => {
   });
 });
 
-describe('titulo (11 dic 2026: "Nueva" solo 48 h)', () => {
+describe('titulo (30 dic 2026: "Nueva" solo un día)', () => {
   const hace = (h: number) => new Date(Date.now() - h * 3_600_000).toISOString();
-  it('antes de las 48 h es nueva', async () => {
+  it('antes de las 24 h es nueva', async () => {
     const { titulo } = await import('./MovimientoReciente');
-    expect(titulo('solicitud', hace(47))).toBe('Nueva solicitud');
+    expect(titulo('solicitud', hace(23))).toBe('Nueva solicitud');
     expect(titulo('oferta', hace(1))).toBe('Nueva oferta');
   });
-  it('pasadas las 48 h se queda sin "Nueva"', async () => {
+  it('pasadas las 24 h se queda sin "Nueva"', async () => {
     const { titulo } = await import('./MovimientoReciente');
-    expect(titulo('solicitud', hace(49))).toBe('Solicitud');
+    expect(titulo('solicitud', hace(25))).toBe('Solicitud');
     expect(titulo('oferta', hace(200))).toBe('Oferta');
   });
 });
@@ -134,5 +134,8 @@ describe('banner (11 dic 2026)', () => {
     expect(f('catering', 'Boda')).toBe('¡Que se casan!');
     expect(f('disco-movil', 'Cumpleaños')).toBe('¡Que alguien cumple años y quiere bailar!');
     expect(f('dj', 'Boda', vieja)).toBe('Mira lo que andan pidiendo.');
+    const oferta = (h: number) => fraseXpeaky({ tipo: 'oferta', servicio: 'dj', creado: new Date(Date.now() - h * 3_600_000).toISOString(), detalle: null });
+    expect(oferta(2)).toBe('¡Hay oferta nueva!');
+    expect(oferta(30)).toBe('Mira esta oferta.');
   });
 });

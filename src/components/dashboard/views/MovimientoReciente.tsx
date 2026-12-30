@@ -33,13 +33,15 @@ function haceCuanto(iso: string): string {
   return '';
 }
 
-// 23 dic 2026 (Daniel): la solicitud u oferta más reciente, si es de las últimas 48 h, va
-// la primera, con un aro verde por fuera del banner y la etiqueta NUEVA, y se queda 5 s más que las demás.
+// 23 dic 2026 (Daniel): la solicitud u oferta más reciente va la primera, con la etiqueta
+// NUEVA, y se queda 5 s más que las demás. 30 dic 2026: dura un día (antes 48 h) y el banner
+// va en verde salvia, sin aro ni amarillo ni rosa; pasado el día, azul como el resto.
+const esDeHoy = (iso: string): boolean => Date.now() - new Date(iso).getTime() < 24 * 3_600_000;
 const CADA_MS = 5000;
 const NUEVA_MS = 10_000;
 
 export function ordenarFilas<T extends { tipo: string; creado: string }>(todas: T[]): { filas: T[]; hayNueva: boolean } {
-  const nueva = todas.find(f => f.tipo !== 'contacto' && haceCuanto(f.creado) !== '');
+  const nueva = todas.find(f => f.tipo !== 'contacto' && esDeHoy(f.creado));
   if (!nueva) return { filas: todas.slice(0, 5), hayNueva: false };
   return { filas: [nueva, ...todas.filter(f => f !== nueva)].slice(0, 5), hayNueva: true };
 }
@@ -53,7 +55,7 @@ const MUSICA = ['dj', 'grupo-musical', 'disco-movil'];
 export function fraseXpeaky(f: { tipo: string; servicio: string | null; creado: string; detalle: { evento?: string } | null }): string {
   if (f.tipo === 'contacto') return '¡Ya están hablando!';
   if (!haceCuanto(f.creado)) return 'Mira lo que andan pidiendo.';
-  if (f.tipo === 'oferta') return '¡Hay oferta nueva!';
+  if (f.tipo === 'oferta') return esDeHoy(f.creado) ? '¡Hay oferta nueva!' : 'Mira esta oferta.';
   const s = (f.servicio ?? '').toLowerCase();
   if (s === 'mago') return '¡Se busca magia! ¿Quién saca el as?';
   if (s === 'animador') return '¡Hace falta alguien que anime esto!';
@@ -107,10 +109,9 @@ const Aro = ({ texto }: { texto: string }) => (
 
 const CSS = `
 .mov-banner{position:relative;display:flex;align-items:center;gap:16px;background:#024aee;color:#fff;border-radius:20px;padding:14px 16px 14px 26px;min-height:148px;overflow:hidden}
-.mov-banner{transition:box-shadow .9s ease}
-.mov-banner-nueva{box-shadow:0 0 0 3px #F4ECDD,0 0 0 5px #6FBF9B,0 10px 30px -12px rgba(63,143,110,.45)}
-.mov-nueva{display:flex;align-items:center;gap:7px;margin-bottom:2px;color:#B5E8CF;font-size:11px;font-weight:700;letter-spacing:.2em;line-height:1.4}
-.mov-nueva i{width:6px;height:6px;border-radius:50%;background:#8EDDB6}
+.mov-banner{transition:background-color .9s ease,box-shadow .9s ease}
+.mov-nueva{display:flex;align-items:center;gap:7px;margin-bottom:2px;color:#35573F;font-size:11px;font-weight:700;letter-spacing:.2em;line-height:1.4}
+.mov-nueva i{width:6px;height:6px;border-radius:50%;background:#5E8069}
 .mov-lista{flex:1;min-width:0}
 .mov-fila{display:block;color:inherit;border-radius:10px}
 .mov-fila:focus-visible{outline:3px solid #FFD84D;outline-offset:3px}
@@ -122,6 +123,17 @@ const CSS = `
 .mov-pie{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px;font-size:13px;font-weight:600}
 .mov-boton{background:#fff;color:#024aee;border-radius:999px;padding:7px 17px;font-size:14px;font-weight:800}
 .mov-punto{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;margin-right:8px}
+.mov-quien{color:#FFD84D}
+.mov-banner-nueva{background:#D9E2D3;color:#1C2B22;box-shadow:inset 0 0 0 1px #B9C9B4,0 14px 34px -20px rgba(60,45,15,.55)}
+.mov-banner-nueva .mov-fila:focus-visible{outline-color:#1F3A2B}
+.mov-banner-nueva .mov-titular{font-weight:700}
+.mov-banner-nueva .mov-marca{background:linear-gradient(#5E8069,#5E8069) no-repeat 0 92%/100% 2px;color:inherit;padding:0 1px;animation-name:movLinea}
+.mov-banner-nueva .mov-aro,.mov-banner-nueva .mov-quien{color:#35573F}
+.mov-banner-nueva .mov-aro path{stroke:#5E8069;stroke-width:1.6}
+.mov-banner-nueva .mov-boton{background:#1F3A2B;color:#F3F7F0;font-weight:700}
+.mov-banner-nueva .mov-pie{font-weight:500}
+.mov-banner-nueva .mov-globo{background:#FAFCF7;color:#1C2B22}
+.mov-banner-nueva .mov-globo::after{border-left-color:#FAFCF7}
 .mov-x{display:flex;flex:none;align-items:center;gap:10px}
 .mov-globo{position:relative;display:flex;align-items:center;justify-content:center;width:210px;min-height:62px;padding:9px 14px;background:#fff;color:#0a0908;border-radius:18px;text-align:center;font:700 22px/1.1 'Caveat',cursive;animation:movGlobo .6s ease-out}
 .mov-globo.mov-cambia{animation:movGloboEntra .7s ease-in-out both,movGloboSale .7s ease-in-out calc(var(--mov-dura,5s) - .7s) forwards}
@@ -130,6 +142,7 @@ const CSS = `
 .mov-muneco{position:relative;width:120px;height:120px}
 .mov-muneco img,.mov-muneco video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 @keyframes movMarca{from{background-size:0 100%}}
+@keyframes movLinea{from{background-size:0 2px}}
 @keyframes movTraza{from{stroke-dashoffset:700}}
 @keyframes movGlobo{from{opacity:0;transform:scale(.85)}}
 @keyframes movEntra{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
@@ -144,9 +157,9 @@ const CSS = `
 @media(prefers-reduced-motion:reduce){.mov-marca,.mov-aro path,.mov-globo,.mov-globo.mov-cambia,.mov-pasa{animation:none}}
 `;
 
-// 11 dic 2026: pasadas 48 h la fila sigue, pero ya no se llama "Nueva".
+// 11 dic 2026: la fila sigue, pero ya no se llama "Nueva" (30 dic: pasadas 24 h, antes 48).
 export function titulo(que: 'solicitud' | 'oferta', creado: string): string {
-  if (!haceCuanto(creado)) return que === 'oferta' ? 'Oferta' : 'Solicitud';
+  if (!esDeHoy(creado)) return que === 'oferta' ? 'Oferta' : 'Solicitud';
   return `Nueva ${que}`;
 }
 
@@ -246,7 +259,7 @@ const MovimientoReciente = () => {
         {clicable && <span className="mov-boton">Ver qué piden</span>}
         {delMes >= 3 && <span><span className="mov-punto" />{delMes} solicitudes de clientes en el último mes</span>}
         {cuando && <span style={{ opacity: 0.85 }}>{cuando}</span>}
-        {f.detalle?.quien && <span style={{ color: '#FFD84D' }}>({f.detalle.quien})</span>}
+        {f.detalle?.quien && <span className="mov-quien">({f.detalle.quien})</span>}
       </span>
     </>
   );
