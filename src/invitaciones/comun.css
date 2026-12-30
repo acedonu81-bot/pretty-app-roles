@@ -43,3 +43,4 @@
 @media (prefers-reduced-motion: reduce) { .iv *, .iv *::before, .iv *::after { animation: none !important; transition: none !important; } }
 .iv .legal h2 { font-size: 22px; margin: 28px 0 8px; }
 .iv .legal p { margin-bottom: 10px; }
+.iv:has(.pan) > .top { display: none; }
