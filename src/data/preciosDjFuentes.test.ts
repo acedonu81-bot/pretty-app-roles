@@ -36,7 +36,7 @@ describe('guías de DJ: ningún precio sin fuente', () => {
       expect(ruta, g).toBeTruthy();
       const s = readFileSync(`src/pages/${g}.tsx`, 'utf8');
       const slug = ruta!.replace('/blog/', '');
-      expect(s.includes(`https://xpeak.es${ruta}"`) || s.includes(`const slug = '${slug}'`) || s.includes(`path: '${ruta}'`), g).toBe(true);
+      expect(s.includes(`https://xpeak.es${ruta}"`) || s.includes(`const slug = '${slug}'`) || s.includes(`path: '${ruta}'`) || s.includes(`const path = '${ruta}'`), g).toBe(true);
     }
   });
 
