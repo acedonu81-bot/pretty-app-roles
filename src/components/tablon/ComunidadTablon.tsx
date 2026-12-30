@@ -23,7 +23,7 @@ export default function ComunidadTablon({ onMessage, onNavigate, soloSigoInicial
   const { isAdmin } = useIsAdmin();
   const { marcarVisto } = useTablonNuevos(user?.id);
   const [puedeTrabajo, setPuedeTrabajo] = useState(false);
-  const [publicar, setPublicar] = useState<{ abierto: boolean; tipo?: TipoAnuncio }>({ abierto: false });
+  const [publicar, setPublicar] = useState<{ abierto: boolean; tipo?: TipoAnuncio; titulo?: string }>({ abierto: false });
   const [version, setVersion] = useState(0);
 
   useEffect(() => { marcarVisto(); }, [marcarVisto]);
@@ -40,7 +40,7 @@ export default function ComunidadTablon({ onMessage, onNavigate, soloSigoInicial
     <>
       <MuroTablon key={version} usuarioId={user?.id ?? null} soloSigoInicial={soloSigoInicial} esAdmin={isAdmin}
         onContactar={contactar} onVerPlan={verPlan} onRegistro={registro}
-        onPublicar={tipo => setPublicar({ abierto: true, tipo })}
+        onPublicar={(tipo, titulo) => setPublicar({ abierto: true, tipo, titulo })}
         extraSiguiendo={(
           <Suspense fallback={null}>
             <h2 className="mt-10 mb-4 text-center text-sm font-bold uppercase tracking-wide" style={{ color: '#2563EB' }}>Fotos y sesiones de quien sigues</h2>
@@ -48,7 +48,7 @@ export default function ComunidadTablon({ onMessage, onNavigate, soloSigoInicial
           </Suspense>
         )} />
       {user && (
-        <PublicarAnuncio abierto={publicar.abierto} tipoInicial={publicar.tipo} usuarioId={user.id}
+        <PublicarAnuncio abierto={publicar.abierto} tipoInicial={publicar.tipo} tituloInicial={publicar.titulo} usuarioId={user.id}
           puedeTrabajo={puedeTrabajo} esCliente={role === 'empresario' || role === 'particular'} ciudadInicial={zone ?? ''}
           onCerrar={() => setPublicar({ abierto: false })} onEnviado={() => setVersion(v => v + 1)} onVerPlan={verPlan} />
       )}
