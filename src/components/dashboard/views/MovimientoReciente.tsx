@@ -35,7 +35,8 @@ function haceCuanto(iso: string): string {
 
 // 23 dic 2026 (Daniel): la solicitud u oferta más reciente va la primera, con la etiqueta
 // NUEVA, y se queda 5 s más que las demás. 30 dic 2026: dura un día (antes 48 h) y el banner
-// va en verde salvia, sin aro ni amarillo ni rosa; pasado el día, azul como el resto.
+// va en azul humo con letra blanca; pasado el día, azul empolvado como el resto. Sin el azul
+// eléctrico, el bloque amarillo ni el óvalo rosa de antes: líneas finas.
 const esDeHoy = (iso: string): boolean => Date.now() - new Date(iso).getTime() < 24 * 3_600_000;
 const CADA_MS = 5000;
 const NUEVA_MS = 10_000;
@@ -48,7 +49,7 @@ export function ordenarFilas<T extends { tipo: string; creado: string }>(todas: 
 
 const DORADO = '#8B6A00';
 
-// 11 dic 2026: la fila plana pasa a banner azul (subrayado, círculo a mano y Xpeaky).
+// 11 dic 2026: la fila plana pasa a banner (subrayado, círculo a mano y Xpeaky).
 const MUSICA = ['dj', 'grupo-musical', 'disco-movil'];
 
 /** Lo que dice Xpeaky en el bocadillo según lo que pidan. */
@@ -108,40 +109,35 @@ const Aro = ({ texto }: { texto: string }) => (
 );
 
 const CSS = `
-.mov-banner{position:relative;display:flex;align-items:center;gap:16px;background:#024aee;color:#fff;border-radius:20px;padding:14px 16px 14px 26px;min-height:148px;overflow:hidden}
-.mov-banner{transition:background-color .9s ease,box-shadow .9s ease}
-.mov-nueva{display:flex;align-items:center;gap:7px;margin-bottom:2px;color:#35573F;font-size:11px;font-weight:700;letter-spacing:.2em;line-height:1.4}
-.mov-nueva i{width:6px;height:6px;border-radius:50%;background:#5E8069}
+.mov-banner{position:relative;display:flex;align-items:center;gap:16px;background:#D5DFE9;color:#1A2533;box-shadow:inset 0 0 0 1px #B4C4D4,0 14px 34px -20px rgba(60,45,15,.55);border-radius:20px;padding:14px 16px 14px 26px;min-height:148px;overflow:hidden}
+.mov-banner{transition:background-color .9s ease,box-shadow .9s ease,color .9s ease}
+.mov-nueva{display:flex;align-items:center;gap:7px;margin-bottom:2px;color:#F3E6BF;font-size:11px;font-weight:700;letter-spacing:.2em;line-height:1.4}
+.mov-nueva i{width:6px;height:6px;border-radius:50%;background:#F3E6BF}
 .mov-lista{flex:1;min-width:0}
 .mov-fila{display:block;color:inherit;border-radius:10px}
-.mov-fila:focus-visible{outline:3px solid #FFD84D;outline-offset:3px}
-.mov-titular{display:block;font:800 22px/1.65 'Syne',sans-serif}
-.mov-marca{background:linear-gradient(#FFD84D,#FFD84D) no-repeat 0 50%/100% 100%;color:#0a0908;padding:0 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:movMarca .6s ease-out}
-.mov-aro{position:relative;display:inline-block;font:italic 400 33px/1 'Instrument Serif',serif;color:#FFD84D;padding:2px 13px;margin:0 2px;white-space:nowrap}
+.mov-fila:focus-visible{outline:3px solid #22405F;outline-offset:3px}
+.mov-titular{display:block;font:700 22px/1.65 'Syne',sans-serif}
+.mov-marca{background:linear-gradient(#5F7D9B,#5F7D9B) no-repeat 0 92%/100% 2px;padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:movLinea .6s ease-out}
+.mov-aro{position:relative;display:inline-block;font:italic 400 33px/1 'Instrument Serif',serif;color:#2F4F70;padding:2px 13px;margin:0 2px;white-space:nowrap}
 .mov-aro svg{position:absolute;left:-4px;top:-4px;width:calc(100% + 8px);height:calc(100% + 8px);overflow:visible}
-.mov-aro path{fill:none;stroke:#FF6FA5;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:700;animation:movTraza .9s .35s ease-out backwards}
-.mov-pie{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px;font-size:13px;font-weight:600}
-.mov-boton{background:#fff;color:#024aee;border-radius:999px;padding:7px 17px;font-size:14px;font-weight:800}
+.mov-aro path{fill:none;stroke:#5F7D9B;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:700;animation:movTraza .9s .35s ease-out backwards}
+.mov-pie{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px;font-size:13px;font-weight:500}
+.mov-boton{background:#22405F;color:#F2F6FA;border-radius:999px;padding:7px 17px;font-size:14px;font-weight:700}
 .mov-punto{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;margin-right:8px}
-.mov-quien{color:#FFD84D}
-.mov-banner-nueva{background:#D9E2D3;color:#1C2B22;box-shadow:inset 0 0 0 1px #B9C9B4,0 14px 34px -20px rgba(60,45,15,.55)}
-.mov-banner-nueva .mov-fila:focus-visible{outline-color:#1F3A2B}
-.mov-banner-nueva .mov-titular{font-weight:700}
-.mov-banner-nueva .mov-marca{background:linear-gradient(#5E8069,#5E8069) no-repeat 0 92%/100% 2px;color:inherit;padding:0 1px;animation-name:movLinea}
-.mov-banner-nueva .mov-aro,.mov-banner-nueva .mov-quien{color:#35573F}
-.mov-banner-nueva .mov-aro path{stroke:#5E8069;stroke-width:1.6}
-.mov-banner-nueva .mov-boton{background:#1F3A2B;color:#F3F7F0;font-weight:700}
-.mov-banner-nueva .mov-pie{font-weight:500}
-.mov-banner-nueva .mov-globo{background:#FAFCF7;color:#1C2B22}
-.mov-banner-nueva .mov-globo::after{border-left-color:#FAFCF7}
+.mov-quien{color:#2F4F70}
+.mov-banner-nueva{background:#4A6282;color:#fff;box-shadow:inset 0 0 0 1px #5C7494,0 14px 34px -20px rgba(60,45,15,.55)}
+.mov-banner-nueva .mov-fila:focus-visible{outline-color:#F3E6BF}
+.mov-banner-nueva .mov-marca{background-image:linear-gradient(#D9C68C,#D9C68C)}
+.mov-banner-nueva .mov-aro,.mov-banner-nueva .mov-quien{color:#F3E6BF}
+.mov-banner-nueva .mov-aro path{stroke:#D9C68C}
+.mov-banner-nueva .mov-boton{background:#F7F3E8;color:#2B3F5A}
 .mov-x{display:flex;flex:none;align-items:center;gap:10px}
-.mov-globo{position:relative;display:flex;align-items:center;justify-content:center;width:210px;min-height:62px;padding:9px 14px;background:#fff;color:#0a0908;border-radius:18px;text-align:center;font:700 22px/1.1 'Caveat',cursive;animation:movGlobo .6s ease-out}
+.mov-globo{position:relative;display:flex;align-items:center;justify-content:center;width:210px;min-height:62px;padding:9px 14px;background:#FAFCFE;color:#1C1C1C;border-radius:18px;text-align:center;font:700 22px/1.1 'Caveat',cursive;animation:movGlobo .6s ease-out}
 .mov-globo.mov-cambia{animation:movGloboEntra .7s ease-in-out both,movGloboSale .7s ease-in-out calc(var(--mov-dura,5s) - .7s) forwards}
 .mov-pasa{animation:movEntra .7s ease-in-out both,movSale .7s ease-in-out calc(var(--mov-dura,5s) - .7s) forwards}
-.mov-globo::after{content:"";position:absolute;right:-10px;top:50%;margin-top:-10px;border:10px solid transparent;border-right:0;border-left-color:#fff}
+.mov-globo::after{content:"";position:absolute;right:-10px;top:50%;margin-top:-10px;border:10px solid transparent;border-right:0;border-left-color:#FAFCFE}
 .mov-muneco{position:relative;width:120px;height:120px}
 .mov-muneco img,.mov-muneco video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-@keyframes movMarca{from{background-size:0 100%}}
 @keyframes movLinea{from{background-size:0 2px}}
 @keyframes movTraza{from{stroke-dashoffset:700}}
 @keyframes movGlobo{from{opacity:0;transform:scale(.85)}}
