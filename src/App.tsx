@@ -870,7 +870,7 @@ const App = () => (
               <>
             <Route path="/blog/catering-boda-precio-por-persona" element={<BlogCateringBoda />} />
             <Route path="/blog/videografo-bodas-precio" element={<BlogVideografoBodas />} />
-            <Route path="/blog/tendencias-bodas-2026" element={<BlogTendenciasBodas />} />
+            <Route path="/blog/tendencias-bodas" element={<BlogTendenciasBodas />} />
             <Route path="/blog/animadores-infantiles-comuniones-cumpleanos" element={<BlogAnimadoresInfantiles />} />
             <Route path="/blog/como-organizar-fiesta-empresa" element={<BlogFiestaEmpresa />} />
             <Route path="/blog/wedding-planner-precio-espana" element={<BlogWeddingPlanner />} />

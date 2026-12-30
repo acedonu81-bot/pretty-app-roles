@@ -21,7 +21,7 @@ const ARTICLES = [
   { href: '/blog/musica-en-vivo-para-bodas', tag: 'Música', title: 'Música en vivo para bodas: precios 2027', desc: 'Solistas, bandas, jazz y cuartetos. Cuánto cuesta cada formato.' },
   { href: '/blog/maestro-de-ceremonias-boda-precio-guia', tag: 'Ceremonia', title: 'Maestro de ceremonias: precio y guía 2027', desc: 'Qué hace un MC, cuánto cobra y cómo elegirlo para tu boda.' },
   { href: '/blog/wedding-planner-precio-espana', tag: 'Organización', title: 'Wedding Planner: precio en España 2027', desc: 'Cuánto cobra un wedding planner. Coordinador del día vs planificación integral.' },
-  { href: '/blog/tendencias-bodas-2026', tag: 'Tendencias', title: 'Tendencias bodas 2026 España', desc: 'Bodas íntimas, fincas rurales, catering experiencial y fórmulas mixtas de música.' },
+  { href: '/blog/tendencias-bodas', tag: 'Tendencias', title: 'Tendencias de bodas 2027', desc: 'Lo que más buscan las parejas, cuánto cuesta y las fechas clave del año.' },
   { href: '/blog/10-errores-contratar-dj-boda', tag: 'Guía', title: '10 errores al contratar DJ para tu boda', desc: 'Los errores más frecuentes y cómo evitarlos antes de firmar.' },
 ];
 
