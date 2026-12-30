@@ -42,6 +42,15 @@ const CREDITOS = {
   'mago-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/cut-the-deck', licencia: 'licencia libre' },
   'estilista-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/hand-flicks-through-clothes-on-a-rack', licencia: 'licencia libre' },
   'estilista-4': { autor: 'Burst', url: 'https://burst.shopify.com/photos/lace-up-bodice-on-wedding-gown', licencia: 'licencia libre' },
+  'camarero-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/champagne-top-up', licencia: 'licencia libre' },
+  'camarero-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/a-detailed-wedding-table-setting', licencia: 'licencia libre' },
+  'camarero-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/pouring-alcohol-with-jigger', licencia: 'licencia libre' },
+  'sala-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/nightclub-crowd', licencia: 'licencia libre' },
+  'sala-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/tattooed-person-holding-a-glass-with-ice-over-a-bar-well', licencia: 'licencia libre' },
+  'maquillaje-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/makeup-artist-applies-makeup', licencia: 'licencia libre' },
+  'maquillaje-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/makeup-brushes-close-up', licencia: 'licencia libre' },
+  'planner-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/a-wedding-table-decorated-with-flowers', licencia: 'licencia libre' },
+  'planner-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/outdoor-wedding-reception-table-setting', licencia: 'licencia libre' },
 } satisfies Record<string, Credito>;
 
 export const foto = (id: keyof typeof CREDITOS, alt: string, pos = 'center'): Foto => ({ src: `/images/blog/guias/${id}.jpg`, alt, pos, credito: CREDITOS[id] });
