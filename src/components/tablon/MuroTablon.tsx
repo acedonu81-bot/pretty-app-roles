@@ -3,7 +3,9 @@ import { Briefcase, Handshake, Speaker, PartyPopper, Plus, MapPin } from 'lucide
 import { TIPOS_ANUNCIO, fiestasDelFinde, ultimoCelebrado, circulosDeFiestas, type TipoAnuncio } from '@/lib/tablon';
 import { useTablon } from '@/hooks/useTablon';
 import { useAncho } from '@/hooks/useAncho';
-import TarjetaAnuncio from './TarjetaAnuncio';
+import TarjetaAnuncio, { fotoTablon, hace } from './TarjetaAnuncio';
+import TarjetaPublicacion from './TarjetaPublicacion';
+import { usePerfilesTablon } from '@/hooks/usePerfilesTablon';
 import CirculosFiestas from './CirculosFiestas';
 import EnDirecto from './EnDirecto';
 import FiestasFinde from './FiestasFinde';
@@ -12,12 +14,14 @@ import TodasSesiones from './TodasSesiones';
 import UltimosTrabajos from './UltimosTrabajos';
 
 const ICONOS: Record<TipoAnuncio, typeof Briefcase> = { trabajo: Briefcase, colaboracion: Handshake, equipo: Speaker, evento: PartyPopper };
+// Con tope de alto y scroll propio: una columna más larga que la pantalla no se queda cortada.
+const LATERAL = 'sticky top-24 self-start max-h-[calc(100vh-7rem)] overflow-y-auto space-y-3.5 [scrollbar-width:none]';
 const CIUDADES = ['Madrid', 'Barcelona', 'Valencia', 'Sevilla', 'Málaga'];
 
 export interface MuroTablonProps {
   usuarioId: string | null;
   onContactar: (userId: string, nombre: string) => void;
-  onPublicar: (tipo?: TipoAnuncio) => void;
+  onPublicar: (tipo?: TipoAnuncio, titulo?: string) => void;
   onVerPlan: () => void;
   onRegistro: () => void;
   /** Debajo de "Solo a quien sigo" (las publicaciones del antiguo feed). */
@@ -33,7 +37,8 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
   const { anuncios, cargando, alternar, retirar, recargar } = useTablon({ tipo, ciudad, soloSigo });
   // Aparte del muro: los círculos y el finde no dependen del filtro por tipo.
   const eventos = useTablon({ tipo: 'evento', ciudad, soloSigo: false });
-  const publicar = (t?: TipoAnuncio) => (usuarioId ? onPublicar(t) : onRegistro());
+  const publicar = (t?: TipoAnuncio, titulo?: string) => (usuarioId ? onPublicar(t, titulo) : onRegistro());
+  const perfiles = usePerfilesTablon(anuncios.flatMap(a => (a.tipo === 'publicacion' && a.autor_id ? [a.autor_id] : [])));
   const ancho = useAncho(1100);
   // El botón flotante solo sale al bajar del cuadro de publicar de arriba (que ya tiene
   // sus botones): en la primera pantalla tapaba la tarjeta "Últimos trabajos pedidos".
@@ -64,11 +69,15 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
   const podio = <PodioCompacto viewerId={usuarioId ?? undefined} onRegistro={onRegistro} />;
   const sesiones = <TodasSesiones viewerId={usuarioId ?? undefined} onRegistro={onRegistro} />;
   const trabajos = <UltimosTrabajos conSesion={!!usuarioId} onRegistro={onRegistro} />;
-  const tarjetas = anuncios.map(a => (
+  const tarjetas = anuncios.map(a => (a.tipo === 'publicacion' ? (
+    <TarjetaPublicacion key={a.id} anuncio={a} foto={fotoTablon(a.foto_path)} cuando={hace(a.created_at)}
+      perfil={a.autor_id ? perfiles[a.autor_id] : undefined} usuarioId={usuarioId}
+      onContactar={onContactar} onRegistro={onRegistro} />
+  ) : (
     <TarjetaAnuncio key={a.id} anuncio={a} conSesion={!!usuarioId}
       onContactar={onContactar} onVerPlan={onVerPlan} onRegistro={onRegistro} onAlternar={alternar}
-      onRetirar={a.tipo !== 'publicacion' && (a.mio || esAdmin) ? borrar : undefined} />
-  ));
+      onRetirar={a.mio || esAdmin ? borrar : undefined} />
+  )));
   // En móvil el finde y el podio van entre los anuncios.
   if (!ancho) {
     tarjetas.splice(Math.min(3, tarjetas.length), 0, <div key="podio" className="space-y-3">{podio}{sesiones}</div>);
@@ -77,31 +86,15 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
   }
 
   return (
-    <div className={ancho ? '' : 'mx-auto max-w-2xl'}>
-      <style>{`@keyframes tablon-zoom{to{transform:scale(1.12)}}@keyframes tablon-flow{to{background-position:300% 0}}@media (prefers-reduced-motion:reduce){[style*="tablon-flow"]{animation:none!important}}`}</style>
+    <div className={`muro-tablon ${ancho ? '' : 'mx-auto max-w-2xl'}`}>
+      <style>{`.muro-tablon h2{font-family:Inter,system-ui,sans-serif}@keyframes tablon-zoom{to{transform:scale(1.12)}}@keyframes tablon-flow{to{background-position:300% 0}}@media (prefers-reduced-motion:reduce){[style*="tablon-flow"]{animation:none!important}}`}</style>
 
       {!ancho && <div className="mb-3 empty:hidden"><EnDirecto /></div>}
-      <CirculosFiestas fiestas={circulosDeFiestas(eventos.anuncios, new Date())} onPublicar={() => publicar('evento')} onIr={ir} />
+      <CirculosFiestas fiestas={circulosDeFiestas(eventos.anuncios, new Date())} onPublicar={titulo => publicar('evento', titulo)} onIr={ir} />
 
       <div className={ancho ? 'grid grid-cols-[250px_minmax(0,1fr)_300px] gap-[18px] items-start text-left' : ''}>
       {ancho && (
-        <aside className="space-y-3.5">
-          <div className="rounded-[20px] bg-white p-4 shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
-            <h2 className="flex items-center gap-1.5 text-[14px] font-extrabold mb-2.5" style={{ color: '#111' }}><MapPin size={15} /> Ciudad</h2>
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Ciudad">
-              {[null, ...CIUDADES].map(c => (
-                <button key={c ?? 'todas'} type="button" onClick={() => setCiudad(c)} aria-pressed={ciudad === c}
-                  className="rounded-full px-3 py-1.5 text-xs font-bold" style={ciudad === c ? { background: '#111', color: '#fff' } : { background: '#f3f1ec', color: '#111' }}>
-                  {c ?? 'Todas'}
-                </button>
-              ))}
-            </div>
-            {usuarioId && (
-              <label className="flex items-center gap-1.5 mt-3 text-[12.5px]" style={{ color: '#4b5563' }}>
-                <input type="checkbox" checked={soloSigo} onChange={e => setSoloSigo(e.target.checked)} /> Solo a quien sigo
-              </label>
-            )}
-          </div>
+        <aside className={LATERAL}>
           {podio}
           {sesiones}
         </aside>
@@ -118,8 +111,8 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
             const I = ICONOS[t.id];
             return (
               <button key={t.id} type="button" onClick={() => publicar(t.id)} aria-label={`Publicar ${t.label}`}
-                className="flex-auto flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 rounded-2xl px-1 py-2.5 text-[11.5px] sm:text-[13px] font-extrabold text-white transition-transform hover:-translate-y-0.5"
-                style={{ background: t.color }}>
+                className="flex-auto flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 rounded-2xl px-1 py-2.5 text-[11.5px] sm:text-[13px] font-extrabold transition-transform hover:-translate-y-0.5"
+                style={{ background: `${t.color}1c`, color: t.color }}>
                 <I size={19} /> <span>{t.corto}</span>
               </button>
             );
@@ -177,10 +170,26 @@ export default function MuroTablon({ usuarioId, onContactar, onPublicar, onVerPl
       {soloSigo && extraSiguiendo}
       </div>
       {ancho && (
-        <aside className="space-y-3.5">
+        <aside className={LATERAL}>
           <EnDirecto />
-          {trabajos}
           {fiestas}
+          {trabajos}
+          <div className="rounded-[20px] bg-white p-4 shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
+            <h2 className="flex items-center gap-1.5 text-[14px] font-extrabold mb-2.5" style={{ color: '#111' }}><MapPin size={15} /> Ciudad</h2>
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Ciudad">
+              {[null, ...CIUDADES].map(c => (
+                <button key={c ?? 'todas'} type="button" onClick={() => setCiudad(c)} aria-pressed={ciudad === c}
+                  className="rounded-full px-3 py-1.5 text-xs font-bold" style={ciudad === c ? { background: '#111', color: '#fff' } : { background: '#f3f1ec', color: '#111' }}>
+                  {c ?? 'Todas'}
+                </button>
+              ))}
+            </div>
+            {usuarioId && (
+              <label className="flex items-center gap-1.5 mt-3 text-[12.5px]" style={{ color: '#4b5563' }}>
+                <input type="checkbox" checked={soloSigo} onChange={e => setSoloSigo(e.target.checked)} /> Solo a quien sigo
+              </label>
+            )}
+          </div>
         </aside>
       )}
       </div>
