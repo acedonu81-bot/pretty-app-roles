@@ -1,10 +1,10 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { esLlamadaInterna, noAutorizado } from '../_shared/soloInterno.ts';
-import { firmarAcceso, firmarRespuesta } from '../_shared/accesoParticular.ts';
+import { enlaceWhatsApp, firmarAcceso, firmarRespuesta } from '../_shared/accesoParticular.ts';
 import { decidir, generosQueEncajan, leerDescripcion, type FilaComparativa } from '../_shared/comparativa.ts';
 import { esPremium } from '../_shared/repartoCercania.ts';
-import { enviarWhatsAppCliente, resumenOfertas, tocaAvisarCliente } from '../_shared/whatsapp.ts';
+import { enviarWhatsAppCliente, normalizarTelefono, resumenOfertas, tocaAvisarCliente } from '../_shared/whatsapp.ts';
 
 // Solo solicitudes desde que existe el aviso: nada de WhatsApp a clientes antiguos.
 const WHATSAPP_CLIENTE_DESDE = '2026-12-13T00:00:00Z';
@@ -153,8 +153,6 @@ async function avisarPorWhatsApp(admin: any, filas: Fila[], convDe: Map<string, 
   ofertas.sort((a, b) => Number(esPrem(b)) - Number(esPrem(a))); // Premium se nombra primero
   const { data: auth } = await admin.auth.admin.getUserById(u);
   if (auth?.user?.user_metadata?.particular !== 'true') return;
-  const url = await firmarAcceso(u, '/dashboard?view=messages');
-  if (!url) return;
 
   // El nombre público sale del perfil, como en el correo.
   const nombres = new Map<string, string>(lista
@@ -164,7 +162,7 @@ async function avisarPorWhatsApp(admin: any, filas: Fila[], convDe: Map<string, 
     user_id: u,
     nombre: (filas[0].requester_name ?? '').trim() || 'Hola',
     resumen: resumenOfertas(ofertas.map(f => nombres.get(f.professional_user_id!) ?? (f.professional_name ?? 'Un profesional').trim())),
-    url,
+    url: tel => enlaceWhatsApp(admin, u, '/dashboard?view=messages', tel, normalizarTelefono),
     desde,
   }, () => escribirOfertasEnChat(admin, u, ofertas, convDe));
 }

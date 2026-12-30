@@ -5,6 +5,7 @@
 // Reglas: solo plantillas de UTILIDAD (nunca marketing), solo Premium con
 // opt-in explícito y respeta "Darme de baja de todo". Sin tope diario (12 dic,
 // Daniel: que no se pierda ningún bolo).
+import { enlaceWhatsApp } from './accesoParticular.ts';
 import { esPremium } from './repartoCercania.ts';
 
 // 'servicio' no sale de un push: lo manda acuerdo-cerrado-reminder tras la fecha del evento.
@@ -105,7 +106,25 @@ export function construirMensaje(telefono: string, tipo: TipoAviso, nombre: stri
 
 type Cliente = {
   from: (t: string) => any;
+  auth?: any;
+  rpc?: any;
 };
+
+/**
+ * El particular que pidió por el formulario no tiene contraseña: con el enlace normal cae en
+ * la pantalla de entrar y se va. Lleva el mismo enlace firmado que los correos (30 dic 2026).
+ * Si no se puede firmar, el enlace de siempre: mejor avisar que callar.
+ */
+async function enlaceDelAviso(admin: Cliente, userId: string, telefono: string, url?: string): Promise<string | undefined> {
+  try {
+    const { data } = await admin.auth.admin.getUserById(userId);
+    if (data?.user?.user_metadata?.particular !== 'true') return url;
+    return await enlaceWhatsApp(admin, userId, `/${sufijoEnlace(url)}`, telefono, normalizarTelefono) ?? url;
+  } catch (err) {
+    console.warn('[whatsapp] sin enlace de acceso:', err);
+    return url;
+  }
+}
 
 /**
  * Envío real. Sin WHATSAPP_TOKEN / WHATSAPP_PHONE_ID no hace nada, así que es
@@ -143,8 +162,10 @@ export async function enviarWhatsApp(
       if (count) return { enviado: false, motivo: 'reciente' };
     }
 
+    const particular = perfil.role === 'pending' || perfil.role === 'particular';
+    const url = particular ? await enlaceDelAviso(admin, aviso.user_id, d.telefono, aviso.url) : aviso.url;
     return await mandar(admin, token, phoneId, aviso.user_id, tipo,
-      construirMensaje(d.telefono, tipo, perfil.display_name ?? '', aviso.body, aviso.url));
+      construirMensaje(d.telefono, tipo, perfil.display_name ?? '', aviso.body, url));
   } catch (err) {
     console.warn('[whatsapp] fallo no crítico:', err);
     return { enviado: false, motivo: 'excepcion' };
@@ -171,7 +192,7 @@ export function resumenOfertas(nombres: string[]): string {
 
 export async function enviarWhatsAppCliente(
   admin: Cliente,
-  aviso: { user_id: string; nombre: string; resumen: string; url: string; desde: string },
+  aviso: { user_id: string; nombre: string; resumen: string; url: (telefono: string) => Promise<string | null>; desde: string },
   antesDeEnviar: () => Promise<void>,
 ): Promise<{ enviado: boolean; motivo?: string }> {
   try {
@@ -188,18 +209,22 @@ export async function enviarWhatsAppCliente(
 
     // "Darme de baja de todo" (whatsapp_activo = false) también vale para el cliente.
     const { data: pref, error: ePref } = await admin.from('alert_preferences')
-      .select('whatsapp_activo').eq('user_id', aviso.user_id).maybeSingle();
+      .select('whatsapp_activo, whatsapp_phone').eq('user_id', aviso.user_id).maybeSingle();
     if (ePref) return { enviado: false, motivo: 'sin_datos' };
     if (pref?.whatsapp_activo === false) return { enviado: false, motivo: 'sin_optin' };
 
     const { data: priv } = await admin.from('profile_private_data')
       .select('phone').eq('user_id', aviso.user_id).maybeSingle();
-    const telefono = normalizarTelefono(priv?.phone);
+    // Primero el que tiene puesto para WhatsApp: el privado puede ser el de quien rellenó el
+    // primer formulario, y el mensaje lleva un enlace que entra en la cuenta (28 dic 2026).
+    const telefono = normalizarTelefono(pref?.whatsapp_phone) ?? normalizarTelefono(priv?.phone);
     if (!telefono) return { enviado: false, motivo: 'sin_telefono' };
+    const url = await aviso.url(telefono);
+    if (!url) return { enviado: false, motivo: 'sin_enlace' };
 
     await antesDeEnviar();
     return await mandar(admin, token, phoneId, aviso.user_id, 'mensaje',
-      construirMensaje(telefono, 'mensaje', aviso.nombre, aviso.resumen, aviso.url));
+      construirMensaje(telefono, 'mensaje', aviso.nombre, aviso.resumen, url));
   } catch (err) {
     console.warn('[whatsapp] fallo no crítico:', err);
     return { enviado: false, motivo: 'excepcion' };
