@@ -7,7 +7,7 @@ import { fotoOptimizada } from '@/lib/imagen';
 export const fotoTablon = (path: string | null) =>
   path ? (/^https?:\/\//.test(path) ? path : supabase.storage.from('tablon').getPublicUrl(path).data.publicUrl) : null;
 
-const hace = (iso: string) => {
+export const hace = (iso: string) => {
   const m = Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 60000));
   if (m < 60) return `hace ${m} min`;
   const h = Math.round(m / 60);
@@ -87,7 +87,7 @@ export default function TarjetaAnuncio({ anuncio: a, conSesion, onContactar, onV
 
   return (
     <article id={`tablon-${a.id}`} className="rounded-[20px] bg-white p-4 shadow-[0_2px_10px_rgba(0,0,0,0.04)] transition-transform hover:-translate-y-0.5 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2"
-      style={a.tipo === 'trabajo' ? { border: '2px solid rgba(37,99,235,0.2)' } : undefined}>
+      style={info ? { background: `linear-gradient(150deg, ${color}1f, transparent 65%), #fff`, border: a.tipo === 'trabajo' ? `2px solid ${color}40` : `1px solid ${color}40` } : undefined}>
       <div className="flex items-center gap-2.5">
         {a.bloqueado ? (
           <>

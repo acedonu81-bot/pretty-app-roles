@@ -13,6 +13,8 @@ export interface PublicarAnuncioProps {
   abierto: boolean;
   usuarioId: string;
   tipoInicial?: TipoAnuncio;
+  /** El nombre que ya escribió en la vista previa del evento. */
+  tituloInicial?: string;
   /** Tiene plan Profesional o Premium (o es admin). */
   puedeTrabajo: boolean;
   /** Empresario o particular: para contratar va el formulario de solicitud. */
@@ -23,7 +25,7 @@ export interface PublicarAnuncioProps {
   onVerPlan: () => void;
 }
 
-export default function PublicarAnuncio({ abierto, usuarioId, tipoInicial, puedeTrabajo, esCliente, ciudadInicial = '', onCerrar, onEnviado, onVerPlan }: PublicarAnuncioProps) {
+export default function PublicarAnuncio({ abierto, usuarioId, tipoInicial, tituloInicial = '', puedeTrabajo, esCliente, ciudadInicial = '', onCerrar, onEnviado, onVerPlan }: PublicarAnuncioProps) {
   const [tipo, setTipo] = useState<TipoAnuncio | null>(null);
   const [aviso, setAviso] = useState<'cliente' | null>(null);
   const [titulo, setTitulo] = useState('');
@@ -51,7 +53,7 @@ export default function PublicarAnuncio({ abierto, usuarioId, tipoInicial, puede
   useEffect(() => {
     if (!abierto) return;
     setHecho(false); setError(null); setAviso(null); setTipo(null);
-    setTitulo(''); setTexto(''); setFecha(''); setHora(''); setPrecio(''); setFoto(null); setEnlace(''); setHoras(DIRECTO_HORAS_DEFECTO); setDirecto('no'); setCiudad(ciudadInicial);
+    setTitulo(tituloInicial); setTexto(''); setFecha(''); setHora(''); setPrecio(''); setFoto(null); setEnlace(''); setHoras(DIRECTO_HORAS_DEFECTO); setDirecto('no'); setCiudad(ciudadInicial);
     if (tipoInicial) elegir(tipoInicial);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [abierto]);
