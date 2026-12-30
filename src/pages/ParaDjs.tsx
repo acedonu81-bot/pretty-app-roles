@@ -11,7 +11,6 @@ import SessionAudioPlayer from '@/components/SessionAudioPlayer';
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 import MesDePrueba from '@/components/MesDePrueba';
 import UnEvento from '@/components/UnEvento';
-import { pruebaVigente } from '@/lib/mesDePrueba';
 
 // Página de captación de DJs para los anuncios de Google (20 dic 2026, idea de
 // Daniel): enseña fichas reales de DJs de Madrid y Barcelona con sus audios, para
@@ -242,7 +241,7 @@ const ParaDjs = () => {
             <p className="mt-5 text-sm font-bold" style={{ color: 'rgba(0,0,0,0.75)' }}>
               Desde {euros(plan('starter').monthlyPrice)} al mes · Sin permanencia
             </p>
-            <p className="mt-2 text-sm max-w-xl mx-auto" style={{ color: 'rgba(0,0,0,0.75)' }}>{ZONAS}{pruebaVigente() && <strong> {PRUEBA}</strong>}</p>
+            <p className="mt-2 text-sm max-w-xl mx-auto" style={{ color: 'rgba(0,0,0,0.75)' }}>{ZONAS}<strong> {PRUEBA}</strong></p>
           </div>
         </div>
 
@@ -330,8 +329,8 @@ const ParaDjs = () => {
         <div className="max-w-3xl mx-auto rounded-3xl p-5 md:p-8" style={{ background: '#FFF6DE' }}>
         <p className="text-xs font-black uppercase tracking-wider" style={{ color: '#8B6A00' }}>Precio claro</p>
         <h2 className="mt-1 text-2xl md:text-4xl font-black leading-tight">Un plan al mes, sin permanencia</h2>
-        <MesDePrueba className="mt-6 max-w-3xl" onElegir={() => { cta('mes_prueba')(); navigate(href); }} />
-        <UnEvento className="mt-8 max-w-3xl" />
+        <UnEvento className="mt-6 max-w-3xl" />
+        <MesDePrueba className="mt-10 max-w-3xl" onElegir={() => { cta('mes_prueba')(); navigate(href); }} />
         <div className="mt-8 grid md:grid-cols-2 gap-4 max-w-3xl">
           {(['starter', 'business'] as const).map(id => (
             <div key={id} className="rounded-2xl p-5" style={{ background: id === 'starter' ? '#FFF3C4' : '#FFFDF7', border: '2px solid rgba(212,175,55,0.6)' }}>

@@ -248,10 +248,10 @@ export default function Precios() {
           </div>
 
           {LANZADO && <AvisoBlackFriday className="max-w-3xl mx-auto mb-8" />}
+          {LANZADO && <UnEvento className="max-w-4xl mx-auto mb-10" />}
           {LANZADO && <MesDePrueba className="max-w-3xl mx-auto mb-8" onElegir={() => window.location.assign('/auth?mode=register&role=profesional')} />}
           {LANZADO ? (
             <>
-              <UnEvento className="max-w-3xl mx-auto mb-12" />
               <PlanesNuevos planes={PLANES} />
               <BloqueAmigos />
               <div className="mb-16" />

@@ -72,10 +72,10 @@ export const PlanesPortada = ({ ir }: { ir: Ir }) => (
         <Antetitulo>Para DJs, fotógrafos, camareros y staff</Antetitulo>
         <Titulo>Planes para profesionales</Titulo>
         <p className="mt-3 text-sm leading-relaxed" style={{ color: 'rgba(0,0,0,0.65)' }}>
-          <strong style={{ color: '#111' }}>Si eres DJ, con una sola fiesta pagas todo el año.</strong> Sin permanencia. Y si traes a otros profesionales, tu cuota baja un 10 % con un amigo y hasta un 20 % con dos.
+          <strong style={{ color: '#111' }}>Si eres DJ, con un solo evento pagas todo el año. Y te sobra.</strong> Sin permanencia. Y si traes a otros profesionales, tu cuota baja un 10 % con un amigo y hasta un 20 % con dos.
         </p>
       </div>
-      {/* El mismo aviso que en /precios y /para-djs; desaparece sola al acabar el plazo. */}
+      {/* El mismo aviso que en /precios y /para-djs; no tiene fecha de fin. */}
       <MesDePrueba className="mb-6 [&_h3]:text-xl md:[&_h3]:text-3xl" onElegir={() => ir(ALTA_PROFESIONAL)} />
       <div className="grid sm:grid-cols-2 gap-4">
         {([['starter', 'Profesional'], ['business', 'Premium']] as const).map(([id, nombre]) => {

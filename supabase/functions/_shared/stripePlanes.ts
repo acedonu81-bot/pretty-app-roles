@@ -81,16 +81,15 @@ export function cuponDe(plan: PlanPago, ciclo: Ciclo, ahora: Date, env: Env, yaT
 // Mes de prueba de Profesional y de Premium (30 dic 2026, Daniel): DJs y discos móviles de las
 // zonas de pago (es_zona_de_pago en la BD) que nunca han tenido plan. La tarjeta se pone el primer
 // día, se cobran 0 € y a los 30 días empieza la cuota mensual. Sustituye a la oferta «Premium
-// 2 meses por 6,99 €» (25-30 dic). Misma fecha y días en src/lib/mesDePrueba.ts.
-export const FIN_PRUEBA = new Date('2027-01-31T23:00:00Z');
+// 2 meses por 6,99 €» (25-30 dic). Sin fecha de fin. Mismos días en src/lib/mesDePrueba.ts.
 export const DIAS_PRUEBA = 30;
 
 export function tieneOficioDePago(p: { role: string | null; roles: string[] | null }): boolean {
   return [p.role, ...(p.roles ?? [])].some(r => r === 'dj' || r === 'disco-movil');
 }
 
-export function mesDePrueba(e: { ciclo: Ciclo; ahora: Date; yaTuvoPlan: boolean; enZona: boolean }): boolean {
-  return e.enZona && !e.yaTuvoPlan && e.ciclo === 'mensual' && e.ahora < FIN_PRUEBA;
+export function mesDePrueba(e: { ciclo: Ciclo; yaTuvoPlan: boolean; enZona: boolean }): boolean {
+  return e.enZona && !e.yaTuvoPlan && e.ciclo === 'mensual';
 }
 
 export const mensajePrueba = (plan: PlanPago): string =>

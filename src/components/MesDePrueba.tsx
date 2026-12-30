@@ -1,9 +1,7 @@
 // Aviso del mes de prueba en la portada, Precios y la página para DJs (30 dic 2026).
-// Desaparece solo al acabar el plazo. En Mi plan y en el alta lo dice cada tarjeta.
-import { pruebaVigente } from '@/lib/mesDePrueba';
+// Sin fecha de fin (Daniel, 30 dic 2026). En Mi plan y en el alta lo dice cada tarjeta.
 
 const MesDePrueba = ({ onElegir, className = '' }: { onElegir: () => void; className?: string }) => {
-  if (!pruebaVigente()) return null;
   return (
     <section aria-label="Mes de prueba" className={`rounded-[1.75rem] p-5 md:p-7 text-center ${className}`}
       style={{ background: 'linear-gradient(135deg,#FFFDF7 0%,#ECFDF5 55%,#D1FAE5 100%)', border: '2px solid #34D399', boxShadow: '0 30px 60px -30px rgba(6,95,70,.5)' }}>
@@ -17,7 +15,7 @@ const MesDePrueba = ({ onElegir, className = '' }: { onElegir: () => void; class
         style={{ background: '#065f46', color: '#ECFDF5', boxShadow: '0 12px 22px -8px rgba(6,95,70,.8)' }}>
         Empezar mi mes de prueba
       </button>
-      <p className="mt-2 text-xs" style={{ color: '#14532d' }}>IVA incluido. Solo si nunca has tenido un plan. Hasta el 31 de enero de 2027.</p>
+      <p className="mt-2 text-xs" style={{ color: '#14532d' }}>IVA incluido. Solo si nunca has tenido un plan.</p>
     </section>
   );
 };

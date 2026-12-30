@@ -43,7 +43,7 @@ Deno.serve(async (req) => {
 
   const yaTuvoPlan = !!suscripcion?.stripe_subscription_id;
   let prueba = false;
-  if (decision.tipo === 'checkout' && mesDePrueba({ ciclo: ciclo as Ciclo, ahora: new Date(), yaTuvoPlan, enZona: true })) {
+  if (decision.tipo === 'checkout' && mesDePrueba({ ciclo: ciclo as Ciclo, yaTuvoPlan, enZona: true })) {
     // Quien ya tuvo un plan de Apple tampoco lo estrena.
     const { count: conApple, error: eApple } = await db.from('apple_suscripciones').select('user_id', { count: 'exact', head: true }).eq('user_id', user.id);
     if (eApple) return respuesta(req, { error: 'no_disponible' }, 500);
