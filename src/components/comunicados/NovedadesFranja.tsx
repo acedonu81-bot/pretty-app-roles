@@ -66,7 +66,7 @@ export default function NovedadesFranja() {
             <Link key={n.id} to={`/novedades/${slugNovedad(n.titulo, n.id)}`}
               className="group rounded-2xl overflow-hidden flex flex-col transition-all hover:shadow-lg"
               style={{ background: '#fff', border: '1px solid rgba(212,175,55,0.3)' }}>
-              <div className="aspect-[16/9] w-full" style={{ background: '#FBF3DD' }}><Portada c={n} /></div>
+              <div className="aspect-[16/9] w-full overflow-hidden" style={{ background: '#FBF3DD' }}><Portada c={n} /></div>
               <div className="p-4 space-y-1.5 flex-1 flex flex-col">
                 <MetaComunicado c={n} />
                 <TituloComunicado className="text-base line-clamp-2 group-hover:underline underline-offset-2">{n.titulo}</TituloComunicado>
