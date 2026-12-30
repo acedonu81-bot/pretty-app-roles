@@ -1,0 +1,49 @@
+.iv .hero { display:grid;gap:34px;padding:26px 0 60px }
+.iv .hero h1 { font-size:clamp(40px,8vw,72px) }
+.iv .hero .p { font-size:18px;max-width:46ch;margin:18px 0 24px }
+.iv .fan { display:flex;justify-content:center;padding:14px 0 30px }
+.iv .fan .cov { width:min(46vw,235px);border-radius:16px;box-shadow:0 14px 34px #17130a40;margin:0 -7vw;flex:none }
+.iv .fan .cov:nth-child(1) { rotate:-8deg;translate:0 16px }
+.iv .fan .cov:nth-child(2) { z-index:2 }
+.iv .fan .cov:nth-child(3) { rotate:8deg;translate:0 16px }
+.iv .sec { padding:56px 0 }
+.iv .sec h2 { font-size:clamp(28px,5vw,44px);margin-bottom:26px }
+.iv .tpls { display:grid;grid-auto-flow:column;grid-auto-columns:min(62vw,212px);gap:16px;overflow-x:auto;padding:4px 20px 16px;margin:0 -20px;scroll-snap-type:x proximity }
+.iv .tpls>button { text-align:left;align-self:start;scroll-snap-align:center;padding:0 }
+.iv .tpls .cov { border-radius:12px }
+.iv .tpls b { display:block;margin-top:10px }
+.iv .does { display:grid;gap:0 40px }
+.iv .does div { padding:18px 0;border-top:1.5px solid #E9DDB5;display:flex;gap:14px }
+.iv .does svg { color:#8B6A00;margin-top:3px }
+.iv .band { background:#FFD84D }
+.iv .band .w { padding:48px 20px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center }
+.iv .price { white-space:nowrap;font:800 clamp(44px,4.4vw,56px)/1 Syne, sans-serif;letter-spacing:-.04em }
+.iv .hero>*, .iv .ed>*, .iv .pan>* { min-width:0 }
+.iv .ed { display:grid;gap:30px;padding-bottom:110px }
+.iv .ed h1 { font-size:32px;margin-bottom:20px }
+.iv .pick { display:flex;gap:10px;overflow-x:auto;padding:5px;margin:0 -5px 22px }
+.iv .pick button { width:88px;flex:none;padding:0;border-radius:10px;font-size:13px;font-weight:600 }
+.iv .pick .cov { border-radius:9px;margin-bottom:5px }
+.iv .pick .on .cov { box-shadow:0 0 0 2px #FFFDF7,0 0 0 5px #D4AF37 }
+.iv .phone { border-radius:34px;border:9px solid #17130A;overflow:hidden;background:#17130A;max-width:330px;margin:auto }
+.iv .phone .scroll { height:620px;overflow-y:auto;scrollbar-width:none;border-radius:25px }
+.iv .barra { position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1.5px solid #E9DDB5;padding:10px 16px;display:flex;gap:10px;z-index:20 }
+.iv .barra .btn { flex:1;padding:0 12px }
+.iv .ed .prev { display:none }
+.iv .ed.ver .prev { display:block }
+.iv .ed.ver .form { display:none }
+.iv .pick button span { display: block; }
+.iv .barra { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+.iv .ley { font-size: 14px; }
+.iv .ley a, .iv .chk a { text-decoration: underline; }
+@media (min-width: 900px) {
+  .iv .hero { grid-template-columns: 1.05fr 1fr; align-items: center; min-height: 620px; }
+  .iv .fan .cov { margin: 0 -34px; }
+  .iv .does { grid-template-columns: 1fr 1fr; }
+  .iv .tpls { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); gap: 34px 22px; overflow: visible; margin: 0; padding: 0; }
+  .iv .ed { grid-template-columns: 1fr 390px; gap: 60px; }
+  .iv .ed .prev, .iv .ed.ver .prev, .iv .ed.ver .form { display: block; }
+  .iv .prev > div { position: sticky; top: 20px; }
+  .iv .barra { position: static; border: 0; padding: 0; background: none; }
+  .iv .solo-m { display: none !important; }
+}

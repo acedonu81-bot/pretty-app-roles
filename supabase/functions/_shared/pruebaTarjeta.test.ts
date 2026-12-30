@@ -9,12 +9,12 @@ const sub = (o: object = {}, price = 'p_s') => ({
 });
 
 describe('mes de prueba: una tarjeta, una prueba', () => {
-  it('solo mira la tarjeta del mes de prueba de Profesional', () => {
+  it('solo mira la tarjeta de quien está en el mes de prueba, en los dos planes', () => {
     expect(huellaDePrueba(sub(), env)).toBe('huella1');
     expect(huellaDePrueba(sub({ status: 'active' }), env)).toBeNull();
     expect(huellaDePrueba(sub({ status: 'canceled' }), env)).toBeNull();
-    // La oferta de Premium también está en 'trialing', pero ha pagado 6,99 €.
-    expect(huellaDePrueba(sub({}, 'p_b'), env)).toBeNull();
+    expect(huellaDePrueba(sub({}, 'p_b'), env)).toBe('huella1');
+    expect(huellaDePrueba(sub({}, 'otro'), env)).toBeNull();
     expect(huellaDePrueba(sub({ default_payment_method: null }), env)).toBeNull();
   });
 });

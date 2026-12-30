@@ -18,7 +18,7 @@ export default function Comunidad() {
         <Link to="/auth" className="text-xs font-extrabold rounded-full px-4 py-2" style={{ background: '#D4AF37', color: '#111' }}>Entrar</Link>
       </nav>
       <main className="max-w-6xl mx-auto px-3 sm:px-4 pb-28">
-        <h1 className="font-display text-3xl sm:text-4xl font-black text-center mt-2" style={{ color: '#111' }}>Comunidad</h1>
+        <h1 className="font-display text-3xl sm:text-4xl font-black text-center mt-2" style={{ color: '#111' }}>Comunidad <span style={{ background: 'linear-gradient(transparent 62%, #F5D76E 0)' }}>XPEAK</span></h1>
         <p className="text-center text-sm mt-1 mb-5" style={{ color: '#4b5563' }}>Trabajos, colaboraciones, equipo y eventos de la gente del sector.</p>
         <ComunidadTablon />
       </main>

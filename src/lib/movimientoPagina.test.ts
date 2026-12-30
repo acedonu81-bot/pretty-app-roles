@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, it, expect } from 'vitest';
 import { bloqueApunte, ctaDe, esNuevaHoy, filtrar, oficiosDeFilas, textoPlazas, textoSi, type Apunte, type FilaPagina } from './movimientoPagina';
 

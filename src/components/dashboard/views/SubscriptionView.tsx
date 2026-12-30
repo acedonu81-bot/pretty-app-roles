@@ -4,9 +4,7 @@ import { useMiPlan } from '@/hooks/useMiPlan';
 import { useNavigate } from 'react-router-dom';
 import TarjetaReferidos from '@/components/dashboard/TarjetaReferidos';
 import AvisoBlackFriday from '@/components/AvisoBlackFriday';
-import OfertaPremium from '@/components/OfertaPremium';
-import { restanteOferta } from '@/lib/ofertaPremium';
-import { tocaPrueba, fechaPrimerCobro } from '@/lib/pruebaProfesional';
+import { tocaPrueba, fechaPrimerCobro } from '@/lib/mesDePrueba';
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { CheckCircle, Clock, Lock, Minus } from 'lucide-react';
 import { useProfile } from '@/hooks/useProfile';
@@ -170,10 +168,10 @@ const SubscriptionView = () => {
       .then(({ data }: { data: { fundador_hasta: string | null }[] | null }) => setGratisHasta(data?.[0]?.fundador_hasta ?? null));
   }, [esFundador, tier, profileId]);
   const fundadorVigente = !!gratisHasta && new Date(gratisHasta) > new Date();
-  // Oferta de Premium: misma condición que aplica crear-checkout al cobrar.
-  const ofertaActiva = venta && !yaTuvoPlan && !!restanteOferta();
-  // Mes de prueba de Profesional en las zonas de pago (29 dic 2026); lo decide crear-checkout.
-  const conPrueba = venta && susLeida && sinPagar && !esFundador && tocaPrueba(todos, zone, yaTuvoPlan);
+  // Mes de prueba en las zonas de pago (30 dic 2026); lo decide crear-checkout. El fundador ya
+  // tiene Profesional: para él, solo en Premium.
+  const tocaMes = venta && susLeida && sinPagar && tocaPrueba(todos, zone, yaTuvoPlan);
+  const conPrueba = (p: PlanPago) => tocaMes && !(esFundador && p === 'starter');
   // Quien no tiene plan y puede comprar viene a elegir uno: el título lo dice y las tarjetas van primero (18 dic 2026).
   const titulo = !sinPagar ? (NOMBRE[tier] ?? 'Premium') : esBase ? (venta ? 'Elige tu plan' : 'Nivel base') : 'Profesional';
 
@@ -224,7 +222,7 @@ const SubscriptionView = () => {
     bloqueo.current = true;
     setAbriendo(p);
     void logEvent('cta_click', '/dashboard', `mi_plan elegir plan=${p} ciclo=${c}`);
-    try { await iniciarPago(p, c, conPrueba && p === 'starter' && c === 'mensual'); } finally { bloqueo.current = false; setAbriendo(null); }
+    try { await iniciarPago(p, c, conPrueba(p) && c === 'mensual'); } finally { bloqueo.current = false; setAbriendo(null); }
   };
 
   // La tarjeta ya se usó en otra cuenta: la prueba se cancela sin cobrar (stripe-webhook).
@@ -311,9 +309,6 @@ const SubscriptionView = () => {
           ) : (
             <AvisoBlackFriday className="max-w-3xl mx-auto mb-6" />
           )}
-          {ofertaActiva && (
-            <OfertaPremium fundador={esFundador} className="max-w-3xl mx-auto mb-8" abriendo={abriendo === 'business'} onElegir={() => elegir('business', 'mensual')} />
-          )}
           <div className="flex justify-center mb-8">
             <div className="inline-flex items-center gap-3 rounded-full pl-5 pr-2 py-2"
               style={{ background: '#FFFDF7', boxShadow: '0 2px 10px -3px rgba(90,66,0,.35)', border: '1px solid rgba(212,175,55,.45)' }}>
@@ -377,12 +372,12 @@ const SubscriptionView = () => {
                       <button type="button" disabled={!!abriendo} onClick={() => elegir(p)}
                         className="mt-1 rounded-full py-3 font-bold transition-all duration-150 hover:brightness-110 active:translate-y-px disabled:opacity-60"
                         style={t.boton}>
-                        {abriendo === p ? 'Abriendo el pago…' : conPrueba && p === 'starter' && !anual ? 'Empezar mi mes de prueba' : `Elegir ${NOMBRE[p]}`}
+                        {abriendo === p ? 'Abriendo el pago…' : conPrueba(p) && !anual ? 'Empezar mi mes de prueba' : `Elegir ${NOMBRE[p]}`}
                       </button>
                     )}
                   </>}>
                   <p className="text-xs" style={{ color: '#6b6454' }}>
-                    IVA incluido · {!anual ? (p === 'business' && ofertaActiva ? 'Hoy 6,99 € por tus 2 primeros meses; después 14,99 € al mes' : p === 'starter' && conPrueba ? `Un mes de prueba: hoy pagas 0 €; el ${fechaPrimerCobro()} empieza la cuota de 6,99 € al mes. Si cancelas antes, no se cobra nada` : 'Facturación mensual')
+                    IVA incluido · {!anual ? (conPrueba(p) ? `Un mes de prueba: hoy pagas 0 €; el ${fechaPrimerCobro()} empieza la cuota de ${euros(plan.monthlyPrice)} al mes. Si cancelas antes, no se cobra nada` : 'Facturación mensual')
                       : bf ? `${euros(PRECIOS_BLACK_FRIDAY[p])} el primer año con el 35 % de Black Friday. Después, ${euros(PRECIOS_ANUALES[p])} al año`
                       : `${euros(PRECIOS_ANUALES[p])} al año: ahorras 2 meses (${euros(ahorroAnual(p))})`}
                   </p>

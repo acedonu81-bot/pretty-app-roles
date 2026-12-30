@@ -154,7 +154,9 @@ function resolveProfilesForDirectorio(allProfiles, dbRole) {
 }
 
 // Routes que nunca deben prerenderizarse con contenido (app privada / auth)
-const SKIP = new Set(['/auth', '/dashboard', '/admin-beta', '/baja-emails', '/solicitud-confirmada', '/pedir', '/acceso', '/responder', '/valorar', '/confirmar-evento', '/acuerdo-cerrado', '/eliminar-cuenta']);
+const SKIP = new Set(['/auth', '/dashboard', '/admin-beta', '/baja-emails', '/solicitud-confirmada', '/pedir', '/acceso', '/responder', '/valorar', '/confirmar-evento', '/acuerdo-cerrado', '/eliminar-cuenta', '/invitaciones/crear', '/invitaciones/ultimo-paso']);
+// Invitaciones de pago: sin el interruptor no existen (src/invitaciones/activo.ts).
+if (process.env.VITE_INVITACIONES !== '1') { SKIP.add('/invitaciones'); SKIP.add('/condiciones-invitaciones'); }
 
 // name → archivo de página, desde los lazy imports de App.tsx
 const componentFiles = new Map();
@@ -530,6 +532,18 @@ for (const { routePath, file, routePattern, roleSlug: occRoleSlug } of routes) {
           .replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
         doc = doc.replace('</head>', () => `<script type="application/ld+json">${ld}</script>\n</head>`);
       }
+    }
+    // Los estilos de las invitaciones van en su propio trozo: sin enlazarlos aquí, la página ya
+    // escrita se ve descolocada hasta que arranca el JavaScript (29 dic 2026).
+    const ESTILOS = { '/invitaciones': ['comun', 'venta', 'Portada'], '/condiciones-invitaciones': ['comun'] }[routePath];
+    if (ESTILOS) {
+      const css = fs.readdirSync(path.join(DIST, 'assets'));
+      const enlaces = ESTILOS.map(n => {
+        const a = css.find(x => x.startsWith(`${n}-`) && x.endsWith('.css'));
+        if (!a) throw new Error(`Falta el estilo ${n} para ${routePath}`);
+        return `<link rel="stylesheet" crossorigin href="/assets/${a}">`;
+      });
+      doc = doc.replace('</head>', () => `${enlaces.join('\n')}\n</head>`);
     }
     fs.writeFileSync(htmlFile, doc);
     ok++;

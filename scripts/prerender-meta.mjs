@@ -755,6 +755,24 @@ const ROUTES = [
     ogDesc: 'Condiciones de los planes de pago de XPEAK.',
     ogType: 'website',
   },
+  // Invitaciones de pago: solo con el interruptor encendido (src/invitaciones/activo.ts).
+  ...(process.env.VITE_INVITACIONES === '1' ? [{
+    path: '/invitaciones',
+    noindex: process.env.VITE_INVITACIONES_ANUNCIADAS !== '1',
+    title: 'Invitaciones digitales con confirmación por WhatsApp | XPEAK',
+    desc: 'Crea la invitación de tu cumpleaños o fiesta, mándala por WhatsApp y mira quién viene. Once diseños animados, sin apps ni registros. ' + (process.env.VITE_INVITACIONES_COBRAR === '1' ? '9,99 € por evento.' : 'Gratis.'),
+    ogTitle: 'Tu fiesta empieza en la invitación',
+    ogDesc: 'Elige un diseño, mándalo por WhatsApp y mira quién viene.',
+    ogType: 'website',
+  }, {
+    path: '/condiciones-invitaciones',
+    noindex: true,
+    title: 'Condiciones de las invitaciones | XPEAK',
+    desc: 'Condiciones de las invitaciones digitales de XPEAK: qué incluyen, cuánto duran y qué pasa con los datos de los invitados.',
+    ogTitle: 'Condiciones de las invitaciones | XPEAK',
+    ogDesc: 'Condiciones de las invitaciones de XPEAK.',
+    ogType: 'website',
+  }] : []),
 
   // ── Local SEO — /dj-madrid, /camareros-barcelona, etc. ────────────────────
   // DJs por ciudad

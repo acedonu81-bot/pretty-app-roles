@@ -1,0 +1,6 @@
+node_modules/
+datos/
+postgrest*
+correos/
+capturas/
+local.log

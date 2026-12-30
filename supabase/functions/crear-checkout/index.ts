@@ -1,7 +1,7 @@
 // Abre el pago de Stripe para un plan, o el portal si ya tiene uno vivo.
 import Stripe from 'npm:stripe@17';
 import { decidirCheckout } from '../_shared/decidirCheckout.ts';
-import { priceIdDe, cuponDe, extrasCheckout, esProfesional, ofertaPremium, extrasOfertaPremium, pruebaProfesional, tieneOficioDePago, DIAS_PRUEBA_PROFESIONAL, MENSAJE_PRUEBA_PROFESIONAL, type PlanPago, type Ciclo } from '../_shared/stripePlanes.ts';
+import { priceIdDe, cuponDe, extrasCheckout, esProfesional, mesDePrueba, tieneOficioDePago, DIAS_PRUEBA, mensajePrueba, type PlanPago, type Ciclo } from '../_shared/stripePlanes.ts';
 import { admin, respuesta, usuarioDe, cabeceras, URL_WEB, webDe, vueltaMiPlan } from '../_shared/cobrosHttp.ts';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? '');
@@ -43,7 +43,7 @@ Deno.serve(async (req) => {
 
   const yaTuvoPlan = !!suscripcion?.stripe_subscription_id;
   let prueba = false;
-  if (decision.tipo === 'checkout' && pruebaProfesional({ plan: plan as PlanPago, ciclo: ciclo as Ciclo, ahora: new Date(), yaTuvoPlan, enZona: true })) {
+  if (decision.tipo === 'checkout' && mesDePrueba({ ciclo: ciclo as Ciclo, ahora: new Date(), yaTuvoPlan, enZona: true })) {
     // Quien ya tuvo un plan de Apple tampoco lo estrena.
     const { count: conApple, error: eApple } = await db.from('apple_suscripciones').select('user_id', { count: 'exact', head: true }).eq('user_id', user.id);
     if (eApple) return respuesta(req, { error: 'no_disponible' }, 500);
@@ -78,8 +78,6 @@ Deno.serve(async (req) => {
 
     const env = Deno.env.toObject();
     const cupon = cuponDe(plan as PlanPago, ciclo as Ciclo, new Date(), env, !!suscripcion?.stripe_subscription_id);
-    const oferta = ofertaPremium({ plan: plan as PlanPago, ciclo: ciclo as Ciclo, ahora: new Date(), yaTuvoPlan: !!suscripcion?.stripe_subscription_id })
-      ? extrasOfertaPremium(env.STRIPE_TAX_RATE_IVA) : null;
     const sesion = await stripe.checkout.sessions.create({
       mode: 'subscription',
       // Solo tarjeta (18 nov 2026): condiciones y cobros recurrentes probados con tarjeta;
@@ -89,17 +87,16 @@ Deno.serve(async (req) => {
       payment_method_collection: 'always',
       customer,
       client_reference_id: user.id,
-      subscription_data: { metadata: { user_id: user.id }, ...(oferta ? { trial_period_days: oferta.trial_period_days } : prueba ? { trial_period_days: DIAS_PRUEBA_PROFESIONAL } : {}) },
+      subscription_data: { metadata: { user_id: user.id }, ...(prueba ? { trial_period_days: DIAS_PRUEBA } : {}) },
       line_items: [
         { price: priceIdDe(plan as PlanPago, ciclo as Ciclo, env), quantity: 1, tax_rates: [env.STRIPE_TAX_RATE_IVA] },
-        ...(oferta ? [oferta.linea] : []),
       ],
       ...(cupon ? { discounts: [{ coupon: cupon }] } : {}),
       ...extrasCheckout(ciclo as Ciclo),
       locale: 'es',
       consent_collection: { terms_of_service: 'required' },
       custom_text: {
-        ...(oferta ? { submit: { message: oferta.mensaje } } : prueba ? { submit: { message: MENSAJE_PRUEBA_PROFESIONAL } } : {}),
+        ...(prueba ? { submit: { message: mensajePrueba(plan as PlanPago) } } : {}),
         terms_of_service_acceptance: {
           message: `Acepto las [condiciones de suscripción](${URL_WEB}/condiciones-suscripcion) y pido que el servicio empiece ya. Sé que, una vez prestado por completo, pierdo el derecho de desistimiento de 14 días.`,
         },

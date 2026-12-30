@@ -23,8 +23,10 @@ import InstallAppBar from "./components/InstallAppBar";
 import AppErrorBoundary from "./components/AppErrorBoundary";
 import EventCartWidget from "./components/EventCartWidget";
 import { logPageView, logPwaInstalled, logPwaSessionIfStandalone } from "@/lib/track";
+import { medirTiempoBlog } from "@/lib/tiempoBlog";
 import { NativeRootRedirect, useNativeGuardedPath } from "./lib/nativeEntry";
 import { isNative } from "./lib/capacitor";
+import { invitacionesActivas } from "./invitaciones/activo";
 import { ventanaActiva } from "./config/ventanasPrueba";
 
 // Code-split heavy routes — loaded on demand
@@ -42,6 +44,10 @@ const AutorDaniel = lazy(() => import("./pages/AutorDaniel"));
 const Soporte = lazy(() => import("./pages/Soporte"));
 const AvisoLegal = lazy(() => import("./pages/AvisoLegal"));
 const CondicionesSuscripcion = lazy(() => import("./pages/CondicionesSuscripcion"));
+const Invitaciones = lazy(() => import("./pages/Invitaciones"));
+const InvitacionesCrear = lazy(() => import("./pages/InvitacionesCrear"));
+const InvitacionesPago = lazy(() => import("./pages/InvitacionesPago"));
+const CondicionesInvitaciones = lazy(() => import("./pages/CondicionesInvitaciones"));
 const CityLanding = lazy(() => import("./pages/CityLanding"));
 const OccasionLanding = lazy(() => import("./pages/OccasionLanding"));
 const DjOcasionBarcelona = lazy(() => import("./pages/DjOcasionBarcelona"));
@@ -453,6 +459,7 @@ const RastreadorDeRutas = () => {
   useEffect(() => {
     logPageView(location.pathname, location.search);
   }, [location.pathname, location.search]);
+  useEffect(() => medirTiempoBlog(location.pathname), [location.pathname]);
   // PageView de Meta en cada cambio de ruta (SPA). El de la carga inicial ya
   // lo manda index.html al iniciar el píxel, así que el primero se salta.
   const primeraRuta = useRef(true);
@@ -524,6 +531,16 @@ const App = () => (
             <Route path="/pedir" element={<Pedir />} />
             <Route path="/aviso-legal" element={<AvisoLegal />} />
             <Route path="/condiciones-suscripcion" element={<CondicionesSuscripcion />} />
+            {/* Invitaciones de pago: solo con VITE_INVITACIONES=1. El panel y la invitación
+                del invitado van en su propia entrada (invitacion.html), sin rastreadores. */}
+            {invitacionesActivas() && (
+              <>
+            <Route path="/invitaciones" element={<Invitaciones />} />
+            <Route path="/invitaciones/crear" element={<InvitacionesCrear />} />
+            <Route path="/invitaciones/ultimo-paso" element={<InvitacionesPago />} />
+            <Route path="/condiciones-invitaciones" element={<CondicionesInvitaciones />} />
+              </>
+            )}
             {/* Category landings */}
             {!isNative && (
               <>

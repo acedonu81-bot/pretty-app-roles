@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, it, expect } from 'vitest';
 import { fijarDestacadosDj, ALVANY_ID, LUCERAL_ID, DESTACADOS_DJ } from './podio';
 import { GANADOR_CONCURSO_ID } from './concursoMadrid';

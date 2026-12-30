@@ -123,3 +123,22 @@ export const tituloPorDefecto = (url: string, numero: number): string => {
 /** Una ficha sin nada relleno no se pinta: el set se ve como hasta ahora. */
 export const fichaTieneContenido = (f: SetFicha | null | undefined): f is SetFicha =>
   !!f && !!(f.titulo || f.portada_url || f.fondo_url || f.etiquetas.length || f.bpm || f.mood || f.tracklist.length);
+
+/** El tema que suena en ese segundo. Null antes del primero o si no está identificado ("ID"). */
+export const temaSonando = (temas: TemaTracklist[], segundo: number): TemaTracklist | null => {
+  let actual: TemaTracklist | null = null;
+  for (const tema of temas) {
+    if (tema.t > segundo) break;
+    actual = tema;
+  }
+  return actual && !/^id$/i.test(actual.tema) ? actual : null;
+};
+
+/** Búsqueda del tema en cada tienda. Sin afiliación (30 dic 2026): da céntimos y aún no hay listas. */
+export const enlacesTienda = (tema: TemaTracklist) => {
+  const q = encodeURIComponent(`${tema.artista} ${tema.tema}`);
+  return [
+    { tienda: 'Apple Music', url: `https://music.apple.com/es/search?term=${q}` },
+    { tienda: 'Beatport', url: `https://www.beatport.com/search?q=${q}` },
+  ];
+};

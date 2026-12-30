@@ -27,7 +27,7 @@ TMP="$(mktemp -d)/xpeak-deploy"
 mkdir -p "$TMP"
 git archive HEAD | tar -x -C "$TMP"
 LOG="$TMP.log"
-trap 'rm -rf "$TMP" "$LOG"' EXIT
+trap 'rm -rf "$TMP" "$LOG" "$LOG.tipos"' EXIT
 cp .env "$TMP/"
 [ -f .env.production ] && cp .env.production "$TMP/"
 cp -R .vercel "$TMP/"
@@ -39,14 +39,19 @@ node scripts/fechas-commit.mjs "$TMP/fechas-commit.json"
 # reinstalar y se quita antes de subir. Si algo falla, no se despliega
 # (28 oct 2026, tras Codex rompiendo producción el 23 sep).
 ln -s "$ROOT/node_modules" "$TMP/node_modules"
-echo "🧪 Tests de $SHA..."
+echo "🧪 Tests y tipos de $SHA..."
+# Los tipos van a la vez que los tests: tardan ~30 s y usan un solo núcleo (30 dic 2026).
+(cd "$TMP" && node scripts/check-types.mjs) > "$LOG.tipos" 2>&1 &
+TIPOS=$!
 if ! (cd "$TMP" && npx vitest run > "$LOG" 2>&1); then
+  wait "$TIPOS" || true
   tail -40 "$LOG"
   echo "❌ Fallan tests, NO se despliega $SHA"
   exit 1
 fi
 echo "   ↳ $(grep -E 'Tests +[0-9]' "$LOG" | tail -1 | sed 's/^ *//')"
-(cd "$TMP" && node scripts/check-types.mjs) || { echo "❌ Más errores de tipos que el listón, NO se despliega $SHA"; exit 1; }
+wait "$TIPOS" || { cat "$LOG.tipos"; echo "❌ Más errores de tipos que el listón, NO se despliega $SHA"; exit 1; }
+tail -1 "$LOG.tipos"
 rm "$TMP/node_modules"
 
 cd "$TMP"

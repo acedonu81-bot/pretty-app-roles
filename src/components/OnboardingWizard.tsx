@@ -17,8 +17,7 @@ import { logAsistente, resumenAsistente } from '@/lib/asistenteAlta';
 import { normalizarInstagram, esUsuarioInstagram } from '@/lib/instagramUsuario';
 import { ciudadInicial, ciudadReal } from '@/lib/ciudadAsistente';
 import { cobrosActivos, iniciarPago, leerMiSuscripcion } from '@/lib/pagos';
-import { restanteOferta } from '@/lib/ofertaPremium';
-import { tocaPrueba, fechaPrimerCobro } from '@/lib/pruebaProfesional';
+import { tocaPrueba, fechaPrimerCobro } from '@/lib/mesDePrueba';
 import { altaEntraPagando, telefonoValido, zonaDePago } from '@/lib/altaDePago';
 import { listaVentajas, oficiosDe, NOMBRE_PLAN, type Plan } from '@/lib/ventajasPlan';
 import { esBlackFriday } from '@/lib/subscriptions';
@@ -550,7 +549,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
     if (entraPagando && cobrosActivos()) {
       track('plan_base_alta_madrid', { paso: 'ir_a_pago', plan: planElegido, ciudad: zonaDePago(effectiveCity) ?? '' });
       // Sin marcarlo como hecho: si no paga, al volver sigue en esta pantalla (22 dic 2026).
-      await iniciarPago(planElegido, 'mensual', conPrueba && planElegido === 'starter');
+      await iniciarPago(planElegido, 'mensual', conPrueba);
       return;
     }
     if (markDone()) return;
@@ -902,14 +901,9 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                                 <span className="text-sm font-black" style={{ color: '#111' }}>{NOMBRE_PLAN[plan]}</span>
                                 <span className="text-sm font-black" style={{ color: '#111' }}>{precio} €<span className="text-xs font-semibold" style={{ color: '#555' }}>/mes</span></span>
                               </div>
-                              {plan === 'starter' && conPrueba && (
+                              {conPrueba && (
                                 <p className="mb-1.5 rounded-lg px-2 py-1 text-xs font-bold" style={{ background: '#D1FAE5', color: '#065f46' }}>
-                                  Un mes de prueba. Hoy pagas 0 €; el {fechaPrimerCobro()} empieza la cuota de 6,99 €/mes. Si cancelas antes, no se cobra nada.
-                                </p>
-                              )}
-                              {plan === 'business' && restanteOferta() && (
-                                <p className="mb-1.5 rounded-lg px-2 py-1 text-xs font-bold" style={{ background: '#DBEAFE', color: '#1e3a8a' }}>
-                                  Tus 2 primeros meses por 6,99 €. Después 14,99 €/mes. Hasta el 31 de enero.
+                                  Un mes de prueba. Hoy pagas 0 €; el {fechaPrimerCobro()} empieza la cuota de {precio} €/mes. Si cancelas antes, no se cobra nada.
                                 </p>
                               )}
                               <ul className="space-y-1">
@@ -1106,7 +1100,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                   color: canContinue ? '#000' : '#666',
                   cursor: canContinue ? 'pointer' : 'not-allowed',
                 }}>
-                {savingQuick ? 'Guardando...' : (canContinue && entraPagando && cobrosActivos() ? (conPrueba && planElegido === 'starter' ? 'Guardar y empezar mi mes de prueba' : `Guardar y pagar ${NOMBRE_PLAN[planElegido]}`) : missingLabel)} <ChevronRight size={15} />
+                {savingQuick ? 'Guardando...' : (canContinue && entraPagando && cobrosActivos() ? (conPrueba ? 'Guardar y empezar mi mes de prueba' : `Guardar y pagar ${NOMBRE_PLAN[planElegido]}`) : missingLabel)} <ChevronRight size={15} />
               </button>
             );
           })()}
@@ -1124,7 +1118,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
           {step === 1 && selectedRole !== 'empresario' && cobrosActivos() && (
             <p className="text-center text-xs leading-snug mt-2" style={{ color: '#4b5563' }}>
               {/* Nivel base sin ofertas ni respuestas a clientes (2 dic 2026). */}
-              {entraPagando ? `En ${zonaDePago(effectiveCity)}, DJs y discos móviles entran con un plan. Al guardar te llevamos al pago seguro de Stripe${conPrueba && planElegido === 'starter' ? ' para poner tu tarjeta: hoy no se cobra nada' : ''}; cancelas cuando quieras.` : 'Empiezas con el nivel base: perfil y 6 fotos. No pagas nada ahora; para apuntarte a ofertas y contestar a clientes necesitas un plan (Profesional, desde 6,99 €/mes).'}{' '}
+              {entraPagando ? `En ${zonaDePago(effectiveCity)}, DJs y discos móviles entran con un plan. Al guardar te llevamos al pago seguro de Stripe${conPrueba ? ' para poner tu tarjeta: hoy no se cobra nada' : ''}; cancelas cuando quieras.` : 'Empiezas con el nivel base: perfil y 6 fotos. No pagas nada ahora; para apuntarte a ofertas y contestar a clientes necesitas un plan (Profesional, desde 6,99 €/mes).'}{' '}
               {esBlackFriday() && !isNative && <strong>Black Friday hasta el 30 nov: 35 % menos el primer año del plan anual.{' '}</strong>}
               {!entraPagando && (
                 <a href="/precios" target="_blank" rel="noopener noreferrer" className="font-bold underline"

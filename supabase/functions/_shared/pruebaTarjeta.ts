@@ -2,10 +2,10 @@
 import { planDesdePriceId } from './stripePlanes.ts';
 import { huellaTarjeta } from './procesarEventoStripe.ts';
 
-/** Huella que hay que comprobar: solo si la suscripción está en el mes de prueba de Profesional. */
+/** Huella que hay que comprobar: solo si la suscripción está en el mes de prueba. */
 export function huellaDePrueba(s: any, env: Record<string, string | undefined>): string | null {
   if (s?.status !== 'trialing') return null;
-  if (planDesdePriceId(s.items?.data?.[0]?.price?.id ?? '', env)?.plan !== 'starter') return null;
+  if (!planDesdePriceId(s.items?.data?.[0]?.price?.id ?? '', env)) return null;
   return huellaTarjeta(s);
 }
 

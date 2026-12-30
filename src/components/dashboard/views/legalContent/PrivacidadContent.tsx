@@ -53,6 +53,7 @@ export function PrivacidadContent() {
           <Item t="Ubicación">aproximada, para enseñarte eventos y profesionales cerca.</Item>
           <Item t="Asistentes">si usas el asistente de voz, lo que le cuentas; si usas el chat de soporte, tus preguntas.</Item>
           <Item t="ChatGPT, Claude y otros asistentes de IA">si nos pides un profesional desde uno, los mismos datos que en el formulario, después de que los confirmes allí. De lo que el asistente busca en XPEAK guardamos el oficio, la ciudad, el presupuesto y los datos del evento, sin tu nombre, tu correo ni tu mensaje, para saber qué se pide.</Item>
+          <Item t="Invitaciones digitales">si creas una: tu correo y lo que pongas en ella (nombre de quien celebra, edad si quieres, fecha, hora, lugar y mensaje). De cada invitado que responde: su nombre, si va y cuántos acompañantes lleva, con un identificador cifrado de su navegador para que pueda cambiar la respuesta. No hace falta tener cuenta.</Item>
           <Item t="Navegación">datos técnicos de conexión y, si lo aceptas en el banner de cookies, datos de analítica y publicidad.</Item>
           <Item t="Concurso DJ XPEAK Madrid">solo si te inscribes: tu sesión, tu nombre de DJ y tu foto, y al ganador un documento de residencia y una dirección de envío.</Item>
           <PrivacidadDatosPago />
@@ -68,6 +69,7 @@ export function PrivacidadContent() {
           <Item t="Seguridad y normas">evitar bots, spam y abusos, y revisar de forma automática las fotos del perfil y del portfolio. Base: interés legítimo (art. 6.1.f). Si una revisión automática te afecta, puedes pedir que la mire una persona.</Item>
           <Item t="Mejorar la web y medir campañas">solo si aceptas la analítica o el marketing en el banner de cookies (art. 6.1.a).</Item>
           <Item t="Concurso DJ">gestionarlo y entregar el premio. Base: las bases del concurso que aceptas al inscribirte.</Item>
+          <Item t="Invitaciones digitales">publicar tu invitación, mandarte el acceso a tu panel y enseñarte quién va. Base: el contrato, para quien la crea, y el interés legítimo de que quien organiza sepa quién va, para los invitados. No usamos estos datos para publicidad ni escribimos a los invitados. Para evitar abusos contamos los intentos con un resumen cifrado de la IP y del correo que se borra a diario.</Item>
           <Item t="Cumplir la ley">atender requerimientos de las autoridades (art. 6.1.c).</Item>
           <PrivacidadFinalidadPago />
         </ul>
@@ -85,13 +87,14 @@ export function PrivacidadContent() {
 
       <section>
         <h2 className={h2} style={oro}>6. Menores</h2>
-        <p>Para tener perfil profesional hay que ser mayor de 18 años. Los menores de 14 no pueden registrarse; quien pida un servicio para un cumpleaños infantil lo hace como adulto. Si subes fotos o vídeos en los que aparecen menores (por ejemplo, de un cumpleaños que has animado), necesitas el permiso de sus padres o tutores, o el del propio menor si tiene más de 14 años (arts. 7 y 92 LOPDGDD). Si nos avisan de que falta ese permiso, retiramos el contenido.</p>
+        <p>Para tener perfil profesional hay que ser mayor de 18 años. Los menores de 14 no pueden registrarse; quien pida un servicio para un cumpleaños infantil lo hace como adulto. Si haces una invitación digital para la fiesta de un menor, pon solo su nombre de pila. Si subes fotos o vídeos en los que aparecen menores (por ejemplo, de un cumpleaños que has animado), necesitas el permiso de sus padres o tutores, o el del propio menor si tiene más de 14 años (arts. 7 y 92 LOPDGDD). Si nos avisan de que falta ese permiso, retiramos el contenido.</p>
       </section>
 
       <section>
         <h2 className={h2} style={oro}>7. Quién más tiene acceso a tus datos</h2>
         <ul className="list-disc list-inside space-y-1" style={fuerte}>
           <Item t="Otros usuarios">tu perfil profesional es público en el directorio. Los mensajes solo los ven las personas de esa conversación.</Item>
+          <Item t="Invitaciones digitales">quien tenga el enlace puede ver la invitación, con su lugar y su hora. La lista de invitados solo la ve quien la organiza.</Item>
           <Item t="Supabase (base de datos)">servidores en la Unión Europea (Irlanda), con cláusulas contractuales tipo de la Comisión Europea (art. 46.2.c RGPD).</Item>
           <Item t="Vercel Inc. (alojamiento web)">datos técnicos de conexión (IP, navegador). EE. UU., con el Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo.</Item>
           <Item t="Hostinger International Ltd. (correo)">envío de los correos de la plataforma, desde la Unión Europea.</Item>
@@ -113,7 +116,7 @@ export function PrivacidadContent() {
 
       <section>
         <h2 className={h2} style={oro}>8. Cuánto tiempo los guardamos</h2>
-        <p>Mientras tengas la cuenta. Si la eliminas desde <em>Ajustes → Eliminar cuenta</em>, se borran tu perfil, tus conversaciones y mensajes, tus contratos y tus valoraciones. Los datos del asistente de voz se borran a los 30 días. El registro de búsquedas hechas desde asistentes de IA, a los 12 meses. Los del concurso, al terminar; los del ganador, al entregar el premio. Lo que la ley obligue a guardar se guarda bloqueado el tiempo que marque.<PrivacidadConservacionPago /></p>
+        <p>Mientras tengas la cuenta. Si la eliminas desde <em>Ajustes → Eliminar cuenta</em>, se borran tu perfil, tus conversaciones y mensajes, tus contratos y tus valoraciones. Los datos del asistente de voz se borran a los 30 días. El registro de búsquedas hechas desde asistentes de IA, a los 12 meses. Las invitaciones digitales y sus listas de invitados, 30 días después de la fiesta, o antes si las borra quien las creó desde su panel. Los del concurso, al terminar; los del ganador, al entregar el premio. Lo que la ley obligue a guardar se guarda bloqueado el tiempo que marque.<PrivacidadConservacionPago /></p>
       </section>
 
       <section>
@@ -129,7 +132,7 @@ export function PrivacidadContent() {
           <Item t="Oponerte (art. 21)">a lo que hacemos por interés legítimo, y siempre a la publicidad.</Item>
           <Item t="Retirar tu consentimiento">cuando quieras: cookies desde el banner, push y WhatsApp desde los ajustes de avisos. Lo hecho antes sigue siendo válido.</Item>
         </ul>
-        <p className="mt-3" style={fuerte}>Escribe a <span style={oro}>info@xpeak.site</span> desde el correo de tu cuenta. Solo te pediremos un documento de identidad si tenemos dudas razonables de que eres tú. Contestamos en un mes como máximo (art. 12.3 RGPD).</p>
+        <p className="mt-3" style={fuerte}>Escribe a <span style={oro}>info@xpeak.site</span> desde el correo de tu cuenta. Si has respondido a una invitación digital, dinos cuál es y lo buscamos, o pide a quien la organiza que te quite de la lista. Solo te pediremos un documento de identidad si tenemos dudas razonables de que eres tú. Contestamos en un mes como máximo (art. 12.3 RGPD).</p>
       </section>
 
       <section>

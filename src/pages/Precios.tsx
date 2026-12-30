@@ -5,8 +5,7 @@ import { cobrosActivos } from '@/lib/pagos';
 import { listaVentajas, ventajasAnual } from '@/lib/ventajasPlan';
 import { subscriptionPlans, PRECIOS_ANUALES } from '@/lib/subscriptions';
 import AvisoBlackFriday from '@/components/AvisoBlackFriday';
-import OfertaPremium from '@/components/OfertaPremium';
-import { pruebaVigente } from '@/lib/pruebaProfesional';
+import MesDePrueba from '@/components/MesDePrueba';
 import { TablaComparativaPlanes, NotasPlanes } from '@/components/NotasPlanes';
 
 type PlanPublico = {
@@ -248,12 +247,7 @@ export default function Precios() {
           </div>
 
           {LANZADO && <AvisoBlackFriday className="max-w-3xl mx-auto mb-8" />}
-          {LANZADO && <OfertaPremium className="max-w-3xl mx-auto mb-8" onElegir={() => window.location.assign('/auth?mode=register&role=profesional')} />}
-          {LANZADO && pruebaVigente() && (
-            <p className="max-w-3xl mx-auto mb-8 text-sm text-center" style={{ color: '#374151' }}>
-              <strong style={{ color: '#065f46' }}>¿DJ o disco móvil en Madrid, Barcelona o Andalucía?</strong> Tu primer mes de Profesional es de prueba: hoy pagas 0 € y a los 30 días empieza la cuota de 6,99 € al mes. Solo si nunca has tenido un plan, hasta el 31 de enero de 2027.
-            </p>
-          )}
+          {LANZADO && <MesDePrueba className="max-w-3xl mx-auto mb-8" onElegir={() => window.location.assign('/auth?mode=register&role=profesional')} />}
           {LANZADO ? (
             <>
               <PlanesNuevos planes={PLANES} />

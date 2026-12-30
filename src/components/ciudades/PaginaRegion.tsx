@@ -21,6 +21,7 @@ export const TEMA_REGION: Record<string, Tema> = {
   huelva: { fondo: degradado('#FFF0DE', '#EAF6FB'), ola: '#FFF0DE', fuerte: '#8A3B0C', etiqueta: '#B45309', suave: '#FFDDB5' },
   barcelona: { fondo: degradado('#E6EEFF', '#FFF1EA'), ola: '#E6EEFF', fuerte: '#1E3A8A', etiqueta: '#C81E4A', suave: '#CFDDFF' },
   madrid: { fondo: degradado('#EFE8FF', '#FFF0E2'), ola: '#EFE8FF', fuerte: '#4C1D95', etiqueta: '#C2255C', suave: '#DDD0FF' },
+  'torrejon-de-ardoz': { fondo: degradado('#E9F6EA', '#FFF3DF'), ola: '#E9F6EA', fuerte: '#14532D', etiqueta: '#B4410E', suave: '#CDECD2' },
   galicia: { fondo: degradado('#E3F4F1', '#EAF1FF'), ola: '#E3F4F1', fuerte: '#0B4F6C', etiqueta: '#0F766E', suave: '#C6E9E3' },
   coruna: { fondo: degradado('#E5F2FF', '#FFF1E3'), ola: '#E5F2FF', fuerte: '#0C4A7A', etiqueta: '#B4410E', suave: '#CBE4FB' },
   vigo: { fondo: degradado('#FFEDE2', '#E4F3FA'), ola: '#FFEDE2', fuerte: '#9A2C0B', etiqueta: '#BE2A4B', suave: '#FFD5BF' },

@@ -3,7 +3,7 @@
 // en escritorio no queden los laterales vacíos. Por debajo de 1280 px no caben y no se pintan.
 import type { ReactNode } from 'react';
 import { BadgeCheck, BarChart3, Building2, Crown, Headphones, MessageCircle, Star } from 'lucide-react';
-import OfertaPremium from '@/components/OfertaPremium';
+import MesDePrueba from '@/components/MesDePrueba';
 import { Foto, Lateral } from '@/components/portada/Laterales';
 import { subscriptionPlans } from '@/lib/subscriptions';
 
@@ -75,8 +75,8 @@ export const PlanesPortada = ({ ir }: { ir: Ir }) => (
           Sin permanencia. Y si traes a otros profesionales, tu cuota baja un 10 % con un amigo y hasta un 20 % con dos.
         </p>
       </div>
-      {/* La misma oferta que en /precios y /para-djs; desaparece sola al acabar el plazo. */}
-      <OfertaPremium className="mb-6 [&_h3]:text-xl md:[&_h3]:text-3xl" onElegir={() => ir(ALTA_PROFESIONAL)} />
+      {/* El mismo aviso que en /precios y /para-djs; desaparece sola al acabar el plazo. */}
+      <MesDePrueba className="mb-6 [&_h3]:text-xl md:[&_h3]:text-3xl" onElegir={() => ir(ALTA_PROFESIONAL)} />
       <div className="grid sm:grid-cols-2 gap-4">
         {([['starter', 'Profesional'], ['business', 'Premium']] as const).map(([id, nombre]) => {
           const oro = id === 'business';

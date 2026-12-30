@@ -22,7 +22,7 @@ import { isNative } from '@/lib/capacitor';
 import { traducirErrorAuth } from '@/lib/authErrores';
 import { isInAppBrowser as detectInAppBrowser, openInExternalBrowser } from '@/lib/inAppBrowser';
 import { useMedirPermanencia } from '@/hooks/useMedirPermanencia';
-import FichasRealesTira from '@/components/FichasRealesTira';
+import PortadaDjs from '@/components/PortadaDjs';
 import CiudadBuscador from '@/components/CiudadBuscador';
 
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
@@ -1586,7 +1586,7 @@ const Auth = () => {
                   el correo fuera de la primera pantalla del móvil. El enlace
                   "¿Ya tienes cuenta? Inicia sesión" que había aquí repetía las
                   pestañas de arriba y se quitó (18 nov 2026). */}
-              {!isLogin && <div className="mt-6"><FichasRealesTira /></div>}
+              {!isLogin && <div className="mt-6"><PortadaDjs /></div>}
 
               {/* Trust signals */}
               <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">

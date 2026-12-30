@@ -1,4 +1,4 @@
--- 29 dic 2026: mes de prueba de Profesional (0 € hoy, 6,99 €/mes a los 30 días).
+-- 29 dic 2026: mes de prueba de Profesional y Premium (0 € hoy, cuota a los 30 días).
 -- 1) Una tarjeta, una prueba: aunque se cambie de cuenta o se borre la anterior.
 -- 2) Un amigo invitado cuenta para el descuento solo cuando ha pagado de verdad.
 

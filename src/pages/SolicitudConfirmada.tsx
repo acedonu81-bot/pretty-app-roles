@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle } from 'lucide-react';
@@ -6,8 +6,12 @@ import FeedbackWebForm from '@/components/FeedbackWebForm';
 import { SERVICIO_ORGANIZA } from '@/lib/solicitudCompleta';
 import { confirmarSolicitud, entrarParticular } from '@/lib/entrarParticular';
 import { tokenDeAcceso } from '@/lib/particularAcceso';
+import { invitacionesAnunciadas } from '@/invitaciones/activo';
 import { ciudadDelEnlace, esEnMadrid } from '@/lib/localTrasSolicitud';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
+
+// Solo se descarga si las invitaciones están anunciadas.
+const OfertaInvitacion = lazy(() => import('@/invitaciones/venta/OfertaInvitacion'));
 
 /**
  * Botón "Confirmar y enviar" del email del particular (18 oct 2026). Hasta que
@@ -122,7 +126,10 @@ export default function SolicitudConfirmada() {
                   {entrando ? 'Entrando…' : 'Ir a mis mensajes'}
                 </button>
               )}
-              {!organiza && enMadrid && <KomvoBanner origen="solicitud" trasSolicitud className="mb-6" />}
+              {!organiza && invitacionesAnunciadas() && (
+                <div className="mb-5"><Suspense fallback={null}><OfertaInvitacion /></Suspense></div>
+              )}
+              {!organiza && enMadrid && <KomvoBanner origen="solicitud" trasSolicitud className="mb-8" />}
               <div className="text-left mb-8 p-4 rounded-2xl" style={{ background: '#FBF3DD', border: '1px solid rgba(122,98,22,0.16)' }}>
                 {fbHecho
                   ? <p className="text-sm font-bold text-center" style={{ color: '#111' }}>Gracias, lo leemos todo.</p>

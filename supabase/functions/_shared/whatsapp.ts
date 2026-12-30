@@ -5,6 +5,7 @@
 // Reglas: solo plantillas de UTILIDAD (nunca marketing), solo Premium con
 // opt-in explícito y respeta "Darme de baja de todo". Sin tope diario (12 dic,
 // Daniel: que no se pierda ningún bolo).
+import { firmarAcceso } from './accesoParticular.ts';
 import { esPremium } from './repartoCercania.ts';
 
 // 'servicio' no sale de un push: lo manda acuerdo-cerrado-reminder tras la fecha del evento.
@@ -105,7 +106,24 @@ export function construirMensaje(telefono: string, tipo: TipoAviso, nombre: stri
 
 type Cliente = {
   from: (t: string) => any;
+  auth?: any;
 };
+
+/**
+ * El particular que pidió por el formulario no tiene contraseña: con el enlace normal cae en
+ * la pantalla de entrar y se va. Lleva el mismo enlace firmado que los correos (30 dic 2026).
+ * Si no se puede firmar, el enlace de siempre: mejor avisar que callar.
+ */
+async function enlaceDelAviso(admin: Cliente, userId: string, telefono: string, url?: string): Promise<string | undefined> {
+  try {
+    const { data } = await admin.auth.admin.getUserById(userId);
+    if (data?.user?.user_metadata?.particular !== 'true') return url;
+    return await firmarAcceso(userId, `/${sufijoEnlace(url)}`, telefono) ?? url;
+  } catch (err) {
+    console.warn('[whatsapp] sin enlace de acceso:', err);
+    return url;
+  }
+}
 
 /**
  * Envío real. Sin WHATSAPP_TOKEN / WHATSAPP_PHONE_ID no hace nada, así que es
@@ -143,8 +161,10 @@ export async function enviarWhatsApp(
       if (count) return { enviado: false, motivo: 'reciente' };
     }
 
+    const particular = perfil.role === 'pending' || perfil.role === 'particular';
+    const url = particular ? await enlaceDelAviso(admin, aviso.user_id, d.telefono, aviso.url) : aviso.url;
     return await mandar(admin, token, phoneId, aviso.user_id, tipo,
-      construirMensaje(d.telefono, tipo, perfil.display_name ?? '', aviso.body, aviso.url));
+      construirMensaje(d.telefono, tipo, perfil.display_name ?? '', aviso.body, url));
   } catch (err) {
     console.warn('[whatsapp] fallo no crítico:', err);
     return { enviado: false, motivo: 'excepcion' };

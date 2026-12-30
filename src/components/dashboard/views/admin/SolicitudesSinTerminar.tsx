@@ -2,7 +2,7 @@
 // enviados sin pulsar el botón del correo. Para escribirles a mano.
 // 22 dic 2026: con de dónde vino, en qué paso lo dejó y si parece un profesional mirando.
 import { useEffect, useState } from 'react';
-import { Mail, Phone } from 'lucide-react';
+import { ChevronDown, Mail, Phone } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
 export type Fila = {
@@ -39,6 +39,8 @@ export function dondeLoDejo(f: Pick<Fila, 'enviado' | 'paso' | 'name' | 'email' 
 
 export default function SolicitudesSinTerminar() {
   const [filas, setFilas] = useState<Fila[] | null>(null);
+  // Plegado al entrar (30 dic 2026): la lista se comía la página.
+  const [abierto, setAbierto] = useState(false);
   useEffect(() => {
     const sb = supabase as unknown as { rpc: (fn: string) => Promise<{ data: unknown; error: unknown }> };
     sb.rpc('panel_solicitudes_sin_terminar_visita').then(r => { if (!r.error) setFilas((r.data as Fila[]) ?? []); });
@@ -48,8 +50,13 @@ export default function SolicitudesSinTerminar() {
 
   return (
     <div className="rounded-2xl p-4 mb-4" style={{ background: '#fff', border: '1px solid rgba(212,175,55,0.25)' }}>
-      <p className="text-sm font-black" style={{ color: '#0a0908' }}>Solicitudes sin terminar ({filas.length})</p>
-      <p className="text-xs mb-2" style={{ color: '#4b5563' }}>
+      <button type="button" aria-expanded={abierto} onClick={() => setAbierto(a => !a)}
+        className="flex w-full items-center gap-2 text-left text-sm font-black" style={{ color: '#0a0908' }}>
+        Solicitudes sin terminar ({filas.length})
+        <ChevronDown size={16} className="ml-auto transition-transform" style={{ color: '#4b5563', transform: abierto ? 'rotate(180deg)' : undefined }} />
+      </button>
+      {abierto && (<>
+      <p className="text-xs my-2" style={{ color: '#4b5563' }}>
         Escribieron en el formulario y no llegaron a pedir. Los últimos 90 días.
         {profesionales > 0 && ` ${profesionales} ${profesionales === 1 ? 'parece un profesional' : 'parecen profesionales'} mirando, no clientes.`}
       </p>
@@ -74,6 +81,7 @@ export default function SolicitudesSinTerminar() {
           </p>
         </div>
       ))}
+      </>)}
     </div>
   );
 }

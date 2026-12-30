@@ -5,6 +5,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { procesarEventoStripe, huellaTarjeta, type DbStripe } from '../_shared/procesarEventoStripe.ts';
 import { huellaDePrueba, esPagoReal } from '../_shared/pruebaTarjeta.ts';
 import { fechaPrimerCobro } from '../_shared/avisoPrimerCobro.ts';
+import { eventoDeInvitacion } from '../_shared/invitacionServidor.ts';
 import { aplicarDescuentoReferidos, cuponesReferido, type DepsReferidos } from '../_shared/referidos.ts';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? '');
@@ -104,7 +105,7 @@ async function recalcularReferidos(s: any) {
   }
 }
 
-// Stripe avisa 3 días antes de que acaben los 2 meses de la oferta: se manda el correo del cobro.
+// Stripe avisa 3 días antes de que acabe el mes de prueba: se manda el correo del cobro.
 async function avisarPrimerCobro(evento: any): Promise<string> {
   const fecha = fechaPrimerCobro(evento);
   if (!fecha) return 'ignorado';
@@ -182,6 +183,9 @@ Deno.serve(async (req) => {
     if ((evento as any).type === 'customer.subscription.trial_will_end') {
       return Response.json({ resultado: await avisarPrimerCobro(evento) });
     }
+    // Pagos de eventos (invitaciones, 26 dic 2026): llevan metadata.tipo = 'evento'. Lo demás sigue igual.
+    const deEvento = await eventoDeInvitacion(evento, admin, db.registrarEvento);
+    if (deEvento) return Response.json({ resultado: deEvento });
     if ((evento as any).type === 'invoice.paid') {
       return Response.json({ resultado: await facturaPagada((evento as any).data.object) });
     }

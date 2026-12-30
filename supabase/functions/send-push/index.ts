@@ -2,6 +2,7 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import webpush from 'https://esm.sh/web-push@3';
 import { enviarWhatsApp } from '../_shared/whatsapp.ts';
+import { leerCuenta, mensajeFcm, tokenMuerto } from '../_shared/fcm.ts';
 
 const ALLOWED_ORIGIN = 'https://xpeak.es';
 
@@ -119,6 +120,64 @@ async function sendApns(deviceToken: string, title: string, body: string, url?: 
   }
 }
 
+// --- FCM (Android nativo) -----------------------------------------------
+//
+// Google pide un permiso temporal (1 h) que se saca firmando con la cuenta de
+// servicio de Firebase. Se guarda 50 min para no pedir uno en cada aviso.
+let permisoFcm: { token: string; exp: number } | null = null;
+
+async function getPermisoFcm(): Promise<{ token: string; proyecto: string } | null> {
+  const cuenta = leerCuenta(Deno.env.get('FCM_SERVICE_ACCOUNT'));
+  if (!cuenta) return null;
+  const now = Math.floor(Date.now() / 1000);
+  if (permisoFcm && permisoFcm.exp > now + 60) return { token: permisoFcm.token, proyecto: cuenta.project_id };
+
+  const txt = (o: unknown) => base64url(new TextEncoder().encode(JSON.stringify(o)));
+  const firmar = `${txt({ alg: 'RS256', typ: 'JWT' })}.${txt({
+    iss: cuenta.client_email,
+    scope: 'https://www.googleapis.com/auth/firebase.messaging',
+    aud: 'https://oauth2.googleapis.com/token',
+    iat: now,
+    exp: now + 3600,
+  })}`;
+  const der = Uint8Array.from(atob(cuenta.private_key.replace(/-----[^-]+-----/g, '').replace(/\s/g, '')), (c) => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+  const firma = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(firmar));
+
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion: `${firmar}.${base64url(new Uint8Array(firma))}`,
+    }),
+  });
+  if (!res.ok) { console.warn('[send-push] FCM permiso', res.status); return null; }
+  const { access_token } = await res.json();
+  permisoFcm = { token: access_token, exp: now + 50 * 60 };
+  return { token: access_token, proyecto: cuenta.project_id };
+}
+
+async function sendFcm(token: string, title: string, body: string, url?: string, tag?: string): Promise<'sent' | 'invalid' | 'error'> {
+  try {
+    const permiso = await getPermisoFcm();
+    if (!permiso) return 'error';
+    const res = await fetch(`https://fcm.googleapis.com/v1/projects/${permiso.proyecto}/messages:send`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${permiso.token}`, 'content-type': 'application/json' },
+      body: JSON.stringify(mensajeFcm(token, title, body, url, tag)),
+    });
+    if (res.ok) return 'sent';
+    const texto = await res.text().catch(() => '');
+    if (tokenMuerto(res.status, texto)) return 'invalid';
+    console.warn('[send-push] FCM error', res.status, texto);
+    return 'error';
+  } catch (err) {
+    console.warn('[send-push] FCM falló:', err);
+    return 'error';
+  }
+}
+
 // --- handler -------------------------------------------------------------
 
 serve(async (req) => {
@@ -165,8 +224,7 @@ serve(async (req) => {
 
     const webSubs = subs.filter((s) => !s.endpoint.startsWith('apns://') && !s.endpoint.startsWith('fcm://'));
     const apnsSubs = subs.filter((s) => s.endpoint.startsWith('apns://'));
-    // fcm:// (Android nativo) registrado por pushNative.ts pero sin emisor
-    // propio todavía — mismo hueco que tenía iOS hasta hoy, pendiente.
+    const fcmSubs = subs.filter((s) => s.endpoint.startsWith('fcm://'));
 
     let sent = 0;
 
@@ -207,6 +265,18 @@ serve(async (req) => {
       await Promise.all(apnsSubs.map(async (sub) => {
         const deviceToken = sub.endpoint.replace('apns://', '');
         const result = await sendApns(deviceToken, title, body, url, tag);
+        if (result === 'sent') sent++;
+        if (result === 'invalid') {
+          try {
+            await adminClient.from('push_subscriptions').delete().eq('id', sub.id);
+          } catch { /* cleanup no crítico */ }
+        }
+      }));
+    }
+
+    if (fcmSubs.length > 0) {
+      await Promise.all(fcmSubs.map(async (sub) => {
+        const result = await sendFcm(sub.endpoint.replace('fcm://', ''), title, body, url, tag);
         if (result === 'sent') sent++;
         if (result === 'invalid') {
           try {

@@ -9,9 +9,8 @@ import { logEvent, track } from '@/lib/track';
 import { subscriptionPlans, PRECIOS_ANUALES } from '@/lib/subscriptions';
 import SessionAudioPlayer from '@/components/SessionAudioPlayer';
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
-import OfertaPremium from '@/components/OfertaPremium';
-import { restanteOferta } from '@/lib/ofertaPremium';
-import { pruebaVigente } from '@/lib/pruebaProfesional';
+import MesDePrueba from '@/components/MesDePrueba';
+import { pruebaVigente } from '@/lib/mesDePrueba';
 
 // Página de captación de DJs para los anuncios de Google (20 dic 2026, idea de
 // Daniel): enseña fichas reales de DJs de Madrid y Barcelona con sus audios, para
@@ -92,7 +91,7 @@ const ESTILOS = ['House', 'Reggaetón', 'Techno', 'Latino', 'Comercial', 'Rememb
 // 27 dic 2026 (Daniel): nombrar solo las tres zonas de pago echaba a los DJs de otras ciudades.
 // La regla está en lib/altaDePago.ts. No se dice que estén «completas»: siguen entrando DJs.
 const ZONAS = 'En Madrid, Barcelona y Andalucía, donde ya hay más DJs, tu ficha se publica al activar un plan. En el resto de España se publica sin plan, y lo activas cuando quieras contestar solicitudes.';
-const PRUEBA = 'En esas tres zonas, tu primer mes de Profesional es de prueba: pones la tarjeta, hoy pagas 0 € y a los 30 días empieza la cuota de 6,99 €. Cancelas antes y no se cobra nada.';
+const PRUEBA = 'En esas tres zonas, el primer mes es de prueba en los dos planes: hoy pagas 0 €.';
 
 const PASOS = [
   { icon: UserPlus, t: 'Crea tu ficha', d: 'Foto, estilos, tarifa y tus sesiones, desde cualquier ciudad de España.' },
@@ -240,7 +239,7 @@ const ParaDjs = () => {
               <a href="#telefono" className="text-sm font-black underline underline-offset-4">Prefiero que me llaméis</a>
             </div>
             <p className="mt-5 text-sm font-bold" style={{ color: 'rgba(0,0,0,0.75)' }}>
-              Desde {euros(plan('starter').monthlyPrice)} al mes · Sin permanencia{restanteOferta() ? ' · Premium 2 meses por 6,99 €' : ''}
+              Desde {euros(plan('starter').monthlyPrice)} al mes · Sin permanencia
             </p>
             <p className="mt-2 text-sm max-w-xl mx-auto" style={{ color: 'rgba(0,0,0,0.75)' }}>{ZONAS}{pruebaVigente() && <strong> {PRUEBA}</strong>}</p>
           </div>
@@ -330,7 +329,7 @@ const ParaDjs = () => {
         <div className="max-w-3xl mx-auto rounded-3xl p-5 md:p-8" style={{ background: '#FFF6DE' }}>
         <p className="text-xs font-black uppercase tracking-wider" style={{ color: '#8B6A00' }}>Precio claro</p>
         <h2 className="mt-1 text-2xl md:text-4xl font-black leading-tight">Un plan al mes, sin permanencia</h2>
-        <OfertaPremium className="mt-6 max-w-3xl" onElegir={() => { cta('oferta')(); navigate(href); }} />
+        <MesDePrueba className="mt-6 max-w-3xl" onElegir={() => { cta('mes_prueba')(); navigate(href); }} />
         <div className="mt-6 grid md:grid-cols-2 gap-4 max-w-3xl">
           {(['starter', 'business'] as const).map(id => (
             <div key={id} className="rounded-2xl p-5" style={{ background: id === 'starter' ? '#FFF3C4' : '#FFFDF7', border: '2px solid rgba(212,175,55,0.6)' }}>

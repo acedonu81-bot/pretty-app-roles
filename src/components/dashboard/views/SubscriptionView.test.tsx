@@ -41,8 +41,11 @@ describe('SubscriptionView', () => {
   it('a un DJ de Madrid sin plan le ofrece el mes de prueba, y a uno de Vigo no', async () => {
     efectivo.plan = 'free'; perfil.zone = 'Madrid';
     const { unmount } = render(<MemoryRouter><SubscriptionView /></MemoryRouter>);
-    fireEvent.click(await screen.findByRole('button', { name: 'Empezar mi mes de prueba' }));
-    expect(iniciarPago).toHaveBeenCalledWith('starter', 'mensual', true);
+    const botones = await screen.findAllByRole('button', { name: 'Empezar mi mes de prueba' });
+    expect(botones).toHaveLength(2);
+    fireEvent.click(botones[1]);
+    expect(iniciarPago).toHaveBeenCalledWith('business', 'mensual', true);
+    expect(screen.getByText(/hoy pagas 0 €; el 4 de enero empieza la cuota de 14,99 € al mes/)).toBeTruthy();
     expect(screen.getByText(/hoy pagas 0 €; el 4 de enero empieza la cuota de 6,99 € al mes/)).toBeTruthy();
     unmount();
     perfil.zone = 'Vigo';

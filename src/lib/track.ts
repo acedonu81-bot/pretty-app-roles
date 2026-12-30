@@ -111,6 +111,10 @@ const BOT_UA = /bot|crawl|spider|slurp|headless|phantom|puppeteer|playwright|lig
 // ordenadores del equipo, cuyas visitas sin sesión iniciada no había forma
 // de separar (no se guarda IP).
 const INTERNO_KEY = 'xpeak_interno';
+/** Donde entra un admin, ese navegador deja de contar para siempre, también sin sesión (30 dic 2026). */
+export function marcarInterno(): void {
+  try { localStorage.setItem(INTERNO_KEY, '1'); } catch { /* sin almacenamiento */ }
+}
 function esInterno(): boolean {
   try {
     const marca = new URLSearchParams(location.search).get('interno');
@@ -221,6 +225,11 @@ export function esVisitaNoContable(): boolean {
  * página (14 dic 2026, medir cuánto aguanta quien llega de un anuncio). Sin sesión.
  */
 export function logEventAlSalir(detalle: string, path: string = location.pathname) {
+  logEventDirecto('cta_click', path, detalle);
+}
+
+/** Igual, para cualquier evento y sin cargar el cliente de Supabase. Lo usan las invitaciones. */
+export function logEventDirecto(evento: string, path: string, detalle: string) {
   if (esBot()) return;
   try {
     const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -229,7 +238,7 @@ export function logEventAlSalir(detalle: string, path: string = location.pathnam
       keepalive: true,
       headers: { 'Content-Type': 'application/json', apikey: key, Authorization: `Bearer ${key}` },
       body: JSON.stringify({
-        p_event_name: 'cta_click', p_path: path, p_referrer: referrerHost(),
+        p_event_name: evento, p_path: path, p_referrer: referrerHost(),
         p_device: deviceType(), p_session_id: sessionId(), p_detalle: detalle,
       }),
     }).catch(() => {});
