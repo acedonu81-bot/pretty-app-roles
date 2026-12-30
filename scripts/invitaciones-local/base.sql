@@ -2,6 +2,7 @@
 create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;
 create role authenticator login password 'local' noinherit; grant anon, authenticated, service_role to authenticator;
 create schema auth;
+create table auth.users (id uuid primary key, email text);
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claims', true)::json->>'sub', '')::uuid $$;
 grant usage on schema auth, public to anon, authenticated, service_role;
 -- Como en Supabase: una tabla nueva nace con permisos para todos; la migración tiene que quitarlos.

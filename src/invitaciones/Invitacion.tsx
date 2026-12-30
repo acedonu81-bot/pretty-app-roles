@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import { CalendarPlus, Check, Clock, MapPin } from 'lucide-react';
 import Portada from './Portada';
 import { PLANTILLA } from './plantillas';
@@ -16,6 +16,8 @@ interface Props {
   mia?: MiRespuesta | null;
   url?: string;
   responder?: (r: MiRespuesta & { web: string; ms: number }) => Promise<MiRespuesta>;
+  /** Lo que va debajo de la respuesta: las canciones. */
+  extra?: ReactNode;
 }
 
 function CuentaAtras({ fecha, hora }: { fecha: string; hora: string }) {
@@ -41,7 +43,7 @@ export function descargar(nombre: string, texto: string, tipo: string) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
-export default function Invitacion({ plantilla, datos, previa, pasada, mia, url = '', responder }: Props) {
+export default function Invitacion({ plantilla, datos, previa, pasada, mia, url = '', responder, extra }: Props) {
   const tema = PLANTILLA[plantilla].tema as CSSProperties;
   return (
     <article className={`inv${previa ? '' : ' suelta'}`} style={tema}>
@@ -63,6 +65,7 @@ export default function Invitacion({ plantilla, datos, previa, pasada, mia, url 
       {pasada
         ? <section><h2>Esta fiesta ya pasó</h2><p>Gracias por asomarte.</p></section>
         : <Responder admite={datos.acompanantes} mia={mia ?? null} responder={responder} />}
+      {extra}
       <p className="pie">Invitación creada en {previa ? 'XPEAK' : <a href="/invitaciones" target="_blank" rel="noopener">XPEAK</a>}</p>
     </article>
   );

@@ -8,7 +8,7 @@ interface Datos {
   activas: number; visitas: number; respuestas: number;
 }
 const EMBUDO: [string, string][] = [['oferta_vista', 'Vieron la oferta tras su solicitud'], ['empieza', 'Empezaron una invitación'], ['llega_final', 'Llegaron al último paso']];
-const INVITADOS: [string, string][] = [['compartida', 'Organizadores que la compartieron'], ['abierta', 'Personas que abrieron una invitación'], ['responde', 'Personas que respondieron']];
+const INVITADOS: [string, string][] = [['compartida', 'Organizadores que la compartieron'], ['abierta', 'Personas que abrieron una invitación'], ['responde', 'Personas que respondieron'], ['cancion', 'Personas que pidieron canciones'], ['dj_enviado', 'Organizadores que las mandaron al DJ'], ['dj_abre', 'DJs que abrieron su enlace']];
 const NOMBRES: Record<string, string> = { invitacion: 'Invitación' };
 const tarjeta = { background: '#fff', border: '1px solid rgba(122,98,22,0.16)' };
 

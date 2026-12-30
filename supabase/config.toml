@@ -91,6 +91,10 @@ verify_jwt = false
 # Panel de quien organiza, sin sesión: da paso la firma HMAC propia (_shared/invitacionFirma.ts).
 verify_jwt = false
 
+[functions.invitacion-musica]
+# Canciones: el invitado entra con su código, quien organiza con su llave y el DJ con su enlace.
+verify_jwt = false
+
 [functions.invitacion-limpieza]
 # La lanza el cron con el secreto interno (esLlamadaInterna), sin sesión.
 verify_jwt = false
