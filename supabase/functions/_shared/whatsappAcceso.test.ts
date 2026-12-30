@@ -4,13 +4,15 @@ import { leerAcceso } from './accesoParticular';
 import { enviarWhatsApp } from './whatsapp';
 
 // 30 dic 2026: el WhatsApp de cada mensaje llevaba al cliente sin contraseña a la pantalla de entrar.
-function falso(o: { rol: string; particular?: string; tier?: string; authFalla?: boolean }) {
+function falso(o: { rol: string; particular?: string; tier?: string; authFalla?: boolean; vale?: string | null }) {
   const consulta = (data: unknown) => {
     const q: Record<string, unknown> = { maybeSingle: async () => ({ data }), then: (r: (v: unknown) => void) => r({ count: 0 }) };
     q.eq = () => q; q.gte = () => q;
     return q;
   };
   return {
+    // Lo que responde acceso_enlace en la base: '*' vale; null, el enlace ya no abriría.
+    rpc: async () => ({ data: o.vale === undefined ? '*' : o.vale, error: null }),
     auth: { admin: { getUserById: async () => {
       if (o.authFalla) throw new Error('x');
       return { data: { user: { user_metadata: { particular: o.particular } } } };
@@ -47,6 +49,8 @@ describe('enlace del WhatsApp de mensajes', () => {
   it.each([
     ['profesional Premium', { rol: 'dj', tier: 'business', particular: 'true' }],
     ['alta a medias que no viene del formulario', { rol: 'pending' }],
+    // Eno, 30 dic 2026: entró con Google y su botón habría dicho «Este enlace ya no sirve».
+    ['cliente que ya entró con Google', { rol: 'pending', particular: 'true', vale: null }],
     ['no se puede mirar la cuenta', { rol: 'pending', particular: 'true', authFalla: true }],
   ])('%s: enlace normal, sin acceso', async (_n, o) => {
     expect(await boton(o)).toBe('dashboard?view=messages');

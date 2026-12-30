@@ -5,7 +5,7 @@
 // Reglas: solo plantillas de UTILIDAD (nunca marketing), solo Premium con
 // opt-in explícito y respeta "Darme de baja de todo". Sin tope diario (12 dic,
 // Daniel: que no se pierda ningún bolo).
-import { firmarAcceso } from './accesoParticular.ts';
+import { enlaceWhatsApp } from './accesoParticular.ts';
 import { esPremium } from './repartoCercania.ts';
 
 // 'servicio' no sale de un push: lo manda acuerdo-cerrado-reminder tras la fecha del evento.
@@ -107,6 +107,7 @@ export function construirMensaje(telefono: string, tipo: TipoAviso, nombre: stri
 type Cliente = {
   from: (t: string) => any;
   auth?: any;
+  rpc?: any;
 };
 
 /**
@@ -118,7 +119,7 @@ async function enlaceDelAviso(admin: Cliente, userId: string, telefono: string, 
   try {
     const { data } = await admin.auth.admin.getUserById(userId);
     if (data?.user?.user_metadata?.particular !== 'true') return url;
-    return await firmarAcceso(userId, `/${sufijoEnlace(url)}`, telefono) ?? url;
+    return await enlaceWhatsApp(admin, userId, `/${sufijoEnlace(url)}`, telefono, normalizarTelefono) ?? url;
   } catch (err) {
     console.warn('[whatsapp] sin enlace de acceso:', err);
     return url;
