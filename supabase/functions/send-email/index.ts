@@ -2095,30 +2095,67 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   // Concurso DJ XPEAK Madrid (13 oct 2026). Aviso al admin de cada
   // inscripción nueva: antes nadie se enteraba y quedaban "pendiente" para
   // siempre. Los datos los rellena la verificación de abajo desde la BD.
-  // Oferta de fundadores (25 dic 2026). Las dos solo con la clave de servicio.
-  oferta_fundadores: (d) => ({
-    subject: 'Fundadores: Premium 2 meses por 6,99 €',
+  // Invitaciones de pago (26 dic 2026). Las mandan las funciones invitacion-*, nunca el navegador.
+  invitacion_lista: (d) => ({
+    subject: `Tu invitación está lista: ${String(d.titulo)}`,
     to: d.email,
     replyTo: 'info@xpeak.site',
     html: base(`
-      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Premium 2 meses por 6,99 €</h2>
-      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">Hola${d.name ? ` <strong style="color:#0a0908">${esc(d.name)}</strong>` : ''}, estás en XPEAK desde el principio y esta oferta es solo para quienes estabais entonces.</p>
-      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">Pagas <strong style="color:#0a0908">6,99 € por tus 2 primeros meses</strong> de Premium. Después, 14,99 € al mes.</p>
-      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">Cancela cuando quieras desde Mi plan y sigues con tu Profesional de fundador.</p>
-      <p style="color:#0a0908;font-size:14px;font-weight:700;line-height:1.7;margin:0">La oferta termina el 31 de enero de 2027 a las 23:59.</p>
-      ${btn('Ver mi oferta', 'https://xpeak.es/dashboard?view=subscription')}`,
-      'Solo para fundadores, hasta el 31 de enero.'),
+      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu invitación está lista</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px"><strong style="color:#0a0908">${esc(d.titulo)}</strong>, ${esc(d.fecha)}.</p>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">Desde tu panel la mandas por WhatsApp, ves quién viene y cambias lo que haga falta.</p>
+      ${btn('Abrir mi panel', String(d.panel))}
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:14px 0 10px">Guarda este correo: ese botón es tu llave, así que no lo reenvíes. A tus invitados mándales este enlace:<br><a href="${esc(d.enlace)}" style="color:#8B6A00;word-break:break-all">${esc(d.enlace)}</a></p>
+      <p style="color:#4b5563;font-size:13px;line-height:1.7;margin:0">${d.importe ? `Has pagado ${esc(d.importe)}, IVA incluido, en un solo pago. Pediste que se activara al momento y aceptaste que así pierdes los 14 días de desistimiento.` : 'No has pagado nada: es gratis. Si no la has creado tú, ignora este correo.'} <a href="https://xpeak.es/condiciones-invitaciones" style="color:#8B6A00">Condiciones</a>.</p>`,
+      'Mándala por WhatsApp y mira quién viene.'),
   }),
-  premium_primer_cobro: (d) => ({
-    subject: `El ${String(d.fecha)} se cobra tu primera cuota de Premium`,
+
+  invitacion_recuperar: (d) => ({
+    subject: 'El enlace a tu invitación',
     to: d.email,
     replyTo: 'info@xpeak.site',
     html: base(`
-      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tus 2 meses de Premium terminan pronto</h2>
-      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">El <strong style="color:#0a0908">${esc(d.fecha)}</strong> se cobrará en tu tarjeta la primera cuota de <strong style="color:#0a0908">14,99 €</strong>, y después cada mes.</p>
+      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Aquí tienes tu panel</h2>
+      ${(d.lista as { titulo: string; fecha: string; panel: string }[]).map(i => `
+        <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:16px 0 0"><strong style="color:#0a0908">${esc(i.titulo)}</strong>, ${esc(i.fecha)}</p>
+        ${btn('Abrir mi panel', i.panel)}`).join('')}
+      <p style="color:#4b5563;font-size:13px;line-height:1.7;margin:14px 0 0">Ese botón es tu llave: no lo reenvíes. Si no lo has pedido tú, no tienes que hacer nada.</p>`,
+      'El botón para entrar a tu panel.'),
+  }),
+
+  invitacion_borrado: (d) => ({
+    subject: `El ${String(d.dia)} se borra tu invitación`,
+    to: d.email,
+    replyTo: 'info@xpeak.site',
+    html: base(`
+      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu invitación se borra pronto</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">El <strong style="color:#0a0908">${esc(d.dia)}</strong> borramos <strong style="color:#0a0908">${esc(d.titulo)}</strong> y la lista de invitados. No guardamos datos de una fiesta que ya ha pasado.</p>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">Si quieres conservar la lista, descárgala antes desde tu panel.</p>
+      ${btn('Abrir mi panel', String(d.panel))}`,
+      'Descarga tu lista de invitados antes.'),
+  }),
+
+  premium_primer_cobro: (d) => ({
+    subject: `El ${String(d.fecha)} se cobra tu primera cuota de ${d.plan === 'starter' ? 'Profesional' : 'Premium'}`,
+    to: d.email,
+    replyTo: 'info@xpeak.site',
+    html: base(`
+      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu mes de prueba de ${d.plan === 'starter' ? 'Profesional' : 'Premium'} termina pronto</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">El <strong style="color:#0a0908">${esc(d.fecha)}</strong> se cobrará en tu tarjeta la primera cuota de <strong style="color:#0a0908">${d.plan === 'starter' ? '6,99' : '14,99'} €</strong>, y después cada mes.</p>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0">Si quieres seguir, no tienes que hacer nada. Si no, cancela antes de ese día desde Mi plan y no se te cobra.</p>
       ${btn('Ir a Mi plan', 'https://xpeak.es/dashboard?view=subscription')}`,
       'Si no quieres seguir, puedes cancelar antes.'),
+  }),
+  prueba_no_valida: (d) => ({
+    subject: 'Tu mes de prueba no se ha activado',
+    to: d.email,
+    replyTo: 'info@xpeak.site',
+    html: base(`
+      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu mes de prueba no se ha activado</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">La tarjeta que has puesto ya se usó en otra cuenta de XPEAK, y el mes de prueba es uno por persona. <strong style="color:#0a0908">No se te ha cobrado nada.</strong></p>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0">Puedes activar un plan cuando quieras desde Mi plan. Si crees que es un error, responde a este correo y lo miramos.</p>
+      ${btn('Ir a Mi plan', 'https://xpeak.es/dashboard?view=subscription')}`,
+      'No se te ha cobrado nada.'),
   }),
 
   concurso_inscripcion: (d) => ({
@@ -3482,6 +3519,15 @@ async function atender(req: Request): Promise<Response> {
         }
       }
     }
+    // El aviso del primer cobro vale para el mes de prueba de los dos planes:
+    // el plan y su importe se leen de la suscripción, no se suponen.
+    if (type === 'premium_primer_cobro' && data?.user_id) {
+      const { data: sus, error: eSus } = await createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '')
+        .from('suscripciones').select('plan').eq('user_id', data.user_id).maybeSingle();
+      if (eSus) throw eSus;
+      data.plan = sus?.plan;
+    }
+
     const tmpl = TEMPLATES[type];
     if (!tmpl) return new Response(JSON.stringify({ error: `Unknown type: ${type}` }), { status: 400, headers: corsHeaders });
 
@@ -3676,7 +3722,7 @@ async function atender(req: Request): Promise<Response> {
 
     // Check email opt-out (skip for admin-only emails sent to info@xpeak.site)
     // El aviso de un cobro próximo llega siempre, aunque haya baja de correos.
-    if (to !== ADMIN && type !== 'premium_primer_cobro') {
+    if (to !== ADMIN && type !== 'premium_primer_cobro' && type !== 'prueba_no_valida' && !String(type).startsWith('invitacion_')) {
       const optOutClient = createClient(
         Deno.env.get('SUPABASE_URL') ?? '',
         Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
@@ -3717,7 +3763,8 @@ async function atender(req: Request): Promise<Response> {
         to_email: to,
         type,
         subject,
-        html,
+        // La llave del panel de una invitación no se guarda en el registro.
+        html: String(type).startsWith('invitacion_') ? html.replace(/#t=[A-Za-z0-9_.-]+/g, '#t=oculta') : html,
       });
     } catch (logErr) {
       console.warn('[send-email] log failed:', logErr);

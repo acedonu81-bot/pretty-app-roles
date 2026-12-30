@@ -71,6 +71,31 @@ export async function accesoVale(
   return !!telefono && !!d.f && d.f === await huellaTelefono(telefono);
 }
 
+/**
+ * Enlace del botón de WhatsApp. Si el dueño del correo ya ha entrado (con Google, por
+ * ejemplo), el firmado no abriría la cuenta y vería «Este enlace ya no sirve»: se manda el
+ * normal, que va directo si hay sesión y si no pide entrar (30 dic 2026, caso Eno).
+ */
+export async function enlaceWhatsApp(
+  // deno-lint-ignore no-explicit-any
+  admin: any,
+  userId: string,
+  destino: string,
+  telefono: string,
+  normalizar: (t: string) => string | null,
+): Promise<string | null> {
+  const firmado = await firmarAcceso(userId, destino, telefono);
+  if (!firmado) return null;
+  const normal = `https://xpeak.es${destino}`;
+  try {
+    const d = await leerAcceso(new URL(firmado).searchParams.get('t') ?? '');
+    return d && await accesoVale(admin, d, normalizar) ? firmado : normal;
+  } catch (err) {
+    console.warn('[acceso] no se pudo comprobar el enlace:', err);
+    return normal;
+  }
+}
+
 // Botones "Me interesa" / "No, gracias" del correo al particular (18 nov 2026,
 // ficha XDS 78,7: los profesionales contestan y ningún particular respondía, 2
 // de 3 no llegaban a entrar). La firma lleva quién responde (u) y a qué

@@ -5,7 +5,7 @@ import { cobrosActivos } from '@/lib/pagos';
 import { listaVentajas, ventajasAnual } from '@/lib/ventajasPlan';
 import { subscriptionPlans, PRECIOS_ANUALES } from '@/lib/subscriptions';
 import AvisoBlackFriday from '@/components/AvisoBlackFriday';
-import OfertaPremium from '@/components/OfertaPremium';
+import MesDePrueba from '@/components/MesDePrueba';
 import { TablaComparativaPlanes, NotasPlanes } from '@/components/NotasPlanes';
 
 type PlanPublico = {
@@ -247,7 +247,7 @@ export default function Precios() {
           </div>
 
           {LANZADO && <AvisoBlackFriday className="max-w-3xl mx-auto mb-8" />}
-          {LANZADO && <OfertaPremium className="max-w-3xl mx-auto mb-8" onElegir={() => window.location.assign('/auth?mode=register&role=profesional')} />}
+          {LANZADO && <MesDePrueba className="max-w-3xl mx-auto mb-8" onElegir={() => window.location.assign('/auth?mode=register&role=profesional')} />}
           {LANZADO ? (
             <>
               <PlanesNuevos planes={PLANES} />

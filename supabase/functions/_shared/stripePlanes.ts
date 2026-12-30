@@ -78,23 +78,20 @@ export function cuponDe(plan: PlanPago, ciclo: Ciclo, ahora: Date, env: Env, yaT
   return id;
 }
 
-// Oferta de Premium (25 dic 2026), para quien nunca ha tenido plan, fundador o nuevo: 6,99 € al momento por 2 meses de Premium y después
-// 14,99 €/mes. Hasta el 31 ene 2027 23:59 de Madrid. Misma fecha en src/lib/ofertaPremium.ts.
-export const FIN_OFERTA_PREMIUM = new Date('2027-01-31T23:00:00Z');
+// Mes de prueba de Profesional y de Premium (30 dic 2026, Daniel): DJs y discos móviles de las
+// zonas de pago (es_zona_de_pago en la BD) que nunca han tenido plan. La tarjeta se pone el primer
+// día, se cobran 0 € y a los 30 días empieza la cuota mensual. Sustituye a la oferta «Premium
+// 2 meses por 6,99 €» (25-30 dic). Misma fecha y días en src/lib/mesDePrueba.ts.
+export const FIN_PRUEBA = new Date('2027-01-31T23:00:00Z');
+export const DIAS_PRUEBA = 30;
 
-export function ofertaPremium(e: { plan: PlanPago; ciclo: Ciclo; ahora: Date; yaTuvoPlan: boolean }): boolean {
-  return !e.yaTuvoPlan && e.plan === 'business' && e.ciclo === 'mensual' && e.ahora < FIN_OFERTA_PREMIUM;
+export function tieneOficioDePago(p: { role: string | null; roles: string[] | null }): boolean {
+  return [p.role, ...(p.roles ?? [])].some(r => r === 'dj' || r === 'disco-movil');
 }
 
-// Cargo único que Stripe cobra en la primera factura + 60 días antes de la primera cuota.
-export function extrasOfertaPremium(taxRate: string) {
-  return {
-    linea: {
-      price_data: { currency: 'eur', unit_amount: 699, product_data: { name: 'XPEAK Premium: tus 2 primeros meses' } },
-      quantity: 1,
-      tax_rates: [taxRate],
-    },
-    trial_period_days: 60,
-    mensaje: 'Hoy pagas 6,99 € por tus 2 primeros meses de Premium. Después, 14,99 € al mes. Cancela cuando quieras.',
-  };
+export function mesDePrueba(e: { ciclo: Ciclo; ahora: Date; yaTuvoPlan: boolean; enZona: boolean }): boolean {
+  return e.enZona && !e.yaTuvoPlan && e.ciclo === 'mensual' && e.ahora < FIN_PRUEBA;
 }
+
+export const mensajePrueba = (plan: PlanPago): string =>
+  `Hoy pagas 0 €. Tienes un mes de prueba de ${plan === 'starter' ? 'Profesional' : 'Premium'} (30 días) y después se cobran ${plan === 'starter' ? '6,99' : '14,99'} € al mes en esta tarjeta. Si cancelas antes, no se cobra nada.`;

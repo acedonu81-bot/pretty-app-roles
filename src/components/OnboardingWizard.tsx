@@ -16,8 +16,8 @@ import { sanitizeInput } from '@/lib/contentFilter';
 import { logAsistente, resumenAsistente } from '@/lib/asistenteAlta';
 import { normalizarInstagram, esUsuarioInstagram } from '@/lib/instagramUsuario';
 import { ciudadInicial, ciudadReal } from '@/lib/ciudadAsistente';
-import { cobrosActivos, iniciarPago } from '@/lib/pagos';
-import { restanteOferta } from '@/lib/ofertaPremium';
+import { cobrosActivos, iniciarPago, leerMiSuscripcion } from '@/lib/pagos';
+import { tocaPrueba, fechaPrimerCobro } from '@/lib/mesDePrueba';
 import { altaEntraPagando, telefonoValido, zonaDePago } from '@/lib/altaDePago';
 import { listaVentajas, oficiosDe, NOMBRE_PLAN, type Plan } from '@/lib/ventajasPlan';
 import { esBlackFriday } from '@/lib/subscriptions';
@@ -365,15 +365,21 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
   const [hourlyRate, setHourlyRate] = useState('');
   // DJ o disco móvil de Madrid o Barcelona: entra pagando y deja su teléfono (16 y 20 dic 2026).
   const [telefono, setTelefono] = useState(profile.phone ?? '');
-  // Mientras dure la oferta, Premium sale marcado: sus 2 primeros meses cuestan lo que
-  // un mes de Profesional (26 dic 2026).
-  const [planElegido, setPlanElegido] = useState<Plan>(() => (restanteOferta() ? 'business' : 'starter'));
+  // Sale marcado Profesional: en las zonas de pago el primer mes es de prueba (29 dic 2026).
+  const [planElegido, setPlanElegido] = useState<Plan>('starter');
+  // null: aún no se sabe si ya tuvo un plan; no se promete la prueba hasta saberlo.
+  const [yaTuvoPlan, setYaTuvoPlan] = useState<boolean | null>(null);
   // Con plan (o Profesional regalado) ya no se le vuelve a pedir.
   const conPlan = (!!profile.subscription_tier && profile.subscription_tier !== 'free')
     || (!!profile.redes_fundador_hasta && new Date(profile.redes_fundador_hasta) > new Date());
   const zonaConPlan = !conPlan && altaEntraPagando(selectedRole, effectiveCity);
   // En la app no se vende: se guarda la ficha (la BD la deja oculta) y se pide el teléfono igual.
   const entraPagando = zonaConPlan && !isNative;
+  const conPrueba = entraPagando && !isNative && yaTuvoPlan === false && tocaPrueba([selectedRole], effectiveCity, false);
+  useEffect(() => {
+    if (!entraPagando || yaTuvoPlan !== null) return;
+    leerMiSuscripcion().then(s => setYaTuvoPlan(!!s?.estado)).catch(() => {});
+  }, [entraPagando, yaTuvoPlan]);
   // Embudo del alta de pago (el evento conserva el nombre de Madrid; `ciudad` las separa): cuántos llegan
   // al aviso, cuántos van al pago y, en Mi plan, cuántos vuelven pagados o cancelados.
   const vistoMadrid = useRef(false);
@@ -557,7 +563,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
     if (entraPagando && cobrosActivos()) {
       track('plan_base_alta_madrid', { paso: 'ir_a_pago', plan: planElegido, ciudad: zonaDePago(effectiveCity) ?? '' });
       // Sin marcarlo como hecho: si no paga, al volver sigue en esta pantalla (22 dic 2026).
-      await iniciarPago(planElegido, 'mensual');
+      await iniciarPago(planElegido, 'mensual', conPrueba);
       return;
     }
     if (markDone()) return;
@@ -913,9 +919,9 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                                 <span className="text-sm font-black" style={{ color: '#111' }}>{NOMBRE_PLAN[plan]}</span>
                                 <span className="text-sm font-black" style={{ color: '#111' }}>{precio} €<span className="text-xs font-semibold" style={{ color: '#555' }}>/mes</span></span>
                               </div>
-                              {plan === 'business' && restanteOferta() && (
-                                <p className="mb-1.5 rounded-lg px-2 py-1 text-xs font-bold" style={{ background: '#DBEAFE', color: '#1e3a8a' }}>
-                                  Tus 2 primeros meses por 6,99 €. Después 14,99 €/mes. Hasta el 31 de enero.
+                              {conPrueba && (
+                                <p className="mb-1.5 rounded-lg px-2 py-1 text-xs font-bold" style={{ background: '#D1FAE5', color: '#065f46' }}>
+                                  Un mes de prueba. Hoy pagas 0 €; el {fechaPrimerCobro()} empieza la cuota de {precio} €/mes. Si cancelas antes, no se cobra nada.
                                 </p>
                               )}
                               <ul className="space-y-1">
@@ -1113,7 +1119,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                   color: canContinue ? '#000' : '#666',
                   cursor: canContinue ? 'pointer' : 'not-allowed',
                 }}>
-                {savingQuick ? 'Guardando...' : (canContinue && entraPagando && cobrosActivos() ? `Guardar y pagar ${NOMBRE_PLAN[planElegido]}` : missingLabel)} <ChevronRight size={15} />
+                {savingQuick ? 'Guardando...' : (canContinue && entraPagando && cobrosActivos() ? (conPrueba ? 'Guardar y empezar mi mes de prueba' : `Guardar y pagar ${NOMBRE_PLAN[planElegido]}`) : missingLabel)} <ChevronRight size={15} />
               </button>
             );
           })()}
@@ -1131,7 +1137,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
           {step === 1 && selectedRole !== 'empresario' && cobrosActivos() && !isNative && (
             <p className="text-center text-xs leading-snug mt-2" style={{ color: '#4b5563' }}>
               {/* Nivel base sin ofertas ni respuestas a clientes (2 dic 2026). */}
-              {entraPagando ? `En ${zonaDePago(effectiveCity)}, DJs y discos móviles entran con un plan. Al guardar te llevamos al pago seguro de Stripe; cancelas cuando quieras.` : 'Empiezas con el nivel base: perfil y 6 fotos. No pagas nada ahora; para apuntarte a ofertas y contestar a clientes necesitas un plan (Profesional, desde 6,99 €/mes).'}{' '}
+              {entraPagando ? `En ${zonaDePago(effectiveCity)}, DJs y discos móviles entran con un plan. Al guardar te llevamos al pago seguro de Stripe${conPrueba ? ' para poner tu tarjeta: hoy no se cobra nada' : ''}; cancelas cuando quieras.` : 'Empiezas con el nivel base: perfil y 6 fotos. No pagas nada ahora; para apuntarte a ofertas y contestar a clientes necesitas un plan (Profesional, desde 6,99 €/mes).'}{' '}
               {esBlackFriday() && !isNative && <strong>Black Friday hasta el 30 nov: 35 % menos el primer año del plan anual.{' '}</strong>}
               {!entraPagando && (
                 <a href="/precios" target="_blank" rel="noopener noreferrer" className="font-bold underline"

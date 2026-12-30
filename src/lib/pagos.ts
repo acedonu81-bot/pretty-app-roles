@@ -24,6 +24,8 @@ async function abrir(funcion: string, cuerpo?: Record<string, string>) {
       ? 'Ya pagas un plan en la app de iPhone. Cámbialo o cancélalo desde ahí.'
       : cuerpoError?.error === 'ya_fundador'
       ? 'Ya tienes Profesional por ser fundador: no tienes que pagarlo.'
+      : cuerpoError?.error === 'sin_prueba'
+      ? 'El mes de prueba no está disponible para tu cuenta: es para quien nunca ha tenido un plan. No se te ha cobrado nada. Míralo en Mi plan.'
       : 'No se ha podido abrir el pago. Inténtalo de nuevo en un momento.');
     return;
   }
@@ -32,13 +34,14 @@ async function abrir(funcion: string, cuerpo?: Record<string, string>) {
   await new Promise(r => setTimeout(r, 5000));
 }
 
-export const iniciarPago = (plan: PlanPago, ciclo: Ciclo) => abrir('crear-checkout', { plan, ciclo });
+export const iniciarPago = (plan: PlanPago, ciclo: Ciclo, prueba = false) =>
+  abrir('crear-checkout', { plan, ciclo, ...(prueba ? { prueba: 'si' } : {}) });
 export const abrirPortal = () => abrir('portal-cliente');
 
-export interface MiSuscripcion { estado: string | null; periodo_fin: string | null; cancela_al_final: boolean; plan: PlanPago | null; ciclo: Ciclo | null }
+export interface MiSuscripcion { estado: string | null; periodo_fin: string | null; cancela_al_final: boolean; plan: PlanPago | null; ciclo: Ciclo | null; prueba_rechazada_at?: string | null; primer_pago_at?: string | null }
 
 export async function leerMiSuscripcion(): Promise<MiSuscripcion | null> {
-  const { data, error } = await (supabase as any).from('suscripciones').select('estado, periodo_fin, cancela_al_final, plan, ciclo').maybeSingle();
+  const { data, error } = await (supabase as any).from('suscripciones').select('estado, periodo_fin, cancela_al_final, plan, ciclo, prueba_rechazada_at, primer_pago_at').maybeSingle();
   // Un fallo de lectura no es «no paga»: se podría vender un segundo plan.
   if (error) throw error;
   return data ?? null;
