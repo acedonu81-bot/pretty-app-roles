@@ -364,7 +364,7 @@ const SetFilaArtista = ({ url, autor, ficha, numero, destacado, estiloPorDefecto
           )
         )}
 
-        {temaActual && <TemaSonando tema={temaActual} oscuro={oscuro} />}
+        {temaActual && <TemaSonando tema={temaActual} sonando={externo ? externo.sonando : sonando} />}
 
         <div className="flex items-center gap-3 mt-1.5 flex-wrap">
           {/* Repost: recomendar el set a quien te sigue. En el propio set solo
