@@ -826,6 +826,11 @@ function faqsCompletas(ciudad: string, st: EstadPrecio | null, ambito = ciudad) 
       q: '¿El equipo de sonido va incluido?',
       a: 'Depende del DJ. Muchos llevan su propio equipo (altavoces, mesa y luces básicas) y otros pinchan con el equipo del local. Pregúntalo antes de cerrar: es lo que más cambia el precio.',
     },
+    // «alquiler dj barcelona» y «contratación de discomóvil» llegaban aquí sin respuesta (30 dic 2026).
+    ...(ciudad === 'Barcelona' ? [{
+      q: '¿Puedo alquilar un DJ con sonido y luces en Barcelona?',
+      a: 'Sí. Algunos DJs de Barcelona llevan su propio equipo de sonido e iluminación, y también hay discomóviles, que ya van con todo montado. Di cuánta gente va y si la fiesta es dentro o al aire libre, y pide que el precio incluya montaje y transporte.',
+    }] : []),
     {
       q: '¿Con cuánta antelación tengo que reservar?',
       a: 'Para bodas y sábados de mayo a octubre, cuanto antes: los DJs más pedidos se llenan con meses. Para un cumpleaños o una fiesta entre semana suele bastar con una o dos semanas. Si es para ya, pídelo por XPEAK y se avisa al momento a los DJs de la zona.',

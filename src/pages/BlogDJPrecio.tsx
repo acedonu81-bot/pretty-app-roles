@@ -282,7 +282,7 @@ const faqStructured = {
                 {CIUDADES.map(c => (
                   <a key={c.slug} href={`/contratar-dj/${c.slug}`}
                     onClick={() => trackBlogCtaClick({ component: 'inline', role: 'dj_org', href: `/contratar-dj/${c.slug}`, article_path: RUTA })}
-                    className="px-3 py-1.5 rounded-lg text-xs font-bold" style={{ background: 'rgba(255,255,255,.16)', color: '#fff' }}>{c.label}</a>
+                    className="px-3 py-1.5 rounded-lg text-xs font-bold" style={{ background: 'rgba(255,255,255,.16)', color: '#fff' }}>{`DJ en ${c.label}`}</a>
                 ))}
               </div>
             </div>

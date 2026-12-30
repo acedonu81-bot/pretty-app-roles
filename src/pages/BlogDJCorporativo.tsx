@@ -3,6 +3,7 @@ import PreciosDj from '@/components/PreciosDj';
 import { soloDjTexto } from '@/data/preciosDjFuentes';
 import { rangoHoras } from '@/data/tarifasDj';
 import { Zap, TrendingUp, Star } from 'lucide-react';
+import EnlacesDjCiudad from '@/components/EnlacesDjCiudad';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogScrollCTA from '@/components/BlogScrollCTA';
@@ -164,6 +165,7 @@ const faqStructured = {
                 style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
                 <Zap size={15} /> Ver DJs corporativos
               </a>
+              <EnlacesDjCiudad oscuro />
             </div>
             <div className="p-6 flex flex-col sm:flex-row items-center justify-between gap-4" style={{ background: 'rgba(0,0,0,0.02)' }}>
               <div>

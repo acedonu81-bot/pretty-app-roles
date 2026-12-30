@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
+import EnlacesDjCiudad from '@/components/EnlacesDjCiudad';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogScrollCTA from '@/components/BlogScrollCTA';
@@ -209,6 +210,7 @@ export default function BlogDJCumpleanos() {
                 style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
                 Ver DJs en XPEAK →
               </a>
+              <EnlacesDjCiudad />
             </div>
           </div>
                   <BlogEmailCapture variant="presupuestos" intent="contratar-dj" articlePath="/blog/dj-para-cumpleanos-precio" />

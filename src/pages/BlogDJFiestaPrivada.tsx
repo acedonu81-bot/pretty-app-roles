@@ -4,6 +4,7 @@ import { discoMovilTexto, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjF
 import { rangoHoras } from '@/data/tarifasDj';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 import { Zap, TrendingUp, Star } from 'lucide-react';
+import EnlacesDjCiudad from '@/components/EnlacesDjCiudad';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogEmailCapture from '@/components/BlogEmailCapture';
@@ -186,6 +187,7 @@ const faqStructured = {
                 style={{ background: 'rgba(212,175,55,0.1)', color: '#D4AF37', border: '1px solid rgba(212,175,55,0.25)', whiteSpace: 'nowrap' }}>
                 Ver DJs disponibles →
               </a>
+              <EnlacesDjCiudad />
             </div>
           </div>
 
