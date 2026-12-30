@@ -68,6 +68,9 @@ r = await laura('buscar', { q: 'camela zzz inventada' }); ok('sin cupo de Apple 
 
 const nueva2 = await f('invitacion-panel', { accion: 'cambiar_llave', llave: A.llave }); ok('cerrar accesos corta el enlace del DJ', (await M({ dj: e1.codigo_dj })).s === 404 && (await panel('ver')).s === 401);
 const e3 = await M({ llave: nueva2.llave, accion: 'enlace' }); ok('y el siguiente es otro', e3.codigo_dj?.length === 22 && e3.codigo_dj !== e1.codigo_dj);
-await f('invitacion-panel', { accion: 'borrar', llave: nueva2.llave }); ok('borrar la fiesta se lo lleva todo', (await sql.query("select (select count(*) from invitacion_canciones) + (select count(*) from invitacion_votos) c")).rows[0].c === '0', (await sql.query('select titulo from invitacion_canciones')).rows);
+let ll = nueva2.llave, colados = 0;
+for (let i = 0; i < 8; i++) { const [, , c] = await Promise.all([M({ llave: ll, accion: 'enlace' }), M({ llave: ll, accion: 'enlace' }), f('invitacion-panel', { accion: 'cambiar_llave', llave: ll }), M({ llave: ll, accion: 'enlace' })]); ll = c.llave; colados += (await M({ llave: ll, accion: 'ver' })).codigo_dj ? 1 : 0; }
+ok('cerrar accesos y pedir enlace a la vez: la llave vieja no deja ninguno', !!ll && colados === 0, colados);
+await f('invitacion-panel', { accion: 'borrar', llave: ll }); ok('borrar la fiesta se lo lleva todo', (await sql.query("select (select count(*) from invitacion_canciones) + (select count(*) from invitacion_votos) c")).rows[0].c === '0', (await sql.query('select titulo from invitacion_canciones')).rows);
 await sql.query('delete from evento_frecuencia');
 console.log(`${n - mal} de ${n} bien`); await sql.end(); process.exit(mal ? 1 : 0);

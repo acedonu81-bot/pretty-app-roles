@@ -77,6 +77,10 @@ Deno.serve(async (req) => {
       const llave = await leerPanel(b.llave);
       const inv = llave ? mira(await db.from('invitaciones').select(CAMPOS).eq('id', llave.i).eq('version_acceso', llave.v).neq('estado', 'borrador').maybeSingle()) : null;
       if (!inv) return respuesta(req, { error: 'Este enlace ya no vale. Pide uno nuevo con tu correo.' }, 401);
+      // La llave se mira otra vez al escribir: si la cierran a la vez, la vieja no deja nada hecho.
+      const vigente = async (cambio: Record<string, unknown>) =>
+        !!mira(await db.from('invitaciones').update(cambio).eq('id', inv.id).eq('version_acceso', llave!.v).select('id').maybeSingle());
+      const caducada = () => respuesta(req, { error: 'Este enlace ya no vale. Pide uno nuevo con tu correo.' }, 401);
       const una = () => db.from('invitacion_canciones').update({ estado: b.estado }).eq('id', b.cancion).eq('invitacion_id', inv.id);
       switch (b.accion) {
         case 'ver': break;
@@ -98,13 +102,14 @@ Deno.serve(async (req) => {
           if (!UUID.test(b.cancion ?? '')) return respuesta(req, { error: 'accion' }, 400);
           mira(await db.from('invitacion_canciones').delete().eq('id', b.cancion).eq('invitacion_id', inv.id));
           break;
-        case 'no': inv.canciones_no = validarNo(b.no); mira(await db.from('invitaciones').update({ canciones_no: inv.canciones_no }).eq('id', inv.id)); break;
-        case 'abrir': inv.canciones_abiertas = b.abiertas === true; mira(await db.from('invitaciones').update({ canciones_abiertas: inv.canciones_abiertas }).eq('id', inv.id)); break;
+        case 'no': inv.canciones_no = validarNo(b.no); if (!(await vigente({ canciones_no: inv.canciones_no }))) return caducada(); break;
+        case 'abrir': inv.canciones_abiertas = b.abiertas === true; if (!(await vigente({ canciones_abiertas: inv.canciones_abiertas }))) return caducada(); break;
         case 'enlace':
           // Dos toques a la vez: el segundo se queda con el código del primero.
           if (!inv.codigo_dj) {
-            await db.from('invitaciones').update({ codigo_dj: nuevoCodigo() }).eq('id', inv.id).is('codigo_dj', null).then(mira);
-            inv.codigo_dj = mira(await db.from('invitaciones').select('codigo_dj').eq('id', inv.id).single()).codigo_dj;
+            mira(await db.from('invitaciones').update({ codigo_dj: nuevoCodigo() }).eq('id', inv.id).eq('version_acceso', llave!.v).is('codigo_dj', null));
+            inv.codigo_dj = mira(await db.from('invitaciones').select('codigo_dj').eq('id', inv.id).eq('version_acceso', llave!.v).maybeSingle())?.codigo_dj;
+            if (!inv.codigo_dj) return caducada();
           }
           break;
         default: return respuesta(req, { error: 'accion' }, 400);
