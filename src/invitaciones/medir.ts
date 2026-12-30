@@ -1,6 +1,6 @@
 import { logEventDirecto } from '@/lib/track';
 
-type Paso = 'oferta_vista' | 'ahora_no' | 'empieza' | 'llega_final' | 'compartida' | 'abierta' | 'responde';
+type Paso = 'oferta_vista' | 'ahora_no' | 'empieza' | 'llega_final' | 'compartida' | 'abierta' | 'responde' | 'pide_vista' | 'pide' | 'pide_no';
 /** Una vez por paso y pestaña. La dirección va fija: el código de una fiesta no se guarda nunca. */
 export function medir(paso: Paso, donde: '/invitaciones' | '/i' = '/invitaciones') {
   try {

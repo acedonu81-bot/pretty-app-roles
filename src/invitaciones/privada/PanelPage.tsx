@@ -10,12 +10,15 @@ import { correoValido, csvInvitados, cuentaInvitados, fechaLarga, frase, hoyMadr
 import { hacerPieza, mayuscula } from '../pieza';
 import { medir } from '../medir';
 import { leerLlaves, ponerLlave, quitarLlave } from './llaves';
+import PideMusica from './PideMusica';
 import '../venta.css';
 import '../privada.css';
 
 interface Panel {
   codigo: string; estado: 'activa' | 'desactivada'; plantilla: IdPlantilla; datos: DatosInvitacion;
   visitas: number; borrar_el: string; respuestas: (FilaRespuesta & { id: string })[]; conceptos: string[];
+  /** De una solicitud de profesional o de la web. */
+  origen?: 'web' | 'solicitud';
 }
 const wa = (t: string) => `https://wa.me/?text=${encodeURIComponent(t)}`;
 
@@ -171,6 +174,9 @@ function ConLlave({ llave, cambiar }: { llave: string; cambiar: (l: string | nul
               {lista.length === 0 && <p className="mut nadie">{busca ? 'No hay nadie con ese nombre.' : 'Nadie por ahora.'}</p>}
             </>}
         </section>
+
+        {/* Quien llegó tras pedir un profesional ya está servido. */}
+        {activa && !pasada && p.origen !== 'solicitud' && <PideMusica codigo={p.codigo} datos={d} />}
 
         {otras.length > 0 && <section className="gente"><h2>Tus otras invitaciones</h2><ul>{otras.map(o => <li key={o.llave}><button className="otra" onClick={() => { cambiar(o.llave); window.scrollTo(0, 0); }}><span>{o.titulo}</span><ChevronRight className="i" aria-hidden /></button></li>)}</ul></section>}
         <p className="mut borrado">La invitación y la lista se borran solas el {fechaLarga(p.borrar_el)}. Te avisamos antes por correo.</p>

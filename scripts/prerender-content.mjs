@@ -154,7 +154,7 @@ function resolveProfilesForDirectorio(allProfiles, dbRole) {
 }
 
 // Routes que nunca deben prerenderizarse con contenido (app privada / auth)
-const SKIP = new Set(['/auth', '/dashboard', '/admin-beta', '/baja-emails', '/solicitud-confirmada', '/pedir', '/acceso', '/responder', '/valorar', '/confirmar-evento', '/acuerdo-cerrado', '/eliminar-cuenta', '/invitaciones/crear', '/invitaciones/ultimo-paso']);
+const SKIP = new Set(['/auth', '/dashboard', '/admin-beta', '/baja-emails', '/solicitud-confirmada', '/pedir', '/acceso', '/responder', '/valorar', '/confirmar-evento', '/acuerdo-cerrado', '/eliminar-cuenta', '/invitaciones/crear', '/invitaciones/pedir', '/invitaciones/ultimo-paso']);
 // Invitaciones de pago: sin el interruptor no existen (src/invitaciones/activo.ts).
 if (process.env.VITE_INVITACIONES !== '1') { SKIP.add('/invitaciones'); SKIP.add('/condiciones-invitaciones'); }
 

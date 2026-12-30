@@ -105,3 +105,10 @@
   .iv .hoja { padding-top: 36px; }
   .iv .sube { margin: auto; border-radius: 24px; }
 }
+/* Pedir DJ o animación desde el panel. */
+.iv .musica { position: relative; background: #024AEE; color: #fff; border-radius: 22px; padding: 22px 20px 10px; margin-bottom: 34px; text-align: center; }
+.iv .musica-ic { display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 50%; background: #FFD84D; color: #17130A; }
+.iv .musica-ic svg { width: 25px; height: 25px; }
+.iv .musica p { max-width: 400px; margin: 8px auto 16px; font-size: 16px; line-height: 1.45; }
+.iv .musica .btn { display: flex; background: #FFD84D; color: #17130A; max-width: 400px; margin: 0 auto 4px; }
+.iv .musica .suave { color: #fff; padding: 0 16px; }

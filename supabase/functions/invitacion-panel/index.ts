@@ -80,7 +80,7 @@ Deno.serve(async (req) => {
     }
 
     const [{ data: d, error: e1 }, { data: respuestas, error: e2 }] = await Promise.all([
-      db.from('invitaciones').select('codigo, estado, plantilla, datos, visitas, borrar_el').eq('id', inv.id).single(),
+      db.from('invitaciones').select('codigo, estado, plantilla, datos, visitas, borrar_el, origen').eq('id', inv.id).single(),
       db.from('invitacion_respuestas').select('id, nombre, viene, acompanantes').eq('invitacion_id', inv.id).order('creada_en', { ascending: false }),
     ]);
     falla(e1); falla(e2);

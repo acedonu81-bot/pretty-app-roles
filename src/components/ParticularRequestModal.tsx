@@ -106,6 +106,8 @@ export interface ParticularRequestProps {
   enLinea?: boolean;
   /** Dentro de la página pero con los dos pasos y la elección de oficio (/pedir). */
   incrustado?: boolean;
+  /** Viene del panel de su invitación: ya la tiene, no se le ofrece otra. */
+  desdeInvitacion?: boolean;
   onClose: () => void;
   // Para medir desde dónde llega la solicitud (p. ej. /auth) sin tocar la fila.
   onEnviado?: () => void;
@@ -116,7 +118,7 @@ export interface ParticularRequestProps {
   profesional?: { userId: string; nombre: string; servicio: string };
 }
 
-export default function ParticularRequestModal({ onClose, onEnviado, inicial, enLinea, incrustado, profesional }: ParticularRequestProps) {
+export default function ParticularRequestModal({ onClose, onEnviado, inicial, enLinea, incrustado, profesional, desdeInvitacion }: ParticularRequestProps) {
   const [form, setForm] = useState({
     name: '', email: '', eventType: inicial?.eventType ?? '', service: profesional?.servicio ?? inicial?.service ?? '', date: inicial?.date ?? '', location: inicial?.location ?? '',
     personas: '', horario: inicial?.horario ?? '', budget: '', message: inicial?.mensaje ?? '', website: '', phone: '',
@@ -128,7 +130,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
   const [enviadas, setEnviadas] = useState<number | null>(null);
   // La función pide confirmar el email antes de repartir (18 oct 2026).
-  const [avisaInvitacion] = useState(() => !enLinea && invitacionesAnunciadas() && !ofertaEscondida());
+  const [avisaInvitacion] = useState(() => !enLinea && !desdeInvitacion && invitacionesAnunciadas() && !ofertaEscondida());
   const [verificar, setVerificar] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   // Abierto desde una página de un oficio (p. ej. un anuncio de DJ, 1 dic 2026): se
@@ -423,7 +425,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
               </>
             )}
             {/* Si falta confirmar el correo no sale: la solicitud aún no se ha enviado y no hay que distraer. */}
-            {!organiza && !verificar && invitacionesAnunciadas() && (
+            {!organiza && !verificar && !desdeInvitacion && invitacionesAnunciadas() && (
               <Suspense fallback={null}>
                 <OfertaInvitacion solicitud={{ evento: form.eventType, fecha: form.date, ciudad: form.location, hora: form.horario }} />
               </Suspense>
