@@ -56,6 +56,8 @@ export const EN_VIVO = {
 /** Boda completa: encuesta de Raisin a 1.500 personas, contada por Euronews (27 jun 2026). */
 export const BODA_TOTAL = {
   media: '32.355 €', catering: '7.126 €',
+  /** En número, para la lista de invitados de /blog/cuanto-cuesta-una-boda-en-espana. */
+  mediaNum: 32355, cateringNum: 7126, invitados: 108,
   url: 'https://es.euronews.com/cultura/2026/06/27/el-precio-del-si-quiero-en-espana-las-bodas-cuestan-10000-euros-mas-en-2026',
 };
 /** Comuniones 2026: Asociación Española de Consumidores y, para los extras,

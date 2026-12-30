@@ -1,138 +1,73 @@
-import { Helmet } from 'react-helmet-async';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
+import { DoorOpen, Megaphone } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import VanContigo from '@/components/blog-guia/VanContigo';
+import { foto } from '@/components/blog-guia/fotos';
+import { calleConvenio, CONVENIO, rrppConvenio, URL_CONVENIO } from '@/data/convenioDiscoteca';
 
-const article = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Qué hace exactamente un promotor de eventos y discotecas',
-  description: 'Funciones reales de un promotor o RRPP en clubs y eventos: gestión de listas VIP, captación de público, coordinación de puerta y diferencias con el RRPP de marca.',
-  datePublished: '2026-07-16',
-  dateModified: '2026-07-16',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
-  image: 'https://xpeak.es/og-image.jpg',
-  url: 'https://xpeak.es/blog/que-hace-un-promotor-de-eventos',
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Cuál es la diferencia entre promotor y RRPP?', acceptedAnswer: { '@type': 'Answer', text: 'En la práctica se usan casi como sinónimos, pero el "promotor" suele centrarse en captar y traer público (venta de entradas, difusión del evento), mientras que el "RRPP" (relaciones públicas) pone más énfasis en la gestión de listas VIP, la relación directa con clientes habituales y la imagen de la sala.' } },
-    { '@type': 'Question', name: '¿Un promotor trabaja para una sola sala o para varias?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del acuerdo. Algunos promotores trabajan en exclusiva para una discoteca o marca de eventos; otros colaboran con varias salas a la vez y reparten su red de contactos según la noche y el tipo de evento.' } },
-    { '@type': 'Question', name: '¿Qué necesita saber un promotor para hacer bien su trabajo?', acceptedAnswer: { '@type': 'Answer', text: 'Conocer bien el público objetivo de la sala, tener una red de contactos activa (no solo seguidores en redes), saber gestionar listas y aforo, y coordinar bien con la puerta y el equipo de seguridad la noche del evento.' } },
-    { '@type': 'Question', name: '¿Se necesita experiencia previa para trabajar como promotor?', acceptedAnswer: { '@type': 'Answer', text: 'No es imprescindible, pero ayuda mucho tener ya una red de contactos o experiencia en organización de grupos. Muchas salas prueban con promotores nuevos en noches de menor exigencia antes de darles fechas clave.' } },
-  ],
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Qué hace un promotor de eventos', item: 'https://xpeak.es/blog/que-hace-un-promotor-de-eventos' },
-  ],
-};
-
-const FUNCIONES = [
-  { funcion: 'Captación de público', detalle: 'Difunde el evento en su red de contactos y redes sociales para atraer asistentes objetivo de la sala.' },
-  { funcion: 'Gestión de listas VIP', detalle: 'Organiza quién entra sin coste, quién con descuento y quién con consumición, coordinando con la puerta la noche del evento.' },
-  { funcion: 'Coordinación de puerta', detalle: 'Está presente o en contacto directo con el equipo de acceso para resolver incidencias de lista en tiempo real.' },
-  { funcion: 'Relación con clientes habituales', detalle: 'Mantiene el contacto con grupos y clientes recurrentes entre eventos, no solo el día de la fiesta.' },
-  { funcion: 'Difusión en redes (opcional)', detalle: 'Algunos perfiles incluyen creación de contenido y stories para promocionar el evento, como servicio adicional.' },
-];
+const path = '/blog/que-hace-un-promotor-de-eventos';
+const C = '#6D28D9';
 
 export default function BlogQueHacePromotorEventos() {
   return (
-    <>
-      <Helmet>
-        <title>Qué hace exactamente un promotor de eventos (2027) | XPEAK</title>
-        <meta name="description" content="Funciones reales de un promotor o RRPP: captación de público, gestión de listas VIP, coordinación de puerta y diferencias con el RRPP de marca." />
-        <link rel="canonical" href="https://xpeak.es/blog/que-hace-un-promotor-de-eventos" />
-        <meta property="og:title" content="Qué hace un promotor de eventos | XPEAK Blog" />
-        <meta property="og:description" content="Funciones reales de un promotor o RRPP en clubs y eventos." />
-        <meta property="og:url" content="https://xpeak.es/blog/que-hace-un-promotor-de-eventos" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#D97706' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register&role=promotor" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D97706,#B8941E)', color: '#000' }}>
-              Unirse
-            </a>
-          </div>
-        </nav>
-
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-
-          <div className="mb-8">
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#D97706' }}>Promotores · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Qué hace exactamente un promotor de eventos</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
-              Más allá de "traer gente a la discoteca": así se reparten en la práctica las funciones de un promotor o RRPP en clubs y eventos.
-            </p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>16 julio 2026</time>
-          </div>
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Funciones principales</h2>
-              <div className="space-y-3">
-                {FUNCIONES.map((f, i) => (
-                  <div key={f.funcion} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-black mb-1">{f.funcion}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{f.detalle}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map((f) => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <p className="text-sm font-black mb-2">{f.name}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(217,119,6,0.04)', border: '1px solid rgba(217,119,6,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas promotores para tu sala o evento?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>
-                Compara perfiles verificados de promotores y RRPP en tu ciudad.
-              </p>
-              <a href="/directorio/promotores" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D97706,#B8941E)', color: '#000' }}>
-                Ver directorio de promotores →
-              </a>
-            </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </main>
-
-        <BlogRelatedPosts currentSlug='/blog/que-hace-un-promotor-de-eventos' tag='Promotores' />
-        <FooterPublic />
-        <BlogScrollCTA role="staff" storageKey="xpeak_scrollcta_que_hace_promotor" articlePath="/blog/que-hace-un-promotor-de-eventos" />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Qué hace exactamente un promotor de eventos (2027)" h1="Qué hace exactamente un promotor de eventos"
+      metaDesc="Funciones reales de un promotor o RRPP: captación de público, gestión de listas VIP, coordinación de puerta y diferencias con el RRPP de marca."
+      entradilla="Se ve a alguien saludando en la puerta y parece que está de fiesta. Está trabajando. Ponte cinco minutos en su sitio."
+      publicada="2026-07-16" migas={[{ nombre: 'Promotores', href: '/contratar-promotores' }, { nombre: 'Qué hace un promotor' }]}
+      foto={foto('promotor-1', 'Unas manos hacen un corazón delante de las luces de una fiesta', '45% 50%')} color={C}
+      pieza={<VanContigo articulo={path} />}
+      indice={[{ id: 'pieza', label: '«¿Estos van contigo?»' }, { id: 'hace', label: 'Qué hace, día a día' }, { id: 'diferencia', label: 'Promotor, RRPP y portero' }, { id: 'cobra', label: 'Cómo se le paga' }]}
+      pregunta="¿Tienes una sala o quieres empezar?"
+      caminos={[
+        { id: 'sala', titulo: 'Tengo una sala', Icon: DoorOpen, color: C, indice: [{ id: 'elegir', label: 'Cómo saber si es bueno' }], contenido: <>
+          <H2 id="elegir">Cómo saber si es bueno</H2>
+          <Lista color={C} filas={[
+            { que: 'Trae a los mismos', como: 'Pregunta cuántos de los suyos vuelven. Llenar una noche con amigos lo hace cualquiera una vez.' },
+            { que: 'Sabe quién encaja', como: 'Que te cuente cómo es tu público antes de hablar del suyo. Si no ha venido nunca, que venga primero.' },
+            { que: 'Apunta', como: 'Pídele una lista de otra noche, sin apellidos. Se ve enseguida si cuenta o si calcula.' },
+            { que: 'Da la cara', como: 'Está en la puerta a la hora mala, no en la barra. Pregúntaselo al portero.' },
+          ]} />
+          <P>Empieza por una noche floja. Si trae gente un jueves de noviembre, ya sabes lo que hará en Nochevieja. Y deja escrito cuánto se lleva, cuándo y cómo se cuenta: por entradas, por lista o por mesas. Tienes los detalles en <A href="/blog/como-contratar-promotores-discoteca">cómo contratar promotores para una discoteca</A>.</P>
+          <Invitacion color={C} titulo="Busca quien conozca tu ciudad" boton="Ver promotores" href="/contratar-promotores" />
+        </> },
+        { id: 'empiezo', titulo: 'Quiero empezar', Icon: Megaphone, color: '#9A3412', indice: [{ id: 'primer', label: 'Tu primer mes' }], contenido: <>
+          <H2 id="primer">Tu primer mes</H2>
+          <P>No hace falta tener diez mil seguidores. Hace falta que treinta personas te cojan el teléfono. Empieza por ellas: quién sale los viernes, con quién y a qué hora se vuelve a casa. Eso es una agenda.</P>
+          <P>Ofrécete a una sala a la que ya vayas y pide una noche tranquila. Escribe a la gente de una en una, no con un mensaje para todos. Ese día llega antes que ellos, saluda al portero por su nombre y no te vayas hasta que haya entrado el último tuyo.</P>
+          <P>Al día siguiente, da las gracias. Casi nadie lo hace. Lo demás está en <A href="/blog/como-ser-promotor-eventos">cómo ser promotor de eventos</A> y en <A href="/blog/como-trabajar-de-rrpp-discoteca">cómo trabajar de RRPP en una discoteca</A>.</P>
+          <Invitacion color="#9A3412" titulo="Di en qué ciudad mueves gente" boton="Crear mi perfil" href="/auth?mode=register&role=promotor" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuál es la diferencia entre promotor y RRPP?', a: 'En la práctica se usan casi como sinónimos. El promotor suele centrarse en traer público: vende entradas y mueve el evento. El RRPP, o relaciones públicas, cuida más las listas, las mesas y a los clientes que vuelven.' },
+        { q: '¿Un promotor trabaja para una sola sala o para varias?', a: 'Depende del acuerdo. Unos trabajan solo para una discoteca o una marca, y otros reparten a su gente entre varias salas según la noche. Si la sala quiere que sea solo suyo, conviene dejarlo por escrito.' },
+        { q: '¿Qué necesita saber un promotor para hacer bien su trabajo?', a: 'Conocer al público de la sala, tener gente que le conteste, y no solo seguidores, llevar bien las listas y el aforo, y entenderse con la puerta la noche del evento.' },
+        { q: '¿Se necesita experiencia previa para trabajar como promotor?', a: 'No es imprescindible, pero ayuda tener ya una agenda o haber organizado grupos. Muchas salas prueban a los nuevos en una noche tranquila antes de darles una fecha importante.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/cuanto-cobra-un-promotor-rrpp">cuánto cobra un promotor o RRPP</A> o con <A href="/blog/promotores-de-eventos-que-hacen">qué promotores hay y para qué sirve cada uno</A>.</>} tag="Promotores"
+    >
+      <Cifra n="La lista" color={C}>es la herramienta del oficio. Quién viene, con cuántos, a qué hora y cuántos han entrado ya. Lo demás son saludos.</Cifra>
+      <P>Un promotor trae gente a una fiesta y responde por ella. <S>Las dos cosas.</S> La primera se ve en Instagram. La segunda pasa a la una y media, en la acera, con diez personas mirándole.</P>
+      <H2 id="hace">Qué hace, día a día</H2>
+      <Lista color={C} filas={[
+        { que: 'Lunes', como: 'Mira cuántos de su lista vinieron de verdad y cuántos no. Escribe a los que faltaron.' },
+        { que: 'Martes', como: 'Habla con la sala: quién pincha, qué mesas quedan libres y cuánta gente puede apuntar.' },
+        { que: 'Miércoles', como: 'Reparte el cartel. Uno a uno a su gente, y en redes para los demás. Algunos graban y publican como un trabajo aparte.' },
+        { que: 'Jueves', como: 'Persigue. «¿Al final cuántos sois?» es la frase que más escribe en su vida.' },
+        { que: 'Viernes', como: 'Cierra la lista, se la pasa a la puerta y está allí para arreglar lo que no cuadre.' },
+        { que: 'El resto', como: 'Felicita cumpleaños. No es un detalle: el que cumple años trae a ocho.' },
+      ]} />
+      <FotoGrande foto={foto('promotor-3', 'Dos personas se hacen una foto con el móvil en un bar', '50% 35%')} pie="Si el sábado suben esta foto y dicen dónde están, el promotor ya ha hecho parte del trabajo del viernes que viene." />
+      <H2 id="diferencia">Promotor, RRPP y portero</H2>
+      <Lista color={C} filas={[
+        { que: 'Promotor', como: 'Trae público. Se le mide por cuántos entran o cuántas entradas vende.' },
+        { que: 'RRPP de sala', como: 'Cuida a los que ya vienen: listas, mesas y reservas. En muchos sitios es la misma persona.' },
+        { que: 'RRPP de marca', como: 'Trabaja para una bebida o una firma, no para la sala. Le importa quién sale en la foto con su producto.' },
+        { que: 'El portero', como: 'Controla el acceso, el aforo y la edad. Él decide en la puerta, aunque tu gente esté en la lista.' },
+      ]} />
+      <H2 id="cobra">Cómo se le paga</H2>
+      <P>Lo más habitual es pactar una cantidad por persona o por entrada vendida, un fijo por noche o una mezcla. No hay una tabla pública de esas cifras, así que no te vamos a dar una inventada.</P>
+      <P>Sí hay un suelo. {rrppConvenio}. {calleConvenio}, y {CONVENIO.calle.mes} al mes. Se puede leer en el <A href={URL_CONVENIO}>Boletín Oficial del Estado</A>.</P>
+    </GuiaRevista>
   );
 }

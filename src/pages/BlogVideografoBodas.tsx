@@ -1,140 +1,79 @@
-import { Helmet } from 'react-helmet-async';
-import CtaProfesional from '@/components/CtaProfesional';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
+import { CalendarHeart, Clapperboard } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import MontaLaPelicula from '@/components/blog-guia/MontaLaPelicula';
+import { foto } from '@/components/blog-guia/fotos';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Videógrafo para bodas: precio y qué incluye el vídeo en España (2027)', description: 'Cuánto cuesta contratar un videógrafo para tu boda. Precios por paquete, ciudad y diferencias con el fotógrafo. Guía 2027.', datePublished: '2026-05-04',
-  dateModified: '2026-11-07', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/videografo-bodas-precio' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra un videógrafo de bodas en España?', acceptedAnswer: { '@type': 'Answer', text: 'Un videógrafo de bodas en España cobra entre 600€ y 4.000€ solo por el vídeo, según paquete, ciudad y experiencia. Un vídeo de highlights de 3-5 minutos cuesta entre 600€ y 1.200€, el pack estándar con la ceremonia completa entre 1.000€ y 1.800€, y el pack cinematográfico con drone y segundo cámara entre 2.000€ y 4.000€.' } },
-  { '@type': 'Question', name: '¿Qué incluye el paquete de vídeo de boda?', acceptedAnswer: { '@type': 'Answer', text: 'Lo habitual es: grabación el día de la boda (8-10h), edición y postproducción, vídeo de highlights (3-5 min), vídeo completo de la ceremonia y el banquete (30-90 min), entrega en archivo digital y enlace para compartir. Los paquetes premium añaden un segundo cámara, sesión previa (preboda) y película cinematográfica de autor.' } },
-  { '@type': 'Question', name: '¿Es mejor contratar fotógrafo o videógrafo para la boda?', acceptedAnswer: { '@type': 'Answer', text: 'La foto captura momentos congelados para siempre; el vídeo conserva las emociones en movimiento: votos, risas, música. Si el presupuesto obliga a elegir, muchas parejas priorizan la fotografía. Pero si hay margen, el vídeo añade una dimensión emocional que las fotos no pueden dar. Idealmente, contratar ambos con estilo visual coherente.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación contratar el videógrafo de la boda?', acceptedAnswer: { '@type': 'Answer', text: 'Los mejores videógrafos de boda en España se reservan con 12-18 meses de antelación para fechas de temporada alta (mayo-octubre). Para bodas de invierno o entre semana, 6-8 meses suele ser suficiente. Confirmar siempre disponibilidad antes de cerrar la fecha de la boda.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Videógrafo bodas precio', item: 'https://xpeak.es/blog/videografo-bodas-precio' }] };
-
-const PAQUETES = [
-  { pack: 'Highlights (3-5 min)', precio: '600-1.200€', incluye: '1 cámara, edición básica, entrega digital' },
-  { pack: 'Pack estándar', precio: '1.000-1.800€', incluye: 'Highlights + vídeo ceremonia completa' },
-  { pack: 'Pack completo', precio: '1.500-2.500€', incluye: 'Día completo (10h), 2 cámaras, película corta' },
-  { pack: 'Pack cinematográfico', precio: '2.000-4.000€', incluye: 'Drone, segunda cámara, preboda, película de autor' },
-  { pack: 'Foto + vídeo combinado', precio: '3.000-6.000€', incluye: 'Fotógrafo y videógrafo del mismo estudio' },
-];
-
-const CIUDADES = [
-  { ciudad: 'Madrid', rango: '1.200-3.500€' },
-  { ciudad: 'Barcelona', rango: '1.200-3.800€' },
-  { ciudad: 'Valencia', rango: '900-2.500€' },
-  { ciudad: 'Sevilla', rango: '800-2.200€' },
-  { ciudad: 'Bilbao', rango: '900-2.500€' },
-  { ciudad: 'Resto de España', rango: '600-2.000€' },
-];
+const path = '/blog/videografo-bodas-precio';
+const C = '#1D4ED8';
+/** Tarifas que publican tres estudios en su web, leídas el 30 dic 2026. */
+const ROMERO = 'https://andyromerofilms.com/video-de-boda/';
+const PS4 = 'https://photostudio4creativewedding.com/dossier-bodas/';
+const PONS = 'https://marcpons.es/videografo-bodas-menorca/recursos/precio-videografo-boda-menorca/';
 
 export default function BlogVideografoBodas() {
   return (
-    <>
-      <Helmet>
-        <title>Videógrafo bodas: precio y qué incluye 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cobra un videógrafo de bodas en España: precios por paquete y ciudad, qué incluye cada vídeo y diferencias con el fotógrafo." />
-        <link rel="canonical" href="https://xpeak.es/blog/videografo-bodas-precio" />
-        <meta property="og:title" content="Videógrafo bodas: precio 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precios reales de videógrafos de boda en España. Por paquete, ciudad y tipo de producción." />
-        <meta property="og:url" content="https://xpeak.es/blog/videografo-bodas-precio" />
-        <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#4F46E5' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#4F46E5,#B8941E)', color: '#000' }}>Unirse</a>
-          </div>
-        </nav>
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-          <div className="mb-8">
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Bodas · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Videógrafo para bodas: precio y qué incluye el vídeo en España (2027)</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Un videógrafo de boda en España cobra entre 600 y 4.000 € solo por el vídeo. Highlights de 3-5 minutos: 600-1.200 €. Pack estándar con la ceremonia completa: 1.000-1.800 €. Pack cinematográfico con drone y segundo cámara: 2.000-4.000 €. En Madrid y Barcelona los precios son más altos.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>7 noviembre 2026</time>
-          </div>
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios de videógrafo de boda por paquete</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(79,70,229,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Paquete</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Qué incluye</th></tr></thead>
-                  <tbody>{PAQUETES.map((row, i) => (<tr key={row.pack} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.pack}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#4F46E5' }}>{row.precio}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.incluye}</td></tr>))}</tbody>
-                </table>
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios por ciudad</h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {CIUDADES.map(c => (
-                  <div key={c.ciudad} className="p-4 rounded-xl text-center" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <p className="text-xs font-bold mb-1">{c.ciudad}</p>
-                    <p className="text-sm font-black" style={{ color: '#4F46E5' }}>{c.rango}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-3">Videógrafo vs fotógrafo: ¿qué diferencia hay?</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {[
-                  { t: 'Fotógrafo de boda', puntos: ['Captura momentos congelados en alta resolución', 'Álbum físico y galería digital entregables', 'Edición disponible en 4-8 semanas', 'Precio medio: 1.000-2.500€', 'Prioridad si el presupuesto es limitado'], c: '#818cf8' },
-                  { t: 'Videógrafo de boda', puntos: ['Conserva emociones, música y voz en movimiento', 'Highlights + película larga entregables', 'Edición disponible en 6-12 semanas', 'Precio: 600-4.000€ según paquete (ver tabla)', 'Complemento ideal si hay presupuesto'], c: '#4F46E5' },
-                ].map(d => (
-                  <div key={d.t} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.025)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-xs font-bold mb-3" style={{ color: d.c }}>{d.t}</h3>
-                    <ul className="space-y-1.5">{d.puntos.map(p => <li key={p} className="text-xs flex items-start gap-2" style={{ color: '#222' }}><span style={{ color: d.c }}>→</span>{p}</li>)}</ul>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">{faqStructured.mainEntity.map(f => (<div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}><h3 className="text-sm font-bold mb-2">{f.name}</h3><p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p></div>))}</div>
-            </section>
-            
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(79,70,229,0.1)', color: '#4F46E5', border: '1px solid rgba(79,70,229,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(79,70,229,0.04)', border: '1px solid rgba(79,70,229,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas fotógrafo o videógrafo para tu boda?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta con fotógrafos verificados en toda España con precios transparentes y disponibilidad en tiempo real.</p>
-              <a href="/contratar-fotografo" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#4F46E5,#B8941E)', color: '#000' }}>Ver fotógrafos en XPEAK →</a>
-            </div>
-          </div>
-                  <BlogEmailCapture variant="presupuestos" intent="contratar-fotografo" articlePath="/blog/videografo-bodas-precio" />
-</main>
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/videografo-bodas-precio' tag='Fotografía' />
-        <CtaProfesional slug="fotografo" origen="blog" />
-        <FooterPublic />
-        <BlogScrollCTA role="fotografo" storageKey="xpeak_scrollcta_videografo_bodas" articlePath="/blog/videografo-bodas-precio" />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Videógrafo bodas: precio y qué incluye 2027" h1="Videógrafo para bodas: precio y qué incluye el vídeo en España (2027)"
+      metaDesc="Cuánto cobra un videógrafo de bodas en España, con tarifas publicadas por tres estudios: de 480 a 2.900 €. Qué incluye cada una y qué cambia frente a las fotos."
+      entradilla="Grabar lo hace cualquiera con un móvil. Lo que pagas viene después, cuando alguien decide qué se queda fuera. Pruébalo con seis planos de una boda."
+      publicada="2026-05-04" migas={[{ nombre: 'Bodas', href: '/blog/profesionales-bodas' }, { nombre: 'Videógrafo de bodas' }]}
+      foto={foto('video-1', 'Una cámara de vídeo montada, con sus objetivos, baterías y micrófono sobre un fondo naranja')} color={C}
+      pieza={<MontaLaPelicula articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Monta tú la película' }, { id: 'precio', label: 'Cuánto cobra' }, { id: 'incluye', label: 'Qué incluye' }, { id: 'foto', label: 'Fotos, vídeo o las dos cosas' }]}
+      pregunta="¿Sales en el vídeo o lo grabas?"
+      caminos={[
+        { id: 'caso', titulo: 'Me caso', Icon: CalendarHeart, color: C, indice: [{ id: 'pedir', label: 'Qué pedirle antes de firmar' }, { id: 'cuando', label: 'Cuándo reservarlo' }], contenido: <>
+          <H2 id="pedir">Qué pedirle antes de firmar</H2>
+          <Lista color={C} filas={[
+            { que: 'Una boda entera', como: 'El resumen de tres minutos siempre es bonito. Pide ver una película completa y mira si te aburres.' },
+            { que: 'Que se oiga', como: 'Escucha los votos con auriculares. Si se entiende cada palabra, llevaba micro. Si se oye el viento, no.' },
+            { que: 'Quién va a venir', como: 'La persona con la que hablas, no «alguien del equipo». Y si va sola o acompañada.' },
+            { que: 'La música', como: 'Pregunta si la canción tiene licencia. Si no, puede que Instagram os quite el vídeo.' },
+            { que: 'La fecha', como: 'Cuándo os lo da. Escrito. Y cuántos cambios podéis pedir.' },
+            { que: 'Lo que sobra', como: 'Si os puede dar también las grabaciones sin montar. A tu madre le van a gustar más que la película.' },
+          ]} />
+          <H2 id="cuando">Cuándo reservarlo</H2>
+          <P>En cuanto tengáis fecha y sitio, sobre todo si es un sábado entre mayo y octubre. Una persona solo puede grabar una boda al día. En <A href="/blog/antelacion-reservar-proveedores-boda">con cuánta antelación reservar cada cosa</A> tienes el orden completo.</P>
+          <Invitacion color={C} titulo="Mira quién graba en tu zona" texto="Ve su trabajo y escríbele directamente." boton="Ver fotógrafos y videógrafos" href="/contratar-fotografo" />
+        </> },
+        { id: 'grabo', titulo: 'Grabo bodas', Icon: Clapperboard, color: '#9A3412', indice: [{ id: 'explicar', label: 'Cómo explicar tu precio' }], contenido: <>
+          <H2 id="explicar">Cómo explicar tu precio</H2>
+          <P>La pareja ve un día de trabajo. Cuéntale los otros. Cuántas horas grabas, cuántas tardas en verlo todo, en elegir, en limpiar el sonido y en igualar el color. Escríbelo con números en el presupuesto y el precio se defiende solo.</P>
+          <P>Enseña el mismo minuto dos veces: recién salido de la cámara y terminado. Es lo que acabas de hacer aquí arriba. Se entiende en diez segundos y no hace falta hablar de cámaras.</P>
+          <P>Y di si el precio lleva IVA en la misma línea. De los tres estudios que hemos mirado, dos lo ponen aparte.</P>
+          <Invitacion color="#9A3412" titulo="Pon tu mejor minuto delante" boton="Crear mi perfil" href="/auth?mode=register&role=media" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cobra un videógrafo de bodas en España?', a: 'En las tarifas que publican tres estudios, de 480 a 2.900 €. Una boda íntima o solo la ceremonia va de 480 a 950 €, y el día completo, de 850 a 2.900 €. Unos dan el precio con IVA y otros sin él: pregúntalo.' },
+        { q: '¿Qué incluye el paquete de vídeo de boda?', a: 'Lo normal en un día completo es grabar los preparativos, la ceremonia, el banquete y el baile, y entregar una película y un tráiler corto. El dron, la segunda cámara y los vídeos en vertical para el móvil pueden ir aparte.' },
+        { q: '¿Es mejor contratar fotógrafo o videógrafo para la boda?', a: 'Si solo podéis pagar una cosa, muchas parejas eligen las fotos, porque son las que se cuelgan en casa. El vídeo guarda lo que la foto no puede: las voces, los votos y cómo se movía la gente. Si vais a tener a los dos, que se conozcan o hablen antes para no estorbarse.' },
+        { q: '¿Con cuánta antelación contratar el videógrafo de la boda?', a: 'En cuanto tengáis la fecha y el sitio. Para un sábado de mayo a octubre conviene moverse con un año o más; en invierno o entre semana suele haber más hueco.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/fotografo-boda">cuánto cobra un fotógrafo de boda</A>, con <A href="/blog/cuanto-cuesta-una-boda-en-espana">cuánto cuesta la boda entera</A> o con <A href="/blog/tendencias-bodas">las bodas que se llevan en 2027</A>.</>} tag="Fotografía"
+    >
+      <Cifra n="480 a 2.900 €" color={C}>es lo que va del vídeo más sencillo al más completo en las tarifas que publican tres estudios. Leídas el 30 de diciembre de 2026.</Cifra>
+      <P>Una cámara graba todo el día y vosotros vais a ver unos minutos. <S>El oficio está en lo que se tira.</S> Por eso dos presupuestos con las mismas horas de grabación pueden costar el doble uno que otro.</P>
+      <H2 id="precio">Cuánto cobra un videógrafo de bodas</H2>
+      <Lista color={C} filas={[
+        { que: 'Boda íntima', como: <>480 € más IVA en <A href={ROMERO}>Andy Romero Films</A>. El vídeo del día entero, 850 € más IVA.</> },
+        { que: 'Solo ceremonia', como: <>700 € más IVA en <A href={PONS}>Marc Pons</A>, en Menorca, con un resumen de tres minutos. Con dos personas grabando y el sonido entero, 950 €.</> },
+        { que: 'Día completo', como: <>1.700 € más IVA en Marc Pons, con película de 10 a 15 minutos y tráiler. En <A href={PS4}>Photostudio 4 Creative</A> el primer paquete vale lo mismo, 1.700 €, con el IVA dentro.</> },
+        { que: 'Con todo', como: '2.300 y 2.900 € los otros dos paquetes de Photostudio 4, y 2.500 € más IVA el completo de Marc Pons.' },
+        { que: 'El dron', como: <>Suma entre 150 y 400 € si va aparte, según <A href={PONS}>la guía de Marc Pons</A>. Quien lo vuele tiene que estar habilitado.</> },
+      ]} />
+      <P>Son tres estudios, no una media de España. Sirven para saber si lo que te han pedido es normal. En la misma guía, Marc Pons dice que en Menorca se mueven entre 700 y 3.000 €.</P>
+      <H2 id="incluye">Qué incluye</H2>
+      <Lista color={C} filas={[
+        { que: 'El tráiler', como: 'Dos o tres minutos. Es el que vais a mandar por WhatsApp y el único que verán en la oficina.' },
+        { que: 'La película', como: 'De diez minutos a una hora según el estudio, con los votos, los discursos y el baile. Es la que veréis dentro de diez años.' },
+        { que: 'Lo entero', como: 'La ceremonia sin cortes. No siempre va incluida. Pregúntalo si alguien de la familia no puede venir.' },
+        { que: 'En vertical', como: 'Vídeos para el móvil, a veces al día siguiente. Suele hacerlos otra persona y va aparte.' },
+      ]} />
+      <FotoGrande foto={foto('video-2', 'Primer plano de las manos de unos novios mientras se ponen el anillo')} pie="La foto guarda el anillo. Lo que dijo mientras lo ponía, solo el vídeo." />
+      <H2 id="foto">Fotos, vídeo o las dos cosas</H2>
+      <P>Si hay que elegir, piensa en qué vais a mirar. Las fotos están en la pared y se ven sin querer. El vídeo hay que ponerlo, pero ahí está la voz de tu abuela.</P>
+      <P>Si contratáis las dos cosas, juntadlos antes. En el altar caben dos personas trabajando si lo han hablado. Si no, salen el uno en las fotos del otro.</P>
+    </GuiaRevista>
   );
 }

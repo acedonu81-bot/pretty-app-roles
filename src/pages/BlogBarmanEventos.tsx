@@ -1,112 +1,79 @@
-import { Helmet } from 'react-helmet-async';
-import CtaProfesional from '@/components/CtaProfesional';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import { GlassWater, Martini } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import AgitaTu from '@/components/blog-guia/AgitaTu';
+import { foto } from '@/components/blog-guia/fotos';
+import { CONVENIO, URL_CONVENIO } from '@/data/convenioDiscoteca';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Contratar barman para evento privado: precios y qué incluye en España (2027)', description: 'Cuánto cuesta contratar un barman o coctelero para un evento privado en España. Tarifas, equipo incluido y diferencias con camarero de barra.', datePublished: '2026-05-04',
-  dateModified: '2026-10-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/contratar-barman-evento-privado' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta contratar un barman para un evento privado?', acceptedAnswer: { '@type': 'Answer', text: 'El precio de un barman profesional para eventos privados en España oscila entre 150€ y 400€ por evento (4-6 horas), dependiendo del nivel de coctelería, equipamiento y ciudad. Los barmans de show o flair cobran entre 300€ y 600€.' } },
-  { '@type': 'Question', name: '¿El barman trae el equipo y los productos?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del paquete. Muchos barmans ofrecen un servicio todo incluido (coctelería, equipo, hielo, decoración de barra) con un precio por persona. Si traes el alcohol tú, el precio del barman baja significativamente. Especifícalo siempre en el presupuesto.' } },
-  { '@type': 'Question', name: '¿Qué diferencia hay entre barman y camarero de barra?', acceptedAnswer: { '@type': 'Answer', text: 'El barman tiene formación específica en coctelería, elaboración de combinados y manejo de equipo profesional de barra. El camarero de barra sirve bebidas estándar pero no tiene formación en coctelería artesanal. Para una barra libre básica un camarero es suficiente; para coctelería de autor necesitas barman.' } },
-  { '@type': 'Question', name: '¿Cuántos barmans necesito para mi evento?', acceptedAnswer: { '@type': 'Answer', text: 'La regla general es 1 barman por cada 40-50 personas en un cóctel de barra libre. Para eventos con coctelería artesanal y tiempos de elaboración más largos, 1 por cada 25-30 personas. Si hay más de 100 personas, un coordinador de barra más 2-3 ayudantes es lo óptimo.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Contratar barman evento privado', item: 'https://xpeak.es/blog/contratar-barman-evento-privado' }] };
-
-const PAQUETES = [
-  { pack: 'Barman básico (4h, sin alcohol)', precio: '150-250€', para: 'Fiestas privadas pequeñas' },
-  { pack: 'Barman + coctelería clásica (5h)', precio: '250-400€', para: 'Bodas, cumpleaños VIP' },
-  { pack: 'Pack barra libre (barman + equipo + productos)', precio: '18-35€/persona', para: 'Lo más contratado en bodas' },
-  { pack: 'Barman flair / show (pirotecnia de botellas)', precio: '300-600€', para: 'Eventos espectáculo, lanzamientos' },
-  { pack: 'Pack cóctel de bienvenida (1-2h, 50-100 pax)', precio: '400-700€', para: 'Recepción de bodas o eventos' },
-  { pack: 'Barman semanal (clubs, restaurantes)', precio: '600-1.200€/semana', para: 'Cobertura de temporada' },
-];
+const path = '/blog/contratar-barman-evento-privado';
+const C = '#0F766E';
+/** Coctelero de Barcelona que publica su tarifa. Las dos páginas, leídas el 30 dic 2026. */
+const TARIFA = 'https://www.gonzalobedoya.com/entendiendo-el-costo-de-contratar-un-bartender-una-guia-para-organizadores-de-eventos/';
+const DOMICILIO = 'https://www.gonzalobedoya.com/cocteleria-a-domicilio/';
 
 export default function BlogBarmanEventos() {
   return (
-    <>
-      <Helmet>
-        <title>Barman evento privado: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta contratar un barman o coctelero para un evento privado en España. Tarifas, paquetes y diferencias con camarero de barra. Guía 2027." />
-        <link rel="canonical" href="https://xpeak.es/blog/contratar-barman-evento-privado" />
-        <meta property="og:title" content="Contratar barman evento privado: precios 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Cuánto cuesta contratar un barman para un evento privado en España. Tarifas y paquetes." />
-        <meta property="og:url" content="https://xpeak.es/blog/contratar-barman-evento-privado" />
-        <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#2563EB' }}>XPEAK</a>
-          <div className="flex items-center gap-3"><a href="/blog" className="text-xs font-bold " style={{ color: '#3d3d4e' }}>Blog</a><a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#2563EB,#B8941E)', color: '#000' }}>Unirse</a></div>
-        </nav>
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-          <div className="mb-8">
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Camareros · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Contratar barman para evento privado: precios y qué incluye en España (2027)</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Un buen barman convierte una barra libre ordinaria en un espectáculo. Guía de precios, paquetes y cuándo vale la pena invertir en coctelería de autor.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
-          </div>
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Paquetes y precios de barman para eventos</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(37,99,235,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Paquete</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Ideal para</th></tr></thead>
-                  <tbody>{PAQUETES.map((row, i) => (<tr key={row.pack} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.pack}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#2563EB' }}>{row.precio}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.para}</td></tr>))}</tbody>
-                </table>
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-3">¿Barman o camarero de barra? Cuándo elegir cada uno</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {[{ t: 'Camarero de barra', puntos: ['Sirve cervezas, vinos y combinados estándar', 'Más económico (10-15€/h)', 'Suficiente para eventos informales', 'Sin formación en coctelería'], c: '#3d3d4e' }, { t: 'Barman / Coctelero', puntos: ['Elabora cócteles artesanales y de autor', 'Show visual (flair, humo, fuego)', 'Eleva el nivel percibido del evento', 'Formación certificada en mixología'], c: '#2563EB' }].map(d => (<div key={d.t} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.025)', border: `1px solid rgba(0,0,0,0.06)` }}><h3 className="text-xs font-bold mb-3" style={{ color: d.c }}>{d.t}</h3><ul className="space-y-1.5">{d.puntos.map(p => <li key={p} className="text-xs flex items-start gap-2" style={{ color: '#222' }}><span style={{ color: d.c }}>→</span>{p}</li>)}</ul></div>))}
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">{faqStructured.mainEntity.map(f => (<div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}><h3 className="text-sm font-bold mb-2">{f.name}</h3><p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p></div>))}</div>
-            </section>
-            
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(37,99,235,0.1)', color: '#2563EB', border: '1px solid rgba(37,99,235,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(37,99,235,0.04)', border: '1px solid rgba(37,99,235,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas barman o camarero para tu evento?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta con camareros y barmans verificados en toda España. Contrato digital opcional.</p>
-              <a href="/contratar-camareros" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#2563EB,#B8941E)', color: '#000' }}>Ver camareros en XPEAK →</a>
-            </div>
-          </div>
-                  <BlogEmailCapture variant="presupuestos" intent="contratar-staff" articlePath="/blog/contratar-barman-evento-privado" />
-</main>
-      <DJResourcesAffiliate role="catering" />
-      <BlogAuthor />
-      <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/contratar-barman-evento-privado' tag='Camareros' />
-        <CtaProfesional slug="camareros" origen="blog" />
-        <FooterPublic />
-        <BlogScrollCTA role="staff" storageKey="xpeak_scrollcta_barman_eventos" articlePath="/blog/contratar-barman-evento-privado" />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Barman evento privado: precio 2027" h1="Contratar barman para evento privado: precios y qué incluye en España (2027)"
+      metaDesc="Cuánto cuesta contratar un barman para una fiesta privada, con tarifas publicadas: de 30 a 45 € la hora. Qué trae, cuántos hacen falta y cuándo basta un camarero."
+      entradilla="Un cóctel son quince segundos de brazo. Cuarenta cócteles son una cola. Agita uno y te decimos cuánta gente necesitas en la barra."
+      publicada="2026-05-04" migas={[{ nombre: 'Camareros', href: '/contratar-camareros' }, { nombre: 'Barman para eventos' }]}
+      foto={foto('barman-1', 'Un barman agita una coctelera detrás de la barra', '35% 30%')} color={C}
+      pieza={<AgitaTu articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Agítalo tú' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'incluye', label: 'Qué trae y qué pones tú' }, { id: 'cuantos', label: 'Cuántos hacen falta' }]}
+      pregunta="¿Montas la fiesta o la barra?"
+      caminos={[
+        { id: 'fiesta', titulo: 'Doy la fiesta', Icon: GlassWater, color: C, indice: [{ id: 'cola', label: 'Cómo no hacer cola en tu casa' }, { id: 'camarero', label: 'Cuándo te basta un camarero' }], contenido: <>
+          <H2 id="cola">Cómo no hacer cola en tu casa</H2>
+          <Lista color={C} filas={[
+            { que: 'Tres cócteles', como: 'Una carta corta. Uno con alcohol fuerte, uno fresco y uno sin alcohol. Con doce, la gente lee en vez de beber.' },
+            { que: 'Una jarra lista', como: 'Que el primero de la noche ya esté hecho y frío. Todo el mundo llega a la vez y con sed.' },
+            { que: 'La barra, al fondo', como: 'Si la pones en la entrada, la entrada se atasca. Al fondo, la gente se reparte por la casa.' },
+            { que: 'Hielo de más', como: 'Es lo primero que se acaba y lo único que no se arregla a la una de la mañana.' },
+            { que: 'Un grifo cerca', como: 'Y un enchufe. Pregúntale qué necesita antes de decidir dónde va.' },
+          ]} />
+          <H2 id="camarero">Cuándo te basta un camarero</H2>
+          <P>Si vais a beber cerveza, vino y alguna copa, no necesitas a alguien que haga cócteles. Un camarero de barra sirve más rápido y cuesta menos. En <A href="/blog/cuanto-cobra-un-camarero-de-eventos">cuánto cobra un camarero de eventos</A> tienes la cuenta por horas.</P>
+          <Invitacion color={C} titulo="Dinos el día y cuántos sois" texto="Mira quién trabaja en tu zona y pregúntale directamente." boton="Ver camareros y barra" href="/contratar-camareros" />
+        </> },
+        { id: 'barra', titulo: 'Soy barman', Icon: Martini, color: '#9A3412', indice: [{ id: 'presupuesto', label: 'Un presupuesto que se entiende' }], contenido: <>
+          <H2 id="presupuesto">Un presupuesto que se entiende</H2>
+          <P>Quien te escribe no sabe cuánto hielo hace falta para cuarenta. Tú sí. Mándale una lista con dos columnas: lo que traes y lo que pone en casa. Con marcas, litros y kilos. Esa hoja quita más dudas que cinco fotos de copas.</P>
+          <P>Pon a qué hora llegas, a qué hora sirves la última y cuánto tardas en recoger. Y enseña un vídeo tuyo con gente delante, con el ruido y las prisas. Hacer un negroni bonito en silencio lo hace mucha gente.</P>
+          <P>Si te contrata una discoteca es otra cosa. Ahí el convenio marca un mínimo de {CONVENIO.cocteleria.dia} brutos por día suelto para quien hace coctelería (<A href={URL_CONVENIO}>tablas de 2026, BOE</A>).</P>
+          <Invitacion color="#9A3412" titulo="Que te vean trabajar" boton="Crear mi perfil" href="/auth?mode=register&role=staff" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta contratar un barman para un evento privado?', a: 'Un coctelero de Barcelona que publica su tarifa cobra entre 30 y 45 € la hora como profesional y sitúa una fiesta privada con servicio completo entre 300 y 600 €. Las fiestas pequeñas, de 10 a 20 personas y 3 o 4 horas, empiezan en 250 €. Es una sola tarifa: pide dos o tres presupuestos en tu ciudad.' },
+        { q: '¿El barman trae el equipo y los productos?', a: 'Depende de lo que contrates. Unos traen barra, coctelera, vasos, hielo y bebida, y otros solo van a trabajar con lo que tú pongas. Si la bebida la compras tú, el precio baja. Pide por escrito qué trae y qué tienes que tener en casa.' },
+        { q: '¿Qué diferencia hay entre barman y camarero de barra?', a: 'El barman prepara cócteles: mide, agita, cuela y decora. El camarero de barra sirve cerveza, vino, refrescos y copas. Para una barra libre normal basta un camarero; si quieres cócteles hechos al momento, necesitas un barman.' },
+        { q: '¿Cuántos barmans necesito para mi evento?', a: 'Como punto de partida, uno por cada 40 o 50 personas en una barra libre de copas y uno por cada 25 o 30 si hay cócteles hechos al momento, porque cada uno tarda más. Si sois más de 100, añade a alguien que reponga hielo y recoja vasos.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/cuantos-camareros-necesito-para-mi-boda">cuántos camareros necesitas</A> o con <A href="/contratar-dj">la música de la fiesta</A>.</>} tag="Camareros"
+    >
+      <Cifra n="30 a 45 €/h" color={C}>es lo que cobra un coctelero profesional según <A href={TARIFA}>la tarifa que publica uno de Barcelona</A>. Leída el 30 de diciembre de 2026.</Cifra>
+      <P>Lo raro de contratar un barman es que pagas por horas y lo que compras son minutos. <S>Los que tarda en llegar tu copa.</S> Por eso, antes del precio, mira cuántos vais a ser y qué vais a pedir.</P>
+      <H2 id="precio">Cuánto cuesta un barman</H2>
+      <P>Muy pocos publican lo que cobran. Hemos encontrado una tarifa completa, la de Gonzalo Bedoya, y es la que ponemos. Úsala para hacerte una idea y pide otras dos en tu ciudad.</P>
+      <Lista color={C} filas={[
+        { que: 'Por horas', como: 'De 20 a 30 € si empieza, de 30 a 45 € con experiencia y de 45 a 60 € si hace malabares con las botellas o coctelería de laboratorio. Solo la persona, sin bebida.' },
+        { que: 'Fiesta pequeña', como: <>Desde 250 €, para 10 o 20 personas y tres o cuatro horas. Sale en su página de <A href={DOMICILIO}>cócteles a domicilio</A>.</> },
+        { que: 'Fiesta privada', como: 'De 300 a 600 € con el servicio completo.' },
+        { que: 'Boda', como: 'De 500 a 1.500 €, según horas, invitados y carta.' },
+        { que: 'Fin de semana', como: 'Puede subir entre un 15 y un 25 %.' },
+      ]} />
+      <P>Todo lo que no lleva enlace sale de <A href={TARIFA}>su guía de precios</A>. Los que cobran por invitado suelen llevar la bebida dentro, así que no compares una cosa con la otra sin preguntar.</P>
+      <FotoGrande foto={foto('camarero-3', 'Una mano mide el licor con un medidor de metal sobre una copa')} pie="Medir parece una manía. Es lo que hace que el tuyo sepa igual que el de tu amigo." />
+      <H2 id="incluye">Qué trae y qué pones tú</H2>
+      <Lista color={C} filas={[
+        { que: 'Sus manos', como: 'Llega, monta, sirve y recoge. La bebida, el hielo y los vasos son cosa tuya.' },
+        { que: 'Manos y barra', como: 'Trae el mueble, la coctelera, los medidores y a veces los vasos. Tú compras las botellas con su lista.' },
+        { que: 'Todo', como: 'También las botellas, la fruta y el hielo. Es lo más caro y lo que menos se te olvida.' },
+      ]} />
+      <P>Si la bebida la pones tú, el precio del servicio baja entre un 30 y un 50 %, según la misma guía. Lo que te ahorras te toca cargarlo desde el supermercado, y acertar con las cantidades.</P>
+      <H2 id="cuantos">Cuántos hacen falta</H2>
+      <P>Con copas normales, una persona por cada 40 o 50 invitados. Con cócteles hechos al momento, una por cada 25 o 30. Son proporciones para empezar a hablar. La hora mala es la primera, cuando todos piden a la vez, y ahí se nota si falta alguien.</P>
+      <P>Si sois más de cien, pide también a alguien que traiga hielo y se lleve los vasos sucios. Un barman fregando es un barman que no sirve.</P>
+    </GuiaRevista>
   );
 }

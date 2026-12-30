@@ -51,6 +51,14 @@ const CREDITOS = {
   'maquillaje-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/makeup-brushes-close-up', licencia: 'licencia libre' },
   'planner-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/a-wedding-table-decorated-with-flowers', licencia: 'licencia libre' },
   'planner-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/outdoor-wedding-reception-table-setting', licencia: 'licencia libre' },
+  'boda-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/a-wedding-dessert-table', licencia: 'licencia libre' },
+  'boda-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/bride-groom-play-at-wedding', licencia: 'licencia libre' },
+  'barman-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/bartender-shaking-cocktail', licencia: 'licencia libre' },
+  'video-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/flatlay-of-a-camera-surrounded-by-camera-equipment', licencia: 'licencia libre' },
+  'video-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/bride-groom-wedding-ring-vows', licencia: 'licencia libre' },
+  'promotor-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/night-life-heart-hands', licencia: 'licencia libre' },
+  'promotor-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/neon-cabaret-sign', licencia: 'licencia libre' },
+  'promotor-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/bar-selfie', licencia: 'licencia libre' },
 } satisfies Record<string, Credito>;
 
 export const foto = (id: keyof typeof CREDITOS, alt: string, pos = 'center'): Foto => ({ src: `/images/blog/guias/${id}.jpg`, alt, pos, credito: CREDITOS[id] });
