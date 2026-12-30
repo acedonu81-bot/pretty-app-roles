@@ -25,6 +25,17 @@ export const TUREGANO = {
   discoMovil: '945 €', macroDisco: '1.495-1.695 €', orquestaConDisco: '4.495 €', orquesta: '13.495 €',
   url: 'https://contratos.gobierto.es/licitaciones/4396905',
 };
+/** Los mismos importes de Turégano en número, para sumarlos en el cartel de
+ *  /blog/disco-movil-verbenas-fiestas-pueblo. Presupuesto de los siete lotes. */
+export const VERBENA = { presupuesto: 23600, discoMovil: 945, macroDisco: 1695, orquestaConDisco: 4495, orquesta: 13495 };
+/** Contrato menor de servicios: tope por debajo del cual vale (art. 118 de la Ley 9/2017, BOE). */
+export const CONTRATO_MENOR = { tope: '15.000 €', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2017-12902#a1-30' };
+/** Albocàsser (Castellón): ocho noches de disco móvil en agosto de 2023 (exp. 862/2023)
+ *  y una noche de orquesta con camión escenario en agosto de 2025 (exp. 544/2025). Sin IVA. */
+export const ALBOCASSER = {
+  discoOchoNoches: '3.500 €', orquestaNoche: '9.000 €',
+  url: 'https://contratosmenores.es/or328-alcaldia-del-ayuntamiento-de-albocasser',
+};
 /** Ferias de Consuegra (Toledo), sept 2024: disco móvil cinco días, sin IVA. */
 export const CONSUEGRA = {
   precio: '7.080 €',
