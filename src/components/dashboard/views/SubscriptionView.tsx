@@ -313,7 +313,7 @@ const SubscriptionView = () => {
           {todos.some(r => r === 'dj' || r === 'disco-movil') && (
             <p className="text-center text-lg font-black mb-4" style={{ color: '#111' }}>
               Con un solo evento pagas todo el año. Y te sobra.
-              <span className="block text-xs font-semibold mt-0.5" style={{ color: '#6b6454' }}>Una noche de {NOCHE.horas} horas a {NOCHE.hora} € la hora son {NOCHE.total} €. Pagas el año y te sobran {euros(teSobran(NOCHE.total, 'starter'))} con Profesional o {euros(teSobran(NOCHE.total, 'business'))} con Premium.</span>
+              <span className="block text-xs font-semibold mt-0.5" style={{ color: '#6b6454' }}>Una noche de {NOCHE.horas} horas a {NOCHE.hora} € la hora son {NOCHE.total} €. Pagas el año y te sobran {esFundador ? '' : `${euros(teSobran(NOCHE.total, 'starter'))} con Profesional o `}{euros(teSobran(NOCHE.total, 'business'))} con Premium.</span>
             </p>
           )}
           <div className="flex justify-center mb-8">

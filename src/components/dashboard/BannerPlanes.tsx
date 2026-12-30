@@ -20,7 +20,7 @@ const OCULTO_MS = 24 * 3600 * 1000;
 const clave = (id: string) => `xpeak_banner_planes_${id}`;
 
 const BannerPlanes = ({ onVer, activeView }: { onVer: () => void; activeView: string }) => {
-  const { id, role, roles, zone, subscription_tier, loading } = useProfile();
+  const { id, role, roles, zone, subscription_tier, redes_fundador_hasta, loading } = useProfile();
   const [yaTuvoPlan, setYaTuvoPlan] = useState<boolean | null>(null);
   const [oculto, setOculto] = useState(() => {
     try { return Date.now() - Number(localStorage.getItem(clave(id ?? '')) ?? 0) < OCULTO_MS; } catch { return false; }
@@ -44,6 +44,8 @@ const BannerPlanes = ({ onVer, activeView }: { onVer: () => void; activeView: st
   const oficios = [role, ...(roles ?? [])];
   const unEvento = oficios.some(r => r === 'dj' || r === 'disco-movil');
   const prueba = tocaPrueba(oficios, zone, yaTuvoPlan);
+  // El fundador ya tiene Profesional: solo se le ofrece Premium.
+  const fundador = !!redes_fundador_hasta && new Date(redes_fundador_hasta) > new Date();
 
   return (
     <div role="note" aria-label="Planes de XPEAK"
@@ -58,14 +60,14 @@ const BannerPlanes = ({ onVer, activeView }: { onVer: () => void; activeView: st
       <button type="button" className="flex-1 min-w-0 text-left"
         onClick={() => { void logEvent('cta_click', '/dashboard', `banner_planes abrir bf=${oferta ? 1 : 0}`); onVer(); }}>
         <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-          <span className="font-extrabold text-[15px] leading-snug">{oferta ? 'Black Friday en el plan anual' : unEvento ? 'Con un solo evento pagas todo el año' : 'Haz que te encuentren antes'}</span>
+          <span className="font-extrabold text-[15px] leading-snug">{oferta ? 'Black Friday en el plan anual' : fundador && prueba ? 'Prueba Premium un mes: hoy pagas 0 €' : unEvento ? 'Con un solo evento pagas todo el año' : 'Haz que te encuentren antes'}</span>
           {oferta && (
             <span className="rounded-full px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap"
               style={{ background: '#2a1f05', color: '#FFFDF7' }}>{diasRestantesBlackFriday()}</span>
           )}
         </span>
         <span className="block text-[13px] mt-0.5" style={{ color: '#5b4a1a' }}>
-          {oferta ? '35 % menos el primer año. Hasta el 30 de noviembre.' : unEvento ? (<>Una noche, {NOCHE.total} €. Un año de XPEAK, desde <b style={{ color: '#15803d' }}>{euros(PRECIOS_ANUALES.starter)}</b>.{prueba && <> <b style={{ color: '#15803d' }}>Primer mes de prueba: hoy pagas 0 €.</b></>}</>) : (<>Perfil verificado, estadísticas y todo sin tope desde <b style={{ color: '#15803d' }}>6,99 €/mes</b>.</>)}
+          {oferta ? '35 % menos el primer año. Hasta el 30 de noviembre.' : fundador && prueba ? 'Tu plan de fundador no se toca. Si cancelas antes de 30 días, no se cobra nada.' : unEvento ? (<>Una noche, {NOCHE.total} €. Un año de XPEAK, {fundador ? 'con Premium,' : 'desde'} <b style={{ color: '#15803d' }}>{euros(fundador ? PRECIOS_ANUALES.business : PRECIOS_ANUALES.starter)}</b>.{prueba && <> <b style={{ color: '#15803d' }}>Primer mes de prueba: hoy pagas 0 €.</b></>}</>) : (<>Perfil verificado, estadísticas y todo sin tope desde <b style={{ color: '#15803d' }}>6,99 €/mes</b>.</>)}
         </span>
       </button>
       <button type="button" className="order-3 md:order-2 basis-full md:basis-auto shrink-0 inline-flex items-center justify-center gap-2 rounded-full px-4 md:px-[18px] py-2.5 text-sm font-bold transition-transform hover:scale-[1.03]"
