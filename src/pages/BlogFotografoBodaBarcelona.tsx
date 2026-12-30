@@ -10,7 +10,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogTopCTA from '@/components/BlogTopCTA';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Fotógrafo para bodas en Barcelona: precio y guía 2026', description: 'Cuánto cuesta un fotógrafo para una boda en Barcelona. Precios reales 2026, estilos más demandados y cómo contratar el mejor fotógrafo en Cataluña.', datePublished: '2026-06-02', dateModified: '2026-09-21', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-boda-barcelona' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Fotógrafo para bodas en Barcelona: precio y guía 2027', description: 'Cuánto cuesta un fotógrafo para una boda en Barcelona. Precios reales, estilos más demandados y cómo contratar el mejor fotógrafo en Cataluña.', datePublished: '2026-06-02', dateModified: '2026-09-21', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-boda-barcelona' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un fotógrafo de boda en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'Un fotógrafo de boda en Barcelona cuesta entre 1.400€ y 4.000€ para el reportaje completo. Barcelona tiene una escena fotográfica muy activa con muchos profesionales de nivel internacional. El rango medio para un reportaje completo con álbum es 2.000-3.000€. Para bodas solo de ceremonia y cóctel (4-5h) el rango es 800-1.500€.' } },
   { '@type': 'Question', name: '¿Qué estilo fotográfico es más popular en bodas de Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'En Barcelona predominan dos estilos: el reportaje documental (fotoperiodismo de boda), natural, sin posados forzados, con mucha luz ambiente, y el editorial mediterráneo, con sesiones golden hour en entornos naturales del Maresme o Penedès. El estilo oscuro y moody tiene menos presencia que en Madrid. Los novios barceloneses suelen priorizar autenticidad sobre perfección técnica.' } },
@@ -30,10 +30,10 @@ export default function BlogFotografoBodaBarcelona() {
   return (
     <>
       <Helmet>
-        <title>Fotógrafo para bodas en Barcelona: precio 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un fotógrafo de boda en Barcelona. Precios reales 2026, estilos más demandados (documental, editorial) y cuándo reservar." />
+        <title>Fotógrafo para bodas en Barcelona: precio 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cuesta un fotógrafo de boda en Barcelona. Precios reales, estilos más demandados (documental, editorial) y cuándo reservar." />
         <link rel="canonical" href="https://xpeak.es/blog/fotografo-boda-barcelona" />
-        <meta property="og:title" content="Fotógrafo para bodas en Barcelona: precio 2026 | XPEAK" />
+        <meta property="og:title" content="Fotógrafo para bodas en Barcelona: precio 2027 | XPEAK" />
         <meta property="og:description" content="Precios reales de fotógrafos de boda en Barcelona. Estilos, packs y cuándo reservar." />
         <meta property="og:url" content="https://xpeak.es/blog/fotografo-boda-barcelona" />
         <meta property="og:type" content="article" />
@@ -57,18 +57,18 @@ export default function BlogFotografoBodaBarcelona() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Fotografía · Barcelona · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Fotógrafo para bodas en Barcelona: precio y guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Fotógrafo para bodas en Barcelona: precio y guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Barcelona tiene una de las escenas de fotografía de bodas más activas de Europa. Desde el documental puro hasta el editorial mediterráneo: precios reales y cómo encontrar el estilo que se adapta a tu boda.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>21 septiembre 2026</time>
           <BlogAnswerBox
             question="¿Cuánto cuesta un fotógrafo para una boda en Barcelona?"
-            answer="Un fotógrafo para el reportaje completo de una boda en Barcelona (sin álbum impreso) cuesta entre 1.400 y 2.500€ en 2026. El precio final depende de las horas de cobertura, si incluye álbum físico y si se contrata también videógrafo."
+            answer="Un fotógrafo para el reportaje completo de una boda en Barcelona (sin álbum impreso) cuesta entre 1.400 y 2.500€. El precio final depende de las horas de cobertura, si incluye álbum físico y si se contrata también videógrafo."
           />
 
           </div>
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Precios fotógrafo de boda en Barcelona (2026)</h2>
+              <h2 className="text-lg font-black mb-4">Precios fotógrafo de boda en Barcelona (2027)</h2>
               <div className="space-y-2">
                 {PRECIOS.map((row, i) => (
                   <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
@@ -77,7 +77,7 @@ export default function BlogFotografoBodaBarcelona() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Barcelona 2026. Sin IVA. Similar a Madrid, un 20-30% por encima de la media nacional.</p>
+              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios en Barcelona. Sin IVA. Similar a Madrid, un 20-30% por encima de la media nacional.</p>
             </section>
             <BlogInlineCTA role="fotografo" articlePath="/blog/fotografo-boda-barcelona" />
             <section>
@@ -95,10 +95,10 @@ export default function BlogFotografoBodaBarcelona() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2026' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026' },
-                  { href: '/blog/fotografo-comunion-madrid', cat: 'SEO Local', title: 'Fotógrafo comunión Madrid: precio 2026' },
-                  { href: '/blog/videografo-bodas-precio', cat: 'Fotografía', title: 'Videógrafo bodas: precio y qué incluye 2026' },
+                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2027' },
+                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
+                  { href: '/blog/fotografo-comunion-madrid', cat: 'SEO Local', title: 'Fotógrafo comunión Madrid: precio 2027' },
+                  { href: '/blog/videografo-bodas-precio', cat: 'Fotografía', title: 'Videógrafo bodas: precio y qué incluye 2027' },
                   { href: '/blog/fotografo-boda', cat: 'Fotografía', title: 'Contratar fotógrafo de bodas: guía y precios' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>

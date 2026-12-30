@@ -4,9 +4,9 @@ import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 
 const ARTICLES = [
   { href: '/blog/fotografo-boda', tag: 'Bodas', title: 'Contratar fotógrafo de bodas: guía y precios', desc: 'Precios reales por ciudad. Qué incluye y cómo elegir el fotógrafo perfecto.' },
-  { href: '/blog/fotografo-para-comunion-precio', tag: 'Comuniones', title: 'Fotógrafo para comunión: precio y guía 2026', desc: 'Precios por paquetes, qué incluye el reportaje y cuándo reservar.' },
-  { href: '/blog/videografo-bodas-precio', tag: 'Vídeo', title: 'Videógrafo bodas: precio y qué incluye 2026', desc: 'Cuánto cuesta un videógrafo. Paquetes, diferencias con el fotógrafo y qué pedir.' },
-  { href: '/blog/fotografia-eventos-nocturnos', tag: 'Noche', title: 'Fotografía eventos nocturnos: precios 2026', desc: 'Cuánto cobra un fotógrafo de discoteca o eventos nocturnos. Equipo y cómo elegirlo.' },
+  { href: '/blog/fotografo-para-comunion-precio', tag: 'Comuniones', title: 'Fotógrafo para comunión: precio y guía 2027', desc: 'Precios por paquetes, qué incluye el reportaje y cuándo reservar.' },
+  { href: '/blog/videografo-bodas-precio', tag: 'Vídeo', title: 'Videógrafo bodas: precio y qué incluye 2027', desc: 'Cuánto cuesta un videógrafo. Paquetes, diferencias con el fotógrafo y qué pedir.' },
+  { href: '/blog/fotografia-eventos-nocturnos', tag: 'Noche', title: 'Fotografía eventos nocturnos: precios 2027', desc: 'Cuánto cobra un fotógrafo de discoteca o eventos nocturnos. Equipo y cómo elegirlo.' },
 ];
 
 const FAQ = [
@@ -16,7 +16,7 @@ const FAQ = [
   { q: '¿Con cuánta antelación reservar un fotógrafo para una boda?', a: 'Para bodas en sábados de primavera o verano (mayo-septiembre), reserva con 12 meses de antelación. Los mejores fotógrafos se agotan en temporada alta. Para bodas entre semana o en otoño-invierno, 6 meses suelen ser suficientes.' },
 ];
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Fotógrafos para eventos en España: guía completa de precios y tipos (2026)', description: 'Todo sobre contratar fotógrafo para bodas, comuniones y eventos en España. Precios reales, diferencias por tipo de evento y qué incluye el servicio.', datePublished: '2026-05-28', dateModified: '2026-05-28', author: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografos-eventos' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Fotógrafos para eventos en España: guía completa de precios y tipos (2027)', description: 'Todo sobre contratar fotógrafo para bodas, comuniones y eventos en España. Precios reales, diferencias por tipo de evento y qué incluye el servicio.', datePublished: '2026-05-28', dateModified: '2026-05-28', author: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografos-eventos' };
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Fotógrafos para eventos', item: 'https://xpeak.es/blog/fotografos-eventos' }] };
 
@@ -26,10 +26,10 @@ export default function HubFotografia() {
   return (
     <>
       <Helmet>
-        <title>Fotógrafos para eventos España: guía completa 2026 | XPEAK</title>
+        <title>Fotógrafos para eventos España: guía completa 2027 | XPEAK</title>
         <meta name="description" content="Todo sobre contratar fotógrafo para bodas, comuniones y eventos en España. Precios reales, diferencias por tipo de evento y qué incluye el servicio." />
         <link rel="canonical" href="https://xpeak.es/blog/fotografos-eventos" />
-        <meta property="og:title" content="Fotógrafos para eventos España: guía completa 2026 | XPEAK" />
+        <meta property="og:title" content="Fotógrafos para eventos España: guía completa 2027 | XPEAK" />
         <meta property="og:description" content="Precios de fotógrafos para bodas, comuniones y eventos en España. Guías por tipo de evento." />
         <meta property="og:url" content="https://xpeak.es/blog/fotografos-eventos" />
         <meta property="og:type" content="article" />
@@ -53,7 +53,7 @@ export default function HubFotografia() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Fotografía · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Fotógrafos para eventos en España: guía completa de precios y tipos (2026)</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Fotógrafos para eventos en España: guía completa de precios y tipos (2027)</h1>
             <p className="text-sm leading-relaxed" style={{ color: '#3d3d4e' }}>Precios reales, qué incluye cada servicio y cómo elegir el fotógrafo correcto para cada tipo de evento. Todo en un solo lugar.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>28 mayo 2026</time>
           </div>
@@ -89,7 +89,7 @@ export default function HubFotografia() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos España 2026. Sin IVA. Madrid y Barcelona suelen estar un 20-30% por encima de la media nacional.</p>
+              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos para España. Sin IVA. Madrid y Barcelona suelen estar un 20-30% por encima de la media nacional.</p>
             </section>
             <section>
               <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>

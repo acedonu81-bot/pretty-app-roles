@@ -8,7 +8,7 @@ import BlogAuthor from '@/components/BlogAuthor';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: '¿Cuánto cuesta el catering de una boda? Precio por persona en España (2026)', description: 'Guía de precios del catering para bodas en España. Coste por persona según menú, formato y número de invitados. Todo lo que incluye y cómo negociar.', datePublished: '2026-05-04',
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: '¿Cuánto cuesta el catering de una boda? Precio por persona en España (2027)', description: 'Guía de precios del catering para bodas en España. Coste por persona según menú, formato y número de invitados. Todo lo que incluye y cómo negociar.', datePublished: '2026-05-04',
   dateModified: '2026-10-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/catering-boda-precio-por-persona' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta el catering de una boda por persona?', acceptedAnswer: { '@type': 'Answer', text: 'En España el precio medio del catering de boda oscila entre 60€ y 150€ por persona. Un cóctel de bienvenida más banquete de 3 platos ronda los 75-100€/persona. Los menús premium con maridaje de vinos y postres elaborados pueden superar los 120-150€/persona. Las bodas rurales o en finca propia suelen ser más económicas (50-80€/persona).' } },
@@ -31,10 +31,10 @@ export default function BlogCateringBoda() {
   return (
     <>
       <Helmet>
-        <title>Catering boda: precio por persona 2026 | XPEAK</title>
+        <title>Catering boda: precio por persona 2027 | XPEAK</title>
         <meta name="description" content="¿Cuánto cuesta el catering de una boda en España? Precios por persona según menú y formato. Qué incluye, cuándo pagar y cómo negociar con el proveedor." />
         <link rel="canonical" href="https://xpeak.es/blog/catering-boda-precio-por-persona" />
-        <meta property="og:title" content="Catering boda: precio por persona 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Catering boda: precio por persona 2027 | XPEAK Blog" />
         <meta property="og:description" content="Precios reales del catering de boda en España. Por persona, por formato y todo lo que incluye." />
         <meta property="og:url" content="https://xpeak.es/blog/catering-boda-precio-por-persona" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -55,13 +55,13 @@ export default function BlogCateringBoda() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#B45309' }}>Catering · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">¿Cuánto cuesta el catering de una boda? Precio por persona en España (2026)</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">¿Cuánto cuesta el catering de una boda? Precio por persona en España (2027)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El catering es la partida más grande del presupuesto de una boda. Aquí tienes los precios reales por formato, qué incluye cada paquete y cómo no llevarte sorpresas el día del evento.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
           </div>
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Precios de catering de boda por formato (2026)</h2>
+              <h2 className="text-lg font-black mb-4">Precios de catering de boda por formato (2027)</h2>
               <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
                 <table className="w-full text-xs">
                   <thead><tr style={{ background: 'rgba(180,83,9,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Formato</th><th className="px-4 py-3 font-bold text-right">Precio/persona</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Qué incluye</th></tr></thead>
@@ -102,7 +102,7 @@ export default function BlogCateringBoda() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026' },
+                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(180,83,9,0.1)', color: '#B45309', border: '1px solid rgba(180,83,9,0.15)' }}>{link.cat}</span>

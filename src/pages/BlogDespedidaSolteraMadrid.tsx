@@ -12,7 +12,7 @@ import { ventanaActiva } from '@/config/ventanasPrueba';
 
 const SLUG = '/blog/despedida-de-soltera-madrid-cuanto-cuesta';
 const URL = `https://xpeak.es${SLUG}`;
-const TITLE = 'Despedida de soltera en Madrid: cuánto cuesta y cómo organizarla (2026)';
+const TITLE = 'Despedida de soltera en Madrid: cuánto cuesta y cómo organizarla (2027)';
 const DESC = 'Qué cuesta una despedida de soltera o de soltero en Madrid: local, actividades, DJ, comida y transporte, con precios publicados y su fuente, y qué preguntar antes de reservar.';
 
 // Datos de las fichas de Venuu, leídas el 31 de octubre de 2026. Son precios "desde".
@@ -107,7 +107,7 @@ export default function BlogDespedidaSolteraMadrid() {
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#D4AF37' }}>Blog · Guía de precios</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            Despedida de soltera en Madrid: cuánto cuesta y cómo organizarla (2026)
+            Despedida de soltera en Madrid: cuánto cuesta y cómo organizarla (2027)
           </h1>
           <p className="text-sm mb-8" style={{ color: '#555' }}>
             XPEAK · Publicado el 31 de octubre de 2026 · 6 min de lectura

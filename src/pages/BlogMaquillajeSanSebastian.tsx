@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en San Sebastián: guía 2026', description: 'Cuánto cobra una maquilladora para bodas junto a la Concha y el Zinemaldia en San Sebastián. Precios 2026 con su fuente.', datePublished: '2026-05-15', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-sansebastian' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en San Sebastián: guía 2027', description: 'Cuánto cobra una maquilladora para bodas junto a la Concha y el Zinemaldia en San Sebastián. Precios con su fuente y su fecha.', datePublished: '2026-05-15', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-sansebastian' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en San Sebastián?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'San Sebastián') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en San Sebastián?', acceptedAnswer: { '@type': 'Answer', text: 'El entorno de la Playa de la Concha concentra bodas y eventos privados de alto nivel en villas con vistas. El Zinemaldia en septiembre genera el mayor pico de demanda del año para maquillaje de alfombra roja y galas, y el sector gastronómico de prestigio mantiene demanda constante de maquillaje para presentaciones.' } },
@@ -24,10 +24,10 @@ export default function BlogMaquillajeSanSebastian() {
   return (
     <>
       <Helmet>
-        <title>Precio maquilladora para eventos en San Sebastián 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobra una maquilladora para bodas junto a la Concha y el Zinemaldia en San Sebastián. Tarifas 2026." />
+        <title>Precio maquilladora para eventos en San Sebastián 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cobra una maquilladora para bodas junto a la Concha y el Zinemaldia en San Sebastián. Guía 2027." />
         <link rel="canonical" href="https://xpeak.es/blog/maquillaje-eventos-sansebastian" />
-        <meta property="og:title" content="Precio maquilladora eventos San Sebastián 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Precio maquilladora eventos San Sebastián 2027 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de maquilladoras para bodas y el Zinemaldia en San Sebastián." />
         <meta property="og:url" content="https://xpeak.es/blog/maquillaje-eventos-sansebastian" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -45,7 +45,7 @@ export default function BlogMaquillajeSanSebastian() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · San Sebastián · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en San Sebastián: guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en San Sebastián: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>San Sebastián tiene uno de los mercados de maquillaje de novia más exigentes de España, con bodas de alto nivel junto a la Concha y el gran pico anual del Zinemaldia en septiembre.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -71,9 +71,9 @@ export default function BlogMaquillajeSanSebastian() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/maquilladora-para-eventos-precio', cat: 'Nacional', title: 'Maquilladora para eventos: precios en España 2026' },
-                  { href: '/blog/maquillaje-nupcial-precio-guia', cat: 'Bodas', title: 'Maquillaje nupcial: precios y guía 2026' },
-                  { href: '/blog/fotografo-boda', cat: 'Fotografía', title: 'Fotógrafo de bodas: precio y guía 2026' },
+                  { href: '/blog/maquilladora-para-eventos-precio', cat: 'Nacional', title: 'Maquilladora para eventos: precios en España 2027' },
+                  { href: '/blog/maquillaje-nupcial-precio-guia', cat: 'Bodas', title: 'Maquillaje nupcial: precios y guía 2027' },
+                  { href: '/blog/fotografo-boda', cat: 'Fotografía', title: 'Fotógrafo de bodas: precio y guía 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(219,39,119,0.1)', color: '#DB2777', border: '1px solid rgba(219,39,119,0.15)' }}>{link.cat}</span>

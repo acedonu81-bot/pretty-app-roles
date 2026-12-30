@@ -22,7 +22,7 @@ export default function BlogSaxofonistaBodas() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Saxofonista para bodas: precio y repertorio en España (2026)',
+    headline: 'Saxofonista para bodas: precio y repertorio en España (2027)',
     description: 'Cuánto cuesta un saxofonista para una boda: precio de un solista y de un dúo, cuánto suma el DJ y en qué momento del día merece más la pena.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
@@ -37,7 +37,7 @@ export default function BlogSaxofonistaBodas() {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Saxofonista para bodas: precio y repertorio en España (2026)', item: 'https://xpeak.es/blog/saxofonista-para-bodas-precio' },
+    { '@type': 'ListItem', position: 3, name: 'Saxofonista para bodas: precio y repertorio en España (2027)', item: 'https://xpeak.es/blog/saxofonista-para-bodas-precio' },
   ],
 };
 
@@ -50,11 +50,11 @@ const faqStructured = {
   return (
     <>
       <Helmet>
-        <title>Saxofonista para bodas: precio 2026 | XPEAK</title>
+        <title>Saxofonista para bodas: precio 2027 | XPEAK</title>
         <meta name="description" content="Cuánto cuesta un saxofonista para una boda: precio de un solista y de un dúo, cuánto suma el DJ y en qué momento del día merece más la pena." />
-        <meta name="keywords" content="saxofonista para bodas precio, contratar saxofonista boda España, saxo boda precio 2026, saxofonista DJ boda" />
+        <meta name="keywords" content="saxofonista para bodas precio, contratar saxofonista boda España, saxo boda precio 2027, saxofonista DJ boda" />
         <link rel="canonical" href="https://xpeak.es/blog/saxofonista-para-bodas-precio" />
-        <meta property="og:title" content="Saxofonista para bodas: precio 2026" />
+        <meta property="og:title" content="Saxofonista para bodas: precio 2027" />
         <meta property="og:description" content="Cuánto cuesta un saxofonista para una boda: precio de un solista y de un dúo, cuánto suma el DJ y en qué momento del día merece más la pena." />
         <meta property="og:url" content="https://xpeak.es/blog/saxofonista-para-bodas-precio" />
         <meta property="og:type" content="article" />
@@ -88,7 +88,7 @@ const faqStructured = {
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#DB2777' }}>Blog · Música para bodas</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            Saxofonista para bodas: precio y repertorio en España (2026)
+            Saxofonista para bodas: precio y repertorio en España (2027)
           </h1>
           <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · 27 de diciembre de 2026 · 4 min de lectura</p>
 
@@ -175,9 +175,9 @@ const faqStructured = {
             <h2 className="text-lg font-black mb-5" style={{ color: '#111' }}>Artículos relacionados</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
-                { href: '/blog/profesionales-bodas', tag: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026', desc: 'DJ, fotógrafo, catering y más. Todo lo que necesitas para tu boda.' },
-                { href: '/blog/cantante-para-bodas-precio', tag: 'Bodas', title: 'Cantante para bodas: precio 2026', desc: 'Formatos de música en vivo y precios.' },
-                { href: '/blog/musica-en-vivo-para-bodas', tag: 'Bodas', title: 'Música en vivo para bodas: guía 2026', desc: 'Guía completa de opciones de música en vivo.' },
+                { href: '/blog/profesionales-bodas', tag: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027', desc: 'DJ, fotógrafo, catering y más. Todo lo que necesitas para tu boda.' },
+                { href: '/blog/cantante-para-bodas-precio', tag: 'Bodas', title: 'Cantante para bodas: precio 2027', desc: 'Formatos de música en vivo y precios.' },
+                { href: '/blog/musica-en-vivo-para-bodas', tag: 'Bodas', title: 'Música en vivo para bodas: guía 2027', desc: 'Guía completa de opciones de música en vivo.' },
                 { href: '/blog/cuanto-cobra-un-dj-en-espana', tag: 'DJ', title: '¿Cuánto cobra un DJ en España?', desc: 'Precios de DJ para combinar con saxo en boda.' },
               ].map(p => (
                 <a key={p.href} href={p.href}

@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Oviedo: guía 2026', description: 'Cuánto cobran los camareros y bartenders para bodas en el casco histórico y eventos corporativos en Oviedo. Tarifas 2026.', datePublished: '2026-04-07', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-oviedo' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Oviedo: guía 2027', description: 'Cuánto cobran los camareros y bartenders para bodas en el casco histórico y eventos corporativos en Oviedo. Guía 2027.', datePublished: '2026-04-07', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-oviedo' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Oviedo?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('camareros', 'Oviedo') } },
   { '@type': 'Question', name: '¿Dónde hay más demanda de camareros para eventos en Oviedo?', acceptedAnswer: { '@type': 'Answer', text: 'El casco histórico de Oviedo y las fincas del entorno concentran buena parte de las bodas. Como capital administrativa de Asturias, la ciudad también mueve un volumen constante de eventos corporativos e institucionales durante todo el año, muchos de ellos con la gastronomía asturiana como diferenciador.' } },
@@ -24,10 +24,10 @@ export default function BlogCamarerosOviedo() {
   return (
     <>
       <Helmet>
-        <title>Precio camareros para eventos en Oviedo 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran los camareros y bartenders para bodas y eventos corporativos en Oviedo. Tarifas 2026." />
+        <title>Precio camareros para eventos en Oviedo 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cobran los camareros y bartenders para bodas y eventos corporativos en Oviedo. Guía 2027." />
         <link rel="canonical" href="https://xpeak.es/blog/camareros-eventos-oviedo" />
-        <meta property="og:title" content="Precio camareros eventos Oviedo 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Precio camareros eventos Oviedo 2027 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de camareros y bartenders para bodas y eventos corporativos en Oviedo." />
         <meta property="og:url" content="https://xpeak.es/blog/camareros-eventos-oviedo" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -45,7 +45,7 @@ export default function BlogCamarerosOviedo() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Staff · Oviedo · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Oviedo: guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Oviedo: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Oviedo combina bodas en su casco histórico y fincas del entorno con un volumen constante de eventos corporativos e institucionales, propio de su papel como capital administrativa de Asturias. La gastronomía asturiana marca la diferencia en muchos eventos de empresa.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -71,10 +71,10 @@ export default function BlogCamarerosOviedo() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
-                  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', cat: 'Nacional', title: 'Cuánto cobra un camarero de eventos en España 2026' },
-                  { href: '/blog/dj-bodas-oviedo', cat: 'DJ Bodas', title: 'DJ para bodas en Oviedo: precio 2026' },
-                  { href: '/blog/camareros-eventos-gijon', cat: 'Asturias', title: 'Precio camareros para eventos en Gijón 2026' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
+                  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', cat: 'Nacional', title: 'Cuánto cobra un camarero de eventos en España 2027' },
+                  { href: '/blog/dj-bodas-oviedo', cat: 'DJ Bodas', title: 'DJ para bodas en Oviedo: precio 2027' },
+                  { href: '/blog/camareros-eventos-gijon', cat: 'Asturias', title: 'Precio camareros para eventos en Gijón 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(37,99,235,0.1)', color: '#2563EB', border: '1px solid rgba(37,99,235,0.15)' }}>{link.cat}</span>

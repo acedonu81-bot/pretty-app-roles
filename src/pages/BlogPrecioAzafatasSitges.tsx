@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaComparar, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Sitges: guía 2026', description: 'Cuánto cobran las azafatas para eventos, Carnaval y festivales en Sitges. Tarifas de plaza turística premium 2026.', datePublished: '2026-04-17', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-sitges' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Sitges: guía 2027', description: 'Cuánto cobran las azafatas para eventos, Carnaval y festivales en Sitges. Tarifas de plaza turística premium 2027.', datePublished: '2026-04-17', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-sitges' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Sitges?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Sitges') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de azafatas en Sitges?', acceptedAnswer: { '@type': 'Answer', text: 'El Carnaval de Sitges (febrero) y el Festival Internacional de Cine Fantástico de Sitges (octubre) son los dos grandes picos de demanda de personal de eventos. Fuera de esas fechas, la demanda viene de bodas en villas de la costa y fiestas privadas ligadas al turismo LGTB+ internacional que caracteriza al municipio.' } },
@@ -24,10 +24,10 @@ export default function BlogPrecioAzafatasSitges() {
   return (
     <>
       <Helmet>
-        <title>Precio azafatas para eventos en Sitges 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos, Carnaval y Festival de Cine Fantástico en Sitges. Tarifas 2026." />
+        <title>Precio azafatas para eventos en Sitges 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cobran las azafatas para eventos, Carnaval y Festival de Cine Fantástico en Sitges. Guía 2027." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-sitges" />
-        <meta property="og:title" content="Precio azafatas eventos Sitges 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Precio azafatas eventos Sitges 2027 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para Carnaval, festivales y bodas de lujo en Sitges." />
         <meta property="og:url" content="https://xpeak.es/blog/precio-azafatas-sitges" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -45,7 +45,7 @@ export default function BlogPrecioAzafatasSitges() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Sitges · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Sitges: guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Sitges: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>En Sitges el Carnaval y el Festival de Cine Fantástico marcan los picos de demanda, y las villas de la costa suman bodas toda la temporada.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -71,9 +71,9 @@ export default function BlogPrecioAzafatasSitges() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/precio-azafatas-barcelona', cat: 'Cataluña', title: 'Precio azafatas para eventos en Barcelona: guía 2026' },
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
-                  { href: '/blog/precio-azafatas-eventos-espana', cat: 'Nacional', title: 'Precio azafatas para eventos en España: guía 2026' },
+                  { href: '/blog/precio-azafatas-barcelona', cat: 'Cataluña', title: 'Precio azafatas para eventos en Barcelona: guía 2027' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
+                  { href: '/blog/precio-azafatas-eventos-espana', cat: 'Nacional', title: 'Precio azafatas para eventos en España: guía 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(5,150,105,0.1)', color: '#059669', border: '1px solid rgba(5,150,105,0.15)' }}>{link.cat}</span>

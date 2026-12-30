@@ -7,7 +7,7 @@ import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Videógrafo para bodas: precio y qué incluye el vídeo en España (2026)', description: 'Cuánto cuesta contratar un videógrafo para tu boda. Precios por paquete, ciudad y diferencias con el fotógrafo. Guía 2026.', datePublished: '2026-05-04',
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Videógrafo para bodas: precio y qué incluye el vídeo en España (2027)', description: 'Cuánto cuesta contratar un videógrafo para tu boda. Precios por paquete, ciudad y diferencias con el fotógrafo. Guía 2027.', datePublished: '2026-05-04',
   dateModified: '2026-11-07', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/videografo-bodas-precio' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobra un videógrafo de bodas en España?', acceptedAnswer: { '@type': 'Answer', text: 'Un videógrafo de bodas en España cobra entre 600€ y 4.000€ solo por el vídeo, según paquete, ciudad y experiencia. Un vídeo de highlights de 3-5 minutos cuesta entre 600€ y 1.200€, el pack estándar con la ceremonia completa entre 1.000€ y 1.800€, y el pack cinematográfico con drone y segundo cámara entre 2.000€ y 4.000€.' } },
@@ -38,10 +38,10 @@ export default function BlogVideografoBodas() {
   return (
     <>
       <Helmet>
-        <title>Videógrafo bodas: precio y qué incluye 2026 | XPEAK</title>
+        <title>Videógrafo bodas: precio y qué incluye 2027 | XPEAK</title>
         <meta name="description" content="Cuánto cobra un videógrafo de bodas en España: precios por paquete y ciudad, qué incluye cada vídeo y diferencias con el fotógrafo." />
         <link rel="canonical" href="https://xpeak.es/blog/videografo-bodas-precio" />
-        <meta property="og:title" content="Videógrafo bodas: precio 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Videógrafo bodas: precio 2027 | XPEAK Blog" />
         <meta property="og:description" content="Precios reales de videógrafos de boda en España. Por paquete, ciudad y tipo de producción." />
         <meta property="og:url" content="https://xpeak.es/blog/videografo-bodas-precio" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -62,7 +62,7 @@ export default function BlogVideografoBodas() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Bodas · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Videógrafo para bodas: precio y qué incluye el vídeo en España (2026)</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Videógrafo para bodas: precio y qué incluye el vídeo en España (2027)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Un videógrafo de boda en España cobra entre 600 y 4.000 € solo por el vídeo. Highlights de 3-5 minutos: 600-1.200 €. Pack estándar con la ceremonia completa: 1.000-1.800 €. Pack cinematográfico con drone y segundo cámara: 2.000-4.000 €. En Madrid y Barcelona los precios son más altos.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>7 noviembre 2026</time>
           </div>
@@ -110,8 +110,8 @@ export default function BlogVideografoBodas() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026' },
-                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2026' },
+                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
+                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(79,70,229,0.1)', color: '#4F46E5', border: '1px solid rgba(79,70,229,0.15)' }}>{link.cat}</span>

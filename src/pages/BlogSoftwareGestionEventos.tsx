@@ -9,7 +9,7 @@ import BlogScrollCTA from '@/components/BlogScrollCTA';
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Software para organizar eventos: qué debe tener y cómo elegirlo (2026)',
+  headline: 'Software para organizar eventos: qué debe tener y cómo elegirlo (2027)',
   description: 'Qué funciones debe tener una herramienta de gestión de eventos: directorio de proveedores, contratos, presupuesto y comunicación centralizada.',
   datePublished: '2026-07-16',
   dateModified: '2026-10-26',
@@ -44,7 +44,7 @@ export default function BlogSoftwareGestionEventos() {
   return (
     <>
       <Helmet>
-        <title>Software para organizar eventos: qué debe tener y cómo elegirlo (2026) | XPEAK</title>
+        <title>Software para organizar eventos: qué debe tener y cómo elegirlo (2027) | XPEAK</title>
         <meta name="description" content="Qué funciones debe tener una herramienta de gestión de eventos: directorio de proveedores, contratos, presupuesto y comunicación centralizada." />
         <link rel="canonical" href="https://xpeak.es/blog/software-para-organizar-eventos" />
         <meta property="og:title" content="Software para organizar eventos: qué debe tener | XPEAK Blog" />

@@ -11,8 +11,8 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
 const article = {
   '@context': 'https://schema.org', '@type': 'Article',
-  headline: 'Fotógrafo de comunión en Barcelona: precio y guía 2026',
-  description: 'Cuánto cuesta un fotógrafo de comunión en Barcelona. Precios reales 2026, mejores sesiones fotográficas, qué incluye y cómo reservar con antelación.',
+  headline: 'Fotógrafo de comunión en Barcelona: precio y guía 2027',
+  description: 'Cuánto cuesta un fotógrafo de comunión en Barcelona. Precios reales, mejores sesiones fotográficas, qué incluye y cómo reservar con antelación.',
   datePublished: '2026-06-08', dateModified: '2026-08-20',
   author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
   publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
@@ -49,10 +49,10 @@ export default function BlogFotografoComunionBarcelona() {
   return (
     <>
       <Helmet>
-        <title>Fotógrafo de Comunión en Barcelona: Precios y Guía 2026 | XPEAK</title>
-        <meta name="description" content="¿Cuánto cuesta un fotógrafo de comunión en Barcelona en 2026? Precios reales, qué incluye el reportaje y cómo reservar con antelación para mayo y junio." />
+        <title>Fotógrafo de Comunión en Barcelona: Precios y Guía 2027 | XPEAK</title>
+        <meta name="description" content="¿Cuánto cuesta un fotógrafo de comunión en Barcelona en 2027? Precios reales, qué incluye el reportaje y cómo reservar con antelación para mayo y junio." />
         <link rel="canonical" href="https://xpeak.es/blog/fotografo-comunion-barcelona" />
-        <meta property="og:title" content="Fotógrafo de Comunión en Barcelona: Precios y Guía 2026" />
+        <meta property="og:title" content="Fotógrafo de Comunión en Barcelona: Precios y Guía 2027" />
         <meta property="og:url" content="https://xpeak.es/blog/fotografo-comunion-barcelona" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(article)}</script>
@@ -66,7 +66,7 @@ export default function BlogFotografoComunionBarcelona() {
             <a href="/blog" className="hover:text-[#8A6D0F]">Blog</a><span>/</span>
             <span className="text-[#333]">Fotógrafo comunión Barcelona</span>
           </nav>
-          <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">Fotógrafo de Comunión en Barcelona:<br />Precios y Guía 2026</h1>
+          <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">Fotógrafo de Comunión en Barcelona:<br />Precios y Guía 2027</h1>
           <p className="text-[#555] text-sm mb-8">Actualizado junio 2026 · 7 min lectura</p>
 
           <BlogAnswerBox question="¿Cuánto cuesta un fotógrafo de comunión en Barcelona?">
@@ -77,7 +77,7 @@ export default function BlogFotografoComunionBarcelona() {
 
           <BlogInlineCTA role="fotografo" text="¿Buscas fotógrafo de comunión en Barcelona? Compara perfiles verificados y tarifas en XPEAK." articlePath="/blog/fotografo-comunion-barcelona" />
 
-          <h2 className="text-2xl font-bold mt-10 mb-4">Precios fotógrafo comunión Barcelona 2026</h2>
+          <h2 className="text-2xl font-bold mt-10 mb-4">Precios fotógrafo comunión Barcelona 2027</h2>
           <div className="overflow-x-auto mb-8">
             <table className="w-full text-sm border-collapse">
               <thead><tr style={{ background: 'rgba(79,70,229,0.08)' }}>

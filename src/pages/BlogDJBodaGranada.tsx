@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Granada: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Granada. Precios reales 2026, La Alhambra, la Vega y la Sierra Nevada como backdrop único en España.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-granada' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Granada: precio y cómo contratar en 2027', description: 'Cuánto cuesta un DJ para una boda en Granada. Precios reales, La Alhambra, la Vega y la Sierra Nevada como backdrop único en España.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-granada' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Granada?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('granada') } },
   { '@type': 'Question', name: '¿Cuáles son las mejores zonas para bodas en Granada?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más populares para bodas en Granada son: los cortijos de la Vega granadina (La Zubia, Ogíjares, Dílar), las haciendas del Valle de Lecrín (sur de Granada), las fincas del Altiplano (Guadix, Baza) y los hoteles históricos del centro (Palacio de los Córdoba).' } },
@@ -26,10 +26,10 @@ export default function BlogDJBodaGranada() {
   return (
     <>
       <Helmet>
-        <title>DJ para bodas en Granada: precio 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una boda en Granada. Precios reales 2026, La Alhambra, la Vega y la Sierra Nevada como backdrop único en España." />
+        <title>DJ para bodas en Granada: precio 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cuesta un DJ para una boda en Granada. Precios reales, La Alhambra, la Vega y la Sierra Nevada como backdrop único en España." />
         <link rel="canonical" href="https://xpeak.es/blog/dj-bodas-granada" />
-        <meta property="og:title" content="DJ para bodas en Granada: precio 2026 | XPEAK Blog" />
+        <meta property="og:title" content="DJ para bodas en Granada: precio 2027 | XPEAK Blog" />
         <meta property="og:description" content="Precios reales DJs boda Granada. Zonas y cómo elegir." />
         <meta property="og:url" content="https://xpeak.es/blog/dj-bodas-granada" />
         <meta property="og:type" content="article" />
@@ -54,7 +54,7 @@ export default function BlogDJBodaGranada() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Granada · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Granada: precio y cómo contratar en 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Granada: precio y cómo contratar en 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Granada tiene uno de los mercados de bodas más especiales de España: la proximidad de la Alhambra, los cortijos de la Vega granadina y el parque natural de Sierra Nevada crean una oferta única.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -64,7 +64,7 @@ export default function BlogDJBodaGranada() {
           </div>
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Granada (2026)</h2>
+              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Granada (2027)</h2>
               <PreciosBodaCiudad ciudad="granada" />
             </section>
             <BlogInlineCTA role="dj" articlePath="/blog/dj-bodas-granada" />
@@ -97,11 +97,11 @@ export default function BlogDJBodaGranada() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2026' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026' },
-                  { href: '/blog/dj-bodas-malaga', cat: 'SEO Local', title: 'DJ para bodas en Málaga: precio 2026' },
-                  { href: '/blog/dj-bodas-sevilla', cat: 'SEO Local', title: 'DJ para bodas en Sevilla: precio 2026' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2026' },
+                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
+                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
+                  { href: '/blog/dj-bodas-malaga', cat: 'SEO Local', title: 'DJ para bodas en Málaga: precio 2027' },
+                  { href: '/blog/dj-bodas-sevilla', cat: 'SEO Local', title: 'DJ para bodas en Sevilla: precio 2027' },
+                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>

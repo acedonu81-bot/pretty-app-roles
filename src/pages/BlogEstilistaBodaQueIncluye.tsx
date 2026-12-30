@@ -50,7 +50,7 @@ export default function BlogEstilistaBodaQueIncluye() {
   return (
     <>
       <Helmet>
-        <title>Estilista de boda: qué incluye el servicio (2026) | XPEAK</title>
+        <title>Estilista de boda: qué incluye el servicio (2027) | XPEAK</title>
         <meta name="description" content="Qué hace un estilista de boda, con cuánta antelación contratarlo y qué diferencia hay entre asesoramiento y personal shopper." />
         <link rel="canonical" href="https://xpeak.es/blog/estilista-de-boda-que-incluye" />
         <meta property="og:title" content="Estilista de boda: qué incluye el servicio | XPEAK Blog" />

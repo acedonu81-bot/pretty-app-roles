@@ -9,7 +9,7 @@ import BlogScrollCTA from '@/components/BlogScrollCTA';
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Cómo gestionar varios proveedores en un mismo evento sin perder el control (2026)',
+  headline: 'Cómo gestionar varios proveedores en un mismo evento sin perder el control (2027)',
   description: 'Coordinar DJ, catering, fotógrafo y staff a la vez sin liarte con mensajes cruzados y hojas de cálculo. Sistema práctico para organizadores.',
   datePublished: '2026-07-16',
   dateModified: '2026-10-26',
@@ -44,7 +44,7 @@ export default function BlogGestionarVariosProveedoresEvento() {
   return (
     <>
       <Helmet>
-        <title>Cómo gestionar varios proveedores en un evento sin perder el control (2026) | XPEAK</title>
+        <title>Cómo gestionar varios proveedores en un evento sin perder el control (2027) | XPEAK</title>
         <meta name="description" content="Coordinar DJ, catering, fotógrafo y staff a la vez sin liarte con mensajes cruzados y hojas de cálculo sueltas." />
         <link rel="canonical" href="https://xpeak.es/blog/gestionar-varios-proveedores-evento" />
         <meta property="og:title" content="Cómo gestionar varios proveedores de un evento | XPEAK Blog" />

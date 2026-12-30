@@ -21,7 +21,7 @@ const CONVENIO = 'https://www.boe.es/boe/dias/2026/03/11/pdfs/BOE-A-2026-5694.pd
 const INDEED = 'https://es.indeed.com/career/animador-de-eventos/salaries';
 const SAMADRY = 'https://animacionesinfantilesmusicales.com/cuanto-cuesta-animador-infantil-espana/';
 const FOTO = '/images/blog/animador/paracaidas.jpg';
-const TITULO = 'Cómo trabajar de animador infantil en comuniones y cumpleaños (2026) | XPEAK';
+const TITULO = 'Cómo trabajar de animador infantil en comuniones y cumpleaños (2027) | XPEAK';
 const DESC = 'Cómo empezar de animador infantil: el certificado obligatorio, cuánto se gana contratado y cuánto paga una familia por una animación, con fuentes.';
 
 const CIUDADES = [

@@ -32,14 +32,14 @@ export default function BlogDJBodaSanSebastian() {
   return (
     <>
       <Helmet>
-        <title>DJ para bodas en San Sebastián: precio 2026 | XPEAK</title>
-        <meta name="description" content={`Cuánto cuesta un DJ para una boda en ${ciudad}. Precios reales 2026, caseríos vascos y cómo contratar el mejor DJ en Gipuzkoa.`} />
+        <title>DJ para bodas en San Sebastián: precio 2027 | XPEAK</title>
+        <meta name="description" content={`Cuánto cuesta un DJ para una boda en ${ciudad}. Precios reales, caseríos vascos y cómo contratar el mejor DJ en Gipuzkoa.`} />
         <link rel="canonical" href={`https://xpeak.es/blog/${slug}`} />
-        <meta property="og:title" content={`DJ para bodas en ${ciudad}: precio 2026 | XPEAK Blog`} />
+        <meta property="og:title" content={`DJ para bodas en ${ciudad}: precio 2027 | XPEAK Blog`} />
         <meta property="og:url" content={`https://xpeak.es/blog/${slug}`} />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: `DJ para bodas en ${ciudad}: precio y cómo contratar en 2026`, datePublished: '2026-06-04', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' } })}</script>
+        <script type="application/ld+json">{JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: `DJ para bodas en ${ciudad}: precio y cómo contratar en 2027`, datePublished: '2026-06-04', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' } })}</script>
       <script type="application/ld+json">{JSON.stringify(faqPageSchema)}</script></Helmet>
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
         <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
@@ -50,8 +50,8 @@ export default function BlogDJBodaSanSebastian() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · {ciudad} · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en {ciudad}: precio y cómo contratar en 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>{ciudad} combina bodas urbanas de lujo con celebraciones en caseríos vascos del interior de Gipuzkoa. Guía de precios para 2026.</p>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en {ciudad}: precio y cómo contratar en 2027</h1>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>{ciudad} combina bodas urbanas de lujo con celebraciones en caseríos vascos del interior de Gipuzkoa. Guía de precios para 2027.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en San Sebastián?"
@@ -60,7 +60,7 @@ export default function BlogDJBodaSanSebastian() {
           </div>
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en {ciudad} (2026)</h2>
+              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en {ciudad} (2027)</h2>
               <PreciosBodaCiudad ciudad="san-sebastian" />
             </section>
             <BlogInlineCTA role="dj" variant="upgrade" articlePath="/blog/dj-bodas-san-sebastian" />
@@ -74,7 +74,7 @@ export default function BlogDJBodaSanSebastian() {
             </section>
             <section className="mt-8">
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">{[{ href: '/blog/dj-bodas-bilbao', cat: 'SEO Local', title: 'DJ para bodas en Bilbao: precio 2026' },{ href: '/blog/dj-bodas-vitoria', cat: 'SEO Local', title: 'DJ para bodas en Vitoria: precio 2026' },{ href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2026' }].map(link => (<a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}><span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span><span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span></a>))}</div>
+              <div className="space-y-2">{[{ href: '/blog/dj-bodas-bilbao', cat: 'SEO Local', title: 'DJ para bodas en Bilbao: precio 2027' },{ href: '/blog/dj-bodas-vitoria', cat: 'SEO Local', title: 'DJ para bodas en Vitoria: precio 2027' },{ href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' }].map(link => (<a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}><span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span><span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span></a>))}</div>
             </section>
             <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
               <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en {ciudad}?</p>

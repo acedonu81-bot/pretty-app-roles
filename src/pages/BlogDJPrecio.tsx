@@ -92,7 +92,7 @@ export default function BlogDJPrecio() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: '¿Cuánto cobra un DJ en España? Tarifas y precios 2026',
+    headline: '¿Cuánto cobra un DJ en España? Tarifas y precios 2027',
     description: 'Cuánto cobra un DJ en España según las tarifas publicadas por los DJs de XPEAK, con calculadora, IVA e IRPF.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
@@ -108,7 +108,7 @@ export default function BlogDJPrecio() {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: '¿Cuánto cobra un DJ en España? Tarifas y precios 2026', item: 'https://xpeak.es/blog/cuanto-cobra-un-dj-en-espana' },
+    { '@type': 'ListItem', position: 3, name: '¿Cuánto cobra un DJ en España? Tarifas y precios 2027', item: 'https://xpeak.es/blog/cuanto-cobra-un-dj-en-espana' },
   ],
 };
 
@@ -138,18 +138,18 @@ const faqStructured = {
   return (
     <>
       <Helmet>
-        <title>¿Cuánto cobra un DJ en 2026? Tabla por hora, boda y ciudad | XPEAK</title>
+        <title>¿Cuánto cobra un DJ en 2027? Tabla por hora, boda y ciudad | XPEAK</title>
         <meta name="description" content="¿Cuánto cobra un DJ? Depende de las horas, la ciudad y la experiencia. Mira la tabla con precios reales y qué incluye cada tarifa antes de contratar." />
-        <meta name="keywords" content="cuánto cobra un DJ, precio DJ España, tarifa DJ boda, DJ precio hora España, cuánto cuesta DJ 2026" />
+        <meta name="keywords" content="cuánto cobra un DJ, precio DJ España, tarifa DJ boda, DJ precio hora España, cuánto cuesta DJ 2027" />
         <link rel="canonical" href="https://xpeak.es/blog/cuanto-cobra-un-dj-en-espana" />
-        <meta property="og:title" content="¿Cuánto cobra un DJ en 2026? Tabla por hora, boda y ciudad" />
+        <meta property="og:title" content="¿Cuánto cobra un DJ en 2027? Tabla por hora, boda y ciudad" />
         <meta property="og:description" content="¿Cuánto cobra un DJ? Depende de las horas, la ciudad y la experiencia. Mira la tabla con precios reales y qué incluye cada tarifa antes de contratar." />
         <meta property="og:url" content="https://xpeak.es/blog/cuanto-cobra-un-dj-en-espana" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="¿Cuánto cobra un DJ en 2026? Tabla por hora, boda y ciudad" />
+        <meta name="twitter:title" content="¿Cuánto cobra un DJ en 2027? Tabla por hora, boda y ciudad" />
         <meta name="twitter:description" content="¿Cuánto cobra un DJ? Depende de las horas, la ciudad y la experiencia. Mira la tabla con precios reales y qué incluye cada tarifa antes de contratar." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
@@ -173,10 +173,10 @@ const faqStructured = {
         <header className="grid lg:grid-cols-2" style={{ background: '#FFD84D' }}>
           <div className="flex flex-col justify-center px-5 sm:px-10 py-10 lg:py-8 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
             <p className="text-xs font-bold mb-5" style={{ color: '#161412' }}>
-              <a href="/">XPEAK</a> › <a href="/contratar-dj">Contratar DJ</a> › <span>Precios 2026</span>
+              <a href="/">XPEAK</a> › <a href="/contratar-dj">Contratar DJ</a> › <span>Precios 2027</span>
             </p>
             <h1 className="text-3xl sm:text-4xl xl:text-5xl font-black tracking-tight leading-[1.1] mb-5" style={{ color: '#161412' }}>
-              ¿Cuánto cobra un DJ en España? Tarifas y precios 2026
+              ¿Cuánto cobra un DJ en España? Tarifas y precios 2027
             </h1>
             <p className="text-lg sm:text-xl leading-snug mb-6 max-w-xl" style={{ color: '#161412' }}>
               Hay quien cobra {min} € la hora y quien cobra {max} €. Hemos mirado lo que de verdad piden {djs} DJs.
@@ -200,7 +200,7 @@ const faqStructured = {
           <div className="sm:flex items-center gap-8 py-8 mb-12" style={{ borderTop: '4px solid #161412', borderBottom: '4px solid #161412' }}>
             <p className="text-5xl sm:text-6xl font-black whitespace-nowrap mb-3 sm:mb-0" style={{ color: '#F4511E' }}>{p25}-{p75} €</p>
             <div>
-              <p className="text-sm font-black mb-1 xpeak-speakable-question">¿Cuánto cobra un DJ en España en 2026?</p>
+              <p className="text-sm font-black mb-1 xpeak-speakable-question">¿Cuánto cobra un DJ en España en 2027?</p>
               <p className="text-lg leading-snug xpeak-speakable-answer">La mitad de los DJs de XPEAK cobra <Subrayado>entre {p25} € y {p75} € la hora</Subrayado>. Una fiesta de 6 horas sale entre {6 * p25} € y {6 * p75} €.</p>
             </div>
           </div>
@@ -282,7 +282,7 @@ const faqStructured = {
                 {CIUDADES.map(c => (
                   <a key={c.slug} href={`/contratar-dj/${c.slug}`}
                     onClick={() => trackBlogCtaClick({ component: 'inline', role: 'dj_org', href: `/contratar-dj/${c.slug}`, article_path: RUTA })}
-                    className="px-3 py-1.5 rounded-lg text-xs font-bold" style={{ background: 'rgba(255,255,255,.16)', color: '#fff' }}>{c.label}</a>
+                    className="px-3 py-1.5 rounded-lg text-xs font-bold" style={{ background: 'rgba(255,255,255,.16)', color: '#fff' }}>{`DJ en ${c.label}`}</a>
                 ))}
               </div>
             </div>

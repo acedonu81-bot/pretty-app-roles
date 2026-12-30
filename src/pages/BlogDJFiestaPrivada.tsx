@@ -4,6 +4,7 @@ import { discoMovilTexto, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjF
 import { rangoHoras } from '@/data/tarifasDj';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 import { Zap, TrendingUp, Star } from 'lucide-react';
+import EnlacesDjCiudad from '@/components/EnlacesDjCiudad';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogEmailCapture from '@/components/BlogEmailCapture';
@@ -33,7 +34,7 @@ export default function BlogDJFiestaPrivada() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'DJ para fiesta privada: precios y qué incluye en España (2026)',
+    headline: 'DJ para fiesta privada: precios y qué incluye en España (2027)',
     description: 'Cuánto cuesta contratar un DJ para una fiesta privada en España. Precios por horas, con y sin equipo.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
@@ -48,7 +49,7 @@ export default function BlogDJFiestaPrivada() {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'DJ para fiesta privada: precios y qué incluye en España (2026)', item: 'https://xpeak.es/blog/dj-para-fiesta-privada-precio' },
+    { '@type': 'ListItem', position: 3, name: 'DJ para fiesta privada: precios y qué incluye en España (2027)', item: 'https://xpeak.es/blog/dj-para-fiesta-privada-precio' },
   ],
 };
 
@@ -61,11 +62,11 @@ const faqStructured = {
   return (
     <>
       <Helmet>
-        <title>DJ fiesta privada: precio y qué incluye 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una fiesta privada en España. Precios por horas, con y sin equipo, y su fuente. Guía completa 2026." />
+        <title>DJ fiesta privada: precio y qué incluye 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cuesta un DJ para una fiesta privada en España. Precios por horas, con y sin equipo, y su fuente. Guía completa 2027." />
         <meta name="keywords" content="DJ fiesta privada precio, cuánto cuesta DJ fiesta, DJ cumpleaños precio, contratar DJ fiesta privada España" />
         <link rel="canonical" href="https://xpeak.es/blog/dj-para-fiesta-privada-precio" />
-        <meta property="og:title" content="DJ para fiesta privada: precios 2026" />
+        <meta property="og:title" content="DJ para fiesta privada: precios 2027" />
         <meta property="og:description" content="Cuánto cuesta un DJ para una fiesta privada en España. Precios por horas, con y sin equipo." />
         <meta property="og:url" content="https://xpeak.es/blog/dj-para-fiesta-privada-precio" />
         <meta property="og:type" content="article" />
@@ -99,7 +100,7 @@ const faqStructured = {
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#D4AF37' }}>Blog · Guía de precios</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            DJ para fiesta privada: precios y qué incluye en España (2026)
+            DJ para fiesta privada: precios y qué incluye en España (2027)
           </h1>
           <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · Actualizado el 26 de diciembre de 2026 · 4 min de lectura</p>
 
@@ -186,6 +187,7 @@ const faqStructured = {
                 style={{ background: 'rgba(212,175,55,0.1)', color: '#D4AF37', border: '1px solid rgba(212,175,55,0.25)', whiteSpace: 'nowrap' }}>
                 Ver DJs disponibles →
               </a>
+              <EnlacesDjCiudad />
             </div>
           </div>
 
@@ -193,9 +195,9 @@ const faqStructured = {
             <h2 className="text-lg font-black mb-5" style={{ color: '#111' }}>Artículos relacionados</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
-                { href: '/blog/cuanto-cobra-un-dj-en-espana', tag: 'DJ', title: '¿Cuánto cobra un DJ en España? Tarifas 2026', desc: 'Guía completa de precios de DJs por experiencia y ciudad.' },
-                { href: '/blog/dj-para-cumpleanos-precio', tag: 'DJ', title: 'DJ para cumpleaños: precios 2026', desc: 'Qué cuesta el DJ para un cumpleaños y qué debe incluir.' },
-                { href: '/blog/dj-para-eventos-corporativos-precio', tag: 'Eventos', title: 'DJ para eventos corporativos: precio 2026', desc: 'Qué DJ contratar para una fiesta de empresa o presentación.' },
+                { href: '/blog/cuanto-cobra-un-dj-en-espana', tag: 'DJ', title: '¿Cuánto cobra un DJ en España? Tarifas 2027', desc: 'Guía completa de precios de DJs por experiencia y ciudad.' },
+                { href: '/blog/dj-para-cumpleanos-precio', tag: 'DJ', title: 'DJ para cumpleaños: precios 2027', desc: 'Qué cuesta el DJ para un cumpleaños y qué debe incluir.' },
+                { href: '/blog/dj-para-eventos-corporativos-precio', tag: 'Eventos', title: 'DJ para eventos corporativos: precio 2027', desc: 'Qué DJ contratar para una fiesta de empresa o presentación.' },
               ].map(p => (
                 <a key={p.href} href={p.href}
                   className="block p-5 rounded-2xl transition-all hover:scale-[1.02]"

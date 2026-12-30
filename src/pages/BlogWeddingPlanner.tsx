@@ -6,7 +6,7 @@ import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Wedding Planner: precio y qué hace en España (2026)', description: 'Cuánto cobra un wedding planner en España. Precios por paquete, diferencias entre coordinador y planificador integral, y cómo elegir el perfecto para tu boda.', datePublished: '2026-05-07',
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Wedding Planner: precio y qué hace en España (2027)', description: 'Cuánto cobra un wedding planner en España. Precios por paquete, diferencias entre coordinador y planificador integral, y cómo elegir el perfecto para tu boda.', datePublished: '2026-05-07',
   dateModified: '2026-09-17', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/wedding-planner-precio-espana' };
 
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
@@ -40,11 +40,11 @@ export default function BlogWeddingPlanner() {
   return (
     <>
       <Helmet>
-        <title>Wedding Planner: precio en España 2026 | XPEAK</title>
+        <title>Wedding Planner: precio en España 2027 | XPEAK</title>
         <meta name="description" content="¿Cuánto cobra un wedding planner en España? Precios por paquete, diferencias entre coordinador y planificador integral, y checklist completo para tu boda." />
         <link rel="canonical" href="https://xpeak.es/blog/wedding-planner-precio-espana" />
-        <meta property="og:title" content="Wedding Planner: precio y qué hace en España (2026)" />
-        <meta property="og:description" content="Precios reales de wedding planners en España. Coordinación del día, planificación parcial e integral. Guía completa 2026." />
+        <meta property="og:title" content="Wedding Planner: precio y qué hace en España (2027)" />
+        <meta property="og:description" content="Precios reales de wedding planners en España. Coordinación del día, planificación parcial e integral. Guía completa 2027." />
         <meta property="og:url" content="https://xpeak.es/blog/wedding-planner-precio-espana" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
@@ -66,7 +66,7 @@ export default function BlogWeddingPlanner() {
 
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#6D28D9' }}>Bodas · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Wedding Planner en España: precio y qué hace exactamente (2026)</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Wedding Planner en España: precio y qué hace exactamente (2027)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Contratar un wedding planner puede ser la diferencia entre una boda perfecta y el caos. Aquí tienes los precios reales por tipo de servicio, qué incluye cada modalidad y cómo saber cuándo merece la pena.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>17 septiembre 2026</time>
           </div>
@@ -75,7 +75,7 @@ export default function BlogWeddingPlanner() {
 
             {/* TABLA DE PRECIOS */}
             <section>
-              <h2 className="text-lg font-black mb-4">Precios de wedding planner en España (2026)</h2>
+              <h2 className="text-lg font-black mb-4">Precios de wedding planner en España (2027)</h2>
               <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
                 <table className="w-full text-xs">
                   <thead>
@@ -274,8 +274,8 @@ export default function BlogWeddingPlanner() {
               <h2 className="text-lg font-black mb-4">Artículos relacionados</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
-                  { href: '/blog/profesionales-bodas', tag: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026', desc: 'DJ, fotógrafo, catering y más. Todo lo que necesitas para tu boda.' },
-                  { href: '/blog/cuanto-cuesta-una-boda-en-espana', title: 'Presupuesto completo de boda en España 2026', tag: 'Bodas' },
+                  { href: '/blog/profesionales-bodas', tag: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027', desc: 'DJ, fotógrafo, catering y más. Todo lo que necesitas para tu boda.' },
+                  { href: '/blog/cuanto-cuesta-una-boda-en-espana', title: 'Presupuesto completo de boda en España 2027', tag: 'Bodas' },
                   { href: '/blog/catering-boda-precio-por-persona', title: 'Catering de boda: precio por persona', tag: 'Catering' },
                   { href: '/boda/contratar-dj', title: 'DJ para bodas: contratar DJ para tu boda', tag: 'DJ' },
                   { href: '/blog/cuanto-cobra-un-dj-en-espana', title: 'Cuánto cobra un DJ para bodas', tag: 'DJ' },

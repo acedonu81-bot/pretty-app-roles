@@ -10,7 +10,7 @@ import BlogScrollCTA from '@/components/BlogScrollCTA';
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Cuánto cobra un promotor o RRPP en España (2026)',
+  headline: 'Cuánto cobra un promotor o RRPP en España (2027)',
   description: 'Cuánto cobra un promotor o RRPP de discoteca en España: el mínimo por día y por mes del convenio de 2026 y qué pactar si vas a comisión.',
   datePublished: '2026-07-16',
   dateModified: '2026-12-27',
@@ -52,7 +52,7 @@ export default function BlogCuantoCobraPromotorRRPP() {
   return (
     <>
       <Helmet>
-        <title>Cuánto cobra un promotor o RRPP en España (2026) | XPEAK</title>
+        <title>Cuánto cobra un promotor o RRPP en España (2027) | XPEAK</title>
         <meta name="description" content="Cuánto cobra un promotor o RRPP de discoteca en España: el mínimo por día y por mes del convenio de 2026 y qué pactar si vas a comisión." />
         <link rel="canonical" href="https://xpeak.es/blog/cuanto-cobra-un-promotor-rrpp" />
         <meta property="og:title" content="Cuánto cobra un promotor o RRPP en España | XPEAK Blog" />

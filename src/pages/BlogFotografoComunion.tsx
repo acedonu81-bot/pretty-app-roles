@@ -8,7 +8,7 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Fotógrafo para comunión: precio y qué incluye en España (2026)', description: 'Cuánto cuesta un fotógrafo para una comunión en España. Precios por paquetes, qué incluye el reportaje y cómo elegir el mejor profesional.', datePublished: '2026-05-27', dateModified: '2026-09-21', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-para-comunion-precio' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Fotógrafo para comunión: precio y qué incluye en España (2027)', description: 'Cuánto cuesta un fotógrafo para una comunión en España. Precios por paquetes, qué incluye el reportaje y cómo elegir el mejor profesional.', datePublished: '2026-05-27', dateModified: '2026-09-21', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-para-comunion-precio' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un fotógrafo para una comunión?', acceptedAnswer: { '@type': 'Answer', text: 'Un fotógrafo para comunión en España cuesta entre 300€ y 1.200€ según el paquete. Solo ceremonia (1-2h): 250-450€. Ceremonia + banquete (4-6h): 500-900€. Pack completo con álbum impreso: 700-1.500€. El precio varía según la ciudad y la experiencia del fotógrafo.' } },
   { '@type': 'Question', name: '¿Qué incluye el reportaje fotográfico de una comunión?', acceptedAnswer: { '@type': 'Answer', text: 'El reportaje completo incluye fotos de la preparación en casa, la ceremonia religiosa o civil, las fotos familiares en el exterior, el cóctel y el banquete. Se entregan entre 200 y 500 fotos editadas en alta resolución, normalmente en galería digital privada en 3-6 semanas.' } },
@@ -37,10 +37,10 @@ export default function BlogFotografoComunion() {
   return (
     <>
       <Helmet>
-        <title>Fotógrafo para comunión: precio y guía 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un fotógrafo para una comunión en España. Precios por paquetes, qué incluye el reportaje y cuándo reservar. Guía completa 2026." />
+        <title>Fotógrafo para comunión: precio y guía 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cuesta un fotógrafo para una comunión en España. Precios por paquetes, qué incluye el reportaje y cuándo reservar. Guía completa 2027." />
         <link rel="canonical" href="https://xpeak.es/blog/fotografo-para-comunion-precio" />
-        <meta property="og:title" content="Fotógrafo para comunión: precio y guía 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Fotógrafo para comunión: precio y guía 2027 | XPEAK Blog" />
         <meta property="og:description" content="Precios de fotógrafos para comuniones en España. Paquetes, qué incluye y cuándo reservar." />
         <meta property="og:url" content="https://xpeak.es/blog/fotografo-para-comunion-precio" />
         <meta property="og:type" content="article" />
@@ -67,7 +67,7 @@ export default function BlogFotografoComunion() {
 
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Fotografía · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Fotógrafo para comunión: precio y qué incluye en España (2026)</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Fotógrafo para comunión: precio y qué incluye en España (2027)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Las fotos de la comunión son las que quedan en el álbum familiar para siempre. Te contamos cuánto cuesta un buen fotógrafo, qué incluye y cómo no equivocarte en la elección.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>21 septiembre 2026</time>
           </div>
@@ -86,7 +86,7 @@ export default function BlogFotografoComunion() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos España 2026. Sin IVA. Álbum impreso aumenta entre 200-400€ el paquete base.</p>
+              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos para España. Sin IVA. Álbum impreso aumenta entre 200-400€ el paquete base.</p>
             </section>
 
             <BlogInlineCTA role="fotografo" articlePath="/blog/fotografo-para-comunion-precio" />
@@ -148,13 +148,13 @@ export default function BlogFotografoComunion() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2026' },
-                  { href: '/blog/comuniones-guia-completa', cat: 'Hub Comuniones', title: 'Comuniones en España: guía completa 2026' },
+                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2027' },
+                  { href: '/blog/comuniones-guia-completa', cat: 'Hub Comuniones', title: 'Comuniones en España: guía completa 2027' },
                   { href: '/blog/fotografo-boda', cat: 'Fotografía', title: 'Contratar fotógrafo de bodas: guía y precios' },
-                  { href: '/blog/videografo-bodas-precio', cat: 'Fotografía', title: 'Videógrafo bodas: precio y qué incluye 2026' },
-                  { href: '/blog/cuanto-cuesta-una-comunion-en-espana', cat: 'Comuniones', title: 'Cuánto cuesta una comunión en España 2026' },
-                  { href: '/blog/dj-para-comunion-precio', cat: 'DJ', title: 'DJ para comunión: precio y qué incluye 2026' },
-                  { href: '/blog/catering-comuniones-precio-persona', cat: 'Catering', title: 'Catering comuniones: precio por persona 2026' },
+                  { href: '/blog/videografo-bodas-precio', cat: 'Fotografía', title: 'Videógrafo bodas: precio y qué incluye 2027' },
+                  { href: '/blog/cuanto-cuesta-una-comunion-en-espana', cat: 'Comuniones', title: 'Cuánto cuesta una comunión en España 2027' },
+                  { href: '/blog/dj-para-comunion-precio', cat: 'DJ', title: 'DJ para comunión: precio y qué incluye 2027' },
+                  { href: '/blog/catering-comuniones-precio-persona', cat: 'Catering', title: 'Catering comuniones: precio por persona 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(79,70,229,0.1)', color: '#4F46E5', border: '1px solid rgba(79,70,229,0.15)' }}>{link.cat}</span>

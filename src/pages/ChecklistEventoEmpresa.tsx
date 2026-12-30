@@ -124,7 +124,7 @@ export default function ChecklistEventoEmpresa() {
   return (
     <>
       <Helmet>
-        <title>Checklist para organizar un evento de empresa (2026) | XPEAK</title>
+        <title>Checklist para organizar un evento de empresa (2027) | XPEAK</title>
         <meta name="description" content="Checklist interactivo con cuenta atrás por fecha para organizar un evento de empresa: qué contratar y cuándo, paso a paso. Sin registro." />
         <link rel="canonical" href="https://xpeak.es/checklist-evento-empresa" />
         <meta property="og:title" content="Checklist para organizar un evento de empresa | XPEAK" />

@@ -10,7 +10,7 @@ import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
 import BlogShare from '@/components/BlogShare';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Código de buenas prácticas del DJ profesional (2026)', description: 'Las normas de conducta profesional que todo DJ de eventos debería seguir, basadas en el decálogo de AEDYP y estándares de asociaciones internacionales como USDJA.', datePublished: '2026-10-06', dateModified: '2026-10-25', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/codigo-buenas-practicas-dj' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Código de buenas prácticas del DJ profesional (2027)', description: 'Las normas de conducta profesional que todo DJ de eventos debería seguir, basadas en el decálogo de AEDYP y estándares de asociaciones internacionales como USDJA.', datePublished: '2026-10-06', dateModified: '2026-10-25', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/codigo-buenas-practicas-dj' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Existe un código de buenas prácticas oficial para DJs en España?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. La Asociación Española de DJs y Productores (AEDYP) publica un Decálogo de Buenas Prácticas que cubre uso legal de música, derechos de autor, fiscalidad, respeto entre profesionales y condiciones de trabajo. No es de obligado cumplimiento fuera de sus asociados, pero es la referencia más citada del sector en España.' } },
   { '@type': 'Question', name: '¿Es obligatorio estar asociado a AEDYP para ser DJ profesional?', acceptedAnswer: { '@type': 'Answer', text: 'No. Ejercer de DJ no requiere colegiación ni asociación obligatoria en España. AEDYP es una asociación voluntaria: sus normas son un estándar de referencia del sector, no una exigencia legal para trabajar.' } },
@@ -70,7 +70,7 @@ export default function BlogCodigoBuenasPracticasDJ() {
   return (
     <>
       <Helmet>
-        <title>Código de buenas prácticas del DJ profesional 2026 | XPEAK</title>
+        <title>Código de buenas prácticas del DJ profesional 2027 | XPEAK</title>
         <meta name="description" content="Las normas de conducta que todo DJ de eventos debería seguir: uso legal de música, fiscalidad, puntualidad y trato al cliente. Basado en el decálogo de AEDYP y estándares internacionales." />
         <link rel="canonical" href="https://xpeak.es/blog/codigo-buenas-practicas-dj" />
         <meta property="og:title" content="Código de buenas prácticas del DJ profesional | XPEAK Blog" />
@@ -192,10 +192,10 @@ export default function BlogCodigoBuenasPracticasDJ() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/contrato-dj-que-debe-incluir', cat: 'DJ', title: 'Contrato para DJ: qué debe incluir 2026' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2026' },
+                  { href: '/blog/contrato-dj-que-debe-incluir', cat: 'DJ', title: 'Contrato para DJ: qué debe incluir 2027' },
+                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
                   { href: '/blog/trabajo-de-dj-en-espana', cat: 'DJ', title: 'Cómo conseguir bolos como DJ' },
-                  { href: '/blog/dj-para-bodas-vs-discoteca', cat: 'DJ', title: 'DJ bodas vs discoteca: diferencias 2026' },
+                  { href: '/blog/dj-para-bodas-vs-discoteca', cat: 'DJ', title: 'DJ bodas vs discoteca: diferencias 2027' },
                   { href: '/blog/10-errores-contratar-dj-boda', cat: 'Guía', title: '10 errores al contratar DJ para tu boda' },
                   { href: '/blog/cuanto-cobra-un-dj-en-espana#calculadora', cat: 'DJ', title: 'Calculadora de tarifa DJ' },
                 ].map(link => (

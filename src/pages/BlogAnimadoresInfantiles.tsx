@@ -7,7 +7,7 @@ import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Animadores infantiles para comuniones y cumpleaños: precios en España (2026)', description: 'Cuánto cuesta contratar animadores infantiles para comuniones y cumpleaños en España. Tipos de animación, precios por horas y cómo elegir el servicio.', datePublished: '2026-05-04',
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Animadores infantiles para comuniones y cumpleaños: precios en España (2027)', description: 'Cuánto cuesta contratar animadores infantiles para comuniones y cumpleaños en España. Tipos de animación, precios por horas y cómo elegir el servicio.', datePublished: '2026-05-04',
   dateModified: '2026-10-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/animadores-infantiles-comuniones-cumpleanos' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta contratar animadores infantiles para una comunión?', acceptedAnswer: { '@type': 'Answer', text: 'El precio de los animadores infantiles para comuniones en España varía entre 150€ y 400€ por 2-3 horas, dependiendo del número de animadores, el tipo de actividades y la ciudad. Paquetes con monitor + manualidades + juegos de 2h cuestan entre 180€ y 280€. Los espectáculos de magia o cuentacuentos cuestan entre 200€ y 450€.' } },
@@ -30,10 +30,10 @@ export default function BlogAnimadoresInfantiles() {
   return (
     <>
       <Helmet>
-        <title>Animadores infantiles: precios 2026 España | XPEAK</title>
+        <title>Animadores infantiles: precios 2027 España | XPEAK</title>
         <meta name="description" content="¿Cuánto cuestan los animadores infantiles para comuniones y cumpleaños en España? Precios por tipo de servicio, número de niños y actividades incluidas." />
         <link rel="canonical" href="https://xpeak.es/blog/animadores-infantiles-comuniones-cumpleanos" />
-        <meta property="og:title" content="Animadores infantiles comuniones: precios 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Animadores infantiles comuniones: precios 2027 | XPEAK Blog" />
         <meta property="og:description" content="Precios reales de animadores infantiles para comuniones y cumpleaños en España. Qué incluye cada paquete." />
         <meta property="og:url" content="https://xpeak.es/blog/animadores-infantiles-comuniones-cumpleanos" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -54,7 +54,7 @@ export default function BlogAnimadoresInfantiles() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#EA580C' }}>Staff · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Animadores infantiles para comuniones y cumpleaños: precios en España (2026)</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Animadores infantiles para comuniones y cumpleaños: precios en España (2027)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Que los adultos disfruten del evento sin preocuparse de los más pequeños. Guía de precios, tipos de animación y cómo elegir el servicio según el número de niños y la edad.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
           </div>

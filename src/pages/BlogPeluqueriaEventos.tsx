@@ -66,7 +66,7 @@ export default function BlogPeluqueriaEventos() {
   };
 
   const url = `https://xpeak.es${RUTA}`;
-  const titulo = 'Peluquería a domicilio para eventos: precios y qué incluye en España (2026)';
+  const titulo = 'Peluquería a domicilio para eventos: precios y qué incluye en España (2027)';
   const structuredData = {
     '@context': 'https://schema.org', '@type': 'Article', headline: titulo,
     description: 'Cuánto cuesta una peluquera a domicilio para una boda o un evento: precios de partida por peinado y cómo elegirla.',
@@ -103,11 +103,11 @@ export default function BlogPeluqueriaEventos() {
   return (
     <>
       <Helmet>
-        <title>Peluquería a domicilio para eventos: precios 2026 | XPEAK</title>
+        <title>Peluquería a domicilio para eventos: precios 2027 | XPEAK</title>
         <meta name="description" content="Cuánto cuesta una peluquera a domicilio para una boda o un evento: recogido de novia desde 120 €, invitada desde 60 €, trenzas y ondas desde 40 €." />
-        <meta name="keywords" content="peluquera a domicilio precio, peinado novia precio, peluquería a domicilio eventos España, contratar peluquera evento 2026" />
+        <meta name="keywords" content="peluquera a domicilio precio, peinado novia precio, peluquería a domicilio eventos España, contratar peluquera evento 2027" />
         <link rel="canonical" href={url} />
-        <meta property="og:title" content="Peluquería a domicilio para eventos: precios 2026" />
+        <meta property="og:title" content="Peluquería a domicilio para eventos: precios 2027" />
         <meta property="og:description" content="Cuánto cuesta una peluquera a domicilio para una boda o un evento, peinado por peinado." />
         <meta property="og:url" content={url} />
         <meta property="og:type" content="article" />
@@ -131,7 +131,7 @@ export default function BlogPeluqueriaEventos() {
         <header className="grid lg:grid-cols-2" style={{ background: '#FFD84D' }}>
           <div className="flex flex-col justify-center px-5 sm:px-10 py-10 lg:py-8 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
             <p className="text-xs font-bold mb-5" style={{ color: '#161412' }}>
-              <a href="/">XPEAK</a> › <a href="/contratar-peluqueria">Contratar peluquería</a> › <span>Precios 2026</span>
+              <a href="/">XPEAK</a> › <a href="/contratar-peluqueria">Contratar peluquería</a> › <span>Precios 2027</span>
             </p>
             <h1 className="text-3xl sm:text-4xl xl:text-5xl font-black tracking-tight leading-[1.1] mb-5" style={{ color: '#161412' }}>
               Peluquería a domicilio para eventos: lo que cuesta cada peinado

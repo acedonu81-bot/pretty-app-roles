@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Benalmádena: guía 2026', description: 'Cuánto cobran las azafatas para eventos en Puerto Marina y hoteles de Benalmádena. Precios 2026 con su fuente.', datePublished: '2026-03-10', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-benalmadena' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Benalmádena: guía 2027', description: 'Cuánto cobran las azafatas para eventos en Puerto Marina y hoteles de Benalmádena. Precios con su fuente y su fecha.', datePublished: '2026-03-10', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-benalmadena' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Benalmádena?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Benalmádena') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Benalmádena?', acceptedAnswer: { '@type': 'Answer', text: 'Puerto Marina, el puerto deportivo y de ocio de referencia en la zona, concentra buena parte de los eventos y presentaciones dirigidos a público turístico. Los hoteles junto al parque temático Tivoli World y el casino de Benalmádena también generan demanda constante de personal para eventos en temporada alta.' } },
@@ -24,10 +24,10 @@ export default function BlogPrecioAzafatasBenalmadena() {
   return (
     <>
       <Helmet>
-        <title>Precio azafatas para eventos en Benalmádena 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos en Puerto Marina y hoteles de Benalmádena. Tarifas 2026." />
+        <title>Precio azafatas para eventos en Benalmádena 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cobran las azafatas para eventos en Puerto Marina y hoteles de Benalmádena. Guía 2027." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-benalmadena" />
-        <meta property="og:title" content="Precio azafatas eventos Benalmádena 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Precio azafatas eventos Benalmádena 2027 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para eventos en Puerto Marina y hoteles de Benalmádena." />
         <meta property="og:url" content="https://xpeak.es/blog/precio-azafatas-benalmadena" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -45,7 +45,7 @@ export default function BlogPrecioAzafatasBenalmadena() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Benalmádena · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Benalmádena: guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Benalmádena: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Benalmádena combina Puerto Marina, un referente de ocio y vida marítima en la Costa del Sol, con una amplia oferta hotelera familiar e internacional. El parque temático Tivoli World y el casino completan un destino con actividad de eventos durante toda la temporada.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -71,10 +71,10 @@ export default function BlogPrecioAzafatasBenalmadena() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/precio-azafatas-torremolinos', cat: 'Costa del Sol', title: 'Precio azafatas para eventos en Torremolinos: guía 2026' },
-                  { href: '/blog/precio-azafatas-fuengirola', cat: 'Costa del Sol', title: 'Precio azafatas para eventos en Fuengirola: guía 2026' },
-                  { href: '/blog/precio-azafatas-malaga', cat: 'Costa del Sol', title: 'Precio azafatas para eventos en Málaga: guía 2026' },
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
+                  { href: '/blog/precio-azafatas-torremolinos', cat: 'Costa del Sol', title: 'Precio azafatas para eventos en Torremolinos: guía 2027' },
+                  { href: '/blog/precio-azafatas-fuengirola', cat: 'Costa del Sol', title: 'Precio azafatas para eventos en Fuengirola: guía 2027' },
+                  { href: '/blog/precio-azafatas-malaga', cat: 'Costa del Sol', title: 'Precio azafatas para eventos en Málaga: guía 2027' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(5,150,105,0.1)', color: '#059669', border: '1px solid rgba(5,150,105,0.15)' }}>{link.cat}</span>

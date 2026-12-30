@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Fotografía en eventos nocturnos: precios y cómo contratar en España (2026)',
+  headline: 'Fotografía en eventos nocturnos: precios y cómo contratar en España (2027)',
   description: 'Cuánto cobra un fotógrafo de eventos nocturnos en España. Precios por tipo de evento, qué incluye y cómo elegir el perfil correcto.',
   datePublished: '2026-05-03',
   dateModified: '2026-10-26',
@@ -69,17 +69,17 @@ export default function BlogFotografiaEventosNocturnos() {
   return (
     <>
       <Helmet>
-        <title>Fotografía eventos nocturnos: precios 2026 | XPEAK</title>
+        <title>Fotografía eventos nocturnos: precios 2027 | XPEAK</title>
         <meta name="description" content="Cuánto cobra un fotógrafo de discoteca o eventos nocturnos en España. Precios por tipo de evento, equipo necesario y cómo elegir el fotógrafo correcto." />
         <link rel="canonical" href="https://xpeak.es/blog/fotografia-eventos-nocturnos" />
-        <meta property="og:title" content="Fotografía eventos nocturnos: precios 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Fotografía eventos nocturnos: precios 2027 | XPEAK Blog" />
         <meta property="og:description" content="Cuánto cobra un fotógrafo de discoteca en España. Precios, qué incluye y cómo elegir el perfil correcto." />
         <meta property="og:url" content="https://xpeak.es/blog/fotografia-eventos-nocturnos" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Fotografía eventos nocturnos: precios 2026 | XPEAK Blog" />
+        <meta name="twitter:title" content="Fotografía eventos nocturnos: precios 2027 | XPEAK Blog" />
         <meta name="twitter:description" content="Precios y guía para contratar fotógrafo de eventos nocturnos en España." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(article)}</script>
@@ -107,7 +107,7 @@ export default function BlogFotografiaEventosNocturnos() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Fotografía · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">
-              Fotografía en eventos nocturnos: precios y cómo contratar en España (2026)
+              Fotografía en eventos nocturnos: precios y cómo contratar en España (2027)
             </h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
               La fotografía nocturna es una especialidad técnicamente exigente. No cualquier fotógrafo vale. Te explicamos qué buscar y cuánto pagar.
@@ -140,7 +140,7 @@ export default function BlogFotografiaEventosNocturnos() {
                   </tbody>
                 </table>
               </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos España 2026. Sin IVA. Desplazamiento no incluido en todos los casos.</p>
+              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos para España. Sin IVA. Desplazamiento no incluido en todos los casos.</p>
             </section>
 
             <section>
@@ -193,7 +193,7 @@ export default function BlogFotografiaEventosNocturnos() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2026' },
+                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(79,70,229,0.1)', color: '#4F46E5', border: '1px solid rgba(79,70,229,0.15)' }}>{link.cat}</span>

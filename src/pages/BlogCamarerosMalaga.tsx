@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Málaga: guía 2026', description: 'Cuánto cobran los camareros y bartenders para bodas, eventos corporativos y fiestas privadas en Málaga y la Costa del Sol. Precios 2026 con su fuente.', datePublished: '2026-06-09', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-malaga' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Málaga: guía 2027', description: 'Cuánto cobran los camareros y bartenders para bodas, eventos corporativos y fiestas privadas en Málaga y la Costa del Sol. Precios con su fuente y su fecha.', datePublished: '2026-06-09', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-malaga' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Málaga?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('camareros', 'Málaga') } },
   { '@type': 'Question', name: '¿Dónde hay más demanda de camareros para eventos en Málaga?', acceptedAnswer: { '@type': 'Answer', text: 'La Costa del Sol (Marbella, Estepona, Benalmádena) concentra una demanda muy alta de camareros y bartenders para bodas de lujo e eventos de verano, con presencia importante de clientes internacionales. En la capital, el Palacio de Ferias y Congresos (FYCMA) mueve personal para eventos corporativos y ferias sectoriales.' } },
@@ -24,10 +24,10 @@ export default function BlogCamarerosMalaga() {
   return (
     <>
       <Helmet>
-        <title>Precio camareros para eventos en Málaga 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran los camareros y bartenders para bodas y eventos en Málaga y la Costa del Sol. Precios 2026 con su fuente." />
+        <title>Precio camareros para eventos en Málaga 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cobran los camareros y bartenders para bodas y eventos en Málaga y la Costa del Sol. Precios con su fuente y su fecha." />
         <link rel="canonical" href="https://xpeak.es/blog/camareros-eventos-malaga" />
-        <meta property="og:title" content="Precio camareros eventos Málaga 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Precio camareros eventos Málaga 2027 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de camareros y bartenders para bodas y eventos en Málaga y la Costa del Sol." />
         <meta property="og:url" content="https://xpeak.es/blog/camareros-eventos-malaga" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -45,7 +45,7 @@ export default function BlogCamarerosMalaga() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Staff · Málaga · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Málaga: guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Málaga: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Málaga y la Costa del Sol viven del turismo de bodas internacional, con el pico de demanda en verano. Marbella y Estepona son las que más personal piden.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -71,10 +71,10 @@ export default function BlogCamarerosMalaga() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
-                  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', cat: 'Nacional', title: 'Cuánto cobra un camarero de eventos en España 2026' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
+                  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', cat: 'Nacional', title: 'Cuánto cobra un camarero de eventos en España 2027' },
                   { href: '/blog/cuantos-camareros-necesito-para-mi-boda', cat: 'Bodas', title: 'Cuántos camareros necesito para mi boda' },
-                  { href: '/blog/contratar-barman-evento-privado', cat: 'Staff', title: 'Barman evento privado: precio 2026' },
+                  { href: '/blog/contratar-barman-evento-privado', cat: 'Staff', title: 'Barman evento privado: precio 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(37,99,235,0.1)', color: '#2563EB', border: '1px solid rgba(37,99,235,0.15)' }}>{link.cat}</span>

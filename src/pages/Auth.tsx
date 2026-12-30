@@ -13,6 +13,7 @@ import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Mail, Lock, User, Eye, EyeOff, Zap, ShieldCheck, Users, FileText, MapPin, Target, BadgeCheck, Search, Wallet, Sparkles, Building2, PartyPopper, type LucideIcon } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { recuperacionPendiente, cerrarRecuperacion, pedirRecuperacion } from '@/integrations/supabase/recuperacion';
 import { toast } from 'sonner';
 import { track, trackLead, logSignup, logLogin, logAuthFieldTouched } from '@/lib/track';
 import { VISTA_TRAS_LOGIN } from '@/pages/Dashboard';
@@ -227,6 +228,14 @@ const Auth = () => {
   const [googleNuevo, setGoogleNuevo] = useState<string | null>(null);
   const [googleNuevoBusy, setGoogleNuevoBusy] = useState(false);
   const [showRecovery, setShowRecovery] = useState(false);
+  // Vuelta del correo de "restablecer contraseña": ver integrations/supabase/recuperacion.ts.
+  // Mientras se abre, ningún aviso de sesión puede llevar al panel.
+  const [recuperacion] = useState(recuperacionPendiente);
+  const recuperando = useRef(!!recuperacion && recuperacion.tipo !== 'gastado');
+  // Se enseña de qué cuenta es: un enlace ajeno no debe pasar por el tuyo.
+  const [correoRecuperado, setCorreoRecuperado] = useState('');
+  const [abriendoEnlace, setAbriendoEnlace] = useState(recuperando.current);
+  const [enlaceGastado, setEnlaceGastado] = useState(recuperacion?.tipo === 'gastado');
   const [newPassword, setNewPassword] = useState('');
   const [recoveryLoading, setRecoveryLoading] = useState(false);
   const isRegistering = useRef(false);
@@ -291,6 +300,25 @@ const Auth = () => {
   }, []);
 
   useEffect(() => {
+    if (!recuperacion) return;
+    cerrarRecuperacion();
+    if (recuperacion.tipo === 'gastado') { track('auth_recuperar_enlace', { ok: false, motivo: 'gastado' }); return; }
+    const abrir = recuperacion.tipo === 'sesion'
+      ? supabase.auth.setSession({ access_token: recuperacion.access_token, refresh_token: recuperacion.refresh_token })
+      : supabase.auth.exchangeCodeForSession(recuperacion.code);
+    abrir.then(({ data, error }) => {
+      setCorreoRecuperado(data.session?.user.email ?? '');
+      return !error && !!data.session;
+    }, () => false).then((ok) => {
+      track('auth_recuperar_enlace', { ok, motivo: ok ? 'abierto' : 'fallo' });
+      setAbriendoEnlace(false);
+      if (ok) { setShowRecovery(true); return; }
+      recuperando.current = false;
+      setEnlaceGastado(true);
+    });
+  }, [recuperacion]);
+
+  useEffect(() => {
     // Destino tras login: SIEMPRE el dashboard, en la vista Explorar (mapa de
     // categorías) — nunca la última vista guardada en localStorage, que es lo
     // que resolverVistaInicial usaría por defecto (11 sep 2026: el usuario
@@ -317,6 +345,7 @@ const Auth = () => {
     // Cuenta de Google que acaba de nacer tras pulsar Google en "Entrar": no se entra
     // hasta que la persona confirme que ese es el correo que quiere.
     const entrarOPreguntar = (user: { id: string; email?: string; created_at: string; app_metadata?: { provider?: string } }) => {
+      if (recuperando.current) return;
       if (esAltaNuevaDesdeLogin(user)) {
         setGoogleNuevo(user.email ?? '');
         setOauthCallbackPending(false);
@@ -527,12 +556,9 @@ const Auth = () => {
     if (!forgotEmail) { authAlert('Introduce tu email'); return; }
     if (!forgotCaptchaToken) { authAlert('Espera a que termine la verificación de seguridad e inténtalo de nuevo.'); return; }
     setForgotLoading(true);
-    const { error } = await supabase.auth.resetPasswordForEmail(forgotEmail, {
-      redirectTo: `${SITE_URL}/auth`,
-      captchaToken: forgotCaptchaToken,
-    });
+    const { error } = await pedirRecuperacion(forgotEmail.trim(), `${SITE_URL}/auth?mode=login&clave=1`, forgotCaptchaToken);
     setForgotLoading(false);
-    if (error) { authAlert(error.message); return; }
+    if (error) { authAlert(traducirErrorAuth(error).texto); return; }
     setForgotSent(true);
     toast.success('Email enviado: revisa tu bandeja de entrada');
   };
@@ -891,11 +917,42 @@ const Auth = () => {
     { ok: password.length >= 8, label: 'Segura' },
   ] : null;
 
-  if (oauthCallbackPending) {
+  const formularioOlvido = forgotSent ? (
+      <p className="text-xs text-center" style={{ color: '#16a34a' }}>
+        ✓ Email enviado. Revisa tu bandeja de entrada para restablecer la contraseña.
+      </p>
+    ) : (
+      <form onSubmit={handleForgotPassword} className="space-y-2">
+        <p className="text-xs mb-2" style={{ color: 'rgba(0,0,0,0.6)' }}>
+          Introduce tu email y te enviamos un enlace de recuperación.
+        </p>
+        <div className="relative">
+          <Mail size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <input type="email" value={forgotEmail} onChange={e => setForgotEmail(e.target.value)}
+            autoComplete="email" inputMode="email"
+            placeholder="tu@email.com" className="nightlife-input !py-2.5 !pl-9 text-base" />
+        </div>
+        <TurnstileWidget onVerify={setForgotCaptchaToken} onExpire={() => setForgotCaptchaToken(null)} />
+        <div className="flex gap-2">
+          <button type="button" onClick={() => { setShowForgot(false); setEnlaceGastado(false); }}
+            className="flex-1 py-2 rounded-lg text-xs font-bold"
+            style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.15)', color: '#555' }}>
+            Cancelar
+          </button>
+          <button type="submit" disabled={forgotLoading || !forgotCaptchaToken}
+            className="flex-1 py-2 rounded-lg text-xs font-bold disabled:opacity-50"
+            style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+            {forgotLoading ? 'Enviando...' : 'Enviar enlace'}
+          </button>
+        </div>
+      </form>
+    );
+
+  if (oauthCallbackPending || abriendoEnlace) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-3" style={{ background: '#ffffff', color: '#222' }}>
         <div className="w-8 h-8 rounded-full border-2 animate-spin" style={{ borderColor: 'rgba(212,175,55,0.25)', borderTopColor: '#D4AF37' }} />
-        <p className="text-sm" style={{ color: 'rgba(0,0,0,0.6)' }}>Conectando con Google...</p>
+        <p className="text-sm" style={{ color: 'rgba(0,0,0,0.6)' }}>{abriendoEnlace ? 'Abriendo tu enlace...' : 'Conectando con Google...'}</p>
       </div>
     );
   }
@@ -1548,38 +1605,9 @@ const Auth = () => {
                 </div>
               )}
 
-              {showForgot && (
+              {showForgot && !enlaceGastado && (
                 <div className="mt-4 p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.08)' }}>
-                  {forgotSent ? (
-                    <p className="text-xs text-center" style={{ color: '#16a34a' }}>
-                      ✓ Email enviado. Revisa tu bandeja de entrada para restablecer la contraseña.
-                    </p>
-                  ) : (
-                    <form onSubmit={handleForgotPassword} className="space-y-2">
-                      <p className="text-xs mb-2" style={{ color: 'rgba(0,0,0,0.6)' }}>
-                        Introduce tu email y te enviamos un enlace de recuperación.
-                      </p>
-                      <div className="relative">
-                        <Mail size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                        <input type="email" value={forgotEmail} onChange={e => setForgotEmail(e.target.value)}
-                          autoComplete="email" inputMode="email"
-                          placeholder="tu@email.com" className="nightlife-input !py-2.5 !pl-9 text-base" />
-                      </div>
-                      <TurnstileWidget onVerify={setForgotCaptchaToken} onExpire={() => setForgotCaptchaToken(null)} />
-                      <div className="flex gap-2">
-                        <button type="button" onClick={() => setShowForgot(false)}
-                          className="flex-1 py-2 rounded-lg text-xs font-bold"
-                          style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.15)', color: '#555' }}>
-                          Cancelar
-                        </button>
-                        <button type="submit" disabled={forgotLoading || !forgotCaptchaToken}
-                          className="flex-1 py-2 rounded-lg text-xs font-bold disabled:opacity-50"
-                          style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-                          {forgotLoading ? 'Enviando...' : 'Enviar enlace'}
-                        </button>
-                      </div>
-                    </form>
-                  )}
+                  {formularioOlvido}
                 </div>
               )}
 
@@ -1669,6 +1697,18 @@ const Auth = () => {
         </div>
       )}
 
+      {enlaceGastado && (
+        <div role="dialog" aria-modal="true" aria-labelledby="enlace-gastado" className="fixed inset-0 z-50 flex items-center justify-center px-4" style={{ background: 'rgba(0,0,0,0.9)' }}>
+          <div className="w-full max-w-sm rounded-2xl p-6" style={{ background: '#fff', color: '#111' }}>
+            <h2 id="enlace-gastado" className="text-xl font-black mb-2">Este enlace ya no sirve</h2>
+            <p className="text-sm leading-relaxed mb-4" style={{ color: '#222' }}>
+              Cada enlace del correo se puede usar una sola vez. Pide otro aquí y abre el último que te llegue.
+            </p>
+            {formularioOlvido}
+          </div>
+        </div>
+      )}
+
       {showRecovery && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4" style={{ background: 'rgba(0,0,0,0.9)' }}>
           <div className="w-full max-w-sm rounded-2xl p-8 text-center"
@@ -1682,6 +1722,7 @@ const Auth = () => {
             </h2>
             <p className="text-sm leading-relaxed mb-4" style={{ color: '#222' }}>
               Introduce tu nueva contraseña para XPEAK.
+              {correoRecuperado && <span className="block mt-1 font-bold break-all">Cuenta: {correoRecuperado}</span>}
             </p>
             <form onSubmit={async (e) => {
               e.preventDefault();
@@ -1693,7 +1734,7 @@ const Auth = () => {
               if (error) { authAlert(traducirErrorAuth(error).texto); return; }
               toast.success('Contraseña actualizada correctamente');
               setShowRecovery(false);
-              navigate(redirectParam, { replace: true });
+              navigate('/dashboard', { replace: true, state: { view: VISTA_TRAS_LOGIN } });
             }} className="space-y-3">
               <div className="relative">
                 <Lock size={14} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: '#999' }} />

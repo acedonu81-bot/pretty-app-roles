@@ -14,7 +14,7 @@ import BlogAuthor from '@/components/BlogAuthor';
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Música para bodas: DJ, banda en directo o lista de reproducción, guía 2026',
+  headline: 'Música para bodas: DJ, banda en directo o lista de reproducción, guía 2027',
   description: 'DJ, banda, cuarteto o lista de Spotify para tu boda: qué cuesta cada opción, con su fuente, ventajas, pegas y cuándo elegir cada una.',
   datePublished: '2026-05-03',
   dateModified: '2026-12-27',
@@ -80,17 +80,17 @@ export default function BlogMusicaBoda() {
   return (
     <>
       <Helmet>
-        <title>Música para bodas: DJ, banda o playlist 2026 | XPEAK</title>
+        <title>Música para bodas: DJ, banda o playlist 2027 | XPEAK</title>
         <meta name="description" content="DJ, banda, cuarteto o lista de Spotify para tu boda: qué cuesta cada opción, con su fuente, ventajas, pegas y cuándo elegir cada una." />
         <link rel="canonical" href="https://xpeak.es/blog/musica-para-bodas-guia" />
-        <meta property="og:title" content="Música para bodas: guía completa 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Música para bodas: guía completa 2027 | XPEAK Blog" />
         <meta property="og:description" content="DJ, banda, cuarteto o lista de Spotify para tu boda: qué cuesta cada opción, con su fuente, ventajas, pegas y cuándo elegir cada una." />
         <meta property="og:url" content="https://xpeak.es/blog/musica-para-bodas-guia" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Música para bodas: DJ vs banda 2026 | XPEAK Blog" />
+        <meta name="twitter:title" content="Música para bodas: DJ vs banda 2027 | XPEAK Blog" />
         <meta name="twitter:description" content="DJ, banda, cuarteto o lista de Spotify para tu boda: qué cuesta cada opción, con su fuente, ventajas, pegas y cuándo elegir cada una." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(article)}</script>
@@ -118,7 +118,7 @@ export default function BlogMusicaBoda() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>Bodas · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">
-              Música para bodas: DJ, banda en directo o lista de reproducción, guía 2026
+              Música para bodas: DJ, banda en directo o lista de reproducción, guía 2027
             </h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
               La música es lo que hace bailar a tus invitados a las 3 de la mañana. Te comparamos las cuatro opciones, con su precio y cuándo elegir cada una.
@@ -132,7 +132,7 @@ export default function BlogMusicaBoda() {
               <source srcSet="/images/blog/musica-para-bodas-dj-banda.webp" type="image/webp" />
               <img
                 src="/images/blog/musica-para-bodas-dj-banda.jpg"
-                alt="Público en evento de música en directo: guía de música para bodas: DJ vs banda 2026"
+                alt="Público en evento de música en directo: guía de música para bodas: DJ vs banda 2027"
                 className="w-full rounded-xl my-6 object-cover"
                 style={{ maxHeight: 320, filter: 'brightness(0.85)' }}
                 loading="lazy"
@@ -254,13 +254,13 @@ export default function BlogMusicaBoda() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026' },
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2026' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2026' },
-                  { href: '/blog/dj-boda-civil-precio-canciones', cat: 'Bodas', title: 'DJ boda civil: precio y canciones 2026' },
-                  { href: '/blog/saxofonista-para-bodas-precio', cat: 'Música', title: 'Saxofonista para bodas: precio 2026' },
-                  { href: '/blog/cantante-para-bodas-precio', cat: 'Música', title: 'Cantante para bodas: precio en España 2026' },
-                  { href: '/blog/musica-en-vivo-para-bodas', cat: 'Música', title: 'Música en vivo para bodas: precios 2026' },
+                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
+                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
+                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
+                  { href: '/blog/dj-boda-civil-precio-canciones', cat: 'Bodas', title: 'DJ boda civil: precio y canciones 2027' },
+                  { href: '/blog/saxofonista-para-bodas-precio', cat: 'Música', title: 'Saxofonista para bodas: precio 2027' },
+                  { href: '/blog/cantante-para-bodas-precio', cat: 'Música', title: 'Cantante para bodas: precio en España 2027' },
+                  { href: '/blog/musica-en-vivo-para-bodas', cat: 'Música', title: 'Música en vivo para bodas: precios 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>

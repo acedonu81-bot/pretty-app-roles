@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaComparar, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Palma de Mallorca: guía 2026', description: 'Cuánto cobra una maquilladora para bodas de lujo en villas y fincas de Mallorca. Precios 2026 con su fuente.', datePublished: '2026-03-08', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-palma' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Palma de Mallorca: guía 2027', description: 'Cuánto cobra una maquilladora para bodas de lujo en villas y fincas de Mallorca. Precios con su fuente y su fecha.', datePublished: '2026-03-08', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-palma' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Palma de Mallorca?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Palma de Mallorca') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Mallorca?', acceptedAnswer: { '@type': 'Answer', text: 'Las villas y fincas de lujo del interior concentran la mayoría de bodas internacionales en temporada alta. También hay demanda de maquillaje para eventos náuticos a bordo de yates y para presentaciones de marca en hoteles de gama alta de Palma capital.' } },
@@ -24,10 +24,10 @@ export default function BlogMaquillajePalma() {
   return (
     <>
       <Helmet>
-        <title>Precio maquilladora para eventos en Palma 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobra una maquilladora para bodas de lujo en villas y fincas de Mallorca. Precios 2026 con su fuente." />
+        <title>Precio maquilladora para eventos en Palma 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cobra una maquilladora para bodas de lujo en villas y fincas de Mallorca. Precios con su fuente y su fecha." />
         <link rel="canonical" href="https://xpeak.es/blog/maquillaje-eventos-palma" />
-        <meta property="og:title" content="Precio maquilladora eventos Palma de Mallorca 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Precio maquilladora eventos Palma de Mallorca 2027 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de maquilladoras para bodas de lujo y eventos en Mallorca." />
         <meta property="og:url" content="https://xpeak.es/blog/maquillaje-eventos-palma" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -45,7 +45,7 @@ export default function BlogMaquillajePalma() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Palma de Mallorca · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Palma de Mallorca: guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Palma de Mallorca: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Mallorca es uno de los mercados de maquillaje de novia más exigentes de España: bodas internacionales en villas de lujo, temporada muy concentrada entre mayo y octubre, y clientela que espera maquilladoras con experiencia en clima mediterráneo.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -71,9 +71,9 @@ export default function BlogMaquillajePalma() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/maquillaje-eventos-ibiza', cat: 'Temporada alta', title: 'Precio maquilladora para eventos en Ibiza: guía 2026' },
-                  { href: '/blog/maquilladora-para-eventos-precio', cat: 'Nacional', title: 'Maquilladora para eventos: precios en España 2026' },
-                  { href: '/blog/maquillaje-nupcial-precio-guia', cat: 'Bodas', title: 'Maquillaje nupcial: precios y guía 2026' },
+                  { href: '/blog/maquillaje-eventos-ibiza', cat: 'Temporada alta', title: 'Precio maquilladora para eventos en Ibiza: guía 2027' },
+                  { href: '/blog/maquilladora-para-eventos-precio', cat: 'Nacional', title: 'Maquilladora para eventos: precios en España 2027' },
+                  { href: '/blog/maquillaje-nupcial-precio-guia', cat: 'Bodas', title: 'Maquillaje nupcial: precios y guía 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(219,39,119,0.1)', color: '#DB2777', border: '1px solid rgba(219,39,119,0.15)' }}>{link.cat}</span>

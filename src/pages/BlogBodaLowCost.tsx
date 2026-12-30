@@ -101,7 +101,7 @@ export default function BlogBodaLowCost() {
         <title>Boda low cost: checklist completo de todo lo que necesitas contratar | XPEAK</title>
         <meta name="description" content="Boda con poco presupuesto: checklist de qué contratar, dónde se puede ahorrar de verdad y cuánto cuesta la música, con precios de DJs reales." />
         <link rel="canonical" href={`https://xpeak.es/blog/${slug}`} />
-        <meta property="og:title" content="Boda low cost: checklist completo 2026 | XPEAK" />
+        <meta property="og:title" content="Boda low cost: checklist completo 2027 | XPEAK" />
         <meta property="og:description" content="Boda con poco presupuesto: checklist de qué contratar, dónde se puede ahorrar de verdad y cuánto cuesta la música, con precios de DJs reales." />
         <meta property="og:url" content={`https://xpeak.es/blog/${slug}`} />
         <meta property="og:type" content="article" />
@@ -145,7 +145,7 @@ export default function BlogBodaLowCost() {
               <source srcSet="/images/blog/boda-low-cost-presupuesto-completo.webp" type="image/webp" />
               <img
                 src="/images/blog/boda-low-cost-presupuesto-completo.jpg"
-                alt="Copas de cóctel en boda: guía boda low cost presupuesto completo España 2026"
+                alt="Copas de cóctel en boda: guía boda low cost presupuesto completo España 2027"
                 className="w-full rounded-xl my-6 object-cover"
                 style={{ maxHeight: 320, filter: 'brightness(0.9)' }}
                 loading="lazy"
@@ -222,10 +222,10 @@ export default function BlogBodaLowCost() {
             <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
             <div className="space-y-2">
               {[
-                { href: '/blog/cuanto-cuesta-una-boda-en-espana', cat: 'Bodas', title: 'Cuánto cuesta una boda en España 2026: desglose completo' },
-                { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: '¿Cuánto cobra un DJ en España? Precios 2026' },
+                { href: '/blog/cuanto-cuesta-una-boda-en-espana', cat: 'Bodas', title: 'Cuánto cuesta una boda en España 2027: desglose completo' },
+                { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: '¿Cuánto cobra un DJ en España? Precios 2027' },
                 { href: '/blog/fotografo-boda', cat: 'Foto', title: 'Contratar fotógrafo de bodas: guía y precios' },
-                { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026' },
+                { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
               ].map(link => (
                 <a key={link.href} href={link.href}
                   className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80"

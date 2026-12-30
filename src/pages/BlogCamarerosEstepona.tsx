@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Estepona: guía 2026', description: 'Cuánto cobran los camareros y bartenders para bodas en villas y eventos hoteleros en Estepona. Tarifas 2026.', datePublished: '2026-05-05', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-estepona' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Estepona: guía 2027', description: 'Cuánto cobran los camareros y bartenders para bodas en villas y eventos hoteleros en Estepona. Guía 2027.', datePublished: '2026-05-05', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-estepona' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Estepona?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('camareros', 'Estepona') } },
   { '@type': 'Question', name: '¿Dónde hay más demanda de camareros para eventos en Estepona?', acceptedAnswer: { '@type': 'Answer', text: 'Las villas y fincas privadas del entorno de Estepona, el "jardín de la Costa del Sol", concentran gran parte de las bodas de gama alta. Los hoteles de la zona también generan demanda constante de personal de sala en temporada alta.' } },
@@ -24,10 +24,10 @@ export default function BlogCamarerosEstepona() {
   return (
     <>
       <Helmet>
-        <title>Precio camareros para eventos en Estepona 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran los camareros y bartenders para bodas en villas y eventos hoteleros en Estepona. Tarifas 2026." />
+        <title>Precio camareros para eventos en Estepona 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cobran los camareros y bartenders para bodas en villas y eventos hoteleros en Estepona. Guía 2027." />
         <link rel="canonical" href="https://xpeak.es/blog/camareros-eventos-estepona" />
-        <meta property="og:title" content="Precio camareros eventos Estepona 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Precio camareros eventos Estepona 2027 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de camareros y bartenders para bodas y eventos hoteleros en Estepona." />
         <meta property="og:url" content="https://xpeak.es/blog/camareros-eventos-estepona" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -45,7 +45,7 @@ export default function BlogCamarerosEstepona() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Staff · Estepona · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Estepona: guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Estepona: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Estepona, el "jardín de la Costa del Sol", combina bodas en villas y fincas de alto standing con un turismo de calidad en crecimiento.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -71,10 +71,10 @@ export default function BlogCamarerosEstepona() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/camareros-eventos-marbella', cat: 'Costa del Sol', title: 'Precio camareros para eventos en Marbella: guía 2026' },
-                  { href: '/blog/camareros-eventos-malaga', cat: 'Costa del Sol', title: 'Precio camareros para eventos en Málaga: guía 2026' },
+                  { href: '/blog/camareros-eventos-marbella', cat: 'Costa del Sol', title: 'Precio camareros para eventos en Marbella: guía 2027' },
+                  { href: '/blog/camareros-eventos-malaga', cat: 'Costa del Sol', title: 'Precio camareros para eventos en Málaga: guía 2027' },
                   { href: '/blog/cuantos-camareros-necesito-para-mi-boda', cat: 'Bodas', title: 'Cuántos camareros necesito para mi boda' },
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(37,99,235,0.1)', color: '#2563EB', border: '1px solid rgba(37,99,235,0.15)' }}>{link.cat}</span>

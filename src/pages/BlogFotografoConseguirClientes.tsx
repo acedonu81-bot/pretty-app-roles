@@ -8,7 +8,7 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo conseguir clientes como fotógrafo de eventos en España: guía 2026', description: 'Guía práctica para fotógrafos freelance que quieren conseguir más clientes en bodas, comuniones y eventos. Portfolio, redes sociales, plataformas y precios.', datePublished: '2026-06-02', dateModified: '2026-09-21', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-como-conseguir-clientes' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo conseguir clientes como fotógrafo de eventos en España: guía 2027', description: 'Guía práctica para fotógrafos freelance que quieren conseguir más clientes en bodas, comuniones y eventos. Portfolio, redes sociales, plataformas y precios.', datePublished: '2026-06-02', dateModified: '2026-09-21', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-como-conseguir-clientes' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto puede ganar un fotógrafo de eventos freelance en España?', acceptedAnswer: { '@type': 'Answer', text: 'Un fotógrafo de eventos activo puede ganar entre 20.000€ y 60.000€ al año. Una boda completa paga 1.500-3.500€, una comunión 400-1.200€ y un evento corporativo 400-1.000€. Con 2 bodas y 2-3 comuniones al mes en temporada alta (mayo-septiembre) es posible superar los 4.000€ mensuales brutos.' } },
   { '@type': 'Question', name: '¿Necesito estudios de fotografía para trabajar en eventos?', acceptedAnswer: { '@type': 'Answer', text: 'No son imprescindibles, pero sí necesitas dominar la técnica: exposición, ISO, enfoque en movimiento, flash de boda y edición (Lightroom/Capture One). Muchos fotógrafos de bodas son autodidactas con portafolio sólido. Lo que sí valoran los clientes es el estilo consistente y las referencias de eventos anteriores.' } },
@@ -31,10 +31,10 @@ export default function BlogFotografoConseguirClientes() {
   return (
     <>
       <Helmet>
-        <title>Cómo conseguir clientes como fotógrafo de eventos 2026 | XPEAK</title>
+        <title>Cómo conseguir clientes como fotógrafo de eventos 2027 | XPEAK</title>
         <meta name="description" content="7 estrategias para que fotógrafos freelance consigan más clientes en bodas, comuniones y eventos en España. Portfolio, Instagram, plataformas y precios." />
         <link rel="canonical" href="https://xpeak.es/blog/fotografo-como-conseguir-clientes" />
-        <meta property="og:title" content="Cómo conseguir clientes como fotógrafo de eventos 2026 | XPEAK" />
+        <meta property="og:title" content="Cómo conseguir clientes como fotógrafo de eventos 2027 | XPEAK" />
         <meta property="og:description" content="Guía práctica para fotógrafos freelance de bodas y eventos. Portfolio, Instagram, plataformas y precios." />
         <meta property="og:url" content="https://xpeak.es/blog/fotografo-como-conseguir-clientes" />
         <meta property="og:type" content="article" />
@@ -61,7 +61,7 @@ export default function BlogFotografoConseguirClientes() {
 
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Para Fotógrafos · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo conseguir clientes como fotógrafo de eventos en España: guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo conseguir clientes como fotógrafo de eventos en España: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El mercado de fotografía de eventos en España crece cada año, pero también crece la competencia. Estas 7 estrategias marcan la diferencia entre un fotógrafo que lucha por conseguir clientes y uno con agenda llena de mayo a octubre.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>21 septiembre 2026</time>
           </div>
@@ -101,9 +101,9 @@ export default function BlogFotografoConseguirClientes() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2026' },
-                  { href: '/blog/videografo-bodas-precio', cat: 'Fotografía', title: 'Videógrafo bodas: precio y qué incluye 2026' },
-                  { href: '/blog/trabajo-de-dj-en-espana', cat: 'Para DJs', title: 'Cómo conseguir bolos como DJ 2026' },
+                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2027' },
+                  { href: '/blog/videografo-bodas-precio', cat: 'Fotografía', title: 'Videógrafo bodas: precio y qué incluye 2027' },
+                  { href: '/blog/trabajo-de-dj-en-espana', cat: 'Para DJs', title: 'Cómo conseguir bolos como DJ 2027' },
                   { href: '/blog/contrato-dj-que-debe-incluir', cat: 'Guía', title: 'Contrato para profesionales: qué debe incluir' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>

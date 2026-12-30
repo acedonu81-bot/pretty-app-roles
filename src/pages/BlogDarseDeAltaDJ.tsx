@@ -10,13 +10,13 @@ import CalculadoraBoloNeto from '@/components/CalculadoraBoloNeto';
 import UnEvento from '@/components/UnEvento';
 
 const PATH = '/blog/darse-de-alta-como-dj-autonomo';
-const TITULO = 'Cómo darse de alta como DJ en España (2026): autónomo, IAE, IVA y facturas';
+const TITULO = 'Cómo darse de alta como DJ en España (2027): autónomo, IAE, IVA y facturas';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: TITULO, description: 'Paso a paso para darte de alta como DJ: Hacienda, Seguridad Social, tarifa plana de 80 euros, IVA, retención de IRPF, qué lleva una factura y cuánto te queda por trabajo.', datePublished: '2026-11-05', dateModified: '2026-11-05', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: `https://xpeak.es${PATH}` };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: TITULO, description: 'Paso a paso para darte de alta como DJ: Hacienda, Seguridad Social, tarifa plana de 80 euros, IVA, retención de IRPF, qué lleva una factura y cuánto te queda por trabajo.', datePublished: '2026-11-05', dateModified: '2026-12-30', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: `https://xpeak.es${PATH}` };
 
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Es obligatorio ser autónomo para trabajar de DJ?', acceptedAnswer: { '@type': 'Answer', text: 'Si cobras de forma habitual por pinchar, sí: hay que darse de alta en Hacienda (modelo 036 o 037) y en el Régimen de Autónomos de la Seguridad Social, y emitir factura por cada trabajo. Si es algo puntual y muy esporádico, la situación es distinta y conviene consultarlo con una gestoría antes de cobrar.' } },
-  { '@type': 'Question', name: '¿Cuánto se paga de autónomo el primer año?', acceptedAnswer: { '@type': 'Answer', text: 'Con la tarifa plana, 80 euros al mes durante los primeros 12 meses, más un pequeño recargo por el Mecanismo de Equidad Intergeneracional que cambia cada año. Se puede ampliar otros 12 meses si tus ingresos netos son inferiores al salario mínimo. Después cotizas según tus ingresos reales.' } },
+  { '@type': 'Question', name: '¿Cuánto se paga de autónomo el primer año?', acceptedAnswer: { '@type': 'Answer', text: 'Con la tarifa plana, 80 euros al mes durante los primeros 12 meses, más un pequeño recargo por el Mecanismo de Equidad Intergeneracional, que en 2027 es del 1 %. Se puede ampliar otros 12 meses si tus ingresos netos son inferiores al salario mínimo. Después cotizas según tus ingresos reales.' } },
   { '@type': 'Question', name: '¿Qué IVA lleva la factura de un DJ?', acceptedAnswer: { '@type': 'Answer', text: 'Lo habitual es el tipo general del 21 %. Hay casos en los que se aplica otro tipo, por ejemplo según quién contrate o el tipo de espectáculo, así que si facturas a una promotora o a una sala confírmalo con tu gestoría la primera vez.' } },
   { '@type': 'Question', name: '¿Tengo que aplicar retención de IRPF en mis facturas?', acceptedAnswer: { '@type': 'Answer', text: 'Cuando facturas a una empresa o a un profesional, normalmente sí: el 15 % con carácter general, y el 7 % durante el año de inicio de la actividad y los dos siguientes. Cuando facturas a un particular no se aplica retención. Las retenciones que te aplican se descuentan después de lo que debes a Hacienda.' } },
   { '@type': 'Question', name: '¿Cuándo hay que presentar los impuestos?', acceptedAnswer: { '@type': 'Answer', text: 'Cada trimestre, el IVA (modelo 303) y el pago fraccionado del IRPF (modelo 130), hasta el día 20 de abril, julio y octubre y hasta el 30 de enero para el cuarto trimestre. Comprueba siempre el calendario vigente en la Agencia Tributaria.' } },
@@ -54,10 +54,10 @@ export default function BlogDarseDeAltaDJ() {
   return (
     <>
       <Helmet>
-        <title>Darse de alta como DJ autónomo 2026: paso a paso | XPEAK</title>
+        <title>Darse de alta como DJ autónomo 2027: paso a paso | XPEAK</title>
         <meta name="description" content="Cómo darte de alta como DJ: Hacienda, Seguridad Social, tarifa plana de 80 €, IVA, retención de IRPF, qué lleva una factura y cuánto te queda por trabajo." />
         <link rel="canonical" href={`https://xpeak.es${PATH}`} />
-        <meta property="og:title" content="Cómo darse de alta como DJ en España (2026) | XPEAK" />
+        <meta property="og:title" content="Cómo darse de alta como DJ en España (2027) | XPEAK" />
         <meta property="og:description" content="Paso a paso con Hacienda y Seguridad Social, tarifa plana, IVA, IRPF, facturas y una calculadora de lo que te queda por trabajo." />
         <meta property="og:url" content={`https://xpeak.es${PATH}`} />
         <meta property="og:type" content="article" />
@@ -86,9 +86,9 @@ export default function BlogDarseDeAltaDJ() {
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>Para DJs · XPEAK Blog</p>
             <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-5">Cómo darse de alta como DJ en España: autónomo, IAE, IVA y facturas</h1>
             <p className="text-base sm:text-lg leading-relaxed max-w-3xl" style={{ color: '#3d3d4e' }}>
-              Antes de cobrar tu primer trabajo hay un trámite que casi nadie explica con claridad. No es difícil, pero hay un par de decisiones que te cuestan dinero si las tomas mal. Aquí va el recorrido entero, con las cifras de 2026 y las dudas que las guías no resuelven.
+              Antes de cobrar tu primer trabajo hay un trámite que casi nadie explica con claridad. No es difícil, pero hay un par de decisiones que te cuestan dinero si las tomas mal. Aquí va el recorrido entero, con las cifras de 2027 y las dudas que las guías no resuelven.
             </p>
-            <time className="text-xs mt-4 block" style={{ color: '#666' }}>Actualizado el 5 de noviembre de 2026</time>
+            <time className="text-xs mt-4 block" style={{ color: '#666' }}>Actualizado el 30 de diciembre de 2026</time>
           </header>
 
           <div className="space-y-12">
@@ -96,7 +96,7 @@ export default function BlogDarseDeAltaDJ() {
               <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>En 30 segundos</p>
               <ul className="space-y-2 text-sm sm:text-base" style={{ color: '#222' }}>
                 <li><strong>Si cobras de forma habitual, sí:</strong> necesitas alta en Hacienda y en la Seguridad Social, y facturar cada trabajo.</li>
-                <li><strong>Tarifa plana:</strong> 80 € al mes durante los primeros 12 meses, más un pequeño recargo del MEI.</li>
+                <li><strong>Tarifa plana:</strong> 80 € al mes durante los primeros 12 meses, más un pequeño recargo del MEI. En 2027 sigue en 80 €, según el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26373" target="_blank" rel="noopener noreferrer" style={{ color: '#2563EB', textDecoration: 'underline' }}>BOE del 16 de diciembre de 2026</a>.</li>
                 <li><strong>IVA:</strong> lo habitual es el 21 %. Lo cobras al cliente y lo ingresas tú, no es tuyo.</li>
                 <li><strong>IRPF:</strong> si facturas a una empresa, retención del 15 %, o del 7 % el año de alta y los dos siguientes. A particulares, sin retención.</li>
                 <li><strong>Cada trimestre:</strong> modelo 303 (IVA) y modelo 130 (IRPF). Hasta el 20 de abril, julio y octubre, y el 30 de enero.</li>
@@ -130,7 +130,7 @@ export default function BlogDarseDeAltaDJ() {
               <h2 className="text-2xl font-black mb-2">La tarifa plana, con sus condiciones</h2>
               <div className="grid gap-4 md:grid-cols-3 mt-4">
                 {[
-                  ['80 € al mes', 'Los primeros 12 meses, más un pequeño recargo anual del MEI. Se puede ampliar otros 12 meses si tus ingresos netos son inferiores al salario mínimo.'],
+                  ['80 € al mes', 'Los primeros 12 meses, más el recargo del MEI, que en 2027 es del 1 %. Se puede ampliar otros 12 meses si tus ingresos netos son inferiores al salario mínimo.'],
                   ['Quién puede', 'Quien se da de alta por primera vez, o quien lleva al menos 2 años sin ser autónomo (3 si ya disfrutó de la tarifa plana). Hay que estar al corriente con Hacienda y la Seguridad Social.'],
                   ['Cómo se pide', 'Marcando la casilla de bonificación en el TA.0521 al darte de alta. No vale con alta retroactiva, por eso importa elegir bien la fecha.'],
                 ].map(([t, d]) => (
@@ -200,7 +200,7 @@ export default function BlogDarseDeAltaDJ() {
             <section className="p-5 sm:p-6 rounded-2xl" style={{ background: '#FFFDF7', border: '1px solid rgba(212,175,55,0.45)' }}>
               <h2 className="text-base font-black mb-2">Dónde confirmarlo</h2>
               <p className="text-sm leading-relaxed max-w-3xl" style={{ color: '#333' }}>
-                Esta guía es orientativa y está al día a noviembre de 2026, pero no es asesoría fiscal. Los datos oficiales están en la <a href="https://sede.agenciatributaria.gob.es" target="_blank" rel="noopener noreferrer" style={{ color: '#2563EB', textDecoration: 'underline' }}>sede electrónica de la Agencia Tributaria</a> y en la <a href="https://www.seg-social.es" target="_blank" rel="noopener noreferrer" style={{ color: '#2563EB', textDecoration: 'underline' }}>Seguridad Social</a>. Una gestoría para el alta y la primera declaración suele compensar.
+                Esta guía es orientativa y está al día a diciembre de 2026, con la tarifa plana ya confirmada para 2027, pero no es asesoría fiscal. Los datos oficiales están en la <a href="https://sede.agenciatributaria.gob.es" target="_blank" rel="noopener noreferrer" style={{ color: '#2563EB', textDecoration: 'underline' }}>sede electrónica de la Agencia Tributaria</a> y en la <a href="https://www.seg-social.es" target="_blank" rel="noopener noreferrer" style={{ color: '#2563EB', textDecoration: 'underline' }}>Seguridad Social</a>. Una gestoría para el alta y la primera declaración suele compensar.
               </p>
             </section>
 
@@ -230,8 +230,8 @@ export default function BlogDarseDeAltaDJ() {
               <div className="grid gap-2 sm:grid-cols-2">
                 {[
                   { href: '/blog/trabajo-de-dj-en-espana', cat: 'Guía', title: 'Cómo encontrar trabajo de DJ en España' },
-                  { href: '/blog/contrato-dj-que-debe-incluir', cat: 'Guía', title: 'Contrato DJ: qué debe incluir 2026' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2026' },
+                  { href: '/blog/contrato-dj-que-debe-incluir', cat: 'Guía', title: 'Contrato DJ: qué debe incluir 2027' },
+                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
                   { href: '/blog/como-empezar-dj-eventos-principiante', cat: 'DJ', title: 'DJ principiante: cómo empezar en eventos y cuánto cobrar' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>

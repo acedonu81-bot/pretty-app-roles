@@ -17,7 +17,7 @@ const PRECIO = `La mitad de los ${M.djs} DJs de Madrid que publican tarifa en XP
 
 const article = {
   '@context': 'https://schema.org', '@type': 'Article',
-  headline: 'DJ de Techno en Madrid: tarifas, escena y cómo contratar 2026',
+  headline: 'DJ de Techno en Madrid: tarifas, escena y cómo contratar 2027',
   description: 'Guía completa para contratar un DJ de techno en Madrid. Precios con su fuente, los clubs más activos, la escena underground y qué piden las salas.',
   datePublished: '2026-06-08', dateModified: '2026-12-26',
   author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
@@ -54,10 +54,10 @@ export default function BlogDJTechnoMadrid() {
   return (
     <>
       <Helmet>
-        <title>DJ de Techno en Madrid: Tarifas y Guía 2026 | XPEAK</title>
+        <title>DJ de Techno en Madrid: Tarifas y Guía 2027 | XPEAK</title>
         <meta name="description" content="¿Cuánto cobra un DJ de techno en Madrid? Precios publicados, mejores clubs underground, escena madrileña y cómo contratar un DJ de techno para tu evento." />
         <link rel="canonical" href="https://xpeak.es/blog/dj-techno-madrid" />
-        <meta property="og:title" content="DJ de Techno en Madrid: Tarifas y Guía 2026" />
+        <meta property="og:title" content="DJ de Techno en Madrid: Tarifas y Guía 2027" />
         <meta property="og:url" content="https://xpeak.es/blog/dj-techno-madrid" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(article)}</script>
@@ -71,7 +71,7 @@ export default function BlogDJTechnoMadrid() {
             <a href="/blog" className="hover:text-[#8A6D0F]">Blog</a><span>/</span>
             <span className="text-[#333]">DJ Techno Madrid</span>
           </nav>
-          <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">DJ de Techno en Madrid:<br />Tarifas y Guía 2026</h1>
+          <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">DJ de Techno en Madrid:<br />Tarifas y Guía 2027</h1>
           <p className="text-[#555] text-sm mb-8">Actualizado el 26 de diciembre de 2026 · 8 min lectura</p>
 
           <BlogAnswerBox question="¿Cuánto cobra un DJ de techno en Madrid?" answer={PRECIO} />
@@ -82,14 +82,14 @@ export default function BlogDJTechnoMadrid() {
 
           <BlogInlineCTA role="dj" text="¿Buscas DJ de techno en Madrid para tu sala o evento? Encuentra artistas con tarifa pública en XPEAK." articlePath="/blog/dj-techno-madrid" />
 
-          <h2 className="text-2xl font-bold mt-10 mb-4">Tarifas DJ techno Madrid 2026</h2>
+          <h2 className="text-2xl font-bold mt-10 mb-4">Tarifas DJ techno Madrid 2027</h2>
           <div className="mb-8">
             <PreciosDj filas={PRECIOS} fuentes={['madrid', 'convenio']}>
               Los artistas internacionales negocian su caché con su agencia y casi nunca lo publican, así que aquí no damos una cifra.
             </PreciosDj>
           </div>
 
-          <h2 className="text-2xl font-bold mt-10 mb-4">La escena techno de Madrid en 2026</h2>
+          <h2 className="text-2xl font-bold mt-10 mb-4">La escena techno de Madrid en 2027</h2>
           <p className="text-[#333] mb-4">La escena techno local tiene varias capas:</p>
           <ul className="space-y-3 mb-8 text-[#333]">
             <li><strong className="text-[#111]">Clubs mainstream-techno</strong> (Fabrik, Kapital): Programación con artistas internacionales y grandes aforos.</li>

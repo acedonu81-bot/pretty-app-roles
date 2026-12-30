@@ -9,8 +9,8 @@ import BlogScrollCTA from '@/components/BlogScrollCTA';
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Cuánto cuesta un photo booth para boda o evento en España 2026',
-  description: 'Precios reales de photo booth para bodas y eventos en España 2026. Tipos, qué incluye cada modalidad y cómo elegir el correcto para tu celebración.',
+  headline: 'Cuánto cuesta un photo booth para boda o evento en España 2027',
+  description: 'Precios reales de photo booth para bodas y eventos en España 2027. Tipos, qué incluye cada modalidad y cómo elegir el correcto para tu celebración.',
   datePublished: '2026-06-01',
   dateModified: '2026-10-26',
   author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
@@ -104,14 +104,14 @@ export default function BlogPhotoBoothPrecio() {
   return (
     <>
       <Helmet>
-        <title>Cuánto cuesta un photo booth para boda o evento en España 2026 | XPEAK</title>
+        <title>Cuánto cuesta un photo booth para boda o evento en España 2027 | XPEAK</title>
         <meta
           name="description"
-          content="Precios reales de photo booth para bodas y eventos en España 2026. Tipos, qué incluye y cómo elegir entre básico, impresión y 360°."
+          content="Precios reales de photo booth para bodas y eventos en España 2027. Tipos, qué incluye y cómo elegir entre básico, impresión y 360°."
         />
         <link rel="canonical" href="https://xpeak.es/blog/photobooth-precio-boda-evento" />
-        <meta property="og:title" content="Cuánto cuesta un photo booth para boda o evento en España 2026 | XPEAK Blog" />
-        <meta property="og:description" content="Guía de precios de photo booth en España 2026. Digital, impresión, 360° y mirror booth." />
+        <meta property="og:title" content="Cuánto cuesta un photo booth para boda o evento en España 2027 | XPEAK Blog" />
+        <meta property="og:description" content="Guía de precios de photo booth en España 2027. Digital, impresión, 360° y mirror booth." />
         <meta property="og:url" content="https://xpeak.es/blog/photobooth-precio-boda-evento" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
@@ -146,10 +146,10 @@ export default function BlogPhotoBoothPrecio() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Bodas · Eventos · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">
-              Cuánto cuesta un photo booth para boda o evento en España 2026
+              Cuánto cuesta un photo booth para boda o evento en España 2027
             </h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
-              El photo booth se ha convertido en uno de los elementos más solicitados en bodas y eventos en España. Da igual si buscas el clásico con impresión, el moderno 360° o la elegante mirror booth: en esta guía encontrarás los precios reales de 2026 y todo lo que incluye cada modalidad.
+              El photo booth se ha convertido en uno de los elementos más solicitados en bodas y eventos en España. Da igual si buscas el clásico con impresión, el moderno 360° o la elegante mirror booth: en esta guía encontrarás los precios reales y todo lo que incluye cada modalidad.
             </p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
           </div>
@@ -183,7 +183,7 @@ export default function BlogPhotoBoothPrecio() {
 
             {/* PRECIOS RESUMEN */}
             <section>
-              <h2 className="text-lg font-black mb-4">Precios por modalidad (España 2026)</h2>
+              <h2 className="text-lg font-black mb-4">Precios por modalidad (España 2027)</h2>
               <div className="space-y-2">
                 {[
                   { concepto: 'Photo booth básico digital (3h)', precio: '300-450€' },
@@ -261,9 +261,9 @@ export default function BlogPhotoBoothPrecio() {
               <div className="space-y-2">
                 {[
                   { href: '/organizar-eventos', cat: 'Hub', title: 'Contratar profesionales para eventos de empresa' },
-                  { href: '/blog/mago-precio-eventos-espana', cat: 'Entretenimiento', title: 'Cuánto cobra un mago para eventos en España 2026' },
-                  { href: '/blog/saxofonista-precio-espana', cat: 'Música', title: 'Cuánto cobra un saxofonista en España 2026' },
-                  { href: '/blog/profesionales-bodas', cat: 'Bodas', title: 'Profesionales para bodas: guía completa 2026' },
+                  { href: '/blog/mago-precio-eventos-espana', cat: 'Entretenimiento', title: 'Cuánto cobra un mago para eventos en España 2027' },
+                  { href: '/blog/saxofonista-precio-espana', cat: 'Música', title: 'Cuánto cobra un saxofonista en España 2027' },
+                  { href: '/blog/profesionales-bodas', cat: 'Bodas', title: 'Profesionales para bodas: guía completa 2027' },
                 ].map((link) => (
                   <a
                     key={link.href}

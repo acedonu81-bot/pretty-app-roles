@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Logroño: guía 2026', description: 'Cuánto cobra una maquilladora para bodas en bodegas riojanas y catas de vino en Logroño. Precios 2026 con su fuente.', datePublished: '2026-04-28', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-logrono' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Logroño: guía 2027', description: 'Cuánto cobra una maquilladora para bodas en bodegas riojanas y catas de vino en Logroño. Precios con su fuente y su fecha.', datePublished: '2026-04-28', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-logrono' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Logroño?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Logroño') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Logroño?', acceptedAnswer: { '@type': 'Answer', text: 'Las bodegas riojanas del entorno de Logroño son el escenario predilecto para bodas y eventos corporativos, incluidas catas de vino y presentaciones de producto ligadas al sector vitivinícola. El mercado es más pequeño que en otras capitales, lo que favorece un trato más cercano con las profesionales.' } },
@@ -24,10 +24,10 @@ export default function BlogMaquillajeLogrono() {
   return (
     <>
       <Helmet>
-        <title>Precio maquilladora para eventos en Logroño 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobra una maquilladora para bodas en bodegas riojanas y catas de vino en Logroño. Tarifas 2026." />
+        <title>Precio maquilladora para eventos en Logroño 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cobra una maquilladora para bodas en bodegas riojanas y catas de vino en Logroño. Guía 2027." />
         <link rel="canonical" href="https://xpeak.es/blog/maquillaje-eventos-logrono" />
-        <meta property="og:title" content="Precio maquilladora eventos Logroño 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Precio maquilladora eventos Logroño 2027 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de maquilladoras para bodas en bodegas riojanas y eventos vitivinícolas en Logroño." />
         <meta property="og:url" content="https://xpeak.es/blog/maquillaje-eventos-logrono" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -45,7 +45,7 @@ export default function BlogMaquillajeLogrono() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Logroño · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Logroño: guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Logroño: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Logroño, capital de La Rioja, combina bodas en bodegas del entorno con un flujo constante de catas y presentaciones ligadas al sector vitivinícola.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -71,10 +71,10 @@ export default function BlogMaquillajeLogrono() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/maquilladora-para-eventos-precio', cat: 'Nacional', title: 'Maquilladora para eventos: precios en España 2026' },
-                  { href: '/blog/maquillaje-nupcial-precio-guia', cat: 'Bodas', title: 'Maquillaje nupcial: precios y guía 2026' },
-                  { href: '/blog/dj-bodas-logrono', cat: 'DJ Bodas', title: 'DJ para bodas en Logroño: precio 2026' },
-                  { href: '/blog/maquillaje-eventos-pamplona', cat: 'Norte', title: 'Precio maquilladora para eventos en Pamplona 2026' },
+                  { href: '/blog/maquilladora-para-eventos-precio', cat: 'Nacional', title: 'Maquilladora para eventos: precios en España 2027' },
+                  { href: '/blog/maquillaje-nupcial-precio-guia', cat: 'Bodas', title: 'Maquillaje nupcial: precios y guía 2027' },
+                  { href: '/blog/dj-bodas-logrono', cat: 'DJ Bodas', title: 'DJ para bodas en Logroño: precio 2027' },
+                  { href: '/blog/maquillaje-eventos-pamplona', cat: 'Norte', title: 'Precio maquilladora para eventos en Pamplona 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(219,39,119,0.1)', color: '#DB2777', border: '1px solid rgba(219,39,119,0.15)' }}>{link.cat}</span>

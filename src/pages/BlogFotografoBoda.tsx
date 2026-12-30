@@ -13,7 +13,7 @@ import Camara from '@/components/blog-fotografos/Camara';
 
 const RUTA = '/blog/fotografo-boda';
 const URL_ARTICULO = `https://xpeak.es${RUTA}`;
-const TITULO = 'Fotógrafo de boda: precio y guía completa 2026';
+const TITULO = 'Fotógrafo de boda: precio y guía completa 2027';
 const DESCRIPCION = 'Cuánto cuesta un fotógrafo de boda en España, por provincia y con fuentes. Dispara la cámara, mira fotos reales y descubre qué preguntar antes de contratar.';
 const IMAGEN = 'https://xpeak.es/images/blog/fotografos/portada.jpg';
 const medir = (que: string) => void logEvent('cta_click', RUTA, `blog_fotografos ${que}`);
@@ -64,7 +64,7 @@ const ESTILOS = [
 ];
 
 const FAQ = [
-  { q: '¿Cuánto cuesta un fotógrafo de boda en España?', a: 'Según Bodas.net (cifras recogidas por boda.es en 2026), la media está en torno a 1.500 euros: 1.574 en Madrid, 1.546 en Barcelona y 1.051 en Las Palmas.' },
+  { q: '¿Cuánto cuesta un fotógrafo de boda en España?', a: 'Según Bodas.net (cifras recogidas por boda.es en 2027), la media está en torno a 1.500 euros: 1.574 en Madrid, 1.546 en Barcelona y 1.051 en Las Palmas.' },
   { q: '¿Cuántas fotos se entregan?', a: 'Según la guía de datosde.com, lo habitual son entre 400 y 800 fotos editadas. Pide que el número figure en el contrato.' },
   { q: '¿Con cuánta antelación hay que reservar?', a: 'Para bodas de mayo, junio, septiembre u octubre conviene reservar con un año o más. En temporada baja o entre semana hay más margen.' },
   { q: '¿El álbum va incluido?', a: 'Depende del paquete. Aparte suele costar entre 200 y 600 euros según datosde.com.' },
@@ -152,7 +152,7 @@ export default function BlogFotografoBoda() {
 
         <header className="grid lg:grid-cols-2" style={{ background: '#FFD84D' }}>
           <div className="flex flex-col justify-center px-5 sm:px-10 py-10 lg:py-8 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
-            <p className="text-xs font-bold mb-5"><a href="/">XPEAK</a> › <a href="/contratar-fotografo">Fotógrafos</a> › <span>Precios 2026</span></p>
+            <p className="text-xs font-bold mb-5"><a href="/">XPEAK</a> › <a href="/contratar-fotografo">Fotógrafos</a> › <span>Precios 2027</span></p>
             <h1 className="text-3xl sm:text-4xl xl:text-5xl font-black tracking-tight leading-[1.1] mb-5" style={{ color: '#161412' }}>{TITULO}</h1>
             <p className="text-lg sm:text-xl leading-snug mb-6 max-w-xl">Cuánto cuesta en tu provincia, fotos de bodas de verdad y una cámara para que dispares tú.</p>
             <p className="text-sm font-bold">Por Daniel, fundador de XPEAK · 10 de diciembre de 2026 · 5 min</p>

@@ -16,7 +16,7 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 
 const PRECIO = `${soloDjTexto(6)}. Con su equipo, ${discoMovilTexto(6)}. La música de la ceremonia puede ir aparte.`;
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para boda civil: precio y qué canciones poner en cada momento (2026)', description: 'Guía completa de música para boda civil: cuánto cuesta el DJ, canciones para la entrada, firma y fiesta. Precios con su fuente.', datePublished: '2026-05-04',
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para boda civil: precio y qué canciones poner en cada momento (2027)', description: 'Guía completa de música para boda civil: cuánto cuesta el DJ, canciones para la entrada, firma y fiesta. Precios con su fuente.', datePublished: '2026-05-04',
   dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-boda-civil-precio-canciones' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda civil en España?', acceptedAnswer: { '@type': 'Answer', text: PRECIO } },
@@ -41,10 +41,10 @@ export default function BlogDJBodaCivil() {
   return (
     <>
       <Helmet>
-        <title>DJ boda civil: precio y canciones 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para boda civil en España y qué canciones poner en la entrada, firma, cóctel y fiesta. Guía completa 2026." />
+        <title>DJ boda civil: precio y canciones 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cuesta un DJ para boda civil en España y qué canciones poner en la entrada, firma, cóctel y fiesta. Guía completa 2027." />
         <link rel="canonical" href="https://xpeak.es/blog/dj-boda-civil-precio-canciones" />
-        <meta property="og:title" content="DJ para boda civil: precio y canciones 2026 | XPEAK Blog" />
+        <meta property="og:title" content="DJ para boda civil: precio y canciones 2027 | XPEAK Blog" />
         <meta property="og:description" content="Precio del DJ para boda civil y guía de canciones por momento: entrada, firma, cóctel y pista de baile." />
         <meta property="og:url" content="https://xpeak.es/blog/dj-boda-civil-precio-canciones" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -62,7 +62,7 @@ export default function BlogDJBodaCivil() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>Bodas · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para boda civil: precio y qué canciones poner en cada momento (2026)</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para boda civil: precio y qué canciones poner en cada momento (2027)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>En una boda civil tienes libertad total con la música. Te contamos cuánto cuesta el DJ y qué poner en cada momento para que fluya perfectamente.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -103,12 +103,12 @@ export default function BlogDJBodaCivil() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2026' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2026' },
-                  { href: '/blog/musica-para-bodas-guia', cat: 'Bodas', title: 'Música para bodas: DJ, banda o playlist 2026' },
+                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
+                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
+                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
+                  { href: '/blog/musica-para-bodas-guia', cat: 'Bodas', title: 'Música para bodas: DJ, banda o playlist 2027' },
                   { href: '/blog/10-errores-contratar-dj-boda', cat: 'DJ', title: '10 errores al contratar DJ para tu boda' },
-                  { href: '/blog/cuanto-cuesta-una-boda-en-espana', cat: 'Bodas', title: 'Cuánto cuesta una boda en España 2026' },
+                  { href: '/blog/cuanto-cuesta-una-boda-en-espana', cat: 'Bodas', title: 'Cuánto cuesta una boda en España 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>

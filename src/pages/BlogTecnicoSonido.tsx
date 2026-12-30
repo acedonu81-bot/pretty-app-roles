@@ -75,7 +75,7 @@ export default function BlogTecnicoSonido() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Técnico de sonido para eventos: funciones y precios en España (2026)',
+    headline: 'Técnico de sonido para eventos: funciones y precios en España (2027)',
     description: 'Qué hace un técnico de sonido en un evento, cuándo te hace falta, cuánto marca el convenio de 2026 y qué tiene que incluir el presupuesto.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
@@ -91,7 +91,7 @@ export default function BlogTecnicoSonido() {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Técnico de sonido para eventos: funciones y precios en España (2026)', item: 'https://xpeak.es/blog/tecnico-de-sonido-para-eventos' },
+    { '@type': 'ListItem', position: 3, name: 'Técnico de sonido para eventos: funciones y precios en España (2027)', item: 'https://xpeak.es/blog/tecnico-de-sonido-para-eventos' },
   ],
 };
 
@@ -104,11 +104,11 @@ const faqStructured = {
   return (
     <>
       <Helmet>
-        <title>Técnico de sonido eventos: precios 2026 | XPEAK</title>
+        <title>Técnico de sonido eventos: precios 2027 | XPEAK</title>
         <meta name="description" content="Qué hace un técnico de sonido en un evento, cuándo te hace falta, cuánto marca el convenio de 2026 y qué tiene que incluir el presupuesto." />
         <meta name="keywords" content="técnico de sonido precio, técnico sonido eventos España, cuánto cobra técnico sonido, contratar técnico sonido boda" />
         <link rel="canonical" href="https://xpeak.es/blog/tecnico-de-sonido-para-eventos" />
-        <meta property="og:title" content="Técnico de sonido para eventos: precios 2026" />
+        <meta property="og:title" content="Técnico de sonido para eventos: precios 2027" />
         <meta property="og:description" content="Qué hace un técnico de sonido en un evento, cuándo te hace falta, cuánto marca el convenio de 2026 y qué tiene que incluir el presupuesto." />
         <meta property="og:url" content="https://xpeak.es/blog/tecnico-de-sonido-para-eventos" />
         <meta property="og:type" content="article" />

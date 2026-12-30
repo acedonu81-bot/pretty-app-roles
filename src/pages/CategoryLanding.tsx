@@ -13,12 +13,12 @@ import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
 const BLOG_LINKS: Record<string, { href: string; title: string; desc: string }[]> = {
   dj: [
     { href: '/blog/mejores-plataformas-contratar-dj-espana', title: 'Dónde contratar un DJ para tu fiesta', desc: 'Plataformas, agencias, redes o recomendaciones: qué opción encaja y qué dejar claro.' },
-    { href: '/blog/cuanto-cobra-un-dj-en-espana', title: '¿Cuánto cobra un DJ en España? Precios 2026', desc: 'Tarifas reales por tipo de evento, duración y ciudad.' },
+    { href: '/blog/cuanto-cobra-un-dj-en-espana', title: '¿Cuánto cobra un DJ en España? Precios 2027', desc: 'Tarifas reales por tipo de evento, duración y ciudad.' },
     { href: '/blog/dj-para-bodas-vs-discoteca', title: 'DJ de boda vs DJ de discoteca', desc: 'Diferencias clave, habilidades y cómo elegir el perfil correcto para tu evento.' },
   ],
   animador: [
     { href: '/blog/donde-contratar-animador-mago-cumpleanos', title: 'Dónde contratar un animador para un cumpleaños', desc: 'Las 5 opciones, precios y qué pedir antes de contratar.' },
-    { href: '/blog/animadores-infantiles-comuniones-cumpleanos', title: 'Animadores infantiles: precios 2026', desc: 'Cuánto cuesta cada formato de animación para cumpleaños y comuniones.' },
+    { href: '/blog/animadores-infantiles-comuniones-cumpleanos', title: 'Animadores infantiles: precios 2027', desc: 'Cuánto cuesta cada formato de animación para cumpleaños y comuniones.' },
   ],
   mago: [
     { href: '/blog/donde-contratar-animador-mago-cumpleanos', title: 'Dónde contratar un mago para un cumpleaños', desc: 'Las 5 opciones, precios y qué pedir antes de contratar.' },
@@ -30,38 +30,38 @@ const BLOG_LINKS: Record<string, { href: string; title: string; desc: string }[]
     { href: '/blog/cuantos-camareros-necesito-para-mi-boda', title: 'Cuántos camareros necesito para mi boda', desc: 'Tabla de ratios por número de invitados y tipo de servicio.' },
   ],
   catering: [
-    { href: '/blog/catering-para-eventos-de-empresa', title: 'Catering para eventos de empresa 2026', desc: 'Formatos, precios por persona y cómo elegir el servicio correcto.' },
+    { href: '/blog/catering-para-eventos-de-empresa', title: 'Catering para eventos de empresa 2027', desc: 'Formatos, precios por persona y cómo elegir el servicio correcto.' },
     { href: '/blog/cuanto-cuesta-una-boda-en-espana', title: '¿Cuánto cuesta una boda en España?', desc: 'Desglose por partidas: catering, DJ, personal y más.' },
   ],
   'food-truck': [
-    { href: '/blog/cuanto-cuesta-un-food-truck-para-evento', title: '¿Cuánto cuesta un food truck para un evento?', desc: 'Precios por provincia en 2026, con su fuente, y qué se paga aparte.' },
-    { href: '/blog/catering-para-eventos-de-empresa', title: 'Catering para eventos de empresa 2026', desc: 'Cuándo encaja un food truck y cuándo un catering con servicio de sala.' },
+    { href: '/blog/cuanto-cuesta-un-food-truck-para-evento', title: '¿Cuánto cuesta un food truck para un evento?', desc: 'Precios por provincia, con su fuente, y qué se paga aparte.' },
+    { href: '/blog/catering-para-eventos-de-empresa', title: 'Catering para eventos de empresa 2027', desc: 'Cuándo encaja un food truck y cuándo un catering con servicio de sala.' },
   ],
   fotografo: [
-    { href: '/blog/fotografo-boda', title: 'Cómo contratar un fotógrafo de bodas 2026', desc: 'Precios por ciudad, qué incluye y cómo elegir el profesional.' },
+    { href: '/blog/fotografo-boda', title: 'Cómo contratar un fotógrafo de bodas 2027', desc: 'Precios por ciudad, qué incluye y cómo elegir el profesional.' },
     { href: '/blog/cuanto-cuesta-una-boda-en-espana', title: '¿Cuánto cuesta una boda en España?', desc: 'Guía completa de presupuesto por partidas incluyendo fotografía.' },
   ],
   staff: [
-    { href: '/blog/staff-de-discoteca-funciones-y-salario', title: 'Staff de discoteca: funciones y sueldos 2026', desc: 'Hostesses, RRPPs, camareros y coordinadores. Tarifas reales.' },
+    { href: '/blog/staff-de-discoteca-funciones-y-salario', title: 'Staff de discoteca: funciones y sueldos 2027', desc: 'Hostesses, RRPPs, camareros y coordinadores. Tarifas reales.' },
     { href: '/blog/cuanto-cobra-un-camarero-de-eventos', title: '¿Cuánto cobra un camarero de eventos?', desc: 'Precios por hora y por evento en toda España.' },
   ],
   azafata: [
-    { href: '/blog/precio-azafatas-eventos-espana', title: 'Precio de azafatas para eventos: guía 2026', desc: 'Tarifas reales por tipo de evento, ferias y congresos.' },
-    { href: '/blog/staff-de-discoteca-funciones-y-salario', title: 'Staff de discoteca: funciones y sueldos 2026', desc: 'Diferencias entre hostess, azafata y RRPP.' },
+    { href: '/blog/precio-azafatas-eventos-espana', title: 'Precio de azafatas para eventos: guía 2027', desc: 'Tarifas reales por tipo de evento, ferias y congresos.' },
+    { href: '/blog/staff-de-discoteca-funciones-y-salario', title: 'Staff de discoteca: funciones y sueldos 2027', desc: 'Diferencias entre hostess, azafata y RRPP.' },
   ],
   promotores: [
     { href: '/blog/promotores-de-eventos-que-hacen', title: 'Promotores de eventos: qué hacen y cuánto cobran', desc: 'Tipos, funciones y cómo estructurar el contrato con métricas.' },
   ],
   'disco-movil': [
-    { href: '/blog/disco-movil-para-comuniones', title: 'Disco móvil para comuniones: precios 2026', desc: 'Paquetes, qué incluye y cómo elegir el DJ para tu comunión.' },
+    { href: '/blog/disco-movil-para-comuniones', title: 'Disco móvil para comuniones: precios 2027', desc: 'Paquetes, qué incluye y cómo elegir el DJ para tu comunión.' },
     { href: '/blog/dj-para-bodas-vs-discoteca', title: 'DJ para bodas vs DJ de discoteca', desc: 'Diferencias, equipos y cómo elegir el perfil correcto.' },
   ],
   'photo-booth': [
-    { href: '/blog/photobooth-precio-boda-evento', title: 'Cuánto cuesta un photo booth para boda 2026', desc: 'Precios según tipo: clásico, 360 y espejo glamour.' },
+    { href: '/blog/photobooth-precio-boda-evento', title: 'Cuánto cuesta un photo booth para boda 2027', desc: 'Precios según tipo: clásico, 360 y espejo glamour.' },
     { href: '/presupuesto-boda', title: 'Calculadora de presupuesto de boda', desc: 'Calcula el coste total de tu boda incluyendo el photo booth.' },
   ],
   'grupo-musical': [
-    { href: '/blog/cuarteto-cuerda-boda-precio', title: 'Cuarteto de cuerda para boda: precios 2026', desc: 'Cuánto cuesta y cuándo reservarlo.' },
+    { href: '/blog/cuarteto-cuerda-boda-precio', title: 'Cuarteto de cuerda para boda: precios 2027', desc: 'Cuánto cuesta y cuándo reservarlo.' },
     { href: '/blog/grupo-musical-para-boda-precio', title: 'Grupo musical para boda: guía completa', desc: 'Tipos, precios y cómo elegir.' },
   ],
 };

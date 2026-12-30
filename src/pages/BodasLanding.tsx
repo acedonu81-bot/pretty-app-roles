@@ -76,7 +76,7 @@ const SERVICIOS = [
 
 const FAQS = [
   {
-    q: '¿Cuánto cuesta una boda en España en 2026?',
+    q: '¿Cuánto cuesta una boda en España en 2027?',
     a: `De media, ${BODA_TOTAL.media}, según una encuesta de Raisin a 1.500 personas. Lo más caro es el catering, con ${BODA_TOTAL.catering} de media. Un DJ para 6 horas sale entre ${6 * TARIFAS.p25} y ${6 * TARIFAS.p75} €, según la tarifa que publican ${TARIFAS.djs} DJs en XPEAK.`,
   },
   {
@@ -95,10 +95,10 @@ const FAQS = [
 
 const BLOG_POSTS = [
   { href: '/blog/10-errores-contratar-dj-boda', icon: Headphones, title: 'Los 10 errores al contratar un DJ para tu boda', desc: 'Sin contrato, reservar tarde, confundir perfiles… evítalos todos.' },
-  { href: '/blog/cuanto-cuesta-una-boda-en-espana', icon: Star, title: '¿Cuánto cuesta una boda en España en 2026?', desc: 'Desglose real por partidas: catering, DJ, fotógrafo y más.' },
+  { href: '/blog/cuanto-cuesta-una-boda-en-espana', icon: Star, title: '¿Cuánto cuesta una boda en España en 2027?', desc: 'Desglose real por partidas: catering, DJ, fotógrafo y más.' },
   { href: '/blog/cuantos-camareros-necesito-para-mi-boda', icon: UtensilsCrossed, title: 'Cuántos camareros necesito para mi boda', desc: 'Tabla de ratios por número de invitados y tipo de servicio.' },
-  { href: '/blog/musica-en-vivo-para-bodas', icon: Music2, title: 'Música en vivo para bodas: precios 2026', desc: 'Solistas, bandas, jazz y cuartetos de cuerda. Cuándo elegir cada formato.' },
-  { href: '/blog/maestro-de-ceremonias-boda-precio-guia', icon: Mic2, title: 'Maestro de ceremonias: precio y guía 2026', desc: 'Qué hace el MC, cuánto cobra y cómo elegirlo.' },
+  { href: '/blog/musica-en-vivo-para-bodas', icon: Music2, title: 'Música en vivo para bodas: precios 2027', desc: 'Solistas, bandas, jazz y cuartetos de cuerda. Cuándo elegir cada formato.' },
+  { href: '/blog/maestro-de-ceremonias-boda-precio-guia', icon: Mic2, title: 'Maestro de ceremonias: precio y guía 2027', desc: 'Qué hace el MC, cuánto cobra y cómo elegirlo.' },
   { href: '/blog/fotografo-boda', icon: Camera, title: 'Cómo contratar un fotógrafo de boda en España', desc: 'Precios por ciudad, qué incluye y cómo elegir el profesional.' },
 ];
 
@@ -127,11 +127,11 @@ export default function BodasLanding() {
   return (
     <>
       <Helmet>
-        <title>Proveedores para Bodas en España 2026: DJ, Catering, Fotógrafo | XPEAK</title>
+        <title>Proveedores para Bodas en España 2027: DJ, Catering, Fotógrafo | XPEAK</title>
         <meta name="description" content="Contrata DJ, catering, fotógrafo, camareros, maquillaje y música en vivo para tu boda en España. Profesionales verificados, Flash Booking para urgencias." />
         <meta name="keywords" content="proveedores boda España, contratar DJ boda, catering boda España, fotógrafo boda, camareros boda, maquillaje novia, música en vivo boda, maestro de ceremonias boda" />
         <link rel="canonical" href="https://xpeak.es/bodas" />
-        <meta property="og:title" content="Proveedores para Bodas en España 2026 | XPEAK" />
+        <meta property="og:title" content="Proveedores para Bodas en España 2027 | XPEAK" />
         <meta property="og:description" content="Directorio de profesionales para bodas: DJ, catering, fotógrafo, camareros, maquillaje y música en vivo. Flash Booking para urgencias." />
         <meta property="og:url" content="https://xpeak.es/bodas" />
         <meta property="og:type" content="website" />
@@ -162,7 +162,7 @@ export default function BodasLanding() {
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-12 sm:pb-16">
           <div className="flex items-center gap-2 mb-4">
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#7a6216' }}>
-              España · Bodas 2026
+              España · Bodas 2027
             </span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">

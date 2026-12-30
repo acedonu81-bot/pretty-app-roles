@@ -173,13 +173,14 @@ const Panel = ({ title, hint, ayuda, children }: {
 );
 
 export default function AdminAnalytics() {
-  const [dias, setDias] = useState(7);
+  // Al entrar: "Hoy" + "24 horas", lo que más se mira (30 dic 2026).
+  const [dias, setDias] = useState(1);
   // "Hoy" es un filtro aparte de `dias`: cuenta desde las 00:00 de hoy (hora
   // España), no una ventana móvil de 24h como dias=1. Antes no existía esta
   // distinción y la tarjeta "Usuarios" decía "hoy" con dias=1 aunque el dato
   // real fueran las últimas 24h — a las 00:30 seguía mostrando el tráfico de
   // ayer casi entero.
-  const [hoy, setHoy] = useState(false);
+  const [hoy, setHoy] = useState(true);
   const [porDia, setPorDia] = useState<Dia[]>([]);
   const [porHora, setPorHora] = useState<Hora[]>([]);
   const [top, setTop] = useState<Top[]>([]);
@@ -401,7 +402,10 @@ export default function AdminAnalytics() {
           Hoy
         </button>
         {RANGOS.map(r => (
-          <button key={r} onClick={() => setDias(r)}
+          <button key={r}
+            // Con "Hoy" puesto de entrada, elegir 7/30/90 días lo quita: si no,
+            // la tarjeta "Usuarios" seguiría contando solo hoy.
+            onClick={() => { setDias(r); if (r !== 1) setHoy(false); }}
             className="text-xs font-bold px-3 py-1.5 rounded-full transition-all"
             style={{
               background: dias === r ? 'rgba(212,175,55,0.15)' : 'rgba(0,0,0,0.03)',

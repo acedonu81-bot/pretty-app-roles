@@ -50,7 +50,7 @@ export default function BlogBailarinesParaEventos() {
   return (
     <>
       <Helmet>
-        <title>Bailarines para eventos: cuándo contratarlos (2026) | XPEAK</title>
+        <title>Bailarines para eventos: cuándo contratarlos (2027) | XPEAK</title>
         <meta name="description" content="Show de baile, animación de pista o clase exprés: qué formato de bailarín encaja mejor en cada tipo de evento." />
         <link rel="canonical" href="https://xpeak.es/blog/bailarines-para-eventos" />
         <meta property="og:title" content="Bailarines para eventos | XPEAK Blog" />

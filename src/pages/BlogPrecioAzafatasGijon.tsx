@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Gijón: guía 2026', description: 'Cuánto cobran las azafatas para eventos, bodas con vistas al Cantábrico y ferias en Gijón. Precios 2026 con su fuente.', datePublished: '2026-06-11', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-gijon' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Gijón: guía 2027', description: 'Cuánto cobran las azafatas para eventos, bodas con vistas al Cantábrico y ferias en Gijón. Precios con su fuente y su fecha.', datePublished: '2026-06-11', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-gijon' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Gijón?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Gijón') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Gijón?', acceptedAnswer: { '@type': 'Answer', text: 'La zona de Playa de San Lorenzo y el Puerto Deportivo concentran bodas y eventos con vistas al Cantábrico durante el buen tiempo. El recinto ferial de Gijón (LABoral y otros espacios) acoge ferias y congresos, y la Semana Grande de agosto es la referencia de eventos masivos en la ciudad, con alta demanda de personal para actividades al aire libre.' } },
@@ -24,10 +24,10 @@ export default function BlogPrecioAzafatasGijon() {
   return (
     <>
       <Helmet>
-        <title>Precio azafatas para eventos en Gijón 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos y bodas con vistas al Cantábrico en Gijón. Precios 2026 con su fuente." />
+        <title>Precio azafatas para eventos en Gijón 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cobran las azafatas para eventos y bodas con vistas al Cantábrico en Gijón. Precios con su fuente y su fecha." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-gijon" />
-        <meta property="og:title" content="Precio azafatas eventos Gijón 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Precio azafatas eventos Gijón 2027 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para bodas y eventos en Gijón y la costa asturiana." />
         <meta property="og:url" content="https://xpeak.es/blog/precio-azafatas-gijon" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -45,7 +45,7 @@ export default function BlogPrecioAzafatasGijon() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Gijón · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Gijón: guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Gijón: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Gijón vive un pico de actividad en verano con el turismo de costa, las bodas con vistas al Cantábrico y la Semana Grande de agosto.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -71,9 +71,9 @@ export default function BlogPrecioAzafatasGijon() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
-                  { href: '/blog/precio-azafatas-eventos-espana', cat: 'Nacional', title: 'Precio azafatas para eventos en España: guía 2026' },
-                  { href: '/blog/precio-azafatas-oviedo', cat: 'Asturias', title: 'Precio azafatas para eventos en Oviedo 2026' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
+                  { href: '/blog/precio-azafatas-eventos-espana', cat: 'Nacional', title: 'Precio azafatas para eventos en España: guía 2027' },
+                  { href: '/blog/precio-azafatas-oviedo', cat: 'Asturias', title: 'Precio azafatas para eventos en Oviedo 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(5,150,105,0.1)', color: '#059669', border: '1px solid rgba(5,150,105,0.15)' }}>{link.cat}</span>

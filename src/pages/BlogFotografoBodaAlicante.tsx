@@ -11,8 +11,8 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
 const article = {
   '@context': 'https://schema.org', '@type': 'Article',
-  headline: 'Fotógrafo para bodas en Alicante: precio y guía 2026',
-  description: 'Cuánto cuesta un fotógrafo para una boda en Alicante. Precios reales 2026, playas, castillos y la luz mediterránea única de la Costa Blanca.',
+  headline: 'Fotógrafo para bodas en Alicante: precio y guía 2027',
+  description: 'Cuánto cuesta un fotógrafo para una boda en Alicante. Precios reales, playas, castillos y la luz mediterránea única de la Costa Blanca.',
   datePublished: '2026-06-08', dateModified: '2026-08-20',
   author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
   publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
@@ -48,10 +48,10 @@ export default function BlogFotografoBodaAlicante() {
   return (
     <>
       <Helmet>
-        <title>Fotógrafo de Bodas en Alicante: Precios y Guía 2026 | XPEAK</title>
-        <meta name="description" content="¿Cuánto cuesta un fotógrafo de bodas en Alicante en 2026? Precios reales, mejores localizaciones en la Costa Blanca y cómo contratar sin sorpresas." />
+        <title>Fotógrafo de Bodas en Alicante: Precios y Guía 2027 | XPEAK</title>
+        <meta name="description" content="¿Cuánto cuesta un fotógrafo de bodas en Alicante en 2027? Precios reales, mejores localizaciones en la Costa Blanca y cómo contratar sin sorpresas." />
         <link rel="canonical" href="https://xpeak.es/blog/fotografo-boda-alicante" />
-        <meta property="og:title" content="Fotógrafo de Bodas en Alicante: Precios y Guía 2026" />
+        <meta property="og:title" content="Fotógrafo de Bodas en Alicante: Precios y Guía 2027" />
         <meta property="og:url" content="https://xpeak.es/blog/fotografo-boda-alicante" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(article)}</script>
@@ -65,7 +65,7 @@ export default function BlogFotografoBodaAlicante() {
             <a href="/blog" className="hover:text-[#8A6D0F]">Blog</a><span>/</span>
             <span className="text-[#333]">Fotógrafo boda Alicante</span>
           </nav>
-          <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">Fotógrafo de Bodas en Alicante:<br />Precios y Guía 2026</h1>
+          <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">Fotógrafo de Bodas en Alicante:<br />Precios y Guía 2027</h1>
           <p className="text-[#555] text-sm mb-8">Actualizado junio 2026 · 7 min lectura</p>
 
           <BlogAnswerBox question="¿Cuánto cuesta un fotógrafo de bodas en Alicante?">
@@ -76,7 +76,7 @@ export default function BlogFotografoBodaAlicante() {
 
           <BlogInlineCTA role="fotografo" text="¿Buscas fotógrafo para tu boda en Alicante? Compara perfiles y tarifas en XPEAK." articlePath="/blog/fotografo-boda-alicante" />
 
-          <h2 className="text-2xl font-bold mt-10 mb-4">Precios fotógrafo boda Alicante 2026</h2>
+          <h2 className="text-2xl font-bold mt-10 mb-4">Precios fotógrafo boda Alicante 2027</h2>
           <div className="overflow-x-auto mb-8">
             <table className="w-full text-sm border-collapse">
               <thead><tr style={{ background: 'rgba(79,70,229,0.08)' }}>

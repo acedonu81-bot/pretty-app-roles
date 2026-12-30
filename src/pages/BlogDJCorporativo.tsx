@@ -3,6 +3,7 @@ import PreciosDj from '@/components/PreciosDj';
 import { soloDjTexto } from '@/data/preciosDjFuentes';
 import { rangoHoras } from '@/data/tarifasDj';
 import { Zap, TrendingUp, Star } from 'lucide-react';
+import EnlacesDjCiudad from '@/components/EnlacesDjCiudad';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogScrollCTA from '@/components/BlogScrollCTA';
@@ -32,7 +33,7 @@ export default function BlogDJCorporativo() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'DJ para eventos corporativos: precio y qué pedir en España (2026)',
+    headline: 'DJ para eventos corporativos: precio y qué pedir en España (2027)',
     description: 'Cuánto cuesta contratar un DJ para un evento corporativo en España. Precios para afterworks, galas, fiestas de empresa y presentaciones.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
@@ -47,7 +48,7 @@ export default function BlogDJCorporativo() {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'DJ para eventos corporativos: precio y qué pedir en España (2026)', item: 'https://xpeak.es/blog/dj-para-eventos-corporativos-precio' },
+    { '@type': 'ListItem', position: 3, name: 'DJ para eventos corporativos: precio y qué pedir en España (2027)', item: 'https://xpeak.es/blog/dj-para-eventos-corporativos-precio' },
   ],
 };
 
@@ -60,12 +61,12 @@ const faqStructured = {
   return (
     <>
       <Helmet>
-        <title>DJ para eventos corporativos: precio 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para un evento corporativo en España 2026. Precios para afterworks, galas, fiestas de empresa y presentaciones de producto." />
+        <title>DJ para eventos corporativos: precio 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cuesta un DJ para un evento corporativo en España 2027. Precios para afterworks, galas, fiestas de empresa y presentaciones de producto." />
         <meta name="keywords" content="DJ evento corporativo precio, DJ fiesta empresa, contratar DJ gala empresarial, DJ afterwork precio España" />
         <link rel="canonical" href="https://xpeak.es/blog/dj-para-eventos-corporativos-precio" />
-        <meta property="og:title" content="DJ para eventos corporativos: precio 2026" />
-        <meta property="og:description" content="Precios de DJ para afterworks, galas, fiestas de empresa y presentaciones en España 2026." />
+        <meta property="og:title" content="DJ para eventos corporativos: precio 2027" />
+        <meta property="og:description" content="Precios de DJ para afterworks, galas, fiestas de empresa y presentaciones en España 2027." />
         <meta property="og:url" content="https://xpeak.es/blog/dj-para-eventos-corporativos-precio" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
@@ -98,7 +99,7 @@ const faqStructured = {
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#D4AF37' }}>Blog · Eventos de empresa</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            DJ para eventos corporativos: precio y qué pedir en España (2026)
+            DJ para eventos corporativos: precio y qué pedir en España (2027)
           </h1>
           <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · Actualizado el 26 de diciembre de 2026 · 4 min de lectura</p>
 
@@ -164,6 +165,7 @@ const faqStructured = {
                 style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
                 <Zap size={15} /> Ver DJs corporativos
               </a>
+              <EnlacesDjCiudad oscuro />
             </div>
             <div className="p-6 flex flex-col sm:flex-row items-center justify-between gap-4" style={{ background: 'rgba(0,0,0,0.02)' }}>
               <div>
@@ -184,7 +186,7 @@ const faqStructured = {
               {[
                 { href: '/blog/como-organizar-evento-corporativo', tag: 'Eventos', title: 'Cómo organizar un evento corporativo', desc: 'Checklist completo: presupuesto, proveedores y timeline.' },
                 { href: '/blog/como-organizar-fiesta-empresa', tag: 'Eventos', title: 'Fiesta de empresa: checklist y proveedores', desc: 'Guía completa para la fiesta de empresa perfecta.' },
-                { href: '/blog/cuanto-cobra-un-dj-en-espana', tag: 'DJ', title: '¿Cuánto cobra un DJ en España? Tarifas 2026', desc: 'Precios por experiencia, ciudad y tipo de evento.' },
+                { href: '/blog/cuanto-cobra-un-dj-en-espana', tag: 'DJ', title: '¿Cuánto cobra un DJ en España? Tarifas 2027', desc: 'Precios por experiencia, ciudad y tipo de evento.' },
               ].map(p => (
                 <a key={p.href} href={p.href}
                   className="block p-5 rounded-2xl transition-all hover:scale-[1.02]"

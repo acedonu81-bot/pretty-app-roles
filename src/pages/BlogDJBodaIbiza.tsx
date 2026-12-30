@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Ibiza: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Ibiza. Precios reales 2026, Capital mundial de la música electrónica y el mercado de bodas de lujo internacional más exclusivo.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-ibiza' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Ibiza: precio y cómo contratar en 2027', description: 'Cuánto cuesta un DJ para una boda en Ibiza. Precios reales, Capital mundial de la música electrónica y el mercado de bodas de lujo internacional más exclusivo.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-ibiza' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Ibiza?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('ibiza') } },
   { '@type': 'Question', name: '¿Cuáles son las mejores zonas para bodas en Ibiza?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más exclusivas para bodas en Ibiza son: el norte (Santa Eulalia, San Carlos, Sant Joan, las villas más exclusivas), el centro (Santa Gertrudis, Sant Miquel), el oeste (Sant Antoni, más turístico, menos bodas), y Formentera para bodas de playa muy íntimas. El norte concentra las villas de lujo más demandadas.' } },
@@ -26,10 +26,10 @@ export default function BlogDJBodaIbiza() {
   return (
     <>
       <Helmet>
-        <title>DJ para bodas en Ibiza: precio 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una boda en Ibiza. Precios reales 2026, Capital mundial de la música electrónica y el mercado de bodas de lujo internacional más exclusivo." />
+        <title>DJ para bodas en Ibiza: precio 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cuesta un DJ para una boda en Ibiza. Precios reales, Capital mundial de la música electrónica y el mercado de bodas de lujo internacional más exclusivo." />
         <link rel="canonical" href="https://xpeak.es/blog/dj-bodas-ibiza" />
-        <meta property="og:title" content="DJ para bodas en Ibiza: precio 2026 | XPEAK Blog" />
+        <meta property="og:title" content="DJ para bodas en Ibiza: precio 2027 | XPEAK Blog" />
         <meta property="og:description" content="Precios reales DJs boda Ibiza. Zonas y cómo elegir." />
         <meta property="og:url" content="https://xpeak.es/blog/dj-bodas-ibiza" />
         <meta property="og:type" content="article" />
@@ -54,7 +54,7 @@ export default function BlogDJBodaIbiza() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Ibiza · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Ibiza: precio y cómo contratar en 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Ibiza: precio y cómo contratar en 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Ibiza es única: la capital mundial de la música electrónica es también uno de los destinos de bodas de lujo más demandados de Europa. Los presupuestos son muy altos, la clientela mayoritariamente internacional y la temporada muy concentrada (mayo-octubre). Un DJ para boda en Ibiza no es lo mismo que un DJ de club: las bodas aquí requieren versatilidad y experiencia con clientes internacionales.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -64,7 +64,7 @@ export default function BlogDJBodaIbiza() {
           </div>
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Ibiza (2026)</h2>
+              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Ibiza (2027)</h2>
               <PreciosBodaCiudad ciudad="ibiza" />
             </section>
             <BlogInlineCTA role="dj" articlePath="/blog/dj-bodas-ibiza" />
@@ -97,11 +97,11 @@ export default function BlogDJBodaIbiza() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2026' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026' },
-                  { href: '/blog/dj-bodas-mallorca', cat: 'SEO Local', title: 'DJ para bodas en Mallorca: precio 2026' },
-                  { href: '/blog/dj-bodas-malaga', cat: 'SEO Local', title: 'DJ para bodas en Málaga (Costa del Sol) 2026' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2026' },
+                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
+                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
+                  { href: '/blog/dj-bodas-mallorca', cat: 'SEO Local', title: 'DJ para bodas en Mallorca: precio 2027' },
+                  { href: '/blog/dj-bodas-malaga', cat: 'SEO Local', title: 'DJ para bodas en Málaga (Costa del Sol) 2027' },
+                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>

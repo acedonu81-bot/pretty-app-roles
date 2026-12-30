@@ -1316,7 +1316,7 @@ const Landing = () => {
             {/* Auditoría GEO 4 dic 2026: el antetítulo prometía "fuentes citadas"
                 y estas guías no citan ninguna. Se dice lo que de verdad son. */}
             <p className="mt-4 max-w-[640px] mx-auto text-sm leading-relaxed" style={{ color: 'rgba(0,0,0,0.65)' }}>
-              Rangos habituales en España en 2026, escritos por el equipo de XPEAK. Son una referencia: cada profesional fija su tarifa, así que confírmala en su ficha o pídele presupuesto.
+              Rangos habituales en España, escritos por el equipo de XPEAK. Son una referencia: cada profesional fija su tarifa, así que confírmala en su ficha o pídele presupuesto.
             </p>
           </div>
         </FadeIn>

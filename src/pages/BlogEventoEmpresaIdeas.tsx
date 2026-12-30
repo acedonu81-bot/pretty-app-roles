@@ -11,7 +11,7 @@ import BlogScrollCTA from '@/components/BlogScrollCTA';
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: '10 ideas para eventos de empresa originales en España 2026',
+  headline: '10 ideas para eventos de empresa originales en España 2027',
   description: 'Diez ideas para eventos de empresa: cocina, escape room, magia, jazz, DJ, flamenco y más. Cuándo encaja cada una y cuánto cuesta la música.',
   datePublished: '2026-06-14',
   dateModified: '2026-12-27',
@@ -111,10 +111,10 @@ export default function BlogEventoEmpresaIdeas() {
   return (
     <>
       <Helmet>
-        <title>10 ideas para eventos de empresa originales en España 2026 | XPEAK</title>
+        <title>10 ideas para eventos de empresa originales en España 2027 | XPEAK</title>
         <meta name="description" content="Diez ideas para eventos de empresa: cocina, escape room, magia, jazz, DJ, flamenco y más. Cuándo encaja cada una y cuánto cuesta la música." />
         <link rel="canonical" href="https://xpeak.es/blog/ideas-eventos-empresa-originales" />
-        <meta property="og:title" content="10 ideas para eventos de empresa originales 2026 | XPEAK Blog" />
+        <meta property="og:title" content="10 ideas para eventos de empresa originales 2027 | XPEAK Blog" />
         <meta property="og:description" content="Diez ideas para eventos de empresa: cocina, escape room, magia, jazz, DJ, flamenco y más. Cuándo encaja cada una y cuánto cuesta la música." />
         <meta property="og:url" content="https://xpeak.es/blog/ideas-eventos-empresa-originales" />
         <meta property="og:type" content="article" />
@@ -138,7 +138,7 @@ export default function BlogEventoEmpresaIdeas() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#6D28D9' }}>Eventos de empresa · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">10 ideas para eventos de empresa originales en España (2026)</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">10 ideas para eventos de empresa originales en España (2027)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Diez ideas para que tu equipo no mire el reloj. Ponemos precio solo donde sabemos de dónde sale; en el resto, pide dos o tres presupuestos.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
           </div>

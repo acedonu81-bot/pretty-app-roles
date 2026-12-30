@@ -22,7 +22,7 @@ const faqStructured = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: '¿Cuánto cuesta un camarero extra por horas en hostelería?', acceptedAnswer: { '@type': 'Answer', text: 'En 2026, un camarero de sala cuesta 12€-16€/hora (96€-128€ la jornada de 8h) y un bartender 14€-20€/hora. Perfiles más cualificados como jefe de sala (18€-25€/h) o maitre (20€-30€/h) suben la tarifa. Los precios varían según ciudad, experiencia y convenio colectivo de hostelería.' } },
+    { '@type': 'Question', name: '¿Cuánto cuesta un camarero extra por horas en hostelería?', acceptedAnswer: { '@type': 'Answer', text: 'Un camarero de sala cuesta 12€-16€/hora (96€-128€ la jornada de 8h) y un bartender 14€-20€/hora. Perfiles más cualificados como jefe de sala (18€-25€/h) o maitre (20€-30€/h) suben la tarifa. Los precios varían según ciudad, experiencia y convenio colectivo de hostelería.' } },
     { '@type': 'Question', name: '¿Cuáles son los picos de temporada en hostelería?', acceptedAnswer: { '@type': 'Answer', text: 'Son cuatro: el verano en costa e islas (junio-septiembre), las bodas y eventos privados (abril-octubre), la campaña de Navidad y Nochevieja (noviembre-enero) y los eventos corporativos (septiembre-noviembre y febrero-abril). Cada pico demanda un tipo de personal extra distinto.' } },
     { '@type': 'Question', name: '¿Cómo contrato personal extra para mi negocio?', acceptedAnswer: { '@type': 'Answer', text: 'En XPEAK creas una cuenta de empresario, publicas una oferta con el perfil, número de personas, fecha y ciudad, recibes candidaturas de camareros verificados con disponibilidad confirmada y firmas el contrato digital automático con un clic. Para urgencias, el Flash Booking avisa al momento a los profesionales de tu zona.' } },
   ],
@@ -32,7 +32,7 @@ export default function BlogPersonalExtraHosteleria() {
   return (
     <>
       <Helmet>
-        <title>Personal Extra para Hostelería: Camareros por Horas para Picos de Temporada 2026</title>
+        <title>Personal Extra para Hostelería: Camareros por Horas para Picos de Temporada 2027</title>
         <meta name="description" content="Cómo contratar camareros por horas y personal extra para hostelería en temporada alta. Guía para salas, restaurantes y hoteles. Camareros Madrid, Barcelona e Ibiza." />
         <link rel="canonical" href="https://xpeak.es/blog/personal-extra-hosteleria-temporada" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
@@ -75,7 +75,7 @@ export default function BlogPersonalExtraHosteleria() {
               </tbody>
             </table>
 
-            <h2 className="text-xl font-black mt-8 mb-3">Precios de camareros extra por horas en España (2026)</h2>
+            <h2 className="text-xl font-black mt-8 mb-3">Precios de camareros extra por horas en España (2027)</h2>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem', marginBottom: '0.5rem' }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid #777' }}>

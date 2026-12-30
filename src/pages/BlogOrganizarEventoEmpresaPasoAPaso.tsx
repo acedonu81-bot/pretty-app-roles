@@ -9,7 +9,7 @@ import BlogScrollCTA from '@/components/BlogScrollCTA';
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Cómo organizar un evento de empresa paso a paso (2026)',
+  headline: 'Cómo organizar un evento de empresa paso a paso (2027)',
   description: 'Checklist completo para organizar un evento corporativo en España: presupuesto, proveedores, timeline y errores más comunes a evitar.',
   datePublished: '2026-07-16',
   dateModified: '2026-10-26',
@@ -58,7 +58,7 @@ export default function BlogOrganizarEventoEmpresaPasoAPaso() {
   return (
     <>
       <Helmet>
-        <title>Cómo organizar un evento de empresa paso a paso (2026) | XPEAK</title>
+        <title>Cómo organizar un evento de empresa paso a paso (2027) | XPEAK</title>
         <meta name="description" content="Checklist completo para organizar un evento corporativo en España: presupuesto por partidas, timeline de contratación y errores más comunes a evitar." />
         <link rel="canonical" href="https://xpeak.es/blog/organizar-evento-empresa-paso-a-paso" />
         <meta property="og:title" content="Cómo organizar un evento de empresa paso a paso | XPEAK Blog" />

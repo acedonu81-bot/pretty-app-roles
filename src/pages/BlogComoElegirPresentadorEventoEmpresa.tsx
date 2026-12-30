@@ -51,7 +51,7 @@ export default function BlogComoElegirPresentadorEventoEmpresa() {
   return (
     <>
       <Helmet>
-        <title>Cómo elegir presentador para un evento de empresa (2026) | XPEAK</title>
+        <title>Cómo elegir presentador para un evento de empresa (2027) | XPEAK</title>
         <meta name="description" content="MC, keynote speaker o presentador bilingüe: cómo elegir el perfil correcto según el tipo de evento corporativo." />
         <link rel="canonical" href="https://xpeak.es/blog/como-elegir-presentador-evento-empresa" />
         <meta property="og:title" content="Cómo elegir presentador para un evento de empresa | XPEAK Blog" />

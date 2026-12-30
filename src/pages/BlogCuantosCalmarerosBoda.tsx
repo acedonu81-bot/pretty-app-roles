@@ -15,7 +15,7 @@ export default function BlogCuantosCalmarerosBoda() {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Cuántos camareros necesito para mi boda: guía definitiva 2026', item: 'https://xpeak.es/blog/cuantos-camareros-necesito-para-mi-boda' },
+    { '@type': 'ListItem', position: 3, name: 'Cuántos camareros necesito para mi boda: guía definitiva 2027', item: 'https://xpeak.es/blog/cuantos-camareros-necesito-para-mi-boda' },
   ],
 };
 
@@ -32,12 +32,12 @@ const faqStructured = {
   const articleStructured = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Cuántos camareros necesito para mi boda: la guía definitiva 2026',
+    headline: 'Cuántos camareros necesito para mi boda: la guía definitiva 2027',
     datePublished: '2026-04-15',
     dateModified: '2026-06-08',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    description: 'Guía definitiva 2026: cuántos camareros necesitas para tu boda según el número de invitados, formato del servicio y tipo de evento.',
+    description: 'Guía definitiva 2027: cuántos camareros necesitas para tu boda según el número de invitados, formato del servicio y tipo de evento.',
   };
 
   const RATIOS = [
@@ -52,17 +52,17 @@ const faqStructured = {
   return (
     <>
       <Helmet>
-        <title>Cuántos camareros para mi boda: guía 2026 | XPEAK</title>
-        <meta name="description" content="Guía definitiva 2026: cuántos camareros necesitas para tu boda según los invitados y el tipo de servicio. Tabla de ratios y consejos prácticos." />
+        <title>Cuántos camareros para mi boda: guía 2027 | XPEAK</title>
+        <meta name="description" content="Guía definitiva 2027: cuántos camareros necesitas para tu boda según los invitados y el tipo de servicio. Tabla de ratios y consejos prácticos." />
         <link rel="canonical" href="https://xpeak.es/blog/cuantos-camareros-necesito-para-mi-boda" />
-        <meta property="og:title" content="Cuántos camareros necesito para mi boda 2026 | XPEAK" />
+        <meta property="og:title" content="Cuántos camareros necesito para mi boda 2027 | XPEAK" />
         <meta property="og:type" content="article" />
         <meta property="og:url" content="https://xpeak.es/blog/cuantos-camareros-necesito-para-mi-boda" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Cuántos camareros necesito para mi boda 2026" />
-        <meta name="twitter:description" content="Guía definitiva 2026: cuántos camareros necesitas para tu boda según los invitados y el tipo de servicio." />
+        <meta name="twitter:title" content="Cuántos camareros necesito para mi boda 2027" />
+        <meta name="twitter:description" content="Guía definitiva 2027: cuántos camareros necesitas para tu boda según los invitados y el tipo de servicio." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(articleStructured)}</script>
         <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
@@ -89,12 +89,12 @@ const faqStructured = {
           <div className="mb-4">
             <span className="text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded"
               style={{ background: 'rgba(37,99,235,0.08)', color: '#2563EB', border: '1px solid rgba(37,99,235,0.2)' }}>
-              Guía de bodas · 2026
+              Guía de bodas · 2027
             </span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            Cuántos camareros necesito para mi boda: la guía definitiva 2026
+            Cuántos camareros necesito para mi boda: la guía definitiva 2027
           </h1>
           <p className="text-base sm:text-base mb-8 leading-relaxed" style={{ color: '#333' }}>
             Una de las dudas más frecuentes al organizar una boda: ¿cuántos camareros contratar? Demasiado pocos y el servicio colapsa. Demasiados y el presupuesto se dispara. Esta guía te da los ratios exactos del sector.
@@ -172,7 +172,7 @@ const faqStructured = {
             <section>
               <h2 className="text-xl sm:text-2xl font-black mb-3">Cuánto cuesta el personal de una boda</h2>
               <p className="text-base leading-relaxed mb-4" style={{ color: '#333' }}>
-                Con los ratios anteriores y precios de mercado 2026, el presupuesto aproximado en personal de sala para una boda es:
+                Con los ratios anteriores y precios de mercado, el presupuesto aproximado en personal de sala para una boda es:
               </p>
               <div className="space-y-2">
                 {[
@@ -215,12 +215,12 @@ const faqStructured = {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026' },
-                  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', cat: 'Staff', title: 'Cuánto cobra un camarero de eventos 2026' },
-                  { href: '/blog/catering-boda-precio-por-persona', cat: 'Catering', title: 'Catering boda: precio por persona 2026' },
-                  { href: '/blog/cuanto-cuesta-una-boda-en-espana', cat: 'Bodas', title: 'Cuánto cuesta una boda en España 2026' },
-                  { href: '/blog/contratar-barman-evento-privado', cat: 'Staff', title: 'Barman evento privado: precio 2026' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
+                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
+                  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', cat: 'Staff', title: 'Cuánto cobra un camarero de eventos 2027' },
+                  { href: '/blog/catering-boda-precio-por-persona', cat: 'Catering', title: 'Catering boda: precio por persona 2027' },
+                  { href: '/blog/cuanto-cuesta-una-boda-en-espana', cat: 'Bodas', title: 'Cuánto cuesta una boda en España 2027' },
+                  { href: '/blog/contratar-barman-evento-privado', cat: 'Staff', title: 'Barman evento privado: precio 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(37,99,235,0.1)', color: '#2563EB', border: '1px solid rgba(37,99,235,0.15)' }}>{link.cat}</span>

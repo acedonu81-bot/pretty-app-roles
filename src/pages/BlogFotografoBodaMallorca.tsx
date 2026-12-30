@@ -9,7 +9,7 @@ import BlogAuthor from '@/components/BlogAuthor';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Fotógrafo para bodas en Mallorca: precio y guía 2026', description: 'Cuánto cuesta un fotógrafo para una boda en Mallorca. Precios reales 2026, Fincas de lujo, UNESCO Tramuntana y el mercado de bodas internacionales más activo de España.', datePublished: '2026-06-03', dateModified: '2026-09-21', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-boda-mallorca' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Fotógrafo para bodas en Mallorca: precio y guía 2027', description: 'Cuánto cuesta un fotógrafo para una boda en Mallorca. Precios reales, Fincas de lujo, UNESCO Tramuntana y el mercado de bodas internacionales más activo de España.', datePublished: '2026-06-03', dateModified: '2026-09-21', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-boda-mallorca' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un fotógrafo de boda en Mallorca?', acceptedAnswer: { '@type': 'Answer', text: 'Un fotógrafo de boda en Mallorca cuesta entre 1.500€ y 5.000€ para el reportaje completo. Es el mercado más caro de España después de Marbella. El 60-70% de las bodas en Mallorca son internacionales (alemanas, británicas, escandinavas) con presupuestos muy altos. Para bodas locales o nacionales, los precios son más accesibles: 1.500-2.500€ con álbum.' } },
   { '@type': 'Question', name: '¿Qué estilo fotográfico es más popular en Mallorca?', acceptedAnswer: { '@type': 'Answer', text: 'En Mallorca predomina el estilo romántico natural con mucho golden hour: atardeceres sobre el Mediterráneo, fincas con cipreses y olivos centenarios, luz cálida y dorada. La influencia alemana y escandinava ha traído un estilo muy limpio, con mucho espacio en los encuadres y postprocesado suave. Es uno de los estilos más valorados internacionalmente.' } },
@@ -27,10 +27,10 @@ export default function BlogFotografoBodaMallorca() {
   return (
     <>
       <Helmet>
-        <title>Fotógrafo para bodas en Mallorca: precio 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un fotógrafo de boda en Mallorca. Precios reales 2026, Fincas de lujo, UNESCO Tramuntana y el mercado de bodas internacionales más activo de España." />
+        <title>Fotógrafo para bodas en Mallorca: precio 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cuesta un fotógrafo de boda en Mallorca. Precios reales, Fincas de lujo, UNESCO Tramuntana y el mercado de bodas internacionales más activo de España." />
         <link rel="canonical" href="https://xpeak.es/blog/fotografo-boda-mallorca" />
-        <meta property="og:title" content="Fotógrafo para bodas en Mallorca: precio 2026 | XPEAK" />
+        <meta property="og:title" content="Fotógrafo para bodas en Mallorca: precio 2027 | XPEAK" />
         <meta property="og:description" content="Precios fotógrafos boda Mallorca. Fincas de lujo, UNESCO Tramuntana y el mercado de bodas internacionales más activo de España." />
         <meta property="og:url" content="https://xpeak.es/blog/fotografo-boda-mallorca" />
         <meta property="og:type" content="article" />
@@ -54,18 +54,18 @@ export default function BlogFotografoBodaMallorca() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Fotografía · Mallorca · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Fotógrafo para bodas en Mallorca: precio y guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Fotógrafo para bodas en Mallorca: precio y guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Mallorca es el destino de fotografía de bodas de lujo más internacional de España. Los fotógrafos especializados en Mallorca trabajan con parejas alemanas, británicas y escandinavas que buscan un estilo muy específico: romántico, natural, golden hour en la Tramuntana. Es un mercado con presupuestos muy superiores a la media.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>21 septiembre 2026</time>
           <BlogAnswerBox
             question="¿Cuánto cuesta un fotógrafo para una boda en Mallorca?"
-            answer="Un fotógrafo para el reportaje completo de una boda en Mallorca (sin álbum impreso) cuesta entre 1.600 y 3.000€ en 2026. El precio final depende de las horas de cobertura, si incluye álbum físico y si se contrata también videógrafo."
+            answer="Un fotógrafo para el reportaje completo de una boda en Mallorca (sin álbum impreso) cuesta entre 1.600 y 3.000€. El precio final depende de las horas de cobertura, si incluye álbum físico y si se contrata también videógrafo."
           />
 
           </div>
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Precios fotógrafo de boda en Mallorca (2026)</h2>
+              <h2 className="text-lg font-black mb-4">Precios fotógrafo de boda en Mallorca (2027)</h2>
               <div className="space-y-2">
                 {PRECIOS.map((row, i) => (
                   <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
@@ -74,7 +74,7 @@ export default function BlogFotografoBodaMallorca() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Mallorca 2026. Sin IVA.</p>
+              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios en Mallorca. Sin IVA.</p>
             </section>
             <BlogInlineCTA role="fotografo" articlePath="/blog/fotografo-boda-mallorca" />
             <section>
@@ -92,10 +92,10 @@ export default function BlogFotografoBodaMallorca() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2026' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026' },
-                  { href: '/blog/dj-bodas-mallorca', cat: 'SEO Local', title: 'DJ para bodas en Mallorca: precio 2026' },
-                  { href: '/blog/fotografo-boda-barcelona', cat: 'SEO Local', title: 'Fotógrafo para bodas en Barcelona: precio 2026' },
+                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2027' },
+                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
+                  { href: '/blog/dj-bodas-mallorca', cat: 'SEO Local', title: 'DJ para bodas en Mallorca: precio 2027' },
+                  { href: '/blog/fotografo-boda-barcelona', cat: 'SEO Local', title: 'Fotógrafo para bodas en Barcelona: precio 2027' },
                   { href: '/blog/fotografo-boda', cat: 'Fotografía', title: 'Contratar fotógrafo de bodas: guía y precios' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>

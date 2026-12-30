@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Torremolinos: guía 2026', description: 'Cuánto cobran las azafatas para eventos en hoteles y clubs de playa en Torremolinos. Precios 2026 con su fuente.', datePublished: '2026-05-17', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-torremolinos' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Torremolinos: guía 2027', description: 'Cuánto cobran las azafatas para eventos en hoteles y clubs de playa en Torremolinos. Precios con su fuente y su fecha.', datePublished: '2026-05-17', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-torremolinos' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Torremolinos?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Torremolinos') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Torremolinos?', acceptedAnswer: { '@type': 'Answer', text: 'La amplia oferta hotelera de Torremolinos, uno de los destinos más antiguos de la Costa del Sol, concentra gran parte de la demanda de eventos y animación turística. Los clubs de playa y la zona de La Carihuela también acogen eventos y fiestas, con una fuerte presencia de turismo internacional, incluida una comunidad LGTB+ reconocida en la zona.' } },
@@ -24,10 +24,10 @@ export default function BlogPrecioAzafatasTorremolinos() {
   return (
     <>
       <Helmet>
-        <title>Precio azafatas para eventos en Torremolinos 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos en hoteles y clubs de playa en Torremolinos. Tarifas 2026." />
+        <title>Precio azafatas para eventos en Torremolinos 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cobran las azafatas para eventos en hoteles y clubs de playa en Torremolinos. Guía 2027." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-torremolinos" />
-        <meta property="og:title" content="Precio azafatas eventos Torremolinos 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Precio azafatas eventos Torremolinos 2027 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para eventos en hoteles y clubs de playa en Torremolinos." />
         <meta property="og:url" content="https://xpeak.es/blog/precio-azafatas-torremolinos" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -45,7 +45,7 @@ export default function BlogPrecioAzafatasTorremolinos() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Torremolinos · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Torremolinos: guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Torremolinos: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Torremolinos es uno de los destinos turísticos más antiguos y consolidados de la Costa del Sol, con una amplísima oferta hotelera y un turismo internacional constante que genera actividad de eventos durante toda la temporada.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -71,10 +71,10 @@ export default function BlogPrecioAzafatasTorremolinos() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/precio-azafatas-fuengirola', cat: 'Costa del Sol', title: 'Precio azafatas para eventos en Fuengirola: guía 2026' },
-                  { href: '/blog/precio-azafatas-benalmadena', cat: 'Costa del Sol', title: 'Precio azafatas para eventos en Benalmádena: guía 2026' },
-                  { href: '/blog/precio-azafatas-malaga', cat: 'Costa del Sol', title: 'Precio azafatas para eventos en Málaga: guía 2026' },
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
+                  { href: '/blog/precio-azafatas-fuengirola', cat: 'Costa del Sol', title: 'Precio azafatas para eventos en Fuengirola: guía 2027' },
+                  { href: '/blog/precio-azafatas-benalmadena', cat: 'Costa del Sol', title: 'Precio azafatas para eventos en Benalmádena: guía 2027' },
+                  { href: '/blog/precio-azafatas-malaga', cat: 'Costa del Sol', title: 'Precio azafatas para eventos en Málaga: guía 2027' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(5,150,105,0.1)', color: '#059669', border: '1px solid rgba(5,150,105,0.15)' }}>{link.cat}</span>

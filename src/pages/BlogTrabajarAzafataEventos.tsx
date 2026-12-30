@@ -2,7 +2,7 @@ import BlogGuiaTrabajar, { type GuiaTrabajar } from '@/components/BlogGuiaTrabaj
 
 const g: GuiaTrabajar = {
   path: '/blog/como-trabajar-de-azafata-de-eventos',
-  titulo: 'Cómo trabajar de azafata de eventos en España (2026)',
+  titulo: 'Cómo trabajar de azafata de eventos en España (2027)',
   h1: 'Cómo trabajar de azafata de eventos: sueldo, requisitos y cómo empezar',
   metaDesc: 'Guía para trabajar de azafata o azafato de eventos en España: cuánto se cobra por hora según Jooble e Indeed, qué piden las agencias y cómo conseguir los primeros eventos.',
   ogDesc: 'Sueldo por hora con fuentes, qué piden las agencias y cómo empezar a trabajar en ferias, congresos y eventos de empresa.',

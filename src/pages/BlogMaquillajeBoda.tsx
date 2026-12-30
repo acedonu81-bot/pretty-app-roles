@@ -13,7 +13,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Maquillaje nupcial: precios y cómo elegir tu maquilladora en España (2026)',
+  headline: 'Maquillaje nupcial: precios y cómo elegir tu maquilladora en España (2027)',
   description: 'El maquillaje de novia cuesta de 65 a 145 € en la mitad de los 27 salones consultados. La prueba va aparte: de 40 a 120 €. Qué incluye y cómo elegir.',
   datePublished: '2026-05-03',
   dateModified: '2026-12-27',
@@ -57,17 +57,17 @@ export default function BlogMaquillajeBoda() {
   return (
     <>
       <Helmet>
-        <title>Maquillaje de novia: precio en 27 salones (2026) | XPEAK</title>
+        <title>Maquillaje de novia: precio en 27 salones (2027) | XPEAK</title>
         <meta name="description" content="El maquillaje de novia cuesta de 65 a 145 € en la mitad de los 27 salones consultados. La prueba va aparte: de 40 a 120 €. Qué incluye y cómo elegir." />
         <link rel="canonical" href="https://xpeak.es/blog/maquillaje-nupcial-precio-guia" />
-        <meta property="og:title" content="Maquillaje de novia: precio en 27 salones (2026)" />
+        <meta property="og:title" content="Maquillaje de novia: precio en 27 salones (2027)" />
         <meta property="og:description" content="El maquillaje de novia cuesta de 65 a 145 € en la mitad de los 27 salones consultados, sin la prueba." />
         <meta property="og:url" content="https://xpeak.es/blog/maquillaje-nupcial-precio-guia" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maquillaje de novia: precio en 27 salones (2026)" />
+        <meta name="twitter:title" content="Maquillaje de novia: precio en 27 salones (2027)" />
         <meta name="twitter:description" content="El maquillaje de novia cuesta de 65 a 145 € en la mitad de los 27 salones consultados, sin la prueba." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(article)}</script>
@@ -95,7 +95,7 @@ export default function BlogMaquillajeBoda() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">
-              Maquillaje nupcial: precios y cómo elegir tu maquilladora en España (2026)
+              Maquillaje nupcial: precios y cómo elegir tu maquilladora en España (2027)
             </h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
               El maquillaje de boda es uno de los detalles más recordados en las fotos. Guía completa de precios, qué incluye y cómo no equivocarte en la elección.
@@ -161,10 +161,10 @@ export default function BlogMaquillajeBoda() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026' },
-                  { href: '/blog/maquilladora-para-eventos-precio', cat: 'Maquillaje', title: 'Maquilladora para eventos: precios 2026' },
+                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
+                  { href: '/blog/maquilladora-para-eventos-precio', cat: 'Maquillaje', title: 'Maquilladora para eventos: precios 2027' },
                   { href: '/blog/fotografo-boda', cat: 'Bodas', title: 'Contratar fotógrafo de bodas: guía y precios' },
-                  { href: '/blog/cuanto-cuesta-una-boda-en-espana', cat: 'Bodas', title: 'Cuánto cuesta una boda en España 2026' },
+                  { href: '/blog/cuanto-cuesta-una-boda-en-espana', cat: 'Bodas', title: 'Cuánto cuesta una boda en España 2027' },
                   { href: '/blog/personal-de-imagen-ferias-y-congresos', cat: 'Imagen', title: 'Personal de imagen para ferias y congresos' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>

@@ -9,7 +9,7 @@ import BlogScrollCTA from '@/components/BlogScrollCTA';
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Contrato con proveedores de eventos: qué debe incluir para estar protegido (2026)',
+  headline: 'Contrato con proveedores de eventos: qué debe incluir para estar protegido (2027)',
   description: 'Cláusulas imprescindibles en el contrato con DJ, catering, fotógrafo o cualquier proveedor de eventos: cancelación, pagos, incumplimientos y qué evitar.',
   datePublished: '2026-07-16',
   dateModified: '2026-10-26',
@@ -53,7 +53,7 @@ export default function BlogContratoProveedoresEventos() {
   return (
     <>
       <Helmet>
-        <title>Contrato con proveedores de eventos: qué debe incluir (2026) | XPEAK</title>
+        <title>Contrato con proveedores de eventos: qué debe incluir (2027) | XPEAK</title>
         <meta name="description" content="Cláusulas imprescindibles en el contrato con DJ, catering, fotógrafo o cualquier proveedor de eventos: cancelación, pagos e incumplimientos." />
         <link rel="canonical" href="https://xpeak.es/blog/contrato-proveedores-eventos" />
         <meta property="og:title" content="Contrato con proveedores de eventos: qué debe incluir | XPEAK Blog" />

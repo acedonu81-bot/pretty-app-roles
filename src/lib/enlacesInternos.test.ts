@@ -51,7 +51,9 @@ describe('hrefOcasion', () => {
   });
   it('Barcelona solo enlaza las que existen y las demás ciudades ninguna', () => {
     expect(hrefOcasion('/cumpleanos/contratar-dj', 'Barcelona')).toBe('/cumpleanos/contratar-dj/barcelona');
-    expect(hrefOcasion('/boda/contratar-dj', 'Barcelona')).toBeUndefined();
+    expect(hrefOcasion('/boda/contratar-dj', 'Barcelona')).toBe('/blog/dj-bodas-barcelona');
+    expect(hrefOcasion('/evento-empresa/contratar-dj', 'Barcelona')).toBeUndefined();
+    expect(hrefOcasion('/boda/contratar-dj', 'Sevilla')).toBeUndefined();
     expect(hrefOcasion('/cumpleanos/contratar-dj', 'Sevilla')).toBeUndefined();
   });
 });

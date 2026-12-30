@@ -2,7 +2,7 @@ import BlogGuiaTrabajar, { type GuiaTrabajar } from '@/components/BlogGuiaTrabaj
 
 const g: GuiaTrabajar = {
   path: '/blog/como-trabajar-de-tecnico-de-sonido-eventos',
-  titulo: 'Cómo trabajar de técnico de sonido en eventos (2026)',
+  titulo: 'Cómo trabajar de técnico de sonido en eventos (2027)',
   h1: 'Cómo trabajar de técnico de sonido en eventos: formación, sueldo y primeros pasos',
   metaDesc: 'Guía para trabajar de técnico de sonido en eventos en España: qué formación oficial existe, cuánto se cobra según Indeed y cómo conseguir los primeros bolos.',
   ogDesc: 'Formación oficial, sueldo con fuente y cómo empezar a trabajar de técnico de sonido en bodas, conciertos y eventos de empresa.',
