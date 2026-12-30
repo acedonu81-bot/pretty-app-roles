@@ -1,0 +1,8 @@
+node_modules
+postgrest
+datos
+salida
+capturas
+*.log
+claves.json
+local.pid
