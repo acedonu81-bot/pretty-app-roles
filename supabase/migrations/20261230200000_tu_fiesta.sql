@@ -10,7 +10,8 @@ ALTER TABLE public.flash_bookings
   ADD COLUMN IF NOT EXISTS quiero_at timestamptz,
   ADD COLUMN IF NOT EXISTS quiero_aviso_at timestamptz,
   ADD COLUMN IF NOT EXISTS descartada_at timestamptz,
-  ADD COLUMN IF NOT EXISTS fecha_pedida text;
+  ADD COLUMN IF NOT EXISTS fecha_pedida text,
+  ADD COLUMN IF NOT EXISTS oferta_n integer NOT NULL DEFAULT 0;
 ALTER TABLE public.flash_bookings DROP CONSTRAINT IF EXISTS flash_bookings_precio_horas_chk;
 ALTER TABLE public.flash_bookings ADD CONSTRAINT flash_bookings_precio_horas_chk
   CHECK (precio_horas IS NULL OR (precio_horas >= 0.5 AND precio_horas <= 24));
@@ -32,13 +33,21 @@ CREATE TRIGGER trg_flash_bookings_fecha_pedida BEFORE UPDATE OF event_date ON pu
   EXECUTE FUNCTION public.flash_bookings_fecha_pedida();
 
 -- Si el cliente ya le ha dicho que sí, el profesional no cambia por debajo lo que el cliente vio.
--- Para otro precio está «Proponer» en el chat, que el cliente tiene que aceptar.
+-- Para otro precio está «Proponer» en el chat, que el cliente tiene que aceptar. Vale igual si el
+-- cliente aceptó desde el chat y no desde su página. oferta_n cuenta los cambios: quien acepta
+-- dice cuál estaba viendo.
 CREATE OR REPLACE FUNCTION public.flash_bookings_oferta_fija()
-RETURNS trigger LANGUAGE plpgsql SET search_path TO '' AS $$
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public' AS $$
+DECLARE a record;
 BEGIN
-  IF auth.uid() = OLD.professional_user_id AND (OLD.quiero_at IS NOT NULL OR OLD.status IN ('confirmed', 'accepted', 'completed', 'closed')) THEN
-    RAISE EXCEPTION 'oferta_ya_elegida';
+  IF auth.uid() = OLD.professional_user_id AND OLD.created_by IS NOT NULL THEN
+    IF OLD.quiero_at IS NOT NULL OR OLD.status IN ('confirmed', 'accepted', 'completed', 'closed') THEN
+      RAISE EXCEPTION 'oferta_ya_elegida';
+    END IF;
+    SELECT * INTO a FROM acuerdo_abierto(tu_fiesta_conversacion(OLD.created_by, OLD.professional_user_id, false), OLD.created_at);
+    IF a.cierre IS NOT NULL OR OLD.created_by = ANY (a.quienes) THEN RAISE EXCEPTION 'oferta_ya_elegida'; END IF;
   END IF;
+  NEW.oferta_n := OLD.oferta_n + 1;
   RETURN NEW;
 END $$;
 DROP TRIGGER IF EXISTS trg_flash_bookings_oferta_fija ON public.flash_bookings;
@@ -46,6 +55,7 @@ CREATE TRIGGER trg_flash_bookings_oferta_fija BEFORE UPDATE OF precio_orientativ
   FOR EACH ROW WHEN (OLD.source = 'particular' AND (OLD.precio_orientativo, OLD.precio_total, OLD.precio_horas, OLD.incluye, OLD.professional_note)
     IS DISTINCT FROM (NEW.precio_orientativo, NEW.precio_total, NEW.precio_horas, NEW.incluye, NEW.professional_note))
   EXECUTE FUNCTION public.flash_bookings_oferta_fija();
+REVOKE ALL ON FUNCTION public.flash_bookings_oferta_fija() FROM PUBLIC, anon, authenticated;
 
 GRANT SELECT (precio_total, precio_horas, incluye, quiero_at) ON public.flash_bookings TO authenticated;
 GRANT UPDATE (precio_total, precio_horas, incluye) ON public.flash_bookings TO authenticated;
@@ -154,7 +164,7 @@ BEGIN
 END $$;
 
 -- «Lo quiero». p_cond: las condiciones del acuerdo (f=16/01/2027;c=Madrid;p=300;e=Cumpleaños).
-CREATE OR REPLACE FUNCTION public.tu_fiesta_quiero(p_cliente uuid, p_booking uuid, p_cond text)
+CREATE OR REPLACE FUNCTION public.tu_fiesta_quiero(p_cliente uuid, p_booking uuid, p_cond text, p_oferta integer)
 RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public' AS $$
 DECLARE b flash_bookings%ROWTYPE; a record; v_conv uuid; v_msg uuid; v_otra uuid;
 BEGIN
@@ -168,6 +178,8 @@ BEGIN
           OR (k.blocker_id = b.professional_user_id AND k.blocked_id = p_cliente)) THEN
     RETURN jsonb_build_object('estado', 'no_disponible');
   END IF;
+  -- Con la fila ya bloqueada: lo que acepta es lo que estaba viendo.
+  IF b.oferta_n IS DISTINCT FROM p_oferta THEN RETURN jsonb_build_object('estado', 'cambio_precio'); END IF;
   IF p_cond !~ '^f=[0-9]{1,2}/[0-9]{1,2}/[0-9]{4};c=[^][;=|]{2,60};p=[0-9]{1,7}([.,][0-9]{1,2})?(;e=[^][;=|]{1,60})?$' THEN
     RAISE EXCEPTION 'condiciones no válidas';
   END IF;
@@ -282,7 +294,7 @@ END $$;
 
 DO $$ DECLARE f text; BEGIN
   FOREACH f IN ARRAY ARRAY['acuerdo_abierto(uuid,timestamptz)', 'tu_fiesta_conversacion(uuid,uuid,boolean)', 'tu_fiesta_como(uuid)',
-    'tu_fiesta_retirar_otros(uuid,text,text,text,uuid)', 'tu_fiesta_quiero(uuid,uuid,text)', 'tu_fiesta_escribir(uuid,uuid,text)',
+    'tu_fiesta_retirar_otros(uuid,text,text,text,uuid)', 'tu_fiesta_quiero(uuid,uuid,text,integer)', 'tu_fiesta_escribir(uuid,uuid,text)',
     'tu_fiesta_ninguno(uuid,text)', 'tu_fiesta_cerrar(uuid,uuid)'] LOOP
     EXECUTE format('REVOKE ALL ON FUNCTION public.%s FROM PUBLIC, anon, authenticated', f);
     EXECUTE format('GRANT EXECUTE ON FUNCTION public.%s TO service_role', f);

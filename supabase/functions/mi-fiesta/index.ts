@@ -4,17 +4,18 @@ import { normalizarTelefono } from '../_shared/whatsapp.ts';
 import { esPremium } from '../_shared/repartoCercania.ts';
 import { entrar, type EnCola } from '../_shared/repartoEntrar.ts';
 import {
-  CONFIRMADOS, MOTIVOS_NINGUNO, condiciones, estadoAcuerdo, estadoFiesta, euros, fiestaVale, leerFiesta, leerPeticion, mismoServicio,
+  CONFIRMADOS, MOTIVOS_NINGUNO, archivoCalendario, citaDe, condiciones, estadoAcuerdo, estadoFiesta, euros, fiestaVale, leerFiesta, leerPeticion, mismoServicio,
   preciosEnTexto, textoAjuste, textoDuda, tocaAvisarSinConfirmar, ultimoMensaje, type DatosFiesta, type Mensaje,
 } from '../_shared/tuFiesta.ts';
 
 // Página xpeak.es/mi-fiesta (30 dic 2026): el cliente llega desde el WhatsApp o el correo con un
 // enlace firmado, sin entrar en su cuenta. Todo va por POST:
 //   { t, accion: 'ver', refresco? }                         → propuestas y en qué punto está cada una
-//   { t, accion: 'quiero', id, precio, horas, incluye, otraFecha?, otraCiudad? } → acepta: escribe el acuerdo en el chat del profesional
+//   { t, accion: 'quiero', id, precio, oferta, otraFecha?, otraCiudad? } → acepta: escribe el acuerdo en el chat del profesional
 //   { t, accion: 'duda', id, opciones, texto }   → pregunta en el chat
 //   { t, accion: 'ajuste', id, opciones, tope }  → pide otro precio en el chat
 //   { t, accion: 'ninguno', motivos }            → aparta a los vistos y mete a los siguientes
+//   GET ?t=…&id=…                               → el archivo del calendario
 //   { t, accion: 'mide', que }                   → escucha | compara
 // Abrir la página nunca contesta por el cliente. No devuelve su correo ni su teléfono, ni el chat entero.
 
@@ -31,17 +32,19 @@ interface Fila {
   professional_name: string | null; professional_role: string | null; precio_orientativo: number | null;
   precio_total: boolean; precio_horas: number | null; incluye: string[] | null; professional_note: string | null;
   agreed_price: number | null; disponible_at: string | null; relevada_at: string | null; descartada_at: string | null;
-  quiero_at: string | null; escaparate: boolean; fecha_pedida: string | null;
+  quiero_at: string | null; escaparate: boolean; fecha_pedida: string | null; oferta_n: number;
 }
-const CAMPOS = 'id, created_by, created_at, status, event_date, event_location, event_description, requester_name, professional_user_id, professional_name, professional_role, precio_orientativo, precio_total, precio_horas, incluye, professional_note, agreed_price, disponible_at, relevada_at, descartada_at, quiero_at, escaparate, fecha_pedida';
+const CAMPOS = 'id, created_by, created_at, status, event_date, event_location, event_description, requester_name, professional_user_id, professional_name, professional_role, precio_orientativo, precio_total, precio_horas, incluye, professional_note, agreed_price, disponible_at, relevada_at, descartada_at, quiero_at, escaparate, fecha_pedida, oferta_n';
 const FOTO = /^https:\/\/[^\s"'<>]+$/;
 const ES_VIDEO = /\.(mp4|mov|webm|m4v|avi)(\?|$)/i;
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
-  if (req.method !== 'POST') return json({ error: 'Método no permitido' }, 405);
+  // GET ?t=…&id=…: el archivo para «Guardar la fecha». El iPhone solo lo abre en su calendario si viene de un servidor.
+  if (req.method !== 'POST' && req.method !== 'GET') return json({ error: 'Método no permitido' }, 405);
   try {
-    const cuerpo = await req.json().catch(() => null);
+    const q = new URL(req.url).searchParams;
+    const cuerpo = req.method === 'GET' ? { t: q.get('t'), accion: 'calendario', id: q.get('id') } : await req.json().catch(() => null);
     if (!cuerpo || typeof cuerpo.t !== 'string') return json({ ok: false, motivo: 'invalido' });
     const lectura = await leerFiesta(cuerpo.t);
     if (!lectura.ok) return json({ ok: false, motivo: lectura.motivo });
@@ -65,6 +68,13 @@ serve(async (req) => {
       case 'quiero': return json(await quiero(x, cuerpo));
       case 'duda': case 'ajuste': return json(await escribir(x, cuerpo));
       case 'ninguno': return json(await ninguno(x, cuerpo));
+      case 'calendario': {
+        const v = await ver(x) as { pros: { id: string; nombre: string; otraFecha: string | null; otraCiudad: string | null }[]; evento: string; ciudad: string; horario: string };
+        const p = v.pros.find(o => o.id === cuerpo.id);
+        if (!p) return json({ ok: false, motivo: 'accion' }, 404);
+        const ics = archivoCalendario(citaDe({ evento: v.evento, horario: v.horario, nombre: p.nombre, fecha: p.otraFecha ?? d.f, ciudad: p.otraCiudad ?? v.ciudad }), p.id);
+        return new Response(ics, { headers: { ...cors, 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': 'inline; filename="mi-fiesta.ics"', 'Cache-Control': 'no-store' } });
+      }
       case 'mide':
         if (['escucha', 'compara'].includes(cuerpo.que)) await medir(admin, d.u, cuerpo.que, String(cuerpo.id ?? '').slice(0, 36));
         return json({ ok: true });
@@ -183,7 +193,7 @@ async function ver(x: Ctx, repetir = true): Promise<Record<string, unknown>> {
       desde: situacion === 'libre' && !f.precio_total,
       horas: precio === pedido ? Number(f.precio_horas) || null : null,
       incluye: f.incluye ?? [], nota: f.professional_note ?? '',
-      situacion,
+      situacion, oferta: f.oferta_n,
       // El profesional propone otro día u otro sitio: el cliente tiene que verlo antes de aceptar.
       // Ya confirmado, lo que vale es lo acordado.
       otraFecha: hecho ? (f.event_date !== d.f ? f.event_date : null) : situacion === 'propone' && a.condiciones && a.condiciones.fecha !== d.f ? a.condiciones.fecha : null,
@@ -221,9 +231,6 @@ async function quiero(x: Ctx, c: any): Promise<Record<string, unknown>> {
   const validos = [vigente, ...(ultimo?.de === 'pro' ? preciosEnTexto(ultimo.texto, vigente) : [])];
   const precio = Number(c.precio);
   if (!validos.includes(precio) || !(precio > 0)) return { ...(await ver(x)), aviso: 'cambio_precio' };
-  // Y lo mismo con las horas y lo que lleva, si acepta el precio de su oferta.
-  const visto = (h: unknown, i: unknown) => `${Number(h) || 0}|${[...(Array.isArray(i) ? i : [])].sort().join()}`;
-  if (a.estado === 'libre' && precio === pedido && visto(c.horas, c.incluye) !== visto(f.precio_horas, f.incluye)) return { ...(await ver(x)), aviso: 'cambio_precio' };
 
   // Si ya hay una propuesta suya con ese precio se aceptan sus condiciones exactas (fecha y sitio
   // incluidos), siempre que el cliente las haya visto.
@@ -234,7 +241,7 @@ async function quiero(x: Ctx, c: any): Promise<Record<string, unknown>> {
   cond ??= condiciones({ fecha: d.f, ciudad: f.event_location, precio, evento: leerPeticion(f.event_description).tipo });
   if (!cond) return { ...(await ver(x)), aviso: 'no_disponible' };
 
-  const { data: r, error } = await admin.rpc('tu_fiesta_quiero', { p_cliente: d.u, p_booking: f.id, p_cond: cond });
+  const { data: r, error } = await admin.rpc('tu_fiesta_quiero', { p_cliente: d.u, p_booking: f.id, p_cond: cond, p_oferta: Number.isInteger(c.oferta) ? c.oferta : -1 });
   if (error) throw new Error(`tu_fiesta_quiero: ${error.message}`);
   if (r.mensaje) {
     await medir(admin, d.u, 'quiere', f.id);

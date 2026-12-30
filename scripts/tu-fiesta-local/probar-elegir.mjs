@@ -1,5 +1,5 @@
 // Elegir, cambiar, confirmar y carreras. Con arrancar.mjs abierto: node probar-elegir.mjs
-import { acepta, acuerdos, barras, caso, como, dia, escribe, espera, fiesta, firmar, ok, pruebas, q, reserva, salida, usuario } from './comun.mjs';
+import { K, acepta, acuerdos, barras, caso, como, dia, escribe, espera, fiesta, firmar, ok, pruebas, q, reserva, salida, usuario } from './comun.mjs';
 const de = (v, id) => v.pros.find(p => p.id === id);
 await pruebas([
   ['ver', async () => {
@@ -12,6 +12,13 @@ await pruebas([
     const crudo = JSON.stringify(v);
     ok(!/prueba\.invalid|611000001/.test(crudo) && !crudo.includes(c.u), 'ver: no enseña correo, teléfono ni cuenta');
     ok((await q('select count(*)::int n from messages where sender_id=$1', [c.u]))[0].n === 0, 'ver: abrir no contesta nada');
+  }],
+  ['calendario', async () => {
+    const { t, r } = await caso();
+    const pide = (x, i) => fetch(`${K.api}/functions/v1/mi-fiesta?${new URLSearchParams({ t: x, id: i })}`);
+    const g = await pide(t, r.a), txt = await g.text(), d = dia(17).replace(/-/g, '');
+    ok(g.ok && /^text\/calendar/.test(g.headers.get('content-type')) && txt.includes(`DTSTART;VALUE=DATE:${d}`) && /Horario: De 20:00 a 00:00/.test(txt) && /LOCATION:Madrid/.test(txt) && /BEGIN:VCALENDAR\r\n/.test(txt), 'calendario: archivo con día, hora y sitio', txt);
+    ok((await pide(t, crypto.randomUUID())).status === 404 && !/BEGIN/.test(await (await pide('x.y', r.a)).text()), 'calendario: sin enlace bueno no da nada');
   }],
   ['quiero', async () => {
     const { t, r, c, a, b } = await caso();
@@ -96,11 +103,15 @@ await pruebas([
     // El profesional no cambia por debajo lo que el cliente vio.
     const z = await caso();
     ok((await como(z.a.u, `flash_bookings?id=eq.${z.r.a}`, { precio_horas: 2, precio_total: true }, 'PATCH')).http < 300, 'antes de elegirle sí puede cambiar su oferta');
-    ok((await fiesta(z.t, 'quiero', { id: z.r.a, precio: 300, horas: 4, incluye: null })).aviso === 'cambio_precio', 'si cambian las horas mientras mira, se le enseña');
-    ok((await fiesta(z.t, 'quiero', { id: z.r.a, precio: 300, horas: 2, incluye: [] })).aviso === 'propuesto', 'con lo que ve ahora, sí');
+    ok((await fiesta(z.t, 'quiero', { id: z.r.a, precio: 300, oferta: 0 })).aviso === 'cambio_precio', 'si cambian las horas mientras mira, se le enseña');
+    ok((await como(z.a.u, `flash_bookings?id=eq.${z.r.a}`, { oferta_n: 0 }, 'PATCH')).http >= 400, 'el número de versión no lo toca el profesional');
+    ok((await fiesta(z.t, 'quiero', { id: z.r.a, precio: 300, oferta: 1 })).aviso === 'propuesto', 'con lo que ve ahora, sí');
     const fijo = await como(z.a.u, `flash_bookings?id=eq.${z.r.a}`, { precio_horas: 1 }, 'PATCH');
     ok(fijo.http >= 400 && /oferta_ya_elegida/.test(JSON.stringify(fijo)), 'elegido: ya no puede cambiarla', fijo);
     await acepta(z.a, z.c);
+    const w = await caso(); await como(w.a.u, `flash_bookings?id=eq.${w.r.a}`, { professional_note: 'Llevo micro' }, 'PATCH');
+    await escribe(w.a, w.c, 'Hola'); await escribe(w.c, w.a, `[[acuerdo:aceptado|ACUERDO|f=${barras(dia(17))};c=Madrid;p=300]]`);
+    ok(/oferta_ya_elegida/.test(JSON.stringify(await como(w.a.u, `flash_bookings?id=eq.${w.r.a}`, { precio_horas: 1 }, 'PATCH'))), 'aceptado desde el chat: tampoco cambia');
     ok((await como(z.a.u, `flash_bookings?id=eq.${z.r.a}`, { precio_orientativo: 900 }, 'PATCH')).http >= 400, 'confirmado: tampoco');
     // Cambiar sin parar: a la novena, basta.
     const l = await caso(); let ult;
@@ -147,7 +158,7 @@ await pruebas([
     ok(v.aviso === 'no_disponible' && (await acuerdos(dos.c.u, dos.a.u)).length === 0, 'no se puede elegir en la fiesta de otro', v.aviso);
     ok((await fiesta(uno.t, 'quiero', { id: "x' or 1=1", precio: 300 })).aviso === 'no_disponible', 'id raro');
     for (const f of ['tu_fiesta_quiero', 'tu_fiesta_escribir', 'tu_fiesta_ninguno', 'tu_fiesta_cerrar']) {
-      const r = await como(uno.a.u, `rpc/${f}`, { p_cliente: uno.c.u, p_booking: uno.r.a, ...(f.endsWith('quiero') ? { p_cond: 'x' } : f.endsWith('escribir') ? { p_texto: 'x' } : {}), ...(f.endsWith('ninguno') ? { p_booking: undefined, p_fecha: dia(17) } : {}) });
+      const r = await como(uno.a.u, `rpc/${f}`, { p_cliente: uno.c.u, p_booking: uno.r.a, ...(f.endsWith('quiero') ? { p_cond: 'x', p_oferta: 0 } : f.endsWith('escribir') ? { p_texto: 'x' } : {}), ...(f.endsWith('ninguno') ? { p_booking: undefined, p_fecha: dia(17) } : {}) });
       ok(r.http === 401 || r.http === 403, `${f}: un usuario no puede llamarla`, r);
     }
     ok((await como(uno.a.u, `flash_bookings?id=eq.${uno.r.a}`, { quiero_at: new Date().toISOString() }, 'PATCH')).http >= 400, 'el profesional no puede marcarse elegido');

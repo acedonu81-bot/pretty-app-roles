@@ -159,3 +159,24 @@ export function estadoFiesta(filas: { status: string; relevada_at?: string | nul
 export function sinApartados<T extends { status: string; descartada_at?: string | null }>(filas: T[]): T[] {
   return filas.some(f => f.descartada_at) ? filas.filter(f => !f.descartada_at) : filas;
 }
+
+// --- Guardar la fecha ---------------------------------------------------------
+
+const calFecha = (f: string, mas = 0) => new Date(Date.parse(`${f}T12:00:00Z`) + mas * 86_400_000).toISOString().slice(0, 10).replace(/-/g, '');
+export interface Cita { titulo: string; fecha: string; ciudad: string; detalle: string }
+/** Todo el día: el horario lo escribe el cliente a mano y una hora mal leída sería peor que ninguna. */
+export function enlaceCalendario(c: Cita): string {
+  const q = new URLSearchParams({ action: 'TEMPLATE', text: c.titulo, dates: `${calFecha(c.fecha)}/${calFecha(c.fecha, 1)}`, location: c.ciudad, details: c.detalle });
+  return `https://calendar.google.com/calendar/render?${q}`;
+}
+export function archivoCalendario(c: Cita, uid: string): string {
+  const limpio = (s: string) => s.replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\r?\n/g, '\\n');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//XPEAK//Tu fiesta//ES', 'BEGIN:VEVENT', `UID:${uid}@xpeak.es`,
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')}`,
+    `DTSTART;VALUE=DATE:${calFecha(c.fecha)}`, `DTEND;VALUE=DATE:${calFecha(c.fecha, 1)}`,
+    `SUMMARY:${limpio(c.titulo)}`, `LOCATION:${limpio(c.ciudad)}`, `DESCRIPTION:${limpio(c.detalle)}`, 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+}
+export const citaDe = (c: { evento: string; horario: string; nombre: string; fecha: string; ciudad: string }): Cita => ({
+  titulo: c.evento ? `${c.evento} con ${c.nombre}` : `Fiesta con ${c.nombre}`, fecha: c.fecha, ciudad: c.ciudad,
+  detalle: [c.horario && `Horario: ${c.horario}.`, 'Organizado con XPEAK.'].filter(Boolean).join(' '),
+});

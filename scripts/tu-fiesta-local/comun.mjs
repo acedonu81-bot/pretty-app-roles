@@ -20,8 +20,8 @@ export const firmar = (u, f, iat = Date.now(), canal = { c: 'e' }) => {
 export const dia = n => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
 export const barras = f => f.split('-').reverse().join('/');
 export const fiesta = async (t, accion, extra = {}) => {
-  // La página manda las horas y los extras que está enseñando.
-  if (accion === 'quiero' && !('horas' in extra)) { const [f] = await q('select precio_horas::float horas, incluye from flash_bookings where id::text=$1', [extra.id]); extra = { ...f, ...extra }; }
+  // La página dice qué versión de la oferta está enseñando.
+  if (accion === 'quiero' && !('oferta' in extra)) { const [f] = await q('select oferta_n oferta from flash_bookings where id::text=$1', [extra.id]); extra = { ...f, ...extra }; }
   const r = await fetch(`${K.api}/functions/v1/mi-fiesta`, { method: 'POST', headers: { 'content-type': 'application/json', apikey: K.ANON }, body: JSON.stringify({ t, accion, ...extra }) });
   return { http: r.status, ...(await r.json()) };
 };
