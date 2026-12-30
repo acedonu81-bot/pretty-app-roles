@@ -93,6 +93,15 @@ await pruebas([
     await q("insert into correos_demostrados (user_id, email, via, demostrado_at) values ($1, 'x@prueba.invalid', 'google', now() - interval '1 hour') on conflict do nothing", [s.c.u]);
     ok((await fiesta(firmar(s.c.u, dia(17), Date.now(), { c: 'w', h: 'otro' }), 'ver')).motivo === 'invalido', 'enlace mandado a otro teléfono: no abre');
     ok((await fiesta(firmar(s.c.u, dia(17)), 'ver')).ok, 'el del correo sí abre');
+    // El profesional no cambia por debajo lo que el cliente vio.
+    const z = await caso();
+    ok((await como(z.a.u, `flash_bookings?id=eq.${z.r.a}`, { precio_horas: 2, precio_total: true }, 'PATCH')).http < 300, 'antes de elegirle sí puede cambiar su oferta');
+    ok((await fiesta(z.t, 'quiero', { id: z.r.a, precio: 300, horas: 4, incluye: null })).aviso === 'cambio_precio', 'si cambian las horas mientras mira, se le enseña');
+    ok((await fiesta(z.t, 'quiero', { id: z.r.a, precio: 300, horas: 2, incluye: [] })).aviso === 'propuesto', 'con lo que ve ahora, sí');
+    const fijo = await como(z.a.u, `flash_bookings?id=eq.${z.r.a}`, { precio_horas: 1 }, 'PATCH');
+    ok(fijo.http >= 400 && /oferta_ya_elegida/.test(JSON.stringify(fijo)), 'elegido: ya no puede cambiarla', fijo);
+    await acepta(z.a, z.c);
+    ok((await como(z.a.u, `flash_bookings?id=eq.${z.r.a}`, { precio_orientativo: 900 }, 'PATCH')).http >= 400, 'confirmado: tampoco');
     // Cambiar sin parar: a la novena, basta.
     const l = await caso(); let ult;
     for (let i = 0; i < 9; i++) ult = await fiesta(l.t, 'quiero', i % 2 ? { id: l.r.b, precio: 340 } : { id: l.r.a, precio: 300 });

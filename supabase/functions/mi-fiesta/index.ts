@@ -10,8 +10,8 @@ import {
 
 // Página xpeak.es/mi-fiesta (30 dic 2026): el cliente llega desde el WhatsApp o el correo con un
 // enlace firmado, sin entrar en su cuenta. Todo va por POST:
-//   { t, accion: 'ver' }                         → propuestas y en qué punto está cada una
-//   { t, accion: 'quiero', id, precio, otraFecha?, otraCiudad? } → acepta: escribe el acuerdo en el chat del profesional
+//   { t, accion: 'ver', refresco? }                         → propuestas y en qué punto está cada una
+//   { t, accion: 'quiero', id, precio, horas, incluye, otraFecha?, otraCiudad? } → acepta: escribe el acuerdo en el chat del profesional
 //   { t, accion: 'duda', id, opciones, texto }   → pregunta en el chat
 //   { t, accion: 'ajuste', id, opciones, tope }  → pide otro precio en el chat
 //   { t, accion: 'ninguno', motivos }            → aparta a los vistos y mete a los siguientes
@@ -59,7 +59,7 @@ serve(async (req) => {
     switch (cuerpo.accion) {
       case 'ver': {
         const v = await ver(x);
-        await medir(admin, d.u, 'abre', String((v.pros as unknown[])?.length ?? 0));
+        if (!cuerpo.refresco) await medir(admin, d.u, 'abre', String((v.pros as unknown[])?.length ?? 0));
         return json(v);
       }
       case 'quiero': return json(await quiero(x, cuerpo));
@@ -140,7 +140,7 @@ async function ver(x: Ctx, repetir = true): Promise<Record<string, unknown>> {
 
   const [mensajes, { data: perfiles, error }] = await Promise.all([
     leerMensajes(x, activas),
-    admin.from('profiles').select('user_id, display_name, photo_url, portfolio_urls, audio_session_urls, audio_url, sesion_tarjeta_url, subscription_tier, is_primary')
+    admin.from('profiles').select('user_id, display_name, photo_url, portfolio_urls, audio_session_urls, audio_url, audio_embed_url, sesion_tarjeta_url, subscription_tier, is_primary')
       .in('user_id', activas.map(f => f.professional_user_id)).order('is_primary', { ascending: false }),
   ]);
   if (error) throw new Error(`profiles: ${error.message}`);
@@ -177,7 +177,7 @@ async function ver(x: Ctx, repetir = true): Promise<Record<string, unknown>> {
       rol: f.professional_role ?? '',
       fotos: [q.photo_url, ...(q.portfolio_urls ?? []).filter((u: string) => !ES_VIDEO.test(u))]
         .filter((u): u is string => typeof u === 'string' && FOTO.test(u)).filter((u, i, l) => l.indexOf(u) === i).slice(0, 3),
-      sesiones: q.audio_session_urls ?? [], audio: q.audio_url ?? null, sesionElegida: q.sesion_tarjeta_url ?? null,
+      sesiones: q.audio_session_urls ?? [], audio: q.audio_embed_url ?? q.audio_url ?? null, sesionElegida: q.sesion_tarjeta_url ?? null,
       precio,
       // «Desde» solo mientras sea su primer precio; lo propuesto en el chat ya es un precio cerrado.
       desde: situacion === 'libre' && !f.precio_total,
@@ -221,6 +221,9 @@ async function quiero(x: Ctx, c: any): Promise<Record<string, unknown>> {
   const validos = [vigente, ...(ultimo?.de === 'pro' ? preciosEnTexto(ultimo.texto, vigente) : [])];
   const precio = Number(c.precio);
   if (!validos.includes(precio) || !(precio > 0)) return { ...(await ver(x)), aviso: 'cambio_precio' };
+  // Y lo mismo con las horas y lo que lleva, si acepta el precio de su oferta.
+  const visto = (h: unknown, i: unknown) => `${Number(h) || 0}|${[...(Array.isArray(i) ? i : [])].sort().join()}`;
+  if (a.estado === 'libre' && precio === pedido && visto(c.horas, c.incluye) !== visto(f.precio_horas, f.incluye)) return { ...(await ver(x)), aviso: 'cambio_precio' };
 
   // Si ya hay una propuesta suya con ese precio se aceptan sus condiciones exactas (fecha y sitio
   // incluidos), siempre que el cliente las haya visto.

@@ -31,6 +31,22 @@ CREATE TRIGGER trg_flash_bookings_fecha_pedida BEFORE UPDATE OF event_date ON pu
   FOR EACH ROW WHEN (NEW.source = 'particular' AND NEW.event_date IS DISTINCT FROM OLD.event_date)
   EXECUTE FUNCTION public.flash_bookings_fecha_pedida();
 
+-- Si el cliente ya le ha dicho que sí, el profesional no cambia por debajo lo que el cliente vio.
+-- Para otro precio está «Proponer» en el chat, que el cliente tiene que aceptar.
+CREATE OR REPLACE FUNCTION public.flash_bookings_oferta_fija()
+RETURNS trigger LANGUAGE plpgsql SET search_path TO '' AS $$
+BEGIN
+  IF auth.uid() = OLD.professional_user_id AND (OLD.quiero_at IS NOT NULL OR OLD.status IN ('confirmed', 'accepted', 'completed', 'closed')) THEN
+    RAISE EXCEPTION 'oferta_ya_elegida';
+  END IF;
+  RETURN NEW;
+END $$;
+DROP TRIGGER IF EXISTS trg_flash_bookings_oferta_fija ON public.flash_bookings;
+CREATE TRIGGER trg_flash_bookings_oferta_fija BEFORE UPDATE OF precio_orientativo, precio_total, precio_horas, incluye, professional_note ON public.flash_bookings
+  FOR EACH ROW WHEN (OLD.source = 'particular' AND (OLD.precio_orientativo, OLD.precio_total, OLD.precio_horas, OLD.incluye, OLD.professional_note)
+    IS DISTINCT FROM (NEW.precio_orientativo, NEW.precio_total, NEW.precio_horas, NEW.incluye, NEW.professional_note))
+  EXECUTE FUNCTION public.flash_bookings_oferta_fija();
+
 GRANT SELECT (precio_total, precio_horas, incluye, quiero_at) ON public.flash_bookings TO authenticated;
 GRANT UPDATE (precio_total, precio_horas, incluye) ON public.flash_bookings TO authenticated;
 

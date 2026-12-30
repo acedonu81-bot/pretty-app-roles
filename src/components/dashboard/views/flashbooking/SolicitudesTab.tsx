@@ -32,6 +32,8 @@ interface Solicitud extends OfertaGuardada {
   // correo que compara a los que pueden y, sin precio, no elige a nadie.
   origen?: string | null;
   professional_role?: string | null;
+  // El cliente ya le ha dicho que sí a este precio: no se cambia por debajo.
+  quiero_at?: string | null;
   // 'request' = viene de event_request_responses (13 sep 2026): esta tabla
   // no tiene pending/reject (la respuesta ya nace "sent" y solo pasa a
   // hired_at o se queda así), así que no tiene sentido mostrarle a este tipo
@@ -131,7 +133,7 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
         // agreed_price hace falta para el contrato: sin él, ContractModal arrancaba
         // con su default de 500 € y el profesional podía firmar un importe que
         // nadie habia pactado.
-        .select('id, requester_name, created_by, event_date, event_location, exact_address, event_description, status, created_at, agreed_price, origen:source, professional_role, precio_orientativo, precio_total, precio_horas, incluye, professional_note')
+        .select('id, requester_name, created_by, event_date, event_location, exact_address, event_description, status, created_at, agreed_price, origen:source, professional_role, precio_orientativo, precio_total, precio_horas, incluye, professional_note, quiero_at')
         .eq('professional_user_id', user.id)
         .order('created_at', { ascending: false })
         .limit(50),
@@ -353,6 +355,11 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
       .update(columnasOferta(oferta)).eq('id', id).eq('professional_user_id', user!.id);
     updatingRef.current = null;
     setUpdating(null);
+    if (String(error?.message ?? '').includes('oferta_ya_elegida')) {
+      toast.error('El cliente ya te ha elegido con ese precio. Si necesitas otro, propónselo en el chat.');
+      void fetch();
+      return;
+    }
     if (error) { toast.error(`No se ha podido guardar: ${error.message}`); return; }
     setItems(prev => prev.map(i => i.id === id ? { ...i, ...columnasOferta(oferta) } : i));
     setCambiando(null);
@@ -544,7 +551,9 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
                       ) : (
                         <p className="text-xs text-right" style={{ color: '#374151' }}>
                           Tu precio: <strong>{resumenOferta(s)}</strong>{' '}
-                          <button type="button" onClick={() => setCambiando(s.id)} className="underline font-bold py-2 px-1" style={{ color: '#8B6A00' }}>Cambiar</button>
+                          {s.quiero_at
+                            ? <span className="block mt-0.5 font-bold" style={{ color: '#1f4d3b' }}>Te ha elegido. Confírmalo en el chat para quedarte la fecha.</span>
+                            : <button type="button" onClick={() => setCambiando(s.id)} className="underline font-bold py-2 px-1" style={{ color: '#8B6A00' }}>Cambiar</button>}
                         </p>
                       ))}
                       {s.status === 'disponible' && puedeValorar(s) ? (
