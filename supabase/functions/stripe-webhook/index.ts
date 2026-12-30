@@ -202,7 +202,11 @@ Deno.serve(async (req) => {
         const { error } = await admin.rpc('apuntar_tarjeta', { p_huella: huella, p_user: userId });
         if (error) console.error('[tarjeta]', error.message);
       }
-      if (userId && esPagoReal(s.latest_invoice)) await apuntarPrimerPago(userId);
+      // Tras la prueba, la renovación llega con la factura aún sin cobrar: se miran también las ya
+      // pagadas, por si el webhook no recibe invoice.paid.
+      const pagada = esPagoReal(s.latest_invoice) || (s.status !== 'trialing'
+        && (await stripe.invoices.list({ subscription: s.id, status: 'paid', limit: 5 })).data.some(esPagoReal));
+      if (userId && pagada) await apuntarPrimerPago(userId);
     }
     if (resultado === 'procesado') await recalcularReferidos((evento as any).data.object);
     return Response.json({ resultado });
