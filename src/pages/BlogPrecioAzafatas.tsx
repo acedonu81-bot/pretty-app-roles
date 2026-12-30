@@ -10,6 +10,7 @@ import PreciosOficio from '@/components/PreciosOficio';
 import { DatoCurioso, FotoAncha, Subrayado } from '@/components/blog-dj/Piezas';
 import Acreditaciones from '@/components/blog-azafata/Acreditaciones';
 import { respuestaAzafatas } from '@/data/preciosOficios';
+import { STAFF } from '@/data/preciosDjFuentes';
 import { logEvent } from '@/lib/track';
 import { trackBlogCtaClick } from '@/lib/blogAnalytics';
 
@@ -120,7 +121,7 @@ export default function BlogPrecioAzafatas() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
           <article className="min-w-0 pt-12 pb-20">
             <div id="precio" className="sm:flex items-center gap-8 py-8 mb-12 scroll-mt-4" style={{ borderTop: '4px solid #161412', borderBottom: '4px solid #161412' }}>
-              <p className="text-4xl sm:text-5xl xl:text-6xl font-black whitespace-nowrap mb-3 sm:mb-0" style={{ color: '#0F766E' }}>14,50-23,75 €</p>
+              <p className="text-4xl sm:text-5xl xl:text-6xl font-black whitespace-nowrap mb-3 sm:mb-0" style={{ color: '#0F766E' }}>{STAFF.rango}</p>
               <div>
                 <h2 className="text-lg font-black mb-1 xpeak-speakable-question">¿Cuánto cobran las azafatas en España?</h2>
                 <p className="text-lg leading-snug xpeak-speakable-answer">{respuestaAzafatas}</p>
