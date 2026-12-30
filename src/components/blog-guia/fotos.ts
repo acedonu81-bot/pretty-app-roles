@@ -35,6 +35,13 @@ const CREDITOS = {
   'sonido-2': { autor: 'Jocian', url: 'https://commons.wikimedia.org/wiki/File%3ABreminale_%282015%29-06.jpg', licencia: 'CC BY-SA 4.0' },
   'tecnico-1': { autor: 'NATO Training Mission-Afghanistan', url: 'https://commons.wikimedia.org/wiki/File%3A110416-F-AY498-020_%285626721081%29.jpg', licencia: 'CC BY-SA 2.0' },
   'tecnico-2': { autor: 'Pierre5018', url: 'https://commons.wikimedia.org/wiki/File%3AConsole_de_sonorisation_Midas_au_Th%C3%A9%C3%A2tre_Rialto_2017-05.jpg', licencia: 'CC BY-SA 4.0' },
+  'local-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/cheers-party-drinks', licencia: 'licencia libre' },
+  'local-4': { autor: 'Burst', url: 'https://burst.shopify.com/photos/long-wooden-tables-in-hall-from-above', licencia: 'licencia libre' },
+  'peluqueria-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/close-up-stylist-parting-hair', licencia: 'licencia libre' },
+  'peluqueria-4': { autor: 'Burst', url: 'https://burst.shopify.com/photos/hair-in-messy-bun', licencia: 'licencia libre' },
+  'mago-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/cut-the-deck', licencia: 'licencia libre' },
+  'estilista-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/hand-flicks-through-clothes-on-a-rack', licencia: 'licencia libre' },
+  'estilista-4': { autor: 'Burst', url: 'https://burst.shopify.com/photos/lace-up-bodice-on-wedding-gown', licencia: 'licencia libre' },
 } satisfies Record<string, Credito>;
 
 export const foto = (id: keyof typeof CREDITOS, alt: string, pos = 'center'): Foto => ({ src: `/images/blog/guias/${id}.jpg`, alt, pos, credito: CREDITOS[id] });
