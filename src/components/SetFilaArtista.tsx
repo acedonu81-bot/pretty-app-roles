@@ -8,11 +8,12 @@ import { useSoundcloudWidget } from '@/hooks/useSoundcloudWidget';
 import { useSetComentarios } from '@/hooks/useSetComentarios';
 import type { OndaSet } from '@/hooks/useSetOndas';
 import { parseStreamUrl, resolveHearthisProfile, resolveHearthisTrack, resolveSoundcloudShort } from '@/lib/streaming';
-import { etiquetaMood, formatTiempo, tituloPorDefecto, type SetFicha } from '@/lib/setFicha';
+import { etiquetaMood, formatTiempo, temaSonando, tituloPorDefecto, type SetFicha } from '@/lib/setFicha';
 import { fotoOptimizada } from '@/lib/imagen';
 import BotonCamara from '@/components/BotonCamara';
 import Medalla from '@/components/Medalla';
 import PortadaSet from '@/components/PortadaSet';
+import TemaSonando from '@/components/TemaSonando';
 import { useContadorEscucha } from '@/hooks/useContadorEscucha';
 import { useMixcloudWidget } from '@/hooks/useMixcloudWidget';
 import { useHearthisWidget } from '@/hooks/useHearthisWidget';
@@ -169,6 +170,9 @@ const SetFilaArtista = ({ url, autor, ficha, numero, destacado, estiloPorDefecto
   const [tracklistAbierta, setTracklistAbierta] = useState(false);
   const tracklist = ficha?.tracklist ?? [];
   const puedeSaltar = esArchivo || sc.listo;
+  // Mixcloud/hearthis no van en `posicion`: su segundo llega por su propio puente.
+  const posicionReal = externo ? externo.posicion : posicion;
+  const temaActual = !enBarra && ((externo ? externo.sonando : sonando) || posicionReal > 0) ? temaSonando(tracklist, posicionReal) : null;
 
   // El propio DJ cambia carátula y fondo con la cámara, desde su perfil.
   const editable = !!viewerId && viewerId === djUserId;
@@ -359,6 +363,8 @@ const SetFilaArtista = ({ url, autor, ficha, numero, destacado, estiloPorDefecto
               className="w-full mt-3 rounded-lg" style={{ height: parsed?.type === 'HearThis' ? ALTO_HEARTHIS : 120, border: 'none' }} />
           )
         )}
+
+        {temaActual && <TemaSonando tema={temaActual} oscuro={oscuro} />}
 
         <div className="flex items-center gap-3 mt-1.5 flex-wrap">
           {/* Repost: recomendar el set a quien te sigue. En el propio set solo

@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { fichaTieneContenido, formatTiempo, parseTiempo, parseTracklistTexto, tituloPorDefecto, tracklistDesdeBD } from './setFicha';
+import { enlacesTienda, temaSonando, fichaTieneContenido, formatTiempo, parseTiempo, parseTracklistTexto, tituloPorDefecto, tracklistDesdeBD } from './setFicha';
 
 describe('parseTiempo', () => {
   it('lee minutos y horas', () => {
@@ -77,5 +77,29 @@ describe('fichaTieneContenido', () => {
   });
   it('con cualquier dato sí', () => {
     expect(fichaTieneContenido({ ...vacia, bpm: 124 })).toBe(true);
+  });
+});
+
+describe('temaSonando', () => {
+  const lista = [{ t: 30, artista: 'A', tema: 'Uno' }, { t: 120, artista: 'B', tema: 'Dos' }];
+  it('es el último que ya ha entrado', () => {
+    expect(temaSonando(lista, 30)?.tema).toBe('Uno');
+    expect(temaSonando(lista, 119)?.tema).toBe('Uno');
+    expect(temaSonando(lista, 500)?.tema).toBe('Dos');
+  });
+  it('antes del primero, o sin lista, no hay ninguno', () => {
+    expect(temaSonando(lista, 10)).toBeNull();
+    expect(temaSonando([], 100)).toBeNull();
+  });
+  it('un tema sin identificar (ID) no se ofrece', () => {
+    expect(temaSonando([{ t: 0, artista: 'ID', tema: 'ID' }], 5)).toBeNull();
+  });
+});
+
+describe('enlacesTienda', () => {
+  it('busca artista y tema en cada tienda', () => {
+    const [apple, beatport] = enlacesTienda({ t: 0, artista: 'Tom & Santa', tema: 'Rainfall (Praise You)' });
+    expect(apple.url).toBe('https://music.apple.com/es/search?term=Tom%20%26%20Santa%20Rainfall%20(Praise%20You)');
+    expect(beatport.url).toBe('https://www.beatport.com/search?q=Tom%20%26%20Santa%20Rainfall%20(Praise%20You)');
   });
 });
