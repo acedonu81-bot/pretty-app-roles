@@ -11,7 +11,7 @@ export interface Pro {
 export type Aviso = 'propuesto' | 'ya' | 'confirmado' | 'cubierta' | 'no_disponible' | 'cambio_precio' | 'cambio_fecha' | 'cambio_ciudad' | 'enviado' | 'limite' | 'buscando';
 export interface Fiesta {
   ok: true; estado: 'abierta' | 'esperando' | 'cancelada' | 'sin_nadie'; evento: string; fecha: string; ciudad: string; horario: string;
-  servicio: string; canal: 'whatsapp' | 'correo'; pendientes: number; pros: Pro[]; aviso?: Aviso;
+  servicio: string; canal: 'whatsapp' | 'correo'; pendientes: number; pros: Pro[]; aviso?: Aviso; muestra?: boolean;
 }
 export type Fallo = 'invalido' | 'caducado' | 'apagado' | 'vacio' | 'accion' | 'error' | 'red';
 export type Respuesta = Fiesta | { ok: false; motivo: Fallo };
@@ -33,8 +33,16 @@ async function una(cuerpo: string): Promise<Respuesta> {
   } finally { clearTimeout(reloj); }
 }
 
+let muestra: ((accion: string, c: Record<string, unknown>) => Respuesta) | null = null;
+const ES_MUESTRA = 'muestra';
+
 /** Con un reintento: el servidor no duplica nada si la primera llegó y lo que se perdió fue la respuesta. */
 export async function llamar(t: string, accion: string, extra: Record<string, unknown> = {}): Promise<Respuesta> {
+  if (t === ES_MUESTRA) {
+    muestra ??= (await import('./muestra')).crearMuestra();
+    await espera(350);
+    return muestra(accion, extra);
+  }
   const cuerpo = JSON.stringify({ t, accion, ...extra });
   const r = await una(cuerpo);
   if (r.ok !== false || (r.motivo !== 'red' && r.motivo !== 'error')) return r;
@@ -42,4 +50,4 @@ export async function llamar(t: string, accion: string, extra: Record<string, un
   return una(cuerpo);
 }
 
-export const medir = (t: string, que: 'escucha' | 'compara', id = '') => { void una(JSON.stringify({ t, accion: 'mide', que, id })); };
+export const medir = (t: string, que: 'escucha' | 'compara', id = '') => { if (t !== ES_MUESTRA) void una(JSON.stringify({ t, accion: 'mide', que, id })); };

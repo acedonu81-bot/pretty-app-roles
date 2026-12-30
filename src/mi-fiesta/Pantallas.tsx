@@ -26,5 +26,5 @@ export function Pantalla({ que, f, reintenta }: { que: Que; f?: Fiesta; reintent
   ] : [
     'No se ha podido abrir', 'Puede ser la conexión. Tu solicitud está bien, no se ha perdido nada.', <button className="oro" onClick={reintenta}>Probar otra vez</button>,
   ];
-  return <main className="crema"><p className="logo">XPEAK</p><h1>{titulo}</h1><p>{texto.replace(/\s+/g, ' ')}</p>{accion}</main>;
+  return <main className="crema"><p className="logo">XPEAK</p>{f?.muestra && <p className="muestra">Muestra: no se avisa a nadie</p>}<h1>{titulo}</h1><p>{texto.replace(/\s+/g, ' ')}</p>{accion}</main>;
 }

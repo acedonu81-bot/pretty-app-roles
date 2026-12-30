@@ -155,6 +155,12 @@ button.inc u { text-underline-offset: 3px; font-weight: 700; }
 .fin .dos > * { border-color: #E2D7BB; background: #fff; }
 .ult { display: block; width: 100%; margin-top: 12px; padding: 11px 14px; border-radius: 15px; background: #EAF5F0; color: #1f4d3b; text-align: left; font-size: 14px; line-height: 1.42; overflow-wrap: anywhere; }
 
+/* Versión de muestra (?t=muestra) */
+.app .muestra, .crema p.muestra:not(.logo) { position: absolute; z-index: 9; top: calc(max(14px, env(safe-area-inset-top)) + 54px); left: 18px; margin: 0; padding: 5px 11px; border-radius: 20px; background: #EAF5F0; color: #1f4d3b; font-size: 12.5px; line-height: 1.3; font-weight: 750; pointer-events: none; }
+
+.app:has(> .muestra) .jun { padding-top: calc(max(14px, env(safe-area-inset-top)) + 98px); }
+.crema p.muestra:not(.logo) { left: 24px; }
+
 /* Avisos */
 .aviso { position: absolute; z-index: 12; left: 20px; right: 20px; top: calc(max(14px, env(safe-area-inset-top)) + 56px); padding: 13px 16px; border-radius: 15px; background: #EAF5F0; color: #1f4d3b; font-size: 14px; line-height: 1.4; font-weight: 700; box-shadow: 0 8px 26px rgba(40, 30, 5, .22); transform: translateY(-200px); visibility: hidden; transition: transform .4s cubic-bezier(.2, .85, .2, 1), visibility 0s .4s; }
 .aviso.on { transform: none; visibility: visible; transition: transform .4s cubic-bezier(.2, .85, .2, 1); }

@@ -13,7 +13,7 @@ export function Elegido({ t, p, f, otros, volver, escribir, ninguno }: Props) {
   const listo = p.situacion === 'confirmado';
   const fecha = p.otraFecha ?? f.fecha, ciudad = p.otraCiudad ?? f.ciudad;
   // Android abre el calendario de Google; el iPhone, el suyo con el archivo.
-  const calendario = /Android/i.test(navigator.userAgent)
+  const calendario = f.muestra || /Android/i.test(navigator.userAgent)
     ? enlaceCalendario(citaDe({ evento: f.evento, horario: f.horario, nombre: p.nombre, fecha, ciudad }))
     : `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/mi-fiesta?${new URLSearchParams({ t, id: p.id })}`;
   const invita = import.meta.env.VITE_INVITACIONES === '1' && import.meta.env.VITE_INVITACIONES_ANUNCIADAS === '1';

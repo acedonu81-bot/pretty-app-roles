@@ -68,13 +68,14 @@ export default function MiFiesta({ t }: { t: string }) {
     else if (nuevo) { setAntes(false); avisa(`${nuevo.nombre} también puede`); }
   }, [t, pon, avisa, para]);
 
+  const muestra = !!f?.muestra;
   useEffect(() => { if (t) void cargar(false); else setFallo('invalido'); }, [t, cargar]);
   useEffect(() => {
     const mira = () => { if (!document.hidden && actual.current && libre.current) void cargar(true); };
-    const r = window.setInterval(mira, 60_000);
+    const r = window.setInterval(mira, muestra ? 9_000 : 60_000); // en la muestra, el DJ contesta enseguida
     document.addEventListener('visibilitychange', mira);
     return () => { window.clearInterval(r); document.removeEventListener('visibilitychange', mira); };
-  }, [cargar]);
+  }, [cargar, muestra]);
   // En segundo plano no sigue sonando.
   useEffect(() => { const calla = () => { if (document.hidden) para(); }; document.addEventListener('visibilitychange', calla); return () => document.removeEventListener('visibilitychange', calla); }, [para]);
   useEffect(() => { document.title = f ? `Tu ${f.evento ? f.evento.toLowerCase() : 'fiesta'} | XPEAK` : 'Tu fiesta | XPEAK'; }, [f]);
@@ -178,6 +179,7 @@ export default function MiFiesta({ t }: { t: string }) {
         suena={suena} elige={elige} duda={(p, con) => abre('duda', p, con)} ajuste={p => abre('ajuste', p)} ninguno={() => abre('ninguno')} verElegido={p => { para(); setFin(p.id); }} />
       {elegido && <Elegido t={t} p={elegido} f={f} otros={f.pros.length > 1} volver={() => setFin(null)} escribir={() => abre('duda', elegido)} ninguno={() => abre('ninguno')} />}
       {hoja && (hoja.tipo === 'ninguno' || deHoja) && <Hoja key={`${hoja.tipo}${hoja.id}`} h={hoja} p={deHoja} f={f} ocupado={ocupado} elegido={suyo?.nombre ?? null} cerrar={cerrar} enviar={enviar} elige={quiere} />}
+      {f.muestra && !hoja && <p className="muestra">Muestra: no se avisa a nadie</p>}
       <div className={`aviso${aviso ? ' on' : ''}`} role="status">{aviso?.texto}</div>
     </div>
   );

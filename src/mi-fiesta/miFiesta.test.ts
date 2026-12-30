@@ -1,9 +1,10 @@
 // @vitest-environment node
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { minuto, punto } from './Avance';
 import { alAbrir } from './MiFiesta';
-import type { Fiesta, Pro } from './api';
+import { llamar, medir, type Fiesta, type Pro } from './api';
 import { archivoCalendario, citaDe, enlaceCalendario } from './reglas';
+import { crearMuestra, sabado } from './muestra';
 import { fuenteDe } from './sonido';
 import { cuantos, faltan, fechaCorta, fechaLarga, hora, trae, trasPrecio, tuEvento } from './textos';
 
@@ -37,6 +38,28 @@ describe('sesión', () => {
 describe('avanzar la sesión', () => {
   it('minutos', () => expect([0, 65.9, 3600, 5566].map(minuto)).toEqual(['0:00', '1:05', '1:00:00', '1:32:46']));
   it('el dedo fuera de la onda se queda en el borde', () => expect([punto(50, 100, 200), punto(200, 100, 200), punto(900, 100, 200), punto(5, 0, 0)]).toEqual([0, 0.5, 1, 0]));
+});
+
+describe('muestra', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it('ninguna acción sale a la red', async () => {
+    const red = vi.fn(); vi.stubGlobal('fetch', red); vi.stubGlobal('XMLHttpRequest', red);
+    const v = await llamar('muestra', 'ver') as Fiesta;
+    expect(v.muestra).toBe(true); expect(v.pros).toHaveLength(3);
+    for (const [a, c] of [['duda', { id: 'uno', opciones: ['musica'], texto: 'Hola' }], ['ajuste', { id: 'uno', opciones: ['tope'], tope: 200 }], ['quiero', { id: 'uno', precio: 300, oferta: 0 }], ['ninguno', { motivos: [] }], ['ver', { refresco: true }]] as const)
+      expect((await llamar('muestra', a, c)).ok).toBe(true);
+    medir('muestra', 'escucha', 'uno');
+    expect(red).not.toHaveBeenCalled();
+  });
+  it('elige, le confirman y el resto queda cubierto', () => {
+    const m = crearMuestra();
+    expect((m('quiero', { id: 'dos', precio: 260 }) as Fiesta).pros[1].situacion).toBe('elegido');
+    const f = m('ver', {}) as Fiesta;
+    expect(f.pros.map(p => [p.situacion, p.cubierto])).toEqual([['libre', true], ['confirmado', false], ['libre', true]]);
+    expect((m('quiero', { id: 'uno', precio: 300 }) as Fiesta).aviso).toBe('cubierta');
+  });
+  it('pide ajuste y le contestan con otro precio', () => { const m = crearMuestra(); m('ajuste', { id: 'dos', opciones: ['menos_horas'] }); expect((m('ver', {}) as Fiesta).pros[1].otrosPrecios).toEqual([220]); });
+  it('siempre un sábado por venir', () => expect(['2026-12-30', '2027-01-02', '2027-02-14'].map(d => sabado(new Date(`${d}T10:00:00`)))).toEqual(['2027-01-16', '2027-01-16', '2027-03-06']));
 });
 
 describe('calendario', () => {

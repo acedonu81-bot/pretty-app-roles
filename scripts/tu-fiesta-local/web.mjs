@@ -11,7 +11,7 @@ const c = mergeConfig(config, { build: { outDir: DIST, emptyOutDir: true, copyPu
 c.build.rollupOptions.input = { 'mi-fiesta': path.join(RAIZ, 'mi-fiesta.html') };
 await build(c);
 const cab = JSON.parse(fs.readFileSync(path.join(RAIZ, 'vercel.json'))).routes.find(r => r.dest === '/mi-fiesta.html');
-const T = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', woff2: 'font/woff2' };
+const T = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', woff2: 'font/woff2', jpg: 'image/jpeg' };
 http.createServer((q, r) => {
   const ruta = new URL(q.url, 'http://l').pathname;
   if (new RegExp(cab.src).test(ruta)) {
@@ -19,7 +19,7 @@ http.createServer((q, r) => {
     r.writeHead(200, { ...cab.headers, 'Content-Security-Policy': cab.headers['Content-Security-Policy'].replace("connect-src 'self'", `connect-src 'self' ${K.api}`), 'Content-Type': T.html });
     return r.end(fs.readFileSync(path.join(DIST, 'mi-fiesta.html')));
   }
-  const f = ruta === '/favicon.ico' ? path.join(RAIZ, 'public/favicon.ico') : path.join(DIST, path.normalize(ruta));
+  const f = /^\/(favicon\.ico|images\/)/.test(ruta) ? path.join(RAIZ, 'public', path.normalize(ruta)) : path.join(DIST, path.normalize(ruta));
   if (!f.startsWith(RAIZ) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404, { 'Content-Type': T.html }); return r.end('<p>En local solo está «Tu fiesta».'); }
   r.writeHead(200, { 'Content-Type': T[f.split('.').pop()] ?? 'application/octet-stream' }); r.end(fs.readFileSync(f));
 }).listen(54480, () => console.log('WEB LISTA'));
