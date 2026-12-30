@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { marcarInterno } from '@/lib/track';
 
 /**
  * Único punto de verdad para "¿es admin?" — antes DashboardSidebar y
@@ -28,6 +29,7 @@ export function useIsAdmin(): { isAdmin: boolean; loading: boolean } {
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) console.warn('[useIsAdmin] query error:', error.message);
+        if (data) marcarInterno();
         setIsAdmin(!!data);
         setLoading(false);
       });

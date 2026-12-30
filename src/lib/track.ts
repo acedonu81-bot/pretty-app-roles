@@ -111,6 +111,10 @@ const BOT_UA = /bot|crawl|spider|slurp|headless|phantom|puppeteer|playwright|lig
 // ordenadores del equipo, cuyas visitas sin sesión iniciada no había forma
 // de separar (no se guarda IP).
 const INTERNO_KEY = 'xpeak_interno';
+/** Donde entra un admin, ese navegador deja de contar para siempre, también sin sesión (30 dic 2026). */
+export function marcarInterno(): void {
+  try { localStorage.setItem(INTERNO_KEY, '1'); } catch { /* sin almacenamiento */ }
+}
 function esInterno(): boolean {
   try {
     const marca = new URLSearchParams(location.search).get('interno');
