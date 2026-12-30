@@ -122,7 +122,7 @@ async function enlaceDelAviso(admin: Cliente, userId: string, telefono: string, 
     if (data?.user?.user_metadata?.particular !== 'true') return url;
     // «Tu fiesta» (30 dic 2026): con alguna propuesta, el botón abre su página, sin entrar.
     if (/view=messages/.test(url ?? '')) {
-      const fiesta = await enlaceFiesta(admin, userId, { con: /[?&]con=([0-9a-f-]{36})/.exec(url ?? '')?.[1] });
+      const fiesta = await enlaceFiesta(admin, userId, { con: /[?&]con=([0-9a-f-]{36})/.exec(url ?? '')?.[1], tel: { numero: telefono, normalizar: normalizarTelefono } });
       if (fiesta) return fiesta;
     }
     return await enlaceWhatsApp(admin, userId, `/${sufijoEnlace(url)}`, telefono, normalizarTelefono) ?? url;

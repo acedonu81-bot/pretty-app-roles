@@ -82,6 +82,21 @@ await pruebas([
     v = await fiesta(o.t, 'ver');
     ok(de(v, o.r.b).otraFecha === dia(24) && de(v, o.r.b).otraCiudad === 'Toledo', 'otro día y otro sitio: se avisa', de(v, o.r.b));
     ok((await fiesta(o.t, 'quiero', { id: o.r.b, precio: 340 })).aviso === 'cambio_fecha', 'otro día: no se acepta sin verlo');
+    ok((await fiesta(o.t, 'quiero', { id: o.r.b, precio: 340, otraFecha: dia(24) })).aviso === 'cambio_ciudad', 'otro sitio: no se acepta sin verlo');
+    v = await fiesta(o.t, 'quiero', { id: o.r.b, precio: 340, otraFecha: dia(24), otraCiudad: 'Toledo' });
+    const h = de(v, o.r.b);
+    ok(v.aviso === 'confirmado' && h?.situacion === 'confirmado' && h.otraFecha === dia(24) && h.otraCiudad === 'Toledo' && v.ciudad === 'Madrid', 'otro día aceptado: sigue en su página', v);
+    ok((await fiesta(o.t, 'quiero', { id: o.r.a, precio: 300 })).aviso === 'cubierta' && de(v, o.r.a).cubierto, 'otro día aceptado: no puede elegir a un segundo', v);
+    // El enlace de WhatsApp va atado al teléfono de la dueña.
+    const s = await caso('Sol', { tel: '620123456' });
+    ok((await fiesta(firmar(s.c.u, dia(17), Date.now(), {}), 'ver')).motivo === 'invalido', 'un enlace sin canal no vale');
+    await q("insert into correos_demostrados (user_id, email, via, demostrado_at) values ($1, 'x@prueba.invalid', 'google', now() - interval '1 hour') on conflict do nothing", [s.c.u]);
+    ok((await fiesta(firmar(s.c.u, dia(17), Date.now(), { c: 'w', h: 'otro' }), 'ver')).motivo === 'invalido', 'enlace mandado a otro teléfono: no abre');
+    ok((await fiesta(firmar(s.c.u, dia(17)), 'ver')).ok, 'el del correo sí abre');
+    // Cambiar sin parar: a la novena, basta.
+    const l = await caso(); let ult;
+    for (let i = 0; i < 9; i++) ult = await fiesta(l.t, 'quiero', i % 2 ? { id: l.r.b, precio: 340 } : { id: l.r.a, precio: 300 });
+    ok(ult.aviso === 'limite', 'cambiar sin parar tiene tope', ult.aviso);
     ok(b && x, '');
   }],
   ['precio escrito', async () => {

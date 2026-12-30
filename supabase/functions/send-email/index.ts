@@ -1,6 +1,6 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { firmarAcceso, firmarRespuesta, firmarValoracion } from '../_shared/accesoParticular.ts';
-import { enlaceFiesta, estadoAcuerdo, type Mensaje } from '../_shared/tuFiesta.ts';
+import { enlaceFiesta, estadoAcuerdo, leerFiesta, type Mensaje } from '../_shared/tuFiesta.ts';
 import { ocultarContacto } from '../_shared/ocultarContacto.ts';
 import { SMTPClient } from 'https://deno.land/x/denomailer@1.6.0/mod.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -3575,7 +3575,19 @@ async function atender(req: Request): Promise<Response> {
           if (conv && fiesta && texto.startsWith('[[acuerdo:aceptado|ACUERDO|')) {
             const { data: acuerdos } = await adminClient.from('messages').select('id, sender_id, content, created_at, deleted_at')
               .eq('conversation_id', conv.id).like('content', '[[acuerdo:aceptado|ACUERDO|%').order('created_at').order('id');
-            data.confirmado = estadoAcuerdo((acuerdos ?? []) as Mensaje[], targetUserId).estado === 'cerrado';
+            // «Ha confirmado» solo con la reserva guardada, de esta fiesta y con estos mensajes: un
+            // cierre antiguo o cancelado no vale. Si el navegador aún no la registró, se hace aquí.
+            if (estadoAcuerdo((acuerdos ?? []) as Mensaje[], targetUserId).estado === 'cerrado') {
+              const { data: abiertas } = await adminClient.from('flash_bookings').select('id').eq('created_by', targetUserId)
+                .eq('professional_user_id', callerId).eq('source', 'particular').eq('status', 'disponible');
+              for (const b of abiertas ?? []) await adminClient.rpc('tu_fiesta_cerrar', { p_cliente: targetUserId, p_booking: b.id });
+              const nuevo = await enlaceFiesta(adminClient, targetUserId, { con: callerId });
+              const l = nuevo ? await leerFiesta(new URL(nuevo).searchParams.get('t') ?? '') : null;
+              const { data: hecha } = l?.ok ? await adminClient.from('flash_bookings').select('id').eq('created_by', targetUserId)
+                .eq('professional_user_id', callerId).eq('event_date', l.d.f).eq('status', 'confirmed')
+                .in('chat_message_id', ((acuerdos ?? []) as Mensaje[]).slice(-2).map(m => m.id)).limit(1) : { data: null };
+              if (hecha?.length) { data.confirmado = true; data.fiesta_url = nuevo; }
+            }
           }
           if (texto && !texto.startsWith('[[')) data.mensaje = texto.length > 400 ? `${texto.slice(0, 400)}…` : texto;
           if (pro?.photo_url) data.pro_foto = pro.photo_url;

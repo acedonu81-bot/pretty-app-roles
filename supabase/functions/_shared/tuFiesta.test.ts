@@ -29,6 +29,12 @@ describe('enlace firmado', () => {
     for (const malo of ['', 'x', a, `${a}.`, `${otro}.${b}`, `${a}.${b.slice(0, -3)}AAA`, '%%%.%%%'])
       expect(await leerFiesta(malo, antes)).toEqual({ ok: false, motivo: 'invalido' });
   });
+  it('por WhatsApp lleva la huella del teléfono, no el número; por correo no lleva nada', async () => {
+    const leer = async (t: string | null) => { const l = await leerFiesta(t!, antes); return l.ok ? l.d : null; };
+    const w = await leer(await firmarFiesta(U, '2027-01-16', '34611111111'));
+    expect(w?.c).toBe('w'); expect(w?.h).toHaveLength(22); expect(JSON.stringify(w)).not.toContain('611111111');
+    const e = await leer(await firmarFiesta(U, '2027-01-16')); expect(e?.c).toBe('e'); expect(e?.h).toBeUndefined();
+  });
   it('sin fecha de verdad no se firma', async () => {
     for (const f of ['', 'Por confirmar', '2027-02-30', '16/01/2027']) { expect(fechaValida(f)).toBe(false); expect(await firmarFiesta(U, f)).toBeNull(); }
     expect(await firmarFiesta('no-es-uuid', '2027-01-16')).toBeNull();

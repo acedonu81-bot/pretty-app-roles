@@ -1,17 +1,17 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { accesoVale } from '../_shared/accesoParticular.ts';
+import { normalizarTelefono } from '../_shared/whatsapp.ts';
 import { esPremium } from '../_shared/repartoCercania.ts';
 import { entrar, type EnCola } from '../_shared/repartoEntrar.ts';
 import {
-  CONFIRMADOS, MOTIVOS_NINGUNO, condiciones, estadoAcuerdo, estadoFiesta, euros, leerFiesta, leerPeticion, mismoServicio,
+  CONFIRMADOS, MOTIVOS_NINGUNO, condiciones, estadoAcuerdo, estadoFiesta, euros, fiestaVale, leerFiesta, leerPeticion, mismoServicio,
   preciosEnTexto, textoAjuste, textoDuda, tocaAvisarSinConfirmar, ultimoMensaje, type DatosFiesta, type Mensaje,
 } from '../_shared/tuFiesta.ts';
 
 // Página xpeak.es/mi-fiesta (30 dic 2026): el cliente llega desde el WhatsApp o el correo con un
 // enlace firmado, sin entrar en su cuenta. Todo va por POST:
 //   { t, accion: 'ver' }                         → propuestas y en qué punto está cada una
-//   { t, accion: 'quiero', id, precio }          → acepta: escribe el acuerdo en el chat del profesional
+//   { t, accion: 'quiero', id, precio, otraFecha?, otraCiudad? } → acepta: escribe el acuerdo en el chat del profesional
 //   { t, accion: 'duda', id, opciones, texto }   → pregunta en el chat
 //   { t, accion: 'ajuste', id, opciones, tope }  → pide otro precio en el chat
 //   { t, accion: 'ninguno', motivos }            → aparta a los vistos y mete a los siguientes
@@ -31,9 +31,9 @@ interface Fila {
   professional_name: string | null; professional_role: string | null; precio_orientativo: number | null;
   precio_total: boolean; precio_horas: number | null; incluye: string[] | null; professional_note: string | null;
   agreed_price: number | null; disponible_at: string | null; relevada_at: string | null; descartada_at: string | null;
-  quiero_at: string | null; escaparate: boolean;
+  quiero_at: string | null; escaparate: boolean; fecha_pedida: string | null;
 }
-const CAMPOS = 'id, created_by, created_at, status, event_date, event_location, event_description, requester_name, professional_user_id, professional_name, professional_role, precio_orientativo, precio_total, precio_horas, incluye, professional_note, agreed_price, disponible_at, relevada_at, descartada_at, quiero_at, escaparate';
+const CAMPOS = 'id, created_by, created_at, status, event_date, event_location, event_description, requester_name, professional_user_id, professional_name, professional_role, precio_orientativo, precio_total, precio_horas, incluye, professional_note, agreed_price, disponible_at, relevada_at, descartada_at, quiero_at, escaparate, fecha_pedida';
 const FOTO = /^https:\/\/[^\s"'<>]+$/;
 const ES_VIDEO = /\.(mp4|mov|webm|m4v|avi)(\?|$)/i;
 
@@ -52,8 +52,8 @@ serve(async (req) => {
     const admin = createClient(url, key);
     const { data: sw } = await admin.from('interruptores').select('activo').eq('clave', 'tu_fiesta').maybeSingle();
     if (sw?.activo !== true) return json({ ok: false, motivo: 'apagado' });
-    // Si la cuenta cambió de correo, los enlaces anteriores dejan de valer (igual que en /responder).
-    if (!await accesoVale(admin, { u: d.u, iat: d.iat, c: 'e' }, () => null)) return json({ ok: false, motivo: 'invalido' });
+    // Si la cuenta cambió de correo, o el enlace fue a un teléfono que ya no es el suyo, no abre.
+    if (!await fiestaVale(admin, d, normalizarTelefono)) return json({ ok: false, motivo: 'invalido' });
 
     const x = { admin, url, key, d };
     switch (cuerpo.accion) {
@@ -87,7 +87,7 @@ async function medir(admin: any, u: string, que: string, detalle = ''): Promise<
 
 async function leerFilas({ admin, d }: Ctx): Promise<Fila[]> {
   const { data, error } = await admin.from('flash_bookings').select(CAMPOS)
-    .eq('created_by', d.u).eq('source', 'particular').eq('event_date', d.f).order('created_at');
+    .eq('created_by', d.u).eq('source', 'particular').or(`event_date.eq.${d.f},fecha_pedida.eq.${d.f}`).order('created_at');
   if (error) throw new Error(`flash_bookings: ${error.message}`);
   return (data ?? []) as Fila[];
 }
@@ -116,13 +116,17 @@ async function leerMensajes({ admin, d }: Ctx, filas: Fila[]): Promise<Map<strin
   return porPro;
 }
 
+const otraCiudad = (c: string, f: Fila) => c.trim().toLowerCase() !== (f.event_location ?? '').trim().toLowerCase();
+
 async function ver(x: Ctx, repetir = true): Promise<Record<string, unknown>> {
   const { admin, d } = x;
   const filas = await leerFilas(x);
   // Una por profesional: si hubiera dos, la que esté más adelantada.
   const peso = (f: Fila) => (CONFIRMADOS.includes(f.status) ? 2 : f.status === 'disponible' ? 1 : 0);
   const activas = [...new Map([...filas].sort((a, b) => peso(a) - peso(b)).filter(f => peso(f) && f.professional_user_id).map(f => [f.professional_user_id!, f])).values()];
-  const base = filas.find(f => leerPeticion(f.event_description).horario) ?? filas[0];
+  // Lo que pidió: mejor de una fila que no haya cambiado de día al acordarlo.
+  const suyas = filas.filter(f => f.event_date === d.f);
+  const base = suyas.find(f => leerPeticion(f.event_description).horario) ?? suyas[0] ?? filas[0];
   const p = leerPeticion(base?.event_description);
   const estado = estadoFiesta(filas);
   const { data: pref } = await admin.from('alert_preferences').select('whatsapp_activo, whatsapp_phone').eq('user_id', d.u).maybeSingle();
@@ -181,8 +185,9 @@ async function ver(x: Ctx, repetir = true): Promise<Record<string, unknown>> {
       incluye: f.incluye ?? [], nota: f.professional_note ?? '',
       situacion,
       // El profesional propone otro día u otro sitio: el cliente tiene que verlo antes de aceptar.
-      otraFecha: situacion === 'propone' && a.condiciones && a.condiciones.fecha !== d.f ? a.condiciones.fecha : null,
-      otraCiudad: situacion === 'propone' && a.condiciones && a.condiciones.ciudad.toLowerCase() !== (f.event_location ?? '').trim().toLowerCase() ? a.condiciones.ciudad : null,
+      // Ya confirmado, lo que vale es lo acordado.
+      otraFecha: hecho ? (f.event_date !== d.f ? f.event_date : null) : situacion === 'propone' && a.condiciones && a.condiciones.fecha !== d.f ? a.condiciones.fecha : null,
+      otraCiudad: hecho ? (otraCiudad(f.event_location ?? '', base) ? f.event_location : null) : situacion === 'propone' && a.condiciones && otraCiudad(a.condiciones.ciudad, f) ? a.condiciones.ciudad : null,
       tarda: situacion === 'elegido' && !!a.desde && tocaAvisarSinConfirmar(a.desde, d.f),
       mensaje: ultimo,
       otrosPrecios: ultimo?.de === 'pro' && precio && situacion !== 'confirmado' ? preciosEnTexto(ultimo.texto, precio) : [],
@@ -221,6 +226,7 @@ async function quiero(x: Ctx, c: any): Promise<Record<string, unknown>> {
   // incluidos), siempre que el cliente las haya visto.
   let cond = a.estado === 'propone' && a.condiciones?.precio === precio ? a.condiciones.cruda : null;
   if (cond && a.condiciones!.fecha !== d.f && c.otraFecha !== a.condiciones!.fecha) return { ...(await ver(x)), aviso: 'cambio_fecha' };
+  if (cond && otraCiudad(a.condiciones!.ciudad, f) && c.otraCiudad !== a.condiciones!.ciudad) return { ...(await ver(x)), aviso: 'cambio_ciudad' };
   cond ??= a.estado === 'elegido' && a.condiciones?.precio === precio ? a.condiciones.cruda : null;
   cond ??= condiciones({ fecha: d.f, ciudad: f.event_location, precio, evento: leerPeticion(f.event_description).tipo });
   if (!cond) return { ...(await ver(x)), aviso: 'no_disponible' };

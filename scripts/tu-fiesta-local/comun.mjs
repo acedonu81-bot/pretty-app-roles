@@ -12,9 +12,9 @@ export const id = () => crypto.randomUUID();
 const b64 = o => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
 const jwt = sub => { const c = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ role: 'authenticated', sub, exp: 4102444800 })}`; return `${c}.${crypto.createHmac('sha256', K.SECRETO).update(c).digest('base64url')}`; };
 /** La misma firma que _shared/tuFiesta.ts, con la clave local. */
-export const firmar = (u, f, iat = Date.now()) => {
+export const firmar = (u, f, iat = Date.now(), canal = { c: 'e' }) => {
   const clave = crypto.createHmac('sha256', K.SERVICIO).update('xpeak-tu-fiesta-v1').digest();
-  const datos = Buffer.from(JSON.stringify({ u, f, iat }));
+  const datos = Buffer.from(JSON.stringify({ u, f, iat, ...canal }));
   return `${b64(datos.toString())}.${crypto.createHmac('sha256', clave).update(datos).digest('base64url')}`;
 };
 export const dia = n => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);

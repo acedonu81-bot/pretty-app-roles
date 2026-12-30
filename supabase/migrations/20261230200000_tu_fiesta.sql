@@ -9,7 +9,8 @@ ALTER TABLE public.flash_bookings
   ADD COLUMN IF NOT EXISTS incluye text[],
   ADD COLUMN IF NOT EXISTS quiero_at timestamptz,
   ADD COLUMN IF NOT EXISTS quiero_aviso_at timestamptz,
-  ADD COLUMN IF NOT EXISTS descartada_at timestamptz;
+  ADD COLUMN IF NOT EXISTS descartada_at timestamptz,
+  ADD COLUMN IF NOT EXISTS fecha_pedida text;
 ALTER TABLE public.flash_bookings DROP CONSTRAINT IF EXISTS flash_bookings_precio_horas_chk;
 ALTER TABLE public.flash_bookings ADD CONSTRAINT flash_bookings_precio_horas_chk
   CHECK (precio_horas IS NULL OR (precio_horas >= 0.5 AND precio_horas <= 24));
@@ -17,6 +18,18 @@ ALTER TABLE public.flash_bookings DROP CONSTRAINT IF EXISTS flash_bookings_inclu
 ALTER TABLE public.flash_bookings ADD CONSTRAINT flash_bookings_incluye_chk
   CHECK (incluye IS NULL OR incluye <@ ARRAY['sonido', 'luces']::text[]);
 COMMENT ON COLUMN public.flash_bookings.precio_total IS 'true: precio_orientativo es el total; false: es un «desde»';
+
+-- Si acuerdan otro día, la reserva cambia de fecha: sin esto se salía de la página de su fiesta.
+CREATE OR REPLACE FUNCTION public.flash_bookings_fecha_pedida()
+RETURNS trigger LANGUAGE plpgsql SET search_path TO '' AS $$
+BEGIN
+  NEW.fecha_pedida := COALESCE(OLD.fecha_pedida, OLD.event_date);
+  RETURN NEW;
+END $$;
+DROP TRIGGER IF EXISTS trg_flash_bookings_fecha_pedida ON public.flash_bookings;
+CREATE TRIGGER trg_flash_bookings_fecha_pedida BEFORE UPDATE OF event_date ON public.flash_bookings
+  FOR EACH ROW WHEN (NEW.source = 'particular' AND NEW.event_date IS DISTINCT FROM OLD.event_date)
+  EXECUTE FUNCTION public.flash_bookings_fecha_pedida();
 
 GRANT SELECT (precio_total, precio_horas, incluye, quiero_at) ON public.flash_bookings TO authenticated;
 GRANT UPDATE (precio_total, precio_horas, incluye) ON public.flash_bookings TO authenticated;
@@ -143,9 +156,15 @@ BEGIN
     RAISE EXCEPTION 'condiciones no válidas';
   END IF;
   IF EXISTS (SELECT 1 FROM flash_bookings o WHERE o.created_by = p_cliente AND o.source = 'particular' AND o.id <> b.id
-       AND o.event_date = b.event_date AND o.status IN ('confirmed', 'accepted', 'completed', 'closed')
+       AND COALESCE(o.fecha_pedida, o.event_date) = COALESCE(b.fecha_pedida, b.event_date) AND o.status IN ('confirmed', 'accepted', 'completed', 'closed')
        AND mismo_servicio(o.event_description, o.professional_role, b.event_description, b.professional_role)) THEN
     RETURN jsonb_build_object('estado', 'cubierta');
+  END IF;
+
+  -- Cada elección avisa por correo y móvil: cambiar de uno a otro sin parar los llenaría de avisos.
+  IF (SELECT count(*) FROM messages WHERE sender_id = p_cliente AND content LIKE '[[acuerdo:aceptado|%'
+       AND created_at > now() - interval '1 hour') >= 8 THEN
+    RETURN jsonb_build_object('estado', 'limite');
   END IF;
 
   v_otra := tu_fiesta_retirar_otros(p_cliente, b.event_date, b.event_description, b.professional_role, b.professional_user_id);
@@ -215,6 +234,11 @@ BEGIN
   FOR b IN SELECT DISTINCT ON (servicio_solicitud(event_description), professional_role) event_description, professional_role
     FROM flash_bookings WHERE created_by = p_cliente AND source = 'particular' AND event_date = p_fecha AND status = 'disponible'
   LOOP
+    IF EXISTS (SELECT 1 FROM flash_bookings o WHERE o.created_by = p_cliente AND o.source = 'particular' AND o.fecha_pedida = p_fecha
+         AND o.status IN ('confirmed', 'accepted', 'completed', 'closed')
+         AND mismo_servicio(o.event_description, o.professional_role, b.event_description, b.professional_role)) THEN
+      RETURN jsonb_build_object('estado', 'cubierta');
+    END IF;
     v_otra := tu_fiesta_retirar_otros(p_cliente, p_fecha, b.event_description, b.professional_role, NULL);
     IF v_otra IS NOT NULL THEN RETURN jsonb_build_object('estado', 'cubierta'); END IF;
   END LOOP;

@@ -172,7 +172,7 @@ async function avisarPorWhatsApp(admin: any, filas: Fila[], convDe: Map<string, 
     user_id: u,
     nombre: (filas[0].requester_name ?? '').trim() || 'Hola',
     resumen: resumenOfertas(ofertas.map(f => nombres.get(f.professional_user_id!) ?? (f.professional_name ?? 'Un profesional').trim())),
-    url: async tel => await enlaceFiesta(admin, u, { fecha: filas[0].event_date })
+    url: async tel => await enlaceFiesta(admin, u, { fecha: filas[0].event_date, tel: { numero: tel, normalizar: normalizarTelefono } })
       ?? await enlaceWhatsApp(admin, u, '/dashboard?view=messages', tel, normalizarTelefono),
     desde,
   }, () => escribirOfertasEnChat(admin, u, ofertas, convDe));
