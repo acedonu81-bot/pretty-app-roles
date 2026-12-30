@@ -1,73 +1,39 @@
-// «Con un solo evento pagas todo el año» (30 dic 2026). Los 52 sábados del año: uno paga XPEAK y
-// los otros 51 no. La barra deja poner lo que cobra cada uno. Ver src/lib/unEvento.ts.
-import { useEffect, useRef, useState } from 'react';
-import { NOCHE, teSobran } from '@/lib/unEvento';
+// Lo que cobra un DJ en una noche frente a lo que cuesta XPEAK un año, en los dos planes
+// (30 dic 2026, opción B elegida por Daniel). Solo tres números. Ver src/lib/unEvento.ts.
+import { NOCHE } from '@/lib/unEvento';
 import { PRECIOS_ANUALES } from '@/lib/subscriptions';
 
-export const EVENTO_MINIMO = 160;
-const EVENTO_MAXIMO = 1000;
-const TINTA = '#17120A';
-const EL_QUE_PAGA = 21; // cualquiera; en medio se ve mejor
 const euros = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) + ' €';
+const PLANES = [
+  { nombre: 'Profesional', precio: PRECIOS_ANUALES.starter, fondo: '#FFF3C4' },
+  { nombre: 'Premium', precio: PRECIOS_ANUALES.business, fondo: '#FFD84D' },
+];
 
-// Barra gorda y mando grande: la del navegador casi no se veía sobre el amarillo.
-const BARRA = `
-.un-evento-barra{-webkit-appearance:none;appearance:none;background:transparent}
-.un-evento-barra::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:#FFFDF7;border:2px solid ${TINTA}}
-.un-evento-barra::-moz-range-track{height:8px;border-radius:99px;background:#FFFDF7;border:2px solid ${TINTA}}
-.un-evento-barra::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:#E0391B;border:3px solid ${TINTA}}
-.un-evento-barra::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#E0391B;border:3px solid ${TINTA}}
-.un-evento-barra:focus-visible{outline:3px solid ${TINTA};outline-offset:2px;border-radius:12px}`;
-
-const UnEvento = ({ className = '' }: { className?: string }) => {
-  const [cobras, setCobras] = useState(NOCHE.total);
-  const [visto, setVisto] = useState(false);
-  const ref = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (!ref.current || typeof IntersectionObserver === 'undefined') { setVisto(true); return; }
-    const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVisto(true); o.disconnect(); } }, { threshold: 0.3 });
-    o.observe(ref.current);
-    return () => o.disconnect();
-  }, []);
-
-  return (
-    <section ref={ref} aria-label="Con un solo evento pagas todo el año" className={`text-left rounded-3xl p-5 sm:p-8 ${className}`}
-      style={{ background: '#FFD84D', color: TINTA, border: `3px solid ${TINTA}`, boxShadow: `8px 8px 0 ${TINTA}` }}>
-      <style>{BARRA}</style>
-      <h3 className="text-[1.75rem] sm:text-4xl font-black leading-[1.05]" style={{ color: TINTA, textWrap: 'balance' }}>Con un solo evento pagas todo el año. <span className="block">Y te sobra.</span></h3>
-      <div className="mt-5 grid md:grid-cols-2 gap-6 md:gap-10">
-        <div>
-          <div aria-hidden className="grid gap-1.5 sm:gap-2" style={{ gridTemplateColumns: 'repeat(13, minmax(0, 1fr))' }}>
-            {Array.from({ length: 52 }, (_, i) => (
-              <span key={i} className="aspect-square rounded-full motion-safe:transition-transform motion-safe:duration-300"
-                style={i === EL_QUE_PAGA
-                  ? { background: '#E0391B', boxShadow: `0 0 0 2px ${TINTA}`, transform: visto ? 'scale(1.25)' : 'scale(0)', transitionDelay: '700ms' }
-                  : { background: '#FFFDF7', transform: visto ? 'none' : 'scale(0)', transitionDelay: `${i * 12}ms` }} />
-            ))}
-          </div>
-          <p className="mt-4 text-base sm:text-lg font-bold leading-snug">
-            Si eres DJ o disco móvil, estos son tus 52 sábados del año. El rojo paga XPEAK. Lo que ganes los otros 51 es para ti.
-          </p>
-        </div>
-        <div>
-          <label htmlFor="cobras" className="flex items-baseline justify-between gap-3">
-            <span className="text-base font-bold">¿Cuánto cobras tú por un evento?</span>
-            <output htmlFor="cobras" className="text-2xl font-black tabular-nums whitespace-nowrap">{euros(cobras)}</output>
-          </label>
-          <input id="cobras" type="range" min={EVENTO_MINIMO} max={EVENTO_MAXIMO} step={10} value={cobras} onChange={e => setCobras(Number(e.target.value))}
-            aria-valuetext={euros(cobras)} className="un-evento-barra mt-1 block w-full h-11 cursor-pointer" />
-          <p aria-live="polite" className="mt-2">
-            <span className="block text-base font-bold">Pagas un año de Profesional y te sobran</span>
-            <span className="block text-5xl sm:text-6xl font-black leading-none tabular-nums whitespace-nowrap tracking-tight mt-1" style={{ fontFamily: "'Inter', sans-serif" }}>{euros(teSobran(cobras, 'starter'))}</span>
-            <span className="block mt-3 text-sm font-semibold">Con Premium, el plan completo, te sobran {euros(teSobran(cobras, 'business'))}.</span>
-          </p>
+const UnEvento = ({ className = '' }: { className?: string }) => (
+  <section aria-label="Con un solo evento pagas todo el año" className={className} style={{ color: '#17120A' }}>
+    <h3 className="text-center text-[2rem] sm:text-5xl font-black leading-[1.08]" style={{ color: '#17120A', textWrap: 'balance' }}>¿Y todavía te lo estás pensando?</h3>
+    <p className="mt-3 text-center text-lg sm:text-xl font-bold">Si eres DJ, con un solo evento pagas todo el año.</p>
+    <div className="mt-6 overflow-hidden rounded-3xl md:grid md:grid-cols-[1.35fr_1fr]">
+      <div className="relative flex min-h-[260px] md:min-h-[400px] flex-col justify-end p-6 md:p-9 text-white">
+        <img src="/images/pexels/roles/dj.jpg" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.45) 55%,rgba(0,0,0,.1))' }} />
+        <p className="relative text-lg md:text-xl font-bold">Lo que cobras en una noche</p>
+        <p className="relative font-black leading-none tracking-tighter whitespace-nowrap text-[5.5rem] md:text-[7.5rem]">{euros(NOCHE.total)}</p>
+      </div>
+      <div className="flex flex-col">
+        <p className="px-5 md:px-7 py-4 text-lg md:text-xl font-bold leading-tight text-white" style={{ background: '#17120A' }}>Lo que cuesta XPEAK un año entero</p>
+        <div className="grid grid-cols-2 md:grid-cols-1 flex-1">
+          {PLANES.map(p => (
+            <div key={p.nombre} className="flex flex-col justify-center px-4 md:px-7 py-6" style={{ background: p.fondo }}>
+              <p className="text-lg md:text-xl font-bold">{p.nombre}</p>
+              <p className="font-black leading-tight tracking-tighter whitespace-nowrap text-[1.8rem] min-[390px]:text-[1.95rem] md:text-6xl">{euros(p.precio)}</p>
+            </div>
+          ))}
         </div>
       </div>
-      <p className="mt-5 text-xs leading-relaxed" style={{ color: '#3d3210' }}>
-        De partida, {NOCHE.horas} horas a {NOCHE.hora} € la hora: más de la mitad de los DJs que ponen su tarifa en XPEAK piden eso o más. Cuentas con el pago anual, IVA incluido: Profesional {euros(PRECIOS_ANUALES.starter)} y Premium {euros(PRECIOS_ANUALES.business)}.
-      </p>
-    </section>
-  );
-};
+    </div>
+    <p className="mt-4 text-center text-xs" style={{ color: '#4b5563' }}>Ejemplo: {NOCHE.horas} horas a {NOCHE.hora} € la hora. Planes con pago anual, IVA incluido.</p>
+  </section>
+);
 
 export default UnEvento;

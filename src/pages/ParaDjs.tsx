@@ -327,10 +327,10 @@ const ParaDjs = () => {
       {/* Precio */}
       <section className="py-12 md:py-16 px-4 mb-12" style={{ background: "url('/images/pexels/1763075.jpg') center/cover" }}>
         <div className="max-w-3xl mx-auto rounded-3xl p-5 md:p-8" style={{ background: '#FFF6DE' }}>
+        <UnEvento className="mb-12 max-w-3xl" />
         <p className="text-xs font-black uppercase tracking-wider" style={{ color: '#8B6A00' }}>Precio claro</p>
         <h2 className="mt-1 text-2xl md:text-4xl font-black leading-tight">Un plan al mes, sin permanencia</h2>
-        <UnEvento className="mt-6 max-w-3xl" />
-        <MesDePrueba className="mt-10 max-w-3xl" onElegir={() => { cta('mes_prueba')(); navigate(href); }} />
+        <MesDePrueba className="mt-6 max-w-3xl" onElegir={() => { cta('mes_prueba')(); navigate(href); }} />
         <div className="mt-8 grid md:grid-cols-2 gap-4 max-w-3xl">
           {(['starter', 'business'] as const).map(id => (
             <div key={id} className="rounded-2xl p-5" style={{ background: id === 'starter' ? '#FFF3C4' : '#FFFDF7', border: '2px solid rgba(212,175,55,0.6)' }}>
