@@ -6,22 +6,22 @@ import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 
 const ARTICLES = [
-  { href: '/blog/cuanto-cuesta-una-comunion-en-espana', tag: 'Presupuesto', title: '¿Cuánto cuesta una comunión en España 2026?', desc: 'Desglose por partidas: catering, DJ, fotógrafo, animación y decoración.' },
-  { href: '/blog/dj-para-comunion-precio', tag: 'Música', title: 'DJ para comunión: precio y qué incluye 2026', desc: 'Precios por horas, DJ vs disco móvil y qué música poner.' },
-  { href: '/blog/fotografo-para-comunion-precio', tag: 'Fotografía', title: 'Fotógrafo para comunión: precio y guía 2026', desc: 'Paquetes, precios por ciudad y checklist antes de contratar.' },
+  { href: '/blog/cuanto-cuesta-una-comunion-en-espana', tag: 'Presupuesto', title: '¿Cuánto cuesta una comunión en España 2027?', desc: 'Desglose por partidas: catering, DJ, fotógrafo, animación y decoración.' },
+  { href: '/blog/dj-para-comunion-precio', tag: 'Música', title: 'DJ para comunión: precio y qué incluye 2027', desc: 'Precios por horas, DJ vs disco móvil y qué música poner.' },
+  { href: '/blog/fotografo-para-comunion-precio', tag: 'Fotografía', title: 'Fotógrafo para comunión: precio y guía 2027', desc: 'Paquetes, precios por ciudad y checklist antes de contratar.' },
   { href: '/blog/disco-movil-para-comuniones', tag: 'Música', title: 'Disco móvil comuniones: precio y qué incluye', desc: 'Paquetes, diferencias con DJ y cómo elegir para tu comunión.' },
-  { href: '/blog/catering-comuniones-precio-persona', tag: 'Catering', title: 'Catering comuniones: precio por persona 2026', desc: 'Precios por formato (aperitivo, banquete, todo incluido) y consejos para ahorrar.' },
-  { href: '/blog/animadores-infantiles-comuniones-cumpleanos', tag: 'Animación', title: 'Animadores infantiles: precios 2026 España', desc: 'Tipos de animación, ratios por edad y qué preguntar antes de contratar.' },
+  { href: '/blog/catering-comuniones-precio-persona', tag: 'Catering', title: 'Catering comuniones: precio por persona 2027', desc: 'Precios por formato (aperitivo, banquete, todo incluido) y consejos para ahorrar.' },
+  { href: '/blog/animadores-infantiles-comuniones-cumpleanos', tag: 'Animación', title: 'Animadores infantiles: precios 2027 España', desc: 'Tipos de animación, ratios por edad y qué preguntar antes de contratar.' },
 ];
 
 const FAQ = [
-  { q: '¿Cuánto cuesta una comunión en España en 2026?', a: `De media, ${COMUNION.media}, según la Asociación Española de Consumidores. El cubierto sale por ${COMUNION.cubierto} de media, entre ${COMUNION.cubiertoRango}, así que lo que más cuenta es cuánta gente invitas.` },
+  { q: '¿Cuánto cuesta una comunión en España en 2027?', a: `De media, ${COMUNION.media}, según la Asociación Española de Consumidores en 2026. El cubierto sale por ${COMUNION.cubierto} de media, entre ${COMUNION.cubiertoRango}, así que lo que más cuenta es cuánta gente invitas.` },
   { q: '¿DJ o disco móvil para una comunión?', a: `Si el restaurante tiene sonido, basta con el DJ. Si no, pide una disco móvil, que trae altavoces y luces. ${soloDjTexto(4)}, y ${discoMovilTexto(4)}.` },
   { q: '¿Qué animación se contrata para una comunión?', a: `Un animador con juegos, un mago o un hinchable. Según Cronoshare, la animación cuesta ${COMUNION.animacion} y un mago ${COMUNION.mago}. Di cuántos niños van y de qué edad: con muchos, pide más de una persona.` },
   { q: '¿Con cuánta antelación organizar una comunión?', a: 'Las comuniones se celebran mayoritariamente en mayo y junio. Empieza a reservar los proveedores principales (finca o restaurante, fotógrafo, catering) con 8-12 meses de antelación. DJ, animadores y decoración pueden reservarse con 3-4 meses.' },
 ];
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Comuniones en España: guía completa de presupuesto y profesionales (2026)', description: 'Organizar una comunión en España: cuesta de media 6.800 €. Precio del cubierto, el DJ, la disco móvil, la animación y el mago, con su fuente.', datePublished: '2026-05-28', dateModified: '2026-12-27', author: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/comuniones-guia-completa' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Comuniones en España: guía completa de presupuesto y profesionales (2027)', description: 'Organizar una comunión en España: cuesta de media 6.800 €. Precio del cubierto, el DJ, la disco móvil, la animación y el mago, con su fuente.', datePublished: '2026-05-28', dateModified: '2026-12-27', author: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/comuniones-guia-completa' };
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Comuniones guía completa', item: 'https://xpeak.es/blog/comuniones-guia-completa' }] };
 
@@ -31,10 +31,10 @@ export default function HubComuniones() {
   return (
     <>
       <Helmet>
-        <title>Comuniones España: guía completa presupuesto 2026 | XPEAK</title>
+        <title>Comuniones España: guía completa presupuesto 2027 | XPEAK</title>
         <meta name="description" content="Organizar una comunión en España: cuesta de media 6.800 €. Precio del cubierto, el DJ, la disco móvil, la animación y el mago, con su fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/comuniones-guia-completa" />
-        <meta property="og:title" content="Comuniones España: guía completa presupuesto 2026 | XPEAK" />
+        <meta property="og:title" content="Comuniones España: guía completa presupuesto 2027 | XPEAK" />
         <meta property="og:description" content="Organizar una comunión en España: cuesta de media 6.800 €. Precio del cubierto, el DJ, la disco móvil, la animación y el mago, con su fuente." />
         <meta property="og:url" content="https://xpeak.es/blog/comuniones-guia-completa" />
         <meta property="og:type" content="article" />
@@ -58,7 +58,7 @@ export default function HubComuniones() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#6D28D9' }}>Comuniones · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Comuniones en España: guía completa de presupuesto y profesionales (2026)</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Comuniones en España: guía completa de presupuesto y profesionales (2027)</h1>
             <p className="text-sm leading-relaxed" style={{ color: '#3d3d4e' }}>Cuánto cuesta, a quién necesitas y cómo no llevarte sorpresas ese día.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
           </div>

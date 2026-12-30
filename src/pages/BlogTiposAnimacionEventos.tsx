@@ -50,7 +50,7 @@ export default function BlogTiposAnimacionEventos() {
   return (
     <>
       <Helmet>
-        <title>Tipos de animación para eventos: cuál elegir (2026) | XPEAK</title>
+        <title>Tipos de animación para eventos: cuál elegir (2027) | XPEAK</title>
         <meta name="description" content="Animación infantil, de circo, mimo o team building: qué tipo de animador encaja mejor según el evento y el público." />
         <link rel="canonical" href="https://xpeak.es/blog/tipos-de-animacion-para-eventos" />
         <meta property="og:title" content="Tipos de animación para eventos | XPEAK Blog" />

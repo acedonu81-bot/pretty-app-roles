@@ -48,7 +48,7 @@ export const HZ_PATH = '/healthy-zone';
 export const HZ_GUIDES: HZGuide[] = [
   {
     slug: '/blog/tardeo-privado-madrid',
-    title: 'Tardeo privado en Madrid: horario, DJ y cuánto cuesta (2026)',
+    title: 'Tardeo privado en Madrid: horario, DJ y cuánto cuesta (2027)',
     desc: 'Cómo montar un tardeo privado en Madrid: qué horario funciona, cuánto cobra un DJ de tarde, qué local buscar y qué música poner para que la gente no se vaya a las ocho.',
     h1: 'Tardeo privado en Madrid: cómo montarlo y cuánto cuesta',
     short: 'Tardeo',
@@ -110,7 +110,7 @@ export const HZ_GUIDES: HZGuide[] = [
   },
   {
     slug: '/blog/afterwork-empresa-madrid',
-    title: 'Afterwork de empresa en Madrid: horario, DJ y cuánto cuesta (2026)',
+    title: 'Afterwork de empresa en Madrid: horario, DJ y cuánto cuesta (2027)',
     desc: 'Cómo organizar un afterwork de empresa en Madrid: a qué hora empezar, qué local elegir, cuánto cuesta un DJ y qué servir para que vaya todo el equipo y no solo los de siempre.',
     h1: 'Afterwork de empresa en Madrid: cómo organizarlo y cuánto cuesta',
     short: 'Afterwork',
@@ -163,7 +163,7 @@ export const HZ_GUIDES: HZGuide[] = [
   },
   {
     slug: '/blog/eventos-sin-alcohol',
-    title: 'Eventos sin alcohol: cómo organizarlos y qué servir (2026)',
+    title: 'Eventos sin alcohol: cómo organizarlos y qué servir (2027)',
     desc: 'Cómo organizar un evento sin alcohol, o con poco alcohol, que no sea aburrido: cócteles sin alcohol, bartender, horario, música y qué poner en la invitación.',
     h1: 'Eventos sin alcohol: cómo organizarlos para que no sean aburridos',
     short: 'Sin alcohol',
@@ -222,7 +222,7 @@ export const HZ_GUIDES: HZGuide[] = [
   },
   {
     slug: '/blog/jornada-bienestar-empresa',
-    title: 'Jornada de bienestar para empresas: qué incluir y precios (2026)',
+    title: 'Jornada de bienestar para empresas: qué incluir y precios (2027)',
     desc: 'Cómo organizar una jornada de bienestar o wellness day para el equipo: yoga, pausas activas, masajes, charlas y comida sana. Qué profesionales contratar y precio orientativo.',
     h1: 'Jornada de bienestar para empresas: qué incluir y cuánto cuesta',
     short: 'Bienestar',

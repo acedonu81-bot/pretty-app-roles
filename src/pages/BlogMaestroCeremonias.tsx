@@ -44,7 +44,7 @@ const FAQ = [
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Maestro de Ceremonias para Bodas: precio y guía completa 2026',
+  headline: 'Maestro de Ceremonias para Bodas: precio y guía completa 2027',
   description: 'Cuánto cuesta un maestro de ceremonias para una boda en España. Precios por experiencia y ciudad, funciones, diferencias con animador y cómo contratar.',
   author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
   publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
@@ -60,7 +60,7 @@ const breadcrumb = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Maestro de Ceremonias para Bodas: precio y guía 2026', item: 'https://xpeak.es/blog/maestro-de-ceremonias-boda-precio-guia' },
+    { '@type': 'ListItem', position: 3, name: 'Maestro de Ceremonias para Bodas: precio y guía 2027', item: 'https://xpeak.es/blog/maestro-de-ceremonias-boda-precio-guia' },
   ],
 };
 
@@ -78,18 +78,18 @@ export default function BlogMaestroCeremonias() {
   return (
     <>
       <Helmet>
-        <title>Maestro de ceremonias: precio y guía 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un maestro de ceremonias para una boda en España 2026. Precios reales por experiencia y ciudad, funciones, diferencias con animador y cómo contratar." />
+        <title>Maestro de ceremonias: precio y guía 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cuesta un maestro de ceremonias para una boda en España 2027. Precios reales por experiencia y ciudad, funciones, diferencias con animador y cómo contratar." />
         <meta name="keywords" content="maestro de ceremonias boda precio, cuánto cuesta MC boda España, presentador bodas, contratar maestro ceremonias, MC boda civil" />
         <link rel="canonical" href="https://xpeak.es/blog/maestro-de-ceremonias-boda-precio-guia" />
-        <meta property="og:title" content="Maestro de Ceremonias para Bodas: precio y guía 2026" />
+        <meta property="og:title" content="Maestro de Ceremonias para Bodas: precio y guía 2027" />
         <meta property="og:description" content="Precios reales de MC para bodas en España. Qué hace, cuánto cobra y cómo elegirlo." />
         <meta property="og:url" content="https://xpeak.es/blog/maestro-de-ceremonias-boda-precio-guia" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maestro de Ceremonias para Bodas: precio y guía 2026" />
+        <meta name="twitter:title" content="Maestro de Ceremonias para Bodas: precio y guía 2027" />
         <meta name="twitter:description" content="Precios reales de MC para bodas en España. Qué hace, cuánto cobra y cómo elegirlo." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
@@ -124,7 +124,7 @@ export default function BlogMaestroCeremonias() {
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#DB2777' }}>Blog · Guía de precios</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            Maestro de Ceremonias para Bodas: precio y guía completa 2026
+            Maestro de Ceremonias para Bodas: precio y guía completa 2027
           </h1>
           <p className="text-sm mb-8" style={{ color: '#555' }}>
             XPEAK · 16 de mayo de 2026 · 6 min de lectura
@@ -275,10 +275,10 @@ export default function BlogMaestroCeremonias() {
             <h2 className="text-lg font-black mb-5" style={{ color: '#111' }}>Artículos relacionados</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
-                { href: '/blog/profesionales-bodas', tag: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026', desc: 'DJ, fotógrafo, catering y más. Todo lo que necesitas para tu boda.' },
-                { href: '/blog/musica-en-vivo-para-bodas', tag: 'Bodas', title: 'Música en vivo para bodas: grupos y precios 2026', desc: 'Solistas, bandas, jazz y cuartetos. Cuánto cuesta cada formato.' },
-                { href: '/blog/cuanto-cobra-un-dj-en-espana', tag: 'DJ', title: '¿Cuánto cobra un DJ en España? Tarifas 2026', desc: 'Precio real de un DJ para boda, festival o evento corporativo.' },
-                { href: '/blog/cuanto-cuesta-una-boda-en-espana', tag: 'Bodas', title: '¿Cuánto cuesta una boda en España en 2026?', desc: 'Presupuesto completo por partida: catering, música, fotos y más.' },
+                { href: '/blog/profesionales-bodas', tag: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027', desc: 'DJ, fotógrafo, catering y más. Todo lo que necesitas para tu boda.' },
+                { href: '/blog/musica-en-vivo-para-bodas', tag: 'Bodas', title: 'Música en vivo para bodas: grupos y precios 2027', desc: 'Solistas, bandas, jazz y cuartetos. Cuánto cuesta cada formato.' },
+                { href: '/blog/cuanto-cobra-un-dj-en-espana', tag: 'DJ', title: '¿Cuánto cobra un DJ en España? Tarifas 2027', desc: 'Precio real de un DJ para boda, festival o evento corporativo.' },
+                { href: '/blog/cuanto-cuesta-una-boda-en-espana', tag: 'Bodas', title: '¿Cuánto cuesta una boda en España en 2027?', desc: 'Presupuesto completo por partida: catering, música, fotos y más.' },
               ].map(p => (
                 <a key={p.href} href={p.href}
                   className="block p-5 rounded-2xl transition-all hover:scale-[1.02]"

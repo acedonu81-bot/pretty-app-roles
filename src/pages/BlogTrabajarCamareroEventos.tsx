@@ -7,7 +7,7 @@ import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo trabajar de camarero en eventos en España: guía completa 2026', description: 'Guía para trabajar de camarero en bodas, comuniones y eventos en España. Requisitos, cuánto cobras, cómo buscar trabajo y plataformas donde encontrar bolos.', datePublished: '2026-06-02', dateModified: '2026-09-04', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/como-trabajar-de-camarero-eventos' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo trabajar de camarero en eventos en España: guía completa 2027', description: 'Guía para trabajar de camarero en bodas, comuniones y eventos en España. Requisitos, cuánto cobras, cómo buscar trabajo y plataformas donde encontrar bolos.', datePublished: '2026-06-02', dateModified: '2026-09-04', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/como-trabajar-de-camarero-eventos' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos por día?', acceptedAnswer: { '@type': 'Answer', text: 'Un camarero de eventos cobra entre 80€ y 180€ por jornada (8-10h), dependiendo de la experiencia, ciudad y tipo de evento. En Madrid y Barcelona los precios son más altos. Una boda de 150 personas puede pagarte 100-150€. Si trabajas 10-15 fines de semana al mes en temporada alta puedes superar los 1.500€ mensuales.' } },
   { '@type': 'Question', name: '¿Qué documentación necesito para trabajar de camarero en eventos?', acceptedAnswer: { '@type': 'Answer', text: 'Si trabajas por cuenta ajena (contratado por empresa de catering): solo necesitas DNI/NIE y número de la seguridad social. Si trabajas por tu cuenta (autónomo): necesitas darte de alta en Hacienda (modelo 037) y en la Seguridad Social. Muchos camareros de eventos trabajan para agencias que les contratan evento a evento con contrato temporal.' } },
@@ -29,10 +29,10 @@ export default function BlogTrabajarCamareroEventos() {
   return (
     <>
       <Helmet>
-        <title>Cómo trabajar de camarero en eventos en España 2026 | XPEAK</title>
+        <title>Cómo trabajar de camarero en eventos en España 2027 | XPEAK</title>
         <meta name="description" content="Guía completa para trabajar de camarero en bodas, comuniones y eventos en España. Requisitos, cuánto cobras, cómo buscar trabajo y plataformas donde registrarte." />
         <link rel="canonical" href="https://xpeak.es/blog/como-trabajar-de-camarero-eventos" />
-        <meta property="og:title" content="Cómo trabajar de camarero en eventos en España 2026 | XPEAK" />
+        <meta property="og:title" content="Cómo trabajar de camarero en eventos en España 2027 | XPEAK" />
         <meta property="og:description" content="Guía práctica para camareros de eventos. Requisitos, cuánto cobrar y cómo encontrar trabajo en bodas y comuniones." />
         <meta property="og:url" content="https://xpeak.es/blog/como-trabajar-de-camarero-eventos" />
         <meta property="og:type" content="article" />
@@ -59,7 +59,7 @@ export default function BlogTrabajarCamareroEventos() {
 
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Para Camareros · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo trabajar de camarero en eventos en España: guía completa 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo trabajar de camarero en eventos en España: guía completa 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El camarero de eventos es uno de los perfiles más demandados en temporada de bodas. Puedes ganar entre 80€ y 180€ por jornada, sin horario fijo, eligiendo los fines de semana que trabajas. Esta guía te explica cómo empezar y cómo maximizar tus ingresos.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>4 septiembre 2026</time>
           </div>
@@ -81,7 +81,7 @@ export default function BlogTrabajarCamareroEventos() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Tarifas orientativas España 2026. En Madrid y Barcelona un 20-30% más. Jornada = 8-10 horas.</p>
+              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Tarifas orientativas para España. En Madrid y Barcelona un 20-30% más. Jornada = 8-10 horas.</p>
             </section>
 
             <BlogInlineCTA role="staff" articlePath="/blog/como-trabajar-de-camarero-eventos" />
@@ -117,9 +117,9 @@ export default function BlogTrabajarCamareroEventos() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
-                  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', cat: 'Staff', title: 'Cuánto cobra un camarero de eventos 2026' },
-                  { href: '/blog/trabajo-de-dj-en-espana', cat: 'Para DJs', title: 'Cómo conseguir bolos como DJ 2026' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
+                  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', cat: 'Staff', title: 'Cuánto cobra un camarero de eventos 2027' },
+                  { href: '/blog/trabajo-de-dj-en-espana', cat: 'Para DJs', title: 'Cómo conseguir bolos como DJ 2027' },
                   { href: '/blog/cuantos-camareros-necesito-para-mi-boda', cat: 'Bodas', title: 'Cuántos camareros necesito para mi boda' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>

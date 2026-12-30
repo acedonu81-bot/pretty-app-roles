@@ -9,7 +9,7 @@ import BlogScrollCTA from '@/components/BlogScrollCTA';
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Cómo comparar presupuestos de proveedores de eventos sin perder días (2026)',
+  headline: 'Cómo comparar presupuestos de proveedores de eventos sin perder días (2027)',
   description: 'Método práctico para comparar presupuestos de DJ, catering, fotógrafo y staff sin perder tiempo en llamadas y correos cruzados.',
   datePublished: '2026-07-16',
   dateModified: '2026-10-26',
@@ -44,7 +44,7 @@ export default function BlogComoCompararPresupuestosEventos() {
   return (
     <>
       <Helmet>
-        <title>Cómo comparar presupuestos de proveedores de eventos (2026) | XPEAK</title>
+        <title>Cómo comparar presupuestos de proveedores de eventos (2027) | XPEAK</title>
         <meta name="description" content="Método práctico para comparar presupuestos de DJ, catering, fotógrafo y staff sin perder días en llamadas y correos cruzados." />
         <link rel="canonical" href="https://xpeak.es/blog/comparar-presupuestos-proveedores-eventos" />
         <meta property="og:title" content="Cómo comparar presupuestos de proveedores de eventos | XPEAK Blog" />

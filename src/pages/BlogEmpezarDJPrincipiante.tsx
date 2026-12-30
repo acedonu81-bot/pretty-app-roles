@@ -3,7 +3,7 @@ import BlogGuiaTrabajar, { type GuiaTrabajar } from '@/components/BlogGuiaTrabaj
 
 const g: GuiaTrabajar = {
   path: '/blog/como-empezar-dj-eventos-principiante',
-  titulo: 'DJ principiante: cómo empezar en eventos y cuánto cobrar (2026)',
+  titulo: 'DJ principiante: cómo empezar en eventos y cuánto cobrar (2027)',
   h1: 'Cómo empezar a pinchar en eventos y cuánto cobrar siendo DJ principiante',
   metaDesc: 'Guía para el DJ que empieza: cuánto cobran por hora los DJs de XPEAK, qué equipo hace falta, cómo conseguir los primeros eventos y qué papeles necesitas para facturar.',
   ogDesc: 'Cuánto cobran por hora los DJs de XPEAK, qué equipo hace falta y cómo conseguir tus primeros eventos en bodas, cumpleaños y fiestas privadas.',
@@ -56,7 +56,7 @@ const g: GuiaTrabajar = {
     { q: '¿Cómo consigo mis primeros eventos como DJ?', a: 'Empieza por tu entorno (cumpleaños, fiestas de empresa, bares de tu zona), graba una sesión que puedas enseñar y crea tu perfil en plataformas donde los organizadores buscan DJ por ciudad, como XPEAK.' },
   ],
   relacionados: [
-    { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España 2026' },
+    { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España 2027' },
     { href: '/blog/trabajo-de-dj-en-espana', cat: 'Para DJs', title: 'Cómo conseguir bolos como DJ' },
     { href: '/blog/cuanto-cobra-un-dj-en-espana#calculadora', cat: 'DJ', title: 'Calculadora de tarifa DJ' },
     { href: '/blog/contrato-dj-que-debe-incluir', cat: 'DJ', title: 'Contrato DJ: qué debe incluir' },

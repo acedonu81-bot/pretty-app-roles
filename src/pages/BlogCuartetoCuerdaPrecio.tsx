@@ -9,7 +9,7 @@ import BlogScrollCTA from '@/components/BlogScrollCTA';
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Cuánto cuesta contratar un cuarteto de cuerda para boda en España 2026',
+  headline: 'Cuánto cuesta contratar un cuarteto de cuerda para boda en España 2027',
   description: 'Precios reales de cuartetos de cuerda para bodas en España. Solo ceremonia, ceremonia y cóctel o evento completo. Cuándo reservarlo y alternativas.',
   datePublished: '2026-06-14',
   dateModified: '2026-10-26',
@@ -69,10 +69,10 @@ export default function BlogCuartetoCuerdaPrecio() {
   return (
     <>
       <Helmet>
-        <title>Cuarteto de cuerda para boda: precios 2026 España | XPEAK</title>
+        <title>Cuarteto de cuerda para boda: precios 2027 España | XPEAK</title>
         <meta name="description" content="Cuánto cuesta contratar un cuarteto de cuerda para boda en España. Precios por duración, cuándo reservarlo y alternativas como dúo o trío." />
         <link rel="canonical" href="https://xpeak.es/blog/cuarteto-cuerda-boda-precio" />
-        <meta property="og:title" content="Cuarteto de cuerda para boda: precios 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Cuarteto de cuerda para boda: precios 2027 | XPEAK Blog" />
         <meta property="og:description" content="Precios reales de cuartetos de cuerda para bodas en España. Solo ceremonia, ceremonia y cóctel o evento completo." />
         <meta property="og:url" content="https://xpeak.es/blog/cuarteto-cuerda-boda-precio" />
         <meta property="og:type" content="article" />
@@ -96,7 +96,7 @@ export default function BlogCuartetoCuerdaPrecio() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Música · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cuánto cuesta contratar un cuarteto de cuerda para boda en España (2026)</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cuánto cuesta contratar un cuarteto de cuerda para boda en España (2027)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El cuarteto de cuerda es uno de los elementos que más elevan el nivel de una boda. Precios reales por formato, cuándo reservarlo y qué alternativas existen si el presupuesto es ajustado.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
           </div>
@@ -137,7 +137,7 @@ export default function BlogCuartetoCuerdaPrecio() {
                   </tbody>
                 </table>
               </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos para España 2026. Pueden variar según ciudad, grupo y desplazamiento.</p>
+              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos para España. Pueden variar según ciudad, grupo y desplazamiento.</p>
             </section>
 
             <section>

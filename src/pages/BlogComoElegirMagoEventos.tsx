@@ -50,7 +50,7 @@ export default function BlogComoElegirMagoEventos() {
   return (
     <>
       <Helmet>
-        <title>Cómo elegir mago para tu evento (2026) | XPEAK</title>
+        <title>Cómo elegir mago para tu evento (2027) | XPEAK</title>
         <meta name="description" content="Guía para elegir mago de eventos: diferencias entre magia de cerca, de escenario e infantil, y qué preguntar antes de contratar." />
         <link rel="canonical" href="https://xpeak.es/blog/como-elegir-mago-para-tu-evento" />
         <meta property="og:title" content="Cómo elegir mago para tu evento | XPEAK Blog" />

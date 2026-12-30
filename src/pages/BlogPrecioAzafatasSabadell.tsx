@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Sabadell: guía 2026', description: 'Cuánto cobran las azafatas para eventos corporativos y ferias en Sabadell. Precios 2026 con su fuente.', datePublished: '2026-05-31', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-sabadell' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Sabadell: guía 2027', description: 'Cuánto cobran las azafatas para eventos corporativos y ferias en Sabadell. Precios con su fuente y su fecha.', datePublished: '2026-05-31', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-sabadell' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Sabadell?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Sabadell') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Sabadell?', acceptedAnswer: { '@type': 'Answer', text: 'La Fira Sabadell y los espacios de convenciones del centro concentran actos institucionales y ferias comerciales. La herencia textil e industrial de la ciudad también genera eventos corporativos boutique en naves reconvertidas y sedes de empresas familiares con larga trayectoria.' } },
@@ -24,10 +24,10 @@ export default function BlogPrecioAzafatasSabadell() {
   return (
     <>
       <Helmet>
-        <title>Precio azafatas para eventos en Sabadell 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos corporativos y ferias en Sabadell. Precios 2026 con su fuente." />
+        <title>Precio azafatas para eventos en Sabadell 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cobran las azafatas para eventos corporativos y ferias en Sabadell. Precios con su fuente y su fecha." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-sabadell" />
-        <meta property="og:title" content="Precio azafatas eventos Sabadell 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Precio azafatas eventos Sabadell 2027 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para eventos corporativos en Sabadell." />
         <meta property="og:url" content="https://xpeak.es/blog/precio-azafatas-sabadell" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -45,7 +45,7 @@ export default function BlogPrecioAzafatasSabadell() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Sabadell · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Sabadell: guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Sabadell: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Sabadell mantiene una fuerte tradición empresarial e industrial que genera un flujo constante de eventos corporativos boutique.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -71,9 +71,9 @@ export default function BlogPrecioAzafatasSabadell() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/precio-azafatas-barcelona', cat: 'Área metropolitana', title: 'Precio azafatas para eventos en Barcelona: guía 2026' },
-                  { href: '/blog/precio-azafatas-terrassa', cat: 'Vallès', title: 'Precio azafatas para eventos en Terrassa: guía 2026' },
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
+                  { href: '/blog/precio-azafatas-barcelona', cat: 'Área metropolitana', title: 'Precio azafatas para eventos en Barcelona: guía 2027' },
+                  { href: '/blog/precio-azafatas-terrassa', cat: 'Vallès', title: 'Precio azafatas para eventos en Terrassa: guía 2027' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(5,150,105,0.1)', color: '#059669', border: '1px solid rgba(5,150,105,0.15)' }}>{link.cat}</span>

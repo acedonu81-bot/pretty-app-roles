@@ -26,7 +26,7 @@ export default function BlogCamarerosPrecio() {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Cuánto cobra un camarero de eventos por horas en España (2026)', item: 'https://xpeak.es/blog/cuanto-cobra-un-camarero-de-eventos' },
+    { '@type': 'ListItem', position: 3, name: 'Cuánto cobra un camarero de eventos por horas en España (2027)', item: 'https://xpeak.es/blog/cuanto-cobra-un-camarero-de-eventos' },
   ],
 };
 
@@ -43,28 +43,28 @@ const faqStructured = {
   const articleStructured = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Cuánto cobra un camarero de eventos por horas en España (2026)',
+    headline: 'Cuánto cobra un camarero de eventos por horas en España (2027)',
     datePublished: '2026-04-01',
     dateModified: '2026-10-27',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    description: 'Guía completa de precios de camareros para eventos en España 2026: bodas, empresas, fiestas privadas. Cuánto cobran y cuántos necesitas.',
+    description: 'Guía completa de precios de camareros para eventos en España 2027: bodas, empresas, fiestas privadas. Cuánto cobran y cuántos necesitas.',
   };
 
   return (
     <>
       <Helmet>
-        <title>Cuánto cobra un camarero de eventos 2026 | XPEAK</title>
-        <meta name="description" content="Guía completa de precios de camareros para eventos en España 2026: bodas, empresas y fiestas privadas. Cuánto cobran y cuántos necesitas contratar." />
+        <title>Cuánto cobra un camarero de eventos 2027 | XPEAK</title>
+        <meta name="description" content="Guía completa de precios de camareros para eventos en España 2027: bodas, empresas y fiestas privadas. Cuánto cobran y cuántos necesitas contratar." />
         <link rel="canonical" href="https://xpeak.es/blog/cuanto-cobra-un-camarero-de-eventos" />
-        <meta property="og:title" content="Cuánto cobra un camarero de eventos en España 2026 | XPEAK" />
+        <meta property="og:title" content="Cuánto cobra un camarero de eventos en España 2027 | XPEAK" />
         <meta property="og:type" content="article" />
         <meta property="og:url" content="https://xpeak.es/blog/cuanto-cobra-un-camarero-de-eventos" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Cuánto cobra un camarero de eventos en España 2026" />
-        <meta name="twitter:description" content="Guía completa de precios de camareros para eventos en España 2026: bodas, empresas y fiestas privadas." />
+        <meta name="twitter:title" content="Cuánto cobra un camarero de eventos en España 2027" />
+        <meta name="twitter:description" content="Guía completa de precios de camareros para eventos en España 2027: bodas, empresas y fiestas privadas." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(articleStructured)}</script>
         <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
@@ -92,12 +92,12 @@ const faqStructured = {
           <div className="mb-4">
             <span className="text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded"
               style={{ background: 'rgba(37,99,235,0.08)', color: '#2563EB', border: '1px solid rgba(37,99,235,0.2)' }}>
-              Guía de precios · 2026
+              Guía de precios · 2027
             </span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            Cuánto cobra un camarero de eventos por horas en España (2026)
+            Cuánto cobra un camarero de eventos por horas en España (2027)
           </h1>
           <p className="text-base sm:text-base mb-8 leading-relaxed" style={{ color: '#333' }}>
             Si estás organizando una boda, un evento de empresa o una fiesta privada y necesitas personal de sala, aquí tienes cuánto cuesta y de dónde sale cada cifra.
@@ -227,11 +227,11 @@ const faqStructured = {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
                   { href: '/blog/cuantos-camareros-necesito-para-mi-boda', cat: 'Bodas', title: 'Cuántos camareros necesito para mi boda' },
-                  { href: '/blog/staff-de-discoteca-funciones-y-salario', cat: 'Staff', title: 'Staff de discoteca: funciones y sueldos 2026' },
-                  { href: '/blog/cuanto-cuesta-una-boda-en-espana', cat: 'Bodas', title: 'Cuánto cuesta una boda en España 2026' },
-                  { href: '/blog/contratar-barman-evento-privado', cat: 'Staff', title: 'Barman evento privado: precio 2026' },
+                  { href: '/blog/staff-de-discoteca-funciones-y-salario', cat: 'Staff', title: 'Staff de discoteca: funciones y sueldos 2027' },
+                  { href: '/blog/cuanto-cuesta-una-boda-en-espana', cat: 'Bodas', title: 'Cuánto cuesta una boda en España 2027' },
+                  { href: '/blog/contratar-barman-evento-privado', cat: 'Staff', title: 'Barman evento privado: precio 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(37,99,235,0.1)', color: '#2563EB', border: '1px solid rgba(37,99,235,0.15)' }}>{link.cat}</span>

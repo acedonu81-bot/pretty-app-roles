@@ -880,7 +880,7 @@ con renuncia expresa a cualquier otro fuero que pudiera corresponder.</p>
 
               <div>
                 <label className={lbl} style={lblStyle}>Nombre del evento *</label>
-                <input className={inp} style={inpStyle} placeholder="Opening Summer Party 2026" value={form.nombreEvento} onChange={set('nombreEvento')} />
+                <input className={inp} style={inpStyle} placeholder="Opening Summer Party 2027" value={form.nombreEvento} onChange={set('nombreEvento')} />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>

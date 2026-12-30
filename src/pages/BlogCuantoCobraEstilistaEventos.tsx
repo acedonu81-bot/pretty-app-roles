@@ -8,7 +8,7 @@ import BlogScrollCTA from '@/components/BlogScrollCTA';
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Cuánto cobra un estilista o profesional de vestuario en España (2026)',
+  headline: 'Cuánto cobra un estilista o profesional de vestuario en España (2027)',
   description: 'Precios reales de estilistas para bodas, producciones audiovisuales y personal shopper de eventos en España.',
   datePublished: '2026-07-16',
   dateModified: '2026-07-16',
@@ -50,7 +50,7 @@ export default function BlogCuantoCobraEstilistaEventos() {
   return (
     <>
       <Helmet>
-        <title>Cuánto cobra un estilista de eventos (2026) | XPEAK</title>
+        <title>Cuánto cobra un estilista de eventos (2027) | XPEAK</title>
         <meta name="description" content="Precios reales de estilistas para bodas, producciones audiovisuales y personal shopper de eventos en España." />
         <link rel="canonical" href="https://xpeak.es/blog/cuanto-cobra-un-estilista-de-eventos" />
         <meta property="og:title" content="Cuánto cobra un estilista de eventos | XPEAK Blog" />

@@ -19,7 +19,7 @@ import { trackBlogCtaClick } from '@/lib/blogAnalytics';
 const RUTA = '/blog/precio-azafatas-eventos-espana';
 const URL_ARTICULO = `https://xpeak.es${RUTA}`;
 const FOTO = '/images/blog/azafata/mostrador.jpg';
-const TITULO = 'Precio azafatas para eventos 2026: de 14,50 a 23,75 €/hora | XPEAK';
+const TITULO = 'Precio azafatas para eventos 2027: de 14,50 a 23,75 €/hora | XPEAK';
 const DESC = 'Una azafata de eventos cobra de 14,50 a 23,75 € la hora. Cuánto sale una jornada, qué marca la ley, qué incluye el precio y cómo contratar.';
 
 const FAQ = [
@@ -50,7 +50,7 @@ const INDICE: { id: string; label: string; camino?: Camino }[] = [
 ];
 
 const DATOS = [
-  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en España: guía completa 2026', description: DESC, datePublished: '2026-05-04', dateModified: '2026-12-30',
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en España: guía completa 2027', description: DESC, datePublished: '2026-05-04', dateModified: '2026-12-30',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
     image: `https://xpeak.es${FOTO}`, url: URL_ARTICULO },
@@ -89,7 +89,7 @@ export default function BlogPrecioAzafatas() {
         <title>{TITULO}</title>
         <meta name="description" content={DESC} />
         <link rel="canonical" href={URL_ARTICULO} />
-        <meta property="og:title" content="Precio azafatas eventos España 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Precio azafatas eventos España 2027 | XPEAK Blog" />
         <meta property="og:description" content={DESC} />
         <meta property="og:url" content={URL_ARTICULO} />
         <meta property="og:type" content="article" />
@@ -108,7 +108,7 @@ export default function BlogPrecioAzafatas() {
 
         <header className="grid lg:grid-cols-2" style={{ background: '#FFD84D', color: '#161412' }}>
           <div className="flex flex-col justify-center px-5 sm:px-10 py-10 lg:py-12 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
-            <p className="text-xs font-bold mb-5"><a href="/">XPEAK</a> › <a href="/contratar-azafata">Azafatas</a> › <span>Precios 2026</span></p>
+            <p className="text-xs font-bold mb-5"><a href="/">XPEAK</a> › <a href="/contratar-azafata">Azafatas</a> › <span>Precios 2027</span></p>
             <h1 className="text-3xl sm:text-4xl xl:text-5xl font-black tracking-tight leading-[1.1] mb-5">Precio de azafatas para eventos en España</h1>
             <p className="text-lg sm:text-xl leading-snug mb-6 max-w-xl">La primera cara que ven tus invitados. Cuánto cuesta por hora, qué marca la ley y qué pedir.</p>
             <p className="text-sm font-bold">Por Daniel, fundador de XPEAK · Actualizado el <time dateTime="2026-12-30">30 de diciembre de 2026</time></p>

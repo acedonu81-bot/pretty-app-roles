@@ -10,7 +10,7 @@ import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo organizar una fiesta de empresa: checklist completo y proveedores (2026)', description: 'Checklist para organizar la fiesta de empresa mes a mes, qué formato elegir y cuánto cuestan el menú, el DJ y los camareros, con la fuente.', datePublished: '2026-05-04',
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo organizar una fiesta de empresa: checklist completo y proveedores (2027)', description: 'Checklist para organizar la fiesta de empresa mes a mes, qué formato elegir y cuánto cuestan el menú, el DJ y los camareros, con la fuente.', datePublished: '2026-05-04',
   dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/como-organizar-fiesta-empresa' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta organizar una fiesta de empresa?', acceptedAnswer: { '@type': 'Answer', text: `Lo que más pesa es la cena. En Navidad de 2026, los menús de empresa iban de ${MENU_EMPRESA.madrid} por persona en dos restaurantes de Madrid y de ${MENU_EMPRESA.barcelona} en Barcelona. La música suma poco: solo el DJ, 4 horas salen por ${rangoHoras(4)}, según la tarifa que publican los DJs de XPEAK.` } },
@@ -31,10 +31,10 @@ export default function BlogFiestaEmpresa() {
   return (
     <>
       <Helmet>
-        <title>Fiesta de empresa: cómo organizarla 2026 | XPEAK</title>
+        <title>Fiesta de empresa: cómo organizarla 2027 | XPEAK</title>
         <meta name="description" content="Checklist para organizar la fiesta de empresa mes a mes, qué formato elegir y cuánto cuestan el menú, el DJ y los camareros, con la fuente." />
         <link rel="canonical" href="https://xpeak.es/blog/como-organizar-fiesta-empresa" />
-        <meta property="og:title" content="Organizar fiesta de empresa: checklist 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Organizar fiesta de empresa: checklist 2027 | XPEAK Blog" />
         <meta property="og:description" content="Checklist para organizar la fiesta de empresa mes a mes, qué formato elegir y cuánto cuestan el menú, el DJ y los camareros, con la fuente." />
         <meta property="og:url" content="https://xpeak.es/blog/como-organizar-fiesta-empresa" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -55,7 +55,7 @@ export default function BlogFiestaEmpresa() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#6D28D9' }}>Eventos · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo organizar una fiesta de empresa: checklist completo y proveedores (2026)</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo organizar una fiesta de empresa: checklist completo y proveedores (2027)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Si te ha tocado organizarla a ti, aquí tienes qué hacer cada mes y cuánto cuesta cada cosa.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
           </div>

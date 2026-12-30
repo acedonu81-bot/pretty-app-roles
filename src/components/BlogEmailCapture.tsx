@@ -32,10 +32,10 @@ const COPY = {
     headline: () => 'Descarga la plantilla de contrato',
     sub: 'Formato Word editable con todas las cláusulas legales. Sin registro.',
     cta: 'Descargar plantilla →',
-    badge: 'PDF + Word · Actualizado 2026',
+    badge: 'PDF + Word',
   },
   'guia': {
-    headline: () => 'Guía completa de precios 2026',
+    headline: () => 'Guía completa de precios 2027',
     sub: 'Tarifas reales por ciudad, tipo de evento y horas. Descárgala al instante.',
     cta: 'Recibir guía en mi email →',
     badge: 'Sin spam',

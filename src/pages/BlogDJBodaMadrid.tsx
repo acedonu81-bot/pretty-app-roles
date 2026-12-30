@@ -12,7 +12,7 @@ import BlogTopCTA from '@/components/BlogTopCTA';
 import { DISCO_MOVIL, rangoDiscoMovil } from '@/data/preciosDjFuentes';
 import { TARIFAS_MADRID } from '@/data/tarifasDj';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Madrid: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Madrid. Precios reales, zonas de celebración y cómo elegir el mejor DJ para tu boda en la Comunidad de Madrid.', datePublished: '2026-05-28', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-madrid' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Madrid: precio y cómo contratar en 2027', description: 'Cuánto cuesta un DJ para una boda en Madrid. Precios reales, zonas de celebración y cómo elegir el mejor DJ para tu boda en la Comunidad de Madrid.', datePublished: '2026-05-28', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-madrid' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Madrid?', acceptedAnswer: { '@type': 'Answer', text: `Depende de lo que contrates. Solo el DJ para 6 horas de fiesta sale entre ${6 * TARIFAS_MADRID.p25} y ${6 * TARIFAS_MADRID.p75} €, según las tarifas que publican los DJs de Madrid en XPEAK. Con su equipo, una disco móvil sale por ${rangoDiscoMovil(6)} las 6 horas, según las ${DISCO_MOVIL.n} de toda España que publican precio en XPEAK. La ceremonia, el cóctel y el desplazamiento pueden ir aparte.` } },
   { '@type': 'Question', name: '¿Dónde se celebran más bodas en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más populares para bodas en Madrid son: fincas en la Sierra Norte y Sierra de Guadarrama (Cercedilla, El Escorial, Miraflores), fincas al sur (Aranjuez, Chinchón) y espacios en la ciudad (palacios, hoteles de lujo, azoteas).' } },
@@ -41,10 +41,10 @@ export default function BlogDJBodaMadrid() {
   return (
     <>
       <Helmet>
-        <title>DJ para bodas en Madrid: precio 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una boda en Madrid. Precios reales 2026, zonas de celebración y cómo contratar el mejor DJ en la Comunidad de Madrid." />
+        <title>DJ para bodas en Madrid: precio 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cuesta un DJ para una boda en Madrid. Precios reales, zonas de celebración y cómo contratar el mejor DJ en la Comunidad de Madrid." />
         <link rel="canonical" href="https://xpeak.es/blog/dj-bodas-madrid" />
-        <meta property="og:title" content="DJ para bodas en Madrid: precio 2026 | XPEAK Blog" />
+        <meta property="og:title" content="DJ para bodas en Madrid: precio 2027 | XPEAK Blog" />
         <meta property="og:description" content="Precios reales de DJs de boda en Madrid. Zonas, desplazamiento y cómo elegir el perfil correcto." />
         <meta property="og:url" content="https://xpeak.es/blog/dj-bodas-madrid" />
         <meta property="og:type" content="article" />
@@ -72,7 +72,7 @@ export default function BlogDJBodaMadrid() {
 
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Madrid · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Madrid: precio y cómo contratar en 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Madrid: precio y cómo contratar en 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Lo que más cambia el precio es si contratas solo al DJ o al DJ con su equipo de sonido y luces. Te contamos cuánto cuesta cada cosa.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -83,7 +83,7 @@ export default function BlogDJBodaMadrid() {
 
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Madrid (2026)</h2>
+              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Madrid (2027)</h2>
               <div className="space-y-2">
                 {PRECIOS.map((row, i) => (
                   <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
@@ -140,11 +140,11 @@ export default function BlogDJBodaMadrid() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2026' },
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa 2026' },
-                  { href: '/blog/musica-para-bodas-guia', cat: 'Bodas', title: 'Música para bodas: DJ, banda o playlist 2026' },
-                  { href: '/blog/contrato-dj-que-debe-incluir', cat: 'Guía', title: 'Contrato DJ: qué debe incluir 2026' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026' },
+                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
+                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa 2027' },
+                  { href: '/blog/musica-para-bodas-guia', cat: 'Bodas', title: 'Música para bodas: DJ, banda o playlist 2027' },
+                  { href: '/blog/contrato-dj-que-debe-incluir', cat: 'Guía', title: 'Contrato DJ: qué debe incluir 2027' },
+                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>

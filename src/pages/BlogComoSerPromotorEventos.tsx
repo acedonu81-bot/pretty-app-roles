@@ -9,7 +9,7 @@ import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo ser promotor de eventos en España: guía completa 2026', description: 'Cómo ser promotor de eventos: qué hace, las cuatro formas de cobrar, el mínimo del convenio de discotecas de 2026 y seis pasos para tu primera sala.', datePublished: '2026-06-02', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/como-ser-promotor-eventos' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo ser promotor de eventos en España: guía completa 2027', description: 'Cómo ser promotor de eventos: qué hace, las cuatro formas de cobrar, el mínimo del convenio de discotecas de 2026 y seis pasos para tu primera sala.', datePublished: '2026-06-02', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/como-ser-promotor-eventos' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobra un promotor de eventos en España?', acceptedAnswer: { '@type': 'Answer', text: `Hay tres formas: un fijo por noche, una comisión por persona o una parte de la taquilla. ${rrppConvenio}. ${calleConvenio}. La comisión se pacta con cada sala: no hay cifras oficiales.` } },
   { '@type': 'Question', name: '¿Qué hace exactamente un promotor de eventos?', acceptedAnswer: { '@type': 'Answer', text: 'El promotor gestiona la lista de invitados (listas VIP y de acceso gratuito), hace captación activa de asistentes a través de redes sociales y contactos personales, coordina con la sala las condiciones de acceso y consumición, y en algunos casos también gestiona la comunicación del evento online. Es el puente entre el público y la sala o promotora.' } },
@@ -38,10 +38,10 @@ export default function BlogComoSerPromotorEventos() {
   return (
     <>
       <Helmet>
-        <title>Cómo ser promotor de eventos en España: guía 2026 | XPEAK</title>
+        <title>Cómo ser promotor de eventos en España: guía 2027 | XPEAK</title>
         <meta name="description" content="Cómo ser promotor de eventos: qué hace, las cuatro formas de cobrar, el mínimo del convenio de discotecas de 2026 y seis pasos para tu primera sala." />
         <link rel="canonical" href="https://xpeak.es/blog/como-ser-promotor-eventos" />
-        <meta property="og:title" content="Cómo ser promotor de eventos en España: guía 2026 | XPEAK" />
+        <meta property="og:title" content="Cómo ser promotor de eventos en España: guía 2027 | XPEAK" />
         <meta property="og:description" content="Cómo ser promotor de eventos: qué hace, las cuatro formas de cobrar, el mínimo del convenio de discotecas de 2026 y seis pasos para tu primera sala." />
         <meta property="og:url" content="https://xpeak.es/blog/como-ser-promotor-eventos" />
         <meta property="og:type" content="article" />
@@ -68,7 +68,7 @@ export default function BlogComoSerPromotorEventos() {
 
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Para Promotores · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo ser promotor de eventos en España: guía completa 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo ser promotor de eventos en España: guía completa 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El promotor de eventos es quien llena la sala. No necesitas título ni experiencia previa: necesitas red de contactos, capacidad de gestión y saber cómo estructurar tu trabajo desde el primer día.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
           </div>
@@ -127,10 +127,10 @@ export default function BlogComoSerPromotorEventos() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
                   { href: '/blog/promotores-de-eventos-que-hacen', cat: 'Staff', title: 'Promotores de eventos: qué hacen y cuánto cobran' },
-                  { href: '/blog/como-trabajar-de-rrpp-discoteca', cat: 'Para RRPP', title: 'Cómo trabajar de RRPP en discoteca 2026' },
-                  { href: '/blog/trabajo-de-dj-en-espana', cat: 'Para DJs', title: 'Cómo conseguir bolos como DJ 2026' },
+                  { href: '/blog/como-trabajar-de-rrpp-discoteca', cat: 'Para RRPP', title: 'Cómo trabajar de RRPP en discoteca 2027' },
+                  { href: '/blog/trabajo-de-dj-en-espana', cat: 'Para DJs', title: 'Cómo conseguir bolos como DJ 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(5,150,105,0.1)', color: '#059669', border: '1px solid rgba(5,150,105,0.15)' }}>{link.cat}</span>

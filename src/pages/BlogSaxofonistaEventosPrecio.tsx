@@ -13,7 +13,7 @@ import BlogScrollCTA from '@/components/BlogScrollCTA';
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Cuánto cobra un saxofonista para eventos y bodas en España 2026',
+  headline: 'Cuánto cobra un saxofonista para eventos y bodas en España 2027',
   description: 'Cuánto cobra un saxofonista en bodas, cócteles y eventos de empresa: precio de solista y dúo con su fuente, qué incluye y cuánto suma un DJ.',
   datePublished: '2026-06-01',
   dateModified: '2026-12-27',
@@ -81,13 +81,13 @@ export default function BlogSaxofonistaEventosPrecio() {
   return (
     <>
       <Helmet>
-        <title>Cuánto cobra un saxofonista para eventos y bodas en España 2026 | XPEAK</title>
+        <title>Cuánto cobra un saxofonista para eventos y bodas en España 2027 | XPEAK</title>
         <meta
           name="description"
           content="Cuánto cobra un saxofonista en bodas, cócteles y eventos de empresa: precio de solista y dúo con su fuente, qué incluye y cuánto suma un DJ."
         />
         <link rel="canonical" href="https://xpeak.es/blog/saxofonista-precio-espana" />
-        <meta property="og:title" content="Cuánto cobra un saxofonista para eventos y bodas en España 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Cuánto cobra un saxofonista para eventos y bodas en España 2027 | XPEAK Blog" />
         <meta property="og:description" content="Cuánto cobra un saxofonista en bodas, cócteles y eventos de empresa: precio de solista y dúo con su fuente, qué incluye y cuánto suma un DJ." />
         <meta property="og:url" content="https://xpeak.es/blog/saxofonista-precio-espana" />
         <meta property="og:type" content="article" />
@@ -125,7 +125,7 @@ export default function BlogSaxofonistaEventosPrecio() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#6D28D9' }}>Música · Bodas · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">
-              Cuánto cobra un saxofonista para eventos y bodas en España 2026
+              Cuánto cobra un saxofonista para eventos y bodas en España 2027
             </h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
               El saxofón encaja en casi todo: sirve para cócteles, ceremonias y galas corporativas. Aquí tienes cuánto cuesta y qué preguntar antes de contratarlo.
@@ -226,10 +226,10 @@ export default function BlogSaxofonistaEventosPrecio() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2026' },
-                  { href: '/blog/musica-para-bodas-guia', cat: 'Bodas', title: 'Música para bodas: DJ, banda o playlist 2026' },
+                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
+                  { href: '/blog/musica-para-bodas-guia', cat: 'Bodas', title: 'Música para bodas: DJ, banda o playlist 2027' },
                   { href: '/organizar-eventos', cat: 'Hub', title: 'Contratar profesionales para eventos de empresa' },
-                  { href: '/blog/mago-precio-eventos-espana', cat: 'Entretenimiento', title: 'Cuánto cobra un mago para eventos 2026' },
+                  { href: '/blog/mago-precio-eventos-espana', cat: 'Entretenimiento', title: 'Cuánto cobra un mago para eventos 2027' },
                 ].map((link) => (
                   <a
                     key={link.href}

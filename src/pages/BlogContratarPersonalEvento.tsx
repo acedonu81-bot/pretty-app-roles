@@ -10,7 +10,7 @@ import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo contratar personal para un evento en España: guía completa 2026', description: 'A quién contratar para un evento, cuánto cobran los camareros y el DJ, qué contrato hace falta y diez cosas que confirmar antes de decir que sí.', datePublished: '2026-05-07',
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo contratar personal para un evento en España: guía completa 2027', description: 'A quién contratar para un evento, cuánto cobran los camareros y el DJ, qué contrato hace falta y diez cosas que confirmar antes de decir que sí.', datePublished: '2026-05-07',
   dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/como-contratar-personal-para-un-evento' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta contratar personal para un evento?', acceptedAnswer: { '@type': 'Answer', text: `Un camarero o personal de sala cobra ${STAFF.rango} la hora, según los ${STAFF.n} que publican su tarifa en XPEAK. Solo el DJ, 4 horas salen por ${rangoHoras(4)}. Para fotógrafo, azafatas o coordinador, pide dos o tres presupuestos con el mismo encargo.` } },
@@ -38,7 +38,7 @@ export default function BlogContratarPersonalEvento() {
   return (
     <>
       <Helmet>
-        <title>Contratar personal para un evento: guía 2026 | XPEAK</title>
+        <title>Contratar personal para un evento: guía 2027 | XPEAK</title>
         <meta name="description" content="A quién contratar para un evento, cuánto cobran los camareros y el DJ, qué contrato hace falta y diez cosas que confirmar antes de decir que sí." />
         <link rel="canonical" href="https://xpeak.es/blog/como-contratar-personal-para-un-evento" />
         <meta property="og:title" content="Cómo contratar personal para un evento | XPEAK Blog" />
@@ -59,7 +59,7 @@ export default function BlogContratarPersonalEvento() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Eventos · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo contratar personal para un evento en España: guía completa 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo contratar personal para un evento en España: guía completa 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Camareros, DJ, fotógrafo, azafatas… contratar el equipo equivocado puede arruinar un evento perfecto. Te contamos a quién necesitas, cuánto cuesta y qué dejar por escrito.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
           </div>
@@ -178,7 +178,7 @@ export default function BlogContratarPersonalEvento() {
               <h2 className="text-base font-black mb-4" style={{ color: '#333' }}>Artículos relacionados</h2>
               <div className="grid sm:grid-cols-2 gap-3">
                 {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
                   { href: '/blog/cuanto-cobra-un-camarero-de-eventos', title: 'Cuánto cobra un camarero de eventos' },
                   { href: '/blog/precio-azafatas-eventos-espana', title: 'Precio de azafatas para eventos en España' },
                   { href: '/blog/fotografo-boda', title: 'Cómo contratar un fotógrafo de bodas' },

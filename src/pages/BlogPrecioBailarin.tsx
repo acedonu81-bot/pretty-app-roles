@@ -8,7 +8,7 @@ import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de bailarines e instructores de salsa y bachata en España: guía 2026', description: 'Cuánto cobra un bailarín para eventos y cuánto cuesta una clase particular de salsa, bachata o kizomba en España. Tarifas 2026.', datePublished: '2026-07-11', dateModified: '2026-07-11', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-bailarin-instructor-salsa-bachata' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de bailarines e instructores de salsa y bachata en España: guía 2027', description: 'Cuánto cobra un bailarín para eventos y cuánto cuesta una clase particular de salsa, bachata o kizomba en España. Guía 2027.', datePublished: '2026-07-11', dateModified: '2026-07-11', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-bailarin-instructor-salsa-bachata' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobra un bailarín para una boda o evento en España?', acceptedAnswer: { '@type': 'Answer', text: 'Un show de baile profesional (flamenco, latino, danza contemporánea) para boda o evento cuesta entre 200€ y 600€ según duración, número de bailarines y si incluye coreografía personalizada. Los shows de compañía (4-6 bailarines) suben hasta 800-1.500€.' } },
   { '@type': 'Question', name: '¿Cuánto cuesta una clase particular de salsa o bachata?', acceptedAnswer: { '@type': 'Answer', text: 'Una clase particular de salsa, bachata o kizomba con instructor cuesta entre 25€ y 50€/hora en formato individual, y entre 15€ y 30€ por persona en formato pareja o grupo reducido (3-4 personas). Los packs de varias clases suelen tener descuento por volumen.' } },
@@ -30,10 +30,10 @@ export default function BlogPrecioBailarin() {
   return (
     <>
       <Helmet>
-        <title>Precio bailarín e instructor de salsa/bachata España 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobra un bailarín para eventos y cuánto cuesta una clase de salsa, bachata o kizomba en España. Tarifas 2026." />
+        <title>Precio bailarín e instructor de salsa/bachata España 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cobra un bailarín para eventos y cuánto cuesta una clase de salsa, bachata o kizomba en España. Guía 2027." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-bailarin-instructor-salsa-bachata" />
-        <meta property="og:title" content="Precio bailarín e instructor salsa/bachata 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Precio bailarín e instructor salsa/bachata 2027 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de bailarines para eventos e instructores de salsa y bachata en España." />
         <meta property="og:url" content="https://xpeak.es/blog/precio-bailarin-instructor-salsa-bachata" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -51,8 +51,8 @@ export default function BlogPrecioBailarin() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Baile · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de bailarines e instructores de salsa y bachata en España: guía 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El mundo del baile se mueve en dos mercados distintos: el show profesional para bodas y eventos, y las clases particulares de salsa, bachata y kizomba, cada vez más demandadas. Esta guía cubre ambos con precios reales de 2026.</p>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de bailarines e instructores de salsa y bachata en España: guía 2027</h1>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El mundo del baile se mueve en dos mercados distintos: el show profesional para bodas y eventos, y las clases particulares de salsa, bachata y kizomba, cada vez más demandadas. Esta guía cubre ambos con precios reales.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>11 julio 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta contratar un bailarín o una clase de baile?"
@@ -69,7 +69,7 @@ export default function BlogPrecioBailarin() {
                   <tbody>{PRECIOS.map((row, i) => (<tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.perfil}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.tarifa}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.nota}</td></tr>))}</tbody>
                 </table>
               </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos España 2026. Sin IVA. Desplazamiento fuera de la ciudad de residencia puede facturarse aparte.</p>
+              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos para España. Sin IVA. Desplazamiento fuera de la ciudad de residencia puede facturarse aparte.</p>
             </section>
             <section>
               <h2 className="text-lg font-black mb-3">Show de evento vs. clases particulares: qué elegir</h2>

@@ -53,7 +53,7 @@ export default function BlogPlataformasFoodTruck() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Dónde publicar tu food truck para conseguir eventos (2026): comparativa',
+    headline: 'Dónde publicar tu food truck para conseguir eventos (2027): comparativa',
     description: 'Comparativa de XPEAK, Foodtruckya, Bodas.net e Instagram para que un food truck consiga bodas y eventos: coste, contacto y cobertura real.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
@@ -96,18 +96,18 @@ export default function BlogPlataformasFoodTruck() {
   return (
     <>
       <Helmet>
-        <title>Dónde Publicar tu Food Truck para Conseguir Eventos (2026) | XPEAK</title>
-        <meta name="description" content="Comparativa 2026 de XPEAK, Foodtruckya, Bodas.net e Instagram para que tu food truck consiga bodas y eventos: coste real, contacto y cobertura." />
+        <title>Dónde Publicar tu Food Truck para Conseguir Eventos (2027) | XPEAK</title>
+        <meta name="description" content="Comparativa 2027 de XPEAK, Foodtruckya, Bodas.net e Instagram para que tu food truck consiga bodas y eventos: coste real, contacto y cobertura." />
         <meta name="keywords" content="dónde publicar food truck, plataforma food truck eventos, registrar food truck España, conseguir bodas food truck, XPEAK food truck" />
         <link rel="canonical" href="https://xpeak.es/blog/donde-publicar-food-truck-eventos" />
-        <meta property="og:title" content="Dónde Publicar tu Food Truck para Conseguir Eventos (2026)" />
+        <meta property="og:title" content="Dónde Publicar tu Food Truck para Conseguir Eventos (2027)" />
         <meta property="og:description" content="Comparativa de XPEAK, Foodtruckya, Bodas.net e Instagram: coste real, contacto y cobertura para food trucks." />
         <meta property="og:url" content="https://xpeak.es/blog/donde-publicar-food-truck-eventos" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Dónde Publicar tu Food Truck para Conseguir Eventos (2026)" />
+        <meta name="twitter:title" content="Dónde Publicar tu Food Truck para Conseguir Eventos (2027)" />
         <meta name="twitter:description" content="Comparativa de XPEAK, Foodtruckya, Bodas.net e Instagram para food trucks. Coste real y cobertura." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
@@ -136,7 +136,7 @@ export default function BlogPlataformasFoodTruck() {
             {' '}›{' '}
             <a href="/contratar-catering" className="hover:text-[#8A6D0F] transition-colors">Catering</a>
             {' '}›{' '}
-            <span>Plataformas para food trucks 2026</span>
+            <span>Plataformas para food trucks 2027</span>
           </p>
 
           <div className="flex items-center gap-2 mb-4">
@@ -144,7 +144,7 @@ export default function BlogPlataformasFoodTruck() {
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#D4AF37' }}>Blog · Comparativa</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            Dónde publicar tu food truck para conseguir eventos (2026)
+            Dónde publicar tu food truck para conseguir eventos (2027)
           </h1>
           <p className="text-sm mb-8" style={{ color: '#555' }}>
             XPEAK · 24 de septiembre de 2026 · 5 min de lectura
@@ -155,7 +155,7 @@ export default function BlogPlataformasFoodTruck() {
           </p>
 
           <BlogAnswerBox
-            question="¿Dónde publico mi food truck para conseguir eventos en 2026?"
+            question="¿Dónde publico mi food truck para conseguir eventos en 2027?"
             answer="En XPEAK publicas tu perfil, tarifa y zona de trabajo dentro de la categoría Catering. Foodtruckya es especializada en food trucks pero tiene planes de pago para destacar. Bodas.net/Bodas.com es gratis para el alta pero cobra por desbloquear cada contacto de pareja interesada."
           />
 
@@ -272,8 +272,8 @@ export default function BlogPlataformasFoodTruck() {
             <h2 className="text-lg font-black mb-5" style={{ color: '#111' }}>Artículos relacionados</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
-                { href: '/blog/cuanto-cuesta-un-food-truck-para-evento', tag: 'Catering', title: '¿Cuánto cuesta un food truck para tu evento?', desc: 'Precios reales 2026 por formato, persona y ciudad.' },
-                { href: '/blog/catering-para-eventos-de-empresa', tag: 'Catering', title: 'Catering para eventos de empresa 2026', desc: 'Formatos, precios por persona y cómo elegir el servicio correcto.' },
+                { href: '/blog/cuanto-cuesta-un-food-truck-para-evento', tag: 'Catering', title: '¿Cuánto cuesta un food truck para tu evento?', desc: 'Precios reales por formato, persona y ciudad.' },
+                { href: '/blog/catering-para-eventos-de-empresa', tag: 'Catering', title: 'Catering para eventos de empresa 2027', desc: 'Formatos, precios por persona y cómo elegir el servicio correcto.' },
                 { href: '/blog/mejores-plataformas-contratar-dj-espana', tag: 'DJ', title: 'Mejores plataformas para contratar DJ', desc: 'Comparativa de coste y cobertura entre plataformas.' },
               ].map(p => (
                 <a key={p.href} href={p.href}

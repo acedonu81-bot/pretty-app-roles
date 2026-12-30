@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Tenerife: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Tenerife. Precios reales 2026, bodas en el sur y norte de la isla, venues y cómo contratar el mejor DJ.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-tenerife' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Tenerife: precio y cómo contratar en 2027', description: 'Cuánto cuesta un DJ para una boda en Tenerife. Precios reales, bodas en el sur y norte de la isla, venues y cómo contratar el mejor DJ.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-tenerife' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Tenerife?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('tenerife') } },
   { '@type': 'Question', name: '¿Tenerife es un buen destino para bodas de destino?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, es uno de los destinos de bodas más populares de España para parejas internacionales. El sur tiene resorts de 5 estrellas con servicios de boda completos (Ritz-Carlton, Hard Rock, Bahía del Duque). El clima es excelente todo el año, más de 300 días de sol, lo que facilita planificar bodas al exterior sin riesgo de lluvia.' } },
@@ -33,10 +33,10 @@ export default function BlogDJBodaTenerife() {
   return (
     <>
       <Helmet>
-        <title>DJ para bodas en Tenerife: precio 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una boda en Tenerife. Precios reales 2026, Costa Adeje, bodas de destino internacionales y cómo contratar el mejor DJ." />
+        <title>DJ para bodas en Tenerife: precio 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cuesta un DJ para una boda en Tenerife. Precios reales, Costa Adeje, bodas de destino internacionales y cómo contratar el mejor DJ." />
         <link rel="canonical" href="https://xpeak.es/blog/dj-bodas-tenerife" />
-        <meta property="og:title" content="DJ para bodas en Tenerife: precio 2026 | XPEAK Blog" />
+        <meta property="og:title" content="DJ para bodas en Tenerife: precio 2027 | XPEAK Blog" />
         <meta property="og:description" content="Precios reales de DJs de boda en Tenerife. Costa Adeje, resorts 5 estrellas y cómo elegir el perfil correcto." />
         <meta property="og:url" content="https://xpeak.es/blog/dj-bodas-tenerife" />
         <meta property="og:type" content="article" />
@@ -61,8 +61,8 @@ export default function BlogDJBodaTenerife() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Tenerife · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Tenerife: precio y cómo contratar en 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Tenerife es uno de los destinos de boda más demandados de España, con bodas locales en el norte y bodas de destino internacionales en los grandes resorts del sur. Clima perfecto 365 días al año. Guía completa de precios para 2026.</p>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Tenerife: precio y cómo contratar en 2027</h1>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Tenerife es uno de los destinos de boda más demandados de España, con bodas locales en el norte y bodas de destino internacionales en los grandes resorts del sur. Clima perfecto 365 días al año. Guía completa de precios para 2027.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Tenerife?"
@@ -71,7 +71,7 @@ export default function BlogDJBodaTenerife() {
           </div>
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Tenerife (2026)</h2>
+              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Tenerife (2027)</h2>
               <PreciosBodaCiudad ciudad="tenerife">Los resorts del sur suelen tener lista de proveedores aprobados: confirma con ellos antes.</PreciosBodaCiudad>
             </section>
             <BlogInlineCTA role="dj" variant="upgrade" articlePath="/blog/dj-bodas-tenerife" />
@@ -104,11 +104,11 @@ export default function BlogDJBodaTenerife() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2026' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026' },
-                  { href: '/blog/dj-bodas-mallorca', cat: 'SEO Local', title: 'DJ para bodas en Mallorca: precio 2026' },
-                  { href: '/blog/dj-bodas-ibiza', cat: 'SEO Local', title: 'DJ para bodas en Ibiza: precio 2026' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2026' },
+                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
+                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
+                  { href: '/blog/dj-bodas-mallorca', cat: 'SEO Local', title: 'DJ para bodas en Mallorca: precio 2027' },
+                  { href: '/blog/dj-bodas-ibiza', cat: 'SEO Local', title: 'DJ para bodas en Ibiza: precio 2027' },
+                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>

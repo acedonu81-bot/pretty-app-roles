@@ -75,7 +75,7 @@ export default function BlogDiscoMovilComuniones() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Disco móvil para comuniones: precios y qué incluye en 2026',
+    headline: 'Disco móvil para comuniones: precios y qué incluye en 2027',
     description: 'Guía completa para contratar una disco móvil para tu comunión en España: precios por horas, qué incluye y cómo elegir bien.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
@@ -92,7 +92,7 @@ export default function BlogDiscoMovilComuniones() {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Disco móvil para comuniones: precios y qué incluye en 2026', item: 'https://xpeak.es/blog/disco-movil-para-comuniones' },
+    { '@type': 'ListItem', position: 3, name: 'Disco móvil para comuniones: precios y qué incluye en 2027', item: 'https://xpeak.es/blog/disco-movil-para-comuniones' },
   ],
 };
 
@@ -116,17 +116,17 @@ const faqStructured = {
     <>
       <Helmet>
         <title>Disco móvil comuniones: precio y qué incluye | XPEAK</title>
-        <meta name="description" content="Guía para contratar disco móvil para comuniones en España 2026: precios por horas, qué incluye el servicio y cómo elegir el DJ correcto." />
+        <meta name="description" content="Guía para contratar disco móvil para comuniones en España 2027: precios por horas, qué incluye el servicio y cómo elegir el DJ correcto." />
         <meta name="keywords" content="disco móvil comunión España, precio disco móvil comunión, contratar DJ comunión, disco movil comunion precio" />
         <link rel="canonical" href="https://xpeak.es/blog/disco-movil-para-comuniones" />
-        <meta property="og:title" content="Disco móvil para comuniones: precios 2026" />
+        <meta property="og:title" content="Disco móvil para comuniones: precios 2027" />
         <meta property="og:description" content="Guía completa: precios por horas, qué incluye y cómo elegir el DJ para tu comunión." />
         <meta property="og:url" content="https://xpeak.es/blog/disco-movil-para-comuniones" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content={`https://xpeak.es${FOTO}`} />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Disco móvil para comuniones: precios 2026" />
+        <meta name="twitter:title" content="Disco móvil para comuniones: precios 2027" />
         <meta name="twitter:description" content="Precios por horas, qué incluye y cómo elegir el DJ para tu comunión en España." />
         <meta name="twitter:image" content={`https://xpeak.es${FOTO}`} />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>

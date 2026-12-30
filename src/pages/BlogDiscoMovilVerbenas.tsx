@@ -11,7 +11,7 @@ import BlogScrollCTA from '@/components/BlogScrollCTA';
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Fiestas de pueblo y verbenas: cómo contratar disco móvil y orquesta en 2026",
+  "headline": "Fiestas de pueblo y verbenas: cómo contratar disco móvil y orquesta en 2027",
   "description": "Guía completa para contratar disco móvil u orquesta para fiestas de pueblo y verbenas en España. Precios, qué incluye y cómo elegir entre DJ y grupo musical.",
   "author": { "@type": "Person", "name": "Daniel" },
   "publisher": { "@type": "Organization", "name": "XPEAK", "url": "https://xpeak.es" },
@@ -34,7 +34,7 @@ export default function BlogDiscoMovilVerbenas() {
   return (
     <>
       <Helmet>
-        <title>Disco Móvil para Verbenas y Fiestas de Pueblo: Precios 2026 | XPEAK</title>
+        <title>Disco Móvil para Verbenas y Fiestas de Pueblo: Precios 2027 | XPEAK</title>
         <meta name="description" content="Cómo contratar disco móvil u orquesta para fiestas de pueblo y verbenas. Precios, diferencias DJ vs orquesta, qué incluye el equipo y cómo contratarlo en España." />
         <link rel="canonical" href="https://xpeak.es/blog/disco-movil-verbenas-fiestas-pueblo" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
@@ -45,7 +45,7 @@ export default function BlogDiscoMovilVerbenas() {
           <a href="/blog" style={{ color: '#8B6A00', fontSize: '0.8rem', fontWeight: 700 }}>← Blog XPEAK</a>
           <article className="mt-6">
             <span style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.2)', borderRadius: 6, padding: '3px 10px', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1 }}>Disco Móvil · Verbenas</span>
-            <h1 className="text-3xl font-black mt-4 mb-4 leading-tight">Fiestas de pueblo y verbenas: cómo contratar disco móvil y orquesta en 2026</h1>
+            <h1 className="text-3xl font-black mt-4 mb-4 leading-tight">Fiestas de pueblo y verbenas: cómo contratar disco móvil y orquesta en 2027</h1>
             <p style={{ color: '#444', fontSize: '0.85rem' }}>Por Daniel · XPEAK · 26 diciembre 2026</p>
 
             <p className="mt-6 mb-4" style={{ color: '#222', lineHeight: 1.8 }}>

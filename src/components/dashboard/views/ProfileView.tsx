@@ -715,7 +715,7 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
 
           <div className="glass-panel p-4">
             {([
-              ['Bookings 2026', sideStats.bookings === null ? '—' : String(sideStats.bookings)],
+              ['Bookings', sideStats.bookings === null ? '—' : String(sideStats.bookings)],
               // `score` no existe en el perfil cargado: esto renderizaba siempre
               // un "0" con aspecto de dato real. Sin tracking de visitas, guion.
               ['Visitas perfil', '—'],

@@ -7,14 +7,14 @@ import BlogAuthor from '@/components/BlogAuthor';
 import BlogPrimerPaso from '@/components/BlogPrimerPaso';
 
 const RUTA = '/blog/limpieza-despues-de-un-evento';
-const TITULO = 'Limpieza después de un evento: qué incluye y cómo pedir presupuesto (2026)';
+const TITULO = 'Limpieza después de un evento: qué incluye y cómo pedir presupuesto (2027)';
 
 // Ninguna de estas fuentes publica precios de limpieza para bodas o eventos:
 // miden limpieza general por horas. Se dice tal cual en el artículo y no se
 // calcula ningún total. Páginas leídas enteras el 30 oct 2026 antes de citarlas.
 const FUENTES = [
   { nombre: 'Trustlocal, coste de una empresa de limpieza por hora (actualizada el 17 de septiembre de 2026)', href: 'https://trustlocal.es/coste/empresa-de-limpieza-coste/', dato: 'De 18 a 25 € por hora de media; en Madrid y Barcelona, de 18 a 30 €', mide: 'Limpieza general por horas en 2026. No separa los eventos.' },
-  { nombre: 'Limpieza.ai, precio de la hora de limpieza en 2026', href: 'https://limpieza.ai/blog/precio-hora-limpieza/', dato: 'De 17 a 22 € por hora una empresa con seguro de responsabilidad civil y productos', mide: 'Tarifa de una empresa profesional, hogar y oficinas. Su servicio exige un mínimo de 2 horas por visita.' },
+  { nombre: 'Limpieza.ai, precio de la hora de limpieza en 2027', href: 'https://limpieza.ai/blog/precio-hora-limpieza/', dato: 'De 17 a 22 € por hora una empresa con seguro de responsabilidad civil y productos', mide: 'Tarifa de una empresa profesional, hogar y oficinas. Su servicio exige un mínimo de 2 horas por visita.' },
   { nombre: 'Limpieza.ai, la misma página', href: 'https://limpieza.ai/blog/precio-hora-limpieza/', dato: 'Recargo del 15 al 20 % en algunos servicios de fin de semana o fuera de horario; productos aparte, de 2 a 3 € más por hora, en algunas empresas', mide: 'Lo que puede sumarse a la tarifa base. No todas las empresas lo aplican.' },
   { nombre: 'Habitissimo, perfil de una empresa de limpieza de Madrid que anuncia limpiezas post-evento', href: 'https://www.habitissimo.es/pro/master-clean-667c26d2127ae', dato: '15 € por hora; urgencias de 19:00 a 8:00, 20 € por hora', mide: 'Tarifas publicadas por una sola empresa. No dice precios por evento.' },
 ];
@@ -140,7 +140,7 @@ export default function BlogLimpiezaDespuesEvento() {
           <div className="mb-4">
             <span className="text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded"
               style={{ background: '#FBF3DD', color: '#8B6A00', border: '1px solid rgba(139,106,0,0.25)' }}>
-              Guía práctica · 2026
+              Guía práctica · 2027
             </span>
           </div>
 
@@ -266,10 +266,10 @@ export default function BlogLimpiezaDespuesEvento() {
             <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
             <div className="space-y-2">
               {[
-                { href: '/blog/comparar-presupuestos-proveedores-eventos', cat: 'Eventos', title: 'Cómo comparar presupuestos de proveedores de eventos (2026)' },
-                { href: '/blog/gestionar-varios-proveedores-evento', cat: 'Eventos', title: 'Cómo gestionar varios proveedores en un evento sin perder el control (2026)' },
-                { href: '/blog/organizar-evento-empresa-paso-a-paso', cat: 'Organizadores', title: 'Cómo organizar un evento de empresa paso a paso (2026)' },
-                { href: '/blog/locales-para-eventos-madrid', cat: 'Eventos', title: 'Locales para eventos en Madrid: guía de salas, terrazas y fincas (2026)' },
+                { href: '/blog/comparar-presupuestos-proveedores-eventos', cat: 'Eventos', title: 'Cómo comparar presupuestos de proveedores de eventos (2027)' },
+                { href: '/blog/gestionar-varios-proveedores-evento', cat: 'Eventos', title: 'Cómo gestionar varios proveedores en un evento sin perder el control (2027)' },
+                { href: '/blog/organizar-evento-empresa-paso-a-paso', cat: 'Organizadores', title: 'Cómo organizar un evento de empresa paso a paso (2027)' },
+                { href: '/blog/locales-para-eventos-madrid', cat: 'Eventos', title: 'Locales para eventos en Madrid: guía de salas, terrazas y fincas (2027)' },
               ].map(link => (
                 <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                   <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: '#FBF3DD', color: '#8B6A00', border: '1px solid rgba(139,106,0,0.2)' }}>{link.cat}</span>

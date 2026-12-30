@@ -14,7 +14,7 @@ import BlogAuthor from '@/components/BlogAuthor';
 
 const article = {
   '@context': 'https://schema.org', '@type': 'Article',
-  headline: 'Cómo organizar una fiesta de empresa: guía completa y presupuesto 2026',
+  headline: 'Cómo organizar una fiesta de empresa: guía completa y presupuesto 2027',
   description: 'Cuánto cuesta organizar una fiesta de empresa: menú por persona en Madrid y Barcelona, DJ y camareros, con fuente, y la lista de qué hacer y cuándo.',
   datePublished: '2026-06-08', dateModified: '2026-12-27',
   author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
@@ -51,10 +51,10 @@ export default function BlogOrganizarFiestaEmpresa() {
   return (
     <>
       <Helmet>
-        <title>Cómo Organizar una Fiesta de Empresa: Guía y Presupuesto 2026 | XPEAK</title>
+        <title>Cómo Organizar una Fiesta de Empresa: Guía y Presupuesto 2027 | XPEAK</title>
         <meta name="description" content="Cuánto cuesta organizar una fiesta de empresa: menú por persona en Madrid y Barcelona, DJ y camareros, con fuente, y la lista de qué hacer y cuándo." />
         <link rel="canonical" href="https://xpeak.es/blog/como-organizar-fiesta-de-empresa" />
-        <meta property="og:title" content="Cómo Organizar una Fiesta de Empresa: Guía 2026" />
+        <meta property="og:title" content="Cómo Organizar una Fiesta de Empresa: Guía 2027" />
         <meta property="og:url" content="https://xpeak.es/blog/como-organizar-fiesta-de-empresa" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(article)}</script>
@@ -68,7 +68,7 @@ export default function BlogOrganizarFiestaEmpresa() {
             <a href="/blog" className="hover:text-[#8A6D0F]">Blog</a><span>/</span>
             <span className="text-[#333]">Cómo organizar fiesta de empresa</span>
           </nav>
-          <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">Cómo Organizar una Fiesta de Empresa:<br />Guía Completa y Presupuesto 2026</h1>
+          <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">Cómo Organizar una Fiesta de Empresa:<br />Guía Completa y Presupuesto 2027</h1>
           <p className="text-[#555] text-sm mb-8">Actualizado el 27 de diciembre de 2026 · 4 min de lectura</p>
 
           <BlogAnswerBox question="¿Cuánto cuesta organizar una fiesta de empresa?">

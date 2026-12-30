@@ -3,15 +3,15 @@ import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 
 const ARTICLES = [
-  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', tag: 'Camareros', title: 'Cuánto cobra un camarero de eventos 2026', desc: 'Precios reales para bodas, eventos de empresa y fiestas privadas.' },
+  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', tag: 'Camareros', title: 'Cuánto cobra un camarero de eventos 2027', desc: 'Precios reales para bodas, eventos de empresa y fiestas privadas.' },
   { href: '/blog/cuantos-camareros-necesito-para-mi-boda', tag: 'Camareros', title: 'Cuántos camareros necesito para mi boda', desc: 'Tabla de ratios por número de invitados y formato de servicio.' },
-  { href: '/blog/staff-de-discoteca-funciones-y-salario', tag: 'Discoteca', title: 'Staff de discoteca: funciones y sueldos 2026', desc: 'Hostesses, RRPPs, camareros y coordinadores. Tarifas reales por perfil.' },
-  { href: '/blog/precio-azafatas-eventos-espana', tag: 'Azafatas', title: 'Precio azafatas para eventos España 2026', desc: 'Tarifas de azafatas para ferias, congresos y eventos corporativos.' },
-  { href: '/blog/contratar-barman-evento-privado', tag: 'Barman', title: 'Barman evento privado: precio 2026', desc: 'Cuánto cuesta un barman para boda, fiesta o evento. Paquetes y qué incluye.' },
-  { href: '/blog/promotores-de-eventos-que-hacen', tag: 'Promotores', title: 'Promotores de eventos: funciones y precio 2026', desc: 'Tipos de promotores, funciones reales, tarifas y cómo estructurar el contrato.' },
-  { href: '/blog/animadores-infantiles-comuniones-cumpleanos', tag: 'Animadores', title: 'Animadores infantiles: precios 2026 España', desc: 'Tipos de animación, ratios por edad y qué preguntar antes de contratar.' },
-  { href: '/blog/personal-de-imagen-ferias-y-congresos', tag: 'Imagen', title: 'Personal de imagen para ferias: precios 2026', desc: 'Azafatas, promotoras y modelos para ferias y congresos. Precios por jornada.' },
-  { href: '/blog/como-contratar-personal-para-un-evento', tag: 'Guía', title: 'Contratar personal para un evento: guía 2026', desc: 'Tipos de personal, ratios por invitados, precios y checklist completo.' },
+  { href: '/blog/staff-de-discoteca-funciones-y-salario', tag: 'Discoteca', title: 'Staff de discoteca: funciones y sueldos 2027', desc: 'Hostesses, RRPPs, camareros y coordinadores. Tarifas reales por perfil.' },
+  { href: '/blog/precio-azafatas-eventos-espana', tag: 'Azafatas', title: 'Precio azafatas para eventos España 2027', desc: 'Tarifas de azafatas para ferias, congresos y eventos corporativos.' },
+  { href: '/blog/contratar-barman-evento-privado', tag: 'Barman', title: 'Barman evento privado: precio 2027', desc: 'Cuánto cuesta un barman para boda, fiesta o evento. Paquetes y qué incluye.' },
+  { href: '/blog/promotores-de-eventos-que-hacen', tag: 'Promotores', title: 'Promotores de eventos: funciones y precio 2027', desc: 'Tipos de promotores, funciones reales, tarifas y cómo estructurar el contrato.' },
+  { href: '/blog/animadores-infantiles-comuniones-cumpleanos', tag: 'Animadores', title: 'Animadores infantiles: precios 2027 España', desc: 'Tipos de animación, ratios por edad y qué preguntar antes de contratar.' },
+  { href: '/blog/personal-de-imagen-ferias-y-congresos', tag: 'Imagen', title: 'Personal de imagen para ferias: precios 2027', desc: 'Azafatas, promotoras y modelos para ferias y congresos. Precios por jornada.' },
+  { href: '/blog/como-contratar-personal-para-un-evento', tag: 'Guía', title: 'Contratar personal para un evento: guía 2027', desc: 'Tipos de personal, ratios por invitados, precios y checklist completo.' },
 ];
 
 const FAQ = [
@@ -21,7 +21,7 @@ const FAQ = [
   { q: '¿Puedo contratar personal de sala para una sola noche?', a: 'Sí. XPEAK permite contrataciones puntuales de una sola noche. El Flash Booking notifica al instante a los profesionales disponibles en tu ciudad, ideal para sustituciones de última hora o refuerzos de temporada.' },
 ];
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Staff para eventos en España: camareros, hostesses y personal profesional (2026)', description: 'Guía completa sobre contratación de personal para eventos en España. Precios, ratios y diferencias entre camareros, azafatas, bármanes y promotores.', datePublished: '2026-05-27', dateModified: '2026-05-27', author: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/staff-para-eventos' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Staff para eventos en España: camareros, hostesses y personal profesional (2027)', description: 'Guía completa sobre contratación de personal para eventos en España. Precios, ratios y diferencias entre camareros, azafatas, bármanes y promotores.', datePublished: '2026-05-27', dateModified: '2026-05-27', author: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/staff-para-eventos' };
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Staff para eventos', item: 'https://xpeak.es/blog/staff-para-eventos' }] };
 
@@ -31,10 +31,10 @@ export default function HubStaff() {
   return (
     <>
       <Helmet>
-        <title>Staff para eventos España: camareros y personal 2026 | XPEAK</title>
-        <meta name="description" content="Guía completa sobre contratación de staff para eventos en España. Precios de camareros, azafatas, bármanes, promotores y animadores. Ratios reales 2026." />
+        <title>Staff para eventos España: camareros y personal 2027 | XPEAK</title>
+        <meta name="description" content="Guía completa sobre contratación de staff para eventos en España. Precios de camareros, azafatas, bármanes, promotores y animadores. Ratios reales 2027." />
         <link rel="canonical" href="https://xpeak.es/blog/staff-para-eventos" />
-        <meta property="og:title" content="Staff para eventos España: guía completa 2026 | XPEAK" />
+        <meta property="og:title" content="Staff para eventos España: guía completa 2027 | XPEAK" />
         <meta property="og:description" content="Camareros, azafatas, bármanes y promotores para eventos. Precios y ratios reales en España." />
         <meta property="og:url" content="https://xpeak.es/blog/staff-para-eventos" />
         <meta property="og:type" content="article" />
@@ -61,7 +61,7 @@ export default function HubStaff() {
 
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Staff · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Staff para eventos en España: camareros, hostesses y personal profesional (2026)</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Staff para eventos en España: camareros, hostesses y personal profesional (2027)</h1>
             <p className="text-sm leading-relaxed" style={{ color: '#3d3d4e' }}>Guía completa sobre contratación de personal para eventos. Precios reales, ratios por número de invitados y diferencias entre cada perfil profesional.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 mayo 2026</time>
           </div>
@@ -87,7 +87,7 @@ export default function HubStaff() {
             </section>
 
             <section>
-              <h2 className="text-lg font-black mb-4">Tarifas por perfil (España 2026)</h2>
+              <h2 className="text-lg font-black mb-4">Tarifas por perfil (España 2027)</h2>
               <div className="space-y-2">
                 {[
                   { perfil: 'Camarero de sala', tarifa: '12-18€/h · 50-90€/noche' },
@@ -103,7 +103,7 @@ export default function HubStaff() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos España 2026. Sin IVA. Variable según ciudad y experiencia.</p>
+              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos para España. Sin IVA. Variable según ciudad y experiencia.</p>
             </section>
 
             <section>

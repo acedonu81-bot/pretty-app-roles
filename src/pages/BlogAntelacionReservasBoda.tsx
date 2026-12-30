@@ -10,7 +10,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Con cuánta antelación reservar DJ, fotógrafo y catering para una boda",
-  "description": "Guía de plazos: cuándo contratar cada proveedor para tu boda. DJ, fotógrafo, camareros, catering y más. Calendario de reservas 2026.",
+  "description": "Guía de plazos: cuándo contratar cada proveedor para tu boda. DJ, fotógrafo, camareros, catering y más. Calendario de reservas 2027.",
   "author": { "@type": "Person", "name": "Daniel" },
   "publisher": { "@type": "Organization", "name": "XPEAK", "url": "https://xpeak.es" },
   "datePublished": "2026-06-10",
@@ -32,7 +32,7 @@ export default function BlogAntelacionReservasBoda() {
   return (
     <>
       <Helmet>
-        <title>¿Con Cuánta Antelación Reservar DJ, Fotógrafo y Catering para tu Boda? 2026</title>
+        <title>¿Con Cuánta Antelación Reservar DJ, Fotógrafo y Catering para tu Boda? 2027</title>
         <meta name="description" content="Guía completa de plazos: cuándo contratar el DJ, fotógrafo, camareros y catering para una boda. Calendario de reservas con márgenes de seguridad." />
         <link rel="canonical" href="https://xpeak.es/blog/antelacion-reservar-proveedores-boda" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>

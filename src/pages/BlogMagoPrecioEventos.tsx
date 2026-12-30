@@ -11,7 +11,7 @@ import { DatoCurioso, FotoAncha, Subrayado } from '@/components/blog-dj/Piezas';
 import { GraficoMagia, ReelMago, RUTA_MAGOS as RUTA, medirBlogMagos, type Reel } from '@/components/blog-magos/Piezas';
 
 const URL_ARTICULO = `https://xpeak.es${RUTA}`;
-const TITULO = 'Cuánto cobra un mago para eventos y fiestas en España 2026';
+const TITULO = 'Cuánto cobra un mago para eventos y fiestas en España 2027';
 const DESCRIPCION = 'Cuánto cuesta un mago para un cumpleaños, una boda o un evento de empresa, con precios y fuentes, vídeos de magos reales y qué preguntar antes de contratar.';
 
 const CRONOSHARE = 'https://www.cronoshare.com/cuanto-cuesta/contratar-mago';
@@ -136,7 +136,7 @@ export default function BlogMagoPrecioEventos() {
 
         <header className="grid lg:grid-cols-2" style={{ background: '#FFD84D' }}>
           <div className="flex flex-col justify-center px-5 sm:px-10 py-10 lg:py-8 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
-            <p className="text-xs font-bold mb-5"><a href="/">XPEAK</a> › <a href="/directorio/mago">Magos</a> › <span>Precios 2026</span></p>
+            <p className="text-xs font-bold mb-5"><a href="/">XPEAK</a> › <a href="/directorio/mago">Magos</a> › <span>Precios 2027</span></p>
             <h1 className="text-3xl sm:text-4xl xl:text-5xl font-black tracking-tight leading-[1.1] mb-5" style={{ color: '#161412' }}>{TITULO}</h1>
             <p className="text-lg sm:text-xl leading-snug mb-6 max-w-xl">Desde un cumpleaños en casa hasta la cena de tu empresa: lo que cuesta, cómo elegir y vídeos para verlo antes.</p>
             <p className="text-sm font-bold">Por Daniel, fundador de XPEAK · 10 de diciembre de 2026 · 5 min</p>
@@ -164,7 +164,7 @@ export default function BlogMagoPrecioEventos() {
             <div className="sm:flex items-center gap-8 py-8 mb-12" style={{ borderTop: '4px solid #161412', borderBottom: '4px solid #161412' }}>
               <p className="text-5xl sm:text-6xl font-black whitespace-nowrap mb-3 sm:mb-0" style={{ color: '#5B21B6' }}>150-250 €</p>
               <div>
-                <p className="text-sm font-black mb-1">¿Cuánto cobra un mago en España en 2026?</p>
+                <p className="text-sm font-black mb-1">¿Cuánto cobra un mago en España en 2027?</p>
                 <p className="text-lg leading-snug">Es el <Subrayado>precio medio de un mago</Subrayado> según <a href={CRONOSHARE} target="_blank" rel="noopener" className="underline">Cronoshare</a>. Bodas y empresas suelen pagar más.</p>
               </div>
             </div>

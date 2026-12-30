@@ -7,32 +7,32 @@ import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 
 const ARTICLES = [
   { href: '/boda/contratar-dj', tag: 'Música', title: 'DJ para bodas: contratar DJ para tu boda', desc: 'Compara DJs con experiencia en bodas, mira precios y pide propuestas.' },
-  { href: '/blog/cuanto-cuesta-una-boda-en-espana', tag: 'Presupuesto', title: 'Cuánto cuesta una boda en España 2026', desc: 'La media en España, cuánto vale la música y cómo gastar menos.' },
-  { href: '/blog/musica-para-bodas-guia', tag: 'Música', title: 'Música para bodas: DJ, banda o playlist 2026', desc: 'Comparativa DJ vs banda en directo vs lista propia. Precios y cuándo elegir cada opción.' },
-  { href: '/blog/dj-boda-civil-precio-canciones', tag: 'Música', title: 'DJ boda civil: precio y canciones 2026', desc: 'Cuánto cuesta el DJ y qué música poner en la entrada, firma, cóctel y pista.' },
+  { href: '/blog/cuanto-cuesta-una-boda-en-espana', tag: 'Presupuesto', title: 'Cuánto cuesta una boda en España 2027', desc: 'La media en España, cuánto vale la música y cómo gastar menos.' },
+  { href: '/blog/musica-para-bodas-guia', tag: 'Música', title: 'Música para bodas: DJ, banda o playlist 2027', desc: 'Comparativa DJ vs banda en directo vs lista propia. Precios y cuándo elegir cada opción.' },
+  { href: '/blog/dj-boda-civil-precio-canciones', tag: 'Música', title: 'DJ boda civil: precio y canciones 2027', desc: 'Cuánto cuesta el DJ y qué música poner en la entrada, firma, cóctel y pista.' },
   { href: '/blog/fotografo-boda', tag: 'Fotografía', title: 'Contratar fotógrafo de bodas: guía y precios', desc: 'Precios reales por ciudad. Qué incluye y cómo elegir el fotógrafo perfecto.' },
-  { href: '/blog/videografo-bodas-precio', tag: 'Fotografía', title: 'Videógrafo bodas: precio y qué incluye 2026', desc: 'Cuánto cuesta un videógrafo. Precios por paquete y diferencias con el fotógrafo.' },
-  { href: '/blog/maquillaje-nupcial-precio-guia', tag: 'Imagen', title: 'Maquillaje nupcial: precios y cómo elegir 2026', desc: 'Guía de precios de maquillaje para novias. Qué incluye y cómo no equivocarte.' },
-  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', tag: 'Camareros', title: 'Cuánto cobra un camarero de eventos 2026', desc: 'Precios reales para bodas, eventos de empresa y fiestas privadas.' },
+  { href: '/blog/videografo-bodas-precio', tag: 'Fotografía', title: 'Videógrafo bodas: precio y qué incluye 2027', desc: 'Cuánto cuesta un videógrafo. Precios por paquete y diferencias con el fotógrafo.' },
+  { href: '/blog/maquillaje-nupcial-precio-guia', tag: 'Imagen', title: 'Maquillaje nupcial: precios y cómo elegir 2027', desc: 'Guía de precios de maquillaje para novias. Qué incluye y cómo no equivocarte.' },
+  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', tag: 'Camareros', title: 'Cuánto cobra un camarero de eventos 2027', desc: 'Precios reales para bodas, eventos de empresa y fiestas privadas.' },
   { href: '/blog/cuantos-camareros-necesito-para-mi-boda', tag: 'Camareros', title: 'Cuántos camareros necesito para mi boda', desc: 'Tabla de ratios por número de invitados y formato de servicio.' },
-  { href: '/blog/catering-boda-precio-por-persona', tag: 'Catering', title: 'Catering boda: precio por persona 2026', desc: 'Cuánto cuesta el catering de una boda. Precios por formato y qué incluye.' },
-  { href: '/blog/saxofonista-para-bodas-precio', tag: 'Música', title: 'Saxofonista para bodas: precio 2026', desc: 'Cuánto cuesta un saxofonista. Precios por ceremonia, cóctel y pista.' },
-  { href: '/blog/cantante-para-bodas-precio', tag: 'Música', title: 'Cantante para bodas: precio en España 2026', desc: 'Precios por formato: solista, dúo acústico, trío jazz o banda completa.' },
-  { href: '/blog/musica-en-vivo-para-bodas', tag: 'Música', title: 'Música en vivo para bodas: precios 2026', desc: 'Solistas, bandas, jazz y cuartetos. Cuánto cuesta cada formato.' },
-  { href: '/blog/maestro-de-ceremonias-boda-precio-guia', tag: 'Ceremonia', title: 'Maestro de ceremonias: precio y guía 2026', desc: 'Qué hace un MC, cuánto cobra y cómo elegirlo para tu boda.' },
-  { href: '/blog/wedding-planner-precio-espana', tag: 'Organización', title: 'Wedding Planner: precio en España 2026', desc: 'Cuánto cobra un wedding planner. Coordinador del día vs planificación integral.' },
+  { href: '/blog/catering-boda-precio-por-persona', tag: 'Catering', title: 'Catering boda: precio por persona 2027', desc: 'Cuánto cuesta el catering de una boda. Precios por formato y qué incluye.' },
+  { href: '/blog/saxofonista-para-bodas-precio', tag: 'Música', title: 'Saxofonista para bodas: precio 2027', desc: 'Cuánto cuesta un saxofonista. Precios por ceremonia, cóctel y pista.' },
+  { href: '/blog/cantante-para-bodas-precio', tag: 'Música', title: 'Cantante para bodas: precio en España 2027', desc: 'Precios por formato: solista, dúo acústico, trío jazz o banda completa.' },
+  { href: '/blog/musica-en-vivo-para-bodas', tag: 'Música', title: 'Música en vivo para bodas: precios 2027', desc: 'Solistas, bandas, jazz y cuartetos. Cuánto cuesta cada formato.' },
+  { href: '/blog/maestro-de-ceremonias-boda-precio-guia', tag: 'Ceremonia', title: 'Maestro de ceremonias: precio y guía 2027', desc: 'Qué hace un MC, cuánto cobra y cómo elegirlo para tu boda.' },
+  { href: '/blog/wedding-planner-precio-espana', tag: 'Organización', title: 'Wedding Planner: precio en España 2027', desc: 'Cuánto cobra un wedding planner. Coordinador del día vs planificación integral.' },
   { href: '/blog/tendencias-bodas-2026', tag: 'Tendencias', title: 'Tendencias bodas 2026 España', desc: 'Bodas íntimas, fincas rurales, catering experiencial y fórmulas mixtas de música.' },
   { href: '/blog/10-errores-contratar-dj-boda', tag: 'Guía', title: '10 errores al contratar DJ para tu boda', desc: 'Los errores más frecuentes y cómo evitarlos antes de firmar.' },
 ];
 
 const FAQ = [
-  { q: '¿Cuánto cuesta una boda en España en 2026?', a: `De media, ${BODA_TOTAL.media}, según una encuesta de Raisin a 1.500 personas. Lo más caro es el catering, con ${BODA_TOTAL.catering} de media.` },
+  { q: '¿Cuánto cuesta una boda en España en 2027?', a: `De media, ${BODA_TOTAL.media}, según una encuesta de Raisin de 2026 a 1.500 personas. Lo más caro es el catering, con ${BODA_TOTAL.catering} de media.` },
   { q: '¿Qué profesionales necesito para mi boda?', a: 'Los básicos son: catering (o restaurante), DJ o música en directo, fotógrafo y personal de sala (camareros). Opcionales pero recomendados: videógrafo, maquilladora para la novia, maestro de ceremonias y wedding planner para coordinación.' },
   { q: '¿Cuándo contratar a los proveedores de la boda?', a: 'El catering y la finca: 12-18 meses antes. DJ y fotógrafo: 8-12 meses. Maquilladora y videógrafo: 6 meses. Personal de sala: 1-3 meses. Con XPEAK puedes hacer reservas Flash con menos de 1 semana de antelación para perfiles específicos.' },
   { q: '¿Es mejor DJ o banda en directo para la boda?', a: `Un DJ sirve para toda la noche, ocupa poco y pone de todo. ${soloDjTexto(6)}. Una banda de versiones da más espectáculo, pero va de ${EN_VIVO.banda}, según Musiqua. Puedes juntar las dos cosas: música en directo en el cóctel y DJ para el baile.` },
 ];
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Guía completa para organizar tu boda: profesionales y precios (2026)', description: 'Guías para contratar DJ, música en directo, fotógrafo, camareros, catering y maquillaje para tu boda, con lo que cuesta la música y qué preguntar.', datePublished: '2026-05-27', dateModified: '2026-12-27', author: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/profesionales-bodas' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Guía completa para organizar tu boda: profesionales y precios (2027)', description: 'Guías para contratar DJ, música en directo, fotógrafo, camareros, catering y maquillaje para tu boda, con lo que cuesta la música y qué preguntar.', datePublished: '2026-05-27', dateModified: '2026-12-27', author: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/profesionales-bodas' };
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Profesionales para bodas', item: 'https://xpeak.es/blog/profesionales-bodas' }] };
 
@@ -42,10 +42,10 @@ export default function HubBodas() {
   return (
     <>
       <Helmet>
-        <title>Profesionales para bodas España: guía 2026 | XPEAK</title>
+        <title>Profesionales para bodas España: guía 2027 | XPEAK</title>
         <meta name="description" content="Guías para contratar DJ, música en directo, fotógrafo, camareros, catering y maquillaje para tu boda, con lo que cuesta la música y qué preguntar." />
         <link rel="canonical" href="https://xpeak.es/blog/profesionales-bodas" />
-        <meta property="og:title" content="Profesionales para bodas España: guía completa 2026 | XPEAK" />
+        <meta property="og:title" content="Profesionales para bodas España: guía completa 2027 | XPEAK" />
         <meta property="og:description" content="Guías para contratar DJ, música en directo, fotógrafo, camareros, catering y maquillaje para tu boda, con lo que cuesta la música y qué preguntar." />
         <meta property="og:url" content="https://xpeak.es/blog/profesionales-bodas" />
         <meta property="og:type" content="article" />
@@ -72,7 +72,7 @@ export default function HubBodas() {
 
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Bodas · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Guía completa para organizar tu boda: profesionales y precios (2026)</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Guía completa para organizar tu boda: profesionales y precios (2027)</h1>
             <p className="text-sm leading-relaxed" style={{ color: '#3d3d4e' }}>Todas nuestras guías de boda en un solo sitio: música, foto, comida y personal. Empieza por la que más te preocupe.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
           </div>

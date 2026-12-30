@@ -12,8 +12,8 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Fotógrafo para bodas en Granada: precio y guía 2026',
-  description: 'Cuánto cuesta un fotógrafo para una boda en Granada. Precios reales 2026, La Alhambra, el Albaicín y la magia de la luz andaluza.',
+  headline: 'Fotógrafo para bodas en Granada: precio y guía 2027',
+  description: 'Cuánto cuesta un fotógrafo para una boda en Granada. Precios reales, La Alhambra, el Albaicín y la magia de la luz andaluza.',
   datePublished: '2026-06-08',
   dateModified: '2026-08-20',
   author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
@@ -54,11 +54,11 @@ export default function BlogFotografoBodaGranada() {
   return (
     <>
       <Helmet>
-        <title>Fotógrafo de Bodas en Granada: Precios y Guía 2026 | XPEAK</title>
-        <meta name="description" content="¿Cuánto cuesta un fotógrafo de bodas en Granada en 2026? Precios reales, permisos Alhambra, mejores localizaciones y cómo contratar sin sorpresas." />
+        <title>Fotógrafo de Bodas en Granada: Precios y Guía 2027 | XPEAK</title>
+        <meta name="description" content="¿Cuánto cuesta un fotógrafo de bodas en Granada en 2027? Precios reales, permisos Alhambra, mejores localizaciones y cómo contratar sin sorpresas." />
         <link rel="canonical" href="https://xpeak.es/blog/fotografo-boda-granada" />
-        <meta property="og:title" content="Fotógrafo de Bodas en Granada: Precios y Guía 2026" />
-        <meta property="og:description" content="Precios reales de fotógrafos de bodas en Granada 2026. Alhambra, Albaicín, Carmen del Agua. Todo lo que necesitas saber antes de contratar." />
+        <meta property="og:title" content="Fotógrafo de Bodas en Granada: Precios y Guía 2027" />
+        <meta property="og:description" content="Precios reales de fotógrafos de bodas en Granada 2027. Alhambra, Albaicín, Carmen del Agua. Todo lo que necesitas saber antes de contratar." />
         <meta property="og:url" content="https://xpeak.es/blog/fotografo-boda-granada" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(article)}</script>
@@ -77,7 +77,7 @@ export default function BlogFotografoBodaGranada() {
           </nav>
 
           <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">
-            Fotógrafo de Bodas en Granada:<br />Precios y Guía 2026
+            Fotógrafo de Bodas en Granada:<br />Precios y Guía 2027
           </h1>
           <p className="text-[#555] text-sm mb-8">Actualizado junio 2026 · 8 min lectura</p>
 
@@ -91,7 +91,7 @@ export default function BlogFotografoBodaGranada() {
 
           <BlogInlineCTA role="fotografo" text="¿Buscas fotógrafo para tu boda en Granada? Compara perfiles, tarifas y disponibilidad en XPEAK." articlePath="/blog/fotografo-boda-granada" />
 
-          <h2 className="text-2xl font-bold mt-10 mb-4">Tabla de precios fotógrafo boda Granada 2026</h2>
+          <h2 className="text-2xl font-bold mt-10 mb-4">Tabla de precios fotógrafo boda Granada 2027</h2>
           <div className="overflow-x-auto mb-8">
             <table className="w-full text-sm border-collapse">
               <thead>

@@ -2430,7 +2430,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       : isPlantilla
       ? 'Tu plantilla de contrato DJ está lista'
       : isGuia
-      ? 'Tu guía de precios DJ 2026 está lista'
+      ? 'Tu guía de precios DJ 2027 está lista'
       : 'Conectamos con los mejores profesionales para tu evento';
 
     const body = isProf
@@ -2456,7 +2456,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         : isPlantilla
         ? 'Tu plantilla de contrato DJ | XPEAK'
         : isGuia
-        ? 'Guía de precios DJ 2026 | XPEAK'
+        ? 'Guía de precios DJ 2027 | XPEAK'
         : 'Tu consulta sobre profesionales para eventos | XPEAK',
       to: d.email,
       html: base(`

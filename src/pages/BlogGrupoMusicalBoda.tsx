@@ -13,7 +13,7 @@ import Bateria from '@/components/blog-grupos/Bateria';
 
 const RUTA = '/blog/grupo-musical-para-boda-precio';
 const URL_ARTICULO = `https://xpeak.es${RUTA}`;
-const TITULO = 'Grupo musical para boda: precio y guía completa 2026';
+const TITULO = 'Grupo musical para boda: precio y guía completa 2027';
 const DESCRIPCION = 'Cuánto cuesta un grupo musical para una boda o un evento, con precios y fuentes. Escucha grupos reales, toca la batería y mira qué preguntar antes de contratar.';
 const medir = (que: string) => void logEvent('cta_click', RUTA, `blog_grupos ${que}`);
 
@@ -142,7 +142,7 @@ export default function BlogGrupoMusicalBoda() {
 
         <header className="grid lg:grid-cols-2" style={{ background: '#FFD84D' }}>
           <div className="flex flex-col justify-center px-5 sm:px-10 py-10 lg:py-8 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
-            <p className="text-xs font-bold mb-5"><a href="/">XPEAK</a> › <a href="/contratar-grupo-musical">Grupos musicales</a> › <span>Precios 2026</span></p>
+            <p className="text-xs font-bold mb-5"><a href="/">XPEAK</a> › <a href="/contratar-grupo-musical">Grupos musicales</a> › <span>Precios 2027</span></p>
             <h1 className="text-3xl sm:text-4xl xl:text-5xl font-black tracking-tight leading-[1.1] mb-5" style={{ color: '#161412' }}>{TITULO}</h1>
             <p className="text-lg sm:text-xl leading-snug mb-6 max-w-xl">Lo que cuesta de verdad, grupos que puedes escuchar ahora mismo y una batería para que te vayas animando.</p>
             <p className="text-sm font-bold">Por Daniel, fundador de XPEAK · 10 de diciembre de 2026 · 5 min</p>

@@ -67,10 +67,10 @@ export default function BlogConseguirBolosDJ() {
   return (
     <>
       <Helmet>
-        <title>Trabajo de DJ en España 2026: cómo encontrarlo | XPEAK</title>
+        <title>Trabajo de DJ en España 2027: cómo encontrarlo | XPEAK</title>
         <meta name="description" content="Dónde buscar trabajo de DJ: salas, eventos privados y promotoras. Cómo se contrata en cada mercado, cuánto te queda por trabajo y un plan de 30 días." />
         <link rel="canonical" href={`https://xpeak.es${PATH}`} />
-        <meta property="og:title" content="Cómo encontrar trabajo de DJ en España (2026) | XPEAK" />
+        <meta property="og:title" content="Cómo encontrar trabajo de DJ en España (2027) | XPEAK" />
         <meta property="og:description" content="Los tres mercados donde se contrata a un DJ, qué mira cada uno, una calculadora de lo que te queda por trabajo y un plan de 30 días." />
         <meta property="og:url" content={`https://xpeak.es${PATH}`} />
         <meta property="og:type" content="article" />
@@ -213,11 +213,11 @@ export default function BlogConseguirBolosDJ() {
               <div className="grid gap-2 sm:grid-cols-2">
                 {[
                   { href: '/blog/darse-de-alta-como-dj-autonomo', cat: 'Guía', title: 'Cómo darse de alta como DJ: autónomo, IAE, IVA y facturas' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2026' },
+                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
                   { href: '/blog/como-empezar-dj-eventos-principiante', cat: 'DJ', title: 'DJ principiante: cómo empezar en eventos y cuánto cobrar' },
-                  { href: '/blog/contrato-dj-que-debe-incluir', cat: 'Guía', title: 'Contrato DJ: qué debe incluir 2026' },
-                  { href: '/blog/dj-residente-discoteca-precio', cat: 'DJ', title: 'DJ residente de discoteca: precio y contrato 2026' },
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2026' },
+                  { href: '/blog/contrato-dj-que-debe-incluir', cat: 'Guía', title: 'Contrato DJ: qué debe incluir 2027' },
+                  { href: '/blog/dj-residente-discoteca-precio', cat: 'DJ', title: 'DJ residente de discoteca: precio y contrato 2027' },
+                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>

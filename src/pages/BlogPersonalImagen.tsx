@@ -26,7 +26,7 @@ export default function BlogPersonalImagen() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Personal de imagen para ferias y congresos: precios en España (2026)',
+    headline: 'Personal de imagen para ferias y congresos: precios en España (2027)',
     description: 'Cuánto cuesta contratar azafatas, promotoras y modelos para ferias y congresos en España. Precios por perfil, jornada y cómo elegir el equipo correcto.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
@@ -41,7 +41,7 @@ export default function BlogPersonalImagen() {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Personal de imagen para ferias y congresos: precios en España (2026)', item: 'https://xpeak.es/blog/personal-de-imagen-ferias-y-congresos' },
+    { '@type': 'ListItem', position: 3, name: 'Personal de imagen para ferias y congresos: precios en España (2027)', item: 'https://xpeak.es/blog/personal-de-imagen-ferias-y-congresos' },
   ],
 };
 
@@ -54,11 +54,11 @@ const faqStructured = {
   return (
     <>
       <Helmet>
-        <title>Personal de imagen para ferias: precios 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta contratar azafatas, promotoras y modelos para ferias y congresos en España 2026. Precios por perfil, jornada y cuántas necesitas." />
-        <meta name="keywords" content="azafatas feria precio, personal imagen congresos España, contratar promotoras evento, azafatas IFEMA precio 2026" />
+        <title>Personal de imagen para ferias: precios 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cuesta contratar azafatas, promotoras y modelos para ferias y congresos en España 2027. Precios por perfil, jornada y cuántas necesitas." />
+        <meta name="keywords" content="azafatas feria precio, personal imagen congresos España, contratar promotoras evento, azafatas IFEMA precio 2027" />
         <link rel="canonical" href="https://xpeak.es/blog/personal-de-imagen-ferias-y-congresos" />
-        <meta property="og:title" content="Personal de imagen para ferias: precios 2026" />
+        <meta property="og:title" content="Personal de imagen para ferias: precios 2027" />
         <meta property="og:description" content="Cuánto cuesta contratar azafatas, promotoras y modelos para ferias y congresos en España." />
         <meta property="og:url" content="https://xpeak.es/blog/personal-de-imagen-ferias-y-congresos" />
         <meta property="og:type" content="article" />
@@ -92,12 +92,12 @@ const faqStructured = {
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#059669' }}>Blog · Guía de precios</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            Personal de imagen para ferias y congresos: precios en España (2026)
+            Personal de imagen para ferias y congresos: precios en España (2027)
           </h1>
           <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · 23 de mayo de 2026 · 4 min de lectura</p>
 
           <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
-            Las ferias y congresos son una de las mayores inversiones de marketing para muchas empresas. El personal de imagen, azafatas, promotoras, modelos y presentadoras, es lo que convierte un stand en una experiencia memorable. Esta guía recoge los precios reales del mercado español en 2026 y explica cuántas personas necesitas según el tamaño del evento.
+            Las ferias y congresos son una de las mayores inversiones de marketing para muchas empresas. El personal de imagen, azafatas, promotoras, modelos y presentadoras, es lo que convierte un stand en una experiencia memorable. Esta guía recoge los precios del mercado español y explica cuántas personas necesitas según el tamaño del evento.
           </p>
 
           <div className="p-4 rounded-xl mb-8" style={{ background: 'rgba(5,150,105,0.06)', border: '1px solid rgba(5,150,105,0.15)' }}>
@@ -193,8 +193,8 @@ const faqStructured = {
             <h2 className="text-lg font-black mb-5" style={{ color: '#111' }}>Artículos relacionados</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
-                { href: '/blog/staff-para-eventos', tag: 'Hub Staff', title: 'Staff para eventos: guía completa 2026', desc: 'Camareros, azafatas, RRPP y personal de sala. Precios y ratios.' },
-                { href: '/blog/precio-azafatas-eventos-espana', tag: 'Staff', title: 'Precio de azafatas para eventos 2026', desc: 'Tarifas por jornada y tipo de evento.' },
+                { href: '/blog/staff-para-eventos', tag: 'Hub Staff', title: 'Staff para eventos: guía completa 2027', desc: 'Camareros, azafatas, RRPP y personal de sala. Precios y ratios.' },
+                { href: '/blog/precio-azafatas-eventos-espana', tag: 'Staff', title: 'Precio de azafatas para eventos 2027', desc: 'Tarifas por jornada y tipo de evento.' },
                 { href: '/blog/promotores-de-eventos-que-hacen', tag: 'Staff', title: 'Promotores de eventos: funciones y precio', desc: 'Qué hacen los promotores y cuánto cobran.' },
                 { href: '/blog/como-organizar-evento-corporativo', tag: 'Eventos', title: 'Cómo organizar un evento corporativo', desc: 'Checklist completo de proveedores y presupuesto.' },
               ].map(p => (

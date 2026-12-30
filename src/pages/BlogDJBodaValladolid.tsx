@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Valladolid: precio y cómo contratar en 2026', description: 'Cuánto cuesta un DJ para una boda en Valladolid. Precios reales 2026, bodegas, palacios y fincas de Castilla y cómo contratar el mejor DJ.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-valladolid' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Valladolid: precio y cómo contratar en 2027', description: 'Cuánto cuesta un DJ para una boda en Valladolid. Precios reales, bodegas, palacios y fincas de Castilla y cómo contratar el mejor DJ.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-valladolid' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Valladolid?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('valladolid') } },
   { '@type': 'Question', name: '¿Cuándo es la temporada alta de bodas en Valladolid?', acceptedAnswer: { '@type': 'Answer', text: 'Junio, septiembre y octubre son los meses más demandados. El invierno en Valladolid es frío y los veranos son calurosos pero secos, lo que hace que la primavera tardía y el otoño sean ideales. Las bodegas de Ribera del Duero tienen una demanda especial en época de vendimia (septiembre-octubre).' } },
@@ -33,10 +33,10 @@ export default function BlogDJBodaValladolid() {
   return (
     <>
       <Helmet>
-        <title>DJ para bodas en Valladolid: precio 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una boda en Valladolid. Precios reales 2026, bodegas Ribera del Duero, fincas castellanas y cómo contratar el mejor DJ." />
+        <title>DJ para bodas en Valladolid: precio 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cuesta un DJ para una boda en Valladolid. Precios reales, bodegas Ribera del Duero, fincas castellanas y cómo contratar el mejor DJ." />
         <link rel="canonical" href="https://xpeak.es/blog/dj-bodas-valladolid" />
-        <meta property="og:title" content="DJ para bodas en Valladolid: precio 2026 | XPEAK Blog" />
+        <meta property="og:title" content="DJ para bodas en Valladolid: precio 2027 | XPEAK Blog" />
         <meta property="og:description" content="Precios reales de DJs de boda en Valladolid. Bodegas, palacios y cómo elegir el perfil correcto." />
         <meta property="og:url" content="https://xpeak.es/blog/dj-bodas-valladolid" />
         <meta property="og:type" content="article" />
@@ -61,8 +61,8 @@ export default function BlogDJBodaValladolid() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Valladolid · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Valladolid: precio y cómo contratar en 2026</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Valladolid combina palacios históricos en la capital con las bodegas de la Ribera del Duero y las fincas de la Tierra de Campos. Aquí tienes la guía completa para 2026.</p>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Valladolid: precio y cómo contratar en 2027</h1>
+            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Valladolid combina palacios históricos en la capital con las bodegas de la Ribera del Duero y las fincas de la Tierra de Campos. Aquí tienes la guía completa para 2027.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Valladolid?"
@@ -71,7 +71,7 @@ export default function BlogDJBodaValladolid() {
           </div>
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Valladolid (2026)</h2>
+              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Valladolid (2027)</h2>
               <PreciosBodaCiudad ciudad="valladolid">Algunas bodegas de la Ribera del Duero limitan qué proveedores pueden entrar: pregunta antes.</PreciosBodaCiudad>
             </section>
             <BlogInlineCTA role="dj" variant="upgrade" articlePath="/blog/dj-bodas-valladolid" />
@@ -104,10 +104,10 @@ export default function BlogDJBodaValladolid() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2026' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026' },
-                  { href: '/blog/dj-bodas-madrid', cat: 'SEO Local', title: 'DJ para bodas en Madrid: precio 2026' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2026' },
+                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
+                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
+                  { href: '/blog/dj-bodas-madrid', cat: 'SEO Local', title: 'DJ para bodas en Madrid: precio 2027' },
+                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>

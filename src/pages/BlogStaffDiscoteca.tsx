@@ -20,7 +20,7 @@ export default function BlogStaffDiscoteca() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Staff de discoteca: funciones, sueldos y cómo contratar (2026)',
+    headline: 'Staff de discoteca: funciones, sueldos y cómo contratar (2027)',
     description: 'Qué hace cada puesto de una discoteca y su sueldo mínimo en 2026 según el convenio estatal: barra, sala, puerta, relaciones públicas y DJ residente.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
@@ -36,7 +36,7 @@ export default function BlogStaffDiscoteca() {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Staff de discoteca: funciones, sueldos y cómo contratar (2026)', item: 'https://xpeak.es/blog/staff-de-discoteca-funciones-y-salario' },
+    { '@type': 'ListItem', position: 3, name: 'Staff de discoteca: funciones, sueldos y cómo contratar (2027)', item: 'https://xpeak.es/blog/staff-de-discoteca-funciones-y-salario' },
   ],
 };
 
@@ -50,18 +50,18 @@ const faqStructured = {
   return (
     <>
       <Helmet>
-        <title>Staff discoteca: funciones y sueldos 2026 | XPEAK</title>
+        <title>Staff discoteca: funciones y sueldos 2027 | XPEAK</title>
         <meta name="description" content="Qué hace cada puesto de una discoteca y su sueldo mínimo en 2026 según el convenio estatal: barra, sala, puerta, relaciones públicas y DJ residente." />
         <meta name="keywords" content="staff discoteca España, hostess eventos nocturnos, relaciones públicas discoteca, personal sala nocturna, contratar staff sala" />
         <link rel="canonical" href="https://xpeak.es/blog/staff-de-discoteca-funciones-y-salario" />
-        <meta property="og:title" content="Staff de discoteca: funciones y sueldos 2026" />
+        <meta property="og:title" content="Staff de discoteca: funciones y sueldos 2027" />
         <meta property="og:description" content="Funciones y sueldos mínimos de 2026 según el convenio de discotecas: barra, sala, puerta, relaciones públicas y DJ." />
         <meta property="og:url" content="https://xpeak.es/blog/staff-de-discoteca-funciones-y-salario" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Staff de discoteca: funciones y sueldos 2026" />
+        <meta name="twitter:title" content="Staff de discoteca: funciones y sueldos 2027" />
         <meta name="twitter:description" content="Funciones y sueldos mínimos de 2026 según el convenio de discotecas: barra, sala, puerta, relaciones públicas y DJ." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
@@ -83,7 +83,7 @@ const faqStructured = {
           <header className="mb-10">
             <time className="text-[0.75rem] font-bold uppercase tracking-wider" style={{ color: '#3d3d4e' }}>27 diciembre 2026</time>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight mt-2 mb-4 leading-tight">
-              Staff de discoteca: funciones, sueldos y cómo contratar (2026)
+              Staff de discoteca: funciones, sueldos y cómo contratar (2027)
             </h1>
             <p className="text-base leading-relaxed" style={{ color: '#222' }}>
               Montar el equipo humano correcto es lo que diferencia una noche memorable de una operación caótica. Aquí tienes qué hace cada puesto y el sueldo mínimo que marca el convenio de discotecas para 2026.
@@ -132,12 +132,12 @@ const faqStructured = {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
                   { href: '/blog/como-trabajar-de-rrpp-discoteca', cat: 'Staff', title: 'Qué es un RRPP de discoteca y cómo trabajar de ello' },
-                  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', cat: 'Staff', title: 'Cuánto cobra un camarero de eventos 2026' },
-                  { href: '/blog/precio-azafatas-eventos-espana', cat: 'Staff', title: 'Precio azafatas para eventos España 2026' },
-                  { href: '/blog/contratar-barman-evento-privado', cat: 'Staff', title: 'Barman evento privado: precio 2026' },
-                  { href: '/blog/como-contratar-personal-para-un-evento', cat: 'Guía', title: 'Contratar personal para un evento: guía 2026' },
+                  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', cat: 'Staff', title: 'Cuánto cobra un camarero de eventos 2027' },
+                  { href: '/blog/precio-azafatas-eventos-espana', cat: 'Staff', title: 'Precio azafatas para eventos España 2027' },
+                  { href: '/blog/contratar-barman-evento-privado', cat: 'Staff', title: 'Barman evento privado: precio 2027' },
+                  { href: '/blog/como-contratar-personal-para-un-evento', cat: 'Guía', title: 'Contratar personal para un evento: guía 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(5,150,105,0.1)', color: '#059669', border: '1px solid rgba(5,150,105,0.15)' }}>{link.cat}</span>

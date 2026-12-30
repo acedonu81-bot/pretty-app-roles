@@ -22,8 +22,8 @@ const PARTIDAS = [
 
 const FAQ = [
   {
-    q: '¿Cuánto cuesta de media una boda en España en 2026?',
-    a: `Según una encuesta de Raisin a 1.500 personas, la media es de ${BODA_TOTAL.media}. Es una media: lo que más la mueve es el número de invitados, porque el catering se paga por persona.`,
+    q: '¿Cuánto cuesta de media una boda en España en 2027?',
+    a: `Según una encuesta de Raisin de 2026 a 1.500 personas, la media es de ${BODA_TOTAL.media}. Es una media: lo que más la mueve es el número de invitados, porque el catering se paga por persona.`,
   },
   {
     q: '¿Cuál es la partida más cara de una boda?',
@@ -47,7 +47,7 @@ export default function BlogCosteBoda() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: '¿Cuánto cuesta una boda en España en 2026? Guía de presupuesto',
+    headline: '¿Cuánto cuesta una boda en España en 2027? Guía de presupuesto',
     description: 'Una boda en España cuesta de media 32.355 € según Raisin. Cuánto vale la música, qué preguntar en cada partida y cinco formas de gastar menos.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
@@ -63,7 +63,7 @@ export default function BlogCosteBoda() {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: '¿Cuánto cuesta una boda en España en 2026? Presupuesto completo', item: 'https://xpeak.es/blog/cuanto-cuesta-una-boda-en-espana' },
+    { '@type': 'ListItem', position: 3, name: '¿Cuánto cuesta una boda en España en 2027? Presupuesto completo', item: 'https://xpeak.es/blog/cuanto-cuesta-una-boda-en-espana' },
   ],
 };
 
@@ -81,18 +81,18 @@ const faqStructured = {
   return (
     <>
       <Helmet>
-        <title>Cuánto cuesta una boda en España 2026 | XPEAK</title>
+        <title>Cuánto cuesta una boda en España 2027 | XPEAK</title>
         <meta name="description" content="Una boda en España cuesta de media 32.355 € según Raisin. Cuánto vale la música, qué preguntar en cada partida y cinco formas de gastar menos." />
-        <meta name="keywords" content="cuánto cuesta una boda España, presupuesto boda 2026, precio boda España, coste boda media España, cuánto vale organizar una boda" />
+        <meta name="keywords" content="cuánto cuesta una boda España, presupuesto boda 2027, precio boda España, coste boda media España, cuánto vale organizar una boda" />
         <link rel="canonical" href="https://xpeak.es/blog/cuanto-cuesta-una-boda-en-espana" />
-        <meta property="og:title" content="¿Cuánto cuesta una boda en España en 2026? Guía completa de presupuesto" />
+        <meta property="og:title" content="¿Cuánto cuesta una boda en España en 2027? Guía completa de presupuesto" />
         <meta property="og:description" content="Una boda en España cuesta de media 32.355 € según Raisin. Cuánto vale la música, qué preguntar en cada partida y cinco formas de gastar menos." />
         <meta property="og:url" content="https://xpeak.es/blog/cuanto-cuesta-una-boda-en-espana" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="¿Cuánto cuesta una boda en España en 2026? Guía completa" />
+        <meta name="twitter:title" content="¿Cuánto cuesta una boda en España en 2027? Guía completa" />
         <meta name="twitter:description" content="Una boda en España cuesta de media 32.355 € según Raisin. Cuánto vale la música, qué preguntar en cada partida y cinco formas de gastar menos." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
@@ -132,7 +132,7 @@ const faqStructured = {
               </span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-black leading-tight tracking-tight mb-4">
-              ¿Cuánto cuesta una boda en España en 2026?
+              ¿Cuánto cuesta una boda en España en 2027?
             </h1>
             <p className="text-base sm:text-lg leading-relaxed" style={{ color: '#333' }}>
               Lo que gasta la gente de media, cuánto cuesta la música y qué preguntar en cada partida para que no se te vaya de las manos.
@@ -147,7 +147,7 @@ const faqStructured = {
           <section className="mb-12">
             <h2 className="text-xl sm:text-2xl font-black mb-3">La respuesta corta</h2>
             <p className="text-base leading-relaxed mb-5" style={{ color: '#222' }}>
-              De media, <strong>{BODA_TOTAL.media}</strong>, según una encuesta de Raisin a 1.500 personas. Lo más caro es el catering. La música cuesta bastante menos de lo que la gente cree, y es lo que tus invitados van a recordar.
+              De media, <strong>{BODA_TOTAL.media}</strong>, según una encuesta de Raisin de 2026 a 1.500 personas. Lo más caro es el catering. La música cuesta bastante menos de lo que la gente cree, y es lo que tus invitados van a recordar.
             </p>
             <PreciosDj
               filas={[
@@ -255,10 +255,10 @@ const faqStructured = {
             <p className="text-xs font-bold uppercase tracking-wider mb-4" style={{ color: '#666' }}>Artículos relacionados</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
-                { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026' },
+                { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
                 { href: '/blog/cuantos-camareros-necesito-para-mi-boda', title: 'Cuántos camareros necesito para mi boda', cat: 'Bodas' },
                 { href: '/blog/cuanto-cobra-un-camarero-de-eventos', title: 'Cuánto cobra un camarero de eventos en España', cat: 'Precios' },
-                { href: '/blog/cuanto-cobra-un-dj-en-espana', title: '¿Cuánto cobra un DJ en España? Tarifas 2026', cat: 'Precios' },
+                { href: '/blog/cuanto-cobra-un-dj-en-espana', title: '¿Cuánto cobra un DJ en España? Tarifas 2027', cat: 'Precios' },
                 { href: '/blog/dj-para-bodas-vs-discoteca', title: 'DJ para bodas vs DJ para discoteca', cat: 'Bodas' },
               ].map(a => (
                 <a key={a.href} href={a.href}

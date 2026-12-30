@@ -8,7 +8,7 @@ import BlogScrollCTA from '@/components/BlogScrollCTA';
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Cuánto cobra un humorista para cenas de empresa y bodas (2026)',
+  headline: 'Cuánto cobra un humorista para cenas de empresa y bodas (2027)',
   description: 'Precios reales de humoristas y monologuistas para eventos en España: cenas de empresa, bodas y shows de stand-up.',
   datePublished: '2026-07-16',
   dateModified: '2026-07-16',
@@ -50,7 +50,7 @@ export default function BlogCuantoCobraHumoristaEventos() {
   return (
     <>
       <Helmet>
-        <title>Cuánto cobra un humorista para eventos (2026) | XPEAK</title>
+        <title>Cuánto cobra un humorista para eventos (2027) | XPEAK</title>
         <meta name="description" content="Precios reales de humoristas y monologuistas para eventos en España: cenas de empresa, bodas y shows de stand-up." />
         <link rel="canonical" href="https://xpeak.es/blog/cuanto-cobra-un-humorista-eventos" />
         <meta property="og:title" content="Cuánto cobra un humorista para eventos | XPEAK Blog" />

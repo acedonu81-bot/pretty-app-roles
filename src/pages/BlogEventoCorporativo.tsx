@@ -10,7 +10,7 @@ import BlogAuthor from '@/components/BlogAuthor';
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Cómo organizar un evento corporativo paso a paso: guía completa 2026',
+  headline: 'Cómo organizar un evento corporativo paso a paso: guía completa 2027',
   description: 'Guía práctica para organizar eventos de empresa en España: presupuesto, proveedores, timeline y checklist completo.',
   datePublished: '2026-05-03',
   dateModified: '2026-10-26',
@@ -63,17 +63,17 @@ export default function BlogEventoCorporativo() {
   return (
     <>
       <Helmet>
-        <title>Evento corporativo: guía paso a paso 2026 | XPEAK</title>
+        <title>Evento corporativo: guía paso a paso 2027 | XPEAK</title>
         <meta name="description" content="Guía completa para organizar eventos de empresa en España. Presupuesto, proveedores, timeline y checklist completo para tu evento corporativo." />
         <link rel="canonical" href="https://xpeak.es/blog/como-organizar-evento-corporativo" />
-        <meta property="og:title" content="Organizar evento corporativo: guía completa 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Organizar evento corporativo: guía completa 2027 | XPEAK Blog" />
         <meta property="og:description" content="Guía práctica para organizar eventos de empresa en España: presupuesto, proveedores, timeline y checklist completo." />
         <meta property="og:url" content="https://xpeak.es/blog/como-organizar-evento-corporativo" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Organizar evento corporativo: guía 2026 | XPEAK Blog" />
+        <meta name="twitter:title" content="Organizar evento corporativo: guía 2027 | XPEAK Blog" />
         <meta name="twitter:description" content="Cómo organizar eventos de empresa en España. Presupuesto, proveedores y checklist." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(article)}</script>
@@ -101,7 +101,7 @@ export default function BlogEventoCorporativo() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#6D28D9' }}>Eventos · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">
-              Cómo organizar un evento corporativo paso a paso: guía completa 2026
+              Cómo organizar un evento corporativo paso a paso: guía completa 2027
             </h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
               Desde la definición de objetivos hasta el día del evento. Todo lo que necesitas saber para que tu evento de empresa salga perfecto y dentro de presupuesto.

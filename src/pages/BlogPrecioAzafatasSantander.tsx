@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Santander: guía 2026', description: 'Cuánto cobran las azafatas para eventos institucionales, congresos y bodas en la costa de Santander. Precios 2026 con su fuente.', datePublished: '2026-04-29', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-santander' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Santander: guía 2027', description: 'Cuánto cobran las azafatas para eventos institucionales, congresos y bodas en la costa de Santander. Precios con su fuente y su fecha.', datePublished: '2026-04-29', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-santander' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Santander?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Santander') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Santander?', acceptedAnswer: { '@type': 'Answer', text: 'El entorno del Palacio de la Magdalena es una referencia cultural para eventos institucionales en la ciudad. El Palacio de Festivales concentra congresos y actos profesionales, y las fincas de la costa cántabra son muy solicitadas para bodas en verano, cuando el turismo eleva la actividad de toda la región.' } },
@@ -24,10 +24,10 @@ export default function BlogPrecioAzafatasSantander() {
   return (
     <>
       <Helmet>
-        <title>Precio azafatas para eventos en Santander 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos institucionales, congresos y bodas en la costa de Santander. Precios 2026 con su fuente." />
+        <title>Precio azafatas para eventos en Santander 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cobran las azafatas para eventos institucionales, congresos y bodas en la costa de Santander. Precios con su fuente y su fecha." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-santander" />
-        <meta property="og:title" content="Precio azafatas eventos Santander 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Precio azafatas eventos Santander 2027 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para congresos, eventos institucionales y bodas en la costa de Santander." />
         <meta property="og:url" content="https://xpeak.es/blog/precio-azafatas-santander" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -45,7 +45,7 @@ export default function BlogPrecioAzafatasSantander() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Santander · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Santander: guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Santander: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Santander combina un calendario de eventos institucionales estable con un fuerte repunte de actividad en verano gracias al turismo de Cantabria.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -71,8 +71,8 @@ export default function BlogPrecioAzafatasSantander() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
-                  { href: '/blog/precio-azafatas-eventos-espana', cat: 'Nacional', title: 'Precio azafatas para eventos en España: guía 2026' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
+                  { href: '/blog/precio-azafatas-eventos-espana', cat: 'Nacional', title: 'Precio azafatas para eventos en España: guía 2027' },
                   { href: '/blog/personal-de-imagen-ferias-y-congresos', cat: 'Staff', title: 'Personal de imagen para ferias y congresos' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>

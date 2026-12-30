@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Cuenca: guía 2026', description: 'Cuánto cobran las azafatas para eventos culturales y turísticos en Cuenca. Precios 2026 con su fuente.', datePublished: '2026-05-18', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-cuenca' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Cuenca: guía 2027', description: 'Cuánto cobran las azafatas para eventos culturales y turísticos en Cuenca. Precios con su fuente y su fecha.', datePublished: '2026-05-18', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-cuenca' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Cuenca?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Cuenca') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de azafatas en Cuenca?', acceptedAnswer: { '@type': 'Answer', text: 'Las Casas Colgadas y el casco histórico (Patrimonio de la Humanidad) generan demanda turística y cultural constante. La Ciudad Encantada también atrae eventos y visitas organizadas que requieren personal de recepción y apoyo.' } },
@@ -24,10 +24,10 @@ export default function BlogPrecioAzafatasCuenca() {
   return (
     <>
       <Helmet>
-        <title>Precio azafatas para eventos en Cuenca 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos culturales y turísticos en Cuenca. Precios 2026 con su fuente." />
+        <title>Precio azafatas para eventos en Cuenca 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cobran las azafatas para eventos culturales y turísticos en Cuenca. Precios con su fuente y su fecha." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-cuenca" />
-        <meta property="og:title" content="Precio azafatas eventos Cuenca 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Precio azafatas eventos Cuenca 2027 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para eventos culturales y turísticos en Cuenca." />
         <meta property="og:url" content="https://xpeak.es/blog/precio-azafatas-cuenca" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -45,7 +45,7 @@ export default function BlogPrecioAzafatasCuenca() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Cuenca · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Cuenca: guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Cuenca: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Cuenca es un mercado de eventos pequeño donde el atractivo turístico de las Casas Colgadas y la Ciudad Encantada genera demanda puntual de personal de recepción.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -71,8 +71,8 @@ export default function BlogPrecioAzafatasCuenca() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
-                  { href: '/blog/precio-azafatas-eventos-espana', cat: 'Nacional', title: 'Precio azafatas para eventos en España: guía 2026' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
+                  { href: '/blog/precio-azafatas-eventos-espana', cat: 'Nacional', title: 'Precio azafatas para eventos en España: guía 2027' },
                   { href: '/blog/personal-de-imagen-ferias-y-congresos', cat: 'Staff', title: 'Personal de imagen para ferias y congresos' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>

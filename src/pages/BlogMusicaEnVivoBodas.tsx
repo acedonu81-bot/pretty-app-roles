@@ -46,7 +46,7 @@ const FAQ = [
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Música en Vivo para Bodas: grupos, solistas y cuartetos, guía y precios 2026',
+  headline: 'Música en Vivo para Bodas: grupos, solistas y cuartetos, guía y precios 2027',
   description: 'Guía completa de música en vivo para bodas en España. Formatos, precios por ciudad, cuándo ponerla y cómo combinarla con DJ.',
   author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
   publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
@@ -62,7 +62,7 @@ const breadcrumb = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Música en Vivo para Bodas: grupos, solistas y cuartetos 2026', item: 'https://xpeak.es/blog/musica-en-vivo-para-bodas' },
+    { '@type': 'ListItem', position: 3, name: 'Música en Vivo para Bodas: grupos, solistas y cuartetos 2027', item: 'https://xpeak.es/blog/musica-en-vivo-para-bodas' },
   ],
 };
 
@@ -80,18 +80,18 @@ export default function BlogMusicaEnVivoBodas() {
   return (
     <>
       <Helmet>
-        <title>Música en vivo para bodas: precios 2026 | XPEAK</title>
-        <meta name="description" content="Guía completa de música en vivo para bodas en España 2026. Precios por formato (solista, trío jazz, banda pop, cuarteto de cuerda), cuándo ponerla y cómo combinarla con DJ." />
+        <title>Música en vivo para bodas: precios 2027 | XPEAK</title>
+        <meta name="description" content="Guía completa de música en vivo para bodas en España 2027. Precios por formato (solista, trío jazz, banda pop, cuarteto de cuerda), cuándo ponerla y cómo combinarla con DJ." />
         <meta name="keywords" content="música en vivo boda precio, grupo musical boda España, cuarteto de cuerda boda, banda boda precio, solista boda, trío jazz boda" />
         <link rel="canonical" href="https://xpeak.es/blog/musica-en-vivo-para-bodas" />
-        <meta property="og:title" content="Música en Vivo para Bodas: grupos, solistas y cuartetos 2026" />
+        <meta property="og:title" content="Música en Vivo para Bodas: grupos, solistas y cuartetos 2027" />
         <meta property="og:description" content="Precios y formatos de música en vivo para bodas en España. Solistas, tríos, bandas y cuartetos de cuerda." />
         <meta property="og:url" content="https://xpeak.es/blog/musica-en-vivo-para-bodas" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Música en Vivo para Bodas: grupos, solistas y cuartetos 2026" />
+        <meta name="twitter:title" content="Música en Vivo para Bodas: grupos, solistas y cuartetos 2027" />
         <meta name="twitter:description" content="Precios y formatos de música en vivo para bodas en España." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
@@ -126,7 +126,7 @@ export default function BlogMusicaEnVivoBodas() {
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#DB2777' }}>Blog · Guía de bodas</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            Música en Vivo para Bodas: grupos, solistas y cuartetos, guía y precios 2026
+            Música en Vivo para Bodas: grupos, solistas y cuartetos, guía y precios 2027
           </h1>
           <p className="text-sm mb-8" style={{ color: '#555' }}>
             XPEAK · 16 de mayo de 2026 · 7 min de lectura
@@ -147,7 +147,7 @@ export default function BlogMusicaEnVivoBodas() {
 
           <h2 className="text-xl font-black mb-4">Formatos de música en vivo para bodas y precios</h2>
           <p className="text-base mb-5 leading-relaxed" style={{ color: '#222' }}>
-            No todos los grupos de música en vivo cuestan lo mismo ni sirven para el mismo momento. Aquí los formatos más habituales con precios reales del mercado español 2026:
+            No todos los grupos de música en vivo cuestan lo mismo ni sirven para el mismo momento. Aquí los formatos más habituales con precios del mercado español:
           </p>
           <div className="space-y-3 mb-10">
             {FORMATOS.map(f => (
@@ -261,10 +261,10 @@ export default function BlogMusicaEnVivoBodas() {
             <h2 className="text-lg font-black mb-5" style={{ color: '#111' }}>Artículos relacionados</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
-                { href: '/blog/profesionales-bodas', tag: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026', desc: 'DJ, fotógrafo, catering y más. Todo lo que necesitas para tu boda.' },
-                { href: '/blog/maestro-de-ceremonias-boda-precio-guia', tag: 'Bodas', title: 'Maestro de ceremonias: precio y guía 2026', desc: 'Qué hace un MC, cuánto cobra y cómo elegirlo para tu boda.' },
-                { href: '/blog/cuanto-cobra-un-dj-en-espana', tag: 'DJ', title: '¿Cuánto cobra un DJ en España? Tarifas 2026', desc: 'Precio real de un DJ para boda, festival o evento corporativo.' },
-                { href: '/blog/cuanto-cuesta-una-boda-en-espana', tag: 'Bodas', title: '¿Cuánto cuesta una boda en España en 2026?', desc: 'Presupuesto completo por partida: catering, música, fotos y más.' },
+                { href: '/blog/profesionales-bodas', tag: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027', desc: 'DJ, fotógrafo, catering y más. Todo lo que necesitas para tu boda.' },
+                { href: '/blog/maestro-de-ceremonias-boda-precio-guia', tag: 'Bodas', title: 'Maestro de ceremonias: precio y guía 2027', desc: 'Qué hace un MC, cuánto cobra y cómo elegirlo para tu boda.' },
+                { href: '/blog/cuanto-cobra-un-dj-en-espana', tag: 'DJ', title: '¿Cuánto cobra un DJ en España? Tarifas 2027', desc: 'Precio real de un DJ para boda, festival o evento corporativo.' },
+                { href: '/blog/cuanto-cuesta-una-boda-en-espana', tag: 'Bodas', title: '¿Cuánto cuesta una boda en España en 2027?', desc: 'Presupuesto completo por partida: catering, música, fotos y más.' },
               ].map(p => (
                 <a key={p.href} href={p.href}
                   className="block p-5 rounded-2xl transition-all hover:scale-[1.02]"

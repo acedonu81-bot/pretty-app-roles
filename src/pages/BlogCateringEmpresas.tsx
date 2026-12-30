@@ -27,8 +27,8 @@ export default function BlogCateringEmpresas() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Catering para eventos de empresa en España: tipos y precios 2026',
-    description: 'Guía completa de catering corporativo en España 2026: formatos, precios por persona y cómo elegir el servicio para tu evento de empresa.',
+    headline: 'Catering para eventos de empresa en España: tipos y precios 2027',
+    description: 'Guía completa de catering corporativo en España 2027: formatos, precios por persona y cómo elegir el servicio para tu evento de empresa.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     datePublished: '2026-05-03',
@@ -43,7 +43,7 @@ export default function BlogCateringEmpresas() {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Catering para eventos de empresa en España: tipos y precios 2026', item: 'https://xpeak.es/blog/catering-para-eventos-de-empresa' },
+    { '@type': 'ListItem', position: 3, name: 'Catering para eventos de empresa en España: tipos y precios 2027', item: 'https://xpeak.es/blog/catering-para-eventos-de-empresa' },
   ],
 };
 
@@ -59,18 +59,18 @@ const faqStructured = {
   return (
     <>
       <Helmet>
-        <title>Catering eventos empresa: tipos y precios 2026 | XPEAK</title>
-        <meta name="description" content="Guía completa de catering corporativo en España 2026: coffee breaks, cócteles, cenas de gala y food trucks. Precios por persona y cuándo contratar." />
+        <title>Catering eventos empresa: tipos y precios 2027 | XPEAK</title>
+        <meta name="description" content="Guía completa de catering corporativo en España 2027: coffee breaks, cócteles, cenas de gala y food trucks. Precios por persona y cuándo contratar." />
         <meta name="keywords" content="catering eventos empresa España, catering corporativo Madrid, precio catering empresa, contratar catering evento empresa" />
         <link rel="canonical" href="https://xpeak.es/blog/catering-para-eventos-de-empresa" />
-        <meta property="og:title" content="Catering para eventos de empresa: precios 2026" />
+        <meta property="og:title" content="Catering para eventos de empresa: precios 2027" />
         <meta property="og:description" content="Formatos, precios por persona y cómo elegir el catering para tu evento corporativo." />
         <meta property="og:url" content="https://xpeak.es/blog/catering-para-eventos-de-empresa" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Catering para eventos de empresa: precios 2026" />
+        <meta name="twitter:title" content="Catering para eventos de empresa: precios 2027" />
         <meta name="twitter:description" content="Coffee breaks, cócteles, cenas de gala y food trucks. Precios por persona en España." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
@@ -92,7 +92,7 @@ const faqStructured = {
           <header className="mb-10">
             <time className="text-[0.75rem] font-bold uppercase tracking-wider" style={{ color: '#3d3d4e' }}>3 may 2026</time>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight mt-2 mb-4 leading-tight">
-              Catering para eventos de empresa en España: tipos y precios 2026
+              Catering para eventos de empresa en España: tipos y precios 2027
             </h1>
             <p className="text-base leading-relaxed" style={{ color: '#222' }}>
               El catering es uno de los elementos que más recuerdan los asistentes a un evento corporativo. Esta guía te ayuda a elegir el formato correcto y saber cuánto presupuestar.

@@ -41,7 +41,7 @@ const breadcrumb = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'DJ para bodas vs DJ para discoteca: diferencias y precios 2026', item: 'https://xpeak.es/blog/dj-para-bodas-vs-discoteca' },
+    { '@type': 'ListItem', position: 3, name: 'DJ para bodas vs DJ para discoteca: diferencias y precios 2027', item: 'https://xpeak.es/blog/dj-para-bodas-vs-discoteca' },
   ],
 };
 
@@ -49,7 +49,7 @@ export default function BlogDJBodaVsDiscoteca() {
   const articleStructured = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'DJ para bodas vs DJ para discoteca: diferencias, precios y cómo elegir en 2026',
+    headline: 'DJ para bodas vs DJ para discoteca: diferencias, precios y cómo elegir en 2027',
     datePublished: '2026-04-20',
     dateModified: '2026-12-27',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
@@ -60,16 +60,16 @@ export default function BlogDJBodaVsDiscoteca() {
   return (
     <>
       <Helmet>
-        <title>DJ bodas vs discoteca: diferencias 2026 | XPEAK</title>
-        <meta name="description" content="¿Son lo mismo un DJ de boda y un DJ de discoteca? Diferencias en habilidades, equipamiento y precios. Guía para elegir el perfil correcto en 2026." />
+        <title>DJ bodas vs discoteca: diferencias 2027 | XPEAK</title>
+        <meta name="description" content="¿Son lo mismo un DJ de boda y un DJ de discoteca? Diferencias en habilidades, equipamiento y precios. Guía para elegir el perfil correcto en 2027." />
         <link rel="canonical" href="https://xpeak.es/blog/dj-para-bodas-vs-discoteca" />
-        <meta property="og:title" content="DJ para bodas vs DJ para discoteca 2026 | XPEAK" />
+        <meta property="og:title" content="DJ para bodas vs DJ para discoteca 2027 | XPEAK" />
         <meta property="og:type" content="article" />
         <meta property="og:url" content="https://xpeak.es/blog/dj-para-bodas-vs-discoteca" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="DJ para bodas vs DJ para discoteca: diferencias y precios 2026" />
+        <meta name="twitter:title" content="DJ para bodas vs DJ para discoteca: diferencias y precios 2027" />
         <meta name="twitter:description" content="¿Son lo mismo un DJ de boda y un DJ de discoteca? Diferencias en habilidades, equipamiento y precios." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(articleStructured)}</script>
@@ -97,7 +97,7 @@ export default function BlogDJBodaVsDiscoteca() {
           <div className="mb-4">
             <span className="text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded"
               style={{ background: 'rgba(212,175,55,0.08)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.2)' }}>
-              Guía para organizadores · 2026
+              Guía para organizadores · 2027
             </span>
           </div>
 
@@ -217,7 +217,7 @@ export default function BlogDJBodaVsDiscoteca() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2026' },
+                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>

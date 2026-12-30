@@ -9,7 +9,7 @@ import BlogAuthor from '@/components/BlogAuthor';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Fotógrafo para bodas en Sevilla: precio y guía 2026', description: 'Cuánto cuesta un fotógrafo para una boda en Sevilla. Precios reales 2026, haciendas andaluzas, patios y cómo elegir el mejor fotógrafo en Andalucía.', datePublished: '2026-06-03', dateModified: '2026-09-25', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-boda-sevilla' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Fotógrafo para bodas en Sevilla: precio y guía 2027', description: 'Cuánto cuesta un fotógrafo para una boda en Sevilla. Precios reales, haciendas andaluzas, patios y cómo elegir el mejor fotógrafo en Andalucía.', datePublished: '2026-06-03', dateModified: '2026-09-25', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-boda-sevilla' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un fotógrafo de boda en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'Un fotógrafo de boda en Sevilla va desde 700€ por un reportaje básico (5-6h, sin álbum) hasta 1.800€ por el reportaje completo (8-10h, sin álbum), o 2.800€ si incluye álbum impreso. Los precios en Sevilla suelen estar algo por debajo de Madrid o Barcelona.' } },
   { '@type': 'Question', name: '¿Qué hace especial la fotografía de bodas en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'Sevilla tiene una luz dorada característica en las horas de atardecer que los fotógrafos aprovechan al máximo en haciendas y patios. La arquitectura barroca, los azulejos, los naranjos y las rejas forjadas crean backdrops únicos. Los fotógrafos sevillanos especializados en bodas en haciendas saben cómo trabajar con espacios de sombras fuertes y contraluces mediterráneos.' } },
@@ -27,10 +27,10 @@ export default function BlogFotografoBodaSevilla() {
   return (
     <>
       <Helmet>
-        <title>Fotógrafo para bodas en Sevilla: precio 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un fotógrafo de boda en Sevilla. Precios reales 2026, haciendas andaluzas, luz sevillana y cómo elegir en Andalucía." />
+        <title>Fotógrafo para bodas en Sevilla: precio 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cuesta un fotógrafo de boda en Sevilla. Precios reales, haciendas andaluzas, luz sevillana y cómo elegir en Andalucía." />
         <link rel="canonical" href="https://xpeak.es/blog/fotografo-boda-sevilla" />
-        <meta property="og:title" content="Fotógrafo para bodas en Sevilla: precio 2026 | XPEAK" />
+        <meta property="og:title" content="Fotógrafo para bodas en Sevilla: precio 2027 | XPEAK" />
         <meta property="og:description" content="Precios fotógrafos boda Sevilla. Haciendas, patios y la luz dorada andaluza." />
         <meta property="og:url" content="https://xpeak.es/blog/fotografo-boda-sevilla" />
         <meta property="og:type" content="article" />
@@ -54,18 +54,18 @@ export default function BlogFotografoBodaSevilla() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Fotografía · Sevilla · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Fotógrafo para bodas en Sevilla: precio y guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Fotógrafo para bodas en Sevilla: precio y guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>La luz de Sevilla es única en España. Haciendas con naranjos, patios barrocos y ese dorado de atardecer que hace que las fotos de boda sevillanas sean reconocibles en cualquier parte del mundo. Precios y guía para elegir bien.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>25 septiembre 2026</time>
           <BlogAnswerBox
             question="¿Cuánto cuesta un fotógrafo para una boda en Sevilla?"
-            answer="Un fotógrafo para el reportaje completo de una boda en Sevilla (sin álbum impreso) cuesta entre 1.000 y 1.800€ en 2026. El precio final depende de las horas de cobertura, si incluye álbum físico y si se contrata también videógrafo."
+            answer="Un fotógrafo para el reportaje completo de una boda en Sevilla (sin álbum impreso) cuesta entre 1.000 y 1.800€. El precio final depende de las horas de cobertura, si incluye álbum físico y si se contrata también videógrafo."
           />
 
           </div>
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Precios fotógrafo de boda en Sevilla (2026)</h2>
+              <h2 className="text-lg font-black mb-4">Precios fotógrafo de boda en Sevilla (2027)</h2>
               <div className="space-y-2">
                 {PRECIOS.map((row, i) => (
                   <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
@@ -74,7 +74,7 @@ export default function BlogFotografoBodaSevilla() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Sevilla 2026. Sin IVA. En la media nacional, más asequible que Madrid o Barcelona.</p>
+              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios en Sevilla. Sin IVA. En la media nacional, más asequible que Madrid o Barcelona.</p>
             </section>
             <BlogInlineCTA role="fotografo" articlePath="/blog/fotografo-boda-sevilla" />
             <section>
@@ -92,10 +92,10 @@ export default function BlogFotografoBodaSevilla() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2026' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026' },
-                  { href: '/blog/dj-bodas-sevilla', cat: 'SEO Local', title: 'DJ para bodas en Sevilla: precio 2026' },
-                  { href: '/blog/fotografo-boda-madrid', cat: 'SEO Local', title: 'Fotógrafo para bodas en Madrid: precio 2026' },
+                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2027' },
+                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
+                  { href: '/blog/dj-bodas-sevilla', cat: 'SEO Local', title: 'DJ para bodas en Sevilla: precio 2027' },
+                  { href: '/blog/fotografo-boda-madrid', cat: 'SEO Local', title: 'Fotógrafo para bodas en Madrid: precio 2027' },
                   { href: '/blog/fotografo-boda', cat: 'Fotografía', title: 'Contratar fotógrafo de bodas: guía y precios' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>

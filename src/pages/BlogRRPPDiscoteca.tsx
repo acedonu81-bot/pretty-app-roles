@@ -9,7 +9,7 @@ import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo trabajar de RRPP en discoteca en España: guía 2026', description: 'Qué hace un relaciones públicas de discoteca, cuánto cobra según el convenio de 2026, qué pactar si vas a comisión y cómo conseguir tu primera sala.', datePublished: '2026-06-02', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/como-trabajar-de-rrpp-discoteca' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo trabajar de RRPP en discoteca en España: guía 2027', description: 'Qué hace un relaciones públicas de discoteca, cuánto cobra según el convenio de 2026, qué pactar si vas a comisión y cómo conseguir tu primera sala.', datePublished: '2026-06-02', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/como-trabajar-de-rrpp-discoteca' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobra un RRPP de discoteca?', acceptedAnswer: { '@type': 'Answer', text: `Depende de cómo trabaje. ${rrppConvenio}. Si va a comisión, cobra por cada persona que entra por su lista o una parte de lo que consumen, y eso se pacta con cada sala: no hay cifras oficiales.` } },
   { '@type': 'Question', name: '¿Qué hace exactamente un RRPP de discoteca?', acceptedAnswer: { '@type': 'Answer', text: 'El RRPP gestiona su propia lista de clientes VIP y de acceso: hace captación activa a través de Instagram, WhatsApp y contactos personales, negocia condiciones con la sala (consumición mínima, precio de entrada, mesa), acompaña a sus clientes en el acceso y mantiene la relación para que repitan. También puede gestionar reservas de mesa y organizar entradas grupales.' } },
@@ -31,10 +31,10 @@ export default function BlogRRPPDiscoteca() {
   return (
     <>
       <Helmet>
-        <title>Cómo trabajar de RRPP en discoteca en España 2026 | XPEAK</title>
+        <title>Cómo trabajar de RRPP en discoteca en España 2027 | XPEAK</title>
         <meta name="description" content="Qué hace un relaciones públicas de discoteca, cuánto cobra según el convenio de 2026, qué pactar si vas a comisión y cómo conseguir tu primera sala." />
         <link rel="canonical" href="https://xpeak.es/blog/como-trabajar-de-rrpp-discoteca" />
-        <meta property="og:title" content="Cómo trabajar de RRPP en discoteca en España 2026 | XPEAK" />
+        <meta property="og:title" content="Cómo trabajar de RRPP en discoteca en España 2027 | XPEAK" />
         <meta property="og:description" content="Qué hace un relaciones públicas de discoteca, cuánto cobra según el convenio de 2026, qué pactar si vas a comisión y cómo conseguir tu primera sala." />
         <meta property="og:url" content="https://xpeak.es/blog/como-trabajar-de-rrpp-discoteca" />
         <meta property="og:type" content="article" />
@@ -61,7 +61,7 @@ export default function BlogRRPPDiscoteca() {
 
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Para RRPP · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo trabajar de RRPP en discoteca en España: guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo trabajar de RRPP en discoteca en España: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El trabajo de relaciones públicas en discotecas es uno de los más flexibles del sector: sin horario de oficina, a menudo cobras por resultados y puedes trabajar con varias salas a la vez. Lo que necesitas no es un título: es red de contactos, capacidad de gestión y saber estructurar tu negocio desde el principio.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
           </div>
@@ -118,10 +118,10 @@ export default function BlogRRPPDiscoteca() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
                   { href: '/blog/promotores-de-eventos-que-hacen', cat: 'Staff', title: 'Promotores de eventos: qué hacen y cuánto cobran' },
-                  { href: '/blog/como-ser-promotor-eventos', cat: 'Para Promotores', title: 'Cómo ser promotor de eventos 2026' },
-                  { href: '/blog/staff-de-discoteca-funciones-y-salario', cat: 'Staff', title: 'Staff de discoteca: funciones y salarios 2026' },
+                  { href: '/blog/como-ser-promotor-eventos', cat: 'Para Promotores', title: 'Cómo ser promotor de eventos 2027' },
+                  { href: '/blog/staff-de-discoteca-funciones-y-salario', cat: 'Staff', title: 'Staff de discoteca: funciones y salarios 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(5,150,105,0.1)', color: '#059669', border: '1px solid rgba(5,150,105,0.15)' }}>{link.cat}</span>

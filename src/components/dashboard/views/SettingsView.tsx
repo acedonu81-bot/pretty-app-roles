@@ -1461,7 +1461,7 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
               <FileText size={14} style={{ color: '#8A6D0F', flexShrink: 0 }} />
               <div>
                 <p className="text-xs font-bold">Informe Anual PDF</p>
-                <p className="text-xs text-muted-foreground">KPIs, bookings, actividad mensual · Disponible ene. 2027</p>
+                <p className="text-xs text-muted-foreground">KPIs, bookings, actividad mensual</p>
               </div>
             </div>
             <button onClick={handleExportInformeAnual}

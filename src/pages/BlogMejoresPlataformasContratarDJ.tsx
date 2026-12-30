@@ -84,7 +84,7 @@ export default function BlogMejoresPlataformasContratarDJ() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Mejores plataformas para contratar un DJ para tu fiesta o cumpleaños (2026)',
+    headline: 'Mejores plataformas para contratar un DJ para tu fiesta o cumpleaños (2027)',
     description: 'Dónde contratar un DJ para un cumpleaños o una fiesta privada: directorios, portales de bodas, agencias, redes y recomendaciones. Ventajas, precios y en qué fijarte.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
@@ -123,17 +123,17 @@ export default function BlogMejoresPlataformasContratarDJ() {
   return (
     <>
       <Helmet>
-        <title>Plataformas para contratar un DJ para tu fiesta o cumpleaños (2026) | XPEAK</title>
-        <meta name="description" content="Dónde contratar un DJ para un cumpleaños o una fiesta: directorios, portales de bodas, agencias, redes y recomendaciones. Precios de 2026 y en qué fijarte." />
+        <title>Plataformas para contratar un DJ para tu fiesta o cumpleaños (2027) | XPEAK</title>
+        <meta name="description" content="Dónde contratar un DJ para un cumpleaños o una fiesta: directorios, portales de bodas, agencias, redes y recomendaciones. Precios y en qué fijarte." />
         <link rel="canonical" href={URL_ART} />
-        <meta property="og:title" content="Plataformas para contratar un DJ para tu fiesta (2026)" />
+        <meta property="og:title" content="Plataformas para contratar un DJ para tu fiesta (2027)" />
         <meta property="og:description" content="Directorios, agencias, redes o recomendaciones: qué opción encaja con tu cumpleaños y cuánto cuesta." />
         <meta property="og:url" content={URL_ART} />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Plataformas para contratar un DJ para tu fiesta (2026)" />
+        <meta name="twitter:title" content="Plataformas para contratar un DJ para tu fiesta (2027)" />
         <meta name="twitter:description" content="Directorios, agencias, redes o recomendaciones: qué opción encaja con tu cumpleaños y cuánto cuesta." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
@@ -168,7 +168,7 @@ export default function BlogMejoresPlataformasContratarDJ() {
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#8B6A00' }}>Blog · Comparativa</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            Mejores plataformas para contratar un DJ para tu fiesta o cumpleaños (2026)
+            Mejores plataformas para contratar un DJ para tu fiesta o cumpleaños (2027)
           </h1>
           <p className="text-sm mb-8" style={{ color: '#555' }}>
             Daniel, fundador de XPEAK · Actualizado el 26 de diciembre de 2026 · 5 min de lectura

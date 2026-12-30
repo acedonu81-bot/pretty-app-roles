@@ -82,7 +82,7 @@ export default function BlogDondeContratarAnimadorMagoCumpleanos() {
   const article = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Dónde contratar un animador o un mago para un cumpleaños (2026)',
+    headline: 'Dónde contratar un animador o un mago para un cumpleaños (2027)',
     description: 'Dónde encontrar animadores y magos para un cumpleaños infantil: directorios, empresas de animación, ludotecas, redes y recomendaciones. Precios y qué pedir.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
@@ -112,7 +112,7 @@ export default function BlogDondeContratarAnimadorMagoCumpleanos() {
   return (
     <>
       <Helmet>
-        <title>Dónde contratar un animador o un mago para un cumpleaños (2026) | XPEAK</title>
+        <title>Dónde contratar un animador o un mago para un cumpleaños (2027) | XPEAK</title>
         <meta name="description" content="Dónde encontrar animadores y magos para un cumpleaños infantil: directorios, empresas de animación, ludotecas, redes y recomendaciones. Precios y qué pedir." />
         <link rel="canonical" href={URL_ART} />
         <meta property="og:title" content="Dónde contratar un animador o un mago para un cumpleaños" />
@@ -144,7 +144,7 @@ export default function BlogDondeContratarAnimadorMagoCumpleanos() {
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#c2410c' }}>Blog · Cumpleaños</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            Dónde contratar un animador o un mago para un cumpleaños (2026)
+            Dónde contratar un animador o un mago para un cumpleaños (2027)
           </h1>
           <p className="text-sm mb-8" style={{ color: '#555' }}>
             Daniel, fundador de XPEAK · 4 de diciembre de 2026 · 5 min de lectura
@@ -193,7 +193,7 @@ export default function BlogDondeContratarAnimadorMagoCumpleanos() {
 
           <h2 className="text-xl font-black mb-4">Cuánto cuesta</h2>
           <p className="text-base mb-4 leading-relaxed" style={{ color: '#222' }}>
-            Rangos habituales en España en 2026. Cada profesional fija su tarifa.
+            Rangos habituales en España. Cada profesional fija su tarifa.
           </p>
           <div className="overflow-x-auto mb-3 rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
             <table className="w-full text-sm">

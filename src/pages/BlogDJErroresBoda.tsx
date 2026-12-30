@@ -111,7 +111,7 @@ export default function BlogDJErroresBoda() {
     <>
       <Helmet>
         <title>10 errores al contratar DJ para tu boda | XPEAK</title>
-        <meta name="description" content="Los 10 errores más frecuentes al contratar un DJ para una boda en España: sin contrato, reservar tarde, confundir perfiles. Guía práctica para novios 2026." />
+        <meta name="description" content="Los 10 errores más frecuentes al contratar un DJ para una boda en España: sin contrato, reservar tarde, confundir perfiles. Guía práctica para novios 2027." />
         <link rel="canonical" href="https://xpeak.es/blog/10-errores-contratar-dj-boda" />
         <meta property="og:title" content="Los 10 errores al contratar un DJ para una boda | XPEAK" />
         <meta property="og:description" content="Guía para novios: los 10 errores más comunes al contratar un DJ para la boda y cómo evitarlos para que la noche salga perfecta." />
@@ -148,7 +148,7 @@ export default function BlogDJErroresBoda() {
           <div className="mb-4">
             <span className="text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded"
               style={{ background: 'rgba(212,175,55,0.08)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.2)' }}>
-              Guía para novios · 2026
+              Guía para novios · 2027
             </span>
           </div>
 
@@ -235,12 +235,12 @@ export default function BlogDJErroresBoda() {
           <h2 className="text-lg font-black mb-5">Artículos relacionados</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
-              { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2026' },
-              { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026' },
+              { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
+              { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
               { href: '/blog/dj-para-bodas-vs-discoteca', emoji: '🆚', title: 'DJ de boda vs DJ de discoteca: diferencias clave', desc: 'Por qué no son lo mismo y cómo elegir el perfil correcto.' },
-              { href: '/blog/cuanto-cobra-un-dj-en-espana', emoji: '💰', title: '¿Cuánto cobra un DJ en España? Precios 2026', desc: 'Tarifas reales por tipo de evento, experiencia y ciudad.' },
+              { href: '/blog/cuanto-cobra-un-dj-en-espana', emoji: '💰', title: '¿Cuánto cobra un DJ en España? Precios 2027', desc: 'Tarifas reales por tipo de evento, experiencia y ciudad.' },
               { href: '/blog/musica-para-bodas-guia', emoji: '🎵', title: 'Música para bodas: DJ, banda o lista, guía completa', desc: 'Comparativa completa de opciones musicales para tu boda.' },
-              { href: '/blog/cuanto-cuesta-una-boda-en-espana', emoji: '💒', title: '¿Cuánto cuesta una boda en España en 2026?', desc: 'Presupuesto completo por partidas: DJ, catering, fotos y más.' },
+              { href: '/blog/cuanto-cuesta-una-boda-en-espana', emoji: '💒', title: '¿Cuánto cuesta una boda en España en 2027?', desc: 'Presupuesto completo por partidas: DJ, catering, fotos y más.' },
             ].map(post => (
               <a key={post.href} href={post.href}
                 className="flex items-start gap-4 p-5 rounded-xl transition-all hover:scale-[1.02]"

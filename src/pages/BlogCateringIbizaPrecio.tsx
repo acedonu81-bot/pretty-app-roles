@@ -8,7 +8,7 @@ import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
 
 const URL_POST = 'https://xpeak.es/blog/precio-catering-ibiza';
-const TITLE = 'Catering en Ibiza: cuánto cuesta por persona (2026)';
+const TITLE = 'Catering en Ibiza: cuánto cuesta por persona (2027)';
 const ANSWER = 'Los precios por persona que hemos podido verificar para una boda en Ibiza van de 120 € (cóctel con estaciones de comida en un hotel, IVA incluido) a entre 180 € y 250 € (menú de boda con chef, camareras y cocina móvil). Para comparar, la media nacional de un banquete de boda es de 225 € por persona.';
 
 const FUENTES = [
@@ -45,10 +45,10 @@ export default function BlogCateringIbizaPrecio() {
   return (
     <>
       <Helmet>
-        <title>Catering en Ibiza: cuánto cuesta por persona (2026) | XPEAK</title>
+        <title>Catering en Ibiza: cuánto cuesta por persona (2027) | XPEAK</title>
         <meta name="description" content="Precios publicados de catering de boda en Ibiza, de 120 € a 250 € por persona según formato, con fuente y fecha. Qué incluye y qué preguntar antes de pedir presupuesto." />
         <link rel="canonical" href={URL_POST} />
-        <meta property="og:title" content="Catering en Ibiza: precio por persona 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Catering en Ibiza: precio por persona 2027 | XPEAK Blog" />
         <meta property="og:description" content="Precios de catering de boda en Ibiza por persona, con la fuente de cada cifra." />
         <meta property="og:url" content={URL_POST} />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -110,9 +110,9 @@ export default function BlogCateringIbizaPrecio() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/catering-boda-precio-por-persona', cat: 'Catering', title: 'Catering boda: precio por persona en España (2026)' },
+                  { href: '/blog/catering-boda-precio-por-persona', cat: 'Catering', title: 'Catering boda: precio por persona en España (2027)' },
                   { href: '/blog/cuanto-cuesta-un-food-truck-para-evento', cat: 'Food truck', title: 'Cuánto cuesta un food truck para un evento' },
-                  { href: '/blog/comparar-presupuestos-proveedores-eventos', cat: 'Eventos', title: 'Cómo comparar presupuestos de proveedores de eventos (2026)' },
+                  { href: '/blog/comparar-presupuestos-proveedores-eventos', cat: 'Eventos', title: 'Cómo comparar presupuestos de proveedores de eventos (2027)' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(37,99,235,0.1)', color: '#2563EB', border: '1px solid rgba(37,99,235,0.15)' }}>{link.cat}</span>

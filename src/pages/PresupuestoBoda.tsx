@@ -393,7 +393,7 @@ export default function PresupuestoBoda() {
   const FAQS = [
     { q: '¿Con cuánta antelación hay que contratar el fotógrafo?', a: 'El fotógrafo es el proveedor que más rápido se reserva. Los buenos fotógrafos de boda en España se agotan entre 9 y 12 meses antes, especialmente para temporada alta (mayo-octubre).' },
     { q: '¿Cuántos camareros necesito para 100 personas?', a: 'Para un banquete sentado con servicio completo necesitas 1 camarero por cada 10-12 invitados: unos 8-10 para 100 personas. La calculadora lo ajusta automáticamente.' },
-    { q: '¿Cuánto cuesta una boda media en España 2026?', a: 'Entre 20.000€ y 30.000€ para 100-130 invitados. El catering representa el 40-45% del total. En Madrid y Barcelona el coste es un 20-30% superior.' },
+    { q: '¿Cuánto cuesta una boda media en España 2027?', a: 'Entre 20.000€ y 30.000€ para 100-130 invitados. El catering representa el 40-45% del total. En Madrid y Barcelona el coste es un 20-30% superior.' },
     { q: '¿Necesito un wedding planner?', a: 'Lo que recomiendan los expertos es contratar al menos una coordinadora del día (desde 350€). El wedding planner completo (1.500-6.000€) es ideal si no tienes tiempo.' },
     { q: '¿Los precios cambian según la ciudad?', a: 'Sí. Madrid y Barcelona son un 20-30% más caros que la media nacional. Ibiza hasta un 35% más. El interior de Castilla, Galicia y Canarias son un 10-15% más económicos. Usa el selector de ciudad en la calculadora.' },
     { q: '¿Qué es el Flash Booking de XPEAK?', a: 'Sistema de contratación urgente: publicas tu necesidad y avisamos al momento a los profesionales de tu zona. Ideal para sustituciones de última hora.' },
@@ -404,7 +404,7 @@ export default function PresupuestoBoda() {
   return (
     <>
       <Helmet>
-        <title>Planificador de Boda 2026: Calculadora de Presupuesto y Checklist | XPEAK</title>
+        <title>Planificador de Boda 2027: Calculadora de Presupuesto y Checklist | XPEAK</title>
         <meta name="description" content="Calcula el presupuesto de tu boda por ciudad, añade servicios, ve el coste por invitado, propinas y checklist interactivo. Sin registro." />
         <link rel="canonical" href="https://xpeak.es/presupuesto-boda" />
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
@@ -423,7 +423,7 @@ export default function PresupuestoBoda() {
 
         {/* Hero */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
-          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#8B6A00' }}>Bodas · Planificador completo 2026</p>
+          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#8B6A00' }}>Bodas · Planificador completo 2027</p>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-2" style={{ lineHeight: 1.15, paddingBottom: '0.1em', overflow: 'visible' }}>
             Planifica tu boda y calcula el presupuesto
           </h1>
@@ -898,9 +898,9 @@ export default function PresupuestoBoda() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {[
               { href: '/blog/10-errores-contratar-dj-boda', title: 'Los 10 errores al contratar un DJ para tu boda' },
-              { href: '/blog/cuanto-cuesta-una-boda-en-espana', title: '¿Cuánto cuesta una boda en España 2026?' },
+              { href: '/blog/cuanto-cuesta-una-boda-en-espana', title: '¿Cuánto cuesta una boda en España 2027?' },
               { href: '/blog/cuantos-camareros-necesito-para-mi-boda', title: 'Cuántos camareros necesito para mi boda' },
-              { href: '/blog/musica-en-vivo-para-bodas', title: 'Música en vivo para bodas: precios 2026' },
+              { href: '/blog/musica-en-vivo-para-bodas', title: 'Música en vivo para bodas: precios 2027' },
               { href: '/blog/maestro-de-ceremonias-boda-precio-guia', title: 'Maestro de ceremonias: precio y guía' },
               { href: '/blog/maquillaje-nupcial-precio-guia', title: 'Maquillaje nupcial: precios y cómo elegir' },
             ].map(p => (

@@ -10,7 +10,7 @@ import BlogAuthor from '@/components/BlogAuthor';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import BlogTopCTA from '@/components/BlogTopCTA';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Contrato para DJ: qué debe incluir y cómo redactarlo (2026)', description: 'Guía completa sobre qué cláusulas debe tener un contrato de DJ para eventos. Checklist legal, errores frecuentes y cómo protegerte antes del evento.', datePublished: '2026-05-27', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/contrato-dj-que-debe-incluir' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Contrato para DJ: qué debe incluir y cómo redactarlo (2027)', description: 'Guía completa sobre qué cláusulas debe tener un contrato de DJ para eventos. Checklist legal, errores frecuentes y cómo protegerte antes del evento.', datePublished: '2026-05-27', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/contrato-dj-que-debe-incluir' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Es obligatorio hacer un contrato con el DJ?', acceptedAnswer: { '@type': 'Answer', text: 'No es obligatorio legalmente, pero sí es muy recomendable. Un contrato protege a ambas partes: al organizador le garantiza que el DJ cumple lo acordado, y al DJ le protege ante cancelaciones de última hora. Sin contrato, cualquier incumplimiento es mucho más difícil de reclamar.' } },
   { '@type': 'Question', name: '¿Qué señal o anticipo se paga al contratar un DJ?', acceptedAnswer: { '@type': 'Answer', text: 'La que pactéis: no hay un porcentaje fijado por ley. Sirve para reservar la fecha. Poned por escrito cuánto es, cuándo se paga el resto y qué pasa con la señal si alguien cancela.' } },
@@ -43,10 +43,10 @@ export default function BlogContratoDJ() {
   return (
     <>
       <Helmet>
-        <title>Contrato DJ: qué debe incluir 2026 | XPEAK</title>
-        <meta name="description" content="Qué cláusulas debe tener un contrato de DJ para eventos. Checklist legal completo, errores frecuentes y cómo protegerte antes de firmar. Guía 2026." />
+        <title>Contrato DJ: qué debe incluir 2027 | XPEAK</title>
+        <meta name="description" content="Qué cláusulas debe tener un contrato de DJ para eventos. Checklist legal completo, errores frecuentes y cómo protegerte antes de firmar. Guía 2027." />
         <link rel="canonical" href="https://xpeak.es/blog/contrato-dj-que-debe-incluir" />
-        <meta property="og:title" content="Contrato DJ: qué debe incluir 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Contrato DJ: qué debe incluir 2027 | XPEAK Blog" />
         <meta property="og:description" content="Checklist legal para contratos de DJ. Cláusulas obligatorias y errores que cuestan dinero." />
         <meta property="og:url" content="https://xpeak.es/blog/contrato-dj-que-debe-incluir" />
         <meta property="og:type" content="article" />
@@ -73,7 +73,7 @@ export default function BlogContratoDJ() {
 
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Contrato para DJ: qué debe incluir y cómo redactarlo (2026)</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Contrato para DJ: qué debe incluir y cómo redactarlo (2027)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Un contrato mal redactado es la causa número uno de conflictos entre DJs y organizadores. Esta guía cubre todas las cláusulas que deben estar y los errores que cuestan dinero.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>6 julio 2026</time>
             <BlogAnswerBox
@@ -84,7 +84,7 @@ export default function BlogContratoDJ() {
               <source srcSet="/images/blog/contrato-dj-clausulas-modelo.webp" type="image/webp" />
               <img
                 src="/images/blog/contrato-dj-clausulas-modelo.jpg"
-                alt="Controladora de DJ profesional en evento: modelo de contrato DJ con cláusulas legales 2026"
+                alt="Controladora de DJ profesional en evento: modelo de contrato DJ con cláusulas legales 2027"
                 className="w-full rounded-xl my-6 object-cover"
                 style={{ maxHeight: 320, filter: 'brightness(0.9)' }}
                 loading="lazy"
@@ -190,12 +190,12 @@ export default function BlogContratoDJ() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2026' },
+                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
                   { href: '/blog/10-errores-contratar-dj-boda', cat: 'Guía', title: '10 errores al contratar DJ para tu boda' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2026' },
-                  { href: '/blog/dj-para-bodas-vs-discoteca', cat: 'DJ', title: 'DJ bodas vs discoteca: diferencias 2026' },
-                  { href: '/blog/musica-para-bodas-guia', cat: 'Bodas', title: 'Música para bodas: DJ, banda o playlist 2026' },
-                  { href: '/blog/dj-boda-civil-precio-canciones', cat: 'Bodas', title: 'DJ boda civil: precio y canciones 2026' },
+                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
+                  { href: '/blog/dj-para-bodas-vs-discoteca', cat: 'DJ', title: 'DJ bodas vs discoteca: diferencias 2027' },
+                  { href: '/blog/musica-para-bodas-guia', cat: 'Bodas', title: 'Música para bodas: DJ, banda o playlist 2027' },
+                  { href: '/blog/dj-boda-civil-precio-canciones', cat: 'Bodas', title: 'DJ boda civil: precio y canciones 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>

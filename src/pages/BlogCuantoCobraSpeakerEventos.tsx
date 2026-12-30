@@ -18,7 +18,7 @@ const URL_ARTICULO = `https://xpeak.es${RUTA}`;
 const FUENTE = 'https://enriccompany.com/blog/cuanto-cobra-un-conferenciante/';
 const HACIENDA = '/blog/cuanto-cobra-un-dj-en-espana#impuestos';
 const FOTO = '/images/pexels/roles/speaker.jpg';
-const TITULO = 'Cuánto cobra un speaker o presentador de eventos (2026) | XPEAK';
+const TITULO = 'Cuánto cobra un speaker o presentador de eventos (2027) | XPEAK';
 const DESC = 'Cuánto cobran speakers, ponentes y presentadores de eventos en España, por franjas y con su fuente. Qué sube el precio y qué preguntar antes de contratar.';
 
 const FRANJAS = [
@@ -55,7 +55,7 @@ const INDICE: { id: string; label: string; camino?: Camino }[] = [
 ];
 
 const DATOS = [
-  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cuánto cobra un speaker o presentador de eventos en España (2026)', description: DESC, datePublished: '2026-07-16', dateModified: '2026-12-29',
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cuánto cobra un speaker o presentador de eventos en España (2027)', description: DESC, datePublished: '2026-07-16', dateModified: '2026-12-29',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
     image: `https://xpeak.es${FOTO}`, url: URL_ARTICULO },
@@ -113,7 +113,7 @@ export default function BlogCuantoCobraSpeakerEventos() {
 
         <header className="grid lg:grid-cols-2" style={{ background: '#FFD84D', color: '#161412' }}>
           <div className="flex flex-col justify-center px-5 sm:px-10 py-10 lg:py-12 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
-            <p className="text-xs font-bold mb-5"><a href="/">XPEAK</a> › <a href="/contratar-speaker">Speakers</a> › <span>Precios 2026</span></p>
+            <p className="text-xs font-bold mb-5"><a href="/">XPEAK</a> › <a href="/contratar-speaker">Speakers</a> › <span>Precios 2027</span></p>
             <h1 className="text-3xl sm:text-4xl xl:text-5xl font-black tracking-tight leading-[1.1] mb-5">Cuánto cobra un speaker o presentador de eventos</h1>
             <p className="text-lg sm:text-xl leading-snug mb-6 max-w-xl">De 500 € a 20.000 € por subirse al mismo escenario. Lo que cambia es quién sube y para qué.</p>
             <p className="text-sm font-bold">Por Daniel, fundador de XPEAK · Actualizado el <time dateTime="2026-12-29">29 de diciembre de 2026</time></p>

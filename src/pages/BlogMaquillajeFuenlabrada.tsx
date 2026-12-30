@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Fuenlabrada: guía 2026', description: 'Cuánto cobra una maquilladora para bodas y eventos corporativos en Fuenlabrada. Precios 2026 con su fuente.', datePublished: '2026-03-24', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-fuenlabrada' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Fuenlabrada: guía 2027', description: 'Cuánto cobra una maquilladora para bodas y eventos corporativos en Fuenlabrada. Precios con su fuente y su fecha.', datePublished: '2026-03-24', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-fuenlabrada' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Fuenlabrada?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Fuenlabrada') } },
   { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Fuenlabrada?', acceptedAnswer: { '@type': 'Answer', text: 'Las bodas de proximidad a Madrid, celebradas en salones y fincas de la zona sur, concentran gran parte de las reservas. Los polígonos industriales y logísticos también generan demanda puntual de maquillaje para presentaciones de empresa y eventos corporativos.' } },
@@ -24,10 +24,10 @@ export default function BlogMaquillajeFuenlabrada() {
   return (
     <>
       <Helmet>
-        <title>Precio maquilladora para eventos en Fuenlabrada 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobra una maquilladora para bodas y eventos corporativos en Fuenlabrada. Tarifas 2026." />
+        <title>Precio maquilladora para eventos en Fuenlabrada 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cobra una maquilladora para bodas y eventos corporativos en Fuenlabrada. Guía 2027." />
         <link rel="canonical" href="https://xpeak.es/blog/maquillaje-eventos-fuenlabrada" />
-        <meta property="og:title" content="Precio maquilladora eventos Fuenlabrada 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Precio maquilladora eventos Fuenlabrada 2027 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de maquilladoras para bodas y eventos corporativos en Fuenlabrada." />
         <meta property="og:url" content="https://xpeak.es/blog/maquillaje-eventos-fuenlabrada" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -45,7 +45,7 @@ export default function BlogMaquillajeFuenlabrada() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Fuenlabrada · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Fuenlabrada: guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Fuenlabrada: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Fuenlabrada combina bodas de proximidad a Madrid con demanda de maquillaje corporativo ligada a sus polígonos industriales y logísticos.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -71,9 +71,9 @@ export default function BlogMaquillajeFuenlabrada() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/maquillaje-eventos-mostoles', cat: 'Área metropolitana', title: 'Precio maquilladora para eventos en Móstoles: guía 2026' },
-                  { href: '/blog/maquillaje-eventos-madrid', cat: 'Área metropolitana', title: 'Precio maquilladora para eventos en Madrid: guía 2026' },
-                  { href: '/blog/maquillaje-nupcial-precio-guia', cat: 'Bodas', title: 'Maquillaje nupcial: precios y guía 2026' },
+                  { href: '/blog/maquillaje-eventos-mostoles', cat: 'Área metropolitana', title: 'Precio maquilladora para eventos en Móstoles: guía 2027' },
+                  { href: '/blog/maquillaje-eventos-madrid', cat: 'Área metropolitana', title: 'Precio maquilladora para eventos en Madrid: guía 2027' },
+                  { href: '/blog/maquillaje-nupcial-precio-guia', cat: 'Bodas', title: 'Maquillaje nupcial: precios y guía 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(219,39,119,0.1)', color: '#DB2777', border: '1px solid rgba(219,39,119,0.15)' }}>{link.cat}</span>

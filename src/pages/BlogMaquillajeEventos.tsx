@@ -21,8 +21,8 @@ export default function BlogMaquillajeEventos() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Maquilladora para eventos: precios y qué incluye en España (2026)',
-    description: 'Cuánto cobra una maquilladora para bodas y eventos en 2026: novia, invitada y prueba, con precios publicados por salones y qué incluye el servicio.',
+    headline: 'Maquilladora para eventos: precios y qué incluye en España (2027)',
+    description: 'Cuánto cobra una maquilladora para bodas y eventos en 2027: novia, invitada y prueba, con precios publicados por salones y qué incluye el servicio.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     datePublished: '2026-05-23',
@@ -36,7 +36,7 @@ export default function BlogMaquillajeEventos() {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Maquilladora para eventos: precios y qué incluye en España (2026)', item: 'https://xpeak.es/blog/maquilladora-para-eventos-precio' },
+    { '@type': 'ListItem', position: 3, name: 'Maquilladora para eventos: precios y qué incluye en España (2027)', item: 'https://xpeak.es/blog/maquilladora-para-eventos-precio' },
   ],
 };
 
@@ -49,12 +49,12 @@ const faqStructured = {
   return (
     <>
       <Helmet>
-        <title>Maquilladora para eventos: precios 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobra una maquilladora para bodas y eventos en 2026: novia, invitada y prueba, con precios publicados por salones y qué incluye el servicio." />
-        <meta name="keywords" content="maquilladora eventos precio, maquilladora boda precio, contratar maquilladora evento España, precio maquillaje profesional 2026" />
+        <title>Maquilladora para eventos: precios 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cobra una maquilladora para bodas y eventos en 2027: novia, invitada y prueba, con precios publicados por salones y qué incluye el servicio." />
+        <meta name="keywords" content="maquilladora eventos precio, maquilladora boda precio, contratar maquilladora evento España, precio maquillaje profesional 2027" />
         <link rel="canonical" href="https://xpeak.es/blog/maquilladora-para-eventos-precio" />
-        <meta property="og:title" content="Maquilladora para eventos: precios 2026" />
-        <meta property="og:description" content="Cuánto cobra una maquilladora para bodas y eventos en 2026: novia, invitada y prueba, con precios publicados por salones y qué incluye el servicio." />
+        <meta property="og:title" content="Maquilladora para eventos: precios 2027" />
+        <meta property="og:description" content="Cuánto cobra una maquilladora para bodas y eventos en 2027: novia, invitada y prueba, con precios publicados por salones y qué incluye el servicio." />
         <meta property="og:url" content="https://xpeak.es/blog/maquilladora-para-eventos-precio" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
@@ -87,7 +87,7 @@ const faqStructured = {
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#DB2777' }}>Blog · Guía de precios</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            Maquilladora para eventos: precios y qué incluye en España (2026)
+            Maquilladora para eventos: precios y qué incluye en España (2027)
           </h1>
           <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · 27 de diciembre de 2026 · 4 min de lectura</p>
 
@@ -166,9 +166,9 @@ const faqStructured = {
             <h2 className="text-lg font-black mb-5" style={{ color: '#111' }}>Artículos relacionados</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
-                { href: '/blog/maquillaje-nupcial-precio-guia', tag: 'Maquillaje', title: 'Maquillaje nupcial: precios y guía 2026', desc: 'Guía específica de maquillaje para novias.' },
-                { href: '/blog/fotografo-boda', tag: 'Fotografía', title: 'Fotógrafo de bodas: precio y guía 2026', desc: 'Cómo elegir el fotógrafo perfecto para tu boda.' },
-                { href: '/blog/cuanto-cuesta-una-boda-en-espana', tag: 'Bodas', title: '¿Cuánto cuesta una boda en España?', desc: 'Presupuesto completo por partidas para 2026.' },
+                { href: '/blog/maquillaje-nupcial-precio-guia', tag: 'Maquillaje', title: 'Maquillaje nupcial: precios y guía 2027', desc: 'Guía específica de maquillaje para novias.' },
+                { href: '/blog/fotografo-boda', tag: 'Fotografía', title: 'Fotógrafo de bodas: precio y guía 2027', desc: 'Cómo elegir el fotógrafo perfecto para tu boda.' },
+                { href: '/blog/cuanto-cuesta-una-boda-en-espana', tag: 'Bodas', title: '¿Cuánto cuesta una boda en España?', desc: 'Presupuesto completo por partidas para 2027.' },
               ].map(p => (
                 <a key={p.href} href={p.href}
                   className="block p-5 rounded-2xl transition-all hover:scale-[1.02]"

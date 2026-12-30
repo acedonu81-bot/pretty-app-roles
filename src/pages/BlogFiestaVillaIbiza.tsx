@@ -36,7 +36,7 @@ export default function BlogFiestaVillaIbiza() {
   return (
     <>
       <Helmet>
-        <title>Fiesta Privada en Villa de Ibiza: Permisos, DJ y Proveedores 2026 | XPEAK</title>
+        <title>Fiesta Privada en Villa de Ibiza: Permisos, DJ y Proveedores 2027 | XPEAK</title>
         <meta name="description" content="Cómo organizar una fiesta en una villa de Ibiza: qué preguntar al dueño y al ayuntamiento por el ruido, a quién contratar y cuánto cuesta la música." />
         <link rel="canonical" href="https://xpeak.es/blog/fiesta-privada-villa-ibiza" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>

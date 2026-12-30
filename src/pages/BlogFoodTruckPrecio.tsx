@@ -63,7 +63,7 @@ export default function BlogFoodTruckPrecio() {
 
   const url = `https://xpeak.es${RUTA}`;
   const foto = 'https://xpeak.es/images/blog/foodtruck/portada.jpg';
-  const titulo = '¿Cuánto cuesta un food truck para tu evento? Precios 2026';
+  const titulo = '¿Cuánto cuesta un food truck para tu evento? Precios 2027';
   const descripcion = 'Cuánto cuesta un food truck para una boda o un evento: 789 € de media en Madrid y 595 € en Valencia. Precios con su fuente y qué se paga aparte.';
   const structuredData = {
     '@context': 'https://schema.org', '@type': 'Article', headline: titulo, description: descripcion, image: foto,
@@ -100,7 +100,7 @@ export default function BlogFoodTruckPrecio() {
   return (
     <>
       <Helmet>
-        <title>¿Cuánto cuesta un food truck para un evento? Precios 2026 | XPEAK</title>
+        <title>¿Cuánto cuesta un food truck para un evento? Precios 2027 | XPEAK</title>
         <meta name="description" content={descripcion} />
         <link rel="canonical" href={url} />
         <meta property="og:title" content={titulo} />
@@ -127,7 +127,7 @@ export default function BlogFoodTruckPrecio() {
         <header className="grid lg:grid-cols-2" style={{ background: '#FFD84D' }}>
           <div className="flex flex-col justify-center px-5 sm:px-10 py-10 lg:py-8 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
             <p className="text-xs font-bold mb-5" style={{ color: '#161412' }}>
-              <a href="/">XPEAK</a> › <a href="/contratar-food-truck">Contratar food truck</a> › <span>Precios 2026</span>
+              <a href="/">XPEAK</a> › <a href="/contratar-food-truck">Contratar food truck</a> › <span>Precios 2027</span>
             </p>
             <h1 className="text-3xl sm:text-4xl xl:text-5xl font-black tracking-tight leading-[1.1] mb-5" style={{ color: '#161412' }}>
               ¿Cuánto cuesta un food truck para tu evento?

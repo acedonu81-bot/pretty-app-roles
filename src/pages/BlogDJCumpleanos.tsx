@@ -16,7 +16,7 @@ import { TARIFAS, rangoHoras } from '@/data/tarifasDj';
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'DJ para cumpleaños: precios y qué incluye el servicio en España (2026)',
+  headline: 'DJ para cumpleaños: precios y qué incluye el servicio en España (2027)',
   description: 'Cuánto cuesta contratar un DJ para un cumpleaños en España. Precios por horas, qué incluye y cómo elegir el perfil correcto.',
   datePublished: '2026-05-03',
   dateModified: '2026-12-26',
@@ -67,17 +67,17 @@ export default function BlogDJCumpleanos() {
   return (
     <>
       <Helmet>
-        <title>DJ para cumpleaños: precio y qué incluye 2026 | XPEAK</title>
+        <title>DJ para cumpleaños: precio y qué incluye 2027 | XPEAK</title>
         <meta name="description" content="Cuánto cuesta contratar un DJ para un cumpleaños en España. Precios por horas, tipo de equipo y cómo elegir el DJ correcto para tu fiesta." />
         <link rel="canonical" href="https://xpeak.es/blog/dj-para-cumpleanos-precio" />
-        <meta property="og:title" content="DJ para cumpleaños: precios 2026 | XPEAK Blog" />
+        <meta property="og:title" content="DJ para cumpleaños: precios 2027 | XPEAK Blog" />
         <meta property="og:description" content="Cuánto cuesta contratar un DJ para un cumpleaños en España. Precios por horas y qué incluye el servicio." />
         <meta property="og:url" content="https://xpeak.es/blog/dj-para-cumpleanos-precio" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <meta property="og:site_name" content="XPEAK" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="DJ para cumpleaños: precios 2026 | XPEAK Blog" />
+        <meta name="twitter:title" content="DJ para cumpleaños: precios 2027 | XPEAK Blog" />
         <meta name="twitter:description" content="Cuánto cuesta contratar un DJ para un cumpleaños en España." />
         <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(article)}</script>
@@ -105,7 +105,7 @@ export default function BlogDJCumpleanos() {
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">
-              DJ para cumpleaños: precios y qué incluye el servicio en España (2026)
+              DJ para cumpleaños: precios y qué incluye el servicio en España (2027)
             </h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
               Un DJ marca la diferencia entre una fiesta de cumpleaños memorable y una con el Bluetooth del móvil. Te contamos cuánto cuesta y qué debes pedir.
@@ -190,10 +190,10 @@ export default function BlogDJCumpleanos() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2026' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2026' },
-                  { href: '/blog/dj-para-fiesta-privada-precio', cat: 'DJ', title: 'DJ fiesta privada: precio y qué incluye 2026' },
-                  { href: '/blog/animadores-infantiles-comuniones-cumpleanos', cat: 'Infantil', title: 'Animadores infantiles: precios 2026 España' },
+                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
+                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
+                  { href: '/blog/dj-para-fiesta-privada-precio', cat: 'DJ', title: 'DJ fiesta privada: precio y qué incluye 2027' },
+                  { href: '/blog/animadores-infantiles-comuniones-cumpleanos', cat: 'Infantil', title: 'Animadores infantiles: precios 2027 España' },
                   { href: '/blog/disco-movil-para-comuniones', cat: 'DJ', title: 'Disco móvil comuniones: precio y qué incluye' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>

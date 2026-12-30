@@ -25,7 +25,7 @@ export default function BlogComunionCosto() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: '¿Cuánto cuesta una comunión en España? Presupuesto completo 2026',
+    headline: '¿Cuánto cuesta una comunión en España? Presupuesto completo 2027',
     description: 'Una comunión cuesta de media 6.800 € en 2026. Cuánto sale la comida según los invitados, el DJ, la animación y el mago, con la fuente de cada precio.',
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
@@ -40,7 +40,7 @@ export default function BlogComunionCosto() {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: '¿Cuánto cuesta una comunión en España? Presupuesto completo 2026', item: 'https://xpeak.es/blog/cuanto-cuesta-una-comunion-en-espana' },
+    { '@type': 'ListItem', position: 3, name: '¿Cuánto cuesta una comunión en España? Presupuesto completo 2027', item: 'https://xpeak.es/blog/cuanto-cuesta-una-comunion-en-espana' },
   ],
 };
 
@@ -53,11 +53,11 @@ const faqStructured = {
   return (
     <>
       <Helmet>
-        <title>Cuánto cuesta una comunión en España 2026 | XPEAK</title>
+        <title>Cuánto cuesta una comunión en España 2027 | XPEAK</title>
         <meta name="description" content="Una comunión cuesta de media 6.800 € en 2026. Cuánto sale la comida según los invitados, el DJ, la animación y el mago, con la fuente de cada precio." />
-        <meta name="keywords" content="cuánto cuesta una comunión, precio comunión España, presupuesto comunión 2026, comunión precio total" />
+        <meta name="keywords" content="cuánto cuesta una comunión, precio comunión España, presupuesto comunión 2027, comunión precio total" />
         <link rel="canonical" href="https://xpeak.es/blog/cuanto-cuesta-una-comunion-en-espana" />
-        <meta property="og:title" content="¿Cuánto cuesta una comunión en España? Presupuesto 2026" />
+        <meta property="og:title" content="¿Cuánto cuesta una comunión en España? Presupuesto 2027" />
         <meta property="og:description" content="Una comunión cuesta de media 6.800 € en 2026. Cuánto sale la comida según los invitados, el DJ, la animación y el mago, con la fuente de cada precio." />
         <meta property="og:url" content="https://xpeak.es/blog/cuanto-cuesta-una-comunion-en-espana" />
         <meta property="og:type" content="article" />
@@ -91,12 +91,12 @@ const faqStructured = {
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#6D28D9' }}>Blog · Guía de precios</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            ¿Cuánto cuesta una comunión en España? Presupuesto completo 2026
+            ¿Cuánto cuesta una comunión en España? Presupuesto completo 2027
           </h1>
           <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · 27 de diciembre de 2026 · 4 min de lectura</p>
 
           <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
-            De media, <strong style={{ color: '#111' }}>{COMUNION.media}</strong>, según la Asociación Española de Consumidores. La mayor parte se va en la comida, así que el número de invitados lo decide casi todo.
+            De media, <strong style={{ color: '#111' }}>{COMUNION.media}</strong>, según la Asociación Española de Consumidores en 2026. La mayor parte se va en la comida, así que el número de invitados lo decide casi todo.
           </p>
 
           <h2 className="text-xl font-black mb-4">Cuánto cuesta cada cosa</h2>
@@ -177,10 +177,10 @@ const faqStructured = {
             <h2 className="text-lg font-black mb-5" style={{ color: '#111' }}>Artículos relacionados</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
-                { href: '/blog/comuniones-guia-completa', tag: 'Hub Comuniones', title: 'Comuniones en España: guía completa 2026', desc: 'Presupuesto, DJ, fotógrafo, catering y animación para tu comunión.' },
-                { href: '/blog/disco-movil-para-comuniones', tag: 'DJ', title: 'Disco móvil para comuniones: precios 2026', desc: 'Qué incluye el servicio y cómo elegir el DJ.' },
+                { href: '/blog/comuniones-guia-completa', tag: 'Hub Comuniones', title: 'Comuniones en España: guía completa 2027', desc: 'Presupuesto, DJ, fotógrafo, catering y animación para tu comunión.' },
+                { href: '/blog/disco-movil-para-comuniones', tag: 'DJ', title: 'Disco móvil para comuniones: precios 2027', desc: 'Qué incluye el servicio y cómo elegir el DJ.' },
                 { href: '/blog/catering-comuniones-precio-persona', tag: 'Catering', title: 'Catering para comuniones: precio por persona', desc: 'Formatos, precios y cómo ahorrar sin perder calidad.' },
-                { href: '/blog/animadores-infantiles-comuniones-cumpleanos', tag: 'Staff', title: 'Animadores infantiles: precios 2026', desc: 'Tipos de animación y cuánto cuestan.' },
+                { href: '/blog/animadores-infantiles-comuniones-cumpleanos', tag: 'Staff', title: 'Animadores infantiles: precios 2027', desc: 'Tipos de animación y cuánto cuestan.' },
               ].map(p => (
                 <a key={p.href} href={p.href}
                   className="block p-5 rounded-2xl transition-all hover:scale-[1.02]"

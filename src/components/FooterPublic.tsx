@@ -151,7 +151,7 @@ export default function FooterPublic() {
                 )
               )}
             </div>
-            <span className="text-[0.75rem]" style={{ color: 'rgba(0,0,0,0.55)' }}>© 2026 XPEAK</span>
+            <span className="text-[0.75rem]" style={{ color: 'rgba(0,0,0,0.55)' }}>© {new Date().getFullYear()} XPEAK</span>
           </div>
         </div>
       </div>

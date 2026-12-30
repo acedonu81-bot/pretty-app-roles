@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Benidorm: guía 2026', description: 'Cuánto cobran las azafatas para eventos, hoteles y temporada turística en Benidorm. Precios 2026 con su fuente.', datePublished: '2026-05-31', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-benidorm' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Benidorm: guía 2027', description: 'Cuánto cobran las azafatas para eventos, hoteles y temporada turística en Benidorm. Precios con su fuente y su fecha.', datePublished: '2026-05-31', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-benidorm' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Benidorm?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Benidorm') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Benidorm?', acceptedAnswer: { '@type': 'Answer', text: 'Los grandes hoteles de la Costa Blanca son el principal escenario de eventos, con presentaciones, animación turística y actos corporativos vinculados al sector hotelero. La zona de playa y el Rincón de Loix también generan demanda de azafatas en verano para activaciones de marca dirigidas a turistas nacionales e internacionales.' } },
@@ -24,10 +24,10 @@ export default function BlogPrecioAzafatasBenidorm() {
   return (
     <>
       <Helmet>
-        <title>Precio azafatas para eventos en Benidorm 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos en hoteles y temporada turística en Benidorm. Precios 2026 con su fuente." />
+        <title>Precio azafatas para eventos en Benidorm 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cobran las azafatas para eventos en hoteles y temporada turística en Benidorm. Precios con su fuente y su fecha." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-benidorm" />
-        <meta property="og:title" content="Precio azafatas eventos Benidorm 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Precio azafatas eventos Benidorm 2027 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para eventos hoteleros y turísticos en Benidorm." />
         <meta property="og:url" content="https://xpeak.es/blog/precio-azafatas-benidorm" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -45,7 +45,7 @@ export default function BlogPrecioAzafatasBenidorm() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Benidorm · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Benidorm: guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Benidorm: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Benidorm es uno de los destinos turísticos de mayor volumen de la Costa Blanca, con una temporada muy activa de abril a octubre.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -71,9 +71,9 @@ export default function BlogPrecioAzafatasBenidorm() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/precio-azafatas-alicante', cat: 'Costa Blanca', title: 'Precio azafatas para eventos en Alicante: guía 2026' },
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
-                  { href: '/blog/precio-azafatas-eventos-espana', cat: 'Nacional', title: 'Precio azafatas para eventos en España: guía 2026' },
+                  { href: '/blog/precio-azafatas-alicante', cat: 'Costa Blanca', title: 'Precio azafatas para eventos en Alicante: guía 2027' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
+                  { href: '/blog/precio-azafatas-eventos-espana', cat: 'Nacional', title: 'Precio azafatas para eventos en España: guía 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(5,150,105,0.1)', color: '#059669', border: '1px solid rgba(5,150,105,0.15)' }}>{link.cat}</span>

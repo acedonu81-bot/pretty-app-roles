@@ -36,7 +36,7 @@ export default function BlogChecklistEventoSala() {
   return (
     <>
       <Helmet>
-        <title>Checklist para Organizar un Evento en Sala: Guía Completa 2026 | XPEAK</title>
+        <title>Checklist para Organizar un Evento en Sala: Guía Completa 2027 | XPEAK</title>
         <meta name="description" content="Checklist para organizar un evento en una sala: a quién contratar, con cuánto tiempo, qué preguntar a la sala y cuánto cuestan el DJ y el personal." />
         <link rel="canonical" href="https://xpeak.es/blog/checklist-organizar-evento-sala" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>

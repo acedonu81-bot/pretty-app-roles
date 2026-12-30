@@ -11,7 +11,7 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Catering para comuniones en España: precio por persona y qué incluye (2026)', description: 'Cuánto cuesta el catering de una comunión: 90 € el cubierto de media, la cuenta según tus invitados, qué formato elegir y cómo gastar menos.', datePublished: '2026-05-07',
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Catering para comuniones en España: precio por persona y qué incluye (2027)', description: 'Cuánto cuesta el catering de una comunión: 90 € el cubierto de media, la cuenta según tus invitados, qué formato elegir y cómo gastar menos.', datePublished: '2026-05-07',
   dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/catering-comuniones-precio-persona' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta el catering para una comunión por persona?', acceptedAnswer: { '@type': 'Answer', text: `El cubierto de una comunión sale por ${COMUNION.cubierto} de media en 2026, y va de ${COMUNION.cubiertoRango}, según la Asociación Española de Consumidores.` } },
@@ -36,10 +36,10 @@ export default function BlogCateringComuniones() {
   return (
     <>
       <Helmet>
-        <title>Catering comuniones: precio por persona 2026 | XPEAK</title>
+        <title>Catering comuniones: precio por persona 2027 | XPEAK</title>
         <meta name="description" content="Cuánto cuesta el catering de una comunión: 90 € el cubierto de media, la cuenta según tus invitados, qué formato elegir y cómo gastar menos." />
         <link rel="canonical" href="https://xpeak.es/blog/catering-comuniones-precio-persona" />
-        <meta property="og:title" content="Catering comuniones: precio por persona 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Catering comuniones: precio por persona 2027 | XPEAK Blog" />
         <meta property="og:description" content="Cuánto cuesta el catering de una comunión: 90 € el cubierto de media, la cuenta según tus invitados, qué formato elegir y cómo gastar menos." />
         <meta property="og:url" content="https://xpeak.es/blog/catering-comuniones-precio-persona" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -57,7 +57,7 @@ export default function BlogCateringComuniones() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#B45309' }}>Catering · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Catering para comuniones en España: precio por persona y qué incluye (2026)</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Catering para comuniones en España: precio por persona y qué incluye (2027)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El catering es la partida más importante del presupuesto de una comunión. Aquí tienes cuánto sale el cubierto, la cuenta según tus invitados y qué preguntar.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
           </div>
@@ -153,7 +153,7 @@ export default function BlogCateringComuniones() {
               <h2 className="text-base font-black mb-4" style={{ color: '#333' }}>Artículos relacionados</h2>
               <div className="grid sm:grid-cols-2 gap-3">
                 {[
-                  { href: '/blog/comuniones-guia-completa', cat: 'Hub Comuniones', title: 'Comuniones en España: guía completa 2026' },
+                  { href: '/blog/comuniones-guia-completa', cat: 'Hub Comuniones', title: 'Comuniones en España: guía completa 2027' },
                   { href: '/blog/catering-boda-precio-por-persona', title: 'Catering de boda: precio por persona' },
                   { href: '/blog/cuantos-camareros-necesito-para-mi-boda', title: 'Cuántos camareros necesito para mi celebración' },
                   { href: '/blog/disco-movil-para-comuniones', title: 'Disco móvil para comuniones: precios' },

@@ -31,8 +31,8 @@ export default function BlogComoContratarDJ() {
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: "Cómo contratar un DJ para tu evento: guía completa 2026",
-    description: "Guía paso a paso para contratar un DJ en España. Qué preguntar, qué incluye el precio, cómo comparar presupuestos y qué contrato firmar. 2026.",
+    headline: "Cómo contratar un DJ para tu evento: guía completa 2027",
+    description: "Guía paso a paso para contratar un DJ en España. Qué preguntar, qué incluye el precio, cómo comparar presupuestos y qué contrato firmar. 2027.",
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
     datePublished: '2026-06-07',
@@ -47,17 +47,17 @@ export default function BlogComoContratarDJ() {
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
       { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: "Cómo contratar un DJ para tu evento: guía completa 2026", item: "https://xpeak.es/blog/como-contratar-un-dj" },
+      { '@type': 'ListItem', position: 3, name: "Cómo contratar un DJ para tu evento: guía completa 2027", item: "https://xpeak.es/blog/como-contratar-un-dj" },
     ],
   };
 
   return (
     <>
       <Helmet>
-        <title>Cómo contratar un DJ para tu evento: guía completa 2026 | XPEAK</title>
-        <meta name="description" content="Guía paso a paso para contratar un DJ en España. Qué preguntar, qué incluye el precio, cómo comparar presupuestos y qué contrato firmar. 2026." />
+        <title>Cómo contratar un DJ para tu evento: guía completa 2027 | XPEAK</title>
+        <meta name="description" content="Guía paso a paso para contratar un DJ en España. Qué preguntar, qué incluye el precio, cómo comparar presupuestos y qué contrato firmar. 2027." />
         <link rel="canonical" href={`https://xpeak.es/blog/${slug}`} />
-        <meta property="og:title" content="Cómo contratar un DJ: guía completa 2026 | XPEAK" />
+        <meta property="og:title" content="Cómo contratar un DJ: guía completa 2027 | XPEAK" />
         <meta property="og:description" content="6 pasos para contratar el DJ perfecto para tu evento. Preguntas clave, precios y qué contrato firmar." />
         <meta property="og:url" content={`https://xpeak.es/blog/${slug}`} />
         <meta property="og:type" content="article" />
@@ -80,7 +80,7 @@ export default function BlogComoContratarDJ() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Guía · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo contratar un DJ para tu evento: guía completa 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo contratar un DJ para tu evento: guía completa 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Contratar un DJ parece sencillo pero hay muchas variables que pueden arruinar tu evento si no las controlas. Esta guía te explica los 6 pasos exactos, qué preguntar y qué errores evitar.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
           </div>
@@ -125,9 +125,9 @@ export default function BlogComoContratarDJ() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2026' },
+                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
                   { href: '/blog/contrato-dj-que-debe-incluir', cat: 'DJ', title: 'Contrato para DJ: qué debe incluir' },
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa 2026' },
+                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa 2027' },
                   { href: '/plantilla-contrato-dj', cat: 'Recurso', title: 'Plantilla contrato DJ: descarga Word' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>

@@ -9,7 +9,7 @@ import BlogAuthor from '@/components/BlogAuthor';
 import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Fotógrafo para bodas en Bilbao: precio y guía 2026', description: 'Cuánto cuesta un fotógrafo para una boda en Bilbao. Precios reales 2026, Caseríos vascos, arquitectura industrial y la luz especial del Cantábrico.', datePublished: '2026-06-03', dateModified: '2026-09-21', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-boda-bilbao' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Fotógrafo para bodas en Bilbao: precio y guía 2027', description: 'Cuánto cuesta un fotógrafo para una boda en Bilbao. Precios reales, Caseríos vascos, arquitectura industrial y la luz especial del Cantábrico.', datePublished: '2026-06-03', dateModified: '2026-09-21', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-boda-bilbao' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cuesta un fotógrafo de boda en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'Un fotógrafo de boda en Bilbao cuesta entre 1.200€ y 3.500€ para el reportaje completo. Los precios en el País Vasco son similares a Barcelona, un 15-25% por encima de la media nacional. Para bodas en caseríos del interior, los precios son similares; para bodas en hoteles de lujo o palacios del casco viejo, pueden subir.' } },
   { '@type': 'Question', name: '¿Qué estilo fotográfico es más popular en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'Los fotógrafos vascos destacan por el estilo documental naturalista: aprovechan la luz suave y difusa del norte, muy favorecedora para los retratos, y los espacios de los caseríos con piedra y madera. El Guggenheim, el casco viejo y el puerto de Getxo son localizaciones muy usadas para sesiones. El minimalismo y la autenticidad caracterizan la fotografía de boda vasca.' } },
@@ -27,10 +27,10 @@ export default function BlogFotografoBodaBilbao() {
   return (
     <>
       <Helmet>
-        <title>Fotógrafo para bodas en Bilbao: precio 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un fotógrafo de boda en Bilbao. Precios reales 2026, Caseríos vascos, arquitectura industrial y la luz especial del Cantábrico." />
+        <title>Fotógrafo para bodas en Bilbao: precio 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cuesta un fotógrafo de boda en Bilbao. Precios reales, Caseríos vascos, arquitectura industrial y la luz especial del Cantábrico." />
         <link rel="canonical" href="https://xpeak.es/blog/fotografo-boda-bilbao" />
-        <meta property="og:title" content="Fotógrafo para bodas en Bilbao: precio 2026 | XPEAK" />
+        <meta property="og:title" content="Fotógrafo para bodas en Bilbao: precio 2027 | XPEAK" />
         <meta property="og:description" content="Precios fotógrafos boda Bilbao. Caseríos vascos, arquitectura industrial y la luz especial del Cantábrico." />
         <meta property="og:url" content="https://xpeak.es/blog/fotografo-boda-bilbao" />
         <meta property="og:type" content="article" />
@@ -54,18 +54,18 @@ export default function BlogFotografoBodaBilbao() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Fotografía · Bilbao · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Fotógrafo para bodas en Bilbao: precio y guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Fotógrafo para bodas en Bilbao: precio y guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Los fotógrafos de bodas en el País Vasco tienen una ventaja única: los caseríos centenarios, la luz suave del Cantábrico y los espacios industriales reconvertidos crean un estilo fotográfico muy reconocible. La escena fotográfica vasca es pequeña pero de gran nivel, con fotógrafos que trabajan todo el año gracias al clima templado.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>21 septiembre 2026</time>
           <BlogAnswerBox
             question="¿Cuánto cuesta un fotógrafo para una boda en Bilbao?"
-            answer="Un fotógrafo para el reportaje completo de una boda en Bilbao (sin álbum impreso) cuesta entre 1.300 y 2.200€ en 2026. El precio final depende de las horas de cobertura, si incluye álbum físico y si se contrata también videógrafo."
+            answer="Un fotógrafo para el reportaje completo de una boda en Bilbao (sin álbum impreso) cuesta entre 1.300 y 2.200€. El precio final depende de las horas de cobertura, si incluye álbum físico y si se contrata también videógrafo."
           />
 
           </div>
           <div className="space-y-10">
             <section>
-              <h2 className="text-lg font-black mb-4">Precios fotógrafo de boda en Bilbao (2026)</h2>
+              <h2 className="text-lg font-black mb-4">Precios fotógrafo de boda en Bilbao (2027)</h2>
               <div className="space-y-2">
                 {PRECIOS.map((row, i) => (
                   <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
@@ -74,7 +74,7 @@ export default function BlogFotografoBodaBilbao() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios Bilbao 2026. Sin IVA.</p>
+              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios en Bilbao. Sin IVA.</p>
             </section>
             <BlogInlineCTA role="fotografo" articlePath="/blog/fotografo-boda-bilbao" />
             <section>
@@ -92,10 +92,10 @@ export default function BlogFotografoBodaBilbao() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2026' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2026' },
-                  { href: '/blog/dj-bodas-bilbao', cat: 'SEO Local', title: 'DJ para bodas en Bilbao: precio 2026' },
-                  { href: '/blog/fotografo-boda-madrid', cat: 'SEO Local', title: 'Fotógrafo para bodas en Madrid: precio 2026' },
+                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2027' },
+                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
+                  { href: '/blog/dj-bodas-bilbao', cat: 'SEO Local', title: 'DJ para bodas en Bilbao: precio 2027' },
+                  { href: '/blog/fotografo-boda-madrid', cat: 'SEO Local', title: 'Fotógrafo para bodas en Madrid: precio 2027' },
                   { href: '/blog/fotografo-boda', cat: 'Fotografía', title: 'Contratar fotógrafo de bodas: guía y precios' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>

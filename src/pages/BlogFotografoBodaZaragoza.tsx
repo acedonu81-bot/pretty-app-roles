@@ -11,8 +11,8 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
 const article = {
   '@context': 'https://schema.org', '@type': 'Article',
-  headline: 'Fotógrafo para bodas en Zaragoza: precio y guía 2026',
-  description: 'Cuánto cuesta un fotógrafo para una boda en Zaragoza. Precios reales 2026, La Seo, el Pilar y las mejores localizaciones del Ebro.',
+  headline: 'Fotógrafo para bodas en Zaragoza: precio y guía 2027',
+  description: 'Cuánto cuesta un fotógrafo para una boda en Zaragoza. Precios reales, La Seo, el Pilar y las mejores localizaciones del Ebro.',
   datePublished: '2026-06-08', dateModified: '2026-08-20',
   author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
   publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
@@ -48,10 +48,10 @@ export default function BlogFotografoBodaZaragoza() {
   return (
     <>
       <Helmet>
-        <title>Fotógrafo de Bodas en Zaragoza: Precios y Guía 2026 | XPEAK</title>
-        <meta name="description" content="¿Cuánto cuesta un fotógrafo de bodas en Zaragoza en 2026? Precios reales, Basílica del Pilar, Pirineos y cómo contratar al mejor fotógrafo para tu boda." />
+        <title>Fotógrafo de Bodas en Zaragoza: Precios y Guía 2027 | XPEAK</title>
+        <meta name="description" content="¿Cuánto cuesta un fotógrafo de bodas en Zaragoza en 2027? Precios reales, Basílica del Pilar, Pirineos y cómo contratar al mejor fotógrafo para tu boda." />
         <link rel="canonical" href="https://xpeak.es/blog/fotografo-boda-zaragoza" />
-        <meta property="og:title" content="Fotógrafo de Bodas en Zaragoza: Precios y Guía 2026" />
+        <meta property="og:title" content="Fotógrafo de Bodas en Zaragoza: Precios y Guía 2027" />
         <meta property="og:url" content="https://xpeak.es/blog/fotografo-boda-zaragoza" />
         <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(article)}</script>
@@ -65,7 +65,7 @@ export default function BlogFotografoBodaZaragoza() {
             <a href="/blog" className="hover:text-[#8A6D0F]">Blog</a><span>/</span>
             <span className="text-[#333]">Fotógrafo boda Zaragoza</span>
           </nav>
-          <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">Fotógrafo de Bodas en Zaragoza:<br />Precios y Guía 2026</h1>
+          <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">Fotógrafo de Bodas en Zaragoza:<br />Precios y Guía 2027</h1>
           <p className="text-[#555] text-sm mb-8">Actualizado junio 2026 · 7 min lectura</p>
 
           <BlogAnswerBox question="¿Cuánto cuesta un fotógrafo de bodas en Zaragoza?">
@@ -76,7 +76,7 @@ export default function BlogFotografoBodaZaragoza() {
 
           <BlogInlineCTA role="fotografo" text="¿Buscas fotógrafo para tu boda en Zaragoza? Compara perfiles y disponibilidad en XPEAK." articlePath="/blog/fotografo-boda-zaragoza" />
 
-          <h2 className="text-2xl font-bold mt-10 mb-4">Precios fotógrafo boda Zaragoza 2026</h2>
+          <h2 className="text-2xl font-bold mt-10 mb-4">Precios fotógrafo boda Zaragoza 2027</h2>
           <div className="overflow-x-auto mb-8">
             <table className="w-full text-sm border-collapse">
               <thead><tr style={{ background: 'rgba(79,70,229,0.08)' }}>

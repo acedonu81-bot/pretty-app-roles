@@ -11,7 +11,7 @@ import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Oviedo: guía 2026', description: 'Cuánto cobran las azafatas para eventos corporativos, institucionales y bodas en el casco histórico de Oviedo. Precios 2026 con su fuente.', datePublished: '2026-03-08', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-oviedo' };
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Oviedo: guía 2027', description: 'Cuánto cobran las azafatas para eventos corporativos, institucionales y bodas en el casco histórico de Oviedo. Precios con su fuente y su fecha.', datePublished: '2026-03-08', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-oviedo' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Oviedo?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Oviedo') } },
   { '@type': 'Question', name: '¿Dónde se concentran los eventos en Oviedo?', acceptedAnswer: { '@type': 'Answer', text: 'Como capital administrativa de Asturias, Oviedo concentra eventos corporativos e institucionales en el entorno del centro y la zona de negocios. El casco histórico y las fincas del entorno son el escenario habitual de bodas, y la gastronomía asturiana es un diferenciador fuerte en eventos de empresa y presentaciones.' } },
@@ -24,10 +24,10 @@ export default function BlogPrecioAzafatasOviedo() {
   return (
     <>
       <Helmet>
-        <title>Precio azafatas para eventos en Oviedo 2026 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos corporativos e institucionales en Oviedo. Precios 2026 con su fuente." />
+        <title>Precio azafatas para eventos en Oviedo 2027 | XPEAK</title>
+        <meta name="description" content="Cuánto cobran las azafatas para eventos corporativos e institucionales en Oviedo. Precios con su fuente y su fecha." />
         <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-oviedo" />
-        <meta property="og:title" content="Precio azafatas eventos Oviedo 2026 | XPEAK Blog" />
+        <meta property="og:title" content="Precio azafatas eventos Oviedo 2027 | XPEAK Blog" />
         <meta property="og:description" content="Tarifas de azafatas para eventos institucionales y bodas en Oviedo." />
         <meta property="og:url" content="https://xpeak.es/blog/precio-azafatas-oviedo" />
         <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
@@ -45,7 +45,7 @@ export default function BlogPrecioAzafatasOviedo() {
           <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Oviedo · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Oviedo: guía 2026</h1>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Oviedo: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Como capital administrativa de Asturias, Oviedo mueve un volumen constante de eventos corporativos e institucionales durante todo el año, además de bodas en su casco histórico.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
             <BlogAnswerBox
@@ -71,10 +71,10 @@ export default function BlogPrecioAzafatasOviedo() {
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
               <div className="space-y-2">
                 {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2026' },
-                  { href: '/blog/precio-azafatas-eventos-espana', cat: 'Nacional', title: 'Precio azafatas para eventos en España: guía 2026' },
-                  { href: '/blog/dj-bodas-oviedo', cat: 'DJ Bodas', title: 'DJ para bodas en Oviedo: precio y guía 2026' },
-                  { href: '/blog/precio-azafatas-gijon', cat: 'Asturias', title: 'Precio azafatas para eventos en Gijón 2026' },
+                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
+                  { href: '/blog/precio-azafatas-eventos-espana', cat: 'Nacional', title: 'Precio azafatas para eventos en España: guía 2027' },
+                  { href: '/blog/dj-bodas-oviedo', cat: 'DJ Bodas', title: 'DJ para bodas en Oviedo: precio y guía 2027' },
+                  { href: '/blog/precio-azafatas-gijon', cat: 'Asturias', title: 'Precio azafatas para eventos en Gijón 2027' },
                 ].map(link => (
                   <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
                     <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(5,150,105,0.1)', color: '#059669', border: '1px solid rgba(5,150,105,0.15)' }}>{link.cat}</span>
