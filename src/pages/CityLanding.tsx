@@ -858,6 +858,8 @@ export const hrefOcasion = (href: string, ciudad: string): string | undefined =>
   if (ciudad === 'Madrid') return href === '/boda/contratar-dj' ? '#bodas' : href;
   // Mismas ocasiones que OCASIONES_BARCELONA en components/DjOcasionMadrid.tsx.
   if (ciudad === 'Barcelona' && /^\/(cumpleanos|fiesta-privada)\//.test(href)) return `${href}/barcelona`;
+  // La boda en Barcelona no tiene página propia, pero sí guía con precios y zonas (30 dic 2026).
+  if (ciudad === 'Barcelona' && href === '/boda/contratar-dj') return '/blog/dj-bodas-barcelona';
   return undefined;
 };
 
