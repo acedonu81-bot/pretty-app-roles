@@ -9,7 +9,7 @@ const m = vi.hoisted(() => ({
   pendiente: null as unknown, setSession: vi.fn(), updateUser: vi.fn(), pedir: vi.fn(),
   avisar: null as null | ((e: string, s: unknown) => void),
 }));
-const sesion = { user: { id: 'u1', created_at: '2026-11-10T00:00:00Z' }, access_token: 'a' };
+const sesion = { user: { id: 'u1', email: 'prueba@example.com', created_at: '2026-11-10T00:00:00Z' }, access_token: 'a' };
 
 vi.mock('@/integrations/supabase/recuperacion', () => ({
   recuperacionPendiente: () => m.pendiente, cerrarRecuperacion: vi.fn(), pedirRecuperacion: m.pedir,
@@ -57,6 +57,7 @@ describe('Auth: enlace de restablecer contraseña', () => {
     m.updateUser.mockResolvedValue({ error: null });
     abrir();
     expect(await screen.findByText('Guardar nueva contraseña')).toBeTruthy();
+    expect(screen.getByText('Cuenta: prueba@example.com')).toBeTruthy();
     expect(screen.queryByText('PANEL')).toBeNull();
     fireEvent.change(screen.getByPlaceholderText(/Nueva contraseña/), { target: { value: 'Prueba-Xp-9281' } });
     fireEvent.click(screen.getByText('Guardar nueva contraseña'));

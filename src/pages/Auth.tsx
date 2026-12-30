@@ -232,6 +232,8 @@ const Auth = () => {
   // Mientras se abre, ningún aviso de sesión puede llevar al panel.
   const [recuperacion] = useState(recuperacionPendiente);
   const recuperando = useRef(!!recuperacion && recuperacion.tipo !== 'gastado');
+  // Se enseña de qué cuenta es: un enlace ajeno no debe pasar por el tuyo.
+  const [correoRecuperado, setCorreoRecuperado] = useState('');
   const [abriendoEnlace, setAbriendoEnlace] = useState(recuperando.current);
   const [enlaceGastado, setEnlaceGastado] = useState(recuperacion?.tipo === 'gastado');
   const [newPassword, setNewPassword] = useState('');
@@ -304,7 +306,10 @@ const Auth = () => {
     const abrir = recuperacion.tipo === 'sesion'
       ? supabase.auth.setSession({ access_token: recuperacion.access_token, refresh_token: recuperacion.refresh_token })
       : supabase.auth.exchangeCodeForSession(recuperacion.code);
-    abrir.then(({ data, error }) => !error && !!data.session, () => false).then((ok) => {
+    abrir.then(({ data, error }) => {
+      setCorreoRecuperado(data.session?.user.email ?? '');
+      return !error && !!data.session;
+    }, () => false).then((ok) => {
       track('auth_recuperar_enlace', { ok, motivo: ok ? 'abierto' : 'fallo' });
       setAbriendoEnlace(false);
       if (ok) { setShowRecovery(true); return; }
@@ -1717,6 +1722,7 @@ const Auth = () => {
             </h2>
             <p className="text-sm leading-relaxed mb-4" style={{ color: '#222' }}>
               Introduce tu nueva contraseña para XPEAK.
+              {correoRecuperado && <span className="block mt-1 font-bold break-all">Cuenta: {correoRecuperado}</span>}
             </p>
             <form onSubmit={async (e) => {
               e.preventDefault();
