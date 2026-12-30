@@ -45,6 +45,11 @@ verify_jwt = false
 # da paso la firma HMAC propia (firmarRespuesta en _shared/accesoParticular.ts).
 verify_jwt = false
 
+[functions.mi-fiesta]
+# Página «Tu fiesta» del cliente, sin sesión: da paso la firma del enlace
+# (clave propia, atada a su fiesta). Publicar con: supabase functions deploy mi-fiesta --no-verify-jwt
+verify_jwt = false
+
 [functions.particular-valorar]
 # Valoración del particular desde el correo del día después, sin sesión: da paso la
 # firma HMAC propia (firmarValoracion en _shared/accesoParticular.ts).
