@@ -22,7 +22,7 @@ vi.mock('@/components/TurnstileWidget', async () => {
   const { useEffect } = await import('react');
   return { default: ({ onVerify }: { onVerify: (t: string) => void }) => { useEffect(() => { onVerify('tok'); }, []); return null; } };
 });
-vi.mock('@/components/FichasRealesTira', () => ({ default: () => null }));
+vi.mock('@/components/PortadaDjs', () => ({ default: () => null }));
 vi.mock('@/components/ParticularRequestModalLazy', () => ({ default: () => null }));
 vi.mock('@/hooks/useMedirPermanencia', () => ({ useMedirPermanencia: () => {} }));
 vi.mock('@/lib/track', () => ({ track: vi.fn(), trackLead: vi.fn(), logSignup: vi.fn(), logLogin: vi.fn(), logAuthFieldTouched: vi.fn() }));
