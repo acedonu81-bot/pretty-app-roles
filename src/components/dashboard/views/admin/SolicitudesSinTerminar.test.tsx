@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 const rpc = vi.hoisted(() => vi.fn());
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc } }));
@@ -27,7 +27,10 @@ describe('solicitudes sin terminar', () => {
   it('señala a quien parece un profesional y lo cuenta', async () => {
     rpc.mockResolvedValue({ data: [fila({ senal: 'para_djs' }), fila({ id: 'b' })], error: null });
     render(<SolicitudesSinTerminar />);
-    expect(await screen.findByText(/1 parece un profesional mirando/)).toBeTruthy();
+    const titulo = await screen.findByRole('button', { name: /Solicitudes sin terminar \(2\)/ });
+    expect(screen.queryByText(/^Parece un profesional/)).toBeNull();
+    fireEvent.click(titulo);
+    expect(screen.getByText(/1 parece un profesional mirando/)).toBeTruthy();
     expect(screen.getAllByText(/^Parece un profesional/)).toHaveLength(1);
   });
 });

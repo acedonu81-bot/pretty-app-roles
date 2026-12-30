@@ -33,6 +33,8 @@ type Afiliado = { producto: string; clics: number; desde: string };
 type ClicRed = { cuando: string; red: string; origen: string; profesional: string | null; profesional_user_id: string | null; quien: string | null; session_id: string | null; device: string | null };
 type ClicBanner = { cuando: string; banner: string; origen: string | null; path: string; device: string | null; session_id: string | null; quien: string | null };
 type Blog = { articulo: string; visitas: number; sesiones: number; desde_buscador: number };
+type Lectura = { articulo: string; lecturas: number; mediana_seg: number; pct_mitad: number };
+const duracion = (s: number) => s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`;
 type Embudo = { paso: string; orden: number; cantidad: number };
 type Recurso = { oficio: string; visitas: number; sesiones: number };
 type QuienOnline = {
@@ -187,6 +189,11 @@ export default function AdminAnalytics() {
   const [clicsBanner, setClicsBanner] = useState<ClicBanner[]>([]);
   const [clicsRedes, setClicsRedes] = useState<ClicRed[]>([]);
   const [blog, setBlog] = useState<Blog[]>([]);
+  const [lecturas, setLecturas] = useState<Lectura[]>([]);
+  useEffect(() => {
+    const sb = supabase as unknown as { rpc: (fn: string, a: Record<string, unknown>) => Promise<{ data: unknown; error: unknown }> };
+    sb.rpc('panel_blog_tiempo', { p_dias: dias }).then(r => setLecturas(r.error ? [] : ((r.data as Lectura[]) ?? [])));
+  }, [dias]);
   const [embudo, setEmbudo] = useState<Embudo[]>([]);
   const [recursos, setRecursos] = useState<Recurso[]>([]);
   const [cargando, setCargando] = useState(true);
@@ -910,7 +917,7 @@ export default function AdminAnalytics() {
       {/* BLOG — ~380 URLs escritas a ciegas hasta ahora. */}
       <Panel
         title="Artículos del blog que funcionan"
-        hint="Visitas por artículo y cuántas vienen de un buscador. Lo que no aparece aquí, no lo lee nadie."
+        hint="Visitas por artículo, cuántas vienen de un buscador y cuánto se quedan. El tiempo se mide desde el 30 dic 2026."
         ayuda="La etiqueta verde cuenta las visitas llegadas desde Google o Bing: ese es el SEO funcionando de verdad, frente a las que llegan navegando desde dentro."
       >
         {blog.length === 0 ? (
@@ -921,8 +928,13 @@ export default function AdminAnalytics() {
           <div className="flex flex-col gap-1.5">
             {blog.map(b => (
               <div key={b.articulo} className="flex items-center gap-2 py-1">
-                <span className="text-[0.78rem] flex-1 truncate" style={{ color: 'rgba(10,9,8,0.75)' }} title={b.articulo}>
-                  {b.articulo.replace('/blog/', '')}
+                <span className="text-[0.78rem] flex-1 min-w-0" style={{ color: 'rgba(10,9,8,0.75)' }} title={b.articulo}>
+                  <span className="block truncate">{b.articulo.replace('/blog/', '')}</span>
+                  {lecturas.filter(l => l.articulo === b.articulo).map(l => (
+                    <span key={l.articulo} className="block text-[0.7rem]" style={{ color: '#4b5563' }}>
+                      Se quedan {duracion(l.mediana_seg)} · {l.pct_mitad} % pasa de la mitad · {l.lecturas} {Number(l.lecturas) === 1 ? 'medida' : 'medidas'}
+                    </span>
+                  ))}
                 </span>
                 {Number(b.desde_buscador) > 0 && (
                   <span className="text-[0.6rem] font-bold px-1.5 py-0.5 rounded-full flex-shrink-0"

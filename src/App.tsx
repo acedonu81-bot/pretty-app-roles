@@ -23,6 +23,7 @@ import InstallAppBar from "./components/InstallAppBar";
 import AppErrorBoundary from "./components/AppErrorBoundary";
 import EventCartWidget from "./components/EventCartWidget";
 import { logPageView, logPwaInstalled, logPwaSessionIfStandalone } from "@/lib/track";
+import { medirTiempoBlog } from "@/lib/tiempoBlog";
 import { NativeRootRedirect, useNativeGuardedPath } from "./lib/nativeEntry";
 import { isNative } from "./lib/capacitor";
 import { invitacionesActivas } from "./invitaciones/activo";
@@ -458,6 +459,7 @@ const RastreadorDeRutas = () => {
   useEffect(() => {
     logPageView(location.pathname, location.search);
   }, [location.pathname, location.search]);
+  useEffect(() => medirTiempoBlog(location.pathname), [location.pathname]);
   // PageView de Meta en cada cambio de ruta (SPA). El de la carga inicial ya
   // lo manda index.html al iniciar el píxel, así que el primero se salta.
   const primeraRuta = useRef(true);
