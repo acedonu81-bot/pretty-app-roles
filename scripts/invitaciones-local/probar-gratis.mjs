@@ -57,6 +57,7 @@ ok('recuperar cuenta el buzón, no sus variantes', r0 === 2, r0);
 ok('salen los tres correos y ninguno lleva lo escrito', ['lista', 'recuperar', 'borrado'].every(t => todos.some(c => c.includes(`invitacion_${t}`))) && todos.every(c => c.includes('Cumpleaños') && !c.includes('Lucía')), todos.map(c => c.slice(0, 60)));
 const adm = await (await fetch(`${K.api}/rest/v1/rpc/panel_invitaciones`, { method: 'POST', headers: { apikey: K.admin, Authorization: `Bearer ${K.admin}`, 'Content-Type': 'application/json' }, body: '{"p_dias":30}' })).json();
 ok('admin: gratis, no ventas', adm.gratis === 7 && adm.ventas === 0 && adm.cobrado === 0, adm);
+ok('admin: una fila por invitación contada, la última primero', adm.creadas.length === adm.gratis && adm.creadas.every((c, i, l) => !i || l[i - 1].creada_en >= c.creada_en), adm.creadas);
 // Tope diario desde un mismo sitio: 500 aunque se espere entre tandas; desde otro sitio se sigue pudiendo contestar.
 await sql.query('delete from evento_frecuencia');
 const fiesta = (await uno("select codigo from invitaciones where estado = 'activa' limit 1")).codigo;
