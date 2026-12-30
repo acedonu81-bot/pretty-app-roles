@@ -35,7 +35,12 @@ export interface FichaReal {
 const MAX_FICHAS = 8;
 // Fuera de la tira a mano (19 oct 2026): foto de Marc Sanchis con el torso
 // desnudo, queda mal en el blog de azafatas y en /auth. Sigue en el directorio.
-const EXCLUIDOS = new Set(['9aef0d30-91a1-47ce-b24e-ebe7e4f642cc']);
+// 30 dic 2026, también Dj GuimoX y Néstor (NEXREM): fotos que quedan mal aquí.
+const EXCLUIDOS = new Set([
+  '9aef0d30-91a1-47ce-b24e-ebe7e4f642cc',
+  '0969bc59-2826-4704-98a9-9081942135c9',
+  '5e042582-667e-4319-b4b9-8ee52b5cd318',
+]);
 // ROLE_ES también nombra a quien no ofrece servicios: fuera de la tira.
 const SIN_OFICIO = new Set(['empresario', 'pending']);
 
