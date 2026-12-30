@@ -7,6 +7,7 @@
 // Daniel: que no se pierda ningún bolo).
 import { enlaceWhatsApp } from './accesoParticular.ts';
 import { esPremium } from './repartoCercania.ts';
+import { enlaceFiesta } from './tuFiesta.ts';
 
 // 'servicio' no sale de un push: lo manda acuerdo-cerrado-reminder tras la fecha del evento.
 export type TipoAviso = 'mensaje' | 'solicitud' | 'servicio';
@@ -119,6 +120,11 @@ async function enlaceDelAviso(admin: Cliente, userId: string, telefono: string, 
   try {
     const { data } = await admin.auth.admin.getUserById(userId);
     if (data?.user?.user_metadata?.particular !== 'true') return url;
+    // «Tu fiesta» (30 dic 2026): con alguna propuesta, el botón abre su página, sin entrar.
+    if (/view=messages/.test(url ?? '')) {
+      const fiesta = await enlaceFiesta(admin, userId, { con: /[?&]con=([0-9a-f-]{36})/.exec(url ?? '')?.[1] });
+      if (fiesta) return fiesta;
+    }
     return await enlaceWhatsApp(admin, userId, `/${sufijoEnlace(url)}`, telefono, normalizarTelefono) ?? url;
   } catch (err) {
     console.warn('[whatsapp] sin enlace de acceso:', err);
@@ -156,16 +162,20 @@ export async function enviarWhatsApp(
     });
     if (!d.enviar) return { enviado: false, motivo: d.motivo };
     // Al cliente se le pasa lo que diga el profesional, pero sin ametrallarle: uno cada 10 minutos.
+    let turno: number | null = null;
     if (!esPremium(perfil.subscription_tier)) {
-      const { count } = await admin.from('whatsapp_envios').select('id', { count: 'exact', head: true })
-        .eq('user_id', aviso.user_id).eq('tipo', tipo).gte('created_at', new Date(Date.now() - 600_000).toISOString());
-      if (count) return { enviado: false, motivo: 'reciente' };
+      const { data, error } = await admin.rpc('whatsapp_turno', {
+        p_user: aviso.user_id, p_tipo: tipo, p_desde: new Date(Date.now() - 600_000).toISOString(),
+      });
+      if (error) console.warn('[whatsapp] sin turno:', error);
+      else if (!data) return { enviado: false, motivo: 'reciente' };
+      turno = data ?? null;
     }
 
     const particular = perfil.role === 'pending' || perfil.role === 'particular';
     const url = particular ? await enlaceDelAviso(admin, aviso.user_id, d.telefono, aviso.url) : aviso.url;
     return await mandar(admin, token, phoneId, aviso.user_id, tipo,
-      construirMensaje(d.telefono, tipo, perfil.display_name ?? '', aviso.body, url));
+      construirMensaje(d.telefono, tipo, perfil.display_name ?? '', aviso.body, url), turno);
   } catch (err) {
     console.warn('[whatsapp] fallo no crítico:', err);
     return { enviado: false, motivo: 'excepcion' };
@@ -200,13 +210,6 @@ export async function enviarWhatsAppCliente(
     const phoneId = Deno.env.get('WHATSAPP_PHONE_ID');
     if (!token || !phoneId) return { enviado: false, motivo: 'sin_config' };
 
-    // También cuenta un envío fallido: no se reintenta cada 15 minutos.
-    const { count, error } = await admin.from('whatsapp_envios')
-      .select('id', { count: 'exact', head: true })
-      .eq('user_id', aviso.user_id).eq('tipo', 'mensaje').gte('created_at', aviso.desde);
-    if (error) return { enviado: false, motivo: 'sin_datos' };
-    if (count) return { enviado: false, motivo: 'ya_enviado' };
-
     // "Darme de baja de todo" (whatsapp_activo = false) también vale para el cliente.
     const { data: pref, error: ePref } = await admin.from('alert_preferences')
       .select('whatsapp_activo, whatsapp_phone').eq('user_id', aviso.user_id).maybeSingle();
@@ -222,17 +225,25 @@ export async function enviarWhatsAppCliente(
     const url = await aviso.url(telefono);
     if (!url) return { enviado: false, motivo: 'sin_enlace' };
 
+    // También cuenta un envío fallido: no se reintenta cada 15 minutos. El turno se coge antes de
+    // escribir en el chat: cada mensaje dispara su propio aviso y salían dos (30 dic 2026).
+    const { data: turno, error } = await admin.rpc('whatsapp_turno', {
+      p_user: aviso.user_id, p_tipo: 'mensaje', p_desde: aviso.desde,
+    });
+    if (error) return { enviado: false, motivo: 'sin_datos' };
+    if (!turno) return { enviado: false, motivo: 'ya_enviado' };
+
     await antesDeEnviar();
     return await mandar(admin, token, phoneId, aviso.user_id, 'mensaje',
-      construirMensaje(telefono, 'mensaje', aviso.nombre, aviso.resumen, url));
+      construirMensaje(telefono, 'mensaje', aviso.nombre, aviso.resumen, url), turno);
   } catch (err) {
     console.warn('[whatsapp] fallo no crítico:', err);
     return { enviado: false, motivo: 'excepcion' };
   }
 }
 
-/** Petición a Meta y apunte en whatsapp_envios. */
-async function mandar(admin: Cliente, token: string, phoneId: string, userId: string, tipo: TipoAviso, mensaje: unknown) {
+/** Petición a Meta y apunte en whatsapp_envios (en la fila del turno, si se cogió). */
+async function mandar(admin: Cliente, token: string, phoneId: string, userId: string, tipo: TipoAviso, mensaje: unknown, turno: number | null = null) {
   const res = await fetch(`https://graph.facebook.com/v21.0/${phoneId}/messages`, {
     method: 'POST',
     headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
@@ -242,8 +253,8 @@ async function mandar(admin: Cliente, token: string, phoneId: string, userId: st
   const detalle = ok ? null : (await res.text().catch(() => '')).slice(0, 500);
   // El id permite cruzar después el estado de entrega (función whatsapp-estados).
   const waId = ok ? (await res.json().catch(() => null))?.messages?.[0]?.id ?? null : null;
-  await admin.from('whatsapp_envios').insert({
-    user_id: userId, tipo, estado: ok ? 'enviado' : 'error', detalle, wa_message_id: waId,
-  });
+  const apunte = { estado: ok ? 'enviado' : 'error', detalle, wa_message_id: waId };
+  if (turno) await admin.from('whatsapp_envios').update(apunte).eq('id', turno);
+  else await admin.from('whatsapp_envios').insert({ user_id: userId, tipo, ...apunte });
   return ok ? { enviado: true } : { enviado: false, motivo: 'meta_error' };
 }

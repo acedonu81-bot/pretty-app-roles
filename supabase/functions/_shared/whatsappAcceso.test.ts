@@ -12,7 +12,7 @@ function falso(o: { rol: string; particular?: string; tier?: string; authFalla?:
   };
   return {
     // Lo que responde acceso_enlace en la base: '*' vale; null, el enlace ya no abriría.
-    rpc: async () => ({ data: o.vale === undefined ? '*' : o.vale, error: null }),
+    rpc: async (f: string) => ({ data: f === 'whatsapp_turno' ? 7 : o.vale === undefined ? '*' : o.vale, error: null }),
     auth: { admin: { getUserById: async () => {
       if (o.authFalla) throw new Error('x');
       return { data: { user: { user_metadata: { particular: o.particular } } } };
@@ -21,6 +21,7 @@ function falso(o: { rol: string; particular?: string; tier?: string; authFalla?:
       select: () => consulta(t === 'profiles' ? { display_name: 'Ana', subscription_tier: o.tier ?? 'free', role: o.rol }
         : { whatsapp_activo: true, whatsapp_optin_at: '2026-12-25', whatsapp_phone: '611111111' }),
       insert: async () => ({ error: null }),
+      update: () => ({ eq: async () => ({ error: null }) }),
     }),
   };
 }

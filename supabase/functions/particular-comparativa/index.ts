@@ -3,6 +3,8 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { esLlamadaInterna, noAutorizado } from '../_shared/soloInterno.ts';
 import { enlaceWhatsApp, firmarAcceso, firmarRespuesta } from '../_shared/accesoParticular.ts';
 import { decidir, generosQueEncajan, leerDescripcion, type FilaComparativa } from '../_shared/comparativa.ts';
+import { enlaceFiesta, sinApartados, textoOferta } from '../_shared/tuFiesta.ts';
+import { vigilarElegidos } from '../_shared/tuFiestaAvisos.ts';
 import { esPremium } from '../_shared/repartoCercania.ts';
 import { enviarWhatsAppCliente, normalizarTelefono, resumenOfertas, tocaAvisarCliente } from '../_shared/whatsapp.ts';
 
@@ -29,6 +31,10 @@ interface Fila extends FilaComparativa {
   professional_name: string | null;
   precio_orientativo: number | null;
   professional_note: string | null;
+  precio_total: boolean;
+  precio_horas: number | null;
+  incluye: string[] | null;
+  descartada_at: string | null;
   aviso_premium_at: string | null;
 }
 
@@ -47,7 +53,7 @@ serve(async (req) => {
   const escalonado = sw?.activo === true;
 
   const { data, error } = await admin.from('flash_bookings')
-    .select('id, status, disponible_at, comparativa_at, comparativa_recordatorio_at, aviso_premium_at, created_by, created_at, event_date, event_location, event_description, requester_name, professional_user_id, professional_name, precio_orientativo, professional_note')
+    .select('id, status, disponible_at, comparativa_at, comparativa_recordatorio_at, aviso_premium_at, created_by, created_at, event_date, event_location, event_description, requester_name, professional_user_id, professional_name, precio_orientativo, professional_note, precio_total, precio_horas, incluye, descartada_at')
     .eq('source', 'particular').in('status', ['pending', 'disponible'])
     .not('created_by', 'is', null).not('professional_user_id', 'is', null)
     .gte('created_at', new Date(Date.now() - 30 * 86_400_000).toISOString());
@@ -70,11 +76,15 @@ serve(async (req) => {
       resultado[k] = 'error';
     }
   }
-  return json({ ok: true, resultado });
+  const elegidos = await vigilarElegidos(admin, url, key);
+  return json({ ok: true, resultado, elegidos });
 });
 
 // deno-lint-ignore no-explicit-any
-async function procesar(admin: any, url: string, key: string, filas: Fila[], escalonado: boolean): Promise<string> {
+async function procesar(admin: any, url: string, key: string, todas: Fila[], escalonado: boolean): Promise<string> {
+  // Tras «No me convence ninguno», los nuevos se avisan como si fuera el principio.
+  const filas = sinApartados(todas);
+  if (!filas.length) return 'todos apartados';
   const u = filas[0].created_by;
   const desde = filas.map(f => f.created_at).sort()[0];
   const pros = [...new Set(filas.map(f => f.professional_user_id!))];
@@ -162,7 +172,8 @@ async function avisarPorWhatsApp(admin: any, filas: Fila[], convDe: Map<string, 
     user_id: u,
     nombre: (filas[0].requester_name ?? '').trim() || 'Hola',
     resumen: resumenOfertas(ofertas.map(f => nombres.get(f.professional_user_id!) ?? (f.professional_name ?? 'Un profesional').trim())),
-    url: tel => enlaceWhatsApp(admin, u, '/dashboard?view=messages', tel, normalizarTelefono),
+    url: async tel => await enlaceFiesta(admin, u, { fecha: filas[0].event_date })
+      ?? await enlaceWhatsApp(admin, u, '/dashboard?view=messages', tel, normalizarTelefono),
     desde,
   }, () => escribirOfertasEnChat(admin, u, ofertas, convDe));
 }
@@ -188,9 +199,8 @@ async function escribirOfertasEnChat(admin: any, u: string, ofertas: Fila[], con
     const { count } = await admin.from('messages').select('id', { count: 'exact', head: true })
       .eq('conversation_id', conv).eq('sender_id', pro);
     if (count) continue; // ya le ha escrito él
-    const nota = f.professional_note ? ` ${f.professional_note}` : '';
     const { error } = await admin.from('messages').insert({
-      conversation_id: conv, sender_id: pro, content: `Sí, puedo. Mi precio: desde ${f.precio_orientativo} €.${nota}`,
+      conversation_id: conv, sender_id: pro, content: textoOferta({ precio: Number(f.precio_orientativo), total: f.precio_total, horas: f.precio_horas && Number(f.precio_horas), incluye: f.incluye, nota: f.professional_note }),
     });
     if (error) { console.error('[particular-comparativa] mensaje', error); continue; }
     await admin.from('conversations').update({ last_message_at: new Date().toISOString() }).eq('id', conv);
@@ -244,6 +254,9 @@ async function enviarCorreo(
       premium: esPrem(p),
       generos: generosQueEncajan(pr?.genres ?? null, estilos),
       precio: f.precio_orientativo,
+      precio_total: f.precio_total,
+      precio_horas: f.precio_horas,
+      incluye: f.incluye,
       nota: f.professional_note,
       mensaje,
       perfil: `https://xpeak.es/p/${p}`,
@@ -270,6 +283,7 @@ async function enviarCorreo(
         modo,
         resuelto_t: resueltoT,
         action_url: await firmarAcceso(u, '/dashboard?view=messages'),
+        fiesta_url: await enlaceFiesta(admin, u, { fecha: filas[0].event_date }),
       },
     }),
   });

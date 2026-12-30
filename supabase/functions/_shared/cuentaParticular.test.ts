@@ -104,8 +104,8 @@ describe('enlace de acceso: a dónde se mandó', () => {
   it('el WhatsApp al cliente va al número que puso ella, no al del primer formulario', async () => {
     const f = falso({ pref: { whatsapp_activo: true, whatsapp_phone: '611111111' }, priv: { phone: '+34600000000' } });
     const otras = f.admin.from;
-    const admin = { from: (t: string) => t === 'whatsapp_envios'
-      ? { select: () => ({ eq: () => ({ eq: () => ({ gte: async () => ({ count: 0, error: null }) }) }) }), insert: async () => ({}) } : otras(t) };
+    const admin = { rpc: async () => ({ data: 7, error: null }), from: (t: string) => t === 'whatsapp_envios'
+      ? { update: () => ({ eq: async () => ({}) }) } : otras(t) };
     const pedir = vi.fn(async (_u: string, _o: { body: string }) => ({ ok: true, json: async () => ({}) }));
     vi.stubGlobal('fetch', pedir);
     const url = vi.fn(async () => 'https://xpeak.es/acceso?t=a.b');

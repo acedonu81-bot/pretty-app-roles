@@ -1,5 +1,6 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { firmarAcceso, firmarRespuesta, firmarValoracion } from '../_shared/accesoParticular.ts';
+import { enlaceFiesta, estadoAcuerdo, type Mensaje } from '../_shared/tuFiesta.ts';
 import { ocultarContacto } from '../_shared/ocultarContacto.ts';
 import { SMTPClient } from 'https://deno.land/x/denomailer@1.6.0/mod.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -156,12 +157,32 @@ const btn = (text: string, url: string) =>
 // particular contestaba. Ahora ve quién es, lo que le ha escrito y responde
 // con un toque; la respuesta se confirma en xpeak.es/responder (POST), así que
 // abrir el enlace no contesta por él.
+// Página «Tu fiesta» (30 dic 2026). null si no viene o no es de xpeak.es.
+const enlaceDeFiesta = (u: unknown): string | null =>
+  typeof u === 'string' && /^https:\/\/xpeak\.es\/mi-fiesta\?t=[A-Za-z0-9_.-]+$/.test(u) ? u : null;
+
 const mensajeAParticular = (d: Record<string, any>) => {
   const t = encodeURIComponent(String(d.respuesta_t));
+  const fiesta = enlaceDeFiesta(d.fiesta_url);
   const foto = typeof d.pro_foto === 'string' && /^https:\/\//.test(d.pro_foto)
     ? `<img src="${esc(d.pro_foto)}" width="64" height="64" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;border:1px solid rgba(212,175,55,0.35)">`
     : avatarCircle(esc(d.sender_name).charAt(0).toUpperCase());
   const sub = [d.pro_oficio, d.pro_zona].filter(Boolean).map(esc).join(' · ');
+  // El profesional acaba de aceptar: es la noticia que espera el cliente.
+  if (fiesta && d.confirmado) {
+    return {
+      subject: `${esc(d.sender_name)} ha confirmado tu fiesta`,
+      to: d.email,
+      replyTo: 'info@xpeak.site',
+      html: base(`
+        <div style="text-align:center">
+          ${foto}
+          <h2 style="font-size:20px;font-weight:900;margin:0 0 8px;color:#0a0908">${esc(d.sender_name)} ha confirmado</h2>
+          <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 6px">Ya tienes a tu profesional. En tu página están el día, el sitio y el precio, y desde ahí puedes escribirle.</p>
+        </div>
+        ${btn('Ver mi fiesta', fiesta)}`, 'Ya tienes a tu profesional'),
+    };
+  }
   const botonNo = `<a href="https://xpeak.es/responder?r=no&t=${t}" style="display:block;text-align:center;background:#FFFFFF;color:#374151;font-weight:700;font-size:14px;padding:13px;border-radius:10px;text-decoration:none;margin:10px 0 4px;border:1px solid #E5E7EB">No, gracias</a>`;
   return {
     subject: `${esc(d.sender_name)} ha contestado a tu solicitud`,
@@ -174,10 +195,10 @@ const mensajeAParticular = (d: Record<string, any>) => {
         ${sub ? `<p style="color:#6B7280;font-size:13px;margin:0 0 16px">${sub}</p>` : ''}
       </div>
       ${d.mensaje ? `<div style="background:#FBF3DD;border:1px solid rgba(212,175,55,0.3);border-radius:12px;padding:14px 16px;margin:0 0 6px;color:#1F2937;font-size:14px;line-height:1.6;white-space:pre-line">${esc(d.mensaje)}</div>` : ''}
-      <p style="color:#4b5563;font-size:14px;line-height:1.6;text-align:center;margin:16px 0 0">¿Te interesa? Respóndele con un toque, sin contraseña.</p>
+      ${fiesta ? btn('Ver y contestar', fiesta) : `<p style="color:#4b5563;font-size:14px;line-height:1.6;text-align:center;margin:16px 0 0">¿Te interesa? Respóndele con un toque, sin contraseña.</p>
       ${btn('Me interesa', `https://xpeak.es/responder?r=si&t=${t}`)}
       ${botonNo}
-      <p style="text-align:center;margin:14px 0 8px;font-size:13px"><a href="${esc(enlaceSeguro(d.action_url, 'https://xpeak.es/auth?acceso=1'))}" style="color:#8B6A00">Ver la conversación completa</a></p>
+      <p style="text-align:center;margin:14px 0 8px;font-size:13px"><a href="${esc(enlaceSeguro(d.action_url, 'https://xpeak.es/auth?acceso=1'))}" style="color:#8B6A00">Ver la conversación completa</a></p>`}
       <p style="color:#6B7280;font-size:11px;text-align:center;margin:0">Puedes desactivar estas notificaciones en Ajustes → Privacidad.</p>`,
       d.mensaje ? String(d.mensaje).slice(0, 110) : `${String(d.sender_name ?? '')} puede ayudarte con tu evento`),
   };
@@ -2666,7 +2687,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         ${avatarCircle(esc(d.sender_name).charAt(0).toUpperCase())}
         <h2 style="font-size:20px;font-weight:900;margin:0 0 8px;color:#0a0908"><span style="color:#D4AF37">${esc(d.sender_name)}</span> te propone un acuerdo</h2>
         <p style="color:#6B7280;font-size:14px;line-height:1.7;margin:0 0 16px">
-          Estas son sus condiciones. Si te encajan, abre el chat y pulsa ACEPTO.
+          ${enlaceDeFiesta(d.fiesta_url) ? 'Estas son sus condiciones. Si te encajan, pulsa «Lo quiero» en tu página.' : 'Estas son sus condiciones. Si te encajan, abre el chat y pulsa ACEPTO.'}
         </p>
       </div>
       <div style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.2);border-radius:10px;padding:18px;margin:0 0 20px">
@@ -2677,7 +2698,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
           ...(d.evento ? [['Evento', esc(d.evento)] as [string, string]] : []),
         ])}
       </div>
-      ${btn('Ver la propuesta →', enlaceSeguro(d.action_url, 'https://xpeak.es/dashboard?view=messages'))}
+      ${btn('Ver la propuesta →', enlaceDeFiesta(d.fiesta_url) ?? enlaceSeguro(d.action_url, 'https://xpeak.es/dashboard?view=messages'))}
       <p style="color:#6B7280;font-size:12px;line-height:1.6;text-align:center;margin:0 0 8px">
         Aceptar no es pagar: queda por escrito en el chat y se guarda en tu calendario.
         Si algo no te cuadra, contéstale o propón otras condiciones desde el mismo chat.
@@ -2768,6 +2789,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     const que = [evento, fecha && `del ${fecha}`].filter(Boolean).join(' ');
     const quien = n === 1 ? 'profesional disponible' : 'profesionales disponibles';
     const modo = String(d.modo ?? 'primera');
+    const fiesta = enlaceDeFiesta(d.fiesta_url);
     const nombres = tarjetas.map(c => String(c.nombre ?? '')).filter(Boolean);
     // 'premium' (4 dic 2026, ficha XDS 77,0): el precio del Premium en cuanto lo
     // da, en un correo solo para él; los demás llegan después en la comparativa.
@@ -2783,7 +2805,12 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       : modo === 'recordatorio'
       ? (n === 1 ? 'Sigue esperando tu respuesta' : 'Siguen esperando tu respuesta')
       : `${n} ${quien} para ${esc(que)}`;
-    const intro = modo === 'premium'
+    const intro = fiesta ? (modo === 'premium'
+      ? `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, es el primero en contestarte. En tu página tienes sus fotos y su precio, y puedes decirle que sí o preguntarle con un toque. Si prefieres comparar, te avisamos en cuanto conteste alguien más.`
+      : modo === 'recordatorio'
+      ? `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, ${n === 1 ? 'espera' : 'esperan'} saber si ${n === 1 ? 'te interesa' : 'te interesa alguno'} para ${esc(que)}. En tu página eliges con un toque y, si no te convence, buscamos a más gente.`
+      : `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, ${n === 1 ? 'este profesional puede ir' : 'estos profesionales pueden ir'}${d.ciudad ? ` a ${esc(d.ciudad)}` : ''}. En tu página ves sus fotos, comparas precios y eliges con un toque.`)
+      : modo === 'premium'
       ? `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, es el primero en contestarte. Si te encaja, pulsa <strong style="color:#0a0908">Me interesa</strong> y te escribe con los detalles. Si prefieres comparar, en cuanto haya más propuestas (como mucho en una hora) te las mandamos en un solo correo.`
       : modo === 'recordatorio'
       ? `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, ${n === 1 ? 'este profesional puede ir' : 'estos profesionales pueden ir'} a ${esc(que)} y ${n === 1 ? 'espera' : 'esperan'} saber si te interesa. Dile que sí con un toque y te escribe con los detalles.`
@@ -2795,8 +2822,9 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         : `<div style="width:56px;height:56px;border-radius:50%;background:#FBF3DD;color:#8B6A00;font-weight:900;font-size:22px;line-height:56px;text-align:center">${esc(String(c.nombre ?? '?').charAt(0).toUpperCase())}</div>`;
       const precio = Number(c.precio);
       const precioHtml = Number.isFinite(precio) && precio > 0
-        ? `<span style="font-size:12px;color:#6B7280">Desde</span> <strong style="font-size:20px;color:#0a0908">${esc(Math.round(precio).toLocaleString('es-ES'))} €</strong>`
+        ? `${c.precio_total === true ? '' : '<span style="font-size:12px;color:#6B7280">Desde&nbsp;</span>'}<strong style="font-size:20px;color:#0a0908">${esc(Math.round(precio).toLocaleString('es-ES'))} €</strong>${c.precio_total === true ? `<br><span style="font-size:12px;color:#6B7280">${Number(c.precio_horas) > 0 ? `por ${esc(Number(c.precio_horas).toLocaleString('es-ES'))} h` : 'en total'}</span>` : ''}`
         : `<span style="font-size:13px;color:#6B7280">Precio a consultar</span>`;
+      const trae = [...(Array.isArray(c.incluye) ? c.incluye as unknown[] : []).filter(x => x === 'sonido' || x === 'luces').map(x => (x === 'sonido' ? 'Sonido' : 'Luces')), c.nota].filter(Boolean).map(esc).join(' · ');
       const generos = Array.isArray(c.generos) && c.generos.length
         ? `<p style="margin:6px 0 0;font-size:12px;color:#8B6A00">${(c.generos as unknown[]).slice(0, 4).map(esc).join(' · ')}</p>` : '';
       const sub = [c.zona, c.verificado ? 'Verificado' : null].filter(Boolean).map(esc).join(' · ');
@@ -2815,12 +2843,12 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
           </td>
           <td style="vertical-align:top;text-align:right;white-space:nowrap">${precioHtml}</td>
         </tr></table>
-        ${c.nota ? `<p style="margin:12px 0 0;font-size:13px;color:#374151;line-height:1.5"><strong>Incluye:</strong> ${esc(c.nota)}</p>` : ''}
+        ${trae ? `<p style="margin:12px 0 0;font-size:13px;color:#374151;line-height:1.5"><strong>Incluye:</strong> ${trae}</p>` : ''}
         ${c.mensaje ? `<div style="background:#FBF3DD;border-radius:10px;padding:10px 12px;margin:10px 0 0;color:#1F2937;font-size:13px;line-height:1.5;white-space:pre-line">${esc(c.mensaje)}</div>` : ''}
-        <a href="https://xpeak.es/responder?r=si&t=${t}" style="display:block;text-align:center;background:linear-gradient(135deg,#E0BC4B,#B8941E);color:#0a0908;font-weight:800;font-size:14px;padding:13px;border-radius:10px;text-decoration:none;margin:14px 0 0">Me interesa</a>
+        ${fiesta ? '' : `<a href="https://xpeak.es/responder?r=si&t=${t}" style="display:block;text-align:center;background:linear-gradient(135deg,#E0BC4B,#B8941E);color:#0a0908;font-weight:800;font-size:14px;padding:13px;border-radius:10px;text-decoration:none;margin:14px 0 0">Me interesa</a>
         <p style="text-align:center;margin:10px 0 0;font-size:12px">
           ${perfil ? `<a href="${esc(perfil)}" style="color:#8B6A00">Ver perfil</a> · ` : ''}<a href="https://xpeak.es/responder?r=no&t=${t}" style="color:#6B7280">No, gracias</a>
-        </p>
+        </p>`}
       </div>`;
     };
     const pendientes = Number(d.pendientes) || 0;
@@ -2832,13 +2860,30 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       html: base(`
         <h2 style="font-size:21px;font-weight:900;margin:0 0 10px;color:#0a0908">${titulo}</h2>
         <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">${intro}</p>
+        ${fiesta ? `<div style="margin:0 0 20px">${btn(n === 1 ? 'Ver su propuesta' : 'Ver las propuestas y elegir', fiesta)}</div>` : ''}
         ${tarjetas.map(tarjeta).join('')}
         ${pendientes && modo !== 'recordatorio' && modo !== 'premium' ? `<p style="color:#6B7280;font-size:13px;line-height:1.6;margin:4px 0 0">${pendientes === 1 ? 'Otro profesional aún no ha contestado' : `Otros ${pendientes} profesionales aún no han contestado`}. Si dicen que sí, te los mandamos en un solo correo.</p>` : ''}
-        <p style="text-align:center;margin:22px 0 6px;font-size:13px"><a href="${esc(enlaceSeguro(d.action_url, 'https://xpeak.es/auth?acceso=1'))}" style="color:#8B6A00">Ver mis conversaciones</a></p>
+        ${fiesta ? '' : `<p style="text-align:center;margin:22px 0 6px;font-size:13px"><a href="${esc(enlaceSeguro(d.action_url, 'https://xpeak.es/auth?acceso=1'))}" style="color:#8B6A00">Ver mis conversaciones</a></p>`}
         ${resuelto ? `<p style="text-align:center;margin:18px 0 6px"><a href="${esc(resuelto)}" style="display:inline-block;border:1px solid #d1d5db;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700;color:#4b5563;text-decoration:none">Cancelar mi solicitud</a></p>` : ''}`,
         modo === 'premium' ? `Ya tienes precio para ${que}` : `${n} ${quien} para ${que}`),
     };
   },
+
+  // El cliente eligió en «Tu fiesta» y el profesional no confirma (30 dic 2026).
+  fiesta_sin_confirmar: (d) => ({
+    subject: `${esc(d.profesional)} aún no ha confirmado`,
+    to: d.email,
+    replyTo: 'info@xpeak.site',
+    html: base(`
+      <h2 style="font-size:21px;font-weight:900;margin:0 0 10px;color:#0a0908">${esc(d.profesional)} aún no ha confirmado</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">
+        Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, se lo hemos vuelto a recordar. ${Number(d.otros) > 0
+          ? 'Si no quieres esperar, puedes elegir a otro: tu propuesta a este queda anulada sola.'
+          : 'Si no quieres esperar, dínoslo en tu página y buscamos a más gente.'}
+      </p>
+      ${btn(Number(d.otros) > 0 ? 'Ver a los demás' : 'Ver mi fiesta', enlaceDeFiesta(d.fiesta_url) ?? 'https://xpeak.es/auth?acceso=1')}`,
+      'Puedes esperar o elegir a otro'),
+  }),
 
   // Al profesional que dijo que puede a un particular sin poner precio (antes
   // del 30 nov 2026 era opcional): que lo añada para salir con precio en la
@@ -3429,7 +3474,7 @@ async function atender(req: Request): Promise<Response> {
         const bookingId = String(data.booking_id ?? '');
         if (!callerId || !UUID.test(otro) || !UUID.test(bookingId)) return prohibido('sin destinatario');
         const { data: reserva } = await sb.from('flash_bookings').select('id, event_date')
-          .eq('id', bookingId).eq('source', 'chat').eq('status', 'cancelled').not('chat_message_id', 'is', null)
+          .eq('id', bookingId).in('source', ['chat', 'particular']).eq('status', 'cancelled').not('chat_message_id', 'is', null)
           .or(`and(created_by.eq.${callerId},professional_user_id.eq.${otro}),and(created_by.eq.${otro},professional_user_id.eq.${callerId})`)
           .maybeSingle();
         if (!reserva) return prohibido('sin acuerdo cancelado que lo respalde');
@@ -3459,8 +3504,9 @@ async function atender(req: Request): Promise<Response> {
     // los pone SOLO el servidor más abajo. Si llegaran del navegador, cualquier
     // usuario con sesión podría mandar un correo con la marca de XPEAK y el texto
     // que quisiera (revisión de seguridad, 18 nov 2026).
+    if (data && typeof data === 'object' && !isInternal && !isService) { delete data.fiesta_url; delete data.confirmado; }
     if (type === 'new_message' && data) {
-      for (const k of ['respuesta_t', 'mensaje', 'pro_foto', 'pro_oficio', 'pro_zona', 'particular']) delete data[k];
+      for (const k of ['fiesta_url', 'confirmado', 'respuesta_t', 'mensaje', 'pro_foto', 'pro_oficio', 'pro_zona', 'particular']) delete data[k];
     }
     const targetUserId = data?.professional_user_id ?? data?.user_id;
     if (targetUserId && !data?.email) {
@@ -3486,6 +3532,8 @@ async function atender(req: Request): Promise<Response> {
         const url = await firmarAcceso(targetUserId, destino.replace('https://xpeak.es', ''));
         if (url) data.action_url = url;
         data.particular = true;
+        const fiesta = await enlaceFiesta(adminClient, targetUserId, { con: callerId });
+        if (fiesta) data.fiesta_url = fiesta;
         // Ficha XDS 78,7 (18 nov 2026): el correo enseña quién contesta y lo que
         // ha escrito, con botones para responder sin entrar. Todo lo pone el
         // servidor (perfil y último mensaje del remitente verificado por JWT).
@@ -3524,6 +3572,11 @@ async function atender(req: Request): Promise<Response> {
             .eq('conversation_id', conv.id).eq('sender_id', callerId).is('deleted_at', null)
             .order('created_at', { ascending: false }).limit(1).maybeSingle() : { data: null };
           const texto = String(ult?.content ?? '');
+          if (conv && fiesta && texto.startsWith('[[acuerdo:aceptado|ACUERDO|')) {
+            const { data: acuerdos } = await adminClient.from('messages').select('id, sender_id, content, created_at, deleted_at')
+              .eq('conversation_id', conv.id).like('content', '[[acuerdo:aceptado|ACUERDO|%').order('created_at').order('id');
+            data.confirmado = estadoAcuerdo((acuerdos ?? []) as Mensaje[], targetUserId).estado === 'cerrado';
+          }
           if (texto && !texto.startsWith('[[')) data.mensaje = texto.length > 400 ? `${texto.slice(0, 400)}…` : texto;
           if (pro?.photo_url) data.pro_foto = pro.photo_url;
           if (pro?.specialty) data.pro_oficio = pro.specialty;
@@ -3534,7 +3587,7 @@ async function atender(req: Request): Promise<Response> {
       }
 
       // La comparativa solo va a cuentas creadas por el formulario del particular.
-      if (type === 'precio_pendiente' && !(isInternal || isService)) {
+      if ((type === 'precio_pendiente' || type === 'fiesta_sin_confirmar') && !(isInternal || isService)) {
         return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403, headers: corsHeaders });
       }
       if (type === 'particular_comparativa' && (!(isInternal || isService) || userData?.user?.user_metadata?.particular !== 'true')) {
