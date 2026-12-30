@@ -61,11 +61,11 @@ http.createServer(async (req, res) => {
     return u ? json({ id: u.id, email: u.email, user_metadata: u.raw_user_meta_data, app_metadata: {}, aud: 'authenticated', created_at: '2026-12-01' }) : json({ msg: 'sin sesión' }, 401);
   }
   m = req.url.match(/^\/functions\/v1\/([a-z-]+)/);
-  if (req.method === 'OPTIONS') { res.writeHead(200, cors); return res.end(); }
-  if (m?.[1] === 'mi-fiesta' && cortes > 0) { cortes--; return req.socket.destroy(); }
+  if (req.method === 'OPTIONS' && !m) { res.writeHead(200, cors); return res.end(); }
+  if (m?.[1] === 'mi-fiesta' && req.method === 'POST' && cortes > 0) { cortes--; return req.socket.destroy(); }
   const destino = m && FUNCIONES.includes(m[1]) ? [puerto(m[1]), `/${new URL(req.url, 'http://l').search}`] : req.url.startsWith('/rest/v1') ? [P.rest, req.url.slice(8) || '/'] : null;
   if (!destino) return json({}, 404);
-  const p = http.request({ host: '127.0.0.1', port: destino[0], path: destino[1], method: req.method, headers: { ...req.headers, host: 'local' } }, r => { res.writeHead(r.statusCode, { ...r.headers, ...cors }); r.pipe(res); });
+  const p = http.request({ host: '127.0.0.1', port: destino[0], path: destino[1], method: req.method, headers: { ...req.headers, host: 'local' } }, r => { res.writeHead(r.statusCode, m ? r.headers : { ...r.headers, ...cors }); /* los permisos de las funciones, los suyos */ r.pipe(res); });
   p.on('error', e => json({ error: String(e) }, 502));
   p.end(b);
 }).listen(P.api, '127.0.0.1');

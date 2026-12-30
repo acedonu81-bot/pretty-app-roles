@@ -6,3 +6,6 @@ capturas
 *.log
 claves.json
 local.pid
+muestra.json
+web
+web.pid
