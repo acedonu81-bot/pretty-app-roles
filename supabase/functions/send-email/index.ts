@@ -2135,6 +2135,64 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       'Descarga tu lista de invitados antes.'),
   }),
 
+  // Mes de prueba para DJs y discos móviles de Madrid, Barcelona y Andalucía (30 dic 2026). Dos
+  // versiones: sin plan (Profesional) y fundador (ya tiene Profesional: se le ofrece Premium).
+  // Solo con la clave de servicio, uno a uno, a quien aceptó recibir novedades.
+  prueba_dj: (d) => {
+    const f = d.fundador === true;
+    const negro = 'color:#0a0908';
+    const p = (t: string) => `<p style="color:#374151;font-size:16px;line-height:1.6;margin:0 0 16px">${t}</p>`;
+    const numeros = `
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-spacing:0;margin:4px 0 20px;border-radius:14px;overflow:hidden">
+        <tr><td bgcolor="#17120A" style="background:#17120A;padding:0;font-size:0;line-height:0"><img src="https://xpeak.es/images/portada/mesa-dj.jpg" width="472" alt="Mesa de DJ en una fiesta" style="display:block;width:100%;height:150px;object-fit:cover;border:0"></td></tr>
+        <tr><td bgcolor="#17120A" style="background:#17120A;padding:16px 20px 18px">
+          <span style="display:block;color:#ffffff;font-size:16px;font-weight:700;line-height:1.4">Una noche pinchando</span>
+          <span style="display:block;color:#ffffff;font-size:52px;font-weight:900;line-height:1.1;letter-spacing:-2px">390&nbsp;€</span>
+        </td></tr>
+        <tr><td bgcolor="#FFD84D" style="background:#FFD84D;padding:16px 20px 18px">
+          <span style="display:block;color:#17120A;font-size:16px;font-weight:700;line-height:1.4">Un año entero de ${f ? 'Premium' : 'XPEAK'}</span>
+          <span style="display:block;color:#17120A;font-size:40px;font-weight:900;line-height:1.1;letter-spacing:-1.5px">${f ? '149,90' : '69,90'}&nbsp;€</span>
+        </td></tr>
+      </table>`;
+    const boton = btn(f ? 'Probar Premium un mes' : 'Empezar mi mes de prueba', `https://xpeak.es/dashboard?view=subscription&utm_source=correo&utm_medium=email&utm_campaign=${f ? 'prueba_fundador' : 'prueba_dj'}`);
+    const letraPequena = `<p style="color:#4b5563;font-size:12px;line-height:1.6;margin:20px 0 0;padding-top:16px;border-top:1px solid #E5E7EB">Ejemplo de 390 €: 6 horas a 65 € la hora. ${f ? '149,90 € es el precio pagando el año de una vez; mes a mes son 179,88 €' : '69,90 € es el precio de Profesional pagando el año de una vez; mes a mes son 83,88 €'}. IVA incluido. El mes de prueba es para el pago mensual, uno por persona y por tarjeta.</p>`;
+    const h = (t: string) => `<h1 style="font-size:28px;font-weight:900;line-height:1.15;letter-spacing:-0.5px;margin:0 0 16px;${negro}">${t}</h1>`;
+    const hola = p(`Hola, <strong style="${negro}">${esc(d.name)}</strong>:`);
+    return {
+      subject: f ? 'Prueba Premium un mes: hoy pagas 0 €' : 'Con un solo evento pagas todo el año',
+      to: d.email,
+      replyTo: 'info@xpeak.es',
+      html: f
+        ? base(`
+      ${h('Prueba Premium un mes. Hoy pagas 0&nbsp;€.')}
+      ${hola}
+      ${p(`Eres fundador de XPEAK y <strong style="${negro}">tu plan Profesional sigue como está</strong>. Esto es aparte: puedes probar <strong style="${negro}">Premium</strong> durante un mes y hoy pagas 0&nbsp;€.`)}
+      <p style="${negro};font-size:16px;font-weight:700;margin:0 0 10px">Con Premium:</p>
+      <ul style="color:#374151;font-size:16px;line-height:1.5;margin:0 0 20px;padding-left:20px">
+        <li style="margin-bottom:8px">Sales el primero cuando te apuntas a una oferta de un organizador.</li>
+        <li style="margin-bottom:8px">Tienes prioridad en las solicitudes de particulares de tu zona.</li>
+        <li style="margin-bottom:8px">Te avisamos por WhatsApp de mensajes, solicitudes y ofertas.</li>
+        <li>Tu ficha sale destacada en el directorio.</li>
+      </ul>
+      ${p('Y si te convence, echa cuentas:')}
+      ${numeros}
+      ${p(`<strong style="${negro}">Con un solo evento lo tienes pagado.</strong>`)}
+      ${boton}
+      <p style="color:#374151;font-size:14px;line-height:1.6;margin:16px 0 0">Pones tu tarjeta y a los 30 días empieza la cuota, 14,99 € al mes. Te avisamos por correo unos días antes. Si cancelas antes, no se cobra nada y sigues con tu plan de fundador.</p>
+      ${letraPequena}`, 'Tu plan de fundador no se toca.')
+        : base(`
+      ${h('Con un solo evento pagas todo el año')}
+      ${hola}
+      ${p('Haz esta cuenta:')}
+      ${numeros}
+      ${p('Con un solo evento lo tienes pagado, y todavía te quedan más de 300&nbsp;€.')}
+      ${p('Ahora mismo ves las ofertas de trabajo, pero no puedes apuntarte. <strong style="color:#0a0908">Con el plan Profesional sí</strong>: te apuntas a todas las que quieras, y en tu ficha salen tus redes y hasta 10 sesiones.')}
+      <p style="${negro};font-size:20px;font-weight:900;line-height:1.3;margin:0">Pruébalo un mes. Hoy pagas 0&nbsp;€.</p>
+      ${boton}
+      <p style="color:#374151;font-size:14px;line-height:1.6;margin:16px 0 0">Pones tu tarjeta y a los 30 días empieza la cuota, 6,99 € al mes. Te avisamos por correo unos días antes. Si cancelas antes, no se cobra nada.</p>
+      ${letraPequena}`, 'Y el primer mes lo pruebas pagando 0 € hoy.'),
+    };
+  },
   premium_primer_cobro: (d) => ({
     subject: `El ${String(d.fecha)} se cobra tu primera cuota de ${d.plan === 'starter' ? 'Profesional' : 'Premium'}`,
     to: d.email,
