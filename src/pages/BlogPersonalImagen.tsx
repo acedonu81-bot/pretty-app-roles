@@ -1,222 +1,70 @@
-import { Helmet } from 'react-helmet-async';
-import { Zap, TrendingUp, Star } from 'lucide-react';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
+import { Building2, UserRound } from 'lucide-react';
+import GuiaRevista, { A, Cifra, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import QueSeParen from '@/components/blog-guia/QueSeParen';
+import { foto } from '@/components/blog-guia/fotos';
+import { STAFF } from '@/data/preciosDjFuentes';
+import { MINIMO_JORNADA, rangoPersonal, respuestaAzafatas } from '@/data/preciosOficios';
 
-const TABLE = [
-  { perfil: 'Azafata de feria / congreso', jornada: 'Media (5h) / Completa (8h)', rango: '80€-180€/día', notas: 'Imagen de marca, atención al visitante' },
-  { perfil: 'Promotora de calle', jornada: 'Media / Completa', rango: '60€-120€/día', notas: 'Reparto de material, encuestas, sampling' },
-  { perfil: 'Modelo para evento / showroom', jornada: 'Por hora', rango: '30€-80€/h', notas: 'Presentación de producto, catálogo' },
-  { perfil: 'Presentadora de evento', jornada: 'Por actuación', rango: '200€-600€', notas: 'Con o sin guion, bilingual disponible' },
-  { perfil: 'Pack equipo de 5 promotoras', jornada: 'Completa', rango: '400€-800€/día', notas: 'Coordinador incluido en packs grandes' },
-];
-
-const FAQ = [
-  { q: '¿Qué es el personal de imagen para eventos?', a: 'Es el equipo de azafatas, promotoras, modelos y presentadoras que representan la marca en ferias, congresos, lanzamientos de producto y eventos corporativos. Su función es mejorar la imagen de la empresa, captar leads y facilitar la experiencia del visitante.' },
-  { q: '¿Cuántas azafatas necesito para una feria?', a: 'Depende del tamaño del stand y el flujo esperado de visitantes. Una regla general: 1 azafata por cada 20-30 m² de stand, con un mínimo de 2 para no dejar el espacio desatendido. Para stands grandes (más de 100 m²) lo habitual es 4-6 personas.' },
-  { q: '¿La ropa la pone la empresa o la azafata?', a: 'Depende del acuerdo. Para eventos de marca, la empresa suele proporcionar el uniforme o código de vestimenta (colores corporativos, traje de chaqueta específico). Para eventos genéricos, las azafatas llevan ropa según el dress code acordado.' },
-  { q: '¿Con cuánta antelación hay que contratar el personal de imagen?', a: 'Para ferias grandes (FITUR, IFEMA, MWC) con al menos 4-6 semanas. Para eventos corporativos más pequeños, 1-2 semanas suele ser suficiente. El Flash Booking de XPEAK cubre disponibilidad de última hora para perfiles verificados.' },
-];
+/* Sin precios de promotoras, modelos ni presentadoras: los que había no tenían
+   fuente (31 dic 2026). Solo la tarifa de XPEAK y el salario mínimo. */
+const path = '/blog/personal-de-imagen-ferias-y-congresos';
+const C = '#1D4ED8';
 
 export default function BlogPersonalImagen() {
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: 'Personal de imagen para ferias y congresos: precios en España (2027)',
-    description: 'Cuánto cuesta contratar azafatas, promotoras y modelos para ferias y congresos en España. Precios por perfil, jornada y cómo elegir el equipo correcto.',
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-05-23',
-    dateModified: '2026-10-12',
-    url: 'https://xpeak.es/blog/personal-de-imagen-ferias-y-congresos',
-    mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/personal-de-imagen-ferias-y-congresos' },
-  };
-  const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Personal de imagen para ferias y congresos: precios en España (2027)', item: 'https://xpeak.es/blog/personal-de-imagen-ferias-y-congresos' },
-  ],
-};
-
-const faqStructured = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-  };
-
   return (
-    <>
-      <Helmet>
-        <title>Personal de imagen para ferias: precios 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta contratar azafatas, promotoras y modelos para ferias y congresos en España 2027. Precios por perfil, jornada y cuántas necesitas." />
-        <meta name="keywords" content="azafatas feria precio, personal imagen congresos España, contratar promotoras evento, azafatas IFEMA precio 2027" />
-        <link rel="canonical" href="https://xpeak.es/blog/personal-de-imagen-ferias-y-congresos" />
-        <meta property="og:title" content="Personal de imagen para ferias: precios 2027" />
-        <meta property="og:description" content="Cuánto cuesta contratar azafatas, promotoras y modelos para ferias y congresos en España." />
-        <meta property="og:url" content="https://xpeak.es/blog/personal-de-imagen-ferias-y-congresos" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#059669' }}>XPEAK</a>
-          <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
-            style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>
-            Unirse
-          </a>
-        </nav>
-
-        <a href="/blog" className="block px-4 sm:px-6 pb-2 max-w-5xl mx-auto text-xs" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-        <article className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-20 sm:pb-24">
-
-          <p className="text-xs mb-6 font-bold" style={{ color: '#666' }}>
-            <a href="/" className="hover:text-[#8A6D0F] transition-colors">XPEAK</a> › <a href="/contratar-staff" className="hover:text-[#8A6D0F] transition-colors">Contratar Staff</a> › <span>Personal de imagen</span>
-          </p>
-
-          <div className="flex items-center gap-2 mb-4">
-            <TrendingUp size={14} style={{ color: '#059669' }} />
-            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#059669' }}>Blog · Guía de precios</span>
-          </div>
-          <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            Personal de imagen para ferias y congresos: precios en España (2027)
-          </h1>
-          <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · 23 de mayo de 2026 · 4 min de lectura</p>
-
-          <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
-            Las ferias y congresos son una de las mayores inversiones de marketing para muchas empresas. El personal de imagen, azafatas, promotoras, modelos y presentadoras, es lo que convierte un stand en una experiencia memorable. Esta guía recoge los precios del mercado español y explica cuántas personas necesitas según el tamaño del evento.
-          </p>
-
-          <div className="p-4 rounded-xl mb-8" style={{ background: 'rgba(5,150,105,0.06)', border: '1px solid rgba(5,150,105,0.15)' }}>
-            <p className="text-sm font-bold mb-1" style={{ color: '#059669' }}>Resumen rápido</p>
-            <p className="text-sm leading-relaxed" style={{ color: '#333' }}>
-              Azafata de feria: <strong style={{ color: '#111' }}>80€-180€/día</strong>. Promotora de calle: <strong style={{ color: '#111' }}>60€-120€/día</strong>.
-              Pack de 5 promotoras con coordinador: <strong style={{ color: '#111' }}>400€-800€/día</strong>.
-            </p>
-          </div>
-
-          <h2 className="text-xl font-black mb-4">Tarifas por perfil de personal de imagen</h2>
-          <div className="overflow-x-auto mb-10 rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-            <table className="w-full text-xs min-w-[520px]">
-              <thead>
-                <tr style={{ background: 'rgba(0,0,0,0.04)' }}>
-                  {['Perfil', 'Jornada', 'Tarifa', 'Funciones principales'].map(h => (
-                    <th key={h} className="px-4 py-3 text-left font-bold uppercase tracking-wider"
-                      style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {TABLE.map((row, i) => (
-                  <tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)' }}>
-                    <td className="px-4 py-3 font-bold" style={{ borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.perfil}</td>
-                    <td className="px-4 py-3" style={{ color: '#444', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.jornada}</td>
-                    <td className="px-4 py-3 font-black whitespace-nowrap" style={{ color: '#059669', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.rango}</td>
-                    <td className="px-4 py-3" style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.notas}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <h2 className="text-xl font-black mb-4">Qué debes exigir al personal de imagen</h2>
-          <ul className="space-y-3 mb-10">
-            {[
-              { label: 'Briefing previo de producto o servicio', text: 'El personal de imagen debe conocer bien lo que representa. Organiza una sesión de formación de 1-2 horas antes del evento para trasladar mensajes clave y preguntas frecuentes.' },
-              { label: 'Imagen y dicción', text: 'Exige portfolio fotográfico actualizado y, si es para presentaciones, un vídeo o prueba de dicción. Para eventos bilingües, confirma el nivel real de idiomas.' },
-              { label: 'Puntualidad y cobertura de contingencias', text: 'Solicita siempre una sustituta de guardia para jornadas largas (más de 2 días). Las bajas de última hora pueden arruinar la presencia en una feria clave.' },
-              { label: 'Contrato con métricas', text: 'Define KPIs: número de leads captados, folletos entregados, encuestas completadas. El personal de imagen con objetivos medibles aporta mucho más valor.' },
-            ].map(item => (
-              <li key={item.label} className="flex gap-3">
-                <Star size={13} className="flex-shrink-0 mt-0.5" style={{ color: '#059669' }} />
-                <div>
-                  <span className="text-xs font-bold">{item.label}: </span>
-                  <span className="text-xs" style={{ color: '#222' }}>{item.text}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          <h2 className="text-xl font-black mb-5">Preguntas frecuentes</h2>
-          <div className="space-y-4 mb-12">
-            {FAQ.map(faq => (
-              <div key={faq.q} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
-                <p className="text-sm font-bold mb-2">{faq.q}</p>
-                <p className="text-sm leading-relaxed" style={{ color: '#444' }}>{faq.a}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="rounded-2xl overflow-hidden mb-2" style={{ border: '1px solid rgba(5,150,105,0.2)' }}>
-            <div className="p-8" style={{ background: 'linear-gradient(135deg,#0e0e14 0%,#181410 100%)', color: '#fff', borderBottom: '1px solid rgba(5,150,105,0.15)' }}>
-              <span className="text-[0.75rem] font-black uppercase tracking-widest px-2.5 py-1 rounded-full mb-3 inline-block"
-                style={{ background: 'rgba(5,150,105,0.12)', color: '#059669', border: '1px solid rgba(5,150,105,0.25)' }}>
-                ¿Eres azafata o promotora?
-              </span>
-              <h2 className="text-xl font-black mb-2 leading-snug">Crea tu perfil y recibe solicitudes de ferias y eventos</h2>
-              <p className="text-base mb-5 leading-relaxed" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                Publica tu experiencia, idiomas y disponibilidad en XPEAK.
-              </p>
-              <a href="/auth?mode=register&role=azafata"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105"
-                style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>
-                <Zap size={15} /> Crear mi perfil
-              </a>
-            </div>
-            <div className="p-6 flex flex-col sm:flex-row items-center justify-between gap-4" style={{ background: 'rgba(0,0,0,0.02)' }}>
-              <div>
-                <p className="text-sm font-black mb-0.5">¿Necesitas personal de imagen para tu feria?</p>
-                <p className="text-xs" style={{ color: '#333' }}>Directorio verificado · Flash Booking para urgencias</p>
-              </div>
-              <a href="/contratar-staff"
-                className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-xs transition-all hover:scale-105"
-                style={{ background: 'rgba(5,150,105,0.1)', color: '#059669', border: '1px solid rgba(5,150,105,0.25)', whiteSpace: 'nowrap' }}>
-                Ver staff disponible →
-              </a>
-            </div>
-          </div>
-
-          <div className="mt-12">
-            <h2 className="text-lg font-black mb-5" style={{ color: '#111' }}>Artículos relacionados</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {[
-                { href: '/blog/staff-para-eventos', tag: 'Hub Staff', title: 'Staff para eventos: guía completa 2027', desc: 'Camareros, azafatas, RRPP y personal de sala. Precios y ratios.' },
-                { href: '/blog/precio-azafatas-eventos-espana', tag: 'Staff', title: 'Precio de azafatas para eventos 2027', desc: 'Tarifas por jornada y tipo de evento.' },
-                { href: '/blog/promotores-de-eventos-que-hacen', tag: 'Staff', title: 'Promotores de eventos: funciones y precio', desc: 'Qué hacen los promotores y cuánto cobran.' },
-                { href: '/blog/como-organizar-evento-corporativo', tag: 'Eventos', title: 'Cómo organizar un evento corporativo', desc: 'Checklist completo de proveedores y presupuesto.' },
-              ].map(p => (
-                <a key={p.href} href={p.href}
-                  className="block p-5 rounded-2xl transition-all hover:scale-[1.02]"
-                  style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.08)' }}>
-                  <span className="inline-block text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded mb-2"
-                    style={{ background: 'rgba(5,150,105,0.1)', color: '#059669', border: '1px solid rgba(212,175,56,0.18)' }}>{p.tag}</span>
-                  <p className="text-sm font-black leading-snug mb-1">{p.title}</p>
-                  <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{p.desc}</p>
-                </a>
-              ))}
-            </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </article>
-          <BlogEmailCapture variant="guia" intent="ser-profesional" articlePath="/blog/personal-de-imagen-ferias-y-congresos" />
-        <BlogRelatedPosts currentSlug='/blog/personal-de-imagen-ferias-y-congresos' tag='Staff' />
-        <FooterPublic />
-        <BlogScrollCTA role="staff" storageKey="xpeak_scrollcta_personal_imagen" articlePath="/blog/personal-de-imagen-ferias-y-congresos" />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Personal de imagen para ferias y congresos: precios 2027" h1="Personal de imagen para ferias y congresos: precios en España (2027)"
+      metaDesc="Azafatas y promotoras para ferias y congresos en 2027: cuánto cuesta una jornada, cuántas personas necesita tu stand y qué darles antes de que abran las puertas."
+      entradilla="El stand ha costado un dineral. Y quien decide si alguien se para delante es la persona que has contratado el martes por correo."
+      publicada="2026-05-23" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }}
+      migas={[{ nombre: 'Azafatas', href: '/contratar-azafata' }, { nombre: 'Ferias y congresos' }]}
+      foto={foto('imagen-1', 'Mostrador de un expositor en una feria de turismo de Madrid, con visitantes haciendo cola', '50% 85%')} color={C}
+      pieza={<QueSeParen articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Que se paren' }, { id: 'cuesta', label: 'Cuánto cuesta una jornada' }, { id: 'cuantas', label: 'Cuántas personas hacen falta' }, { id: 'quien', label: 'A quién necesitas' }]}
+      pregunta="¿Montas el stand o trabajas en él?"
+      caminos={[
+        { id: 'empresa', titulo: 'Monto el stand', Icon: Building2, color: C, indice: [{ id: 'hoja', label: 'La hoja que hay que darles' }], contenido: <>
+          <H2 id="hoja">La hoja que hay que darles</H2>
+          <P>Una cara, la víspera. No el dossier de la empresa, que no lo va a leer nadie en el metro.</P>
+          <Lista color={C} filas={[
+            { que: 'Qué vendéis', como: 'En una frase que entendería tu cuñado. Si no te sale, el problema del stand no es la azafata.' },
+            { que: 'A quién buscáis', como: '«Compradores de hostelería», no «todo el mundo». Así sabe a quién soltar rápido.' },
+            { que: 'Las cinco preguntas', como: 'Las que os hacen siempre, con su respuesta. Precio incluido, o qué decir si no se puede decir.' },
+            { que: 'A quién avisar', como: 'Nombre y teléfono de quien cierra. Que no se quede con un cliente bueno en la mano buscando a alguien.' },
+            { que: 'Los descansos', como: 'Escritos. Ocho horas de pie con zapatos nuevos no las aguanta nadie sonriendo.' },
+          ]} />
+          <Invitacion color={C} titulo="Di la feria y los días" texto="Te escriben las que están libres esas fechas y cerca del recinto." boton="Ver azafatas" href="/contratar-azafata" />
+        </> },
+        { id: 'trabajo', titulo: 'Trabajo en él', Icon: UserRound, color: '#0F766E', indice: [{ id: 'pide', label: 'Lo que debes preguntar tú' }], contenido: <>
+          <H2 id="pide">Lo que debes preguntar tú</H2>
+          <P>Cuánto es la jornada de verdad, con el montaje y la formación dentro. Si la ropa la ponen ellos. Si hay contrato y alta, que tiene que haberla. Y quién paga el transporte cuando el recinto está donde acaba el metro.</P>
+          <P>En tu perfil, los idiomas primero y con la verdad. «Inglés medio» en un congreso médico se nota a los dos minutos. Pon también qué ferias has hecho: la segunda vez ya sabes dónde está el baño, y eso vale más de lo que parece.</P>
+          <Invitacion color="#0F766E" titulo="Que te encuentren antes de la próxima feria" boton="Crear mi perfil" href="/auth?mode=register&role=azafata" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta una azafata para una feria?', a: `${respuestaAzafatas}` },
+        { q: '¿Qué es el personal de imagen para eventos?', a: 'Es quien recibe y habla con la gente en nombre de tu marca: azafatas, promotoras, modelos y presentadoras en ferias, congresos, lanzamientos y actos de empresa.' },
+        { q: '¿Cuántas azafatas necesito para una feria?', a: 'Dos como mínimo, aunque el stand sea pequeño, para que una pueda comer o ir al baño. A partir de ahí depende de la gente que pase: si hay ratos con tres visitantes esperando, falta una.' },
+        { q: '¿La ropa la pone la empresa o la azafata?', a: 'Lo que acordéis. Si quieres los colores de la marca, ponla tú y pide las tallas con dos semanas. Si basta con ir de negro, dilo tal cual y di también qué zapatos.' },
+        { q: '¿Con cuánta antelación hay que contratar?', a: 'Para las ferias grandes, un mes o mes y medio, porque todos buscan los mismos días. Para un acto pequeño de empresa suele bastar con una o dos semanas.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/precio-azafatas-madrid">cuánto cuestan las azafatas en Madrid</A> o con <A href="/blog/como-contratar-personal-para-un-evento">cómo contratar personal para un evento</A>.</>} tag="Staff"
+    >
+      <P>Con «personal de imagen» se pide de todo: desde alguien que entregue acreditaciones a alguien que <S>pare a un desconocido y le interese</S>. Son trabajos distintos y no los hace bien la misma persona.</P>
+      <H2 id="cuesta">Cuánto cuesta una jornada</H2>
+      <Cifra n={rangoPersonal(8)} color={C}>cuesta una persona 8 horas, con la tarifa de las {STAFF.n} personas de sala y azafatas que la publican en XPEAK. Son pocas: tómalo como orientación.</Cifra>
+      <P>Si la contratas tú con nómina, el mínimo legal en 2027 es de <A href={MINIMO_JORNADA.url}>{MINIMO_JORNADA.a2027} por jornada</A>, más la Seguridad Social. Si vas con agencia, súmale su margen y que te lo enseñe aparte. Los precios de agencia no están publicados en ningún sitio, así que pide dos y compara.</P>
+      <H2 id="cuantas">Cuántas personas hacen falta</H2>
+      <P>Dos, aunque el stand sea de nueve metros. Con una sola, a la hora de comer no hay nadie, y a la hora de comer es cuando pasea el que ha terminado sus reuniones.</P>
+      <P>¿Más? Quédate media hora mirando el primer día. Si hay gente que espera y se va, falta una persona. Si dos hablan entre ellas, sobra.</P>
+      <H2 id="quien">A quién necesitas</H2>
+      <Lista color={C} filas={[
+        { que: 'Recibir', como: 'Una azafata de congreso. Acreditaciones, orientar, idiomas. Que no pierda la calma con cuarenta personas a la vez.' },
+        { que: 'Parar gente', como: 'Una promotora. Que le guste hablar y que encaje bien un «no».' },
+        { que: 'Enseñar', como: 'Alguien tuyo. El producto lo explica mejor quien lo conoce; ella le trae a la gente.' },
+        { que: 'Presentar', como: 'Una presentadora, si hay escenario. Pídele un vídeo hablando, no el book.' },
+      ]} />
+    </GuiaRevista>
   );
 }

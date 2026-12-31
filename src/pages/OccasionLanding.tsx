@@ -2,9 +2,10 @@ import { COMUNION, DISCO_MOVIL, EN_VIVO, MAGO, STAFF, rangoDiscoMovil } from '@/
 import { useParams, useLocation, Navigate } from 'react-router-dom';
 import { apareceEnRol } from '@/lib/rolesVisibles';
 import { Helmet } from 'react-helmet-async';
-import { Zap, Star, Shield, ArrowRight, CheckCircle, Sparkles } from 'lucide-react';
+import { Zap, Star, Shield, ArrowRight } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type CSSProperties } from 'react';
+import { CierreOficio, PortadaCiudad, TiraOficio, temaOficio } from '@/components/ciudades/PortadaCiudad';
 import { supabase } from '@/integrations/supabase/client';
 import { CATEGORIES } from '@/pages/CityLanding';
 import { GUIAS_FOTOGRAFO_BODA } from '@/data/guiasCiudad';
@@ -103,13 +104,12 @@ const ProfGrid = ({ profs }: { profs: Prof[] }) => (
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-full flex-shrink-0 overflow-hidden" style={{ background: 'rgba(212,175,55,0.15)' }}>
             {p.photo_url
-              ? <img src={p.photo_url} alt={`${p.display_name}, profesional verificado en XPEAK`} loading="lazy" className="w-full h-full object-cover" />
+              ? <img src={p.photo_url} alt={p.display_name} loading="lazy" className="w-full h-full object-cover" />
               : <div className="w-full h-full flex items-center justify-center text-sm font-black" style={{ color: '#8B6A00' }}>{p.display_name.charAt(0)}</div>}
           </div>
           <div className="min-w-0">
             <p className="text-sm font-bold truncate flex items-center gap-1">
               {p.display_name}
-              {p.is_verified && <CheckCircle size={12} style={{ color: '#8B6A00' }} />}
             </p>
             {p.city && <p className="text-xs truncate" style={{ color: '#6b7280' }}>{p.city}</p>}
           </div>
@@ -121,12 +121,15 @@ const ProfGrid = ({ profs }: { profs: Prof[] }) => (
 );
 
 type OccasionInfo = {
+  lema: string;
+  para: string;         // "una boda"
+  pregunta: [string, string];
   label: string;        // "Boda"
   slug: string;         // "boda"
   labelLong: string;    // "tu boda"
   // Contenido por rol: keyword del rol → textos específicos ocasión×rol
   answer: (rol: string) => string;                          // respuesta rápida extraíble
-  intro: (rol: string) => string;                           // párrafo intro
+  intro: string;
   faqs: (rol: string, precio?: Precio) => { q: string; a: string }[];
   precio: Record<string, Precio>;                           // solo con fuente
 };
@@ -157,64 +160,77 @@ const frasePrecio = (p?: Precio) => (p ? `Como orientación, ${p.frase}.` : 'Cad
 
 // Rol en minúscula para meterlo en una frase, respetando siglas: "DJ" sigue
 // siendo "DJ" (antes salía "dj"), "Grupo Musical" pasa a "grupo musical".
-export const rolEnFrase = (rol: string) => (rol === rol.toUpperCase() ? rol : rol.toLowerCase());
+const NOMBRE_CORTO: Record<string, string> = { 'Mago e Ilusionista': 'mago', 'Payaso y Animador de Eventos': 'payaso o animador' };
+export const rolEnFrase = (rol: string) => NOMBRE_CORTO[rol] ?? (rol === rol.toUpperCase() ? rol : rol.toLowerCase());
 
-// Constructor de FAQs genérico por ocasión — coherente entre todas.
-// Las frases no dependen del número ni del género del rol: antes salían
-// "¿Los dj de XPEAK…?", "acertar con el camareros", "los técnico de sonido".
-const buildFaqs = (occLabel: string, occLong: string, antelacion: string) =>
+// Constructor de FAQs por ocasión. La de «¿están verificados?» decía que sí, que se
+// revisaban identidad y experiencia, y no es cierto: fuera (31 dic 2026).
+const buildFaqs = (occLong: string, antelacion: string) =>
   (rol: string, precio?: Precio) => [
     { q: `¿Cuánto cuesta contratar ${rolEnFrase(rol)} para ${occLong}?`, a: `${frasePrecio(precio)} Cambia con las horas, la fecha y la zona. Pide presupuesto a dos o tres con el mismo encargo y compara.` },
-    { q: `¿Con cuánta antelación debo contratar ${rolEnFrase(rol)} para ${occLong}?`, a: `${antelacion} Si es urgente, pide presupuesto en XPEAK: avisamos al momento a los profesionales de tu zona.` },
-    { q: `¿Los perfiles de ${rolEnFrase(rol)} en XPEAK están verificados?`, a: 'Sí. Cada semana se verifican perfiles: identidad, experiencia y trabajos previos. Puedes ver valoraciones reales antes de contratar.' },
+    { q: `¿Con cuánta antelación debo contratar ${rolEnFrase(rol)} para ${occLong}?`, a: `${antelacion} Si vas con prisa, pídelo en XPEAK: avisamos al momento a los de tu zona.` },
+    { q: '¿Cuesta algo pedir presupuesto en XPEAK?', a: 'No. Pones la fecha, el sitio y qué celebras, sin crear cuenta. Le llega a los profesionales que están a menos de 150 km, te escriben los que pueden ese día y el precio lo acordáis entre vosotros.' },
   ];
+
+const respuesta = (occLong: string, precios: Record<string, Precio>) => (rol: string) =>
+  `Para contratar ${rolEnFrase(rol)} para ${occLong}, di en XPEAK la fecha y el sitio, sin registrarte. Te escriben los profesionales de la zona que tienen ese día libre. ${frasePrecio(precios[rol])}`;
 
 export const OCCASIONS: Record<string, OccasionInfo> = {
   boda: {
-    label: 'Boda', slug: 'boda', labelLong: 'tu boda',
+    label: 'Boda', slug: 'boda', labelLong: 'tu boda', para: 'una boda', lema: 'Ese día no se repite',
     precio: PRECIO_BODA,
-    answer: (rol) =>
-      `Para contratar ${rolEnFrase(rol)} para una boda en España, publica tu evento en XPEAK y recibe propuestas de profesionales verificados. ${frasePrecio(PRECIO_BODA[rol])}`,
-    intro: (rol) =>
-      `Una boda es uno de los eventos donde más importa acertar con cada proveedor. En XPEAK conectas directamente con perfiles verificados de ${rolEnFrase(rol)} con experiencia en bodas de toda España: comparas perfiles, precios públicos y valoraciones, y cierras el contrato directamente. Publica tu boda y recibe propuestas reales con Flash Booking.`,
-    faqs: buildFaqs('Boda', 'una boda', 'Los mejores profesionales de boda se reservan con 3-6 meses de antelación, sobre todo en temporada alta (mayo-octubre).'),
+    answer: respuesta('una boda', PRECIO_BODA),
+    intro: 'En una boda todo va encadenado: si uno llega tarde, se retrasan los demás. Pregunta siempre por bodas que haya hecho, no por fiestas en general.',
+    pregunta: ['Una boda suya, entera', 'No las cinco mejores fotos ni el mejor minuto. Una de principio a fin, con su lluvia y sus retrasos.'],
+    faqs: buildFaqs('una boda', 'Para un sábado de mayo a octubre, de 6 a 12 meses. En invierno o entre semana hay mucho más donde elegir.'),
   },
   cumpleanos: {
-    label: 'Cumpleaños', slug: 'cumpleanos', labelLong: 'tu cumpleaños',
+    label: 'Cumpleaños', slug: 'cumpleanos', labelLong: 'tu cumpleaños', para: 'un cumpleaños', lema: 'Hoy se sopla',
     precio: PRECIO_CUMPLE,
-    answer: (rol) =>
-      `Para contratar ${rolEnFrase(rol)} para un cumpleaños en España, publica tu fiesta en XPEAK y recibe propuestas de profesionales verificados. ${frasePrecio(PRECIO_CUMPLE[rol])}`,
-    intro: (rol) =>
-      `Un cumpleaños memorable empieza por elegir bien a quién contratas. En XPEAK encuentras perfiles verificados de ${rolEnFrase(rol)} para fiestas de cumpleaños de todas las edades en toda España: precios públicos, valoraciones reales y contratación directa. Publica tu fiesta y recibe propuestas.`,
-    faqs: buildFaqs('Cumpleaños', 'un cumpleaños', 'Para cumpleaños suele bastar con 2-4 semanas de antelación, aunque en fechas señaladas conviene reservar antes.'),
+    answer: respuesta('un cumpleaños', PRECIO_CUMPLE),
+    intro: 'No es lo mismo cumplir seis que cumplir cuarenta. Di la edad, cuántos sois y si es en casa o en un local: con eso ya te pueden dar un precio de verdad.',
+    pregunta: ['Si ha estado en un salón de casa', 'Hay quien solo trabaja en sitios grandes. En un piso cuentan los enchufes, el ascensor y los vecinos.'],
+    faqs: buildFaqs('un cumpleaños', 'Con dos o tres semanas suele bastar. Si cae en puente o en diciembre, con un mes.'),
   },
   'evento-empresa': {
-    label: 'Evento de Empresa', slug: 'evento-empresa', labelLong: 'tu evento de empresa',
+    label: 'Evento de Empresa', slug: 'evento-empresa', labelLong: 'tu evento de empresa', para: 'un evento de empresa', lema: 'Que no parezca una reunión',
     precio: PRECIO_EMPRESA,
-    answer: (rol) =>
-      `Para contratar ${rolEnFrase(rol)} para un evento de empresa en España, publica tu evento en XPEAK y recibe propuestas de profesionales verificados con factura. ${frasePrecio(PRECIO_EMPRESA[rol])}`,
-    intro: (rol) =>
-      `Los eventos corporativos exigen proveedores fiables y con factura. En XPEAK conectas con perfiles verificados de ${rolEnFrase(rol)} con experiencia en juntas, cenas de empresa, galas y team building por toda España: precios públicos, contrato digital y factura. Publica tu evento y recibe propuestas.`,
-    faqs: buildFaqs('Evento de Empresa', 'un evento de empresa', 'Para eventos corporativos recomendamos reservar con 3-8 semanas de antelación según el tamaño del evento.'),
+    answer: respuesta('un evento de empresa', PRECIO_EMPRESA),
+    intro: 'Aquí mandan el horario y los papeles. Manda la agenda con las horas y pide que el presupuesto venga con el IVA aparte, que es lo que te va a pedir administración.',
+    pregunta: ['Factura y seguro', 'Pregúntalo lo primero. Muchos edificios de oficinas no dejan montar sin el seguro de responsabilidad civil.'],
+    faqs: buildFaqs('un evento de empresa', 'De tres a ocho semanas, según el tamaño. Para los viernes de diciembre, desde septiembre.'),
   },
   comunion: {
-    label: 'Comunión', slug: 'comunion', labelLong: 'tu comunión',
+    label: 'Comunión', slug: 'comunion', labelLong: 'tu comunión', para: 'una comunión', lema: 'Los primos ya están corriendo',
     precio: PRECIO_COMUNION,
-    answer: (rol) =>
-      `Para contratar ${rolEnFrase(rol)} para una comunión en España, publica tu celebración en XPEAK y recibe propuestas de profesionales verificados. ${frasePrecio(PRECIO_COMUNION[rol])}`,
-    intro: (rol) =>
-      `Una comunión reúne a toda la familia y merece acertar con cada proveedor. En XPEAK encuentras perfiles verificados de ${rolEnFrase(rol)} especializados en comuniones por toda España: precios públicos, valoraciones y contratación directa. Publica tu celebración y recibe propuestas.`,
-    faqs: buildFaqs('Comunión', 'una comunión', 'La temporada de comuniones (mayo-junio) concentra mucha demanda: reserva con 2-4 meses de antelación.'),
+    answer: respuesta('una comunión', PRECIO_COMUNION),
+    intro: 'Hay dos fiestas a la vez: la de los mayores, sentados, y la de los niños, que a los veinte minutos ya no lo están. Di cuántos niños van y de qué edades.',
+    pregunta: ['Qué hace mientras los mayores comen', 'Es el rato largo. Si nadie se ocupa de los niños entre el primer plato y la tarta, te ocupas tú.'],
+    faqs: buildFaqs('una comunión', 'Casi todas caen en los mismos sábados y domingos de mayo. Resérvalo con dos a cuatro meses.'),
   },
   'fiesta-privada': {
-    label: 'Fiesta Privada', slug: 'fiesta-privada', labelLong: 'tu fiesta privada',
+    label: 'Fiesta Privada', slug: 'fiesta-privada', labelLong: 'tu fiesta privada', para: 'una fiesta privada', lema: 'En tu casa mandas tú',
     precio: PRECIO_FIESTA,
-    answer: (rol) =>
-      `Para contratar ${rolEnFrase(rol)} para una fiesta privada en España, publica tu evento en XPEAK y recibe propuestas de profesionales verificados. ${frasePrecio(PRECIO_FIESTA[rol])}`,
-    intro: (rol) =>
-      `Una fiesta privada en villa, ático o local necesita proveedores a la altura. En XPEAK conectas con perfiles verificados de ${rolEnFrase(rol)} con experiencia en eventos privados por toda España, incluidos destinos como Ibiza y Marbella: precios públicos y contrato directo. Publica tu fiesta y recibe propuestas.`,
-    faqs: buildFaqs('Fiesta Privada', 'una fiesta privada', 'Para fiestas privadas conviene reservar con 2-4 semanas; en destinos y fechas de temporada alta, con más margen.'),
+    answer: respuesta('una fiesta privada', PRECIO_FIESTA),
+    intro: 'En una casa, una finca o un barco no hay nadie del local que lo arregle. Manda una foto del sitio y cuenta dónde se aparca y hasta qué hora se puede hacer ruido.',
+    pregunta: ['Qué necesita del sitio', 'Enchufes, espacio, sombra, una mesa. Mejor saberlo el lunes que con la gente llamando a la puerta.'],
+    faqs: buildFaqs('una fiesta privada', 'Con dos a cuatro semanas suele valer. En la costa y en agosto, con más.'),
   },
+};
+
+/** Lo que cambia el precio o arruina el día en cada oficio: dos cosas que preguntar, además de la de la ocasión. */
+const PREGUNTAR: Record<string, [string, string][]> = {
+  dj: [['Si lleva altavoces', 'Es lo que más cambia el precio. Si el sitio ya tiene, mejor decirlo antes.'], ['Qué pasa con las peticiones', 'Dile tres canciones que sí y tres que no. Con eso ya sabe de qué vais.']],
+  'disco-movil': [['Cuándo monta', 'Necesita entrar con furgoneta una o dos horas antes. Que no pille a la gente llegando.'], ['Cuántas luces y cuánto sonido', 'Para sesenta personas en un salón no hace falta lo de una plaza.']],
+  fotografo: [['Cuántas fotos te da y cuándo', 'Pide las dos cosas por escrito. Lo de «unas cuantas semanas» acaba en verano.'], ['Las horas', 'Desde cuándo y hasta cuándo. Y qué cobra si la cosa se alarga, que se alarga.']],
+  catering: [['Qué va aparte', 'Vajilla, camareros, hielo, transporte. Dos presupuestos parecidos dejan de serlo ahí.'], ['Las alergias', 'Pásalas con nombre y apellido, no «dos celíacos». El día del evento hay que saber quién es quién.']],
+  'food-truck': [['Por dónde entra', 'Mide la puerta y mira el suelo. Un camión en césped mojado se queda ahí hasta el martes.'], ['Cuántos platos saca por hora', 'Si sois cien y saca sesenta, hay cola. Se arregla con un segundo camión o con algo de picar antes.']],
+  camareros: [['Quién manda', 'Uno del equipo tiene que llevar las bandejas y los tiempos. Si no, te preguntan a ti.'], ['Si montan y recogen', 'Son dos horas más por persona. Que vengan dentro del precio o que lo digan.']],
+  'grupo-musical': [['Cuánto tocan y cuánto paran', 'Dos pases de tres cuartos de hora es lo normal. Pregunta qué suena en el descanso.'], ['Si traen sonido', 'Un dúo se apaña con poco. Una banda necesita sitio, corriente y rato para probar.']],
+  animador: [['El certificado de menores', 'La ley se lo pide a quien trabaja con niños de forma habitual. El que se dedica a esto lo lleva en el móvil.'], ['Para cuántos niños', 'Uno solo con treinta no anima: vigila. A partir de quince o veinte, dos.']],
+  mago: [['Mesa a mesa o en escenario', 'De cerca, entre los invitados, o un pase con todos sentados. Son dos trabajos distintos.'], ['Desde qué edad', 'A partir de seis años siguen el truco y quieren pillarlo. Con tres, prefieren los globos.']],
+  speaker: [['Quién escribe el guion', 'Presentar es una cosa y dar una charla, otra. Dile cuál es y cuántos minutos tiene.'], ['Un vídeo hablando', 'Que se le oiga de verdad, no un montaje con música.']],
+  'locales-eventos': [['Hasta qué hora se puede hacer ruido', 'Fuera y dentro, que no suele ser la misma. Que conste en el contrato.'], ['A quién dejan entrar', 'Algunos sitios obligan a contratar su catering o su DJ. Pregúntalo antes de dar la señal.']],
 };
 
 // Qué roles tienen sentido para cada ocasión (evita combinaciones absurdas).
@@ -263,7 +279,7 @@ export default function OccasionLanding() {
   const precio = occ.precio[rol];
   const canonical = `/${occ.slug}/contratar-${categorySlug}`;
   const { profs, loaded } = useRoleProfessionals(categorySlug);
-  const h1 = `Contratar ${rol} para ${occ.label} en España`;
+  const h1 = `Contratar ${rolEnFrase(rol)} para ${occ.para}`;
   // "DJ para bodas" (plural) es la búsqueda real; el resto sigue la plantilla.
   const tituloSEO = canonical === '/boda/contratar-dj'
     ? 'DJ para bodas: contratar DJ para tu boda | XPEAK'
@@ -292,6 +308,7 @@ export default function OccasionLanding() {
     ],
   };
 
+  const tema = temaOficio(categorySlug);
   const otrosRoles = ROLES_POR_OCASION[occ.slug].filter(s => s !== categorySlug);
 
   return (
@@ -315,7 +332,7 @@ export default function OccasionLanding() {
         <script type="application/ld+json">{JSON.stringify(breadcrumbData)}</script>
       </Helmet>
 
-      <div className="min-h-screen" style={{ background: '#FFFFFF', color: '#111' }}>
+      <div className="min-h-screen ciudad-viva" style={{ background: tema.ola, color: '#111', '--cv': tema.fuerte, '--cv-suave': tema.suave } as CSSProperties}>
         <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
           <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
           <div className="flex items-center gap-3 sm:gap-4">
@@ -325,33 +342,24 @@ export default function OccasionLanding() {
           </div>
         </nav>
 
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-8">
-          <div className="flex items-center gap-2 mb-4">
-            <Sparkles size={14} style={{ color: '#8B6A00' }} />
-            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#8B6A00' }}>{occ.label} · España</span>
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">{h1}</h1>
-          <p className="text-sm sm:text-lg mb-8 max-w-2xl leading-relaxed" style={{ color: '#4b5563' }}>{occ.intro(rol)}</p>
+        <PortadaCiudad slug="" oficio={categorySlug} titulo={h1} lema={occ.lema} />
+
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-6">
+          <p className="text-lg sm:text-2xl mb-6 max-w-3xl leading-relaxed" style={{ color: '#222' }}>{occ.intro}</p>
           <div className="flex flex-col sm:flex-row gap-3">
-            <button type="button" onClick={() => setPedir(true)} className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-              <Zap size={15} /> Pedir presupuesto
+            <button type="button" onClick={() => setPedir(true)} className="flex items-center justify-center gap-2 px-7 py-4 rounded-xl font-black text-base transition-all hover:scale-105" style={{ background: '#FFD84D', color: '#161412' }}>
+              <Zap size={17} /> Pedir presupuesto
             </button>
-            <a href={`/directorio/${categorySlug}`} className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105" style={{ background: '#FFFFFF', border: '1.5px solid #2563EB', color: '#2563EB' }}>
-              Ver perfiles <ArrowRight size={14} />
+            <a href={`/directorio/${categorySlug}`} className="flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-bold text-base transition-all hover:scale-105" style={{ background: '#FFFFFF', border: `2px solid ${tema.fuerte}`, color: tema.fuerte }}>
+              Ver perfiles <ArrowRight size={16} />
             </a>
           </div>
-          <p className="text-xs mt-3" style={{ color: '#6b7280' }}>Sin registrarte: te contestan los profesionales que tienen la fecha libre.</p>
+          <p className="text-sm mt-3" style={{ color: '#4b5563' }}>Sin registrarte: te contestan los que tienen la fecha libre.</p>
         </section>
 
-        {/* Answer box extraíble — la señal que Perplexity/AI Overviews copian */}
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-4">
-          <div className="rounded-2xl px-5 py-4" style={{ background: 'linear-gradient(135deg, rgba(212,175,55,0.08), rgba(212,175,55,0.04))', border: '1px solid rgba(212,175,55,0.25)' }}>
-            <p className="text-xs font-black uppercase tracking-widest mb-2" style={{ color: '#8B6A00' }}>Respuesta rápida</p>
-            <p className="text-sm leading-relaxed" style={{ color: '#374151' }}>{occ.answer(rol)}</p>
-          </div>
-        </section>
+        <TiraOficio slug="" oficio={categorySlug} />
 
-        <section className="border-y" style={{ borderColor: 'rgba(122,98,22,0.14)', background: '#FBF6E8' }}>
+        <section className="border-y" style={{ borderColor: 'rgba(122,98,22,0.14)', background: tema.suave }}>
           <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
             {[
               // Solo sale si hay un precio con fuente.
@@ -370,10 +378,24 @@ export default function OccasionLanding() {
           </div>
         </section>
 
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+          <h2 className="font-black mb-6">Qué preguntar antes de decir que sí</h2>
+          <div className="grid sm:grid-cols-3 gap-6 sm:gap-10">
+            {[occ.pregunta, ...(PREGUNTAR[categorySlug] ?? [])].map(([que, como]) => (
+              <div key={que} className="pt-4" style={{ borderTop: `4px solid ${tema.fuerte}` }}>
+                <h3 className="text-xl font-black leading-tight mb-2" style={{ color: tema.fuerte }}>{que}</h3>
+                <p className="text-lg leading-relaxed" style={{ color: '#222' }}>{como}</p>
+              </div>
+            ))}
+          </div>
+          {/* Respuesta corta que copian los buscadores con IA */}
+          <p className="text-lg leading-relaxed mt-10 max-w-3xl" style={{ color: '#222' }}>{occ.answer(rol)}</p>
+        </section>
+
         {loaded && profs.length > 0 && (
           <section className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-            <h2 className="text-xl sm:text-2xl font-black mb-2">{rol} disponibles para {occ.labelLong}</h2>
-            <p className="text-sm mb-6" style={{ color: '#5b6472' }}>Profesionales verificados activos en XPEAK. Contacto directo, sin intermediarios.</p>
+            <h2 className="text-xl sm:text-2xl font-black mb-2">{rol} para {occ.labelLong}</h2>
+            <p className="text-lg mb-6" style={{ color: '#222' }}>Mira sus fotos y sus trabajos, y escríbeles tú.</p>
             <ProfGrid profs={profs} />
             <div style={{ textAlign: 'center', marginTop: 24 }}>
               <a href={`/directorio/${categorySlug}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 24px', borderRadius: 12, fontWeight: 700, fontSize: 13, background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)', color: '#111', textDecoration: 'none' }}>
@@ -384,14 +406,14 @@ export default function OccasionLanding() {
         )}
 
         <section className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-          <h2 className="text-xl sm:text-2xl font-black mb-6 sm:mb-8">Cómo contratar {rol} para {occ.labelLong} con XPEAK</h2>
+          <h2 className="text-xl sm:text-2xl font-black mb-6 sm:mb-8">Cómo se pide en XPEAK</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {[
               { step: '01', title: 'Cuéntanos tu fiesta', body: `Fecha, ciudad y qué buscas para ${occ.labelLong}. Solo con tu nombre y tu email, sin crear cuenta.` },
               { step: '02', title: 'Te escriben', body: 'Les llega a los profesionales de tu zona y te contestan los que tienen la fecha libre.' },
               { step: '03', title: 'Elige y cerrad el trato', body: 'Habláis por el chat de XPEAK y acordáis precio y detalles directamente.' },
             ].map(s => (
-              <div key={s.step} className="p-5 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
+              <div key={s.step} className="cv-caja p-5 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
                 <p className="text-3xl font-black mb-3" style={{ color: 'rgba(184,148,30,0.45)' }}>{s.step}</p>
                 <p className="text-sm font-bold mb-1.5">{s.title}</p>
                 <p className="text-xs leading-relaxed" style={{ color: '#4b5563' }}>{s.body}</p>
@@ -401,11 +423,11 @@ export default function OccasionLanding() {
         </section>
 
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
-          <h2 className="text-xl sm:text-2xl font-black mb-6 sm:mb-8">Preguntas frecuentes: {rol} para {occ.label}</h2>
+          <h2 className="text-xl sm:text-2xl font-black mb-6 sm:mb-8">Lo que nos preguntan</h2>
           <div className="space-y-4">
             {occ.faqs(rol, precio).map(faq => (
-              <div key={faq.q} className="p-5 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
-                <h3 className="text-sm font-bold mb-2">{faq.q}</h3>
+              <div key={faq.q} className="cv-caja cv-pregunta p-5 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
+                <p className="text-sm font-bold mb-2">{faq.q}</p>
                 <p className="text-xs leading-relaxed" style={{ color: '#5b6472' }}>{faq.a}</p>
               </div>
             ))}
@@ -417,7 +439,7 @@ export default function OccasionLanding() {
             <h2 className="text-xl sm:text-2xl font-black mb-3">Precio de un fotógrafo de boda por ciudad</h2>
             <div className="flex flex-wrap gap-2">
               {GUIAS_FOTOGRAFO_BODA.map(([slug, nombre]) => (
-                <a key={slug} href={`/blog/fotografo-boda-${slug}`} className="px-4 py-2.5 rounded-xl text-sm font-bold"
+                <a key={slug} href={`/blog/fotografo-boda-${slug}`} className="cv-enlace px-4 py-2.5 rounded-xl text-sm font-bold"
                   style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)', color: '#111' }}>{nombre}</a>
               ))}
             </div>
@@ -430,7 +452,7 @@ export default function OccasionLanding() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {otrosRoles.map(slug => (
               <a key={slug} href={`/${occ.slug}/contratar-${slug}`}
-                className="flex items-center gap-2 p-4 rounded-xl font-bold text-sm transition-all hover:scale-105"
+                className="cv-enlace flex items-center gap-2 p-4 rounded-xl font-bold text-sm transition-all hover:scale-105"
                 style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
                 {CATEGORIES[slug]?.keyword ?? slug}
               </a>
@@ -438,15 +460,13 @@ export default function OccasionLanding() {
           </div>
         </section>
 
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20 text-center">
-          <div className="rounded-2xl p-7 sm:p-10" style={{ background: 'linear-gradient(135deg,#FFFDF7,#FBF3DD)', border: '1px solid rgba(212,175,55,0.35)' }}>
-            <h2 className="text-xl sm:text-3xl font-black mb-3">¿Buscas {rol} para {occ.labelLong}?</h2>
-            <p className="text-sm mb-6" style={{ color: '#5b6472' }}>Dinos la fecha y la ciudad y te escriben los que la tienen libre.</p>
-            <button type="button" onClick={() => setPedir(true)} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-              <Zap size={15} /> Pedir presupuesto
-            </button>
-          </div>
-        </section>
+        <CierreOficio oficio={categorySlug}>
+          <h2 className="font-black mb-3">¿Buscas {rolEnFrase(rol)} para {occ.labelLong}?</h2>
+          <p className="text-lg mb-6 max-w-xl">Di la fecha y la ciudad y te escriben los que la tienen libre.</p>
+          <button type="button" onClick={() => setPedir(true)} className="inline-flex items-center gap-2 px-7 py-4 rounded-xl font-black text-base transition-all hover:scale-105" style={{ background: '#FFD84D', color: '#161412' }}>
+            <Zap size={17} /> Pedir presupuesto
+          </button>
+        </CierreOficio>
 
         <FooterPublic />
       </div>

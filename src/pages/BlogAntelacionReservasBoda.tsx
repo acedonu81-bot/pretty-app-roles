@@ -1,135 +1,69 @@
-import { Helmet } from 'react-helmet-async';
-import CtaProfesional from '@/components/CtaProfesional';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
+import { CalendarHeart, Hourglass } from 'lucide-react';
+import GuiaRevista, { A, Cifra, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import LlegasATiempo from '@/components/blog-guia/LlegasATiempo';
+import { foto } from '@/components/blog-guia/fotos';
+import { BODA_TOTAL } from '@/data/preciosDjFuentes';
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Con cuánta antelación reservar DJ, fotógrafo y catering para una boda",
-  "description": "Guía de plazos: cuándo contratar cada proveedor para tu boda. DJ, fotógrafo, camareros, catering y más. Calendario de reservas 2027.",
-  "author": { "@type": "Person", "name": "Daniel" },
-  "publisher": { "@type": "Organization", "name": "XPEAK", "url": "https://xpeak.es" },
-  "datePublished": "2026-06-10",
-  "dateModified": "2026-06-10",
-  "url": "https://xpeak.es/blog/antelacion-reservar-proveedores-boda"
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Con cuánta antelación hay que reservar el DJ para una boda?', acceptedAnswer: { '@type': 'Answer', text: 'Los DJs especializados en bodas tienen la agenda muy cargada de abril a octubre, así que conviene contratarlos entre 6 y 12 meses antes. En temporada alta las primeras opciones se agotan pronto; si hay urgencia, el Flash Booking de XPEAK avisa al momento a los profesionales de tu zona.' } },
-    { '@type': 'Question', name: '¿Cuándo hay que reservar la finca y el catering?', acceptedAnswer: { '@type': 'Answer', text: 'La finca y el catering premium son lo primero que debe cerrarse: entre 12 y 18 meses antes. Las mejores fincas se reservan con 1 o 2 años de antelación en temporada alta y los caterings de gama alta tienen la agenda llena con mucho tiempo.' } },
-    { '@type': 'Question', name: '¿Qué pasa si reservo los proveedores tarde?', acceptedAnswer: { '@type': 'Answer', text: 'Si tu boda es en temporada alta (mayo-septiembre) y empiezas a buscar con menos de 3 meses, lo más probable es que los mejores profesionales estén ocupados. Tendrás que elegir entre profesionales menos experimentados o pagar una prima por disponibilidad urgente.' } },
-  ],
-};
+const path = '/blog/antelacion-reservar-proveedores-boda';
+const C = '#5B21B6';
 
 export default function BlogAntelacionReservasBoda() {
   return (
-    <>
-      <Helmet>
-        <title>¿Con Cuánta Antelación Reservar DJ, Fotógrafo y Catering para tu Boda? 2027</title>
-        <meta name="description" content="Guía completa de plazos: cuándo contratar el DJ, fotógrafo, camareros y catering para una boda. Calendario de reservas con márgenes de seguridad." />
-        <link rel="canonical" href="https://xpeak.es/blog/antelacion-reservar-proveedores-boda" />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-      </Helmet>
-      <div style={{ background: '#ffffff', color: '#111', minHeight: '100vh' }}>
-        <div className="max-w-5xl mx-auto px-4 py-12">
-          <a href="/blog" style={{ color: '#8B6A00', fontSize: '0.8rem', fontWeight: 700 }}>← Blog XPEAK</a>
-          <article className="mt-6">
-            <span style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.2)', borderRadius: 6, padding: '3px 10px', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1 }}>Bodas · Planificación</span>
-            <h1 className="text-3xl font-black mt-4 mb-4 leading-tight">¿Con cuánta antelación reservar DJ, fotógrafo y catering para tu boda?</h1>
-            <p style={{ color: '#444', fontSize: '0.85rem' }}>Por Daniel · XPEAK · 10 junio 2026</p>
-
-            <p className="mt-6 mb-4" style={{ color: '#222', lineHeight: 1.8 }}>
-              Los mejores proveedores de boda en España se agotan con mucha antelación, especialmente en temporada alta (mayo-octubre). Si reservas tarde, tendrás que conformarte con lo que queda. Esta guía te dice exactamente cuándo contratar cada proveedor.
-            </p>
-
-            <h2 className="text-xl font-black mt-8 mb-4">Calendario de reservas para una boda</h2>
-
-            {[
-              { plazo: '12-18 meses antes', proveedores: [
-                { nombre: 'Finca / venue', nota: 'Las mejores fincas se reservan 1-2 años antes en temporada alta.' },
-                { nombre: 'Catering de boda', nota: 'Los servicios de catering premium tienen agenda llena con mucha antelación.' },
-              ]},
-              { plazo: '6-12 meses antes', proveedores: [
-                { nombre: 'Fotógrafo de boda', nota: 'Los fotógrafos top de bodas en España tienen lista de espera. Reserva cuanto antes.', link: '/blog/fotografo-boda' },
-                { nombre: 'Videógrafo', nota: 'Similar al fotógrafo: alta demanda en verano y fines de semana.' },
-                { nombre: 'DJ para boda', nota: 'Los DJs especializados en bodas tienen agenda muy cargada de abril a octubre.', link: '/contratar-dj' },
-                { nombre: 'Grupo musical en vivo', nota: 'Bandas y grupos de jazz para cócteles: se contratan con 6-9 meses de antelación.' },
-              ]},
-              { plazo: '3-6 meses antes', proveedores: [
-                { nombre: 'Disco móvil (si no tienes DJ)', nota: 'Opción completa con equipo incluido para fincas sin instalación.', link: '/contratar-disco-movil' },
-                { nombre: 'Maquilladora de novia', nota: 'Las maquilladores especializadas en bodas tienen agenda limitada.', link: '/contratar-maquillaje' },
-                { nombre: 'Wedding planner', nota: 'Si contratas un organizador externo, hazlo lo antes posible.' },
-                { nombre: 'Maestro de ceremonias', nota: 'Para bodas civiles con ceremonia emotiva y personalizada.' },
-              ]},
-              { plazo: '1-3 meses antes', proveedores: [
-                { nombre: 'Camareros y personal de sala', nota: 'Más flexibles que otros proveedores. En XPEAK puedes contratar con pocas semanas.', link: '/contratar-camareros' },
-                { nombre: 'Personal de apoyo (azafatas, seguridad)', nota: 'Se pueden contratar con 2-4 semanas de antelación.', link: '/contratar-staff' },
-              ]},
-              { plazo: 'Última hora (Flash Booking)', proveedores: [
-                { nombre: 'DJ de sustitución', nota: 'Si tu DJ cancela, usa Flash Booking: avisa al momento a otros DJs de la zona.', link: '/contratar-dj' },
-                { nombre: 'Camarero extra de última hora', nota: 'Flash Booking cubre bajas inesperadas en el personal de sala.', link: '/contratar-camareros' },
-              ]},
-            ].map(section => (
-              <div key={section.plazo} className="mb-6">
-                <div className="flex items-center gap-2 mb-3">
-                  <h3 className="text-base font-black" style={{ color: '#8B6A00' }}>{section.plazo}</h3>
-                </div>
-                <div className="space-y-2 ml-7">
-                  {section.proveedores.map(p => (
-                    <div key={p.nombre} className="p-3 rounded-lg" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
-                      <p className="font-bold text-sm">
-                        {p.link ? <a href={p.link} style={{ color: '#8B6A00' }}>{p.nombre}</a> : p.nombre}
-                      </p>
-                      <p style={{ color: '#444', fontSize: '0.82rem', marginTop: 2 }}>{p.nota}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-
-            <h2 className="text-xl font-black mt-8 mb-3">¿Qué pasa si reservo tarde?</h2>
-            <p style={{ color: '#222', lineHeight: 1.8, marginBottom: '1rem' }}>
-              Si tu boda es en temporada alta (mayo-septiembre) y empiezas a buscar DJ o fotógrafo con menos de 3 meses, lo más probable es que los mejores profesionales ya estén ocupados. Tendrás que elegir entre profesionales menos experimentados o pagar una prima por disponibilidad urgente.
-            </p>
-            <p style={{ color: '#222', lineHeight: 1.8 }}>
-              Para emergencias reales, un DJ que cancela a última hora, personal de sala que no aparece, existe <a href="/contratar-dj" style={{ color: '#8B6A00', fontWeight: 700 }}>Flash Booking de XPEAK</a>: publicas la necesidad y avisamos al momento a los profesionales de tu zona.
-            </p>
-
-            <section className="mt-8">
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <div className="mt-8 p-5 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.06)', border: '1px solid rgba(212,175,55,0.2)' }}>
-              <p className="font-black text-lg mb-2">Contrata tus proveedores de boda en XPEAK</p>
-              <p style={{ color: '#444', fontSize: '0.9rem', marginBottom: '1rem' }}>DJ, fotógrafo, camareros y catering verificados. Contrato digital opcional.</p>
-              <a href="/auth?mode=register&role=empresario" className="inline-block px-6 py-3 rounded-xl font-black text-sm transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Buscar profesionales →</a>
-            </div>
-
-            <BlogAuthor />
-            <BlogShare />
-          </article>
-        </div>
-        <BlogRelatedPosts currentSlug='/blog/antelacion-reservar-proveedores-boda' tag='DJ' />
-        <CtaProfesional slug="" origen="blog" />
-        <FooterPublic />
-        <BlogScrollCTA role="empresario" storageKey="xpeak_scrollcta_antelacion_boda" articlePath="/blog/antelacion-reservar-proveedores-boda" />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="¿Con cuánta antelación reservar DJ, fotógrafo y catering para tu boda? 2027" h1="¿Con cuánta antelación reservar DJ, fotógrafo y catering para tu boda?"
+      metaDesc="Cuándo contratar la finca, el catering, el fotógrafo, el DJ y los camareros de una boda: plazos por proveedor, qué cierra primero y qué hacer si vas tarde."
+      entradilla="No todos se agotan igual. Hay quien solo puede estar en una boda por sábado, y quien puede mandar a otro equipo. Llama primero a los primeros."
+      publicada="2026-06-10" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }}
+      migas={[{ nombre: 'Bodas', href: '/blog/cuanto-cuesta-una-boda-en-espana' }, { nombre: 'Cuándo reservar' }]}
+      foto={foto('antelacion-1', 'Una novia de espaldas al fondo del jardín sostiene un ramo de flores granates y blancas', '50% 65%')} color={C}
+      pieza={<LlegasATiempo articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Llama, a ver qué dicen' }, { id: 'plazos', label: 'Los plazos, uno a uno' }, { id: 'primero', label: 'Quién se agota antes' }]}
+      pregunta="¿Tenéis fecha o vais con prisa?"
+      caminos={[
+        { id: 'tiempo', titulo: 'Falta un año o más', Icon: CalendarHeart, color: C, indice: [{ id: 'orden', label: 'En qué orden llamar' }], contenido: <>
+          <H2 id="orden">En qué orden llamar</H2>
+          <P>El sitio pone la fecha. Hasta que no esté, lo demás son conversaciones. Pero ve preguntando: si te enamoras de un fotógrafo y te dice que en junio solo le queda un viernes, a lo mejor os casáis en viernes.</P>
+          <Lista color={C} filas={[
+            { que: 'Uno', como: 'La finca, con dos fechas que os valgan. Con una sola estás en sus manos.' },
+            { que: 'Dos', como: 'Catering, si la finca no trae el suyo. Pregúntalo en la primera visita.' },
+            { que: 'Tres', como: 'Fotógrafo y música, el mismo mes. Son una persona, no una empresa.' },
+            { que: 'Y ya', como: 'Lo demás puede esperar al otoño. De verdad.' },
+          ]} />
+          <Invitacion color={C} titulo="Pregunta ya por vuestro sábado" texto="Di la fecha y el sitio. Te escriben los DJs que lo tienen libre." boton="Ver DJs para bodas" href="/boda/contratar-dj" />
+        </> },
+        { id: 'prisa', titulo: 'Vamos con prisa', Icon: Hourglass, color: '#B45309', indice: [{ id: 'tarde', label: 'Con tres meses también se casa la gente' }], contenido: <>
+          <H2 id="tarde">Con tres meses también se casa la gente</H2>
+          <P>Moved el día. Un viernes, un domingo o noviembre cambian la conversación entera, y los que ayer estaban ocupados te contestan en una hora.</P>
+          <P>Escribe a varios a la vez, con el mismo mensaje: fecha, sitio, cuántos sois y qué horas. Al que contesta primero y con preguntas, hazle caso. Y pregunta por las cancelaciones, que las hay todos los meses.</P>
+          <P>Lo que no hagas es firmar con el único que queda sin haber visto una boda suya entera. A veces queda libre por algo.</P>
+          <Invitacion color="#B45309" titulo="Escribe una vez y que te contesten varios" texto="Eliges qué necesitas, pones la fecha y le llega a los de la zona." boton="Pedir presupuesto" href="/pedir" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Con cuánta antelación hay que reservar el DJ para una boda?', a: 'Para un sábado de mayo a octubre, entre 6 y 12 meses. En invierno o entre semana, con dos o tres suele haber donde elegir. Si vas con prisa, en XPEAK avisamos al momento a los profesionales de tu zona.' },
+        { q: '¿Cuándo hay que reservar la finca y el catering?', a: 'Son lo primero: entre 12 y 18 meses antes si es un sábado de temporada. La finca marca la fecha, y muchas ya traen su catering.' },
+        { q: '¿Cuándo se reserva el fotógrafo?', a: 'A la vez que la música, entre 9 y 12 meses antes. Es una sola persona y solo hace una boda al día.' },
+        { q: '¿Qué pasa si reservo tarde?', a: 'Que eliges entre menos. Cambiar el sábado por un viernes o un domingo es lo que más ayuda. Escribe a varios a la vez y pregunta si tienen alguna cancelación.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/cuanto-cuesta-una-boda-en-espana">cuánto cuesta una boda</A> o con <A href="/blog/tendencias-bodas">las tendencias de bodas de 2027</A>.</>} tag="DJ"
+    >
+      <P>La regla es sencilla: <S>cuanto más se parece a una persona sola, antes se agota</S>. Un catering puede montar dos bodas el mismo día. Tu fotógrafo, no.</P>
+      <H2 id="plazos">Los plazos, uno a uno</H2>
+      <P>Son orientativos y para un sábado de mayo a octubre. En febrero, divídelos por dos.</P>
+      <Lista color={C} filas={[
+        { que: 'Finca', como: 'De 12 a 18 meses. Las que salen en todas las cuentas de Instagram, más.' },
+        { que: 'Catering', como: 'De 10 a 14 meses, si no viene con la finca.' },
+        { que: 'Fotógrafo', como: 'De 9 a 12 meses. Si lo quieres a él y no a otro de su equipo, dilo y que conste.' },
+        { que: 'Vídeo', como: 'Igual que las fotos, y mejor que se conozcan. Van a estar todo el día en medio el uno del otro.' },
+        { que: 'DJ o grupo', como: 'De 6 a 12 meses.' },
+        { que: 'Disco móvil', como: 'De 4 a 8 meses. Pregunta si la finca deja meter su equipo.' },
+        { que: 'Maquillaje', como: 'De 3 a 5 meses, con la prueba un mes antes.' },
+        { que: 'Camareros de refuerzo', como: 'Con un mes. Cuando sepas cuántos sois.' },
+      ]} />
+      <H2 id="primero">Quién se agota antes</H2>
+      <Cifra n={BODA_TOTAL.media} color={C}>cuesta de media una boda en España, según <A href={BODA_TOTAL.url}>una encuesta de Raisin contada por Euronews</A>. Casi todo se decide en las tres primeras llamadas.</Cifra>
+      <P>Hay unos veintiséis sábados entre mayo y octubre. Un fotógrafo que trabaje solo tiene veintiséis bodas para vender, ni una más. Haz la cuenta de cuántas parejas hay en tu provincia y entenderás las prisas.</P>
+      <P>Y una cosa que casi nadie hace: apunta cuándo caduca cada presupuesto. Quince días es lo normal, y luego la fecha es de quien la pague.</P>
+    </GuiaRevista>
   );
 }

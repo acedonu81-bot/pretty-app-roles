@@ -1,302 +1,83 @@
-import { Helmet } from 'react-helmet-async';
-import { Sparkles, ArrowLeft } from 'lucide-react';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogPrimerPaso from '@/components/BlogPrimerPaso';
+import { Building2, SprayCan } from 'lucide-react';
+import PreciosDj from '@/components/PreciosDj';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import RecogeElSalon from '@/components/blog-guia/RecogeElSalon';
+import { foto } from '@/components/blog-guia/fotos';
 
-const RUTA = '/blog/limpieza-despues-de-un-evento';
-const TITULO = 'Limpieza después de un evento: qué incluye y cómo pedir presupuesto (2027)';
-
-// Ninguna de estas fuentes publica precios de limpieza para bodas o eventos:
-// miden limpieza general por horas. Se dice tal cual en el artículo y no se
-// calcula ningún total. Páginas leídas enteras el 30 oct 2026 antes de citarlas.
-const FUENTES = [
-  { nombre: 'Trustlocal, coste de una empresa de limpieza por hora (actualizada el 17 de septiembre de 2026)', href: 'https://trustlocal.es/coste/empresa-de-limpieza-coste/', dato: 'De 18 a 25 € por hora de media; en Madrid y Barcelona, de 18 a 30 €', mide: 'Limpieza general por horas en 2026. No separa los eventos.' },
-  { nombre: 'Limpieza.ai, precio de la hora de limpieza en 2027', href: 'https://limpieza.ai/blog/precio-hora-limpieza/', dato: 'De 17 a 22 € por hora una empresa con seguro de responsabilidad civil y productos', mide: 'Tarifa de una empresa profesional, hogar y oficinas. Su servicio exige un mínimo de 2 horas por visita.' },
-  { nombre: 'Limpieza.ai, la misma página', href: 'https://limpieza.ai/blog/precio-hora-limpieza/', dato: 'Recargo del 15 al 20 % en algunos servicios de fin de semana o fuera de horario; productos aparte, de 2 a 3 € más por hora, en algunas empresas', mide: 'Lo que puede sumarse a la tarifa base. No todas las empresas lo aplican.' },
-  { nombre: 'Habitissimo, perfil de una empresa de limpieza de Madrid que anuncia limpiezas post-evento', href: 'https://www.habitissimo.es/pro/master-clean-667c26d2127ae', dato: '15 € por hora; urgencias de 19:00 a 8:00, 20 € por hora', mide: 'Tarifas publicadas por una sola empresa. No dice precios por evento.' },
-];
-
-const MOMENTOS = [
-  {
-    cuando: 'Antes del evento',
-    texto: 'El espacio llega al montaje limpio de verdad: suelos, baños, cristales y las zonas donde va a ir la decoración, el catering o la cabina. Se nota sobre todo en fincas y locales que llevan días sin usarse.',
-  },
-  {
-    cuando: 'Durante el evento',
-    texto: 'Alguien que repone los baños, retira vasos y basura, y mantiene la barra y la zona de comida presentables. No hace falta en una cena de dos horas. En una boda larga o con muchos invitados, sí que se agradece.',
-  },
-  {
-    cuando: 'Después del evento',
-    texto: 'La más pedida. Recogida de residuos, suelos, baños, cocina u office y los cristales, que se llenan de huellas. Y devolver el espacio como estaba, algo que importa mucho si el local te ha pedido fianza.',
-  },
-];
-
-const DATOS_PRESUPUESTO = [
-  'Dónde es: dirección o zona, y si hay ascensor o escaleras para sacar la basura.',
-  'Metros cuadrados aproximados. No hace falta medirlos, pero sí un orden de magnitud.',
-  'Cuántos invitados hay, porque de ellos depende la cantidad de residuos y de suciedad.',
-  'A qué hora termina el evento y desde cuándo se puede entrar a limpiar.',
-  'Qué hay que limpiar: salón, cocina u office, baños, terraza o jardín, cristales.',
-  'Si la limpieza es antes, durante, después o varias a la vez.',
-  'Si el local exige dejarlo de una forma concreta para devolver la fianza.',
-];
-
-const PREGUNTAR = [
-  '¿Los productos y el material van incluidos en la tarifa, o se cobran aparte?',
-  '¿Tienen seguro de responsabilidad civil? La mayoría dice que sí, pero confírmalo por escrito.',
-  '¿Hay un mínimo de horas por servicio?',
-  '¿Aplican recargo en fin de semana, festivo o de noche?',
-  '¿Cuántas personas mandan, y cuántas horas calculan que necesitan?',
-  '¿Se llevan los residuos o los dejan en bolsas en la puerta?',
-];
-
-const FAQS = [
-  {
-    q: '¿Cuánto cuesta limpiar un local después de una boda?',
-    a: 'No hay un precio publicado fiable para limpiezas de bodas o eventos. Lo que sí publican las empresas es la tarifa por hora, que en las fuentes que hemos revisado va de 15 a 25 € por persona y hora, con diferencias según la ciudad. El total depende de cuántas personas y cuántas horas hagan falta, y eso lo calcula cada empresa con tus metros y tus invitados.',
-  },
-  {
-    q: '¿Se cobra por metro cuadrado o por hora?',
-    a: 'En limpieza general lo habitual es por hora. Una de las fuentes explica que la tarifa por hora suele ser la misma y que lo que cambia con el tamaño es el número de horas. Los precios por metro cuadrado que hemos encontrado son de limpieza de fin de obra, no de eventos, así que no los usamos.',
-  },
-  {
-    q: '¿Es obligatorio contratar limpieza durante el evento?',
-    a: 'No. Depende de la duración y del número de invitados. En un evento corto basta con limpiar antes y después. En uno largo, con muchos invitados o con baños muy usados, alguien durante el evento evita que el espacio se degrade a mitad de la fiesta.',
-  },
-  {
-    q: '¿Cómo pido la limpieza de mi evento en XPEAK?',
-    a: 'Con el botón de arriba, sin crear cuenta. Indicas tu fecha y lo que necesitas, y la solicitud llega a empresas de limpieza de XPEAK. Si ya estás armando tu evento, también puedes añadir la limpieza a Mi evento junto al resto de profesionales. En ambos casos el precio lo cierra la empresa con su presupuesto.',
-  },
-];
+/* Ninguna fuente publica precios de limpieza para bodas o eventos: miden limpieza
+   general por horas. Se dice tal cual y no se calcula ningún total (30 oct 2026). */
+const path = '/blog/limpieza-despues-de-un-evento';
+const C = '#0F766E';
+const TRUST = 'https://trustlocal.es/coste/empresa-de-limpieza-coste/';
+const LIMPIEZA = 'https://limpieza.ai/blog/precio-hora-limpieza/';
+const HABITISSIMO = 'https://www.habitissimo.es/pro/master-clean-667c26d2127ae';
 
 export default function BlogLimpiezaDespuesEvento() {
-  const breadcrumb = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: TITULO, item: `https://xpeak.es${RUTA}` },
-    ],
-  };
-
-  const faqStructured = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQS.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-  };
-
-  const articleStructured = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: TITULO,
-    datePublished: '2026-10-30',
-    dateModified: '2026-10-30',
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    description: 'Qué se limpia antes, durante y después de una boda o fiesta, cómo se cobra, qué datos dar y qué preguntar a la empresa para pedir presupuesto.',
-  };
-
   return (
-    <>
-      <Helmet>
-        <title>Limpieza después de un evento: qué incluye y cómo pedir presupuesto | XPEAK</title>
-        <meta name="description" content="Qué se limpia antes, durante y después de una boda o fiesta, cómo se cobra (por hora y con mínimo), qué datos dar y qué preguntar a la empresa de limpieza." />
-        <link rel="canonical" href={`https://xpeak.es${RUTA}`} />
-        <meta property="og:title" content="Limpieza después de un evento: qué incluye y cómo pedir presupuesto | XPEAK" />
-        <meta property="og:type" content="article" />
-        <meta property="og:url" content={`https://xpeak.es${RUTA}`} />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Limpieza después de un evento: qué incluye y cómo pedir presupuesto" />
-        <meta name="twitter:description" content="Antes, durante y después de tu evento: qué se limpia, cómo se cobra y qué preguntar a la empresa." />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(articleStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#2563EB' }}>XPEAK</a>
-          <a href="/auth?mode=register"
-            className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
-            style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#1a1405' }}>
-            Unirse
-          </a>
-        </nav>
-        <a href="/blog" className="block px-4 sm:px-6 pb-2 max-w-5xl mx-auto text-xs" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-
-        <article className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/directorio/limpieza" className="inline-flex items-center gap-1.5 text-xs mb-6 transition-opacity hover:opacity-60"
-            style={{ color: 'rgba(37,99,235,0.7)' }}>
-            <ArrowLeft size={12} /> Empresas de limpieza para eventos
-          </a>
-
-          <div className="mb-4">
-            <span className="text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded"
-              style={{ background: '#FBF3DD', color: '#8B6A00', border: '1px solid rgba(139,106,0,0.25)' }}>
-              Guía práctica · 2027
-            </span>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">{TITULO}</h1>
-          <p className="text-base mb-6 leading-relaxed" style={{ color: '#333' }}>
-            El evento sale bien, los invitados se van contentos y tú te quedas mirando un salón con vasos por todas partes. Y mañana hay que devolver las llaves. La limpieza es de lo último que se piensa al organizar una boda o una fiesta, y de lo primero que se echa de menos.
-          </p>
-
-          <BlogPrimerPaso rol="limpieza" articlePath={RUTA} />
-
-          <section className="mt-10 mb-8">
-            <h2 className="text-xl sm:text-2xl font-black mb-3">Qué se limpia antes, durante y después</h2>
-            <p className="text-base leading-relaxed mb-4" style={{ color: '#333' }}>
-              Una empresa de limpieza puede entrar en tres momentos distintos. Casi nadie contrata los tres, pero conviene saber cuál necesitas.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {MOMENTOS.map(m => (
-                <div key={m.cuando} className="p-4 rounded-xl" style={{ background: '#FBF3DD', border: '1px solid rgba(139,106,0,0.2)' }}>
-                  <p className="text-sm font-black mb-2" style={{ color: '#8B6A00' }}>{m.cuando}</p>
-                  <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{m.texto}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="mb-8">
-            <h2 className="text-xl sm:text-2xl font-black mb-3">Cómo se cobra la limpieza de un evento</h2>
-            <p className="text-base leading-relaxed mb-4" style={{ color: '#333' }}>
-              Por horas, y por persona. Esa es la forma habitual, y la cuenta es sencilla: personas que mandan, por horas que tardan, por la tarifa de cada hora. A eso se le puede sumar un recargo si es fin de semana o de noche, y los productos si no van incluidos.
-            </p>
-            <p className="text-base leading-relaxed mb-4" style={{ color: '#333' }}>
-              Por metro cuadrado no es lo normal. Los metros sirven para otra cosa: la empresa los usa para calcular cuánta gente y cuánto tiempo necesita. Por eso te los piden antes de dar un precio.
-            </p>
-            <p className="text-base leading-relaxed" style={{ color: '#333' }}>
-              Y aquí va lo incómodo. Ninguna de las fuentes que hemos revisado publica precios de limpieza para bodas o eventos, y no vamos a inventarlos. Estas son las tarifas por hora que sí hay publicadas:
-            </p>
-          </section>
-
-          <section className="mb-8">
-            <h2 className="text-xl sm:text-2xl font-black mb-3">Qué dicen las fuentes publicadas</h2>
-            <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-              <table className="w-full text-xs">
-                <thead>
-                  <tr style={{ background: '#FBF3DD', borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
-                    <th className="text-left px-4 py-3 font-bold">Fuente</th>
-                    <th className="text-left px-4 py-3 font-bold">Dato</th>
-                    <th className="text-left px-4 py-3 font-bold">Qué mide</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {FUENTES.map((f, i) => (
-                    <tr key={f.nombre} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}>
-                      <td className="px-4 py-3 font-medium align-top"><a href={f.href} target="_blank" rel="noopener noreferrer nofollow" style={{ color: '#2563EB' }}>{f.nombre}</a></td>
-                      <td className="px-4 py-3 font-bold align-top">{f.dato}</td>
-                      <td className="px-4 py-3 align-top">{f.mide}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs mt-3 leading-relaxed" style={{ color: '#666' }}>
-              Revisado el 30 de octubre de 2026. Son tarifas de limpieza general, no de eventos, y las fuentes no coinciden del todo entre sí, así que tómalas como una referencia y no como un presupuesto. Una limpieza de boda suele ser más intensa que una de oficina.
-            </p>
-          </section>
-
-          <section className="mb-8">
-            <h2 className="text-xl sm:text-2xl font-black mb-3">Qué datos dar para que te presupuesten a la primera</h2>
-            <p className="text-base leading-relaxed mb-4" style={{ color: '#333' }}>
-              Un presupuesto de limpieza que tarda tres mensajes en llegar es porque faltaban datos. Con esta lista, la empresa puede contestarte con precio en el primero:
-            </p>
-            <ul className="space-y-2">
-              {DATOS_PRESUPUESTO.map(item => (
-                <li key={item} className="flex items-start gap-2 text-sm" style={{ color: '#333' }}>
-                  <span style={{ color: '#8B6A00' }}>•</span> {item}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="mb-8">
-            <h2 className="text-xl sm:text-2xl font-black mb-3">Qué preguntar a la empresa antes de contratar</h2>
-            <ul className="space-y-2 mb-4">
-              {PREGUNTAR.map(item => (
-                <li key={item} className="flex items-start gap-2 text-sm" style={{ color: '#333' }}>
-                  <span style={{ color: '#8B6A00' }}>•</span> {item}
-                </li>
-              ))}
-            </ul>
-            <p className="text-base leading-relaxed" style={{ color: '#333' }}>
-              Sobre los productos y el seguro: las fuentes dicen que muchas empresas incluyen el material y que la mayoría tiene seguro de responsabilidad civil. Muchas no es todas. Pregúntalo antes, no cuando ya han roto algo.
-            </p>
-          </section>
-
-          <section className="mb-8">
-            <h2 className="text-xl sm:text-2xl font-black mb-3">Tres errores que se repiten</h2>
-            <div className="space-y-3">
-              {[
-                { t: 'Dejarlo para el día siguiente sin cerrar la hora de acceso', d: 'Si el local te quiere fuera a mediodía, la limpieza tiene que caber antes. Acuérdalo cuando contrates, no cuando acabe la fiesta.' },
-                { t: 'Pedir precio sin decir los metros', d: 'Sin metros ni invitados, cualquier cifra es un número al azar. La empresa te lo dará igual, pero no te servirá para comparar.' },
-                { t: 'Confundir la tarifa por hora con el total', d: 'Una tarifa baja por hora con muchas horas puede salir más cara que una más alta con menos. Compara el total, no la hora.' },
-              ].map(e => (
-                <div key={e.t} className="p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
-                  <p className="text-sm font-bold mb-1">{e.t}</p>
-                  <p className="text-sm leading-relaxed" style={{ color: '#444' }}>{e.d}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="mb-8">
-            <h2 className="text-xl sm:text-2xl font-black mb-3">Preguntas frecuentes</h2>
-            <div className="space-y-4">
-              {FAQS.map(({ q, a }) => (
-                <div key={q} className="p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
-                  <p className="text-sm font-bold mb-2">{q}</p>
-                  <p className="text-sm leading-relaxed" style={{ color: '#444' }}>{a}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="mt-8">
-            <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-            <div className="space-y-2">
-              {[
-                { href: '/blog/comparar-presupuestos-proveedores-eventos', cat: 'Eventos', title: 'Cómo comparar presupuestos de proveedores de eventos (2027)' },
-                { href: '/blog/gestionar-varios-proveedores-evento', cat: 'Eventos', title: 'Cómo gestionar varios proveedores en un evento sin perder el control (2027)' },
-                { href: '/blog/organizar-evento-empresa-paso-a-paso', cat: 'Organizadores', title: 'Cómo organizar un evento de empresa paso a paso (2027)' },
-                { href: '/blog/locales-para-eventos-madrid', cat: 'Eventos', title: 'Locales para eventos en Madrid: guía de salas, terrazas y fincas (2027)' },
-              ].map(link => (
-                <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                  <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: '#FBF3DD', color: '#8B6A00', border: '1px solid rgba(139,106,0,0.2)' }}>{link.cat}</span>
-                  <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                </a>
-              ))}
-            </div>
-          </section>
-
-          <div className="mt-12 rounded-2xl p-7 text-center" style={{ background: '#FBF3DD', border: '2px solid #D4AF37' }}>
-            <h2 className="text-xl font-black mb-2">Que tu evento termine como empezó</h2>
-            <p className="text-sm mb-5" style={{ color: '#333' }}>
-              Mira las empresas de limpieza de XPEAK y pide presupuesto para tu fecha.
-            </p>
-            <a href="/directorio/limpieza"
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-xl font-black text-sm transition-all hover:scale-105"
-              style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#1a1405' }}>
-              <Sparkles size={14} /> Ver empresas de limpieza
-            </a>
-          </div>
-
-          <BlogAuthor />
-          <BlogShare />
-        </article>
-        <BlogRelatedPosts currentSlug={RUTA} tag="Eventos" />
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Limpieza después de un evento: qué incluye y cómo pedir presupuesto (2027)" h1="Limpieza después de un evento: qué incluye y cómo pedir presupuesto (2027)"
+      metaDesc="Cuánto cuesta la hora de limpieza según las tarifas publicadas, qué se recoge antes, durante y después de un evento y qué datos dar para que te den precio."
+      entradilla="A las seis de la mañana se ha ido todo el mundo menos el confeti."
+      publicada="2026-10-30" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }}
+      migas={[{ nombre: 'Limpieza', href: '/directorio/limpieza' }, { nombre: 'Después de un evento' }]}
+      foto={foto('limpieza-1', 'Suelo oscuro y mojado cubierto de confeti de papel, corazones y pétalos después de una boda', '50% 60%')} color={C}
+      pieza={<RecogeElSalon articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Recoge tú el salón' }, { id: 'precio', label: 'Cuánto cuesta la hora' }, { id: 'cuando', label: 'Antes, durante y después' }, { id: 'datos', label: 'Qué decir para que te den precio' }]}
+      pregunta="¿Buscas quien limpie o limpias?"
+      caminos={[
+        { id: 'busco', titulo: 'Busco quien limpie', Icon: Building2, color: C, indice: [{ id: 'preguntar', label: 'Qué preguntar antes' }], contenido: <>
+          <H2 id="preguntar">Qué preguntar antes</H2>
+          <Lista color={C} filas={[
+            { que: '¿Traéis los productos?', como: 'Muchas empresas los incluyen. Muchas no son todas.' },
+            { que: '¿Tenéis seguro?', como: 'Que te lo manden por escrito. Un suelo de madera mal fregado cuesta más que la fiesta.' },
+            { que: '¿Hay un mínimo de horas?', como: 'En algunas son dos. Para recoger un salón pequeño te puede sobrar una.' },
+            { que: '¿Cobráis más el domingo?', como: 'Y de noche. Es justo cuando los vas a necesitar.' },
+            { que: '¿Os lleváis la basura?', como: 'O la dejáis en bolsas en la puerta, y el lunes me llama el dueño del local.' },
+          ]} />
+          <Invitacion color={C} titulo="Busca a alguien de tu ciudad" texto="Dile metros, cuántos erais y a qué hora puede entrar." boton="Ver limpieza para eventos" href="/directorio/limpieza" />
+        </> },
+        { id: 'limpio', titulo: 'Me dedico a limpiar', Icon: SprayCan, color: '#1E40AF', indice: [{ id: 'eventos', label: 'Un evento no es una oficina' }], contenido: <>
+          <H2 id="eventos">Un evento no es una oficina</H2>
+          <P>Pide fotos del sitio antes de dar precio, y pregunta por el confeti. Si hay césped, pregunta dos veces. Lo que en una oficina es una pasada, aquí es vino seco, cera y papelitos metidos en las juntas.</P>
+          <P>Haz fotos al entrar y al salir. Si el local dice que falta una silla, tú ya sabes a qué hora faltaba.</P>
+          <P>Y habla con las fincas. Quien organiza una boda contrata una vez en la vida; la finca, todos los sábados.</P>
+          <Invitacion color="#1E40AF" titulo="Que te encuentren cuando acaba la fiesta" boton="Crear mi perfil" href="/auth?mode=register" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta limpiar un local después de una boda?', a: 'No hay un precio publicado para bodas ni eventos. Lo que sí publican las empresas es la hora de limpieza general, de 15 a 25 € por persona según la fuente y la ciudad. El total depende de cuántas personas y horas hagan falta, y eso lo calcula cada empresa con tus metros y tus invitados.' },
+        { q: '¿Se cobra por horas o por metros?', a: 'Por horas y por persona. Los metros te los piden para calcular cuánta gente mandar y cuánto van a tardar.' },
+        { q: '¿Cuándo hay que contratarla?', a: 'Una o dos semanas antes. Si es para un domingo por la mañana, antes todavía. Llamar el sábado a medianoche no suele salir bien.' },
+        { q: '¿Me pueden quitar la fianza del local si no limpio?', a: 'Depende de tu contrato. Mira si pone «barrido» o «limpio», y a qué hora tienes que devolver las llaves. Haz fotos antes de irte.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/checklist-organizar-evento-sala">la lista para organizar un evento en una sala</A> o con <A href="/blog/locales-para-eventos-madrid">los locales para eventos en Madrid</A>.</>} tag="Eventos"
+    >
+      <P>Lo primero que hay que mirar es el contrato del local. <S>«Entregar barrido» y «entregar limpio» son dos domingos muy distintos</S>, y la fianza va detrás de esa palabra.</P>
+      <H2 id="precio">Cuánto cuesta la hora</H2>
+      <Cifra n="18-25 €" color={C}>por hora cobra de media una empresa de limpieza en 2026, según <A href={TRUST}>Trustlocal</A>. En Madrid y Barcelona, de 18 a 30 €.</Cifra>
+      <div className="mb-8"><PreciosDj filas={[
+        { que: 'Empresa con seguro y productos, por hora', precio: '17-22 €' },
+        { que: 'Más, si es fin de semana o fuera de horario', precio: '15-20 %' },
+        { que: 'Una empresa de Madrid que limpia tras eventos, por hora', precio: '15 €' },
+        { que: 'La misma, de siete de la tarde a ocho de la mañana', precio: '20 €' },
+      ]} fuentes={[]} /></div>
+      <P>Las dos primeras son de <A href={LIMPIEZA}>Limpieza.ai</A> y las dos últimas, de <A href={HABITISSIMO}>una empresa en Habitissimo</A>. Leídas el 30 de octubre de 2026.</P>
+      <P>Ojo: son precios de limpieza normal. Nadie publica lo que cuesta dejar una finca después de una boda, y no vamos a inventarlo. Es más trabajo que una oficina, eso seguro.</P>
+      <FotoGrande foto={foto('limpieza-3', 'Un fregadero de acero con una sartén quemada, cazos y botes sucios', '50% 55%')} pie="La cocina se olvida siempre. Pregunta si el catering se lleva lo suyo sucio o te lo deja aquí." />
+      <H2 id="cuando">Antes, durante y después</H2>
+      <Lista color={C} filas={[
+        { que: 'Antes', como: 'Si el sitio lleva semanas cerrado. Los baños y los cristales, sobre todo.' },
+        { que: 'Durante', como: 'Una persona que mire los baños y recoja vasos. En una cena de dos horas sobra. En una boda larga se nota a las dos de la mañana.' },
+        { que: 'Después', como: 'Lo que casi todo el mundo pide. Basura, suelos, baños y cocina.' },
+      ]} />
+      <H2 id="datos">Qué decir para que te den precio</H2>
+      <P>Con esto te contestan con un número a la primera:</P>
+      <Lista color={C} filas={[
+        { que: 'Dónde', como: 'Y si hay ascensor. Bajar treinta bolsas por la escalera también se cobra.' },
+        { que: 'Cuánto', como: 'Metros a ojo y cuántos vais a ser.' },
+        { que: 'Cuándo', como: 'A qué hora acaba y desde qué hora se puede entrar. Y hasta cuándo.' },
+        { que: 'Qué', como: 'Salón, cocina, baños, terraza. Y si vais a tirar confeti, dilo.' },
+      ]} />
+    </GuiaRevista>
   );
 }

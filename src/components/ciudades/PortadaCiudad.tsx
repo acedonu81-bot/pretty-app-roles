@@ -65,7 +65,8 @@ const CSS = `
 const titular = { fontFamily: 'Syne, Inter, sans-serif' };
 const OLA = 'M0 40 C 150 0, 300 80, 450 40 S 750 0, 900 40 S 1050 80, 1200 40 C 1350 0, 1500 80, 1650 40 S 1950 0, 2100 40 S 2250 80, 2400 40 V80 H0Z';
 
-export function PortadaCiudad({ slug, oficio, titulo }: { slug: string; oficio: string; titulo: string }) {
+/** Sin ciudad (páginas por celebración) sale la foto del oficio y el lema de la celebración. */
+export function PortadaCiudad({ slug, oficio, titulo, lema }: { slug: string; oficio: string; titulo: string; lema?: string }) {
   const t = temaOficio(oficio);
   const f = fotoCiudad(slug) ?? foto(...t.fotos[0]);
   return (
@@ -74,7 +75,7 @@ export function PortadaCiudad({ slug, oficio, titulo }: { slug: string; oficio: 
       <img src={f.src} alt={f.alt} className="pc-foto absolute inset-0 w-full h-full object-cover" style={{ objectPosition: f.pos }} />
       <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(20,10,0,.05) 25%, rgba(20,10,0,.76) 100%)' }} />
       <div className="absolute inset-x-0 bottom-14 sm:bottom-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p className="inline-block text-sm sm:text-base font-black px-3 py-1 rounded-full mb-3 -rotate-2" style={{ background: '#FFD84D', color: '#161412' }}>{t.lema}</p>
+        <p className="inline-block text-sm sm:text-base font-black px-3 py-1 rounded-full mb-3 -rotate-2" style={{ background: '#FFD84D', color: '#161412' }}>{lema ?? t.lema}</p>
         <h1 className="text-3xl sm:text-6xl font-black tracking-tight leading-[1.05] max-w-4xl" style={{ ...titular, color: '#fff', textShadow: '0 2px 18px rgba(20,10,0,.6)' }}>{titulo}</h1>
       </div>
       <p className="absolute right-3 bottom-10 text-[10px]" style={{ color: '#fff' }}><Firma c={f.credito} /></p>
