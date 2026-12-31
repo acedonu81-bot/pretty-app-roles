@@ -8,6 +8,7 @@ import {
   BookOpen, ArrowRight,
 } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
+import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 
 /* ─── Types ───────────────────────────────────────────────────────────────── */
 
@@ -28,7 +29,6 @@ interface ServiceDef {
 
 interface CartItem { id: string; quantity: number; hours: number; persons: number; }
 
-interface LeadForm { name: string; email: string; phone: string; notes: string; }
 
 /* ─── City multipliers ────────────────────────────────────────────────────── */
 
@@ -263,6 +263,14 @@ function Counter({ label, value, min = 1, onInc, onDec }: { label: string; value
 
 const LS_KEY = 'xpeak_boda_v2';
 
+/** Servicio de la calculadora -> lo que admite el formulario. Los demás (flores, maquillaje…) no se reparten desde él. */
+const SERVICIO_FORM: Record<string, string> = {
+  dj: 'DJ', discomovil: 'Disco móvil', catering: 'Catering', fotografo: 'Fotógrafo / vídeo', videografo: 'Fotógrafo / vídeo',
+  camareros: 'Camareros', musica: 'Música en directo', saxo: 'Música en directo',
+};
+/** Solo las ciudades sueltas: «Sevilla / Andalucía» no dice dónde es la boda. */
+const CIUDAD_FORM: Record<string, string> = { madrid: 'Madrid', barcelona: 'Barcelona' };
+
 /* ─── Component ──────────────────────────────────────────────────────────── */
 
 export default function PresupuestoBoda() {
@@ -281,9 +289,8 @@ export default function PresupuestoBoda() {
   const [activeTab, setActiveTab] = useState<'calc' | 'checklist' | 'propinas'>('calc');
   const [saved, setSaved] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [leadSent, setLeadSent] = useState(false);
-  const [lead, setLead] = useState<LeadForm>({ name: '', email: '', phone: '', notes: '' });
-  const [sendingLead, setSendingLead] = useState(false);
+  // Servicio que se está pidiendo ('' = que lo elija en el formulario); null = cerrado.
+  const [pedir, setPedir] = useState<string | null>(null);
 
   /* ── Load from localStorage + URL params ── */
   useEffect(() => {
@@ -382,13 +389,10 @@ export default function PresupuestoBoda() {
     navigator.clipboard.writeText(`${window.location.origin}/presupuesto-boda?${params}`).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2500); });
   }
 
-  async function handleLeadSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setSendingLead(true);
-    await new Promise(r => setTimeout(r, 800));
-    setSendingLead(false);
-    setLeadSent(true);
-  }
+  const serviciosPedibles = [...new Set(cart.map(c => SERVICIO_FORM[c.id]).filter(Boolean))];
+  const mesBoda = /^\d{4}-\d{2}$/.test(weddingDate)
+    ? new Date(`${weddingDate}-01T12:00:00`).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }) : '';
+  const notaBoda = `Boda de unos ${guests} invitados${mesBoda ? `, en ${mesBoda}` : ''}.`;
 
   const FAQS = [
     { q: '¿Con cuánta antelación hay que contratar el fotógrafo?', a: 'El fotógrafo es el proveedor que más rápido se reserva. Los buenos fotógrafos de boda en España se agotan entre 9 y 12 meses antes, especialmente para temporada alta (mayo-octubre).' },
@@ -396,7 +400,7 @@ export default function PresupuestoBoda() {
     { q: '¿Cuánto cuesta una boda media en España 2027?', a: 'Entre 20.000€ y 30.000€ para 100-130 invitados. El catering representa el 40-45% del total. En Madrid y Barcelona el coste es un 20-30% superior.' },
     { q: '¿Necesito un wedding planner?', a: 'Lo que recomiendan los expertos es contratar al menos una coordinadora del día (desde 350€). El wedding planner completo (1.500-6.000€) es ideal si no tienes tiempo.' },
     { q: '¿Los precios cambian según la ciudad?', a: 'Sí. Madrid y Barcelona son un 20-30% más caros que la media nacional. Ibiza hasta un 35% más. El interior de Castilla, Galicia y Canarias son un 10-15% más económicos. Usa el selector de ciudad en la calculadora.' },
-    { q: '¿Qué es el Flash Booking de XPEAK?', a: 'Sistema de contratación urgente: publicas tu necesidad y avisamos al momento a los profesionales de tu zona. Ideal para sustituciones de última hora.' },
+    { q: '¿Cómo pido presupuesto en XPEAK?', a: 'Eliges el servicio, pones la fecha y la ciudad, y avisamos a los profesionales de tu zona. Es gratis y sin registro. Te contestan los que están libres.' },
   ];
 
   const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
@@ -704,10 +708,10 @@ export default function PresupuestoBoda() {
                     <p className="text-xs mt-2" style={{ color: '#6b7280' }}>Tu ahorro estimado: <strong style={{ color: '#059669' }}>{fmt(ahorro)}</strong></p>
                   </div>
 
-                  <a href="/auth?mode=register&role=empresario" className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-black text-sm" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-                    <Zap size={14} /> Contratar estos servicios
+                  <a href="#pedir" className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-black text-sm" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+                    <Zap size={14} /> Pedir estos servicios
                   </a>
-                  <p className="text-xs text-center" style={{ color: '#9ca3af' }}>Flash Booking · Contratos PDF</p>
+                  <p className="text-xs text-center" style={{ color: '#9ca3af' }}>Gratis y sin registro</p>
                 </>
               )}
 
@@ -815,46 +819,21 @@ export default function PresupuestoBoda() {
           </div>
         )}
 
-        {/* ── Lead form ── */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-12">
+        {/* ── Pedir de verdad (31 dic 2026): el formulario que había aquí decía «enviada» y no mandaba nada ── */}
+        <section id="pedir" className="max-w-3xl mx-auto px-4 sm:px-6 pb-12 scroll-mt-4">
           <div className="rounded-2xl p-6 sm:p-8" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.18)' }}>
-            {leadSent ? (
-              <div className="text-center py-6">
-                <CheckCircle size={40} style={{ color: '#8B6A00', marginBottom: 12 }} />
-                <p className="text-xl font-black mb-2" style={{ color: '#8B6A00' }}>Solicitud enviada</p>
-                <p className="text-sm" style={{ color: '#4b5563' }}>Los profesionales disponibles te contactarán en menos de 24h. También puedes buscarlos tú directamente en el directorio.</p>
-                <a href="/bodas" className="inline-flex items-center gap-2 mt-4 px-6 py-2.5 rounded-xl text-sm font-black" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver directorio de bodas</a>
-              </div>
-            ) : (
-              <>
-                <div className="flex items-start gap-3 mb-5">
-                  <Send size={20} style={{ color: '#8B6A00', flexShrink: 0, marginTop: 2 }} />
-                  <div>
-                    <p className="text-lg font-black" style={{ lineHeight: 1.2 }}>¿Quieres que los profesionales te contacten?</p>
-                    <p className="text-sm mt-1" style={{ color: '#4b5563' }}>
-                      Compartimos tu presupuesto de <strong style={{ color: '#8B6A00' }}>{fmt(totalMin)}</strong> con los profesionales disponibles en tu zona. Recibes respuestas en menos de 24h.
-                    </p>
-                  </div>
-                </div>
-                <form onSubmit={handleLeadSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <input required placeholder="Tu nombre" value={lead.name} onChange={e => setLead(p => ({ ...p, name: e.target.value }))}
-                    className="nightlife-input col-span-1" style={{ colorScheme: 'dark' }} />
-                  <input required type="email" placeholder="Email" value={lead.email} onChange={e => setLead(p => ({ ...p, email: e.target.value }))}
-                    className="nightlife-input col-span-1" style={{ colorScheme: 'dark' }} />
-                  <input type="tel" placeholder="Teléfono (opcional)" value={lead.phone} onChange={e => setLead(p => ({ ...p, phone: e.target.value }))}
-                    className="nightlife-input col-span-1" style={{ colorScheme: 'dark' }} />
-                  <input placeholder={`Fecha: ${weddingDate || 'por definir'}`} readOnly
-                    className="nightlife-input col-span-1" style={{ colorScheme: 'dark', cursor: 'default', opacity: 0.6 }} />
-                  <textarea placeholder="Notas adicionales (zona, estilo de boda, dudas...)" value={lead.notes} onChange={e => setLead(p => ({ ...p, notes: e.target.value }))}
-                    className="nightlife-input sm:col-span-2 resize-none" rows={3} style={{ colorScheme: 'dark' }} />
-                  <button type="submit" disabled={sendingLead} className="sm:col-span-2 py-3.5 rounded-xl font-black text-sm flex items-center justify-center gap-2"
-                    style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000', opacity: sendingLead ? 0.7 : 1 }}>
-                    {sendingLead ? 'Enviando…' : <><Send size={15} /> Enviar solicitud</>}
-                  </button>
-                  <p className="text-xs text-center sm:col-span-2" style={{ color: '#9ca3af' }}>Sin registro previo · Respuesta en &lt;24h</p>
-                </form>
-              </>
-            )}
+            <h2 className="text-lg font-black" style={{ lineHeight: 1.2 }}>Pide presupuesto a los profesionales</h2>
+            <p className="text-sm mt-1 mb-5" style={{ color: '#4b5563' }}>
+              Se pide servicio a servicio, gratis y sin registro. Te contestan los que están libres ese día.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {(serviciosPedibles.length ? serviciosPedibles : ['']).map(s => (
+                <button key={s} type="button" onClick={() => setPedir(s)} className="flex items-center justify-between gap-2 px-5 py-3.5 rounded-xl font-black text-sm text-left"
+                  style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+                  {s ? `Pedir ${s === 'DJ' ? s : s.toLowerCase()}` : 'Pedir presupuesto'} <Send size={15} />
+                </button>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -917,12 +896,12 @@ export default function PresupuestoBoda() {
           <div className="rounded-2xl p-7 sm:p-10 text-center" style={{ background: 'rgba(212,175,55,0.05)', border: '1px solid rgba(212,175,55,0.15)' }}>
             <h2 className="text-xl sm:text-2xl font-black mb-3" style={{ lineHeight: 1.15, paddingBottom: '0.1em', overflow: 'visible' }}>¿Lista para contratar?</h2>
             <p className="text-sm mb-6" style={{ color: '#374151' }}>
-              XPEAK conecta novios con los mejores profesionales de boda en España. Contrato digital opcional y Flash Booking para urgencias.
+              XPEAK conecta novios con los mejores profesionales de boda en España. Pides gratis y sin registro.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <a href="/auth?mode=register&role=empresario" className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-black text-sm" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-                <Zap size={15} /> Publicar oferta
-              </a>
+              <button type="button" onClick={() => setPedir('')} className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-black text-sm" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+                <Zap size={15} /> Pedir presupuesto
+              </button>
               <a href="/bodas" className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-black text-sm" style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)', color: '#111' }}>
                 Ver todos los servicios
               </a>
@@ -932,6 +911,10 @@ export default function PresupuestoBoda() {
 
         <FooterPublic />
       </div>
+      {pedir !== null && (
+        <ParticularRequestModal onClose={() => setPedir(null)}
+          inicial={{ service: pedir || undefined, eventType: 'Boda', location: CIUDAD_FORM[cityKey], mensaje: notaBoda }} />
+      )}
     </>
   );
 }
