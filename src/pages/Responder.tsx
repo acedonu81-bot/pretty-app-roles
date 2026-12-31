@@ -84,7 +84,7 @@ export default function Responder() {
               ) : resuelto === 'error' ? (
                 <>
                   <h1 className="text-xl font-black mb-3">No se ha podido cancelar</h1>
-                  <p className="text-sm" style={{ color: '#374151' }}>Escríbenos a info@xpeak.site y la cancelamos nosotros.</p>
+                  <p className="text-sm" style={{ color: '#374151' }}>Escríbenos a info@xpeak.es y la cancelamos nosotros.</p>
                 </>
               ) : (
                 <>

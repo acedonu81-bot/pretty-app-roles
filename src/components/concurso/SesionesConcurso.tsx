@@ -389,7 +389,7 @@ export default function SesionesConcurso({ volverA }: { volverA: string }) {
           <p className="text-sm mt-4" style={{ color: HZ.inkSoft, fontFamily: HZ.body, fontWeight: 600 }}>
             {propia.estado === 'pendiente'
               ? 'Solo la ves tú. En cuanto la revisemos sale aquí para todos y te avisamos por email para que la compartas.'
-              : 'No cumple las bases. Escríbenos a info@xpeak.site y te contamos qué falta.'}
+              : 'No cumple las bases. Escríbenos a info@xpeak.es y te contamos qué falta.'}
           </p>
           <CambiarSesion url={propia.soundcloud_url} onCambiada={cargar} />
         </div>

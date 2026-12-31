@@ -33,7 +33,7 @@ export default function EliminarCuenta() {
 
             <section>
               <h2 className="text-xl font-bold mb-3" style={{ color: '#8B6A00' }}>Opción 2: Por email</h2>
-              <p className="text-neutral-700 mb-3">Envía un email a <a href="mailto:info@xpeak.site" className="underline" style={{ color: '#8B6A00' }}>info@xpeak.site</a> con el asunto <strong>"Solicitud eliminación de cuenta"</strong> e indica:</p>
+              <p className="text-neutral-700 mb-3">Envía un email a <a href="mailto:info@xpeak.es" className="underline" style={{ color: '#8B6A00' }}>info@xpeak.es</a> con el asunto <strong>"Solicitud eliminación de cuenta"</strong> e indica:</p>
               <ul className="list-disc list-inside space-y-1 text-neutral-700">
                 <li>El email con el que estás registrado en XPEAK</li>
                 <li>Si quieres eliminar solo algunos datos o la cuenta completa</li>
@@ -60,7 +60,7 @@ export default function EliminarCuenta() {
 
           <div className="mt-12 p-4 rounded-xl border border-black/10 text-sm text-neutral-600">
             Para cualquier consulta sobre privacidad o protección de datos, contacta con nosotros en{' '}
-            <a href="mailto:info@xpeak.site" style={{ color: '#8B6A00' }}>info@xpeak.site</a>
+            <a href="mailto:info@xpeak.es" style={{ color: '#8B6A00' }}>info@xpeak.es</a>
           </div>
         </div>
         <FooterPublic />

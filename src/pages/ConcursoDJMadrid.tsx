@@ -183,7 +183,7 @@ function Inscripcion() {
     const textos = {
       pendiente: { t: 'Estás dentro: revisando tu sesión', d: 'Comprobamos que la sesión es tuya y cumple las bases. En cuanto la aceptemos aparecerá en la lista de participantes y te avisaremos por email para que la compartas.' },
       aceptada: { t: 'Tu sesión ya está publicada', d: 'Ya sale en la lista de participantes. Compártela con tu gente: las 3 sesiones con más me gusta hasta el 2 de noviembre pasan a la final.' },
-      rechazada: { t: 'Tu sesión no cumple las bases', d: 'Escríbenos a info@xpeak.site y te contamos qué falta.' },
+      rechazada: { t: 'Tu sesión no cumple las bases', d: 'Escríbenos a info@xpeak.es y te contamos qué falta.' },
     }[inscrito];
     return (
       <div className={caja} style={cajaStyle}>
@@ -482,7 +482,7 @@ export default function ConcursoDJMadrid() {
           <section id="bases" className="rounded-2xl p-6 sm:p-8 border scroll-mt-6" style={{ borderColor: '#eee', background: '#F9F8F6' }}>
             <h2 className="text-xl font-black mb-4">Bases del concurso</h2>
             <ol className="list-decimal pl-5 space-y-2 text-sm leading-relaxed" style={{ color: '#333' }}>
-              <li><strong>Organiza:</strong> XPEAK (xpeak.es). Contacto: info@xpeak.site.</li>
+              <li><strong>Organiza:</strong> XPEAK (xpeak.es). Contacto: info@xpeak.es.</li>
               <li><strong>Participantes:</strong> personas mayores de 18 años, residentes en la Comunidad de Madrid, con perfil de DJ en XPEAK completo (foto, bio y ciudad de la Comunidad de Madrid). Participar es gratis y no exige compra ni pago de ningún tipo.</li>
               <li><strong>Residencia:</strong> antes de entregar el premio, XPEAK pedirá al ganador un documento que acredite que reside en la Comunidad de Madrid (DNI o certificado de empadronamiento) y una dirección de envío en la Comunidad de Madrid. Si no lo acredita en 15 días, el premio pasa al siguiente clasificado.</li>
               <li><strong>Plazo:</strong> inscripciones y votos desde el 13 de octubre de 2026 a las 00:00 hasta el 2 de noviembre de 2026 a las 23:59 (hora de Madrid).</li>
@@ -496,9 +496,9 @@ export default function ConcursoDJMadrid() {
               <li><strong>Foto con el premio:</strong> al aceptar el premio, el ganador se compromete a publicar en su Instagram, en los 15 días siguientes a recibir los cascos, una foto o vídeo con ellos mencionando o etiquetando a @xpeaksite. XPEAK podrá compartir esa publicación.</li>
               <li><strong>Música y derechos:</strong> cada participante es responsable de que su sesión esté publicada legalmente en SoundCloud. XPEAK solo incrusta el reproductor oficial de SoundCloud y no descarga ni redistribuye la música. Si una sesión deja de estar disponible en SoundCloud (por retirada de la plataforma, por un reclamo de derechos o porque su autor la borra o la hace privada), XPEAK la retirará del concurso y el participante podrá sustituirla por otra que cumpla estas bases mientras el plazo siga abierto.</li>
               <li><strong>Instagram:</strong> este concurso no está patrocinado, avalado ni administrado por Instagram ni por Meta, ni asociado a ellos de ningún modo. Los participantes eximen a Instagram y a Meta de toda responsabilidad y sus datos los recibe XPEAK, no Instagram.</li>
-              <li><strong>SoundCloud:</strong> este concurso no está patrocinado, avalado ni administrado por SoundCloud. El organizador y único responsable es XPEAK, y cualquier consulta sobre el concurso se dirige a info@xpeak.site, no a SoundCloud.</li>
-              <li><strong>Difusión:</strong> al inscribirse, el participante autoriza a XPEAK a mostrar su nombre de DJ, su foto de perfil y su sesión (mediante el reproductor de SoundCloud) en esta página y en las publicaciones de XPEAK sobre el concurso, mientras dure el concurso y su difusión posterior. Puede retirar esa autorización escribiendo a info@xpeak.site, lo que supone salir del concurso.</li>
-              <li><strong>Datos personales:</strong> los datos se usan solo para gestionar el concurso, según la <a href="/privacidad" className="underline">política de privacidad</a> de XPEAK. Puedes pedir que se borre tu inscripción escribiendo a info@xpeak.site.</li>
+              <li><strong>SoundCloud:</strong> este concurso no está patrocinado, avalado ni administrado por SoundCloud. El organizador y único responsable es XPEAK, y cualquier consulta sobre el concurso se dirige a info@xpeak.es, no a SoundCloud.</li>
+              <li><strong>Difusión:</strong> al inscribirse, el participante autoriza a XPEAK a mostrar su nombre de DJ, su foto de perfil y su sesión (mediante el reproductor de SoundCloud) en esta página y en las publicaciones de XPEAK sobre el concurso, mientras dure el concurso y su difusión posterior. Puede retirar esa autorización escribiendo a info@xpeak.es, lo que supone salir del concurso.</li>
+              <li><strong>Datos personales:</strong> los datos se usan solo para gestionar el concurso, según la <a href="/privacidad" className="underline">política de privacidad</a> de XPEAK. Puedes pedir que se borre tu inscripción escribiendo a info@xpeak.es.</li>
               <li><strong>Juego limpio:</strong> XPEAK puede anular cualquier participación fraudulenta o que incumpla estas bases.</li>
             </ol>
             <p className="text-xs mt-4" style={{ color: '#666' }}>Bases actualizadas el 13 de octubre de 2026: se detalla qué pasa si una sesión deja de estar disponible en SoundCloud, la autorización de difusión y que SoundCloud no patrocina el concurso.</p>

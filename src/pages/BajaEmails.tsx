@@ -54,7 +54,7 @@ export default function BajaEmails() {
               </p>
               <p className="text-xs" style={{ color: '#6b7280' }}>
                 ¿Fue un error? Escríbenos a{' '}
-                <a href="mailto:info@xpeak.site" style={{ color: '#8B6A00' }}>info@xpeak.site</a>
+                <a href="mailto:info@xpeak.es" style={{ color: '#8B6A00' }}>info@xpeak.es</a>
               </p>
             </div>
           ) : !token ? (
@@ -65,7 +65,7 @@ export default function BajaEmails() {
               </p>
               <p className="text-xs" style={{ color: '#6b7280' }}>
                 ¿No lo encuentras? Escríbenos a{' '}
-                <a href="mailto:info@xpeak.site" style={{ color: '#8B6A00' }}>info@xpeak.site</a>
+                <a href="mailto:info@xpeak.es" style={{ color: '#8B6A00' }}>info@xpeak.es</a>
               </p>
             </div>
           ) : (
@@ -101,7 +101,7 @@ export default function BajaEmails() {
               {status === 'error' && (
                 <p className="text-sm mt-4 font-bold" style={{ color: '#b91c1c' }}>
                   Algo ha ido mal. Escríbenos a{' '}
-                  <a href="mailto:info@xpeak.site" style={{ color: '#8B6A00' }}>info@xpeak.site</a>
+                  <a href="mailto:info@xpeak.es" style={{ color: '#8B6A00' }}>info@xpeak.es</a>
                 </p>
               )}
               <p className="text-sm mt-6" style={{ color: '#374151' }}>

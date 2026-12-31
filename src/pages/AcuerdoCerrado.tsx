@@ -151,7 +151,7 @@ export default function AcuerdoCerrado() {
           {estado === 'error' && (
             <div>
               <h1 className="text-xl font-black mb-2" style={titulo}>El enlace no es válido</h1>
-              <p className="text-sm" style={{ color: '#374151' }}>Puede que haya caducado. Si crees que es un error, escríbenos a info@xpeak.site.</p>
+              <p className="text-sm" style={{ color: '#374151' }}>Puede que haya caducado. Si crees que es un error, escríbenos a info@xpeak.es.</p>
             </div>
           )}
         </div>

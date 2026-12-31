@@ -18,7 +18,7 @@ export default function CondicionesInvitaciones() {
       <main className="box legal">
         <h1>Condiciones de las invitaciones</h1>
         <h2>Quién la ofrece</h2>
-        <p>Daniel Acedo Núñez, NIF 53022503M. Contacto: info@xpeak.site. Más datos en el <Link to="/aviso-legal">Aviso legal</Link>.</p>
+        <p>Daniel Acedo Núñez, NIF 53022503M. Contacto: info@xpeak.es. Más datos en el <Link to="/aviso-legal">Aviso legal</Link>.</p>
         <h2>Qué incluye</h2>
         <p>Una invitación digital para un evento: su página, las confirmaciones de los invitados y un panel para ver la lista, cambiar los datos o desactivarla. Admite hasta 1.000 respuestas.</p>
         <h2>Precio</h2>
@@ -27,7 +27,7 @@ export default function CondicionesInvitaciones() {
         <p>Desde que la creas hasta la fiesta. La invitación y la lista de invitados se borran 30 días después de la fecha del evento. Avisamos por correo 14 y 3 días antes.</p>
         {seCobra() && <><h2>Devoluciones</h2>
         <p>Tienes 14 días para desistir de una compra a distancia. Al pagar pides que la invitación se active en ese momento y aceptas que, una vez activada, pierdes ese derecho.</p>
-        <p>Si la invitación no funciona por un fallo nuestro, escríbenos a info@xpeak.site: lo arreglamos o te devolvemos el dinero.</p></>}
+        <p>Si la invitación no funciona por un fallo nuestro, escríbenos a info@xpeak.es: lo arreglamos o te devolvemos el dinero.</p></>}
         <h2>Los datos de tus invitados</h2>
         <p>Guardamos el nombre, si viene y cuántos acompañantes trae cada invitado. Solo los ves tú, desde tu panel. No los usamos para publicidad ni les escribimos. Cualquiera que tenga el enlace puede abrir la invitación y ver el lugar y la hora, así que mándalo solo a quien quieras invitar.</p>
         <p>Si la fiesta es de un menor, pon solo su nombre de pila. Más información en la <Link to="/privacidad">política de privacidad</Link>.</p>

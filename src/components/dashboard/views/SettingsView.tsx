@@ -256,9 +256,9 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
     if (error) {
       const m = error.message || '';
       setErrorEmail(
-        /already|registered|exists/i.test(m) ? 'Ese email ya está en uso en otra cuenta de XPEAK. Escríbenos a info@xpeak.site y lo resolvemos.'
+        /already|registered|exists/i.test(m) ? 'Ese email ya está en uso en otra cuenta de XPEAK. Escríbenos a info@xpeak.es y lo resolvemos.'
         : /rate|seconds|security purposes/i.test(m) ? 'Has pedido el cambio hace muy poco. Espera un minuto y vuelve a intentarlo.'
-        : 'No se ha podido enviar el correo de confirmación. Inténtalo de nuevo en unos minutos o escríbenos a info@xpeak.site.'
+        : 'No se ha podido enviar el correo de confirmación. Inténtalo de nuevo en unos minutos o escríbenos a info@xpeak.es.'
       );
       return;
     }
@@ -336,7 +336,7 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
       await profile.refresh();
       if (errPush || errPrefs || errPerfil) {
         console.error('[SettingsView] baja de todo:', errPush, errPrefs, errPerfil);
-        toast.error('No se ha podido completar del todo. Vuelve a pulsar el botón o escríbenos a info@xpeak.site.');
+        toast.error('No se ha podido completar del todo. Vuelve a pulsar el botón o escríbenos a info@xpeak.es.');
       } else {
         toast.success('Hecho. Ya no te enviaremos ningún aviso ni email.');
       }
