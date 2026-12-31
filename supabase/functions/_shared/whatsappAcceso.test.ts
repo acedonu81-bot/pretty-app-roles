@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { leerAcceso } from './accesoParticular';
+import { firmarAcceso, firmarRespuesta, leerAcceso, leerRespuesta } from './accesoParticular';
 import { enviarWhatsApp } from './whatsapp';
 
 // 30 dic 2026: el WhatsApp de cada mensaje llevaba al cliente sin contraseña a la pantalla de entrar.
@@ -55,5 +55,19 @@ describe('enlace del WhatsApp de mensajes', () => {
     ['no se puede mirar la cuenta', { rol: 'pending', particular: 'true', authFalla: true }],
   ])('%s: enlace normal, sin acceso', async (_n, o) => {
     expect(await boton(o)).toBe('dashboard?view=messages');
+  });
+});
+
+describe('cuánto duran los enlaces del cliente', () => {
+  const U = '11111111-1111-4111-8111-111111111111', DIA = 86_400_000;
+  afterEach(() => { vi.useRealTimers(); });
+  it('el que abre el chat, 30 días; el de responder, 7', async () => {
+    vi.stubGlobal('Deno', { env: { get: (k: string) => (k === 'SUPABASE_SERVICE_ROLE_KEY' ? 'clave-de-prueba' : undefined) } });
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.parse('2027-01-01T10:00:00Z') });
+    const acceso = new URL((await firmarAcceso(U, '/dashboard?view=messages'))!).searchParams.get('t')!, resp = (await firmarRespuesta(U, U))!;
+    vi.setSystemTime(Date.now() + 6 * DIA); expect(await leerRespuesta(resp)).not.toBeNull();
+    vi.setSystemTime(Date.now() + 2 * DIA); expect(await leerRespuesta(resp)).toBeNull(); expect(await leerAcceso(acceso)).not.toBeNull();
+    vi.setSystemTime(Date.now() + 21 * DIA); expect(await leerAcceso(acceso)).not.toBeNull();
+    vi.setSystemTime(Date.now() + 2 * DIA); expect(await leerAcceso(acceso)).toBeNull();
   });
 });
