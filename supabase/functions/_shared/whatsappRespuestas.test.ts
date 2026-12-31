@@ -60,6 +60,11 @@ describe('recibirRespuesta', () => {
     expect(de(escrito, 'messages', 'insert')).toEqual([]);
     expect(correo.mock.calls[0][0].asunto).toBe('Ana ha contestado por WhatsApp');
   });
+  it('un nombre con saltos de línea no se cuela en el asunto', async () => {
+    const correo = vi.fn(async (_: Record<string, unknown>) => true);
+    await recibirRespuesta(base({ quien: null }).db, { ...r, nombre: 'Ana\r\nBcc: otro@x.es' }, correo);
+    expect(correo.mock.calls[0][0].asunto).toBe('Ana Bcc: otro@x.es ha contestado por WhatsApp');
+  });
   it('si falla uno vale el otro; si fallan los dos, que Meta la repita', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(await recibirRespuesta(base({ chatRoto: true }).db, r, async () => true)).toBe(true);

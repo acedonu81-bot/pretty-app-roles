@@ -31,7 +31,9 @@ export async function recibirRespuesta(
     const { data: perfil } = u
       ? await db.from('profiles').select('display_name').eq('user_id', u).order('is_primary', { ascending: false }).limit(1).maybeSingle()
       : { data: null };
-    const nombre = perfil?.display_name?.trim() || r.nombre || `+${r.telefono}`;
+    // Va en el asunto del correo: sin saltos de línea ni caracteres de control.
+    const limpio = (v?: string | null) => (v ?? '').replace(/[\u0000-\u001f\u007f<>]+/g, ' ').trim().slice(0, 80);
+    const nombre = limpio(perfil?.display_name) || limpio(r.nombre) || `+${r.telefono}`;
     const enviado = await correo({
       email: BUZON,
       asunto: `${nombre} ha contestado por WhatsApp`,
@@ -41,7 +43,7 @@ export async function recibirRespuesta(
         `Su teléfono: +${r.telefono}`,
         enChat
           ? 'Lo tienes también en el chat de XPEAK EVENTOS. Si le contestas ahí, le llega un aviso por WhatsApp. A este correo no contestes: no le llegaría.'
-          : 'No he podido dejarlo en el chat. Contéstale por teléfono o WhatsApp: si respondes a este correo, no le llega.',
+          : 'No está en el chat, porque ese número no es de una sola cuenta de XPEAK. Contéstale por teléfono o WhatsApp: si respondes a este correo, no le llega.',
       ],
       ...(enChat ? { action_url: 'https://xpeak.es/dashboard?view=messages', boton: 'Abrir el chat' } : {}),
     }).catch((e) => { console.error('[whatsapp-respuestas] correo:', e); return false; });
