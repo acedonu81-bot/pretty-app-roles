@@ -3883,7 +3883,7 @@ async function atender(req: Request): Promise<Response> {
       // De baja, pero es la respuesta a una solicitud que hizo después: esa sí le llega.
       // En un mensaje o una propuesta, el profesional es quien llama; nunca un dato del correo.
       const cual = optedOut ? queSolicitud(type, {
-        fecha: fechaSolicitud, modo: data?.modo,
+        fecha: fechaSolicitud, modo: data?.modo, servidor: isTrusted,
         profesional: callerId ?? (type === 'booking_status_update' ? data?.professional_user_id ?? null : null),
       }) : null;
       const { data: laEspera } = cual ? await optOutClient.rpc('correo_de_solicitud_permitida', { p_email: to, ...cual }) : { data: false };
