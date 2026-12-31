@@ -1,21 +1,31 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { vaAPedirDj } from './timbreDj';
+import { empiezaSolicitud, oficioPedido } from './timbreDj';
 
-const e = (path: string, detalle: string) => ({ path, detalle });
+describe('empiezaSolicitud', () => {
+  it.each([
+    'anuncio celebra=Cumpleaños',
+    'formulario abre servicio=ninguno ads=no',
+    'formulario abre servicio=DJ ads=si',
+    'formulario abre directa servicio=Camareros ads=no',
+    'formulario servicio elegido=Fotógrafo / vídeo ads=no',
+    'formulario campo=date ads=no',
+  ])('suena con cualquier oficio: %s', d => expect(empiezaSolicitud(d)).toBe(true));
+  it.each([
+    'permanencia sigue seg=3 scroll=0',
+    'anuncio visto carga=1.2 de=sin-datos',
+    'formulario abre incrustado servicio=ninguno ads=no',
+    'formulario cierra paso=1 ads=no',
+    null,
+  ])('no suena por entrar, hacer scroll o cerrar: %s', d => expect(empiezaSolicitud(d)).toBe(false));
+});
 
-describe('vaAPedirDj', () => {
-  it('suena al tocar «¿Qué celebras?» o al rellenar el formulario de DJ', () => {
-    expect(vaAPedirDj(e('/contratar-dj/madrid', 'anuncio celebra=Cumpleaños'))).toBe(true);
-    expect(vaAPedirDj(e('/contratar-dj/madrid', 'formulario campo=date ads=si'))).toBe(true);
-    expect(vaAPedirDj(e('/', 'formulario abre servicio=DJ ads=no'))).toBe(true);
-    expect(vaAPedirDj(e('/cumpleanos', 'formulario servicio elegido=DJ ads=no'))).toBe(true);
-  });
-  it('no suena por entrar, hacer scroll o pedir otra cosa', () => {
-    expect(vaAPedirDj(e('/contratar-dj/madrid', 'permanencia sigue seg=3 scroll=0'))).toBe(false);
-    expect(vaAPedirDj(e('/contratar-dj/madrid', 'anuncio visto carga=1.2 de=sin-datos'))).toBe(false);
-    expect(vaAPedirDj(e('/', 'formulario abre servicio=ninguno ads=no'))).toBe(false);
-    expect(vaAPedirDj(e('/cumpleanos', 'formulario campo=date ads=no'))).toBe(false);
+describe('oficioPedido', () => {
+  it('saca el oficio cuando se sabe', () => {
+    expect(oficioPedido('formulario servicio elegido=Fotógrafo / vídeo ads=no')).toBe('Fotógrafo / vídeo');
+    expect(oficioPedido('formulario abre directa servicio=Camareros ads=no')).toBe('Camareros');
+    expect(oficioPedido('formulario abre servicio=ninguno ads=no')).toBeNull();
+    expect(oficioPedido('formulario campo=date ads=no')).toBeNull();
   });
 });
 

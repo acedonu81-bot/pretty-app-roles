@@ -15,7 +15,7 @@ export default function InterruptorTimbreDj() {
         className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-black"
         style={{ background: activo ? '#D4AF37' : '#f5f4f0', color: '#111' }}>
         {activo ? <Bell size={14} /> : <BellOff size={14} />}
-        Sonido al pedir DJ: {activo ? 'activado' : 'apagado'}
+        Sonido al empezar una solicitud: {activo ? 'activado' : 'apagado'}
       </button>
       <button type="button" onClick={() => void sonarTimbre()} className="px-3 py-2 rounded-xl text-xs font-bold" style={{ color: '#7a6216' }}>Probar</button>
       <p className="text-xs w-full" style={{ color: '#555' }}>Suena en este dispositivo mientras tengas XPEAK abierto.</p>
