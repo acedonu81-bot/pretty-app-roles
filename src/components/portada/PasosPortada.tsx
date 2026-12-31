@@ -1,3 +1,4 @@
+import { BotonPedir } from './PedirPortada';
 import { CalendarDays, MessageCircle, Handshake, ArrowRight } from 'lucide-react';
 
 const PASOS = [
@@ -25,7 +26,7 @@ export const Pasos = ({ className = '' }: { className?: string }) => (
 );
 
 /** Los mismos pasos en franja propia: cuando se apaga el recuadro de Navidad (7 ene). */
-export const FranjaPasos = () => (
+export const FranjaPasos = ({ onPedir }: { onPedir: () => void }) => (
   <section aria-labelledby="pasos-portada" className="max-w-[1200px] mx-auto px-5 md:px-8 text-left">
     <div className="flex items-end justify-between gap-3 mb-2.5 md:mb-4">
       <h2 id="pasos-portada" className="text-[17px] whitespace-nowrap md:text-3xl font-black tracking-tight" style={{ color: '#fff', textShadow: '0 2px 14px rgba(0,0,0,0.6)' }}>
@@ -36,5 +37,6 @@ export const FranjaPasos = () => (
       </a>
     </div>
     <Pasos />
+    <div className="mt-5 md:mt-7 text-center"><BotonPedir onPedir={onPedir} /></div>
   </section>
 );

@@ -6,7 +6,9 @@ import { movemberActivo } from '@/lib/movember';
 import { dia25nActivo } from '@/lib/dia25n';
 import { navidadActiva, faseNavidad } from '@/lib/navidad';
 import { HeroNavidad, Estrella } from '@/components/navidad/Navidad';
+import { logEvent } from '@/lib/track';
 import { FranjaPasos } from '@/components/portada/PasosPortada';
+import { PedirTrasResenas, primeroQuienContrata } from '@/components/portada/PedirPortada';
 import { usePrecioReal } from '@/lib/precioReal';
 import { cobrosActivos } from '@/lib/pagos';
 import { ROLE_MAP } from '@/lib/rolesPorCategoria';
@@ -107,7 +109,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { Helmet } from 'react-helmet-async';
 import { motion, useInView, AnimatePresence, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import LandingMegaMenu from '@/components/LandingMegaMenu';
-import { Music, UtensilsCrossed, Users, Camera, Sparkles, X, ChevronLeft, ChevronRight, Building2, Scissors, Headphones, Zap, Star, CalendarDays, Search, Award, Globe, CheckCircle, Smartphone, Video, Heart, SlidersHorizontal, LayoutDashboard, PartyPopper } from 'lucide-react';
+import { Check, Music, UtensilsCrossed, Users, Camera, Sparkles, X, ChevronLeft, ChevronRight, Building2, Scissors, Headphones, Zap, Star, CalendarDays, Search, Award, Globe, CheckCircle, Smartphone, Video, Heart, SlidersHorizontal, LayoutDashboard, PartyPopper } from 'lucide-react';
 import xpeakLogo from '@/assets/xpeak-logo.png';
 import bentoMusica from '@/assets/bento-musica.jpg';
 import bentoGastro from '@/assets/bento-gastro.jpg';
@@ -422,12 +424,14 @@ const ROLE_DETAILS = [
 ];
 
 /* ── Landing ── */
+// Primero lo que pregunta quien contrata; después, lo del profesional (31 dic 2026).
 const FAQ_ITEMS = [
-  { q: '¿Necesito experiencia profesional para unirme?', a: 'No es imprescindible tener una trayectoria larga. XPEAK permite a profesionales emergentes crear su perfil y mostrar su trabajo; la información y el portfolio ayudan a los organizadores a valorar si encajan con su evento.' },
-  { q: '¿Cómo funciona el Flash Booking?', a: 'Un organizador publica una necesidad urgente con la fecha, el lugar y el presupuesto. Los profesionales que pueden atenderla reciben la oferta y pueden responder; después, el organizador revisa las candidaturas y elige con quién contactar.' },
-  { q: '¿Cómo contacto con profesionales para mi evento?', a: 'Crea una cuenta de organizador, busca por tipo de servicio y zona, compara la información de los perfiles y contacta directamente con los profesionales disponibles. Antes de reservar, confirma con ellos el precio, el alcance del servicio y las condiciones.' },
-  { q: '¿En qué ciudades puedo encontrar profesionales?', a: 'XPEAK publica profesionales de distintas ciudades de España, incluidas Madrid, Barcelona, Valencia, Sevilla, Málaga e Ibiza. La disponibilidad depende del servicio y de cada perfil; consulta la ficha y confirma la fecha directamente con el profesional.' },
+  { q: '¿Cuánto cuesta pedir presupuesto?', a: 'Nada. Buscar, pedir presupuesto y hablar con los profesionales es gratis para quien contrata, y no hace falta tarjeta. El precio del servicio lo acuerdas con el profesional y se lo pagas directamente a él.' },
+  { q: '¿Cómo contacto con profesionales para mi evento?', a: 'Pulsa «Pedir presupuesto» y cuenta la fecha, la ciudad y qué necesitas. No hace falta registrarse. Tu solicitud llega a los profesionales cercanos de ese servicio y te avisamos por correo, o por WhatsApp si dejas tu número, cuando te contesten. También puedes entrar en una ficha y escribir a ese profesional. Antes de reservar, confirma con él el precio, lo que incluye y las condiciones.', enlace: { href: '/como-funciona', texto: 'Ver cómo funciona' } },
   { q: '¿Qué significa que un perfil está verificado?', a: 'Antes de publicar un perfil, el equipo de XPEAK comprueba a mano que su Instagram es real, está activo y es de quien dice ser, que la ficha muestra trabajos reales en eventos y habla con el profesional por el chat de XPEAK. Los criterios completos están en xpeak.es/como-funciona. La verificación no sustituye a que el organizador confirme referencias, disponibilidad, precio y condiciones para su evento.', enlace: { href: '/como-funciona#verificacion', texto: 'Ver los criterios de verificación' } },
+  { q: '¿En qué ciudades puedo encontrar profesionales?', a: 'XPEAK publica profesionales de distintas ciudades de España, incluidas Madrid, Barcelona, Valencia, Sevilla, Málaga e Ibiza. La disponibilidad depende del servicio y de cada perfil; consulta la ficha y confirma la fecha directamente con el profesional.' },
+  { q: '¿Cómo funciona el Flash Booking?', a: 'Un organizador publica una necesidad urgente con la fecha, el lugar y el presupuesto. Los profesionales que pueden atenderla reciben la oferta y pueden responder; después, el organizador revisa las candidaturas y elige con quién contactar.' },
+  { q: '¿Necesito experiencia profesional para unirme?', a: 'No es imprescindible tener una trayectoria larga. XPEAK permite a profesionales emergentes crear su perfil y mostrar su trabajo; la información y el portfolio ayudan a los organizadores a valorar si encajan con su evento.' },
   { q: '¿Puedo cancelar mi suscripción?', a: 'Las condiciones dependen del plan contratado. Revisa el apartado «Plan» de tu perfil para consultar el ciclo de facturación, la fecha efectiva de cancelación y el acceso que conservarás; si necesitas ayuda, contacta con soporte antes de renovar.' },
 ];
 
@@ -570,6 +574,10 @@ const Landing = () => {
   const navidad = navidadActiva();
   const navigate = useNavigate();
   const [showParticular, setShowParticular] = useState(false);
+  const pedir = (sitio: 'navidad' | 'pasos' | 'resenas' | 'cierre') => {
+    void logEvent('cta_click', '/', `portada_pedir sitio=${sitio}`);
+    setShowParticular(true);
+  };
   const { user, loading: authLoading } = useAuth();
   const [demoOpen, setDemoOpen] = useState(false);
   const [cityValue, setCityValue] = useState('');
@@ -634,7 +642,7 @@ const Landing = () => {
   }, [user, authLoading, navigate]);
 
   useEffect(() => {
-    communityReviewsPromise.then(({ data }) => { if (data && data.length > 0) setCommunityReviews((data as { id: string; reviewer_name: string; reviewer_role: string; reviewer_avatar: string | null; comment: string; rating: number | null; event_type: string | null; event_date?: string | null }[])); });
+    communityReviewsPromise.then(({ data }) => { if (data && data.length > 0) setCommunityReviews(primeroQuienContrata(data as { id: string; reviewer_name: string; reviewer_role: string; reviewer_avatar: string | null; comment: string; rating: number | null; event_type: string | null; event_date?: string | null }[])); });
   }, []);
 
   useEffect(() => {
@@ -892,9 +900,9 @@ const Landing = () => {
         {heroDirecto && directoPortada && (
           <Suspense fallback={<HeroDirectoReserva />}><HeroDirecto directo={directoPortada} onPedir={() => setShowParticular(true)} /></Suspense>
         )}
-        {navidad && !concursoEnCurso && !heroDirecto && <HeroNavidad fase={faseNavidad()} onPedir={() => setShowParticular(true)} />}
+        {navidad && !concursoEnCurso && !heroDirecto && <HeroNavidad fase={faseNavidad()} onPedir={() => pedir('navidad')} />}
         {/* Cómo funciona: en Navidad va dentro del recuadro verde; al apagarse, en su franja. */}
-        {!navidad && !concursoEnCurso && <div className="-mx-5 md:-mx-8 mt-4 md:mt-6"><FranjaPasos /></div>}
+        {!navidad && !concursoEnCurso && <div className="-mx-5 md:-mx-8 mt-4 md:mt-6"><FranjaPasos onPedir={() => pedir('pasos')} /></div>}
         {/* Invitaciones (30 dic 2026): encima de los DJs, opción elegida por Daniel. Alto reservado para que nada salte. */}
         {invitacionesAnunciadas() && (
           <div className="-mx-5 md:-mx-8 mt-4 md:mt-6 min-h-[278px] md:min-h-[351px]">
@@ -942,7 +950,7 @@ const Landing = () => {
         </div>
         <FadeIn delay={0.25}>
           <div className="max-w-2xl mx-auto mb-3">
-            <p className="text-center text-sm font-black uppercase tracking-[0.15em] mb-4" style={{ color: '#D4AF37', textShadow: '0 0 10px rgba(212,175,55,0.4)' }}>
+            <p className="text-center text-sm font-black uppercase tracking-[0.15em] mb-4" style={{ color: '#fff', textShadow: '0 1px 3px rgba(0,0,0,0.75), 0 0 14px rgba(0,0,0,0.6)' }}>
               ¿Qué quieres hacer?
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1061,13 +1069,13 @@ const Landing = () => {
             </form>
           </div>
 
-          <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 mt-5">
+          <div className="flex flex-wrap justify-center items-center gap-2 mt-5">
             {[
-              '✓ Verificados cada semana',
-              '✓ Contacto directo',
-              '✓ Sin tarjeta',
+              'Perfiles revisados',
+              'Contacto directo',
+              'Sin tarjeta',
             ].map(t => (
-              <span key={t} className="text-xs font-bold" style={{ color: 'rgba(255,255,255,0.85)' }}>{t}</span>
+              <span key={t} className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: 'rgba(255,255,255,0.92)', color: '#333' }}><Check size={13} aria-hidden="true" style={{ color: '#8B6A00' }} />{t}</span>
             ))}
           </div>
         </FadeIn>
@@ -1219,7 +1227,7 @@ const Landing = () => {
           <LateralesResenas />
           <div className="relative max-w-[1200px] mx-auto px-6 md:px-8">
           <FadeIn className="text-center mb-10">
-            <p className="text-[0.75rem] font-bold uppercase tracking-[0.25em] mb-4" style={{ color: '#8b5cf6' }}>Lo que dicen los profesionales</p>
+            <p className="text-[0.75rem] font-bold uppercase tracking-[0.25em] mb-4" style={{ color: '#8b5cf6' }}>Reseñas de trabajos reales</p>
             <h2 className="text-3xl md:text-4xl font-black tracking-tight font-display" style={{ color: '#111' }}>
               La comunidad <span className="text-gradient">habla</span>
             </h2>
@@ -1305,6 +1313,8 @@ const Landing = () => {
       )}
 
 
+      <PedirTrasResenas onPedir={() => pedir('resenas')} />
+
       {/* ─ Novedades de la comunidad (tablón público; no pinta nada si no hay) ─ */}
       <Suspense fallback={null}><NovedadesFranja /></Suspense>
 
@@ -1362,10 +1372,10 @@ const Landing = () => {
         </p>
       )}
 
-      {/* ─ Planes (solo con cobros activos, igual que /precios), preguntas y cierre ─ */}
-      {cobrosActivos() && <PlanesPortada ir={navigate} />}
+      {/* ─ Preguntas, planes (solo con cobros activos, igual que /precios) y cierre: lo del cliente, antes ─ */}
       <PreguntasPortada preguntas={FAQ_ITEMS} />
-      <CierrePortada ir={navigate} />
+      {cobrosActivos() && <PlanesPortada ir={navigate} />}
+      <CierrePortada ir={navigate} onPedir={() => pedir('cierre')} />
 
       </main>
       <LegalFooter />

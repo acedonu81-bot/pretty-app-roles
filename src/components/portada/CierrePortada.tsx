@@ -2,7 +2,7 @@
 // La columna va centrada y a los lados flotan ventajas reales de los planes y fotos, para que
 // en escritorio no queden los laterales vacíos. Por debajo de 1280 px no caben y no se pintan.
 import type { ReactNode } from 'react';
-import { BadgeCheck, BarChart3, Building2, Crown, Headphones, MessageCircle, Star } from 'lucide-react';
+import { BadgeCheck, BarChart3, Crown, Headphones, MessageCircle, PartyPopper, Star } from 'lucide-react';
 import MesDePrueba from '@/components/MesDePrueba';
 import UnEvento from '@/components/UnEvento';
 import { Foto, Lateral } from '@/components/portada/Laterales';
@@ -12,7 +12,6 @@ export type Pregunta = { q: string; a: string; enlace?: { href: string; texto: s
 type Ir = (ruta: string) => void;
 
 const ALTA_PROFESIONAL = '/auth?mode=register&role=profesional';
-const ALTA_ORGANIZADOR = '/auth?mode=register&role=empresario';
 
 const precio = (id: 'starter' | 'business') =>
   subscriptionPlans.find(p => p.id === id)!.monthlyPrice.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
@@ -129,7 +128,7 @@ export const PreguntasPortada = ({ preguntas }: { preguntas: readonly Pregunta[]
 
 /* ── Cierre ── */
 const BOTON = 'inline-flex items-center justify-center gap-2 text-sm font-black px-8 py-4 rounded-xl transition-transform hover:scale-[1.03] active:scale-[0.98]';
-export const CierrePortada = ({ ir }: { ir: Ir }) => (
+export const CierrePortada = ({ ir, onPedir }: { ir: Ir; onPedir: () => void }) => (
   <section className="relative overflow-hidden py-16 md:py-24 text-center" style={{ background: 'linear-gradient(180deg,#fff,#FBF3DD)' }}>
     <Lateral lado="izq" columna={520}><Foto src="/images/portada/mesa-dj.jpg" ancho={270} alto={190} giro={5} retraso={-1} /></Lateral>
     <Lateral lado="der" columna={520}><Foto src="/images/portada/fiesta-publico.jpg" ancho={270} alto={190} giro={-5} retraso={-2.5} /></Lateral>
@@ -137,8 +136,8 @@ export const CierrePortada = ({ ir }: { ir: Ir }) => (
       <Titulo>Publica tu tarifa.<br />Recibe bookings.</Titulo>
       <p className="mt-4 mb-8 text-sm max-w-sm mx-auto" style={{ color: '#333' }}>Los organizadores ven tu perfil, tu tarifa y te contactan directamente.</p>
       <div className="flex flex-col sm:flex-row justify-center gap-3">
-        <button type="button" onClick={() => ir(ALTA_PROFESIONAL)} className={BOTON} style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000', boxShadow: '0 8px 30px rgba(212,175,55,0.25)' }}><Headphones size={16} aria-hidden="true" /> Soy Profesional</button>
-        <button type="button" onClick={() => ir(ALTA_ORGANIZADOR)} className={BOTON} style={{ background: '#fff', border: '1px solid rgba(22,20,18,0.15)', color: '#222' }}><Building2 size={16} aria-hidden="true" /> Organizo un Evento</button>
+        <button type="button" onClick={() => ir(ALTA_PROFESIONAL)} className={BOTON} style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000', boxShadow: '0 8px 30px rgba(212,175,55,0.25)' }}><Headphones size={16} aria-hidden="true" /> Soy profesional</button>
+        <button type="button" onClick={onPedir} className={BOTON} style={{ background: '#fff', border: '1px solid rgba(22,20,18,0.15)', color: '#222' }}><PartyPopper size={16} aria-hidden="true" /> Organizo un evento</button>
       </div>
     </div>
   </section>
