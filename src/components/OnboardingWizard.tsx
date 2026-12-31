@@ -1132,8 +1132,8 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
               tramo. Solo informa de con qué empieza y cuándo se empieza a pagar. */}
           {step === 1 && selectedRole !== 'empresario' && cobrosActivos() && (
             <p className="text-center text-xs leading-snug mt-2" style={{ color: '#4b5563' }}>
-              {/* Nivel base sin ofertas ni respuestas a clientes (2 dic 2026). */}
-              {entraPagando ? `En ${zonaDePago(effectiveCity)}, DJs y discos móviles entran con un plan. Al guardar te llevamos al pago seguro de Stripe${conPrueba ? ' para poner tu tarjeta: hoy no se cobra nada' : ''}; cancelas cuando quieras.` : 'Empiezas con el nivel base: perfil y 6 fotos. No pagas nada ahora; para apuntarte a ofertas y contestar a clientes necesitas un plan (Profesional, desde 6,99 €/mes).'}{' '}
+              {/* Solo DJs y discos móviles necesitan plan para contestar (31 dic 2026). */}
+              {entraPagando ? `En ${zonaDePago(effectiveCity)}, DJs y discos móviles entran con un plan. Al guardar te llevamos al pago seguro de Stripe${conPrueba ? ' para poner tu tarjeta: hoy no se cobra nada' : ''}; cancelas cuando quieras.` : 'Empiezas con el nivel base: perfil y 6 fotos. No pagas nada ahora; ' + (selectedRole === 'dj' || selectedRole === 'disco-movil' ? 'para apuntarte a ofertas y contestar a clientes necesitas un plan (Profesional, desde 6,99 €/mes).' : 'contestas a clientes y te apuntas a ofertas sin plan.')}{' '}
               {esBlackFriday() && !isNative && <strong>Black Friday hasta el 30 nov: 35 % menos el primer año del plan anual.{' '}</strong>}
               {!entraPagando && (
                 <a href="/precios" target="_blank" rel="noopener noreferrer" className="font-bold underline"

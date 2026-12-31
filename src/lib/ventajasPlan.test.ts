@@ -175,6 +175,18 @@ describe('nivel base (sin pagar y sin ser fundador, tras el lanzamiento)', () =>
     const mago = listaBase(oficiosDe(['mago'])).join('|');
     expect(mago).not.toMatch(/sets|Flash/);
   });
+  it('solo DJs y discos móviles necesitan plan para contestar (31 dic 2026)', () => {
+    for (const r of ['azafata', 'staff', 'camarero', 'mago', 'grupo-musical', 'food-truck']) {
+      const lista = listaBase(oficiosDe([r])).join('|');
+      expect(oficiosDe([r]).necesitaPlan).toBe(false);
+      expect(lista).toMatch(/Contestas a las solicitudes de clientes/);
+      expect(lista).not.toMatch(/necesitas un plan/);
+    }
+    for (const r of [['dj'], ['disco-movil'], ['mago', 'dj']]) {
+      expect(oficiosDe(r).necesitaPlan).toBe(true);
+      expect(listaBase(oficiosDe(r)).join('|')).not.toMatch(/Contestas a las solicitudes/);
+    }
+  });
   it('nivel base (cualquier ciudad): ve las ofertas pero se le dice que necesita plan', () => {
     const dj = listaBase(oficiosDe(['dj'])).join('|');
     expect(dj).toMatch(/para apuntarte necesitas un plan/);

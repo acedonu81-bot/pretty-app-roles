@@ -12,6 +12,10 @@ describe('ctaDe', () => {
     expect(ctaDe('profesional')!.boton).toBe('Sube a Premium · 14,99 €');
     expect(ctaDe('premium')).toBeNull();
   });
+  it('a quien contesta sin plan no se le vende Profesional para contestar', () => {
+    expect(ctaDe('base', false)!.boton).toBe('Sube a Premium · 14,99 €');
+    expect(ctaDe('base', true)!.boton).toMatch(/Profesional/);
+  });
   it('no promete adelanto ni usa palabras prohibidas', () => {
     for (const n of ['base', 'profesional'] as const) {
       const c = ctaDe(n)!;
