@@ -13,7 +13,9 @@ create view vault.decrypted_secrets as select 'send_email_internal_secret'::text
 -- pg_net: avisa al arranque, que reenvía la petición a las funciones locales.
 create function net.http_post(url text, headers jsonb default '{}', body jsonb default '{}', params jsonb default '{}', timeout_milliseconds int default 5000) returns bigint language plpgsql security definer as $$ begin perform pg_notify('red', jsonb_build_object('url', url, 'body', body)::text); return 1; end $$;
 create function public.unaccent_immutable(t text) returns text language sql immutable as $$ select translate(t, 'áéíóúüñ', 'aeiouun') $$;
-create function public.yo_solo_con_plan() returns boolean language sql stable as $$ select false $$;
+create table public.sin_plan (user_id uuid primary key);
+create function public.solo_con_plan(p_user uuid) returns boolean language sql stable security definer as $$ select exists (select 1 from public.sin_plan where user_id = p_user) $$;
+create function public.yo_solo_con_plan() returns boolean language sql stable security definer as $$ select false $$;
 create table public.alert_preferences (
   user_id uuid not null,
   bolo_24h boolean default false not null,

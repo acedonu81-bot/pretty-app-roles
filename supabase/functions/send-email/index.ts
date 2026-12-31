@@ -1,6 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { firmarAcceso, firmarRespuesta, firmarValoracion } from '../_shared/accesoParticular.ts';
 import { enlaceFiesta, estadoAcuerdo, leerFiesta, type Mensaje } from '../_shared/tuFiesta.ts';
+import { enlaceContestar, taparLlaves } from '../_shared/contestar.ts';
 import { ocultarContacto } from '../_shared/ocultarContacto.ts';
 import { SMTPClient } from 'https://deno.land/x/denomailer@1.6.0/mod.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -2333,6 +2334,10 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         // DJ base de Madrid (1 dic 2026): la ve, pero para contestar necesita un plan.
         ? `<p style="color:#0a0908;font-size:14px;line-height:1.6;text-align:center;background:#FBF3DD;border-radius:10px;padding:12px;margin:0 0 14px">Este cliente está buscando DJ ahora. <strong>En Madrid, para contestar a los clientes necesitas un plan.</strong> Con Profesional contestas a todas las solicitudes que te lleguen.</p>
       ${btn('Ver planes y contestar →', 'https://xpeak.es/dashboard?view=subscription')}`
+        : d.contestar_url
+        // Sin contraseña (31 dic 2026): el botón abre solo esta solicitud.
+        ? `${btn('Poner precio y contestar →', String(d.contestar_url))}
+      <p style="color:#4b5563;font-size:13px;line-height:1.6;text-align:center">Sin contraseña: pon tu precio y pulsa Sí, puedo o No puedo. El botón es solo tuyo, no reenvíes este correo.</p>`
         : `${btn('Ver solicitud en XPEAK →', 'https://xpeak.es/dashboard?view=flashbooking&tab=solicitudes')}
       <p style="color:#4b5563;font-size:13px;line-height:1.6;text-align:center">Acepta o rechaza la solicitud desde tu panel de Flash Booking. Si os viene bien, podéis pasaros el contacto por el chat; cuando cerréis el trato, pulsad Acepto en XPEAK.</p>`}`),
   }),
@@ -2357,8 +2362,8 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         ['Lugar', d.event_location],
         ['Qué pide', ocultarContacto(String(d.event_description ?? ''))],
       ])}
-      ${btn('Contestar ahora →', 'https://xpeak.es/dashboard?view=flashbooking&tab=solicitudes')}
-      <p style="color:#4b5563;font-size:13px;line-height:1.6;text-align:center">Pulsa Sí, puedo o No puedo. Quien responde rápido recibe más encargos, y el cliente no espera.</p>`),
+      ${btn('Contestar ahora →', d.contestar_url ? String(d.contestar_url) : 'https://xpeak.es/dashboard?view=flashbooking&tab=solicitudes')}
+      <p style="color:#4b5563;font-size:13px;line-height:1.6;text-align:center">${d.contestar_url ? 'Sin contraseña. ' : ''}Pulsa Sí, puedo o No puedo. Quien responde rápido recibe más encargos, y el cliente no espera.</p>`),
   }),
 
   // Premium que va al final del reparto por dejar sin contestar sus 2 últimas
@@ -3512,6 +3517,7 @@ async function atender(req: Request): Promise<Response> {
     if (type === 'new_message' && data) {
       for (const k of ['fiesta_url', 'confirmado', 'respuesta_t', 'mensaje', 'pro_foto', 'pro_oficio', 'pro_zona', 'particular']) delete data[k];
     }
+    if (data && typeof data === 'object') delete data.contestar_url;
     const targetUserId = data?.professional_user_id ?? data?.user_id;
     if (targetUserId && !data?.email) {
       const adminClient = createClient(
@@ -3520,6 +3526,13 @@ async function atender(req: Request): Promise<Response> {
       );
       const { data: userData } = await adminClient.auth.admin.getUserById(targetUserId);
       if (userData?.user?.email) data.email = userData.user.email;
+
+      // El profesional contesta sin entrar (31 dic 2026). El enlace solo lo pide el servidor y
+      // solo va al correo de la cuenta del profesional de esa solicitud.
+      if ((type === 'booking_received' || type === 'booking_reminder') && (isInternal || isService) && userData?.user?.email && data.solo_con_plan !== true) {
+        const contestar = await enlaceContestar(adminClient, targetUserId, data.booking_id);
+        if (contestar) data.contestar_url = contestar;
+      }
 
       // Particular sin contraseña (30 oct 2026, caso Patricia): el enlace de
       // acceso del primer correo caduca y no tiene otra forma de volver a sus
@@ -3891,7 +3904,7 @@ async function atender(req: Request): Promise<Response> {
         type,
         subject,
         // La llave del panel de una invitación no se guarda en el registro.
-        html: String(type).startsWith('invitacion_') ? html.replace(/#t=[A-Za-z0-9_.-]+/g, '#t=oculta') : html,
+        html: String(type).startsWith('invitacion_') ? html.replace(/#t=[A-Za-z0-9_.-]+/g, '#t=oculta') : taparLlaves(html),
       });
     } catch (logErr) {
       console.warn('[send-email] log failed:', logErr);

@@ -4,7 +4,8 @@
 // enlace y ninguno servía). Aquí el correo lleva un enlace FIRMADO y duradero a
 // xpeak.es/acceso; el enlace mágico real se genera al pulsar el botón (POST),
 // así que ni caduca antes de tiempo ni lo gastan los antivirus del correo.
-const CADUCA_MS = 7 * 24 * 3600_000;
+// 30 días (31 dic 2026, decisión de Daniel; eran 7): se pide con meses de antelación y se vuelve al mismo mensaje.
+const CADUCA_MS = 30 * 24 * 3600_000;
 const enc = new TextEncoder();
 const b64url = (b: Uint8Array) => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const deB64url = (s: string) => Uint8Array.from(
@@ -102,9 +103,8 @@ export async function enlaceWhatsApp(
 // profesional (p); la respuesta se elige en xpeak.es/responder con un POST, así
 // que un antivirus que abra el enlace no contesta por el cliente. Clave propia:
 // una firma de acceso no vale como respuesta ni al revés.
-// Mismo plazo que el enlace de acceso: el botón no debe dar más tiempo de
-// entrada que el propio correo.
-const CADUCA_RESPUESTA_MS = CADUCA_MS;
+// 7 días: no debe dar más tiempo de entrada que el enlace de acceso (30).
+const CADUCA_RESPUESTA_MS = 7 * 24 * 3600_000;
 const claveRespuesta = async () => {
   const base = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
   if (!base) throw new Error('Sin clave para firmar');

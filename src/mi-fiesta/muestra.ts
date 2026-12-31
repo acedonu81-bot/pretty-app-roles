@@ -47,10 +47,10 @@ export function crearMuestra() {
       return da('propuesto');
     }
     const textos = [...((c.opciones as string[]) ?? []).map(o => ({ ...DUDAS, ...AJUSTES } as Record<string, string>)[o]), String(c.texto ?? '').trim(), c.tope ? `Mi tope son ${c.tope} €.` : ''].filter(Boolean);
-    p.mensaje = { de: 'cliente', texto: textos.join(' ') };
+    p.mensaje = { de: 'cliente', texto: textos.join(' ') }; p.hilo = [...(p.hilo ?? []), p.mensaje];
     if (accion === 'ajuste' && p.situacion === 'libre') {
       const menos = Math.round((p.precio ?? 300) * 0.85 / 10) * 10;
-      espera = () => { p.mensaje = { de: 'pro', texto: `Te lo puedo dejar en ${menos} €. ¿Cómo lo ves?` }; p.otrosPrecios = [menos]; };
+      espera = () => { p.mensaje = { de: 'pro', texto: `Te lo puedo dejar en ${menos} €. ¿Cómo lo ves?` }; p.hilo = [...(p.hilo ?? []), p.mensaje]; p.otrosPrecios = [menos]; };
     }
     return da('enviado');
   };

@@ -9,6 +9,7 @@ const rutasInvitacion = (): Plugin => {
     s.middlewares.use((req, _res, next) => {
       const [ruta, q] = (req.url ?? "").split("?");
       if (/^\/((i|canciones)\/[\w-]+|mis-invitaciones|invitaciones\/listo)$/.test(ruta)) req.url = "/invitacion.html" + (q ? `?${q}` : "");
+      if (ruta === "/contestar") req.url = "/contestar.html" + (q ? `?${q}` : "");
       if (ruta === "/mi-fiesta") req.url = "/mi-fiesta.html" + (q ? `?${q}` : "");
       next();
     });
@@ -34,8 +35,8 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
     // the chunks it imports.
     modulePreload: false,
     rollupOptions: {
-      // Entradas aparte, sin Google ni Meta: invitaciones con su panel, y la página «Tu fiesta» del cliente.
-      ...(isSsrBuild ? {} : { input: { index: path.resolve(__dirname, "index.html"), invitacion: path.resolve(__dirname, "invitacion.html"), "mi-fiesta": path.resolve(__dirname, "mi-fiesta.html") } }),
+      // Entradas aparte, sin Google ni Meta: invitaciones con su panel, la página «Tu fiesta» del cliente y «Contestar» del profesional.
+      ...(isSsrBuild ? {} : { input: { index: path.resolve(__dirname, "index.html"), invitacion: path.resolve(__dirname, "invitacion.html"), "mi-fiesta": path.resolve(__dirname, "mi-fiesta.html"), contestar: path.resolve(__dirname, "contestar.html") } }),
       output: {
         // Sufijo de versión en TODOS los nombres (17 oct 2026): durante un
         // deploy, navegadores que pidieron los /assets nuevos antes de que

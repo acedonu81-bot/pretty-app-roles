@@ -30,12 +30,12 @@ await bd.initialise(); await bd.start(); await bd.createDatabase('xpeak');
 const URL_BD = `postgres://postgres:local@127.0.0.1:${P.bd}/xpeak`;
 const sql = new pg.Client(URL_BD); await sql.connect();
 await sql.query(fs.readFileSync(path.join(AQUI, 'base.sql'), 'utf8'));
-await sql.query(fs.readFileSync(path.join(RAIZ, 'supabase/migrations/20261230200000_tu_fiesta.sql'), 'utf8'));
+for (const m of ['20261230200000_tu_fiesta', '20261231170000_contestar_sin_entrar']) await sql.query(fs.readFileSync(path.join(RAIZ, `supabase/migrations/${m}.sql`), 'utf8'));
 
 const lib = fs.readdirSync(path.join(AQUI, 'node_modules/@embedded-postgres')).map(d => path.join(AQUI, 'node_modules/@embedded-postgres', d, 'native/lib'))[0];
 lanza(path.join(AQUI, 'postgrest'), [], { DYLD_LIBRARY_PATH: lib, PGRST_DB_URI: `postgres://authenticator:local@127.0.0.1:${P.bd}/xpeak`, PGRST_DB_SCHEMAS: 'public', PGRST_DB_ANON_ROLE: 'anon', PGRST_JWT_SECRET: SECRETO, PGRST_SERVER_PORT: String(P.rest), PGRST_SERVER_HOST: '127.0.0.1' }, 'rest');
 
-const FUNCIONES = ['mi-fiesta', 'particular-comparativa', 'particular-reparto', 'send-push', 'send-email'];
+const FUNCIONES = ['mi-fiesta', 'particular-comparativa', 'particular-reparto', 'send-push', 'send-email', 'contestar-solicitud'];
 const puerto = f => P.fn + FUNCIONES.indexOf(f);
 for (const f of FUNCIONES) lanza('deno', ['run', '--quiet', '--no-lock', '--node-modules-dir=none', '--import-map=mapa.json', '--allow-all', 'funcion.ts', path.join(RAIZ, 'supabase/functions', f, 'index.ts')], {
   PUERTO: String(puerto(f)), SUPABASE_URL: `http://127.0.0.1:${P.api}`, SUPABASE_ANON_KEY: ANON, SUPABASE_SERVICE_ROLE_KEY: SERVICIO, INTERNAL_SECRET: 'interno-local', SALIDA: salida,
@@ -62,7 +62,7 @@ http.createServer(async (req, res) => {
   }
   m = req.url.match(/^\/functions\/v1\/([a-z-]+)/);
   if (req.method === 'OPTIONS' && !m) { res.writeHead(200, cors); return res.end(); }
-  if (m?.[1] === 'mi-fiesta' && req.method === 'POST' && cortes > 0) { cortes--; return req.socket.destroy(); }
+  if (['mi-fiesta', 'contestar-solicitud'].includes(m?.[1]) && req.method === 'POST' && cortes > 0) { cortes--; return req.socket.destroy(); }
   const destino = m && FUNCIONES.includes(m[1]) ? [puerto(m[1]), `/${new URL(req.url, 'http://l').search}`] : req.url.startsWith('/rest/v1') ? [P.rest, req.url.slice(8) || '/'] : null;
   if (!destino) return json({}, 404);
   const p = http.request({ host: '127.0.0.1', port: destino[0], path: destino[1], method: req.method, headers: { ...req.headers, host: 'local' } }, r => { res.writeHead(r.statusCode, m ? r.headers : { ...r.headers, ...cors }); /* los permisos de las funciones, los suyos */ r.pipe(res); });
