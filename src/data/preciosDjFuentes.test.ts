@@ -16,7 +16,7 @@ const GENERALES = ['HubBodas', 'HubComuniones', 'BodasLanding', 'OccasionLanding
   'EventoEmpresaIdeas', 'ContratarPersonalEvento', 'FiestaVillaIbiza', 'ChecklistEventoSala', 'CenaNavidadEmpresaMadrid', 'StaffDiscoteca',
   'RRPPDiscoteca', 'CuantoCobraPromotorRRPP', 'PromotoresEventos', 'ComoSerPromotorEventos',
   ...['Granada', 'Zaragoza', 'Tenerife', 'Cordoba', 'Murcia', 'Alicante', 'Madrid', 'Barcelona', 'Valencia', 'Sevilla', 'Bilbao', 'Malaga', 'Mallorca'].map(c => `FotografoBoda${c}`),
-  'FotografoComunionMadrid', 'FotografoComunionBarcelona'].map(g => `Blog${g}`)];
+  'FotografoComunionMadrid', 'FotografoComunionBarcelona', 'AnimadoresInfantiles', 'AnimadoresComunionPrecio'].map(g => `Blog${g}`)];
 
 describe('guías de DJ: ningún precio sin fuente', () => {
   it.each(GUIAS)('%s no lleva euros ni recargos escritos a mano', g => {

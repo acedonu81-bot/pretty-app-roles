@@ -1,123 +1,97 @@
-import { Helmet } from 'react-helmet-async';
-import CtaProfesional from '@/components/CtaProfesional';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Cake, PartyPopper } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import ColaDelPintacaras from '@/components/blog-guia/ColaDelPintacaras';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
+import { ANIMARIUS, BICHITOS, conIva, CUCHUFLETA, eur, MUSICALES } from '@/data/preciosAnimadores';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Animadores infantiles para comuniones y cumpleaños: precios en España (2027)', description: 'Cuánto cuesta contratar animadores infantiles para comuniones y cumpleaños en España. Tipos de animación, precios por horas y cómo elegir el servicio.', datePublished: '2026-05-04',
-  dateModified: '2026-10-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/animadores-infantiles-comuniones-cumpleanos' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta contratar animadores infantiles para una comunión?', acceptedAnswer: { '@type': 'Answer', text: 'El precio de los animadores infantiles para comuniones en España varía entre 150€ y 400€ por 2-3 horas, dependiendo del número de animadores, el tipo de actividades y la ciudad. Paquetes con monitor + manualidades + juegos de 2h cuestan entre 180€ y 280€. Los espectáculos de magia o cuentacuentos cuestan entre 200€ y 450€.' } },
-  { '@type': 'Question', name: '¿Cuántos animadores necesito según el número de niños?', acceptedAnswer: { '@type': 'Answer', text: 'La ratio recomendada es 1 animador por cada 10-12 niños hasta 6 años, y 1 por cada 15-20 niños de 6-12 años. Para 30 niños necesitarás 2-3 monitores. Siempre pide que te especifiquen el número de monitores incluidos en el presupuesto, ya que afecta directamente a la calidad del servicio.' } },
-  { '@type': 'Question', name: '¿Qué actividades incluyen los animadores para comuniones?', acceptedAnswer: { '@type': 'Answer', text: 'Los paquetes más contratados incluyen: juegos organizados, talleres de manualidades, pintacaras, globoflexia, gymkana y actividades temáticas. Los paquetes premium añaden espectáculo de magia, inflables o photocall temático. Muchos proveedores ofrecen temáticas personalizadas: superhéroes, unicornios, deportes, música.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación se contratan los animadores para comuniones?', acceptedAnswer: { '@type': 'Answer', text: 'Para comuniones de mayo y junio (temporada alta) es recomendable contratar con 3-6 meses de antelación. Los sábados de mayo y junio son los días más demandados. Para cumpleaños y eventos menores, 4-6 semanas de antelación suele ser suficiente salvo en temporada alta.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Animadores infantiles comuniones', item: 'https://xpeak.es/blog/animadores-infantiles-comuniones-cumpleanos' }] };
-
-const SERVICIOS = [
-  { servicio: 'Monitor + juegos (2h, hasta 20 niños)', precio: '150-220€', para: 'Cumpleaños infantiles, fiestas en casa' },
-  { servicio: 'Pack animación comunión (3h)', precio: '200-350€', para: 'El más contratado, incluye pintacaras' },
-  { servicio: 'Espectáculo de magia (45-60 min)', precio: '200-400€', para: 'Momento especial dentro del evento' },
-  { servicio: 'Talleres temáticos (2h, material incluido)', precio: '180-320€', para: 'Manualidades, cocina, arte' },
-  { servicio: 'Gymkana + juegos al aire libre (3h)', precio: '250-450€', para: 'Fincas con espacio exterior' },
-  { servicio: 'Pack completo con inflable (4h)', precio: '350-600€', para: 'El paquete más completo para comuniones grandes' },
-];
+const path = '/blog/animadores-infantiles-comuniones-cumpleanos';
+const C = '#C2410C';
+const LEY = 'https://www.boe.es/buscar/act.php?id=BOE-A-2021-9347#a5-9';
+const DOS = CUCHUFLETA.horas[2];
 
 export default function BlogAnimadoresInfantiles() {
   return (
-    <>
-      <Helmet>
-        <title>Animadores infantiles: precios 2027 España | XPEAK</title>
-        <meta name="description" content="¿Cuánto cuestan los animadores infantiles para comuniones y cumpleaños en España? Precios por tipo de servicio, número de niños y actividades incluidas." />
-        <link rel="canonical" href="https://xpeak.es/blog/animadores-infantiles-comuniones-cumpleanos" />
-        <meta property="og:title" content="Animadores infantiles comuniones: precios 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precios reales de animadores infantiles para comuniones y cumpleaños en España. Qué incluye cada paquete." />
-        <meta property="og:url" content="https://xpeak.es/blog/animadores-infantiles-comuniones-cumpleanos" />
-        <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('comunion-1', 'Dos niños vestidos de fiesta de la mano, de espaldas')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#EA580C' }}>Staff · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Animadores infantiles para comuniones y cumpleaños: precios en España (2027)</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Que los adultos disfruten del evento sin preocuparse de los más pequeños. Guía de precios, tipos de animación y cómo elegir el servicio según el número de niños y la edad.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios de animadores infantiles por tipo de servicio</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(234,88,12,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Servicio</th><th className="px-4 py-3 font-bold text-right">Precio</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Ideal para</th></tr></thead>
-                  <tbody>{SERVICIOS.map((row, i) => (<tr key={row.servicio} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.servicio}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#EA580C' }}>{row.precio}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.para}</td></tr>))}</tbody>
-                </table>
-              </div>
-            </section>
-            <FotoGrande foto={foto('comunion-2', 'Mesa de dulces al aire libre')} />
-            <section>
-              <h2 className="text-lg font-black mb-4">Ratios de monitores por número de niños</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {[
-                  { rango: 'Hasta 15 niños', monitores: '1 monitor', nota: 'Para cumpleaños pequeños' },
-                  { rango: '15-30 niños', monitores: '2 monitores', nota: 'El más habitual en comuniones' },
-                  { rango: 'Más de 30 niños', monitores: '3+ monitores', nota: 'Necesario en comuniones grandes' },
-                ].map(r => (
-                  <div key={r.rango} className="p-4 rounded-xl text-center" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <p className="text-xs font-bold mb-1">{r.rango}</p>
-                    <p className="text-base font-black mb-1" style={{ color: '#EA580C' }}>{r.monitores}</p>
-                    <p className="text-[0.75rem]" style={{ color: '#3d3d4e' }}>{r.nota}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-3">¿Qué preguntar antes de contratar?</h2>
-              <div className="space-y-2">
-                {[
-                  '¿Cuántos monitores incluye el precio?',
-                  '¿Está el material de manualidades incluido o se cobra aparte?',
-                  '¿Tienen seguro de responsabilidad civil? (obligatorio para eventos con menores)',
-                  '¿Qué pasa si hay más niños de los previstos?',
-                  '¿Pueden adaptar las actividades a la edad de los niños?',
-                  '¿Qué necesitan del espacio? (zona cubierta, enchufes, espacio mínimo)',
-                ].map(q => (
-                  <div key={q} className="flex items-start gap-3 p-3 rounded-lg" style={{ background: 'rgba(0,0,0,0.025)' }}>
-                    <span className="text-xs font-bold flex-shrink-0" style={{ color: '#EA580C' }}>?</span>
-                    <p className="text-xs" style={{ color: '#222' }}>{q}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <p className="text-sm mb-8 p-4 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(212,175,55,0.3)', color: '#333' }}>
-              ¿Aún no sabes dónde buscar? <a href="/blog/donde-contratar-animador-mago-cumpleanos" className="font-bold underline decoration-dotted underline-offset-4" style={{ color: '#8B6A00' }}>Dónde contratar un animador o un mago para un cumpleaños: las 5 opciones y qué pedir</a>.
-            </p>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">{faqStructured.mainEntity.map(f => (<div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}><h3 className="text-sm font-bold mb-2">{f.name}</h3><p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p></div>))}</div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(234,88,12,0.04)', border: '1px solid rgba(234,88,12,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas DJ para la disco móvil de tu comunión?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta con DJs especializados en comuniones y fiestas infantiles en toda España. Precios transparentes.</p>
-              <a href="/contratar-disco-movil" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#EA580C,#B8941E)', color: '#000' }}>Ver discos móviles en XPEAK →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/animadores-infantiles-comuniones-cumpleanos' tag='Animador' />
-        <CtaProfesional slug="animador" origen="blog" />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Animadores infantiles para comuniones y cumpleaños: precios 2027" h1="Animadores infantiles para comuniones y cumpleaños: precios y cuántos hacen falta"
+      metaDesc="Cuánto cuesta un animador infantil en 2027 según las tarifas que publican las empresas, cuántos hacen falta según los niños y qué cambia en una comunión."
+      entradilla="Un animador, veinte niños y un bote de pintura. Empieza a pintar a las cinco. A las seis quedan ocho en la cola."
+      publicada="2026-05-04" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="Animador"
+      migas={[{ nombre: 'Cumpleaños', href: '/cumpleanos' }, { nombre: 'Animadores infantiles' }]}
+      foto={foto('animadores-1', 'Niños con la cara pintada saltan debajo de un paracaídas de colores en un jardín', '55% 40%')} color={C}
+      pieza={<ColaDelPintacaras articulo={path} />}
+      indice={[{ id: 'pieza', label: 'La cola del pintacaras' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'cuantos', label: 'Cuántos hacen falta' }, { id: 'comunion', label: 'Qué cambia en una comunión' }, { id: 'aparte', label: 'Lo que se paga aparte' }]}
+      pregunta="¿Qué te toca a ti?"
+      caminos={[
+        { id: 'padres', titulo: 'Organizo la fiesta', Icon: Cake, color: C, indice: [{ id: 'escribir', label: 'El mensaje que ahorra diez' }], contenido: <>
+          <H2 id="escribir">El mensaje que ahorra diez</H2>
+          <P>Casi todas contestan lo mismo: «¿cuántos niños, qué edades y dónde?». Mándalo ya puesto:</P>
+          <Lista color={C} filas={[
+            { que: 'Niños', como: 'Contando hermanos y primos. Son los que descuadran el precio el mismo día.' },
+            { que: 'Edades', como: 'La mayoría, y también los extremos. Un grupo de seis años con dos de doce no juega igual.' },
+            { que: 'Sitio', como: 'Calle y número, si hay sombra y dónde os metéis si llueve.' },
+            { que: 'Horario', como: 'A qué hora se come la tarta. Con la merienda en medio, dos horas se quedan en hora y cuarto.' },
+            { que: 'Papeles', como: <>Pide ver el certificado de delitos sexuales. <A href={LEY}>La ley lo exige</A> a quien trabaja habitualmente con menores. Pregunta también por el seguro: algunas comunidades de vecinos lo piden para usar el jardín.</> },
+          ]} />
+          <Invitacion color={C} titulo="Escríbelo una vez" texto="Lo ven los animadores de tu zona y te contestan los que tengan libre ese día." boton="Buscar animador" href="/contratar-animador" />
+        </> },
+        { id: 'trabajo', titulo: 'Soy animador', Icon: PartyPopper, color: '#6D28D9', indice: [{ id: 'tarifa', label: 'Cómo poner tu tarifa' }], contenido: <>
+          <H2 id="tarifa">Cómo poner tu tarifa</H2>
+          <P>Haz lo que hacen estas empresas: una tabla con horas en un lado y animadores en el otro. Los padres la entienden en cinco segundos y te escriben ya convencidos.</P>
+          <Lista color="#6D28D9" filas={[
+            { que: 'Un tope', como: 'Hasta cuántos niños vas solo. Escríbelo. Si aparecen treinta, no es culpa tuya.' },
+            { que: 'La segunda hora', como: 'Que cueste menos que la primera. El viaje y el montaje ya los has hecho.' },
+            { que: 'El pintacaras', como: 'Di cuántas caras te da tiempo a pintar. Ofrece dibujos en la mano cuando sean muchos.' },
+            { que: 'Los kilómetros', como: 'Hasta dónde vas incluido y cuánto vale salir de ahí.' },
+          ]} />
+          <Invitacion color="#6D28D9" titulo="Pon tu tabla donde la vean" texto="Tu tarifa, tus fotos y tu zona en un perfil. Los padres te escriben a ti." boton="Crear mi perfil de animador" href="/auth?mode=register" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un animador infantil por dos horas?', a: `En Madrid, tres empresas que publican sus tarifas parten de ${eur(DOS[0])} por dos horas con un animador. En las dos que lo aclaran es sin IVA: con él son ${eur(conIva(DOS[0]))}. En Barcelona, Animarius pide ${eur(ANIMARIUS.dosHoras)} más IVA, con equipo de sonido.` },
+        { q: '¿Cuántos animadores necesito según el número de niños?', a: `Las empresas ponen uno por cada diez o quince niños. Cuchufleta, por ejemplo, manda uno hasta ${CUCHUFLETA.tope[0]}, dos hasta ${CUCHUFLETA.tope[1]} y tres hasta ${CUCHUFLETA.tope[2]}. Con niños muy pequeños, mejor quedarse por debajo.` },
+        { q: '¿Cuánto cuestan los animadores para una comunión?', a: `Lo que cambia son las horas. Con la tarifa de Cuchufleta, tres horas con dos animadores son ${eur(CUCHUFLETA.horas[3][1])} y cuatro, ${eur(CUCHUFLETA.horas[4][1])}, las dos sin IVA. Los hinchables y el mago van aparte.` },
+        { q: '¿Con cuánta antelación se reserva?', a: 'Para un cumpleaños normal, con un par de semanas suele bastar. Para un sábado de mayo o junio, en cuanto sepas la fecha de la comunión: esos fines de semana se llenan los primeros.' },
+        { q: '¿El pintacaras y los globos van incluidos?', a: 'En unas empresas sí y en otras se paga aparte. Es la primera cosa que hay que mirar al comparar dos precios.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/donde-contratar-animador-mago-cumpleanos">dónde contratar un animador o un mago</A> o con <A href="/blog/mago-precio-eventos-espana">cuánto cuesta un mago</A>.</>}
+    >
+      <P>Preguntar «cuánto cobra un animador» es media pregunta. La otra media es para cuántos niños. <S>Uno solo para veinticinco sale barato y no llega a nada</S>.</P>
+      <H2 id="precio">Cuánto cuesta un animador infantil</H2>
+      <Cifra n={eur(DOS[0])} color={C}>es de lo que parten, por dos horas con un animador, tres empresas de Madrid que publican sus tarifas: <A href={CUCHUFLETA.url}>Cuchufleta</A>, <A href={MUSICALES.url}>Animaciones Infantiles Musicales</A> y <A href={BICHITOS.url}>Bichitos</A>. Las dos primeras, sin IVA.</Cifra>
+      <P>Y esto cuesta añadir manos, también por dos horas y sin IVA:</P>
+      <div className="overflow-x-auto mb-8"><table className="w-full text-left text-lg">
+        <thead><tr style={{ borderBottom: '3px solid #161412' }}><th className="py-3 pr-4 font-black">Dos horas</th><th className="py-3 pr-4 font-black">Cuchufleta</th><th className="py-3 font-black">Musicales</th></tr></thead>
+        <tbody>{['Un animador', 'Dos', 'Tres'].map((t, i) => (
+          <tr key={t} style={{ borderBottom: '1px solid #E7E2D6' }}><th scope="row" className="py-3 pr-4 font-bold">{t}</th><td className="py-3 pr-4 font-black tabular-nums" style={{ color: C }}>{eur(DOS[i])}</td><td className="py-3 font-black tabular-nums" style={{ color: C }}>{eur(MUSICALES.dosHoras[i])}</td></tr>))}</tbody>
+      </table></div>
+      <P>En Barcelona, <A href={ANIMARIUS.url}>Animarius</A> pide {eur(ANIMARIUS.dosHoras)} más IVA por esas dos horas, con altavoz incluido. Súmale siempre el IVA antes de comparar: en la tarifa sale pequeño y en la factura no.</P>
+      <H2 id="cuantos">Cuántos hacen falta</H2>
+      <P>No hay un número oficial para una fiesta en casa. Las empresas que hemos mirado ponen un animador por cada diez o quince niños.</P>
+      <Lista color={C} filas={[
+        { que: 'Hasta 12', como: 'Uno. Juega con todos y le da tiempo a hacer algún globo.' },
+        { que: 'De 13 a 25', como: 'Dos. Mientras uno pinta, el otro tiene al resto corriendo.' },
+        { que: 'Más de 25', como: 'Tres. O dos grupos por edades, que se pelean menos.' },
+        { que: 'Menos de 4 años', como: 'Rebaja esos números y que se quede algún padre. A esa edad hay quien llora solo de ver una nariz roja.' },
+      ]} />
+      <FotoGrande foto={foto('animadores-3', 'Una niña con una mariposa pintada en la cara sonríe con las manos en las mejillas', '45% 40%')} pie="Una mariposa así no se hace en dos minutos." />
+      <H2 id="comunion">Qué cambia en una comunión</H2>
+      <P>En un cumpleaños los niños vienen a jugar. En una comunión vienen a comer con sus padres, y hay que sacarlos de la mesa. Cambian tres cosas:</P>
+      <Lista color={C} filas={[
+        { que: 'Las horas', como: <>De dos se pasa a tres o cuatro, lo que dura la sobremesa. Con dos animadores, Cuchufleta pide <b>{eur(CUCHUFLETA.horas[3][1])}</b> por tres y <b>{eur(CUCHUFLETA.horas[4][1])}</b> por cuatro, sin IVA.</> },
+        { que: 'Las edades', como: 'Hay primos de tres años y de catorce. A los mayores dales algo suyo, aunque sea un altavoz y una canción que elijan ellos.' },
+        { que: 'La ropa', como: 'Llevan traje. Pinturas y hierba, después de las fotos.' },
+        { que: 'El sitio', como: 'Pregunta al restaurante si deja entrar a gente de fuera y dónde pueden hacer ruido. Algunos solo trabajan con los suyos.' },
+      ]} />
+      <P>Que empiecen con el segundo plato, no con el aperitivo. Al principio los niños se entretienen solos. Los necesitas cuando los mayores piden el café.</P>
+      <H2 id="aparte">Lo que se paga aparte</H2>
+      <P>Con la tarifa de Cuchufleta delante, para que te hagas una idea. Cada empresa tiene la suya:</P>
+      <Lista color={C} filas={[
+        { que: 'Un show corto', como: <><b>{eur(CUCHUFLETA.show)}</b> más: cuentacuentos o pompas gigantes, dentro de la misma fiesta.</> },
+        { que: 'Un mago', como: <><b>{eur(CUCHUFLETA.mago30)}</b> media hora y <b>{eur(CUCHUFLETA.mago50)}</b> cincuenta minutos. Aquí los niños se sientan, que a veces es justo lo que quieres.</> },
+        { que: 'El viaje', como: <><b>{eur(CUCHUFLETA.fuera)}</b> si sales de Madrid capital, hasta cuarenta kilómetros.</> },
+        { que: 'La noche', como: <><b>{eur(CUCHUFLETA.noche)}</b> por animador a partir de las diez.</> },
+        { que: 'El hinchable', como: 'Lo alquila otra empresa. Pide que alguien se quede vigilando: el animador no puede estar en dos sitios.' },
+      ]} />
+    </GuiaRevista>
   );
 }

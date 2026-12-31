@@ -2,6 +2,8 @@ import { Helmet } from 'react-helmet-async';
 import CtaProfesional from '@/components/CtaProfesional';
 import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
 import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { COMUNION } from '@/data/preciosDjFuentes';
+import { CUCHUFLETA, eur } from '@/data/preciosAnimadores';
 import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
@@ -28,7 +30,7 @@ const faqStructured = {
     {
       '@type': 'Question',
       name: '¿Cuánto cuesta contratar animadores para una comunión?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Un animador infantil para comunión en España cuesta entre 150€ y 300€ por 2 horas. Los paquetes con karaoke y juegos oscilan entre 200€ y 400€. Un espectáculo de magia profesional para comunión cuesta entre 250€ y 500€. Los hinchables se contratan aparte y cuestan entre 150€ y 300€ por el día.' }
+      acceptedAnswer: { '@type': 'Answer', text: `La animación de una comunión ronda los ${COMUNION.animacion} y un mago, los ${COMUNION.mago}, según los datos que publicó Vozpópuli en 2026. Con dos animadores y tres horas, una empresa de Madrid como Cuchufleta pide ${eur(CUCHUFLETA.horas[3][1])} más IVA. Los hinchables se contratan aparte.` }
     },
     {
       '@type': 'Question',
@@ -43,7 +45,7 @@ const faqStructured = {
     {
       '@type': 'Question',
       name: '¿Los hinchables están incluidos en el precio del animador?',
-      acceptedAnswer: { '@type': 'Answer', text: 'No. Los hinchables son un servicio aparte que se contrata con empresas especializadas en alquiler de estructuras hinchables. El precio suele estar entre 150€ y 300€ por el día, dependiendo del tamaño y del tipo de hinchable. Algunos paquetes premium de animación incluyen el alquiler y la supervisión del hinchable, pero es poco habitual.' }
+      acceptedAnswer: { '@type': 'Answer', text: 'No. Los hinchables son un servicio aparte que se contrata con empresas especializadas en alquiler de estructuras hinchables. Algunos paquetes premium de animación incluyen el alquiler y la supervisión del hinchable, pero es poco habitual.' }
     },
   ],
 };
@@ -59,12 +61,11 @@ const breadcrumb = {
 };
 
 const PRECIOS = [
-  { tipo: 'Animador infantil (2h)', precio: '150-300€', incluye: 'Juegos, pintacaras, globoflexia' },
-  { tipo: 'Karaoke + juegos (2-3h)', precio: '200-400€', incluye: 'Equipo de karaoke, micro, juegos grupales' },
-  { tipo: 'Espectáculo de magia (45-60 min)', precio: '250-500€', incluye: 'Show completo con participación del público' },
-  { tipo: 'Monitora + taller manualidades (2h)', precio: '180-320€', incluye: 'Material incluido, temática a elegir' },
-  { tipo: 'Hinchables (todo el dia)', precio: '150-300€', incluye: 'Montaje, desmontaje y vigilancia opcional' },
-  { tipo: 'Pack completo comunión (4-5h)', precio: '400-700€', incluye: 'Animacion + magia + karaoke' },
+  { tipo: 'Animación en una comunión', precio: COMUNION.animacion, incluye: 'Datos de Cronoshare que publicó Vozpópuli en 2026' },
+  { tipo: 'Mago en una comunión', precio: COMUNION.mago, incluye: 'Datos de Cronoshare que publicó Vozpópuli en 2026' },
+  { tipo: 'Un animador, 2 horas', precio: eur(CUCHUFLETA.horas[2][0]), incluye: 'Tarifa de Cuchufleta (Madrid), sin IVA' },
+  { tipo: 'Dos animadores, 3 horas', precio: eur(CUCHUFLETA.horas[3][1]), incluye: 'Tarifa de Cuchufleta (Madrid), sin IVA' },
+  { tipo: 'Dos animadores, 4 horas', precio: eur(CUCHUFLETA.horas[4][1]), incluye: 'Tarifa de Cuchufleta (Madrid), sin IVA' },
 ];
 
 export default function BlogAnimadoresComunionPrecio() {
@@ -140,6 +141,7 @@ export default function BlogAnimadoresComunionPrecio() {
                   </tbody>
                 </table>
               </div>
+              <p className="text-sm mt-3" style={{ color: '#3d3d4e' }}>Fuentes: <a href={COMUNION.url} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">Vozpópuli</a> y la <a href={CUCHUFLETA.url} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">tarifa de Cuchufleta</a>. Cuántos animadores hacen falta, en <a href="/blog/animadores-infantiles-comuniones-cumpleanos" className="font-bold underline underline-offset-4">esta guía</a>.</p>
               <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos para España. Varían según ciudad, número de niños y duración del servicio.</p>
             </section>
 
