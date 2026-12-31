@@ -4,6 +4,7 @@ import "./index.css";
 import { initCapacitor } from "./lib/capacitor";
 import { trackAIReferral } from "./lib/track";
 import { getNativeSessionReady } from "./lib/nativeEntry";
+import { avisarCopiaFuera, escribiendoEnCopia, escritoSinRecoger } from "./lib/escritoTemprano";
 
 // Vercel Analytics y Speed Insights retirados (3 sep 2026). Sus scripts se
 // inyectaban aquí, de forma síncrona y antes de createRoot, así que retrasaban
@@ -69,32 +70,47 @@ try { sessionStorage.removeItem('xpeak_asset_reload'); } catch { /* noop */ }
 // y React monta en #root oculto (con tamaño real, para que lo que mide al
 // montar no lea 0). Se intercambian cuando React ya pinta el contenido de
 // verdad (un h1 o texto suficiente), con un tope de 6 s por si acaso.
-const rootEl = document.getElementById("root")!;
+//
+// 31 dic 2026: la copia es el propio contenedor renombrado, sin mover nada de sitio (moverlo
+// quitaba el cursor del campo en el que se estaba escribiendo). Y si alguien escribe en su
+// formulario, el cambio espera a que salga del campo y a que React haya recogido lo escrito.
+let rootEl = document.getElementById("root")!;
 if (rootEl.firstElementChild) {
+  const snapshot = rootEl;
   // Copia para FalloCarga: si luego falla la consulta, se enseña esto y no un "no encontrado".
-  window.__SSR_HTML__ = { ruta: window.location.pathname, html: rootEl.innerHTML };
-  const snapshot = document.createElement("div");
+  window.__SSR_HTML__ = { ruta: window.location.pathname, html: snapshot.innerHTML };
   snapshot.id = "ssr-snapshot";
-  while (rootEl.firstChild) snapshot.appendChild(rootEl.firstChild);
-  rootEl.parentNode!.insertBefore(snapshot, rootEl);
+  rootEl = document.createElement("div");
+  rootEl.id = "root";
+  snapshot.after(rootEl);
   const oculto = "position:fixed;inset:0;visibility:hidden;overflow:hidden;pointer-events:none;z-index:-1";
   rootEl.setAttribute("style", oculto);
   let hecho = false;
+  let vencido = false;
+  const listo = () => vencido || (!escritoSinRecoger()
+    && (!!rootEl.querySelector("h1") || (rootEl.textContent ?? "").trim().length > 400));
   const mostrar = () => {
-    if (hecho) return;
+    if (hecho || escribiendoEnCopia()) return;
     hecho = true;
     obs.disconnect();
+    document.removeEventListener("focusout", alSalir);
+    document.removeEventListener("submit", intentar);
     const scroll = window.scrollY;
     rootEl.removeAttribute("style");
     snapshot.remove();
     window.scrollTo(0, scroll);
+    avisarCopiaFuera();
   };
-  const listo = () => !!rootEl.querySelector("h1") || (rootEl.textContent ?? "").trim().length > 400;
-  const obs = new MutationObserver(() => {
-    if (listo()) requestAnimationFrame(() => requestAnimationFrame(mostrar));
-  });
+  const intentar = () => {
+    if (!hecho && listo()) requestAnimationFrame(() => requestAnimationFrame(mostrar));
+  };
+  // Con margen: al tocar un botón, el campo pierde el cursor antes de que llegue el toque.
+  const alSalir = () => { window.setTimeout(intentar, 600); };
+  const obs = new MutationObserver(intentar);
   obs.observe(rootEl, { childList: true, subtree: true, characterData: true });
-  window.setTimeout(mostrar, 6000);
+  document.addEventListener("focusout", alSalir);
+  document.addEventListener("submit", intentar);
+  window.setTimeout(() => { vencido = true; intentar(); }, 6000);
 }
 
 createRoot(rootEl).render(<App />);
