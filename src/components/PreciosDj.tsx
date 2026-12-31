@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { BODA_TOTAL, COMUNION, CONSUEGRA, CONVENIO_DJ, DISCO_MOVIL, EN_VIVO, MAGO, MENU_EMPRESA, STAFF, TUREGANO } from '@/data/preciosDjFuentes';
 import { MAQUILLAJE, MINIMO_JORNADA, NOVIA, NOVIA_MADRID } from '@/data/preciosOficios';
+import { CACHES_HUMOR, HUMOR } from '@/data/cachesHumor';
+import { MENUS_COMUNION } from '@/data/menusComunion';
 import { TARIFAS, TARIFAS_MADRID } from '@/data/tarifasDj';
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => (
@@ -26,15 +28,28 @@ const FUENTES = {
   minimo: <>Mínimo legal: salario mínimo por jornada completa en contratos de hasta 120 días, con pagas y festivos incluidos. En 2026 eran {MINIMO_JORNADA.a2026}. Real Decreto 1013/2026, <A href={MINIMO_JORNADA.url}>BOE</A>. La Seguridad Social va aparte.</>,
   fresha: <>Lo que publican los salones en Fresha en <A href={MAQUILLAJE.urls.Madrid}>Madrid</A>, <A href={MAQUILLAJE.urls.Barcelona}>Barcelona</A> y <A href={MAQUILLAJE.urls.Valencia}>Valencia</A>, leído el 27 de diciembre de 2026. Novia: la mitad central de {NOVIA.length} salones. Prueba e invitada: de menos a más, con pocos salones.</>,
   freshaMadrid: <>Lo que publican los salones en <A href={MAQUILLAJE.urls.Madrid}>Fresha</A>, leído el 27 de diciembre de 2026. Novia: la mitad central de {NOVIA_MADRID.length} salones de Madrid. Prueba e invitada: de menos a más, con pocos salones de Madrid y Barcelona.</>,
+  humor: <>Humor: {CACHES_HUMOR.length} monólogos y actuaciones de humor que contrataron ayuntamientos y otras entidades públicas de Cataluña entre 2023 y 2026, <A href={HUMOR.url}>registro de contratos de la Generalitat</A>. Con IVA. La mitad central, sin contar teatro ni charlas.</>,
+  humorMadrid: <>Madrid: <A href={HUMOR.urlMadrid}>contratos menores del Ayuntamiento</A>, con IVA.</>,
+  menusComunion: <>Menús: lo que publican {MENUS_COMUNION.length} sitios en su folleto, con IVA, leído el 31 de diciembre de 2026: {MENUS_COMUNION.map((m, i) => <span key={m.id}>{i ? ', ' : ''}<A href={m.url}>{m.nombre}</A> ({m.anio})</span>)}.</>,
   mago: <>Mago: lo habitual según <A href={MAGO.url}>Cronoshare</A>, para cualquier evento.</>,
 };
 
 export type FuenteDj = keyof typeof FUENTES;
 
 /** Tabla de precios de las guías de DJ, con sus fuentes debajo. */
-export default function PreciosDj({ filas, fuentes, children }: {
-  filas: { que: string; precio: string }[]; fuentes: FuenteDj[]; children?: ReactNode;
+export default function PreciosDj({ filas, fuentes, grande = false, children }: {
+  filas: { que: string; precio: string }[]; fuentes: FuenteDj[]; grande?: boolean; children?: ReactNode;
 }) {
+  if (grande) return (
+    <>
+      <dl className="mb-5">{filas.map((f, i) => (
+        <div key={f.que} className="sm:flex items-baseline justify-between gap-6 py-4" style={{ borderTop: i ? '1px solid #E7E2D6' : '4px solid #161412' }}>
+          <dt className="text-lg">{f.que}</dt><dd className="text-2xl font-black whitespace-nowrap" style={{ color: '#161412' }}>{f.precio}</dd>
+        </div>))}</dl>
+      {fuentes.map(k => <p key={k} className="text-sm leading-relaxed mb-3" style={{ color: '#4b5563' }}>{FUENTES[k]}</p>)}
+      {children && <div className="mt-5 mb-8">{children}</div>}
+    </>
+  );
   return (
     <>
       <div className="space-y-2">

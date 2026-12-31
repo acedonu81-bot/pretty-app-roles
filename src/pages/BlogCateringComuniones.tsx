@@ -1,176 +1,89 @@
-import { Helmet } from 'react-helmet-async';
-import CtaProfesional from '@/components/CtaProfesional';
+import { Cake, ChefHat } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import SeisMesasPuestas from '@/components/blog-guia/SeisMesasPuestas';
 import PreciosDj from '@/components/PreciosDj';
+import { foto } from '@/components/blog-guia/fotos';
+import { MENU_COMUNION } from '@/data/menusComunion';
 import { COMUNION, rangoDiscoMovil } from '@/data/preciosDjFuentes';
 import { euros } from '@/data/tarifasDj';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
-import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Catering para comuniones en España: precio por persona y qué incluye (2027)', description: 'Cuánto cuesta el catering de una comunión: 90 € el cubierto de media, la cuenta según tus invitados, qué formato elegir y cómo gastar menos.', datePublished: '2026-05-07',
-  dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/catering-comuniones-precio-persona' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta el catering para una comunión por persona?', acceptedAnswer: { '@type': 'Answer', text: `El cubierto de una comunión sale por ${COMUNION.cubierto} de media en 2026, y va de ${COMUNION.cubiertoRango}, según la Asociación Española de Consumidores.` } },
-  { '@type': 'Question', name: '¿Cuántos camareros necesito para la comunión?', acceptedAnswer: { '@type': 'Answer', text: 'Depende de si sirves en mesa o pones bufé o cóctel. Pregunta primero si van dentro del precio del catering, y cuántos mandan para tu número de invitados.' } },
-  { '@type': 'Question', name: '¿Cómo elegir entre banquete sentado y cóctel para una comunión?', acceptedAnswer: { '@type': 'Answer', text: 'Sentados es más cómodo para los mayores. De pie se habla más y los niños se mueven a gusto. Si tienes de todo, haz cóctel y reserva unas mesas para los abuelos.' } },
-  { '@type': 'Question', name: '¿Qué incluye el precio del catering de una comunión?', acceptedAnswer: { '@type': 'Answer', text: 'Varía por empresa, pero lo habitual incluye: menú por platos o buffet, personal de sala, mantelería y vajilla, y limpieza. Normalmente NO incluye: bebidas alcohólicas premium, tarta de comunión, alquiler del espacio, animación para niños ni DJ. Pide siempre el desglose detallado.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Catering comuniones precio por persona', item: 'https://xpeak.es/blog/catering-comuniones-precio-persona' }] };
+const CUBIERTO = parseInt(COMUNION.cubierto);
+const para = (n: number) => `${euros(n * CUBIERTO)} €`;
 
-const FORMATOS = [
-  { formato: 'Cóctel de pie', incluye: 'Canapés, pinchos y bebida', ideal: 'Para que la gente se mueva y hable' },
-  { formato: 'Banquete sentado', incluye: 'Entrantes, plato principal, postre y bebida', ideal: 'Para familias con mayores' },
-  { formato: 'Bufé', incluye: 'Varios platos y cada uno se sirve', ideal: 'Para muchos niños' },
-  { formato: 'Cóctel y banquete', incluye: 'Aperitivo de pie y luego menú en mesa', ideal: 'Para una celebración larga' },
-  { formato: 'Merienda', incluye: 'Salado, dulce y refrescos', ideal: 'Para comuniones por la tarde o con poco presupuesto' },
-];
-
-/** Cuenta con el cubierto medio. */
-const CUENTA = [30, 50, 80, 100].map(n => ({ que: `Comida para ${n} personas, a ${COMUNION.cubierto}`, precio: `${euros(n * parseInt(COMUNION.cubierto))} €` }));
+const path = '/blog/catering-comuniones-precio-persona';
+const C = '#166534';
 
 export default function BlogCateringComuniones() {
   return (
-    <>
-      <Helmet>
-        <title>Catering comuniones: precio por persona 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta el catering de una comunión: 90 € el cubierto de media, la cuenta según tus invitados, qué formato elegir y cómo gastar menos." />
-        <link rel="canonical" href="https://xpeak.es/blog/catering-comuniones-precio-persona" />
-        <meta property="og:title" content="Catering comuniones: precio por persona 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Cuánto cuesta el catering de una comunión: 90 € el cubierto de media, la cuenta según tus invitados, qué formato elegir y cómo gastar menos." />
-        <meta property="og:url" content="https://xpeak.es/blog/catering-comuniones-precio-persona" />
-        <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('comunion-2', 'Mesa de dulces al aire libre')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#B45309' }}>Catering · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Catering para comuniones en España: precio por persona y qué incluye (2027)</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El catering es la partida más importante del presupuesto de una comunión. Aquí tienes cuánto sale el cubierto, la cuenta según tus invitados y qué preguntar.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-          <div className="space-y-10">
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Cuánto cuesta la comida de una comunión</h2>
-              <PreciosDj
-                filas={[{ que: 'Cubierto por persona, de menos a más', precio: COMUNION.cubiertoRango }, ...CUENTA]}
-                fuentes={['comunion']}
-              />
-            </section>
-            <FotoGrande foto={foto('catering-2', 'Mesa con comida para compartir')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Qué formato elegir</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(180,83,9,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Formato</th><th className="px-4 py-3 font-bold text-left">Qué lleva</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Cuándo</th></tr></thead>
-                  <tbody>{FORMATOS.map((row, i) => (<tr key={row.formato} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.formato}</td><td className="px-4 py-3">{row.incluye}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.ideal}</td></tr>))}</tbody>
-                </table>
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">¿Qué suele incluir y qué no incluye el catering?</h2>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl" style={{ background: 'rgba(34,197,94,0.04)', border: '1px solid rgba(34,197,94,0.15)' }}>
-                  <p className="text-sm font-bold mb-3" style={{ color: '#22c55e' }}>✓ Normalmente incluido</p>
-                  <ul className="space-y-1.5">
-                    {['Menú por platos o buffet (según formato)', 'Personal de sala durante el servicio', 'Mantelería y vajilla', 'Pan, agua y vino básico', 'Servicio de café e infusiones', 'Limpieza posterior del espacio'].map(i => <li key={i} className="text-xs" style={{ color: '#3d3d4e' }}>· {i}</li>)}
-                  </ul>
-                </div>
-                <div className="p-4 rounded-xl" style={{ background: 'rgba(255,95,86,0.04)', border: '1px solid rgba(255,95,86,0.15)' }}>
-                  <p className="text-sm font-bold mb-3" style={{ color: '#ff5f56' }}>✗ Normalmente aparte</p>
-                  <ul className="space-y-1.5">
-                    {['Bebidas alcohólicas premium y destilados', 'Tarta de comunión', 'Alquiler del espacio', 'Animación infantil o DJ', 'Decoración floral', 'Photocall o atrezzo'].map(i => <li key={i} className="text-xs" style={{ color: '#3d3d4e' }}>· {i}</li>)}
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Los extras</h2>
-              <PreciosDj
-                filas={[
-                  { que: 'Animación infantil', precio: COMUNION.animacion },
-                  { que: 'Mago', precio: COMUNION.mago },
-                  { que: 'Mesa dulce', precio: COMUNION.mesaDulce },
-                  { que: 'Disco móvil, 4 horas', precio: rangoDiscoMovil(4) },
-                ]}
-                fuentes={['comunion', 'disco']}
-              />
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Cómo gastar menos sin que se note</h2>
-              <ol className="list-decimal pl-5 space-y-3 text-base leading-relaxed" style={{ color: '#222' }}>
-                <li><strong>Pide menú infantil.</strong> Los niños comen menos. No pagues por ellos un cubierto de adulto.</li>
-                <li><strong>Evita el domingo a mediodía.</strong> Es cuando todos quieren celebrar. Un sábado te da más margen.</li>
-                <li><strong>El mismo encargo a tres sitios.</strong> Misma fecha, mismas personas, mismo formato. Así comparas de verdad.</li>
-                <li><strong>Pregunta qué no entra.</strong> Tarta, copas, sala y horas de más suelen ir aparte.</li>
-                <li><strong>Producto de temporada.</strong> Deja que el cocinero te proponga y te saldrá mejor de precio.</li>
-              </ol>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-3">
-                {faqStructured.mainEntity.map(q => (
-                  <details key={q.name} className="rounded-xl overflow-hidden" style={{ border: '1px solid rgba(0,0,0,0.07)' }}>
-                    <summary className="flex items-center justify-between px-4 py-3.5 cursor-pointer text-sm font-bold list-none" style={{ background: 'rgba(0,0,0,0.02)' }}>
-                      {q.name}
-                      <span className="text-xs ml-3 flex-shrink-0" style={{ color: '#B45309' }}>+</span>
-                    </summary>
-                    <div className="px-4 py-3 text-base leading-relaxed" style={{ color: '#3d3d4e', background: 'rgba(0,0,0,0.2)' }}>
-                      {q.acceptedAnswer.text}
-                    </div>
-                  </details>
-                ))}
-              </div>
-            </section>
-
-            <section className="rounded-2xl p-6 text-center" style={{ background: 'rgba(180,83,9,0.06)', border: '1px solid rgba(180,83,9,0.2)' }}>
-              <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#B45309' }}>¿Buscas catering para tu comunión?</p>
-              <h3 className="text-xl font-black mb-3">Encuentra camareros y catering en XPEAK</h3>
-              <p className="text-sm mb-5" style={{ color: '#3d3d4e' }}>Mira perfiles y escríbeles con tu fecha. También hay DJs y animación infantil.</p>
-              <a href="/contratar-catering" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#B45309,#B8941E)', color: '#000' }}>
-                Ver profesionales de catering →
-              </a>
-            </section>
-
-            <section>
-              <h2 className="text-base font-black mb-4" style={{ color: '#333' }}>Artículos relacionados</h2>
-              <div className="grid sm:grid-cols-2 gap-3">
-                {[
-                  { href: '/blog/comuniones-guia-completa', cat: 'Hub Comuniones', title: 'Comuniones en España: guía completa 2027' },
-                  { href: '/blog/catering-boda-precio-por-persona', title: 'Catering de boda: precio por persona' },
-                  { href: '/blog/cuantos-camareros-necesito-para-mi-boda', title: 'Cuántos camareros necesito para mi celebración' },
-                  { href: '/blog/disco-movil-para-comuniones', title: 'Disco móvil para comuniones: precios' },
-                  { href: '/blog/animadores-infantiles-comuniones-cumpleanos', title: 'Animadores infantiles para comuniones' },
-                ].map(a => (
-                  <a key={a.href} href={a.href} className="p-3 rounded-lg text-sm font-medium transition-all hover:scale-[1.01]" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)', color: '#222' }}>
-                    {a.title} →
-                  </a>
-                ))}
-              </div>
-            </section>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/catering-comuniones-precio-persona' tag='Catering' />
-        <CtaProfesional slug="catering" origen="blog" />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Menú de comunión: precio por persona en 2027 y la cuenta para 50" h1="Catering y menú de comunión: precio por persona y la cuenta hecha"
+      metaDesc="Precio medio de un menú de comunión en 2027, por persona y para 50, con los menús de seis sitios reales, el infantil y lo que se paga aparte."
+      entradilla="Seis menús de comunión que se pueden reservar hoy, con su precio de mayor y de niño. Pon cuántos sois y mira la cuenta."
+      publicada="2026-05-07" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="Catering"
+      migas={[{ nombre: 'Comuniones', href: '/blog/comuniones-guia-completa' }, { nombre: 'Menú y catering' }]}
+      foto={foto('comucat-1', 'Mesa larga con flores moradas junto al agua, puesta para comer', '50% 65%')} color={C}
+      pieza={<SeisMesasPuestas articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Seis sitios, una cuenta' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'cincuenta', label: 'Para 50 personas' }, { id: 'aparte', label: 'Lo que va aparte' }, { id: 'menos', label: 'Gastar menos' }]}
+      pregunta="¿Celebras o cocinas?"
+      caminos={[
+        { id: 'familia', titulo: 'Preparo una comunión', Icon: Cake, color: C, indice: [{ id: 'donde', label: 'Restaurante, casa o jardín' }], contenido: <>
+          <H2 id="donde">Restaurante, casa o jardín</H2>
+          <Lista color={C} filas={[
+            { que: 'Restaurante', como: 'Llegas, comes y te vas. Pregunta a qué hora hay que dejar la mesa: en mayo muchos dan dos turnos.' },
+            { que: 'Catering en casa', como: 'Sin reloj y con los niños en su terreno. Pregunta si traen mesas, vajilla y a alguien que recoja, o el domingo lo acabas fregando tú.' },
+            { que: 'Jardín alquilado', como: 'Lo más bonito y lo que más se complica. Necesitas sombra, baño y un plan para la lluvia.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y cuántos sois" texto="Los caterings que tienen libre esa fecha te contestan con su precio." boton="Ver caterings" href="/contratar-catering" />
+        </> },
+        { id: 'pro', titulo: 'Soy catering', Icon: ChefHat, color: '#9D174D', indice: [{ id: 'mayo', label: 'Llenar mayo' }], contenido: <>
+          <H2 id="mayo">Llenar mayo</H2>
+          <P>Las familias comparan por persona, así que da el precio por persona. Y pon al lado el del menú infantil, porque es lo segundo que preguntan y casi nadie lo publica.</P>
+          <P>Una frase que vende sola: a qué hora llegas, a qué hora te vas y que lo dejas recogido.</P>
+          <Invitacion color="#9D174D" titulo="Enseña tu menú y tu precio" texto="Un perfil con tus fotos, lo que cobras y hasta dónde vas." boton="Crear mi perfil de catering" href="/auth?mode=register&role=catering" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuál es el precio medio de un menú de comunión?', a: `${COMUNION.cubierto} por persona en 2026, según la Asociación Española de Consumidores, con precios que van de ${COMUNION.cubiertoRango.replace('-', ' a ')}. En los seis sitios que hemos mirado, el menú de mayor cuesta de ${MENU_COMUNION.adulto.replace('-', ' a ')}.` },
+        { q: '¿Cuánto cuesta un catering de comunión para 50 personas?', a: `Unos ${para(50)}, a ${COMUNION.cubierto} el cubierto. Con doce niños en menú infantil baja: en los seis sitios que comparamos arriba sale bastante menos.` },
+        { q: '¿Cuánto cuesta el menú infantil?', a: `De ${MENU_COMUNION.nino.replace('-', ' a ')} por niño en los seis sitios comparados. Suele valer hasta los 10 o 12 años: pregunta el corte de edad.` },
+        { q: '¿Va la tarta incluida?', a: 'A veces. En unos menús la tarta de comunión es el postre y en otros se paga aparte. Pregunta también si puedes llevar la tuya y si te cobran por servirla.' },
+        { q: '¿Cuándo hay que reservar?', a: 'En cuanto sepas el día de la parroquia, que suele ser en otoño. Los domingos de mayo son pocos y los quiere todo el mundo.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/comuniones-guia-completa">la guía de comuniones</A> o mira <A href="/blog/animadores-comunion-precio">cuánto cuesta un animador</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta por persona</H2>
+      <PreciosDj grande
+        filas={[
+          { que: 'Cubierto medio en España, 2026', precio: COMUNION.cubierto },
+          { que: 'Menú de mayor, en los seis sitios', precio: MENU_COMUNION.adulto },
+          { que: 'Menú infantil, en los seis sitios', precio: MENU_COMUNION.nino },
+        ]}
+        fuentes={['comunion', 'menusComunion']}
+      />
+      <P>Los folletos suelen salir en otoño con los precios del año siguiente. <S>Si te dan los de 2026, pregunta si se los respetan a una comunión de 2027.</S></P>
+      <Cifra n={para(50)} color={C}>Comer 50 personas a {COMUNION.cubierto}, el precio medio. Para 30 son {para(30)} y para 80, {para(80)}.</Cifra>
+      <H2 id="cincuenta">Para 50 personas, haz esto primero</H2>
+      <P>Separa la lista en tres: mayores, niños que comen menú infantil y bebés que no pagan. Con doce niños de cincuenta, la cuenta cambia varios cientos de euros.</P>
+      <P>Después mira el mínimo. Muchos sitios piden veinte o veinticinco comensales para darte un salón, y si no llegas pagas la diferencia o compartes sala. Está en la letra pequeña del folleto.</P>
+      <FotoGrande foto={foto('comucat-3', 'Mesa de dulces con un mantel de cuadros y detalles para los invitados', '50% 55%')} pie="Los detalles para los invitados se ponen aquí y la mesa ya está decorada." />
+      <H2 id="aparte">Lo que va aparte</H2>
+      <PreciosDj grande
+        filas={[
+          { que: 'Animación para los niños', precio: COMUNION.animacion },
+          { que: 'Mago', precio: COMUNION.mago },
+          { que: 'Mesa de dulces', precio: COMUNION.mesaDulce },
+          { que: 'Disco móvil, 4 horas', precio: rangoDiscoMovil(4) },
+        ]}
+        fuentes={['disco']}
+      />
+      <P>Y las copas. En los folletos se cobran una a una o por horas, y es la línea que más sorprende al final. Decide antes si las pagas tú o cada uno la suya.</P>
+      <H2 id="menos">Gastar menos sin que se note</H2>
+      <Lista color={C} filas={[
+        { que: 'El sábado', como: 'Los domingos a mediodía los quiere todo el mundo. Un sábado tienes más sitios y más margen para hablar del precio.' },
+        { que: 'Menos entrantes', como: 'Tres buenos en el centro de la mesa alimentan más que seis de compromiso. Pide que te cambien dos por uno mejor.' },
+        { que: 'Merienda', como: 'Comunión a las doce, comida de familia en casa y fiesta por la tarde con todos. Los niños se quedan con la segunda parte.' },
+        { que: 'Tres presupuestos', como: 'Mismo día, mismas personas y mismo menú. Si cambias algo, ya no estás comparando.' },
+      ]} />
+    </GuiaRevista>
   );
 }

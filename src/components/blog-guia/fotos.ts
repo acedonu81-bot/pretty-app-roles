@@ -142,6 +142,19 @@ const CREDITOS = {
   'rrpp-3': { autor: 'Pexels', url: 'https://www.pexels.com/photo/texting-n-close-up-6415573/', licencia: 'licencia libre' },
   'residente-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/a-disc-jockey-playing-music-on-his-booth-9005428/', licencia: 'licencia libre' },
   'residente-3': { autor: 'Pexels', url: 'https://www.pexels.com/photo/vibrant-dj-booth-with-red-vinyl-in-tokyo-club-36092411/', licencia: 'licencia libre' },
+  'maqmad-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/bride-getting-ready-with-makeup-artist-s-help-35538642/', licencia: 'licencia libre' },
+  'maqmad-3': { autor: 'Pexels', url: 'https://www.pexels.com/photo/bride-getting-ready-for-her-special-day-35536272/', licencia: 'licencia libre' },
+  'maqtar-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/bride-getting-ready-with-makeup-artist-assistance-29624010/', licencia: 'licencia libre' },
+  'maqibz-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/woman-enjoying-golden-hour-by-the-sea-40195889/', licencia: 'licencia libre' },
+  'comucat-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/plates-glasses-and-flowers-on-table-11027803/', licencia: 'licencia libre' },
+  'comucat-3': { autor: 'Pexels', url: 'https://www.pexels.com/photo/elegant-baby-shower-dessert-table-setting-35237558/', licencia: 'licencia libre' },
+  'camman-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/person-holding-pastry-dishes-on-white-ceramic-plates-262978/', licencia: 'licencia libre' },
+  'camsev-3': { autor: 'Pexels', url: 'https://www.pexels.com/photo/a-glass-of-mojito-with-mint-leaves-on-top-5894208/', licencia: 'licencia libre' },
+  'cammad-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/waiter-carrying-tray-with-snacks-15761595/', licencia: 'licencia libre' },
+  'cammad-3': { autor: 'Pexels', url: 'https://www.pexels.com/photo/waiter-holding-wooden-tray-with-appetizers-18326544/', licencia: 'licencia libre' },
+  'humcob-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/man-holding-a-mic-10078868/', licencia: 'licencia libre' },
+  'humcob-3': { autor: 'Pexels', url: 'https://www.pexels.com/photo/black-and-white-photo-of-man-performing-on-scene-10063045/', licencia: 'licencia libre' },
+  'camsev-2': { autor: 'Anual', url: 'https://commons.wikimedia.org/wiki/File:Interior_caseta_feria_abril_2009.jpg', licencia: 'CC BY 3.0' },
 } satisfies Record<string, Credito>;
 
 export type IdFoto = keyof typeof CREDITOS;

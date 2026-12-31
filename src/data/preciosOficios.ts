@@ -15,6 +15,21 @@ export const MINIMO_JORNADA = {
   url: 'https://www.boe.es/eli/es/rd/2026/11/18/1013',
 };
 
+/** Nocturnidad en Madrid: art. 27 del convenio de hostelería (BOCM, 6 abr 2024).
+ *  Camarero, nivel III: 1.250,91 € de base en 2025, las últimas tablas publicadas.
+ *  Con 5 horas o más entre las 22 y las 8, toda la jornada cuenta como nocturna. */
+export const NOCHE_MADRID = {
+  base: 1250.91, hastaLasDoce: 0.01, desdeLasDoce: 0.25, horasMes: 160, todaDesde: 5,
+  url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2024/04/06/BOCM-20240406-2.PDF',
+};
+/** Plus de noche de un turno, en euros. Horas en minutos desde el mediodía anterior (22:00 = 1320, 2:00 = 1560). */
+export function plusNoche(ini: number, fin: number): number {
+  const n = NOCHE_MADRID, h = (a: number, b: number) => Math.max(0, Math.min(fin, b) - Math.max(ini, a)) / 60;
+  const antes = h(1320, 1440), despues = h(1440, 1920), hora = n.base / n.horasMes;
+  if (antes + despues >= n.todaDesde) return ((fin - ini) / 60) * hora * n.desdeLasDoce;
+  return antes * hora * n.hastaLasDoce + despues * hora * n.desdeLasDoce;
+}
+
 /** «Maquillaje de novia» suelto, uno por salón, tal como lo publica Fresha en
  *  Madrid (20 salones), Barcelona (5) y Valencia (2). Sin packs ni pruebas.
  *  Leído el 27 dic 2026. */

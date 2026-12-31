@@ -1,96 +1,73 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
-import { foto } from '@/components/blog-guia/fotos';
-import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
+import { Brush, Heart } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import VeintePintalabios from '@/components/blog-guia/VeintePintalabios';
 import PreciosOficio from '@/components/PreciosOficio';
-import { respuestaNoviaInvitadaMadrid, respuestaOficio } from '@/data/preciosOficios';
+import { foto } from '@/components/blog-guia/fotos';
+import { MAQUILLAJE, NOVIA_MADRID, respuestaNoviaInvitadaMadrid, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Madrid: guía 2027', description: 'Cuánto cobra una maquilladora para bodas, eventos corporativos y sesiones de foto en Madrid. Precios con su fuente y su fecha.', datePublished: '2026-03-11', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-madrid' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Madrid?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Madrid') } },
-  { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Las fincas de bodas de la sierra de Madrid (Aranjuez, San Martín de Valdeiglesias, Guadarrama) concentran gran parte de las reservas en temporada alta. En la capital también hay mucha demanda de maquillaje para eventos corporativos y sesiones de foto en estudios del centro.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'En Madrid, temporada alta de bodas (mayo-julio y septiembre), reserva con 3-4 meses de antelación, especialmente si quieres una prueba de maquillaje previa. Las maquilladoras más solicitadas de fincas populares se agotan primero.' } },
-  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Madrid?', acceptedAnswer: { '@type': 'Answer', text: respuestaNoviaInvitadaMadrid } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Madrid', item: 'https://xpeak.es/blog/maquillaje-eventos-madrid' }] };
+const path = '/blog/maquillaje-eventos-madrid';
+const C = '#9D174D';
 
 export default function BlogMaquillajeMadrid() {
   return (
-    <>
-      <Helmet>
-        <title>Precio maquilladora para eventos en Madrid 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cobra una maquilladora para bodas y eventos corporativos en Madrid. Precios con su fuente y su fecha." />
-        <link rel="canonical" href="https://xpeak.es/blog/maquillaje-eventos-madrid" />
-        <meta property="og:title" content="Precio maquilladora eventos Madrid 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Tarifas de maquilladoras para bodas y eventos corporativos en Madrid." />
-        <meta property="og:url" content="https://xpeak.es/blog/maquillaje-eventos-madrid" />
-        <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('madrid')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Madrid · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Madrid: guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Madrid tiene uno de los mercados de maquillaje de novia más activos de España, con una temporada muy marcada entre mayo y septiembre en las fincas de la sierra. La demanda de maquillaje corporativo también es constante todo el año.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cobra una maquilladora en Madrid?"
-              answer={respuestaOficio('maquillaje', 'Madrid')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Madrid</h2>
-              <PreciosOficio oficio="maquillaje" ciudad="Madrid" />
-            </section>
-            <FotoGrande foto={foto('estilista-4', 'El corsé de un vestido de novia atado por la espalda')} />
-            <section>
-              <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Madrid</h2>
-              <div className="space-y-2">{['Fincas de bodas en la sierra y sur de Madrid: temporada alta de mayo a septiembre','Hoteles y salones del centro: maquillaje de invitada y madrina para bodas urbanas','Eje Castellana-AZCA: maquillaje corporativo para presentaciones y eventos de marca','Estudios de foto y vídeo del centro: sesiones profesionales con maquillaje HD'].map((item,i) => (<div key={i} className="flex items-start gap-3 p-3 rounded-lg" style={{ background: 'rgba(0,0,0,0.02)' }}><span className="text-xs font-black shrink-0 mt-0.5" style={{ color: '#DB2777' }}>✓</span><p className="text-xs" style={{ color: '#111' }}>{item}</p></div>))}</div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">{faqStructured.mainEntity.map(f => (<div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}><h3 className="text-sm font-bold mb-2">{f.name}</h3><p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p></div>))}</div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/maquilladora-para-eventos-precio', cat: 'Nacional', title: 'Maquilladora para eventos: precios en España 2027' },
-                  { href: '/blog/maquillaje-nupcial-precio-guia', cat: 'Bodas', title: 'Maquillaje nupcial: precios y guía 2027' },
-                  { href: '/blog/fotografo-boda', cat: 'Fotografía', title: 'Fotógrafo de bodas: precio y guía 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(219,39,119,0.1)', color: '#DB2777', border: '1px solid rgba(219,39,119,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(219,39,119,0.04)', border: '1px solid rgba(219,39,119,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Necesitas maquilladora para tu evento en Madrid?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con maquilladoras profesionales verificadas en Madrid. Contrato digital opcional.</p>
-              <a href="/contratar-maquillaje/madrid" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>Ver maquilladoras en Madrid →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/maquillaje-eventos-madrid' tag='Maquillaje' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Precio del maquillaje de novia en Madrid 2027: 20 salones comparados" h1="Maquillaje de novia y de eventos en Madrid: lo que cobran veinte salones"
+      metaDesc="Lo que cobran veinte salones de Madrid por maquillar a una novia en 2027, cuánto cuesta la prueba, qué va aparte y qué preguntar antes de reservar."
+      entradilla="Por el mismo encargo, maquillar a una novia, el salón que más cobra pide siete veces más que el que menos. Esto es lo que hay en medio."
+      publicada="2026-03-11" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="Maquillaje"
+      migas={[{ nombre: 'Contratar maquillaje', href: '/contratar-maquillaje' }, { nombre: 'Madrid' }]}
+      foto={foto('maqmad-2', 'Una maquilladora le retoca los labios a una novia', '50% 25%')} color={C}
+      pieza={<VeintePintalabios articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Veinte salones' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'prueba', label: 'La prueba' }, { id: 'casa', label: 'En el salón o en tu casa' }, { id: 'evento', label: 'No es una boda' }]}
+      pregunta="¿Te maquillan o maquillas?"
+      caminos={[
+        { id: 'novia', titulo: 'Busco maquilladora', Icon: Heart, color: C, indice: [{ id: 'preguntar', label: 'Qué preguntar' }], contenido: <>
+          <H2 id="preguntar">Qué preguntar antes de reservar</H2>
+          <Lista color={C} filas={[
+            { que: 'Cuántas haces ese día', como: 'En mayo y junio hay quien maquilla a tres novias. Pregunta si la tuya es la primera, la última o la única.' },
+            { que: 'Qué va dentro', como: 'Pestañas, retoque antes del baile y desplazamiento. Que te lo escriba en el mismo mensaje del precio.' },
+            { que: 'Fotos con flash', como: 'Pide ver una foto de boda hecha por el fotógrafo, no una suya con el móvil y buena luz.' },
+            { que: 'Y si te pones mala', como: 'Lo importante es que tenga a alguien que la cubra. Apunta también ese nombre.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y cuántas sois" texto="Las maquilladoras que tienen libre esa fecha te contestan con su precio." boton="Ver maquilladoras en Madrid" href="/contratar-maquillaje/madrid" />
+        </> },
+        { id: 'pro', titulo: 'Soy maquilladora', Icon: Brush, color: '#0F766E', indice: [{ id: 'tarifa', label: 'Poner tu tarifa en Madrid' }], contenido: <>
+          <H2 id="tarifa">Poner tu tarifa en Madrid</H2>
+          <P>Con veinte precios delante, el tuyo se entiende solo. Si estás por debajo de la mitad, di por qué: estás empezando o maquillas en tu estudio. Si estás por encima, enseña el trabajo que lo explica.</P>
+          <P>Separa siempre tres líneas: el maquillaje, la prueba y el viaje. Quien ve un solo número grande no sabe qué está comparando y se va al más bajo.</P>
+          <Invitacion color="#0F766E" titulo="Enseña tu trabajo y tu precio" texto="Un perfil con tus fotos, tu tarifa y las zonas a las que vas." boton="Crear mi perfil" href="/auth?mode=register&role=makeup" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta el maquillaje de novia en Madrid?', a: respuestaOficio('maquillaje', 'Madrid') },
+        { q: '¿Cuánto cuesta la prueba de maquillaje?', a: `Aparte, entre ${MAQUILLAJE.prueba.replace('-', ' y ')}, según los salones que la publican en Fresha. Algunos la descuentan si luego reservas la boda: pregúntalo antes de pagarla.` },
+        { q: '¿Es distinto el precio de novia y el de invitada?', a: respuestaNoviaInvitadaMadrid },
+        { q: '¿Con cuánta antelación hay que reservar?', a: 'Para un sábado de mayo, junio o septiembre, en cuanto tengas fecha y sitio. Para una cena de empresa o una sesión de fotos entre semana suele bastar con dos o tres semanas.' },
+        { q: '¿Cuánto dura el maquillaje de una novia?', a: 'Una hora larga, sin contar el peinado. Deja un rato más por si algo no te convence y hay que cambiarlo.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/maquillaje-nupcial-precio-guia">la guía de maquillaje de novia</A> o mira <A href="/blog/maquilladora-para-eventos-precio">los precios para otros eventos</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta en Madrid</H2>
+      <PreciosOficio oficio="maquillaje" ciudad="Madrid" grande />
+      <Cifra n={`${NOVIA_MADRID[0]}-${NOVIA_MADRID[NOVIA_MADRID.length - 1]} €`} color={C}>Es la distancia entre el salón más barato y el más caro de los {NOVIA_MADRID.length}. Los dos publican lo mismo: «maquillaje de novia».</Cifra>
+      <P>La diferencia no está en las brochas. Está en <S>el tiempo que te dedican y en las novias que han maquillado ya</S>. Un salón de barrio te hace un hueco entre dos clientas. Quien vive de las bodas se guarda la mañana entera para ti.</P>
+      <H2 id="prueba">La prueba no es un capricho</H2>
+      <P>Es el día en que puedes decir que no te gusta. En la boda, ya no.</P>
+      <Lista color={C} filas={[
+        { que: 'Cuándo', como: 'Entre uno y dos meses antes, con el vestido elegido. Si vas más morena o más pálida el día de la boda, el tono cambia.' },
+        { que: 'Cómo', como: 'Con una camiseta blanca y el pelo recogido parecido. Y sin otra cosa que hacer después: tienes que llevarlo puesto toda la tarde.' },
+        { que: 'Qué mirar', como: 'Hazte fotos en la calle, en casa y con flash. A las seis horas vuelve a mirarte: ahí está la verdad.' },
+      ]} />
+      <FotoGrande foto={foto('maqmad-3', 'Una novia con los ojos cerrados mientras le pintan los labios', '50% 35%')} pie="Los labios, lo último: te da tiempo a desayunar." />
+      <H2 id="casa">En el salón o en tu casa</H2>
+      <P>Los precios de arriba son en el salón. Si va a tu casa o al hotel, suma el viaje. En Madrid capital suele ser poco. En una finca de la sierra o de Aranjuez es una hora de ida y otra de vuelta, y eso es media mañana que no puede dar a nadie más.</P>
+      <P>A cambio, no te mueves. Si sois más de tres para maquillar, que venga compensa casi siempre.</P>
+      <H2 id="evento">Si no es una boda</H2>
+      <Lista color={C} filas={[
+        { que: 'Cena de empresa', como: 'Maquillaje de noche, sin prueba. Pide hora para media tarde: si te lo haces por la mañana llegas a la cena con media cara.' },
+        { que: 'Fotos de trabajo', como: 'Que no brille y que no se note. Si vais varios de la oficina, pide precio por media jornada, no por cara.' },
+        { que: 'Vídeo o plató', como: 'Aquí hace falta alguien que se quede a retocar. Se paga por horas y no por maquillaje.' },
+      ]} />
+    </GuiaRevista>
   );
 }

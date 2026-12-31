@@ -1,96 +1,66 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Brush, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import LaPrimeraBrocha from '@/components/blog-guia/LaPrimeraBrocha';
+import PreciosOficio from '@/components/PreciosOficio';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
-import PreciosOficio from '@/components/PreciosOficio';
-import { respuestaComparar, respuestaOficio } from '@/data/preciosOficios';
+import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Ibiza: guía 2027', description: 'Cuánto cobra una maquilladora para bodas y fiestas privadas en villas de Ibiza. Precios con su fuente y su fecha.', datePublished: '2026-06-29', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-ibiza' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Ibiza?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Ibiza') } },
-  { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Ibiza?', acceptedAnswer: { '@type': 'Answer', text: 'Las villas privadas del interior y la costa concentran la mayoría de bodas y fiestas exclusivas de temporada. También hay demanda de maquillaje para eventos a bordo de superyates y para beach clubs de Playa d\'en Bossa y Talamanca en verano.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Ibiza?', acceptedAnswer: { '@type': 'Answer', text: 'En Ibiza, temporada alta (mayo-septiembre), reserva con 3-4 meses de antelación como mínimo. Las maquilladoras con experiencia en bodas internacionales y clima mediterráneo se agotan primero por la alta rotación de eventos privados.' } },
-  { '@type': 'Question', name: '¿Se cobra más en Ibiza que en otras ciudades?', acceptedAnswer: { '@type': 'Answer', text: respuestaComparar('Ibiza') } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Ibiza', item: 'https://xpeak.es/blog/maquillaje-eventos-ibiza' }] };
+const path = '/blog/maquillaje-eventos-ibiza';
+const C = '#0E7490';
 
 export default function BlogMaquillajeIbiza() {
   return (
-    <>
-      <Helmet>
-        <title>Precio maquilladora para eventos en Ibiza 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cobra una maquilladora para bodas y fiestas privadas en villas de Ibiza. Precios con su fuente y su fecha." />
-        <link rel="canonical" href="https://xpeak.es/blog/maquillaje-eventos-ibiza" />
-        <meta property="og:title" content="Precio maquilladora eventos Ibiza 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Tarifas de maquilladoras para bodas de lujo y fiestas privadas en Ibiza." />
-        <meta property="og:url" content="https://xpeak.es/blog/maquillaje-eventos-ibiza" />
-        <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('ibiza')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Ibiza · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Ibiza: guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>En Ibiza mandan las bodas en villas y junto al mar, entre mayo y septiembre. El maquillaje tiene que aguantar calor y agua.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cobra una maquilladora en Ibiza?"
-              answer={respuestaOficio('maquillaje', 'Ibiza')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Ibiza</h2>
-              <PreciosOficio oficio="maquillaje" />
-            </section>
-            <FotoGrande foto={foto('maquillaje-3', 'Pinceles de maquillaje vistos de cerca')} />
-            <section>
-              <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Ibiza</h2>
-              <div className="space-y-2">{['Villas privadas del interior y la costa: bodas y fiestas exclusivas de temporada','Superyates fondeados en la isla: maquillaje para eventos náuticos a bordo','Beach clubs de Playa d\'en Bossa y Talamanca: eventos de marca durante el verano','Clubes nocturnos de la isla: maquillaje de imagen para noches de gran afluencia'].map((item,i) => (<div key={i} className="flex items-start gap-3 p-3 rounded-lg" style={{ background: 'rgba(0,0,0,0.02)' }}><span className="text-xs font-black shrink-0 mt-0.5" style={{ color: '#DB2777' }}>✓</span><p className="text-xs" style={{ color: '#111' }}>{item}</p></div>))}</div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">{faqStructured.mainEntity.map(f => (<div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}><h3 className="text-sm font-bold mb-2">{f.name}</h3><p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p></div>))}</div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/maquillaje-eventos-palma', cat: 'Temporada alta', title: 'Precio maquilladora para eventos en Palma de Mallorca: guía 2027' },
-                  { href: '/blog/maquilladora-para-eventos-precio', cat: 'Nacional', title: 'Maquilladora para eventos: precios en España 2027' },
-                  { href: '/blog/maquillaje-nupcial-precio-guia', cat: 'Bodas', title: 'Maquillaje nupcial: precios y guía 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(219,39,119,0.1)', color: '#DB2777', border: '1px solid rgba(219,39,119,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(219,39,119,0.04)', border: '1px solid rgba(219,39,119,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Necesitas maquilladora para tu evento en Ibiza?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con maquilladoras profesionales verificadas en Ibiza. Contrato digital opcional.</p>
-              <a href="/contratar-maquillaje/ibiza" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>Ver maquilladoras en Ibiza →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/maquillaje-eventos-ibiza' tag='Maquillaje' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Maquilladora en Ibiza para bodas y eventos: precio y horarios 2027" h1="Maquilladora en Ibiza: cuánto cuesta y a qué hora citarla para llegar al atardecer"
+      metaDesc="Cuánto cuesta una maquilladora en Ibiza para bodas y eventos en 2027 y a qué hora citarla según el mes, la puesta de sol y cuántas personas se maquillan."
+      entradilla="En junio el sol cae al mar pasadas las nueve. Todo lo demás, hasta la primera brocha, se cuenta hacia atrás desde ahí."
+      publicada="2026-06-29" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="Maquillaje"
+      migas={[{ nombre: 'Contratar maquillaje', href: '/contratar-maquillaje' }, { nombre: 'Ibiza' }]}
+      foto={fotoCiudad('ibiza')!} color={C}
+      pieza={<LaPrimeraBrocha articulo={path} />}
+      indice={[{ id: 'pieza', label: 'La primera brocha' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'luz', label: 'La cara a esa hora' }, { id: 'isla', label: 'Lo que tiene la isla' }]}
+      pregunta="¿Te maquillan o maquillas?"
+      caminos={[
+        { id: 'novia', titulo: 'Busco maquilladora', Icon: Heart, color: C, indice: [{ id: 'fuera', label: 'Si vienes de fuera' }], contenido: <>
+          <H2 id="fuera">Si vienes de fuera</H2>
+          <Lista color={C} filas={[
+            { que: 'La prueba', como: 'Hazla el viaje en el que venís a ver el sitio. Si no hay viaje, dos días antes de la boda, no la víspera.' },
+            { que: 'El idioma', como: 'Llévale tres fotos: una que sí, una que no y una tuya de un día que te vieras guapa. Se entiende en cualquier lengua.' },
+            { que: 'El sol de antes', como: 'La marca del biquini no se tapa con base. Crema alta toda la semana y tirantes parecidos a los del vestido.' },
+            { que: 'La villa', como: 'Pregunta si llega un coche hasta la puerta y mándale la ubicación, no la dirección. Los caminos de tierra no salen en el navegador.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y la zona de la isla" texto="Las maquilladoras que pueden ir te contestan con su precio." boton="Ver maquilladoras en Ibiza" href="/contratar-maquillaje/ibiza" />
+        </> },
+        { id: 'pro', titulo: 'Soy maquilladora', Icon: Brush, color: '#9D174D', indice: [{ id: 'temporada', label: 'La temporada en la isla' }], contenido: <>
+          <H2 id="temporada">La temporada en la isla</H2>
+          <P>De mayo a octubre se juntan bodas, villas, barcos y clubes. No todo paga igual ni a la misma hora: las bodas acaban a media tarde y una sala te quiere de noche. Con dos o tres clubes fijos y las bodas de los sábados se hace una temporada.</P>
+          <P>Si vienes de fuera, cuenta el alojamiento antes de decir que sí. En verano se lleva buena parte de lo que ganas.</P>
+          <Invitacion color="#9D174D" titulo="Que te vean antes de mayo" texto="Tus fotos, tu tarifa y si te mueves por toda la isla." boton="Crear mi perfil" href="/auth?mode=register&role=makeup" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cobra una maquilladora en Ibiza?', a: respuestaOficio('maquillaje', 'Ibiza') },
+        { q: '¿A qué hora se pone el sol en Ibiza?', a: 'A mediados de junio, sobre las nueve y veinte. A mediados de septiembre, sobre las ocho. A mediados de octubre, poco después de las siete.' },
+        { q: '¿Cuánto se tarda en maquillar a una novia?', a: 'Una hora y cuarto, más o menos, y unos cuarenta minutos por cada persona más. Con cuatro o más personas compensa que vengan dos maquilladoras.' },
+        { q: '¿Cuesta lo mismo novia que invitada?', a: respuestaNoviaInvitada },
+        { q: '¿Hay maquilladoras para fiestas y clubes?', a: 'Sí. Purpurina, pintura de cara y maquillaje de baile se pagan por horas, no por persona. Di cuánta gente esperas y a qué hora empieza la cola.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/maquillaje-nupcial-precio-guia">la guía de maquillaje de novia</A> o mira <A href="/blog/precio-catering-ibiza">el catering en Ibiza</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta en Ibiza</H2>
+      <PreciosOficio oficio="maquillaje" grande />
+      <P>Son precios de Madrid, Barcelona y Valencia, porque de la isla no hay bastantes publicados. <S>En agosto espera más, por el alojamiento y porque todo el mundo se casa a la vez.</S> En mayo y octubre se habla mejor.</P>
+      <H2 id="luz">La cara a esa hora</H2>
+      <P>Durante la última hora la luz se vuelve naranja. Favorece a todo el mundo, pero se come los colores. Un labio rosa pálido desaparece, y uno coral parece rojo.</P>
+      <Lista color={C} filas={[
+        { que: 'Dos tonos más', como: 'Labios y colorete, dos puntos por encima de lo que te pondrías para la oficina. En el espejo de la villa parece mucho. En la cala, no.' },
+        { que: 'Sin purpurina', como: 'Con el sol de frente, cada brillo es un punto blanco en la foto. Guárdala para la fiesta.' },
+        { que: 'La prueba, a las ocho', como: 'Si haces prueba, que sea a la misma hora que la boda y fuera de casa. Es la única forma de verlo.' },
+      ]} />
+      <FotoGrande foto={foto('maqibz-2', 'Una mujer se aparta el pelo junto al mar con la luz naranja de la tarde', '50% 25%')} pie="Así cambia la piel en la última hora de sol." />
+      <H2 id="isla">Lo que tiene la isla</H2>
+      <P>Viento por la tarde en las calas del oeste, que son justo las del atardecer. Arena que salta. Y coches parados en agosto entre Sant Antoni y Cala Conta. Suma media hora al trayecto y pide a la maquilladora que se quede hasta la ceremonia: un retoque en la arena vale más que todo el fijador del mundo.</P>
+    </GuiaRevista>
   );
 }

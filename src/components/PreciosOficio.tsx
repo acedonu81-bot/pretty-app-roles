@@ -6,11 +6,11 @@ import { MAQUILLAJE, MINIMO_JORNADA, rangoPersonal, type OficioGuia } from '@/da
 const MINIMO = { que: 'Mínimo legal por jornada con nómina, en 2027', precio: MINIMO_JORNADA.a2027 };
 
 /** Tabla de precios de las guías por ciudad de camareros, azafatas y maquillaje. */
-export default function PreciosOficio({ oficio, ciudad }: { oficio: OficioGuia; ciudad?: string }) {
+export default function PreciosOficio({ oficio, ciudad, grande }: { oficio: OficioGuia; ciudad?: string; grande?: boolean }) {
   if (oficio === 'maquillaje') {
     const madrid = ciudad === 'Madrid';
     return (
-      <PreciosDj
+      <PreciosDj grande={grande}
         filas={[
           { que: 'Maquillaje de novia, en el salón', precio: madrid ? MAQUILLAJE.noviaMadrid : MAQUILLAJE.novia },
           { que: 'Prueba de maquillaje, aparte', precio: MAQUILLAJE.prueba },
@@ -23,7 +23,7 @@ export default function PreciosOficio({ oficio, ciudad }: { oficio: OficioGuia; 
     );
   }
   return oficio === 'camareros' ? (
-    <PreciosDj
+    <PreciosDj grande={grande}
       filas={[
         { que: 'Una persona, por hora', precio: STAFF.rango },
         { que: 'Una persona, 6 horas', precio: rangoPersonal(6) },
@@ -33,7 +33,7 @@ export default function PreciosOficio({ oficio, ciudad }: { oficio: OficioGuia; 
       fuentes={['personal', 'minimo']}
     />
   ) : (
-    <PreciosDj
+    <PreciosDj grande={grande}
       filas={[
         { que: 'Una persona, por hora', precio: STAFF.rango },
         { que: 'Una persona, 4 horas', precio: rangoPersonal(4) },

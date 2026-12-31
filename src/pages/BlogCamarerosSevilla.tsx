@@ -1,97 +1,69 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { HandPlatter, Users } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import ElSabadoDeLaFeria from '@/components/blog-guia/ElSabadoDeLaFeria';
+import PreciosOficio from '@/components/PreciosOficio';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
-import PreciosOficio from '@/components/PreciosOficio';
-import { respuestaOficio } from '@/data/preciosOficios';
+import { respuestaComparar, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Sevilla: guía 2027', description: 'Cuánto cobran los camareros y bartenders para bodas, eventos corporativos y fiestas privadas en Sevilla. Precios con su fuente y su fecha.', datePublished: '2026-05-06', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-sevilla' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('camareros', 'Sevilla') } },
-  { '@type': 'Question', name: '¿Dónde hay más demanda de camareros para eventos en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'Las haciendas y cortijos de la provincia (Carmona, Utrera, Alcalá de Guadaíra) son el escenario más buscado para bodas, sobre todo en primavera. FIBES (Palacio de Congresos y Exposiciones) mueve bastante personal para ferias y congresos, y la época de Feria de Abril dispara la demanda de camareros en toda la ciudad.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación reservar camareros para una boda en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en primavera (abril-junio), la temporada más demandada en Sevilla por el buen clima, reserva con 2-3 meses de antelación. En verano el calor reduce la demanda y suele haber más disponibilidad, aunque los eventos se concentran en horario nocturno.' } },
-  { '@type': 'Question', name: '¿Cuántos camareros necesito para una boda en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'La proporción estándar es 1 camarero por cada 10 invitados en cena sentada y 1 por cada 15-20 en formato cóctel. Para una boda de 100 invitados en una hacienda sevillana, lo habitual es contar con 7-9 camareros más 1 bartender.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Camareros Sevilla', item: 'https://xpeak.es/blog/camareros-eventos-sevilla' }] };
+const path = '/blog/camareros-eventos-sevilla';
+const C = '#B91C1C';
 
 export default function BlogCamarerosSevilla() {
   return (
-    <>
-      <Helmet>
-        <title>Precio camareros para eventos en Sevilla 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran los camareros y bartenders para bodas y eventos corporativos en Sevilla. Precios con su fuente y su fecha." />
-        <link rel="canonical" href="https://xpeak.es/blog/camareros-eventos-sevilla" />
-        <meta property="og:title" content="Precio camareros eventos Sevilla 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Tarifas de camareros y bartenders para bodas y eventos corporativos en Sevilla." />
-        <meta property="og:url" content="https://xpeak.es/blog/camareros-eventos-sevilla" />
-        <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('sevilla')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Staff · Sevilla · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Sevilla: guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>En Sevilla la temporada de bodas la marca el clima: la primavera concentra la mayor demanda, con haciendas y cortijos como escenario preferido.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cobran los camareros de eventos en Sevilla?"
-              answer={respuestaOficio('camareros', 'Sevilla')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Cuánto cuesta un camarero en Sevilla</h2>
-              <PreciosOficio oficio="camareros" />
-            </section>
-            <FotoGrande foto={foto('camarero-1', 'Una mano sirve champán en una copa que sujeta otra persona')} />
-            <section>
-              <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Sevilla</h2>
-              <div className="space-y-2">{['Haciendas y cortijos en Carmona, Utrera y Alcalá de Guadaíra: el destino preferido para bodas','FIBES (Palacio de Congresos y Exposiciones): ferias, congresos y eventos corporativos','Época de Feria de Abril: pico de demanda de camareros en casetas y eventos privados','Casas palacio del centro histórico: celebraciones y cócteles con encanto'].map((item,i) => (<div key={i} className="flex items-start gap-3 p-3 rounded-lg" style={{ background: 'rgba(0,0,0,0.02)' }}><span className="text-xs font-black shrink-0 mt-0.5" style={{ color: '#2563EB' }}>✓</span><p className="text-xs" style={{ color: '#111' }}>{item}</p></div>))}</div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">{faqStructured.mainEntity.map(f => (<div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}><h3 className="text-sm font-bold mb-2">{f.name}</h3><p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p></div>))}</div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
-                  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', cat: 'Nacional', title: 'Cuánto cobra un camarero de eventos en España 2027' },
-                  { href: '/blog/cuantos-camareros-necesito-para-mi-boda', cat: 'Bodas', title: 'Cuántos camareros necesito para mi boda' },
-                  { href: '/blog/contratar-barman-evento-privado', cat: 'Staff', title: 'Barman evento privado: precio 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(37,99,235,0.1)', color: '#2563EB', border: '1px solid rgba(37,99,235,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(37,99,235,0.04)', border: '1px solid rgba(37,99,235,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Necesitas camareros para tu evento en Sevilla?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Sevilla. Contrato digital opcional.</p>
-              <a href="/contratar-staff/sevilla" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#2563EB,#B8941E)', color: '#000' }}>Ver camareros en Sevilla →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/camareros-eventos-sevilla' tag='Camareros' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Camareros y cocteleros para eventos en Sevilla: precio 2027" h1="Camareros y cocteleros en Sevilla: cuánto cuestan y qué fechas evitar"
+      metaDesc="Cuánto cuesta un camarero o un coctelero en Sevilla en 2027 y qué sábados de primavera cuesta más encontrarlos: Feria, comuniones y Rocío."
+      entradilla="En abril, media ciudad está de fiesta y la otra media, sirviéndola. Elige bien el sábado y tendrás equipo."
+      publicada="2026-05-06" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="Camareros"
+      migas={[{ nombre: 'Personal para eventos', href: '/blog/staff-para-eventos' }, { nombre: 'Sevilla' }]}
+      foto={fotoCiudad('sevilla')!} color={C}
+      pieza={<ElSabadoDeLaFeria articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Qué sábado eliges' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'coctelero', label: 'Contratar un coctelero' }, { id: 'calor', label: 'De junio a septiembre' }, { id: 'caseta', label: 'Montar una caseta' }]}
+      pregunta="¿Organizas o sirves?"
+      caminos={[
+        { id: 'evento', titulo: 'Busco camareros', Icon: Users, color: C, indice: [{ id: 'pedir', label: 'Cómo pedirlo' }], contenido: <>
+          <H2 id="pedir">Cómo pedirlo para que te contesten</H2>
+          <Lista color={C} filas={[
+            { que: 'Fecha y horas', como: 'De montaje a recogida, no de aperitivo a baile. Son dos horas más y hay que pagarlas.' },
+            { que: 'Qué se sirve', como: 'Cóctel, sentado o barra. Quien lleva bien una bandeja no siempre sabe llevar una mesa.' },
+            { que: 'Quién manda', como: 'Con más de cuatro, pide a uno que sea el responsable. Tú hablas con uno y él con el resto.' },
+            { que: 'Ropa', como: 'De julio a septiembre, sin chaqueta. Lo van a agradecer ellos y las copas.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y cuántos invitados" texto="Los camareros que están libres te contestan con su precio." boton="Ver camareros en Sevilla" href="/contratar-staff/sevilla" />
+        </> },
+        { id: 'pro', titulo: 'Soy camarero', Icon: HandPlatter, color: '#1E3A8A', indice: [{ id: 'abril', label: 'No venderlo todo en abril' }], contenido: <>
+          <H2 id="abril">No lo vendas todo en abril</H2>
+          <P>La Feria son seis días seguidos de jornadas largas y con dinero rápido. Las bodas son un sábado cada semana hasta octubre. Si una familia te pide un sábado de mayo en febrero, contesta el mismo día aunque estés pensando en el Real.</P>
+          <P>Y si haces cócteles, dilo lo primero. Se busca más de lo que se encuentra.</P>
+          <Invitacion color="#1E3A8A" titulo="Que te llamen también en octubre" texto="Tu tarifa, tu experiencia y los días que tienes libres." boton="Crear mi perfil" href="/auth?mode=register&role=staff" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un camarero para un evento en Sevilla?', a: respuestaOficio('camareros', 'Sevilla') },
+        { q: '¿Cuándo es la Feria de Abril de 2027?', a: 'Del martes 13 al domingo 18 de abril, con el pescaíto la noche del lunes 12. Esa semana es la más difícil del año para encontrar camareros.' },
+        { q: '¿Cuánto cuesta contratar un coctelero?', a: 'Se paga por horas, como el resto del equipo de barra, y aparte van la bebida, el hielo y los vasos. Si trae barra portátil y material, pide que te lo ponga en otra línea.' },
+        { q: '¿Cuántos camareros necesito?', a: 'Uno por cada diez o quince invitados si se cena sentado, y algo menos en un cóctel de pie. En una barra libre, uno detrás por cada cincuenta personas y otro recogiendo.' },
+        { q: '¿Cambia mucho el precio de una ciudad a otra?', a: respuestaComparar('Sevilla') },
+      ]}
+      sigue={<>Sigue con <A href="/blog/contratar-barman-evento-privado">cómo contratar un barman</A> o mira <A href="/blog/dj-bodas-sevilla">las bodas en Sevilla</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un camarero</H2>
+      <PreciosOficio oficio="camareros" grande />
+      <P>Son tarifas de toda España, porque de Sevilla no hay bastantes publicadas. <S>En Semana Santa y en Feria esa hora se paga más</S>: es la ley de la semana en la que todos llaman a los mismos.</P>
+      <H2 id="coctelero">Contratar un coctelero</H2>
+      <P>Un coctelero no es un camarero que sabe hacer mojitos. Llega antes, corta la fruta, calcula el hielo y te dice cuántas botellas comprar. Contrátalo si vas a servir cócteles de verdad. Para rebujito y combinados te sobra con alguien rápido.</P>
+      <Lista color={C} filas={[
+        { que: 'Carta corta', como: 'Tres cócteles y uno sin alcohol. Con diez, la cola llega a la puerta.' },
+        { que: 'Uno en jarra', como: 'Que uno de los tres se pueda dejar hecho. Salva la primera media hora, cuando piden todos a la vez.' },
+        { que: 'El hielo', como: 'Es lo que se acaba. En verano calcula un kilo largo por persona y dónde guardarlo.' },
+      ]} />
+      <FotoGrande foto={foto('camsev-3', 'Un cóctel verde con hierbabuena y lima sobre una mesa al sol', '50% 60%')} pie="Bonito, pero son dos minutos por copa: haz la cuenta con cien invitados." />
+      <H2 id="calor">De junio a septiembre</H2>
+      <P>La fiesta empieza tarde y el equipo monta a las seis de la tarde, con todo el calor. Pon agua, sombra y un ventilador donde trabajan ellos, no solo donde se sientan los invitados. Un camarero mareado es una mesa sin servir.</P>
+      <H2 id="caseta">Montar una caseta o una cena dentro</H2>
+      <P>Pide el equipo para toda la semana y con descanso a mitad. Quien aguanta seis noches seguidas a las tres de la mañana ya no sonríe el sábado, que es cuando vienen tus clientes.</P>
+      <FotoGrande foto={foto('camsev-2', 'Interior de una caseta de la Feria con mesas y sillas verdes, todavía vacía', '50% 60%')} pie="Una caseta antes de abrir. A las tres de la tarde no cabe nadie más." />
+    </GuiaRevista>
   );
 }

@@ -1,96 +1,66 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Brush, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import NoviaDeTarraco from '@/components/blog-guia/NoviaDeTarraco';
+import PreciosOficio from '@/components/PreciosOficio';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
-import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Tarragona: guía 2027', description: 'Cuánto cobra una maquilladora para bodas y eventos corporativos en Tarragona. Precios con su fuente y su fecha.', datePublished: '2026-03-26', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-tarragona' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Tarragona?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Tarragona') } },
-  { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Tarragona?', acceptedAnswer: { '@type': 'Answer', text: 'Las fincas y masías de la Costa Daurada concentran buena parte de las bodas en temporada alta. En la capital hay también demanda de maquillaje corporativo ligada a la industria química y petroquímica de la zona, y de maquillaje para eventos institucionales del casco histórico romano.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Tarragona?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en temporada alta (mayo-septiembre) en la Costa Daurada, reserva con 2-3 meses de antelación. Para eventos corporativos puntuales en la ciudad, 2-3 semanas suele ser suficiente.' } },
-  { '@type': 'Question', name: '¿Es más caro el maquillaje de novia que el de invitada en Tarragona?', acceptedAnswer: { '@type': 'Answer', text: respuestaNoviaInvitada } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Tarragona', item: 'https://xpeak.es/blog/maquillaje-eventos-tarragona' }] };
+const path = '/blog/maquillaje-eventos-tarragona';
+const C = '#7C2D12';
 
 export default function BlogMaquillajeTarragona() {
   return (
-    <>
-      <Helmet>
-        <title>Precio maquilladora para eventos en Tarragona 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cobra una maquilladora para bodas y eventos corporativos en Tarragona. Precios con su fuente y su fecha." />
-        <link rel="canonical" href="https://xpeak.es/blog/maquillaje-eventos-tarragona" />
-        <meta property="og:title" content="Precio maquilladora eventos Tarragona 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Tarifas de maquilladoras para bodas y eventos corporativos en Tarragona." />
-        <meta property="og:url" content="https://xpeak.es/blog/maquillaje-eventos-tarragona" />
-        <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('tarragona')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Tarragona · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Tarragona: guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Tarragona combina un patrimonio romano que atrae bodas con encanto histórico y una industria potente que genera eventos corporativos durante todo el año.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cobra una maquilladora en Tarragona?"
-              answer={respuestaOficio('maquillaje', 'Tarragona')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Tarragona</h2>
-              <PreciosOficio oficio="maquillaje" />
-            </section>
-            <FotoGrande foto={foto('peluqueria-4', 'Un recogido visto de cerca')} />
-            <section>
-              <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Tarragona</h2>
-              <div className="space-y-2">{['Masías y fincas de la Costa Daurada: temporada alta de mayo a septiembre','Casco histórico romano (Patrimonio de la Humanidad): bodas urbanas y eventos institucionales','Polígono industrial y químico de la zona: maquillaje corporativo para presentaciones y actos de empresa','Estudios de foto del centro: sesiones profesionales con maquillaje HD'].map((item,i) => (<div key={i} className="flex items-start gap-3 p-3 rounded-lg" style={{ background: 'rgba(0,0,0,0.02)' }}><span className="text-xs font-black shrink-0 mt-0.5" style={{ color: '#DB2777' }}>✓</span><p className="text-xs" style={{ color: '#111' }}>{item}</p></div>))}</div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">{faqStructured.mainEntity.map(f => (<div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}><h3 className="text-sm font-bold mb-2">{f.name}</h3><p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p></div>))}</div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/maquilladora-para-eventos-precio', cat: 'Nacional', title: 'Maquilladora para eventos: precios en España 2027' },
-                  { href: '/blog/maquillaje-eventos-barcelona', cat: 'SEO Local', title: 'Precio de maquilladora para eventos en Barcelona: guía 2027' },
-                  { href: '/blog/maquillaje-nupcial-precio-guia', cat: 'Bodas', title: 'Maquillaje nupcial: precios y guía 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(219,39,119,0.1)', color: '#DB2777', border: '1px solid rgba(219,39,119,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(219,39,119,0.04)', border: '1px solid rgba(219,39,119,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Necesitas maquilladora para tu evento en Tarragona?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con maquilladoras profesionales verificadas en Tarragona. Contrato digital opcional.</p>
-              <a href="/contratar-maquillaje/tarragona" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>Ver maquilladoras en Tarragona →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/maquillaje-eventos-tarragona' tag='Maquillaje' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Maquilladora para bodas y banquetes en Tarragona: precio 2027" h1="Maquilladora para bodas y banquetes en Tarragona: cuánto cuesta y cómo acertar"
+      metaDesc="Cuánto cuesta una maquilladora para una boda en Tarragona en 2027, qué cambia en la playa o en la Part Alta y cómo se maquillaba una novia romana."
+      entradilla="Aquí se maquillan novias desde que la ciudad se llamaba Tárraco. Ha cambiado el velo. Los nervios de la mañana, no."
+      publicada="2026-03-26" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="Maquillaje"
+      migas={[{ nombre: 'Contratar maquillaje', href: '/contratar-maquillaje' }, { nombre: 'Tarragona' }]}
+      foto={fotoCiudad('tarragona')!} color={C}
+      pieza={<NoviaDeTarraco articulo={path} />}
+      indice={[{ id: 'pieza', label: 'La novia de Tárraco' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'sitio', label: 'Playa, masía o Part Alta' }, { id: 'banquete', label: 'Si vas de invitada' }]}
+      pregunta="¿Te maquillan o maquillas?"
+      caminos={[
+        { id: 'novia', titulo: 'Busco maquilladora', Icon: Heart, color: C, indice: [{ id: 'manana', label: 'La mañana de la boda' }], contenido: <>
+          <H2 id="manana">La mañana de la boda</H2>
+          <Lista color={C} filas={[
+            { que: 'Primero, tu madre', como: 'Y la suya. La novia va la penúltima, para llegar fresca, y queda alguien detrás por si hay que correr.' },
+            { que: 'Una ventana', como: 'Elige la habitación con más luz natural, aunque sea la más pequeña. Con la lámpara del hotel no se ven los colores.' },
+            { que: 'Camisa con botones', como: 'Nada que se quite por la cabeza. Parece una tontería hasta que lo haces.' },
+            { que: 'Un neceser', como: 'Que te deje el labial, un papel para los brillos y dos bastoncillos. Con eso llegas al baile.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y dónde te vistes" texto="Las maquilladoras que pueden ir te contestan con su precio." boton="Ver maquilladoras en Tarragona" href="/contratar-maquillaje/tarragona" />
+        </> },
+        { id: 'pro', titulo: 'Soy maquilladora', Icon: Brush, color: '#0E7490', indice: [{ id: 'costa', label: 'Trabajar en la costa' }], contenido: <>
+          <H2 id="costa">Trabajar en la costa</H2>
+          <P>De mayo a septiembre mandan las bodas, y muchas son de parejas de fuera que se casan en Salou, Cambrils o Altafulla. Te escriben con meses y no pueden venir a una prueba. Ten pensado cómo la haces a distancia: una videollamada con luz de día y fotos sin filtro ayudan mucho.</P>
+          <P>El resto del año hay empresas y congresos. Suelen ser a primera hora y entre semana, y no te quitan ningún sábado.</P>
+          <Invitacion color="#0E7490" titulo="Que te encuentren antes de llegar" texto="Tus fotos, tu tarifa y los pueblos a los que vas, en un solo sitio." boton="Crear mi perfil" href="/auth?mode=register&role=makeup" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta una maquilladora para una boda en Tarragona?', a: respuestaOficio('maquillaje', 'Tarragona') },
+        { q: '¿Cuesta lo mismo maquillar a la novia que a una invitada?', a: respuestaNoviaInvitada },
+        { q: '¿Va la maquilladora al hotel o a la masía?', a: 'Sí, es lo más habitual en las bodas. Pregunta cuánto suma el viaje y si pone un mínimo de personas para desplazarse.' },
+        { q: '¿Qué maquillaje aguanta mejor una boda en la playa?', a: 'Poca base, bien fijada, y todo lo de los ojos resistente al agua. Con humedad, cuantas más capas, antes se mueve.' },
+        { q: '¿Cuándo hay que reservar?', a: 'Para un sábado de junio a septiembre, en cuanto tengas sitio. Fuera de temporada suele bastar con un mes.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/maquillaje-nupcial-precio-guia">la guía de maquillaje de novia</A> o mira <A href="/blog/maquillaje-eventos-barcelona">los precios en Barcelona</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta en Tarragona</H2>
+      <PreciosOficio oficio="maquillaje" grande />
+      <P>No hay bastantes salones de Tarragona con el precio publicado para dar una cifra de aquí, y no vamos a inventarla. <S>Tómala como el metro con el que medir los presupuestos que te lleguen.</S></P>
+      <H2 id="sitio">Playa, masía o Part Alta</H2>
+      <Lista color={C} filas={[
+        { que: 'En la playa', como: 'Salou, Altafulla, Cambrils. El problema no es el calor, es la humedad y el viento: el pelo se pega al labial. Mejor un tono mate y el pelo recogido delante.' },
+        { que: 'En una masía', como: 'Priorat o Baix Camp. Hay sombra y hace menos bochorno, pero estás a cuarenta minutos de cualquier farmacia. Que la maquilladora traiga pestañas de repuesto.' },
+        { que: 'En la Part Alta', como: 'Calles de piedra y coches que no pasan. Vístete cerca. Y si las fotos son en el anfiteatro, a mediodía la luz marca todas las sombras: díselo a quien te maquilla.' },
+      ]} />
+      <FotoGrande foto={foto('maqtar-2', 'Una novia con bata blanca mientras la peinan y la maquillan a la vez', '50% 35%')} pie="Peinado y maquillaje a la vez: se gana una hora." />
+      <H2 id="banquete">Si vas de invitada al banquete</H2>
+      <P>Un banquete largo son siete u ocho horas con la misma cara. Pide que te carguen los ojos o los labios, pero no las dos cosas: los labios se van con el primer plato y hay que repasarlos.</P>
+      <P>Si vais tres o cuatro de la familia, juntaos en una casa. Sale mejor por persona y os reís más.</P>
+    </GuiaRevista>
   );
 }

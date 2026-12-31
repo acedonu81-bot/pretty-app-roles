@@ -1,95 +1,66 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { HandPlatter, Users } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import LosKilometrosDeLaCena from '@/components/blog-guia/LosKilometrosDeLaCena';
+import PreciosOficio from '@/components/PreciosOficio';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
-import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaComparar, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Manresa: guía 2027', description: 'Cuánto cobran los camareros y bartenders para bodas en fincas del Bages y eventos en Manresa. Guía 2027.', datePublished: '2026-04-12', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-manresa' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Manresa?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('camareros', 'Manresa') } },
-  { '@type': 'Question', name: '¿Dónde hay más demanda de camareros en Manresa?', acceptedAnswer: { '@type': 'Answer', text: 'Las fincas rurales del Bages concentran la mayor parte de las bodas de la comarca en temporada alta. El centro de Manresa también genera demanda de servicio de sala para actos institucionales de la Catalunya Central.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación reservar camareros para una boda en Manresa?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en fincas del Bages en temporada alta (mayo-septiembre), reserva con 2-3 meses de antelación. Al ser un mercado más pequeño, los equipos de catering con buena reputación se agotan primero en fines de semana de junio y julio.' } },
-  { '@type': 'Question', name: '¿Se cobra más en Manresa que en otras ciudades?', acceptedAnswer: { '@type': 'Answer', text: respuestaComparar('Manresa') } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Camareros Manresa', item: 'https://xpeak.es/blog/camareros-eventos-manresa' }] };
+const path = '/blog/camareros-eventos-manresa';
+const C = '#3F6212';
 
 export default function BlogCamarerosManresa() {
   return (
-    <>
-      <Helmet>
-        <title>Precio camareros para eventos en Manresa 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran los camareros y bartenders para bodas en fincas del Bages en Manresa. Precios con su fuente y su fecha." />
-        <link rel="canonical" href="https://xpeak.es/blog/camareros-eventos-manresa" />
-        <meta property="og:title" content="Precio camareros eventos Manresa 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Tarifas de camareros y bartenders para bodas y eventos en Manresa." />
-        <meta property="og:url" content="https://xpeak.es/blog/camareros-eventos-manresa" />
-        <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('manresa')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Staff · Manresa · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Manresa: guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Manresa, capital de la Catalunya Central, tiene un mercado de eventos más pequeño e interior donde predominan las bodas en fincas rurales del Bages.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cobran los camareros de eventos en Manresa?"
-              answer={respuestaOficio('camareros', 'Manresa')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Cuánto cuesta un camarero en Manresa</h2>
-              <PreciosOficio oficio="camareros" />
-            </section>
-            <FotoGrande foto={foto('camarero-3', 'Un camarero mide una copa en la barra')} />
-            <section>
-              <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Manresa</h2>
-              <div className="space-y-2">{['Fincas rurales del Bages: bodas con servicio de catering completo en temporada alta','Centro de Manresa: actos institucionales de la comarca con servicio de sala','Espacios de eventos privados: celebraciones familiares y cenas de empresa','Restauración local con servicio de catering para eventos puntuales'].map((item,i) => (<div key={i} className="flex items-start gap-3 p-3 rounded-lg" style={{ background: 'rgba(0,0,0,0.02)' }}><span className="text-xs font-black shrink-0 mt-0.5" style={{ color: '#2563EB' }}>✓</span><p className="text-xs" style={{ color: '#111' }}>{item}</p></div>))}</div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">{faqStructured.mainEntity.map(f => (<div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}><h3 className="text-sm font-bold mb-2">{f.name}</h3><p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p></div>))}</div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/cuantos-camareros-necesito-para-mi-boda', cat: 'Bodas', title: 'Cuántos camareros necesito para mi boda' },
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(37,99,235,0.1)', color: '#2563EB', border: '1px solid rgba(37,99,235,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(37,99,235,0.04)', border: '1px solid rgba(37,99,235,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Necesitas camareros para tu evento en Manresa?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Manresa. Contrato digital opcional.</p>
-              <a href="/contratar-staff/manresa" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#2563EB,#B8941E)', color: '#000' }}>Ver camareros en Manresa →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/camareros-eventos-manresa' tag='Camareros' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Camareros para bodas y fiestas en Manresa y el Bages: precio 2027" h1="Camareros para bodas y fiestas en Manresa y el Bages: cuántos y cuánto cuestan"
+      metaDesc="Cuánto cuesta un camarero para una boda o una fiesta en Manresa y el Bages en 2027, cuántos necesitas y por qué importa dónde está la cocina."
+      entradilla="En una boda de masía el que más anda no es el que baila. Mueve la cocina de sitio y verás hasta dónde llegan tus camareros."
+      publicada="2026-04-12" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="Camareros"
+      migas={[{ nombre: 'Personal para eventos', href: '/blog/staff-para-eventos' }, { nombre: 'Manresa' }]}
+      foto={fotoCiudad('manresa')!} color={C}
+      pieza={<LosKilometrosDeLaCena articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Los kilómetros de la cena' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'sitio', label: 'Masía, local o plaza' }, { id: 'fiesta', label: 'Si es una fiesta' }]}
+      pregunta="¿Organizas o sirves?"
+      caminos={[
+        { id: 'boda', titulo: 'Busco camareros', Icon: Users, color: C, indice: [{ id: 'visita', label: 'Lo que miras en la visita' }], contenido: <>
+          <H2 id="visita">Lo que miras el día de la visita</H2>
+          <Lista color={C} filas={[
+            { que: 'El camino', como: 'Anda tú de la cocina a la última mesa y cuenta los pasos. Mira si hay escalones, grava o cuesta. De noche todo eso se multiplica.' },
+            { que: 'La luz', como: 'Una guirnalda sobre las mesas no ilumina el camino de vuelta. Pide dos focos bajos donde se pisa.' },
+            { que: 'El agua', como: 'Dónde se lavan las copas. Si la pila está en el otro edificio, alquila más copas y no las laves esa noche.' },
+            { que: 'La vuelta', como: 'A las tres de la mañana no hay tren ni autobús. Pregunta al equipo cuántos coches traen y dónde aparcan.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día, el sitio y cuántos sois" texto="Los camareros que pueden ir te contestan con su precio." boton="Ver camareros en Manresa" href="/contratar-staff/manresa" />
+        </> },
+        { id: 'pro', titulo: 'Soy camarero', Icon: HandPlatter, color: '#1D4ED8', indice: [{ id: 'zona', label: 'Trabajar en el Bages' }], contenido: <>
+          <H2 id="zona">Trabajar en el Bages</H2>
+          <P>Las masías llaman a los mismos equipos cada verano. Se entra supliendo a alguien un sábado y haciéndolo bien. Lleva zapato con suela de goma, un abridor tuyo y otra camisa en el coche.</P>
+          <P>Di siempre si tienes coche. Aquí vale tanto como la experiencia: hay masías a media hora de Manresa a las que no llega nada más.</P>
+          <Invitacion color="#1D4ED8" titulo="Que te llamen a ti primero" texto="Tu tarifa, tu experiencia y hasta dónde te mueves." boton="Crear mi perfil" href="/auth?mode=register&role=staff" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cobra un camarero para una boda en Manresa?', a: respuestaOficio('camareros', 'Manresa') },
+        { q: '¿Cuántos camareros hacen falta?', a: 'Como punto de partida, uno por cada diez o quince invitados si se cena sentado. Con la cocina lejos o en cuesta, dos más.' },
+        { q: '¿Es más barato que en Barcelona?', a: respuestaComparar('Manresa') },
+        { q: '¿Pueden venir camareros de Barcelona a una masía del Bages?', a: 'Sí. Son unos sesenta kilómetros. Pregunta cuánto suma el viaje y desde qué hora cuentan: al salir de casa o al llegar.' },
+        { q: '¿Y si solo quiero gente para la barra?', a: 'Se puede. Para una fiesta de cien personas empieza con dos detrás de la barra y uno recogiendo vasos, que es el que siempre falta.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/cuantos-camareros-necesito-para-mi-boda">cuántos camareros necesitas</A> o busca <A href="/contratar-dj/manresa">DJs en Manresa</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un camarero</H2>
+      <PreciosOficio oficio="camareros" grande />
+      <P>Son tarifas de toda España: del Bages hay muy pocas publicadas. <S>Lo que más cambia aquí es el viaje y la hora a la que se acaba.</S> Pide que te lo pongan en dos líneas aparte.</P>
+      <H2 id="sitio">Masía, local o plaza</H2>
+      <Lista color={C} filas={[
+        { que: 'En una masía', como: 'La cocina del catering se monta donde llega la furgoneta, no donde queda bien. Pregunta ese punto exacto antes de colocar las mesas.' },
+        { que: 'En un local de Manresa', como: 'Todo está a diez pasos y con menos gente basta. A cambio hay hora de cierre: el equipo tiene que empezar a recoger con vosotros todavía dentro.' },
+        { que: 'En la plaza del pueblo', como: 'Fiesta mayor, cena popular, aniversario. Vasos que no se rompan, muchas papeleras y alguien solo para el agua.' },
+      ]} />
+      <FotoGrande foto={foto('camman-2', 'Un camarero lleva dos platos con ensalada y tostas', '55% 60%')} pie="Dos en una mano y uno en la otra: así salen las cuentas de arriba." />
+      <H2 id="fiesta">Si es una fiesta y no una boda</H2>
+      <P>Un cumpleaños de cuarenta personas en un local alquilado no necesita equipo. Con una persona que monte, rellene y recoja, tú estás en tu fiesta y no en la cocina. Son cinco o seis horas de una persona, y es el dinero mejor gastado de la noche.</P>
+      <P>Pregunta en el local qué te dejan hacer: si puedes llevar tu bebida, a qué hora se apaga la música y quién friega el suelo.</P>
+    </GuiaRevista>
   );
 }
