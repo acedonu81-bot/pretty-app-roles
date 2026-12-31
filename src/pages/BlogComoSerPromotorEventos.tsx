@@ -42,7 +42,7 @@ export default function BlogComoSerPromotorEventos() {
             { que: 'Págale a tiempo', como: 'Un promotor al que le debes dos noches se lleva a su gente a la sala de enfrente.' },
           ]} />
           <P>Tienes más en <A href="/blog/promotores-de-eventos-que-hacen">qué hace un promotor y qué dejar por escrito</A>.</P>
-          <Invitacion color="#9A3412" titulo="Busca promotores en tu ciudad" boton="Ver promotores" href="/directorio/promotor" />
+          <Invitacion color="#9A3412" titulo="Busca promotores en tu ciudad" boton="Ver promotores" href="/directorio/promotores" />
         </> },
       ]}
       faqs={[
