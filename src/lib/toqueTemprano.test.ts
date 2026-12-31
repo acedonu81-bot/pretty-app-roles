@@ -27,9 +27,20 @@ describe('toque antes de que cargue la app', () => {
   });
   it('con la app lista y la copia aún a la vista, abre al momento', () => {
     const abrir = vi.fn();
-    atenderToquesTempranos(abrir);
+    const soltar = atenderToquesTempranos(abrir);
     document.querySelector('span')!.click();
     expect(abrir).toHaveBeenCalledWith('resenas');
+    soltar();
+  });
+  it('con dos formularios en la página, cada toque va al suyo aunque se monte después', () => {
+    document.querySelector('span')!.click();
+    const ciudad = vi.fn(); const resenas = vi.fn();
+    const quitarCiudad = atenderToquesTempranos(ciudad, s => s.startsWith('ciudad:'));
+    expect(ciudad).not.toHaveBeenCalled();
+    const quitarResenas = atenderToquesTempranos(resenas, s => s === 'resenas');
+    expect(resenas.mock.calls).toEqual([['resenas']]);
+    quitarCiudad(); quitarResenas();
+    expect(window.__abrirPedir).toBeUndefined();
   });
   it('no hace caso a otros botones, y los de React no llevan la marca', () => {
     document.getElementById('otro')!.click();

@@ -23,6 +23,8 @@ import { ROLE_MAP } from '@/lib/rolesPorCategoria';
 import { estadisticasPrecio, precioValido, usePrecioReal, esPreguntaPrecio, respuestaPrecio, valorPrecio, type EstadPrecio } from '@/lib/precioReal';
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
+import { logEvent } from '@/lib/track';
+import { marcaPedir, atenderToquesTempranos } from '@/lib/toqueTemprano';
 import BarraPedirMovil from '@/components/BarraPedirMovil';
 import EntradaAnuncio from '@/components/EntradaAnuncio';
 import { esTraficoAds } from '@/lib/traficoAds';
@@ -941,7 +943,7 @@ function BloquesCompletos({ ciudad, profs, st, onPedir, ambito = ciudad, regiona
           ))}
         </div>
         <div className="text-center mt-6">
-          <button type="button" onClick={onPedir}
+          <button type="button" {...marcaPedir('ciudad:eventos')} onClick={onPedir}
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105"
             style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
             <Zap size={15} /> Pide DJ en {ciudad}
@@ -999,6 +1001,13 @@ export default function CityLanding() {
   const [eventoAnuncio, setEventoAnuncio] = useState('');
   // Páginas de región: el botón de «pide también» abre el mismo formulario con otro servicio marcado.
   const [servicio, setServicio] = useState('DJ');
+  // Toque antes de que cargue la app: «¿Qué celebras?» y «pide también» llegan con su evento o su servicio.
+  useEffect(() => atenderToquesTempranos(sitio => {
+    const [, que, valor] = sitio.split(':');
+    if (que === 'evento') { void logEvent('cta_click', window.location.pathname, `anuncio celebra=${valor}`); setEventoAnuncio(valor); }
+    if (que === 'servicio') { void logEvent('cta_click', window.location.pathname, `pide_tambien ${valor}`); setServicio(valor); }
+    setPedir(true);
+  }, sitio => sitio.startsWith('ciudad:')), []);
   // Auditoría de Ads (5 dic 2026): con tráfico de pago no se ofrecen salidas que no
   // sean pedir; y de los 34 DJs se enseñan 9 hasta que la persona pide ver más
   // (con todos, entre el botón de arriba y el siguiente había 17.000 px en el móvil).
@@ -1147,7 +1156,7 @@ export default function CityLanding() {
             {/* En las páginas donde se puede pedir (DJ), el botón de arriba es pedir:
                 "Unirse" es para profesionales y competía con el objetivo de la página. */}
             {completa ? (
-              <button type="button" onClick={() => setPedir(true)}
+              <button type="button" {...marcaPedir('ciudad:arriba')} onClick={() => setPedir(true)}
                 className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
                 style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
                 Pedir DJ
@@ -1412,7 +1421,7 @@ export default function CityLanding() {
                 : 'Únete: contratos automáticos y Flash Booking.'}
             </p>
             {completa ? (
-              <button type="button" onClick={() => setPedir(true)}
+              <button type="button" {...marcaPedir('ciudad:cierre')} onClick={() => setPedir(true)}
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105"
                 style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
                 <Zap size={15} /> Pide DJ en {cityData.ciudad}

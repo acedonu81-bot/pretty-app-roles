@@ -8,6 +8,7 @@ import { Subrayado } from '@/components/CumpleVivo';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 import { rolDeOficio } from '@/components/CtaProfesional';
 import { logEvent } from '@/lib/track';
+import { marcaPedir, atenderToquesTempranos } from '@/lib/toqueTemprano';
 
 export const esArticuloDeBlog = (ruta: string) => /^\/blog\/[^/]+/.test(ruta);
 
@@ -35,6 +36,10 @@ export default function BloqueDesplazan({ slug, ciudad }: { slug?: string; ciuda
     return () => ojo.disconnect();
   }, []);
   const medir = (quien: string) => void logEvent('cta_click', window.location.pathname, quien);
+  useEffect(() => atenderToquesTempranos(() => {
+    void logEvent('cta_click', window.location.pathname, 'desplazan_cliente');
+    setPedir(true);
+  }, sitio => sitio === 'desplazan'), []);
 
   return (
     <section ref={caja} className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 text-left">
@@ -52,7 +57,7 @@ export default function BloqueDesplazan({ slug, ciudad }: { slug?: string; ciuda
             ¿No es tu zona? {visto ? <Subrayado>Pregunta igual</Subrayado> : 'Pregunta igual'}
           </h2>
           <p className="text-sm sm:text-base mt-3 leading-relaxed">Hay artistas que se desplazan. Di dónde y cuándo es, y te contestan los que puedan ir.</p>
-          <button type="button" onClick={() => { medir('desplazan_cliente'); setPedir(true); }} className={boton} style={{ background: '#111', color: '#fff' }}>
+          <button type="button" {...marcaPedir('desplazan')} onClick={() => { medir('desplazan_cliente'); setPedir(true); }} className={boton} style={{ background: '#111', color: '#fff' }}>
             Pedir presupuesto <ArrowRight size={14} />
           </button>
         </div>
