@@ -16,6 +16,7 @@ import { sanitizeInput } from '@/lib/contentFilter';
 import { logAsistente, resumenAsistente } from '@/lib/asistenteAlta';
 import { normalizarInstagram, esUsuarioInstagram } from '@/lib/instagramUsuario';
 import { ciudadInicial, ciudadReal } from '@/lib/ciudadAsistente';
+import { AVISO_TARIFA, TARIFA_MAX, tarifaParaGuardar, tarifaPasada } from '@/lib/tarifaHora';
 import { cobrosActivos, iniciarPago, leerMiSuscripcion } from '@/lib/pagos';
 import { tocaPrueba, fechaPrimerCobro } from '@/lib/mesDePrueba';
 import { altaEntraPagando, telefonoValido, zonaDePago } from '@/lib/altaDePago';
@@ -441,6 +442,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
   // Magos, artistas con caché por evento) — "a consultar" es una respuesta
   // válida, no un campo vacío por descuido.
   const [priceOnRequest, setPriceOnRequest] = useState(false);
+  const tarifaAlta = !priceOnRequest && tarifaPasada(hourlyRate);
   const [savingQuick, setSavingQuick] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -536,8 +538,10 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
     if (priceOnRequest) {
       updates.hourly_rate = null;
     } else {
-      const rate = parseFloat(hourlyRate);
-      if (hourlyRate && !isNaN(rate) && rate > 0) updates.hourly_rate = rate;
+      // Fuera de rango no se manda: la tarifa es opcional y no puede frenar el alta (31 dic 2026).
+      const rate = tarifaParaGuardar(hourlyRate);
+      if (rate !== null) updates.hourly_rate = rate;
+      else if (tarifaPasada(hourlyRate)) logAsistente('tarifa_pasada');
     }
     if (Object.keys(updates).length > 0) {
       const ok = await profile.updateField(updates);
@@ -948,7 +952,11 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                       <Euro size={14} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: '#888' }} />
                       <input
                         type="number"
+                        inputMode="numeric"
                         min="0"
+                        max={TARIFA_MAX}
+                        aria-label="Tu tarifa"
+                        aria-invalid={tarifaAlta}
                         disabled={priceOnRequest}
                         value={hourlyRate}
                         onChange={(e) => setHourlyRate(e.target.value)}
@@ -957,6 +965,11 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                         style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.1)', color: '#111' }}
                       />
                     </div>
+                    {tarifaAlta && (
+                      <p role="alert" className="text-[0.75rem] mt-1 font-semibold" style={{ color: '#dc2626' }}>
+                        {AVISO_TARIFA} Puedes seguir: si no lo cambias, saldrá «A consultar».
+                      </p>
+                    )}
                     <label className="flex items-center gap-2 mt-2 cursor-pointer">
                       <input type="checkbox" checked={priceOnRequest}
                         onChange={(e) => setPriceOnRequest(e.target.checked)}

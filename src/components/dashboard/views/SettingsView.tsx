@@ -6,6 +6,7 @@ import NightlifeSelect from '@/components/ui/NightlifeSelect';
 import { toast } from 'sonner';
 import { ciudadReal } from '@/lib/ciudadAsistente';
 import QRCode from 'qrcode';
+import { AVISO_TARIFA, tarifaPasada } from '@/lib/tarifaHora';
 import { supabase } from '@/integrations/supabase/client';
 import ExitSurveyModal from '@/components/dashboard/ExitSurveyModal';
 import { useAuth } from '@/hooks/useAuth';
@@ -887,10 +888,12 @@ const SettingsView = ({ onNavigate }: { onNavigate?: (view: string) => void }) =
       }
     }
 
+    if (localRate !== null && tarifaPasada(localRate)) { toast.error(AVISO_TARIFA); return; }
+
     const updates: Record<string, unknown> = {};
     if (localName !== null) updates.display_name = localName;
     if (localCity !== null) updates.zone = localCity;
-    if (localRate !== null) updates.hourly_rate = localRate;
+    if (localRate !== null) updates.hourly_rate = Math.round(localRate);
     if (localBirthday !== null) updates.birthday = localBirthday || null;
     if (localPhone !== null) updates.phone = localPhone || null;
     if (localExperienceLevel !== null) {

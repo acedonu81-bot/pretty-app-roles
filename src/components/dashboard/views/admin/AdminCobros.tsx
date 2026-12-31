@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react';
 import { ExternalLink, RefreshCw } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { DIAS_PRUEBA } from '@/lib/mesDePrueba';
 import AdminEntregasPremium from './AdminEntregasPremium';
 
 type Tipo = 'cobro' | 'devolucion' | 'fallido' | 'disputa';
@@ -40,6 +41,11 @@ const TIPO: Record<Tipo, { txt: string; color: string; fondo: string }> = {
   fallido: { txt: 'Rechazado', color: '#B45309', fondo: 'rgba(217,119,6,.12)' },
   disputa: { txt: 'Disputa', color: '#B91C1C', fondo: 'rgba(220,38,38,.1)' },
 };
+
+const DIA = 86_400_000;
+/** Días que faltan para el primer cobro (0 = hoy). */
+export const diasHasta = (iso: string, ahora = Date.now()) => Math.max(0, Math.ceil((new Date(iso).getTime() - ahora) / DIA));
+const faltan = (n: number) => (n === 0 ? 'hoy' : n === 1 ? 'mañana' : `en ${n} días`);
 
 const quien = (p: Persona | null) => p?.nombre ?? p?.email ?? 'Cliente sin cuenta en XPEAK';
 
@@ -82,7 +88,11 @@ const AdminCobros = ({ cargar = leerCobros }: { cargar?: () => Promise<DatosCobr
   const r = datos.resumen;
   const a = r.activas;
   const totalActivas = a.starter_mensual + a.starter_anual + a.business_mensual + a.business_anual;
-  const subs = datos.suscripciones.filter(s => s.estado && (verCanceladas || (s.estado !== 'canceled' && s.estado !== 'incomplete_expired')));
+  // Mes de prueba (30 dic 2026): han puesto la tarjeta y aún no se les ha cobrado. Van en su
+  // propia sección, el primer cobro más cercano arriba.
+  const enPrueba = datos.suscripciones.filter(s => s.estado === 'trialing')
+    .sort((x, y) => String(x.periodo_fin).localeCompare(String(y.periodo_fin)));
+  const subs = datos.suscripciones.filter(s => s.estado && s.estado !== 'trialing' && (verCanceladas || (s.estado !== 'canceled' && s.estado !== 'incomplete_expired')));
   // Sin estado: se creó el cliente al abrir el pago, pero Stripe nunca llegó a crear la suscripción.
   const aMedias = datos.suscripciones.filter(s => !s.estado);
   const movs = datos.movimientos.filter(m => filtro === 'todos' || m.tipo === filtro);
@@ -113,6 +123,44 @@ const AdminCobros = ({ cargar = leerCobros }: { cargar?: () => Promise<DatosCobr
           nota={`${r.fallidos} rechazados este mes · ${r.impagadas} impagadas · ${r.disputas} disputas · ${r.conBaja} con baja pedida`} />
       </div>
 
+      <section className="glass-panel p-5" aria-label="Mes de prueba">
+        <h3 className="text-sm font-bold mb-3">Mes de prueba ({enPrueba.length})</h3>
+        {enPrueba.length === 0 ? <p className="text-sm text-muted-foreground">Nadie está en el mes de prueba ahora mismo.</p> : (
+          <div className="flex flex-col">
+            {enPrueba.map(s => (
+              <div key={s.user_id} className="flex items-start justify-between gap-3 py-2.5 border-t" style={{ borderColor: 'rgba(0,0,0,.06)' }}>
+                <div className="min-w-0">
+                  <p className="text-sm font-bold truncate">{quien(s.persona)}</p>
+                  <p className="text-xs text-muted-foreground truncate">{s.persona?.email}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {PLAN[s.plan ?? ''] ?? s.plan ?? '-'}
+                    {s.periodo_fin && ` · entró el ${fecha(new Date(new Date(s.periodo_fin).getTime() - DIAS_PRUEBA * DIA).toISOString())}`}
+                  </p>
+                </div>
+                <div className="shrink-0 text-right text-sm">
+                  {s.cancela_al_final ? (
+                    <><p className="font-bold" style={{ color: '#B45309' }}>Baja pedida</p><p className="text-xs text-muted-foreground">No se le cobra</p><p className="text-xs text-muted-foreground">Termina el {fecha(s.periodo_fin)}</p></>
+                  ) : (
+                    <><p className="font-bold" style={{ color: '#059669' }}>{s.periodo_fin ? `Primer cobro ${faltan(diasHasta(s.periodo_fin))}` : 'En prueba'}</p><p className="text-xs text-muted-foreground">{fecha(s.periodo_fin)}</p></>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+        {aMedias.length > 0 && (
+          <div className="mt-4">
+            <h4 className="text-xs font-bold mb-1">Abrieron el pago y no lo terminaron ({aMedias.length})</h4>
+            {aMedias.map(s => (
+              <div key={s.user_id} className="flex items-center justify-between gap-3 py-2 border-t text-sm" style={{ borderColor: 'rgba(0,0,0,.06)' }}>
+                <div className="min-w-0"><p className="font-bold truncate">{quien(s.persona)}</p><p className="text-xs text-muted-foreground truncate">{s.persona?.email}</p></div>
+                <p className="shrink-0 text-xs text-muted-foreground">{hora(s.updated_at)}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
       <section className="glass-panel p-5">
         <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
           <h3 className="text-sm font-bold">Suscripciones</h3>
@@ -141,9 +189,6 @@ const AdminCobros = ({ cargar = leerCobros }: { cargar?: () => Promise<DatosCobr
               </tbody>
             </table>
           </div>
-        )}
-        {aMedias.length > 0 && (
-          <p className="text-xs text-muted-foreground mt-3">Abrieron el pago y no lo terminaron: {aMedias.map(s => `${quien(s.persona)} (${fecha(s.updated_at)})`).join(', ')}</p>
         )}
       </section>
 

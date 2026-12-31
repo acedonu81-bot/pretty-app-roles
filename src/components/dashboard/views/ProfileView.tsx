@@ -15,6 +15,7 @@ import PortfolioUpload from '@/components/dashboard/PortfolioUpload';
 import MisCondicionesSection from './profile/MisCondicionesSection';
 import LocalEventosExtraFields from '@/components/dashboard/LocalEventosExtraFields';
 import { sanitizeInput } from '@/lib/contentFilter';
+import { AVISO_TARIFA, tarifaPasada } from '@/lib/tarifaHora';
 import { extractTiktokHandle, facebookRuta } from '@/lib/social';
 import { DJ_GENRES, ROLE_TAGS, ALQUILER_TAG_GROUPS } from '@/lib/constants';
 import { computeProfileCompleteness } from '@/hooks/useProfileCompleteness';
@@ -304,6 +305,9 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
     const fbRuta = facebook !== null && facebook.trim() ? facebookRuta(facebook) : null;
     const fbMal = facebook !== null && !!facebook.trim() && !fbRuta;
     if (fbMal && !silent) { toast.error('Pega el enlace de tu página de Facebook (facebook.com/...) o solo su nombre.'); return; }
+    // Tarifa por encima del tope: la BD rechazaría el guardado entero (31 dic 2026).
+    const tarifaMal = hourlyRate !== null && tarifaPasada(hourlyRate);
+    if (tarifaMal && !silent) { toast.error(AVISO_TARIFA); return; }
     // El equipo técnico lleva cifras (focales, resoluciones, vatios) y es más
     // largo: tiene su propio filtro, que solo bloquea un teléfono de verdad.
     if (rider) {
@@ -321,7 +325,7 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
     const updates: Record<string, unknown> = {};
     if (localName !== null) updates.display_name = localName;
     if (city) updates.zone = city;
-    if (hourlyRate !== null) updates.hourly_rate = parseInt(hourlyRate) || 0;
+    if (hourlyRate !== null && !tarifaMal) updates.hourly_rate = parseInt(hourlyRate) || 0;
     if (rider !== null) updates.specialty = rider;
     if (bio !== null) updates.bio = bio;
     if (instagram !== null) updates.instagram = instagram.trim().replace(/^@/, '') || null;

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import AdminCobros, { type DatosCobros } from '../AdminCobros';
 
 // Lee la base de datos por su cuenta y su respuesta llegaba con las pruebas ya cerradas:
@@ -46,8 +46,23 @@ describe('AdminCobros', () => {
   it('quien abrió el pago y no lo terminó no sale como suscripción', async () => {
     const aMedias = { user_id: 'u3', plan: null, ciclo: null, estado: null, periodo_fin: null, cancela_al_final: false, updated_at: '2026-12-02', persona: { user_id: 'u3', nombre: 'Gonzalo', email: 'g@x.es' } };
     render(<AdminCobros cargar={async () => ({ ...datos, suscripciones: [...datos.suscripciones, aMedias] })} />);
-    expect(await screen.findByText(/Abrieron el pago y no lo terminaron: Gonzalo/)).toBeTruthy();
-    expect(screen.queryByText('Gonzalo')).toBeNull();
+    const prueba = await screen.findByRole('region', { name: 'Mes de prueba' });
+    expect(within(prueba).getByText('Abrieron el pago y no lo terminaron (1)')).toBeTruthy();
+    expect(within(prueba).getByText('Gonzalo')).toBeTruthy();
+    expect(screen.getAllByText('Gonzalo').length).toBe(1);
+    expect(within(prueba).getByText(/Nadie está en el mes de prueba/)).toBeTruthy();
+  });
+
+  it('enseña quién está en el mes de prueba y cuándo se le cobra (31 dic 2026)', async () => {
+    const en = (dias: number) => new Date(Date.now() + dias * 86_400_000 - 60_000).toISOString();
+    const trial = (id: string, nombre: string, dias: number, baja = false) => ({ user_id: id, plan: 'starter', ciclo: 'mensual', estado: 'trialing', periodo_fin: en(dias), cancela_al_final: baja, updated_at: en(0), persona: { user_id: id, nombre, email: `${id}@x.es` } });
+    render(<AdminCobros cargar={async () => ({ ...datos, suscripciones: [...datos.suscripciones, trial('u5', 'Baja DJ', 20, true), trial('u4', 'Nueva DJ', 12)] })} />);
+    const prueba = await screen.findByRole('region', { name: 'Mes de prueba' });
+    expect(within(prueba).getByText('Mes de prueba (2)')).toBeTruthy();
+    expect(within(prueba).getByText('Primer cobro en 12 días')).toBeTruthy();
+    expect(within(prueba).getByText('Baja pedida')).toBeTruthy();
+    expect(within(prueba).queryByText('Ana DJ')).toBeNull();
+    expect(screen.getAllByText('Nueva DJ').length).toBe(1);
   });
 
   it('si Stripe falla lo dice y deja reintentar', async () => {

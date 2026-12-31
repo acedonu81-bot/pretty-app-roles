@@ -13,12 +13,22 @@ vi.mock('@/hooks/useProfile', () => ({
   useProfile: () => ({ role: estado.role, loading: estado.loading, zone: estado.zone, subscription_tier: estado.tier, updateField, photo_url: null }),
 }));
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { storage: { from: () => ({ upload: vi.fn(), getPublicUrl: () => ({ data: { publicUrl: '' } }) }) }, from: () => ({}) },
+  supabase: { storage: { from: () => ({ upload: vi.fn(async () => ({ error: null })), getPublicUrl: () => ({ data: { publicUrl: 'https://x.es/foto-de-prueba.jpg' } }) }) }, from: () => ({}) },
 }));
 vi.mock('@/lib/asistenteAlta', () => ({ logAsistente: () => {}, resumenAsistente: () => '' }));
+vi.mock('@/lib/image', () => ({ MAX_RAW_IMAGE_MB: 25, compressImage: async (f: File) => f }));
 vi.mock('sonner', () => ({ toast: { error: () => {}, success: () => {} } }));
 
 import OnboardingWizard from '@/components/OnboardingWizard';
+
+// El asistente exige foto para guardar: se sube como lo haría una persona.
+const subirFoto = async () => {
+  const campo = document.querySelector('input[type="file"][accept*="image"]') as HTMLInputElement;
+  fireEvent.change(campo, { target: { files: [new File(['x'], 'foto.jpg', { type: 'image/jpeg' })] } });
+  const guardar = await screen.findByText(/Guardar y continuar/, {}, { timeout: 5000 });
+  updateField.mockClear();
+  return guardar;
+};
 
 const montar = (onClose = vi.fn()) => {
   render(<OnboardingWizard onClose={onClose} onNavigate={() => {}} />);
@@ -179,6 +189,32 @@ describe('OnboardingWizard', () => {
     await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
     const libre = screen.getByPlaceholderText('Escribe tu ciudad') as HTMLInputElement;
     expect(libre.value).toBe('Pueblo de Prueba');
+  });
+
+  // 31 dic 2026: la BD rechazaba el guardado entero y el alta se quedaba parada.
+  it('una tarifa disparatada avisa en español y no frena el alta', async () => {
+    estado.role = 'mago'; estado.zone = 'Madrid';
+    montar();
+    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    const guardar = await subirFoto();
+    const precio = screen.getByLabelText('Tu tarifa');
+    fireEvent.change(precio, { target: { value: '600123456' } });
+    expect(screen.getByRole('alert').textContent).toMatch(/demasiado alto/);
+    fireEvent.click(guardar);
+    await waitFor(() => expect(updateField).toHaveBeenCalled());
+    expect(updateField.mock.calls[0][0]).not.toHaveProperty('hourly_rate');
+    expect(updateField.mock.calls[0][0]).toHaveProperty('zone', 'Madrid');
+  });
+
+  it('una tarifa normal se guarda en euros enteros', async () => {
+    estado.role = 'mago'; estado.zone = 'Madrid';
+    montar();
+    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    const guardar = await subirFoto();
+    fireEvent.change(screen.getByLabelText('Tu tarifa'), { target: { value: '80.5' } });
+    expect(screen.queryByRole('alert')).toBeNull();
+    fireEvent.click(guardar);
+    await waitFor(() => expect(updateField).toHaveBeenCalledWith(expect.objectContaining({ hourly_rate: 81 })));
   });
 
   it('mientras el perfil carga no salta', () => {
