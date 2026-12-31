@@ -25,7 +25,7 @@ export default function BlogContratoDJ() {
         { id: 'contrato', titulo: 'Contrato a un DJ', Icon: PartyPopper, color: C, indice: [{ id: 'leer', label: 'Qué mirar antes de firmar' }], contenido: <>
           <H2 id="leer">Qué mirar antes de firmar</H2>
           <Lista color={C} filas={[
-            { que: 'El precio final', como: 'Busca la palabra IVA. Si no sale, pregunta: 500 € pueden acabar siendo 605 €.' },
+            { que: 'El precio final', como: 'Busca la palabra IVA. Si no sale, pregunta: puede que falte sumar un 21 %.' },
             { que: 'Las luces', como: '«Equipo completo» no significa nada. Que ponga cuántos altavoces, qué luces y si hay micro.' },
             { que: 'La hora de montar', como: 'Con hora de llegada, y con el permiso del sitio para entrar a esa hora.' },
             { que: 'Quién viene', como: 'El nombre del DJ que has elegido. Si puede mandar a otro, que te avise antes y tú digas que sí.' },
@@ -54,21 +54,21 @@ export default function BlogContratoDJ() {
       ]}
       sigue={<>Descarga la <A href="/plantilla-contrato-dj">plantilla de contrato en Word</A> o sigue con <A href="/blog/10-errores-contratar-dj-boda">los errores al contratar un DJ de boda</A>.</>} tag="DJ"
     >
-      <Cifra n="605 €" color={C}>es lo que pagas por un DJ de «500 €» si en el contrato nadie escribió que el IVA iba aparte.</Cifra>
+      <Cifra n="21 % más" color={C}>es lo que sube el precio el día de la factura si en el contrato nadie escribió que el IVA iba aparte.</Cifra>
       <P>Un contrato no es desconfianza. Es ponerse de acuerdo un martes por la tarde para no tener que hacerlo un sábado de madrugada. <S>Cabe en una hoja</S>.</P>
       <H2 id="copiar">Ocho líneas para copiar</H2>
-      <P>Cambia lo que haga falta. Lo importante es que haya un número o una hora en cada una.</P>
+      <P>Rellena los huecos y cambia lo que haga falta. Lo importante es que no quede nada en «ya lo hablamos».</P>
       <Lista color={C} filas={[
         { que: 'Quiénes', como: '«Nombre, DNI o NIF y dirección de los dos. Y un teléfono que alguien coja esa noche.»' },
         { que: 'Dónde y cuándo', como: '«Finca tal, carretera tal, kilómetro 12. Sábado 12 de junio. Montaje a las 18:00.»' },
-        { que: 'Cuántas horas', como: '«Toca de 21:00 a 1:00. Cada hora más cuesta 80 € y la pide solo Marta.»' },
-        { que: 'Cuánto', como: '«500 € más 105 € de IVA. Total, 605 €. Viaje y montaje incluidos.»' },
-        { que: 'Cómo se paga', como: '«150 € al firmar, por transferencia. El resto, el mismo día antes de empezar.»' },
+        { que: 'Cuántas horas', como: '«Toca de 21:00 a 1:00. Cada hora más cuesta ___ y la pide solo Marta.»' },
+        { que: 'Cuánto', como: '«___ más ___ de IVA. Total: ___. Viaje y montaje incluidos.»' },
+        { que: 'Cómo se paga', como: '«___ al firmar, por transferencia. El resto, el mismo día antes de empezar.»' },
         { que: 'Qué trae', como: '«Dos altavoces, mesa de mezclas, cuatro focos y un micro sin cable.»' },
         { que: 'Qué necesita', como: '«Un enchufe para él solo, una mesa de dos metros y techo si llueve.»' },
         { que: 'Si no puede venir', como: '«Avisa en cuanto lo sepa, devuelve la señal y propone a otro DJ. Decide el cliente.»' },
       ]} />
-      <P>Son ejemplos, con precios inventados. Si quieres el documento entero ya montado, está en la <A href="/plantilla-contrato-dj">plantilla de contrato para DJ</A>.</P>
+      <P>Si quieres el documento entero ya montado, está en la <A href="/plantilla-contrato-dj">plantilla de contrato para DJ</A>.</P>
       <FotoGrande foto={foto('contrato-2', 'Un DJ en plena sesión, con luces de colores sobre la mesa de mezclas')} pie="A esta hora nadie quiere hablar de si la una y media estaba incluida." />
       <H2 id="ley">¿Es obligatorio por ley?</H2>
       <P>Depende de cómo le pagas. Si el DJ es autónomo y te hace factura, no hay una ley que te obligue a firmar un papel. Si lo contratas como trabajador, por ejemplo en una sala, sí: el contrato de un artista tiene que ir siempre por escrito.</P>
