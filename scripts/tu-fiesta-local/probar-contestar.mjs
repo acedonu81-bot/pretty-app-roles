@@ -1,10 +1,10 @@
 // El profesional contesta sin entrar: del aviso a que el cliente ve su precio. Con arrancar.mjs y
 // web.mjs abiertos: node probar-contestar.mjs [parte del nombre]. «WhatsApp» apaga el interruptor: va sola.
-import { K, como, dia, escribe, espera, fiesta, firmar, funcion, id, ok, pruebas, q, reserva, salida, usuario } from './comun.mjs';
+import crypto from 'node:crypto'; import { K, como, dia, escribe, espera, fiesta, firmar, funcion, id, ok, pruebas, q, reserva, salida, usuario } from './comun.mjs';
 import { abre as abreNav, foto, movil } from './navegador.mjs';
 const WEB = 'http://localhost:54480', SERV = { 'content-type': 'application/json', authorization: `Bearer ${K.SERVICIO}` };
 const encender = v => q("update interruptores set activo=$1 where clave='contestar_sin_entrar'", [v]);
-const llama = async (t, accion, o = {}) => (await fetch(`${K.api}/functions/v1/contestar-solicitud`, { method: 'POST', headers: { 'content-type': 'application/json', apikey: K.ANON }, body: JSON.stringify({ t, accion, ...o }) })).json();
+const llama = async (t, accion, o = {}) => (await fetch(process.env.CONTESTAR ?? `${K.api}/functions/v1/contestar-solicitud`, { method: 'POST', headers: { 'content-type': 'application/json', apikey: K.ANON }, body: JSON.stringify({ t, accion, ...o }) })).json();
 const correoA = (u, tipo = 'booking_received', data = {}, h = SERV) => fetch(`${K.api}/functions/v1/send-email`, { method: 'POST', headers: h, body: JSON.stringify({ type: tipo, data: { professional_user_id: u, requester_name: 'Ana', event_date: dia(17), event_location: 'Madrid', event_description: 'x', ...data } }) });
 const correos = (u, re = /./) => salida('correo', c => c.to.includes(u.slice(0, 6)) && re.test(c.subject));
 const enlaceDe = c => /https:\/\/xpeak\.es\/contestar\?t=([\w.-]+)/.exec((c.html ?? '') + JSON.stringify(c).replace(/=\\r\\n/g, ''))?.[1];
@@ -88,6 +88,11 @@ await pruebas([
     const directo = await como(a.p.u, 'rpc/contestar_solicitud', { p_pro: a.p.u, p_booking: a.r }); ok(directo.http >= 400, 'nadie llama a la regla de la base por su cuenta', directo);
     for (const o of [{ precio: 0 }, { precio: 'x' }, { precio: 300, horas: '99' }, {}]) ok((await llama(t, 'puedo', o)).motivo === 'datos', `datos malos: ${JSON.stringify(o)}`);
     await q('update flash_bookings set professional_user_id=$1 where id=$2', [otro.u, a.r]); ok((await llama(t, 'ver')).motivo === 'invalido', 'si la solicitud pasa a otro, su enlace deja de valer');
+    // sin fecha de fiesta y con el enlace de hace 61 días: no se guarda nada
+    const v2 = await nueva({ event_date: 'Por confirmar' }), k = crypto.createHmac('sha256', K.SERVICIO).update('xpeak-contestar-solicitud-v1').digest();
+    const llaveDe = dias => { const x = Buffer.from(JSON.stringify({ u: v2.p.u, b: v2.r, iat: Date.now() - dias * 86_400_000, c: 'e' })); return `${x.toString('base64url')}.${crypto.createHmac('sha256', k).update(x).digest('base64url')}`; };
+    for (const a2 of ['puedo', 'nopuedo']) ok((await llama(llaveDe(61), a2, { precio: 300 })).motivo === 'caducado' && (await fila(v2.r)).status === 'pending', `enlace caducado: «${a2}» no guarda nada`);
+    ok((await llama(llaveDe(59), 'puedo', { precio: 300 })).estado === 'puede', 'con 59 días todavía vale');
     const b = await nueva({ source: 'web' }); await correoA(b.p.u, 'booking_received', { booking_id: b.r }); await espera(150); ok(!enlaceDe(correos(b.p.u).at(-1)), 'las que no son de particular siguen igual');
   }],
   ['WhatsApp y recordatorio', async () => {

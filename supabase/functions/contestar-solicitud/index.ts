@@ -43,10 +43,16 @@ serve(async (req) => {
         p_nota: String(c.nota ?? '').replace(/\s+/g, ' ').trim().slice(0, NOTA_MAX),
       });
     }
+    // Antes de guardar nada: sin fecha de fiesta, el enlace dura 60 días. Con fecha lo mira la base.
+    const { data: b, error: eb } = await admin.from('flash_bookings').select('event_date')
+      .eq('id', d.b).eq('professional_user_id', d.u).eq('source', 'particular').maybeSingle();
+    if (eb) throw new Error(`flash_bookings: ${eb.message}`);
+    if (!b) return json({ ok: false, motivo: 'invalido' });
+    if (!fechaValida(b.event_date) && yaPaso(null, d.iat)) return json({ ok: false, motivo: 'caducado' });
+
     const { data: r, error } = await admin.rpc('contestar_solicitud', args);
     if (error) throw new Error(`contestar_solicitud: ${error.message}`);
     if (r.estado === 'no_existe') return json({ ok: false, motivo: 'invalido' });
-    if (!fechaValida(r.fecha) && yaPaso(null, d.iat)) return json({ ok: false, motivo: 'caducado' });
 
     const correo = (type: string, data: Record<string, unknown>) => fetch(`${url}/functions/v1/send-email`, {
       method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` }, body: JSON.stringify({ type, data }),
