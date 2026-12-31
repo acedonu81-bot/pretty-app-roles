@@ -1,6 +1,6 @@
 import { ficha3dDe } from '@/lib/ficha3d';
 import { Ficha3dFoto } from '@/components/Ficha3d';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import { apareceEnRol } from '@/lib/rolesVisibles';
 import { ALL_CITIES } from '@/lib/regions';
 import { FAMILIAS_ESTILO, familiaPorLabel, grafiasFamilia } from '@/lib/djEstilos';
@@ -652,6 +652,20 @@ function DirectorioPublicoContenido() {
     setPedirParticular(true);
   };
 
+  // Tarjeta tocada mientras se comprueba la sesión: antes no hacía nada; ahora abre en cuanto se sabe (31 dic 2026).
+  const tarjetaEnEspera = useRef<DirProfile | null>(null);
+  const pedirA = (p: DirProfile) => {
+    if (authLoading) tarjetaEnEspera.current = p;
+    else if (user) setBookingPro(p);
+    else setPedirDirecto(p);
+  };
+  useEffect(() => {
+    const p = tarjetaEnEspera.current;
+    if (authLoading || !p) return;
+    tarjetaEnEspera.current = null;
+    pedirA(p);
+  }, [authLoading]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Durante el prerender de build, __PRERENDER_DIRECTORIO__ trae los perfiles
   // ya resueltos: renderToString es síncrono y no espera al fetch, así que sin
   // esto el HTML servido al crawler sale SIN profesionales ni enlaces a /p/
@@ -1185,7 +1199,7 @@ function DirectorioPublicoContenido() {
                     <AccionesFicha precio={p.hourly_rate}
                       {...(esEjemploLocal ? { texto: 'No disponible', desactivado: true }
                         : p.experience_level === 'emergente' ? { texto: 'Contactar por mensaje', href: profileUrl(p) }
-                        : { texto: 'Pedir presupuesto', onClick: () => { if (authLoading) return; if (user) setBookingPro(p); else setPedirDirecto(p); } })} />
+                        : { texto: 'Pedir presupuesto', onClick: () => pedirA(p) })} />
                   </div>
                 </div>
                 </div>

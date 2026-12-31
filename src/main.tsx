@@ -5,6 +5,7 @@ import { initCapacitor } from "./lib/capacitor";
 import { trackAIReferral } from "./lib/track";
 import { getNativeSessionReady } from "./lib/nativeEntry";
 import { avisarCopiaFuera, escribiendoEnCopia, escritoSinRecoger } from "./lib/escritoTemprano";
+import { prepararToques, vigilarUso } from "./lib/toqueGeneral";
 
 // Vercel Analytics y Speed Insights retirados (3 sep 2026). Sus scripts se
 // inyectaban aquí, de forma síncrona y antes de createRoot, así que retrasaban
@@ -89,17 +90,22 @@ if (rootEl.firstElementChild) {
   let vencido = false;
   const listo = () => vencido || (!escritoSinRecoger()
     && (!!rootEl.querySelector("h1") || (rootEl.textContent ?? "").trim().length > 400));
+  const enUso = vigilarUso(snapshot);
+  let espera = 0;
   const mostrar = () => {
     if (hecho || escribiendoEnCopia()) return;
+    if (enUso()) { window.clearTimeout(espera); espera = window.setTimeout(intentar, 300); return; }
     hecho = true;
     obs.disconnect();
     document.removeEventListener("focusout", alSalir);
     document.removeEventListener("submit", intentar);
     const scroll = window.scrollY;
     rootEl.removeAttribute("style");
+    const repetir = prepararToques(snapshot);
     snapshot.remove();
     window.scrollTo(0, scroll);
     avisarCopiaFuera();
+    void repetir(rootEl);
   };
   const intentar = () => {
     if (!hecho && listo()) requestAnimationFrame(() => requestAnimationFrame(mostrar));
@@ -111,6 +117,8 @@ if (rootEl.firstElementChild) {
   document.addEventListener("focusout", alSalir);
   document.addEventListener("submit", intentar);
   window.setTimeout(() => { vencido = true; intentar(); }, 6000);
+} else {
+  window.__tocado = undefined; // sin copia no hay toques que repetir
 }
 
 createRoot(rootEl).render(<App />);
