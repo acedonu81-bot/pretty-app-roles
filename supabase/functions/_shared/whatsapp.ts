@@ -6,6 +6,7 @@
 // opt-in explícito y respeta "Darme de baja de todo". Sin tope diario (12 dic,
 // Daniel: que no se pierda ningún bolo).
 import { enlaceWhatsApp } from './accesoParticular.ts';
+import { enlaceContestar } from './contestar.ts';
 import { esPremium } from './repartoCercania.ts';
 import { enlaceFiesta } from './tuFiesta.ts';
 
@@ -173,7 +174,9 @@ export async function enviarWhatsApp(
     }
 
     const particular = perfil.role === 'pending' || perfil.role === 'particular';
-    const url = particular ? await enlaceDelAviso(admin, aviso.user_id, d.telefono, aviso.url) : aviso.url;
+    const url = particular ? await enlaceDelAviso(admin, aviso.user_id, d.telefono, aviso.url)
+      // Solicitud nueva: el profesional pone precio y contesta sin contraseña (31 dic 2026).
+      : await enlaceContestar(admin, aviso.user_id, /^flash-([0-9a-f-]{36})$/.exec(aviso.tag ?? '')?.[1], d.telefono) ?? aviso.url;
     return await mandar(admin, token, phoneId, aviso.user_id, tipo,
       construirMensaje(d.telefono, tipo, perfil.display_name ?? '', aviso.body, url), turno);
   } catch (err) {

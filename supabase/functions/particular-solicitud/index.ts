@@ -536,7 +536,7 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
     : [{ ...base, professional_name: `Solicitud particular: ${service}`, professional_role: 'general', professional_user_id: null,
          event_description: `${detalle}[Particular] [${sinCorchetes(eventType)}] [${sinCorchetes(service)}] ${extras}`.trim() }];
 
-  const { error: errIns } = await admin.from('flash_bookings').insert(filas);
+  const { data: puestas, error: errIns } = await admin.from('flash_bookings').insert(filas).select('id, professional_user_id');
   if (errIns) { console.error('[particular-solicitud] insert:', errIns); return json({ error: 'No se pudo registrar la solicitud' }, 500); }
   if (destinatarios.length && descripcionCompleta !== descripcion) {
     const { error: errTexto } = await admin.from('solicitud_texto_completo').upsert(
@@ -598,6 +598,7 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
   for (const d of destinatarios) {
     envios.push(enviar('booking_received', {
       professional_user_id: d.user_id, requester_name: name,
+      booking_id: puestas?.find((p: { professional_user_id: string | null }) => p.professional_user_id === d.user_id)?.id,
       event_date: date || 'Por confirmar', event_location: location || 'Por confirmar',
       event_description: descripcion, agreed_price: null,
       solo_con_plan: escaparate.has(d.user_id),

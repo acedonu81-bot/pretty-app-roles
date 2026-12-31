@@ -14,6 +14,9 @@ const arrastra = async (p, dx, dy = 0, desde = [200, 200]) => { await p.mouse.mo
 const simple = (nombre, perfil = {}, oferta = {}, rol) => ({ nombre, perfil, oferta, rol });
 const titulo = p => p.locator('.crema h1').innerText();
 const corta = v => fetch(`${K.api}/_cortar`, { method: 'POST', body: String(v) });
+// Las fechas de las pruebas se cuentan desde hoy.
+const largo = n => new Date(`${dia(n)}T12:00:00Z`).toLocaleDateString('es-ES', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
+const corto = n => largo(n).split(' de ')[0];
 const propone = (pro, c, { f = dia(17), ci = 'Madrid', p = 300 }) => escribe(pro, c, `[[acuerdo:aceptado|ACUERDO|f=${barras(f)};c=${ci};p=${p};e=Cumpleaños]]`);
 
 // Estas cambian algo común a todas: van solas.
@@ -90,10 +93,10 @@ const juntas = [
   ['propone', async () => {
     const m = await monta(['jonny', 'Djjaf']); await propone(m.pros[1], m.c, { f: dia(18), ci: 'Toledo', p: 410 });
     const p = await entra(m.url); ok(await actual(p) === 'Djjaf', 'propone: abre en quien le ha propuesto algo');
-    ok(/domingo 17 de enero en Toledo/.test(await p.locator(`${A} .inc`).innerText()) && /Acepto 410 €/.test(await p.locator(`${A} .oro`).innerText()), 'propone: se ve el cambio'); await foto(p, `${n}propone`);
+    ok((await p.locator(`${A} .inc`).innerText()).includes(`${largo(18)} en Toledo`) && /Acepto 410 €/.test(await p.locator(`${A} .oro`).innerText()), 'propone: se ve el cambio'); await foto(p, `${n}propone`);
     await p.click(`${A} .oro`); await p.waitForSelector('.hoja'); await quieto(p); await foto(p, `${n}propuesta`);
-    ok(/Tú pediste el sábado 16/.test(await p.locator('.hoja').innerText()) && /Tú pediste Madrid/.test(await p.locator('.hoja').innerText()), 'propone: compara con lo que pidió');
-    await p.click('.hoja .oro'); await p.waitForSelector('.fin'); ok(/Domingo 17/.test(await p.locator('.fin .dat').innerText()) && /Toledo/.test(await p.locator('.fin .dat').innerText()), 'propone: aceptado con lo nuevo');
+    ok((await p.locator('.hoja').innerText()).includes(`Tú pediste el ${corto(17)}`) && /Tú pediste Madrid/.test(await p.locator('.hoja').innerText()), 'propone: compara con lo que pidió');
+    await p.click('.hoja .oro'); await p.waitForSelector('.fin'); ok((await p.locator('.fin .dat').innerText()).toLowerCase().includes(corto(18)) && /Toledo/.test(await p.locator('.fin .dat').innerText()), 'propone: aceptado con lo nuevo');
     ok((await q('select status from flash_bookings where id=$1', [m.r[1]]))[0].status === 'confirmed', 'propone: queda confirmado'); limpia(p, 'propone'); await p.context().close();
   }],
   ['cambia mientras mira', async () => {

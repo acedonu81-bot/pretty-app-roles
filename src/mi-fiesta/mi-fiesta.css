@@ -124,6 +124,10 @@ button.inc u { text-underline-offset: 3px; font-weight: 700; }
 .hoja ::placeholder { color: #6f6750; opacity: 1; }
 .hoja blockquote { max-height: 128px; overflow-y: auto; margin: 8px 0 12px; padding: 11px 14px; border-radius: 15px; background: #EAF5F0; color: #1f4d3b; font-size: 14px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
 .hoja blockquote b { display: block; }
+.hilo { display: flex; flex-direction: column; gap: 6px; max-height: 34vh; overflow-y: auto; overscroll-behavior: contain; margin: 8px 0 12px; }
+.hoja .hilo p { max-width: 88%; margin: 0; padding: 9px 13px; border-radius: 15px; background: #EAF5F0; color: #1f4d3b; white-space: pre-line; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.hoja .hilo .cliente { align-self: flex-end; background: #FFF8E1; color: #15120b; }
+.hilo b { display: block; font-size: 13px; }
 .tope { display: flex; align-items: center; justify-content: space-between; min-height: 56px; margin: 2px 0 8px; font-size: 15px; font-weight: 700; }
 .tope span { display: flex; align-items: center; gap: 8px; font-size: 18px; }
 .tope input { width: 120px; min-height: 48px; padding: 0 14px; border: 1.5px solid #D4AF37; border-radius: 14px; font: inherit; font-size: 18px; text-align: right; color: inherit; background: #fff; }

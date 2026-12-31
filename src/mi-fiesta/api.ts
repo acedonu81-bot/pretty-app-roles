@@ -6,7 +6,10 @@ export interface Pro {
   /** Número de versión de su oferta: al aceptar se manda la que se está viendo. */
   oferta: number;
   otraFecha: string | null; otraCiudad: string | null; tarda: boolean;
-  mensaje: { de: 'cliente' | 'pro'; texto: string } | null; otrosPrecios: number[]; apartado: boolean; cubierto: boolean;
+  mensaje: { de: 'cliente' | 'pro'; texto: string } | null;
+  /** Toda la conversación. Falta si la función aún no se ha publicado. */
+  hilo?: { de: 'cliente' | 'pro'; texto: string }[];
+  otrosPrecios: number[]; apartado: boolean; cubierto: boolean;
 }
 export type Aviso = 'propuesto' | 'ya' | 'confirmado' | 'cubierta' | 'no_disponible' | 'cambio_precio' | 'cambio_fecha' | 'cambio_ciudad' | 'enviado' | 'limite' | 'buscando';
 export interface Fiesta {

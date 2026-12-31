@@ -27,7 +27,7 @@ export async function entrar(admin: any, url: string, key: string, quienes: EnCo
     escaparate: c.escaparate,
     status: 'pending',
   }));
-  const { error } = await admin.from('flash_bookings').insert(filas);
+  const { data: puestas, error } = await admin.from('flash_bookings').insert(filas).select('id, professional_user_id');
   if (error) {
     console.error('[particular-reparto] insert', error);
     // Se devuelven a la cola para el siguiente pase.
@@ -41,6 +41,7 @@ export async function entrar(admin: any, url: string, key: string, quienes: EnCo
       type: 'booking_received',
       data: {
         professional_user_id: c.professional_user_id,
+        booking_id: puestas?.find((p: { professional_user_id: string }) => p.professional_user_id === c.professional_user_id)?.id,
         requester_name: c.fila.requester_name,
         event_date: c.fila.event_date || 'Por confirmar',
         event_location: c.fila.event_location || 'Por confirmar',

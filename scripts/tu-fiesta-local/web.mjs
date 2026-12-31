@@ -8,18 +8,19 @@ process.chdir(RAIZ);
 const { build, mergeConfig, loadConfigFromFile } = await import(pathToFileURL(createRequire(path.join(RAIZ, 'x.js')).resolve('vite')).href);
 const { config } = await loadConfigFromFile({ command: 'build', mode: 'production' });
 const c = mergeConfig(config, { build: { outDir: DIST, emptyOutDir: true, copyPublicDir: false }, logLevel: 'warn', configFile: false });
-c.build.rollupOptions.input = { 'mi-fiesta': path.join(RAIZ, 'mi-fiesta.html') };
+c.build.rollupOptions.input = { 'mi-fiesta': path.join(RAIZ, 'mi-fiesta.html'), contestar: path.join(RAIZ, 'contestar.html') };
 await build(c);
-const cab = JSON.parse(fs.readFileSync(path.join(RAIZ, 'vercel.json'))).routes.find(r => r.dest === '/mi-fiesta.html');
+const cabs = JSON.parse(fs.readFileSync(path.join(RAIZ, 'vercel.json'))).routes.filter(r => ['/mi-fiesta.html', '/contestar.html'].includes(r.dest));
 const T = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', woff2: 'font/woff2', jpg: 'image/jpeg' };
 http.createServer((q, r) => {
   const ruta = new URL(q.url, 'http://l').pathname;
-  if (new RegExp(cab.src).test(ruta)) {
+  const cab = cabs.find(x => new RegExp(x.src).test(ruta));
+  if (cab) {
     // Solo cambia dónde está la base: aquí, la de pruebas.
     r.writeHead(200, { ...cab.headers, 'Content-Security-Policy': cab.headers['Content-Security-Policy'].replace("connect-src 'self'", `connect-src 'self' ${K.api}`), 'Content-Type': T.html });
-    return r.end(fs.readFileSync(path.join(DIST, 'mi-fiesta.html')));
+    return r.end(fs.readFileSync(path.join(DIST, cab.dest)));
   }
   const f = /^\/(favicon\.ico|images\/)/.test(ruta) ? path.join(RAIZ, 'public', path.normalize(ruta)) : path.join(DIST, path.normalize(ruta));
-  if (!f.startsWith(RAIZ) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404, { 'Content-Type': T.html }); return r.end('<p>En local solo está «Tu fiesta».'); }
+  if (!f.startsWith(RAIZ) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404, { 'Content-Type': T.html }); return r.end('<p>En local solo están «Tu fiesta» y «Contestar».'); }
   r.writeHead(200, { 'Content-Type': T[f.split('.').pop()] ?? 'application/octet-stream' }); r.end(fs.readFileSync(f));
 }).listen(54480, () => console.log('WEB LISTA'));

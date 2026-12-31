@@ -12,6 +12,17 @@ const Opcion = ({ on, children, onClick }: { on: boolean; children: ReactNode; o
   <button type="button" className={`opc${on ? ' on' : ''}`} aria-pressed={on} onClick={onClick}><span>{children}</span><Listo /></button>
 );
 
+/** Todo lo que os habéis escrito, con lo último a la vista. */
+function Hilo({ p }: { p: Pro }) {
+  const caja = useRef<HTMLDivElement>(null);
+  const l = p.hilo ?? (p.mensaje ? [p.mensaje] : []);
+  useEffect(() => { if (caja.current) caja.current.scrollTop = caja.current.scrollHeight; }, [l.length]);
+  if (!l.length) return null;
+  return <div className="hilo" ref={caja} tabIndex={0} role="group" aria-label={`Conversación con ${p.nombre}`}>
+    {l.map((m, i) => <p key={i} className={m.de}>{m.de !== l[i - 1]?.de && <b>{m.de === 'pro' ? p.nombre : 'Tú'}</b>}{m.texto}</p>)}
+  </div>;
+}
+
 interface Props {
   h: HojaAbierta; p: Pro | undefined; f: Fiesta; ocupado: boolean; elegido: string | null;
   cerrar: () => void; enviar: (accion: 'duda' | 'ajuste' | 'ninguno', extra: Record<string, unknown>) => void;
@@ -47,7 +58,7 @@ export function Hoja({ h, p, f, ocupado, elegido, cerrar, enviar, elige }: Props
     if (h.con && !lista.includes(h.con)) lista.unshift(h.con);
     dentro = <>
       <h3>{p.situacion === 'libre' || p.situacion === 'propone' ? `¿Qué quieres saber de ${p.nombre}?` : `Escríbele a ${p.nombre}`}</h3>
-      {p.mensaje && <blockquote><b>{p.mensaje.de === 'pro' ? p.nombre : 'Tú'}</b>{p.mensaje.texto}</blockquote>}
+      <Hilo p={p} />
       <p>{lista.length ? 'Toca una o escribe la tuya. ' : ''}Te contesta {porCanal(f)}.</p>
       {opciones(lista, DUDAS)}
       <textarea aria-label={`Tu mensaje para ${p.nombre}`} placeholder={lista.length ? 'Escribe tu pregunta' : 'Escribe aquí'} maxLength={300} value={texto} onChange={e => setTexto(e.target.value)} />
