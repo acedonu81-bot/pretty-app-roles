@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { decidir, generosQueEncajan, leerDescripcion, type FilaComparativa } from './comparativa';
+import { decidir, generosQueEncajan, leerDescripcion, type FilaComparativa, eventoPasado } from './comparativa';
 
 const H = 3600_000;
 const AHORA = new Date('2026-12-01T12:00:00Z').getTime();
@@ -85,5 +85,17 @@ describe('descripción y géneros', () => {
   it('encaja géneros por palabras y sin tildes', () => {
     const { estilos } = leerDescripcion(desc);
     expect(generosQueEncajan(['Reggaeton', 'Comercial', 'Pachanga', 'Techno'], estilos)).toEqual(['Reggaeton', 'Pachanga']);
+  });
+});
+
+describe('eventoPasado', () => {
+  const dia = (s: string) => new Date(s).getTime();
+  it('el día de la fiesta aún no ha pasado; al siguiente, sí', () => {
+    expect(eventoPasado('2026-12-19', dia('2026-12-19T22:00:00'))).toBe(false);
+    expect(eventoPasado('2026-12-19', dia('2026-12-30T20:25:00'))).toBe(true);
+  });
+  it('sin fecha no se da por pasada', () => {
+    expect(eventoPasado(null, Date.now())).toBe(false);
+    expect(eventoPasado('por decidir', Date.now())).toBe(false);
   });
 });

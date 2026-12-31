@@ -2,7 +2,7 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { esLlamadaInterna, noAutorizado } from '../_shared/soloInterno.ts';
 import { enlaceWhatsApp, firmarAcceso, firmarRespuesta } from '../_shared/accesoParticular.ts';
-import { decidir, generosQueEncajan, leerDescripcion, type FilaComparativa } from '../_shared/comparativa.ts';
+import { decidir, eventoPasado, generosQueEncajan, leerDescripcion, type FilaComparativa } from '../_shared/comparativa.ts';
 import { enlaceFiesta, sinApartados, textoOferta } from '../_shared/tuFiesta.ts';
 import { vigilarElegidos } from '../_shared/tuFiestaAvisos.ts';
 import { esPremium } from '../_shared/repartoCercania.ts';
@@ -85,6 +85,8 @@ async function procesar(admin: any, url: string, key: string, todas: Fila[], esc
   // Tras «No me convence ninguno», los nuevos se avisan como si fuera el principio.
   const filas = sinApartados(todas);
   if (!filas.length) return 'todos apartados';
+  // Antes que nada: el correo del primero y el WhatsApp van por delante de decidir().
+  if (eventoPasado(filas[0].event_date, Date.now())) return 'evento pasado';
   const u = filas[0].created_by;
   const desde = filas.map(f => f.created_at).sort()[0];
   const pros = [...new Set(filas.map(f => f.professional_user_id!))];
@@ -104,8 +106,7 @@ async function procesar(admin: any, url: string, key: string, todas: Fila[], esc
     contesto = (count ?? 0) > 0;
   }
 
-  const fechaEvento = filas[0].event_date ? Date.parse(`${filas[0].event_date}T23:59:59`) : NaN;
-  if (!contesto && desde >= WHATSAPP_CLIENTE_DESDE && !(fechaEvento < Date.now())) {
+  if (!contesto && desde >= WHATSAPP_CLIENTE_DESDE) {
     await avisarPorWhatsApp(admin, filas, convDe, desde);
   }
   // El primero que dice que sí sale solo y al momento, sea Premium o no: es el

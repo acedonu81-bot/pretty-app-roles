@@ -29,6 +29,39 @@ export function extraerEstados(payload: unknown): EstadoMeta[] {
     });
 }
 
+export type RespuestaMeta = { id: string; telefono: string; nombre: string | null; texto: string; en: string };
+
+const ADJUNTO: Record<string, string> = {
+  image: 'una foto', video: 'un vídeo', audio: 'un audio', voice: 'un audio', document: 'un documento',
+  sticker: 'un sticker', location: 'una ubicación', contacts: 'un contacto',
+};
+
+/** Lo que alguien contesta a nuestro WhatsApp (31 dic 2026: antes se perdía). */
+export function extraerRespuestas(payload: unknown): RespuestaMeta[] {
+  const lista = (v: unknown): any[] => (Array.isArray(v) ? v : []);
+  return lista((payload as any)?.entry)
+    .flatMap((e) => lista(e?.changes))
+    .flatMap((c) => lista(c?.value?.messages).map((m) => ({ m, contactos: lista(c?.value?.contacts) })))
+    .filter(({ m }) => typeof m?.id === 'string' && /^\d{6,15}$/.test(String(m.from ?? '')))
+    .map(({ m, contactos }) => {
+      const escrito = m.text?.body ?? m.button?.text ?? m.interactive?.button_reply?.title
+        ?? m.interactive?.list_reply?.title ?? m.reaction?.emoji ?? m[m.type]?.caption;
+      const adjunto = ADJUNTO[m.type];
+      const partes = [
+        adjunto ? `[Ha mandado ${adjunto}, que no se puede ver aquí]` : null,
+        typeof escrito === 'string' ? escrito.trim() : null,
+      ].filter(Boolean);
+      const seg = Number(m.timestamp);
+      const nombre = contactos.find((c) => c?.wa_id === m.from)?.profile?.name;
+      return {
+        id: m.id, telefono: String(m.from),
+        nombre: typeof nombre === 'string' && nombre.trim() ? nombre.trim().slice(0, 80) : null,
+        texto: (partes.join(' ') || '[Mensaje sin texto]').slice(0, 2000),
+        en: new Date(seg > 0 ? seg * 1000 : Date.now()).toISOString(),
+      };
+    });
+}
+
 /** Cabecera X-Hub-Signature-256 de Meta: HMAC del cuerpo tal cual llegó, con la clave secreta de la app. */
 export async function firmaValida(cuerpo: string, firma: string | null, secreto: string | undefined): Promise<boolean> {
   if (!secreto || !firma?.startsWith('sha256=')) return false;
