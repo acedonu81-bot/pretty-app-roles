@@ -14,7 +14,7 @@ import { PLACEHOLDER_B64 } from './placeholder.ts';
 
 const MODEL = 'claude-haiku-5-5';
 const MAX_BYTES = 5 * 1024 * 1024; // límite de imagen de la API
-const ADMIN_EMAIL = 'info@xpeak.site';
+const ADMIN_EMAIL = 'info@xpeak.es';
 
 const PROMPT = `Eres un revisor de imágenes de una plataforma que NO permite datos de contacto directos en las fotos de perfil, portfolio o eventos.
 Lee TODO el texto visible de la imagen (incluido texto estilizado, en cursiva, pequeño o en capturas de pantalla) y responde SOLO con JSON, sin explicaciones:
