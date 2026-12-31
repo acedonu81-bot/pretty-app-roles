@@ -52,6 +52,11 @@ describe('registro de correos', () => {
   });
 });
 
+it('tampoco los enlaces de entrar de Supabase', () => {
+  expect(taparLlaves('https://auth.xpeak.es/auth/v1/verify?token=0123456789abcdef0123456789abcdef&amp;type=magiclink&amp;redirect_to=https://xpeak.es/dashboard'))
+    .toBe('https://auth.xpeak.es/auth/v1/verify?token=oculta&amp;type=magiclink&amp;redirect_to=https://xpeak.es/dashboard');
+});
+
 describe('lo que pide', () => {
   it('separa los datos y el mensaje, sin teléfono ni correo', () => {
     expect(loQuePide('[Personas: Hasta 30] [Horario: De 16:00-20:00] [Música: Remember] Cliente particular que busca dj para un evento de tipo Cumpleaños. Terraza en el centro. Llámame al 612 345 678 o a ana@correo.es..'))

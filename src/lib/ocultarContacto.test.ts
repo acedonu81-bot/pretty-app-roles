@@ -19,3 +19,13 @@ describe('ocultarContacto', () => {
     expect(ocultarContacto(t)).toBe(t);
   });
 });
+
+describe('enlaces de contacto sin https', () => {
+  it.each(['Escríbeme en wa.me/34698765432', 'Escríbeme en api.whatsapp.com/send?phone=34698765432', 'Escríbeme en t.me/anita', 'Escríbeme en tel/698765432'])('%s', t => {
+    expect(ocultarContacto(t)).not.toMatch(/698765432|anita/);
+  });
+  it('las fechas con barras se quedan', () => {
+    const t = 'El 16/01/2027 a las 20:00, somos 80/150';
+    expect(ocultarContacto(t)).toBe(t);
+  });
+});
