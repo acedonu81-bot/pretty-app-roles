@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Lock, MapPin, Users, Sparkles, Eye, Check, Clock } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { oficiosDe } from '@/lib/ventajasPlan';
 import { useProfile } from '@/hooks/useProfile';
 import { useIsAdmin } from '@/hooks/useIsAdmin';
 import { useVerComo } from '@/hooks/useVerComo';
@@ -250,8 +251,9 @@ export function Tarjeta({ f, nivel }: { f: FilaPagina; nivel: Nivel }) {
   );
 }
 
-function BloquePlan({ nivel }: { nivel: Nivel }) {
-  const cta = ctaDe(nivel);
+function BloquePlan({ nivel, necesitaPlan }: { nivel: Nivel; necesitaPlan: boolean }) {
+  const cta = ctaDe(nivel, necesitaPlan);
+  const profesional = nivel === 'base' && necesitaPlan;
   if (!cta) {
     return (
       <div className="rounded-[20px] p-5" style={{ background: 'rgba(22,163,74,.08)', border: '1px solid rgba(22,163,74,.3)' }}>
@@ -268,8 +270,8 @@ function BloquePlan({ nivel }: { nivel: Nivel }) {
         style={{ background: 'radial-gradient(circle, rgba(212,175,55,.38), transparent 70%)' }} />
       <div className="relative">
         <span className="mb-2 inline-block rounded-full px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[.12em]"
-          style={nivel === 'base' ? { background: '#E4EEF5', color: '#2f5b78' } : { background: 'rgba(212,175,55,.18)', color: '#E9C766' }}>
-          {nivel === 'base' ? 'Plan Profesional' : 'Plan Premium'}
+          style={profesional ? { background: '#E4EEF5', color: '#2f5b78' } : { background: 'rgba(212,175,55,.18)', color: '#E9C766' }}>
+          {profesional ? 'Plan Profesional' : 'Plan Premium'}
         </span>
         <div className="mb-1.5 text-[20px] font-extrabold leading-tight" style={{ fontFamily: 'Syne, sans-serif', color: '#E9C766' }}>{cta.titulo}</div>
         <p className="mb-4 text-[13.5px] leading-relaxed" style={{ color: 'rgba(255,253,247,.82)' }}>{cta.texto}</p>
@@ -294,7 +296,9 @@ const Chip = ({ activo, onClick, children }: { activo: boolean; onClick: () => v
 );
 
 export default function MovimientoView() {
-  const { zone } = useProfile() as { zone?: string | null };
+  const { zone, role, roles } = useProfile() as { zone?: string | null; role?: string | null; roles?: string[] | null };
+  const mios = oficiosDe([role, ...(roles ?? [])]);
+  const necesitaPlan = mios.necesitaPlan || !mios.profesional;
   // null mientras no se sabe: no se pinta el bloque del plan (a un Premium no se le ofrece Profesional).
   const [nivel, setNivel] = useState<Nivel | null>(null);
   const [filas, setFilas] = useState<FilaPagina[] | null>(null);
@@ -423,7 +427,7 @@ export default function MovimientoView() {
                 <div key={`${f.tipo}-${f.creado}-${i}`} className="space-y-4">
                   <Tarjeta f={f} nivel={nivel ?? 'base'} />
                   {/* En móvil el bloque del plan va tras la primera tarjeta: al final no lo vería nadie. */}
-                  {i === 0 && nivel && <div className="lg:hidden"><BloquePlan nivel={nivel} /></div>}
+                  {i === 0 && nivel && <div className="lg:hidden"><BloquePlan nivel={nivel} necesitaPlan={necesitaPlan} /></div>}
                 </div>
               ))}
             </div>
@@ -431,7 +435,7 @@ export default function MovimientoView() {
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-4 lg:self-start">
-          {nivel && <div className={lista.length ? 'hidden lg:block' : ''}><BloquePlan nivel={nivel} /></div>}
+          {nivel && <div className={lista.length ? 'hidden lg:block' : ''}><BloquePlan nivel={nivel} necesitaPlan={necesitaPlan} /></div>}
           <p className="px-1 text-[12.5px] leading-relaxed" style={{ color: '#7a7264' }}>
             Las solicitudes se reparten por cercanía al evento (hasta unos 150 km) y por estilo, y los datos del cliente solo los ven los profesionales a los que les llega. Las que son para ti te llegan con aviso a Solicitudes.
           </p>

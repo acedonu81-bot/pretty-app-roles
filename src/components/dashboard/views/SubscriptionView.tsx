@@ -9,8 +9,6 @@ import { tocaPrueba, fechaPrimerCobro } from '@/lib/mesDePrueba';
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { CheckCircle, Clock, Lock, Minus } from 'lucide-react';
 import { useProfile } from '@/hooks/useProfile';
-import { useOfertasMes } from '@/hooks/useOfertasMes';
-import { soloConPlan } from '@/lib/ofertasMes';
 import { isNative } from '@/lib/capacitor';
 import { iniciarPago, abrirPortal, leerMiSuscripcion, cobrosActivos, type Ciclo, type MiSuscripcion, type PlanPago } from '@/lib/pagos';
 import { logEvent, track } from '@/lib/track';
@@ -158,8 +156,6 @@ const SubscriptionView = () => {
   const efectivo = useMiPlan(profileId);
   const sinPagar = tier !== 'starter' && planDe(tier) !== 'business';
   const esBase = sinPagar && efectivo === 'free';
-  // DJ base de Madrid: ve las ofertas pero no puede apuntarse (1 dic 2026).
-  const ofertasMes = useOfertasMes(esBase ? profileId : null);
   const esFundador = sinPagar && efectivo === 'starter';
   // El periodo gratis no dura igual para todos (fundadores 1 año, cupo de Barcelona
   // 3 meses): se dice la fecha real en vez de la duración.
@@ -238,8 +234,9 @@ const SubscriptionView = () => {
     <div className={`${venta && tier === 'free' ? 'max-w-[92rem]' : 'max-w-5xl'} mx-auto py-10 px-4`}>
       <style>{ESTILOS}</style>
       <div className="text-center mb-8">
-        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#8A6D0F' }}>{esBase && venta ? 'Para contestar a clientes' : 'Tu plan'}</p>
+        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#8A6D0F' }}>{esBase && venta && oficios.necesitaPlan ? 'Para contestar a clientes' : 'Tu plan'}</p>
         <h2 className="text-3xl font-black mb-2">{titulo}</h2>
+        {esBase && venta && !oficios.necesitaPlan && <p className="text-sm font-bold" style={{ color: '#047857' }}>Para contestar a clientes y apuntarte a ofertas no necesitas plan. Con un plan se te ve más.</p>}
         {esFundador && <p className="text-sm font-bold" style={{ color: '#8B6A00' }}>Eres fundador: tienes Profesional sin pagar{gratisHasta ? ` hasta el ${new Date(gratisHasta).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' })}` : ''}.</p>}
         {pruebaRechazada && <p role="status" className="text-sm font-bold" style={{ color: '#8B6A00' }}>Tu mes de prueba no se ha activado: esa tarjeta ya se usó en otra cuenta. No se te ha cobrado nada.</p>}
         {pagoOk && <p className="text-sm font-bold" style={{ color: '#059669' }}>Pago recibido. Tu plan se activa en unos segundos.</p>}
@@ -253,7 +250,7 @@ const SubscriptionView = () => {
         <div className="max-w-lg mx-auto rounded-2xl p-6 mb-8" style={{ background: 'rgba(212,175,55,0.05)', border: '1px solid rgba(212,175,55,0.2)' }}>
           <p className="text-sm font-bold mb-4" style={{ color: '#222' }}>Incluido en tu cuenta</p>
           {esBase
-            ? <Lista items={listaBase(oficios, { soloVerOfertas: soloConPlan(ofertasMes) })} />
+            ? <Lista items={listaBase(oficios)} />
             : <Lista items={ventajas(tier === 'business' ? 'business' : 'starter')} proximos={proximamente(planDe(tier), oficios)} />}
         </div>
       )}
@@ -435,8 +432,8 @@ const SubscriptionView = () => {
       )}
       {venta && esBase && (
         <div className="max-w-lg mx-auto rounded-2xl p-6 mt-10" style={{ background: 'rgba(212,175,55,0.05)', border: '1px solid rgba(212,175,55,0.2)' }}>
-          <p className="text-sm font-bold mb-4" style={{ color: '#222' }}>Mientras tanto, tu cuenta incluye</p>
-          <Lista items={listaBase(oficios, { soloVerOfertas: soloConPlan(ofertasMes) })} />
+          <p className="text-sm font-bold mb-4" style={{ color: '#222' }}>{oficios.necesitaPlan ? 'Mientras tanto, tu cuenta incluye' : 'Sin plan, tu cuenta incluye'}</p>
+          <Lista items={listaBase(oficios)} />
         </div>
       )}
       {venta && (

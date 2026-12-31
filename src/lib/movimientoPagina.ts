@@ -52,8 +52,9 @@ const CTA: Record<Exclude<Nivel, 'premium'>, { titulo: string; texto: string; bo
 };
 
 /** Bloque del plan para cada nivel; null en Premium (no se le vende nada). */
-export function ctaDe(n: Nivel): { titulo: string; texto: string; boton: string } | null {
-  return n === 'premium' ? null : CTA[n];
+export function ctaDe(n: Nivel, necesitaPlan = true): { titulo: string; texto: string; boton: string } | null {
+  // Quien contesta sin plan no necesita Profesional para eso: se le ofrece Premium (31 dic 2026).
+  return n === 'premium' ? null : CTA[n === 'base' && !necesitaPlan ? 'profesional' : n];
 }
 
 /** Menos de 24 h desde que se creó. */

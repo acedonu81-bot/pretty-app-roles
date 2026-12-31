@@ -76,7 +76,11 @@ export const ROLES_CON_FLASH = [
 // No son profesionales: no tienen plan de pago.
 export const ROLES_NO_PROFESIONALES = ['empresario', 'particular', 'local_eventos', 'event_manager', 'organizador', 'pending'];
 
-export type Oficios = { profesional: boolean; musica: boolean; banner: boolean; flash: boolean };
+// Los únicos que necesitan plan para contestar a clientes y apuntarse a ofertas (31 dic 2026,
+// Daniel). La regla la aplica la BD en limite_ofertas_mes(): si cambia una, cambiar la otra.
+export const ROLES_CON_PLAN = ['dj', 'disco-movil'];
+
+export type Oficios = { profesional: boolean; musica: boolean; banner: boolean; flash: boolean; necesitaPlan: boolean };
 
 export function oficiosDe(roles: Array<string | null | undefined>): Oficios {
   const r = roles.filter((x): x is string => !!x);
@@ -85,6 +89,7 @@ export function oficiosDe(roles: Array<string | null | undefined>): Oficios {
     musica: r.some(x => ROLES_MUSICA.includes(x)),
     banner: r.some(x => ROLES_BANNER.includes(x)),
     flash: r.some(x => ROLES_CON_FLASH.includes(x)),
+    necesitaPlan: r.some(x => ROLES_CON_PLAN.includes(x)),
   };
 }
 
@@ -136,11 +141,12 @@ export function listaVentajas(plan: Plan, o: Oficios, opciones: { cobros?: boole
 // 2026). No se vende ni se anuncia como plan; es lo que tiene sin pagar. Los límites son
 // los de limites_de('free') en la BD: 6 fotos y vídeos, 3 sets.
 export const BASE = { fotos: 6, sets: 3 };
-// Nivel base sin ofertas (2 dic 2026): las ve pero no se apunta. soloVerOfertas se mantiene
-// por compatibilidad; el texto es el mismo con o sin él.
-export function listaBase(o: Oficios, _opciones: { soloVerOfertas?: boolean } = {}): string[] {
+// DJs y discos móviles ven las ofertas pero no se apuntan (2 dic 2026); el resto, sí (31 dic).
+export function listaBase(o: Oficios): string[] {
   const out = ['Perfil verificado en el directorio, con mensajes y reseñas'];
-  if (o.flash) out.push('Ves las ofertas Flash Booking (para apuntarte necesitas un plan)');
+  if (o.necesitaPlan) out.push('Ves las ofertas Flash Booking (para apuntarte necesitas un plan)');
+  else out.push('Contestas a las solicitudes de clientes que te lleguen');
+  if (o.flash && !o.necesitaPlan) out.push('Te apuntas a las ofertas de trabajo de organizadores');
   out.push('Visitas a tu ficha este mes', `Portafolio de ${BASE.fotos} fotos y vídeos`);
   if (o.musica) out.push(`Hasta ${BASE.sets} sets en tu perfil`);
   out.push('Concursos de XPEAK');

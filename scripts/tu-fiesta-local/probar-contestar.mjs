@@ -60,6 +60,19 @@ await pruebas([
     await reserva(d.c, otro, { status: 'pending', requester_contact: con }); await llama(await llave(d.p, d.r), 'nopuedo'); await espera(200);
     ok(!salida('correo', x => x.to.includes(con)).length, 'si quedan otros, al cliente no se le molesta');
   }],
+  ['el plan depende del oficio', async () => {
+    const sinPlan = async (rol, pide) => { const a = await nueva({ professional_role: pide }), t = await llave(a.p, a.r); await q('update profiles set role=$2, roles=$3 where user_id=$1', [a.p.u, rol, [rol]]); await q('insert into sin_plan values ($1)', [a.p.u]); return { ...a, t }; };
+    const az = await sinPlan('azafata', 'azafata'), r = await llama(az.t, 'puedo', { precio: 120, horas: '4', incluye: [], nota: '' });
+    ok(r.aviso === 'dicho' && (await fila(az.r)).status === 'disponible', 'una azafata sin plan puede decir que sí', r);
+    const truco = await sinPlan('mago', 'dj');
+    ok((await llama(truco.t, 'puedo', { precio: 120 })).aviso === 'sin_plan' && (await fila(truco.r)).status === 'pending', 'quitarse «DJ» de la ficha no abre una solicitud de DJ');
+    // Desde el panel, con su propia sesión.
+    const panel = async x => { const { default: pg } = await import('pg'); const c = new pg.Client('postgres://postgres:local@127.0.0.1:54490/xpeak'); await c.connect();
+      try { await c.query('begin'); await c.query("select set_config('request.jwt.claims',$1,true)", [JSON.stringify({ sub: x.p.u, role: 'authenticated' })]); await c.query('set local role authenticated');
+        const u = await c.query("update flash_bookings set status='disponible', precio_orientativo=120 where id=$1", [x.r]); return `filas ${u.rowCount}`; } catch (e) { return e.message; } finally { await c.query('rollback'); await c.end(); } };
+    ok(/sin_plan/.test(await panel(truco)), 'tampoco desde el panel', await panel(truco));
+    const az2 = await sinPlan('azafata', 'azafata'); ok(await panel(az2) === 'filas 1', 'la azafata, también desde el panel', await panel(az2));
+  }],
   ['sin plan, cerrada, pasada', async () => {
     const a = await nueva(); const t = await llave(a.p, a.r); await q('insert into sin_plan values ($1)', [a.p.u]);
     ok((await llama(t, 'puedo', { precio: 300 })).aviso === 'sin_plan' && (await fila(a.r)).status === 'pending', 'sin plan no puede decir que sí');

@@ -55,6 +55,19 @@ describe('SubscriptionView', () => {
     perfil.zone = undefined;
   });
 
+  it('a una azafata sin plan le dice que no lo necesita para contestar; a un DJ, que sí', () => {
+    efectivo.plan = 'free'; perfil.role = 'azafata'; perfil.roles = ['azafata', 'promotor'];
+    const { unmount } = render(<MemoryRouter><SubscriptionView /></MemoryRouter>);
+    expect(screen.getByText(/Para contestar a clientes y apuntarte a ofertas no necesitas plan/)).toBeTruthy();
+    expect(screen.queryByText(/necesitas un plan/)).toBeNull();
+    unmount();
+    perfil.role = 'dj'; perfil.roles = ['dj'];
+    render(<MemoryRouter><SubscriptionView /></MemoryRouter>);
+    expect(screen.getByText('Para contestar a clientes')).toBeTruthy();
+    expect(screen.getByText(/para apuntarte necesitas un plan/)).toBeTruthy();
+    expect(screen.queryByText(/no necesitas plan/)).toBeNull();
+  });
+
   it('el anual enseña el regalo de bienvenida y el mensual no', () => {
     render(<MemoryRouter><SubscriptionView /></MemoryRouter>);
     expect(screen.queryByText(/Regalo de bienvenida/)).toBeNull();

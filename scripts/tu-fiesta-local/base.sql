@@ -14,8 +14,6 @@ create view vault.decrypted_secrets as select 'send_email_internal_secret'::text
 create function net.http_post(url text, headers jsonb default '{}', body jsonb default '{}', params jsonb default '{}', timeout_milliseconds int default 5000) returns bigint language plpgsql security definer as $$ begin perform pg_notify('red', jsonb_build_object('url', url, 'body', body)::text); return 1; end $$;
 create function public.unaccent_immutable(t text) returns text language sql immutable as $$ select translate(t, 'áéíóúüñ', 'aeiouun') $$;
 create table public.sin_plan (user_id uuid primary key);
-create function public.solo_con_plan(p_user uuid) returns boolean language sql stable security definer as $$ select exists (select 1 from public.sin_plan where user_id = p_user) $$;
-create function public.yo_solo_con_plan() returns boolean language sql stable security definer as $$ select false $$;
 create table public.alert_preferences (
   user_id uuid not null,
   bolo_24h boolean default false not null,
@@ -867,3 +865,8 @@ alter table public.whatsapp_envios add constraint "whatsapp_envios_entrega_check
 alter table public.whatsapp_envios add constraint "whatsapp_envios_estado_check" CHECK ((estado = ANY (ARRAY['enviado'::text, 'error'::text])));
 alter table public.whatsapp_envios add constraint "whatsapp_envios_tipo_check" CHECK ((tipo = ANY (ARRAY['mensaje'::text, 'solicitud'::text, 'recordatorio'::text, 'servicio'::text])));
 alter table public.whatsapp_envios add constraint "whatsapp_envios_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
+-- El plan se decide como en producción; sin_plan marca quién no paga.
+create function public.plan_para_limites(p_profile uuid, p_tier text) returns text language sql stable security definer as $$ select case when exists (select 1 from public.profiles p join public.sin_plan s using (user_id) where p.id = p_profile) then 'free' else 'starter' end $$;
+create function public.limite_ofertas_mes(p_profile uuid) returns integer language sql stable security definer as $$ select 0 $$;
+create function public.solo_con_plan(p_user uuid) returns boolean language sql stable security definer set search_path to 'public' as $$ select coalesce((select public.limite_ofertas_mes(p.id) is not distinct from 0 from public.profiles p where p.user_id = p_user order by p.is_primary desc, p.created_at limit 1), true) $$;
+create function public.yo_solo_con_plan() returns boolean language sql stable security definer as $$ select public.solo_con_plan(auth.uid()) $$;
