@@ -84,6 +84,16 @@ const CREDITOS = {
   'locales-2': { autor: 'Daniel Lobo', url: 'https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Central_de_Madrid.jpg', licencia: 'CC BY 2.0' },
   'promotor-4': { autor: 'Ruben Ortega', url: 'https://commons.wikimedia.org/wiki/File:Jose_AM_en_Teatro_Kapital.jpg', licencia: 'CC BY-SA 4.0' },
   'promotor-5': { autor: 'Burst', url: 'https://burst.shopify.com/photos/woman-smiles-laying-on-a-bed-looking-at-her-phone', licencia: 'licencia libre' },
+  'vivo-1': { autor: 'andynew', url: 'https://commons.wikimedia.org/wiki/File:BraamDeJoodeVatcher.jpg', licencia: 'CC BY-SA 2.0' },
+  'vivo-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/a-wedding-venue-under-the-tent', licencia: 'licencia libre' },
+  'errores-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/dark-close-up-of-a-dj-booth', licencia: 'licencia libre' },
+  'errores-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/dj-in-action-making-music', licencia: 'licencia libre' },
+  'bodaclub-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/dj-spins-and-mixes', licencia: 'licencia libre' },
+  'bodaclub-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/friends-dance-at-formal-party', licencia: 'licencia libre' },
+  'cantante-1': { autor: 'Weldon Kennedy', url: 'https://commons.wikimedia.org/wiki/File:20110703-28-stevie_sings_(6038309306).jpg', licencia: 'CC BY 2.0' },
+  'cantante-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/handheld-microphone', licencia: 'licencia libre' },
+  'saxo-1': { autor: 'Pianmango', url: 'https://commons.wikimedia.org/wiki/File:Rafa_playero.jpg', licencia: 'CC BY-SA 4.0' },
+  'saxo-2': { autor: 'Biblioteca del Congreso de EE. UU.', url: 'https://commons.wikimedia.org/wiki/File:20190919SM716_(48765040941).jpg', licencia: 'CC0' },
 } satisfies Record<string, Credito>;
 
 export type IdFoto = keyof typeof CREDITOS;

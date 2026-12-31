@@ -1,273 +1,82 @@
-import { Helmet } from 'react-helmet-async';
-import PreciosDj from '@/components/PreciosDj';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import LaMismaNoche from '@/components/blog-guia/LaMismaNoche';
+import { foto } from '@/components/blog-guia/fotos';
 import { CONVENIO_DJ, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
 import { rangoHoras } from '@/data/tarifasDj';
-import { Zap, ArrowLeft, Headphones, Heart } from 'lucide-react';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
 
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: '¿Es lo mismo un DJ de boda que un DJ de discoteca?',
-      acceptedAnswer: { '@type': 'Answer', text: 'No. Un DJ de club se centra en mezclar un género concreto durante horas para mantener a la pista bailando, sin hablar por micro. Un DJ de boda es más versátil (pop, latina, flamenco, comercial en la misma noche), actúa también como animador presentando momentos especiales al micro, gestiona peticiones en tiempo real y coordina con el equipo de catering y protocolo.' },
-    },
-    {
-      '@type': 'Question',
-      name: '¿Cuánto cobra un DJ de boda frente a un DJ residente de discoteca?',
-      acceptedAnswer: { '@type': 'Answer', text: `Un DJ residente contratado por una discoteca cobra como mínimo ${CONVENIO_DJ.residenteDia} brutos al día, según el convenio estatal de 2026. En un evento el precio va por horas. ${soloDjTexto(6)}. En una boda suelen sumarse el equipo de sonido, las luces y la ceremonia, que en la discoteca ya pone la sala.` },
-    },
-    {
-      '@type': 'Question',
-      name: '¿Puede un DJ de discoteca hacer bien una boda?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Puede, pero conviene comprobar que tiene experiencia real animando bodas: gestionar momentos protocolarios (entrada, primer baile, discursos), adaptar el volumen según la fase del evento y llevar equipo de sonido propio no es lo mismo que mezclar en cabina de club. Lo ideal es contratar un DJ que ya tenga bodas en su portfolio, no asumir que la experiencia en discoteca se traslada directamente.' },
-    },
-  ],
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'DJ para bodas vs DJ para discoteca: diferencias y precios 2027', item: 'https://xpeak.es/blog/dj-para-bodas-vs-discoteca' },
-  ],
-};
+const path = '/blog/dj-para-bodas-vs-discoteca';
+const C = '#1E3A8A';
 
 export default function BlogDJBodaVsDiscoteca() {
-  const articleStructured = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: 'DJ para bodas vs DJ para discoteca: diferencias, precios y cómo elegir en 2027',
-    datePublished: '2026-04-20',
-    dateModified: '2026-12-27',
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    description: 'Diferencias entre un DJ de boda y un DJ de discoteca: habilidades, equipamiento, precios y cómo elegir el perfil correcto para tu evento.',
-  };
-
   return (
-    <>
-      <Helmet>
-        <title>DJ bodas vs discoteca: diferencias 2027 | XPEAK</title>
-        <meta name="description" content="¿Son lo mismo un DJ de boda y un DJ de discoteca? Diferencias en habilidades, equipamiento y precios. Guía para elegir el perfil correcto en 2027." />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-para-bodas-vs-discoteca" />
-        <meta property="og:title" content="DJ para bodas vs DJ para discoteca 2027 | XPEAK" />
-        <meta property="og:type" content="article" />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-para-bodas-vs-discoteca" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="DJ para bodas vs DJ para discoteca: diferencias y precios 2027" />
-        <meta name="twitter:description" content="¿Son lo mismo un DJ de boda y un DJ de discoteca? Diferencias en habilidades, equipamiento y precios." />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(articleStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
-          <a href="/auth?mode=register"
-            className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
-            style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-            Unirse
-          </a>
-        </nav>
-        <a href="/blog" className="block px-4 sm:px-6 pb-2 max-w-5xl mx-auto text-xs" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-
-        <article className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/contratar-dj" className="inline-flex items-center gap-1.5 text-xs mb-6 transition-opacity hover:opacity-60"
-            style={{ color: 'rgba(212,175,55,0.7)' }}>
-            <ArrowLeft size={12} /> Contratar DJ
-          </a>
-
-          <div className="mb-4">
-            <span className="text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded"
-              style={{ background: 'rgba(212,175,55,0.08)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.2)' }}>
-              Guía para organizadores · 2027
-            </span>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            DJ para bodas vs DJ para discoteca: diferencias, precios y cómo elegir
-          </h1>
-          <p className="text-base sm:text-base mb-8 leading-relaxed" style={{ color: '#333' }}>
-            No, no son lo mismo. Un DJ de sala y un DJ de boda tienen habilidades muy distintas, y contratar al perfil equivocado puede arruinar la noche. Esta guía te explica las diferencias clave.
-          </p>
-          {/* 26 nov 2026: Google rastrea esta guía y no la indexa; enlaza a la página con DJs reales de Madrid y su precio. */}
-          <p className="text-sm leading-relaxed mb-8" style={{ color: '#333' }}>
-            ¿La boda es en Madrid? Mira los <a href="/contratar-dj/madrid" style={{ color: '#8B6A00', fontWeight: 700 }}>DJs para bodas en Madrid</a> con su precio por hora. Si es en otra ciudad, aquí tienes los <a href="/boda/contratar-dj" style={{ color: '#8B6A00', fontWeight: 700 }}>DJs para bodas del resto de España</a>.
-          </p>
-
-          <BlogAnswerBox
-            question="¿Es lo mismo un DJ de boda que un DJ de discoteca?"
-            answer={`No. El de discoteca se centra en mezclar con el equipo de la sala. El de boda pone música para todas las edades, habla por el micro, atiende peticiones y suele traer su equipo. En precio, solo el DJ para 6 horas sale por ${rangoHoras(6)} (tarifas publicadas en XPEAK); el mínimo de un residente contratado es de ${CONVENIO_DJ.residenteDia} brutos al día.`}
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
-            {[
-              {
-                tipo: 'DJ de discoteca o club', Icono: Headphones,
-                puntos: [
-                  'Especialista en un género (techno, house, reggaeton)',
-                  'Lector de pista: sube/baja la energía según el baile',
-                  'Mezcla técnica continua (beatmatching, efectos)',
-                  'Acostumbrado a actuar de 1h a 6h seguidas',
-                  'Puede no hablar al micrófono nunca',
-                  'Equipo propio o rider técnico específico',
-                ],
-                color: '#4285F4',
-              },
-              {
-                tipo: 'DJ de boda o evento', Icono: Heart,
-                puntos: [
-                  'Versátil: pop, latina, flamenco, comercial en la misma noche',
-                  'Animador: presenta momentos especiales al micro',
-                  'Gestiona solicitudes en tiempo real',
-                  'Coordina con el equipo de catering y protocolo',
-                  'Adapta el volumen según las fases del evento',
-                  'Suele traer su equipo: pregunta si va en el precio',
-                ],
-                color: '#8B6A00',
-              },
-            ].map(({ tipo, Icono, puntos, color }) => (
-              <div key={tipo} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: `1px solid ${color}22` }}>
-                <p className="text-sm font-black mb-4 flex items-center gap-2" style={{ color }}><Icono size={16} /> {tipo}</p>
-                <ul className="space-y-2">
-                  {puntos.map(p => (
-                    <li key={p} className="flex items-start gap-2 text-xs" style={{ color: '#333' }}>
-                      <span style={{ color }}>✓</span> {p}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          <div className="space-y-8">
-            <section>
-              <h2 className="text-xl sm:text-2xl font-black mb-3">¿Cuánto cobra cada tipo de DJ?</h2>
-              <PreciosDj
-                filas={[
-                  { que: 'DJ residente contratado, mínimo por día', precio: CONVENIO_DJ.residenteDia },
-                  { que: 'DJ en una actuación suelta en sala, mínimo', precio: CONVENIO_DJ.bolo },
-                  { que: 'Solo el DJ para un evento, 4 horas', precio: rangoHoras(4) },
-                  { que: 'Solo el DJ para una boda, 6 horas', precio: rangoHoras(6) },
-                  { que: 'Disco móvil, el DJ con su equipo, 6 horas', precio: rangoDiscoMovil(6) },
-                ]}
-                fuentes={['convenio', 'xpeak', 'disco']}
-              />
-            </section>
-
-            <BlogInlineCTA role="dj" articlePath="/blog/dj-para-bodas-vs-discoteca" />
-
-            <section>
-              <h2 className="text-xl sm:text-2xl font-black mb-3">¿Cuál necesitas para tu evento?</h2>
-              <div className="space-y-3">
-                {[
-                  { evento: 'Boda', recomendacion: 'DJ de bodas con experiencia en presentaciones y micro' },
-                  { evento: 'Club o discoteca', recomendacion: 'DJ residente o freelance especializado en el género de la sala' },
-                  { evento: 'Festival', recomendacion: 'DJ de sala con carrera y capacidad para actuar en escenario grande' },
-                  { evento: 'Evento corporativo', recomendacion: 'DJ versátil con experiencia en eventos de empresa y música ambiental' },
-                  { evento: 'Fiesta privada', recomendacion: 'DJ flexible que adapte el set a tus preferencias en tiempo real' },
-                  { evento: 'Inauguración / pop-up', recomendacion: 'DJ ambient o deep house con equipo compacto y discreción' },
-                ].map(({ evento, recomendacion }) => (
-                  <div key={evento} className="p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
-                    <p className="text-sm font-bold mb-1">{evento}</p>
-                    <p className="text-xs" style={{ color: '#444' }}>{recomendacion}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-xl sm:text-2xl font-black mb-3">Qué preguntar antes de contratar</h2>
-              <ul className="space-y-2">
-                {[
-                  '¿Tienes experiencia en bodas / clubs / el tipo de evento que organizo?',
-                  '¿Puedes hacer una prueba o enviarme una grabación de actuación similar?',
-                  '¿Incluyes equipo de sonido y/o iluminación?',
-                  '¿Cuánto tiempo necesitas para montar y desmontar?',
-                  '¿Aceptas solicitudes de canciones en directo?',
-                  '¿Tienes seguro de responsabilidad civil?',
-                  '¿Qué pasa si cancelas o tienes una emergencia?',
-                ].map((p, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm" style={{ color: '#333' }}>
-                    <span className="font-black" style={{ color: '#8B6A00' }}>{i + 1}.</span> {p}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </div>
-
-          <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-
-          <div className="mt-12 rounded-2xl p-7 text-center" style={{ background: 'rgba(212,175,55,0.05)', border: '1px solid rgba(212,175,55,0.15)' }}>
-            <h2 className="text-xl font-black mb-2">Encuentra el DJ perfecto para tu evento</h2>
-            <p className="text-sm mb-5" style={{ color: '#444' }}>
-              Perfiles verificados · Flash Booking para urgencias · Contrato opcional
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <a href="/contratar-dj"
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-xl font-black text-sm transition-all hover:scale-105"
-                style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-                <Zap size={14} /> Buscar DJ
-              </a>
-              <a href="/contratar-dj"
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105"
-                style={{ background: 'rgba(0,0,0,0.04)', border: '1px solid #777', color: '#111' }}>
-                Ver directorio de DJs
-              </a>
-            </div>
-          </div>
-
-          <section className="mt-10">
-            <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-            <div className="space-y-4">
-              {faqStructured.mainEntity.map(f => (
-                <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                  <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                  <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <BlogAuthor />
-          <BlogShare />
-        </article>
-          <DJResourcesAffiliate role="dj" />
-
-          <BlogEmailCapture variant="presupuestos" intent="contratar-dj" articlePath="/blog/dj-para-bodas-vs-discoteca" />
-        <BlogRelatedPosts currentSlug='/blog/dj-para-bodas-vs-discoteca' tag='DJ' />
-        <FooterPublic />
-        <BlogScrollCTA role="dj" storageKey="xpeak_scrollcta_dj_boda_vs_discoteca" articlePath="/blog/dj-para-bodas-vs-discoteca" />
+    <GuiaRevista
+      path={path} titulo="DJ de boda y DJ de discoteca: diferencias 2027" h1="DJ para bodas o DJ de discoteca: en qué se diferencian y cuál te hace falta"
+      metaDesc="Un DJ de boda habla por el micro, trae su equipo y pone de todo. El de discoteca mezcla un estilo con el equipo de la sala. Diferencias y precios de 2027."
+      entradilla="Los dos trabajan el sábado y los dos llevan cascos. El resto no se parece en nada. Míralos hora por hora."
+      publicada="2026-04-20" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }}
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Boda o discoteca' }]}
+      foto={foto('bodaclub-1', 'Las manos de un DJ sobre los platos de su controladora', '60% 60%')} color={C}
+      pieza={<LaMismaNoche articulo={path} />}
+      indice={[{ id: 'pieza', label: 'El mismo sábado' }, { id: 'diferencias', label: 'En qué se diferencian' }, { id: 'precio', label: 'Cuánto cobra cada uno' }, { id: 'cual', label: 'Cuál te hace falta' }]}
+      pregunta="¿Buscas DJ o lo eres?"
+      caminos={[
+        { id: 'busco', titulo: 'Busco DJ', Icon: Heart, color: C, indice: [{ id: 'saber', label: 'Cómo saber si hace bodas' }], contenido: <>
+          <H2 id="saber">Cómo saber si hace bodas de verdad</H2>
+          <P>No mires cuántos seguidores tiene. Hazle estas tres preguntas y escucha si duda.</P>
+          <Lista color={C} filas={[
+            { que: 'El micro', como: '«¿Presentas tú a los novios o tenemos que buscar a alguien?». El que hace bodas ya tiene la frase preparada.' },
+            { que: 'Los abuelos', como: '«¿Qué pones para que bailen los mayores sin que se vayan los jóvenes?». Si se ríe y te cuenta un truco, bien.' },
+            { que: 'El equipo', como: '«¿Qué traes tú y qué tiene que poner la finca?». En una sala se lo dan todo hecho. En una finca no hay nada.' },
+          ]} />
+          <P>¿Os casáis en Madrid? Mirad los <A href="/contratar-dj/madrid">DJs de Madrid</A> con su precio por hora.</P>
+          <Invitacion color={C} titulo="DJs que hacen bodas" texto="Con su precio por hora y sesiones para escuchar." boton="Ver DJs para bodas" href="/boda/contratar-dj" />
+        </> },
+        { id: 'soy', titulo: 'Soy DJ', Icon: Headphones, color: '#7C2D12', indice: [{ id: 'pasar', label: 'De la sala a la boda' }], contenido: <>
+          <H2 id="pasar">De la sala a la boda</H2>
+          <P>Lo de mezclar ya lo traes. Te faltan tres cosas: un equipo tuyo o alquilado, soltura con el micro y una carpeta de música que ahora mismo te da vergüenza.</P>
+          <P>Ve de ayudante a dos bodas de un compañero. Carga cajas y mira el reloj. Aprenderás más que en un año de cabina, sobre todo de lo que pasa entre las nueve y las doce.</P>
+          <P>Y sepáralo en tu perfil. A quien se casa le asusta una foto con humo y láser. A la sala le da igual tu vídeo del vals. <A href="/blog/como-empezar-dj-eventos-principiante">Aquí contamos cómo empezar en eventos</A>.</P>
+          <Invitacion color="#7C2D12" titulo="Cuenta qué haces: salas, bodas o las dos" boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Es lo mismo un DJ de boda que un DJ de discoteca?', a: 'No. El de discoteca mezcla un estilo durante horas, con el equipo de la sala y sin hablar. El de boda pone música para todas las edades, presenta los momentos por el micro, atiende peticiones, se coordina con la cocina y suele traer su equipo.' },
+        { q: '¿Cuánto cobra un DJ de boda frente a un DJ residente de discoteca?', a: `Un DJ residente contratado por una discoteca cobra como mínimo ${CONVENIO_DJ.residenteDia} brutos al día, según el convenio estatal de 2026. En un evento el precio va por horas. ${soloDjTexto(6)}. En una boda se suman el equipo, las luces y la ceremonia, que en la discoteca ya pone la sala.` },
+        { q: '¿Puede un DJ de discoteca hacer bien una boda?', a: 'Puede, y muchos lo hacen. Pero que no sea la tuya la primera. Pide que te enseñe una boda que haya llevado él entera, desde la ceremonia, y pregúntale quién pone los altavoces.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/10-errores-contratar-dj-boda">los 10 errores al contratar DJ</A> o con <A href="/blog/musica-en-vivo-para-bodas">la música en vivo para bodas</A>.</>} tag="DJ"
+    >
+      <Cifra n={rangoHoras(6)} color={C}>es lo que piden los DJs en XPEAK por seis horas de boda, sin equipo. En la discoteca ese precio no existe: allí manda el convenio.</Cifra>
+      <P>No es que uno sea mejor. <S>Son dos trabajos que usan la misma mesa</S>. Un residente buenísimo puede pasarlo fatal cuando una señora le pide «Paquito el Chocolatero» en mitad de su mezcla.</P>
+      <H2 id="diferencias">En qué se diferencian</H2>
+      <div className="mb-8 text-base sm:text-lg" role="table" aria-label="Diferencias entre los dos">
+        <div role="row" className="grid grid-cols-2 gap-4 sm:gap-10 pb-2 text-xl sm:text-2xl font-black" style={{ borderBottom: '4px solid #161412' }}><span role="columnheader" style={{ color: C }}>Boda</span><span role="columnheader" style={{ color: '#7C2D12' }}>Discoteca</span></div>
+        {[
+          ['De ABBA al reguetón pasando por un pasodoble', 'Un estilo, y a fondo'],
+          ['Habla por el micro cinco o seis veces', 'Puede no decir una palabra en toda la noche'],
+          ['Trae altavoces, luces y micros', 'Trae los cascos y su música'],
+          ['Le piden canciones y muchas las pone', 'Le piden canciones y sonríe'],
+          ['Se habla con la cocina: si sale el pescado, baja', 'Se habla con el de las luces'],
+          ['Una noche única. No hay segundo intento', 'El sábado que viene, otra vez'],
+        ].map(([a, b]) => <div key={a} role="row" className="grid grid-cols-2 gap-4 sm:gap-10 py-4 leading-snug" style={{ borderBottom: '1px solid #E7E2D6' }}><span role="cell">{a}</span><span role="cell">{b}</span></div>)}
       </div>
-    </>
+      <FotoGrande foto={foto('bodaclub-2', 'Un grupo de amigos vestidos de fiesta se ríe con copas en la mano', '50% 40%')} pie="A cada uno le gusta una cosa distinta. En la discoteca no pasa, porque ya han elegido la sala." />
+      <H2 id="precio">Cuánto cobra cada uno</H2>
+      <Lista color={C} filas={[
+        { que: 'Residente', como: <>Mínimo de {CONVENIO_DJ.residenteDia} brutos al día si está contratado por la sala. Lo fija el <A href={CONVENIO_DJ.url}>convenio estatal</A>.</> },
+        { que: 'Una noche suelta', como: <>Mínimo de {CONVENIO_DJ.bolo} brutos en ese mismo convenio.</> },
+        { que: 'En una boda', como: <>{rangoHoras(6)} por seis horas, solo el DJ. Es la tarifa que publican los DJs en XPEAK.</> },
+        { que: 'Con su equipo', como: <>{rangoDiscoMovil(6)} por seis horas de disco móvil, también con precios publicados en XPEAK.</> },
+      ]} />
+      <P>No los compares a la ligera. Los dos primeros son un sueldo mínimo antes de impuestos, y los otros dos son lo que cobra un autónomo, que de ahí paga su cuota, su furgoneta y sus altavoces.</P>
+      <H2 id="cual">Cuál te hace falta</H2>
+      <Lista color={C} filas={[
+        { que: 'Boda o comunión', como: 'El de bodas. Sin discusión.' },
+        { que: 'Cumpleaños', como: 'Depende de quién venga. Si hay niños y abuelos, el de bodas. Si sois treinta amigos con el mismo gusto, el de sala se va a lucir.' },
+        { que: 'Fiesta de empresa', como: <>El de bodas suele llevarlo mejor, porque hay discursos y cena. <A href="/blog/dj-empresa-precio">Aquí lo que cuesta</A>.</> },
+        { que: 'Abrir un local', como: 'El de sala, y que sepa estar dos horas bajito sin aburrirse.' },
+      ]} />
+    </GuiaRevista>
   );
 }

@@ -11,7 +11,7 @@ const GUIAS = ['HubDJ', ...['ComoContratarDJ', 'ContratoDJ', 'DJBodaCivil', 'DJB
  *  PreciosDj.tsx. Los que son dato se leen de él: si cambia, la prueba avisa. */
 const CON_FUENTE = [BODA_TOTAL.media, COMUNION.media, `${COMUNION.cubierto} el cubierto`, '350-500 €', '7.000-35.000 €', 'rara vez más de 300 €'];
 
-const GENERALES = ['HubBodas', 'HubComuniones', 'BodasLanding', 'OccasionLanding', ...['CosteBoda', 'BodaLowCost', 'MusicaBoda', 'SaxofonistaBodas',
+const GENERALES = ['HubBodas', 'HubComuniones', 'BodasLanding', 'OccasionLanding', ...['CosteBoda', 'BodaLowCost', 'MusicaBoda', 'MusicaEnVivoBodas', 'SaxofonistaBodas',
   'SaxofonistaEventosPrecio', 'CantanteBodas', 'TecnicoSonido', 'ComunionCosto', 'CateringComuniones', 'FiestaEmpresa', 'OrganizarFiestaEmpresa',
   'EventoEmpresaIdeas', 'ContratarPersonalEvento', 'FiestaVillaIbiza', 'ChecklistEventoSala', 'CenaNavidadEmpresaMadrid', 'StaffDiscoteca',
   'RRPPDiscoteca', 'CuantoCobraPromotorRRPP', 'PromotoresEventos', 'ComoSerPromotorEventos'].map(g => `Blog${g}`)];

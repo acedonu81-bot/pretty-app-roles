@@ -53,6 +53,10 @@ export const EN_VIVO = {
   solista: '400-700 €', duo: '600-1.000 €', trio: '1.000-2.000 €', banda: '2.000-4.000 €',
   url: 'https://www.musiqua.es/blog/cuanto-cuesta-dj-grupo-musica',
 };
+/** Los mismos precios en número, para el reparto de /blog/musica-en-vivo-para-bodas. */
+export const EN_VIVO_NUM = { solista: [400, 700], trio: [1000, 2000], banda: [2000, 4000] } as const;
+/** Cuarteto de cuerda Deamare (Madrid): precios «desde» de su web, leídos el 31 dic 2026. */
+export const CUARTETO = { ceremonia: '1.205 €', conCoctel: '1.660 €', diferencia: '455 €', url: 'https://www.deamare.es/cuarteto-de-cuerda' };
 /** Boda completa: encuesta de Raisin a 1.500 personas, contada por Euronews (27 jun 2026). */
 export const BODA_TOTAL = {
   media: '32.355 €', catering: '7.126 €',

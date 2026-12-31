@@ -1,205 +1,70 @@
-import { Helmet } from 'react-helmet-async';
-import { Zap, TrendingUp, Star } from 'lucide-react';
-import CtaProfesional from '@/components/CtaProfesional';
-import PreciosDj from '@/components/PreciosDj';
+import { Heart, Music } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import MeteElSaxo from '@/components/blog-guia/MeteElSaxo';
+import { foto } from '@/components/blog-guia/fotos';
 import { EN_VIVO } from '@/data/preciosDjFuentes';
 import { rangoHoras } from '@/data/tarifasDj';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
 
-const FAQ = [
-  { q: '¿Cuánto cuesta un saxofonista para una boda?', a: `No hay una tarifa oficial de saxofonista. Como referencia, un solista cuesta ${EN_VIVO.solista} y un dúo ${EN_VIVO.duo}, según la guía de Musiqua. Si lo juntas con un DJ, suma ${rangoHoras(4)} por 4 horas de DJ, con la tarifa que publican los DJs de XPEAK.` },
-  { q: '¿Es mejor un saxofonista solo o con DJ?', a: 'Depende del momento. Para ceremonia y cóctel, el saxo solo (o con piano/guitarra) es perfecto. Para animar la pista de baile, la combinación saxo + DJ es muy efectiva: aporta la energía del directo sobre la potencia de la música electrónica.' },
-  { q: '¿Qué géneros toca un saxofonista de bodas?', a: 'Jazz, bossa nova, pop en versión instrumental, soul y deep house son los géneros más demandados. Muchos saxofonistas de bodas tienen también un repertorio de canciones románticas adaptadas para la ceremonia.' },
-  { q: '¿El saxofonista necesita equipo de sonido?', a: 'Para bodas en espacios grandes o al aire libre, sí. El saxo lleva micro y el sistema de PA puede ser del propio músico o del local. Para ceremonias en iglesias o espacios acústicos, muchas veces no hace falta amplificación.' },
-];
+const path = '/blog/saxofonista-para-bodas-precio';
+const C = '#134E4A';
 
 export default function BlogSaxofonistaBodas() {
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: 'Saxofonista para bodas: precio y repertorio en España (2027)',
-    description: 'Cuánto cuesta un saxofonista para una boda: precio de un solista y de un dúo, cuánto suma el DJ y en qué momento del día merece más la pena.',
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-05-23',
-    dateModified: '2026-12-27',
-    url: 'https://xpeak.es/blog/saxofonista-para-bodas-precio',
-    mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/saxofonista-para-bodas-precio' },
-  };
-  const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Saxofonista para bodas: precio y repertorio en España (2027)', item: 'https://xpeak.es/blog/saxofonista-para-bodas-precio' },
-  ],
-};
-
-const faqStructured = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-  };
-
   return (
-    <>
-      <Helmet>
-        <title>Saxofonista para bodas: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un saxofonista para una boda: precio de un solista y de un dúo, cuánto suma el DJ y en qué momento del día merece más la pena." />
-        <meta name="keywords" content="saxofonista para bodas precio, contratar saxofonista boda España, saxo boda precio 2027, saxofonista DJ boda" />
-        <link rel="canonical" href="https://xpeak.es/blog/saxofonista-para-bodas-precio" />
-        <meta property="og:title" content="Saxofonista para bodas: precio 2027" />
-        <meta property="og:description" content="Cuánto cuesta un saxofonista para una boda: precio de un solista y de un dúo, cuánto suma el DJ y en qué momento del día merece más la pena." />
-        <meta property="og:url" content="https://xpeak.es/blog/saxofonista-para-bodas-precio" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#DB2777' }}>XPEAK</a>
-          <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
-            style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>
-            Unirse
-          </a>
-        </nav>
-
-        <a href="/blog" className="block px-4 sm:px-6 pb-2 max-w-5xl mx-auto text-xs" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-        <article className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-20 sm:pb-24">
-
-          <p className="text-xs mb-6 font-bold" style={{ color: '#666' }}>
-            <a href="/" className="hover:text-[#8A6D0F] transition-colors">XPEAK</a> › <a href="/blog" className="hover:text-[#8A6D0F] transition-colors">Blog</a> › <span>Saxofonista para bodas</span>
-          </p>
-
-          <div className="flex items-center gap-2 mb-4">
-            <TrendingUp size={14} style={{ color: '#DB2777' }} />
-            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#DB2777' }}>Blog · Música para bodas</span>
-          </div>
-          <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            Saxofonista para bodas: precio y repertorio en España (2027)
-          </h1>
-          <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · 27 de diciembre de 2026 · 4 min de lectura</p>
-
-          <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
-            El saxofón queda bien en casi cualquier momento de una boda. Su sonido aporta elegancia en la ceremonia, ambiente en el cóctel y energía en la pista de baile. Aquí tienes cuánto cuesta y en qué momento del día vale más la pena.
-          </p>
-
-          <div className="p-4 rounded-xl mb-8" style={{ background: 'rgba(219,39,119,0.06)', border: '1px solid rgba(219,39,119,0.15)' }}>
-            <p className="text-sm font-bold mb-1" style={{ color: '#DB2777' }}>Resumen rápido</p>
-            <p className="text-sm leading-relaxed" style={{ color: '#333' }}>
-              Como referencia, un solista cuesta <strong style={{ color: '#111' }}>{EN_VIVO.solista}</strong>. Pregunta si el precio es para un momento del día o para dos: tocar en la ceremonia y en el cóctel suele salir mejor en un solo encargo.
-            </p>
-          </div>
-
-          <h2 className="text-xl font-black mb-4">Cuánto cuesta, con y sin DJ</h2>
-          <div className="mb-10">
-            <PreciosDj
-              filas={[
-                { que: 'Solista, por ejemplo saxo con bases', precio: EN_VIVO.solista },
-                { que: 'Dúo, saxo con piano o guitarra', precio: EN_VIVO.duo },
-                { que: 'Solo el DJ, 4 horas, para sumarlo al saxo', precio: rangoHoras(4) },
-              ]}
-              fuentes={['vivo', 'xpeak']}
-            />
-          </div>
-
-          <h2 className="text-xl font-black mb-4">Saxo solo vs. saxo + DJ: ¿qué funciona mejor?</h2>
-          <ul className="space-y-3 mb-10">
-            {[
-              { label: 'Saxo solo: perfecto para ceremonia y cóctel', text: 'La pureza del saxo en un espacio con buena acústica es difícil de superar. Para momentos de emoción (entrada de la novia, firma) el instrumento en solitario tiene más impacto que cualquier producción electrónica.' },
-              { label: 'Saxo + DJ: la fórmula ganadora en la pista', text: 'Un DJ que va subiendo el BPM mientras el saxofonista improvisa encima crea un ambiente único. Funciona muy bien en la primera hora de baile.' },
-              { label: 'Saxo + piano o guitarra: para cócteles íntimos', text: 'Para bodas de menor aforo o cócteles en espacios íntimos, un dúo saxo + instrumento de acompañamiento tiene más calidez que el format solo.' },
-            ].map(item => (
-              <li key={item.label} className="flex gap-3">
-                <Star size={13} className="flex-shrink-0 mt-0.5" style={{ color: '#DB2777' }} />
-                <div>
-                  <span className="text-xs font-bold">{item.label}: </span>
-                  <span className="text-xs" style={{ color: '#222' }}>{item.text}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          <h2 className="text-xl font-black mb-5">Preguntas frecuentes</h2>
-          <div className="space-y-4 mb-12">
-            {FAQ.map(faq => (
-              <div key={faq.q} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
-                <p className="text-sm font-bold mb-2">{faq.q}</p>
-                <p className="text-sm leading-relaxed" style={{ color: '#444' }}>{faq.a}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="rounded-2xl overflow-hidden mb-2" style={{ border: '1px solid rgba(219,39,119,0.2)' }}>
-            <div className="p-8" style={{ background: 'linear-gradient(135deg,#0e0e14 0%,#181410 100%)', color: '#fff', borderBottom: '1px solid rgba(219,39,119,0.15)' }}>
-              <span className="text-[0.75rem] font-black uppercase tracking-widest px-2.5 py-1 rounded-full mb-3 inline-block"
-                style={{ background: 'rgba(219,39,119,0.12)', color: '#DB2777', border: '1px solid rgba(219,39,119,0.25)' }}>
-                ¿Eres músico?
-              </span>
-              <h2 className="text-xl font-black mb-2 leading-snug">Publica tu perfil y recibe bookings de bodas</h2>
-              <p className="text-base mb-5 leading-relaxed" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                XPEAK conecta músicos con organizadores de bodas y eventos. Tarifas públicas.
-              </p>
-              <a href="/auth?mode=register"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105"
-                style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>
-                <Zap size={15} /> Crear mi perfil
-              </a>
-            </div>
-            <div className="p-6 flex flex-col sm:flex-row items-center justify-between gap-4" style={{ background: 'rgba(0,0,0,0.02)' }}>
-              <div>
-                <p className="text-sm font-black mb-0.5">¿Organizas una boda?</p>
-                <p className="text-xs" style={{ color: '#333' }}>Mira músicos y DJs y escríbeles</p>
-              </div>
-              <a href="/auth?mode=register&role=empresario"
-                className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-xs transition-all hover:scale-105"
-                style={{ background: 'rgba(219,39,119,0.1)', color: '#DB2777', border: '1px solid rgba(219,39,119,0.25)', whiteSpace: 'nowrap' }}>
-                Ver profesionales →
-              </a>
-            </div>
-          </div>
-
-          <div className="mt-12">
-            <h2 className="text-lg font-black mb-5" style={{ color: '#111' }}>Artículos relacionados</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {[
-                { href: '/blog/profesionales-bodas', tag: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027', desc: 'DJ, fotógrafo, catering y más. Todo lo que necesitas para tu boda.' },
-                { href: '/blog/cantante-para-bodas-precio', tag: 'Bodas', title: 'Cantante para bodas: precio 2027', desc: 'Formatos de música en vivo y precios.' },
-                { href: '/blog/musica-en-vivo-para-bodas', tag: 'Bodas', title: 'Música en vivo para bodas: guía 2027', desc: 'Guía completa de opciones de música en vivo.' },
-                { href: '/blog/cuanto-cobra-un-dj-en-espana', tag: 'DJ', title: '¿Cuánto cobra un DJ en España?', desc: 'Precios de DJ para combinar con saxo en boda.' },
-              ].map(p => (
-                <a key={p.href} href={p.href}
-                  className="block p-5 rounded-2xl transition-all hover:scale-[1.02]"
-                  style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.08)' }}>
-                  <span className="inline-block text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded mb-2"
-                    style={{ background: 'rgba(219,39,119,0.1)', color: '#DB2777', border: '1px solid rgba(219,39,119,0.18)' }}>{p.tag}</span>
-                  <p className="text-sm font-black leading-snug mb-1">{p.title}</p>
-                  <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{p.desc}</p>
-                </a>
-              ))}
-            </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </article>
-          <BlogEmailCapture variant="presupuestos" intent="contratar-musico" articlePath="/blog/saxofonista-para-bodas-precio" />
-        <BlogRelatedPosts currentSlug='/blog/saxofonista-para-bodas-precio' tag='Bodas' />
-        <CtaProfesional slug="" origen="blog" />
-        <FooterPublic />
-        <BlogScrollCTA role="general" storageKey="xpeak_scrollcta_saxofonista_bodas" articlePath="/blog/saxofonista-para-bodas-precio" />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Saxofonista para bodas: precio 2027" h1="Saxofonista para bodas: cuánto cuesta en 2027 y cuándo meterlo"
+      metaDesc={`Un saxofonista para una boda cuesta ${EN_VIVO.solista} como solista y ${EN_VIVO.duo} en dúo. En qué rato luce más, cuánto suma el DJ y qué acordar antes.`}
+      entradilla="Un saxo levanta una pista en diez segundos. Y la cansa en diez minutos. Prueba tú a decirle cuándo."
+      publicada="2026-05-23" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }}
+      migas={[{ nombre: 'Bodas', href: '/bodas' }, { nombre: 'Saxofonista' }]}
+      foto={foto('saxo-1', 'Un saxofonista con chaqueta roja toca en la orilla del mar al atardecer', '62% 50%')} color={C}
+      pieza={<MeteElSaxo articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Tú mandas al saxo' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'rato', label: 'En qué rato luce más' }, { id: 'dj', label: 'Que se hable con el DJ' }]}
+      pregunta="¿Quieres un saxo o lo tocas?"
+      caminos={[
+        { id: 'quiero', titulo: 'Me caso', Icon: Heart, color: C, indice: [{ id: 'acordar', label: 'Qué dejar hablado' }], contenido: <>
+          <H2 id="acordar">Qué dejar hablado</H2>
+          <Lista color={C} filas={[
+            { que: 'Cuántas salidas', como: 'Mejor tres de diez minutos que una de media hora. Y que quede claro cuánto espera entre una y otra.' },
+            { que: 'Micro sin cable', como: 'Con cable se queda en una esquina. Sin cable baja a la pista, se sube a una silla y sale en todos los vídeos.' },
+            { que: 'Dos canciones', como: 'Elige una para la ceremonia y otra para el baile. Lo demás, lo que él vea.' },
+            { que: 'Dónde cena', como: 'Si viene al cóctel y vuelve para el baile, son cuatro horas allí. Guárdale un plato.' },
+          ]} />
+          <Invitacion color={C} titulo="Busca un saxo para tu boda" texto="Mira los músicos que hay y escríbeles con la fecha." boton="Ver músicos y grupos" href="/directorio/grupo-musical" />
+        </> },
+        { id: 'toco', titulo: 'Toco el saxo', Icon: Music, color: '#7C2D12', indice: [{ id: 'grabate', label: 'Grábate en una pista llena' }], contenido: <>
+          <H2 id="grabate">Grábate en una pista llena</H2>
+          <P>El vídeo del estudio con luz bonita no vende bodas. Vende el de treinta segundos en el que bajas del escenario y la gente te rodea. Pídeselo al DJ o a un invitado, con el móvil en horizontal.</P>
+          <P>Hazte amigo de tres DJs de tu zona. Cuando a ellos les piden «algo especial», te llaman a ti. Y ofrece dos precios: un rato, o cóctel y baile. <A href="/blog/saxofonista-precio-espana">Aquí hablamos de lo que cobra un saxofonista en eventos</A>.</P>
+          <Invitacion color="#7C2D12" titulo="Pon ese vídeo donde lo vean" boton="Crear mi perfil" href="/auth?mode=register&role=grupo-musical" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un saxofonista para una boda?', a: `No hay una tarifa oficial. Como referencia, un solista cuesta ${EN_VIVO.solista} y un dúo ${EN_VIVO.duo}, según la guía de Musiqua. Si lo juntas con un DJ, suma ${rangoHoras(4)} por 4 horas de DJ, con la tarifa que publican los DJs de XPEAK.` },
+        { q: '¿Es mejor un saxofonista solo o con DJ?', a: 'Para la ceremonia y el cóctel, solo o con un piano o una guitarra. Para el baile, con el DJ: él pone la base y el saxo toca encima a ratos. Un saxo solo no sostiene una pista.' },
+        { q: '¿Qué géneros toca un saxofonista de bodas?', a: 'Jazz y bossa en el cóctel, canciones de amor en la ceremonia y house o pop en el baile. Pide su lista y un vídeo de cada cosa, porque no todos hacen las tres igual de bien.' },
+        { q: '¿El saxofonista necesita equipo de sonido?', a: 'En una iglesia o un patio pequeño, no: un saxo suena fuerte. Al aire libre o encima de un DJ, sí. Necesita micro, y que el DJ tenga una entrada libre en la mesa para enchufarlo.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-en-vivo-para-bodas">qué músicos poner en cada rato</A> o con <A href="/blog/cantante-para-bodas-precio">cuánto cuesta un cantante</A>.</>} tag="Bodas"
+    >
+      <Cifra n={EN_VIVO.solista} color={C}>es lo que cuesta un solista en <A href={EN_VIVO.url}>la guía de Musiqua</A>. No hay una tarifa oficial de saxofonista, así que úsalo como punto de partida.</Cifra>
+      <P>Si has jugado un poco arriba ya lo has notado. <S>El saxo gusta cuando entra, no mientras está</S>. Contratar a uno no va de cuántas horas toca, va de cuántas veces entra.</P>
+      <H2 id="precio">Cuánto cuesta</H2>
+      <Lista color={C} filas={[
+        { que: 'Él solo', como: <>{EN_VIVO.solista}. Con la música de fondo grabada.</> },
+        { que: 'Con otro músico', como: <>{EN_VIVO.duo}. Piano o guitarra. Lo más elegante para un cóctel de pie.</> },
+        { que: 'El DJ aparte', como: <>{rangoHoras(4)} por cuatro horas, según las tarifas que publican los DJs en XPEAK.</> },
+      ]} />
+      <P>Antes de sumar, pregunta al DJ si ya trabaja con alguno. Algunos tienen un saxofonista de confianza, se saben los temas y os dan un precio por los dos.</P>
+      <FotoGrande foto={foto('saxo-2', 'Una mujer toca el saxofón alto junto a un micrófono', '55% 45%')} pie="Con el micro en un pie no se puede mover. Para la pista, que lleve uno de pinza." />
+      <H2 id="rato">En qué rato luce más</H2>
+      <Lista color={C} filas={[
+        { que: 'Salida de la iglesia', como: 'Os espera en la puerta y arranca cuando salís. Dura tres minutos y sale en el vídeo.' },
+        { que: 'Cóctel', como: 'Bossa y jazz, paseando entre la gente. El sitio más agradecido.' },
+        { que: 'Abrir el baile', como: 'Justo después del vals. El DJ pone el primer tema fuerte y él aparece por detrás.' },
+        { que: 'La cena', como: 'No. Es un instrumento que suena alto y la mesa de tu tía quiere hablar.' },
+      ]} />
+      <H2 id="dj">Que se hable con el DJ</H2>
+      <P>Diez minutos de teléfono entre los dos, una semana antes. Qué temas, en qué orden, dónde se enchufa y quién hace la señal. Si se conocen el mismo día en la mesa de mezclas, se nota.</P>
+    </GuiaRevista>
   );
 }

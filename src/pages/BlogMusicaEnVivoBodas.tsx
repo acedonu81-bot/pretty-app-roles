@@ -1,291 +1,72 @@
-import { Helmet } from 'react-helmet-async';
-import { Zap, MapPin, Star, TrendingUp } from 'lucide-react';
-import CtaProfesional from '@/components/CtaProfesional';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
+import { Heart, Music } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import RepartoDeMusicos from '@/components/blog-guia/RepartoDeMusicos';
+import { foto } from '@/components/blog-guia/fotos';
+import { CUARTETO, EN_VIVO } from '@/data/preciosDjFuentes';
+import { rangoHoras } from '@/data/tarifasDj';
 
-const FORMATOS = [
-  { tipo: 'Solista con guitarra o piano', rango: '400€-900€', desc: 'Ideal para ceremonias íntimas y cóctel. Repertorio melódico, crea ambiente sin ocupar espacio.' },
-  { tipo: 'Dúo (voz + instrumento)', rango: '600€-1.200€', desc: 'Mayor presencia sonora que el solista. Perfecto para cócteles de boda y aperitivos.' },
-  { tipo: 'Trío / cuarteto de jazz o swing', rango: '900€-2.000€', desc: 'Opción premium para bodas con banquete. Muy demandado para estilos gatsby, vintage o elegante.' },
-  { tipo: 'Banda pop / rock (5-8 músicos)', rango: '1.500€-4.000€', desc: 'Para novios que quieren baile en directo. Toca los grandes éxitos y crea una atmósfera única.' },
-  { tipo: 'Cuarteto de cuerda clásico', rango: '800€-1.800€', desc: 'Ceremonias religiosas, entradas y salidas nupciales. Repertorio clásico y pop adaptado.' },
-  { tipo: 'Grupo flamenco / fusión', rango: '700€-2.500€', desc: 'Bodas con identidad española. Muy demandado en Andalucía, Sevilla y Costa del Sol.' },
-];
-
-const MOMENTOS = [
-  { momento: 'Entrada de invitados y espera', formato: 'Solista, cuarteto de cuerda', nota: 'Tono suave, ambiente elegante antes de la emoción' },
-  { momento: 'Entrada de la novia / novios', formato: 'Cuarteto de cuerda, solista', nota: 'Momento cumbre: la canción elegida en directo multiplica la emoción' },
-  { momento: 'Firma y momentos solemnes', formato: 'Cuarteto de cuerda, solo piano', nota: 'Pausa musical suave mientras se firma' },
-  { momento: 'Salida de la ceremonia', formato: 'Banda pop, dúo festivo', nota: 'Energía alta, aplausos, transición a celebración' },
-  { momento: 'Cóctel y aperitivo', formato: 'Jazz trio, dúo, solista', nota: 'Lo más popular para música en vivo: todos circulan y la banda anima de fondo' },
-  { momento: 'Baile y pista', formato: 'Banda pop / rock, DJ tras la banda', nota: 'Si el presupuesto permite solo un momento en directo, que sea este' },
-];
-
-const CIUDADES = [
-  { ciudad: 'Madrid', rango: '800€-3.500€', note: 'Mayor oferta de grupos profesionales, todas las formaciones disponibles' },
-  { ciudad: 'Barcelona', rango: '900€-4.000€', note: 'Alta demanda en bodas internacionales, grupos con repertorio en inglés' },
-  { ciudad: 'Sevilla / Andalucía', rango: '600€-2.500€', note: 'Fuerte tradición flamenca, grupos de fusión muy populares' },
-  { ciudad: 'Valencia', rango: '700€-2.800€', note: 'Mercado creciente, buena oferta de jazz y pop' },
-  { ciudad: 'Ibiza / Baleares', rango: '1.000€-4.500€', note: 'Temporada alta inflaciona precios junio-septiembre, mucha demanda internacional' },
-  { ciudad: 'Bilbao / País Vasco', rango: '700€-2.200€', note: 'Bodas de alto presupuesto, grupos folk y jazz muy activos' },
-];
-
-const FAQ = [
-  { q: '¿Merece la pena contratar música en vivo para una boda?', a: 'Sí, si el presupuesto lo permite. La música en vivo crea momentos únicos e irrepetibles que los invitados recuerdan durante años. El cóctel con trío de jazz o el cuarteto de cuerda en la ceremonia son los momentos con mejor relación impacto-precio. No es necesario tener música en vivo durante todo el evento.' },
-  { q: '¿Se puede combinar música en vivo con DJ?', a: 'Es la fórmula más habitual y económica. La banda toca durante el cóctel (1,5h) y parte del banquete, y el DJ cubre el resto de la noche. Así tienes lo mejor de los dos mundos sin el coste de una banda de 6 horas completas.' },
-  { q: '¿Qué formato de música en vivo es más económico para una boda?', a: 'El solista con guitarra o piano es la opción más económica (desde 400€) y perfecta para ceremonias íntimas o cócteles. Un dúo (desde 600€) añade más presencia sin disparar el presupuesto. El cuarteto de cuerda (desde 800€) es ideal si buscas elegancia clásica.' },
-  { q: '¿Con cuánta antelación hay que contratar músicos para una boda?', a: 'Para bodas de verano (junio-septiembre), lo ideal es contratar con 8-12 meses de antelación. Los buenos grupos se reservan muy pronto para temporada alta. Fuera de temporada alta, 3-6 meses suelen ser suficientes.' },
-  { q: '¿Los músicos llevan su propio equipo de sonido?', a: 'Depende del formato. Los solistas y dúos suelen llevar su propio sistema de amplificación. Las bandas de más de 4 músicos pueden requerir técnico de sonido externo y rider técnico. Compruébalo siempre antes de firmar el contrato.' },
-];
-
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Música en Vivo para Bodas: grupos, solistas y cuartetos, guía y precios 2027',
-  description: 'Guía completa de música en vivo para bodas en España. Formatos, precios por ciudad, cuándo ponerla y cómo combinarla con DJ.',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-  datePublished: '2026-05-16',
-  dateModified: '2026-10-26',
-  url: 'https://xpeak.es/blog/musica-en-vivo-para-bodas',
-  mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/musica-en-vivo-para-bodas' },
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Música en Vivo para Bodas: grupos, solistas y cuartetos 2027', item: 'https://xpeak.es/blog/musica-en-vivo-para-bodas' },
-  ],
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: FAQ.map(f => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
+const path = '/blog/musica-en-vivo-para-bodas';
+const C = '#7C2D12';
 
 export default function BlogMusicaEnVivoBodas() {
   return (
-    <>
-      <Helmet>
-        <title>Música en vivo para bodas: precios 2027 | XPEAK</title>
-        <meta name="description" content="Guía completa de música en vivo para bodas en España 2027. Precios por formato (solista, trío jazz, banda pop, cuarteto de cuerda), cuándo ponerla y cómo combinarla con DJ." />
-        <meta name="keywords" content="música en vivo boda precio, grupo musical boda España, cuarteto de cuerda boda, banda boda precio, solista boda, trío jazz boda" />
-        <link rel="canonical" href="https://xpeak.es/blog/musica-en-vivo-para-bodas" />
-        <meta property="og:title" content="Música en Vivo para Bodas: grupos, solistas y cuartetos 2027" />
-        <meta property="og:description" content="Precios y formatos de música en vivo para bodas en España. Solistas, tríos, bandas y cuartetos de cuerda." />
-        <meta property="og:url" content="https://xpeak.es/blog/musica-en-vivo-para-bodas" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Música en Vivo para Bodas: grupos, solistas y cuartetos 2027" />
-        <meta name="twitter:description" content="Precios y formatos de música en vivo para bodas en España." />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#DB2777' }}>XPEAK</a>
-          <a href="/auth?mode=register"
-            className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
-            style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>
-            Unirse
-          </a>
-        </nav>
-
-        <a href="/blog" className="block px-4 sm:px-6 pb-2 max-w-5xl mx-auto text-xs" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-        <article className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-20 sm:pb-24">
-
-          <p className="text-xs mb-6 font-bold" style={{ color: '#666' }}>
-            <a href="/" className="hover:text-[#8A6D0F] transition-colors">XPEAK</a>
-            {' '}›{' '}
-            <a href="/blog" className="hover:text-[#8A6D0F] transition-colors">Blog</a>
-            {' '}›{' '}
-            <span>Música en vivo para bodas</span>
-          </p>
-
-          <div className="flex items-center gap-2 mb-4">
-            <TrendingUp size={14} style={{ color: '#DB2777' }} />
-            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#DB2777' }}>Blog · Guía de bodas</span>
-          </div>
-          <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            Música en Vivo para Bodas: grupos, solistas y cuartetos, guía y precios 2027
-          </h1>
-          <p className="text-sm mb-8" style={{ color: '#555' }}>
-            XPEAK · 16 de mayo de 2026 · 7 min de lectura
-          </p>
-
-          <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
-            La música en vivo es el elemento que más recuerdan los invitados de una boda. El cuarteto de cuerda en la ceremonia, el trío de jazz durante el cóctel o la banda que arranca el baile son momentos que no se olvidan. Pero elegir el formato correcto y pagarlo sin arruinar el presupuesto requiere saber exactamente qué opciones existen y cuánto cuesta cada una en España.
-          </p>
-
-          <div className="p-4 rounded-xl mb-8" style={{ background: 'rgba(219,39,119,0.06)', border: '1px solid rgba(219,39,119,0.15)' }}>
-            <p className="text-sm font-bold mb-1" style={{ color: '#DB2777' }}>Resumen rápido</p>
-            <p className="text-sm leading-relaxed" style={{ color: '#333' }}>
-              La música en vivo para bodas cuesta entre <strong style={{ color: '#111' }}>400€ (solista) y 4.000€ (banda completa)</strong> en España.
-              La opción con mejor relación impacto-precio es el <strong style={{ color: '#111' }}>trío de jazz para el cóctel (900-1.500€)</strong>.
-              Lo más habitual es combinar música en vivo en el cóctel con DJ para la noche.
-            </p>
-          </div>
-
-          <h2 className="text-xl font-black mb-4">Formatos de música en vivo para bodas y precios</h2>
-          <p className="text-base mb-5 leading-relaxed" style={{ color: '#222' }}>
-            No todos los grupos de música en vivo cuestan lo mismo ni sirven para el mismo momento. Aquí los formatos más habituales con precios del mercado español:
-          </p>
-          <div className="space-y-3 mb-10">
-            {FORMATOS.map(f => (
-              <div key={f.tipo} className="p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
-                <div className="flex items-start justify-between gap-4 mb-1.5">
-                  <p className="text-sm font-bold">{f.tipo}</p>
-                  <span className="text-sm font-black flex-shrink-0" style={{ color: '#DB2777' }}>{f.rango}</span>
-                </div>
-                <p className="text-xs" style={{ color: '#333' }}>{f.desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <h2 className="text-xl font-black mb-4">¿En qué momento de la boda poner música en vivo?</h2>
-          <p className="text-base mb-5 leading-relaxed" style={{ color: '#222' }}>
-            No es necesario tener música en vivo durante toda la boda. Elegir el momento correcto maximiza el impacto y permite ajustar el presupuesto:
-          </p>
-          <div className="overflow-x-auto mb-10 rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-            <table className="w-full text-xs min-w-[540px]">
-              <thead>
-                <tr style={{ background: 'rgba(0,0,0,0.04)' }}>
-                  {['Momento', 'Formato ideal', 'Nota'].map(h => (
-                    <th key={h} className="px-3 sm:px-4 py-3 text-left font-bold uppercase tracking-wider whitespace-nowrap"
-                      style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {MOMENTOS.map((row, i) => (
-                  <tr key={row.momento} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)' }}>
-                    <td className="px-3 sm:px-4 py-3 font-bold text-xs" style={{ borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.momento}</td>
-                    <td className="px-3 sm:px-4 py-3 text-xs" style={{ color: '#DB2777', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.formato}</td>
-                    <td className="px-3 sm:px-4 py-3 text-xs" style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.nota}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <h2 className="text-xl font-black mb-4">Precio de música en vivo para bodas por ciudad</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
-            {CIUDADES.map(c => (
-              <div key={c.ciudad} className="p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
-                <div className="flex items-center gap-2 mb-1">
-                  <MapPin size={12} style={{ color: '#DB2777' }} />
-                  <span className="text-sm font-black">{c.ciudad}</span>
-                  <span className="ml-auto text-sm font-bold" style={{ color: '#DB2777' }}>{c.rango}</span>
-                </div>
-                <p className="text-xs" style={{ color: '#333' }}>{c.note}</p>
-              </div>
-            ))}
-          </div>
-
-          <h2 className="text-xl font-black mb-4">¿Música en vivo o DJ? La fórmula que mejor funciona</h2>
-          <p className="text-base mb-5 leading-relaxed" style={{ color: '#222' }}>
-            La pregunta clásica tiene respuesta práctica: <strong style={{ color: '#111' }}>no es una versus la otra</strong>. La fórmula que más repiten las parejas con presupuesto medio-alto:
-          </p>
-          <ol className="space-y-3 mb-10">
-            {[
-              { n: '01', text: 'Cuarteto de cuerda o solista en la ceremonia (1-1,5h). Máximo impacto emocional, menor coste porque el formato es pequeño.' },
-              { n: '02', text: 'Trío de jazz o dúo durante el cóctel (1,5h). El momento donde los invitados más agradecen la música en vivo: están de pie, circulando y el grupo crea ambiente sin competir con conversaciones.' },
-              { n: '03', text: 'DJ para el banquete y pista de baile (4-6h). Más versatilidad musical, sin pausas entre temas y con la energía que una banda de boda no puede mantener 6 horas seguidas.' },
-            ].map(item => (
-              <li key={item.n} className="flex gap-3">
-                <span className="text-2xl font-black flex-shrink-0" style={{ color: 'rgba(219,39,119,0.2)', lineHeight: '1.1' }}>{item.n}</span>
-                <p className="text-base leading-relaxed pt-0.5" style={{ color: '#333' }}>{item.text}</p>
-              </li>
-            ))}
-          </ol>
-
-          <div className="p-4 rounded-xl mb-10" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
-            <p className="text-xs font-bold mb-2" style={{ color: '#DB2777' }}>Lo que debes comprobar antes de contratar</p>
-            <ul className="space-y-2">
-              {[
-                'Que el grupo tiene rider técnico y tú sabes si el espacio lo puede asumir.',
-                'Que incluyen reunión previa para coordinar repertorio con tus gustos.',
-                'Que el contrato especifica número de músicos, horas exactas y política de cancelación.',
-                'Si cobran desplazamiento fuera de su ciudad (habitual en grupos de más de 3 músicos).',
-              ].map(item => (
-                <li key={item} className="flex gap-2 text-xs" style={{ color: '#444' }}>
-                  <Star size={11} className="flex-shrink-0 mt-0.5" style={{ color: '#DB2777' }} />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <h2 className="text-xl font-black mb-5">Preguntas frecuentes sobre música en vivo en bodas</h2>
-          <div className="space-y-4 mb-12">
-            {FAQ.map(faq => (
-              <div key={faq.q} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
-                <p className="text-sm font-bold mb-2">{faq.q}</p>
-                <p className="text-sm leading-relaxed" style={{ color: '#444' }}>{faq.a}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="rounded-2xl p-8 text-center" style={{ background: 'rgba(219,39,119,0.05)', border: '1px solid rgba(219,39,119,0.15)' }}>
-            <h2 className="text-xl font-black mb-2">¿Buscas músicos para tu boda?</h2>
-            <p className="text-sm mb-5" style={{ color: '#444' }}>
-              Encuentra grupos, solistas y cuartetos verificados con portfolio real y tarifas públicas en XPEAK.
-            </p>
-            <a href="/directorio/grupo-musical"
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-xl font-black text-sm transition-all hover:scale-105"
-              style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>
-              <Zap size={14} /> Ver músicos en XPEAK
-            </a>
-          </div>
-
-          <div className="mt-12">
-            <h2 className="text-lg font-black mb-5" style={{ color: '#111' }}>Artículos relacionados</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {[
-                { href: '/blog/profesionales-bodas', tag: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027', desc: 'DJ, fotógrafo, catering y más. Todo lo que necesitas para tu boda.' },
-                { href: '/blog/maestro-de-ceremonias-boda-precio-guia', tag: 'Bodas', title: 'Maestro de ceremonias: precio y guía 2027', desc: 'Qué hace un MC, cuánto cobra y cómo elegirlo para tu boda.' },
-                { href: '/blog/cuanto-cobra-un-dj-en-espana', tag: 'DJ', title: '¿Cuánto cobra un DJ en España? Tarifas 2027', desc: 'Precio real de un DJ para boda, festival o evento corporativo.' },
-                { href: '/blog/cuanto-cuesta-una-boda-en-espana', tag: 'Bodas', title: '¿Cuánto cuesta una boda en España en 2027?', desc: 'Presupuesto completo por partida: catering, música, fotos y más.' },
-              ].map(p => (
-                <a key={p.href} href={p.href}
-                  className="block p-5 rounded-2xl transition-all hover:scale-[1.02]"
-                  style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.08)' }}>
-                  <span className="inline-block text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded mb-2"
-                    style={{ background: 'rgba(219,39,119,0.1)', color: '#DB2777', border: '1px solid rgba(219,39,119,0.18)' }}>{p.tag}</span>
-                  <p className="text-sm font-black leading-snug mb-1">{p.title}</p>
-                  <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{p.desc}</p>
-                </a>
-              ))}
-            </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </article>
-          <BlogEmailCapture variant="presupuestos" intent="contratar-dj" articlePath="/blog/musica-en-vivo-para-bodas" />
-        <BlogRelatedPosts currentSlug='/blog/musica-en-vivo-para-bodas' tag='Bodas' />
-        <CtaProfesional slug="grupo-musical" origen="blog" />
-        <FooterPublic />
-        <BlogScrollCTA role="general" storageKey="xpeak_scrollcta_musica_en_vivo_bodas" articlePath="/blog/musica-en-vivo-para-bodas" />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Música en vivo para bodas: precios 2027" h1="Música en vivo para bodas: qué poner en cada rato y cuánto cuesta en 2027"
+      metaDesc={`Un solista para una boda cuesta ${EN_VIVO.solista} y una banda, ${EN_VIVO.banda}. Reparte a los músicos entre ceremonia, cóctel y baile y mira lo que suma.`}
+      entradilla="No hace falta un grupo ocho horas. Hace falta el músico justo en el rato justo. Prueba a repartirlos y mira la cuenta."
+      publicada="2026-05-16" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }}
+      migas={[{ nombre: 'Bodas', href: '/bodas' }, { nombre: 'Música en vivo' }]}
+      foto={foto('vivo-1', 'Un trío de piano, contrabajo y batería toca en un escenario al aire libre', '55% 45%')} color={C}
+      pieza={<RepartoDeMusicos articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Reparte a los músicos' }, { id: 'precio', label: 'Cuánto cuesta cada formato' }, { id: 'uno', label: 'Si solo puedes pagar un rato' }, { id: 'finca', label: 'Lo que hay que mirar en la finca' }]}
+      pregunta="¿Te casas o tocas?"
+      caminos={[
+        { id: 'boda', titulo: 'Me caso', Icon: Heart, color: C, indice: [{ id: 'mensaje', label: 'El mensaje que tienes que mandar' }], contenido: <>
+          <H2 id="mensaje">El mensaje que tienes que mandar</H2>
+          <P>«Hola, ¿tocáis en bodas?» no sirve para nada. Copia este, cambia lo tuyo y mándaselo a tres.</P>
+          <blockquote className="text-xl sm:text-2xl font-bold leading-snug pl-5 my-8" style={{ borderLeft: `6px solid ${C}` }}>Nos casamos el 12 de junio en una finca de Toledo, con 110 invitados. Queremos música en el cóctel, de siete y media a nueve, en un jardín con enchufe a diez metros. ¿Cuánto costaría, con el viaje y el altavoz incluidos? ¿Nos mandáis un vídeo tocando en una boda?</blockquote>
+          <P>Con eso te contestan con un precio cerrado. Y si alguien te responde sin preguntarte nada, ya sabes algo de él.</P>
+          <Invitacion color={C} titulo="Busca quién toque en tu boda" texto="Grupos y solistas, con su ciudad y sus vídeos." boton="Ver grupos y músicos" href="/directorio/grupo-musical" />
+        </> },
+        { id: 'musico', titulo: 'Toco en bodas', Icon: Music, color: '#1E3A8A', indice: [{ id: 'cobrar', label: 'Vende ratos, no horas' }], contenido: <>
+          <H2 id="cobrar">Vende ratos, no horas</H2>
+          <P>Los novios no saben si necesitan dos horas o tres. Saben que quieren música «cuando salgamos de la iglesia». Ponles tres precios: ceremonia, cóctel y los dos juntos. El tercero es el que se vende.</P>
+          <P>Un cuarteto de Madrid lo hace así <A href={CUARTETO.url}>en su web</A>: {CUARTETO.ceremonia} la ceremonia y {CUARTETO.conCoctel} con el cóctel. Quien lo lee entiende en dos segundos que quedarse sale a cuenta.</P>
+          <P>Si estás empezando, <A href="/blog/como-conseguir-bolos-grupo-musical">aquí contamos cómo salen los primeros bolos</A>.</P>
+          <Invitacion color="#1E3A8A" titulo="Que te encuentren los que se casan" boton="Crear mi perfil" href="/auth?mode=register&role=grupo-musical" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Merece la pena contratar música en vivo para una boda?', a: 'Sí, si la pones donde se nota. En la ceremonia y en el cóctel la gente está quieta y escucha. Durante la cena casi nadie atiende, así que ahí te la puedes ahorrar.' },
+        { q: '¿Se puede combinar música en vivo con DJ?', a: 'Es lo que más se hace. Los músicos tocan en la ceremonia o en el cóctel y el DJ se queda con el baile. Acordad quién trae el altavoz, porque a veces vale el mismo para los dos.' },
+        { q: '¿Qué formato de música en vivo es más económico para una boda?', a: `El solista: ${EN_VIVO.solista}, según la guía de Musiqua. Le sigue el dúo, ${EN_VIVO.duo}. Para una ceremonia corta o un cóctel pequeño bastan.` },
+        { q: '¿Con cuánta antelación hay que contratar músicos para una boda?', a: 'En cuanto tengáis día y sitio. Un grupo solo puede estar en una boda a la vez, y los sábados de junio y septiembre son los mismos para todo el mundo. En invierno o entre semana hay más margen.' },
+        { q: '¿Los músicos llevan su propio equipo de sonido?', a: 'Los solistas y los dúos suelen traer un altavoz pequeño. Una banda con batería puede necesitar equipo grande y un técnico. Pregunta qué traen, qué falta y quién lo paga, y que quede escrito.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/cuarteto-cuerda-boda-precio">cuánto cuesta un cuarteto de cuerda</A>, con <A href="/blog/saxofonista-para-bodas-precio">un saxofonista</A> o con <A href="/blog/cantante-para-bodas-precio">un cantante</A>.</>} tag="Bodas"
+    >
+      <Cifra n={EN_VIVO.solista} color={C}>es lo que cuesta un solista, el formato más barato, según <A href={EN_VIVO.url}>la guía de Musiqua</A> de septiembre de 2026.</Cifra>
+      <P>La mayoría empieza al revés. Busca «grupo para boda», ve lo que vale una banda entera y lo deja. Pero nadie te obliga a tener música en directo toda la noche. <S>Con uno solo, bien colocado, ya la has tenido</S>.</P>
+      <H2 id="precio">Cuánto cuesta cada formato</H2>
+      <Lista color={C} filas={[
+        { que: 'Uno', como: <>{EN_VIVO.solista}. Guitarra, piano, violín o voz con bases. Para la ceremonia o un cóctel pequeño.</> },
+        { que: 'Dos', como: <>{EN_VIVO.duo}. Voz y guitarra, o saxo y piano. Llena más y sigue cabiendo en una esquina.</> },
+        { que: 'Tres o cuatro', como: <>{EN_VIVO.trio}. Jazz, swing, flamenco. El cóctel es suyo.</> },
+        { que: 'Banda', como: <>{EN_VIVO.banda}. Cinco o más, con batería. Para bailar.</> },
+        { que: 'DJ, seis horas', como: <>{rangoHoras(6)}. Lo ponemos para comparar: es la tarifa que publican los DJs en XPEAK.</> },
+      ]} />
+      <P>Los cuatro primeros son de la misma <A href={EN_VIVO.url}>guía de Musiqua</A>. Aquí teníamos también una tabla de precios por ciudad. La hemos quitado porque no pudimos encontrar de dónde salía.</P>
+      <FotoGrande foto={foto('vivo-2', 'Mesas blancas de boda bajo una carpa transparente, en un jardín', '50% 55%')} pie="Una carpa en el césped. Antes de contratar a nadie, busca dónde está el enchufe." />
+      <H2 id="uno">Si solo puedes pagar un rato</H2>
+      <P>Ponlo en el cóctel. En la ceremonia tocan diez minutos sueltos y en la cena compiten con los platos. En el cóctel tienen hora y media, la gente está de pie, con una copa, y además salen de fondo en todas las fotos.</P>
+      <P>Y pregunta cuánto sería empezar un poco antes. El músico ya está allí, vestido y con todo montado. En el cuarteto de Madrid que miramos, <A href={CUARTETO.url}>tocar en la ceremonia y además en el cóctel</A> son {CUARTETO.diferencia} más que la ceremonia sola. Traer a otro grupo solo para eso os costaría bastante más.</P>
+      <H2 id="finca">Lo que hay que mirar en la finca</H2>
+      <Lista color={C} filas={[
+        { que: 'El enchufe', como: 'A qué distancia está de donde van a tocar. Un alargador cruzando el césped entre tacones es mala idea.' },
+        { que: 'La sombra', como: 'Los instrumentos de madera se desafinan al sol. Y los músicos también.' },
+        { que: 'El límite', como: 'Pregunta si hay tope de ruido o de hora. Una batería no tiene botón para bajarla.' },
+        { que: 'La exclusiva', como: 'Algunas fincas solo dejan trabajar a sus proveedores. Mejor saberlo antes de pagar la señal.' },
+      ]} />
+    </GuiaRevista>
   );
 }
