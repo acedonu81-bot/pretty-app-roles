@@ -48,6 +48,7 @@ const CREDITOS = {
   'sala-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/nightclub-crowd', licencia: 'licencia libre' },
   'sala-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/tattooed-person-holding-a-glass-with-ice-over-a-bar-well', licencia: 'licencia libre' },
   'maquillaje-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/makeup-artist-applies-makeup', licencia: 'licencia libre' },
+  'maquillaje-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/brushing-on-makeup', licencia: 'licencia libre' },
   'maquillaje-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/makeup-brushes-close-up', licencia: 'licencia libre' },
   'planner-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/a-wedding-table-decorated-with-flowers', licencia: 'licencia libre' },
   'planner-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/outdoor-wedding-reception-table-setting', licencia: 'licencia libre' },
@@ -71,4 +72,5 @@ const CREDITOS = {
   'hosteleria-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/empty-restaurant-awaiting-guests', licencia: 'licencia libre' },
 } satisfies Record<string, Credito>;
 
-export const foto = (id: keyof typeof CREDITOS, alt: string, pos = 'center'): Foto => ({ src: `/images/blog/guias/${id}.jpg`, alt, pos, credito: CREDITOS[id] });
+export type IdFoto = keyof typeof CREDITOS;
+export const foto = (id: IdFoto, alt: string, pos = 'center'): Foto => ({ src: `/images/blog/guias/${id}.jpg`, alt, pos, credito: CREDITOS[id] });
