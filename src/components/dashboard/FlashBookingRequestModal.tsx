@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import { trackLead, logEvent } from '@/lib/track';
 import { faltanDatos, mensajeFaltan, hoyMadrid, detalleSolicitud } from '@/lib/solicitudCompleta';
 import CamposPersonasHorario from '@/components/CamposPersonasHorario';
+import { useAvisaSolicitud } from '@/hooks/useAvisaSolicitud';
 import { useEsOrganizador } from '@/hooks/useEsOrganizador';
 import AvisoNecesitaOrganizador from '@/components/AvisoNecesitaOrganizador';
 import { metaLead } from '@/lib/metaPixel';
@@ -62,6 +63,7 @@ const FlashBookingRequestModal = ({ professionalName, professionalRole, professi
   const estimatedPrice = hourlyRate && form.eventType ? hourlyRate * (EVENT_HOURS[form.eventType] ?? 4) : null;
 
   const set = (k: string, v: string) => setForm(f => ({ ...f, [k]: v }));
+  const avisaSolicitud = useAvisaSolicitud('flash', professionalRole);
 
   const send = async () => {
     if (!user) { toast.error('Inicia sesión para contactar con profesionales.'); return; }
@@ -170,7 +172,7 @@ const FlashBookingRequestModal = ({ professionalName, professionalRole, professi
               </a>
             </div>
           ) : (
-          <div className="p-5 space-y-3">
+          <div className="p-5 space-y-3" onChange={avisaSolicitud}>
             {/* Honeypot anti-bot: invisible para humanos, los bots lo rellenan */}
             <input type="text" name="website" value={form.website} onChange={e => set('website', e.target.value)}
               tabIndex={-1} autoComplete="off"

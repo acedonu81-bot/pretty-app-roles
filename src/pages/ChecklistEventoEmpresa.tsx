@@ -5,6 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import FooterPublic from '@/components/FooterPublic';
 import { faltanDatos, mensajeFaltan, detalleSolicitud } from '@/lib/solicitudCompleta';
 import CamposPersonasHorario from '@/components/CamposPersonasHorario';
+import { useAvisaSolicitud } from '@/hooks/useAvisaSolicitud';
 
 const LS_KEY = 'xpeak_checklist_empresa_v1';
 
@@ -65,6 +66,7 @@ export default function ChecklistEventoEmpresa() {
   const [form, setForm] = useState({ name: '', contact: '' });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const avisaSolicitud = useAvisaSolicitud('checklist-empresa');
 
   useEffect(() => {
     try {
@@ -277,7 +279,7 @@ export default function ChecklistEventoEmpresa() {
                     </p>
                   </div>
                 </div>
-                <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+                <form onSubmit={handleSubmit} onChange={avisaSolicitud} className="flex flex-col gap-3">
                   <input required placeholder="Tu nombre" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
                     className="nightlife-input" style={{ colorScheme: 'dark' }} />
                   <input required placeholder="Email o teléfono" value={form.contact} onChange={e => setForm(f => ({ ...f, contact: e.target.value }))}

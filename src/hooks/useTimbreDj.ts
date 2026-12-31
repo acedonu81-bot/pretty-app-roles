@@ -17,7 +17,7 @@ export function useTimbreDj(isAdmin: boolean) {
       const [{ data }, { data: yo }] = await Promise.all([
         supabase.from('analytics_events').select('session_id,user_id,detalle,created_at')
           .eq('event_name', 'cta_click').gt('created_at', desde)
-          .or('detalle.like.anuncio celebra*,detalle.like.formulario*')
+          .or('detalle.like.anuncio celebra*,detalle.like.formulario*,detalle.like.solicitud empieza*')
           .order('created_at', { ascending: true }).limit(100),
         supabase.auth.getSession(),
       ]);

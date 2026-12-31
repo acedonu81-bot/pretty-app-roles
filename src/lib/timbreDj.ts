@@ -16,12 +16,12 @@ export function ponerTimbre(activo: boolean) {
 
 /** «abre incrustado» no cuenta: en /pedir sale solo con entrar; ahí suena al tocar el primer campo. */
 export const empiezaSolicitud = (detalle: string | null): boolean =>
-  /^(anuncio celebra=|formulario (abre (?!incrustado)|campo=|servicio elegido=))/.test(detalle ?? '');
+  /^(anuncio celebra=|solicitud empieza |formulario (abre (?!incrustado)|campo=|servicio elegido=))/.test(detalle ?? '');
 
 /** Oficio que pide, si ya se sabe. */
 export function oficioPedido(detalle: string | null): string | null {
-  const oficio = /^formulario .*?(?:servicio=|servicio elegido=)(.+?)(?: ads=\w+)?$/.exec(detalle ?? '')?.[1];
-  return oficio && oficio !== 'ninguno' ? oficio : null;
+  const oficio = /^(?:formulario|solicitud empieza) .*?(?:servicio=|servicio elegido=)(.+?)(?: ads=\w+)?$/.exec(detalle ?? '')?.[1];
+  return oficio && oficio !== 'ninguno' && oficio !== 'Presupuesto' ? oficio : null; // «Presupuesto» = rol sin nombre propio
 }
 
 let audio: AudioContext | null = null;

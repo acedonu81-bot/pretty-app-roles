@@ -10,6 +10,7 @@ describe('empiezaSolicitud', () => {
     'formulario abre directa servicio=Camareros ads=no',
     'formulario servicio elegido=Fotógrafo / vídeo ads=no',
     'formulario campo=date ads=no',
+    'solicitud empieza form=cesta servicio=ninguno',
   ])('suena con cualquier oficio: %s', d => expect(empiezaSolicitud(d)).toBe(true));
   it.each([
     'permanencia sigue seg=3 scroll=0',
@@ -24,6 +25,8 @@ describe('oficioPedido', () => {
   it('saca el oficio cuando se sabe', () => {
     expect(oficioPedido('formulario servicio elegido=Fotógrafo / vídeo ads=no')).toBe('Fotógrafo / vídeo');
     expect(oficioPedido('formulario abre directa servicio=Camareros ads=no')).toBe('Camareros');
+    expect(oficioPedido('solicitud empieza form=ficha servicio=Fotógrafo / vídeo')).toBe('Fotógrafo / vídeo');
+    expect(oficioPedido('solicitud empieza form=cesta servicio=ninguno')).toBeNull();
     expect(oficioPedido('formulario abre servicio=ninguno ads=no')).toBeNull();
     expect(oficioPedido('formulario campo=date ads=no')).toBeNull();
   });

@@ -5,6 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { trackLead, logContactClick } from '@/lib/track';
 import { faltanDatos, mensajeFaltan, hoyMadrid, detalleSolicitud } from '@/lib/solicitudCompleta';
 import CamposPersonasHorario from '@/components/CamposPersonasHorario';
+import { useAvisaSolicitud } from '@/hooks/useAvisaSolicitud';
 import { useEsOrganizador } from '@/hooks/useEsOrganizador';
 import AvisoNecesitaOrganizador from '@/components/AvisoNecesitaOrganizador';
 import { llevaAtraccionConRiesgo } from '@/lib/constants';
@@ -35,6 +36,7 @@ export default function PublicContactModal({ professionalName, professionalUserI
   const faltan = faltanDatos({ name: form.name, contact: form.email, date: form.date, location: form.location, eventType: form.eventType, personas: form.personas, horario: form.horario }, { pideTipo: true, pideDetalle: true });
 
   const set = (k: string, v: string) => setForm(f => ({ ...f, [k]: v }));
+  const avisaSolicitud = useAvisaSolicitud('ficha', professionalRole);
 
   // Con sesion abierta, nombre y email ya se conocen: se rellenan para que
   // quien esta registrado solo tenga que elegir tipo de evento y enviar.
@@ -161,7 +163,7 @@ export default function PublicContactModal({ professionalName, professionalUserI
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} onChange={avisaSolicitud}>
             <div className="mb-5">
               <h3 className="text-lg font-black mb-0.5 pr-10 break-words" style={{ color: '#111' }}>Escribe a {professionalName}</h3>
             </div>

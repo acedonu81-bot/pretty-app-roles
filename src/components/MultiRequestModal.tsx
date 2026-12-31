@@ -3,6 +3,7 @@ import { X, Send, CheckCircle, Users, Zap } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { faltanDatos, mensajeFaltan, hoyMadrid, elegirProfesionales, MAX_PROFESIONALES_POR_SOLICITUD, detalleSolicitud } from '@/lib/solicitudCompleta';
 import CamposPersonasHorario from '@/components/CamposPersonasHorario';
+import { useAvisaSolicitud } from '@/hooks/useAvisaSolicitud';
 import { useEsOrganizador } from '@/hooks/useEsOrganizador';
 import AvisoNecesitaOrganizador from '@/components/AvisoNecesitaOrganizador';
 
@@ -45,6 +46,7 @@ export default function MultiRequestModal({ categoryLabel, city, pros, onClose }
   );
 
   const set = (k: string, v: string) => setForm(f => ({ ...f, [k]: v }));
+  const avisaSolicitud = useAvisaSolicitud('varios', pros[0]?.role);
 
   // Con sesion abierta, nombre y contacto se rellenan solos.
   useEffect(() => {
@@ -178,7 +180,7 @@ export default function MultiRequestModal({ categoryLabel, city, pros, onClose }
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} onChange={avisaSolicitud}>
             {/* Honeypot anti-bot: invisible para humanos, los bots lo rellenan */}
             <input type="text" name="website" value={form.website} onChange={e => set('website', e.target.value)}
               tabIndex={-1} autoComplete="off"
