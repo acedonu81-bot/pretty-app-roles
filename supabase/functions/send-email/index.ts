@@ -22,10 +22,11 @@ async function signEmail(email: string): Promise<string> {
   return btoa(String.fromCharCode(...new Uint8Array(sig))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
 }
 
-// Buzón donde XPEAK recibe sus avisos internos. No es la dirección que ve el cliente.
-const ADMIN = 'info@xpeak.site';
-// La que ve el cliente y a la que responde (31 dic 2026): el mismo dominio que la web.
-const CONTACTO = 'info@xpeak.es';
+// Buzón de XPEAK: recibe los avisos internos y las respuestas de los clientes.
+const ADMIN = 'info@xpeak.es';
+// La cuenta XPEAK EVENTOS sigue registrada con el correo antiguo (31 dic 2026): sus
+// avisos tampoco llevan tope ni baja. Quitarlo cuando la cuenta cambie de correo.
+const esBuzonXpeak = (e: string) => e === ADMIN || e === 'info@xpeak.site';
 // Lead general de particular que pide que lo organice XPEAK (lo crea particular-solicitud).
 const ORGANIZA_NOMBRE = 'Solicitud particular: Que lo organice XPEAK';
 
@@ -3052,7 +3053,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   outreach_local: (d: any) => ({
     to: d.email,
     subject: 'Os hemos incluido en nuestra guía de locales para eventos en Madrid',
-    replyTo: CONTACTO,
+    replyTo: ADMIN,
     html: base(`
       <p style="color:#1a1a1a;font-size:15px;line-height:1.7;margin:0 0 16px">Hola,</p>
       <p style="color:#1a1a1a;font-size:15px;line-height:1.7;margin:0 0 16px">Somos XPEAK, un directorio de profesionales para eventos como DJs, camareros y fotógrafos en España.</p>
@@ -3173,7 +3174,7 @@ async function sendMail(to: string, subject: string, html: string, replyTo?: str
     client.send({
       from: FROM,
       to,
-      replyTo: replyTo ?? CONTACTO,
+      replyTo: replyTo ?? ADMIN,
       subject,
       html,
       content,
@@ -3791,7 +3792,7 @@ async function atender(req: Request): Promise<Response> {
     // ráfaga de varios mensajes seguidos del mismo remitente generaba un
     // email por cada uno (caso real: acedonu81@gmail.com, 2 emails en 72s,
     // 22 sep 2026). No afecta a mensajes reales espaciados en el tiempo.
-    if (type === 'new_message' && to !== ADMIN) {
+    if (type === 'new_message' && !esBuzonXpeak(to)) {
       const throttleClient = createClient(
         Deno.env.get('SUPABASE_URL') ?? '',
         Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
@@ -3828,7 +3829,7 @@ async function atender(req: Request): Promise<Response> {
     // los crons de recordatorio) ANTES de enviar: si ya existe la fila para
     // este review_id, el insert falla por el UNIQUE y no se envía nada.
     // email_logs.user_id es NOT NULL y este email no tiene un destinatario
-    // con cuenta (va a info@xpeak.site) — se usa reviewed_user_id (el
+    // con cuenta (va a info@xpeak.es) — se usa reviewed_user_id (el
     // profesional reseñado, siempre presente en una reseña) solo como
     // clave, no como destinatario real del email.
     if (type === 'resena_pendiente' && data?.review_id && data?.reviewed_user_id) {
@@ -3846,9 +3847,9 @@ async function atender(req: Request): Promise<Response> {
       }
     }
 
-    // Check email opt-out (skip for admin-only emails sent to info@xpeak.site)
+    // Check email opt-out (skip for admin-only emails sent to XPEAK)
     // El aviso de un cobro próximo llega siempre, aunque haya baja de correos.
-    if (to !== ADMIN && type !== 'premium_primer_cobro' && type !== 'prueba_no_valida' && !String(type).startsWith('invitacion_')) {
+    if (!esBuzonXpeak(to) && type !== 'premium_primer_cobro' && type !== 'prueba_no_valida' && !String(type).startsWith('invitacion_')) {
       const optOutClient = createClient(
         Deno.env.get('SUPABASE_URL') ?? '',
         Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
@@ -3873,7 +3874,7 @@ async function atender(req: Request): Promise<Response> {
     // un POST directo (one-click) y la web respondía 405, así que su botón
     // "Cancelar suscripción" no daba de baja a nadie (14 oct 2026).
     const unsubOneClick = `${Deno.env.get('SUPABASE_URL')}/functions/v1/email-unsubscribe?token=${token}&e=${encodeURIComponent(to)}`;
-    await sendMail(to, subject, html, replyTo, to !== ADMIN ? unsubOneClick : undefined);
+    await sendMail(to, subject, html, replyTo, esBuzonXpeak(to) ? undefined : unsubOneClick);
 
     // Log para el panel admin ("control absoluto" — 12 sep 2026): qué email
     // se le mandó a quién, con el HTML tal cual salió. No debe tumbar el

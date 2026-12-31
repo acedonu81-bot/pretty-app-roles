@@ -921,7 +921,7 @@ const PublicProfile = () => {
                 onClick={handleContactClick}
                 className="hidden md:flex items-center gap-1.5 px-4 py-2 rounded-xl font-black text-sm transition-all hover:scale-105 active:scale-95"
                 style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000', boxShadow: '0 4px 15px rgba(212,175,55,0.3)' }}>
-                <MessageCircle size={14} /> Contactar
+                <MessageCircle size={14} /> Escríbele
               </button>
             )}
           </div>

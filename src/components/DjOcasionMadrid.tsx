@@ -32,6 +32,7 @@ import { TARIFAS } from '@/data/tarifasDj';
 import { fijarDestacadosDj } from '@/lib/podio';
 
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
+import { irAlFormulario } from '@/lib/formularioEnPagina';
 import BarraPedirMovil from '@/components/BarraPedirMovil';
 import { Marca, Subrayado, TarjetaEjemplo } from '@/components/CumpleVivo';
 
@@ -323,6 +324,7 @@ function BodaPorCiudad() {
 // ciudad null = toda España (solo la de boda).
 function PaginaOcasion({ o, ciudad, profs, st }: { o: DjOcasion; ciudad: CiudadOcasion | null; profs: Prof[]; st: EstadPrecio | null }) {
   const [pedir, setPedir] = useState(false);
+  const pedirAqui = () => { if (!irAlFormulario()) setPedir(true); };
   const donde = ciudad ?? 'España';
   const listado = ciudad ? `/contratar-dj/${ciudad.toLowerCase()}` : '/contratar-dj';
   const precio = st ? `${st.p25 * o.horas}-${st.p75 * o.horas} €` : null;
@@ -381,7 +383,7 @@ function PaginaOcasion({ o, ciudad, profs, st }: { o: DjOcasion; ciudad: CiudadO
           <div className="flex items-center gap-3 sm:gap-4">
             <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#374151' }}>Blog</a>
             <a href={listado} className="text-xs font-bold hidden sm:block" style={{ color: '#374151' }}>{ciudad ? `DJs de ${ciudad}` : 'Todos los DJs'}</a>
-            <button type="button" onClick={() => setPedir(true)} className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+            <button type="button" onClick={pedirAqui} className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
               Pedir DJ
             </button>
           </div>
@@ -483,7 +485,7 @@ function PaginaOcasion({ o, ciudad, profs, st }: { o: DjOcasion; ciudad: CiudadO
             ))}
           </div>
           <div className="text-center mt-7">
-            <button type="button" onClick={() => setPedir(true)} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+            <button type="button" onClick={pedirAqui} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
               <Zap size={15} /> {o.cta}
             </button>
           </div>
@@ -521,7 +523,7 @@ function PaginaOcasion({ o, ciudad, profs, st }: { o: DjOcasion; ciudad: CiudadO
         <FooterPublic />
       </div>
 
-      {!pedir && <BarraPedirMovil texto={o.cta} onPedir={() => setPedir(true)} />}
+      {!pedir && <BarraPedirMovil texto={o.cta} onPedir={pedirAqui} />}
 
       {pedir && (
         <Suspense fallback={null}>

@@ -15,10 +15,6 @@ const Soporte = () => {
       <AmbientBackground />
 
       <div className="flex-1 z-10 w-full min-w-0 max-w-3xl mx-auto px-4 py-12 w-full">
-        <Link to="/" className="inline-block mb-8 text-xs font-bold transition-colors" style={{ color: '#8B6A00' }}>
-          ← Volver al inicio
-        </Link>
-
         <div className="flex items-center gap-4 mb-10">
           <img src={xpeakLogo} alt="XPEAK logo" className="w-10 h-10 object-contain" />
           <div>
