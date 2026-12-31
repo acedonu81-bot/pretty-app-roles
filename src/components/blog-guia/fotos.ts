@@ -133,6 +133,15 @@ const CREDITOS = {
   'cenanav-1': { autor: 'SZGwebmaster', url: 'https://commons.wikimedia.org/wiki/File:Weihnachtsfeier_im_amadeus_terminal_2.jpg', licencia: 'CC BY-SA 4.0' },
   'cenanav-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/silver-and-gold-party-decor', licencia: 'licencia libre' },
   'bolos-1': { autor: 'Findike', url: 'https://commons.wikimedia.org/wiki/File:Findike-backstage-techno.jpg', licencia: 'CC BY 4.0' },
+  'oviedo-1': { autor: 'Cielo carmesí', url: 'https://commons.wikimedia.org/wiki/File:El_h%C3%B3rreo_es_el_almac%C3%A9n_de_cosechas_m%C3%A1s_antiguo_en_Asturias.jpg', licencia: 'CC BY-SA 4.0' },
+  'oviedo-4': { autor: 'Yolanda Sobero', url: 'https://commons.wikimedia.org/wiki/File:Corao_Procesi%C3%B3n_de_Nuestra_Se%C3%B1ora.jpg', licencia: 'CC BY 4.0' },
+  'cordobadj-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/blonde-man-in-sunglasses-standing-by-sound-mixer-17801369/', licencia: 'licencia libre' },
+  'bcnboda-1': { autor: 'Azsuzs', url: 'https://commons.wikimedia.org/wiki/File:Maresme_Waves.jpg', licencia: 'CC BY-SA 4.0' },
+  'bcnboda-2': { autor: 'Maria Rosa Ferré', url: "https://commons.wikimedia.org/wiki/File:Ca_n'Almirall_(Castellv%C3%AD_de_la_Marca)_-_8.jpg", licencia: 'CC BY-SA 2.0' },
+  'rrpp-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/man-using-a-smartphone-18140272/', licencia: 'licencia libre' },
+  'rrpp-3': { autor: 'Pexels', url: 'https://www.pexels.com/photo/texting-n-close-up-6415573/', licencia: 'licencia libre' },
+  'residente-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/a-disc-jockey-playing-music-on-his-booth-9005428/', licencia: 'licencia libre' },
+  'residente-3': { autor: 'Pexels', url: 'https://www.pexels.com/photo/vibrant-dj-booth-with-red-vinyl-in-tokyo-club-36092411/', licencia: 'licencia libre' },
 } satisfies Record<string, Credito>;
 
 export type IdFoto = keyof typeof CREDITOS;

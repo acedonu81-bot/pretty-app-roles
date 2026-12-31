@@ -1,128 +1,75 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import LaMesaAlSol from '@/components/blog-guia/LaMesaAlSol';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Córdoba: precio y cómo contratar en 2027', description: 'Cuánto cuesta un DJ para una boda en Córdoba. Precios reales, haciendas, cortijos y cómo contratar el mejor DJ en la provincia.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-cordoba' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('cordoba') } },
-  { '@type': 'Question', name: '¿Cuándo es la temporada alta de bodas en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'Córdoba tiene una de las temperaturas más altas de España en verano (hasta 45°C en julio). Por eso la temporada alta se concentra en abril-junio y septiembre-noviembre. Los patios de mayo son el marco perfecto para bodas íntimas de primavera. Evita julio y agosto para celebraciones al exterior.' } },
-  { '@type': 'Question', name: '¿Hay DJs con experiencia en flamenco y música andaluza en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Córdoba tiene una escena musical muy rica en raíces flamencas y sevillanas. Muchos DJs locales saben integrar flamenco, copla y rumbas en la primera parte de la noche y transicionar a pop, dance o electrónica después. Es un diferencial importante en bodas con invitados mayores y jóvenes a la vez.' } },
-  { '@type': 'Question', name: '¿Qué venues de boda son los más famosos en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'Destacan las haciendas del Valle del Guadalquivir (Hornachuelos, Palma del Río), el casco histórico de Córdoba con patios privados y palacios, y los cortijos de la Campiña hacia Lucena o Montilla. Las haciendas ofrecen mucha capacidad.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Córdoba', item: 'https://xpeak.es/blog/dj-bodas-cordoba' }] };
-
-const ZONAS = [
-  { zona: 'Casco histórico de Córdoba', fincas: 'Patios privados, palacios, casa-palacio', nota: 'Ambiente único, aforo limitado' },
-  { zona: 'Valle del Guadalquivir', fincas: 'Haciendas en Hornachuelos, Palma del Río', nota: 'Gran capacidad' },
-  { zona: 'Campiña cordobesa', fincas: 'Cortijos en Lucena, Montilla, Aguilar', nota: 'Espacios amplios, tradición vinícola' },
-  { zona: 'Sierra de Córdoba', fincas: 'Fincas en Espiel, Obejo, Villaviciosa', nota: 'Fresco en verano, muy íntimo' },
-];
-
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Córdoba', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Córdoba. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Córdoba' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-cordoba' };
+const path = '/blog/dj-bodas-cordoba';
+const C = '#9F1239';
 
 export default function BlogDJBodaCordoba() {
   return (
-    <>
-      <Helmet>
-        <title>DJ para bodas en Córdoba: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una boda en Córdoba. Precios reales, haciendas del Guadalquivir, cortijos y cómo contratar el mejor DJ." />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-bodas-cordoba" />
-        <meta property="og:title" content="DJ para bodas en Córdoba: precio 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precios reales de DJs de boda en Córdoba. Haciendas, patios históricos y cómo elegir el perfil correcto." />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-bodas-cordoba" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('cordoba')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Córdoba · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Córdoba: precio y cómo contratar en 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Córdoba ofrece algunos de los venues más impresionantes de Andalucía: haciendas históricas, patios con naranjos y cortijos en la campiña. Esta guía te explica qué esperar en 2027.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cuesta un DJ para una boda en Córdoba?"
-              answer={respuestaPrecioBoda('cordoba')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Córdoba (2027)</h2>
-              <PreciosBodaCiudad ciudad="cordoba">Los espacios históricos del casco antiguo pueden pedir equipos de sonido específicos por sus límites acústicos.</PreciosBodaCiudad>
-            </section>
-            <FotoGrande foto={foto('dj-1', 'Las manos de un DJ sobre la mesa de mezclas')} />
-            <section>
-              <h2 className="text-lg font-black mb-4">Zonas de boda en Córdoba</h2>
-              <div className="space-y-3">
-                {ZONAS.map((z, i) => (
-                  <div key={z.zona} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <div className="flex items-start justify-between mb-1">
-                      <p className="text-xs font-bold">{z.zona}</p>
-                      <span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00' }}>{z.nota}</span>
-                    </div>
-                    <p className="text-xs" style={{ color: '#3d3d4e' }}>{z.fincas}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
-                  { href: '/blog/dj-bodas-sevilla', cat: 'SEO Local', title: 'DJ para bodas en Sevilla: precio 2027' },
-                  { href: '/blog/dj-bodas-granada', cat: 'SEO Local', title: 'DJ para bodas en Granada: precio 2027' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Córdoba?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con DJs verificados en toda Andalucía. Contrato digital opcional.</p>
-              <a href="/contratar-dj/cordoba" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en Córdoba →</a>
-            </div>
-          </div>
-
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-cordoba' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Córdoba: precio 2027 y a qué hora empezar el baile" h1="DJ para bodas en Córdoba: cuánto cuesta y a qué hora empezar el baile"
+      metaDesc="Cuánto cuesta un DJ para una boda en Córdoba en 2027, a qué hora se puede bailar en el patio cada mes con datos de AEMET y qué cambia en el centro, en un cortijo o en la sierra."
+      entradilla="En julio, a las cinco de la tarde, el patio está precioso y vacío. La fiesta en Córdoba se organiza mirando el termómetro."
+      publicada="2026-06-03" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Córdoba' }]}
+      foto={fotoCiudad('cordoba')!} color={C}
+      pieza={<LaMesaAlSol articulo={path} />}
+      indice={[{ id: 'pieza', label: 'La hora del patio' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'calor', label: 'Una boda en verano' }, { id: 'sitio', label: 'Patio, cortijo o sierra' }, { id: 'musica', label: 'De la sevillana al reguetón' }]}
+      pregunta="¿Te casas o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Dónde se pone', como: 'Pide sombra para él desde que monta, que es a las cuatro de la tarde. Si el sitio no la tiene, una sombrilla buena la arregla.' },
+            { que: 'Qué más trae', como: 'Un segundo altavoz para el cóctel evita gritar. Y un micro inalámbrico para que el brindis se oiga en la última mesa.' },
+            { que: 'Hasta qué hora', como: 'Si el baile empieza a las doce, tres horas se quedan cortas. Cierra el precio de la hora extra antes, no a las tres de la mañana.' },
+            { que: 'Si conoce el sitio', como: 'En el casco histórico, por dónde se descarga. En un cortijo, cuánta luz hay.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio. Escuchas cómo pinchan y eliges." boton="Ver DJs en Córdoba" href="/contratar-dj/cordoba" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#1E3A8A', indice: [{ id: 'verano', label: 'Pinchar un verano aquí' }], contenido: <>
+          <H2 id="verano">Pinchar un verano aquí</H2>
+          <P>Monta lo último lo que más calor coge: la mesa y el portátil. Los altavoces y los cables pueden ir antes. Tapa el equipo con una tela blanca hasta que baje el sol, sin cerrar las rejillas de ventilación.</P>
+          <P>Ten una lista de reserva en un móvil conectado a la mesa. Si el reproductor se para, la música sigue mientras tú sonríes.</P>
+          <Invitacion color="#1E3A8A" titulo="Que te escriban las parejas de toda la provincia" texto="Pon tu tarifa, tus sesiones y hasta dónde vas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Córdoba?', a: respuestaPrecioBoda('cordoba') },
+        { q: '¿Qué meses son mejores para casarse en Córdoba?', a: 'Mayo y octubre. La media de las máximas es de 27 grados en mayo y de 25 en octubre, según AEMET. En julio y agosto pasa de 36, y la boda tiene que ser de noche.' },
+        { q: '¿A qué hora empieza el baile en una boda de verano?', a: 'Cuando se va el sol, que en julio es hacia las diez menos veinte. Contando la cena, lo normal es arrancar entre las doce y la una.' },
+        { q: '¿Puede un DJ poner sevillanas y rumbas?', a: 'Sí. Díselo antes y dile cuáles: unas sevillanas para bailar no son las mismas que para escuchar. Lo mejor es ponerlas al principio, con los mayores todavía en pie.' },
+        { q: '¿El calor puede parar el equipo de música?', a: 'Sí. Un reproductor de cabina como el CDJ-3000X está hecho para trabajar entre 5 y 35 grados, según su ficha. Al sol directo se pasa mucho antes, aunque el aire esté por debajo.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/10-errores-contratar-dj-boda">los diez errores al contratar DJ</A> o mira <A href="/blog/dj-bodas-sevilla">las bodas en Sevilla</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Córdoba</H2>
+      <PreciosBodaCiudad ciudad="cordoba" grande>
+        <P>Son las tarifas de DJs andaluces, no solo de la capital. <S>Lo que más sube la cuenta no es el DJ, son las horas</S>: una boda de noche empieza tarde y acaba más tarde.</P>
+      </PreciosBodaCiudad>
+      <H2 id="calor">Una boda en verano</H2>
+      <P>Si os casáis entre junio y septiembre, dadle la vuelta al horario. Ceremonia con la última luz, cena larga y baile de madrugada.</P>
+      <Lista color={C} filas={[
+        { que: 'Las ocho', como: 'Ceremonia. Todavía hace calor, pero ya hay sombra en casi cualquier patio. Música bajita y abanicos en las sillas.' },
+        { que: 'Las nueve y media', como: 'Cóctel. Aquí se bebe agua antes que vino. Un altavoz pequeño basta: la gente quiere hablar.' },
+        { que: 'Las once', como: 'Cena. El DJ ya puede quitarle la tela a la mesa.' },
+        { que: 'Las doce y media', como: 'Baile. Es la primera hora del día en la que apetece moverse.' },
+      ]} />
+      <FotoGrande foto={foto('cordobadj-2', 'Un DJ con gafas de sol pincha junto a un tejado, a pleno día', '40% 35%')} pie="A la sombra se pincha igual y la pantalla se ve." />
+      <H2 id="sitio">Patio, cortijo o sierra</H2>
+      <Lista color={C} filas={[
+        { que: 'Casco histórico', como: 'Patios y casas palacio. Las paredes hacen rebotar la música, así que hace falta menos volumen, no más. Y hay que mirar cómo entra la furgoneta: en muchas calles no cabe.' },
+        { que: 'Cortijo o hacienda', como: 'En la campiña o hacia Palma del Río. Espacio de sobra y pocos vecinos. Pregunta por la potencia de la luz: el aire acondicionado y los altavoces tiran a la vez.' },
+        { que: 'Sierra Morena', como: 'Por la noche refresca y se agradece. A cambio hay curvas para el equipo y para los invitados: poned autobús.' },
+      ]} />
+      <H2 id="musica">De la sevillana al reguetón</H2>
+      <P>En una boda de aquí caben cuatro generaciones y las cuatro quieren bailar. El orden lo es todo: primero sevillanas y rumbas, con los abuelos delante; después lo de vuestros padres; y al final, lo vuestro.</P>
+      <P>Pasadle al DJ diez canciones que sí y tres que ni hablar. Con eso y un poco de vista tiene la noche hecha. En <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> hay más sobre cada momento.</P>
+    </GuiaRevista>
   );
 }

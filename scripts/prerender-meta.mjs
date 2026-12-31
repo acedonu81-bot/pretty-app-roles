@@ -818,7 +818,7 @@ const ROUTES = [
   // Blog nuevo
   { path: '/blog/wedding-planner-precio-espana', title: 'Wedding Planner: precio y qué hace en España (2027) | XPEAK', desc: 'Cuánto cobra un wedding planner en España, con fuentes: de 600 a 1.000 € por el día de la boda y de 2.500 a 6.000 € por todo. Qué hace y cuándo compensa.', ogTitle: 'Wedding Planner: precio y qué hace en España 2027 | XPEAK Blog', ogDesc: 'Precios reales de wedding planners en España. Coordinación del día vs planificación integral. Guía completa.', ogType: 'article' },
   { path: '/blog/como-contratar-personal-para-un-evento', title: 'Cómo contratar personal para un evento en España: guía 2027 | XPEAK', desc: 'A quién contratar para un evento, cuánto cobran los camareros y el DJ, qué contrato hace falta y diez cosas que confirmar antes de decir que sí.', ogTitle: 'Contratar personal para un evento: guía 2027 | XPEAK Blog', ogDesc: 'A quién contratar para un evento, cuánto cobran los camareros y el DJ, qué contrato hace falta y diez cosas que confirmar antes de decir que sí.', ogType: 'article' },
-  { path: '/blog/dj-residente-discoteca-precio', title: 'DJ residente de discoteca: precio y contrato en España (2027) | XPEAK', desc: 'Cuánto cobra un DJ residente en una discoteca en España. Mínimos del convenio de 2026, diferencias con el DJ invitado y cláusulas del contrato.', ogTitle: 'DJ residente discoteca: precio 2027 | XPEAK Blog', ogDesc: 'Mínimos del convenio de 2026 para DJ residente, diferencias con el invitado y contrato.', ogType: 'article' },
+  { path: '/blog/dj-residente-discoteca-precio', title: 'Qué es un DJ residente y cuánto cobra en 2027 | XPEAK', desc: 'Un DJ residente es el que pincha siempre en la misma sala. Qué hace antes y después del invitado, cuánto cobra según el convenio de 2026 y qué poner en el acuerdo.', ogTitle: 'Qué es un DJ residente y cuánto cobra en 2027', ogDesc: 'Un DJ residente es el que pincha siempre en la misma sala. Qué hace antes y después del invitado, cuánto cobra según el convenio de 2026 y qué poner en el acuerdo.', ogType: 'article' },
   { path: '/blog/catering-comuniones-precio-persona', title: 'Catering para comuniones: precio por persona en España (2027) | XPEAK', desc: 'Cuánto cuesta el catering de una comunión: 90 € el cubierto de media, la cuenta según tus invitados, qué formato elegir y cómo gastar menos.', ogTitle: 'Catering comuniones: precio por persona 2027 | XPEAK Blog', ogDesc: 'Cuánto cuesta el catering de una comunión: 90 € el cubierto de media, la cuenta según tus invitados, qué formato elegir y cómo gastar menos.', ogType: 'article' },
 
   // ── Perfiles demo ────────────────────────────────────────────────────────
@@ -1080,10 +1080,10 @@ const ROUTES = [
   // ── SEO Local ─────────────────────────────────────────────────────────────
   {
     path: '/blog/dj-bodas-barcelona',
-    title: 'DJ para bodas en Barcelona: precio 2027 | XPEAK',
-    desc: 'Cuánto cuesta un DJ para una boda en Barcelona. Precios reales, zonas de celebración (Maresme, Penedès, Costa) y cómo contratar el mejor DJ en Cataluña.',
-    ogTitle: 'DJ para bodas en Barcelona: precio 2027 | XPEAK Blog',
-    ogDesc: 'Precios reales de DJs de boda en Barcelona. Maresme, Penedès y cómo elegir el perfil correcto.',
+    title: 'DJ para bodas en Barcelona y el Maresme: precio 2027 | XPEAK',
+    desc: 'Cuánto cuesta un DJ de boda en Barcelona en 2027, cuánto es normal pagar por el desplazamiento al Maresme, el Penedès o Sitges y hasta qué hora puede sonar la música.',
+    ogTitle: 'DJ para bodas en Barcelona y el Maresme: precio 2027',
+    ogDesc: 'Cuánto cuesta un DJ de boda en Barcelona en 2027, cuánto es normal pagar por el desplazamiento al Maresme, el Penedès o Sitges y hasta qué hora puede sonar la música.',
     ogType: 'article',
   },
   {
@@ -1184,10 +1184,10 @@ const ROUTES = [
   },
   {
     path: '/blog/dj-bodas-cordoba',
-    title: 'DJ para bodas en Córdoba: precio 2027 | XPEAK',
-    desc: 'Cuánto cuesta un DJ para una boda en Córdoba. Precios reales, haciendas del Guadalquivir, cortijos y cómo contratar el mejor DJ.',
-    ogTitle: 'DJ para bodas en Córdoba: precio 2027 | XPEAK Blog',
-    ogDesc: 'Precios reales de DJs de boda en Córdoba. Haciendas, patios históricos y cómo elegir el perfil correcto.',
+    title: 'DJ para bodas en Córdoba: precio 2027 y a qué hora empezar el baile | XPEAK',
+    desc: 'Cuánto cuesta un DJ para una boda en Córdoba en 2027, a qué hora se puede bailar en el patio cada mes con datos de AEMET y qué cambia en el centro, en un cortijo o en la sierra.',
+    ogTitle: 'DJ para bodas en Córdoba: precio 2027 y a qué hora empezar el baile',
+    ogDesc: 'Cuánto cuesta un DJ para una boda en Córdoba en 2027, a qué hora se puede bailar en el patio cada mes con datos de AEMET y qué cambia en el centro, en un cortijo o en la sierra.',
     ogType: 'article',
   },
   {
@@ -1218,7 +1218,7 @@ const ROUTES = [
   { path: '/blog/dj-bodas-vitoria', title: 'DJ para bodas en Vitoria: precio 2027 | XPEAK', desc: 'Cuánto cuesta un DJ para una boda en Vitoria. Precios 2027, bodegas Rioja Alavesa, palacios vascos y cómo contratar.', ogTitle: 'DJ bodas Vitoria 2027 | XPEAK', ogDesc: 'Precios de DJs de boda en Vitoria. Rioja Alavesa y caseríos.', ogType: 'article' },
   { path: '/blog/dj-bodas-pamplona', title: 'DJ para bodas en Pamplona: precio 2027 | XPEAK', desc: 'Cuánto cuesta un DJ para una boda en Pamplona. Precios 2027, caseríos navarros, bodegas Ribera Navarra y cómo contratar.', ogTitle: 'DJ bodas Pamplona 2027 | XPEAK', ogDesc: 'Precios de DJs de boda en Pamplona y Navarra.', ogType: 'article' },
   { path: '/blog/dj-bodas-santander', title: 'DJ para bodas en Santander: precio 2027 | XPEAK', desc: 'Cuánto cuesta un DJ para una boda en Santander. Precios 2027, casonas cántabras, Picos de Europa y cómo contratar.', ogTitle: 'DJ bodas Santander 2027 | XPEAK', ogDesc: 'Precios de DJs de boda en Santander y Cantabria.', ogType: 'article' },
-  { path: '/blog/dj-bodas-oviedo', title: 'DJ para bodas en Oviedo: precio 2027 | XPEAK', desc: 'Cuánto cuesta un DJ para una boda en Oviedo. Precios 2027, casonas asturianas, costa cantábrica y cómo contratar.', ogTitle: 'DJ bodas Oviedo 2027 | XPEAK', ogDesc: 'Precios de DJs de boda en Oviedo y Asturias.', ogType: 'article' },
+  { path: '/blog/dj-bodas-oviedo', title: 'DJ para bodas en Oviedo y Asturias: precio 2027 | XPEAK', desc: 'Cuánto cuesta un DJ de boda en Oviedo, Gijón y el resto de Asturias en 2027, cuántos días llueve cada mes según AEMET y qué pedirle para no quedarte sin baile.', ogTitle: 'DJ para bodas en Oviedo y Asturias: precio 2027', ogDesc: 'Cuánto cuesta un DJ de boda en Oviedo, Gijón y el resto de Asturias en 2027, cuántos días llueve cada mes según AEMET y qué pedirle para no quedarte sin baile.', ogType: 'article' },
   { path: '/blog/dj-bodas-vigo', title: 'DJ para bodas en Vigo: precio 2027 | XPEAK', desc: 'Cuánto cuesta un DJ para una boda en Vigo. Precios 2027, pazos gallegos, Rías Bajas y cómo contratar.', ogTitle: 'DJ bodas Vigo 2027 | XPEAK', ogDesc: 'Precios de DJs de boda en Vigo y las Rías Bajas.', ogType: 'article' },
   { path: '/blog/dj-bodas-santiago', title: 'DJ para bodas en Santiago de Compostela: precio 2027 | XPEAK', desc: 'Cuánto cuesta un DJ para una boda en Santiago de Compostela. Precios 2027, pazos UNESCO y cómo contratar.', ogTitle: 'DJ bodas Santiago 2027 | XPEAK', ogDesc: 'Precios de DJs de boda en Santiago de Compostela.', ogType: 'article' },
   { path: '/blog/dj-bodas-logrono', title: 'DJ para bodas en Logroño: precio 2027 | XPEAK', desc: 'Cuánto cuesta un DJ para una boda en Logroño. Precios 2027, bodegas Rioja, fincas y cómo contratar.', ogTitle: 'DJ bodas Logroño 2027 | XPEAK', ogDesc: 'Precios de DJs de boda en Logroño y La Rioja.', ogType: 'article' },
@@ -1275,10 +1275,10 @@ const ROUTES = [
   },
   {
     path: '/blog/como-trabajar-de-rrpp-discoteca',
-    title: 'Cómo trabajar de RRPP en discoteca en España 2027 | XPEAK',
-    desc: 'Qué hace un relaciones públicas de discoteca, cuánto cobra según el convenio de 2026, qué pactar si vas a comisión y cómo conseguir tu primera sala.',
-    ogTitle: 'Cómo trabajar de RRPP en discoteca en España 2027 | XPEAK',
-    ogDesc: 'Qué hace un relaciones públicas de discoteca, cuánto cobra según el convenio de 2026, qué pactar si vas a comisión y cómo conseguir tu primera sala.',
+    title: 'Qué es un RRPP de discoteca y cómo trabajar de ello (2027) | XPEAK',
+    desc: 'Un RRPP de discoteca es quien lleva gente a la sala y la cuida para que vuelva. Qué hace en una noche, cuánto cobra según el convenio de 2026 y cómo conseguir la primera sala.',
+    ogTitle: 'Qué es un RRPP de discoteca y cómo trabajar de ello (2027)',
+    ogDesc: 'Un RRPP de discoteca es quien lleva gente a la sala y la cuida para que vuelva. Qué hace en una noche, cuánto cobra según el convenio de 2026 y cómo conseguir la primera sala.',
     ogType: 'article',
   },
   {

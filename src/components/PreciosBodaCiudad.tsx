@@ -4,7 +4,7 @@ import { DISCO_MOVIL, rangoDiscoMovil } from '@/data/preciosDjFuentes';
 import { PRECIOS_BODA, soloDj, type CiudadBoda, type TarifaZona } from '@/data/preciosBodaCiudad';
 
 /** Tabla de precios de las guías de boda por ciudad, con su fuente debajo. */
-export default function PreciosBodaCiudad({ ciudad, children }: { ciudad: CiudadBoda; children?: ReactNode }) {
+export default function PreciosBodaCiudad({ ciudad, grande = false, children }: { ciudad: CiudadBoda; grande?: boolean; children?: ReactNode }) {
   const t: TarifaZona = PRECIOS_BODA[ciudad];
   const filas = [
     { que: 'Solo el DJ, 4 horas de fiesta', precio: soloDj(t, 4) },
@@ -12,6 +12,18 @@ export default function PreciosBodaCiudad({ ciudad, children }: { ciudad: Ciudad
     { que: 'Solo el DJ, 8 horas, con ceremonia y cóctel', precio: soloDj(t, 8) },
     { que: 'Disco móvil, el DJ con su equipo, 6 horas', precio: rangoDiscoMovil(6) },
   ];
+  if (grande) return (
+    <>
+      <dl className="mb-5">{filas.map((f, i) => (
+        <div key={f.que} className="sm:flex items-baseline justify-between gap-6 py-4" style={{ borderTop: i ? '1px solid #E7E2D6' : '4px solid #161412' }}>
+          <dt className="text-lg">{f.que}</dt><dd className="text-2xl font-black whitespace-nowrap" style={{ color: '#161412' }}>{f.precio}</dd>
+        </div>))}</dl>
+      <p className="text-sm leading-relaxed mb-5" style={{ color: '#4b5563' }}>
+        Solo el DJ: horas por la tarifa que publican {t.djs} {t.quienes} en XPEAK ({TARIFAS.fecha}), sin desplazamiento ni equipo extra. Disco móvil: la tarifa de las {DISCO_MOVIL.n} de toda España que publican precio en XPEAK, redondeada a decenas. Son pocas: tómalo como orientación.
+      </p>
+      {children}
+    </>
+  );
   return (
     <>
       <div className="space-y-2">

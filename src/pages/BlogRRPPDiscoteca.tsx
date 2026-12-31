@@ -1,139 +1,82 @@
-import { Helmet } from 'react-helmet-async';
+import { Building2, Smartphone } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import TuListaDeEstaNoche from '@/components/blog-guia/TuListaDeEstaNoche';
 import SueldosConvenio from '@/components/SueldosConvenio';
-import { CONVENIO, rrppConvenio } from '@/data/convenioDiscoteca';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
+import { CONVENIO, URL_CONVENIO, rrppConvenio } from '@/data/convenioDiscoteca';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo trabajar de RRPP en discoteca en España: guía 2027', description: 'Qué hace un relaciones públicas de discoteca, cuánto cobra según el convenio de 2026, qué pactar si vas a comisión y cómo conseguir tu primera sala.', datePublished: '2026-06-02', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/como-trabajar-de-rrpp-discoteca' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra un RRPP de discoteca?', acceptedAnswer: { '@type': 'Answer', text: `Depende de cómo trabaje. ${rrppConvenio}. Si va a comisión, cobra por cada persona que entra por su lista o una parte de lo que consumen, y eso se pacta con cada sala: no hay cifras oficiales.` } },
-  { '@type': 'Question', name: '¿Qué hace exactamente un RRPP de discoteca?', acceptedAnswer: { '@type': 'Answer', text: 'El RRPP gestiona su propia lista de clientes VIP y de acceso: hace captación activa a través de Instagram, WhatsApp y contactos personales, negocia condiciones con la sala (consumición mínima, precio de entrada, mesa), acompaña a sus clientes en el acceso y mantiene la relación para que repitan. También puede gestionar reservas de mesa y organizar entradas grupales.' } },
-  { '@type': 'Question', name: '¿Cómo consigo mi primer contrato como RRPP?', acceptedAnswer: { '@type': 'Answer', text: 'Empieza por las salas más pequeñas de tu ciudad: es más fácil demostrar resultados y acumular referencias. Lleva a tus propios amigos durante las primeras semanas y documenta cuántas personas llevas cada noche. Con 3-4 semanas de datos reales, puedes acercarte a salas más grandes con argumentos concretos. La credibilidad se construye con números, no con promesas.' } },
-  { '@type': 'Question', name: '¿Necesito estar dado de alta como autónomo para trabajar de RRPP?', acceptedAnswer: { '@type': 'Answer', text: 'Depende de cómo trabajes. Si la sala te contrata, te da de alta ella en la Seguridad Social y cobras al menos lo que marca el convenio. Si vas por tu cuenta y de forma habitual, lo normal es darte de alta como autónomo y hacer facturas. Pregunta tu caso a un gestor antes de empezar.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'RRPP discoteca trabajo', item: 'https://xpeak.es/blog/como-trabajar-de-rrpp-discoteca' }] };
-
-const PASOS = [
-  { titulo: 'Entiende cómo funciona el modelo de comisión', desc: 'Muchas salas pagan por resultados: cuantas más personas lleves, más ganas. Otras te contratan con sueldo, y entonces hay un mínimo por convenio. Antes de empezar, negocia con la sala qué cuenta como "tu lista": solo entrada directa, o también mesas que reserves. Pon todo por escrito.' },
-  { titulo: 'Empieza por salas donde ya conoces gente', desc: 'Tu primer contrato será más fácil de conseguir en una sala donde ya tienes relación con el equipo o donde ya eres cliente habitual. La confianza previa facilita la conversación y te da margen para demostrar resultados sin presión excesiva.' },
-  { titulo: 'Construye tu base de seguidores en Instagram', desc: 'Instagram es la herramienta principal del RRPP moderno. Un perfil activo, con stories de los eventos, acceso de tu lista y ambiente de noche te permite captar nuevos clientes pasivamente. Los seguidores locales son oro: los de otra ciudad no te sirven de nada.' },
-  { titulo: 'Gestiona tu lista con profesionalidad', desc: 'Usa Google Sheets, Notion o una app específica para llevar el control de quién confirma, quién entra y quién queda pendiente. Las salas valoran a los RRPP que llegan con la lista hecha, sin improvisación en puerta. La gestión limpia = más confianza = mejores condiciones.' },
-  { titulo: 'Trabaja con varias salas a la vez', desc: 'Los RRPP senior trabajan con 3-4 salas distintas en noches diferentes (viernes una, sábado otra, domingos en verano otra). Esto multiplica tus ingresos y diversifica tu riesgo. Si una sala baja el nivel o cierra, sigues con las otras.' },
-  { titulo: 'Regístrate en plataformas para conseguir contratos', desc: 'XPEAK conecta RRPP y promotores con salas y clubes que buscan gente para sus eventos. Tu perfil muestra tu red, ciudad de trabajo y resultados previos. Los dueños de sala buscan activamente RRPP confiables: estar visible es el primer paso.' },
-];
+const path = '/blog/como-trabajar-de-rrpp-discoteca';
+const C = '#7E22CE';
 
 export default function BlogRRPPDiscoteca() {
   return (
-    <>
-      <Helmet>
-        <title>Cómo trabajar de RRPP en discoteca en España 2027 | XPEAK</title>
-        <meta name="description" content="Qué hace un relaciones públicas de discoteca, cuánto cobra según el convenio de 2026, qué pactar si vas a comisión y cómo conseguir tu primera sala." />
-        <link rel="canonical" href="https://xpeak.es/blog/como-trabajar-de-rrpp-discoteca" />
-        <meta property="og:title" content="Cómo trabajar de RRPP en discoteca en España 2027 | XPEAK" />
-        <meta property="og:description" content="Qué hace un relaciones públicas de discoteca, cuánto cobra según el convenio de 2026, qué pactar si vas a comisión y cómo conseguir tu primera sala." />
-        <meta property="og:url" content="https://xpeak.es/blog/como-trabajar-de-rrpp-discoteca" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('promotor-3', 'Amigos en la barra de un bar')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Para RRPP · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo trabajar de RRPP en discoteca en España: guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El trabajo de relaciones públicas en discotecas es uno de los más flexibles del sector: sin horario de oficina, a menudo cobras por resultados y puedes trabajar con varias salas a la vez. Lo que necesitas no es un título: es red de contactos, capacidad de gestión y saber estructurar tu negocio desde el principio.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Qué es un RRPP de discoteca</h2>
-              <p className="text-sm leading-relaxed" style={{ color: '#222' }}>Un RRPP de discoteca (relaciones públicas) es la persona que lleva gente a una sala. Capta a sus propios clientes por Instagram, WhatsApp o contactos personales, los apunta en una lista y gestiona su entrada y sus reservas de mesa. Puede cobrar un sueldo, una comisión por cada persona que entra o una parte de lo que consumen, según lo que pacte con la sala.</p>
-            </section>
-            <FotoGrande foto={foto('sala-3', 'Una copa con hielo en la barra')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Cuánto cobra un RRPP de discoteca</h2>
-              <SueldosConvenio puestos={['rrpp', 'calle', 'jefeSala']} color="#047857" />
-              <h3 className="text-base font-black mt-6 mb-2">¿Y si voy a comisión?</h3>
-              <p className="text-sm leading-relaxed" style={{ color: '#222' }}>No hay ninguna tabla oficial de comisiones, así que desconfía de las cifras redondas que leas por ahí. Lo que sí puedes hacer es la cuenta: multiplica lo que te ofrecen por persona por la gente que entra de verdad por tu lista y compáralo con los {CONVENIO.rrpp.dia} brutos de una noche contratada. Si te quedas muy por debajo, pide un fijo más comisión.</p>
-              <ul className="list-disc pl-5 mt-3 space-y-1 text-sm leading-relaxed" style={{ color: '#222' }}>
-                <li>Qué cuenta como tuyo: solo las entradas o también las mesas.</li>
-                <li>Cómo se cuenta: nombre en lista, código o QR.</li>
-                <li>Hasta qué hora vale tu lista.</li>
-                <li>Qué día cobras y cómo.</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Cómo empezar: 6 pasos</h2>
-              <div className="space-y-4">
-                {PASOS.map((p, i) => (
-                  <div key={p.titulo} className="flex gap-4 p-5 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.05)' }}>
-                    <span className="text-xl font-black shrink-0 w-6 text-center leading-none mt-0.5" style={{ color: 'rgba(5,150,105,0.35)' }}>{i + 1}</span>
-                    <div>
-                      <p className="text-sm font-black mb-1.5">{p.titulo}</p>
-                      <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{p.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
-                  { href: '/blog/promotores-de-eventos-que-hacen', cat: 'Staff', title: 'Promotores de eventos: qué hacen y cuánto cobran' },
-                  { href: '/blog/como-ser-promotor-eventos', cat: 'Para Promotores', title: 'Cómo ser promotor de eventos 2027' },
-                  { href: '/blog/staff-de-discoteca-funciones-y-salario', cat: 'Staff', title: 'Staff de discoteca: funciones y salarios 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(5,150,105,0.1)', color: '#059669', border: '1px solid rgba(5,150,105,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Quieres trabajar de RRPP en eventos?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Crea tu perfil en XPEAK. Salas, clubs y promotoras en tu ciudad ven tu red de contactos y te contratan directamente para sus eventos.</p>
-              <a href="/auth?role=staff&mode=register" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Crear mi perfil de RRPP →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/como-trabajar-de-rrpp-discoteca' tag='Staff' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Qué es un RRPP de discoteca y cómo trabajar de ello (2027)" h1="Qué es un RRPP de discoteca, cuánto cobra y cómo empezar en 2027"
+      metaDesc="Un RRPP de discoteca es quien lleva gente a la sala y la cuida para que vuelva. Qué hace en una noche, cuánto cobra según el convenio de 2026 y cómo conseguir la primera sala."
+      entradilla="Desde fuera parece salir de fiesta gratis. Por dentro son cuarenta mensajes sin contestar y un amigo en chándal en la puerta."
+      publicada="2026-06-02" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="Staff"
+      migas={[{ nombre: 'Trabajar en la noche', href: '/blog/staff-de-discoteca-funciones-y-salario' }, { nombre: 'RRPP' }]}
+      foto={foto('rrpp-1', 'Un chico escribe en el móvil de noche, junto a un letrero rojo', '50% 45%')} color={C}
+      pieza={<TuListaDeEstaNoche articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Tu lista de esta noche' }, { id: 'que-es', label: 'Qué es un RRPP' }, { id: 'cobra', label: 'Cuánto cobra' }, { id: 'semana', label: 'La semana de un RRPP' }]}
+      pregunta="¿Llevas gente o tienes la sala?"
+      caminos={[
+        { id: 'rrpp', titulo: 'Quiero ser RRPP', Icon: Smartphone, color: C, indice: [{ id: 'empezar', label: 'Cómo empezar' }], contenido: <>
+          <H2 id="empezar">Cómo empezar sin experiencia</H2>
+          <Lista color={C} filas={[
+            { que: 'Empieza donde vas', como: 'La sala en la que ya te saludan en la puerta. Pide hablar con el encargado un jueves por la tarde, nunca un sábado a la una.' },
+            { que: 'Pide una prueba', como: 'Dos sábados con tu nombre en la lista. Sin sueldo de estrella, pero con la cuenta clara de quién entró por ti.' },
+            { que: 'Apunta', como: 'Fecha, cuántos dijeron que sí y cuántos entraron. A las cuatro semanas tienes algo mejor que un currículum.' },
+            { que: 'Escribe de uno en uno', como: 'Un mensaje a un grupo de doscientos no lo lee nadie. «Laura, el sábado vienen los de tu clase» sí.' },
+            { que: 'No te cases', como: 'Puedes llevar una sala los viernes y otra los sábados. Dilo en las dos: se acaban enterando.' },
+          ]} />
+          <P>Sobre los papeles: si la sala te contrata, te da de alta ella. Si vas por tu cuenta y de forma habitual, lo normal es ser autónomo y hacer factura. Consúltalo con un gestor antes de cobrar la primera.</P>
+          <Invitacion color={C} titulo="Pon tu ciudad y la gente que mueves" texto="Las salas buscan por zona. Con tres fechas y tres números ya destacas." boton="Crear mi perfil de RRPP" href="/auth?mode=register&role=promotor" />
+        </> },
+        { id: 'sala', titulo: 'Busco RRPP', Icon: Building2, color: '#9A3412', indice: [{ id: 'fichar', label: 'Cómo fichar a uno bueno' }], contenido: <>
+          <H2 id="fichar">Cómo fichar a uno bueno</H2>
+          <P>Escríbele un sábado a las diez de la noche preguntando por la lista, como si fueras un cliente. Si contesta en cinco minutos, con una hora y una condición, ya lo tienes.</P>
+          <Lista color="#9A3412" filas={[
+            { que: 'Dale información', como: 'Aforo, reservados y normas de ropa, antes de las seis. Un RRPP que no lo sabe promete cosas que luego niegas tú en la puerta.' },
+            { que: 'Cuenta con él', como: 'Un código o un nombre por persona. Y al cerrar, el número delante de los dos.' },
+            { que: 'Que las mesas cuenten', como: 'Si solo le pagas entradas, las mesas se las lleva a otra sala.' },
+          ]} />
+          <Invitacion color="#9A3412" titulo="Busca RRPP en tu ciudad" boton="Ver promotores y RRPP" href="/directorio/promotores" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Qué es un RRPP de discoteca?', a: 'Es la persona de relaciones públicas de la sala. Lleva gente, la apunta en su lista, organiza sus reservas y la cuida para que vuelva. RRPP es la abreviatura de relaciones públicas.' },
+        { q: '¿Cuánto cobra un RRPP de discoteca?', a: `${rrppConvenio}. Si va a comisión, cobra por cada persona que entra por su lista o una parte de lo que consumen. Eso se pacta con cada sala y no hay cifras oficiales.` },
+        { q: '¿Qué diferencia hay entre RRPP y promotor?', a: 'En la práctica se mezclan. El promotor sale a buscar gente nueva. El RRPP cuida a la que ya viene: reservas, mesas y clientes de siempre. En una sala pequeña es la misma persona.' },
+        { q: '¿Hace falta estudiar para ser RRPP de discoteca?', a: 'No. Existe la carrera de Publicidad y Relaciones Públicas, pero es otro oficio: gabinetes, marcas y prensa. En una discoteca miran cuánta gente entra por tu lista.' },
+        { q: '¿Un RRPP puede dejar entrar a un menor?', a: 'No. La edad la controla la puerta y la multa es para la sala. Meter a un menor «por esta vez» es la forma más rápida de quedarte sin trabajo.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/como-ser-promotor-eventos">cómo ser promotor de eventos</A> o con <A href="/blog/staff-de-discoteca-funciones-y-salario">quién es quién en una discoteca y cuánto cobra</A>.</>}
+    >
+      <H2 id="que-es">Qué es un RRPP de discoteca</H2>
+      <P>Un RRPP de discoteca es la persona de relaciones públicas de la sala: <S>lleva gente, la apunta en su lista y la cuida para que vuelva</S>. Las siglas son de «relaciones públicas», y van dobladas porque es plural, como en EE. UU.</P>
+      <P>No es el portero ni el DJ, y tampoco manda en la sala. Es el nombre que dices en la puerta para que te dejen pasar.</P>
+      <H2 id="cobra">Cuánto cobra un RRPP</H2>
+      <Cifra n={CONVENIO.rrpp.dia} color={C}>brutos por noche suelta. Es el mínimo si la sala te contrata, según el <A href={URL_CONVENIO}>convenio estatal de discotecas, tablas de 2026</A>.</Cifra>
+      <SueldosConvenio puestos={['rrpp', 'calle', 'jefeSala']} color={C} />
+      <div className="h-6" />
+      <P>Lo habitual, sin embargo, es ir a comisión: tanto por cabeza o una parte de lo que gasta tu gente. No hay tabla oficial, así que no te creas las cifras redondas de internet. Deja claras cuatro cosas:</P>
+      <Lista color={C} filas={[
+        { que: 'Qué es tuyo', como: 'Solo las entradas o también las mesas. Una mesa vale por muchas entradas.' },
+        { que: 'Quién cuenta', como: 'Nombre en la lista, código o QR. Y que tú puedas ver el total.' },
+        { que: 'Hasta qué hora', como: 'A la una y un minuto tu lista ya no vale. Que lo sepan ellos antes que tú.' },
+        { que: 'Qué día cobras', como: 'Esa noche o el lunes. Con fecha.' },
+      ]} />
+      <P>Para echar la cuenta de fijo o comisión tienes una noche de prueba en <A href="/blog/como-ser-promotor-eventos">cómo ser promotor</A>.</P>
+      <FotoGrande foto={foto('rrpp-3', 'Una persona escribe en el móvil en la calle, con las luces de la ciudad detrás', '60% 55%')} pie="La oficina." />
+      <H2 id="semana">La semana de un RRPP</H2>
+      <Lista color={C} filas={[
+        { que: 'Lunes', como: 'Dar las gracias a los que vinieron. Es el mensaje que casi nadie manda y el que más gente te trae.' },
+        { que: 'Miércoles', como: 'Saber qué hay el fin de semana: quién pincha, qué se celebra, qué está reservado.' },
+        { que: 'Jueves', como: 'Escribir. Cumpleaños primero, que vienen en grupo.' },
+        { que: 'Sábado, 20 h', como: 'Cerrar la lista y mandarla a la puerta con los apellidos bien puestos.' },
+        { que: 'Sábado, 1 h', como: 'Estar en la entrada, no en la pista. Es la hora en la que te necesitan.' },
+      ]} />
+    </GuiaRevista>
   );
 }

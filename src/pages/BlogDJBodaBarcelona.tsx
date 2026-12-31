@@ -1,145 +1,71 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
-import { foto } from '@/components/blog-guia/fotos';
-import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import LoQueHayDeCamino from '@/components/blog-guia/LoQueHayDeCamino';
 import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
+import { foto } from '@/components/blog-guia/fotos';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Barcelona: precio y cómo contratar en 2027', description: 'Cuánto cuesta un DJ para una boda en Barcelona. Precios reales, zonas de celebración (Maresme, Penedès, Costa) y cómo contratar el mejor DJ en Cataluña.', datePublished: '2026-05-28', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-barcelona' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('barcelona') } },
-  { '@type': 'Question', name: '¿Cuáles son las mejores zonas para casarse en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más populares para bodas en Barcelona son: el Maresme (fincas con vistas al mar), el Penedès y Garraf (fincas entre viñedos, muy fotogénicas), la Costa Daurada (Tarragona) y Barcelona capital (palacios, hoteles de lujo, rooftops).' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación reservar el DJ de una boda en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'Barcelona tiene temporada alta muy marcada en junio y septiembre. Para bodas en sábados de mayo, junio, septiembre u octubre, reserva con mínimo 10-12 meses de antelación. El Maresme se agota antes que ninguna otra zona. Para bodas en julio, agosto o entre semana, 6-8 meses suelen ser suficientes.' } },
-  { '@type': 'Question', name: '¿El DJ cobra desplazamiento en fincas fuera de Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del DJ y de la distancia: unos lo incluyen y otros lo cobran aparte. Di la dirección de la finca al pedir precio y pregunta si el desplazamiento va incluido.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Barcelona', item: 'https://xpeak.es/blog/dj-bodas-barcelona' }] };
-
-const ZONAS = [
-  { zona: 'Maresme', fincas: 'Calella, Mataró, Blanes, Arenys', nota: 'Vistas al mar, muy demandadas' },
-  { zona: 'Penedès / Garraf', fincas: 'Sitges, Vilafranca, El Vendrell', nota: 'Fincas entre viñedos' },
-  { zona: 'Costa Daurada', fincas: 'Tarragona, Salou, Cambrils', nota: 'Playa y resorts' },
-  { zona: 'Barcelona capital', fincas: 'Palacios, hoteles 5*, rooftops', nota: 'Las más exclusivas' },
-];
-
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Barcelona', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Barcelona. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Barcelona' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-barcelona' };
+const path = '/blog/dj-bodas-barcelona';
+const C = '#075985';
+const HORARIOS = 'https://www.viladecans.cat/sites/default/files/requisits_i_horaris_2026.pdf';
 
 export default function BlogDJBodaBarcelona() {
   return (
-    <>
-      <Helmet>
-        <title>DJ para bodas en Barcelona: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una boda en Barcelona. Precios reales, zonas de celebración (Maresme, Penedès, Costa) y cómo contratar el mejor DJ en Cataluña." />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-bodas-barcelona" />
-        <meta property="og:title" content="DJ para bodas en Barcelona: precio 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precios reales de DJs de boda en Barcelona. Zonas, Maresme, Penedès y cómo elegir el perfil correcto." />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-bodas-barcelona" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('barcelona')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Barcelona · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Barcelona: precio y cómo contratar en 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Barcelona es el segundo mercado de bodas más grande de España. El Maresme, el Penedès y los rooftops de la ciudad mueven miles de bodas cada año: te contamos cuánto cuesta un DJ y cómo encontrar el correcto.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cuesta un DJ para una boda en Barcelona?"
-              answer={respuestaPrecioBoda('barcelona')}
-            />
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Barcelona (2027)</h2>
-              <PreciosBodaCiudad ciudad="barcelona" />
-            </section>
-            <FotoGrande foto={foto('boda-2', 'Dos novios bromean el día de su boda')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Zonas de boda en Barcelona y el DJ</h2>
-              <div className="space-y-3">
-                {ZONAS.map((z, i) => (
-                  <div key={z.zona} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <div className="flex items-start justify-between mb-1">
-                      <p className="text-xs font-bold">{z.zona}</p>
-                      <span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00' }}>{z.nota}</span>
-                    </div>
-                    <p className="text-xs" style={{ color: '#3d3d4e' }}>{z.fincas}</p>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Consulta siempre el suplemento de desplazamiento si la finca está a más de 40 km de Barcelona ciudad.</p>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-3">Qué diferencia a un DJ de bodas en Barcelona</h2>
-              <p className="text-base leading-relaxed mb-3" style={{ color: '#222' }}>
-                El mercado de bodas en Barcelona es exigente y cosmopolita. Muchas fincas del Maresme y Garraf tienen limitaciones de horario nocturno y restricciones de decibelios marcadas por los ayuntamientos costeros. Un DJ con experiencia en la zona conoce estos límites y trabaja con equipos capaces de sonar bien a menor volumen sin perder impacto.
-              </p>
-              <p className="text-base leading-relaxed" style={{ color: '#222' }}>
-                Otro factor diferencial en Barcelona es la presencia de invitados internacionales en bodas de expats o turistas residentes. Los DJs con repertorio bilingüe y experiencia en mezclar géneros (comercial español, pop internacional, tech house suave) son muy cotizados. Para fincas de más de 150 invitados en el Penedès, el sistema de audio exterior es clave: muchos DJs trabajan con riders específicos para exteriores.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/dj-bodas-madrid', cat: 'SEO Local', title: 'DJ para bodas en Madrid: precio 2027' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                  { href: '/blog/musica-para-bodas-guia', cat: 'Bodas', title: 'Música para bodas: DJ, banda o playlist 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Barcelona?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs especializados en bodas en Barcelona, Maresme, Penedès y toda Cataluña. Perfiles verificados, portfolios reales y contrato digital opcional.</p>
-              <a href="/contratar-dj/barcelona" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en Barcelona →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-barcelona' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Barcelona y el Maresme: precio 2027" h1="DJ para bodas en Barcelona, el Maresme y el Penedès: precio y qué mirar en cada sitio"
+      metaDesc="Cuánto cuesta un DJ de boda en Barcelona en 2027, cuánto es normal pagar por el desplazamiento al Maresme, el Penedès o Sitges y hasta qué hora puede sonar la música."
+      entradilla="Te casas «en Barcelona», pero la finca está a cincuenta kilómetros. El DJ lo sabe y tú deberías saber cuánto cuesta ese viaje."
+      publicada="2026-05-28" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Barcelona' }]}
+      foto={foto('bcnboda-1', 'Olas en una playa del Maresme', '50% 45%')} color={C}
+      pieza={<LoQueHayDeCamino articulo={path} />}
+      indice={[{ id: 'pieza', label: 'De camino a la boda' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'hora', label: 'Hasta qué hora suena' }, { id: 'pista', label: 'Una pista, tres idiomas' }, { id: 'maresme', label: 'Bodas y comuniones en el Maresme' }]}
+      pregunta="¿Te casas o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'cerrar', label: 'Lo que hay que cerrar' }], contenido: <>
+          <H2 id="cerrar">Lo que hay que cerrar</H2>
+          <Lista color={C} filas={[
+            { que: 'El viaje', como: 'Que el precio ponga «desplazamiento incluido» o la cifra. Peajes también.' },
+            { que: 'La visita', como: 'Si no ha estado en la finca, un vídeo andando por ella con los enchufes y la puerta de carga. Un minuto basta.' },
+            { que: 'El limitador', como: 'Muchos sitios tienen un aparato que corta la música si te pasas. Pregunta a cuántos decibelios está puesto y pásaselo al DJ.' },
+            { que: 'La hora extra', como: 'Cuánto vale y quién la autoriza, porque la finca también tiene que querer.' },
+          ]} />
+          <Invitacion color={C} titulo="Pon la fecha y el pueblo" texto="Te contestan los DJs que van hasta allí, con el viaje contado." boton="Ver DJs en Barcelona" href="/contratar-dj/barcelona" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#9A3412', indice: [{ id: 'cobrar', label: 'Cómo cobrar el viaje' }], contenido: <>
+          <H2 id="cobrar">Cómo cobrar el viaje</H2>
+          <P>Dilo antes de que lo pregunten. «Hasta 30 kilómetros, incluido; a partir de ahí, tanto por kilómetro» se entiende a la primera. Lo que molesta no es pagarlo, es encontrárselo en la factura.</P>
+          <P>Cuenta también tu tiempo: a Vilafranca y vuelta es más de hora y media de carretera, y la vuelta la haces a las cuatro de la mañana.</P>
+          <Invitacion color="#9A3412" titulo="Enseña hasta dónde llegas" texto="Pon tu zona, tu tarifa y tus sesiones, y te escribirán bodas que te cuadran." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Barcelona?', a: respuestaPrecioBoda('barcelona') },
+        { q: '¿Cobran desplazamiento por ir al Maresme o al Penedès?', a: 'Unos lo incluyen y otros no. Calella y Vilafranca están a unos 54 kilómetros de Barcelona. En la parte de arriba del artículo está lo que cuesta ese viaje en coche, para comparar con lo que te pidan.' },
+        { q: '¿Hasta qué hora puede haber música en una boda en Cataluña?', a: 'Depende de la licencia del sitio. Un restaurante cierra a las 2:30 entre semana y a las 3:00 los viernes, sábados y vísperas de festivo. Otros locales tienen otro horario, y el ayuntamiento puede recortarlo. Pídeselo a la finca por escrito.' },
+        { q: '¿Hay DJs para una comunión en el Maresme?', a: 'Sí, y es más fácil que para una boda: es de día, son menos horas y muchas veces el restaurante ya tiene sonido. Di que hay niños para que traiga juegos y micro.' },
+        { q: '¿Con cuánta antelación se reserva?', a: 'En cuanto tengáis fecha y finca. Un DJ solo puede estar en una boda a la vez, y los sábados de junio y septiembre son los primeros que se van.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/10-errores-contratar-dj-boda">los diez errores al contratar DJ</A> o con <A href="/blog/dj-para-comunion-precio">el DJ para una comunión</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Barcelona</H2>
+      <PreciosBodaCiudad ciudad="barcelona" grande>
+        <P>La horquilla es ancha porque en Barcelona conviven el DJ de bodas de toda la vida y el que pincha en clubes. <S>Caro no quiere decir mejor para tu boda</S>: pide que te enseñe una, no una sesión de sala.</P>
+      </PreciosBodaCiudad>
+      <H2 id="hora">Hasta qué hora suena</H2>
+      <P>Esto se pregunta tarde y es lo que más duele. En Cataluña cada tipo de local tiene su hora de cierre. Si la boda es en un restaurante, son las 2:30 entre semana y las 3:00 los viernes, los sábados y las vísperas de festivo, según la <A href={HORARIOS}>Orden INT/358/2011, que resume el Ayuntamiento de Viladecans</A>.</P>
+      <P>Una finca puede tener otra licencia y otro horario. Y en la terraza manda la ordenanza del pueblo, que casi siempre corta antes. Lo que se suele hacer es bailar fuera hasta esa hora y seguir dentro.</P>
+      <FotoGrande foto={foto('bcnboda-2', 'Filas de viñas en Castellví de la Marca, en el Penedès', '50% 60%')} pie="Castellví de la Marca, en el Penedès. Vecinos, pocos. Enchufes, también." />
+      <H2 id="pista">Una pista, tres idiomas</H2>
+      <P>En las bodas de aquí se mezclan la familia de Vic, los amigos de Madrid y media mesa que vino de fuera a trabajar y se quedó. El DJ que solo lleva éxitos en castellano pierde a un tercio.</P>
+      <Lista color={C} filas={[
+        { que: 'Para abrir', como: 'Rumba catalana. La baila todo el mundo, sepa o no, y no hace falta explicarla.' },
+        { que: 'Para juntar', como: 'Clásicos que se saben los de aquí y los de fuera. Es donde se decide si la noche va a funcionar.' },
+        { que: 'Para acabar', como: 'Lo vuestro. Los padres ya se han ido en el autobús de las dos.' },
+      ]} />
+      <H2 id="maresme">Bodas y comuniones en el Maresme</H2>
+      <P>De Montgat a Malgrat hay restaurantes con jardín, masías y chiringuitos. Para una comunión, lo más cómodo es el restaurante: hay techo, hay luz y a veces hay altavoces, y el DJ solo trae la mesa y el micro.</P>
+      <P>En la playa es distinto. Montar un altavoz en la arena necesita permiso del ayuntamiento, y se pide con meses. Si os hace ilusión el mar, buscad una terraza de cara a él y ahorraos el papeleo.</P>
+    </GuiaRevista>
   );
 }
