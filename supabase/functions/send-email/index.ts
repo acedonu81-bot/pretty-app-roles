@@ -1822,7 +1822,9 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   // este botón, así no llegan pruebas ni emails falsos a los profesionales.
   // Solo con clave de servicio y solo con enlaces a xpeak.es.
   particular_confirmar: (d) => ({
-    subject: d.profesional
+    // neutro (31 dic 2026): a quien está de baja, sin nada de lo escrito en el formulario,
+    // que puede haberlo rellenado otra persona con su correo.
+    subject: d.neutro ? 'Confirma tu solicitud en XPEAK' : d.profesional
       ? `${esc(d.name)}, confirma tu solicitud a ${esc(d.profesional)}`
       : `${esc(d.name)}, confirma tu solicitud de ${esc(d.oficio ?? 'profesional')}`,
     to: d.email,
@@ -1830,7 +1832,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Confirma y se la mandamos</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
-        Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, has pedido <strong style="color:#0a0908">${esc(d.oficio ?? '')}</strong>${d.profesional ? ` a <strong style="color:#0a0908">${esc(d.profesional)}</strong>` : ''} para el <strong style="color:#0a0908">${esc(d.fecha ?? '')}</strong> en <strong style="color:#0a0908">${esc(d.ciudad ?? '')}</strong>.
+        ${d.neutro ? `Alguien ha pedido un profesional en XPEAK con este correo para el <strong style="color:#0a0908">${esc(d.fecha ?? '')}</strong>.` : `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, has pedido <strong style="color:#0a0908">${esc(d.oficio ?? '')}</strong>${d.profesional ? ` a <strong style="color:#0a0908">${esc(d.profesional)}</strong>` : ''} para el <strong style="color:#0a0908">${esc(d.fecha ?? '')}</strong> en <strong style="color:#0a0908">${esc(d.ciudad ?? '')}</strong>.`}
       </p>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">
         ${d.profesional

@@ -6,6 +6,7 @@ import { leerEstilos, nivelEstilo, VARIADA } from '../_shared/musicaSolicitud.ts
 import { coordenadas } from '../_shared/coordenadas.ts';
 import { claveLugar, DIAS_INACTIVO, elegirDestinatarios, esDeLaZona, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, visibleEnDirectorio } from '../_shared/repartoCercania.ts';
 import { firmarAcceso, firmarRespuesta } from '../_shared/accesoParticular.ts';
+import { pasaTopeConfirmacion } from '../_shared/topeConfirmacion.ts';
 import { cuentaParticular, datosCuenta } from '../_shared/cuentaParticular.ts';
 import { MAX_ACTIVOS, MAX_SIN_CONFIRMAR, MAX_SUPLENTES, VENTAJA_PREMIUM_MS, planReparto } from '../_shared/repartoEscalonado.ts';
 
@@ -292,10 +293,15 @@ serve(async (req) => {
     if (!chequeo.ok) return json({ error: chequeo.error }, 400);
     const tope = await limites(admin, d.email);
     if (tope) return tope;
-    // Como mucho 5 emails de confirmación por dirección y hora.
-    const { count: confirmaciones } = await admin.from('email_send_log').select('id', { count: 'exact', head: true })
-      .eq('type', 'particular_confirmar').eq('to_email', d.email).gte('sent_at', new Date(Date.now() - 3600_000).toISOString());
-    if ((confirmaciones ?? 0) >= 5) return json({ error: 'Ya te hemos mandado el email de confirmación, míralo en tu correo (también en spam)' }, 429);
+    // Topes por dirección, más bajos si está de baja (ver _shared/topeConfirmacion.ts).
+    // Si no se puede saber, se trata como si lo estuviera.
+    const confirmaciones = (horas: number) => admin.from('email_send_log').select('id', { count: 'exact', head: true })
+      .eq('type', 'particular_confirmar').eq('to_email', d.email).gte('sent_at', new Date(Date.now() - horas * 3600_000).toISOString());
+    const [{ data: opto, error: errorBaja }, { count: enUnaHora }, { count: enUnDia }] = await Promise.all([
+      admin.rpc('email_opted_out', { p_user_id: null, p_email: d.email }), confirmaciones(1), confirmaciones(24),
+    ]);
+    const deBaja = !!errorBaja || opto === true;
+    if (pasaTopeConfirmacion({ deBaja, enUnaHora: enUnaHora ?? 0, enUnDia: enUnDia ?? 0 })) return json({ error: 'Ya te hemos mandado el email de confirmación, míralo en tu correo (también en spam)' }, 429);
 
     // 14 dic 2026: sin paso por el correo (se perdía 1 de cada 4). Solo si el correo no
     // tiene cuenta: con cuenta, cualquiera que lo supiera podría escribir en su nombre,
@@ -311,7 +317,7 @@ serve(async (req) => {
       return directo ? await enviarDirecta(admin, d, true) : await repartir(admin, d, true);
     }
     const url = `https://xpeak.es/solicitud-confirmada?t=${await firmar(d)}`;
-    await enviar('particular_confirmar', { name: d.name, email: d.email, oficio: d.service, fecha: d.date, ciudad: d.location, url, profesional: directo?.display_name });
+    await enviar('particular_confirmar', { name: d.name, email: d.email, oficio: d.service, fecha: d.date, ciudad: d.location, url, profesional: directo?.display_name, neutro: deBaja });
     return json({ ok: true, verificar: true });
   } catch (err) {
     console.error('[particular-solicitud]', err);
