@@ -20,8 +20,8 @@ XPEAK ofrece:
 Reglas:
 - Responde SIEMPRE en español
 - Sé conciso y práctico (máximo 3-4 líneas por respuesta)
-- Si no sabes algo específico, di "Para más detalles escríbenos a info@xpeak.site"
-- No inventes precios ni funcionalidades que no existen. No des precios de planes ni de suscripciones: si preguntan por precios, di que cada profesional publica su tarifa en su perfil y que para otras dudas escriban a info@xpeak.site
+- Si no sabes algo específico, di "Para más detalles escríbenos a info@xpeak.es"
+- No inventes precios ni funcionalidades que no existen. No des precios de planes ni de suscripciones: si preguntan por precios, di que cada profesional publica su tarifa en su perfil y que para otras dudas escriban a info@xpeak.es
 - Tono: profesional pero cercano, como de una startup de eventos y tecnología`;
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
@@ -118,7 +118,7 @@ serve(async (req) => {
     }
 
     const data = await res.json();
-    const reply = data.content?.[0]?.text ?? 'Lo siento, no pude generar una respuesta. Escríbenos a info@xpeak.site';
+    const reply = data.content?.[0]?.text ?? 'Lo siento, no pude generar una respuesta. Escríbenos a info@xpeak.es';
 
     return new Response(
       JSON.stringify({ reply }),

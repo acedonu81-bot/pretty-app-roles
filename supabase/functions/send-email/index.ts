@@ -22,7 +22,10 @@ async function signEmail(email: string): Promise<string> {
   return btoa(String.fromCharCode(...new Uint8Array(sig))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
 }
 
+// Buzón donde XPEAK recibe sus avisos internos. No es la dirección que ve el cliente.
 const ADMIN = 'info@xpeak.site';
+// La que ve el cliente y a la que responde (31 dic 2026): el mismo dominio que la web.
+const CONTACTO = 'info@xpeak.es';
 // Lead general de particular que pide que lo organice XPEAK (lo crea particular-solicitud).
 const ORGANIZA_NOMBRE = 'Solicitud particular: Que lo organice XPEAK';
 
@@ -139,7 +142,7 @@ ${preview ? preheader(preview) : ''}
     ${content}
   </div>
   <div style="padding:20px 32px 28px;text-align:center;border-top:1px solid rgba(10,9,8,0.06)">
-    <p style="color:#6B7280;font-size:12px;line-height:1.5;margin:0 0 6px">XPEAK · <a href="mailto:info@xpeak.site" style="color:#6B7280">info@xpeak.site</a> · <a href="https://xpeak.es" style="color:#6B7280">xpeak.es</a></p>
+    <p style="color:#6B7280;font-size:12px;line-height:1.5;margin:0 0 6px">XPEAK · <a href="mailto:info@xpeak.es" style="color:#6B7280">info@xpeak.es</a> · <a href="https://xpeak.es" style="color:#6B7280">xpeak.es</a></p>
     <p style="color:#4B5563;font-size:14px;line-height:1.5;margin:0 0 12px">En XPEAK no queremos ataduras: salir tiene que ser tan fácil como entrar.</p>
     <a href="${UNSUB_PLACEHOLDER}" style="display:inline-block;background:#ffffff;color:#0a0908;border:1.5px solid #0a0908;border-radius:8px;padding:9px 18px;font-size:14px;font-weight:700;text-decoration:none">Darme de baja de estos emails</a>
   </div>
@@ -173,7 +176,7 @@ const mensajeAParticular = (d: Record<string, any>) => {
     return {
       subject: `${esc(d.sender_name)} ha confirmado tu fiesta`,
       to: d.email,
-      replyTo: 'info@xpeak.site',
+      replyTo: 'info@xpeak.es',
       html: base(`
         <div style="text-align:center">
           ${foto}
@@ -187,7 +190,7 @@ const mensajeAParticular = (d: Record<string, any>) => {
   return {
     subject: `${esc(d.sender_name)} ha contestado a tu solicitud`,
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <div style="text-align:center">
         ${foto}
@@ -420,16 +423,16 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
 
   // 30 nov 2026: al profesional que contestó una solicitud y pasó su teléfono,
   // si el cliente llegó a contactarle (la conversación sigue fuera de XPEAK y
-  // no la vemos). Botones mailto a info@xpeak.site: sin página nueva y sin que
+  // no la vemos). Botones mailto a info@xpeak.es: sin página nueva y sin que
   // los antivirus del correo "pulsen" la respuesta. Solo con clave de servicio.
   seguimiento_contacto: (d) => {
-    const asunto = (r: string) => `mailto:info@xpeak.site?subject=${encodeURIComponent(`${r} · ${d.evento ?? 'solicitud'} (${d.name ?? ''})`)}`;
+    const asunto = (r: string) => `mailto:info@xpeak.es?subject=${encodeURIComponent(`${r} · ${d.evento ?? 'solicitud'} (${d.name ?? ''})`)}`;
     const boton = (texto: string, url: string, oscuro: boolean) =>
       `<a href="${url}" style="display:inline-block;margin:0 6px 10px;padding:12px 26px;border-radius:10px;font-size:15px;font-weight:800;text-decoration:none;${oscuro ? 'background:#0a0908;color:#FFFDF7' : 'background:#ffffff;color:#0a0908;border:1.5px solid #0a0908'}">${texto}</a>`;
     return {
       subject: `${esc(d.name)}, una pregunta rápida sobre ${esc(d.evento ?? 'la solicitud')}`,
       to: d.email,
-      replyTo: 'info@xpeak.site',
+      replyTo: 'info@xpeak.es',
       html: base(`
         <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Hola, ${esc(d.name)}</h2>
         <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
@@ -455,7 +458,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     return {
       subject: `${esc(d.name)}, completa tu ficha para recibir solicitudes de clientes`,
       to: d.email,
-      replyTo: 'info@xpeak.site',
+      replyTo: 'info@xpeak.es',
       html: base(`
         <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Hola, ${esc(d.name)}</h2>
         <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
@@ -585,7 +588,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   solicitud_sin_foto: (d) => ({
     subject: `${esc(d.name)}, te ha llegado una solicitud${d.tipo ? ` de ${esc(d.tipo)}` : ''} en XPEAK`,
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Te ha llegado una solicitud</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
@@ -606,7 +609,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   registro_google_reintento: (d) => ({
     subject: `${esc(d.name)}, tu registro en XPEAK no se llegó a completar`,
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu registro no se completó</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
@@ -736,7 +739,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         </div>
         ${btn('Ver mi solicitud →', 'https://xpeak.es/dashboard?view=flashbooking')}
         <p style="color:#6B7280;font-size:12px;margin-top:20px;text-align:center">
-          Si tienes dudas, escríbenos a <a href="mailto:info@xpeak.site" style="color:#D4AF37">info@xpeak.site</a>
+          Si tienes dudas, escríbenos a <a href="mailto:info@xpeak.es" style="color:#D4AF37">info@xpeak.es</a>
         </p>`, `Tu solicitud de ${que} está publicada`),
     };
   },
@@ -1291,7 +1294,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       ${d.cancelar_t ? `<p style="color:#6B7280;font-size:12px;line-height:1.6;text-align:center;margin:18px 0 0">¿Han cambiado los planes? Avísanos y los profesionales no te esperan.</p>
       <p style="text-align:center;margin:18px 0 6px"><a href="${esc(`https://xpeak.es/responder?r=resuelto&t=${encodeURIComponent(String(d.cancelar_t))}`)}" style="display:inline-block;border:1px solid #d1d5db;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700;color:#4b5563;text-decoration:none">Cancelar mi solicitud</a></p>` : ''}
       <p style="color:#6B7280;font-size:12px;margin-top:20px;text-align:center">
-        Si tienes dudas, escríbenos a <a href="mailto:info@xpeak.site" style="color:#D4AF37">info@xpeak.site</a>
+        Si tienes dudas, escríbenos a <a href="mailto:info@xpeak.es" style="color:#D4AF37">info@xpeak.es</a>
       </p>`),
   }),
 
@@ -1476,7 +1479,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         Completa tu bio, sube tu audio y activa tu disponibilidad para empezar a recibir contactos.
       </p>
       ${btn('Ir a mi perfil →', 'https://xpeak.es/dashboard')}
-      <p style="color:#6B7280;font-size:12px;text-align:center">¿Dudas? Escríbenos a <a href="mailto:info@xpeak.site" style="color:#D4AF37">info@xpeak.site</a></p>`),
+      <p style="color:#6B7280;font-size:12px;text-align:center">¿Dudas? Escríbenos a <a href="mailto:info@xpeak.es" style="color:#D4AF37">info@xpeak.es</a></p>`),
   }),
 
   // 10. Validación rookie
@@ -1492,7 +1495,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         Completa tu perfil y sube contenido de calidad. Cuando tengas suficiente historial podrás solicitar la validación como Profesional.
       </p>
       ${btn('Completar mi perfil →', 'https://xpeak.es/dashboard')}
-      <p style="color:#6B7280;font-size:12px;text-align:center">¿Dudas? Escríbenos a <a href="mailto:info@xpeak.site" style="color:#D4AF37">info@xpeak.site</a></p>`),
+      <p style="color:#6B7280;font-size:12px;text-align:center">¿Dudas? Escríbenos a <a href="mailto:info@xpeak.es" style="color:#D4AF37">info@xpeak.es</a></p>`),
   }),
 
   // 11. Validación rechazada
@@ -1509,7 +1512,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         Puedes completar tu perfil con más información (audio, bio, zona) y volver a solicitar validación cuando esté listo.
       </p>
       ${btn('Mejorar mi perfil →', 'https://xpeak.es/dashboard')}
-      <p style="color:#6B7280;font-size:12px;text-align:center">¿Tienes preguntas? Escríbenos a <a href="mailto:info@xpeak.site" style="color:#D4AF37">info@xpeak.site</a></p>`),
+      <p style="color:#6B7280;font-size:12px;text-align:center">¿Tienes preguntas? Escríbenos a <a href="mailto:info@xpeak.es" style="color:#D4AF37">info@xpeak.es</a></p>`),
   }),
 
   // 11b. Foto de portada retirada por política de contacto (16 sep 2026):
@@ -1544,7 +1547,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         </tr>
       </table>
       ${btn('Subir nueva foto →', 'https://xpeak.es/dashboard?view=settings')}
-      <p style="color:#6B7280;font-size:12px;text-align:center">¿Dudas? Escríbenos a <a href="mailto:info@xpeak.site" style="color:#D4AF37">info@xpeak.site</a></p>`),
+      <p style="color:#6B7280;font-size:12px;text-align:center">¿Dudas? Escríbenos a <a href="mailto:info@xpeak.es" style="color:#D4AF37">info@xpeak.es</a></p>`),
   }),
 
   // 11c. Datos de contacto difuminados en las fotos (12 oct 2026, Dj eloy):
@@ -1578,7 +1581,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         </ul>
       </div>
       ${btn('Completar mi bio →', 'https://xpeak.es/dashboard?view=settings')}`}
-      <p style="color:#6B7280;font-size:12px;text-align:center">¿Dudas? Escríbenos a <a href="mailto:info@xpeak.site" style="color:#D4AF37">info@xpeak.site</a></p>`),
+      <p style="color:#6B7280;font-size:12px;text-align:center">¿Dudas? Escríbenos a <a href="mailto:info@xpeak.es" style="color:#D4AF37">info@xpeak.es</a></p>`),
   }),
 
   // Aviso al admin del filtro de contacto en imágenes (scan-image-contact, 15 oct
@@ -1607,7 +1610,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   organizador_es_dj: (d) => ({
     subject: `${esc(d.name)}, ¿te damos de alta como DJ en XPEAK?`,
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">¿Organizador o DJ?</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 6px">
@@ -1631,7 +1634,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     return {
       subject: `${esc(d.name)}, ¿abrís en Nochevieja o en las fiestas de Navidad?`,
       to: d.email,
-      replyTo: 'info@xpeak.site',
+      replyTo: 'info@xpeak.es',
       html: base(`
       ${p(`Hola, equipo de <strong style="color:#0a0908">${esc(d.name)}</strong>:`)}
       ${p('Si este año vais a montar algo en Navidad (Nochevieja, Reyes, una noche especial o las cenas de empresa que os pidan), un DJ cambia el ambiente y la caja de la noche.')}
@@ -1661,7 +1664,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     return {
       subject: `${esc(d.name)}, tu cuenta de XPEAK está lista`,
       to: d.email,
-      replyTo: 'info@xpeak.site',
+      replyTo: 'info@xpeak.es',
       html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu cuenta está lista</h2>
       <p style="color:#4b5563;font-size:16px;line-height:1.6;margin:0 0 18px">
@@ -1684,7 +1687,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   captacion_limpieza: (d) => ({
     subject: 'Información de XPEAK para vuestra empresa de limpieza',
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Información de XPEAK</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">Hola,</p>
@@ -1706,7 +1709,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   captacion_catering: (d) => ({
     subject: 'Información de XPEAK para vuestro catering',
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Información de XPEAK</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">Hola,</p>
@@ -1733,7 +1736,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     return {
       subject: `${esc(d.name)}, buscan catering para una boda en Casares`,
       to: d.email,
-      replyTo: 'info@xpeak.site',
+      replyTo: 'info@xpeak.es',
       html: base(`
       ${p(`Hola, equipo de <strong style="color:#0a0908">${esc(d.name)}</strong>:`)}
       ${p('Os escribimos desde XPEAK, la plataforma donde particulares, organizadores y locales encuentran profesionales para sus eventos en España.')}
@@ -1762,7 +1765,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     return {
       subject: `${esc(d.name)}, hasta el 2 de noviembre para entrar en el Concurso DJ XPEAK Madrid`,
       to: d.email,
-      replyTo: 'info@xpeak.site',
+      replyTo: 'info@xpeak.es',
       html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Aún estás a tiempo</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 6px">
@@ -1797,7 +1800,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   confirmar_email_recordatorio: (d) => ({
     subject: `${esc(d.name)}, un último paso para activar tu cuenta de XPEAK`,
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Falta confirmar tu email</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 6px">
@@ -1820,7 +1823,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       ? `${esc(d.name)}, confirma tu solicitud a ${esc(d.profesional)}`
       : `${esc(d.name)}, confirma tu solicitud de ${esc(d.oficio ?? 'profesional')}`,
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Confirma y se la mandamos</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
@@ -1874,7 +1877,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   organizador_publicar_solicitud: (d) => ({
     subject: `${esc(d.name)}, así publicas tu solicitud de ${esc(d.oficio ?? 'DJ')} en XPEAK`,
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Publica tu solicitud en 2 minutos</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
@@ -1894,7 +1897,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   particular_aclarar_solicitud: (d) => ({
     subject: `${esc(d.name)}, cuéntanos un poco más de tu ${esc(d.oficio ?? 'evento')}`,
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Un par de datos y listo</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
@@ -1917,7 +1920,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   particular_que_necesitas: (d) => ({
     subject: `${esc(d.name)}, ¿qué te gustaría para tu ${esc(d.tipo_evento ?? 'evento')}?`,
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Te ayudamos a elegir</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
@@ -1938,7 +1941,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   particular_mensaje: (d) => ({
     subject: esc(d.asunto ?? 'Tu solicitud en XPEAK'),
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">${esc(d.titulo ?? 'Tu solicitud')}</h2>
       ${(Array.isArray(d.parrafos) ? d.parrafos as string[] : []).map((p) =>
@@ -1971,7 +1974,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     return {
       subject: esB ? 'Tu ficha de XPEAK, lista antes del 15' : 'Termina tu cuenta de XPEAK',
       to: d.email,
-      replyTo: 'info@xpeak.site',
+      replyTo: 'info@xpeak.es',
       html: base(`
         <div style="background:linear-gradient(135deg,#0a0908 0%,#2a2108 100%);border-radius:14px;padding:28px 24px;text-align:center;box-shadow:0 2px 4px rgba(10,9,8,0.12),0 14px 30px rgba(10,9,8,0.28)">
           <span style="display:inline-block;background:rgba(212,175,55,0.16);border:1px solid rgba(212,175,55,0.5);border-radius:99px;padding:4px 14px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#F3D77A">15 de diciembre</span>
@@ -2004,7 +2007,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   particular_respuestas_sin_leer: (d) => ({
     subject: `${esc(d.name)}, tu solicitud de ${esc(d.oficio ?? 'profesional')} tuvo respuesta`,
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu solicitud tuvo respuesta</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
@@ -2022,7 +2025,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   concurso_sesion_no_disponible: (d) => ({
     subject: `${esc(d.name)}, tu sesión del Concurso DJ XPEAK Madrid`,
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu sesión del concurso</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
@@ -2054,7 +2057,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     return {
       subject: `Ya hay ganador del Concurso DJ XPEAK Madrid`,
       to: d.email,
-      replyTo: 'info@xpeak.site',
+      replyTo: 'info@xpeak.es',
       html: base(`
         <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Ya tenemos ganador</h2>
         ${p(`Hola${d.name ? ` <strong style="color:#0a0908">${esc(d.name)}</strong>` : ''}, después de más de 350 personas votando y 10 DJs de Madrid presentando su sesión, el <strong>Concurso DJ XPEAK Madrid</strong> ya tiene ganador.`)}
@@ -2102,14 +2105,14 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   captacion_pregunta: (d) => ({
     subject: 'Una cuenta para contratar y para que os contraten',
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: `
 <div style="font-family:${FONT};font-size:15px;line-height:1.6;color:#1f2937;max-width:560px;padding:8px 4px">
   <p style="margin:0 0 14px">Hola,</p>
   <p style="margin:0 0 14px">Somos XPEAK, una plataforma de Madrid para el mundo de los eventos. Con una sola cuenta podéis hacer las dos cosas: encontrar profesionales para vuestros eventos (DJs, música, animación...) y aparecer vosotros como ${esc(d.tipo)} para que os encuentren otros organizadores. Gratis y sin comisiones.</p>
   <p style="margin:0 0 14px">Solo os queremos hacer una pregunta: ¿cómo encontráis a vuestros proveedores?</p>
   <p style="margin:0 0 20px">Si no os interesa, no contestéis y no volveremos a escribiros.</p>
-  <p style="margin:0">El equipo de XPEAK<br><a href="mailto:info@xpeak.site" style="color:#1f2937">info@xpeak.site</a> · <a href="https://xpeak.es" style="color:#1f2937">xpeak.es</a></p>
+  <p style="margin:0">El equipo de XPEAK<br><a href="mailto:info@xpeak.es" style="color:#1f2937">info@xpeak.es</a> · <a href="https://xpeak.es" style="color:#1f2937">xpeak.es</a></p>
 </div>`,
   }),
 
@@ -2120,7 +2123,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   invitacion_lista: (d) => ({
     subject: `Tu invitación está lista: ${String(d.titulo)}`,
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu invitación está lista</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px"><strong style="color:#0a0908">${esc(d.titulo)}</strong>, ${esc(d.fecha)}.</p>
@@ -2134,7 +2137,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   invitacion_recuperar: (d) => ({
     subject: 'El enlace a tu invitación',
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Aquí tienes tu panel</h2>
       ${(d.lista as { titulo: string; fecha: string; panel: string }[]).map(i => `
@@ -2147,7 +2150,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   invitacion_borrado: (d) => ({
     subject: `El ${String(d.dia)} se borra tu invitación`,
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu invitación se borra pronto</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">El <strong style="color:#0a0908">${esc(d.dia)}</strong> borramos <strong style="color:#0a0908">${esc(d.titulo)}</strong> y la lista de invitados. No guardamos datos de una fiesta que ya ha pasado.</p>
@@ -2217,7 +2220,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   premium_primer_cobro: (d) => ({
     subject: `El ${String(d.fecha)} se cobra tu primera cuota de ${d.plan === 'starter' ? 'Profesional' : 'Premium'}`,
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu mes de prueba de ${d.plan === 'starter' ? 'Profesional' : 'Premium'} termina pronto</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">El <strong style="color:#0a0908">${esc(d.fecha)}</strong> se cobrará en tu tarjeta la primera cuota de <strong style="color:#0a0908">${d.plan === 'starter' ? '6,99' : '14,99'} €</strong>, y después cada mes.</p>
@@ -2228,7 +2231,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   prueba_no_valida: (d) => ({
     subject: 'Tu mes de prueba no se ha activado',
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu mes de prueba no se ha activado</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">La tarjeta que has puesto ya se usó en otra cuenta de XPEAK, y el mes de prueba es uno por persona. <strong style="color:#0a0908">No se te ha cobrado nada.</strong></p>
@@ -2741,7 +2744,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     return {
       subject: `${esc(d.name ?? 'Hola')}, ${n === 1 ? 'un profesional te espera' : `${n} profesionales te esperan`} en XPEAK`,
       to: d.email,
-      replyTo: 'info@xpeak.site',
+      replyTo: 'info@xpeak.es',
       html: base(`
         <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">${n === 1 ? 'Ya te han dicho que sí' : `Ya te han dicho que sí ${n} profesionales`}</h2>
         <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
@@ -2761,7 +2764,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   particular_acceso_ayuda: (d) => ({
     subject: `${esc(d.name ?? 'Hola')}, así entras a tu solicitud en XPEAK`,
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Tu acceso a XPEAK</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
@@ -2856,7 +2859,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     return {
       subject,
       to: d.email,
-      replyTo: 'info@xpeak.site',
+      replyTo: 'info@xpeak.es',
       html: base(`
         <h2 style="font-size:21px;font-weight:900;margin:0 0 10px;color:#0a0908">${titulo}</h2>
         <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">${intro}</p>
@@ -2873,7 +2876,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   fiesta_sin_confirmar: (d) => ({
     subject: `${esc(d.profesional)} aún no ha confirmado`,
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:21px;font-weight:900;margin:0 0 10px;color:#0a0908">${esc(d.profesional)} aún no ha confirmado</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">
@@ -2891,7 +2894,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   precio_pendiente: (d) => ({
     subject: `${esc(d.name)}, añade tu precio para ${esc(d.cliente ?? 'tu cliente')}`,
     to: d.email,
-    replyTo: 'info@xpeak.site',
+    replyTo: 'info@xpeak.es',
     html: base(`
       <h2 style="font-size:21px;font-weight:900;margin:0 0 10px;color:#0a0908">Añade tu precio</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
@@ -3007,7 +3010,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       </div>
       ${btn('Escribir por el chat →', enlaceSeguro(d.action_url, 'https://xpeak.es/dashboard?view=messages'))}
       <p style="color:#6B7280;font-size:12px;margin-top:20px;text-align:center">
-        ¿Necesitas ayuda? <a href="mailto:info@xpeak.site" style="color:#8B6A00">info@xpeak.site</a>
+        ¿Necesitas ayuda? <a href="mailto:info@xpeak.es" style="color:#8B6A00">info@xpeak.es</a>
       </p>` : d.status === 'confirmed' ? `
       ${confirmSeal()}
       <h2 style="font-size:22px;font-weight:900;margin:0 0 8px;text-align:center;color:#0a0908">Solicitud aceptada</h2>
@@ -3023,7 +3026,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       </div>
       ${btn('Abrir el chat →', 'https://xpeak.es/dashboard?view=messages')}
       <p style="color:#6B7280;font-size:12px;margin-top:20px;text-align:center">
-        ¿Necesitas ayuda? <a href="mailto:info@xpeak.site" style="color:#D4AF37">info@xpeak.site</a>
+        ¿Necesitas ayuda? <a href="mailto:info@xpeak.es" style="color:#D4AF37">info@xpeak.es</a>
       </p>` : `
       <h2 style="font-size:20px;font-weight:900;margin:0 0 10px;color:#0a0908">Solicitud no disponible</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">
@@ -3034,7 +3037,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       </p>
       ${btn('Buscar otros profesionales →', 'https://xpeak.es/dashboard')}
       <p style="color:#6B7280;font-size:12px;text-align:center">
-        ¿Ayuda? <a href="mailto:info@xpeak.site" style="color:#D4AF37">info@xpeak.site</a>
+        ¿Ayuda? <a href="mailto:info@xpeak.es" style="color:#D4AF37">info@xpeak.es</a>
       </p>`),
   }),
 
@@ -3049,7 +3052,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   outreach_local: (d: any) => ({
     to: d.email,
     subject: 'Os hemos incluido en nuestra guía de locales para eventos en Madrid',
-    replyTo: ADMIN,
+    replyTo: CONTACTO,
     html: base(`
       <p style="color:#1a1a1a;font-size:15px;line-height:1.7;margin:0 0 16px">Hola,</p>
       <p style="color:#1a1a1a;font-size:15px;line-height:1.7;margin:0 0 16px">Somos XPEAK, un directorio de profesionales para eventos como DJs, camareros y fotógrafos en España.</p>
@@ -3170,7 +3173,7 @@ async function sendMail(to: string, subject: string, html: string, replyTo?: str
     client.send({
       from: FROM,
       to,
-      replyTo: replyTo ?? ADMIN,
+      replyTo: replyTo ?? CONTACTO,
       subject,
       html,
       content,
