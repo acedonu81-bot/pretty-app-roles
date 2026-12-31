@@ -150,7 +150,7 @@ export default function SolicitudConfirmada() {
               </p>
               <p className="text-xs" style={{ color: '#6b7280' }}>
                 ¿Dudas? Escríbenos a{' '}
-                <a href="mailto:info@xpeak.site" style={{ color: '#8B6A00' }}>info@xpeak.site</a>
+                <a href="mailto:info@xpeak.es" style={{ color: '#8B6A00' }}>info@xpeak.es</a>
               </p>
             </div>
           )}

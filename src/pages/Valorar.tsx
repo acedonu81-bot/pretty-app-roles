@@ -162,7 +162,7 @@ export default function Valorar() {
           {estado === 'error' && (
             <div>
               <h1 className="text-xl font-black mb-3">Este enlace ya no sirve</h1>
-              <p className="text-sm" style={{ color: '#374151' }}>Si quieres valorar, escríbenos a info@xpeak.site y lo hacemos juntos.</p>
+              <p className="text-sm" style={{ color: '#374151' }}>Si quieres valorar, escríbenos a info@xpeak.es y lo hacemos juntos.</p>
             </div>
           )}
         </div>

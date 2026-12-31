@@ -23,7 +23,7 @@ export function PrivacidadContent() {
       <section className="rounded-xl p-4" style={{ background: 'rgba(212,175,55,0.08)', border: '1px solid rgba(212,175,55,0.35)' }}>
         <h2 className={h2} style={oro}>Lo básico, en corto</h2>
         <ul className="space-y-1" style={fuerte}>
-          <Item t="Quién trata tus datos">XPEAK. Contacto: info@xpeak.site.</Item>
+          <Item t="Quién trata tus datos">XPEAK. Contacto: info@xpeak.es.</Item>
           <Item t="Para qué">Para que puedas crear tu perfil, pedir o ofrecer servicios para eventos, hablar con otros usuarios y recibir avisos.</Item>
           <Item t="Por qué podemos">Porque usas el servicio (contrato) y, para lo opcional, porque tú lo aceptas.</Item>
           <Item t="Quién más los ve">Los usuarios con los que hablas, lo que publicas en tu perfil y los proveedores técnicos que nos ayudan a funcionar. No vendemos tus datos a nadie.</Item>
@@ -34,7 +34,7 @@ export function PrivacidadContent() {
 
       <section>
         <h2 className={h2} style={oro}>1. Quién es el responsable</h2>
-        <p>El titular de XPEAK. Para cualquier cosa sobre tus datos escribe a <span style={oro}>info@xpeak.site</span>. Los datos del titular están en el <Link to="/aviso-legal" className="underline font-bold" style={oro}>Aviso legal</Link>.</p>
+        <p>El titular de XPEAK. Para cualquier cosa sobre tus datos escribe a <span style={oro}>info@xpeak.es</span>. Los datos del titular están en el <Link to="/aviso-legal" className="underline font-bold" style={oro}>Aviso legal</Link>.</p>
       </section>
 
       <section>
@@ -132,7 +132,7 @@ export function PrivacidadContent() {
           <Item t="Oponerte (art. 21)">a lo que hacemos por interés legítimo, y siempre a la publicidad.</Item>
           <Item t="Retirar tu consentimiento">cuando quieras: cookies desde el banner, push y WhatsApp desde los ajustes de avisos. Lo hecho antes sigue siendo válido.</Item>
         </ul>
-        <p className="mt-3" style={fuerte}>Escribe a <span style={oro}>info@xpeak.site</span> desde el correo de tu cuenta. Si has respondido a una invitación digital, dinos cuál es y lo buscamos, o pide a quien la organiza que te quite de la lista. Solo te pediremos un documento de identidad si tenemos dudas razonables de que eres tú. Contestamos en un mes como máximo (art. 12.3 RGPD).</p>
+        <p className="mt-3" style={fuerte}>Escribe a <span style={oro}>info@xpeak.es</span> desde el correo de tu cuenta. Si has respondido a una invitación digital, dinos cuál es y lo buscamos, o pide a quien la organiza que te quite de la lista. Solo te pediremos un documento de identidad si tenemos dudas razonables de que eres tú. Contestamos en un mes como máximo (art. 12.3 RGPD).</p>
       </section>
 
       <section>
