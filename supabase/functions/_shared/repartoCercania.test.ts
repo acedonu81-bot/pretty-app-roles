@@ -168,3 +168,25 @@ describe('profesionales que se desplazan fuera de su comunidad', () => {
     expect(premiumSinPrioridad([c('fuera', MADRID, { viajaFuera: true, premium: true, ignora: true })], BENICASSIM)).toEqual([]);
   });
 });
+
+// 31 dic 2026: 13 solicitudes sin contestar en manos de gente que llevaba dos meses sin entrar.
+describe('quien lleva 60 días sin entrar', () => {
+  it('va el último, detrás del que no contesta y del que viene de fuera', () => {
+    const r = elegirDestinatarios([
+      c('dormido', CASTELLON, { inactivo: true, nivelEstilo: 2, ritmo: 1 }),
+      c('calla', CASTELLON, { ignora: true }),
+      c('fuera', MADRID, { viajaFuera: true }),
+      c('activo', VALENCIA),
+    ], BENICASSIM, 5).map(x => x.user_id);
+    expect(r).toEqual(['activo', 'calla', 'fuera', 'dormido']);
+  });
+  it('no le quita el sitio a uno activo, pero la recibe si no hay nadie más', () => {
+    const dormido = c('dormido', MADRID, { inactivo: true, nivelEstilo: 2 });
+    expect(elegirDestinatarios([dormido, c('activo', MADRID)], MADRID, 1).map(x => x.user_id)).toEqual(['activo']);
+    expect(elegirDestinatarios([dormido], MADRID, 5).map(x => x.user_id)).toEqual(['dormido']);
+  });
+  it('un Premium conserva su sitio', () => {
+    const r = elegirDestinatarios([c('activo', MADRID, { nivelEstilo: 2 }), c('premium', MADRID, { premium: true, inactivo: true })], MADRID, 5);
+    expect(r.map(x => x.user_id)).toEqual(['premium', 'activo']);
+  });
+});
