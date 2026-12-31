@@ -6,6 +6,7 @@ import { movemberActivo } from '@/lib/movember';
 import { dia25nActivo } from '@/lib/dia25n';
 import { navidadActiva, faseNavidad } from '@/lib/navidad';
 import { HeroNavidad, Estrella } from '@/components/navidad/Navidad';
+import { FranjaPasos } from '@/components/portada/PasosPortada';
 import { usePrecioReal } from '@/lib/precioReal';
 import { cobrosActivos } from '@/lib/pagos';
 import { ROLE_MAP } from '@/lib/rolesPorCategoria';
@@ -892,6 +893,8 @@ const Landing = () => {
           <Suspense fallback={<HeroDirectoReserva />}><HeroDirecto directo={directoPortada} onPedir={() => setShowParticular(true)} /></Suspense>
         )}
         {navidad && !concursoEnCurso && !heroDirecto && <HeroNavidad fase={faseNavidad()} onPedir={() => setShowParticular(true)} />}
+        {/* Cómo funciona: en Navidad va dentro del recuadro verde; al apagarse, en su franja. */}
+        {!navidad && !concursoEnCurso && <div className="-mx-5 md:-mx-8 mt-4 md:mt-6"><FranjaPasos /></div>}
         {/* Invitaciones (30 dic 2026): encima de los DJs, opción elegida por Daniel. Alto reservado para que nada salte. */}
         {invitacionesAnunciadas() && (
           <div className="-mx-5 md:-mx-8 mt-4 md:mt-6 min-h-[278px] md:min-h-[351px]">

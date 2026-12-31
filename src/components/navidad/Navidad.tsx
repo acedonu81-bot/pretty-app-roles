@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X, ArrowRight } from 'lucide-react';
+import { Pasos } from '@/components/portada/PasosPortada';
 
 // Estrella dorada de cinco puntas (SVG, sin figuras): va sobre la X del logo.
 export const Estrella = ({ ancho = 14, className = '' }: { ancho?: number; className?: string }) => (
@@ -65,6 +66,7 @@ export const HeroNavidad = ({ onPedir, fase }: { onPedir: () => void; fase: 'pap
         <div className="hidden md:block mx-auto mt-4 h-px w-40" style={{ background: 'linear-gradient(90deg,transparent,#D4AF37,transparent)' }} />
         <p className="hidden md:block mt-4 max-w-2xl mx-auto text-base font-medium" style={{ color: 'rgba(255,248,231,0.85)' }}>{f.texto}</p>
         <Botones onPedir={onPedir} fase={fase} />
+        <Pasos className="mt-[18px] md:mt-8 md:mx-3" />
       </div>
     </section>
   );
