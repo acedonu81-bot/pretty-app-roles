@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import AmbientBackground from '@/components/AmbientBackground';
 import LegalFooter from '@/components/LegalFooter';
@@ -13,10 +12,6 @@ const Cookies = () => {
       <AmbientBackground />
 
       <div className="flex-1 z-10 w-full min-w-0 max-w-3xl mx-auto px-4 py-12">
-        <Link to="/" className="inline-block mb-6 text-xs font-bold transition-colors" style={{ color: '#8B6A00' }}>
-          ← Volver al inicio
-        </Link>
-
         <h1 className="text-3xl font-bold mb-2">
           Política de <span className="text-gradient">Cookies</span>
         </h1>

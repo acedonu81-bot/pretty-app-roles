@@ -246,7 +246,7 @@ export default function BlogMejoresPlataformasContratarDJ() {
 
           <h2 className="text-xl font-black mb-4">Cómo funciona en XPEAK</h2>
           <ol className="list-decimal pl-5 space-y-2 mb-4 text-sm leading-relaxed" style={{ color: '#222' }}>
-            <li>Eliges un DJ y pulsas <strong>Contactar</strong>, o envías una solicitud con la fecha, el lugar y el tipo de fiesta. El teléfono es opcional.</li>
+            <li>Entras en la ficha de un DJ y pulsas <strong>Escríbele</strong>, o pulsas <strong>Pedir presupuesto</strong> para preguntar a varios. Dices la fecha, el lugar y el tipo de fiesta. El teléfono es opcional.</li>
             <li>La solicitud llega a los DJs que están a menos de 150 km de tu fiesta.</li>
             <li>Los que están libres pulsan <strong>Me interesa</strong> y te escriben por el chat.</li>
             <li>Habláis de precio y detalles, y cuando os ponéis de acuerdo uno propone el acuerdo y el otro lo acepta.</li>

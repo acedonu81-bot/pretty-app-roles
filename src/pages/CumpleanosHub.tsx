@@ -5,6 +5,7 @@ import FooterPublic from '@/components/FooterPublic';
 import PortadaFiesta from '@/components/PortadaFiesta';
 import BarraPedirMovil from '@/components/BarraPedirMovil';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
+import { irAlFormulario, NOTA_OFICIOS } from '@/lib/formularioEnPagina';
 import { Subrayado, Marca } from '@/components/CumpleVivo';
 import { CATEGORIES } from '@/pages/CityLanding';
 import { ROLES_POR_OCASION } from '@/pages/OccasionLanding';
@@ -39,6 +40,7 @@ const FAQS = [
 
 export default function CumpleanosHub() {
   const [pedir, setPedir] = useState(false);
+  const pedirAqui = () => { if (!irAlFormulario()) setPedir(true); };
   const roles = ROLES_POR_OCASION.cumpleanos;
 
   const titulo = 'Cumpleaños en Madrid y Barcelona: DJ, fotógrafo y animador | XPEAK';
@@ -80,7 +82,7 @@ export default function CumpleanosHub() {
       <div className="min-h-screen pb-24 sm:pb-0" style={{ background: '#FFFFFF', color: '#111' }}>
         <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
           <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
-          <button type="button" onClick={() => setPedir(true)} className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+          <button type="button" onClick={pedirAqui} className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
             Pedir presupuesto
           </button>
         </nav>
@@ -134,7 +136,7 @@ export default function CumpleanosHub() {
             ))}
           </div>
           <div className="text-center mt-7">
-            <button type="button" onClick={() => setPedir(true)} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+            <button type="button" onClick={pedirAqui} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
               <Zap size={15} /> Pide presupuesto para tu cumpleaños
             </button>
           </div>
@@ -158,7 +160,7 @@ export default function CumpleanosHub() {
         <FooterPublic />
       </div>
 
-      {!pedir && <BarraPedirMovil texto="Pide presupuesto" onPedir={() => setPedir(true)} />}
+      {!pedir && <BarraPedirMovil texto="Pide presupuesto" nota={NOTA_OFICIOS} onPedir={pedirAqui} />}
       {pedir && <ParticularRequestModal onClose={() => setPedir(false)} inicial={{ eventType: 'Cumpleaños' }} />}
     </>
   );

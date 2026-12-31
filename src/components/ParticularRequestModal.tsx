@@ -1,5 +1,6 @@
 import { ESTILOS_MUSICA, PIDE_MUSICA, alternarEstilo } from '@/lib/musicaSolicitud';
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react';
+import { marcaFormulario } from '@/lib/formularioEnPagina';
 import { X, Send, CheckCircle, PartyPopper, Sparkles } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { faltanDatos, mensajeFaltan, detalleSolicitud, SERVICIO_ORGANIZA } from '@/lib/solicitudCompleta';
@@ -119,6 +120,9 @@ export interface ParticularRequestProps {
 }
 
 export default function ParticularRequestModal({ onClose, onEnviado, inicial, enLinea, incrustado, profesional, desdeInvitacion }: ParticularRequestProps) {
+  // Cada etiqueta va unida a su campo: tocarla lleva a escribir y los lectores de pantalla la leen.
+  const uid = useId();
+  const idDe = (campo: string) => `${uid}-${campo}`;
   const [form, setForm] = useState({
     name: '', email: '', eventType: inicial?.eventType ?? '', service: profesional?.servicio ?? inicial?.service ?? '', date: inicial?.date ?? '', location: inicial?.location ?? '',
     personas: '', horario: inicial?.horario ?? '', budget: '', message: inicial?.mensaje ?? '', website: '', phone: '',
@@ -313,10 +317,10 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
 
   const campoCiudad = (
                 <div>
-                  <label className={labelCls} style={{ color: '#222' }}>Ciudad del evento *</label>
-                  <input data-campo="location" value={form.location} onChange={e => set('location', e.target.value)} list="ciudades-particular"
+                  <label htmlFor={idDe('location')} className={labelCls} style={{ color: '#222' }}>Ciudad del evento *</label>
+                  <input id={idDe('location')} data-campo="location" value={form.location} onChange={e => set('location', e.target.value)} list={idDe('ciudades')}
                     placeholder="Madrid, Valencia..." autoComplete="address-level2" className={inputCls} required minLength={3} />
-                  <datalist id="ciudades-particular">
+                  <datalist id={idDe('ciudades')}>
                     {CIUDADES.map(c => <option key={c} value={c} />)}
                   </datalist>
                 </div>
@@ -324,8 +328,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
 
   const campoWhatsApp = (
               <div>
-                <label className={labelCls} style={{ color: '#222' }}>Tu WhatsApp <span className="normal-case font-medium" style={{ color: '#555' }}>(opcional, para recibir los presupuestos más rápido)</span></label>
-                <input type="tel" data-campo="phone" value={form.phone} onChange={e => set('phone', e.target.value)}
+                <label htmlFor={idDe('phone')} className={labelCls} style={{ color: '#222' }}>Tu WhatsApp <span className="normal-case font-medium" style={{ color: '#555' }}>(opcional, para recibir los presupuestos más rápido)</span></label>
+                <input id={idDe('phone')} type="tel" data-campo="phone" value={form.phone} onChange={e => set('phone', e.target.value)}
                   placeholder="600 000 000" autoComplete="tel" inputMode="tel" className={inputCls} />
                 {!phoneOk && <p className="text-[0.75rem] mt-1" style={{ color: '#B45309' }}>Escribe un número válido, por ejemplo 600 000 000, o déjalo en blanco.</p>}
               </div>
@@ -520,15 +524,15 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {campoCiudad}
                 <div>
-                  <label className={labelCls} style={{ color: '#222' }}>Fecha *</label>
-                  <input type="date" data-campo="date" value={form.date} min={hoy()} onChange={e => set('date', e.target.value)}
+                  <label htmlFor={idDe('date')} className={labelCls} style={{ color: '#222' }}>Fecha *</label>
+                  <input id={idDe('date')} type="date" data-campo="date" value={form.date} min={hoy()} onChange={e => set('date', e.target.value)}
                     className={inputCls} required />
                 </div>
               </div>
               {!tipoFijo && (
               <div>
-                <label className={labelCls} style={{ color: '#222' }}>Tipo de evento *</label>
-                <select data-campo="eventType" value={form.eventType} onChange={e => set('eventType', e.target.value)}
+                <label htmlFor={idDe('eventType')} className={labelCls} style={{ color: '#222' }}>Tipo de evento *</label>
+                <select id={idDe('eventType')} data-campo="eventType" value={form.eventType} onChange={e => set('eventType', e.target.value)}
                   className={`${inputCls} appearance-none`} required>
                   <option value="">Elige el tipo de evento</option>
                   {EVENT_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
@@ -542,8 +546,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
             <div className="space-y-3">
               {enLinea && !tipoFijo && (
                 <div>
-                  <label className={labelCls} style={{ color: '#222' }}>¿Qué celebras? *</label>
-                  <select data-campo="eventType" value={form.eventType} onChange={e => set('eventType', e.target.value)}
+                  <label htmlFor={idDe('eventType')} className={labelCls} style={{ color: '#222' }}>¿Qué celebras? *</label>
+                  <select id={idDe('eventType')} data-campo="eventType" value={form.eventType} onChange={e => set('eventType', e.target.value)}
                     className={`${inputCls} appearance-none`} required>
                     <option value="">Elige el tipo de evento</option>
                     {EVENT_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
@@ -553,8 +557,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
               {pideCiudad && campoCiudad}
               {enLinea ? (
                 <div>
-                  <label className={labelCls} style={{ color: '#222' }}>¿Qué día es? *</label>
-                  <input type="date" data-campo="date" value={form.date} min={hoy()} onChange={e => set('date', e.target.value)}
+                  <label htmlFor={idDe('date')} className={labelCls} style={{ color: '#222' }}>¿Qué día es? *</label>
+                  <input id={idDe('date')} type="date" data-campo="date" value={form.date} min={hoy()} onChange={e => set('date', e.target.value)}
                     className={inputCls} required />
                 </div>
               ) : (
@@ -569,13 +573,13 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
               )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className={labelCls} style={{ color: '#222' }}>Tu nombre *</label>
-                  <input data-campo="name" value={form.name} onChange={e => set('name', e.target.value)}
+                  <label htmlFor={idDe('name')} className={labelCls} style={{ color: '#222' }}>Tu nombre *</label>
+                  <input id={idDe('name')} data-campo="name" value={form.name} onChange={e => set('name', e.target.value)}
                     placeholder="Nombre" autoComplete="given-name" className={inputCls} required />
                 </div>
                 <div>
-                  <label className={labelCls} style={{ color: '#222' }}>Tu email *</label>
-                  <input type="email" data-campo="email" value={form.email} onChange={e => set('email', e.target.value)}
+                  <label htmlFor={idDe('email')} className={labelCls} style={{ color: '#222' }}>Tu email *</label>
+                  <input id={idDe('email')} type="email" data-campo="email" value={form.email} onChange={e => set('email', e.target.value)}
                     placeholder="tu@email.com" autoComplete="email" inputMode="email" className={inputCls} required />
                 </div>
               </div>
@@ -608,16 +612,16 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
               <CamposPersonasHorario personas={form.personas} horario={form.horario} opcional
                 onPersonas={v => set('personas', v)} onHorario={v => set('horario', v)} />
                   <div>
-                    <label className={labelCls} style={{ color: '#222' }}>Presupuesto aproximado</label>
-                    <select value={form.budget} onChange={e => set('budget', e.target.value)}
+                    <label htmlFor={idDe('budget')} className={labelCls} style={{ color: '#222' }}>Presupuesto aproximado</label>
+                    <select id={idDe('budget')} value={form.budget} onChange={e => set('budget', e.target.value)}
                       className={`${inputCls} appearance-none`}>
                       <option value="">Sin indicar</option>
                       {BUDGETS.map(b => <option key={b} value={b}>{b}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label className={labelCls} style={{ color: '#222' }}>Algo más</label>
-                    <textarea value={form.message} onChange={e => set('message', e.target.value.slice(0, 600))}
+                    <label htmlFor={idDe('message')} className={labelCls} style={{ color: '#222' }}>Algo más</label>
+                    <textarea id={idDe('message')} value={form.message} onChange={e => set('message', e.target.value.slice(0, 600))}
                       rows={3} placeholder="Número de invitados, horario, estilo de música..."
                       className={`${inputCls} resize-none`} />
                   </div>
@@ -635,7 +639,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
 
   if (enLinea || incrustado) {
     return (
-      <div className="w-full max-w-md rounded-2xl px-6 pt-5 relative text-left"
+      <div {...(enLinea && status !== 'done' ? marcaFormulario : {})} className="w-full max-w-md rounded-2xl px-6 pt-5 relative text-left scroll-mt-4"
         style={{ background: '#fff', border: '1.5px solid #D4AF37', boxShadow: '0 12px 36px rgba(122,98,22,0.14)' }}>
         {contenido}
       </div>

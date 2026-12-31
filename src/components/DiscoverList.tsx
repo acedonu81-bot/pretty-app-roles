@@ -28,6 +28,7 @@ export interface ReelsProfile {
   video_session_urls?: string[] | null;
   zone: string | null;
   specialty: string | null;
+  genres?: string[] | null;
   hourly_rate: number;
   bio: string | null;
   is_verified: boolean;
@@ -43,7 +44,7 @@ interface Props {
   onAddToCart: (p: ReelsProfile) => void;
   isInCart: (userId: string) => boolean;
   showCartButton: boolean;
-  // Descubrir.tsx pinta su propio banner fijo "Crear cuenta y contactar" para
+  // Descubrir.tsx pinta su propio banner fijo "Pedir presupuesto" para
   // visitantes sin sesión, en el mismo hueco inferior — mostrar además esta
   // barra de acciones ahí duplicaba el espacio y las tapaba entre sí.
   hideActionBar?: boolean;
@@ -51,19 +52,23 @@ interface Props {
 
 const initialFor = (name: string) => (name?.trim()?.[0] ?? '?').toUpperCase();
 
-function ProfileCard({ p, imgError, onImgError, cardRef }: {
+// En música, lo que pincha o toca; `specialty` ahí suele ser el equipo técnico (mesa, enchufes).
+const queHace = (p: ReelsProfile) => p.genres?.length ? p.genres.slice(0, 3).join(', ') : p.specialty;
+
+function ProfileCard({ p, imgError, onImgError, cardRef, onAbrir }: {
   p: ReelsProfile;
   imgError: boolean;
   onImgError: () => void;
   cardRef: (el: HTMLDivElement | null) => void;
+  onAbrir: () => void;
 }) {
   return (
-    <div ref={cardRef} data-user-id={p.user_id} className="rounded-2xl overflow-hidden mx-4 mb-4"
+    <div ref={cardRef} data-user-id={p.user_id} className="rounded-2xl overflow-hidden mx-4 mb-4 cursor-pointer" onClick={onAbrir}
       style={{ background: '#ffffff', border: '1px solid rgba(212,175,55,0.35)', boxShadow: '0 6px 20px rgba(122,98,22,0.10)' }}>
       <div className="relative w-full" style={{ aspectRatio: '4/3' }}>
         {p.photo_url && !imgError ? (
           <img src={fotoOptimizada(p.photo_url, 500)} alt={p.display_name} loading="lazy" onError={onImgError}
-            className="absolute inset-0 w-full h-full object-cover" ref={ajustarFotoCaptura} onLoad={e => ajustarFotoCaptura(e.currentTarget)} />
+            className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: '50% 10%' }} ref={ajustarFotoCaptura} onLoad={e => ajustarFotoCaptura(e.currentTarget)} />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center text-6xl font-black"
             style={{ background: 'linear-gradient(135deg,#FBF3DD,#F1E2B0)', color: 'rgba(139,106,0,0.45)' }}>
@@ -85,8 +90,10 @@ function ProfileCard({ p, imgError, onImgError, cardRef }: {
       </div>
 
       <div className="p-4">
-        <h2 className="text-lg font-black leading-tight mb-0.5" style={{ color: '#111' }}>{p.display_name}</h2>
-        {p.specialty && <p className="text-sm font-semibold mb-1.5" style={{ color: '#8B6A00' }}>{p.specialty}</p>}
+        <h2 className="text-lg font-black leading-tight mb-0.5" style={{ color: '#111' }}>
+          <button type="button" className="text-left">{p.display_name}</button>
+        </h2>
+        {queHace(p) && <p className="text-sm font-semibold mb-1.5" style={{ color: '#8B6A00' }}>{queHace(p)}</p>}
 
         <div className="flex items-center gap-3 mb-2 flex-wrap text-xs" style={{ color: '#4b5563' }}>
           {p.zone && <span className="flex items-center gap-1"><MapPin size={11} />{p.zone.split(',')[0]}</span>}
@@ -143,6 +150,7 @@ export default function DiscoverList({ profiles, onOpenProfile, onBookNow, onAdd
           <ProfileCard
             key={p.user_id}
             p={p}
+            onAbrir={() => onOpenProfile(p)}
             imgError={!!imgErrors[p.user_id]}
             onImgError={() => setImgErrors(e => ({ ...e, [p.user_id]: true }))}
             cardRef={(el) => {

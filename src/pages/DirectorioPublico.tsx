@@ -70,6 +70,7 @@ export interface DirProfile {
   is_seed: boolean;
   score: number;
   fast_responder_count: number;
+  response_bucket?: string | null;
   avgRating: number;
   reviewCount: number;
   updated_at: string | null;
@@ -353,6 +354,10 @@ const SERVICIO_PARTICULAR: Record<string, string> = {
   'food-truck': 'Food truck', 'grupo-musical': 'Música en directo', 'disco-movil': 'Disco móvil',
   animador: 'Animación', mago: 'Animación', 'alquiler-equipos': 'Alquiler de equipo', limpieza: 'Limpieza',
 };
+// «Responde rápido» es una insignia que se gana una vez; la ficha enseña lo que tarda ahora. Si ahora
+// tarda un día o más no se pone: Alvany salía rápida aquí y «Suele tardar» en su ficha (31 dic 2026).
+export const respondeRapido = (p: { fast_responder_count?: number | null; response_bucket?: string | null }) =>
+  (p.fast_responder_count ?? 0) >= 1 && !['1_dia', 'mas_1_dia'].includes(p.response_bucket ?? '');
 // En el móvil cada tarjeta mide ~700 px: se enseñan de 12 en 12.
 const POR_TANDA_MOVIL = 12;
 
@@ -458,7 +463,7 @@ export async function fetchDirectorioProfiles(dbRole: string, city: string, expe
   const orFilter = dbRoles.map(r => `role.eq.${r}`).join(',') + ',' + dbRoles.map(r => `roles.cs.{${r}}`).join(',');
   let q = supabase
     .from('profiles')
-    .select('user_id, display_name, role, roles, specialty, zone, photo_url, directorio_ok, bio_video_url, video_session_urls, hourly_rate, bio, is_flash_active, is_verified, is_seed, score, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, fast_responder_count, audio_embed_url, audio_session_urls, sesion_tarjeta_url, production_urls, portfolio_urls, updated_at, created_at, experience_level, show_new_badge')
+    .select('user_id, display_name, role, roles, specialty, zone, photo_url, directorio_ok, bio_video_url, video_session_urls, hourly_rate, bio, is_flash_active, is_verified, is_seed, score, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, fast_responder_count, response_bucket, audio_embed_url, audio_session_urls, sesion_tarjeta_url, production_urls, portfolio_urls, updated_at, created_at, experience_level, show_new_badge')
     .or(orFilter)
     // Un empresario que tenga esta categoria en su array `roles` (segundo
     // oficio marcado por error o dato legacy) hace match por roles.cs — se
@@ -549,7 +554,7 @@ export async function fetchAllDirectorioProfilesByRole(city: string): Promise<Re
   // columna `role` en vez de reintroducir el ORDER BY en BD.
   let q = supabase
     .from('profiles')
-    .select('user_id, display_name, role, roles, genres, specialty, zone, photo_url, directorio_ok, bio_video_url, video_session_urls, hourly_rate, bio, is_flash_active, is_verified, is_seed, score, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, fast_responder_count, audio_embed_url, audio_session_urls, sesion_tarjeta_url, production_urls, portfolio_urls, updated_at, created_at, city_ref')
+    .select('user_id, display_name, role, roles, genres, specialty, zone, photo_url, directorio_ok, bio_video_url, video_session_urls, hourly_rate, bio, is_flash_active, is_verified, is_seed, score, subscription_tier, ficha3d_url, ficha3d_foto, ficha3d_off, fast_responder_count, response_bucket, audio_embed_url, audio_session_urls, sesion_tarjeta_url, production_urls, portfolio_urls, updated_at, created_at, city_ref')
     .not('display_name', 'is', null)
     .limit(1000) as any;
 
@@ -1122,7 +1127,7 @@ function DirectorioPublicoContenido() {
                             </span>
                           )}
                         </div>
-                        {(p as any).fast_responder_count >= 1 && (
+                        {respondeRapido(p) && (
                           <p className="flex items-center gap-1 text-[11px] font-bold mt-0.5" style={{ color: '#059669' }}>
                             <Zap size={10} fill="#059669" strokeWidth={0} aria-hidden="true" /> Responde rápido
                           </p>

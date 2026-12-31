@@ -237,6 +237,17 @@ export default function Precios() {
           <div className="text-center mb-12">
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>{LANZADO ? 'Planes para profesionales' : 'Precios'}</p>
             <h1 className="text-4xl sm:text-6xl font-black tracking-tight mb-4">Precios</h1>
+            {LANZADO && (
+              <p className="text-base sm:text-lg font-black mb-4" style={{ color: '#111' }}>
+                <a href="#planes" className="inline-flex flex-wrap justify-center gap-2">
+                  {PLANES.map(p => (
+                    <span key={p.nombre} className="px-4 py-2 rounded-full whitespace-nowrap" style={{ background: p.gold ? '#FFD84D' : '#FFF3C4' }}>
+                      {p.nombre} {p.precio}/mes
+                    </span>
+                  ))}
+                </a>
+              </p>
+            )}
             <p className="text-sm max-w-xl mx-auto mb-2" style={{ color: '#374151' }}>
               {LANZADO
                 ? 'Planes de XPEAK para profesionales de eventos: qué incluye cada uno, cuánto cuesta y cómo se cobra. Contratos digitales incluidos.'
@@ -252,7 +263,7 @@ export default function Precios() {
           {LANZADO && <MesDePrueba className="max-w-3xl mx-auto mb-8" onElegir={() => window.location.assign('/auth?mode=register&role=profesional')} />}
           {LANZADO ? (
             <>
-              <PlanesNuevos planes={PLANES} />
+              <div id="planes" className="scroll-mt-6"><PlanesNuevos planes={PLANES} /></div>
               <BloqueAmigos />
               <div className="mb-16" />
             </>

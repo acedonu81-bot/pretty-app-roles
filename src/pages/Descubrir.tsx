@@ -12,6 +12,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
 import DiscoverList from '@/components/DiscoverList';
+import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
+import { servicioDePagina } from '@/lib/servicioDeRol';
 import { addToCart, useEventCart, MAX_CART_ITEMS } from '@/lib/eventCart';
 import {
   ALL_ROLES,
@@ -84,6 +86,7 @@ export default function Descubrir() {
   const [profiles, setProfiles] = useState<DirProfile[]>([]);
   const [loading, setLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [pedir, setPedir] = useState(false);
 
   const loadRole = useCallback(async (slug: string) => {
     setLoading(true);
@@ -165,21 +168,18 @@ export default function Descubrir() {
         <meta name="robots" content="noindex, follow" />
       </Helmet>
 
-      {/* Vía de alta para quien llega aquí sin cuenta.
-          "Quiero contratar" mandaba a esta pantalla, que solo deja MIRAR: no
-          había ni un enlace para registrarse, así que el organizador exploraba
-          perfiles y se quedaba sin salida — había que descubrir el "Acceder"
-          de la esquina superior derecha de la landing para poder darse de alta.
-          Un profesional sí tenía botón directo al registro; un empresario, no. */}
+      {/* Sin cuenta se pide presupuesto desde aquí (31 dic 2026). Antes el botón era
+          "Crear cuenta y contactar" y llevaba al registro de empresa, cuando en el
+          resto de la web se pide sin registrarse. */}
       {!authLoading && !user && (
         <div className="fixed bottom-0 left-0 right-0 z-[60] px-4 pb-4 pt-10"
           style={{ background: 'linear-gradient(to top, rgba(255,253,247,0.97) 55%, rgba(255,253,247,0))', pointerEvents: 'none' }}>
           <div className="max-w-md mx-auto flex items-center gap-2.5" style={{ pointerEvents: 'auto' }}>
             <button
-              onClick={() => navigate('/auth?mode=register&role=empresario')}
+              onClick={() => setPedir(true)}
               className="flex-1 py-3 rounded-xl text-sm font-black transition-all hover:scale-[1.02]"
               style={{ background: 'linear-gradient(135deg,#F4D35E,#D4AF37 45%,#B8941E)', color: '#111' }}>
-              Crear cuenta y contactar
+              Pedir presupuesto
             </button>
             <button
               onClick={() => navigate('/auth')}
@@ -235,6 +235,11 @@ export default function Descubrir() {
             <Menu size={20} color="#1f2937" />
           </button>
         </>
+      )}
+
+      {pedir && (
+        <ParticularRequestModal onClose={() => setPedir(false)}
+          inicial={{ service: servicioDePagina(activeRole === 'staff' ? 'camareros' : activeRole) }} />
       )}
 
       {menuOpen && (
