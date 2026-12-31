@@ -301,7 +301,9 @@ serve(async (req) => {
       admin.rpc('email_opted_out', { p_user_id: null, p_email: d.email }), confirmaciones(1), confirmaciones(24),
     ]);
     const deBaja = !!errorBaja || opto === true;
-    if (pasaTopeConfirmacion({ deBaja, enUnaHora: enUnaHora ?? 0, enUnDia: enUnDia ?? 0 })) return json({ error: 'Ya te hemos mandado el email de confirmación, míralo en tu correo (también en spam)' }, 429);
+    // Sin recuento no hay tope: mejor pedir que lo intente luego que mandar sin límite.
+    if (enUnaHora == null || enUnDia == null) return json({ error: 'Ahora mismo no podemos enviar tu solicitud, inténtalo en un rato' }, 503);
+    if (pasaTopeConfirmacion({ deBaja, enUnaHora, enUnDia })) return json({ error: 'Ya te hemos mandado el email de confirmación, míralo en tu correo (también en spam)' }, 429);
 
     // 14 dic 2026: sin paso por el correo (se perdía 1 de cada 4). Solo si el correo no
     // tiene cuenta: con cuenta, cualquiera que lo supiera podría escribir en su nombre,
@@ -324,6 +326,15 @@ serve(async (req) => {
     return json({ error: 'No se pudo registrar la solicitud' }, 500);
   }
 });
+
+// Si está de baja de correos, las respuestas a esta solicitud sí le llegan (31 dic 2026).
+// Un fallo aquí no para la solicitud, que ya está guardada.
+// deno-lint-ignore no-explicit-any
+async function permitirCorreo(admin: any, userId: string | null, fecha: string, profesional: string | null = null): Promise<void> {
+  if (!userId) return;
+  const { error } = await admin.rpc('permitir_correo_solicitud', { p_user_id: userId, p_fecha: fecha, p_profesional: profesional });
+  if (error) console.error('[particular-solicitud] permiso de correo:', error);
+}
 
 // Crea la cuenta si no existía y dice si era nueva. Un fallo al crearla cuenta como
 // "no es nueva": se pide confirmar, como antes.
@@ -564,6 +575,8 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
     if (errCola) console.error('[particular-solicitud] cola:', errCola);
   }
 
+  await permitirCorreo(admin, userId, base.event_date);
+
   // Avisos por email (admin y confirmación al particular) con la clave de servicio.
   const payload = {
     professional_name: `Solicitud particular: ${service}`, professional_role: 'general',
@@ -736,6 +749,7 @@ async function enviarDirecta(admin: any, d: Datos, sinConfirmar = false): Promis
     event_description: `${detalleFila}[Particular] [${sinCorchetes(d.eventType)}] [${sinCorchetes(d.service)}] ${extrasFila}`.trim(),
   });
   if (errFila) console.warn('[particular-solicitud] fila de movimiento no guardada', errFila);
+  await permitirCorreo(admin, userId, d.date || 'Por confirmar', pro.user_id);
 
   let instagram: string | null = null;
   try {
