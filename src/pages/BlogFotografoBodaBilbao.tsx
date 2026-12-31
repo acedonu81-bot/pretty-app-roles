@@ -1,116 +1,63 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import ArticuloFotografo from '@/components/blog-fotografos/ArticuloFotografo';
+import LuzDeTuBoda from '@/components/blog-fotografos/LuzDeTuBoda';
+import Precio from '@/components/blog-fotografos/Precio';
+import { COMMONS } from '@/components/blog-fotografos/fotos';
+import { A, FotoGrande, H2, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
 import { foto } from '@/components/blog-guia/fotos';
-import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Fotógrafo para bodas en Bilbao: precio y guía 2027', description: 'Cuánto cuesta un fotógrafo para una boda en Bilbao. Precios reales, Caseríos vascos, arquitectura industrial y la luz especial del Cantábrico.', datePublished: '2026-06-03', dateModified: '2026-09-21', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-boda-bilbao' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un fotógrafo de boda en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'Un fotógrafo de boda en Bilbao cuesta entre 1.200€ y 3.500€ para el reportaje completo. Los precios en el País Vasco son similares a Barcelona, un 15-25% por encima de la media nacional. Para bodas en caseríos del interior, los precios son similares; para bodas en hoteles de lujo o palacios del casco viejo, pueden subir.' } },
-  { '@type': 'Question', name: '¿Qué estilo fotográfico es más popular en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'Los fotógrafos vascos destacan por el estilo documental naturalista: aprovechan la luz suave y difusa del norte, muy favorecedora para los retratos, y los espacios de los caseríos con piedra y madera. El Guggenheim, el casco viejo y el puerto de Getxo son localizaciones muy usadas para sesiones. El minimalismo y la autenticidad caracterizan la fotografía de boda vasca.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación reservar el fotógrafo en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'En Bilbao se celebran bodas todo el año gracias al clima templado. Los meses más demandados son junio, septiembre y octubre. Para sábados de estos meses, reserva con 8-12 meses de antelación. Diciembre también tiene bodas muy especiales en caseríos con ambiente único.' } },
-  { '@type': 'Question', name: '¿Qué tener en cuenta al contratar fotógrafo en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'La lluvia es el gran factor. Los fotógrafos de bodas en el País Vasco tienen experiencia con lluvia y saben aprovecharla: reflejos en el suelo mojado, ambiente dramático, luz difusa perfecta para retratos. Si tu boda es al aire libre en Bilbao, asegúrate de que el fotógrafo tenga plan B para lluvia.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Fotógrafo boda Bilbao', item: 'https://xpeak.es/blog/fotografo-boda-bilbao' }] };
-const PRECIOS = [
-  { servicio: 'Reportaje básico (4-5h, sin álbum)', precio: '800-1.400€' },
-  { servicio: 'Reportaje completo (8-10h, sin álbum)', precio: '1.300-2.200€' },
-  { servicio: 'Reportaje completo con álbum impreso', precio: '1.800-3.200€' },
-  { servicio: 'Pack fotógrafo + videógrafo', precio: '2.800-5.000€' },
-];
+const path = '/blog/fotografo-boda-bilbao';
+const C = '#0F766E';
+
 export default function BlogFotografoBodaBilbao() {
   return (
-    <>
-      <Helmet>
-        <title>Fotógrafo para bodas en Bilbao: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un fotógrafo de boda en Bilbao. Precios reales, Caseríos vascos, arquitectura industrial y la luz especial del Cantábrico." />
-        <link rel="canonical" href="https://xpeak.es/blog/fotografo-boda-bilbao" />
-        <meta property="og:title" content="Fotógrafo para bodas en Bilbao: precio 2027 | XPEAK" />
-        <meta property="og:description" content="Precios fotógrafos boda Bilbao. Caseríos vascos, arquitectura industrial y la luz especial del Cantábrico." />
-        <meta property="og:url" content="https://xpeak.es/blog/fotografo-boda-bilbao" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('bilbao')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Fotografía · Bilbao · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Fotógrafo para bodas en Bilbao: precio y guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Los fotógrafos de bodas en el País Vasco tienen una ventaja única: los caseríos centenarios, la luz suave del Cantábrico y los espacios industriales reconvertidos crean un estilo fotográfico muy reconocible. La escena fotográfica vasca es pequeña pero de gran nivel, con fotógrafos que trabajan todo el año gracias al clima templado.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>21 septiembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-          <BlogAnswerBox
-            question="¿Cuánto cuesta un fotógrafo para una boda en Bilbao?"
-            answer="Un fotógrafo para el reportaje completo de una boda en Bilbao (sin álbum impreso) cuesta entre 1.300 y 2.200€. El precio final depende de las horas de cobertura, si incluye álbum físico y si se contrata también videógrafo."
-          />
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios fotógrafo de boda en Bilbao (2027)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#4F46E5' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios en Bilbao. Sin IVA.</p>
-            </section>
-            <FotoGrande foto={foto('planner-3', 'Mesa de boda montada al aire libre')} />
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/dj-bodas-bilbao', cat: 'SEO Local', title: 'DJ para bodas en Bilbao: precio 2027' },
-                  { href: '/blog/fotografo-boda-madrid', cat: 'SEO Local', title: 'Fotógrafo para bodas en Madrid: precio 2027' },
-                  { href: '/blog/fotografo-boda', cat: 'Fotografía', title: 'Contratar fotógrafo de bodas: guía y precios' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(79,70,229,0.1)', color: '#4F46E5', border: '1px solid rgba(79,70,229,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(79,70,229,0.04)', border: '1px solid rgba(79,70,229,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas fotógrafo para tu boda en Bilbao?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene fotógrafos verificados para bodas en Bilbao y el País Vasco. Portfolios reales y contrato digital opcional.</p>
-              <a href="/contratar-fotografo/bilbao" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#4F46E5,#B8941E)', color: '#000' }}>Ver fotógrafos en Bilbao →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/fotografo-boda-bilbao' tag='Fotografía' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <ArticuloFotografo
+      path={path} ciudad="Bilbao" slug="bilbao" publicada="2026-06-03" color={C}
+      titulo="Fotógrafo para bodas en Bilbao: precio y guía 2027" h1="Fotógrafo para bodas en Bilbao: precio y qué hacer si llueve"
+      metaDesc="Precio medio de un fotógrafo de boda en Vizcaya con su fuente, cómo preparar las fotos por si llueve y qué sitios de Bilbao y la costa funcionan con nubes."
+      entradilla="Puede que llueva. La pregunta es si vuestro fotógrafo ya lo sabía o se entera ese día."
+      foto={COMMONS.bilbao('El museo Guggenheim de Bilbao junto a la ría', '45% 55%')}
+      pieza={<LuzDeTuBoda articulo={path} sitio={{ nombre: 'Bilbao', lat: 43.26, lon: -2.93 }} color="#134E4A" foto={COMMONS.gaztelugatxe('Camino de piedra sobre el mar, cerca de San Juan de Gaztelugatxe', '45% 50%')} hora={17 * 60 + 30}
+        titulo="En junio hay luz hasta las diez" intro="Lo que el norte quita en sol lo devuelve en horas. En verano hay tiempo de sobra para esperar a que escampe." escapada="a mirar el mar" />}
+      indice={[{ id: 'pieza', label: 'La hora de la luz' }, { id: 'lluvia', label: 'Si llueve' }, { id: 'sitios', label: 'Ría, monte o mar' }, { id: 'precio', label: 'Cuánto cuesta' }]}
+      busco={{ indice: [{ id: 'elegir', label: 'La pregunta de la lluvia' }], titulo: 'Pregúntale por la lluvia', texto: 'Mira su trabajo y su tarifa, y escríbele. Por la respuesta sabrás mucho.', contenido: <>
+        <H2 id="elegir">La pregunta de la lluvia</H2>
+        <P>«¿Qué hacemos si llueve?». Si te dice que no va a llover, sigue buscando. Lo que quieres oír es algo así:</P>
+        <Lista color={C} filas={[
+          { que: 'Un sitio', como: '«Vamos a unos soportales que están a dos calles». Con nombre, y visto antes.' },
+          { que: 'Un paraguas', como: '«Llevo dos transparentes». Los negros tapan la luz y salís con cara de entierro.' },
+          { que: 'Un hueco', como: '«Os aviso cuando pare y salimos cinco minutos». En Bilbao suele parar.' },
+        ]} /></> }}
+      soy={{ indice: [{ id: 'fotografo', label: 'Si trabajas aquí' }], titulo: 'Enseña tu boda más mojada', texto: 'Con tu tarifa y tu zona, para quien se casa en Bilbao y alrededores.', contenido: <>
+        <H2 id="fotografo">Si trabajas aquí</H2>
+        <P>Pon en la portada una foto con lluvia. Los novios de aquí llevan un año mirando el cielo, y verla los tranquiliza más que cualquier frase.</P>
+        <P>Apunta en el contrato qué pasa con las fotos de exterior si cae un diluvio: si se cambian de sitio o si las hacéis otro día, y si eso se cobra.</P></> }}
+      faqs={[
+        { q: '¿Cuánto cuesta un fotógrafo de boda en Bilbao?', a: 'La media de Vizcaya, según boda.es en octubre de 2026, está en el artículo. Queda por debajo de la española. Pregunta siempre si el IVA va incluido.' },
+        { q: '¿Qué pasa con las fotos si llueve?', a: 'Se hacen igual. Con paraguas transparentes, bajo unos soportales o junto a una ventana grande. La luz de un día nublado es muy buena para los retratos.' },
+        { q: '¿Se pueden hacer fotos de boda en San Juan de Gaztelugatxe?', a: 'Se puede ir, pero hay más de doscientos escalones y en temporada alta hay que reservar la entrada. Con vestido largo, mejor los miradores de antes de bajar.' },
+        { q: '¿Se pueden hacer fotos en el Guggenheim?', a: 'Por fuera, en el paseo de la ría, hay parejas a menudo. Dentro es otra historia: hay que hablarlo con el museo.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/fotografo-boda">qué preguntar a un fotógrafo de boda</A> o mira <A href="/blog/fotografo-boda-zaragoza">qué hacen en Zaragoza con el viento</A>.</>}
+    >
+      <P>Un cielo gris no estropea nada. Es un foco enorme y suave, y os favorece más que el sol de agosto. <S>Lo que estropea las fotos es no tener un sitio al que ir</S>.</P>
+      <H2 id="lluvia">Si llueve</H2>
+      <Lista color={C} filas={[
+        { que: 'La víspera', como: 'Mirad juntos el tiempo por horas, no por días. Casi siempre hay un rato seco.' },
+        { que: 'Al salir', como: 'La foto de grupo, en el pórtico de la iglesia o en las escaleras del ayuntamiento. Cubierta y con todos cerca.' },
+        { que: 'Los dos', como: 'Un paraguas transparente, suelo mojado y las luces reflejadas. Hay parejas que querrían que lloviera solo por esta foto.' },
+        { que: 'Los zapatos', como: 'Un segundo par en el coche. No sale en ninguna foto y os salva la noche.' },
+      ]} />
+      <FotoGrande foto={foto('boda-2', 'Una novia tira de la corbata del novio con el mar gris detrás', '50% 35%')} pie="Mar gris, cielo gris. Y no le falta nada." />
+      <H2 id="sitios">Ría, monte o mar</H2>
+      <P><b>La ría.</b> El titanio del Guggenheim cambia de color con las nubes, y con el suelo mojado se ve dos veces. El Casco Viejo tiene soportales y está al lado.</P>
+      <P><b>El monte.</b> En Artxanda se ve todo Bilbao y se sube en funicular. Con niebla no se ve nada, así que preguntad arriba antes de subir.</P>
+      <P><b>El mar.</b> Los acantilados de Getxo y Sopela miran al oeste. En junio, si abre, el sol se mete en el agua casi a las diez.</P>
+      <H2 id="precio">Cuánto cuesta un fotógrafo de boda en Bilbao</H2>
+      <Precio ciudad="Bilbao" provincia="Vizcaya" color={C} extras={[
+        { id: 'preboda', como: 'Con fecha abierta: se hace el día que salga bueno.' },
+        { id: 'album', como: 'Mirad uno terminado, con la tapa y todo.' },
+        { id: 'video', como: 'Un aurresku en la puerta de la iglesia se cuenta mejor así.' },
+      ]} />
+    </ArticuloFotografo>
   );
 }

@@ -1,124 +1,60 @@
-import { Helmet } from 'react-helmet-async';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import ArticuloFotografo from '@/components/blog-fotografos/ArticuloFotografo';
+import LuzDeTuBoda from '@/components/blog-fotografos/LuzDeTuBoda';
+import Precio from '@/components/blog-fotografos/Precio';
+import { COMMONS } from '@/components/blog-fotografos/fotos';
+import { A, FotoGrande, H2, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
 
-const article = {
-  '@context': 'https://schema.org', '@type': 'Article',
-  headline: 'Fotógrafo para bodas en Alicante: precio y guía 2027',
-  description: 'Cuánto cuesta un fotógrafo para una boda en Alicante. Precios reales, playas, castillos y la luz mediterránea única de la Costa Blanca.',
-  datePublished: '2026-06-08', dateModified: '2026-08-20',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-  url: 'https://xpeak.es/blog/fotografo-boda-alicante',
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Fotógrafo boda Alicante', item: 'https://xpeak.es/blog/fotografo-boda-alicante' },
-  ],
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Cuánto cuesta un fotógrafo de bodas en Alicante?', acceptedAnswer: { '@type': 'Answer', text: 'Un fotógrafo de bodas en Alicante cuesta entre 800€ y 2.200€. Las bodas en fincas y haciendas del interior o frente al Mediterráneo tienen precios similares a otras ciudades levantinas.' } },
-    { '@type': 'Question', name: '¿Cuál es la mejor época para bodas fotográficas en Alicante?', acceptedAnswer: { '@type': 'Answer', text: 'La luz mediterránea es excepcional de octubre a abril: menos calor, cielos más dramáticos y atardeceres de oro. El verano tiene más horas de sol pero el calor y el turismo complican la logística.' } },
-    { '@type': 'Question', name: '¿Qué incluye el precio del fotógrafo de bodas en Alicante?', acceptedAnswer: { '@type': 'Answer', text: 'Normalmente incluye 8-10 horas de cobertura, 300-600 fotos editadas, galería online y entrega en alta resolución. El álbum impreso, segundo fotógrafo y sesión postboda son extras.' } },
-  ],
-};
-
-const PRICES = [
-  { perfil: 'Fotógrafo emergente', rango: '600€-950€', nota: 'Buen precio, portfolio creciente' },
-  { perfil: 'Fotógrafo profesional', rango: '950€-1.700€', nota: 'Cobertura completa, álbum digital' },
-  { perfil: 'Fotógrafo premium', rango: '1.700€-2.800€', nota: 'Edición artística, postboda incluida' },
-  { perfil: 'Fotógrafo de referencia', rango: '2.800€-4.000€', nota: 'Premios nacionales, publicaciones' },
-];
+const path = '/blog/fotografo-boda-alicante';
+const C = '#0369A1';
 
 export default function BlogFotografoBodaAlicante() {
   return (
-    <>
-      <Helmet>
-        <title>Fotógrafo de Bodas en Alicante: Precios y Guía 2027 | XPEAK</title>
-        <meta name="description" content="¿Cuánto cuesta un fotógrafo de bodas en Alicante en 2027? Precios reales, mejores localizaciones en la Costa Blanca y cómo contratar sin sorpresas." />
-        <link rel="canonical" href="https://xpeak.es/blog/fotografo-boda-alicante" />
-        <meta property="og:title" content="Fotógrafo de Bodas en Alicante: Precios y Guía 2027" />
-        <meta property="og:url" content="https://xpeak.es/blog/fotografo-boda-alicante" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <article className="max-w-5xl mx-auto px-4 py-12">
-          <nav className="text-xs text-[#666] mb-6 flex gap-2">
-            <a href="/" className="hover:text-[#8A6D0F]">Inicio</a><span>/</span>
-            <a href="/blog" className="hover:text-[#8A6D0F]">Blog</a><span>/</span>
-            <span className="text-[#333]">Fotógrafo boda Alicante</span>
-          </nav>
-          <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">Fotógrafo de Bodas en Alicante:<br />Precios y Guía 2027</h1>
-          <p className="text-[#555] text-sm mb-8">Actualizado junio 2026 · 7 min lectura</p>
-
-          <BlogAnswerBox question="¿Cuánto cuesta un fotógrafo de bodas en Alicante?">
-            Un fotógrafo de bodas en Alicante cuesta entre <strong>800€ y 2.200€</strong>. La Costa Blanca atrae fotógrafos con gran nivel técnico gracias a la luz mediterránea. La temporada más cara es junio-septiembre.
-          </BlogAnswerBox>
-
-          <p className="text-[#333] mb-6">Alicante combina playas de postal, el Castillo de Santa Bárbara y fincas en el interior con viñedos. Un escenario excepcional para bodas y para los fotógrafos que saben aprovechar la luz única del Mediterráneo.</p>
-
-          <BlogInlineCTA role="fotografo" text="¿Buscas fotógrafo para tu boda en Alicante? Compara perfiles y tarifas en XPEAK." articlePath="/blog/fotografo-boda-alicante" />
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">Precios fotógrafo boda Alicante 2027</h2>
-          <div className="overflow-x-auto mb-8">
-            <table className="w-full text-sm border-collapse">
-              <thead><tr style={{ background: 'rgba(79,70,229,0.08)' }}>
-                <th className="text-left p-3 border border-black/[0.08]">Perfil</th>
-                <th className="text-left p-3 border border-black/[0.08]">Precio</th>
-                <th className="text-left p-3 border border-black/[0.08]">Notas</th>
-              </tr></thead>
-              <tbody>{PRICES.map((p, i) => (
-                <tr key={i} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.02)' }}>
-                  <td className="p-3 border border-black/[0.08] font-medium">{p.perfil}</td>
-                  <td className="p-3 border border-black/[0.08] font-bold" style={{ color: '#4F46E5' }}>{p.rango}</td>
-                  <td className="p-3 border border-black/[0.08] text-[#555]">{p.nota}</td>
-                </tr>
-              ))}</tbody>
-            </table>
-          </div>
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">Mejores localizaciones para fotos de boda en Alicante</h2>
-          <ul className="space-y-3 mb-8 text-[#333]">
-            <li><strong className="text-[#111]">Castillo de Santa Bárbara</strong>: Vistas panorámicas sobre la ciudad y el mar. La Golden Hour desde aquí es espectacular.</li>
-            <li><strong className="text-[#111]">Playa del Postiguet</strong>: Arena blanca y aguas turquesas como telón de fondo de una sesión de postboda.</li>
-            <li><strong className="text-[#111]">Explanada de España</strong>: Palmeras y mosaico de mármol. Icónica para fotos urbanas con identidad alicantina.</li>
-            <li><strong className="text-[#111]">Fincas en Novelda / Villena</strong>: Campos de viñas y olivos para bodas íntimas en el interior provincial.</li>
-          </ul>
-
-          <BlogEmailCapture variant="presupuestos" intent="contratar-fotografo" articlePath="/blog/fotografo-boda-alicante" />
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">Preguntas frecuentes</h2>
-          {faqStructured.mainEntity.map((faq, i) => (
-            <div key={i} className="mb-5 p-4 rounded-xl border border-black/[0.08]">
-              <h3 className="font-semibold text-[#111] mb-2">{faq.name}</h3>
-              <p className="text-[#555] text-sm">{faq.acceptedAnswer.text}</p>
-            </div>
-          ))}
-          <DJResourcesAffiliate role="fotografo" />
-          <BlogAuthor />
-          <BlogShare />
-        </article>
-        <BlogRelatedPosts currentSlug='/blog/fotografo-boda-alicante' tag='Fotografía' />
-        <FooterPublic />
-        <BlogScrollCTA role="fotografo" storageKey="xpeak_scrollcta_fotografo_alicante" articlePath="/blog/fotografo-boda-alicante" />
-      </div>
-    </>
+    <ArticuloFotografo
+      path={path} ciudad="Alicante" slug="alicante" publicada="2026-06-08" color={C}
+      titulo="Fotógrafo para bodas en Alicante: precio y guía 2027" h1="Fotógrafo para bodas en Alicante: precio y fotos en la playa sin sombrillas"
+      metaDesc="Cuánto cuesta un fotógrafo de boda en Alicante, cómo hacer fotos en la playa sin gente ni ojos cerrados y qué sitios de la provincia dan sombra."
+      entradilla="La foto en la playa la quiere todo el mundo. También la quieren los de las sombrillas."
+      foto={COMMONS.alicante('La Explanada de Alicante, con el suelo de ondas y las palmeras dando sombra', '50% 65%')}
+      pieza={<LuzDeTuBoda articulo={path} sitio={{ nombre: 'Alicante', lat: 38.35, lon: -0.48 }} color="#0C4A6E" foto={COMMONS.calpe('El peñón de Ifach desde la playa, con olas', '45% 40%')} mes={7} hora={13 * 60}
+        titulo="La arena también quema en las fotos" intro="La arena clara devuelve la luz hacia arriba y todo sale blanco. Prueba a retrasar la boda y mira qué pasa." escapada="a la orilla" />}
+      indice={[{ id: 'pieza', label: 'La hora de la luz' }, { id: 'playa', label: 'La playa, sin gente' }, { id: 'sombra', label: 'Sitios con sombra' }, { id: 'precio', label: 'Cuánto cuesta' }]}
+      busco={{ indice: [{ id: 'elegir', label: 'Qué preguntarle' }], titulo: 'Busca en tu parte de la costa', texto: 'De Dénia a Torrevieja hay un rato. Mira quién trabaja cerca y cuánto pide.', contenido: <>
+        <H2 id="elegir">Qué preguntarle</H2>
+        <Lista color={C} filas={[
+          { que: 'Una boda de playa', como: 'Entera, con la hora de cada foto. Ahí se ve si sabe apañarse o si solo enseña las del final.' },
+          { que: 'El viento', como: 'Qué hace cuando sopla. El velo es precioso volando y un problema tapándote la cara.' },
+          { que: 'El verano', como: 'Si ese sábado tiene otra boda antes. En agosto pasa, y llega cansado a la tuya.' },
+        ]} /></> }}
+      soy={{ indice: [{ id: 'fotografo', label: 'Si trabajas aquí' }], titulo: 'Que te vean desde Dénia hasta Torrevieja', texto: 'Tu zona, tu tarifa y tus reportajes, sin intermediarios.', contenido: <>
+        <H2 id="fotografo">Si trabajas aquí</H2>
+        <P>Hay muchas parejas que viven fuera y organizan todo a distancia. Quieren contestaciones rápidas, un contrato claro y a alguien que conozca el sitio. Si has trabajado en su restaurante, dilo en la primera frase.</P>
+        <P>Invierno es tu temporada de parejas sueltas: pedidas, aniversarios, embarazos. Playa vacía y sol a buena altura todo el día.</P></> }}
+      faqs={[
+        { q: '¿Cuánto cuesta un fotógrafo de boda en Alicante?', a: 'No hemos encontrado una media publicada solo para Alicante. En el artículo están la española y lo que se suele pagar por unas diez horas, con su fuente.' },
+        { q: '¿Se puede hacer una sesión de boda en la playa?', a: 'Pasear por la orilla con un fotógrafo es lo normal. Si montáis algo, aunque sean cuatro sillas y un arco, hace falta autorización y se pide con meses.' },
+        { q: '¿A qué hora se hacen las fotos en la playa?', a: 'Al amanecer, con el sol saliendo del mar y la playa vacía, o en la última hora de la tarde. A mediodía, solo si hay nubes.' },
+        { q: '¿Qué sitios hay además de la playa?', a: 'El casco antiguo de Altea, el barrio de Santa Cruz y la Explanada en la capital, el palmeral de Elche y los viñedos del interior, hacia Novelda y Villena.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/fotografo-boda">qué preguntar antes de firmar</A> o mira <A href="/blog/fotografo-boda-murcia">las bodas en Murcia</A>.</>}
+    >
+      <P>Para una foto de playa hacen falta tres cosas: poca gente, sol bajo y zapatos en la mano. <S>De la primera no se acuerda nadie hasta que llega</S>.</P>
+      <H2 id="playa">La playa, sin gente</H2>
+      <FotoGrande foto={COMMONS.benidorm('La playa de Levante de Benidorm llena de sombrillas azules', '50% 60%')} pie="Benidorm en julio, a pleno día. Para bañarse, estupendo." />
+      <Lista color={C} filas={[
+        { que: 'Al amanecer', como: 'Aquí el sol sale del agua. Es la foto que creéis que se hace por la tarde. Otro día, sin invitados y con café.' },
+        { que: 'A última hora', como: 'El sol se pone tierra adentro, así que la luz os viene por detrás de los edificios. Suave y sin guiños.' },
+        { que: 'En una cala', como: 'Mirad el parte del viento y el camino de bajada. Con tacones y vestido largo hay calas que no son para vosotros.' },
+        { que: 'En octubre', como: 'El agua sigue templada, no quedan hamacas y los fotógrafos tienen más fechas.' },
+      ]} />
+      <H2 id="sombra">Sitios con sombra</H2>
+      <P>Si os casáis a la una, olvidad la arena. La Explanada tiene cuatro filas de palmeras que hacen de parasol, y el suelo de ondas ya es media foto. En Santa Cruz las calles son estrechas y blancas: luz por todas partes y sol en ninguna.</P>
+      <P>El palmeral de Elche es el mejor sitio de la provincia a las tres de la tarde. Y si vais hacia el interior, los viñedos en septiembre no tienen nada que envidiar a la costa.</P>
+      <H2 id="precio">Cuánto cuesta un fotógrafo de boda en Alicante</H2>
+      <Precio ciudad="Alicante" color={C} extras={[
+        { id: 'preboda', como: 'O postboda al amanecer. Suele costar parecido.' },
+        { id: 'dron', como: 'Si hay aeropuerto o parque natural cerca, puede que no le dejen volar. Que lo mire antes de cobrártelo.' },
+        { id: 'album', como: 'Pide que las fotos te las den también sueltas y en grande.' },
+      ]} />
+    </ArticuloFotografo>
   );
 }

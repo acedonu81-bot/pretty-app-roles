@@ -1,139 +1,61 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
-import { foto } from '@/components/blog-guia/fotos';
-import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
+import ArticuloFotografo from '@/components/blog-fotografos/ArticuloFotografo';
+import LuzDeTuBoda from '@/components/blog-fotografos/LuzDeTuBoda';
+import Precio from '@/components/blog-fotografos/Precio';
+import { COMMONS } from '@/components/blog-fotografos/fotos';
+import { A, FotoGrande, H2, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Fotógrafo para bodas en Madrid: precio y guía 2027', description: 'Cuánto cuesta un fotógrafo para una boda en Madrid. Precios reales, zonas más demandadas y cómo elegir el mejor fotógrafo en la Comunidad de Madrid.', datePublished: '2026-06-02', dateModified: '2026-09-21', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-boda-madrid' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un fotógrafo de boda en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Un fotógrafo de boda en Madrid cuesta entre 1.500€ y 4.500€ para el reportaje completo. Madrid tiene la oferta más amplia de España y también los precios más altos. El rango medio para un reportaje completo (10-12h + álbum) es 2.500-3.500€. Para bodas en fincas de la Sierra o el sur, algunos fotógrafos añaden suplemento de desplazamiento de 50-150€.' } },
-  { '@type': 'Question', name: '¿Qué incluye el reportaje de boda en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Un reportaje completo de boda en Madrid incluye: preparativos en casa (novia y novio), ceremonia civil o religiosa, sesión exterior (golden hour en jardines o finca), cóctel y banquete hasta el baile. La entrega suele ser de 400-800 fotos editadas en alta resolución, en un plazo de 4-8 semanas. El álbum impreso se negocia aparte en muchos casos.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación reservar el fotógrafo de boda en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Madrid es el mercado de bodas más competitivo de España. Para bodas en sábados de mayo, junio o septiembre, reserva el fotógrafo con 12-18 meses de antelación. Los mejores fotógrafos de Madrid tienen agenda llena con 1-2 años de anticipación. Muchas parejas reservan el fotógrafo antes que la finca.' } },
-  { '@type': 'Question', name: '¿Qué diferencia a los fotógrafos de boda de Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Madrid tiene una gran diversidad de estilos: desde el reportaje documental puro hasta el editorial de moda con mucha influencia del fotógrafo argentino-español que domina el mercado premium. Los fotógrafos madrileños son especialmente buenos en interiores con poca luz (fincas con bóveda, palacios, hoteles históricos): un skill muy demandado dada la arquitectura de los venues de la Comunidad.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Fotógrafo boda Madrid', item: 'https://xpeak.es/blog/fotografo-boda-madrid' }] };
-
-const PRECIOS = [
-  { servicio: 'Reportaje básico (ceremonia + cóctel, 4-5h)', precio: '900-1.800€' },
-  { servicio: 'Reportaje completo (10-12h, sin álbum)', precio: '1.500-3.000€' },
-  { servicio: 'Reportaje completo con álbum de lujo', precio: '2.500-4.500€' },
-  { servicio: 'Pack fotógrafo + videógrafo', precio: '3.500-6.500€' },
-];
-
-const ZONAS = [
-  { zona: 'Sierra de Guadarrama / Norte', fincas: 'El Escorial, Cercedilla, Miraflores', nota: 'Las más demandadas, reserva ya' },
-  { zona: 'Sur de Madrid', fincas: 'Aranjuez, Chinchón, Valdemoro', nota: 'Más accesibles, mucha luz' },
-  { zona: 'Corredor del Henares', fincas: 'Alcalá, Guadalajara limítrofe', nota: 'Buena relación calidad-precio' },
-  { zona: 'Madrid capital', fincas: 'Palacios, hoteles 5*, jardines', nota: 'Máxima exclusividad' },
-];
+const path = '/blog/fotografo-boda-madrid';
+const C = '#B91C1C';
 
 export default function BlogFotografoBodaMadrid() {
   return (
-    <>
-      <Helmet>
-        <title>Fotógrafo para bodas en Madrid: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un fotógrafo de boda en Madrid. Precios reales, zonas más demandadas (Sierra, Sur, capital) y cómo reservar con antelación." />
-        <link rel="canonical" href="https://xpeak.es/blog/fotografo-boda-madrid" />
-        <meta property="og:title" content="Fotógrafo para bodas en Madrid: precio 2027 | XPEAK" />
-        <meta property="og:description" content="Precios reales de fotógrafos de boda en Madrid. Zonas, estilos y cuándo reservar." />
-        <meta property="og:url" content="https://xpeak.es/blog/fotografo-boda-madrid" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('madrid')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Fotografía · Madrid · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Fotógrafo para bodas en Madrid: precio y guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Madrid concentra más del 25% de las bodas de España y tiene la mayor densidad de fotógrafos especializados. Precios más altos que la media nacional, pero también la mayor variedad de estilos y perfiles.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>21 septiembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-          <BlogAnswerBox
-            question="¿Cuánto cuesta un fotógrafo para una boda en Madrid?"
-            answer="Un fotógrafo para el reportaje completo de una boda en Madrid (sin álbum impreso) cuesta entre 1.500 y 3.000€. El precio final depende de las horas de cobertura, si incluye álbum físico y si se contrata también videógrafo."
-          />
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios fotógrafo de boda en Madrid (2027)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#4F46E5' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios en Madrid. Sin IVA. Un 20-35% por encima de la media nacional.</p>
-            </section>
-            <FotoGrande foto={foto('boda-2', 'Dos novios bromean el día de su boda')} />
-            <section>
-              <h2 className="text-lg font-black mb-4">Zonas de boda en Madrid</h2>
-              <div className="space-y-3">
-                {ZONAS.map((z, i) => (
-                  <div key={z.zona} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <div className="flex items-start justify-between mb-1">
-                      <p className="text-xs font-bold">{z.zona}</p>
-                      <span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{ background: 'rgba(79,70,229,0.1)', color: '#4F46E5' }}>{z.nota}</span>
-                    </div>
-                    <p className="text-xs" style={{ color: '#3d3d4e' }}>{z.fincas}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/fotografo-boda-barcelona', cat: 'SEO Local', title: 'Fotógrafo para bodas en Barcelona: precio 2027' },
-                  { href: '/blog/fotografo-comunion-madrid', cat: 'SEO Local', title: 'Fotógrafo comunión Madrid: precio 2027' },
-                  { href: '/blog/videografo-bodas-precio', cat: 'Fotografía', title: 'Videógrafo bodas: precio y qué incluye 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(79,70,229,0.1)', color: '#4F46E5', border: '1px solid rgba(79,70,229,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(79,70,229,0.04)', border: '1px solid rgba(79,70,229,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas fotógrafo para tu boda en Madrid?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene fotógrafos verificados para bodas en Madrid, Sierra Norte y toda la Comunidad. Portfolios reales, reseñas verificadas y contrato digital opcional.</p>
-              <a href="/contratar-fotografo/madrid" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#4F46E5,#B8941E)', color: '#000' }}>Ver fotógrafos en Madrid →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/fotografo-boda-madrid' tag='Fotografía' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <ArticuloFotografo
+      path={path} ciudad="Madrid" slug="madrid" publicada="2026-06-02" color={C}
+      titulo="Fotógrafo para bodas en Madrid: precio y guía 2027" h1="Fotógrafo para bodas en Madrid: cuánto cuesta y cómo ganar tiempo"
+      metaDesc="Precio medio y rango de un fotógrafo de boda en Madrid con su fuente, cuánto tiempo se come el tráfico y dónde hacer las fotos de pareja sin perder el cóctel."
+      entradilla="Entre la iglesia y la finca hay una M-30. Las fotos de pareja caben ahí en medio, o no caben."
+      foto={COMMONS.madridCristal('El Palacio de Cristal del Retiro en otoño, con el lago delante', '50% 50%')}
+      pieza={<LuzDeTuBoda articulo={path} sitio={{ nombre: 'Madrid', lat: 40.42, lon: -3.7 }} color="#7F1D1D" foto={COMMONS.madridRetiro('Barcas en el estanque del Retiro, delante del monumento a Alfonso XII', '60% 45%')} mes={9} hora={17 * 60 + 30}
+        titulo="En octubre se hace de noche en el atasco" intro="Pon tu mes y tu hora, y réstale lo que tardéis en llegar. Lo que quede es lo que tenéis para las fotos." escapada="al parque más cercano" />}
+      indice={[{ id: 'pieza', label: 'La hora de la luz' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'trafico', label: 'El tiempo que no tenéis' }, { id: 'sitios', label: 'Dónde hacer las fotos' }]}
+      busco={{ indice: [{ id: 'elegir', label: 'Tres correos y listo' }], titulo: 'Fecha, zona y horas', texto: 'Con eso ya te pueden contestar con un precio de verdad.', contenido: <>
+        <H2 id="elegir">Tres correos y listo</H2>
+        <P>No escribas a veinte. Elige tres que te gusten y mándales lo mismo: fecha, dónde os vestís, dónde es la boda, dónde se cena, cuántos sois y hasta qué hora lo queréis.</P>
+        <Lista color={C} filas={[
+          { que: 'El que contesta', como: 'Fíjate en si ha leído lo que has puesto o te ha pegado una lista de tarifas.' },
+          { que: 'El que enseña', como: 'Pide una boda entera en un sitio parecido al tuyo. Un salón de hotel sin ventanas no se parece a una finca.' },
+          { que: 'El que firma', como: 'Contrato con fecha, horas, nombre de quien va, señal y día de entrega. Sin eso no hay reserva.' },
+        ]} /></> }}
+      soy={{ indice: [{ id: 'fotografo', label: 'Si trabajas aquí' }], titulo: 'Tu tarifa y tu trabajo, juntos', texto: 'Quien busca en Madrid compara muchos. Pónselo fácil.', contenido: <>
+        <H2 id="fotografo">Si trabajas aquí</H2>
+        <P>Di tu precio o al menos desde cuánto. Con tanta oferta, quien no lo pone se queda fuera de la lista de tres.</P>
+        <P>Manda a los novios un horario con los traslados metidos: «18:30 salís, 18:50 coche, 19:30 llegáis». Casi nadie se lo ha hecho, y a partir de ahí mandas tú en el reloj.</P></> }}
+      faqs={[
+        { q: '¿Cuánto cuesta un fotógrafo de boda en Madrid?', a: 'La provincia tiene la media más alta de las que publicó boda.es en octubre de 2026, y el rango es muy ancho. Las dos cifras están en el artículo.' },
+        { q: '¿Dónde hacer fotos de boda en Madrid?', a: 'El Retiro, el parque del Oeste, el entorno del Palacio Real y el Madrid de los Austrias son los clásicos. Elige el que te pille de camino entre la ceremonia y la cena.' },
+        { q: '¿Hace falta permiso para hacer fotos en el Retiro?', a: 'Es un parque municipal con mucho uso. Para una sesión con equipo, consulta antes al Ayuntamiento. Un paseo con una cámara es otra cosa.' },
+        { q: '¿Cuántas horas de fotógrafo hacen falta?', a: 'De los preparativos al primer baile suelen ser entre ocho y diez. Si el presupuesto aprieta, quita preparativos antes que baile.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/fotografo-boda">por qué ves precios tan distintos</A> o con <A href="/blog/fotografo-comunion-madrid">las comuniones en Madrid</A>.</>}
+    >
+      <P>En Madrid hay fotógrafos de sobra. Lo que falta es tiempo. <S>La mitad de las fotos que no se hacen es porque los novios estaban en un coche</S>.</P>
+      <H2 id="precio">Cuánto cuesta un fotógrafo de boda en Madrid</H2>
+      <Precio ciudad="Madrid" provincia="Madrid" color={C} extras={[
+        { id: 'segundo', como: 'Se adelanta a la finca mientras el otro va con vosotros. En Madrid, más útil que un dron.' },
+        { id: 'album', como: 'Mira si entra. Cambia bastante la comparación.' },
+        { id: 'preboda', como: 'Un domingo a primera hora por el centro, que está vacío.' },
+      ]} />
+      <H2 id="trafico">El tiempo que no tenéis</H2>
+      <Lista color={C} filas={[
+        { que: 'Un solo sitio', como: 'Una parada, no tres. Aparcar, bajar con el vestido, andar, posar y volver se come media hora aunque estéis diez minutos.' },
+        { que: 'De camino', como: 'Si la finca está en la carretera de La Coruña, no bajéis al Retiro. La Casa de Campo queda a mano.' },
+        { que: 'O en la finca', como: 'Llegáis, os escondéis un cuarto de hora y aparecéis en el cóctel. Es lo que mejor funciona.' },
+        { que: 'Con aviso', como: 'Mirad si hay partido, carrera o manifestación ese sábado. En Madrid siempre hay algo.' },
+      ]} />
+      <FotoGrande foto={COMMONS.madridNoche('La Gran Vía y el edificio Metrópolis iluminados, vistos desde una azotea')} pie="La Gran Vía desde arriba. Con las luces encendidas y todavía algo de cielo." />
+      <H2 id="sitios">Dónde hacer las fotos</H2>
+      <P>El Retiro es bonito y está lleno. Si vais, buscad los paseos de detrás, lejos del estanque. El templo de Debod tiene el atardecer más famoso de Madrid y a esa hora hay más móviles que piedras.</P>
+      <P>La azotea es la otra foto de Madrid. Muchos hoteles tienen. Si os alojáis o cenáis en uno, preguntad si podéis subir diez minutos antes de que abran al público.</P>
+    </ArticuloFotografo>
   );
 }

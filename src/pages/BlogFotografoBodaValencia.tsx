@@ -1,116 +1,64 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
-import { foto } from '@/components/blog-guia/fotos';
-import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
+import ArticuloFotografo from '@/components/blog-fotografos/ArticuloFotografo';
+import LuzDeTuBoda from '@/components/blog-fotografos/LuzDeTuBoda';
+import Precio from '@/components/blog-fotografos/Precio';
+import { COMMONS } from '@/components/blog-fotografos/fotos';
+import { A, FotoGrande, H2, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Fotógrafo para bodas en Valencia: precio y guía 2027', description: 'Cuánto cuesta un fotógrafo para una boda en Valencia. Precios reales, fincas de L\'Albufera, estilo mediterráneo y cuándo reservar en la Comunitat.', datePublished: '2026-06-03', dateModified: '2026-09-21', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-boda-valencia' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un fotógrafo de boda en Valencia?', acceptedAnswer: { '@type': 'Answer', text: 'Un fotógrafo de boda en Valencia cuesta entre 1.100€ y 3.000€ para el reportaje completo. Los precios en Valencia son ligeramente inferiores a Madrid y Barcelona: en la media nacional o hasta un 10% por encima. El reportaje completo con álbum ronda los 1.500-2.500€. Para reportajes de 4-5h sin álbum, el rango es 700-1.200€.' } },
-  { '@type': 'Question', name: '¿Qué estilo fotográfico es más popular en bodas de Valencia?', acceptedAnswer: { '@type': 'Answer', text: 'En Valencia predomina el estilo mediterráneo luminoso: colores cálidos, mucha luz natural y localizaciones exteriores al atardecer. L\'Albufera y los arrozales son un backdrop muy fotogénico que los fotógrafos valencianos aprovechan para sesiones golden hour únicas en España. El estilo documental natural es el más demandado, con postprocesado cálido y saturado.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación reservar el fotógrafo en Valencia?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en junio y septiembre en Valencia, reserva con 8-12 meses de antelación. El mercado valenciano es muy activo en primavera tardía y otoño. Los mejores fotógrafos con estilo mediterráneo reconocido se agotan con mucha anticipación. Para bodas en julio o agosto, el calor extremo del interior aconseja buscar fincas con piscina, y los fotógrafos con experiencia en ese contexto.' } },
-  { '@type': 'Question', name: '¿Merece la pena hacer sesión en L\'Albufera?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, absolutamente. La sesión en barca por L\'Albufera al atardecer es única: el reflejo del cielo en el agua y la luz dorada dan resultados espectaculares. Muchos fotógrafos valencianos la ofrecen como sesión post-boda (trash the dress o simplemente sesión de pareja). Dura 1-2 horas y tiene un coste adicional de 150-300€ sobre el precio del reportaje base.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Fotógrafo boda Valencia', item: 'https://xpeak.es/blog/fotografo-boda-valencia' }] };
-const PRECIOS = [
-  { servicio: 'Reportaje básico (4-5h, sin álbum)', precio: '700-1.200€' },
-  { servicio: 'Reportaje completo (8-10h, sin álbum)', precio: '1.100-2.000€' },
-  { servicio: 'Reportaje completo con álbum impreso', precio: '1.500-3.000€' },
-  { servicio: 'Pack fotógrafo + videógrafo', precio: '2.500-5.000€' },
-];
+const path = '/blog/fotografo-boda-valencia';
+const C = '#C2410C';
+
 export default function BlogFotografoBodaValencia() {
   return (
-    <>
-      <Helmet>
-        <title>Fotógrafo para bodas en Valencia: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un fotógrafo de boda en Valencia. Precios reales, estilo mediterráneo, L'Albufera y cuándo reservar en la Comunitat Valenciana." />
-        <link rel="canonical" href="https://xpeak.es/blog/fotografo-boda-valencia" />
-        <meta property="og:title" content="Fotógrafo para bodas en Valencia: precio 2027 | XPEAK" />
-        <meta property="og:description" content="Precios fotógrafos boda Valencia. Estilo mediterráneo, L'Albufera y cuándo reservar." />
-        <meta property="og:url" content="https://xpeak.es/blog/fotografo-boda-valencia" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('valencia')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Fotografía · Valencia · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Fotógrafo para bodas en Valencia: precio y guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Valencia ofrece algo que ninguna otra ciudad española tiene: el atardecer sobre L'Albufera. Los fotógrafos valencianos son reconocidos por su estilo mediterráneo cálido y luminoso. Precios más competitivos que Madrid o Barcelona.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>21 septiembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-          <BlogAnswerBox
-            question="¿Cuánto cuesta un fotógrafo para una boda en Valencia?"
-            answer="Un fotógrafo para el reportaje completo de una boda en Valencia (sin álbum impreso) cuesta entre 1.100 y 2.000€. El precio final depende de las horas de cobertura, si incluye álbum físico y si se contrata también videógrafo."
-          />
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios fotógrafo de boda en Valencia (2027)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#4F46E5' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios en Valencia. Sin IVA. En la media nacional, más económico que Madrid o Barcelona.</p>
-            </section>
-            <FotoGrande foto={foto('boda-2', 'Dos novios bromean el día de su boda')} />
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/fotografo-boda-madrid', cat: 'SEO Local', title: 'Fotógrafo para bodas en Madrid: precio 2027' },
-                  { href: '/blog/fotografo-boda-barcelona', cat: 'SEO Local', title: 'Fotógrafo para bodas en Barcelona: precio 2027' },
-                  { href: '/blog/dj-bodas-valencia', cat: 'SEO Local', title: 'DJ para bodas en Valencia: precio 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(79,70,229,0.1)', color: '#4F46E5', border: '1px solid rgba(79,70,229,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(79,70,229,0.04)', border: '1px solid rgba(79,70,229,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas fotógrafo para tu boda en Valencia?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene fotógrafos verificados para bodas en Valencia, L'Albufera y toda la Comunitat. Portfolios reales y contrato digital opcional.</p>
-              <a href="/contratar-fotografo/valencia" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#4F46E5,#B8941E)', color: '#000' }}>Ver fotógrafos en Valencia →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/fotografo-boda-valencia' tag='Fotografía' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <ArticuloFotografo
+      path={path} ciudad="Valencia" slug="valencia" publicada="2026-06-03" color={C}
+      titulo="Fotógrafo para bodas en Valencia: precio y guía 2027" h1="Fotógrafo para bodas en Valencia: precio y la foto de la Albufera"
+      metaDesc="Precio medio de un fotógrafo de boda en Valencia con su fuente, cómo hacer las fotos al atardecer en la Albufera y en qué época hay arroz, agua o Fallas."
+      entradilla="El sol sale por la Malvarrosa y se pone en la Albufera. Elige lado, porque a los dos no llegáis."
+      foto={COMMONS.valenciaNoche('La plaza de la Virgen de Valencia con las farolas encendidas y el cielo azul', '35% 50%')}
+      pieza={<LuzDeTuBoda articulo={path} sitio={{ nombre: 'Valencia', lat: 39.47, lon: -0.38 }} color="#7C2D12" foto={COMMONS.valenciaDia('La basílica y la fuente de la plaza de la Virgen, en Valencia', '50% 40%')} hora={17 * 60}
+        titulo="Hay que estar antes de que toque el agua" intro="En la Albufera el sol se pone sobre el lago y dura muy poco. Mira a qué hora saldríais y cuenta el viaje." escapada="a la Albufera" />}
+      indice={[{ id: 'pieza', label: 'La hora de la luz' }, { id: 'albufera', label: 'La foto de la Albufera' }, { id: 'epoca', label: 'Qué hay en cada época' }, { id: 'precio', label: 'Cuánto cuesta' }]}
+      busco={{ indice: [{ id: 'elegir', label: 'Qué preguntarle' }], titulo: 'Encuentra a quien te haga esa foto', texto: 'Mira reportajes y tarifas de Valencia y escríbele con la fecha.', contenido: <>
+        <H2 id="elegir">Qué preguntarle</H2>
+        <Lista color={C} filas={[
+          { que: 'La barca', como: 'Si os la busca él o la lleváis vosotros. Y qué pasa si ese día hace viento.' },
+          { que: 'La mascletà', como: 'Si hay petardos, a qué hora y dónde se pone. Un fotógrafo que no lo sabe sale corriendo, y no hacia la foto.' },
+          { que: 'La paella', como: 'Si os la hacen delante, quiere saberlo. Es la mejor foto del cóctel y dura cinco minutos.' },
+        ]} /></> }}
+      soy={{ indice: [{ id: 'fotografo', label: 'Si trabajas aquí' }], titulo: 'Que te encuentren en Valencia', texto: 'Reportajes, tarifa y pueblos a los que vas, en un enlace.', contenido: <>
+        <H2 id="fotografo">Si trabajas aquí</H2>
+        <P>Todos tenéis la foto de la Albufera. Enseña también lo difícil: un salón de banquetes a la una de la madrugada, una iglesia oscura, los abuelos bailando.</P>
+        <P>Hazte amigo de un barquero. Que te guarde sitio un sábado de junio vale más que un objetivo nuevo.</P></> }}
+      faqs={[
+        { q: '¿Cuánto cuesta un fotógrafo de boda en Valencia?', a: 'La media de la provincia, según boda.es en octubre de 2026, está en el artículo. Está algo por debajo de la española. Álbum, vídeo y segundo fotógrafo suelen ir aparte.' },
+        { q: '¿Cómo se hacen fotos de boda en la Albufera?', a: 'Desde un embarcadero o en barca. Hay paseos en barca con precio por persona o por barca entera: resérvala para vosotros y para la hora en que se pone el sol ese día.' },
+        { q: '¿Es buena idea casarse en Fallas?', a: 'Si os gusta el ruido, sí. El centro se corta al tráfico, los hoteles se llenan y cuesta llegar a cualquier sitio. El fotógrafo tiene que saberlo desde el principio.' },
+        { q: '¿Dónde hacer fotos en la ciudad?', a: 'La plaza de la Virgen y el Carmen de noche, el cauce del Turia por la tarde y la Ciudad de las Artes si os gusta lo moderno. En esta última, pregunta antes si vais con equipo.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/fotografo-boda">qué estilo de fotógrafo te pega</A> o mira <A href="/blog/fotografo-boda-alicante">las bodas en Alicante</A>.</>}
+    >
+      <P>Todas las parejas de Valencia preguntan por la misma foto: los dos en una barca, el cielo naranja y ni una ola. <S>Se puede tener, si alguien ha mirado el reloj antes</S>.</P>
+      <H2 id="albufera">La foto de la Albufera</H2>
+      <FotoGrande foto={COMMONS.albufera('Dos barcas con gente en la Albufera, a contraluz, con el sol a punto de ponerse')} pie="Así es. Dura lo que ves: unos minutos." />
+      <Lista color={C} filas={[
+        { que: 'Con barca', como: 'Reservada para vosotros y con el barquero avisado de que hay un vestido. Subid descalzos.' },
+        { que: 'Sin barca', como: 'Desde un embarcadero sale casi igual y no os mareáis. Llegad con media hora de sobra: los sábados hay cola de curiosos.' },
+        { que: 'Otro día', como: 'Si la boda es en la ciudad, ir y volver os cuesta el cóctel. Dejadla para la preboda o para la semana siguiente.' },
+      ]} />
+      <P>Llevad repelente. Nadie lo cuenta, y los mosquitos llegan justo a esa hora.</P>
+      <H2 id="epoca">Qué hay en cada época</H2>
+      <Lista color={C} filas={[
+        { que: 'Marzo', como: 'Fallas. Pólvora, calles cortadas y mucho ambiente. O lo aprovecháis o cambiáis de mes.' },
+        { que: 'Junio', como: 'Los arrozales están verdes y el sol se pone pasadas las nueve y media.' },
+        { que: 'Septiembre', como: 'El arroz se pone amarillo y empieza la siega. También es cuando más llueve de golpe: tened un plan bajo techo.' },
+        { que: 'Invierno', como: 'Campos inundados que hacen de espejo. Frío y nadie. Una maravilla para dos valientes.' },
+      ]} />
+      <H2 id="precio">Cuánto cuesta un fotógrafo de boda en Valencia</H2>
+      <Precio ciudad="Valencia" provincia="Valencia" color={C} extras={[
+        { id: 'preboda', como: 'Aquí, la excusa perfecta para la Albufera.' },
+        { id: 'video', como: 'Si hay traca, se merece sonido.' },
+        { id: 'album', como: 'Pregunta el precio de los pequeños para los padres.' },
+      ]} />
+    </ArticuloFotografo>
   );
 }

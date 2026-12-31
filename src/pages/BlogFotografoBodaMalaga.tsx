@@ -1,116 +1,59 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
-import { foto } from '@/components/blog-guia/fotos';
-import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
+import ArticuloFotografo from '@/components/blog-fotografos/ArticuloFotografo';
+import LuzDeTuBoda from '@/components/blog-fotografos/LuzDeTuBoda';
+import Precio from '@/components/blog-fotografos/Precio';
+import { COMMONS } from '@/components/blog-fotografos/fotos';
+import { A, FotoGrande, H2, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Fotógrafo para bodas en Málaga: precio y guía 2027', description: 'Cuánto cuesta un fotógrafo para una boda en Málaga. Precios reales, Costa del Sol, Serranía de Ronda y el glamour internacional del mercado de lujo.', datePublished: '2026-06-03', dateModified: '2026-09-21', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-boda-malaga' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un fotógrafo de boda en Málaga?', acceptedAnswer: { '@type': 'Answer', text: 'Un fotógrafo de boda en Málaga cuesta entre 1.000€ y 4.000€ para el reportaje completo. Marbella y la Costa del Sol tienen precios hasta un 50% más altos que Málaga capital por la concentración de bodas internacionales de lujo. Para bodas en el interior o en Málaga ciudad, los precios son más cercanos a la media nacional.' } },
-  { '@type': 'Question', name: '¿Qué estilo fotográfico es más popular en Málaga?', acceptedAnswer: { '@type': 'Answer', text: 'En Málaga predominan dos estilos muy diferenciados: en la Costa del Sol, un estilo glamour con influencia editorial de moda internacional; en el interior y la Serranía, un estilo documental más auténtico aprovechando la arquitectura histórica y el paisaje natural. Ronda es uno de los backdrops más fotogénicos de España gracias al Puente Nuevo sobre el Tajo.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación reservar el fotógrafo en Málaga?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en mayo-junio y septiembre-octubre en la Costa del Sol, reserva con 12-14 meses de antelación. El mercado de bodas internacionales en Marbella se reserva con hasta 2 años de anticipación. Para bodas en Málaga capital o el interior, 8-10 meses son suficientes.' } },
-  { '@type': 'Question', name: '¿Qué tener en cuenta al contratar fotógrafo en Málaga?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, especialmente en Marbella y Estepona donde el 50-70% de las bodas son de parejas extranjeras. Un fotógrafo con inglés fluido, experiencia con culturas diversas y estilo editorial internacional puede cobrar el doble que uno sin esas capacidades.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Fotógrafo boda Málaga', item: 'https://xpeak.es/blog/fotografo-boda-malaga' }] };
-const PRECIOS = [
-  { servicio: 'Reportaje básico (4-5h, sin álbum)', precio: '1.200-3.500€' },
-  { servicio: 'Reportaje completo (8-10h, sin álbum)', precio: '1.500-2.500€' },
-  { servicio: 'Reportaje completo con álbum impreso', precio: '2.000-4.000€' },
-  { servicio: 'Pack fotógrafo + videógrafo', precio: '3.000-6.000€' },
-];
+const path = '/blog/fotografo-boda-malaga';
+const C = '#0E7490';
+
 export default function BlogFotografoBodaMalaga() {
   return (
-    <>
-      <Helmet>
-        <title>Fotógrafo para bodas en Málaga: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un fotógrafo de boda en Málaga. Precios reales, Costa del Sol, Serranía de Ronda y el glamour internacional del mercado de lujo." />
-        <link rel="canonical" href="https://xpeak.es/blog/fotografo-boda-malaga" />
-        <meta property="og:title" content="Fotógrafo para bodas en Málaga: precio 2027 | XPEAK" />
-        <meta property="og:description" content="Precios fotógrafos boda Málaga. Costa del Sol, Serranía de Ronda y el glamour internacional del mercado de lujo." />
-        <meta property="og:url" content="https://xpeak.es/blog/fotografo-boda-malaga" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('malaga')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Fotografía · Málaga · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Fotógrafo para bodas en Málaga: precio y guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Málaga tiene dos mercados fotográficos muy distintos: la Costa del Sol con bodas internacionales de lujo en Marbella y Estepona, y el interior con fincas y cortijos más auténticos. Los fotógrafos malagueños son expertos en trabajar con luz mediterránea intensa y en espacios con contrastes muy marcados.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>21 septiembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-          <BlogAnswerBox
-            question="¿Cuánto cuesta un fotógrafo para una boda en Málaga?"
-            answer="Un fotógrafo para el reportaje completo de una boda en Málaga (sin álbum impreso) cuesta entre 1.500 y 2.500€. El precio final depende de las horas de cobertura, si incluye álbum físico y si se contrata también videógrafo."
-          />
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios fotógrafo de boda en Málaga (2027)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#4F46E5' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios en Málaga. Sin IVA.</p>
-            </section>
-            <FotoGrande foto={foto('video-2', 'Los novios se ponen los anillos')} />
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/fotografo-boda-sevilla', cat: 'SEO Local', title: 'Fotógrafo para bodas en Sevilla: precio 2027' },
-                  { href: '/blog/dj-bodas-malaga', cat: 'SEO Local', title: 'DJ para bodas en Málaga: precio 2027' },
-                  { href: '/blog/fotografo-boda', cat: 'Fotografía', title: 'Contratar fotógrafo de bodas: guía y precios' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(79,70,229,0.1)', color: '#4F46E5', border: '1px solid rgba(79,70,229,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(79,70,229,0.04)', border: '1px solid rgba(79,70,229,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas fotógrafo para tu boda en Málaga?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene fotógrafos verificados para bodas en Málaga y Costa del Sol. Portfolios reales y contrato digital opcional.</p>
-              <a href="/contratar-fotografo/malaga" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#4F46E5,#B8941E)', color: '#000' }}>Ver fotógrafos en Málaga →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/fotografo-boda-malaga' tag='Fotografía' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <ArticuloFotografo
+      path={path} ciudad="Málaga" slug="malaga" publicada="2026-06-03" color={C}
+      titulo="Fotógrafo para bodas en Málaga: precio y guía 2027" h1="Fotógrafo para bodas en Málaga y la Costa del Sol: precio y consejos"
+      metaDesc="Precio medio de un fotógrafo de boda en Málaga con su fuente, qué cuentan los kilómetros en la Costa del Sol y cómo elegir la hora de las fotos en la playa."
+      entradilla="Te casas en Ronda, te vistes en Málaga y cenas en Marbella. El fotógrafo también conduce, y eso está en el precio."
+      foto={COMMONS.malagaTarde('El puerto de Málaga y la Farola con la última luz de la tarde', '70% 50%')}
+      pieza={<LuzDeTuBoda articulo={path} sitio={{ nombre: 'Málaga', lat: 36.72, lon: -4.42 }} color="#164E63" foto={COMMONS.malagaDia('La Malagueta, el puerto y el mar desde arriba', '55% 50%')} mes={8} hora={13 * 60}
+        titulo="El mar brilla dos veces" intro="A mediodía el agua deslumbra y todo el mundo entorna los ojos. Hacia el final se pone de cobre. Elige." escapada="a la orilla" />}
+      indice={[{ id: 'pieza', label: 'La hora de la luz' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'kilometros', label: 'Los kilómetros' }, { id: 'playa', label: 'Fotos en la playa' }]}
+      busco={{ indice: [{ id: 'elegir', label: 'Antes de reservar' }], titulo: 'Mira quién trabaja en tu zona', texto: 'Dile el pueblo, no solo la provincia, y te dirá si va y por cuánto.', contenido: <>
+        <H2 id="elegir">Antes de reservar</H2>
+        <Lista color={C} filas={[
+          { que: 'El recorrido', como: 'Dale las tres direcciones: donde os vestís, donde os casáis y donde cenáis. Con eso el presupuesto ya es de verdad.' },
+          { que: 'El idioma', como: 'Si media familia viene de fuera, pregúntale si puede colocar a un grupo en inglés. Son diez minutos menos de lío.' },
+          { que: 'El sustituto', como: 'Qué pasa si se pone malo. Quien trabaja en serio tiene a alguien a quien llamar.' },
+        ]} /></> }}
+      soy={{ indice: [{ id: 'fotografo', label: 'Si trabajas aquí' }], titulo: 'Di hasta dónde llegas', texto: 'Con tu zona y tu tarifa puestas, te escriben los que te cuadran.', contenido: <>
+        <H2 id="fotografo">Si trabajas aquí</H2>
+        <P>Pon por escrito cuántos kilómetros van incluidos y cuánto vale el resto. De Nerja a Estepona hay más de ciento treinta, y no es lo mismo volver a casa a las tres que a las cinco.</P>
+        <P>Si trabajas con parejas extranjeras, ten el contrato en los dos idiomas y un reportaje completo de una boda suya. Te contratan por videollamada, sin haberte visto nunca.</P></> }}
+      faqs={[
+        { q: '¿Cuánto cuesta un fotógrafo de boda en Málaga?', a: 'La media de la provincia, publicada por boda.es en octubre de 2026, está en el artículo. En la Costa del Sol pregunta siempre por el desplazamiento y por la hora de salida.' },
+        { q: '¿Se pueden hacer fotos de boda en la playa?', a: 'Un paseo de la pareja con el fotógrafo no suele dar problemas. Montar sillas, arco o altavoces es otra cosa: necesita autorización, y se pide con meses.' },
+        { q: '¿Puede volar un dron en la boda?', a: 'Solo con un piloto registrado, seguro y respetando las zonas donde no se puede volar. Cerca del aeropuerto de Málaga hay muchas limitaciones. Que te lo confirme él para tu dirección exacta.' },
+        { q: '¿El sol se pone sobre el mar en Málaga?', a: 'No contéis con ello. La costa mira al sur y en verano el sol se esconde por tierra, detrás de los montes. Lo bonito es la luz de lado que deja en la orilla.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/fotografo-boda">qué incluye un fotógrafo de boda</A> o mira <A href="/blog/fotografo-boda-granada">las fotos en la Alhambra</A>.</>}
+    >
+      <P>Pedir «un fotógrafo en Málaga» es pedir poco. Puede ser un chiringuito en Marbella, un cortijo en Antequera o una iglesia de la capital. <S>Lo que más cambia el precio es el mapa</S>.</P>
+      <H2 id="precio">Cuánto cuesta un fotógrafo de boda en Málaga</H2>
+      <Precio ciudad="Málaga" provincia="Málaga" color={C} extras={[
+        { id: 'dron', como: 'Lo piden mucho en fincas con vistas. Que te enseñe el permiso y el seguro.' },
+        { id: 'video', como: 'Un resumen de tres minutos es lo que vais a enseñar. El de una hora, no.' },
+        { id: 'segundo', como: 'Si os vestís en dos hoteles, no hay otra manera de estar en los dos.' },
+      ]} />
+      <H2 id="kilometros">Los kilómetros</H2>
+      <Lista color={C} filas={[
+        { que: 'La capital', como: 'Todo cerca. El problema es aparcar en el centro: id andando a las fotos y dejad el coche en la cena.' },
+        { que: 'La costa', como: 'En agosto la autovía va llena. Sumad media hora a lo que diga el mapa.' },
+        { que: 'El interior', como: 'Ronda, Antequera, la Axarquía. Son carreteras de curvas y de noche. Pregunta si el fotógrafo se queda a dormir y quién paga esa habitación.' },
+      ]} />
+      <FotoGrande foto={COMMONS.malagaMuelle('Edificios de La Malagueta reflejados en el agua del puerto')} pie="El puerto, a última hora. El agua quieta hace de espejo." />
+      <H2 id="playa">Fotos en la playa</H2>
+      <P>Entre semana y en septiembre, la playa es vuestra. Un sábado de agosto a las ocho hay sombrillas, pelotas y un señor con una nevera que va a salir en la foto.</P>
+      <P>Buscad un trozo sin hamacas, quitaos los zapatos y poneos de lado al sol. Y si el vestido es largo, asumid que se va a mojar: las mejores fotos vienen después de asumirlo.</P>
+    </ArticuloFotografo>
   );
 }
