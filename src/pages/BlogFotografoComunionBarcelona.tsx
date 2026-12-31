@@ -1,126 +1,59 @@
-import { Helmet } from 'react-helmet-async';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import ArticuloFotografo from '@/components/blog-fotografos/ArticuloFotografo';
+import SombraComunion from '@/components/blog-fotografos/SombraComunion';
+import { COMMONS } from '@/components/blog-fotografos/fotos';
+import { A, Cifra, FotoGrande, H2, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import { foto } from '@/components/blog-guia/fotos';
+import { COMUNION_FOTO, PARK_GUELL } from '@/data/preciosFotografo';
 
-const article = {
-  '@context': 'https://schema.org', '@type': 'Article',
-  headline: 'Fotógrafo de comunión en Barcelona: precio y guía 2027',
-  description: 'Cuánto cuesta un fotógrafo de comunión en Barcelona. Precios reales, mejores sesiones fotográficas, qué incluye y cómo reservar con antelación.',
-  datePublished: '2026-06-08', dateModified: '2026-08-20',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-  url: 'https://xpeak.es/blog/fotografo-comunion-barcelona',
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Fotógrafo comunión Barcelona', item: 'https://xpeak.es/blog/fotografo-comunion-barcelona' },
-  ],
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Cuánto cuesta un fotógrafo de comunión en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'Un fotógrafo de comunión en Barcelona cuesta entre 400€ y 1.200€. El precio incluye normalmente la cobertura del día (ceremonia + banquete, 5-7 horas) y una galería online. Barcelona tiene precios un 15-20% superiores a la media nacional por el coste de vida.' } },
-    { '@type': 'Question', name: '¿Qué incluye el reportaje de comunión en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'El paquete estándar incluye cobertura del día completo (preparativos, iglesia o civiles, banquete), 200-400 fotos editadas en alta resolución, galería online privada y entrega en 3-4 semanas. El álbum impreso es un extra en la mayoría de packs.' } },
-    { '@type': 'Question', name: '¿Cuándo reservar fotógrafo de comunión en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'Las comuniones en Barcelona se concentran en mayo y junio. Los fotógrafos de referencia se agotan con 6-9 meses de antelación. Reserva antes de diciembre para asegurar el fotógrafo que quieres en tu fecha.' } },
-    { '@type': 'Question', name: '¿Hace falta sesión previa de estudio para la comunión?', acceptedAnswer: { '@type': 'Answer', text: 'Muchas familias contratan una sesión de estudio o de parque 1-2 semanas antes del día para conseguir fotos más intimistas y artísticas sin las prisas del día. Tiene un coste adicional de 150-300€ pero los resultados son muy diferentes.' } },
-  ],
-};
-
-const PRICES = [
-  { perfil: 'Fotógrafo emergente', rango: '350€-600€', nota: 'Cobertura básica, galería digital' },
-  { perfil: 'Fotógrafo profesional', rango: '600€-950€', nota: 'Día completo, edición cuidada' },
-  { perfil: 'Fotógrafo premium', rango: '950€-1.400€', nota: 'Sesión previa incluida, álbum' },
-  { perfil: 'Fotógrafo de referencia', rango: '1.400€-2.000€', nota: 'Reportaje artístico, publicaciones' },
-];
+const path = '/blog/fotografo-comunion-barcelona';
+const C = '#BE185D';
+const { cronoshare, bankinter } = COMUNION_FOTO;
 
 export default function BlogFotografoComunionBarcelona() {
   return (
-    <>
-      <Helmet>
-        <title>Fotógrafo de Comunión en Barcelona: Precios y Guía 2027 | XPEAK</title>
-        <meta name="description" content="¿Cuánto cuesta un fotógrafo de comunión en Barcelona en 2027? Precios reales, qué incluye el reportaje y cómo reservar con antelación para mayo y junio." />
-        <link rel="canonical" href="https://xpeak.es/blog/fotografo-comunion-barcelona" />
-        <meta property="og:title" content="Fotógrafo de Comunión en Barcelona: Precios y Guía 2027" />
-        <meta property="og:url" content="https://xpeak.es/blog/fotografo-comunion-barcelona" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <article className="max-w-5xl mx-auto px-4 py-12">
-          <nav className="text-xs text-[#666] mb-6 flex gap-2">
-            <a href="/" className="hover:text-[#8A6D0F]">Inicio</a><span>/</span>
-            <a href="/blog" className="hover:text-[#8A6D0F]">Blog</a><span>/</span>
-            <span className="text-[#333]">Fotógrafo comunión Barcelona</span>
-          </nav>
-          <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">Fotógrafo de Comunión en Barcelona:<br />Precios y Guía 2027</h1>
-          <p className="text-[#555] text-sm mb-8">Actualizado junio 2026 · 7 min lectura</p>
-
-          <BlogAnswerBox question="¿Cuánto cuesta un fotógrafo de comunión en Barcelona?">
-            Un fotógrafo de comunión en Barcelona cuesta entre <strong>400€ y 1.200€</strong>. Los fotógrafos de referencia con agenda llena se sitúan en el rango 900-1.400€. Barcelona tiene precios un 15-20% superiores a la media nacional.
-          </BlogAnswerBox>
-
-          <p className="text-[#333] mb-6">Barcelona concentra una gran cantidad de fotógrafos especializados en comuniones con estilos muy distintos: desde el reportaje clásico y formal hasta el estilo documental natural o la sesión de moda artística. La clave es elegir el estilo que conecte con la personalidad del niño o niña.</p>
-
-          <BlogInlineCTA role="fotografo" text="¿Buscas fotógrafo de comunión en Barcelona? Compara perfiles verificados y tarifas en XPEAK." articlePath="/blog/fotografo-comunion-barcelona" />
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">Precios fotógrafo comunión Barcelona 2027</h2>
-          <div className="overflow-x-auto mb-8">
-            <table className="w-full text-sm border-collapse">
-              <thead><tr style={{ background: 'rgba(79,70,229,0.08)' }}>
-                <th className="text-left p-3 border border-black/[0.08]">Perfil</th>
-                <th className="text-left p-3 border border-black/[0.08]">Precio</th>
-                <th className="text-left p-3 border border-black/[0.08]">Notas</th>
-              </tr></thead>
-              <tbody>{PRICES.map((p, i) => (
-                <tr key={i} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.02)' }}>
-                  <td className="p-3 border border-black/[0.08] font-medium">{p.perfil}</td>
-                  <td className="p-3 border border-black/[0.08] font-bold" style={{ color: '#4F46E5' }}>{p.rango}</td>
-                  <td className="p-3 border border-black/[0.08] text-[#555]">{p.nota}</td>
-                </tr>
-              ))}</tbody>
-            </table>
-          </div>
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">Mejores localizaciones para fotos de comunión en Barcelona</h2>
-          <ul className="space-y-3 mb-8 text-[#333]">
-            <li><strong className="text-[#111]">Park Güell</strong>: Las terrazas y el camino del Viaducte son icónicas. Requiere reserva de entrada. Luz excepcional al atardecer.</li>
-            <li><strong className="text-[#111]">Barrio Gótico</strong>: Callejuelas medievales y fachadas con encanto. Ideal para el reportaje documental.</li>
-            <li><strong className="text-[#111]">Barceloneta / Paseo Marítimo</strong>: Luz mediterránea y ambiente relajado. Muy popular para sesiones casuales al atardecer.</li>
-            <li><strong className="text-[#111]">Parque de la Ciutadella</strong>: Fuente monumental y naturaleza. Sin coste de acceso, muy versátil para diferentes estilos.</li>
-            <li><strong className="text-[#111]">El Born / Eixample</strong>: Arquitectura modernista como telón de fondo para reportajes urbanos de moda.</li>
-          </ul>
-
-          <BlogEmailCapture variant="presupuestos" intent="contratar-fotografo" articlePath="/blog/fotografo-comunion-barcelona" />
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">Preguntas frecuentes</h2>
-          {faqStructured.mainEntity.map((faq, i) => (
-            <div key={i} className="mb-5 p-4 rounded-xl border border-black/[0.08]">
-              <h3 className="font-semibold text-[#111] mb-2">{faq.name}</h3>
-              <p className="text-[#555] text-sm">{faq.acceptedAnswer.text}</p>
-            </div>
-          ))}
-          <DJResourcesAffiliate role="fotografo" />
-          <BlogAuthor />
-          <BlogShare />
-        </article>
-        <BlogRelatedPosts currentSlug='/blog/fotografo-comunion-barcelona' tag='Fotografía' />
-        <FooterPublic />
-        <BlogScrollCTA role="fotografo" storageKey="xpeak_scrollcta_fotografo_comunion_bcn" articlePath="/blog/fotografo-comunion-barcelona" />
-      </div>
-    </>
+    <ArticuloFotografo
+      comunion path={path} ciudad="Barcelona" slug="barcelona" publicada="2026-06-08" color={C}
+      titulo="Fotógrafo de comunión en Barcelona: precio y guía 2027" h1="Fotógrafo de comunión en Barcelona: precio de una sesión y dónde hacerla"
+      metaDesc="Cuánto cuesta un fotógrafo de comunión en Barcelona con su fuente, estudio o calle, qué sitios funcionan con niños y qué preguntar antes de reservar."
+      entradilla="En estudio dura veinte minutos. En la calle, lo que tarde en ver una paloma."
+      foto={COMMONS.sitges('La iglesia de Sitges sobre la muralla, con palmeras', '50% 45%')}
+      pieza={<SombraComunion articulo={path} sitio={{ nombre: 'Barcelona', lat: 41.39, lon: 2.17 }} color="#831843" foto={COMMONS.barcelonaArco('El Arc de Triomf de Barcelona con gente paseando', '50% 45%')}
+        titulo="Cuando salís de misa, el sol está arriba" intro="La misa acaba a la hora en que peor luz hay de todo el día. Mueve la hora y mira cuánto mide la sombra del niño." sombra="debajo de los plátanos del paseo" />}
+      indice={[{ id: 'pieza', label: 'El sol a la salida' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'estudio', label: 'Estudio o calle' }, { id: 'sitios', label: 'Dónde ir con un niño' }]}
+      busco={{ indice: [{ id: 'elegir', label: 'Antes de decir que sí' }], titulo: 'Compara lo que se lleva cada sesión', texto: 'Mira las fotos y las tarifas y pregunta por tu fecha.', contenido: <>
+        <H2 id="elegir">Antes de decir que sí</H2>
+        <Lista color={C} filas={[
+          { que: 'Minutos', como: 'Veinte y una hora no son lo mismo, aunque las dos se llamen «sesión de comunión».' },
+          { que: 'Archivos', como: 'Si te dan las fotos en grande o solo el álbum. Hay sitios donde cada archivo se cobra aparte.' },
+          { que: 'Cambios', como: 'Si el niño amanece con fiebre, qué pasa con la señal.' },
+          { que: 'Permiso', como: 'Quién decide si esas fotos salen en su Instagram. Tú, y por escrito.' },
+        ]} /></> }}
+      soy={{ indice: [{ id: 'fotografo', label: 'Si trabajas aquí' }], titulo: 'Que te encuentren las familias', texto: 'Tus sesiones con niños, lo que incluyen y cuánto valen.', contenido: <>
+        <H2 id="fotografo">Si trabajas aquí</H2>
+        <P>Haz dos precios y ya: sesión corta en estudio y sesión larga en exterior. Con cinco paquetes los padres se bloquean y no contestan.</P>
+        <P>Enseña niños que se ríen. Casi todos los escaparates tienen niños serios mirando al cielo, y los padres buscan reconocer al suyo.</P></> }}
+      faqs={[
+        { q: '¿Cuánto cuesta un fotógrafo de comunión en Barcelona?', a: `Según Cronoshare, desde ${cronoshare.barcelona20} por una sesión de veinte minutos. En toda España el rango va de ${cronoshare.espana}.` },
+        { q: '¿Se pueden hacer las fotos en el Park Güell?', a: 'No como sesión organizada. El parque solo autoriza peticiones científicas o de formación sobre el patrimonio.' },
+        { q: '¿Cuándo hago la sesión para tener recordatorios?', a: 'Entre mes y medio y dos meses antes. Hay que elegir la foto, retocarla, imprimir y repartir.' },
+        { q: '¿Estudio o exterior?', a: 'Estudio si tiene prisa, vergüenza o llueve. Exterior si no para quieto: corriendo se le olvida la cámara.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/fotografo-para-comunion-precio">qué incluye un fotógrafo de comunión</A> o con <A href="/blog/fotografo-comunion-madrid">si hacerlo antes o ese día</A>.</>}
+    >
+      <P>Vas a ver sesiones de todos los precios, y las fotos de muestra son siempre preciosas. <S>Mira los minutos</S>: es lo que separa una sesión de otra.</P>
+      <H2 id="precio">Cuánto cuesta en Barcelona</H2>
+      <Cifra n={`Desde ${cronoshare.barcelona20}`} color={C}>por una sesión de veinte minutos, según <A href={cronoshare.url}>{cronoshare.nombre}</A>. En toda España da de {cronoshare.espana}, y <A href={bankinter.url}>{bankinter.nombre}</A> calcula unos {bankinter.media} de media.</Cifra>
+      <P>Si además quieres misa y banquete, ya no es una sesión: son horas, y se parece más a una boda pequeña. Pide ese precio aparte.</P>
+      <H2 id="estudio">Estudio o calle</H2>
+      <Lista color={C} filas={[
+        { que: 'Estudio', como: 'Rápido, sin lluvia y sin gente. El fondo es liso, así que manda la cara. Pide que no lo pongan a rezar si no reza nunca.' },
+        { que: 'Calle', como: 'Se mueve, se ríe y sale él. Necesitas una hora buena y un plan por si llueve.' },
+        { que: 'En casa', como: 'Junto a una ventana, con su cama y su desorden. Casi nadie lo pide, y es la que más emociona cuando ya son mayores.' },
+      ]} />
+      <FotoGrande foto={foto('comunion-1', 'Una niña y un niño vestidos de fiesta, de la mano y de espaldas', '50% 30%')} pie="De espaldas, de la mano, sin mirar a nadie. No hace falta más." />
+      <H2 id="sitios">Dónde ir con un niño</H2>
+      <P>El parque de la Ciutadella tiene sombra, espacio y un estanque. El Arc de Triomf está al lado, con globos y músicos que lo entretienen. En los jardines de Montjuïc hay menos gente y se puede correr.</P>
+      <P>El <A href={PARK_GUELL}>Park Güell no autoriza sesiones</A> de este tipo. Y la playa, sin zapatos y a última hora: vuelve con arena, pero vuelve contento.</P>
+    </ArticuloFotografo>
   );
 }

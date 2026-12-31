@@ -1,125 +1,60 @@
-import { Helmet } from 'react-helmet-async';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import ArticuloFotografo from '@/components/blog-fotografos/ArticuloFotografo';
+import LuzDeTuBoda from '@/components/blog-fotografos/LuzDeTuBoda';
+import Precio from '@/components/blog-fotografos/Precio';
+import { COMMONS } from '@/components/blog-fotografos/fotos';
+import { A, FotoGrande, H2, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
 
-const article = {
-  '@context': 'https://schema.org', '@type': 'Article',
-  headline: 'Fotógrafo para bodas en Zaragoza: precio y guía 2027',
-  description: 'Cuánto cuesta un fotógrafo para una boda en Zaragoza. Precios reales, La Seo, el Pilar y las mejores localizaciones del Ebro.',
-  datePublished: '2026-06-08', dateModified: '2026-08-20',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-  url: 'https://xpeak.es/blog/fotografo-boda-zaragoza',
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Fotógrafo boda Zaragoza', item: 'https://xpeak.es/blog/fotografo-boda-zaragoza' },
-  ],
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Cuánto cuesta un fotógrafo de bodas en Zaragoza?', acceptedAnswer: { '@type': 'Answer', text: 'Un fotógrafo de bodas en Zaragoza cuesta entre 750€ y 2.000€. Los precios son algo más competitivos que en Madrid o Barcelona, con muy buena calidad media en la región aragonesa.' } },
-    { '@type': 'Question', name: '¿Se puede fotografiar en la Basílica del Pilar?', acceptedAnswer: { '@type': 'Answer', text: 'El interior de la Basílica no permite sesiones fotográficas privadas durante la ceremonia sin autorización especial. Los exteriores con el Pilar al fondo son libres y muy demandados para postbodas.' } },
-    { '@type': 'Question', name: '¿Cuándo reservar fotógrafo de bodas en Zaragoza?', acceptedAnswer: { '@type': 'Answer', text: 'Con 6-9 meses de antelación es suficiente en temporada media. Para bodas en octubre (temporada alta aragonesa) o en primavera, reserva con al menos 10-12 meses.' } },
-  ],
-};
-
-const PRICES = [
-  { perfil: 'Fotógrafo emergente', rango: '600€-900€', nota: 'Ideal para bodas íntimas o civiles' },
-  { perfil: 'Fotógrafo profesional', rango: '900€-1.600€', nota: 'Reportaje completo, álbum digital' },
-  { perfil: 'Fotógrafo premium', rango: '1.600€-2.500€', nota: 'Edición artística, postboda Pirineos' },
-  { perfil: 'Fotógrafo de referencia', rango: '2.500€-3.800€', nota: 'Premiado, publicaciones nacionales' },
-];
+const path = '/blog/fotografo-boda-zaragoza';
+const C = '#7E22CE';
 
 export default function BlogFotografoBodaZaragoza() {
   return (
-    <>
-      <Helmet>
-        <title>Fotógrafo de Bodas en Zaragoza: Precios y Guía 2027 | XPEAK</title>
-        <meta name="description" content="¿Cuánto cuesta un fotógrafo de bodas en Zaragoza en 2027? Precios reales, Basílica del Pilar, Pirineos y cómo contratar al mejor fotógrafo para tu boda." />
-        <link rel="canonical" href="https://xpeak.es/blog/fotografo-boda-zaragoza" />
-        <meta property="og:title" content="Fotógrafo de Bodas en Zaragoza: Precios y Guía 2027" />
-        <meta property="og:url" content="https://xpeak.es/blog/fotografo-boda-zaragoza" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <article className="max-w-5xl mx-auto px-4 py-12">
-          <nav className="text-xs text-[#666] mb-6 flex gap-2">
-            <a href="/" className="hover:text-[#8A6D0F]">Inicio</a><span>/</span>
-            <a href="/blog" className="hover:text-[#8A6D0F]">Blog</a><span>/</span>
-            <span className="text-[#333]">Fotógrafo boda Zaragoza</span>
-          </nav>
-          <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">Fotógrafo de Bodas en Zaragoza:<br />Precios y Guía 2027</h1>
-          <p className="text-[#555] text-sm mb-8">Actualizado junio 2026 · 7 min lectura</p>
-
-          <BlogAnswerBox question="¿Cuánto cuesta un fotógrafo de bodas en Zaragoza?">
-            Un fotógrafo de bodas en Zaragoza cuesta entre <strong>750€ y 2.000€</strong>. Los precios son competitivos respecto a Madrid o Barcelona, y la calidad media de los fotógrafos aragoneses es muy alta, especialmente para bodas en fincas o con el Pilar de fondo.
-          </BlogAnswerBox>
-
-          <p className="text-[#333] mb-6">Zaragoza ofrece una combinación única: arquitectura mudéjar declarada Patrimonio UNESCO, el río Ebro como escenario natural, y acceso rápido a los Pirineos para sesiones de postboda únicas en Europa.</p>
-
-          <BlogInlineCTA role="fotografo" text="¿Buscas fotógrafo para tu boda en Zaragoza? Compara perfiles y disponibilidad en XPEAK." articlePath="/blog/fotografo-boda-zaragoza" />
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">Precios fotógrafo boda Zaragoza 2027</h2>
-          <div className="overflow-x-auto mb-8">
-            <table className="w-full text-sm border-collapse">
-              <thead><tr style={{ background: 'rgba(79,70,229,0.08)' }}>
-                <th className="text-left p-3 border border-black/[0.08]">Perfil</th>
-                <th className="text-left p-3 border border-black/[0.08]">Precio</th>
-                <th className="text-left p-3 border border-black/[0.08]">Notas</th>
-              </tr></thead>
-              <tbody>{PRICES.map((p, i) => (
-                <tr key={i} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.02)' }}>
-                  <td className="p-3 border border-black/[0.08] font-medium">{p.perfil}</td>
-                  <td className="p-3 border border-black/[0.08] font-bold" style={{ color: '#4F46E5' }}>{p.rango}</td>
-                  <td className="p-3 border border-black/[0.08] text-[#555]">{p.nota}</td>
-                </tr>
-              ))}</tbody>
-            </table>
-          </div>
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">Mejores localizaciones para fotos de boda en Zaragoza</h2>
-          <ul className="space-y-3 mb-8 text-[#333]">
-            <li><strong className="text-[#111]">Basílica del Pilar (exterior)</strong>: Icono absoluto. Los reflejos en el Ebro al amanecer son de otro nivel.</li>
-            <li><strong className="text-[#111]">La Seo (Catedral de San Salvador)</strong>: Arquitectura mudéjar-gótica. Ideal para bodas religiosas con reportaje en el entorno medieval.</li>
-            <li><strong className="text-[#111]">Palacio de la Aljafería</strong>: Fortaleza morisca del s.XI. Requiere permiso previo pero las fotos son espectaculares.</li>
-            <li><strong className="text-[#111]">Pirineos aragoneses</strong>: Para sesiones postboda únicas: Ordesa, Benasque, Hecho. A 2h de Zaragoza.</li>
-            <li><strong className="text-[#111]">Bodegas del Somontano / Cariñena</strong>: Viñedos en otoño con colores dorados. Muy demandado en octubre.</li>
-          </ul>
-
-          <BlogEmailCapture variant="presupuestos" intent="contratar-fotografo" articlePath="/blog/fotografo-boda-zaragoza" />
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">Preguntas frecuentes</h2>
-          {faqStructured.mainEntity.map((faq, i) => (
-            <div key={i} className="mb-5 p-4 rounded-xl border border-black/[0.08]">
-              <h3 className="font-semibold text-[#111] mb-2">{faq.name}</h3>
-              <p className="text-[#555] text-sm">{faq.acceptedAnswer.text}</p>
-            </div>
-          ))}
-          <DJResourcesAffiliate role="fotografo" />
-          <BlogAuthor />
-          <BlogShare />
-        </article>
-        <BlogRelatedPosts currentSlug='/blog/fotografo-boda-zaragoza' tag='Fotografía' />
-        <FooterPublic />
-        <BlogScrollCTA role="fotografo" storageKey="xpeak_scrollcta_fotografo_zaragoza" articlePath="/blog/fotografo-boda-zaragoza" />
-      </div>
-    </>
+    <ArticuloFotografo
+      path={path} ciudad="Zaragoza" slug="zaragoza" publicada="2026-06-08" color={C}
+      titulo="Fotógrafo para bodas en Zaragoza: precio y guía 2027" h1="Fotógrafo para bodas en Zaragoza: precio, el Pilar y el cierzo"
+      metaDesc="Cuánto cuesta un fotógrafo de boda en Zaragoza, desde dónde sale mejor el Pilar al atardecer y qué hacer con el velo cuando sopla el cierzo."
+      entradilla="Hay una invitada que no está en la lista y viene igual: se llama cierzo y se va a llevar el velo."
+      foto={COMMONS.zaragozaTarde('El Pilar y el puente de Piedra recortados contra un cielo dorado', '40% 50%')}
+      pieza={<LuzDeTuBoda articulo={path} sitio={{ nombre: 'Zaragoza', lat: 41.65, lon: -0.88 }} color="#581C87" foto={COMMONS.zaragozaDia('La basílica del Pilar desde la otra orilla del Ebro', '50% 45%')} mes={8} hora={18 * 60}
+        titulo="El Pilar, a contraluz" intro="Desde la otra orilla, río abajo, el sol se pone detrás de las torres. Hay que estar allí antes, no a la vez." escapada="a la otra orilla del Ebro" />}
+      indice={[{ id: 'pieza', label: 'La hora de la luz' }, { id: 'cierzo', label: 'El cierzo' }, { id: 'pilar', label: 'La foto del Pilar' }, { id: 'precio', label: 'Cuánto cuesta' }]}
+      busco={{ indice: [{ id: 'elegir', label: 'Qué preguntarle' }], titulo: 'Mira quién hace bodas en Zaragoza', texto: 'Con su tarifa y su trabajo delante. Le escribes tú, sin nadie en medio.', contenido: <>
+        <H2 id="elegir">Qué preguntarle</H2>
+        <Lista color={C} filas={[
+          { que: 'Si sopla', como: 'Adónde va con aire fuerte. La respuesta buena tiene el nombre de una calle.' },
+          { que: 'La comida', como: 'En Aragón las sobremesas son largas. Pregunta hasta qué hora está y cuánto cuesta alargarlo.' },
+          { que: 'El pueblo', como: 'Si la boda es en Cariñena, en Calatayud o en Tarazona, si el viaje está incluido y si vuelve esa noche.' },
+        ]} /></> }}
+      soy={{ indice: [{ id: 'fotografo', label: 'Si trabajas aquí' }], titulo: 'Tu perfil para Zaragoza y sus pueblos', texto: 'Pon hasta dónde vas y cuánto cobras. Lo demás lo cuentan tus fotos.', contenido: <>
+        <H2 id="fotografo">Si trabajas aquí</H2>
+        <P>Lleva horquillas y una mano libre para el velo. Y enseña una foto con cierzo que haya salido bien: es la prueba de que sabes trabajar aquí.</P>
+        <P>En invierno, con la niebla del Ebro, tienes la ciudad para ti y a poca gente ofreciendo esa foto. Haz una sesión de muestra y cuélgala.</P></> }}
+      faqs={[
+        { q: '¿Cuánto cuesta un fotógrafo de boda en Zaragoza?', a: 'No hay una media publicada solo para Zaragoza que hayamos podido comprobar. En el artículo damos la española y lo que se paga por unas diez horas, con su fuente.' },
+        { q: '¿Desde dónde se hace la foto del Pilar?', a: 'Desde el puente de Piedra o desde la orilla de enfrente, en el Arrabal. En la plaza no os cabe entero y además está llena.' },
+        { q: '¿Se pueden hacer fotos de boda en la Aljafería?', a: 'Es un monumento y también la sede de las Cortes de Aragón. Hay que preguntar antes y no hemos encontrado una tarifa pública para sesiones de boda.' },
+        { q: '¿Qué hago si hace cierzo el día de la boda?', a: 'Buscar calles que no den al río, poner el velo con más sujeción o quitarlo para esas fotos, y dejar la del puente para cuando afloje. Suele notarse menos en los patios y en las calles del casco antiguo.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/fotografo-boda">cuánto cuesta un fotógrafo de boda</A> o con <A href="/blog/fotografo-boda-madrid">las bodas en Madrid</A>.</>}
+    >
+      <P>Un fotógrafo de Zaragoza mira dos cosas en el móvil la semana de antes: la lluvia, por educación, y el viento, por necesidad. <S>El cierzo te deja un cielo limpísimo y el peinado hecho polvo</S>.</P>
+      <H2 id="cierzo">El cierzo</H2>
+      <Lista color={C} filas={[
+        { que: 'El velo', como: 'O lo sujeta alguien o se suelta a propósito. Volando de lado es la foto del álbum. Pegado a la cara, no.' },
+        { que: 'El sitio', como: 'Viene del noroeste y baja por el río. En las calles estrechas de detrás de la Seo se está mucho mejor que en el puente.' },
+        { que: 'El grupo', como: 'Fotos de familia al abrigo de un edificio. Con treinta personas y viento, siempre hay uno con el pelo en la boca.' },
+        { que: 'La espalda', como: 'Ponte de cara al viento, con el pelo hacia atrás. Suena al revés, pero de espaldas se te viene todo encima.' },
+      ]} />
+      <H2 id="pilar">La foto del Pilar</H2>
+      <P>No se hace en la plaza del Pilar. Se hace desde el otro lado: el puente de Piedra, con las torres detrás, o la orilla del Arrabal, si queréis el reflejo en el agua.</P>
+      <FotoGrande foto={COMMONS.zaragozaNoche('El Ebro al anochecer, con las torres del Pilar y la Seo al fondo')} pie="El Ebro cuando ya no hay sol. Un cuarto de hora de azul y se acabó." />
+      <P>Si os sobra una mañana, los viñedos de Cariñena en octubre están rojos y no hay que pelearse con ningún autobús.</P>
+      <H2 id="precio">Cuánto cuesta un fotógrafo de boda en Zaragoza</H2>
+      <Precio ciudad="Zaragoza" color={C} extras={[
+        { id: 'preboda', como: 'Te sirve de plan B: si ese día sopla, la foto del puente ya la tienes.' },
+        { id: 'segundo', como: 'Uno en la mesa de los novios y otro en las demás.' },
+        { id: 'album', como: 'Que te digan el papel y las páginas, no solo «álbum».' },
+      ]} />
+    </ArticuloFotografo>
   );
 }

@@ -1,116 +1,62 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
-import { foto } from '@/components/blog-guia/fotos';
-import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
+import ArticuloFotografo from '@/components/blog-fotografos/ArticuloFotografo';
+import LuzDeTuBoda from '@/components/blog-fotografos/LuzDeTuBoda';
+import Precio from '@/components/blog-fotografos/Precio';
+import { COMMONS } from '@/components/blog-fotografos/fotos';
+import { A, FotoGrande, H2, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Fotógrafo para bodas en Mallorca: precio y guía 2027', description: 'Cuánto cuesta un fotógrafo para una boda en Mallorca. Precios reales, Fincas de lujo, UNESCO Tramuntana y el mercado de bodas internacionales más activo de España.', datePublished: '2026-06-03', dateModified: '2026-09-21', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-boda-mallorca' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un fotógrafo de boda en Mallorca?', acceptedAnswer: { '@type': 'Answer', text: 'Un fotógrafo de boda en Mallorca cuesta entre 1.500€ y 5.000€ para el reportaje completo. Es el mercado más caro de España después de Marbella. El 60-70% de las bodas en Mallorca son internacionales (alemanas, británicas, escandinavas) con presupuestos muy altos. Para bodas locales o nacionales, los precios son más accesibles: 1.500-2.500€ con álbum.' } },
-  { '@type': 'Question', name: '¿Qué estilo fotográfico es más popular en Mallorca?', acceptedAnswer: { '@type': 'Answer', text: 'En Mallorca predomina el estilo romántico natural con mucho golden hour: atardeceres sobre el Mediterráneo, fincas con cipreses y olivos centenarios, luz cálida y dorada. La influencia alemana y escandinava ha traído un estilo muy limpio, con mucho espacio en los encuadres y postprocesado suave. Es uno de los estilos más valorados internacionalmente.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación reservar el fotógrafo en Mallorca?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en mayo-octubre en Mallorca (temporada alta), reserva el fotógrafo con 14-18 meses de antelación. Los mejores fotógrafos especializados en Mallorca tienen agenda completa con 2 años de anticipación para fechas peak. Para bodas fuera de temporada (noviembre-abril), 6-8 meses son suficientes.' } },
-  { '@type': 'Question', name: '¿Qué tener en cuenta al contratar fotógrafo en Mallorca?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, imprescindible para el mercado internacional. La gran mayoría de bodas en Mallorca son de parejas extranjeras: inglés es obligatorio y alemán muy valorado. Un fotógrafo que se comunica bien en el idioma de los novios genera mucha más confianza y mejores retratos porque puede dirigir a los clientes naturalmente.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Fotógrafo boda Mallorca', item: 'https://xpeak.es/blog/fotografo-boda-mallorca' }] };
-const PRECIOS = [
-  { servicio: 'Reportaje básico (4-5h, sin álbum)', precio: '1.000-1.800€' },
-  { servicio: 'Reportaje completo (8-10h, sin álbum)', precio: '1.600-3.000€' },
-  { servicio: 'Reportaje completo con álbum impreso', precio: '2.500-5.000€' },
-  { servicio: 'Pack fotógrafo + videógrafo', precio: '4.000-8.000€' },
-];
+const path = '/blog/fotografo-boda-mallorca';
+const C = '#047857';
+
 export default function BlogFotografoBodaMallorca() {
   return (
-    <>
-      <Helmet>
-        <title>Fotógrafo para bodas en Mallorca: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un fotógrafo de boda en Mallorca. Precios reales, Fincas de lujo, UNESCO Tramuntana y el mercado de bodas internacionales más activo de España." />
-        <link rel="canonical" href="https://xpeak.es/blog/fotografo-boda-mallorca" />
-        <meta property="og:title" content="Fotógrafo para bodas en Mallorca: precio 2027 | XPEAK" />
-        <meta property="og:description" content="Precios fotógrafos boda Mallorca. Fincas de lujo, UNESCO Tramuntana y el mercado de bodas internacionales más activo de España." />
-        <meta property="og:url" content="https://xpeak.es/blog/fotografo-boda-mallorca" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('mallorca')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Fotografía · Mallorca · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Fotógrafo para bodas en Mallorca: precio y guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Mallorca es el destino de fotografía de bodas de lujo más internacional de España. Los fotógrafos especializados en Mallorca trabajan con parejas alemanas, británicas y escandinavas que buscan un estilo muy específico: romántico, natural, golden hour en la Tramuntana. Es un mercado con presupuestos muy superiores a la media.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>21 septiembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-          <BlogAnswerBox
-            question="¿Cuánto cuesta un fotógrafo para una boda en Mallorca?"
-            answer="Un fotógrafo para el reportaje completo de una boda en Mallorca (sin álbum impreso) cuesta entre 1.600 y 3.000€. El precio final depende de las horas de cobertura, si incluye álbum físico y si se contrata también videógrafo."
-          />
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios fotógrafo de boda en Mallorca (2027)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#4F46E5' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios en Mallorca. Sin IVA.</p>
-            </section>
-            <FotoGrande foto={foto('video-1', 'Cámara y objetivos sobre una mesa')} />
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/dj-bodas-mallorca', cat: 'SEO Local', title: 'DJ para bodas en Mallorca: precio 2027' },
-                  { href: '/blog/fotografo-boda-barcelona', cat: 'SEO Local', title: 'Fotógrafo para bodas en Barcelona: precio 2027' },
-                  { href: '/blog/fotografo-boda', cat: 'Fotografía', title: 'Contratar fotógrafo de bodas: guía y precios' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(79,70,229,0.1)', color: '#4F46E5', border: '1px solid rgba(79,70,229,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(79,70,229,0.04)', border: '1px solid rgba(79,70,229,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas fotógrafo para tu boda en Mallorca?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene fotógrafos verificados para bodas en Mallorca y Baleares. Portfolios reales y contrato digital opcional.</p>
-              <a href="/contratar-fotografo/palma" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#4F46E5,#B8941E)', color: '#000' }}>Ver fotógrafos en Mallorca →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/fotografo-boda-mallorca' tag='Fotografía' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <ArticuloFotografo
+      path={path} ciudad="Mallorca" slug="mallorca" publicada="2026-06-03" color={C}
+      titulo="Fotógrafo para bodas en Mallorca: precio y guía 2027" h1="Fotógrafo para bodas en Mallorca: precio y cómo organizarlo desde fuera"
+      metaDesc="Precio medio de un fotógrafo de boda en Baleares con su fuente, si compensa llevarlo de fuera y en qué costa de Mallorca se pone el sol sobre el mar."
+      entradilla="Muchas parejas que se casan en Mallorca conocen a su fotógrafo por una pantalla. Y sale bien, si preguntan cuatro cosas."
+      foto={COMMONS.palma('La catedral de Palma sobre la muralla', '50% 50%')}
+      pieza={<LuzDeTuBoda articulo={path} sitio={{ nombre: 'Mallorca', lat: 39.57, lon: 2.65 }} color="#064E3B" foto={COMMONS.torre('Una torre de vigilancia de piedra en Andratx, con la sierra detrás', '65% 45%')} mes={8} hora={16 * 60}
+        titulo="El oeste es de los que esperan" intro="Desde la Tramuntana el sol cae sobre el mar. En Mallorca se pone unos veinticinco minutos antes que en Madrid: no os fieis de la costumbre." escapada="al acantilado" />}
+      indice={[{ id: 'pieza', label: 'La hora de la luz' }, { id: 'fuera', label: 'De la isla o de fuera' }, { id: 'costas', label: 'Qué costa elegir' }, { id: 'precio', label: 'Cuánto cuesta' }]}
+      busco={{ indice: [{ id: 'elegir', label: 'La videollamada' }], titulo: 'Busca en la isla y habla con él', texto: 'Mira su trabajo y su tarifa y proponle una videollamada.', contenido: <>
+        <H2 id="elegir">La videollamada</H2>
+        <P>Veinte minutos. Con la cámara encendida, que os vais a pasar el día juntos. Sacad esto:</P>
+        <Lista color={C} filas={[
+          { que: 'El sitio', como: 'Si ha trabajado en vuestra finca. Si no, si puede ir a verla antes.' },
+          { que: 'La hora', como: 'Que os haga un horario del día con la puesta de sol metida.' },
+          { que: 'La reserva', como: 'Cuánto se paga ahora, cuánto después y qué pasa si se cancela un vuelo.' },
+          { que: 'La entrega', como: 'Cómo os llegan las fotos y el álbum si vivís en otro país.' },
+        ]} /></> }}
+      soy={{ indice: [{ id: 'fotografo', label: 'Si trabajas aquí' }], titulo: 'Tu trabajo, donde se busca desde fuera', texto: 'Con tarifa, idiomas y pueblos en los que sueles estar.', contenido: <>
+        <H2 id="fotografo">Si trabajas aquí</H2>
+        <P>Contestad el mismo día, aunque sea para decir «mañana te lo miro». Quien organiza desde lejos escribe a cinco y se queda con el que le da calma.</P>
+        <P>Y vended el invierno. En febrero florecen los almendros, no hay cola en ninguna cala y tenéis la agenda vacía.</P></> }}
+      faqs={[
+        { q: '¿Cuánto cuesta un fotógrafo de boda en Mallorca?', a: 'La media de Baleares que publicó boda.es en octubre de 2026 está en el artículo. En fincas de lujo y bodas internacionales se paga bastante más.' },
+        { q: '¿Compensa llevar un fotógrafo de la Península?', a: 'Solo si es alguien muy especial para vosotros. Hay que sumar vuelos, coche, hotel y el riesgo de un retraso. Uno de la isla ya conoce las fincas y las carreteras.' },
+        { q: '¿En qué parte de Mallorca se pone el sol sobre el mar?', a: 'En la costa oeste: la sierra de Tramuntana y la zona de Andratx. En el este, de Alcúdia a Santanyí, lo que se ve es el amanecer.' },
+        { q: '¿Se puede ir en coche al cabo de Formentor?', a: 'En verano la carretera se cierra a los coches particulares durante buena parte del día. Las fechas y las horas cambian cada año, así que míralo antes de poner esa foto en el plan.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/fotografo-boda">qué incluye un fotógrafo de boda</A> o mira <A href="/blog/fotografo-boda-barcelona">las bodas en Barcelona</A>.</>}
+    >
+      <P>La finca la elegisteis por fotos, el menú por correo y al fotógrafo ni lo habéis visto en persona. <S>Lo que de verdad compráis es que esté allí y sepa adónde ir</S>.</P>
+      <H2 id="fuera">De la isla o de fuera</H2>
+      <Lista color={C} filas={[
+        { que: 'De la isla', como: 'Sabe qué carretera se corta, qué finca tiene mala luz y a quién llamar si falla algo. Si un vuelo se retrasa, a él le da igual.' },
+        { que: 'De tu ciudad', como: 'Os conoce y os relaja. Que llegue el día antes, y contad con vuelos, coche y dos noches.' },
+        { que: 'Las dos cosas', como: 'Hay quien trae al suyo y contrata aquí a un segundo. Preguntad si se entienden antes de pagar.' },
+      ]} />
+      <H2 id="costas">Qué costa elegir</H2>
+      <P><b>El oeste</b> es el del atardecer. Olivos viejos, piedra y mucha altura sobre el agua, de Andratx a Deià. Carretera estrecha: contad el tiempo doble.</P>
+      <P><b>El este</b> es el de las calas. A última hora ya están en sombra, con el agua clara y luz pareja. Al amanecer, sin nadie.</P>
+      <P><b>Palma</b> os da la catedral, los patios del centro y la muralla. Todo andando y con cafeterías para esperar.</P>
+      <FotoGrande foto={COMMONS.formentor('Una roca blanca en el cabo de Formentor, con el mar azul oscuro debajo')} pie="Formentor. Bonito y con curvas. En verano se restringe el paso de coches." />
+      <H2 id="precio">Cuánto cuesta un fotógrafo de boda en Mallorca</H2>
+      <Precio ciudad="Mallorca" provincia="Baleares" color={C} extras={[
+        { id: 'preboda', como: 'La tarde anterior, con los invitados llegando. Os quita los nervios.' },
+        { id: 'dron', como: 'En parte de la Tramuntana y cerca del aeropuerto no se puede volar sin más. Que lo compruebe.' },
+        { id: 'video', como: 'Para la familia que no pudo venir.' },
+      ]} />
+    </ArticuloFotografo>
   );
 }

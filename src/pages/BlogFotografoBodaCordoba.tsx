@@ -1,125 +1,62 @@
-import { Helmet } from 'react-helmet-async';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import ArticuloFotografo from '@/components/blog-fotografos/ArticuloFotografo';
+import LuzDeTuBoda from '@/components/blog-fotografos/LuzDeTuBoda';
+import Precio from '@/components/blog-fotografos/Precio';
+import { COMMONS } from '@/components/blog-fotografos/fotos';
+import { A, FotoGrande, H2, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import { MEZQUITA } from '@/data/preciosFotografo';
 
-const article = {
-  '@context': 'https://schema.org', '@type': 'Article',
-  headline: 'Fotógrafo para bodas en Córdoba: precio y guía 2027',
-  description: 'Cuánto cuesta un fotógrafo para una boda en Córdoba. Precios reales, La Mezquita-Catedral, Patios cordobeses y la Judería.',
-  datePublished: '2026-06-08', dateModified: '2026-08-20',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-  url: 'https://xpeak.es/blog/fotografo-boda-cordoba',
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Fotógrafo boda Córdoba', item: 'https://xpeak.es/blog/fotografo-boda-cordoba' },
-  ],
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Cuánto cuesta un fotógrafo de bodas en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'Un fotógrafo de bodas en Córdoba cuesta entre 750€ y 2.000€. Las bodas con acceso a la Mezquita-Catedral o los Patios cordobeses pueden incluir extras por permisos o coordinación con el Cabildo (200-400€).' } },
-    { '@type': 'Question', name: '¿Se puede fotografiar dentro de la Mezquita-Catedral de Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'Las sesiones fotográficas privadas en el interior de la Mezquita-Catedral requieren autorización especial del Cabildo. La Puerta del Perdón y los alrededores son libremente accesibles para reportajes exteriores.' } },
-    { '@type': 'Question', name: '¿Cuándo es la mejor época para bodas en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'La primavera (marzo-mayo) es la época dorada, especialmente durante el Festival de los Patios en mayo. El otoño (septiembre-noviembre) es también excelente. El verano (julio-agosto) es muy caluroso con temperaturas superiores a 40°C.' } },
-  ],
-};
-
-const PRICES = [
-  { perfil: 'Fotógrafo emergente', rango: '650€-950€', nota: 'Conoce la ciudad, buen precio' },
-  { perfil: 'Fotógrafo profesional', rango: '950€-1.700€', nota: 'Cobertura completa, álbum digital' },
-  { perfil: 'Fotógrafo premium', rango: '1.700€-2.500€', nota: 'Edición artística, acceso Patios' },
-  { perfil: 'Fotógrafo de referencia', rango: '2.500€-4.000€', nota: 'Premiado, publicaciones nacionales' },
-];
+const path = '/blog/fotografo-boda-cordoba';
+const C = '#1D4ED8';
 
 export default function BlogFotografoBodaCordoba() {
   return (
-    <>
-      <Helmet>
-        <title>Fotógrafo de Bodas en Córdoba: Precios y Guía 2027 | XPEAK</title>
-        <meta name="description" content="¿Cuánto cuesta un fotógrafo de bodas en Córdoba en 2027? Precios reales, Mezquita-Catedral, Patios cordobeses y las mejores localizaciones para tu boda." />
-        <link rel="canonical" href="https://xpeak.es/blog/fotografo-boda-cordoba" />
-        <meta property="og:title" content="Fotógrafo de Bodas en Córdoba: Precios y Guía 2027" />
-        <meta property="og:url" content="https://xpeak.es/blog/fotografo-boda-cordoba" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <article className="max-w-5xl mx-auto px-4 py-12">
-          <nav className="text-xs text-[#666] mb-6 flex gap-2">
-            <a href="/" className="hover:text-[#8A6D0F]">Inicio</a><span>/</span>
-            <a href="/blog" className="hover:text-[#8A6D0F]">Blog</a><span>/</span>
-            <span className="text-[#333]">Fotógrafo boda Córdoba</span>
-          </nav>
-          <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">Fotógrafo de Bodas en Córdoba:<br />Precios y Guía 2027</h1>
-          <p className="text-[#555] text-sm mb-8">Actualizado junio 2026 · 7 min lectura</p>
-
-          <BlogAnswerBox question="¿Cuánto cuesta un fotógrafo de bodas en Córdoba?">
-            Un fotógrafo de bodas en Córdoba cuesta entre <strong>750€ y 2.000€</strong>. La Mezquita-Catedral, la Judería y los Patios cordobeses son escenarios que producen imágenes de nivel internacional a precios muy competitivos respecto a otras ciudades Patrimonio UNESCO.
-          </BlogAnswerBox>
-
-          <p className="text-[#333] mb-6">Córdoba es Patrimonio de la Humanidad con tres declaraciones UNESCO (Mezquita-Catedral, Centro Histórico y Festival de los Patios). Para un fotógrafo de bodas, la ciudad es un paraíso: callejuelas con cal blanca, naranjos en flor y una luz andaluza única.</p>
-
-          <BlogInlineCTA role="fotografo" text="¿Buscas fotógrafo para tu boda en Córdoba? Compara perfiles y tarifas en XPEAK." articlePath="/blog/fotografo-boda-cordoba" />
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">Precios fotógrafo boda Córdoba 2027</h2>
-          <div className="overflow-x-auto mb-8">
-            <table className="w-full text-sm border-collapse">
-              <thead><tr style={{ background: 'rgba(79,70,229,0.08)' }}>
-                <th className="text-left p-3 border border-black/[0.08]">Perfil</th>
-                <th className="text-left p-3 border border-black/[0.08]">Precio</th>
-                <th className="text-left p-3 border border-black/[0.08]">Notas</th>
-              </tr></thead>
-              <tbody>{PRICES.map((p, i) => (
-                <tr key={i} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.02)' }}>
-                  <td className="p-3 border border-black/[0.08] font-medium">{p.perfil}</td>
-                  <td className="p-3 border border-black/[0.08] font-bold" style={{ color: '#4F46E5' }}>{p.rango}</td>
-                  <td className="p-3 border border-black/[0.08] text-[#555]">{p.nota}</td>
-                </tr>
-              ))}</tbody>
-            </table>
-          </div>
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">Mejores localizaciones para fotos de boda en Córdoba</h2>
-          <ul className="space-y-3 mb-8 text-[#333]">
-            <li><strong className="text-[#111]">Mezquita-Catedral</strong>: El monumento más fotografiado de Andalucía. El Patio de los Naranjos en primavera es absolutamente único.</li>
-            <li><strong className="text-[#111]">Judería y Calleja de las Flores</strong>: La postal más icónica de Córdoba. Libre de permisos, ideal para reportajes íntimos.</li>
-            <li><strong className="text-[#111]">Patios Cordobeses</strong>: Durante mayo (Festival de Patios UNESCO) los geranios en cascada crean decorados naturales imposibles.</li>
-            <li><strong className="text-[#111]">Alcázar de los Reyes Cristianos</strong>: Jardines, fuentes y murallas medievales. Sesiones postboda en los jardines al atardecer.</li>
-            <li><strong className="text-[#111]">Haciendas del Valle de los Pedroches</strong>: Para bodas rurales con dehesa y encinas centenarias al fondo.</li>
-          </ul>
-
-          <BlogEmailCapture variant="presupuestos" intent="contratar-fotografo" articlePath="/blog/fotografo-boda-cordoba" />
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">Preguntas frecuentes</h2>
-          {faqStructured.mainEntity.map((faq, i) => (
-            <div key={i} className="mb-5 p-4 rounded-xl border border-black/[0.08]">
-              <h3 className="font-semibold text-[#111] mb-2">{faq.name}</h3>
-              <p className="text-[#555] text-sm">{faq.acceptedAnswer.text}</p>
-            </div>
-          ))}
-          <DJResourcesAffiliate role="fotografo" />
-          <BlogAuthor />
-          <BlogShare />
-        </article>
-        <BlogRelatedPosts currentSlug='/blog/fotografo-boda-cordoba' tag='Fotografía' />
-        <FooterPublic />
-        <BlogScrollCTA role="fotografo" storageKey="xpeak_scrollcta_fotografo_cordoba" articlePath="/blog/fotografo-boda-cordoba" />
-      </div>
-    </>
+    <ArticuloFotografo
+      path={path} ciudad="Córdoba" slug="cordoba" publicada="2026-06-08" color={C}
+      titulo="Fotógrafo para bodas en Córdoba: precio y guía 2027" h1="Fotógrafo para bodas en Córdoba: precio, patios y Mezquita"
+      metaDesc="Cuánto cuesta un fotógrafo de boda en Córdoba, cómo hacer fotos en un patio, qué pide la Mezquita-Catedral y por qué mayo es un mes complicado."
+      entradilla="El patio que os gusta es la casa de alguien. Se llama al timbre y se pregunta."
+      foto={COMMONS.cordobaPatio('Patio cordobés con macetas azules llenas de flores en la pared blanca', '60% 50%')}
+      pieza={<LuzDeTuBoda articulo={path} sitio={{ nombre: 'Córdoba', lat: 37.88, lon: -4.78 }} color="#1E3A8A" foto={COMMONS.cordobaFlores('Gitanillas rojas y rosas de un patio contra el cielo', '50% 60%')} mes={4}
+        titulo="El sol también entra en los patios" intro="Un patio es un pozo de luz: a mediodía entra a plomo y por la tarde queda todo en sombra suave. Mira a qué hora saldríais." escapada="a un patio" />}
+      indice={[{ id: 'pieza', label: 'La hora de la luz' }, { id: 'patios', label: 'Fotos en un patio' }, { id: 'mezquita', label: 'La Mezquita y el centro' }, { id: 'precio', label: 'Cuánto cuesta' }]}
+      busco={{ indice: [{ id: 'elegir', label: 'Qué preguntarle' }], titulo: 'Escríbele antes de cerrar mayo', texto: 'Compara reportajes y tarifas y habla con quien te guste.', contenido: <>
+        <H2 id="elegir">Qué preguntarle</H2>
+        <Lista color={C} filas={[
+          { que: 'Qué patio', como: 'Si ya conoce a algún dueño que deje pasar. Los que trabajan aquí suelen tener dos o tres sitios hablados.' },
+          { que: 'Si llueve', como: 'En abril cae agua. Que te diga adónde iríais, con nombre y apellidos.' },
+          { que: 'Cuándo entrega', como: 'Una fecha, no «en unas semanas». Y cuántas fotos editadas te llevas.' },
+        ]} /></> }}
+      soy={{ indice: [{ id: 'fotografo', label: 'Si trabajas aquí' }], titulo: 'Que te encuentre quien se casa en Córdoba', texto: 'Tus reportajes, tu tarifa y tu zona en un solo enlace.', contenido: <>
+        <H2 id="fotografo">Si trabajas aquí</H2>
+        <P>Lleva fotos impresas a los dueños de los patios. Les has pedido un favor y casi nadie vuelve. El año que viene te abren la puerta a ti.</P>
+        <P>Si te piden la Mezquita, no digas que sí sin más. Cuenta que hay solicitud, que hay tarifa y que la última palabra es del Cabildo. Quedas mejor avisando en febrero que explicándolo en mayo.</P></> }}
+      faqs={[
+        { q: '¿Cuánto cuesta un fotógrafo de boda en Córdoba?', a: 'No hemos encontrado una media publicada solo para Córdoba, así que en el artículo damos la española con su fuente. Los extras más pedidos son la sesión de preboda y el álbum.' },
+        { q: '¿Se pueden hacer fotos de boda en la Mezquita?', a: `Hay que pedirlo al Cabildo con un mes. Sus condiciones hablan de producciones fotográficas, a ${MEZQUITA.precio} por hora o fracción y cámara, y piden que las fotos se centren en el monumento. No mencionan las bodas, así que pregunta antes de contar con ello.` },
+        { q: '¿Cuándo son los patios de Córdoba?', a: 'La fiesta se celebra en mayo. Los patios que participan abren al público esos días y hay colas, así que es mal momento para una sesión tranquila. El resto del año muchos dueños dejan pasar si se lo pides.' },
+        { q: '¿Es buena idea casarse en verano en Córdoba?', a: 'Por las fotos, solo si es tarde. En julio el sol se pone sobre las nueve y media largas y hasta entonces hace mucho calor. Mejor ceremonia a última hora y fotos de pareja al final.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/fotografo-boda">cuánto cuesta un fotógrafo de boda</A> o mira <A href="/blog/fotografo-boda-sevilla">lo que cambia en Sevilla</A>.</>}
+    >
+      <P>Cal blanca, macetas azules, geranios. Las fotos de boda en Córdoba salen solas, siempre que alguien haya hecho una cosa antes: <S>pedir permiso</S>.</P>
+      <H2 id="patios">Fotos en un patio</H2>
+      <P>La mayoría son viviendas. Dentro hay gente comiendo, durmiendo la siesta y regando. Los hay de tres clases:</P>
+      <Lista color={C} filas={[
+        { que: 'Los del concurso', como: 'Abren en mayo, con cola en la puerta. Para verlos, perfecto. Para posar, casi imposible.' },
+        { que: 'Los de una casa', como: 'Se pregunta otro día, sin traje, y se deja claro cuántos vais a ser y cuánto rato. Llevad algo para darles las gracias.' },
+        { que: 'El de tu hotel', como: 'Muchos hoteles y restaurantes del centro tienen el suyo. Si os vestís o cenáis allí, ya lo tenéis resuelto.' },
+      ]} />
+      <P>La pared blanca hace de reflector gigante. Con el patio en sombra no hace falta ni un flash.</P>
+      <H2 id="mezquita">La Mezquita y el centro</H2>
+      <P>Para fotografiar dentro hay que pedirlo con un mes. <A href={MEZQUITA.url}>Las condiciones del Cabildo</A> ponen {MEZQUITA.precio} por hora o fracción y cámara para las producciones fotográficas, y no dicen nada de bodas. No lo deis por hecho hasta tener la respuesta.</P>
+      <FotoGrande foto={COMMONS.cordobaCalleja('La calleja de las Flores, estrecha y con macetas azules, y la torre de la Mezquita al fondo')} pie="La calleja de las Flores. A media mañana hay fila para la foto." />
+      <P>La calleja de las Flores enmarca la torre al fondo, y por eso está llena. Id pronto. El puente romano, al revés: a última hora, con la ciudad iluminándose detrás.</P>
+      <H2 id="precio">Cuánto cuesta un fotógrafo de boda en Córdoba</H2>
+      <Precio ciudad="Córdoba" color={C} extras={[
+        { id: 'preboda', como: 'Una mañana de marzo o abril en la Judería, sin prisa y sin calor.' },
+        { id: 'album', como: 'Pide verlo y tocarlo antes de pagarlo.' },
+        { id: 'video', como: 'Pregunta si son la misma empresa o dos que se conocen ese día.' },
+      ]} />
+    </ArticuloFotografo>
   );
 }

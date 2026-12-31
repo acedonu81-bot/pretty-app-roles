@@ -1,0 +1,45 @@
+import type { Foto } from '@/components/blog-guia/GuiaRevista';
+
+const de = (f: string, autor: string, licencia: string, pagina: string) => (alt: string, pos = '50% 50%'): Foto =>
+  ({ src: `/images/ciudades/${f}.jpg`, alt, pos, credito: { autor, licencia, url: `https://commons.wikimedia.org/wiki/File:${pagina}` } });
+
+/** Fotos de los artículos de fotógrafos por ciudad. Todas de Wikimedia Commons (31 dic 2026). */
+export const COMMONS = {
+  granadaDia: de('fotografos/granada-dia', 'Damir Zekhtser', 'CC0', 'Alhambra_From_Albaicin_(217143095).jpeg'),
+  granadaRosa: de('andalucia/granada-cierre', 'Jebulon', 'CC0', 'Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg'),
+  granadaSol: de('andalucia/granada-portada', 'Diego Delso', 'CC BY-SA 4.0', 'Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg'),
+  sevillaDia: de('fotografos/sevilla-dia', 'Benjamin Smith', 'CC BY-SA 4.0', 'Sevilla_-_Plaza_de_Espa%C3%B1a_-_3.jpg'),
+  sevillaPlaza: de('andalucia/sevilla-portada', 'Carlos Delgado', 'CC BY-SA 4.0', 'Plaza_de_Espa%C3%B1a_(Sevilla)_-_01.jpg'),
+  sevillaRio: de('andalucia/sevilla-cierre', 'Lou Lopez', 'CC BY 2.0', 'Puente_de_Triana,_Sevilla._R%C3%ADo_Guadalquivir.jpg'),
+  cordobaPatio: de('andalucia/cordoba-portada', 'Adam Jones', 'CC BY-SA 2.0', 'Flower-Laden_Patio_-_Cordoba,_Spain.jpg'),
+  cordobaCalleja: de('fotografos/cordoba-calleja', 'jorcolma', 'CC BY 2.0', 'Calleja_de_las_Flores_002.jpg'),
+  cordobaFlores: de('andalucia/cordoba-cierre', 'Julia Kostecka', 'CC BY 2.0', 'C%C3%B3rdoba_Spain_-_Fiesta_De_Los_Patios_De_C%C3%B3rdoba_-_2015_(18378583269).jpg'),
+  malagaTarde: de('andalucia/malaga-portada', 'Danielmlg86', 'CC BY-SA 3.0 es', 'Muelle_uno_malagueta.JPG'),
+  malagaDia: de('andalucia/malaga-cierre', 'Danielmlg86', 'CC BY-SA 3.0 es', 'Malagueta_muelle_uno.JPG'),
+  malagaMuelle: de('fotografos/malaga-muelle', 'Mirokado', 'CC BY-SA 4.0', 'Paseo_de_la_Farola,_M%C3%A1laga,_from_Paseo_del_Muelle_Uno.jpg'),
+  barcelonaArco: de('barcelona/barcelona-portada', 'C messier', 'CC BY-SA 4.0', 'Arc_de_Triomf,_Barcelona_2716.jpg'),
+  barcelonaTarde: de('barcelona/barcelona-cierre', 'Enric', 'CC BY-SA 4.0', '006_Moll_de_la_Fusta_(Barcelona).jpg'),
+  sitges: de('portadas/sitges', 'Kent Wang', 'CC BY 4.0', 'Sant_Bartomeu_i_Santa_Tecla_de_Sitges_02.jpg'),
+  madridCristal: de('portadas/madrid', 'vpogarcia', 'CC BY-SA 2.0', 'Palacio_de_Cristal,_Retiro,_Madrid.jpg'),
+  madridRetiro: de('fotografos/madrid-retiro', 'Carlos Delgado', 'CC BY-SA 4.0', 'Estanque_del_Parque_del_Retiro_-_01.jpg'),
+  madridNoche: de('madrid/madrid-cierre', 'Felipe Gabaldón', 'CC BY 2.0', 'Vista_de_Madrid_desde_el_C%C3%ADrculo_de_Bellas_Artes_02.jpg'),
+  valenciaNoche: de('valencia/valencia-portada', 'Mihael Grmek', 'CC BY-SA 3.0', 'Valencia_-_Plaza_de_la_Virgen_01.jpg'),
+  valenciaDia: de('fotografos/valencia-dia', 'Diego Delso', 'CC BY-SA 3.0', 'Plaza_de_la_Virgen,_Valencia,_Espa%C3%B1a,_2014-06-30,_DD_163.JPG'),
+  albufera: de('valencia/valencia-cierre', 'Dorieo', 'CC BY-SA 4.0', 'Atardecer_en_la_Albufera_01.jpg'),
+  murcia: de('portadas/murcia', 'Fernando', 'CC BY-SA 4.0', 'Murcia_2022_-_West_facade_1.jpg'),
+  cartagena: de('portadas/cartagena', 'Diego Delso', 'CC BY-SA 4.0', 'Teatro_romano_de_Cartagena,_Espa%C3%B1a,_2022-07-16,_DD_06.jpg'),
+  alicante: de('portadas/alicante', 'YaGeek', 'CC BY-SA 3.0', 'Esplanade_d%27Espagne_-_Alicante.jpg'),
+  calpe: de('portadas/calpe', 'Diego Delso', 'CC BY-SA 4.0', 'Pe%C3%B1%C3%B3n_de_Ifach,_Calpe,_Espa%C3%B1a,_2014-07-01,_DD_16.JPG'),
+  benidorm: de('portadas/benidorm', 'Diego Delso', 'CC BY-SA 3.0', 'Playa_de_Levante,_Benidorm,_Espa%C3%B1a,_2014-07-02,_DD_01.JPG'),
+  zaragozaTarde: de('fotografos/zaragoza-atardecer', 'David Abián', 'CC BY-SA 4.0', 'Atardecer_tras_el_Pilar.JPG'),
+  zaragozaDia: de('portadas/zaragoza', 'Rab Lawrence', 'CC BY 2.0', 'Zaragoza_-_Basilica_de_Nuestra_Se%C3%B1ora_del_Pilar_01.jpg'),
+  zaragozaNoche: de('fotografos/zaragoza-noche', 'Juanedc', 'CC BY 2.0', 'Anochecer_en_el_Ebro_(8894366925).jpg'),
+  teresitas: de('portadas/tenerife', 'Carlos Teixidor Cadenas', 'CC BY 4.0', 'La_playa_de_Las_Teresitas,_en_la_isla_de_Tenerife._Espa%C3%B1a._Spain.jpg'),
+  gigantes: de('fotografos/tenerife-gigantes', 'Zala', 'CC BY-SA 4.0', '2025_Los_Gigantes_01.jpg'),
+  teide: de('fotografos/tenerife-teide', 'Lmbuga', 'CC BY-SA 4.0', '2017-Teide_eue-33.jpg'),
+  bilbao: de('portadas/bilbao', 'Naotake Murayama', 'CC BY 2.0', 'Museo_Guggenheim,_Bilbao_(31273245344).jpg'),
+  gaztelugatxe: de('fotografos/bilbao-gaztelugatxe', 'Jules Verne Times Two', 'CC BY-SA 4.0', 'Access_path_to_San_Juan_de_Gaztelugatxe_hermitage,_Spain_(PPL1-Corrected_julesvernex2.jpg'),
+  palma: de('portadas/palma', 'Thomas Wolf', 'CC BY-SA 3.0 de', 'Kathedrale_von_Palma_II.jpg'),
+  torre: de('fotografos/mallorca-torre', 'kaʁstn Disk/Cat', 'CC BY-SA 3.0 de', 'Andratx,_Torre_de_Cap_Andritxol,_2013-08_CN-01.jpg'),
+  formentor: de('fotografos/mallorca-formentor', 'H. Zell', 'CC BY-SA 3.0', 'Rock_-_Cap_de_Formentor.jpg'),
+};

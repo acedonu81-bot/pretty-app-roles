@@ -14,7 +14,9 @@ const CON_FUENTE = [BODA_TOTAL.media, COMUNION.media, `${COMUNION.cubierto} el c
 const GENERALES = ['HubBodas', 'HubComuniones', 'BodasLanding', 'OccasionLanding', ...['CosteBoda', 'BodaLowCost', 'MusicaBoda', 'MusicaEnVivoBodas', 'SaxofonistaBodas',
   'SaxofonistaEventosPrecio', 'CantanteBodas', 'TecnicoSonido', 'ComunionCosto', 'CateringComuniones', 'FiestaEmpresa', 'OrganizarFiestaEmpresa',
   'EventoEmpresaIdeas', 'ContratarPersonalEvento', 'FiestaVillaIbiza', 'ChecklistEventoSala', 'CenaNavidadEmpresaMadrid', 'StaffDiscoteca',
-  'RRPPDiscoteca', 'CuantoCobraPromotorRRPP', 'PromotoresEventos', 'ComoSerPromotorEventos'].map(g => `Blog${g}`)];
+  'RRPPDiscoteca', 'CuantoCobraPromotorRRPP', 'PromotoresEventos', 'ComoSerPromotorEventos',
+  ...['Granada', 'Zaragoza', 'Tenerife', 'Cordoba', 'Murcia', 'Alicante', 'Madrid', 'Barcelona', 'Valencia', 'Sevilla', 'Bilbao', 'Malaga', 'Mallorca'].map(c => `FotografoBoda${c}`),
+  'FotografoComunionMadrid', 'FotografoComunionBarcelona'].map(g => `Blog${g}`)];
 
 describe('guías de DJ: ningún precio sin fuente', () => {
   it.each(GUIAS)('%s no lleva euros ni recargos escritos a mano', g => {

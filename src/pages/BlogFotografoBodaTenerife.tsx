@@ -1,125 +1,62 @@
-import { Helmet } from 'react-helmet-async';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import ArticuloFotografo from '@/components/blog-fotografos/ArticuloFotografo';
+import LuzDeTuBoda from '@/components/blog-fotografos/LuzDeTuBoda';
+import Precio from '@/components/blog-fotografos/Precio';
+import { COMMONS } from '@/components/blog-fotografos/fotos';
+import { A, FotoGrande, H2, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import { TEIDE } from '@/data/preciosFotografo';
 
-const article = {
-  '@context': 'https://schema.org', '@type': 'Article',
-  headline: 'Fotógrafo para bodas en Tenerife: precio y guía 2027',
-  description: 'Cuánto cuesta un fotógrafo para una boda en Tenerife. Precios reales, fincas volcánicas, el Teide y el mercado de bodas internacionales más activo de Canarias.',
-  datePublished: '2026-06-08', dateModified: '2026-08-20',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-  url: 'https://xpeak.es/blog/fotografo-boda-tenerife',
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Fotógrafo boda Tenerife', item: 'https://xpeak.es/blog/fotografo-boda-tenerife' },
-  ],
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Cuánto cuesta un fotógrafo de bodas en Tenerife?', acceptedAnswer: { '@type': 'Answer', text: 'Un fotógrafo de bodas en Tenerife cuesta entre 1.000€ y 3.500€. Las bodas de destino internacionales suelen contratar fotógrafos de fuera con presupuestos más altos (2.500€-5.000€), mientras las parejas locales tienen acceso a excelentes profesionales en el rango 1.000-2.000€.' } },
-    { '@type': 'Question', name: '¿Se puede fotografiar en el Teide?', acceptedAnswer: { '@type': 'Answer', text: 'Las sesiones fotográficas en el Parque Nacional del Teide requieren autorización del Cabildo de Tenerife. El proceso tarda 15-30 días y tiene coste variable. Para postbodas al amanecer en el Teide es una de las experiencias más demandadas de España.' } },
-    { '@type': 'Question', name: '¿Tenerife tiene temporada alta para bodas?', acceptedAnswer: { '@type': 'Answer', text: 'Tenerife tiene clima estable todo el año, lo que la hace popular en invierno para bodas de destino de parejas europeas (alemanas, británicas, escandinavas). La temporada más intensa es octubre-mayo.' } },
-  ],
-};
-
-const PRICES = [
-  { perfil: 'Fotógrafo local emergente', rango: '800€-1.200€', nota: 'Conoce la isla, buena relación precio/calidad' },
-  { perfil: 'Fotógrafo profesional', rango: '1.200€-2.200€', nota: 'Reportaje completo, postboda opcional' },
-  { perfil: 'Fotógrafo premium', rango: '2.200€-3.500€', nota: 'Sesión Teide, edición artística' },
-  { perfil: 'Fotógrafo destino internacional', rango: '3.000€-6.000€', nota: 'Viajes incluidos, parejas extranjeras' },
-];
+const path = '/blog/fotografo-boda-tenerife';
+const C = '#BE185D';
 
 export default function BlogFotografoBodaTenerife() {
   return (
-    <>
-      <Helmet>
-        <title>Fotógrafo de Bodas en Tenerife: Precios y Guía 2027 | XPEAK</title>
-        <meta name="description" content="¿Cuánto cuesta un fotógrafo de bodas en Tenerife en 2027? Precios reales, sesiones en el Teide, fincas volcánicas y cómo contratar al mejor fotógrafo." />
-        <link rel="canonical" href="https://xpeak.es/blog/fotografo-boda-tenerife" />
-        <meta property="og:title" content="Fotógrafo de Bodas en Tenerife: Precios y Guía 2027" />
-        <meta property="og:url" content="https://xpeak.es/blog/fotografo-boda-tenerife" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <article className="max-w-5xl mx-auto px-4 py-12">
-          <nav className="text-xs text-[#666] mb-6 flex gap-2">
-            <a href="/" className="hover:text-[#8A6D0F]">Inicio</a><span>/</span>
-            <a href="/blog" className="hover:text-[#8A6D0F]">Blog</a><span>/</span>
-            <span className="text-[#333]">Fotógrafo boda Tenerife</span>
-          </nav>
-          <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">Fotógrafo de Bodas en Tenerife:<br />Precios y Guía 2027</h1>
-          <p className="text-[#555] text-sm mb-8">Actualizado junio 2026 · 8 min lectura</p>
-
-          <BlogAnswerBox question="¿Cuánto cuesta un fotógrafo de bodas en Tenerife?">
-            Un fotógrafo de bodas en Tenerife cuesta entre <strong>1.000€ y 3.500€</strong>. Las bodas de destino internacionales mueven presupuestos más altos. El clima estable todo el año hace de Tenerife uno de los destinos de boda más activos de España durante el invierno europeo.
-          </BlogAnswerBox>
-
-          <p className="text-[#333] mb-6">Tenerife es mucho más que playa: el Teide al amanecer, los acantilados de Los Gigantes, los bosques de laurisilva en Anaga o las fincas históricas de La Orotava ofrecen paisajes imposibles para reportajes de boda únicos en Europa.</p>
-
-          <BlogInlineCTA role="fotografo" text="¿Buscas fotógrafo para tu boda en Tenerife? Encuentra los mejores profesionales de la isla en XPEAK." articlePath="/blog/fotografo-boda-tenerife" />
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">Precios fotógrafo boda Tenerife 2027</h2>
-          <div className="overflow-x-auto mb-8">
-            <table className="w-full text-sm border-collapse">
-              <thead><tr style={{ background: 'rgba(79,70,229,0.08)' }}>
-                <th className="text-left p-3 border border-black/[0.08]">Perfil</th>
-                <th className="text-left p-3 border border-black/[0.08]">Precio</th>
-                <th className="text-left p-3 border border-black/[0.08]">Notas</th>
-              </tr></thead>
-              <tbody>{PRICES.map((p, i) => (
-                <tr key={i} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.02)' }}>
-                  <td className="p-3 border border-black/[0.08] font-medium">{p.perfil}</td>
-                  <td className="p-3 border border-black/[0.08] font-bold" style={{ color: '#4F46E5' }}>{p.rango}</td>
-                  <td className="p-3 border border-black/[0.08] text-[#555]">{p.nota}</td>
-                </tr>
-              ))}</tbody>
-            </table>
-          </div>
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">Localizaciones imprescindibles para fotos de boda en Tenerife</h2>
-          <ul className="space-y-3 mb-8 text-[#333]">
-            <li><strong className="text-[#111]">Parque Nacional del Teide</strong>: Al amanecer el volcán emerge entre nubes. Requiere permiso del Cabildo. Impresionante.</li>
-            <li><strong className="text-[#111]">Acantilados de Los Gigantes</strong>: Paredes volcánicas de 600m sobre el mar. Ideal para bodas en barco o sesiones al atardecer.</li>
-            <li><strong className="text-[#111]">Pueblo de La Orotava</strong>: Casas coloniales, jardines centenarios y arquitectura canaria. El escenario más fotogénico del interior.</li>
-            <li><strong className="text-[#111]">Bosque de Anaga</strong>: Laurisilva con niebla y luz filtrada. Para reportajes con atmósfera mágica.</li>
-            <li><strong className="text-[#111]">Playa de Las Teresitas</strong>: Arena dorada y palmeras. La postal canaria clásica para postbodas.</li>
-          </ul>
-
-          <BlogEmailCapture variant="presupuestos" intent="contratar-fotografo" articlePath="/blog/fotografo-boda-tenerife" />
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">Preguntas frecuentes</h2>
-          {faqStructured.mainEntity.map((faq, i) => (
-            <div key={i} className="mb-5 p-4 rounded-xl border border-black/[0.08]">
-              <h3 className="font-semibold text-[#111] mb-2">{faq.name}</h3>
-              <p className="text-[#555] text-sm">{faq.acceptedAnswer.text}</p>
-            </div>
-          ))}
-          <DJResourcesAffiliate role="fotografo" />
-          <BlogAuthor />
-          <BlogShare />
-        </article>
-        <BlogRelatedPosts currentSlug='/blog/fotografo-boda-tenerife' tag='Fotografía' />
-        <FooterPublic />
-        <BlogScrollCTA role="fotografo" storageKey="xpeak_scrollcta_fotografo_tenerife" articlePath="/blog/fotografo-boda-tenerife" />
-      </div>
-    </>
+    <ArticuloFotografo
+      path={path} ciudad="Tenerife" slug="tenerife" publicada="2026-06-08" color={C}
+      titulo="Fotógrafo para bodas en Tenerife: precio y guía 2027" h1="Fotógrafo para bodas en Tenerife: precio, permiso del Teide y dónde hará sol"
+      metaDesc="Cuánto cuesta un fotógrafo de boda en Tenerife, qué permiso piden para las fotos en el Teide y cómo decidir entre el norte y el sur de la isla."
+      entradilla="Nubes en el norte, sol en el sur y otro tiempo distinto arriba, en el Teide. Todo el mismo sábado."
+      foto={COMMONS.teresitas('La playa de Las Teresitas desde el mirador, con arena dorada y palmeras', '55% 60%')}
+      pieza={<LuzDeTuBoda articulo={path} sitio={{ nombre: 'Tenerife', lat: 28.29, lon: -16.63, zona: 'Atlantic/Canary' }} color="#831843" foto={COMMONS.gigantes('Los acantilados de Los Gigantes cayendo sobre el mar', '35% 45%')} mes={11} hora={13 * 60}
+        titulo="Aquí diciembre también vale" intro="Entre junio y diciembre la puesta de sol cambia unas tres horas, menos que en la Península. Mira tu mes." escapada="al acantilado" />}
+      indice={[{ id: 'pieza', label: 'La hora de la luz' }, { id: 'teide', label: 'Fotos en el Teide' }, { id: 'norte', label: '¿Norte o sur?' }, { id: 'precio', label: 'Cuánto cuesta' }]}
+      busco={{ indice: [{ id: 'elegir', label: 'Si vienes de fuera' }], titulo: 'Alguien de la isla, mejor', texto: 'Mira quién trabaja en Tenerife y pregúntale por tu fecha.', contenido: <>
+        <H2 id="elegir">Si vienes de fuera</H2>
+        <P>Traerte a tu fotógrafo de casa suma vuelo, hotel, coche y alguien que no conoce la isla. Si es tu amigo, adelante. Si no, busca aquí.</P>
+        <Lista color={C} filas={[
+          { que: 'Plan de nubes', como: 'Adónde iríais si vuestra costa amanece tapada, y cuánto se tarda.' },
+          { que: 'El permiso', como: 'Si queréis el Teide, que lo hable ya y que os enseñe la autorización.' },
+          { que: 'La hora', como: 'Quedad siempre en hora canaria. Parece una broma, y todos los años llega alguien una hora antes.' },
+        ]} /></> }}
+      soy={{ indice: [{ id: 'fotografo', label: 'Si trabajas aquí' }], titulo: 'Que te encuentren antes de coger el vuelo', texto: 'Tu trabajo, tu tarifa y tus idiomas, a la vista.', contenido: <>
+        <H2 id="fotografo">Si trabajas aquí</H2>
+        <P>Las bodas de dos personas y diez invitados son lo tuyo: tres horas, un sitio y una entrega rápida. Ponle precio a eso, aparte de la boda grande.</P>
+        <P>No publiques sesiones en el Teide sin permiso, aunque hayan quedado bien. Las ven los novios, y también las ve el Parque.</P></> }}
+      faqs={[
+        { q: '¿Cuánto cuesta un fotógrafo de boda en Tenerife?', a: 'No hemos encontrado una media publicada solo para Tenerife. En el artículo está la española, con su fuente. Si el fotógrafo viene de fuera, suma el viaje y la estancia.' },
+        { q: '¿Hace falta permiso para las fotos de boda en el Teide?', a: 'Sí. La fotografía profesional en el Parque Nacional necesita autorización, que se pide al Cabildo con un mes. Además hay que justificar por qué no se puede hacer en otro sitio.' },
+        { q: '¿Dónde se ve mejor el atardecer?', a: 'En la costa oeste, de Los Gigantes hacia el sur. El sol se pone sobre el mar, con La Gomera delante en muchos puntos.' },
+        { q: '¿Cuál es el mejor mes para casarse en Tenerife?', a: 'No hay uno malo. En verano el norte suele tener nubes por la mañana. En invierno hace buen tiempo en el sur y anochece hacia las seis y cuarto.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/fotografo-boda">qué estilo de fotógrafo te pega</A> o mira <A href="/blog/fotografo-boda-mallorca">las bodas en Mallorca</A>.</>}
+    >
+      <P>Playa dorada, playa negra, bosque con niebla y un volcán. En un día no os da tiempo ni a la mitad. <S>Elegid uno, y que sea el que tenéis al lado</S>.</P>
+      <H2 id="teide">Fotos en el Teide</H2>
+      <FotoGrande foto={COMMONS.teide('El Roque Cinchado y el Teide al fondo, con el cielo despejado')} pie="El Roque Cinchado, con el Teide detrás. Es Parque Nacional y tiene sus normas." />
+      <P>La fotografía profesional en el Parque <A href={TEIDE}>necesita autorización</A>. Se pide por la sede del Cabildo, con un mes, y solo la dan si se explica por qué no puede hacerse en otro lugar. Una boda no lo tiene fácil.</P>
+      <P>Si os la niegan, no es el fin. Desde muchas carreteras de la isla se ve el pico entero sin entrar en el Parque. Y arriba hace frío y viento: una novia de tirantes a dos mil metros sonríe poco.</P>
+      <H2 id="norte">¿Norte o sur?</H2>
+      <Lista color={C} filas={[
+        { que: 'Sur y oeste', como: 'Más sol y el atardecer sobre el agua. Los Gigantes es una pared de roca que se pone roja al final. También es donde hay más hoteles y más gente.' },
+        { que: 'Norte', como: 'Verde, con casas de balcones de madera en La Orotava y nubes que van y vienen. La nube es buena: luz blanda y nadie guiña los ojos.' },
+        { que: 'Anaga', como: 'Bosque de laurisilva, con niebla muchos días. Carretera de curvas y poca cobertura. Mira si está abierto el sendero al que queréis ir.' },
+        { que: 'Santa Cruz', como: 'Las Teresitas a diez minutos. La mejor vista no está en la arena, está en el mirador.' },
+      ]} />
+      <H2 id="precio">Cuánto cuesta un fotógrafo de boda en Tenerife</H2>
+      <Precio ciudad="Tenerife" color={C} extras={[
+        { id: 'video', como: 'Para los que no pudieron coger el avión.' },
+        { id: 'dron', como: 'En el Parque Nacional, olvidadlo. En el resto, que confirme él si se puede.' },
+        { id: 'preboda', como: 'El día antes, cuando ya habéis visto qué tiempo hace en cada lado.' },
+      ]} />
+    </ArticuloFotografo>
   );
 }
