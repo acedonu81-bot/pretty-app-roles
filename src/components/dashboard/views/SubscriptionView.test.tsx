@@ -131,6 +131,17 @@ describe('SubscriptionView', () => {
     expect(screen.queryByRole('button', { name: /Elegir/ })).toBeNull();
   });
 
+  it('antes de pagar dice que cobra Stripe, bajo cada botón y en su bloque; en la app no', () => {
+    const { unmount } = render(<MemoryRouter><SubscriptionView /></MemoryRouter>);
+    expect(screen.getAllByText(/Pago seguro con/)).toHaveLength(screen.getAllByRole('button', { name: /^Elegir / }).length);
+    expect(screen.getByRole('region', { name: 'Pago seguro con Stripe' }).textContent).toContain('XPEAK no ve ni guarda el número');
+    unmount();
+    nativo.isNative = true;
+    render(<MemoryRouter><SubscriptionView /></MemoryRouter>);
+    expect(screen.queryByText(/Stripe/)).toBeNull();
+    expect(screen.queryByAltText('Stripe')).toBeNull();
+  });
+
   it('con los cobros apagados no enseña precios', () => {
     vi.stubEnv('VITE_COBROS_ACTIVOS', 'false');
     render(<MemoryRouter><SubscriptionView /></MemoryRouter>);

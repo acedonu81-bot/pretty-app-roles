@@ -3,6 +3,7 @@ import { listaVentajas, listaBase, proximamente, noIncluye, oficiosDe, planDe, v
 import { useMiPlan } from '@/hooks/useMiPlan';
 import { useNavigate } from 'react-router-dom';
 import TarjetaReferidos from '@/components/dashboard/TarjetaReferidos';
+import { PagoConStripe, BloqueStripe } from '@/components/PagoStripe';
 import AvisoBlackFriday from '@/components/AvisoBlackFriday';
 import { tocaPrueba, fechaPrimerCobro } from '@/lib/mesDePrueba';
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
@@ -376,11 +377,14 @@ const SubscriptionView = () => {
                         Ya lo tienes por ser fundador
                       </p>
                     ) : (
+                      <>
                       <button type="button" disabled={!!abriendo} onClick={() => elegir(p)}
                         className="mt-1 rounded-full py-3 font-bold transition-all duration-150 hover:brightness-110 active:translate-y-px disabled:opacity-60"
                         style={t.boton}>
                         {abriendo === p ? 'Abriendo el pago…' : conPrueba(p) && !anual ? 'Empezar mi mes de prueba' : `Elegir ${NOMBRE[p]}`}
                       </button>
+                      <PagoConStripe />
+                      </>
                     )}
                   </>}>
                   <p className="text-xs" style={{ color: '#6b6454' }}>
@@ -422,6 +426,7 @@ const SubscriptionView = () => {
               ))}
             </aside>
           </div>
+          <BloqueStripe className="max-w-3xl lg:max-w-none mx-auto mt-6" />
           <NotasPlanes conOficios={false} className="max-w-3xl lg:max-w-none mx-auto mt-8" />
           <p className="text-center text-xs mt-8" style={{ color: '#6b5a1e' }}>
             Al pagar aceptas las <a href="/condiciones-suscripcion" className="underline">condiciones de contratación</a>.
