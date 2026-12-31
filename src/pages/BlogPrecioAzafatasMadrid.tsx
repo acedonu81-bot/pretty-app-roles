@@ -1,96 +1,82 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
-import { foto } from '@/components/blog-guia/fotos';
-import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
+import { IdCard, Search } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import QueTeHanDicho from '@/components/blog-guia/QueTeHanDicho';
+import PreciosDj from '@/components/PreciosDj';
 import PreciosOficio from '@/components/PreciosOficio';
-import { respuestaOficio } from '@/data/preciosOficios';
+import { foto } from '@/components/blog-guia/fotos';
+import { AZAFATA_ACTO, IFEMA_2027 } from '@/data/contratosGuias';
+import { rangoPersonal, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Madrid: guía 2027', description: 'Cuánto cobran las azafatas para eventos, ferias (IFEMA) y congresos en Madrid. Tarifas por perfil y zona.', datePublished: '2026-04-11', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-madrid' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Madrid?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Madrid') } },
-  { '@type': 'Question', name: '¿Dónde se concentran los eventos y ferias en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'IFEMA (Feria de Madrid) es el gran polo ferial: FITUR, ARCO, Salón del Automóvil, MWC (algunos años). También hay mucha demanda corporativa en el eje Castellana-AZCA para presentaciones de producto y eventos de empresa, y en el Palacio de Congresos para congresos médicos y profesionales.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas para una feria en IFEMA?', acceptedAnswer: { '@type': 'Answer', text: 'Para ferias grandes de IFEMA (FITUR, ARCO) reserva con 6-10 semanas de antelación: los perfiles bilingües y con experiencia en el sector se agotan primero. Para eventos corporativos puntuales en Madrid capital, 2-3 semanas suele ser suficiente.' } },
-  { '@type': 'Question', name: '¿Qué perfil de azafata se pide más en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'El perfil bilingüe (inglés) es el más demandado por el volumen de ferias internacionales en IFEMA. También hay demanda alta de azafatas de imagen para eventos de marcas de lujo y presentaciones corporativas en el eje Castellana.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Madrid', item: 'https://xpeak.es/blog/precio-azafatas-madrid' }] };
+const path = '/blog/precio-azafatas-madrid';
+const C = '#0369A1';
 
 export default function BlogPrecioAzafatasMadrid() {
   return (
-    <>
-      <Helmet>
-        <title>Precio azafatas para eventos en Madrid 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos, ferias IFEMA y congresos en Madrid. Precios con su fuente y su fecha." />
-        <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-madrid" />
-        <meta property="og:title" content="Precio azafatas eventos Madrid 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Tarifas de azafatas para ferias IFEMA y eventos corporativos en Madrid." />
-        <meta property="og:url" content="https://xpeak.es/blog/precio-azafatas-madrid" />
-        <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('madrid')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Madrid · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Madrid: guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Madrid concentra el mayor volumen de ferias y congresos de España gracias a IFEMA. Esto significa más oferta de azafatas profesionales, pero también más competencia por los perfiles bilingües en fechas de feria grande.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cobran las azafatas en Madrid?"
-              answer={respuestaOficio('azafatas', 'Madrid')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Madrid</h2>
-              <PreciosOficio oficio="azafatas" />
-            </section>
-            <FotoGrande foto={foto('presentador-1', 'Escenario iluminado antes de un acto')} />
-            <section>
-              <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Madrid</h2>
-              <div className="space-y-2">{['IFEMA (Feria de Madrid): FITUR, ARCO, Salón del Automóvil, congresos médicos','Eje Castellana-AZCA: presentaciones de producto y eventos de marcas de lujo','Palacio Municipal de Congresos: congresos profesionales y médicos','Centros de convenciones de hoteles (Barajas, zona financiera): eventos corporativos'].map((item,i) => (<div key={i} className="flex items-start gap-3 p-3 rounded-lg" style={{ background: 'rgba(0,0,0,0.02)' }}><span className="text-xs font-black shrink-0 mt-0.5" style={{ color: '#059669' }}>✓</span><p className="text-xs" style={{ color: '#111' }}>{item}</p></div>))}</div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">{faqStructured.mainEntity.map(f => (<div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}><h3 className="text-sm font-bold mb-2">{f.name}</h3><p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p></div>))}</div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
-                  { href: '/blog/precio-azafatas-eventos-espana', cat: 'Nacional', title: 'Precio azafatas para eventos en España: guía 2027' },
-                  { href: '/blog/personal-de-imagen-ferias-y-congresos', cat: 'Staff', title: 'Personal de imagen para ferias y congresos' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(5,150,105,0.1)', color: '#059669', border: '1px solid rgba(5,150,105,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Madrid?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Madrid. Contrato digital opcional.</p>
-              <a href="/contratar-staff/madrid" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Madrid →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/precio-azafatas-madrid' tag='Staff' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Precio de azafatas en Madrid 2027: ferias, actos y street marketing" h1="Cuánto cuesta una azafata en Madrid"
+      metaDesc="Precio de una azafata en Madrid en 2027 por hora, por jornada y para una feria en IFEMA, con contratos reales, y la cuenta de una campaña de street marketing."
+      entradilla="El precio por horas, lo que costó de verdad un stand en ARCO y la cuenta de una campaña en la calle."
+      publicada="2026-04-11" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="Staff"
+      migas={[{ nombre: 'Azafatas', href: '/blog/precio-azafatas-eventos-espana' }, { nombre: 'Precio en Madrid' }]}
+      foto={foto('azmad-1', 'Tres mujeres hablan junto a la mesa de acreditaciones de un congreso', '60% 40%')} color={C}
+      pieza={<QueTeHanDicho articulo={path} />}
+      indice={[{ id: 'pieza', label: '¿En qué te ha hablado?' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'feria', label: 'Un stand en IFEMA' }, { id: 'calle', label: 'Street marketing' }, { id: 'fechas', label: 'Fechas de 2027' }]}
+      pregunta="¿Buscas azafata o lo eres?"
+      caminos={[
+        { id: 'busco', titulo: 'Busco azafata', Icon: Search, color: C, indice: [{ id: 'pedir', label: 'Qué decir al pedirla' }], contenido: <>
+          <H2 id="pedir">Qué decir al pedirla</H2>
+          <P>Horario real, idioma y tarea. «Dos personas, de nueve a siete, una con inglés para enseñar el producto» se contesta en cinco minutos. «Azafatas para feria» necesita seis correos.</P>
+          <P>Pregunta si el uniforme y la comida van dentro. Y di cuánto rato van a estar de pie: a las seis de la tarde se nota en la sonrisa.</P>
+          <Invitacion color={C} titulo="Di el día y el pabellón" texto="Te contestan las que están libres, con su precio." boton="Ver azafatas en Madrid" href="/contratar-staff/madrid" />
+        </> },
+        { id: 'soy', titulo: 'Soy azafata', Icon: IdCard, color: '#9D174D', indice: [{ id: 'ferias', label: 'Trabajar en ferias' }], contenido: <>
+          <H2 id="ferias">Trabajar en ferias</H2>
+          <P>Las empresas buscan a la gente de FITUR en noviembre, no en enero. Ten la ficha lista antes, con una foto de busto, los idiomas con su nivel y las ferias en las que has estado.</P>
+          <P>Si hablas un idioma poco común, ponlo el primero. Es lo que te van a buscar.</P>
+          <Invitacion color="#9D174D" titulo="Que te encuentren para la próxima feria" texto="Un perfil con tus idiomas, tu tarifa y tus fechas." boton="Crear mi perfil de azafata" href="/auth?mode=register&role=staff" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta una azafata en Madrid?', a: respuestaOficio('azafatas', 'Madrid') },
+        { q: '¿Cuánto cuesta una campaña de street marketing en Madrid?', a: `Solo el equipo: cuatro personas, cuatro horas al día durante tres días, son 48 horas y salen por ${rangoPersonal(48)} con las tarifas de XPEAK. Aparte van el material, la ropa, el permiso si montas algo en la calle y una persona que coordine.` },
+        { q: '¿Con cuánto tiempo hay que pedirla?', a: 'Para un acto suelto, dos o tres semanas. Para FITUR o para una feria grande, dos meses, y más si necesitas un idioma poco habitual.' },
+        { q: '¿Es mejor una agencia o contratar directamente?', a: 'La agencia te cambia a la persona si se pone mala y lleva los contratos. Yendo directamente eliges tú a quién va y sale por menos. Con un stand de una o dos personas, directamente suele bastar.' },
+        { q: '¿Cuántas azafatas hacen falta para un stand?', a: 'Una para un stand pequeño y dos si hay mucho paso, para que puedan comer por turnos. Un stand con una sola persona está vacío media hora al mediodía, que es cuando más gente pasea.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/precio-azafatas-eventos-espana">los precios en toda España</A> o mira <A href="/blog/personal-de-imagen-ferias-y-congresos">qué hace el personal de imagen en una feria</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta</H2>
+      <PreciosOficio oficio="azafatas" ciudad="Madrid" grande />
+      <P>Con agencia sube, porque dentro van la nómina, el seguro y su margen. Para hacerte una idea, <S>una azafata para un acto corto le ha costado a la administración {AZAFATA_ACTO.rango}</S>:</P>
+      <PreciosDj grande filas={[{ que: 'Una azafata, un acto, con agencia e IVA', precio: AZAFATA_ACTO.rango }]} fuentes={['azafataActo']} />
+      <H2 id="feria">Un stand en IFEMA</H2>
+      <Cifra n={AZAFATA_ACTO.arco} color={C}>Lo que pagó el Instituto de Cultura de Barcelona por la azafata de su stand en ARCO 2026, en Madrid. <A href={AZAFATA_ACTO.urlArco}>El contrato es público</A> y lleva el IVA.</Cifra>
+      <P>En una feria pagas jornadas largas y varios días seguidos. Pregunta por el precio de la feria entera, no el de un día: casi todo el mundo lo ajusta.</P>
+      <Lista color={C} filas={[
+        { que: 'El día de antes', como: 'Que pase por el stand cuando estéis montando. Media hora con el producto en la mano vale más que un PDF.' },
+        { que: 'El pase', como: 'Pídelo a su nombre con tiempo. Sin acreditación se queda en la puerta y tú estás dentro solo.' },
+        { que: 'Los contactos', como: 'Acordad cómo se apuntan: escáner, tarjetas o una hoja. Decide antes a quién hay que llamar al momento y a quién escribir el lunes.' },
+      ]} />
+      <FotoGrande foto={foto('azmad-3', 'Unas manos ordenan las acreditaciones con sus cintas sobre una mesa', '50% 55%')} pie="Por orden alfabético y con la cinta recogida. Se tarda una hora y evita media de cola." />
+      <H2 id="calle">Una campaña de street marketing</H2>
+      <PreciosDj grande
+        filas={[
+          { que: 'Dos personas, una tarde de 4 horas', precio: rangoPersonal(8) },
+          { que: 'Cuatro personas, una tarde', precio: rangoPersonal(16) },
+          { que: 'Cuatro personas, tres tardes', precio: rangoPersonal(48) },
+        ]}
+        fuentes={['personal']}
+      />
+      <P>Es el coste del equipo. Suma la ropa, lo que se reparte y a alguien que esté pendiente. Si vas a poner una mesa, una carpa o cualquier cosa en la acera, pide permiso al ayuntamiento con semanas de margen.</P>
+      <P>Una pareja en la puerta correcta funciona mejor que ocho personas repartidas. Salida del Metro, hora de comer y un motivo para pararse.</P>
+      <H2 id="fechas">Fechas de 2027 que llenan Madrid</H2>
+      <Lista color={C} filas={[
+        { que: '20-24 enero', como: 'FITUR, en IFEMA. Todo el mundo pide idiomas los mismos cinco días.' },
+        { que: 'Primavera', como: 'ARCOmadrid, Salón Gourmets y MOTORTEC, entre otras. Mira la fecha en la web de cada feria antes de reservar.' },
+        { que: '10-12 septiembre', como: 'Gran Premio de España de Fórmula 1 en MADRING, al lado de IFEMA. Hoteles y personal, con meses de antelación.' },
+        { que: 'Otoño', como: 'Fruit Attraction y los congresos médicos, que piden mucho inglés.' },
+      ]} />
+      <P>El calendario es el que <A href={IFEMA_2027}>publicó IFEMA el 23 de diciembre de 2026</A>.</P>
+    </GuiaRevista>
   );
 }

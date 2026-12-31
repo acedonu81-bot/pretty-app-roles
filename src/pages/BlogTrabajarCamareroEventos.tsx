@@ -1,138 +1,83 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Briefcase, Users } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import LaBandeja from '@/components/blog-guia/LaBandeja';
+import PreciosDj from '@/components/PreciosDj';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
+import { STAFF } from '@/data/preciosDjFuentes';
+import { MINIMO_JORNADA, rangoPersonal } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo trabajar de camarero en eventos en España: guía completa 2027', description: 'Guía para trabajar de camarero en bodas, comuniones y eventos en España. Requisitos, cuánto cobras, cómo buscar trabajo y plataformas donde encontrar bolos.', datePublished: '2026-06-02', dateModified: '2026-09-04', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/como-trabajar-de-camarero-eventos' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos por día?', acceptedAnswer: { '@type': 'Answer', text: 'Un camarero de eventos cobra entre 80€ y 180€ por jornada (8-10h), dependiendo de la experiencia, ciudad y tipo de evento. En Madrid y Barcelona los precios son más altos. Una boda de 150 personas puede pagarte 100-150€. Si trabajas 10-15 fines de semana al mes en temporada alta puedes superar los 1.500€ mensuales.' } },
-  { '@type': 'Question', name: '¿Qué documentación necesito para trabajar de camarero en eventos?', acceptedAnswer: { '@type': 'Answer', text: 'Si trabajas por cuenta ajena (contratado por empresa de catering): solo necesitas DNI/NIE y número de la seguridad social. Si trabajas por tu cuenta (autónomo): necesitas darte de alta en Hacienda (modelo 036) y en la Seguridad Social. Muchos camareros de eventos trabajan para agencias que les contratan evento a evento con contrato temporal.' } },
-  { '@type': 'Question', name: '¿Necesito experiencia previa para trabajar en eventos?', acceptedAnswer: { '@type': 'Answer', text: 'No es imprescindible, pero ayuda. Para bodas y eventos de alto standing, las empresas de catering prefieren camareros con experiencia en servicio de mesa, protocolo y bandeja. Si no tienes experiencia, empieza por eventos más informales (barbacoas, cócteles de empresa) y sube progresivamente. Un curso de barismo o servicio puede abrirte puertas rápido.' } },
-  { '@type': 'Question', name: '¿Cuál es la diferencia entre camarero de restaurante y camarero de eventos?', acceptedAnswer: { '@type': 'Answer', text: 'El camarero de eventos trabaja por jornadas sueltas (no tiene horario fijo), cobra más por hora que en restaurante, trabaja principalmente fines de semana en temporada de bodas y comuniones (mayo-octubre) y necesita adaptarse rápido a cada equipo y protocolo de servicio. Es más intenso pero más flexible y mejor pagado por hora.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Camarero eventos trabajo', item: 'https://xpeak.es/blog/como-trabajar-de-camarero-eventos' }] };
+const ESTATUTO = 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430';
+const ALIMENTOS = 'https://www.boe.es/buscar/doc.php?id=BOE-A-2010-2696';
 
-const PASOS = [
-  { paso: 'Documéntate correctamente', desc: 'DNI/NIE actualizado, número de seguridad social. Si quieres trabajar como autónomo: alta en Hacienda (modelo 036) y en RETA. Muchos camareros empiezan con contratos temporales de empresas de catering, sin ser autónomos.' },
-  { paso: 'Consigue tu primera experiencia', desc: 'Eventos informales, cócteles de empresa, fiestas privadas. Apúntate a agencias de staffing de hostelería en tu ciudad. Acepta los primeros trabajos aunque paguen poco: las referencias lo valen todo en este sector.' },
-  { paso: 'Aprende el protocolo básico de bodas', desc: 'Servicio de mesa, bandeja, descorche de vino, atención a los novios y mesa presidencial. Las bodas son los eventos mejor pagados y los que más trabajo generan en temporada. Conocer el protocolo te hace más contratado.' },
-  { paso: 'Crea tu perfil en plataformas de eventos', desc: 'XPEAK conecta a camareros de eventos con organizadores que buscan personal puntual para bodas, comuniones y eventos corporativos. Tu perfil incluye experiencia, disponibilidad y zona de trabajo.' },
-  { paso: 'Trabaja tu disponibilidad y puntualidad', desc: 'En eventos, la puntualidad es crítica. Llegar tarde a una boda puede arruinar una relación laboral completa. Los organizadores repiten con los camareros que son fiables: la continuidad es tu mejor activo.' },
-  { paso: 'Especialízate para cobrar más', desc: 'Barista, coctelero, sumiller básico, maitre... cada especialización te permite cobrar un 20-40% más. Un camarero que sabe maridaje y habla inglés es mucho más difícil de encontrar y puede pedir más.' },
-];
+const path = '/blog/como-trabajar-de-camarero-eventos';
+const C = '#9F1239';
 
 export default function BlogTrabajarCamareroEventos() {
   return (
-    <>
-      <Helmet>
-        <title>Cómo trabajar de camarero en eventos en España 2027 | XPEAK</title>
-        <meta name="description" content="Guía completa para trabajar de camarero en bodas, comuniones y eventos en España. Requisitos, cuánto cobras, cómo buscar trabajo y plataformas donde registrarte." />
-        <link rel="canonical" href="https://xpeak.es/blog/como-trabajar-de-camarero-eventos" />
-        <meta property="og:title" content="Cómo trabajar de camarero en eventos en España 2027 | XPEAK" />
-        <meta property="og:description" content="Guía práctica para camareros de eventos. Requisitos, cuánto cobrar y cómo encontrar trabajo en bodas y comuniones." />
-        <meta property="og:url" content="https://xpeak.es/blog/como-trabajar-de-camarero-eventos" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('camarero-1', 'Una mano sirve champán en una copa que sujeta otra persona')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Para Camareros · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo trabajar de camarero en eventos en España: guía completa 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El camarero de eventos es uno de los perfiles más demandados en temporada de bodas. Puedes ganar entre 80€ y 180€ por jornada, sin horario fijo, eligiendo los fines de semana que trabajas. Esta guía te explica cómo empezar y cómo maximizar tus ingresos.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>4 septiembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Cuánto cobra un camarero de eventos</h2>
-              <div className="space-y-2">
-                {[
-                  { perfil: 'Camarero sin experiencia (primer año)', tarifa: '70-90€ / jornada' },
-                  { perfil: 'Camarero con 1-3 años en eventos', tarifa: '90-130€ / jornada' },
-                  { perfil: 'Camarero senior / protocolo de bodas', tarifa: '120-160€ / jornada' },
-                  { perfil: 'Jefe de sala / maitre de evento', tarifa: '150-220€ / jornada' },
-                  { perfil: 'Barista o coctelero especializado', tarifa: '130-200€ / jornada' },
-                ].map((row, i) => (
-                  <div key={row.perfil} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.perfil}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#2563EB' }}>{row.tarifa}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Tarifas orientativas para España. En Madrid y Barcelona un 20-30% más. Jornada = 8-10 horas.</p>
-            </section>
-            <FotoGrande foto={foto('hosteleria-1', 'Platos en fila en el pase de una cocina')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Cómo empezar: 6 pasos</h2>
-              <div className="space-y-4">
-                {PASOS.map((p, i) => (
-                  <div key={p.paso} className="flex gap-4 p-5 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.05)' }}>
-                    <span className="text-xl font-black shrink-0 w-6 text-center leading-none mt-0.5" style={{ color: 'rgba(37,99,235,0.35)' }}>{i + 1}</span>
-                    <div>
-                      <p className="text-sm font-black mb-1.5">{p.paso}</p>
-                      <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{p.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
-                  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', cat: 'Staff', title: 'Cuánto cobra un camarero de eventos 2027' },
-                  { href: '/blog/trabajo-de-dj-en-espana', cat: 'Para DJs', title: 'Cómo conseguir bolos como DJ 2027' },
-                  { href: '/blog/cuantos-camareros-necesito-para-mi-boda', cat: 'Bodas', title: 'Cuántos camareros necesito para mi boda' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(37,99,235,0.1)', color: '#2563EB', border: '1px solid rgba(37,99,235,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(37,99,235,0.04)', border: '1px solid rgba(37,99,235,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Trabajas de camarero en eventos?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Crea tu perfil en XPEAK. Organizadores de bodas y comuniones en tu zona ven tu disponibilidad y te contratan directamente. Sin intermediarios.</p>
-              <a href="/auth?role=staff&mode=register" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#2563EB,#B8941E)', color: '#000' }}>Crear mi perfil de camarero →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/como-trabajar-de-camarero-eventos' tag='Camareros' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Trabajar de camarero de eventos: requisitos y sueldo 2027" h1="Cómo trabajar de camarero en bodas y eventos"
+      metaDesc="Qué te piden para trabajar de camarero en bodas y eventos, cuánto se cobra en 2027, qué llevar el primer día y cómo conseguir más fines de semana."
+      entradilla="Qué te piden, qué se cobra y qué pasa el primer día. Empieza por lo que más asusta: la bandeja."
+      publicada="2026-06-02" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="Camareros"
+      migas={[{ nombre: 'Camareros', href: '/contratar-camareros' }, { nombre: 'Trabajar en eventos' }]}
+      foto={foto('camtra-1', 'Una camarera ofrece una bandeja llena de copas de cava', '45% 40%')} color={C}
+      pieza={<LaBandeja articulo={path} />}
+      indice={[{ id: 'pieza', label: 'La prueba de la bandeja' }, { id: 'requisitos', label: 'Qué te piden' }, { id: 'sueldo', label: 'Cuánto se cobra' }, { id: 'primer', label: 'Tu primer día' }, { id: 'papeles', label: 'Los papeles' }]}
+      pregunta="¿Buscas trabajo o buscas camareros?"
+      caminos={[
+        { id: 'busco', titulo: 'Busco trabajo', Icon: Briefcase, color: C, indice: [{ id: 'mas', label: 'Que te vuelvan a llamar' }], contenido: <>
+          <H2 id="mas">Que te vuelvan a llamar</H2>
+          <P>El jefe de sala se queda con tres nombres cada noche: el que llegó antes, el que no se escondió al recoger y el que avisó con tiempo cuando no podía ir. Con eso trabajas todos los fines de semana de mayo a octubre.</P>
+          <P>Apunta los sitios donde has estado y cuánta gente había. «Boda de 180 en una finca, servicio en mesa» dice más que «tengo experiencia».</P>
+          <Invitacion color={C} titulo="Pon tu tarifa y tus días libres" texto="Te ven quienes montan bodas y fiestas en tu zona." boton="Crear mi perfil de camarero" href="/auth?mode=register&role=staff" />
+        </> },
+        { id: 'contrato', titulo: 'Busco camareros', Icon: Users, color: '#1E40AF', indice: [{ id: 'cuantos', label: 'Cuántos necesitas' }], contenido: <>
+          <H2 id="cuantos">Cuántos necesitas</H2>
+          <P>Depende de cómo se sirva. En un cóctel de pie hacen falta menos que en una cena sentada con tres platos. Di cuántos invitados son, si hay barra y quién recoge al final, y te saldrá un número razonable.</P>
+          <P>Tienes la cuenta hecha en <A href="/blog/cuanto-cobra-un-camarero-de-eventos">cuánto cobra un camarero de eventos</A>.</P>
+          <Invitacion color="#1E40AF" titulo="Di el día y los invitados" texto="Te contestan los que están libres." boton="Ver camareros" href="/contratar-camareros" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Hace falta experiencia para ser camarero de eventos?', a: 'Para el primer día, no. Muchos caterings cogen gente nueva en primavera para pasar bandejas, montar mesas y recoger. Para servir en mesa sí suelen pedirla.' },
+        { q: '¿Cuánto se cobra por una boda?', a: `Quienes publican su tarifa en XPEAK cobran ${STAFF.rango.replace('-', ' a ')} la hora. Una boda de 8 horas sale por ${rangoPersonal(8)}. Contratado, nunca por debajo de ${MINIMO_JORNADA.a2027} la jornada completa en 2027.` },
+        { q: '¿Hace falta el carné de manipulador de alimentos?', a: 'El carné oficial ya no existe. La formación sí hace falta, y es la empresa quien tiene que asegurarse de que la tienes. Un curso corto con su certificado te ahorra explicaciones.' },
+        { q: '¿Se puede trabajar con 16 o 17 años?', a: 'Con permiso de los padres y sin horario de noche. El Estatuto de los Trabajadores prohíbe a los menores de 18 trabajar entre las diez de la noche y las seis, así que casi todas las bodas quedan fuera.' },
+        { q: '¿Qué ropa hay que llevar?', a: 'Pregunta siempre. Lo habitual es pantalón negro, camisa blanca o negra sin logos y zapato negro cerrado con suela que no resbale. El delantal suele ponerlo el catering.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/cuanto-cobra-un-camarero-de-eventos">cuánto cobra un camarero de eventos</A> o mira <A href="/blog/como-trabajar-de-azafata-de-eventos">cómo trabajar de azafata</A>.</>}
+    >
+      <H2 id="requisitos">Qué te piden</H2>
+      <P>Menos de lo que parece. Tener 18 años si se acaba de noche, aguantar ocho horas de pie y poder llegar a una finca donde no para ningún autobús. <S>El coche te abre más puertas que el currículum.</S></P>
+      <Lista color={C} filas={[
+        { que: 'Bandeja', como: 'Se aprende en casa con vasos de agua. Va sobre la palma abierta y pegada al hombro, y se descarga siempre de lados opuestos.' },
+        { que: 'Alimentos', como: <>El carné oficial se eliminó <A href={ALIMENTOS}>en 2010</A>. Lo que se pide es formación, y te la tiene que garantizar la empresa.</> },
+        { que: 'Idiomas', como: 'En la costa y en Madrid, el inglés se paga. Con decir los platos y las alergias tienes mucho ganado.' },
+      ]} />
+      <H2 id="sueldo">Cuánto se cobra</H2>
+      <PreciosDj grande
+        filas={[
+          { que: 'Por hora', precio: STAFF.rango },
+          { que: 'Una boda, 8 horas', precio: rangoPersonal(8) },
+          { que: 'Un cóctel, 4 horas', precio: rangoPersonal(4) },
+          { que: 'Mínimo legal en 2027, jornada completa', precio: MINIMO_JORNADA.a2027 },
+        ]}
+        fuentes={['staff', 'minimo']}
+      />
+      <P>Pregunta desde qué hora cuentan. Hay sitios que pagan desde que llegas a montar y otros desde que entra el primer invitado, y en medio van dos horas.</P>
+      <FotoGrande foto={foto('camtra-3', 'Un camarero sirve cava con guante blanco sobre una bandeja', '50% 45%')} pie="El cava se sirve despacio y en dos veces. Con prisas, la mitad se queda en el mantel." />
+      <H2 id="primer">Tu primer día</H2>
+      <Lista color={C} filas={[
+        { que: 'Al llegar', como: 'Pregunta quién manda en sala y quédate con su cara. Es la única persona a la que tienes que hacer caso.' },
+        { que: 'Montaje', como: 'Mesas, sillas, copas repasadas con un paño. Aquí se ve quién sabe y quién mira.' },
+        { que: 'Cóctel', como: 'Empieza por el fondo, que es donde nunca llega nada. Y aprende qué lleva cada bocado: te lo van a preguntar por las alergias.' },
+        { que: 'Cena', como: 'Todos los platos de una mesa salen a la vez. Si vas solo a una mesa de diez, algo ha fallado: pide ayuda.' },
+        { que: 'Recogida', como: 'Son las tres y quedan doscientas copas. El que se queda sin que se lo pidan es el que repite.' },
+      ]} />
+      <Cifra n="2 h" color={C}>Lo que suele pasar entre que llegas y que entra el primer invitado. Come algo antes de salir de casa: hasta que no acabe la cena no vas a parar.</Cifra>
+      <H2 id="papeles">Los papeles</H2>
+      <P>Si el catering te dice cuándo, dónde y cómo, eres su empleado, aunque sea una noche. El contrato y el alta en la Seguridad Social van antes de empezar, no el lunes siguiente. Si te haces daño con una bandeja, esa es la diferencia entre estar de baja y estar en casa sin cobrar.</P>
+      <P>Los menores de 18 años no pueden hacer horas extra ni trabajar de noche: está en <A href={ESTATUTO}>el artículo 6 del Estatuto de los Trabajadores</A>.</P>
+    </GuiaRevista>
   );
 }

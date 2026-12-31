@@ -1,151 +1,70 @@
-import { Helmet } from 'react-helmet-async';
-import CtaProfesional from '@/components/CtaProfesional';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { ClipboardList, Truck } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import BuscaLaHora from '@/components/blog-guia/BuscaLaHora';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
 
-const article = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Cómo gestionar varios proveedores en un mismo evento sin perder el control (2027)',
-  description: 'Coordinar DJ, catering, fotógrafo y staff a la vez sin liarte con mensajes cruzados y hojas de cálculo. Sistema práctico para organizadores.',
-  datePublished: '2026-07-16',
-  dateModified: '2026-10-26',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
-  image: 'https://xpeak.es/og-image.jpg',
-  url: 'https://xpeak.es/blog/gestionar-varios-proveedores-evento',
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Cuántos proveedores suele tener un evento mediano?', acceptedAnswer: { '@type': 'Answer', text: 'Una boda de 100 invitados suele tener entre 6 y 10 proveedores: catering, DJ o música, fotógrafo, maquillaje, flores, espacio, transporte y a veces animación o photo booth. Un evento de empresa mediano suele tener entre 4 y 6.' } },
-    { '@type': 'Question', name: '¿Cómo evitar mensajes duplicados o perdidos entre proveedores?', acceptedAnswer: { '@type': 'Answer', text: 'Centralizando toda la comunicación en un único canal por proveedor (no mezclar WhatsApp personal, email y llamadas para el mismo servicio) y teniendo un documento único con el estado de cada contratación: presupuesto pedido, confirmado, contrato firmado, pagado.' } },
-    { '@type': 'Question', name: '¿Merece la pena usar una hoja de cálculo para controlar proveedores?', acceptedAnswer: { '@type': 'Answer', text: 'Es mejor que nada, pero tiene límites: no avisa de plazos, no centraliza contratos y se desactualiza si varias personas la editan. Una herramienta donde presupuesto, contrato y mensajería viven en el mismo sitio evita ese desajuste.' } },
-    { '@type': 'Question', name: '¿Cómo controlar el presupuesto total cuando hay muchos proveedores?', acceptedAnswer: { '@type': 'Answer', text: 'Fijando un techo de gasto por partida desde el principio (ver reparto habitual: catering 35-40%, espacio 20-25%, entretenimiento 10-15%, staff 10%) y revisando el acumulado cada vez que confirmas un nuevo proveedor, no solo al final.' } },
-  ],
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Gestionar varios proveedores de un evento', item: 'https://xpeak.es/blog/gestionar-varios-proveedores-evento' },
-  ],
-};
+const path = '/blog/gestionar-varios-proveedores-evento';
+const C = '#3730A3';
 
 export default function BlogGestionarVariosProveedoresEvento() {
   return (
-    <>
-      <Helmet>
-        <title>Cómo gestionar varios proveedores en un evento sin perder el control (2027) | XPEAK</title>
-        <meta name="description" content="Coordinar DJ, catering, fotógrafo y staff a la vez sin liarte con mensajes cruzados y hojas de cálculo sueltas." />
-        <link rel="canonical" href="https://xpeak.es/blog/gestionar-varios-proveedores-evento" />
-        <meta property="og:title" content="Cómo gestionar varios proveedores de un evento | XPEAK Blog" />
-        <meta property="og:description" content="Sistema práctico para coordinar varios proveedores de un mismo evento sin perder el control." />
-        <meta property="og:url" content="https://xpeak.es/blog/gestionar-varios-proveedores-evento" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('software-2', 'Varias personas toman notas en una reunión')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#0D9488' }}>Organizadores · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo gestionar varios proveedores en un mismo evento sin perder el control</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
-              Cuantos más proveedores tiene un evento, más fácil es que algo se descoordine: un mensaje sin responder, un pago que no se sabe si se hizo, un horario que cambió y nadie avisó. Así se evita.
-            </p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">El problema real: no es el número de proveedores, es la dispersión</h2>
-              <p className="text-base leading-relaxed mb-3" style={{ color: '#222' }}>
-                Gestionar 8 proveedores no es difícil en sí mismo. Lo que genera errores es tenerlos repartidos entre WhatsApp, email, notas del móvil y una hoja de cálculo que no siempre está actualizada. Cuando la información vive en cuatro sitios distintos, algo se pierde tarde o temprano.
-              </p>
-            </section>
-            <FotoGrande foto={foto('software-1', 'Una persona toma notas a mano')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Un sistema simple: estado por proveedor</h2>
-              <p className="text-base leading-relaxed mb-4" style={{ color: '#222' }}>
-                Para cada proveedor, en todo momento debes saber en qué fase está:
-              </p>
-              <div className="space-y-2">
-                {[
-                  'Presupuesto solicitado',
-                  'Presupuesto recibido y comparado',
-                  'Proveedor elegido y contactado',
-                  'Contrato enviado',
-                  'Contrato firmado y señal pagada',
-                  'Confirmado para el día del evento',
-                ].map((estado, i) => (
-                  <div key={estado} className="flex items-center gap-3 p-3 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <span className="text-xs font-black w-5 shrink-0" style={{ color: '#0D9488' }}>{i + 1}</span>
-                    <p className="text-xs font-medium" style={{ color: '#222' }}>{estado}</p>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>
-                Con este estado claro por proveedor, en cualquier momento sabes qué falta por cerrar sin tener que revisar conversaciones antiguas.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Un solo lugar, no cuatro</h2>
-              <p className="text-base leading-relaxed" style={{ color: '#222' }}>
-                La mejora más grande no es un truco de productividad, es reducir el número de sitios donde vive la información. Si el presupuesto, la mensajería y el contrato de cada proveedor están en la misma plataforma, no hace falta cruzar datos entre aplicaciones distintas, y es mucho más difícil que algo se pierda.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map((f) => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <p className="text-sm font-black mb-2">{f.name}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(13,148,136,0.04)', border: '1px solid rgba(13,148,136,0.12)' }}>
-              <p className="text-sm font-black mb-2">Añade varios proveedores a un mismo evento y compáralos juntos</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>
-                Con el carrito "Mi evento" de XPEAK contactas a todos tus proveedores con un único mensaje, sin perder el hilo.
-              </p>
-              <a href="/organizar-eventos" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#0D9488,#B8941E)', color: '#000' }}>
-                Ver panel de organización →
-              </a>
-            </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <BlogRelatedPosts currentSlug='/blog/gestionar-varios-proveedores-evento' tag='Eventos' />
-        <CtaProfesional slug="" origen="blog" />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Gestión de proveedores para eventos: horarios, pagos y contratos" h1="Cómo gestionar varios proveedores en un evento"
+      metaDesc="Cómo coordinar al catering, el sonido, el fotógrafo y el DJ de un evento: una hoja con las horas, los pagos por fechas y qué hacer si uno falla."
+      entradilla="Cinco proveedores, cinco conversaciones y una pregunta sencilla. Búscala y verás por qué hace falta una hoja."
+      publicada="2026-07-16" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="Eventos"
+      migas={[{ nombre: 'Organizar', href: '/blog/como-organizar-evento-corporativo' }, { nombre: 'Varios proveedores' }]}
+      foto={foto('provs-1', 'Una tablilla con la lista del día de la boda junto a un portátil', '40% 50%')} color={C}
+      pieza={<BuscaLaHora articulo={path} />}
+      indice={[{ id: 'pieza', label: '¿A qué hora llega?' }, { id: 'hoja', label: 'La hoja del día' }, { id: 'orden', label: 'Quién monta primero' }, { id: 'pagos', label: 'Los pagos' }, { id: 'falla', label: 'Si uno falla' }]}
+      pregunta="¿Los coordinas o eres uno de ellos?"
+      caminos={[
+        { id: 'coordino', titulo: 'Los coordino yo', Icon: ClipboardList, color: C, indice: [{ id: 'delega', label: 'Dale la hoja a otro' }], contenido: <>
+          <H2 id="delega">Dale la hoja a otro</H2>
+          <P>El día del evento no puedes ser tú. Busca a alguien que no salga en las fotos, dale la hoja y tu móvil si hace falta, y avisa a todos de que las preguntas van para esa persona.</P>
+          <P>Si aún te faltan proveedores, junta los que puedas en el mismo sitio: menos conversaciones, menos horas perdidas.</P>
+          <Invitacion color={C} titulo="Pide varios a la vez" texto="Di la fecha y qué necesitas. Cada uno te contesta con su precio." boton="Pedir presupuestos" href="/pedir" />
+        </> },
+        { id: 'soy', titulo: 'Soy proveedor', Icon: Truck, color: '#9A3412', indice: [{ id: 'facil', label: 'Ponlo fácil' }], contenido: <>
+          <H2 id="facil">Ponlo fácil</H2>
+          <P>Manda un solo mensaje con todo: hora de llegada, lo que tardas en montar, cuántos enchufes necesitas, dónde aparcas y el teléfono del que va ese día. Quien organiza lo copia y ya está.</P>
+          <P>Confirma tres días antes sin que te lo pidan. Es un minuto y te recomiendan por eso.</P>
+          <Invitacion color="#9A3412" titulo="Que te encuentren con todo claro" texto="Un perfil con lo que haces, tu tarifa y tu zona." boton="Crear mi perfil" href="/auth?mode=register" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cómo se coordinan varios proveedores?', a: 'Con una hoja con la hora, el nombre y el teléfono de cada uno, igual para todos, y una persona al mando el día del evento. Las conversaciones pueden ir por donde quieras. Las decisiones, solo en la hoja.' },
+        { q: '¿Cuántos proveedores tiene un evento?', a: 'Una fiesta en casa, dos o tres: comida, música y quizá fotos. Una boda llega fácil a diez, contando sitio, flores, peluquería y autobús.' },
+        { q: '¿Cuánto se paga de señal?', a: 'No hay una cifra fija. Lo importante es que esté escrito cuánto es, para qué fecha y qué pasa con ese dinero si tú o el proveedor canceláis.' },
+        { q: '¿Qué hago si un proveedor cancela?', a: 'Pídele que te proponga a alguien, y busca tú a la vez. Si pagaste una señal y cancela él, te la tiene que devolver. Mira en el contrato si además te corresponde algo.' },
+        { q: '¿Con qué programa se gestionan los proveedores?', a: 'Con una hoja de cálculo compartida basta para casi todo. Si organizas muchos eventos al año, compensa un programa que avise de los pagos y guarde los contratos.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/contrato-proveedores-eventos">qué debe llevar cada contrato</A> o mira <A href="/blog/comparar-presupuestos-proveedores-eventos">cómo comparar presupuestos</A> y <A href="/blog/software-para-organizar-eventos">los programas para organizar eventos</A>.</>}
+    >
+      <H2 id="hoja">La hoja del día</H2>
+      <P>Seis columnas y ni una más. Se manda el miércoles a todos, y cuando algo cambia se cambia ahí y se vuelve a mandar con la fecha arriba.</P>
+      <Lista color={C} filas={[
+        { que: 'Hora', como: 'La de llegada, no la de empezar. Son distintas y es donde más se falla.' },
+        { que: 'Quién', como: 'El nombre de la persona que va, no el de la empresa.' },
+        { que: 'Teléfono', como: 'El móvil de esa persona. El de la oficina, un sábado, no lo coge nadie.' },
+        { que: 'Por dónde', como: 'Puerta, muelle o ascensor, y dónde se aparca después.' },
+        { que: 'Qué necesita', como: 'Enchufes, una mesa, agua, una toma cerca del escenario.' },
+        { que: 'Falta por pagar', como: 'Cuánto y cómo. Así nadie te lo pregunta en mitad de la cena.' },
+      ]} />
+      <H2 id="orden">Quién monta primero</H2>
+      <P><S>Primero lo que pesa, luego lo que suena y al final lo que se rompe.</S> Carpa y mesas. Después sonido y luces, que necesitan ver la sala vacía. Flores y vajilla cuando ya nadie pasa con una escalera.</P>
+      <Cifra n="30 min" color={C}>Lo que conviene dejar libre entre uno y otro. Si la carpa se retrasa, el retraso se queda ahí y no llega a la cena.</Cifra>
+      <P>Pon la prueba de sonido antes de que lleguen los invitados y antes de que el catering empiece a colocar copas. Y pregunta quién come y a qué hora: fotógrafo, DJ y camareros están allí diez horas.</P>
+      <FotoGrande foto={foto('provs-3', 'Una libreta con listas para organizar una boda, bolígrafos y hojas', '45% 50%')} pie="En papel también vale. Lo que no vale es tener tres." />
+      <H2 id="pagos">Los pagos</H2>
+      <P>Apunta todas las fechas de golpe el día que firmas: señal, segundo pago y resto. Júntalas en un calendario y verás si en junio te vencen cuatro a la vez. Todavía estás a tiempo de pedir que muevan alguna.</P>
+      <P>Guarda cada recibo con el nombre del proveedor. Y si alguien solo quiere efectivo y sin papel, piensa a quién vas a reclamar si no aparece.</P>
+      <H2 id="falla">Si uno falla</H2>
+      <Lista color={C} filas={[
+        { que: 'Un mes antes', como: 'Hay tiempo. Vuelve a los presupuestos que descartaste y llama al segundo.' },
+        { que: 'Tres días antes', como: 'Llama a todos y confirma en voz alta la hora y la dirección. Aquí se pillan casi todos los malentendidos.' },
+        { que: 'La misma tarde', como: 'Pregunta a los otros proveedores. El DJ conoce a un técnico y el fotógrafo conoce a otro fotógrafo: es el camino más corto.' },
+      ]} />
+    </GuiaRevista>
   );
 }

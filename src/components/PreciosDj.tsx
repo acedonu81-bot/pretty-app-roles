@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { BODA_TOTAL, COMUNION, CONSUEGRA, CONVENIO_DJ, DISCO_MOVIL, EN_VIVO, MAGO, MENU_EMPRESA, STAFF, TUREGANO } from '@/data/preciosDjFuentes';
 import { MAQUILLAJE, MINIMO_JORNADA, NOVIA, NOVIA_MADRID } from '@/data/preciosOficios';
 import { CACHES_HUMOR, HUMOR } from '@/data/cachesHumor';
+import { AZAFATA_ACTO, FOTO_NOCHE, REGISTRO_CATALUNA } from '@/data/contratosGuias';
+import { COMUNION_FOTO } from '@/data/preciosFotografo';
 import { MENUS_COMUNION } from '@/data/menusComunion';
 import { TARIFAS, TARIFAS_MADRID } from '@/data/tarifasDj';
 
@@ -31,6 +33,9 @@ const FUENTES = {
   humor: <>Humor: {CACHES_HUMOR.length} monólogos y actuaciones de humor que contrataron ayuntamientos y otras entidades públicas de Cataluña entre 2023 y 2026, <A href={HUMOR.url}>registro de contratos de la Generalitat</A>. Con IVA. La mitad central, sin contar teatro ni charlas.</>,
   humorMadrid: <>Madrid: <A href={HUMOR.urlMadrid}>contratos menores del Ayuntamiento</A>, con IVA.</>,
   menusComunion: <>Menús: lo que publican {MENUS_COMUNION.length} sitios en su folleto, con IVA, leído el 31 de diciembre de 2026: {MENUS_COMUNION.map((m, i) => <span key={m.id}>{i ? ', ' : ''}<A href={m.url}>{m.nombre}</A> ({m.anio})</span>)}.</>,
+  fotoNoche: <>Fotografía: {FOTO_NOCHE.length} encargos de una sola noche o un solo acto que pagaron universidades, ayuntamientos y centros de cultura de Cataluña entre 2023 y 2026, <A href={REGISTRO_CATALUNA}>registro de contratos de la Generalitat</A>. Con IVA. El primer precio es la mitad central.</>,
+  azafataActo: <>Una azafata para un acto: tres contratos públicos de Cataluña de 2026, con agencia e IVA: {AZAFATA_ACTO.casos.map((c, i) => <span key={c.url}>{i ? ', ' : ''}<A href={c.url}>{c.que}</A></span>)}.</>,
+  fotoComunion: <>Reportaje de comunión: lo habitual según <A href={COMUNION_FOTO.cronoshare.url}>Cronoshare</A>. Gasto medio en fotos: <A href={COMUNION_FOTO.bankinter.url}>Bankinter</A>.</>,
   mago: <>Mago: lo habitual según <A href={MAGO.url}>Cronoshare</A>, para cualquier evento.</>,
 };
 

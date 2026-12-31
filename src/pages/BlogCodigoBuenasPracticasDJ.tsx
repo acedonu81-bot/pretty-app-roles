@@ -1,210 +1,72 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Search } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import NoEntresEnRojo from '@/components/blog-guia/NoEntresEnRojo';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogAuthor from '@/components/BlogAuthor';
-import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
-import BlogShare from '@/components/BlogShare';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Código de buenas prácticas del DJ profesional (2027)', description: 'Las normas de conducta profesional que todo DJ de eventos debería seguir, basadas en el decálogo de AEDYP y estándares de asociaciones internacionales como USDJA.', datePublished: '2026-10-06', dateModified: '2026-10-25', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/codigo-buenas-practicas-dj' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Existe un código de buenas prácticas oficial para DJs en España?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. La Asociación Española de DJs y Productores (AEDYP) publica un Decálogo de Buenas Prácticas que cubre uso legal de música, derechos de autor, fiscalidad, respeto entre profesionales y condiciones de trabajo. No es de obligado cumplimiento fuera de sus asociados, pero es la referencia más citada del sector en España.' } },
-  { '@type': 'Question', name: '¿Es obligatorio estar asociado a AEDYP para ser DJ profesional?', acceptedAnswer: { '@type': 'Answer', text: 'No. Ejercer de DJ no requiere colegiación ni asociación obligatoria en España. AEDYP es una asociación voluntaria: sus normas son un estándar de referencia del sector, no una exigencia legal para trabajar.' } },
-  { '@type': 'Question', name: '¿Qué pasa si un DJ no cumple con las buenas prácticas del sector?', acceptedAnswer: { '@type': 'Answer', text: 'No hay sanción legal directa salvo que se incumplan obligaciones fiscales o de derechos de autor, que sí son exigibles por ley. Pero el incumplimiento de buenas prácticas básicas (puntualidad, trato al cliente, uso de equipo) afecta directamente a la reputación y a las reseñas del profesional.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Código de buenas prácticas del DJ', item: 'https://xpeak.es/blog/codigo-buenas-practicas-dj' }] };
+const AEDYP = 'https://aedyp.es/decalogo/';
+const RUIDO = 'https://www.boe.es/buscar/act.php?id=BOE-A-2006-4414';
 
-const REGLAS = [
-  {
-    titulo: 'Usa música con los derechos en regla',
-    fuente: 'AEDYP, Decálogo de Buenas Prácticas (puntos 1 y 2)',
-    detalle: 'El Decálogo de AEDYP establece que todo DJ que reproduzca una obra musical ajena, en privado o en público, debe haberla adquirido legalmente. Esto incluye entender qué derechos tienen las producciones propias y las ajenas, tanto en estudio como en directo.',
-  },
-  {
-    titulo: 'Usa software y equipo en regla',
-    fuente: 'AEDYP, Decálogo de Buenas Prácticas (punto 4)',
-    detalle: 'Software con licencia y equipo propio o alquilado, cuidado y devuelto en condiciones. Llegar a un evento con equipo pirata o mal mantenido no es solo un riesgo legal: es un riesgo de que la actuación falle a mitad de fiesta.',
-  },
-  {
-    titulo: 'Cumple con tus obligaciones fiscales',
-    fuente: 'AEDYP, Decálogo de Buenas Prácticas (puntos 6 y 7)',
-    detalle: 'AEDYP es explícita: "como trabajadores, debemos exigir la declaración legal del trabajo realizado y el pago oficial del mismo". Facturar en regla protege al DJ ante impagos y cancelaciones, y evita la economía sumergida que daña al sector entero.',
-  },
-  {
-    titulo: 'Sé puntual y llega con margen para montar',
-    fuente: 'USDJA (United States Disc Jockey Association) y códigos de conducta DJ-cliente',
-    detalle: 'Las asociaciones internacionales insisten en el montaje con antelación suficiente, nunca al límite. Llegar justo a la hora de inicio no deja margen de error: un atasco, un fallo técnico o un problema de acceso al local convierte un pequeño imprevisto en un evento arrancando tarde.',
-  },
-  {
-    titulo: 'Comunícate con el cliente antes, durante y después',
-    fuente: 'Códigos de conducta DJ-cliente (estándar en asociaciones de EE.UU. y Australia)',
-    detalle: 'Responder llamadas y mensajes en un plazo razonable, confirmar detalles del evento con antelación, y respetar la lista de peticiones y canciones prohibidas que haya acordado el cliente. No cambiar de DJ el día del evento sin avisar.',
-  },
-  {
-    titulo: 'Respeta a los demás profesionales del sector',
-    fuente: 'AEDYP, Decálogo de Buenas Prácticas (punto 5)',
-    detalle: '"El socio de AEDYP mantendrá una actitud cívica y de respeto absoluto hacia todos sus compañeros de profesión". Desprestigiar a otro DJ para conseguir un bolo, o hablar mal de la competencia delante del cliente, no es una buena práctica aceptada en ningún código del sector.',
-  },
-  {
-    titulo: 'Trabaja en condiciones físicas y mentales adecuadas',
-    fuente: 'AEDYP, Decálogo de Buenas Prácticas (puntos 8 y 9)',
-    detalle: 'El decálogo pide mantener condiciones de higiene y salubridad apropiadas, y "una actitud seria y profesional, que se realice siempre en unas condiciones mentales correctas". Un DJ no está en condiciones de trabajar si ha consumido alcohol o sustancias antes o durante el servicio.',
-  },
-  {
-    titulo: 'Fírmalo todo por escrito, nunca de palabra',
-    fuente: 'Estándar compartido entre AEDYP, USDJA y prácticamente toda asociación del sector',
-    detalle: 'Fecha, horario, equipo incluido, precio, señal y condiciones de cancelación, por escrito antes del evento. Es el punto en el que más coinciden todos los códigos consultados: la palabra no protege a nadie cuando algo sale mal.',
-  },
-  {
-    titulo: 'Mantente formado y actualizado',
-    fuente: 'AEDYP, Decálogo de Buenas Prácticas (punto 10) y estándares USDJA',
-    detalle: 'AEDYP pide a sus socios mantenerse al día de "las novedades tecnológicas para ofrecer servicios eficientes". USDJA, en sus estándares para miembros acreditados, exige participación demostrable en formación continua del sector.',
-  },
-];
+const path = '/blog/codigo-buenas-practicas-dj';
+const C = '#BE123C';
 
 export default function BlogCodigoBuenasPracticasDJ() {
   return (
-    <>
-      <Helmet>
-        <title>Código de buenas prácticas del DJ profesional 2027 | XPEAK</title>
-        <meta name="description" content="Las normas de conducta que todo DJ de eventos debería seguir: uso legal de música, fiscalidad, puntualidad y trato al cliente. Basado en el decálogo de AEDYP y estándares internacionales." />
-        <link rel="canonical" href="https://xpeak.es/blog/codigo-buenas-practicas-dj" />
-        <meta property="og:title" content="Código de buenas prácticas del DJ profesional | XPEAK Blog" />
-        <meta property="og:description" content="Normas de conducta profesional para DJs de eventos, basadas en fuentes reales del sector." />
-        <meta property="og:url" content="https://xpeak.es/blog/codigo-buenas-practicas-dj" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('dj-2', 'Unos auriculares bajo luz naranja')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Código de buenas prácticas del DJ profesional</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
-              No existe un colegio profesional obligatorio para DJs en España, pero sí hay un estándar de referencia:
-              el Decálogo de Buenas Prácticas de la{' '}
-              <a href="https://aedyp.es/decalogo/" target="_blank" rel="noopener noreferrer" style={{ color: '#8B6A00' }}>
-                Asociación Española de DJs y Productores (AEDYP)
-              </a>, complementado con los estándares de asociaciones internacionales como la{' '}
-              <a href="https://www.usdja.org/standards" target="_blank" rel="noopener noreferrer" style={{ color: '#8B6A00' }}>
-                United States Disc Jockey Association (USDJA)
-              </a>. Esta guía reúne las 9 normas en las que coinciden.
-            </p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>25 octubre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Qué es el código de buenas prácticas de un DJ?"
-              answer="Es el conjunto de normas de conducta profesional que rigen el trabajo de un DJ de eventos: uso legal de música y equipo, cumplimiento fiscal, puntualidad, trato al cliente, respeto entre profesionales y condiciones de trabajo adecuadas. En España, la referencia más citada es el Decálogo de Buenas Prácticas de AEDYP."
-            />
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Las 9 normas de un DJ profesional</h2>
-              <div className="space-y-3">
-                {REGLAS.map((r, i) => (
-                  <div key={r.titulo} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <div className="flex items-start gap-2 mb-1">
-                      <span style={{ color: '#8B6A00', fontWeight: 900, fontSize: '0.75rem', marginTop: 1 }}>{i + 1}.</span>
-                      <p className="text-xs font-bold">{r.titulo}</p>
-                    </div>
-                    <p className="text-xs pl-4 mb-1.5" style={{ color: '#3d3d4e' }}>{r.detalle}</p>
-                    <p className="text-[0.75rem] pl-4 font-bold uppercase tracking-wide" style={{ color: '#9a9a9a' }}>Fuente: {r.fuente}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <FotoGrande foto={foto('dj-1', 'Las manos de un DJ sobre la mesa de mezclas')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-3">Por qué importa esto si contratas un DJ</h2>
-              <p className="text-base leading-relaxed mb-3" style={{ color: '#222' }}>
-                Estas normas no son solo para el DJ: son la señal que distingue a un profesional serio de uno que
-                improvisa. Un DJ que factura en regla, llega con margen y pone todo por escrito antes del evento es,
-                en la práctica, el mismo que cumple el resto del decálogo. Si quieres saber qué debe llevar ese
-                acuerdo por escrito, revisa{' '}
-                <a href="/blog/contrato-dj-que-debe-incluir" style={{ color: '#8B6A00' }}>qué debe incluir un contrato de DJ</a>{' '}
-                y, si vas a cerrar el precio, conviene saber antes{' '}
-                <a href="/blog/cuanto-cobra-un-dj-en-espana" style={{ color: '#8B6A00' }}>cuánto cobra un DJ en España</a>.
-              </p>
-            </section>
-
-            <WarmUpAcademyBanner variante="tira" paraDJs origen="blog:codigo-buenas-practicas-dj" />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="mt-8 mb-8">
-              <h2 className="text-base font-black mb-3">Contratar DJ por ciudad</h2>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  { label: 'DJ Madrid', href: '/contratar-dj/madrid' },
-                  { label: 'DJ Barcelona', href: '/contratar-dj/barcelona' },
-                  { label: 'DJ Valencia', href: '/contratar-dj/valencia' },
-                  { label: 'DJ Sevilla', href: '/contratar-dj/sevilla' },
-                  { label: 'DJ Ibiza', href: '/contratar-dj/ibiza' },
-                  { label: 'DJ Málaga', href: '/contratar-dj/malaga' },
-                ].map(c => (
-                  <a key={c.href} href={c.href}
-                    className="px-3 py-1.5 rounded-lg text-xs font-bold transition-all hover:scale-105"
-                    style={{ background: 'rgba(212,175,55,0.08)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.2)' }}>
-                    {c.label}
-                  </a>
-                ))}
-              </div>
-            </section>
-
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/contrato-dj-que-debe-incluir', cat: 'DJ', title: 'Contrato para DJ: qué debe incluir 2027' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                  { href: '/blog/trabajo-de-dj-en-espana', cat: 'DJ', title: 'Cómo conseguir bolos como DJ' },
-                  { href: '/blog/dj-para-bodas-vs-discoteca', cat: 'DJ', title: 'DJ bodas vs discoteca: diferencias 2027' },
-                  { href: '/blog/10-errores-contratar-dj-boda', cat: 'Guía', title: '10 errores al contratar DJ para tu boda' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana#calculadora', cat: 'DJ', title: 'Calculadora de tarifa DJ' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">Contrata DJs verificados en XPEAK</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Perfiles con fotos, precio por hora y contrato digital opcional. El precio lo acuerdas y lo pagas directamente al DJ.</p>
-              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Buscar DJ en XPEAK →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/codigo-buenas-practicas-dj' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Código de buenas prácticas del DJ: diez normas para 2027" h1="Código de buenas prácticas del DJ"
+      metaDesc="Diez normas para trabajar bien como DJ: ganancia, música legal, facturas, respeto a los compañeros y el ruido que permite la ley. Con el decálogo de AEDYP."
+      entradilla="Diez normas que nadie te cuenta hasta que te dejan de llamar. La primera se oye."
+      publicada="2026-10-06" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="DJ"
+      migas={[{ nombre: 'DJs', href: '/contratar-dj' }, { nombre: 'Buenas prácticas' }]}
+      foto={foto('codigodj-1', 'Las manos de un DJ en los mandos, con luz rosa', '50% 45%')} color={C}
+      pieza={<NoEntresEnRojo articulo={path} />}
+      indice={[{ id: 'pieza', label: 'No entres en rojo' }, { id: 'normas', label: 'Las diez normas' }, { id: 'ruido', label: 'El ruido, en números' }, { id: 'decalogo', label: 'El decálogo de AEDYP' }, { id: 'mal', label: 'Lo que te cierra puertas' }]}
+      pregunta="¿Pinchas o contratas?"
+      caminos={[
+        { id: 'pincho', titulo: 'Soy DJ', Icon: Headphones, color: C, indice: [{ id: 'antes', label: 'Antes de salir de casa' }], contenido: <>
+          <H2 id="antes">Antes de salir de casa</H2>
+          <P>Dos pendrives iguales, los cascos, un cable de repuesto y el teléfono del encargado. Y la hora a la que empieza el siguiente DJ, que es la hora a la que acabas tú.</P>
+          <P>Si te surge algo y no puedes ir, avisa en cuanto lo sepas y propón a otro que pinche lo mismo. Se perdona una baja. No se perdona enterarse a las nueve.</P>
+          <Invitacion color={C} titulo="Que se vea cómo trabajas" texto="Un perfil con tus sesiones, tu tarifa y tus reseñas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+        { id: 'contrato', titulo: 'Contrato a un DJ', Icon: Search, color: '#1D4ED8', indice: [{ id: 'notar', label: 'En qué se nota' }], contenido: <>
+          <H2 id="notar">En qué se nota un buen DJ</H2>
+          <P>En lo que pregunta. Si quiere saber a qué hora puede montar, qué enchufes hay, quién lleva el sonido y qué música no quieres oír, vas bien. Si solo pregunta cuánto pagas, sigue buscando.</P>
+          <P>Dale tú también lo suyo: algo de cenar, agua y un sitio donde dejar las cosas.</P>
+          <Invitacion color="#1D4ED8" titulo="Di qué celebras y cuándo" texto="Te contestan los DJs que tienen la fecha libre." boton="Ver DJs" href="/contratar-dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Qué es el código de buenas prácticas del DJ?', a: 'Un acuerdo sobre cómo trabajar bien: música legal, cuidar el equipo que no es tuyo, respetar a los compañeros y cumplir con Hacienda. En España, la asociación AEDYP tiene publicado un decálogo para sus socios. No es una ley.' },
+        { q: '¿Por qué no hay que entrar en rojo?', a: 'Porque la mesa recorta la onda y el sonido se rompe. No suena más fuerte, suena peor, y obliga al técnico a bajarte para proteger los altavoces.' },
+        { q: '¿Un DJ puede pinchar música descargada?', a: 'La música tiene que estar comprada o venir de un servicio que permita usarla en público. Las canciones de una cuenta personal de streaming no sirven para trabajar. La licencia por poner música en el local la gestiona quien lo lleva o quien organiza.' },
+        { q: '¿A qué volumen puede trabajar un DJ?', a: 'La ley fija el límite para los trabajadores en 87 decibelios de media en la jornada, contando con la protección. Desde 80 la empresa ya tiene que ofrecer tapones. En una cabina es fácil pasarse, así que lleva los tuyos.' },
+        { q: '¿Hay que hacer factura por un bolo?', a: 'Sí, o que te contraten y te den de alta. Cobrar en mano te deja sin nada si te haces daño montando o si no te pagan.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/contrato-dj-que-debe-incluir">qué tiene que llevar el contrato</A> o mira <A href="/blog/darse-de-alta-como-dj-autonomo">cómo darse de alta como DJ</A>.</>}
+    >
+      <H2 id="normas">Las diez normas</H2>
+      <Lista color={C} filas={[
+        { que: '1. Fuera del rojo', como: 'La luz naranja, de vez en cuando. La roja, nunca. Si falta volumen, se pide al técnico.' },
+        { que: '2. El warm up calienta', como: 'Si abres, no pongas el tema de las tres a las once. La pista llena se la dejas al siguiente, y el siguiente se acuerda.' },
+        { que: '3. Acaba a tu hora', como: 'Deja el último tema puesto, baja la ganancia de tus canales y ayuda a entrar al que viene.' },
+        { que: '4. No toques lo de otro', como: 'Ni los cables, ni los ajustes de la mesa, ni la copa. Si necesitas cambiar algo, pregunta.' },
+        { que: '5. Música pagada', como: 'Comprada o de un servicio para DJs. Suena mejor y el autor cobra.' },
+        { que: '6. Llega con margen', como: 'Montar una hora antes de que entre gente. Un cable que falla necesita veinte minutos, no cinco.' },
+        { que: '7. Saluda al técnico', como: 'Por su nombre. Es quien decide cómo suenas.' },
+        { que: '8. Factura', como: 'O contrato. Si a ti te da igual, piensa en el que viene detrás y pide lo mismo.' },
+        { que: '9. No hables mal de nadie', como: 'En este oficio todos se conocen, y lo que dices en una cabina llega a la siguiente antes que tú.' },
+        { que: '10. Sereno', como: 'Una copa, si quieres, al acabar. Con dos ya mezclas peor y crees que mezclas mejor.' },
+      ]} />
+      <FotoGrande foto={foto('codigodj-3', 'Una mano ajusta un mando de la mesa de mezclas, con luz azul', '45% 50%')} pie="El mando de ganancia iguala un tema con otro. Para subir la sala está el técnico." />
+      <H2 id="ruido">El ruido, en números</H2>
+      <Cifra n="87 dB" color={C}>El límite de ruido para quien trabaja, de media en la jornada y contando con los tapones. Lo fija <A href={RUIDO}>el Real Decreto 286/2006</A>.</Cifra>
+      <P>La misma norma obliga a la empresa a dar protectores desde 80 decibelios y a que se usen desde 85. <S>Un pitido en los oídos al llegar a casa es un aviso.</S> Unos tapones de músico bajan el volumen y dejan oír la mezcla.</P>
+      <H2 id="decalogo">El decálogo de AEDYP</H2>
+      <P>La asociación española de DJs y productores publica <A href={AEDYP}>su propio decálogo</A>. Resumido: usar música legal, conocer los derechos de lo que pinchas, registrar tus temas, cuidar el equipo prestado, respetar a los compañeros y al personal, pagar impuestos, no trabajar en negro, higiene, ir en condiciones y seguir aprendiendo.</P>
+      <P>Es para sus socios, pero ellos mismos lo proponen para todo el mundo de la música. Léelo entero: son cinco minutos.</P>
+      <H2 id="mal">Lo que te cierra puertas</H2>
+      <P>Vaciar una pista para enseñar lo que sabes. Quejarte del equipo por el micro. Pedir más dinero la misma noche. Traer a ocho amigos a la cabina. Irte sin despedirte del encargado.</P>
+      <P>Ninguna sale en un contrato. Todas se cuentan.</P>
+    </GuiaRevista>
   );
 }
