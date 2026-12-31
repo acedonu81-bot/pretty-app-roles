@@ -65,12 +65,41 @@ case "$URL" in
   https://*) ;;
   *) echo "❌ vercel no devolvió una URL de deploy: '$URL'"; tail -20 "$LOG"; exit 1 ;;
 esac
+echo "📦 Subido: $URL"
+
+# La CLI puede devolver la URL con el deploy aún en «Building», y entonces `alias set`
+# falla con «is not ready» y la web se queda en la versión anterior (31 dic 2026).
+echo "⏳ Esperando a que Vercel termine..."
+ESTADO=""
+for _ in $(seq 1 45); do # 45 × 8 s = 6 min; lo normal son 2 o 3
+  INSPECT=$(npx vercel inspect "$URL" 2>&1 || true)
+  case "$INSPECT" in
+    *"● Ready"*) ESTADO=listo; break ;;
+    *"● Error"*|*"● Canceled"*) ESTADO=fallo; break ;;
+  esac
+  sleep 8
+done
+if [ "$ESTADO" != "listo" ]; then
+  tail -20 <<<"$INSPECT"
+  if [ "$ESTADO" = "fallo" ]; then
+    echo "❌ Vercel no ha podido construir $SHA: xpeak.es sigue con la versión anterior."
+  else
+    echo "❌ Vercel no ha terminado en 6 minutos. Cuando acabe puede salir solo: npx vercel inspect xpeak.es"
+  fi
+  exit 1
+fi
 echo "✅ Deploy listo: $URL"
 
 # El dominio no siempre se mueve solo (ver memoria "Vercel: alias va a mano").
-for DOMINIO in xpeak.es www.xpeak.es xpeak.site; do
-  npx vercel alias set "$URL" "$DOMINIO" >/dev/null 2>&1 && echo "   ↳ $DOMINIO" || echo "   ⚠️ no se pudo asignar $DOMINIO"
-done
+asignar_dominio() {
+  local SALIDA=""
+  for _ in 1 2 3; do
+    if SALIDA=$(npx vercel alias set "$URL" "$1" 2>&1); then echo "   ↳ $1"; return 0; fi
+    sleep 5
+  done
+  echo "   ⚠️ no se pudo asignar $1: $(tail -1 <<<"$SALIDA")"
+}
+for DOMINIO in xpeak.es www.xpeak.es xpeak.site; do asignar_dominio "$DOMINIO"; done
 
 # La salida de `vercel inspect` se guarda ANTES de buscar en ella. Con
 # `inspect | grep -q` grep cierra la tubería al acertar y vercel muere con
@@ -99,7 +128,7 @@ print(' '.join(x['uid'] for x in d if x['uid'] not in keep))")
   echo "   ↳ limpieza: $N deploys antiguos borrados (quedan producción + 5 recientes)"
 }
 
-for INTENTO in 1 2 3; do
+for _ in $(seq 1 12); do # hasta 1 min: el cambio de dominio tarda en verse
   INSPECT=$(npx vercel inspect xpeak.es 2>&1 || true)
   if grep -q "${URL#https://}" <<<"$INSPECT"; then
     echo "✅ xpeak.es sirve $SHA"

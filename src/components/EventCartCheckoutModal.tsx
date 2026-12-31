@@ -6,6 +6,7 @@ import { useEventCart, precioCerrado, importeEstimado, removeFromCart, esLimpiez
 import { unidadTarifa } from '@/lib/constants';
 import { faltanDatos, mensajeFaltan, hoyMadrid, detalleSolicitud } from '@/lib/solicitudCompleta';
 import CamposPersonasHorario from '@/components/CamposPersonasHorario';
+import { useAvisaSolicitud } from '@/hooks/useAvisaSolicitud';
 import { useEsOrganizador } from '@/hooks/useEsOrganizador';
 import AvisoNecesitaOrganizador from '@/components/AvisoNecesitaOrganizador';
 
@@ -76,6 +77,7 @@ export default function EventCartCheckoutModal({ onClose }: Props) {
   const [rateLimited, setRateLimited] = useState(false);
 
   const set = (k: string, v: string) => setForm(f => ({ ...f, [k]: v }));
+  const avisaSolicitud = useAvisaSolicitud('cesta', items[0]?.role);
   // Sin todos los datos no se manda nada (20 oct 2026).
   const hayLimpieza = items.some(esLimpieza);
   const faltan = faltanDatos({ name: form.name, contact: form.contact, date: form.date, location: form.location, eventType: form.eventType, personas, horario }, { pideTipo: true, pideDetalle: true });
@@ -214,7 +216,7 @@ export default function EventCartCheckoutModal({ onClose }: Props) {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} onChange={avisaSolicitud}>
             {/* Honeypot anti-bot: invisible para humanos, los bots lo rellenan */}
             <input type="text" name="website" value={form.website} onChange={e => set('website', e.target.value)}
               tabIndex={-1} autoComplete="off"
