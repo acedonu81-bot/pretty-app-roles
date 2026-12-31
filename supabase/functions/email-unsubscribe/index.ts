@@ -1,5 +1,6 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { registrarBaja } from '../_shared/bajaCorreo.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -65,25 +66,8 @@ serve(async (req) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
     );
 
-    // Recorre todas las páginas de usuarios (listUsers devuelve como mucho
-    // perPage por llamada).
-    const objetivo = email.toLowerCase();
-    let userId: string | null = null;
-    for (let page = 1; page <= 50 && !userId; page++) {
-      const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 1000 });
-      if (error) throw error;
-      const u = data.users.find((x) => x.email?.toLowerCase() === objetivo);
-      if (u) userId = u.id;
-      if (data.users.length < 1000) break;
-    }
-
-    // Sin cuenta (p. ej. un cliente que solo pidió presupuesto) no hay perfil
-    // donde guardar la baja; se responde ok igualmente para no revelar si el
-    // email está registrado.
-    if (userId) {
-      const { error } = await admin.from('profiles').update({ email_opt_out: true }).eq('user_id', userId);
-      if (error) throw error;
-    }
+    // Con cuenta o sin ella, la baja se guarda; si falla, sale el error de abajo.
+    await registrarBaja(admin, email);
 
     return json({ ok: true });
   } catch (e) {
