@@ -7,7 +7,7 @@
  * Run after `vite build`:  node scripts/prerender-meta.mjs
  */
 import { PAGINAS_REGION } from './city-inventory.mjs';
-import { cabeceraFicha } from './cabecera-ficha.mjs';
+import { barraContacto, cabeceraFicha } from './cabecera-ficha.mjs';
 import { fichaAbierta, abiertasPrimero } from './ficha-abierta.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -2042,7 +2042,7 @@ try {
             `<p><a href="${categoryLink}">Ver más ${escHtml(roleLabel.toLowerCase())}s${zone ? '' : ' en España'}</a>` +
             (cityLink ? ` · <a href="${cityLink}">${escHtml(roleLabel)} en ${escHtml(zone)}</a>` : '') +
             ` · <a href="https://xpeak.es/directorio/dj">Directorio completo</a></p>` +
-            `</div></div></div>`,
+            `</div></div>${(p.photo_url ?? '').trim().length > 5 ? barraContacto() : ''}</div>`,
         });
         existingPaths.add(routePath);
         profileCount++;

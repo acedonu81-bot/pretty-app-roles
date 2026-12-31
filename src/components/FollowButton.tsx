@@ -24,6 +24,7 @@ const FollowButton = ({ viewerId, followedUserId, compact, claro }: FollowButton
   return (
     <button type="button" onClick={toggleFollow} disabled={loading}
       aria-pressed={isFollowing}
+      data-toque={isFollowing ? undefined : 'seguir'}
       aria-label={isFollowing ? 'Dejar de seguir' : 'Seguir'}
       className={`inline-flex items-center justify-center gap-1.5 font-black rounded-full transition-all hover:scale-105 active:scale-95 disabled:opacity-60 flex-shrink-0 ${claro ? 'text-sm px-5 py-2' : compact ? 'text-xs w-7 h-7 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5' : 'text-xs px-3 py-1.5'}`}
       style={claro

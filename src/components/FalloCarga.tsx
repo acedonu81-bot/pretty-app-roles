@@ -12,7 +12,7 @@ declare global {
 export default function FalloCarga({ que }: { que: string }) {
   const [html] = useState(() => {
     const previo = typeof window !== 'undefined' ? window.__SSR_HTML__ : undefined;
-    return previo && previo.ruta === window.location.pathname ? previo.html : null;
+    return previo && previo.ruta === window.location.pathname ? previo.html.replace(/<!--toques-->[\s\S]*?<!--\/toques-->/g, '') : null; // sin botones: aquí nadie los atiende
   });
   return (
     <div className="min-h-screen" style={{ background: '#FFFDF7', color: '#222' }}>

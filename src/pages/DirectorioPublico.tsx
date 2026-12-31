@@ -807,7 +807,7 @@ function DirectorioPublicoContenido() {
             <a href="/auth?role=profesional" className="text-xs font-bold hidden sm:block" style={{ color: '#444' }}>Soy profesional</a>
             {/* 9 dic 2026: era "Contratar ahora" y llevaba al registro de empresa.
                 Sin cuenta se pide con el formulario del particular. */}
-            <button type="button" onClick={pedirPresupuesto} className="px-3 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
+            <button type="button" data-cargando={authLoading || undefined} onClick={pedirPresupuesto} className="px-3 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
               style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Pedir presupuesto</button>
           </div>
         </nav>
@@ -839,7 +839,7 @@ function DirectorioPublicoContenido() {
 
             <div className="flex flex-wrap gap-2.5 min-h-[46px]">
               {realPros.length >= 2 && (
-                <button onClick={pedirPresupuesto}
+                <button data-cargando={authLoading || undefined} onClick={pedirPresupuesto}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-black text-sm transition-all hover:scale-[1.02] active:scale-95"
                   style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000', boxShadow: '0 6px 20px rgba(212,175,55,0.3)' }}>
                   {/* Decía "1 formulario · N respuestas" con N = número de perfiles,
