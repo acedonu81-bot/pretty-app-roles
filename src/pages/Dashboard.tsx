@@ -321,6 +321,14 @@ const ROLE_TO_VIEW: Record<string, string> = {
 };
 
 /**
+ * Cliente que pidió por el formulario y no tiene oficio: viene a sus mensajes. No se le pide
+ * completar una ficha que no necesita (31 dic 2026, Bianca: lo veía antes que sus chats).
+ * Si después se da de alta como profesional, su rol cambia y vuelve a ver los avisos.
+ */
+export const esClienteSinOficio = (particular: unknown, rol?: string | null) =>
+  particular === 'true' && (!rol || rol === 'pending');
+
+/**
  * ÚNICO punto que decide qué vista abre el dashboard.
  *
  * Antes lo decidían tres mecanismos con criterios distintos: el estado inicial
@@ -535,6 +543,7 @@ const DashboardPanel = () => {
   // Apunta al padrino del enlace de invitación (?ref=) una vez, ya con sesión.
   useEffect(() => { if (user) registrarPadrinoPendiente(user).catch(() => {}); }, [user?.id]);
   const { role: profileRole, loading: profileLoading, oculta_por_pago: ocultaPorPago, zone: profileZone } = useProfile();
+  const clienteSinOficio = esClienteSinOficio(user?.user_metadata?.particular, profileLoading ? null : profileRole);
   // Alta de pago (22 dic 2026, Daniel): si no pagan, no siguen. El asistente, con los planes,
   // se queda puesto hasta que hay plan. Quien ya tuvo plan y canceló sí entra al panel (tiene
   // conversaciones y facturas); su ficha sigue oculta. Si la consulta falla no se cierra el paso.
@@ -979,13 +988,13 @@ const DashboardPanel = () => {
               de Navidad y los avisos apilados empujaban la caja de escribir
               fuera de la pantalla en un iPhone SE (9 dic 2026). */}
           <div data-avisos-panel className="flex flex-col shrink-0">
-          <HalloweenPanel isEmpresario={profileRole === 'empresario'} onViewChange={handleViewChange} />
+          {!clienteSinOficio && <HalloweenPanel isEmpresario={profileRole === 'empresario'} onViewChange={handleViewChange} />}
           {movemberActivo() && <MovemberFranja />}
           {dia25nActivo() && <Franja25N />}
-          {navidadActiva() && <FranjaNavidad esOrganizador={profileRole === 'empresario'} onAccion={profileRole === 'empresario' ? goToOfertasFlashBooking : () => handleViewChange('profile')} />}
+          {navidadActiva() && !clienteSinOficio && <FranjaNavidad esOrganizador={profileRole === 'empresario'} onAccion={profileRole === 'empresario' ? goToOfertasFlashBooking : () => handleViewChange('profile')} />}
           <NuevaOfertaBanner userId={user?.id} isEmpresario={profileRole === 'empresario'} oculto={activeView === 'flashbooking'} onVer={d => (d === 'solicitudes' ? goToSolicitudesFlashBooking() : goToOfertasFlashBooking())} />
           {/* Recién pagado, Stripe tarda unos segundos: no se le dice que su ficha no se ve. */}
-          {!(ocultaPorPago && vueltaPago === 'ok') && <ProfileIncompleteBanner onNavigate={handleViewChange} activeView={activeView} />}
+          {!clienteSinOficio && !(ocultaPorPago && vueltaPago === 'ok') && <ProfileIncompleteBanner onNavigate={handleViewChange} activeView={activeView} />}
           <BannerPlanes onVer={() => handleViewChange('subscription')} activeView={activeView} />
           <PendingReviewsBanner onGoToReviews={goToPendingReviews} />
           <MarketingConsentBanner />

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
@@ -16,10 +16,11 @@ import { HelmetProvider } from 'react-helmet-async';
 
 const datos = vi.hoisted(() => ({
   fila: {} as Record<string, unknown>,
+  usuario: { id: 'u1', user_metadata: {} as Record<string, unknown> },
 }));
 
 vi.mock('@/hooks/useAuth', () => ({
-  useAuth: () => ({ user: { id: 'u1', user_metadata: {} }, loading: false }),
+  useAuth: () => ({ user: datos.usuario, loading: false }),
 }));
 
 vi.mock('@/integrations/supabase/client', () => {
@@ -69,7 +70,7 @@ vi.mock('@/components/FuegosArtificiales', () => ({ default: () => null }));
 vi.mock('@/components/halloween/HalloweenPanel', () => ({ default: () => null }));
 vi.mock('@/components/movember/Movember', () => ({ MovemberFranja: () => null }));
 vi.mock('@/components/dia25n/Dia25N', () => ({ Franja25N: () => null }));
-vi.mock('@/components/navidad/Navidad', () => ({ FranjaNavidad: () => null }));
+vi.mock('@/components/navidad/Navidad', () => ({ FranjaNavidad: () => <div data-testid="franja-navidad" /> }));
 vi.mock('@/components/dashboard/OnboardingTour', () => ({ default: () => null }));
 vi.mock('@/components/dashboard/ConsejosPanel', () => ({ default: () => null }));
 vi.mock('@/components/dashboard/SupportChat', () => ({ default: () => null }));
@@ -86,10 +87,10 @@ vi.mock('@/components/FeedbackWebCard', () => ({ default: ({ rol }: { rol?: stri
 
 import Dashboard from '@/pages/Dashboard';
 
-const montar = () =>
+const montar = (ruta = '/dashboard') =>
   render(
     <HelmetProvider>
-      <MemoryRouter initialEntries={['/dashboard']}>
+      <MemoryRouter initialEntries={[ruta]}>
         <Dashboard />
       </MemoryRouter>
     </HelmetProvider>,
@@ -228,5 +229,34 @@ describe('Dashboard: el panel conoce el rol real', () => {
     await waitFor(() => expect(rolVisto()).toBe('empresario'), { timeout: 3000 });
     expect(await screen.findByTestId('vista-dj')).toBeTruthy();
     expect(screen.queryByTestId('vista-empresario')).toBeNull();
+  });
+});
+
+// 31 dic 2026: Bianca, clienta, veía «completa tu ficha» y «Perfil al 17%» antes que sus mensajes.
+describe('Dashboard: avisos de ficha solo a profesionales', () => {
+  const normal = datos.usuario;
+  beforeEach(() => {
+    localStorage.clear();
+    localStorage.setItem('xpeak_onboarded_u1', '1');
+    window.history.replaceState({}, '', '/dashboard');
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-31T12:00:00Z') });
+  });
+  afterEach(() => { datos.usuario = normal; vi.useRealTimers(); });
+  const abre = async (rol: string, particular?: string) => {
+    datos.usuario = { id: 'u1', user_metadata: { particular } };
+    datos.fila = perfilNuevo({ role: rol, zone: 'Madrid' });
+    montar('/dashboard?view=dj');
+    await waitFor(() => expect(screen.getByTestId('rol-en-dashboard').textContent).toBe(rol), { timeout: 3000 });
+  };
+
+  it('el cliente del formulario no los ve', async () => {
+    await abre('pending', 'true');
+    expect(screen.queryByTestId('franja-navidad')).toBeNull();
+    expect(screen.queryByText('Completar')).toBeNull();
+  });
+  it.each([['mago', undefined], ['mago', 'true'], ['pending', undefined]])('rol %s, particular %s: los sigue viendo', async (rol, particular) => {
+    await abre(rol, particular);
+    expect(await screen.findByTestId('franja-navidad')).toBeTruthy();
+    expect(await screen.findByText('Completar')).toBeTruthy();
   });
 });
