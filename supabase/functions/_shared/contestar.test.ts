@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { firmarAcceso } from './accesoParticular';
-import { contestarVale, enlaceContestar, firmarContestar, leerContestar, leerHoras, leerPrecio, loQuePide, yaPaso } from './contestar';
+import { contestarVale, enlaceContestar, firmarContestar, leerContestar, leerHoras, leerPrecio, loQuePide, taparLlaves, yaPaso } from './contestar';
 import { firmarFiesta } from './tuFiesta';
 
 const U = '11111111-1111-4111-8111-111111111111', B = '22222222-2222-4222-8222-222222222222';
@@ -41,6 +41,14 @@ describe('enlace para contestar', () => {
     expect(await enlaceContestar(base({ interruptores: { activo: false }, flash_bookings: { id: B } }), U, B)).toBeNull();
     expect(await enlaceContestar(base({ interruptores: { activo: true } }), U, B)).toBeNull();
     expect(await enlaceContestar(b, U, undefined)).toBeNull();
+  });
+});
+
+describe('registro de correos', () => {
+  it('no guarda llaves que funcionan, y deja lo demás', async () => {
+    const acceso = (await firmarAcceso(U, '/dashboard'))!, t = await firmarContestar(U, B);
+    const h = taparLlaves(`<a href="https://xpeak.es/contestar?t=${t}">x</a><a href="${acceso}">y</a><a href="https://xpeak.es/x?a=1&amp;t=${t}&b=2">z</a><a href="https://xpeak.es/blog?t=hola">w</a>`);
+    expect(h).toBe('<a href="https://xpeak.es/contestar?t=oculta">x</a><a href="https://xpeak.es/acceso?t=oculta">y</a><a href="https://xpeak.es/x?a=1&amp;t=oculta&b=2">z</a><a href="https://xpeak.es/blog?t=hola">w</a>');
   });
 });
 

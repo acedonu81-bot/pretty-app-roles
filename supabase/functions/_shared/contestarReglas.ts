@@ -34,6 +34,9 @@ export function loQuePide(desc: string | null | undefined): Pide {
   return { ...p, horario: ocultarContacto(p.horario), personas: campo('Personas'), musica: campo('Música'), mensaje };
 }
 
+/** Quita las llaves de los enlaces firmados (?t=…) antes de guardar un correo en el registro. */
+export const taparLlaves = (html: string) => html.replace(/([?&](?:amp;)?t=)[\w-]{16,}(?:\.|%2E)[\w-]{16,}/gi, '$1oculta');
+
 /** Hoy en España, 2027-01-16. */
 export const hoyEspana = (ahora = Date.now()) => new Date(ahora).toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
 /** El mismo día de la fiesta todavía se puede contestar. Sin fecha, el enlace dura 60 días. */

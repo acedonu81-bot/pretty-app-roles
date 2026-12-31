@@ -1,7 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { firmarAcceso, firmarRespuesta, firmarValoracion } from '../_shared/accesoParticular.ts';
 import { enlaceFiesta, estadoAcuerdo, leerFiesta, type Mensaje } from '../_shared/tuFiesta.ts';
-import { enlaceContestar } from '../_shared/contestar.ts';
+import { enlaceContestar, taparLlaves } from '../_shared/contestar.ts';
 import { ocultarContacto } from '../_shared/ocultarContacto.ts';
 import { SMTPClient } from 'https://deno.land/x/denomailer@1.6.0/mod.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -3904,7 +3904,7 @@ async function atender(req: Request): Promise<Response> {
         type,
         subject,
         // La llave del panel de una invitación no se guarda en el registro.
-        html: String(type).startsWith('invitacion_') ? html.replace(/#t=[A-Za-z0-9_.-]+/g, '#t=oculta') : html,
+        html: String(type).startsWith('invitacion_') ? html.replace(/#t=[A-Za-z0-9_.-]+/g, '#t=oculta') : taparLlaves(html),
       });
     } catch (logErr) {
       console.warn('[send-email] log failed:', logErr);

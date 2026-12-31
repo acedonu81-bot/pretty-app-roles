@@ -17,7 +17,8 @@ import {
 //   { t, accion: 'ninguno', motivos }            → aparta a los vistos y mete a los siguientes
 //   GET ?t=…&id=…                               → el archivo del calendario
 //   { t, accion: 'mide', que }                   → escucha | compara
-// Abrir la página nunca contesta por el cliente. No devuelve su correo ni su teléfono, ni el chat entero.
+// Abrir la página nunca contesta por el cliente. No devuelve su correo ni su teléfono,
+// tampoco si los escribió en el chat (el enlace se puede reenviar).
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
