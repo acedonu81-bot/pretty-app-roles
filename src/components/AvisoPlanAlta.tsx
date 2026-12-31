@@ -1,0 +1,49 @@
+import { CreditCard } from 'lucide-react';
+import { isNative } from '@/lib/capacitor';
+import { cobrosActivos } from '@/lib/pagos';
+import { zonaDePago } from '@/lib/altaDePago';
+import { subscriptionPlans } from '@/lib/subscriptions';
+
+// El plan se cuenta ANTES de crear la cuenta (31 dic 2026). El registro decía «Sin tarjeta de
+// crédito» y, un minuto después, el DJ de Madrid, Barcelona o Andalucía se encontraba con los
+// planes y la tarjeta: de 7 que los vieron, ninguno terminó el pago.
+// Son dos avisos porque quien entra con Google no llega a tocar la ciudad: la línea de arriba la
+// ve todo el mundo y el detalle sale al elegir una ciudad de pago.
+// En las apps no se da precio ni mes de prueba: en iPhone cobra Apple y la prueba no existe.
+
+const PRECIO = subscriptionPlans.find(p => p.id === 'starter')!.monthlyPrice
+  .toLocaleString('es-ES', { minimumFractionDigits: 2 });
+
+// Oficios con enlace propio que no pagan por entrar. El resto (sin oficio, «profesional»,
+// «pontuprecio», «dj»…) puede acabar siendo DJ, así que se le avisa.
+const SIN_PLAN = ['staff', 'azafata', 'peluqueria', 'empresario'];
+const puedeSerDj = (rol: string) => !SIN_PLAN.includes(rol);
+
+export const LineaAlta = ({ rol }: { rol: string }) => {
+  if (rol === 'empresario') return <>Solo 30 segundos · Sin tarjeta de crédito</>;
+  if (!puedeSerDj(rol) || !cobrosActivos()) return <>Solo 30 segundos</>;
+  return (
+    <>
+      Solo 30 segundos. Si eres DJ o disco móvil en Madrid, Barcelona o Andalucía, se entra con un plan
+      {isNative ? '.' : <>: <strong style={{ color: '#111' }}>desde {PRECIO}&nbsp;€ al mes, con el primer mes de prueba</strong>.</>}
+    </>
+  );
+};
+
+export const AvisoPlanCiudad = ({ rol, ciudad }: { rol: string; ciudad: string }) => {
+  const zona = zonaDePago(ciudad);
+  if (!zona || !puedeSerDj(rol) || !cobrosActivos()) return null;
+  return (
+    <div role="status" className="flex items-start gap-2.5 rounded-xl px-3.5 py-3 text-sm leading-snug"
+      style={{ background: '#F1FAF5', border: '1px solid rgba(5,150,105,0.35)', color: '#1f2937' }}>
+      <CreditCard size={17} aria-hidden="true" className="mt-0.5 shrink-0" style={{ color: '#047857' }} />
+      <div>
+        <p className="font-black" style={{ color: '#065f46' }}>¿Eres DJ o disco móvil? En {zona} se entra con un plan</p>
+        {isNative
+          ? <p className="mt-1">Lo eliges después de crear tu cuenta. Sin permanencia.</p>
+          : <p className="mt-1">Desde {PRECIO}&nbsp;€ al mes. El primer mes es de prueba: pones la tarjeta y hoy pagas 0&nbsp;€. Si cancelas antes de que acabe, no se cobra nada.</p>}
+        <p className="mt-1" style={{ color: '#4b5563' }}>Los demás oficios entran sin plan.</p>
+      </div>
+    </div>
+  );
+};
