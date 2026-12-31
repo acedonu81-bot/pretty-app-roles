@@ -69,8 +69,9 @@ const ShareProfileButton = ({ name, roleLabel, url, claro }: { name: string; rol
     if (navigator.share) {
       try {
         await navigator.share({ title: `${name} | XPEAK`, text: shareText, url });
-      } catch {
-        // usuario canceló el share nativo — no hacer nada
+      } catch (e) {
+        // Si lo cancela, nada. Si el navegador no lo deja abrir (tocó antes de que cargara la app), el menú propio.
+        if ((e as Error)?.name === 'NotAllowedError') setMenuOpen(true);
       }
       return;
     }
@@ -90,7 +91,7 @@ const ShareProfileButton = ({ name, roleLabel, url, claro }: { name: string; rol
 
   return (
     <div className="relative inline-block">
-      <button type="button" onClick={handleShare} aria-label="Compartir perfil"
+      <button type="button" onClick={handleShare} aria-label="Compartir perfil" data-toque="compartir"
         className={`inline-flex items-center justify-center rounded-full transition-all hover:scale-105 active:scale-95 ${claro ? 'w-9 h-9' : 'w-8 h-8'}`}
         style={claro
           ? { background: '#fff', border: '1.5px solid rgba(0,0,0,0.12)', color: '#555' }
@@ -238,7 +239,9 @@ const PublicProfile = () => {
   const [publicPosts, setPublicPosts] = useState<{ id: string; content: string; post_type: string; created_at: string; media_url: string | null }[]>([]);
   const [extraMedia, setExtraMedia] = useState<{ bio_video_url?: string | null; bg_music_url?: string | null; audio_session_urls?: string[] | null; video_session_urls?: string[] | null; production_urls?: string[] | null }>({});
 
-  const { user: authUser } = useAuth();
+  const { user: authUser, loading: cargandoSesion } = useAuth();
+  // Para repetir aquí lo que se tocó en la copia ya pintada (cabecera-ficha.mjs): espera a saber si hay sesión.
+  const toque = (cual: string) => ({ 'data-toque': cual, 'data-cargando': cargandoSesion || undefined });
   const { items: cartItems } = useEventCart();
   const [showContact, setShowContact] = useState(false);
   // Visitante sin cuenta que pulsa "Escríbele" (10 dic 2026): deja nombre, correo y
@@ -947,7 +950,7 @@ const PublicProfile = () => {
                   contratar no veía cómo escribirle. Escribir va primero y en
                   dorado; seguir queda al lado, en blanco. */}
               {sbProfile && authUser?.id !== sbProfile.user_id && (
-                <button type="button"
+                <button type="button" {...toque('escribir')}
                   onClick={() => {
                     if (authUser && sbProfile.user_id) abrirChat(sbProfile.user_id);
                     else handleContactClick();
@@ -961,7 +964,7 @@ const PublicProfile = () => {
                 <FollowButton viewerId={authUser.id} followedUserId={sbProfile.user_id} claro />
               ) : (
                 // Sin sesión FollowButton no se pinta: aquí sí, para la cuenta de artista.
-                <button type="button"
+                <button type="button" {...toque('seguir')}
                   onClick={() => navigate(`/auth?mode=register&redirect=${encodeURIComponent(window.location.pathname)}`)}
                   className="inline-flex items-center gap-1.5 text-sm font-bold px-5 py-2.5 rounded-full transition-all hover:scale-105"
                   style={{ background: '#fff', border: '1.5px solid rgba(212,175,55,0.6)', color: '#8B6A00' }}>
@@ -1115,7 +1118,7 @@ const PublicProfile = () => {
               </div>
               {/* CTA — directo a mensajes si logueado. Oculto en móvil: el sticky bottom ya lo cubre */}
               <div className="hidden md:flex gap-3 flex-wrap">
-                <button
+                <button {...toque('escribir')}
                   onClick={() => {
                     if (authUser && sbProfile?.user_id) {
                       abrirChat(sbProfile.user_id);
@@ -1129,7 +1132,7 @@ const PublicProfile = () => {
                   Escríbele ahora
                 </button>
                 {sbProfile && (
-                  <button
+                  <button {...toque('evento')}
                     onClick={handleAddToCart}
                     disabled={inCart}
                     className="flex items-center gap-2 px-6 py-3.5 rounded-2xl font-black text-base transition-all hover:scale-105 active:scale-95 disabled:hover:scale-100"
@@ -1638,7 +1641,7 @@ const PublicProfile = () => {
                   antiguedad={antiguedad}
                   verificado={!!profile.isVerified}
                   llamadas={<>
-                    <button
+                    <button {...toque('escribir')}
                       onClick={() => {
                         if (authUser && sbProfile?.user_id) {
                           abrirChat(sbProfile.user_id);
@@ -1651,7 +1654,7 @@ const PublicProfile = () => {
                       <MessageCircle size={16} /> Escríbele ahora
                     </button>
                     {sbProfile && (
-                      <button onClick={handleAddToCart} disabled={inCart}
+                      <button {...toque('evento')} onClick={handleAddToCart} disabled={inCart}
                         className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-black text-sm transition-all hover:scale-[1.02] active:scale-95 disabled:hover:scale-100"
                         style={inCart
                           ? { background: 'rgba(34,197,94,0.1)', border: '1.5px solid rgba(34,197,94,0.4)', color: '#16a34a' }
@@ -1690,7 +1693,7 @@ const PublicProfile = () => {
         <div className={`fixed bottom-0 left-0 right-0 z-50 p-4 md:hidden gap-2 ${showContact || flashBookingDate || pedirDirecto ? 'hidden' : 'flex'}`}
           style={{ background: 'rgba(255,255,255,0.95)', backdropFilter: 'blur(10px)', borderTop: '1px solid rgba(0,0,0,0.07)', paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}>
           {sbProfile && (
-            <button
+            <button {...toque('evento')}
               onClick={handleAddToCart}
               disabled={inCart}
               aria-label={inCart ? 'Ya está en Mi evento' : 'Añadir a Mi evento'}
@@ -1702,7 +1705,7 @@ const PublicProfile = () => {
               {inCart ? <Check size={18} /> : <Plus size={18} />}
             </button>
           )}
-          <button
+          <button {...toque('escribir')}
             onClick={() => {
               if (authUser && sbProfile?.user_id) {
                 abrirChat(sbProfile.user_id);

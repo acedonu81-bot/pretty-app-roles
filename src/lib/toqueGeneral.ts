@@ -1,9 +1,10 @@
 /**
- * Directorio y blogs: lo que se toca antes de que cargue la app (31 dic 2026). Hay decenas de botones y piezas
+ * Directorio, blogs, perfiles y páginas por ocasión: lo que se toca antes de que cargue la app (31 dic 2026). Hay decenas de botones y piezas
  * distintas, así que no se marcan uno a uno: el script `toque-general` de index.html apunta qué botón, campo,
  * desplegable o formulario de la copia ya pintada se ha usado y, al cambiarla por React, aquí se repite en su
  * equivalente. El equivalente es el que tiene el mismo texto y está en la ficha del mismo profesional; si no
- * está claro cuál es, no se toca nada. Solo vive en la página: no se guarda ni se manda a ningún sitio.
+ * está claro cuál es, no se toca nada. En los perfiles la copia y React no tienen los mismos botones: ahí se
+ * emparejan con `data-toque`. Con `data-cargando` se espera (p. ej., a saber si hay sesión). Solo vive en la página: no se guarda ni se manda a ningún sitio.
  */
 type Clase = 'clic' | 'campo' | 'abre' | 'envia';
 declare global {
@@ -33,7 +34,14 @@ function nombre(clase: Clase, e: HTMLElement): string {
 const iguales = (clase: Clase, clave: string, raiz: Element) =>
   [...raiz.querySelectorAll<HTMLElement>(SELECTOR[clase])].filter(e => `${nombre(clase, e)}@${ficha(e)}` === clave);
 
+const aLaVista = (e: HTMLElement) => e.getClientRects().length > 0;
+
 function sitio(clase: Clase, e: HTMLElement, copia: Element) {
+  const toque = clase === 'clic' && e.dataset.toque;
+  if (toque) return (raiz: Element): HTMLElement | undefined => {
+    const hay = [...raiz.querySelectorAll<HTMLElement>(`[data-toque="${toque}"]`)];
+    return hay.find(aLaVista) ?? hay[0];
+  };
   const clave = `${nombre(clase, e)}@${ficha(e)}`;
   const todos = iguales(clase, clave, copia);
   const puesto = todos.indexOf(e);
@@ -78,7 +86,7 @@ export function prepararToques(copia: Element): (raiz: Element) => Promise<void>
     pasos.delete(e); // tocado varias veces porque no contestaba: es una sola vez, la última
     pasos.set(e, raiz => {
       const r = buscar(raiz);
-      if (!r) return false;
+      if (!r || r.hasAttribute('data-cargando') || (r as HTMLButtonElement).disabled) return false;
       if (clase === 'clic') r.click();
       else if (clase === 'abre') (r as HTMLDetailsElement).open = (e as HTMLDetailsElement).open;
       else if (clase === 'envia') r.querySelector<HTMLElement>('button:not([type=button]),input[type=submit]')?.click();

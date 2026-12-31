@@ -24,7 +24,8 @@ turndown.remove(['script', 'style', 'svg', 'noscript']);
 
 function extractRoot(html) {
   const m = html.match(/<div id="root">([\s\S]*?)<\/div>\s*(?=<\/body>|\n\s*<\/body>)/);
-  return m ? m[1] : null;
+  // Los botones que solo están mientras carga la app (cabecera-ficha.mjs) no son contenido.
+  return m ? m[1].replace(/<!--toques-->[\s\S]*?<!--\/toques-->/g, '') : null;
 }
 
 function extractMeta(html) {

@@ -106,4 +106,28 @@ describe('toques en directorio y blogs antes de que cargue la app', () => {
     expect(pedir.mock.calls).toEqual([['luis']]);
     expect(window.__tocado).toBeUndefined();
   });
+
+  it('en un perfil empareja por data-toque y espera a saber si hay sesión', async () => {
+    preparar('/p/ana');
+    copia.innerHTML = '<button data-toque="escribir">Escríbele</button>';
+    fireEvent.click(copia.querySelector('button')!);
+    const repetir = prepararToques(copia);
+    copia.remove();
+    raiz.innerHTML = '<button data-toque="escribir" data-cargando="true">Escríbele ahora</button><button data-toque="escribir" data-cargando="true">Escríbele ahora</button>';
+    const [uno, dos] = raiz.querySelectorAll('button'); const pulsa = vi.fn(); uno.onclick = pulsa; dos.onclick = pulsa;
+    const fin = repetir(raiz);
+    await new Promise(r => setTimeout(r, 150));
+    expect(pulsa).not.toHaveBeenCalled();
+    uno.removeAttribute('data-cargando'); dos.removeAttribute('data-cargando');
+    await fin;
+    expect(pulsa).toHaveBeenCalledTimes(1);
+  });
+  it('el formulario que ya guarda lo suyo no se apunta dos veces', () => {
+    preparar('/boda/contratar-dj');
+    const f = copia.querySelector('form')!; f.setAttribute('data-temprano', '');
+    fireEvent.input(f.querySelector('input')!, { target: { value: 'x' } });
+    expect(window.__tocado).toEqual([]);
+    fireEvent.click(boton(copia, 'ana'));
+    expect(window.__tocado).toHaveLength(1);
+  });
 });
