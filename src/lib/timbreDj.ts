@@ -1,5 +1,5 @@
-// Timbre del panel admin (20 dic 2026): suena «Premio» (30 dic: fuerte y alegre, notas que suben
-// y monedas) cuando un visitante empieza a pedir un DJ. No suena por cada visita (con un anuncio
+// Timbre del panel admin (20 dic 2026): Xpeaky dice «Cuidadín, cuidadín, que viene una
+// solicitudín» (31 dic, voz de ElevenLabs) cuando un visitante empieza a pedir un DJ. No suena por cada visita (con un anuncio
 // activo serían cientos al día), solo cuando toca «¿Qué celebras?», abre el formulario de DJ o
 // empieza a rellenarlo.
 const CLAVE = 'xpeak_timbre_dj';
@@ -30,43 +30,27 @@ export function prepararAudio(): AudioContext | null {
   return audio;
 }
 
-/** Limitador: junta las notas y las lleva casi al tope sin que se rompan. */
-function salidaFuerte(ctx: AudioContext): AudioNode {
-  const entra = ctx.createGain(), graves = ctx.createBiquadFilter(), realce = ctx.createBiquadFilter(), tope = ctx.createWaveShaper();
-  entra.gain.value = 1.1;
-  graves.type = 'highpass'; graves.frequency.value = 350; // el altavoz del móvil no los da
-  realce.type = 'peaking'; realce.frequency.value = 2600; realce.Q.value = 0.8; realce.gain.value = 6;
-  tope.curve = Float32Array.from({ length: 2049 }, (_, i) => 0.9 * Math.tanh((i / 1024 - 1) * 3));
-  tope.oversample = '4x';
-  entra.connect(graves).connect(realce).connect(tope).connect(ctx.destination);
-  return entra;
+const VOZ = '/sounds/admin/cuidadin.mp3';
+let voz: Promise<AudioBuffer> | null = null;
+/** Baja la frase una sola vez; si falla la red, se vuelve a intentar en el siguiente aviso. */
+function cargarVoz(ctx: AudioContext): Promise<AudioBuffer> {
+  voz ??= fetch(VOZ)
+    .then(r => { if (!r.ok) throw new Error(`voz ${r.status}`); return r.arrayBuffer(); })
+    .then(b => ctx.decodeAudioData(b))
+    .catch(e => { voz = null; throw e; });
+  return voz;
 }
 
-let sonandoHasta = 0;
-export function sonarTimbre() {
+let sonando = false;
+export async function sonarTimbre(): Promise<void> {
   const ctx = prepararAudio();
-  if (!ctx || ctx.currentTime < sonandoHasta) return; // sin pisarse si se pulsa «Probar» varias veces
-  const t0 = ctx.currentTime + 0.05, sale = salidaFuerte(ctx);
-  sonandoHasta = t0 + 2.2;
-  const nota = (tipo: OscillatorType, hz: number, cuando: number, dura: number, fuerza: number, cae: number) => {
-    const t = t0 + cuando, osc = ctx.createOscillator(), vol = ctx.createGain();
-    osc.type = tipo;
-    osc.frequency.value = hz;
-    vol.gain.setValueAtTime(0.0001, t);
-    vol.gain.linearRampToValueAtTime(fuerza, t + 0.008);
-    vol.gain.exponentialRampToValueAtTime(fuerza * cae, t + dura - 0.02);
-    vol.gain.linearRampToValueAtTime(0.0001, t + dura);
-    osc.connect(vol).connect(sale);
-    osc.start(t);
-    osc.stop(t + dura + 0.02);
-  };
-  [523, 659, 784, 1047, 1319, 1568, 2093].forEach((hz, i) => {
-    nota('square', hz, i * 0.075, 0.1, 0.4, 0.6);
-    nota('triangle', hz * 2, i * 0.075, 0.1, 0.3, 0.5);
-  });
-  [1047, 1319, 1568].forEach(hz => nota('square', hz, 0.55, 1.5, 0.2, 0.4));
-  [2093, 2637, 3136, 2637, 3520, 3136, 2637, 3136, 4186, 3136, 3520, 4186].forEach((hz, i) => {
-    nota('triangle', hz, 0.6 + i * 0.115, 0.22, 0.6, 0.1);
-    nota('sine', hz * 1.5, 0.64 + i * 0.115, 0.2, 0.3, 0.1);
-  });
+  if (!ctx || sonando) return; // sin pisarse si se pulsa «Probar» varias veces
+  sonando = true;
+  try {
+    const fuente = ctx.createBufferSource();
+    fuente.buffer = await cargarVoz(ctx);
+    fuente.onended = () => { sonando = false; };
+    fuente.connect(ctx.destination);
+    fuente.start();
+  } catch { sonando = false; /* sin voz: queda el aviso escrito */ }
 }

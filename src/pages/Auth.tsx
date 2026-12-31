@@ -25,6 +25,7 @@ import { isInAppBrowser as detectInAppBrowser, openInExternalBrowser } from '@/l
 import { useMedirPermanencia } from '@/hooks/useMedirPermanencia';
 import PortadaDjs from '@/components/PortadaDjs';
 import CiudadBuscador from '@/components/CiudadBuscador';
+import { AvisoPlanCiudad, LineaAlta } from '@/components/AvisoPlanAlta';
 
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 import { REGISTRO_PENDIENTE_META } from '@/components/CookieBanner';
@@ -1109,7 +1110,7 @@ const Auth = () => {
               <p className="mb-5 text-sm" style={{ color: 'rgba(0,0,0,0.65)' }}>
                 {isLogin
                   ? (isInAppBrowser || confirmadoParam ? 'Entra con tu correo y tu contraseña.' : 'Entra con Google o con tu correo y contraseña.')
-                  : 'Solo 30 segundos · Sin tarjeta de crédito'}
+                  : <LineaAlta rol={roleParam} />}
               </p>
 
               {/* Quien llega del anuncio de Instagram cae directo en el formulario
@@ -1291,6 +1292,7 @@ const Auth = () => {
                   <div ref={cityRef} className={`rounded-xl ${fieldError === 'city' ? 'animate-field-shake' : ''}`}
                     style={fieldError === 'city' ? { boxShadow: '0 0 0 2px #ef4444' } : undefined}>
                     <CiudadBuscador value={city} onChange={c => { setCity(c); if (c && fieldError === 'city') setFieldError(null); }} onBlur={() => logAuthFieldTouched('city')} />
+                    {city && <div className="mt-3 empty:hidden"><AvisoPlanCiudad rol={roleParam} ciudad={city} /></div>}
                   </div>
                 )}
 

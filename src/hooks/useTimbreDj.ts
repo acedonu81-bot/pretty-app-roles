@@ -26,7 +26,7 @@ export function useTimbreDj(isAdmin: boolean) {
       const nuevas = data.filter(e => e.user_id !== yo.session?.user.id && !avisadas.has(e.session_id ?? '') && vaAPedirDj(e));
       if (!nuevas.length) return;
       nuevas.forEach(e => avisadas.add(e.session_id ?? ''));
-      sonarTimbre();
+      void sonarTimbre();
       toast('Alguien va a pedir un DJ', { action: { label: 'Apagar sonido', onClick: () => ponerTimbre(false) } });
     };
     const reloj = window.setInterval(() => void mirar(), 20_000);

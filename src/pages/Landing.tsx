@@ -1076,7 +1076,8 @@ const Landing = () => {
             {[
               'Perfiles revisados',
               'Contacto directo',
-              'Sin tarjeta',
+              // Solo quien busca: el DJ de las zonas de pago sí pone tarjeta (31 dic 2026).
+              'Pedir presupuesto, sin tarjeta',
             ].map(t => (
               <span key={t} className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: 'rgba(255,255,255,0.92)', color: '#333' }}><Check size={13} aria-hidden="true" style={{ color: '#8B6A00' }} />{t}</span>
             ))}
