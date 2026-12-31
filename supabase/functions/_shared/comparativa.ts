@@ -41,11 +41,17 @@ export function msEvento(fecha: string | null): number | null {
   return Number.isFinite(ms) ? ms : null;
 }
 
+/** ¿La fiesta ya fue? El 30 dic salió un precio para un cumpleaños de 11 días antes. */
+export function eventoPasado(fecha: string | null, ahora: number): boolean {
+  const ms = msEvento(fecha);
+  return ms !== null && ms < ahora;
+}
+
 export function decidir(filas: FilaComparativa[], opts: { ahora: number; contesto: boolean; fecha: string | null; escalonado?: boolean }): Decision {
   const { ahora, contesto, fecha, escalonado } = opts;
   if (contesto) return { tipo: 'nada', motivo: 'ya contestó' };
   const evento = msEvento(fecha);
-  if (evento !== null && evento < ahora) return { tipo: 'nada', motivo: 'evento pasado' };
+  if (eventoPasado(fecha, ahora)) return { tipo: 'nada', motivo: 'evento pasado' };
 
   const disp = filas.filter(f => f.status === 'disponible');
   if (!disp.length) return { tipo: 'nada', motivo: 'sin disponibles' };

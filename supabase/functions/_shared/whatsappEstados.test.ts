@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
 import { createHmac } from 'node:crypto';
-import { extraerEstados, anterioresValidos, firmaValida } from './whatsappEstados';
+import { extraerEstados, extraerRespuestas, anterioresValidos, firmaValida } from './whatsappEstados';
 
 const aviso = (statuses: unknown[]) => ({ entry: [{ changes: [{ field: 'messages', value: { statuses } }] }] });
 
@@ -21,6 +21,29 @@ describe('extraerEstados', () => {
     expect(extraerEstados({ entry: [{ changes: [{ value: { messages: [{}] } }] }] })).toEqual([]);
     expect(extraerEstados(null)).toEqual([]);
     expect(extraerEstados('hola')).toEqual([]);
+  });
+});
+
+describe('extraerRespuestas', () => {
+  const llega = (m: unknown, contacts: unknown = [{ wa_id: '34600000001', profile: { name: ' Ana ' } }]) =>
+    extraerRespuestas({ entry: [{ changes: [{ field: 'messages', value: { contacts, messages: [m] } }] }] });
+  const base = { id: 'wamid.R', from: '34600000001', timestamp: '1765550000' };
+  it('saca quién, qué y cuándo de un texto', () => {
+    expect(llega({ ...base, type: 'text', text: { body: ' A las 20 h en Usera ' } })).toEqual([{
+      id: 'wamid.R', telefono: '34600000001', nombre: 'Ana', texto: 'A las 20 h en Usera', en: new Date(1765550000 * 1000).toISOString(),
+    }]);
+  });
+  it('botones, reacciones y adjuntos también cuentan', () => {
+    expect(llega({ ...base, type: 'button', button: { text: 'Sí' } })[0].texto).toBe('Sí');
+    expect(llega({ ...base, type: 'reaction', reaction: { emoji: '👍' } })[0].texto).toBe('👍');
+    expect(llega({ ...base, type: 'image', image: { caption: 'el salón' } })[0].texto).toBe('[Ha mandado una foto, que no se puede ver aquí] el salón');
+    expect(llega({ ...base, type: 'unsupported' })[0].texto).toBe('[Mensaje sin texto]');
+  });
+  it('los avisos de entrega y la basura no son respuestas', () => {
+    expect(extraerRespuestas(aviso([{ id: 'wamid.A', status: 'read' }]))).toEqual([]);
+    expect(llega({ id: 'x', from: 'pepe' })).toEqual([]);
+    expect(llega({ ...base, type: 'text', text: { body: 'hola' } }, null)[0].nombre).toBeNull();
+    expect(extraerRespuestas(null)).toEqual([]);
   });
 });
 
