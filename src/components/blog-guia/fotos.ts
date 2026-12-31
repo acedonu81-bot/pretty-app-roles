@@ -80,6 +80,10 @@ const CREDITOS = {
   'contrato-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/party-dj-in-action', licencia: 'licencia libre' },
   'camareros-1': { autor: 'World Travel & Tourism Council', url: 'https://commons.wikimedia.org/wiki/File:WTTC_-_Members_%26_VIP_Dinner_-_28_September_2025_GS_Rome_(54819454023).jpg', licencia: 'CC BY 4.0' },
   'camareros-2': { autor: 'World Travel & Tourism Council', url: 'https://commons.wikimedia.org/wiki/File:WTTC_-_1JB08117_(54054182923).jpg', licencia: 'CC BY 2.0' },
+  'locales-1': { autor: 'Ruben Ortega', url: 'https://commons.wikimedia.org/wiki/File:Teatro_Kapital_Madrid.jpg', licencia: 'CC BY-SA 4.0' },
+  'locales-2': { autor: 'Daniel Lobo', url: 'https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Central_de_Madrid.jpg', licencia: 'CC BY 2.0' },
+  'promotor-4': { autor: 'Ruben Ortega', url: 'https://commons.wikimedia.org/wiki/File:Jose_AM_en_Teatro_Kapital.jpg', licencia: 'CC BY-SA 4.0' },
+  'promotor-5': { autor: 'Burst', url: 'https://burst.shopify.com/photos/woman-smiles-laying-on-a-bed-looking-at-her-phone', licencia: 'licencia libre' },
 } satisfies Record<string, Credito>;
 
 export type IdFoto = keyof typeof CREDITOS;

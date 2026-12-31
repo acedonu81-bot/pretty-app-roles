@@ -24,6 +24,8 @@ import { ROLE_MAP } from '@/lib/rolesPorCategoria';
 import { estadisticasPrecio, precioValido, usePrecioReal, esPreguntaPrecio, respuestaPrecio, valorPrecio, type EstadPrecio } from '@/lib/precioReal';
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
+import { servicioDePagina } from '@/lib/servicioDeRol';
+import { irAlFormulario, marcaPrincipal, NOTA_OFICIOS } from '@/lib/formularioEnPagina';
 import { logEvent } from '@/lib/track';
 import { marcaPedir, atenderToquesTempranos } from '@/lib/toqueTemprano';
 import BarraPedirMovil from '@/components/BarraPedirMovil';
@@ -362,11 +364,11 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
       { q: `¿Cuánto cuesta contratar un DJ en ${c}?`, a: c === 'Ibiza'
         ? `El precio de un DJ en Ibiza varía entre ${precio}/hora según el nombre del artista y el tipo de evento. Un DJ para villa privada cuesta orientativamente 300€-800€ por noche. DJs residentes de clubs reconocidos pueden superar los 2.000€. En XPEAK todos los perfiles muestran su tarifa pública.`
         : `El precio de un DJ en ${c} varía entre ${precio}/hora según experiencia y equipo. En XPEAK todos los perfiles muestran su tarifa pública antes de contactar.` },
-      { q: c === 'Ibiza' ? '¿Puedo contratar DJ para una fiesta en villa de Ibiza?' : `¿Cómo funciona el Flash Booking en ${c}?`,
+      { q: c === 'Ibiza' ? '¿Puedo contratar DJ para una fiesta en villa de Ibiza?' : `¿Puedo encontrar DJ con poca antelación en ${c}?`,
         a: c === 'Ibiza'
-          ? 'Sí. XPEAK tiene DJs especializados en eventos privados en villa: conocen la normativa de ruido de Ibiza, trabajan con equipo silencioso o indoor y tienen experiencia con grupos internacionales. Puedes publicar tu oferta de villa y recibir candidaturas de DJs de la zona.'
-          : `Publica una oferta urgente y avisamos al momento a los DJs de ${c}. Ideal para sustituciones de última hora.` },
-      ...(c === 'Ibiza' ? [{ q: '¿Con cuánta antelación hay que contratar DJ en Ibiza en temporada?', a: 'En temporada alta (junio-septiembre) los mejores DJs de Ibiza se agotan con 2-4 semanas de antelación. Si tu evento es en julio o agosto, reserva con al menos 1 mes. Para urgencias, el Flash Booking de XPEAK avisa al momento a los profesionales de tu zona.' }] : []),
+          ? 'Sí. XPEAK tiene DJs especializados en eventos privados en villa: conocen la normativa de ruido de Ibiza, trabajan con equipo silencioso o indoor y tienen experiencia con grupos internacionales. Di qué día es y en qué zona, y te contestan los que pueden ir.'
+          : `Sí. Di qué día es y dónde, y avisamos al momento a los DJs de ${c}. Vale también si te ha fallado el que tenías.` },
+      ...(c === 'Ibiza' ? [{ q: '¿Con cuánta antelación hay que contratar DJ en Ibiza en temporada?', a: 'En temporada alta (junio-septiembre) los mejores DJs de Ibiza se agotan con 2-4 semanas de antelación. Si tu evento es en julio o agosto, reserva con al menos 1 mes. Si vas con prisa, pide presupuesto en XPEAK y avisamos al momento a los profesionales de tu zona.' }] : []),
     ],
   },
   camareros: {
@@ -379,7 +381,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
       return `Camareros profesionales en ${c} para bodas, eventos de empresa y fiestas privadas. Flash Booking para urgencias. Contrato digital automático.`;
     },
     intro: (c) => {
-      if (c === 'Ibiza') return 'Ibiza necesita cientos de camareros extra cada temporada (mayo-septiembre). XPEAK conecta villas, clubs, restaurantes y organizadores de eventos con camareros y bartenders verificados disponibles en Ibiza: por horas, por noches o para toda la temporada. Personal extra de hostelería para urgencias con Flash Booking.';
+      if (c === 'Ibiza') return 'Ibiza necesita cientos de camareros extra cada temporada (mayo-septiembre). XPEAK conecta villas, clubs, restaurantes y organizadores de eventos con camareros y bartenders verificados disponibles en Ibiza: por horas, por noches o para toda la temporada. También personal extra de hostelería con poca antelación.';
       if (c === 'Palma') return 'Mallorca concentra una alta demanda de camareros extra en temporada estival. XPEAK conecta hoteles, fincas y organizadores de eventos en Palma con personal de sala verificado disponible para bodas, pool parties y eventos corporativos. Contratación por horas o por temporada.';
       return `Encuentra camareros y personal de sala en ${c} para cualquier tipo de evento: bodas, cenas corporativas, fiestas privadas y catering. XPEAK conecta organizadores con profesionales verificados con experiencia demostrable, disponibles para acuerdos puntuales o de temporada.`;
     },
@@ -390,8 +392,8 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
       { q: `¿Cuántos camareros necesito para mi evento en ${c}?`, a: 'Depende del formato: un cóctel necesita menos personal que una cena sentada con servicio a mesa. Indica el número de invitados y el formato en la solicitud y los camareros te dirán cuántos hacen falta.' },
       { q: c === 'Ibiza' ? '¿Puedo contratar camareros por temporada en Ibiza?' : '¿Puedo contratar camareros para una sola noche?',
         a: c === 'Ibiza'
-          ? 'Sí. XPEAK permite acuerdos de temporada completa (mayo-octubre) con contrato digital automático. También contrataciones puntuales para una sola noche o evento. El Flash Booking avisa al momento para urgencias.'
-          : `Sí. XPEAK permite contrataciones puntuales en ${c}. El Flash Booking notifica a los profesionales disponibles en tu zona al instante.` },
+          ? 'Sí. XPEAK permite acuerdos de temporada completa (mayo-octubre) con contrato digital automático. También contrataciones puntuales para una sola noche o evento. Si vas con prisa, avisamos al momento a los de la zona.'
+          : `Sí. XPEAK permite contrataciones puntuales en ${c}. Pides presupuesto y avisamos al momento a los profesionales de tu zona.` },
     ],
   },
   staff: {
@@ -439,7 +441,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
     faqs: (c, precio) => [
       { q: `¿Cuánto cuesta el catering para una boda en ${c}?`, a: `El catering para bodas en ${c} cuesta entre ${precio} por comensal según el menú y el servicio. Banquete sentado completo con vinos: 70€-120€/persona. Bufé: 50€-80€/persona.` },
       { q: `¿Qué incluye un servicio de catering completo en ${c}?`, a: 'Un catering completo incluye aperitivo, cóctel, banquete, barra libre, montaje, personal de sala y limpieza. En XPEAK cada proveedor detalla exactamente qué está incluido.' },
-      { q: '¿Con cuánta antelación debo contratar el catering?', a: 'Para bodas, cuanto antes: los caterings cierran sus fechas con meses de antelación. Para eventos de empresa pequeños, Flash Booking te ayuda a encontrar disponibilidad más rápido.' },
+      { q: '¿Con cuánta antelación debo contratar el catering?', a: 'Para bodas, cuanto antes: los caterings cierran sus fechas con meses de antelación. Para eventos de empresa pequeños, pide presupuesto a varios a la vez y ves antes quién está libre.' },
     ],
   },
   'disco-movil': {
@@ -463,7 +465,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
     faqs: (c, precio) => [
       { q: `¿Cuánto cuesta contratar un speaker en ${c}?`, a: `Un speaker profesional en ${c} cobra entre ${precio} por evento según su especialidad y trayectoria. Presentadores de eventos desde 300€; keynote speakers con experiencia internacional desde 1.000€.` },
       { q: `¿Qué diferencia hay entre un speaker y un presentador en ${c}?`, a: 'Un speaker da una ponencia o conferencia con contenido propio. Un presentador o MC conduce el evento, da paso a los actos y dinamiza la audiencia. Muchos profesionales hacen ambas funciones.' },
-      { q: '¿Puedo contratar un presentador bilingüe en ${c}?', a: `Sí. XPEAK tiene presentadores bilingüe (español/inglés) en ${c} para eventos con asistentes internacionales. Especifícalo en tu solicitud de Flash Booking.` },
+      { q: '¿Puedo contratar un presentador bilingüe en ${c}?', a: `Sí. XPEAK tiene presentadores bilingüe (español/inglés) en ${c} para eventos con asistentes internacionales. Dilo cuando le pidas presupuesto.` },
     ],
   },
   mago: {
@@ -523,7 +525,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
     intro: (c) => `Encuentra monologuistas y cómicos de stand-up en ${c} para cualquier tipo de evento. XPEAK conecta organizadores con los mejores cómicos verificados de ${c}: desde stand-up comedy para festivales hasta monólogos a medida para cenas corporativas y bodas.`,
     faqs: (c, precio) => [
       { q: `¿Cuánto cobran los monologuistas en ${c}?`, a: `Los monologuistas profesionales en ${c} cobran entre ${precio} por actuación. Monólogos cortos de 20 min: desde 250€. Shows completos de 60 min: desde 600€.` },
-      { q: `¿Dónde puedo encontrar monologuistas para eventos en ${c}?`, a: `En XPEAK tienes un directorio de monologuistas verificados en ${c} con vídeos de actuaciones anteriores, opiniones de clientes y disponibilidad en tiempo real. Puedes contactar directamente o usar Flash Booking para urgencias.` },
+      { q: `¿Dónde puedo encontrar monologuistas para eventos en ${c}?`, a: `En XPEAK tienes un directorio de monologuistas verificados en ${c} con vídeos de actuaciones anteriores, opiniones de clientes y disponibilidad en tiempo real. Les pides presupuesto directamente desde su ficha.` },
       { q: '¿Puedo contratar varios cómicos para una noche de stand-up?', a: 'Sí. XPEAK permite coordinar varios monologuistas para una misma noche. Ideal para festivales de humor, galas de empresa con varios actos o eventos benéficos con presentador y cómicos.' },
     ],
   },
@@ -560,7 +562,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
     faqs: (c, precio) => [
       { q: `¿Cuánto cuesta una peluquera a domicilio en ${c}?`, a: `Una peluquera a domicilio en ${c} cuesta entre ${precio} por servicio. Corte y peinado básico: 25€-60€. Peinado de novia con prueba previa: 80€-200€.` },
       { q: `¿La peluquería a domicilio en ${c} es solo para bodas?`, a: 'No. Aunque los peinados de novia y eventos son un caso de uso frecuente, la mayoría de profesionales también ofrecen servicio a domicilio para el día a día: cortes, color y tratamientos capilares.' },
-      { q: `¿Cómo encuentro una peluquera a domicilio cerca de mí en ${c}?`, a: 'Filtra por tu zona en el directorio de XPEAK y contacta directamente con las profesionales disponibles, o usa Flash Booking para recibir disponibilidad urgente.' },
+      { q: `¿Cómo encuentro una peluquera a domicilio cerca de mí en ${c}?`, a: 'Filtra por tu zona en el directorio de XPEAK y pide presupuesto directamente a la profesional que te guste.' },
     ],
   },
   'grupo-musical': {
@@ -585,7 +587,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
       { q: `¿Cuánto cuesta un técnico de sonido en ${c}?`, a: `Un técnico de sonido en ${c} cobra entre ${precio} según el tamaño del evento y si aporta equipo propio. Solo mano de obra sobre la instalación del local sale más barato que un servicio con P.A., mesa e iluminación incluidos. En XPEAK cada perfil muestra su tarifa antes de que contactes.` },
       { q: `¿El técnico trae el equipo o solo lo opera?`, a: 'Depende del perfil. Hay técnicos que trabajan como mano de obra sobre el equipo del local y otros que alquilan su propio material: altavoces, mesa de mezclas, microfonía e iluminación. Cada ficha indica en sus especialidades si incluye alquiler de equipo.' },
       { q: `¿Necesito técnico de sonido si ya tengo DJ?`, a: 'Para una fiesta en un local con instalación, normalmente no. Sí lo necesitas si hay música en vivo con varios micros, si el evento es al aire libre o en finca sin instalación, si hay discursos y ceremonia además de baile, o si el aforo pide un P.A. de verdad.' },
-      { q: `¿Con cuánta antelación se contrata el montaje en ${c}?`, a: 'Entre 2 y 3 meses en temporada alta. El montaje suele pedir visita previa o plano del espacio, y el equipo se reserva igual que el personal. Para urgencias, el Flash Booking distribuye tu oferta a los técnicos disponibles en la zona.' },
+      { q: `¿Con cuánta antelación se contrata el montaje en ${c}?`, a: 'Entre 2 y 3 meses en temporada alta. El montaje suele pedir visita previa o plano del espacio, y el equipo se reserva igual que el personal. Si vas con prisa, pide presupuesto y te contestan los que estén libres.' },
     ],
   },
   'alquiler-equipos': {
@@ -623,7 +625,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
     faqs: (c, precio) => [
       { q: `¿Cuánto cuesta alquilar un food truck en ${c}?`, a: `Un food truck en ${c} cuesta entre ${precio} por servicio según el menú, el número de comensales y las horas. Por persona suele estar entre 15€ y 70€. El desplazamiento puede ir aparte si el evento está lejos de su base.` },
       { q: `¿Qué necesita un food truck para montar en ${c}?`, a: 'Acceso para el vehículo, una zona llana de unos 4x3 metros y toma de corriente o espacio para su generador. Si el evento es en una finca o un recinto privado, confirma antes que admite vehículos de cocina.' },
-      { q: '¿Con cuánta antelación debo reservar un food truck?', a: 'Para bodas y fines de semana de mayo a septiembre, de 3 a 6 meses. Para un evento de empresa entre semana suele bastar con unas semanas. Con Flash Booking puedes pedir disponibilidad a varios food trucks a la vez.' },
+      { q: '¿Con cuánta antelación debo reservar un food truck?', a: 'Para bodas y fines de semana de mayo a septiembre, de 3 a 6 meses. Para un evento de empresa entre semana suele bastar con unas semanas. Con una sola solicitud preguntas a varios food trucks a la vez.' },
     ],
   },
   promotores: {
@@ -655,7 +657,7 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
       { q: `¿Cuánto cuesta contratar un payaso o animador en ${c}?`, a: `Un animador o payaso profesional en ${c} cuesta entre ${precio} por evento. Animación infantil básica (60 min): 150€-250€. Shows de circo o animación adultos: 300€-600€.` },
       { q: `¿Qué servicios incluye un animador infantil en ${c}?`, a: 'Los animadores infantiles en XPEAK suelen incluir magia, globoflexia, juegos y cuentacuentos. Algunos ofrecen también pintacaras y talleres de manualidades. Consulta el perfil de cada profesional para ver qué incluye su show.' },
       { q: `¿Puedo contratar un animador para una boda en ${c}?`, a: 'Sí. Muchos animadores en XPEAK tienen experiencia en bodas, tanto para entretener a los niños durante el banquete como para dinamizar al público adulto con juegos, humor o espectáculos de circo.' },
-      { q: '¿Hay animadores disponibles para eventos corporativos?', a: 'Sí. Artistas de circo, zanqueros, mimos y animadores de team building son muy demandados en eventos de empresa. Usa Flash Booking si necesitas un animador con urgencia para tu evento.' },
+      { q: '¿Hay animadores disponibles para eventos corporativos?', a: 'Sí. Artistas de circo, zanqueros, mimos y animadores de team building son muy demandados en eventos de empresa. Si vas con prisa, pide presupuesto y te contestan los que estén libres.' },
     ],
   },
   'locales-eventos': {
@@ -1001,7 +1003,10 @@ export default function CityLanding() {
   const [pedir, setPedir] = useState(false);
   const [eventoAnuncio, setEventoAnuncio] = useState('');
   // Páginas de región: el botón de «pide también» abre el mismo formulario con otro servicio marcado.
-  const [servicio, setServicio] = useState('DJ');
+  const servicioForm = servicioDePagina(dirPropio);
+  const [otroServicio, setServicio] = useState<string | null>(null);
+  const servicio = otroServicio ?? servicioForm;
+  const pedirAqui = () => { if (!irAlFormulario()) setPedir(true); };
   // Toque antes de que cargue la app: «¿Qué celebras?» y «pide también» llegan con su evento o su servicio.
   useEffect(() => atenderToquesTempranos(sitio => {
     const [, que, valor] = sitio.split(':');
@@ -1043,6 +1048,10 @@ export default function CityLanding() {
   // En DJs, orden comercial: Alvany 1.ª, Luceral 5.º y los de mejores fotos repartidos (lib/podio.ts).
   const professionals = categorySlug === 'dj' ? fijarDestacadosDj(profsCiudad, p => p.id, { alvanyPrimera: true }) : profsCiudad;
   const completa = !!deRegion || esPaginaCompleta(categorySlug, cityData.ciudad);
+  // Desde el 31 dic 2026 se puede pedir en todas las páginas de oficio, no solo en las de DJ completas: su
+  // botón principal era «Publicar oferta» y llevaba al registro de empresa (117 visitas en 30 días, 0
+  // formularios). Los oficios que el formulario no sabe repartir llevan al directorio, a pedir a uno concreto.
+  const sePide = completa || !!servicioForm;
   const propios = deRegion ? professionals.filter(p => esDeCiudad({ zone: p.city, city_ref: p.ref }, cityData.ciudad)) : professionals;
   const deLaCiudad = propios.length;
   // Una ciudad con tarifas de sobra (Barcelona) habla de sus precios y sus estilos; si no, de los de la región.
@@ -1133,21 +1142,21 @@ export default function CityLanding() {
       <p className="text-sm mb-6" style={{ color: viva ? '#fff' : '#5b6472' }}>
         {completa
           ? `Te contestan ${deRegion ? 'los DJs que puedan ir' : `DJs de ${cityData.ciudad}`} y habláis por el chat de XPEAK.`
-          : ['promotores', 'azafata', 'peluqueria'].includes(categorySlug)
-          ? 'Únete: contratos automáticos, Flash Booking para necesidades urgentes.'
-          : 'Únete: contratos automáticos y Flash Booking.'}
+          : sePide
+          ? 'Di qué día es y te contestan los que tengan la fecha libre. Es gratis y sin registro.'
+          : 'Mira sus fichas y pide presupuesto a quien más te guste. Es gratis y sin registro.'}
       </p>
-      {completa ? (
-        <button type="button" {...marcaPedir('ciudad:cierre')} onClick={() => setPedir(true)}
+      {sePide ? (
+        <button type="button" {...marcaPedir('ciudad:cierre')} onClick={pedirAqui}
           className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105"
           style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-          <Zap size={15} /> Pide DJ en {cityData.ciudad}
+          <Zap size={15} /> {completa ? `Pide DJ en ${cityData.ciudad}` : 'Pedir presupuesto'}
         </button>
       ) : (
-      <a href="/auth?mode=register&role=empresario"
+      <a href={`/directorio/${dirSlug}`}
         className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105"
         style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-        <Zap size={15} /> Empezar en {cityData.ciudad}
+        Ver fichas y pedir <ArrowRight size={15} />
       </a>
       )}
     </>
@@ -1175,7 +1184,7 @@ export default function CityLanding() {
         <script type="application/ld+json">{JSON.stringify(breadcrumbData)}</script>
       </Helmet>
 
-      <div className={`min-h-screen ${completa ? 'pb-24 sm:pb-0' : ''} ${viva ? 'ciudad-viva' : ''}`} style={{ ...(viva ? { '--cv': tema.fuerte, '--cv-suave': tema.suave } as CSSProperties : {}), background: viva ? `linear-gradient(180deg,${tema.ola} 0,${tema.ola} 1100px,#FFFFFF 2400px)` : deRegion ? TEMA_REGION[cityData.slug].fondo : esIbiza ? 'linear-gradient(180deg,#E3F8FA 0,#E3F8FA 900px,#FFF6E3 1800px,#FFFFFF 2800px)' : '#FFFFFF', color: '#111' }}>
+      <div className={`min-h-screen ${sePide ? 'pb-24 sm:pb-0' : ''} ${viva ? 'ciudad-viva' : ''}`} style={{ ...(viva ? { '--cv': tema.fuerte, '--cv-suave': tema.suave } as CSSProperties : {}), background: viva ? `linear-gradient(180deg,${tema.ola} 0,${tema.ola} 1100px,#FFFFFF 2400px)` : deRegion ? TEMA_REGION[cityData.slug].fondo : esIbiza ? 'linear-gradient(180deg,#E3F8FA 0,#E3F8FA 900px,#FFF6E3 1800px,#FFFFFF 2800px)' : '#FFFFFF', color: '#111' }}>
 
         <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
           <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
@@ -1185,17 +1194,17 @@ export default function CityLanding() {
             <a href="/precios" className="text-xs font-bold hidden sm:block transition-opacity hover:opacity-70" style={{ color: '#374151' }}>Precios</a>
             {/* En las páginas donde se puede pedir (DJ), el botón de arriba es pedir:
                 "Unirse" es para profesionales y competía con el objetivo de la página. */}
-            {completa ? (
-              <button type="button" {...marcaPedir('ciudad:arriba')} onClick={() => setPedir(true)}
+            {sePide ? (
+              <button type="button" {...marcaPedir('ciudad:arriba')} onClick={pedirAqui}
                 className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
                 style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-                Pedir DJ
+                {completa ? 'Pedir DJ' : 'Pedir presupuesto'}
               </button>
             ) : (
-            <a href="/auth?mode=register"
+            <a href={`/directorio/${dirSlug}`}
               className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
               style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-              Unirse
+              Ver fichas
             </a>
             )}
           </div>
@@ -1230,18 +1239,28 @@ export default function CityLanding() {
             </p>
             )
           ) : (
+          <>
           <div className="flex flex-col sm:flex-row gap-3">
-            <a href="/auth?mode=register&role=empresario"
+            {sePide && (
+            <button type="button" {...marcaPedir('ciudad:principal')} {...marcaPrincipal} onClick={pedirAqui}
               className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105"
               style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-              <Zap size={15} /> Publicar oferta
-            </a>
+              <Zap size={15} /> Pedir presupuesto
+            </button>
+            )}
             <a href={`/directorio/${dirSlug}`}
               className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105"
-              style={{ background: '#FFFFFF', border: '1.5px solid #2563EB', color: '#2563EB' }}>
-              Ver directorio <ArrowRight size={14} />
+              style={sePide ? { background: '#FFFFFF', border: '1.5px solid #2563EB', color: '#2563EB' } : { background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+              {sePide ? 'Ver fichas' : 'Ver fichas y pedir presupuesto'} <ArrowRight size={14} />
             </a>
           </div>
+          <p className="text-xs mt-3" style={{ color: '#4b5563' }}>Gratis y sin registro.</p>
+          {!ads && (
+          <p className="text-xs mt-3" style={{ color: '#4b5563' }}>
+            ¿Eres sala o empresa? <a href="/auth?mode=register&role=empresario" style={{ color: '#8B6A00', fontWeight: 700 }}>Publica una oferta</a>
+          </p>
+          )}
+          </>
           )}
         </section>
 
@@ -1286,7 +1305,7 @@ export default function CityLanding() {
               // "Flash Booking" no le dice nada a quien busca un DJ para su fiesta.
               completa
                 ? { label: 'Cómo funciona', value: 'Te contestan los DJs libres', icon: <Zap size={16} />, tono: '#2563EB' }
-                : { label: 'Flash Booking', value: ['promotores', 'azafata', 'peluqueria'].includes(categorySlug) ? 'Necesidades urgentes' : 'Aviso al momento', icon: <Zap size={16} />, tono: '#2563EB' },
+                : { label: 'Cómo funciona', value: sePide ? 'Te contestan los que están libres' : 'Eliges a uno y le escribes', icon: <Zap size={16} />, tono: '#2563EB' },
               { label: 'Contrato', value: 'Opcional', icon: <Shield size={16} />, tono: '#059669' },
             ].map(s => (
               <div key={s.label} className="flex items-center gap-3">
@@ -1304,7 +1323,7 @@ export default function CityLanding() {
         </section>
 
         {deRegion && <PropioRegion pagina={deRegion} slug={cityData.slug} />}
-        {completa && <BloquesCompletos ciudad={cityData.ciudad} ambito={ambito} regional={usaRegion} profs={conDatosPropios ? propios : professionals} st={st} onPedir={() => setPedir(true)} />}
+        {completa && <BloquesCompletos ciudad={cityData.ciudad} ambito={ambito} regional={usaRegion} profs={conDatosPropios ? propios : professionals} st={st} onPedir={pedirAqui} />}
 
 
         {profsFallo && (
@@ -1377,10 +1396,14 @@ export default function CityLanding() {
               { step: '01', title: 'Pide DJ', body: `Di qué día es y en qué parte de ${cityData.ciudad}. Sin registro ni contraseña.` },
               { step: '02', title: 'Confirma tu email', body: 'Te llega un correo con un botón. Al pulsarlo se lo mandamos a los DJs de la zona.' },
               { step: '03', title: 'Habla con el DJ', body: 'Cuando uno dice que sí, te escribimos y habláis por el chat de XPEAK para cerrar precio y detalles.' },
+            ] : sePide ? [
+              { step: '01', title: 'Pide presupuesto', body: `Di qué día es y en qué parte de ${cityData.ciudad}. Sin registro ni contraseña.` },
+              { step: '02', title: 'Confirma tu email', body: 'Te llega un correo con un botón. Al pulsarlo se lo mandamos a los profesionales de la zona.' },
+              { step: '03', title: 'Habla y decide', body: 'Cuando uno dice que sí, te escribimos y habláis por el chat de XPEAK para cerrar precio y detalles.' },
             ] : [
-              { step: '01', title: 'Crea tu cuenta', body: `Regístrate como sala, promotora u organizador en menos de 2 minutos. Sin tarjeta.` },
-              { step: '02', title: 'Publica tu oferta', body: `Describe el evento en ${cityData.ciudad}, fecha, horario y presupuesto. Flash Booking lo distribuye al instante.` },
-              { step: '03', title: 'Cierra el contrato', body: `Elige al profesional, firma el contrato digital con un clic. PDF listo para facturación.` },
+              { step: '01', title: 'Mira sus fichas', body: 'Fotos, trabajos y, si lo publica, lo que cobra.' },
+              { step: '02', title: 'Pide presupuesto', body: `Di qué día es y en qué parte de ${cityData.ciudad}. Sin registro ni contraseña.` },
+              { step: '03', title: 'Habla y decide', body: 'Confirmas tu email, te contesta por el chat de XPEAK y cerráis precio y detalles.' },
             ]).map(s => (
               <div key={s.step} className="cv-caja p-5 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
                 <p className="text-3xl font-black mb-3" style={{ color: 'rgba(184,148,30,0.45)' }}>{s.step}</p>
@@ -1442,10 +1465,10 @@ export default function CityLanding() {
 
         <FooterPublic />
       </div>
-      {completa && !pedir && <BarraPedirMovil texto={`Pide DJ en ${cityData.ciudad}`} onPedir={() => setPedir(true)} />}
+      {sePide && !pedir && <BarraPedirMovil texto={completa ? `Pide DJ en ${cityData.ciudad}` : 'Pedir presupuesto'} nota={completa ? undefined : NOTA_OFICIOS} onPedir={pedirAqui} />}
       {pedir && (
         <Suspense fallback={null}>
-          <ParticularRequestModal onClose={() => { setPedir(false); setEventoAnuncio(''); setServicio('DJ'); }} inicial={{ service: servicio, location: lugarInicial, eventType: eventoAnuncio || undefined }} />
+          <ParticularRequestModal onClose={() => { setPedir(false); setEventoAnuncio(''); setServicio(null); }} inicial={{ service: servicio, location: lugarInicial, eventType: eventoAnuncio || undefined }} />
         </Suspense>
       )}
     </>

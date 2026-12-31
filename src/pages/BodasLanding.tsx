@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import {
   Zap, Star, Shield, ArrowRight, Headphones, Wine, Camera, UtensilsCrossed,
@@ -6,6 +7,7 @@ import {
 import { BODA_TOTAL, DISCO_MOVIL, STAFF } from '@/data/preciosDjFuentes';
 import { TARIFAS } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
+import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 
 const SERVICIOS = [
   {
@@ -81,7 +83,7 @@ const FAQS = [
   },
   {
     q: '¿Con cuánta antelación debo contratar los proveedores?',
-    a: 'Para bodas en temporada alta (mayo-octubre): 9-12 meses para catering y fotógrafo, 6-9 meses para DJ y camareros. Para bodas en temporada baja o fechas entre semana, 3-6 meses suele ser suficiente. Si necesitas proveedores con poca antelación, el Flash Booking de XPEAK avisa al momento a los profesionales de tu zona.',
+    a: 'Para bodas en temporada alta (mayo-octubre): 9-12 meses para catering y fotógrafo, 6-9 meses para DJ y camareros. Para bodas en temporada baja o fechas entre semana, 3-6 meses suele ser suficiente. Si necesitas proveedores con poca antelación, al pedir presupuesto en XPEAK avisamos al momento a los profesionales de tu zona.',
   },
   {
     q: '¿Cuántos camareros necesito para mi boda?',
@@ -103,6 +105,7 @@ const BLOG_POSTS = [
 ];
 
 export default function BodasLanding() {
+  const [pedir, setPedir] = useState(false);
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -169,18 +172,18 @@ export default function BodasLanding() {
             Todos los proveedores para tu boda
           </h1>
           <p className="text-sm sm:text-lg mb-8 max-w-2xl leading-relaxed" style={{ color: 'rgba(0,0,0,0.6)' }}>
-            DJ, catering, fotógrafo, camareros, maquillaje y música en vivo. Profesionales verificados en toda España. Flash Booking para urgencias.
+            DJ, catering, fotógrafo, camareros, maquillaje y música en vivo en toda España. Pides presupuesto gratis y sin registro, y te contestan los que están libres.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
-            <a href="/presupuesto-boda"
+            <button type="button" onClick={() => setPedir(true)}
               className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105"
               style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-              <Zap size={15} /> Calcular presupuesto
-            </a>
-            <a href="/auth?mode=register&role=empresario"
+              <Zap size={15} /> Pedir presupuesto
+            </button>
+            <a href="/presupuesto-boda"
               className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105"
               style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.12)', color: '#222' }}>
-              Publicar oferta <ArrowRight size={14} />
+              Calcular cuánto cuesta <ArrowRight size={14} />
             </a>
           </div>
         </section>
@@ -189,7 +192,7 @@ export default function BodasLanding() {
         <section className="border-y" style={{ borderColor: 'rgba(0,0,0,0.06)', background: 'rgba(212,175,55,0.05)' }}>
           <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-8">
             {[
-              { label: 'Flash Booking', value: 'Aviso al momento', icon: <Zap size={16} /> },
+              { label: 'Cómo funciona', value: 'Te contestan los que están libres', icon: <Zap size={16} /> },
               { label: 'Boda media en España (Raisin)', value: BODA_TOTAL.media, icon: <Star size={16} /> },
               { label: 'Contrato', value: 'Opcional', icon: <Shield size={16} /> },
             ].map(s => (
@@ -286,18 +289,19 @@ export default function BodasLanding() {
             style={{ background: 'rgba(212,175,55,0.08)', border: '1px solid rgba(212,175,55,0.2)' }}>
             <h2 className="text-xl sm:text-3xl font-black mb-3">¿Organizas una boda en España?</h2>
             <p className="text-sm mb-6" style={{ color: 'rgba(0,0,0,0.55)' }}>
-              Únete: contratos automáticos y Flash Booking.
+              Pide presupuesto gratis y sin registro. Te contestan los que están libres.
             </p>
-            <a href="/auth?mode=register&role=empresario"
+            <button type="button" onClick={() => setPedir(true)}
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105"
               style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-              <Zap size={15} /> Empezar
-            </a>
+              <Zap size={15} /> Pedir presupuesto
+            </button>
           </div>
         </section>
 
         <FooterPublic />
       </div>
+      {pedir && <ParticularRequestModal onClose={() => setPedir(false)} inicial={{ eventType: 'Boda' }} />}
     </>
   );
 }

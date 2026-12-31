@@ -82,6 +82,12 @@ const AvailabilityCalendar = ({ userId, mode = 'edit', onRequestDate }: Availabi
   const prev = () => { if (month === 0) { setMonth(11); setYear(y => y - 1); } else setMonth(m => m - 1); };
   const next = () => { if (month === 11) { setMonth(0); setYear(y => y + 1); } else setMonth(m => m + 1); };
 
+  // Sin ninguna fecha marcada no se sabe si está libre: en verde parecía una promesa (31 dic 2026).
+  const sinMarcar = mode === 'view-request' && !ultimaMarca;
+  const libre = sinMarcar
+    ? { fondo: '#EFE9DA', texto: '#4a4433', sombra: 'none', nombre: 'Pregúntale' }
+    : { fondo: '#2fa561', texto: '#fff', sombra: '0 4px 10px -3px rgba(21,140,74,0.4)', nombre: 'Disponible' };
+
   const cells = buildGrid(year, month);
   const todayStr = fechaLocal(today);
 
@@ -112,12 +118,12 @@ const AvailabilityCalendar = ({ userId, mode = 'edit', onRequestDate }: Availabi
                   className="flex flex-col items-center justify-center rounded-lg py-2 gap-0.5"
                   style={{
                     cursor: isClickable ? 'pointer' : 'default',
-                    color: past ? '#a8a294' : isBlocked ? '#fff' : isToday ? '#33270a' : '#fff',
-                    background: past ? '#efece4' : isBlocked ? '#d94848' : isToday ? '#D4AF37' : '#2fa561',
+                    color: past ? '#a8a294' : isBlocked ? '#fff' : isToday ? '#33270a' : libre.texto,
+                    background: past ? '#efece4' : isBlocked ? '#d94848' : isToday ? '#D4AF37' : libre.fondo,
                     boxShadow: past ? 'none' : isBlocked
                       ? '0 4px 10px -3px rgba(196,45,45,0.35)'
                       : isToday ? '0 5px 12px -3px rgba(212,175,55,0.45)'
-                      : '0 4px 10px -3px rgba(21,140,74,0.4)',
+                      : libre.sombra,
                     textDecoration: isBlocked ? 'line-through' : undefined,
                   }}>
                   <span className="text-[0.75rem] font-bold uppercase opacity-80">{DAY_LABELS[(date.getDay() + 6) % 7]}</span>
@@ -129,13 +135,15 @@ const AvailabilityCalendar = ({ userId, mode = 'edit', onRequestDate }: Availabi
           <div className="flex items-center justify-between mt-3 pt-2" style={{ borderTop: '1px solid rgba(0,0,0,0.08)' }}>
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-1.5">
-                <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#2fa561' }} />
-                <span className="text-[0.75rem] font-semibold" style={{ color: '#3a3626' }}>Disponible</span>
+                <div className="w-2.5 h-2.5 rounded-full" style={{ background: libre.fondo, border: sinMarcar ? '1px solid #a59a7c' : undefined }} />
+                <span className="text-[0.75rem] font-semibold" style={{ color: '#3a3626' }}>{libre.nombre}</span>
               </div>
+              {!sinMarcar && (
               <div className="flex items-center gap-1.5">
                 <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#d94848' }} />
                 <span className="text-[0.75rem] font-semibold" style={{ color: '#3a3626' }}>No disponible</span>
               </div>
+              )}
             </div>
             <button onClick={() => setShowFullMonth(true)} className="text-xs font-semibold underline" style={{ color: '#8A6D0F' }}>
               Ver mes completo
@@ -145,7 +153,7 @@ const AvailabilityCalendar = ({ userId, mode = 'edit', onRequestDate }: Availabi
             <p className="text-[0.75rem] mt-2" style={{ color: '#6b6450' }}>
               {ultimaMarca
                 ? `Última fecha marcada por el profesional: ${textoHace(ultimaMarca)}.`
-                : 'Este profesional aún no ha marcado fechas ocupadas: confírmale la fecha por mensaje.'}
+                : 'Este profesional aún no ha marcado fechas ocupadas. Pregúntale si tiene libre la tuya.'}
             </p>
           )}
         </div>
@@ -223,17 +231,17 @@ const AvailabilityCalendar = ({ userId, mode = 'edit', onRequestDate }: Availabi
                     : isBlocked ? '#fff'
                     : isPast ? 'rgba(22,20,18,0.35)'
                     : isToday ? '#33270a'
-                    : isAvailable ? '#fff'
+                    : isAvailable ? libre.texto
                     : '#222',
                   background: isBlocked
                     ? '#d94848'
                     : isToday ? '#D4AF37'
-                    : isAvailable ? '#2fa561'
+                    : isAvailable ? libre.fondo
                     : 'transparent',
                   boxShadow: isBlocked
                     ? '0 4px 10px -3px rgba(196,45,45,0.35)'
                     : isToday ? '0 5px 12px -3px rgba(212,175,55,0.45)'
-                    : isAvailable ? '0 4px 10px -3px rgba(21,140,74,0.4)'
+                    : isAvailable ? libre.sombra
                     : 'none',
                   textDecoration: isBlocked ? 'line-through' : undefined,
                 }}>
@@ -246,13 +254,15 @@ const AvailabilityCalendar = ({ userId, mode = 'edit', onRequestDate }: Availabi
         <div className="flex items-center justify-between mt-3 pt-2" style={{ borderTop: '1px solid rgba(0,0,0,0.08)' }}>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-1.5">
-              <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#2fa561', boxShadow: '0 2px 5px rgba(21,140,74,0.4)' }} />
-              <span className="text-[0.75rem] font-semibold" style={{ color: '#3a3626' }}>Disponible</span>
+              <div className="w-2.5 h-2.5 rounded-full" style={{ background: libre.fondo, border: sinMarcar ? '1px solid #a59a7c' : undefined }} />
+              <span className="text-[0.75rem] font-semibold" style={{ color: '#3a3626' }}>{libre.nombre}</span>
             </div>
+            {!sinMarcar && (
             <div className="flex items-center gap-1.5">
               <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#d94848', boxShadow: '0 2px 5px rgba(196,45,45,0.35)' }} />
               <span className="text-[0.75rem] font-semibold" style={{ color: '#3a3626' }}>No disponible</span>
             </div>
+            )}
           </div>
           {mode === 'view-request' && (
             <button onClick={() => setShowFullMonth(false)} className="text-xs font-semibold underline" style={{ color: '#8A6D0F' }}>

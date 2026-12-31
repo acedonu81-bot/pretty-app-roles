@@ -61,7 +61,7 @@
         "npm:@capacitor/status-bar@^8.0.2",
         "npm:@elevenlabs/client@^1.39.1",
         "npm:@eslint/js@^9.32.0",
-        "npm:@hookform/resolvers@^3.10.0",
+        "npm:@huggingface/transformers@^4.3.2",
         "npm:@playwright/test@^1.57.0",
         "npm:@radix-ui/react-accordion@^1.2.11",
         "npm:@radix-ui/react-alert-dialog@^1.1.14",
@@ -138,12 +138,14 @@
         "npm:typescript-eslint@^8.38.0",
         "npm:typescript@^5.8.3",
         "npm:vaul@~0.9.9",
-        "npm:vite@^5.4.19",
-        "npm:vitest@^3.2.4",
-        "npm:zod@^3.25.76"
+        "npm:vite@^6.4.6",
+        "npm:vitest@^5.1.2"
       ],
       "overrides": {
-        "picomatch": "^4.0.3"
+        "picomatch": "^4.0.3",
+        "uuid": "^11.1.1",
+        "unzipper": "^0.12.5",
+        "postcss-selector-parser": "^6.1.5"
       }
     }
   }

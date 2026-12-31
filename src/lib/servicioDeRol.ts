@@ -37,3 +37,17 @@ export function servicioDeRol(role: string | null | undefined): string {
   const r = (role ?? '').trim().toLowerCase();
   return SERVICIO_POR_ROL[r] ?? 'Presupuesto';
 }
+
+/**
+ * Página /contratar-<oficio> -> servicio del formulario del particular. Sin entrada (maquillaje,
+ * humorista, speaker…) el formulario general no sabe a quién mandarlo: esas páginas llevan al
+ * directorio, donde se le pide presupuesto a una persona concreta (31 dic 2026).
+ */
+const SERVICIO_POR_PAGINA: Record<string, string> = {
+  dj: 'DJ', 'disco-movil': 'Disco móvil', 'grupo-musical': 'Música en directo', fotografo: 'Fotógrafo / vídeo',
+  camareros: 'Camareros', catering: 'Catering', 'food-truck': 'Food truck', azafata: 'Azafatas',
+  mago: 'Animación', animador: 'Animación', animadores: 'Animación', payaso: 'Animación', payasos: 'Animación',
+  'alquiler-equipos': 'Alquiler de equipo',
+};
+
+export const servicioDePagina = (slug: string): string | undefined => SERVICIO_POR_PAGINA[slug];

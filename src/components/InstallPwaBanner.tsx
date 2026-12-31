@@ -18,7 +18,7 @@ import IosInstallSheet from '@/components/IosInstallSheet';
 const DISMISS_KEY = 'xpeak_pwa_banner_dismissed';
 
 // `bottomOffset`: hueco que deja por debajo. En /descubrir hay una barra fija
-// abajo (acciones del perfil o "Crear cuenta y contactar") y la banda quedaba
+// abajo (acciones del perfil o "Pedir presupuesto") y la banda quedaba
 // tapada por ella (auditoría 15 oct 2026).
 export default function InstallPwaBanner({ bottomOffset = '1rem' }: { bottomOffset?: string } = {}) {
   const [dismissed, setDismissed] = useState(() => localStorage.getItem(DISMISS_KEY) === '1');

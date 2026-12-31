@@ -18,7 +18,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: '¿Cómo pido presupuesto a un profesional?',
-    a: 'Pulsa Contactar en su ficha o envía una solicitud con la fecha, el lugar y el tipo de evento. La solicitud llega a los profesionales de ese servicio a menos de 150 km de tu evento; los que estén disponibles pulsan Me interesa y te escriben por el chat para hablar de precio y detalles.',
+    a: 'Pulsa Escríbele en su ficha, o Pedir presupuesto para preguntar a varios, y di la fecha, el lugar y el tipo de evento. La solicitud llega a los profesionales de ese servicio a menos de 150 km de tu evento; los que estén disponibles pulsan Me interesa y te escriben por el chat para hablar de precio y detalles.',
   },
   {
     q: '¿Tengo que dar mi teléfono para pedir presupuesto?',
@@ -53,7 +53,7 @@ const jsonLd = [
     '@type': 'HowTo',
     name: 'Cómo contratar a un profesional para tu evento en XPEAK',
     step: [
-      { '@type': 'HowToStep', position: 1, name: 'Contacta o envía una solicitud', text: 'Elige a un profesional y pulsa Contactar, o rellena una solicitud con la fecha, el lugar y el tipo de evento. El teléfono es opcional.' },
+      { '@type': 'HowToStep', position: 1, name: 'Escribe a uno o pide presupuesto', text: 'Entra en la ficha de un profesional y pulsa Escríbele, o pulsa Pedir presupuesto para preguntar a varios. Di la fecha, el lugar y el tipo de evento. El teléfono es opcional.' },
       { '@type': 'HowToStep', position: 2, name: 'La solicitud llega a profesionales cercanos', text: 'Llega a los profesionales de ese servicio que están a menos de 150 km de tu evento.' },
       { '@type': 'HowToStep', position: 3, name: 'Te escriben los disponibles', text: 'Los que estén disponibles pulsan Me interesa y te escriben por el chat.' },
       { '@type': 'HowToStep', position: 4, name: 'Os ponéis de acuerdo', text: 'En el chat habláis de precio y detalles. Uno pulsa Proponer acuerdo y, si el otro acepta, quedáis Conectados.' },
@@ -76,10 +76,6 @@ const ComoFunciona = () => {
       <AmbientBackground />
 
       <main className="flex-1 z-10 w-full min-w-0 max-w-3xl mx-auto px-4 py-12">
-        <Link to="/" className="inline-block mb-8 text-xs font-bold transition-colors" style={{ color: '#8B6A00' }}>
-          ← Volver al inicio
-        </Link>
-
         <h1 className="text-3xl font-black tracking-tight mb-3" style={{ color: '#111' }}>
           Cómo funciona <span className="text-gradient">XPEAK</span>
         </h1>
@@ -107,7 +103,7 @@ const ComoFunciona = () => {
           <section id="solicitudes" className="glass-panel p-6 md:p-8" style={panel}>
             <h2 className="text-lg font-black mb-4" style={{ color: '#111' }}>2. Cómo funcionan las solicitudes y los presupuestos</h2>
             <ol className="space-y-3 list-decimal pl-5">
-              <li>Eliges a un profesional y pulsas <strong style={{ color: '#111' }}>Contactar</strong>, o rellenas una solicitud con la fecha, el lugar y el tipo de evento. El teléfono es opcional.</li>
+              <li>Entras en la ficha de un profesional y pulsas <strong style={{ color: '#111' }}>Escríbele</strong>, o pulsas <strong style={{ color: '#111' }}>Pedir presupuesto</strong> para preguntar a varios. Dices la fecha, el lugar y el tipo de evento. El teléfono es opcional.</li>
               <li>La solicitud llega a los profesionales de ese servicio que están a menos de 150 km de tu evento.</li>
               <li>Los que estén disponibles pulsan <strong style={{ color: '#111' }}>Me interesa</strong> y te escriben por el chat.</li>
               <li>En el chat habláis de precio y detalles. Cuando os ponéis de acuerdo, uno pulsa <strong style={{ color: '#111' }}>Proponer acuerdo</strong> y, si el otro acepta, quedáis <strong style={{ color: '#111' }}>Conectados</strong>.</li>

@@ -63,6 +63,17 @@ describe('AvailabilityCalendar visto por un visitante', () => {
     const pasados = (new Date().getDay() + 6) % 7;
     expect(diasBoton().filter(b => (b as HTMLButtonElement).disabled)).toHaveLength(pasados);
     expect(diasBoton().filter(b => (b as HTMLElement).style.textDecoration === 'line-through')).toHaveLength(0);
+    // Sin nada marcado no se promete: ni verde ni «Disponible» (31 dic 2026).
+    expect(screen.queryByText('Disponible')).toBeNull();
+    expect(screen.getByText('Pregúntale')).toBeTruthy();
+    expect(diasBoton().some(b => (b as HTMLElement).style.background.includes('47, 165, 97'))).toBe(false);
+  });
+
+  it('si ha marcado alguna fecha, los libres sí salen como disponibles', async () => {
+    estado.respuesta = { fechas: [], ultima_marca: new Date().toISOString() };
+    render(<AvailabilityCalendar userId="u1" mode="view-request" />);
+    expect(await screen.findByText('Disponible')).toBeTruthy();
+    expect(screen.queryByText('Pregúntale')).toBeNull();
   });
 
   it('si la función falla, no rompe y deja el aviso de confirmar por mensaje', async () => {
