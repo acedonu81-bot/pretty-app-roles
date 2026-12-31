@@ -4,6 +4,7 @@ import { enlaceFiesta, estadoAcuerdo, leerFiesta, type Mensaje } from '../_share
 import { enlaceContestar, taparLlaves } from '../_shared/contestar.ts';
 import { ocultarContacto } from '../_shared/ocultarContacto.ts';
 import { saleAunqueEsteDeBaja } from '../_shared/saleAunqueEsteDeBaja.ts';
+import { queSolicitud } from '../_shared/respuestaSolicitud.ts';
 import { SMTPClient } from 'https://deno.land/x/denomailer@1.6.0/mod.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
@@ -3674,6 +3675,9 @@ async function atender(req: Request): Promise<Response> {
     const tmpl = TEMPLATES[type];
     if (!tmpl) return new Response(JSON.stringify({ error: `Unknown type: ${type}` }), { status: 400, headers: corsHeaders });
 
+    // Tal como está en la solicitud, antes de ponerla legible: la usa la comprobación de bajas.
+    const fechaSolicitud = String(data?.fecha ?? data?.event_date ?? '') || null;
+
     // Fecha del evento legible (4 dic 2026): "2027-01-09" o "09/01/2027" salían
     // tal cual en el correo; ahora "sábado 9 de enero de 2027".
     if (data && typeof data.event_date === 'string') {
@@ -3876,7 +3880,14 @@ async function atender(req: Request): Promise<Response> {
       const resolvedUserId = data?.user_id ?? data?.professional_user_id ?? null;
       const { data: optedOut } = await optOutClient
         .rpc('email_opted_out', { p_user_id: resolvedUserId, p_email: to });
-      if (optedOut) {
+      // De baja, pero es la respuesta a una solicitud que hizo después: esa sí le llega.
+      // En un mensaje o una propuesta, el profesional es quien llama; nunca un dato del correo.
+      const cual = optedOut ? queSolicitud(type, {
+        fecha: fechaSolicitud, modo: data?.modo,
+        profesional: callerId ?? (type === 'booking_status_update' ? data?.professional_user_id ?? null : null),
+      }) : null;
+      const { data: laEspera } = cual ? await optOutClient.rpc('correo_de_solicitud_permitida', { p_email: to, ...cual }) : { data: false };
+      if (optedOut && laEspera !== true) {
         return new Response(JSON.stringify({ ok: true, skipped: 'opt_out' }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       }
     }
