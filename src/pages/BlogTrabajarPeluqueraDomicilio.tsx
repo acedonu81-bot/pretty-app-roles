@@ -13,7 +13,7 @@ export default function BlogTrabajarPeluqueraDomicilio() {
       path={path} titulo="Cómo trabajar de peluquera a domicilio en bodas y eventos" h1="Cómo trabajar de peluquera a domicilio en bodas y eventos"
       metaDesc="Guía para peluqueras y peluqueros que quieren trabajar a domicilio en bodas y eventos en España: sueldo de referencia según Indeed, qué material llevar y cómo conseguir novias."
       entradilla="En el salón, si te retrasas, la siguiente espera leyendo una revista. En casa de una novia hay un fotógrafo, una madre, un perro y una iglesia que no espera. El peinado te sale solo. La mañana hay que montarla."
-      publicada="2026-10-26" migas={[{ nombre: 'Peluquería', href: '/directorio/peluqueria' }, { nombre: 'A domicilio' }]}
+      publicada="2026-10-26" migas={[{ nombre: 'Peluquería', href: '/contratar-peluqueria' }, { nombre: 'A domicilio' }]}
       foto={foto('peluqueria-1', 'Peluquera secando el pelo con un cepillo redondo')} color={C}
       pieza={<LaMananaDeLaBoda articulo={path} />}
       indice={[{ id: 'pieza', label: '¿A qué hora empiezas?' }, { id: 'prueba', label: 'La prueba vale más que el peinado' }, { id: 'maletin', label: 'El maletín' }, { id: 'cobrar', label: 'Cuánto cobrar' }]}
@@ -40,7 +40,7 @@ export default function BlogTrabajarPeluqueraDomicilio() {
             { que: 'La lista', como: 'Quién se peina, decidido antes. Ese día no se añade nadie.' },
           ]} />
           <P>Los precios están en <A href="/blog/peluqueria-domicilio-eventos-precio">peluquería a domicilio para eventos</A>.</P>
-          <Invitacion color="#0E7490" titulo="Mira peinados de verdad" boton="Ver peluqueras" href="/directorio/peluqueria" />
+          <Invitacion color="#0E7490" titulo="Mira peinados de verdad" boton="Ver peluqueras" href="/contratar-peluqueria" />
         </> },
       ]}
       faqs={[

@@ -6,6 +6,10 @@
  *
  * Excluidos permanentemente a petición propia (no promocionar): Casa Vieja
  * Bar, Trastevere, Terminal 55, B12 Madrid, Black Star.
+ *
+ * Quitados el 31 dic 2026 al repasar todas las webs: Lobsterie (cerrado según
+ * Time Out), Finca El Destino (no admite fiestas), La Guarida Creativa (es un
+ * coworking) y Sala BaoBao (su web ya no existe).
  */
 export interface LocalInvestigado {
   nombre: string;
@@ -32,7 +36,6 @@ export const EMBLEMATICOS: LocalInvestigado[] = [
 ];
 
 export const SALAS: LocalInvestigado[] = [
-  { nombre: 'Sala BaoBao', zona: 'Chamberí', tipo: 'Discoteca, aforo 380', web: 'https://baobaomadrid.com', foto: G_DISCO[0], fotoReal: false, categoria: 'sala' },
   { nombre: 'Privados Madrid', zona: 'Leganés', tipo: '15 salas privadas', web: 'https://privadosmadrid.com', foto: G_DISCO[1], fotoReal: false, categoria: 'sala' },
   { nombre: 'Bodeguita de Enmedio', zona: 'Centro / La Latina', tipo: 'Sala de eventos', web: 'https://bodeguitadeenmedio.es', foto: G_DISCO[2], fotoReal: false, categoria: 'sala' },
   { nombre: 'Copérnico The Club', zona: 'Moncloa', tipo: 'Sala / discoteca', web: 'https://salacopernico.es', foto: G_DISCO[3], fotoReal: false, categoria: 'sala' },
@@ -58,23 +61,20 @@ export const TERRAZAS: LocalInvestigado[] = [
   { nombre: 'Ella Sky Bar', zona: 'Gran Vía', tipo: 'Rooftop con vistas a Callao', web: 'https://ellaskybar.es', foto: G_ROOFTOP[2], fotoReal: false, categoria: 'terraza' },
   { nombre: 'Irreverente Madrid', zona: 'Chamberí', tipo: 'Club + rooftop', web: 'https://irreverentemadrid.es', foto: G_ROOFTOP[3], fotoReal: false, categoria: 'terraza' },
   { nombre: 'La Azotea Caribú', zona: 'Salamanca', tipo: 'Rooftop de 460m²', foto: G_ROOFTOP[4], fotoReal: false, categoria: 'terraza' },
-  { nombre: 'La Guarida Creativa', zona: 'Móstoles / zona sur', tipo: 'Terraza chill-out', web: 'https://laguaridacreativa.es', foto: G_ROOFTOP[0], fotoReal: false, categoria: 'terraza' },
   { nombre: 'Areia Chill Out', zona: 'Chueca', tipo: 'Bar chill-out', web: 'https://www.areiachillout.com', foto: G_ROOFTOP[1], fotoReal: false, categoria: 'terraza' },
-  { nombre: 'Lobsterie', zona: 'Chueca', tipo: 'Bar con eventos privados', web: 'https://lobsterie.com', foto: G_ROOFTOP[2], fotoReal: false, categoria: 'terraza' },
 ];
 
 export const HUERTAS_LATINA: LocalInvestigado[] = [
-  { nombre: 'Café Central', zona: 'Huertas', tipo: 'Sala de conciertos y jazz histórica', web: 'https://www.cafecentralmadrid.com', foto: G_BAR[0], fotoReal: false, categoria: 'huertas-latina' },
+  { nombre: 'Café Central', zona: 'Huertas', tipo: 'Jazz en directo, ahora en el Ateneo', web: 'https://cafecentralmadrid.com', foto: G_BAR[0], fotoReal: false, categoria: 'huertas-latina' },
   { nombre: 'Tablao Flamenco 1911', zona: 'Huertas / Plaza Santa Ana', tipo: 'Tablao flamenco desde 1911', web: 'https://tablaoflamenco1911.com', foto: G_BAR[1], fotoReal: false, categoria: 'huertas-latina' },
   { nombre: 'ContraClub', zona: 'La Latina', tipo: 'Sala de conciertos y eventos', web: 'https://contraclub.es', foto: G_DISCO[3], fotoReal: false, categoria: 'huertas-latina' },
 ];
 
 export const FINCAS: LocalInvestigado[] = [
   { nombre: 'Finca Valaurea', zona: 'Colmenar de Oreja (Madrid)', tipo: 'Finca para bodas y celebraciones', web: 'https://fincavalaurea.es', foto: G_FINCA[0], fotoReal: false, categoria: 'finca' },
-  { nombre: 'Finca El Destino', zona: 'El Berrueco (Madrid)', tipo: 'Finca con piscina, sierra norte', web: 'https://fincaeldestino.com', foto: G_FINCA[1], fotoReal: false, categoria: 'finca' },
   { nombre: 'Antigua Fábrica de Harinas', zona: 'Torremocha de Jarama (Madrid)', tipo: 'Finca para eventos al aire libre', web: 'https://antiguafabricadeharinas.com', foto: G_FINCA[2], fotoReal: false, categoria: 'finca' },
   { nombre: 'Finca Los Tablares', zona: 'Colmenar de Oreja (Madrid)', tipo: 'Finca de 2 hectáreas', web: 'https://fincalostablares.com', foto: G_FINCA[0], fotoReal: false, categoria: 'finca' },
-  { nombre: 'Poblado Medieval', zona: 'Puente del Congosto (a 1h de Madrid)', tipo: 'Complejo para despedidas con alojamiento', web: 'https://www.pobladomedieval.es', foto: G_FINCA[1], fotoReal: false, categoria: 'finca' },
+  { nombre: 'Poblado Medieval', zona: 'Puente del Congosto (Salamanca)', tipo: 'Complejo para despedidas con alojamiento', web: 'https://www.pobladomedieval.es', foto: G_FINCA[1], fotoReal: false, categoria: 'finca' },
 ];
 
 export const TODOS_LOS_LOCALES_INVESTIGADOS: LocalInvestigado[] = [

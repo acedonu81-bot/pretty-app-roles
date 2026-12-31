@@ -1,246 +1,87 @@
-import { Helmet } from 'react-helmet-async';
+import { DoorOpen, PartyPopper } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import LaMismaFiesta from '@/components/blog-guia/LaMismaFiesta';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
-import CtaProfesional from '@/components/CtaProfesional';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import { EMBLEMATICOS as emblematicos, SALAS as salas, BARES as bares, TERRAZAS as terrazas, HUERTAS_LATINA as huertasLatina, FINCAS as fincas, LocalInvestigado } from '@/data/localesEventosMadrid';
+import ParedDeLocales from '@/components/blog-guia/ParedDeLocales';
+import { foto } from '@/components/blog-guia/fotos';
+import { TODOS_LOS_LOCALES_INVESTIGADOS as LOCALES } from '@/data/localesEventosMadrid';
+import { BARRA_LIBRE, SALA_PRIVADA } from '@/data/preciosLocales';
+import { euros } from '@/data/tarifasDj';
 
-const article = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Salas y locales para eventos en Madrid: terrazas y fincas',
-  description: '36 salas, discotecas, terrazas, azoteas y fincas para eventos y fiestas privadas en Madrid, por zona y con enlace a la web de cada local.',
-  datePublished: '2026-09-21',
-  dateModified: '2026-12-22',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
-  image: 'https://xpeak.es/img/locales-madrid/generico-discoteca-1.jpg',
-  url: 'https://xpeak.es/blog/locales-para-eventos-madrid',
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Cómo elegir el local adecuado para una fiesta privada en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del tipo de evento y del número de invitados: una discoteca con sala privada funciona bien para cumpleaños y despedidas urbanas, una terraza o azotea para algo más tranquilo, y una finca a las afueras cuando el grupo quiere pasar el fin de semana completo fuera de la ciudad.' } },
-    { '@type': 'Question', name: '¿Los locales de esta guía cobran comisión por reservar a través de XPEAK?', acceptedAnswer: { '@type': 'Answer', text: 'No. Esta es una guía informativa: cada local se contacta directamente a través de su propia web, teléfono o Instagram. XPEAK no gestiona la reserva del espacio.' } },
-    { '@type': 'Question', name: '¿Con cuánta antelación hay que reservar un local para una fiesta o despedida?', acceptedAnswer: { '@type': 'Answer', text: 'Para salas y discotecas en Madrid capital, entre 3 y 6 semanas suele ser suficiente salvo fechas muy señaladas como Navidad o fin de curso. Para fincas de despedida, sobre todo en primavera y verano, conviene reservar con 2 o 3 meses de margen porque la disponibilidad de fin de semana se agota antes.' } },
-    { '@type': 'Question', name: '¿Además del local, quién más hace falta para organizar el evento?', acceptedAnswer: { '@type': 'Answer', text: 'El local es solo una parte: la mayoría de eventos necesitan también DJ o música, catering, fotografía o algún tipo de animación según el tipo de celebración. XPEAK reúne a esos profesionales en un directorio aparte, para contratarlos todos desde el mismo carrito de evento.' } },
-  ],
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Locales para eventos en Madrid', item: 'https://xpeak.es/blog/locales-para-eventos-madrid' },
-  ],
-};
-
-
-function VenueCard({ local }: { local: LocalInvestigado }) {
-  return (
-    <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid rgba(10,9,8,0.09)' }}>
-      <div className="relative" style={{ aspectRatio: '4/3' }}>
-        <img src={local.foto} alt={local.nombre} className="w-full h-full object-cover" loading="lazy" />
-        <span
-          className="absolute top-2.5 left-2.5 text-[0.75rem] font-black uppercase tracking-wide text-white px-2 py-1 rounded-md"
-          style={{ background: 'rgba(10,9,8,0.55)', backdropFilter: 'blur(3px)' }}
-        >
-          {local.zona}
-        </span>
-      </div>
-      <div className="p-4">
-        <p className="text-base font-black" style={{ fontFamily: "'Syne', sans-serif" }}>{local.nombre}</p>
-        <p className="text-xs mb-3" style={{ color: '#57544d' }}>{local.tipo}</p>
-        {local.web && (
-          <a href={local.web} target="_blank" rel="noopener noreferrer nofollow" className="text-xs font-black transition-opacity hover:opacity-70" style={{ color: '#0D9488' }}>
-            Ver web →
-          </a>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function Featured({ local }: { local: LocalInvestigado }) {
-  return (
-    <div className="grid md:grid-cols-2 rounded-3xl overflow-hidden mb-4" style={{ border: '1px solid rgba(10,9,8,0.09)' }}>
-      <div style={{ aspectRatio: '16/11' }}>
-        <img src={local.foto} alt={local.nombre} className="w-full h-full object-cover" loading="lazy" />
-      </div>
-      <div className="p-7 flex flex-col justify-center">
-        <span className="inline-block w-fit text-[0.75rem] font-black uppercase mb-2.5 px-2.5 py-1 rounded-md" style={{ color: '#8a6d1a', background: 'rgba(212,175,55,0.14)' }}>
-          {local.zona}
-        </span>
-        <p className="text-xl font-black mb-2" style={{ fontFamily: "'Syne', sans-serif" }}>{local.nombre}</p>
-        <p className="text-sm mb-4" style={{ color: '#57544d' }}>{local.tipo}</p>
-        {local.web && (
-          <a href={local.web} target="_blank" rel="noopener noreferrer nofollow" className="w-fit text-xs font-black transition-opacity hover:opacity-70" style={{ color: '#0D9488' }}>
-            Ver web →
-          </a>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function SectionDivider({ id, title }: { id: string; title: string }) {
-  return (
-    <div id={id} className="flex items-center gap-4 mt-14 mb-6 scroll-mt-20">
-      <h2 className="text-sm font-black uppercase tracking-wide sm:whitespace-nowrap" style={{ fontFamily: "'Syne', sans-serif" }}>{title}</h2>
-      <div className="flex-1 h-px" style={{ background: 'rgba(10,9,8,0.09)' }} />
-    </div>
-  );
-}
-
-function Grid({ locales }: { locales: LocalInvestigado[] }) {
-  return (
-    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {locales.map((l) => <VenueCard key={l.nombre} local={l} />)}
-    </div>
-  );
-}
+const path = '/blog/locales-para-eventos-madrid';
+const C = '#0F766E';
+const [bar] = BARRA_LIBRE;
 
 export default function BlogLocalesEventosMadrid() {
   return (
-    <>
-      <Helmet>
-        <title>Salas y locales para eventos en Madrid: terrazas y fincas | XPEAK</title>
-        <meta name="description" content="36 salas, discotecas, terrazas, azoteas y fincas para eventos y fiestas privadas en Madrid, por zona y con enlace a la web de cada local." />
-        <link rel="canonical" href="https://xpeak.es/blog/locales-para-eventos-madrid" />
-        <meta property="og:title" content="Locales para eventos en Madrid | XPEAK Blog" />
-        <meta property="og:description" content="Guía de salas, terrazas, azoteas y fincas para fiestas y despedidas en Madrid, con contacto directo de cada local." />
-        <meta property="og:url" content="https://xpeak.es/blog/locales-para-eventos-madrid" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/img/locales-madrid/generico-discoteca-1.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/img/locales-madrid/generico-discoteca-1.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#0D9488' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register&role=empresario" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#0D9488,#B8941E)', color: '#000' }}>
-              Unirse
-            </a>
-          </div>
-        </nav>
-
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-5 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-
-          {/* Hero con foto de ancho completo */}
-          <div className="relative rounded-3xl overflow-hidden mb-8" style={{ height: 380 }}>
-            <img src={emblematicos[0].foto} alt="" className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(10,9,8,0) 0%, rgba(10,9,8,0.2) 40%, rgba(10,9,8,0.92) 100%)' }} />
-            <div className="relative z-10 h-full flex flex-col justify-end p-6 sm:p-10">
-              <span
-                className="inline-flex items-center gap-1.5 w-fit text-[0.75rem] font-black uppercase tracking-widest px-3 py-1.5 rounded-full mb-4"
-                style={{ background: 'rgba(212,175,55,0.16)', border: '1px solid rgba(212,175,55,0.4)', color: '#8B6A00', backdropFilter: 'blur(4px)' }}
-              >
-                Organizadores · XPEAK Blog
-              </span>
-              <h1 className="font-black tracking-tight leading-[1.05] mb-3 text-white" style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(28px,5vw,46px)' }}>
-                Salas y locales para eventos en Madrid
-              </h1>
-              <p className="text-sm sm:text-base max-w-xl" style={{ color: 'rgba(255,255,255,0.75)' }}>
-                36 salas, discotecas, terrazas, azoteas y fincas para tu fiesta privada, cumpleaños, evento de empresa o despedida.
-              </p>
-            </div>
-          </div>
-
-          <div className="max-w-2xl">
-            <p
-              className="text-xl sm:text-2xl font-bold leading-snug mb-8 pl-5"
-              style={{ fontFamily: "'Syne', sans-serif", borderLeft: '4px solid #D4AF37' }}
-            >
-              Encontrar local es solo el primer paso. Lo demás lo resuelves hablando directamente con cada uno.
-            </p>
-
-            <p className="text-base leading-relaxed mb-2" style={{ color: '#222' }}>
-              ¿Buscas una sala o un espacio para eventos en Madrid? Aquí tienes 36 sitios reales ordenados por tipo y zona: salas y discotecas para fiestas privadas, bares con terraza, azoteas y fincas a las afueras. Hablas directamente con cada local, sin intermediarios.
-            </p>
-
-            <div className="flex flex-wrap gap-2 mt-6">
-              {[
-                ['emblematicas', 'Emblemáticas'],
-                ['salas', 'Salas y discotecas'],
-                ['bares', 'Bares con terraza'],
-                ['rooftops', 'Rooftops'],
-                ['huertas', 'Huertas y La Latina'],
-                ['fincas', 'Fincas para despedidas'],
-              ].map(([id, label]) => (
-                <a key={id} href={`#${id}`} className="text-xs font-bold px-3.5 py-2 rounded-full transition-colors hover:opacity-70" style={{ background: '#fafaf8', border: '1px solid rgba(10,9,8,0.09)' }}>
-                  {label}
-                </a>
-              ))}
-            </div>
-            <time className="text-xs mt-6 block" style={{ color: '#666' }}>22 diciembre 2026</time>
-          </div>
-
-          <SectionDivider id="emblematicas" title="Discotecas emblemáticas" />
-          <Featured local={emblematicos[0]} />
-          <Grid locales={emblematicos.slice(1)} />
-
-          <SectionDivider id="salas" title="Salas y discotecas para fiesta privada" />
-          <Grid locales={salas} />
-
-          <SectionDivider id="bares" title="Bares con terraza o varias plantas" />
-          <Grid locales={bares} />
-
-          <SectionDivider id="rooftops" title="Terrazas y azoteas" />
-          <Grid locales={terrazas} />
-
-          <SectionDivider id="huertas" title="Huertas y La Latina" />
-          <Grid locales={huertasLatina} />
-
-          <SectionDivider id="fincas" title="Fincas para despedidas de soltero/a (1-2h de Madrid)" />
-          <Featured local={fincas[0]} />
-          <Grid locales={fincas.slice(1)} />
-
-          <div className="max-w-2xl mt-14">
-            <SectionDivider id="faq" title="Preguntas frecuentes" />
-            <div className="space-y-4">
-              {faqStructured.mainEntity.map((f) => (
-                <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                  <h3 className="text-sm font-black mb-2">{f.name}</h3>
-                  <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{f.acceptedAnswer.text}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="p-6 rounded-2xl text-center mt-10" style={{ background: 'rgba(13,148,136,0.04)', border: '1px solid rgba(13,148,136,0.12)' }}>
-              <p className="text-sm font-black mb-2">Con el local decidido, falta el resto del equipo</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>
-                En XPEAK encuentras profesionales para tu evento y los añades todos a un mismo carrito, sin buscar por separado.
-              </p>
-              <a href="/descubrir" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#0D9488,#B8941E)', color: '#000' }}>
-                Ver directorio de profesionales →
-              </a>
-            </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </main>
-
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 mb-12"><KomvoBanner origen="blog" /></div>
-        <BlogRelatedPosts currentSlug='/blog/locales-para-eventos-madrid' tag='Organizadores' />
-        <CtaProfesional slug="locales-eventos" origen="blog" />
-        <FooterPublic />
-        <BlogScrollCTA role="empresario" storageKey="xpeak_scrollcta_locales_madrid" articlePath="/blog/locales-para-eventos-madrid" />
+    <GuiaRevista
+      path={path} titulo="Salas y locales para eventos en Madrid: terrazas y fincas" h1="Salas y locales para eventos en Madrid"
+      metaDesc={`${LOCALES.length} salas, bares, azoteas y fincas para tu fiesta en Madrid, con el enlace a cada uno. Y lo que cuesta de verdad: salas enteras desde ${SALA_PRIVADA.tramos[0][1]} €.`}
+      entradilla="Antes de mirar sitios, cuenta cuántos vais. Es lo que decide si te sale mejor una sala entera, un rincón de un bar o una finca."
+      publicada="2026-09-21" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }}
+      migas={[{ nombre: 'Madrid', href: '/contratar-dj/madrid' }, { nombre: 'Locales para eventos' }]}
+      foto={foto('locales-1', 'La pista y los balcones de Teatro Kapital, en Madrid, llenos de gente')} color={C}
+      pieza={<LaMismaFiesta articulo={path} />}
+      indice={[{ id: 'pieza', label: 'La misma fiesta, en tres sitios' }, { id: 'locales', label: `Los ${LOCALES.length} locales` }, { id: 'cuesta', label: 'Lo que cuesta una sala entera' }, { id: 'visita', label: 'Qué mirar cuando vayas' }]}
+      pregunta="¿Buscas sitio o lo tienes?"
+      caminos={[
+        { id: 'busco', titulo: 'Busco sitio', Icon: PartyPopper, color: C, indice: [{ id: 'mensaje', label: 'El mensaje que sí contestan' }], contenido: <>
+          <H2 id="mensaje">El mensaje que sí contestan</H2>
+          <P>«Hola, ¿precio?» se queda sin leer un viernes por la tarde. Este no. Cámbiale los datos y mándalo a tres sitios a la vez:</P>
+          <blockquote className="text-xl sm:text-2xl font-bold leading-snug my-6 pl-5" style={{ borderLeft: `6px solid ${C}` }}>Hola. Somos 25, para un cumpleaños, el sábado 13 de marzo de nueve a dos. Queremos llevar tarta y poner nuestra música. ¿Tenéis sitio, cuánto sería y qué incluye?</blockquote>
+          <P>Si en dos días no contestan, llama. Muchos de estos locales los llevan dos personas que esa noche están detrás de la barra.</P>
+          <Invitacion color={C} titulo="Ya tienes sitio. Falta quien lo anime" texto="DJ, camareros, foto o un mago: míralos juntos y escríbeles." boton="Ver profesionales" href="/descubrir" />
+        </> },
+        { id: 'tengo', titulo: 'Tengo un local', Icon: DoorOpen, color: '#9A3412', indice: [{ id: 'salir', label: 'Que te llamen a ti' }], contenido: <>
+          <H2 id="salir">Que te llamen a ti</H2>
+          <P>Hemos abierto las webs de todos estos locales para hacer esta guía. Casi ninguna dice cuánta gente cabe ni desde cuánto cuesta. Quien busca sitio para su cumpleaños cierra la pestaña y prueba en el siguiente.</P>
+          <Lista color="#9A3412" filas={[
+            { que: 'Cuántos caben', como: 'De pie y sentados. Son dos números distintos y te van a preguntar por los dos.' },
+            { que: 'Desde cuánto', como: 'Un «desde» vale. Te quita los mensajes de quien no llega y te trae a quien sí.' },
+            { que: 'Qué pueden llevar', como: 'Tarta, comida, su DJ. Son las tres preguntas de siempre.' },
+          ]} />
+          <P>Lo tienes más despacio en <A href="/blog/como-llenar-local-con-eventos-privados">cómo llenar tu local con eventos privados</A>.</P>
+          <Invitacion color="#9A3412" titulo="Pon tu local donde lo buscan" boton="Crear el perfil del local" href="/auth?mode=register&role=local_eventos" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cómo elegir el local adecuado para una fiesta privada en Madrid?', a: 'Empieza por cuántos sois y por si queréis estar solos. Hasta quince o veinte, un rincón en un bar suele bastar. Si queréis poner vuestra música y no compartir, una sala entera. Y si os vais a quedar a dormir, una finca.' },
+        { q: '¿Cuánto cuesta alquilar un local para una fiesta en Madrid?', a: `Una empresa con salas privadas en Leganés publica desde ${SALA_PRIVADA.tramos[0][1]} € para grupos de hasta 20 personas y desde ${SALA_PRIVADA.tramos[3][1]} € para 40. En algunos bares del centro no se paga por el sitio: se paga la barra libre, desde ${bar.precio} € por persona las dos horas. Precios leídos el 31 de diciembre de 2026.` },
+        { q: '¿Los locales de esta guía cobran comisión por reservar a través de XPEAK?', a: 'No. Hablas con cada local por su web, su teléfono o su Instagram. XPEAK no lleva la reserva del sitio ni cobra por salir en esta lista.' },
+        { q: '¿Con cuánta antelación hay que reservar un local para una fiesta o despedida?', a: 'Para un sábado, cuanto antes: solo hay uno por semana. Para fincas en primavera y verano, y para diciembre, con meses. Un jueves o un domingo es mucho más fácil, y a veces más barato.' },
+        { q: '¿Además del local, quién más hace falta para organizar el evento?', a: 'Depende de lo que ponga el sitio. En una sala vacía necesitas música, bebida y alguien que recoja. En un bar casi todo está puesto. Pregunta qué incluye antes de contratar nada más.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/software-para-organizar-eventos">cómo organizarlo sin perder mensajes</A> o con <A href="/contratar-dj/madrid">DJs para fiestas en Madrid</A>.</>} tag="Organizadores"
+    >
+      <Cifra n={`Desde ${SALA_PRIVADA.tramos[0][1]} €`} color={C}>por una sala entera para hasta {SALA_PRIVADA.tramos[0][0]} personas. Lo publica <A href={SALA_PRIVADA.url}>una empresa de salas privadas</A> de Leganés.</Cifra>
+      <P>En un bar del centro puede salirte por mucho menos, porque no alquilas nada: <S>te guardan un rincón y pagas lo que bebéis</S>. No es mejor ni peor. Es otra fiesta.</P>
+      <H2 id="locales">Los {LOCALES.length} locales</H2>
+      <P>Hemos abierto sus webs el 31 de diciembre de 2026. Hemos quitado cuatro que salían antes: uno cerró, otro ya no admite fiestas, otro es ahora una oficina y del último no queda ni la página. Marca los que te gusten y mándalos al grupo.</P>
+      <ParedDeLocales articulo={path} color={C} />
+      <FotoGrande foto={foto('locales-2', 'El escenario del Café Central con la batería y las congas preparadas', '50% 60%')} pie="El Café Central en su sede de siempre, la plaza del Ángel. Ahora está en el Ateneo." />
+      <H2 id="cuesta">Lo que cuesta una sala entera</H2>
+      <P>Son los precios de salida de <A href={SALA_PRIVADA.url}>Privados Madrid</A>. Es una sola empresa y está en el sur, pero es de las pocas que lo ponen a la vista. Fíjate en la última columna: cuantos más sois, menos toca.</P>
+      <div className="overflow-x-auto mb-6">
+        <table className="w-full text-left">
+          <thead><tr style={{ borderBottom: '4px solid #161412' }}>{['Hasta', 'Desde', 'Por cabeza'].map(t => <th key={t} scope="col" className="py-3 pr-4 text-base sm:text-lg font-black">{t}</th>)}</tr></thead>
+          <tbody>{SALA_PRIVADA.tramos.map(([n, p]) => (
+            <tr key={n} style={{ borderBottom: '1px solid #E7E2D6' }}>
+              <th scope="row" className="py-3 pr-4 text-lg sm:text-2xl font-black whitespace-nowrap">{n} personas</th>
+              <td className="py-3 pr-4 text-lg sm:text-2xl font-black whitespace-nowrap" style={{ color: C }}>{euros(p)} €</td>
+              <td className="py-3 text-lg sm:text-2xl whitespace-nowrap">{String(Math.round((p / n) * 10) / 10).replace('.', ',')} €</td>
+            </tr>))}</tbody>
+        </table>
       </div>
-    </>
+      <H2 id="visita">Qué mirar cuando vayas</H2>
+      <P>Ve de noche, si puede ser el mismo día de la semana que tu fiesta. Un local a las doce de la mañana siempre parece bonito.</P>
+      <Lista color={C} filas={[
+        { que: 'La hora de cierre', como: 'La de la música y la de la puerta. Muchas azoteas bajan el volumen bastante antes de cerrar.' },
+        { que: 'Tu música', como: 'Pregunta si dejan entrar a tu DJ, si hay altavoces y si tienen límite de sonido.' },
+        { que: 'Los baños', como: 'Cuántos y dónde. Con sesenta personas y uno solo, la fiesta se hace en la cola.' },
+        { que: 'La vuelta', como: 'Metro, taxi o autobús nocturno. En una finca, un autobús contratado sale mejor que diez coches.' },
+        { que: 'Qué pasa si no vais', como: 'La señal, hasta cuándo se devuelve y cuántos tenéis que ser como mínimo. Por escrito.' },
+      ]} />
+      <KomvoBanner origen="blog" />
+    </GuiaRevista>
   );
 }
