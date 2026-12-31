@@ -1,13 +1,13 @@
 import { Helmet } from 'react-helmet-async';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
+import { fotoCiudad } from '@/data/fotosCiudad';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaOficio } from '@/data/preciosOficios';
 
@@ -37,28 +37,23 @@ export default function BlogCamarerosAlcorcon() {
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
       </Helmet>
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#2563EB' }}>XPEAK</a>
-          <div className="flex items-center gap-3"><a href="/blog" className="text-xs font-bold " style={{ color: '#3d3d4e' }}>Blog</a><a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#2563EB,#B8941E)', color: '#000' }}>Unirse</a></div>
-        </nav>
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-          <div className="mb-8">
+        <PortadaRevista foto={fotoCiudad('alcorcon')!}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Staff · Alcorcón · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Alcorcón: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Alcorcón combina bodas de proximidad a Madrid con un volumen notable de eventos comerciales ligados a sus grandes zonas de ocio y compras.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
+        </PortadaRevista>
+        <CuerpoRevista>
             <BlogAnswerBox
               question="¿Cuánto cobran los camareros de eventos en Alcorcón?"
               answer={respuestaOficio('camareros', 'Alcorcón')}
             />
-          </div>
-          <BlogInlineCTA role="staff" variant="upgrade" articlePath="/blog/camareros-eventos-alcorcon" />
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Cuánto cuesta un camarero en Alcorcón</h2>
               <PreciosOficio oficio="camareros" />
             </section>
+            <FotoGrande foto={foto('hosteleria-1', 'Platos en fila en el pase de una cocina')} />
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Alcorcón</h2>
               <div className="space-y-2">{['Salones y fincas de bodas de proximidad a Madrid: bodas de la zona sur','Grandes centros comerciales y de ocio: eventos de empresa y catering','Espacios de eventos del centro de la ciudad: celebraciones privadas','Polígonos empresariales: cenas y actos corporativos puntuales'].map((item,i) => (<div key={i} className="flex items-start gap-3 p-3 rounded-lg" style={{ background: 'rgba(0,0,0,0.02)' }}><span className="text-xs font-black shrink-0 mt-0.5" style={{ color: '#2563EB' }}>✓</span><p className="text-xs" style={{ color: '#111' }}>{item}</p></div>))}</div>
@@ -88,14 +83,13 @@ export default function BlogCamarerosAlcorcon() {
               <a href="/contratar-staff/alcorcon" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#2563EB,#B8941E)', color: '#000' }}>Ver camareros en Alcorcón →</a>
             </div>
           </div>
-          <BlogEmailCapture variant="presupuestos" intent="contratar-staff" articlePath="/blog/camareros-eventos-alcorcon" />
-        </main>
-        <DJResourcesAffiliate role="camareros" />
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BlogAuthor />
         <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/camareros-eventos-alcorcon' tag='Camareros' />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="staff_pro" storageKey="xpeak_scrollcta_camareros_alcorcon_v2" articlePath="/blog/camareros-eventos-alcorcon" />
       </div>
     </>
   );

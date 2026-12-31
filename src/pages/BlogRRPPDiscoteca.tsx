@@ -1,11 +1,11 @@
 import { Helmet } from 'react-helmet-async';
 import SueldosConvenio from '@/components/SueldosConvenio';
 import { CONVENIO, rrppConvenio } from '@/data/convenioDiscoteca';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 
@@ -48,29 +48,20 @@ export default function BlogRRPPDiscoteca() {
       </Helmet>
 
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#059669' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Unirse</a>
-          </div>
-        </nav>
-
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-
-          <div className="mb-8">
+        <PortadaRevista foto={foto('promotor-3', 'Amigos en la barra de un bar')}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Para RRPP · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo trabajar de RRPP en discoteca en España: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El trabajo de relaciones públicas en discotecas es uno de los más flexibles del sector: sin horario de oficina, a menudo cobras por resultados y puedes trabajar con varias salas a la vez. Lo que necesitas no es un título: es red de contactos, capacidad de gestión y saber estructurar tu negocio desde el principio.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-          </div>
+        </PortadaRevista>
+        <CuerpoRevista>
 
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Qué es un RRPP de discoteca</h2>
               <p className="text-sm leading-relaxed" style={{ color: '#222' }}>Un RRPP de discoteca (relaciones públicas) es la persona que lleva gente a una sala. Capta a sus propios clientes por Instagram, WhatsApp o contactos personales, los apunta en una lista y gestiona su entrada y sus reservas de mesa. Puede cobrar un sueldo, una comisión por cada persona que entra o una parte de lo que consumen, según lo que pacte con la sala.</p>
             </section>
+            <FotoGrande foto={foto('sala-3', 'Una copa con hielo en la barra')} />
 
             <section>
               <h2 className="text-lg font-black mb-4">Cuánto cobra un RRPP de discoteca</h2>
@@ -84,8 +75,6 @@ export default function BlogRRPPDiscoteca() {
                 <li>Qué día cobras y cómo.</li>
               </ul>
             </section>
-
-            <BlogInlineCTA role="general" articlePath="/blog/como-trabajar-de-rrpp-discoteca" />
 
             <section>
               <h2 className="text-lg font-black mb-4">Cómo empezar: 6 pasos</h2>
@@ -137,13 +126,13 @@ export default function BlogRRPPDiscoteca() {
               <a href="/auth?role=staff&mode=register" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Crear mi perfil de RRPP →</a>
             </div>
           </div>
-                  <BlogEmailCapture variant="guia" intent="ser-profesional" articlePath="/blog/como-trabajar-de-rrpp-discoteca" />
-</main>
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BlogAuthor />
         <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/como-trabajar-de-rrpp-discoteca' tag='Staff' />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="staff_pro" storageKey="xpeak_scrollcta_rrpp_discoteca_v2" articlePath="/blog/como-trabajar-de-rrpp-discoteca" />
       </div>
     </>
   );

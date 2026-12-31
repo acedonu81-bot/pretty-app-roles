@@ -11,8 +11,9 @@ import FooterPublic from '@/components/FooterPublic';
 import BloqueDesplazan from '@/components/BloqueDesplazan';
 import { AtardecerIbiza, PortadaIbiza, TiraCalas } from '@/components/ciudades/Ibiza';
 import { CierreRegion, EnlacesRegion, PideTambien, PortadaRegion, PropioRegion, TiraRegion, TEMA_REGION } from '@/components/ciudades/PaginaRegion';
+import { CierreOficio, PortadaCiudad, TiraOficio, temaOficio } from '@/components/ciudades/PortadaCiudad';
 import { djsDePagina, esDeCiudad, paginaRegion, type PaginaRegion } from '@/lib/paginasRegion';
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect, lazy, Suspense, type CSSProperties } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { passesPhotoGate } from '@/lib/constants';
 import { fotoOptimizada } from '@/lib/imagen';
@@ -1113,6 +1114,9 @@ export default function CityLanding() {
   // Desde el 21 dic 2026 la primera pantalla «¿Qué celebras?» es para todos, no solo anuncios (pedido por Daniel).
   const lugarInicial = deRegion?.regional ? undefined : cityData.ciudad;
   const entradaAnuncio = conFoto;
+  // Todas las que no tienen molde propio: foto de la ciudad, tira y color del oficio (31 dic 2026).
+  const viva = !esIbiza && !conFoto && !deRegion;
+  const tema = temaOficio(categorySlug);
   const hasInventory = professionals.length > 0;
   const otras = otrasCiudades(categorySlug, cityData.slug);
   const intro = (
@@ -1121,6 +1125,32 @@ export default function CityLanding() {
               ? `Elige DJ en ${cityData.ciudad} para ${paraQue(cityData.ciudad)}. ${professionals.length ? `${professionals.length} ${professionals.length === 1 ? 'DJ' : 'DJs y discos móviles'} de ${cityData.ciudad} ` : 'DJs de la zona '}con foto, precio por hora y las sesiones y trabajos que suben ellos mismos. Dices tu fecha, pedirlo es gratis y habláis por el chat de XPEAK.`
               : catData.intro(cityData.ciudad, cityData.venues)}
           </p>
+  );
+
+  const invitacion = (
+    <>
+      <h2 className="text-xl sm:text-3xl font-black mb-3">¿Buscas {catData.keyword} en {cityData.ciudad}?</h2>
+      <p className="text-sm mb-6" style={{ color: viva ? '#fff' : '#5b6472' }}>
+        {completa
+          ? `Te contestan ${deRegion ? 'los DJs que puedan ir' : `DJs de ${cityData.ciudad}`} y habláis por el chat de XPEAK.`
+          : ['promotores', 'azafata', 'peluqueria'].includes(categorySlug)
+          ? 'Únete: contratos automáticos, Flash Booking para necesidades urgentes.'
+          : 'Únete: contratos automáticos y Flash Booking.'}
+      </p>
+      {completa ? (
+        <button type="button" {...marcaPedir('ciudad:cierre')} onClick={() => setPedir(true)}
+          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105"
+          style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+          <Zap size={15} /> Pide DJ en {cityData.ciudad}
+        </button>
+      ) : (
+      <a href="/auth?mode=register&role=empresario"
+        className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105"
+        style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+        <Zap size={15} /> Empezar en {cityData.ciudad}
+      </a>
+      )}
+    </>
   );
 
   return (
@@ -1145,7 +1175,7 @@ export default function CityLanding() {
         <script type="application/ld+json">{JSON.stringify(breadcrumbData)}</script>
       </Helmet>
 
-      <div className={`min-h-screen ${completa ? 'pb-24 sm:pb-0' : ''}`} style={{ background: deRegion ? TEMA_REGION[cityData.slug].fondo : esIbiza ? 'linear-gradient(180deg,#E3F8FA 0,#E3F8FA 900px,#FFF6E3 1800px,#FFFFFF 2800px)' : '#FFFFFF', color: '#111' }}>
+      <div className={`min-h-screen ${completa ? 'pb-24 sm:pb-0' : ''} ${viva ? 'ciudad-viva' : ''}`} style={{ ...(viva ? { '--cv': tema.fuerte, '--cv-suave': tema.suave } as CSSProperties : {}), background: viva ? `linear-gradient(180deg,${tema.ola} 0,${tema.ola} 1100px,#FFFFFF 2400px)` : deRegion ? TEMA_REGION[cityData.slug].fondo : esIbiza ? 'linear-gradient(180deg,#E3F8FA 0,#E3F8FA 900px,#FFF6E3 1800px,#FFFFFF 2800px)' : '#FFFFFF', color: '#111' }}>
 
         <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
           <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
@@ -1171,20 +1201,12 @@ export default function CityLanding() {
           </div>
         </nav>
 
+        {viva && <PortadaCiudad slug={cityData.slug} oficio={categorySlug} titulo={h1} />}
         {esIbiza && <PortadaIbiza titulo={h1} />}
         {deRegion && <PortadaRegion slug={cityData.slug} titulo={h1} lema={deRegion.lema} baja={entradaAnuncio} />}
         {conFoto && !entradaAnuncio && <PortadaFiesta>{h1}</PortadaFiesta>}
 
-        <section className={`max-w-5xl mx-auto px-4 sm:px-6 ${esIbiza ? 'pt-4 pb-6' : entradaAnuncio ? 'pb-10' : deRegion ? 'pt-6 pb-10' : conFoto ? 'relative z-10 -mt-5 pb-12 sm:pb-16' : 'pt-10 sm:pt-14 pb-12 sm:pb-16'}`}>
-          {!esIbiza && !conFoto && !deRegion && (<>
-          <div className="flex items-center gap-2 mb-4">
-            <MapPin size={14} style={{ color: '#8B6A00' }} />
-            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#8B6A00' }}>
-              {cityData.ciudad} · España
-            </span>
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">{h1}</h1>
-          </>)}
+        <section className={`max-w-5xl mx-auto px-4 sm:px-6 ${esIbiza ? 'pt-4 pb-6' : entradaAnuncio ? 'pb-10' : deRegion ? 'pt-6 pb-10' : conFoto ? 'relative z-10 -mt-5 pb-12 sm:pb-16' : 'pt-6 sm:pt-8 pb-6'}`}>
           {!conFoto && intro}
           {entradaAnuncio && <EntradaAnuncio ciudad={cityData.ciudad} djs={professionals} onElegir={ev => { setEventoAnuncio(ev); setPedir(true); }} />}
           {entradaAnuncio && !ads && <div className="mt-8">{intro}</div>}
@@ -1223,6 +1245,7 @@ export default function CityLanding() {
           )}
         </section>
 
+        {viva && <TiraOficio slug={cityData.slug} oficio={categorySlug} />}
         {esIbiza && <TiraCalas />}
         {deRegion && <TiraRegion slug={cityData.slug} />}
         {deRegion && <PideTambien slug={cityData.slug} onPedir={s => { setServicio(s); setPedir(true); }} />}
@@ -1254,7 +1277,7 @@ export default function CityLanding() {
           </section>
         )}
 
-        <section className="border-y" style={{ borderColor: 'rgba(122,98,22,0.14)', background: '#FBF6E8' }}>
+        <section className="border-y" style={{ borderColor: 'rgba(122,98,22,0.14)', background: viva ? tema.suave : '#FBF6E8' }}>
           <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
             {[
               st
@@ -1359,7 +1382,7 @@ export default function CityLanding() {
               { step: '02', title: 'Publica tu oferta', body: `Describe el evento en ${cityData.ciudad}, fecha, horario y presupuesto. Flash Booking lo distribuye al instante.` },
               { step: '03', title: 'Cierra el contrato', body: `Elige al profesional, firma el contrato digital con un clic. PDF listo para facturación.` },
             ]).map(s => (
-              <div key={s.step} className="p-5 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
+              <div key={s.step} className="cv-caja p-5 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
                 <p className="text-3xl font-black mb-3" style={{ color: 'rgba(184,148,30,0.45)' }}>{s.step}</p>
                 <p className="text-sm font-bold mb-1.5">{s.title}</p>
                 <p className="text-xs leading-relaxed" style={{ color: '#4b5563' }}>{s.body}</p>
@@ -1372,7 +1395,7 @@ export default function CityLanding() {
           <h2 className="text-xl sm:text-2xl font-black mb-6 sm:mb-8">Preguntas frecuentes: {catData.keyword} en {cityData.ciudad}</h2>
           <div className="space-y-4">
             {faqs.map(faq => (
-              <div key={faq.q} className="p-5 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
+              <div key={faq.q} className="cv-caja cv-pregunta p-5 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
                 <p className="text-sm font-bold mb-2">{faq.q}</p>
                 <p className="text-xs leading-relaxed" style={{ color: '#5b6472' }}>{faq.a}</p>
               </div>
@@ -1388,7 +1411,7 @@ export default function CityLanding() {
               .filter(slug => slug !== categorySlug && slug !== 'monologos')
               .map(slug => (
                 <a key={slug} href={`/contratar-${slug}/${cityData.slug}`}
-                  className="flex items-center gap-2 p-4 rounded-xl font-bold text-sm transition-all hover:scale-105"
+                  className="cv-enlace flex items-center gap-2 p-4 rounded-xl font-bold text-sm transition-all hover:scale-105"
                   style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
                   {CATEGORIES[slug].keyword}
                 </a>
@@ -1402,7 +1425,7 @@ export default function CityLanding() {
           <h2 className="text-xl sm:text-2xl font-black mb-5">{esAlquiler ? catData.label : catData.keyword} en otras ciudades</h2>
           <div className="flex flex-wrap gap-2">
             {otras.map(c => (
-              <a key={c.slug} href={`/contratar-${categorySlug}/${c.slug}`} className="px-4 py-2.5 rounded-xl text-sm font-bold"
+              <a key={c.slug} href={`/contratar-${categorySlug}/${c.slug}`} className="cv-enlace px-4 py-2.5 rounded-xl text-sm font-bold"
                 style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)', color: '#111' }}>
                 {esAlquiler ? catData.label : catData.keyword} en {c.name}
               </a>
@@ -1410,31 +1433,12 @@ export default function CityLanding() {
           </div>
         </section>}
 
+        {viva ? <CierreOficio oficio={categorySlug}>{invitacion}</CierreOficio> : (
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20 text-center">
           <div className="rounded-2xl p-7 sm:p-10" style={{ background: 'linear-gradient(135deg,#FFFDF7,#FBF3DD)', border: '1px solid rgba(212,175,55,0.35)' }}>
-            <h2 className="text-xl sm:text-3xl font-black mb-3">¿Buscas {catData.keyword} en {cityData.ciudad}?</h2>
-            <p className="text-sm mb-6" style={{ color: '#5b6472' }}>
-              {completa
-                ? `Te contestan ${deRegion ? 'los DJs que puedan ir' : `DJs de ${cityData.ciudad}`} y habláis por el chat de XPEAK.`
-                : ['promotores', 'azafata', 'peluqueria'].includes(categorySlug)
-                ? 'Únete: contratos automáticos, Flash Booking para necesidades urgentes.'
-                : 'Únete: contratos automáticos y Flash Booking.'}
-            </p>
-            {completa ? (
-              <button type="button" {...marcaPedir('ciudad:cierre')} onClick={() => setPedir(true)}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105"
-                style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-                <Zap size={15} /> Pide DJ en {cityData.ciudad}
-              </button>
-            ) : (
-            <a href="/auth?mode=register&role=empresario"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105"
-              style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-              <Zap size={15} /> Empezar en {cityData.ciudad}
-            </a>
-            )}
+            {invitacion}
           </div>
-        </section>
+        </section>)}
 
         <FooterPublic />
       </div>

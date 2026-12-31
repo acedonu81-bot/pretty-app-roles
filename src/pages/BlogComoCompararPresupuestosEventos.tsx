@@ -1,10 +1,12 @@
 import { Helmet } from 'react-helmet-async';
 import CtaProfesional from '@/components/CtaProfesional';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
 
 const article = {
   '@context': 'https://schema.org',
@@ -61,27 +63,15 @@ export default function BlogComoCompararPresupuestosEventos() {
       </Helmet>
 
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#0D9488' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register&role=empresario" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#0D9488,#B8941E)', color: '#000' }}>
-              Unirse
-            </a>
-          </div>
-        </nav>
-
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-
-          <div className="mb-8">
+        <PortadaRevista foto={foto('software-1', 'Una persona toma notas a mano')}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#0D9488' }}>Organizadores · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo comparar presupuestos de proveedores de eventos sin perder días</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
               Pedir presupuestos por WhatsApp a diez proveedores distintos y esperar respuesta es el mayor cuello de botella al organizar un evento. Este es el método para comparar rápido y sin sorpresas después.
             </p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
-          </div>
+        </PortadaRevista>
+        <CuerpoRevista>
 
           <div className="space-y-10">
             <section>
@@ -93,6 +83,7 @@ export default function BlogComoCompararPresupuestosEventos() {
                 El problema no es solo el tiempo: al negociar precio en privado con cada uno, es difícil saber si estás pagando de más, porque no tienes ninguna referencia pública de mercado.
               </p>
             </section>
+            <FotoGrande foto={foto('local-1', 'Salón de bodas montado')} />
 
             <section>
               <h2 className="text-lg font-black mb-4">Qué comparar en cada presupuesto (no solo el precio)</h2>
@@ -142,12 +133,13 @@ export default function BlogComoCompararPresupuestosEventos() {
           </div>
           <BlogAuthor />
           <BlogShare />
-        </main>
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <BlogRelatedPosts currentSlug='/blog/comparar-presupuestos-proveedores-eventos' tag='Eventos' />
         <CtaProfesional slug="" origen="blog" />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="empresario" storageKey="xpeak_scrollcta_comparar_presupuestos" articlePath="/blog/comparar-presupuestos-proveedores-eventos" />
       </div>
     </>
   );

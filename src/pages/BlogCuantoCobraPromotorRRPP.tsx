@@ -1,11 +1,13 @@
 import { Helmet } from 'react-helmet-async';
 import SueldosConvenio from '@/components/SueldosConvenio';
 import { CONVENIO, calleConvenio, rrppConvenio } from '@/data/convenioDiscoteca';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
 
 const article = {
   '@context': 'https://schema.org',
@@ -69,33 +71,22 @@ export default function BlogCuantoCobraPromotorRRPP() {
       </Helmet>
 
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#D97706' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register&role=promotor" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D97706,#B8941E)', color: '#000' }}>
-              Unirse
-            </a>
-          </div>
-        </nav>
-
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-
-          <div className="mb-8">
+        <PortadaRevista foto={foto('promotor-1', 'Manos en alto en una discoteca')}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#D97706' }}>Promotores · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cuánto cobra un promotor o RRPP en España</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
               Tarifa fija, comisión por entrada o ambas: así se paga el trabajo de promotor en discotecas. Te contamos el mínimo que marca el convenio y qué pactar cuando cobras a comisión.
             </p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-          </div>
+        </PortadaRevista>
+        <CuerpoRevista>
 
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Lo mínimo si la sala te contrata</h2>
               <SueldosConvenio puestos={['rrpp', 'animadorSala', 'calle', 'jefeSala']} color="#B45309" />
             </section>
+            <FotoGrande foto={foto('sala-1', 'Público en una discoteca')} />
 
             <section>
               <h2 className="text-lg font-black mb-4">Si vas a comisión</h2>
@@ -138,11 +129,12 @@ export default function BlogCuantoCobraPromotorRRPP() {
           </div>
           <BlogAuthor />
           <BlogShare />
-        </main>
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <BlogRelatedPosts currentSlug='/blog/cuanto-cobra-un-promotor-rrpp' tag='Promotores' />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="staff_pro" storageKey="xpeak_scrollcta_promotor_precio_v2" articlePath="/blog/cuanto-cobra-un-promotor-rrpp" />
       </div>
     </>
   );

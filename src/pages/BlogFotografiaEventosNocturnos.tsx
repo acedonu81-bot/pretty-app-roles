@@ -1,12 +1,12 @@
 import { Helmet } from 'react-helmet-async';
 import CtaProfesional from '@/components/CtaProfesional';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
 const article = {
   '@context': 'https://schema.org',
@@ -88,23 +88,7 @@ export default function BlogFotografiaEventosNocturnos() {
       </Helmet>
 
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#4F46E5' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
-              style={{ background: 'linear-gradient(90deg,#4F46E5,#B8941E)', color: '#000' }}>
-              Unirse
-            </a>
-          </div>
-        </nav>
-
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>
-            ← Todos los artículos
-          </a>
-
-          <div className="mb-8">
+        <PortadaRevista foto={foto('disco-1', 'Pista de baile llena entre luces y humo')}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Fotografía · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">
               Fotografía en eventos nocturnos: precios y cómo contratar en España (2027)
@@ -113,7 +97,8 @@ export default function BlogFotografiaEventosNocturnos() {
               La fotografía nocturna es una especialidad técnicamente exigente. No cualquier fotógrafo vale. Te explicamos qué buscar y cuánto pagar.
             </p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
-          </div>
+        </PortadaRevista>
+        <CuerpoRevista>
 
           <div className="space-y-10">
             <section>
@@ -142,6 +127,7 @@ export default function BlogFotografiaEventosNocturnos() {
               </div>
               <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos para España. Sin IVA. Desplazamiento no incluido en todos los casos.</p>
             </section>
+            <FotoGrande foto={foto('video-1', 'Cámara y objetivos sobre una mesa')} />
 
             <section>
               <h2 className="text-lg font-black mb-4">Fotógrafo nocturno vs. fotógrafo de eventos diurnos</h2>
@@ -211,15 +197,14 @@ export default function BlogFotografiaEventosNocturnos() {
               </a>
             </div>
           </div>
-                  <BlogEmailCapture variant="presupuestos" intent="contratar-fotografo" articlePath="/blog/fotografia-eventos-nocturnos" />
-</main>
-      <DJResourcesAffiliate role="fotografo" />
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <BlogAuthor />
       <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/fotografia-eventos-nocturnos' tag='Fotografía' />
         <CtaProfesional slug="fotografo" origen="blog" />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="fotografo" storageKey="xpeak_scrollcta_fotografia_eventos_nocturnos" articlePath="/blog/fotografia-eventos-nocturnos" />
       </div>
     </>
   );

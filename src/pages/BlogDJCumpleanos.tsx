@@ -1,16 +1,15 @@
 import { Helmet } from 'react-helmet-async';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 import EnlacesDjCiudad from '@/components/EnlacesDjCiudad';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
 import BlogDJEquipoPrecio from '@/components/BlogDJEquipoPrecio';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import { TARIFAS, rangoHoras } from '@/data/tarifasDj';
 
 const article = {
@@ -86,23 +85,7 @@ export default function BlogDJCumpleanos() {
       </Helmet>
 
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
-              style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-              Unirse
-            </a>
-          </div>
-        </nav>
-
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>
-            ← Todos los artículos
-          </a>
-
-          <div className="mb-8">
+        <PortadaRevista foto={foto('cabina-1', 'Amigas celebran con champán')}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">
               DJ para cumpleaños: precios y qué incluye el servicio en España (2027)
@@ -111,7 +94,8 @@ export default function BlogDJCumpleanos() {
               Un DJ marca la diferencia entre una fiesta de cumpleaños memorable y una con el Bluetooth del móvil. Te contamos cuánto cuesta y qué debes pedir.
             </p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
-          </div>
+        </PortadaRevista>
+        <CuerpoRevista>
 
           <div className="space-y-10">
             <section>
@@ -138,8 +122,7 @@ export default function BlogDJCumpleanos() {
               </div>
               <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>La mitad de los {TARIFAS.djs} DJs que publican su precio en XPEAK cobra entre {TARIFAS.p25} y {TARIFAS.p75} € la hora ({TARIFAS.fecha}). La tabla es esa tarifa por las horas. Sin IVA, desplazamiento ni equipo extra.</p>
             </section>
-
-            <BlogInlineCTA role="dj" articlePath="/blog/dj-para-cumpleanos-precio" />
+            <FotoGrande foto={foto('disco-2', 'Un DJ anima al público')} />
 
             <section>
               <h2 className="text-lg font-black mb-4">Qué equipo preguntar antes de cerrar el precio</h2>
@@ -168,7 +151,6 @@ export default function BlogDJCumpleanos() {
             <BlogDJEquipoPrecio contexto="cumpleanos" tituloClass="text-lg font-black mb-4" className="" />
 
             <WarmUpAcademyBanner variante="tira" origen="blog:dj-para-cumpleanos-precio" className="" />
-
 
             <p className="text-sm mb-8 p-4 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(212,175,55,0.3)', color: '#333' }}>
               ¿Aún no sabes dónde buscar? <a href="/blog/mejores-plataformas-contratar-dj-espana" className="font-bold underline decoration-dotted underline-offset-4" style={{ color: '#8B6A00' }}>Dónde contratar un DJ para tu fiesta: plataformas y opciones comparadas</a>.
@@ -213,15 +195,14 @@ export default function BlogDJCumpleanos() {
               <EnlacesDjCiudad />
             </div>
           </div>
-                  <BlogEmailCapture variant="presupuestos" intent="contratar-dj" articlePath="/blog/dj-para-cumpleanos-precio" />
-                  <DJResourcesAffiliate role="dj" />
-</main>
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <BlogAuthor />
       <BlogShare />
         <div className="max-w-5xl mx-auto px-4 sm:px-6 mb-12"><KomvoBanner origen="blog" /></div>
         <BlogRelatedPosts currentSlug='/blog/dj-para-cumpleanos-precio' tag='DJ' />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="dj" storageKey="xpeak_scrollcta_dj_cumpleanos" articlePath="/blog/dj-para-cumpleanos-precio" />
       </div>
     </>
   );

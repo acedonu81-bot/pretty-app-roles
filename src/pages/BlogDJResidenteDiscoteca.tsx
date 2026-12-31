@@ -3,15 +3,15 @@ import { Home, Star } from 'lucide-react';
 import PreciosDj from '@/components/PreciosDj';
 import { CONVENIO_DJ } from '@/data/preciosDjFuentes';
 import { TARIFAS } from '@/data/tarifasDj';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
 import BlogDJEquipoPrecio from '@/components/BlogDJEquipoPrecio';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
 const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ residente de discoteca: precio, funciones y cómo contratarlo en España (2027)', description: 'Qué hace un DJ residente, cuánto cobra y cómo diferenciarlo de un DJ invitado. Mínimos del convenio de 2026 y qué poner en el contrato.', datePublished: '2026-05-07',
   dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-residente-discoteca-precio' };
@@ -48,18 +48,13 @@ export default function BlogDJResidenteDiscoteca() {
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
       </Helmet>
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
-          <div className="flex items-center gap-3"><a href="/blog" className="text-xs font-bold" style={{ color: '#3d3d4e' }}>Blog</a><a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Unirse</a></div>
-        </nav>
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-          <div className="mb-8">
+        <PortadaRevista foto={foto('sala-1', 'Público en una discoteca')}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ residente de discoteca: precio, funciones y cómo contratarlo en España (2027)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El DJ residente es el corazón sonoro de una sala. Ni es un headliner de festival ni un DJ de boda: es un artista que conoce tu público como nadie. Esta guía te explica qué buscar y cuánto pagar.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
-          </div>
+        </PortadaRevista>
+        <CuerpoRevista>
           <div className="space-y-10">
 
             <section>
@@ -68,6 +63,7 @@ export default function BlogDJResidenteDiscoteca() {
                 No hay datos publicados fiables por ciudad y tamaño de sala, así que no los damos. Los mínimos son para DJs con contrato; quien trabaja como autónomo pacta su precio con la sala.
               </PreciosDj>
             </section>
+            <FotoGrande foto={foto('dj-1', 'Las manos de un DJ sobre la mesa de mezclas')} />
 
             <section>
               <h2 className="text-lg font-black mb-4">Residente vs. invitado: ¿cuál necesita tu sala?</h2>
@@ -126,7 +122,6 @@ export default function BlogDJResidenteDiscoteca() {
 
             <WarmUpAcademyBanner variante="tira" origen="blog:dj-residente-discoteca-precio" className="" />
 
-
             <section>
               <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
               <div className="space-y-3">
@@ -170,15 +165,14 @@ export default function BlogDJResidenteDiscoteca() {
               </div>
             </section>
           </div>
-                  <DJResourcesAffiliate role="dj" />
 
-                  <BlogEmailCapture variant="presupuestos" intent="contratar-dj" articlePath="/blog/dj-residente-discoteca-precio" />
-</main>
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BlogAuthor />
         <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/dj-residente-discoteca-precio' tag='DJ' />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="dj_pro" storageKey="xpeak_scrollcta_dj_residente_discoteca_v2" articlePath="/blog/dj-residente-discoteca-precio" />
       </div>
     </>
   );

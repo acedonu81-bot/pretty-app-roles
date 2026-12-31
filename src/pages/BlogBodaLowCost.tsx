@@ -3,11 +3,11 @@ import { Camera, ClipboardList, Flower2, Music, Sparkles, UtensilsCrossed } from
 import PreciosDj from '@/components/PreciosDj';
 import { BODA_TOTAL, discoMovilTexto, EN_VIVO, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
 import { rangoHoras } from '@/data/tarifasDj';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
@@ -116,19 +116,7 @@ export default function BlogBodaLowCost() {
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
 
         {/* Nav */}
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#DB2777' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold" style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>Unirse</a>
-          </div>
-        </nav>
-
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-
-          {/* Header */}
-          <div className="mb-8">
+        <PortadaRevista foto={foto('boda-2', 'Dos novios bromean el día de su boda')}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Bodas · Presupuesto · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">
               Boda low cost: checklist completo de todo lo que necesitas contratar
@@ -137,6 +125,8 @@ export default function BlogBodaLowCost() {
               Organizar una boda bonita sin arruinarse es posible. La clave está en saber exactamente qué contratar, en qué orden y dónde está el margen real de ahorro en cada partida.
             </p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
+        </PortadaRevista>
+        <CuerpoRevista>
             <BlogAnswerBox
               question="¿Cuánto cuesta una boda low cost en España?"
               answer={faqSchema.mainEntity[0].acceptedAnswer.text}
@@ -153,9 +143,6 @@ export default function BlogBodaLowCost() {
                 height={450}
               />
             </picture>
-          </div>
-
-          <BlogEmailCapture variant="presupuestos" intent="contratar-dj" articlePath={`/blog/${slug}`} />
 
           <section className="mb-10">
             <h2 className="text-lg font-black mb-2">Cuánto cuesta la música, que es donde podemos ayudarte</h2>
@@ -171,8 +158,7 @@ export default function BlogBodaLowCost() {
               fuentes={['xpeak', 'disco', 'vivo']}
             />
           </section>
-
-          <BlogInlineCTA role="dj" variant="upgrade" articlePath="/blog/boda-low-cost-checklist-completo" />
+          <FotoGrande foto={foto('boda-1', 'Mesa de dulces en una boda')} />
 
           <section className="mb-10">
             <h2 className="text-lg font-black mb-6">Checklist: qué contratar y dónde ahorrar</h2>
@@ -249,15 +235,15 @@ export default function BlogBodaLowCost() {
             </a>
           </div>
 
-          <BlogEmailCapture variant="presupuestos" intent="contratar-dj" articlePath={`/blog/${slug}`} />
-        </main>
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <BlogAuthor />
 
         <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/boda-low-cost-checklist-completo' tag='Bodas' />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="dj" storageKey="xpeak_scrollcta_boda_low_cost" articlePath="/blog/boda-low-cost-checklist-completo" />
       </div>
     </>
   );

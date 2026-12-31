@@ -1,13 +1,13 @@
 import { Helmet } from 'react-helmet-async';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
+import { fotoCiudad } from '@/data/fotosCiudad';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
@@ -50,31 +50,23 @@ export default function BlogDJBodaACoruna() {
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
       </Helmet>
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Unirse</a>
-          </div>
-        </nav>
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-          <div className="mb-8">
+        <PortadaRevista foto={fotoCiudad('coruna')!}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · A Coruña · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en A Coruña: precio y cómo contratar en 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Galicia tiene una tradición de bodas muy arraigada con los pazos como venue estrella. A Coruña combina venues históricos, fincas atlánticas y una escena de DJs activa. Estos son los precios y las claves para contratar en 2027.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
+        </PortadaRevista>
+        <CuerpoRevista>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en A Coruña?"
               answer={respuestaPrecioBoda('a-coruna')}
             />
-          </div>
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios de DJ para boda en A Coruña (2027)</h2>
               <PreciosBodaCiudad ciudad="a-coruna">Algunos pazos tienen lista de proveedores aprobados: verifica antes de contratar.</PreciosBodaCiudad>
             </section>
-            <BlogInlineCTA role="dj" variant="upgrade" articlePath="/blog/dj-bodas-a-coruna" />
+            <FotoGrande foto={foto('disco-2', 'Un DJ anima al público')} />
             <section>
               <h2 className="text-lg font-black mb-4">Zonas de boda en A Coruña</h2>
               <div className="space-y-3">
@@ -122,15 +114,14 @@ export default function BlogDJBodaACoruna() {
               <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en A Coruña →</a>
             </div>
           </div>
-                  <DJResourcesAffiliate role="dj" />
 
-                  <BlogEmailCapture variant="presupuestos" intent="contratar-dj" articlePath="/blog/dj-bodas-a-coruna" />
-</main>
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BlogAuthor />
         <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/dj-bodas-a-coruna' tag='DJ' />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="dj_pro" storageKey="xpeak_scrollcta_dj_acoruna_v2" articlePath="/blog/dj-bodas-a-coruna" />
       </div>
     </>
   );

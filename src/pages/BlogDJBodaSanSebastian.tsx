@@ -1,13 +1,13 @@
 import { Helmet } from 'react-helmet-async';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
+import { fotoCiudad } from '@/data/fotosCiudad';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
@@ -26,7 +26,6 @@ const faq = [
 ];
 const faqPageSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
-
 const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: `DJs para bodas en San Sebastián`, description: `Encuentra y contrata DJs verificados para bodas y eventos en San Sebastián. Contrato digital opcional.`, serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'San Sebastián' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: `https://xpeak.es/blog/dj-bodas-san-sebastian` };
 export default function BlogDJBodaSanSebastian() {
   return (
@@ -42,28 +41,23 @@ export default function BlogDJBodaSanSebastian() {
         <script type="application/ld+json">{JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: `DJ para bodas en ${ciudad}: precio y cómo contratar en 2027`, datePublished: '2026-06-04', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' } })}</script>
       <script type="application/ld+json">{JSON.stringify(faqPageSchema)}</script></Helmet>
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
-          <div className="flex items-center gap-3"><a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a><a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Unirse</a></div>
-        </nav>
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-          <div className="mb-8">
+        <PortadaRevista foto={fotoCiudad('san-sebastian')!}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · {ciudad} · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en {ciudad}: precio y cómo contratar en 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>{ciudad} combina bodas urbanas de lujo con celebraciones en caseríos vascos del interior de Gipuzkoa. Guía de precios para 2027.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
+        </PortadaRevista>
+        <CuerpoRevista>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en San Sebastián?"
               answer={respuestaPrecioBoda('san-sebastian')}
             />
-          </div>
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios de DJ para boda en {ciudad} (2027)</h2>
               <PreciosBodaCiudad ciudad="san-sebastian" />
             </section>
-            <BlogInlineCTA role="dj" variant="upgrade" articlePath="/blog/dj-bodas-san-sebastian" />
+            <FotoGrande foto={foto('disco-2', 'Un DJ anima al público')} />
             <section>
               <h2 className="text-lg font-black mb-4">Zonas de boda en {ciudad}</h2>
               <div className="space-y-3">{ZONAS.map((z, i) => (<div key={z.zona} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}><div className="flex items-start justify-between mb-1"><p className="text-xs font-bold">{z.zona}</p><span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00' }}>{z.nota}</span></div><p className="text-xs" style={{ color: '#3d3d4e' }}>{z.fincas}</p></div>))}</div>
@@ -82,15 +76,14 @@ export default function BlogDJBodaSanSebastian() {
               <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs →</a>
             </div>
           </div>
-                  <DJResourcesAffiliate role="dj" />
 
-                  <BlogEmailCapture variant="presupuestos" intent="contratar-dj" articlePath="/blog/dj-bodas-san-sebastian" />
-</main>
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BlogAuthor />
         <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/dj-bodas-san-sebastian' tag='DJ' />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="dj" storageKey={`xpeak_scrollcta_${slug}`} articlePath="/blog/dj-bodas-san-sebastian" />
       </div>
     </>
   );

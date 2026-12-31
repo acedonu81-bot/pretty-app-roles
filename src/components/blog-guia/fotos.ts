@@ -48,6 +48,7 @@ const CREDITOS = {
   'sala-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/nightclub-crowd', licencia: 'licencia libre' },
   'sala-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/tattooed-person-holding-a-glass-with-ice-over-a-bar-well', licencia: 'licencia libre' },
   'maquillaje-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/makeup-artist-applies-makeup', licencia: 'licencia libre' },
+  'maquillaje-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/brushing-on-makeup', licencia: 'licencia libre' },
   'maquillaje-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/makeup-brushes-close-up', licencia: 'licencia libre' },
   'planner-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/a-wedding-table-decorated-with-flowers', licencia: 'licencia libre' },
   'planner-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/outdoor-wedding-reception-table-setting', licencia: 'licencia libre' },
@@ -59,6 +60,17 @@ const CREDITOS = {
   'promotor-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/night-life-heart-hands', licencia: 'licencia libre' },
   'promotor-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/neon-cabaret-sign', licencia: 'licencia libre' },
   'promotor-3': { autor: 'Burst', url: 'https://burst.shopify.com/photos/bar-selfie', licencia: 'licencia libre' },
+  'software-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/small-business-making-notes', licencia: 'licencia libre' },
+  'software-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/people-sit-with-pads-on-lined-paper-and-take-notes', licencia: 'licencia libre' },
+  'ceremonias-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/a-champagne-toast-at-midnight', licencia: 'licencia libre' },
+  'ceremonias-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/celebration-table', licencia: 'licencia libre' },
+  'ibiza-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/grilled-seafood-platter', licencia: 'licencia libre' },
+  'comunion-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/dressed-up-children-hold-hands', licencia: 'licencia libre' },
+  'comunion-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/outdoor-dessert-table-with-macarons-and-cake', licencia: 'licencia libre' },
+  'ibiza-1': { autor: 'A. Savin', url: 'https://commons.wikimedia.org/wiki/File:Ibiza_sunset_at_Es_Vedr%C3%A0_asv2023-04_img3.jpg', licencia: 'Arte Libre' },
+  'hosteleria-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/plates-being-prepared-for-service-in-a-restaurant-kitchen', licencia: 'licencia libre' },
+  'hosteleria-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/empty-restaurant-awaiting-guests', licencia: 'licencia libre' },
 } satisfies Record<string, Credito>;
 
-export const foto = (id: keyof typeof CREDITOS, alt: string, pos = 'center'): Foto => ({ src: `/images/blog/guias/${id}.jpg`, alt, pos, credito: CREDITOS[id] });
+export type IdFoto = keyof typeof CREDITOS;
+export const foto = (id: IdFoto, alt: string, pos = 'center'): Foto => ({ src: `/images/blog/guias/${id}.jpg`, alt, pos, credito: CREDITOS[id] });

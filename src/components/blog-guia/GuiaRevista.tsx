@@ -32,7 +32,12 @@ const LICENCIAS: Record<string, string> = {
   'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/', 'CC BY-SA 2.0': 'https://creativecommons.org/licenses/by-sa/2.0/',
   'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/', 'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/',
   'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/', 'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
-  CC0: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  'CC BY 2.5': 'https://creativecommons.org/licenses/by/2.5/',
+  'CC BY-SA 2.5': 'https://creativecommons.org/licenses/by-sa/2.5/',
+  'CC BY-SA 3.0 es': 'https://creativecommons.org/licenses/by-sa/3.0/es/',
+  'CC BY-SA 3.0 de': 'https://creativecommons.org/licenses/by-sa/3.0/de/',
+  'CC BY-SA 2.1 es': 'https://creativecommons.org/licenses/by-sa/2.1/es/',
+  CC0: 'https://creativecommons.org/publicdomain/zero/1.0/', 'Arte Libre': 'https://artlibre.org/licence/lal/es/',
 };
 export const A = ({ href, children }: { href: string; children: ReactNode }) => (
   <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="font-bold underline underline-offset-4">{children}</a>
@@ -56,7 +61,7 @@ export const Cifra = ({ n, color, children }: { n: string; color: string; childr
     <p className="text-lg leading-snug">{children}</p>
   </div>
 );
-export const FotoGrande = ({ foto, pie }: { foto: Foto; pie: string }) => (
+export const FotoGrande = ({ foto, pie }: { foto: Foto; pie?: string }) => (
   <figure className="my-10">
     <img src={foto.src} alt={foto.alt} loading="lazy" className="w-full h-64 sm:h-[28rem] object-cover" style={{ objectPosition: foto.pos }} />
     <figcaption className="text-sm mt-2" style={{ color: '#4b5563' }}>{pie} <Firma c={foto.credito} /></figcaption>

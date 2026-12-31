@@ -1,12 +1,12 @@
 import { Helmet } from 'react-helmet-async';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
+import { fotoCiudad } from '@/data/fotosCiudad';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 
 const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Fotógrafo para bodas en Bilbao: precio y guía 2027', description: 'Cuánto cuesta un fotógrafo para una boda en Bilbao. Precios reales, Caseríos vascos, arquitectura industrial y la luz especial del Cantábrico.', datePublished: '2026-06-03', dateModified: '2026-09-21', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-boda-bilbao' };
@@ -43,26 +43,18 @@ export default function BlogFotografoBodaBilbao() {
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
       </Helmet>
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#4F46E5' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#4F46E5,#B8941E)', color: '#000' }}>Unirse</a>
-          </div>
-        </nav>
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-          <div className="mb-8">
+        <PortadaRevista foto={fotoCiudad('bilbao')!}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Fotografía · Bilbao · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Fotógrafo para bodas en Bilbao: precio y guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Los fotógrafos de bodas en el País Vasco tienen una ventaja única: los caseríos centenarios, la luz suave del Cantábrico y los espacios industriales reconvertidos crean un estilo fotográfico muy reconocible. La escena fotográfica vasca es pequeña pero de gran nivel, con fotógrafos que trabajan todo el año gracias al clima templado.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>21 septiembre 2026</time>
+        </PortadaRevista>
+        <CuerpoRevista>
           <BlogAnswerBox
             question="¿Cuánto cuesta un fotógrafo para una boda en Bilbao?"
             answer="Un fotógrafo para el reportaje completo de una boda en Bilbao (sin álbum impreso) cuesta entre 1.300 y 2.200€. El precio final depende de las horas de cobertura, si incluye álbum físico y si se contrata también videógrafo."
           />
 
-          </div>
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios fotógrafo de boda en Bilbao (2027)</h2>
@@ -76,7 +68,7 @@ export default function BlogFotografoBodaBilbao() {
               </div>
               <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios en Bilbao. Sin IVA.</p>
             </section>
-            <BlogInlineCTA role="fotografo" articlePath="/blog/fotografo-boda-bilbao" />
+            <FotoGrande foto={foto('planner-3', 'Mesa de boda montada al aire libre')} />
             <section>
               <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
               <div className="space-y-4">
@@ -111,14 +103,13 @@ export default function BlogFotografoBodaBilbao() {
               <a href="/contratar-fotografo/bilbao" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#4F46E5,#B8941E)', color: '#000' }}>Ver fotógrafos en Bilbao →</a>
             </div>
           </div>
-                  <BlogEmailCapture variant="presupuestos" intent="contratar-fotografo" articlePath="/blog/fotografo-boda-bilbao" />
-</main>
-        <DJResourcesAffiliate role="fotografo" />
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BlogAuthor />
         <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/fotografo-boda-bilbao' tag='Fotografía' />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="fotografo" storageKey="xpeak_scrollcta_fotografo_boda_bilbao" articlePath="/blog/fotografo-boda-bilbao" />
       </div>
     </>
   );

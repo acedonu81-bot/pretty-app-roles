@@ -1,9 +1,11 @@
 import { Helmet } from 'react-helmet-async';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
 
 const article = {
   '@context': 'https://schema.org',
@@ -67,27 +69,15 @@ export default function BlogEstilistaBodaQueIncluye() {
       </Helmet>
 
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#BE185D' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register&role=vestuario" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#BE185D,#B8941E)', color: '#000' }}>
-              Unirse
-            </a>
-          </div>
-        </nav>
-
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-
-          <div className="mb-8">
+        <PortadaRevista foto={foto('estilista-4', 'El corsé de un vestido de novia atado por la espalda')}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#BE185D' }}>Vestuario · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Estilista de boda: qué incluye el servicio</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
               Desde el asesoramiento de imagen hasta los ajustes de última hora: así se reparten en la práctica los servicios de un estilista de boda.
             </p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>16 julio 2026</time>
-          </div>
+        </PortadaRevista>
+        <CuerpoRevista>
 
           <div className="space-y-10">
             <section>
@@ -101,6 +91,7 @@ export default function BlogEstilistaBodaQueIncluye() {
                 ))}
               </div>
             </section>
+            <FotoGrande foto={foto('peluqueria-4', 'Un recogido visto de cerca')} />
 
             <section>
               <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
@@ -126,11 +117,12 @@ export default function BlogEstilistaBodaQueIncluye() {
           </div>
           <BlogAuthor />
           <BlogShare />
-        </main>
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <BlogRelatedPosts currentSlug='/blog/estilista-de-boda-que-incluye' tag='Vestuario' />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="general" storageKey="xpeak_scrollcta_estilista_boda" articlePath="/blog/estilista-de-boda-que-incluye" />
       </div>
     </>
   );

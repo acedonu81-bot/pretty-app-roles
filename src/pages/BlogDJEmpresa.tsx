@@ -2,13 +2,12 @@ import { Helmet } from 'react-helmet-async';
 import PreciosDj from '@/components/PreciosDj';
 import { rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
 import { rangoHoras } from '@/data/tarifasDj';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogTopCTA from '@/components/BlogTopCTA';
 import FichasRealesTira from '@/components/FichasRealesTira';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogDJEquipoPrecio from '@/components/BlogDJEquipoPrecio';
@@ -69,33 +68,21 @@ export default function BlogDJEmpresa() {
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Unirse</a>
-          </div>
-        </nav>
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-          <BlogTopCTA href="/contratar-dj" label="Ver DJs →" text="¿Organizas un evento de empresa? Mira DJs verificados con tarifa pública" highlight role="dj_empresa" articlePath="/blog/dj-empresa-precio" />
-          <div className="mb-8">
+        <PortadaRevista foto={foto('local-3', 'Brindis en una fiesta')}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Empresas · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para eventos de empresa: precio y cómo contratar en 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Desde la cena de Navidad hasta el team building o el incentive de fin de año: el DJ corporativo cambia el ambiente de la noche. Te explicamos precios, qué pedir y cómo elegir el perfil correcto. Si ya tienes fecha en la capital, mira <a href="/contratar-dj/madrid" className="underline font-semibold" style={{ color: '#8B6A00' }}>DJs para eventos en Madrid</a> con su tarifa publicada.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
-          </div>
+        </PortadaRevista>
+        <CuerpoRevista>
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios de DJ para eventos de empresa (2027)</h2>
               <PreciosDj filas={PRECIOS} fuentes={['xpeak', 'disco', 'cronoshare']} />
             </section>
-
-            <BlogEmailCapture variant="presupuestos" intent="contratar-dj" articlePath={`/blog/${slug}`} />
+            <FotoGrande foto={foto('dj-1', 'Las manos de un DJ sobre la mesa de mezclas')} />
 
             <BlogDJEquipoPrecio contexto="empresa" tituloClass="text-lg font-black mb-4" className="" />
-
-
 
             <section>
               <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
@@ -110,7 +97,6 @@ export default function BlogDJEmpresa() {
             </section>
 
             <FichasRealesTira roles={['dj', 'disco-movil']} titulo="DJs que ya están en XPEAK" articlePath="/blog/dj-empresa-precio" />
-            <BlogInlineCTA role="dj" variant="upgrade" articlePath="/blog/dj-empresa-precio" />
 
             <section className="mt-8">
               <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
@@ -128,13 +114,13 @@ export default function BlogDJEmpresa() {
               </div>
             </section>
           </div>
-        </main>
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BlogAuthor />
         <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/dj-empresa-precio' tag='DJ' />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="dj" storageKey="xpeak_scrollcta_dj_empresa" articlePath="/blog/dj-empresa-precio"
-        destino={{ label: '¿Buscas DJ para tu evento de empresa?', sub: 'DJs verificados con tarifa pública. Mira precios y escríbeles por XPEAK.', cta: 'Ver DJs y precios →', ctaShort: 'Ver DJs →', href: '/contratar-dj' }} />
       </div>
     </>
   );

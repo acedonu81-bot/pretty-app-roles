@@ -1,305 +1,76 @@
-import { Helmet } from 'react-helmet-async';
-import { Zap, MapPin, Star, TrendingUp } from 'lucide-react';
-import CtaProfesional from '@/components/CtaProfesional';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
+import { Heart, Mic } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import PideSilencio from '@/components/blog-guia/PideSilencio';
+import { foto } from '@/components/blog-guia/fotos';
 
-const TABLE = [
-  { perfil: 'Maestro de ceremonias junior', experiencia: '< 2 años', rango: '300€-600€', nota: 'Bodas pequeñas, eventos locales' },
-  { perfil: 'MC profesional', experiencia: '2-5 años', rango: '600€-1.200€', nota: 'Bodas civiles, eventos de empresa' },
-  { perfil: 'MC senior / presentador', experiencia: '5-10 años', rango: '1.200€-2.500€', nota: 'Bodas grandes, galas, festivales' },
-  { perfil: 'Presentador TV / referente', experiencia: '+10 años', rango: '2.500€+', nota: 'Galas nacionales, marca personal reconocida' },
-];
-
-const CIUDADES = [
-  { ciudad: 'Madrid', rango: '700€-2.000€', note: 'Mayor oferta y competencia, mercado de referencia' },
-  { ciudad: 'Barcelona', rango: '800€-2.200€', note: 'Alta demanda en bodas de destino y eventos internacionales' },
-  { ciudad: 'Valencia', rango: '500€-1.500€', note: 'Mercado creciente, precios algo más competitivos' },
-  { ciudad: 'Sevilla', rango: '400€-1.200€', note: 'Fuerte tradición nupcial, muchas bodas religiosas y civiles' },
-  { ciudad: 'Bilbao', rango: '500€-1.400€', note: 'Menos oferta, pero bodas de alto presupuesto' },
-  { ciudad: 'Málaga / Costa del Sol', rango: '600€-1.800€', note: 'Temporada alta junio-septiembre, bodas de destino' },
-];
-
-const FUNCIONES = [
-  { titulo: 'Recepción de invitados', desc: 'Da la bienvenida y crea ambiente desde el primer momento, guiando a los invitados a sus lugares.' },
-  { titulo: 'Conducción de la ceremonia', desc: 'Presenta los momentos clave (votos, anillos, lecturas), mantiene el ritmo emocional y cubre los silencios.' },
-  { titulo: 'Presentación del cóctel', desc: 'Anuncia los entrantes, anima la espera y presenta a los novios en su primera aparición formal.' },
-  { titulo: 'Dinámica del banquete', desc: 'Introduce brindis, discursos y sorpresas. Coordina tiempos con cocina y servicios.' },
-  { titulo: 'Animación y juegos', desc: 'Propone dinámicas para romper el hielo entre grupos que no se conocen. Opcional según el tono de la boda.' },
-  { titulo: 'Coordinación con el DJ', desc: 'Sincroniza entradas, canciones especiales y transiciones musicales con el técnico de sonido.' },
-];
-
-const FAQ = [
-  { q: '¿Es obligatorio contratar un maestro de ceremonias para una boda?', a: 'No es obligatorio, pero sí muy recomendable para bodas de más de 80 invitados o bodas civiles sin guión oficial. Sin MC, los tiempos se dilatan y los invitados pierden el hilo del evento. Un MC profesional ahorra al menos 30-45 minutos de retrasos acumulados.' },
-  { q: '¿Qué diferencia hay entre MC, presentador y animador?', a: 'El MC (maestro de ceremonias) conduce todo el evento con guión y coordinación logística. El presentador se centra en los momentos formales (entradas, discursos). El animador propone juegos y dinámicas de entretenimiento. Muchos profesionales combinan los tres perfiles.' },
-  { q: '¿Cuánto tiempo antes hay que contratar al MC?', a: 'Lo ideal es cerrarlo con 6-9 meses de antelación para bodas de verano, que es la temporada alta. En fechas de septiembre a mayo puedes encontrar disponibilidad con 2-3 meses de margen.' },
-  { q: '¿El MC trabaja con el DJ o son servicios separados?', a: 'Son servicios separados, pero deben coordinarse. Un buen MC tiene reunión previa con el DJ para sincronizar entradas, canciones especiales y timing del banquete. En XPEAK puedes contratar ambos perfiles y compartir el briefing de evento entre ellos.' },
-  { q: '¿Cuántas horas incluye el servicio de maestro de ceremonias?', a: 'Lo habitual son 6-8 horas: desde la recepción de invitados hasta el inicio del baile libre. Algunos MC cobran por horas adicionales si el evento se alarga.' },
-];
-
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Maestro de Ceremonias para Bodas: precio y guía completa 2027',
-  description: 'Cuánto cuesta un maestro de ceremonias para una boda en España. Precios por experiencia y ciudad, funciones, diferencias con animador y cómo contratar.',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-  datePublished: '2026-05-16',
-  dateModified: '2026-10-26',
-  url: 'https://xpeak.es/blog/maestro-de-ceremonias-boda-precio-guia',
-  mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/maestro-de-ceremonias-boda-precio-guia' },
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Maestro de Ceremonias para Bodas: precio y guía 2027', item: 'https://xpeak.es/blog/maestro-de-ceremonias-boda-precio-guia' },
-  ],
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: FAQ.map(f => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
+const path = '/blog/maestro-de-ceremonias-boda-precio-guia';
+const C = '#7F1D1D';
+/** Tu Maestro de Ceremonia, Madrid. Precio publicado en su web, leído el 31 dic 2026. */
+const TMC = 'https://tumaestrodeceremonia.es/';
 
 export default function BlogMaestroCeremonias() {
   return (
-    <>
-      <Helmet>
-        <title>Maestro de ceremonias: precio y guía 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un maestro de ceremonias para una boda en España 2027. Precios reales por experiencia y ciudad, funciones, diferencias con animador y cómo contratar." />
-        <meta name="keywords" content="maestro de ceremonias boda precio, cuánto cuesta MC boda España, presentador bodas, contratar maestro ceremonias, MC boda civil" />
-        <link rel="canonical" href="https://xpeak.es/blog/maestro-de-ceremonias-boda-precio-guia" />
-        <meta property="og:title" content="Maestro de Ceremonias para Bodas: precio y guía 2027" />
-        <meta property="og:description" content="Precios reales de MC para bodas en España. Qué hace, cuánto cobra y cómo elegirlo." />
-        <meta property="og:url" content="https://xpeak.es/blog/maestro-de-ceremonias-boda-precio-guia" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maestro de Ceremonias para Bodas: precio y guía 2027" />
-        <meta name="twitter:description" content="Precios reales de MC para bodas en España. Qué hace, cuánto cobra y cómo elegirlo." />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#DB2777' }}>XPEAK</a>
-          <a href="/auth?mode=register"
-            className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
-            style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>
-            Unirse
-          </a>
-        </nav>
-
-        <a href="/blog" className="block px-4 sm:px-6 pb-2 max-w-5xl mx-auto text-xs" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-        <article className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-20 sm:pb-24">
-
-          <p className="text-xs mb-6 font-bold" style={{ color: '#666' }}>
-            <a href="/" className="hover:text-[#8A6D0F] transition-colors">XPEAK</a>
-            {' '}›{' '}
-            <a href="/blog" className="hover:text-[#8A6D0F] transition-colors">Blog</a>
-            {' '}›{' '}
-            <span>Maestro de ceremonias</span>
-          </p>
-
-          <div className="flex items-center gap-2 mb-4">
-            <TrendingUp size={14} style={{ color: '#DB2777' }} />
-            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#DB2777' }}>Blog · Guía de precios</span>
-          </div>
-          <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            Maestro de Ceremonias para Bodas: precio y guía completa 2027
-          </h1>
-          <p className="text-sm mb-8" style={{ color: '#555' }}>
-            XPEAK · 16 de mayo de 2026 · 6 min de lectura
-          </p>
-
-          <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
-            El <strong style={{ color: '#111' }}>maestro de ceremonias</strong> es uno de los profesionales más decisivos de una boda y, paradójicamente, uno de los menos visibles en el presupuesto inicial. Su trabajo determina si el evento fluye sin pausas incómodas o si los invitados se pierden entre un momento y el siguiente. Esta guía explica qué hace, cuánto cuesta y cómo elegir el MC correcto para tu boda en España.
-          </p>
-
-          <div className="p-4 rounded-xl mb-8" style={{ background: 'rgba(219,39,119,0.06)', border: '1px solid rgba(219,39,119,0.15)' }}>
-            <p className="text-sm font-bold mb-1" style={{ color: '#DB2777' }}>Resumen rápido</p>
-            <p className="text-sm leading-relaxed" style={{ color: '#333' }}>
-              Un maestro de ceremonias para bodas en España cuesta entre <strong style={{ color: '#111' }}>600€ y 1.500€</strong> de media por evento completo (6-8 horas).
-              El precio depende de la experiencia, la ciudad y si incluye reuniones de coordinación previas.
-              Las bodas de más de 100 invitados casi siempre necesitan MC profesional para mantener el ritmo del evento.
-            </p>
-          </div>
-
-          <h2 className="text-xl font-black mb-4">¿Qué hace exactamente un maestro de ceremonias?</h2>
-          <p className="text-base mb-5 leading-relaxed" style={{ color: '#222' }}>
-            El MC no es un animador que hace juegos aunque puede hacerlos. Su función principal es <strong style={{ color: '#111' }}>conducir el guión del evento</strong> de principio a fin, coordinándose con todos los proveedores (DJ, catering, fotógrafo) para que cada momento ocurra en el momento correcto:
-          </p>
-          <div className="space-y-3 mb-10">
-            {FUNCIONES.map(f => (
-              <div key={f.titulo} className="flex gap-3 p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                <Star size={13} className="flex-shrink-0 mt-0.5" style={{ color: '#DB2777' }} />
-                <div>
-                  <p className="text-xs font-bold mb-0.5">{f.titulo}</p>
-                  <p className="text-xs" style={{ color: '#444' }}>{f.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <h2 className="text-xl font-black mb-4">Precio del maestro de ceremonias por experiencia</h2>
-          <p className="text-base mb-5 leading-relaxed" style={{ color: '#222' }}>
-            La experiencia es el factor que más influye en el precio. Un MC que lleva 10 años conduciendo bodas de 200 personas tiene un dominio del timing y la improvisación que no se aprende en un año:
-          </p>
-          <div className="overflow-x-auto mb-10 rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-            <table className="w-full text-xs min-w-[520px]">
-              <thead>
-                <tr style={{ background: 'rgba(0,0,0,0.04)' }}>
-                  {['Perfil', 'Experiencia', 'Precio por evento', 'Típico en'].map(h => (
-                    <th key={h} className="px-2 sm:px-4 py-3 text-left font-bold uppercase tracking-wider whitespace-nowrap"
-                      style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {TABLE.map((row, i) => (
-                  <tr key={row.perfil} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)' }}>
-                    <td className="px-2 sm:px-4 py-3 font-bold" style={{ borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.perfil}</td>
-                    <td className="px-2 sm:px-4 py-3 whitespace-nowrap" style={{ color: '#444', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.experiencia}</td>
-                    <td className="px-2 sm:px-4 py-3 font-black whitespace-nowrap" style={{ color: '#DB2777', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.rango}</td>
-                    <td className="px-2 sm:px-4 py-3" style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>{row.nota}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <h2 className="text-xl font-black mb-4">Precio del MC por ciudad en España</h2>
-          <p className="text-base mb-5 leading-relaxed" style={{ color: '#222' }}>
-            La geografía también afecta al precio, especialmente porque muchos MC de referencia cobran desplazamiento cuando trabajan fuera de su ciudad:
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
-            {CIUDADES.map(c => (
-              <div key={c.ciudad} className="p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
-                <div className="flex items-center gap-2 mb-1">
-                  <MapPin size={12} style={{ color: '#DB2777' }} />
-                  <span className="text-sm font-black">{c.ciudad}</span>
-                  <span className="ml-auto text-sm font-bold" style={{ color: '#DB2777' }}>{c.rango}</span>
-                </div>
-                <p className="text-xs" style={{ color: '#333' }}>{c.note}</p>
-              </div>
-            ))}
-          </div>
-
-          <h2 className="text-xl font-black mb-4">¿MC o animador? Diferencias clave</h2>
-          <p className="text-base mb-5 leading-relaxed" style={{ color: '#222' }}>
-            Es una confusión habitual. Aquí la diferencia real:
-          </p>
-          <div className="overflow-x-auto mb-10 rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-            <table className="w-full text-xs min-w-[400px]">
-              <thead>
-                <tr style={{ background: 'rgba(0,0,0,0.04)' }}>
-                  {['Característica', 'Maestro de Ceremonias', 'Animador'].map(h => (
-                    <th key={h} className="px-3 sm:px-4 py-3 text-left font-bold uppercase tracking-wider"
-                      style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  ['Función principal', 'Conduce el guión del evento', 'Entretiene con juegos y dinámicas'],
-                  ['Tono', 'Elegante, formal o íntimo según la boda', 'Festivo, energético'],
-                  ['Coordinación', 'Con todos los proveedores', 'Principalmente con el DJ'],
-                  ['Guión', 'Personalizado y detallado', 'Estándar con variaciones'],
-                  ['Precio medio', '600€-1.500€', '300€-800€'],
-                ].map(([car, mc, anim], i) => (
-                  <tr key={car} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)' }}>
-                    <td className="px-3 sm:px-4 py-3 font-bold text-xs" style={{ borderBottom: '1px solid rgba(0,0,0,0.05)', color: '#333' }}>{car}</td>
-                    <td className="px-3 sm:px-4 py-3 text-xs" style={{ borderBottom: '1px solid rgba(0,0,0,0.05)', color: '#DB2777' }}>{mc}</td>
-                    <td className="px-3 sm:px-4 py-3 text-xs" style={{ borderBottom: '1px solid rgba(0,0,0,0.05)', color: '#333' }}>{anim}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <h2 className="text-xl font-black mb-4">Cómo elegir el MC correcto para tu boda</h2>
-          <ol className="space-y-3 mb-10">
-            {[
-              { n: '01', text: 'Pide ver vídeos de bodas anteriores. Un MC debe tener pruebas de su trabajo real, no solo fotos de estudio. Fíjate en cómo habla en los momentos más delicados (votos, brindis).' },
-              { n: '02', text: 'Comprueba que hace reunión de coordinación previa. Un MC profesional necesita al menos una videollamada y una visita o llamada con el espacio para conocer la acústica y los tiempos.' },
-              { n: '03', text: 'Verifica que se coordina con tu DJ. La sincronía entre MC y DJ es lo que define si el banquete fluye o se convierte en un caos de señales perdidas.' },
-            ].map(item => (
-              <li key={item.n} className="flex gap-3">
-                <span className="text-2xl font-black flex-shrink-0" style={{ color: 'rgba(219,39,119,0.2)', lineHeight: '1.1' }}>{item.n}</span>
-                <p className="text-base leading-relaxed pt-0.5" style={{ color: '#333' }}>{item.text}</p>
-              </li>
-            ))}
-          </ol>
-
-          <h2 className="text-xl font-black mb-5">Preguntas frecuentes sobre el maestro de ceremonias</h2>
-          <div className="space-y-4 mb-12">
-            {FAQ.map(faq => (
-              <div key={faq.q} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
-                <p className="text-sm font-bold mb-2">{faq.q}</p>
-                <p className="text-sm leading-relaxed" style={{ color: '#444' }}>{faq.a}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="rounded-2xl p-8 text-center" style={{ background: 'rgba(219,39,119,0.05)', border: '1px solid rgba(219,39,119,0.15)' }}>
-            <h2 className="text-xl font-black mb-2">¿Buscas maestro de ceremonias para tu boda?</h2>
-            <p className="text-sm mb-5" style={{ color: '#444' }}>
-              Encuentra MCs verificados con portfolio real, tarifas públicas y contrato digital opcional en XPEAK.
-            </p>
-            <a href="/directorio/speaker"
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-xl font-black text-sm transition-all hover:scale-105"
-              style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>
-              <Zap size={14} /> Ver MCs en XPEAK
-            </a>
-          </div>
-
-          <div className="mt-12">
-            <h2 className="text-lg font-black mb-5" style={{ color: '#111' }}>Artículos relacionados</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {[
-                { href: '/blog/profesionales-bodas', tag: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027', desc: 'DJ, fotógrafo, catering y más. Todo lo que necesitas para tu boda.' },
-                { href: '/blog/musica-en-vivo-para-bodas', tag: 'Bodas', title: 'Música en vivo para bodas: grupos y precios 2027', desc: 'Solistas, bandas, jazz y cuartetos. Cuánto cuesta cada formato.' },
-                { href: '/blog/cuanto-cobra-un-dj-en-espana', tag: 'DJ', title: '¿Cuánto cobra un DJ en España? Tarifas 2027', desc: 'Precio real de un DJ para boda, festival o evento corporativo.' },
-                { href: '/blog/cuanto-cuesta-una-boda-en-espana', tag: 'Bodas', title: '¿Cuánto cuesta una boda en España en 2027?', desc: 'Presupuesto completo por partida: catering, música, fotos y más.' },
-              ].map(p => (
-                <a key={p.href} href={p.href}
-                  className="block p-5 rounded-2xl transition-all hover:scale-[1.02]"
-                  style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.08)' }}>
-                  <span className="inline-block text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded mb-2"
-                    style={{ background: 'rgba(219,39,119,0.1)', color: '#DB2777', border: '1px solid rgba(219,39,119,0.18)' }}>{p.tag}</span>
-                  <p className="text-sm font-black leading-snug mb-1">{p.title}</p>
-                  <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{p.desc}</p>
-                </a>
-              ))}
-            </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </article>
-          <BlogEmailCapture variant="presupuestos" intent="contratar-staff" articlePath="/blog/maestro-de-ceremonias-boda-precio-guia" />
-        <BlogRelatedPosts currentSlug='/blog/maestro-de-ceremonias-boda-precio-guia' tag='Bodas' />
-        <CtaProfesional slug="speaker" origen="blog" />
-        <FooterPublic />
-        <BlogScrollCTA role="general" storageKey="xpeak_scrollcta_maestro_ceremonias" articlePath="/blog/maestro-de-ceremonias-boda-precio-guia" />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Maestro de ceremonias: precio y guía 2027" h1="Maestro de ceremonias para bodas: precio y guía completa 2027"
+      metaDesc="Cuánto cuesta un maestro de ceremonias para una boda en España. Funciones, diferencia con el wedding planner y cómo elegir el perfil correcto."
+      entradilla="Ciento veinte personas hablando a la vez y alguien tiene que hacer que miren al mismo sitio. Coge la copa y ponte en su lugar."
+      publicada="2026-05-16" migas={[{ nombre: 'Bodas', href: '/bodas' }, { nombre: 'Maestro de ceremonias' }]}
+      foto={foto('ceremonias-1', 'Varias personas brindan con copas de champán')} color={C}
+      pieza={<PideSilencio articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Haz que se callen' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'hace', label: 'Qué hace' }, { id: 'planner', label: 'No es el wedding planner' }]}
+      pregunta="¿Te casas o coges el micro?"
+      caminos={[
+        { id: 'boda', titulo: 'Me caso', Icon: Heart, color: C, indice: [{ id: 'elegir', label: 'Cómo elegirlo' }], contenido: <>
+          <H2 id="elegir">Cómo elegirlo en una llamada</H2>
+          <P>Llámale, no le escribas. En dos minutos ya sabes si esa voz te apetece el día de tu boda. Y luego pregunta:</P>
+          <Lista color={C} filas={[
+            { que: '¿Qué no harías?', como: 'Si contesta «lo que queráis», cuidado. Quien tiene oficio sabe qué chistes no cuenta.' },
+            { que: '¿Quién escribe el texto?', como: 'Pregunta cuántas veces habláis antes y si podéis leerlo. No se improvisa sobre dos personas que no conoces.' },
+            { que: '¿Y si alguien se alarga?', como: 'Un padrino con seis folios pasa en todas las bodas. Que te cuente cómo lo corta sin que se note.' },
+            { que: '¿Traes micro?', como: 'En la ceremonia al aire libre casi nunca hay sonido puesto. Que lo hable con el DJ antes que contigo.' },
+            { que: 'Un vídeo entero', como: 'No el resumen con música. Tres minutos seguidos, con gente de verdad delante.' },
+          ]} />
+          <Invitacion color={C} titulo="Busca una voz para tu boda" texto="Mira presentadores y escríbeles con la fecha y el sitio." boton="Ver presentadores" href="/contratar-speaker" />
+        </> },
+        { id: 'mc', titulo: 'Soy maestro de ceremonias', Icon: Mic, color: '#1E3A8A', indice: [{ id: 'cobrar', label: 'Qué meter en el precio' }], contenido: <>
+          <H2 id="cobrar">Qué meter en el precio</H2>
+          <P>La gente ve cuarenta minutos de micro. No ve las llamadas con los hermanos, el texto que reescribes tres veces ni la tarde del ensayo. Ponlo por escrito: cuántas reuniones, cuántas versiones del texto, hasta qué hora te quedas y qué cuesta el viaje.</P>
+          <P>Y manda la voz antes que las palabras. Un audio de veinte segundos presentando a dos novios inventados vende más que una página sobre tu pasión por las bodas. Si también haces actos de empresa, mira <A href="/blog/como-trabajar-de-presentador-de-eventos">cómo trabajar de presentador</A>: ahí se paga de otra manera.</P>
+          <Invitacion color="#1E3A8A" titulo="Que te oigan antes de llamarte" boton="Crear mi perfil" href="/auth?mode=register" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un maestro de ceremonias para una boda?', a: 'Casi nadie publica el precio. El que sí hemos podido comprobar es de Madrid: 400 € por una ceremonia y 50 € más si es en dos idiomas, con el desplazamiento aparte fuera de la Comunidad de Madrid. Es solo la ceremonia, no la fiesta entera.' },
+        { q: '¿Es obligatorio contratar un maestro de ceremonias para una boda?', a: 'No. En una boda pequeña lo puede hacer un amigo con buena voz y poco miedo. Compensa cuando la ceremonia es simbólica, porque nadie trae un guion, o cuando hay muchos invitados y varios discursos.' },
+        { q: '¿Qué diferencia hay entre maestro de ceremonias, presentador y animador?', a: 'El maestro de ceremonias lleva el hilo de todo y habla con cocina, música y familia. El presentador da paso a los momentos con micro. El animador hace que la gente juegue o baile. A veces es la misma persona: pregúntalo.' },
+        { q: '¿Cuánto tiempo antes hay que contratarlo?', a: 'Para un sábado de primavera o de verano, en cuanto tengas fecha y sitio. Solo puede estar en una boda a la vez. En otros meses hay más margen.' },
+        { q: '¿El maestro de ceremonias trabaja con el DJ o son servicios separados?', a: 'Son dos servicios, pero tienen que hablar antes de la boda. El DJ necesita saber qué frase es la señal para poner cada canción.' },
+        { q: '¿Cuántas horas incluye el servicio?', a: 'Depende. Hay quien hace solo la ceremonia, que dura menos de una hora, y quien se queda hasta que se abre el baile. Que lo ponga en el presupuesto con hora de llegada y de salida.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/cuanto-cuesta-una-boda-en-espana">cuánto cuesta una boda</A> o con <A href="/blog/cuanto-cobra-un-speaker-de-eventos">cuánto cobra un presentador de empresa</A>.</>} tag="Bodas"
+    >
+      <Cifra n="400 €" color={C}>por una ceremonia. Es lo que publica <A href={TMC}>un maestro de ceremonias de Madrid</A>. En dos idiomas, 50 € más. Fuera de la Comunidad, el viaje va aparte.</Cifra>
+      <P>Es un precio de un solo profesional, no una media. <S>Lo ponemos porque es de los pocos que se pueden abrir y comprobar</S>.</P>
+      <H2 id="precio">Cuánto cuesta y qué lo cambia</H2>
+      <P>La mayoría contesta «depende», y es verdad. Depende de esto:</P>
+      <Lista color={C} filas={[
+        { que: 'Hasta qué hora', como: 'Solo la ceremonia, o también el cóctel, la cena y los discursos. Es lo que más mueve el precio.' },
+        { que: 'El texto', como: 'No cuesta lo mismo leer uno que os habéis escrito que hablar con vosotros y hacerlo de cero.' },
+        { que: 'El idioma', como: 'Si media familia viene de fuera, pide a alguien que lo haga en los dos, no un traductor detrás.' },
+        { que: 'El viaje', como: 'Una finca a hora y media es una noche fuera de casa.' },
+      ]} />
+      <P>No te fíes de las tablas con precios por ciudad: casi ninguna dice de dónde salen, y las nuestras tampoco lo decían, así que las hemos quitado. Pide dos o tres presupuestos con el mismo encargo.</P>
+      <FotoGrande foto={foto('ceremonias-2', 'Una mesa de celebración preparada para los invitados')} pie="Entre el segundo plato y el postre caben tres discursos. El cuarto se come frío." />
+      <H2 id="hace">Qué hace mientras tú no miras</H2>
+      <Lista color={C} filas={[
+        { que: 'Antes', como: 'Recibe a la gente y la sienta. Sabe quién no se habla con quién.' },
+        { que: 'La ceremonia', como: 'Da paso a las lecturas, los votos y los anillos. Y rellena el hueco cuando el anillo no aparece.' },
+        { que: 'El cóctel', como: 'Avisa sin gritar de que hay que pasar al salón. Con cien personas y barra abierta, tiene mérito.' },
+        { que: 'La cena', como: 'Habla con cocina antes de cada discurso, para que nadie brinde con el plato delante.' },
+        { que: 'La música', como: 'Le hace la señal al DJ. Tú solo ves que la canción empieza justo a tiempo.' },
+      ]} />
+      <H2 id="planner">No es el wedding planner</H2>
+      <P>El wedding planner trabaja los meses de antes y ese día va con pinganillo por detrás. El maestro de ceremonias trabaja delante, con la voz. Uno hace que todo llegue y el otro hace que se note. Si solo puedes pagar a uno, piensa qué te da más miedo: que falle algo o que se haga un silencio. Lo primero lo tienes en <A href="/blog/wedding-planner-precio-espana">cuánto cobra un wedding planner</A>.</P>
+    </GuiaRevista>
   );
 }

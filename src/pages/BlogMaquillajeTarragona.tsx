@@ -1,13 +1,13 @@
 import { Helmet } from 'react-helmet-async';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
+import { fotoCiudad } from '@/data/fotosCiudad';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaNoviaInvitada, respuestaOficio } from '@/data/preciosOficios';
 
@@ -37,28 +37,23 @@ export default function BlogMaquillajeTarragona() {
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
       </Helmet>
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#DB2777' }}>XPEAK</a>
-          <div className="flex items-center gap-3"><a href="/blog" className="text-xs font-bold " style={{ color: '#3d3d4e' }}>Blog</a><a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>Unirse</a></div>
-        </nav>
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-          <div className="mb-8">
+        <PortadaRevista foto={fotoCiudad('tarragona')!}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Tarragona · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Tarragona: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Tarragona combina un patrimonio romano que atrae bodas con encanto histórico y una industria potente que genera eventos corporativos durante todo el año.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
+        </PortadaRevista>
+        <CuerpoRevista>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Tarragona?"
               answer={respuestaOficio('maquillaje', 'Tarragona')}
             />
-          </div>
-          <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-tarragona" />
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Tarragona</h2>
               <PreciosOficio oficio="maquillaje" />
             </section>
+            <FotoGrande foto={foto('peluqueria-4', 'Un recogido visto de cerca')} />
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Tarragona</h2>
               <div className="space-y-2">{['Masías y fincas de la Costa Daurada: temporada alta de mayo a septiembre','Casco histórico romano (Patrimonio de la Humanidad): bodas urbanas y eventos institucionales','Polígono industrial y químico de la zona: maquillaje corporativo para presentaciones y actos de empresa','Estudios de foto del centro: sesiones profesionales con maquillaje HD'].map((item,i) => (<div key={i} className="flex items-start gap-3 p-3 rounded-lg" style={{ background: 'rgba(0,0,0,0.02)' }}><span className="text-xs font-black shrink-0 mt-0.5" style={{ color: '#DB2777' }}>✓</span><p className="text-xs" style={{ color: '#111' }}>{item}</p></div>))}</div>
@@ -88,14 +83,13 @@ export default function BlogMaquillajeTarragona() {
               <a href="/contratar-maquillaje/tarragona" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>Ver maquilladoras en Tarragona →</a>
             </div>
           </div>
-          <BlogEmailCapture variant="presupuestos" intent="contratar-makeup" articlePath="/blog/maquillaje-eventos-tarragona" />
-        </main>
-        <DJResourcesAffiliate role="maquillaje" />
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BlogAuthor />
         <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/maquillaje-eventos-tarragona' tag='Maquillaje' />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="makeup_pro" storageKey="xpeak_scrollcta_maquillaje_tarragona_v2" articlePath="/blog/maquillaje-eventos-tarragona" />
       </div>
     </>
   );

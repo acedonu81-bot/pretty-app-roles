@@ -1,0 +1,52 @@
+/* Aspecto de revista de los artículos sin rehacer (RevistaSencilla.tsx).
+   Los artículos traen el estilo escrito en cada etiqueta: por eso los !important. */
+.portada-revista > div > p:first-child { color: #161412 !important; letter-spacing: .04em; }
+.portada-revista h1 { font-size: clamp(1.9rem, 3.6vw, 3rem) !important; line-height: 1.1 !important; margin-bottom: 1.25rem; }
+.portada-revista h1 ~ p { font-size: clamp(1.125rem, 1.5vw, 1.25rem) !important; line-height: 1.4 !important; color: #161412 !important; max-width: 36rem; }
+.portada-revista time { font-size: .875rem !important; font-weight: 700; color: #161412 !important; margin-top: 1.25rem; }
+
+.cuerpo-revista { color: #222; }
+.cuerpo-revista > .space-y-10 > * + *, .cuerpo-revista > section + section { margin-top: 3.5rem !important; }
+.cuerpo-revista h2 { font-size: clamp(1.5rem, 2.6vw, 1.95rem) !important; line-height: 1.2; font-weight: 900; margin: 0 0 1.1rem !important; color: #161412 !important; scroll-margin-top: 1rem; }
+.cuerpo-revista h3, .cuerpo-revista h3.text-xs, .cuerpo-revista h3.text-sm { font-size: 1.25rem !important; line-height: 1.3; font-weight: 900; margin-bottom: .4rem !important; }
+.cuerpo-revista p, .cuerpo-revista li, .cuerpo-revista td, .cuerpo-revista th,
+.cuerpo-revista .text-xs, .cuerpo-revista .text-sm, .cuerpo-revista .text-base { font-size: 1.0625rem; line-height: 1.6; }
+.cuerpo-revista p.text-base { font-size: 1.125rem; }
+/* Fuentes y notas al pie de una tabla. */
+.cuerpo-revista .space-y-2 ~ p.text-xs, .cuerpo-revista .overflow-x-auto ~ p.text-xs { font-size: .9rem; }
+
+/* Fuera cajas: cada cosa va separada por una línea. */
+.cuerpo-revista [class*="rounded-xl"]:not(a):not(img):not(.xp-respuesta):not(.overflow-x-auto):not(.overflow-hidden),
+.cuerpo-revista [class*="rounded-lg"][class*="p-3"]:not(a) {
+  background: none !important; border: 0 !important; border-top: 1px solid #E7E2D6 !important; border-radius: 0 !important; padding: 1rem 0 !important; margin-top: 0 !important;
+}
+.cuerpo-revista .overflow-x-auto { border: 0 !important; border-radius: 0 !important; border-top: 4px solid #161412 !important; }
+.cuerpo-revista table { width: 100%; }
+.cuerpo-revista thead tr { background: none !important; border-bottom: 2px solid #161412 !important; }
+.cuerpo-revista tbody tr { background: none !important; border-bottom: 1px solid #E7E2D6 !important; }
+.cuerpo-revista td, .cuerpo-revista th { padding-left: 0 !important; padding-right: 1rem !important; }
+.cuerpo-revista td:last-child, .cuerpo-revista th:last-child { padding-right: 0 !important; }
+
+/* Tablas de precios: la cifra manda. */
+.cuerpo-revista .justify-between[class*="rounded-xl"] > p { font-size: 1.125rem !important; font-weight: 600; color: #161412 !important; }
+.cuerpo-revista .justify-between[class*="rounded-xl"] > span { font-size: clamp(1.2rem, 2.4vw, 1.7rem) !important; font-weight: 900 !important; line-height: 1.15; color: #161412 !important; text-align: right; }
+.cuerpo-revista .justify-between[class*="rounded-xl"]:first-child { border-top: 4px solid #161412 !important; }
+
+/* La respuesta corta, en grande y subrayada. */
+.cuerpo-revista .xp-respuesta { margin: 0 0 3rem !important; background: none !important; border: 0 !important; border-top: 4px solid #161412 !important; border-bottom: 4px solid #161412 !important; border-radius: 0 !important; padding: 1.5rem 0 1.75rem; }
+.cuerpo-revista .xp-respuesta > div { background: none !important; border: 0 !important; padding: 0 !important; }
+.cuerpo-revista .xp-respuesta > div:first-child { display: none; }
+.cuerpo-revista .xpeak-speakable-question { font-size: 1.0625rem !important; color: #161412 !important; margin-bottom: .6rem; }
+.cuerpo-revista .xpeak-speakable-answer { font-size: clamp(1.25rem, 2vw, 1.5rem) !important; line-height: 1.45 !important; font-weight: 600; }
+
+/* La única invitación del artículo. */
+.cuerpo-revista [class*="rounded-2xl"][class*="text-center"] { background: #1E3A8A !important; border: 0 !important; border-radius: 0 !important; padding: clamp(1.75rem, 4vw, 2.75rem) !important; }
+.cuerpo-revista [class*="rounded-2xl"][class*="text-center"] p { color: #fff !important; max-width: 40rem; margin-left: auto; margin-right: auto; }
+.cuerpo-revista [class*="rounded-2xl"][class*="text-center"] > :is(p, h2, h3):first-of-type { font-size: clamp(1.4rem, 2.6vw, 1.9rem) !important; line-height: 1.2; font-weight: 900; color: #fff !important; }
+.cuerpo-revista [class*="rounded-2xl"][class*="text-center"] a { background: #FFD84D !important; color: #161412 !important; border: 0 !important; font-size: 1.05rem !important; font-weight: 900; padding: .85rem 1.6rem; }
+
+/* Artículos relacionados: enlaces, no cajitas. */
+.cuerpo-revista a[class*="rounded-xl"][class*="p-3"] { background: none !important; border: 0 !important; border-top: 1px solid #E7E2D6 !important; border-radius: 0 !important; padding: .85rem 0 !important; margin-top: 0 !important; }
+.cuerpo-revista a[class*="p-3"] > span:first-child { background: none !important; border: 0 !important; padding: 0 !important; min-width: 7rem; font-size: .8rem !important; color: #8B6A00 !important; }
+.cuerpo-revista a[class*="p-3"] > span:last-child { font-size: 1.0625rem !important; font-weight: 700; color: #161412 !important; }
+@media (max-width: 480px) { .cuerpo-revista a[class*="p-3"] > span:first-child { min-width: 5rem; } }

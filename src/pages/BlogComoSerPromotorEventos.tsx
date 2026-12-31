@@ -1,11 +1,11 @@
 import { Helmet } from 'react-helmet-async';
 import SueldosConvenio from '@/components/SueldosConvenio';
 import { calleConvenio, rrppConvenio } from '@/data/convenioDiscoteca';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 
@@ -55,23 +55,13 @@ export default function BlogComoSerPromotorEventos() {
       </Helmet>
 
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#059669' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Unirse</a>
-          </div>
-        </nav>
-
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-
-          <div className="mb-8">
+        <PortadaRevista foto={foto('promotor-1', 'Manos en alto en una discoteca')}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Para Promotores · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo ser promotor de eventos en España: guía completa 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El promotor de eventos es quien llena la sala. No necesitas título ni experiencia previa: necesitas red de contactos, capacidad de gestión y saber cómo estructurar tu trabajo desde el primer día.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-          </div>
+        </PortadaRevista>
+        <CuerpoRevista>
 
           <div className="space-y-10">
             <section>
@@ -87,14 +77,13 @@ export default function BlogComoSerPromotorEventos() {
                 ))}
               </div>
             </section>
+            <FotoGrande foto={foto('promotor-3', 'Amigos en la barra de un bar')} />
 
             <section>
               <h2 className="text-lg font-black mb-4">Lo mínimo si una discoteca te contrata</h2>
               <SueldosConvenio puestos={['rrpp', 'animadorSala', 'calle']} />
               <p className="text-sm leading-relaxed mt-4" style={{ color: '#222' }}>Úsalo de referencia para negociar. Si vas a comisión, multiplica lo que te ofrecen por la gente que de verdad llevas y mira si llega a esa cifra.</p>
             </section>
-
-            <BlogInlineCTA role="general" articlePath="/blog/como-ser-promotor-eventos" />
 
             <section>
               <h2 className="text-lg font-black mb-4">Cómo empezar: 6 pasos</h2>
@@ -146,13 +135,13 @@ export default function BlogComoSerPromotorEventos() {
               <a href="/auth?role=promotor" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Crear mi perfil de promotor →</a>
             </div>
           </div>
-                  <BlogEmailCapture variant="guia" intent="ser-profesional" articlePath="/blog/como-ser-promotor-eventos" />
-</main>
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BlogAuthor />
         <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/como-ser-promotor-eventos' tag='Staff' />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="staff_pro" storageKey="xpeak_scrollcta_como_ser_promotor_eventos_v2" articlePath="/blog/como-ser-promotor-eventos" />
       </div>
     </>
   );

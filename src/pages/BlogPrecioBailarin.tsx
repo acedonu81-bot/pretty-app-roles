@@ -1,9 +1,9 @@
 import { Helmet } from 'react-helmet-async';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
@@ -43,23 +43,17 @@ export default function BlogPrecioBailarin() {
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
       </Helmet>
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#DB2777' }}>XPEAK</a>
-          <div className="flex items-center gap-3"><a href="/blog" className="text-xs font-bold " style={{ color: '#3d3d4e' }}>Blog</a><a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>Unirse</a></div>
-        </nav>
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-          <div className="mb-8">
+        <PortadaRevista foto={foto('baile-1', 'Una bailaora en el escenario')}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Baile · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de bailarines e instructores de salsa y bachata en España: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El mundo del baile se mueve en dos mercados distintos: el show profesional para bodas y eventos, y las clases particulares de salsa, bachata y kizomba, cada vez más demandadas. Esta guía cubre ambos con precios reales.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>11 julio 2026</time>
+        </PortadaRevista>
+        <CuerpoRevista>
             <BlogAnswerBox
               question="¿Cuánto cuesta contratar un bailarín o una clase de baile?"
               answer="Un show de baile para evento cuesta entre 200€ y 600€ según formato. Una clase particular de salsa o bachata ronda los 25€-50€/hora en individual, o 15€-30€ por persona en grupo reducido. Los precios varían según ciudad y experiencia del profesional."
             />
-          </div>
-          <BlogInlineCTA role="bailarin" variant="upgrade" articlePath="/blog/precio-bailarin-instructor-salsa-bachata" />
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Tarifas de bailarines e instructores de baile</h2>
@@ -71,6 +65,7 @@ export default function BlogPrecioBailarin() {
               </div>
               <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos para España. Sin IVA. Desplazamiento fuera de la ciudad de residencia puede facturarse aparte.</p>
             </section>
+            <FotoGrande foto={foto('baile-2', 'Bailarinas frente al espejo')} />
             <section>
               <h2 className="text-lg font-black mb-3">Show de evento vs. clases particulares: qué elegir</h2>
               <div className="space-y-2">{[
@@ -120,13 +115,13 @@ export default function BlogPrecioBailarin() {
               <a href="/contratar-bailarin" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>Ver bailarines en XPEAK →</a>
             </div>
           </div>
-          <BlogEmailCapture variant="presupuestos" intent="contratar-bailarin" articlePath="/blog/precio-bailarin-instructor-salsa-bachata" />
-        </main>
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BlogAuthor />
         <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/precio-bailarin-instructor-salsa-bachata' tag='Bailarin' />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="bailarin_pro" storageKey="xpeak_scrollcta_precio_bailarin_v2" articlePath="/blog/precio-bailarin-instructor-salsa-bachata" />
       </div>
     </>
   );

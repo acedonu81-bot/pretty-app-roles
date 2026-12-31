@@ -1,14 +1,13 @@
 import { Helmet } from 'react-helmet-async';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
+import { fotoCiudad } from '@/data/fotosCiudad';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
-import BlogTopCTA from '@/components/BlogTopCTA';
 import { DISCO_MOVIL, rangoDiscoMovil } from '@/data/preciosDjFuentes';
 import { TARIFAS_MADRID } from '@/data/tarifasDj';
 
@@ -59,27 +58,17 @@ export default function BlogDJBodaMadrid() {
       </Helmet>
 
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Unirse</a>
-          </div>
-        </nav>
-
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-
-          <div className="mb-8">
+        <PortadaRevista foto={fotoCiudad('madrid')!}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Madrid · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Madrid: precio y cómo contratar en 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Lo que más cambia el precio es si contratas solo al DJ o al DJ con su equipo de sonido y luces. Te contamos cuánto cuesta cada cosa.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
+        </PortadaRevista>
+        <CuerpoRevista>
             <BlogAnswerBox
               question="¿Cuánto cuesta un DJ para una boda en Madrid?"
               answer={`Depende de lo que contrates. Solo el DJ para 6 horas de fiesta sale entre ${6 * TARIFAS_MADRID.p25} y ${6 * TARIFAS_MADRID.p75} €, según las tarifas que publican los DJs de Madrid en XPEAK. Con su equipo, una disco móvil sale por ${rangoDiscoMovil(6)} las 6 horas, según las ${DISCO_MOVIL.n} de toda España que publican precio en XPEAK. La ceremonia, el cóctel y el desplazamiento pueden ir aparte.`}
             />
-          </div>
 
           <div className="space-y-10">
             <section>
@@ -95,8 +84,7 @@ export default function BlogDJBodaMadrid() {
               <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Solo el DJ: horas por la tarifa de los {TARIFAS_MADRID.djs} DJs de Madrid que publican su precio en XPEAK ({TARIFAS_MADRID.fecha}), sin desplazamiento ni equipo extra. La ceremonia y el cóctel suman horas y, a veces, un segundo equipo.</p>
               <p className="text-xs mt-2" style={{ color: '#3d3d4e' }}>Disco móvil: la tarifa por hora de las {DISCO_MOVIL.n} de toda España que publican precio en XPEAK, redondeada a decenas. Son pocas: tómalo como orientación.</p>
             </section>
-
-            <BlogInlineCTA role="dj" articlePath="/blog/dj-bodas-madrid" />
+            <FotoGrande foto={foto('local-1', 'Salón de bodas montado')} />
 
             <section>
               <h2 className="text-lg font-black mb-4">Zonas de boda en Madrid y el DJ</h2>
@@ -160,14 +148,13 @@ export default function BlogDJBodaMadrid() {
               <a href="/contratar-dj/madrid" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en Madrid →</a>
             </div>
           </div>
-                  <BlogEmailCapture variant="presupuestos" intent="contratar-dj" articlePath="/blog/dj-bodas-madrid" />
-                  <DJResourcesAffiliate role="dj" />
-</main>
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BlogAuthor />
         <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/dj-bodas-madrid' tag='DJ' />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="dj" storageKey="xpeak_scrollcta_dj_boda_madrid" articlePath="/blog/dj-bodas-madrid" />
       </div>
     </>
   );
