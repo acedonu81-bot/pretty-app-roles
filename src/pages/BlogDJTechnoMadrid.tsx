@@ -1,130 +1,74 @@
-import { Helmet } from 'react-helmet-async';
-import PreciosDj from '@/components/PreciosDj';
+import { Headphones, PartyPopper } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import MarcaElRitmo from '@/components/blog-guia/MarcaElRitmo';
+import { foto } from '@/components/blog-guia/fotos';
 import { CONVENIO_DJ } from '@/data/preciosDjFuentes';
 import { TARIFAS_MADRID as M } from '@/data/tarifasDj';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
+const path = '/blog/dj-techno-madrid';
+const C = '#4D6B00';
 const h = (n: number) => `${n * M.p25}-${n * M.p75} €`;
-const PRECIO = `La mitad de los ${M.djs} DJs de Madrid que publican tarifa en XPEAK cobra entre ${M.p25} y ${M.p75} € la hora (${M.fecha}): ${h(4)} por 4 horas. Son DJs de todos los estilos, no solo de techno. Si una sala lo contrata para una actuación suelta, el mínimo del convenio es de ${CONVENIO_DJ.bolo}.`;
-
-const article = {
-  '@context': 'https://schema.org', '@type': 'Article',
-  headline: 'DJ de Techno en Madrid: tarifas, escena y cómo contratar 2027',
-  description: 'Guía completa para contratar un DJ de techno en Madrid. Precios con su fuente, los clubs más activos, la escena underground y qué piden las salas.',
-  datePublished: '2026-06-08', dateModified: '2026-12-26',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-  url: 'https://xpeak.es/blog/dj-techno-madrid',
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'DJ Techno Madrid', item: 'https://xpeak.es/blog/dj-techno-madrid' },
-  ],
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Cuánto cobra un DJ de techno en Madrid?', acceptedAnswer: { '@type': 'Answer', text: PRECIO } },
-    { '@type': 'Question', name: '¿Cuáles son los mejores clubs de techno en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'La escena techno madrileña tiene referentes como Fabrik, Teatro Kapital (planta techno), Mondo Disko, Sala Caracol y Sala El Sol. El circuito underground de salas medianas (200-600 personas) es muy activo los viernes y sábados.' } },
-    { '@type': 'Question', name: '¿Cómo consigo un DJ de techno para un evento privado en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Plataformas como XPEAK permiten buscar DJs especializados en techno en Madrid con tarifas públicas y disponibilidad en tiempo real. También puedes contactar directamente con los residentes de los clubs o con agencias de booking especializadas.' } },
-  ],
-};
-
-const PRECIOS = [
-  { que: 'DJ de Madrid, por hora', precio: `${M.p25}-${M.p75} €` },
-  { que: 'DJ de Madrid para tu fiesta, 3 horas', precio: h(3) },
-  { que: 'DJ de Madrid para tu fiesta, 4 horas', precio: h(4) },
-  { que: 'Actuación suelta en sala, mínimo por convenio', precio: CONVENIO_DJ.bolo },
-];
+const TIMEOUT = 'https://www.timeout.es/madrid/es/noticias/esta-macrodiscoteca-de-madrid-entre-las-10-mejores-del-mundo-en-2026-041626';
 
 export default function BlogDJTechnoMadrid() {
   return (
-    <>
-      <Helmet>
-        <title>DJ de Techno en Madrid: Tarifas y Guía 2027 | XPEAK</title>
-        <meta name="description" content="¿Cuánto cobra un DJ de techno en Madrid? Precios publicados, mejores clubs underground, escena madrileña y cómo contratar un DJ de techno para tu evento." />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-techno-madrid" />
-        <meta property="og:title" content="DJ de Techno en Madrid: Tarifas y Guía 2027" />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-techno-madrid" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <article className="max-w-5xl mx-auto px-4 py-12">
-          <nav className="text-xs text-[#666] mb-6 flex gap-2">
-            <a href="/" className="hover:text-[#8A6D0F]">Inicio</a><span>/</span>
-            <a href="/blog" className="hover:text-[#8A6D0F]">Blog</a><span>/</span>
-            <span className="text-[#333]">DJ Techno Madrid</span>
-          </nav>
-          <h1 className="text-3xl sm:text-4xl font-black mb-4 leading-tight">DJ de Techno en Madrid:<br />Tarifas y Guía 2027</h1>
-          <p className="text-[#555] text-sm mb-8">Actualizado el 26 de diciembre de 2026 · 8 min lectura</p>
-
-          <BlogAnswerBox question="¿Cuánto cobra un DJ de techno en Madrid?" answer={PRECIO} />
-
-          <p className="text-[#333] mb-6">
-            Madrid tiene una de las escenas techno más activas de Europa. Clubs como Fabrik programan artistas de referencia internacional todas las semanas, mientras el circuito underground de salas medianas alimenta una generación de DJs locales de primer nivel. Si buscas techno para tu evento o sala, aquí tienes todo lo que necesitas saber.
-          </p>
-
-          <BlogInlineCTA role="dj" text="¿Buscas DJ de techno en Madrid para tu sala o evento? Encuentra artistas con tarifa pública en XPEAK." articlePath="/blog/dj-techno-madrid" />
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">Tarifas DJ techno Madrid 2027</h2>
-          <div className="mb-8">
-            <PreciosDj filas={PRECIOS} fuentes={['madrid', 'convenio']}>
-              Los artistas internacionales negocian su caché con su agencia y casi nunca lo publican, así que aquí no damos una cifra.
-            </PreciosDj>
-          </div>
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">La escena techno de Madrid en 2027</h2>
-          <p className="text-[#333] mb-4">La escena techno local tiene varias capas:</p>
-          <ul className="space-y-3 mb-8 text-[#333]">
-            <li><strong className="text-[#111]">Clubs mainstream-techno</strong> (Fabrik, Kapital): Programación con artistas internacionales y grandes aforos.</li>
-            <li><strong className="text-[#111]">Salas medianas underground</strong> (200-600 pax): El corazón de la escena local. Residentes que empujan subgéneros: dark techno, industrial, hypnotic.</li>
-            <li><strong className="text-[#111]">Afterhours y lofts privados</strong>: Sesiones de 06:00 a 14:00. Muy activo en invierno.</li>
-            <li><strong className="text-[#111]">Eventos de marca / corporativos</strong>: Empresas tech y agencias de moda contratan DJs de techno para dar imagen a su evento.</li>
-          </ul>
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">Qué piden las salas a un DJ de techno</h2>
-          <ul className="list-disc list-inside space-y-2 text-[#333] mb-8">
-            <li>EPK actualizado (Electronic Press Kit) con fotos, bio y tracks recientes</li>
-            <li>Presencia en SoundCloud / Mixcloud / Beatport con mixes públicos</li>
-            <li>Rider técnico claro (CDJ-3000, Pioneer mixer, monitorización)</li>
-            <li>Precio cerrado o tarifa horaria antes de la negociación</li>
-            <li>Referencias de otras salas o eventos donde hayas actuado</li>
-          </ul>
-
-          <DJResourcesAffiliate role="dj" />
-
-          <BlogEmailCapture variant="presupuestos" intent="contratar-dj" articlePath="/blog/dj-techno-madrid" />
-
-          <h2 className="text-2xl font-bold mt-10 mb-4">Preguntas frecuentes</h2>
-          {faqStructured.mainEntity.map((faq, i) => (
-            <div key={i} className="mb-5 p-4 rounded-xl border border-black/[0.08]">
-              <h3 className="font-semibold text-[#111] mb-2">{faq.name}</h3>
-              <p className="text-[#555] text-sm">{faq.acceptedAnswer.text}</p>
-            </div>
-          ))}
-          <BlogAuthor />
-          <BlogShare />
-        </article>
-        <BlogRelatedPosts currentSlug='/blog/dj-techno-madrid' tag='DJ' />
-        <FooterPublic />
-        <BlogScrollCTA role="dj" storageKey="xpeak_scrollcta_dj_techno_madrid" articlePath="/blog/dj-techno-madrid" />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ de Techno en Madrid: tarifas y guía 2027" h1="DJ de techno en Madrid: tarifas de 2027, clubs y qué velocidad pedir"
+      metaDesc={`Un DJ en Madrid cobra ${M.p25}-${M.p75} € la hora. Marca tu ritmo con el dedo, descubre qué techno es el tuyo y mira en qué clubs suena.`}
+      entradilla="Pides techno para tu fiesta y te traen a uno que va a 150. O al revés. Antes de llamar a nadie, averigua a qué velocidad vas tú."
+      publicada="2026-06-08" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }}
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Techno en Madrid' }]}
+      foto={foto('techno-1', 'La pista de la discoteca Fabrik llena de manos en alto, con una columna de humo iluminada en rosa', '50% 60%')} color={C}
+      pieza={<MarcaElRitmo articulo={path} />}
+      indice={[{ id: 'pieza', label: 'A qué velocidad vas tú' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'clubs', label: 'Dónde suena en Madrid' }, { id: 'fiesta', label: 'Techno fuera de un club' }]}
+      pregunta="¿Lo buscas o lo pinchas?"
+      caminos={[
+        { id: 'busco', titulo: 'Busco DJ de techno', Icon: PartyPopper, color: C, indice: [{ id: 'pedir', label: 'Cómo pedirlo' }], contenido: <>
+          <H2 id="pedir">Cómo pedirlo</H2>
+          <P>«Techno» no le dice nada. Dile la velocidad, la hora y dos canciones. Con eso ya sabe si es para él.</P>
+          <Lista color={C} filas={[
+            { que: 'La velocidad', como: 'Entre 124 y 128 se puede hablar y bailar. De 140 para arriba, solo bailar.' },
+            { que: 'La hora', como: 'Lo que vale a las tres de la mañana espanta a todo el mundo a las diez de la noche.' },
+            { que: 'Una sesión suya', como: 'Entera, no el minuto bueno. Escucha qué hace en el minuto cuarenta.' },
+            { que: 'Los graves', como: 'El techno sin graves es un reloj. Pregunta si el sonido del sitio tiene subgrave o hay que traerlo.' },
+          ]} />
+          <Invitacion color={C} titulo="DJs de Madrid" texto="Con su precio por hora y sus sesiones para escuchar." boton="Ver DJs de Madrid" href="/contratar-dj/madrid" />
+        </> },
+        { id: 'pincho', titulo: 'Pincho techno', Icon: Headphones, color: '#6D28D9', indice: [{ id: 'sala', label: 'Entrar en una sala' }], contenido: <>
+          <H2 id="sala">Entrar en una sala</H2>
+          <P>Ve al club antes de escribirle. Tres noches, a horas distintas. Fíjate en quién abre y a qué velocidad, porque ese es el hueco que te pueden dar a ti: el de las doce, con la sala medio vacía.</P>
+          <P>Luego manda un correo corto. Quién eres, una sesión de una hora grabada para esa hora y no para las cuatro, y dónde has pinchado. Sin biografía de dos folios.</P>
+          <P>Y ve acompañado de los tuyos. A un programador le gusta tu música, pero también que la barra trabaje.</P>
+          <Invitacion color="#6D28D9" titulo="Pon tus sesiones donde se busca DJ" boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cobra un DJ de techno en Madrid?', a: `La mitad de los ${M.djs} DJs de Madrid que publican tarifa en XPEAK cobra entre ${M.p25} y ${M.p75} € la hora (${M.fecha}): ${h(4)} por 4 horas. Son DJs de todos los estilos, no solo de techno. Si una sala lo contrata para una actuación suelta, el mínimo del convenio es de ${CONVENIO_DJ.bolo}.` },
+        { q: '¿Cuáles son los mejores clubs de techno en Madrid?', a: 'Fabrik, en Humanes de Madrid, es el más grande y quedó octavo del mundo en la lista de DJ Mag de 2026. En la ciudad, Specka se presenta como club de techno y electrónica underground, y Mondo Disko lleva años trayendo DJs de fuera.' },
+        { q: '¿Cómo consigo un DJ de techno para un evento privado en Madrid?', a: 'Busca en un directorio como XPEAK, donde ves el precio por hora y escuchas sesiones, o escribe a los residentes de un club que te guste. Diles la velocidad que quieres, la hora y qué sonido hay en el sitio.' },
+        { q: '¿Cuántos golpes por minuto tiene el techno?', a: 'Lo normal en una sala está entre 125 y 135. El tech house va un poco por debajo, alrededor de 124, y el hard techno pasa de 140. El schranz, que es el más bruto, ronda los 150.' },
+      ]}
+      sigue={<>Si es para tu casa, lee <A href="/blog/dj-para-fiesta-privada-precio">lo que cuesta un DJ en una fiesta privada</A>. Si quieres saber lo que gana el de la sala, <A href="/blog/dj-residente-discoteca-precio">esto cobra un residente</A>.</>} tag="DJ"
+    >
+      <Cifra n={`${M.p25}-${M.p75} €`} color={C}>la hora cobra la mitad central de los {M.djs} DJs de Madrid que publican precio en XPEAK ({M.fecha}). Son de todos los estilos.</Cifra>
+      <H2 id="precio">Cuánto cuesta</H2>
+      <Lista color={C} filas={[
+        { que: 'Tres horas', como: <>{h(3)}. Un afterwork o la presentación de una marca.</> },
+        { que: 'Cuatro horas', como: <>{h(4)}. Una fiesta tuya, de principio a fin.</> },
+        { que: 'Una noche en sala', como: <>{CONVENIO_DJ.bolo} es lo mínimo que marca el <A href={CONVENIO_DJ.url}>convenio de discotecas</A> por una actuación suelta.</> },
+      ]} />
+      <P>A los nombres grandes los lleva una agencia y su precio casi nunca se publica. Por eso aquí no lo ponemos: cualquier cifra que leas por ahí es de oídas.</P>
+      <H2 id="clubs">Dónde suena en Madrid</H2>
+      <Lista color={C} filas={[
+        { que: 'Fabrik', como: <>Está en Humanes, en un polígono, y es enorme. <A href={TIMEOUT}>DJ Mag la puso octava del mundo en 2026</A>. Es la de la foto de arriba.</> },
+        { que: 'Specka', como: <>Mucho más pequeña. <A href="https://www.specka.es">Ella misma se llama</A> club de techno y electrónica underground.</> },
+        { que: 'Mondo Disko', como: <>Trae DJs de fuera y mezcla house con techno. <A href="https://www.mondodisko.es/">Aquí está quién viene</A>.</> },
+      ]} />
+      <P>Mira la programación antes de ir. Todas cambian de estilo según el día, y un jueves no se parece a un sábado.</P>
+      <FotoGrande foto={foto('techno-2', 'Un DJ sin camiseta pincha en una nave delante de cientos de personas', '40% 45%')} pie="Una nave, dos platos y mil personas. No hace falta mucho más." />
+      <H2 id="fiesta">Techno fuera de un club</H2>
+      <P>En una boda o en una fiesta de empresa el techno funciona <S>si entra tarde y entra poco a poco</S>. Media hora de tech house, subir dos puntos cada tres canciones y ver quién se queda. Si a la una hay veinte en la pista con los ojos cerrados, has acertado.</P>
+      <P>Y vigila el sitio. Es la música que más graves lleva, y los graves son lo que se cuela en casa del vecino. En un piso, no. En una nave, en una finca o en un local con limitador, sí.</P>
+    </GuiaRevista>
   );
 }

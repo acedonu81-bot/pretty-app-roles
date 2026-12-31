@@ -1,224 +1,73 @@
-import { Helmet } from 'react-helmet-async';
-import PreciosDj from '@/components/PreciosDj';
+import { Headphones, PartyPopper } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import ElVecinoDeAbajo from '@/components/blog-guia/ElVecinoDeAbajo';
+import { foto } from '@/components/blog-guia/fotos';
 import { discoMovilTexto, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
-import { rangoHoras } from '@/data/tarifasDj';
-import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
-import { Zap, TrendingUp, Star } from 'lucide-react';
-import EnlacesDjCiudad from '@/components/EnlacesDjCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
-import BlogDJEquipoPrecio from '@/components/BlogDJEquipoPrecio';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import { TARIFAS, rangoHoras } from '@/data/tarifasDj';
 
-const PRECIOS = [
-  { que: 'Solo el DJ, 3 horas', precio: rangoHoras(3) },
-  { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
-  { que: 'Solo el DJ, 5 horas', precio: rangoHoras(5) },
-  { que: 'Disco móvil con su equipo, 4 horas', precio: rangoDiscoMovil(4) },
-  { que: 'DJ para cualquier evento, lo habitual en España', precio: '350-500 €' },
-];
-
-const FAQ = [
-  { q: '¿Cuánto cuesta un DJ para una fiesta privada?', a: `${soloDjTexto(4)}. Si no hay sonido en el sitio, ${discoMovilTexto(4)}.` },
-  { q: '¿El DJ tiene que llevar su propio equipo?', a: 'Depende del acuerdo. Los DJs emergentes a menudo no llevan equipo y necesitan que el local lo ponga. Los profesionales suelen llevar setup completo (controladora, altavoces, subwoofer, luces). Compruébalo siempre antes de contratar.' },
-  { q: '¿Con cuánta antelación hay que contratar el DJ?', a: 'Para fiestas en fines de semana en temporada alta (mayo-octubre), al menos 4-6 semanas de antelación. En temporada baja puedes cerrar con 1-2 semanas. El Flash Booking de XPEAK cubre disponibilidad de última hora.' },
-  { q: '¿El DJ acepta peticiones de canciones?', a: 'La mayoría sí, especialmente para fiestas privadas. Es habitual preparar una lista de reproducción base y compartirla antes del evento para que el DJ la adapte al ambiente y los gustos del grupo.' },
-];
+const path = '/blog/dj-para-fiesta-privada-precio';
+const C = '#1D3A8A';
+const LEY_RUIDO = 'https://www.boe.es/buscar/act.php?id=BOE-A-2005-20792';
 
 export default function BlogDJFiestaPrivada() {
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: 'DJ para fiesta privada: precios y qué incluye en España (2027)',
-    description: 'Cuánto cuesta contratar un DJ para una fiesta privada en España. Precios por horas, con y sin equipo.',
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-05-23',
-    dateModified: '2026-12-26',
-    url: 'https://xpeak.es/blog/dj-para-fiesta-privada-precio',
-    mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/dj-para-fiesta-privada-precio' },
-  };
-  const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'DJ para fiesta privada: precios y qué incluye en España (2027)', item: 'https://xpeak.es/blog/dj-para-fiesta-privada-precio' },
-  ],
-};
-
-const faqStructured = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-  };
-
   return (
-    <>
-      <Helmet>
-        <title>DJ fiesta privada: precio y qué incluye 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una fiesta privada en España. Precios por horas, con y sin equipo, y su fuente. Guía completa 2027." />
-        <meta name="keywords" content="DJ fiesta privada precio, cuánto cuesta DJ fiesta, DJ cumpleaños precio, contratar DJ fiesta privada España" />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-para-fiesta-privada-precio" />
-        <meta property="og:title" content="DJ para fiesta privada: precios 2027" />
-        <meta property="og:description" content="Cuánto cuesta un DJ para una fiesta privada en España. Precios por horas, con y sin equipo." />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-para-fiesta-privada-precio" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#D4AF37' }}>XPEAK</a>
-          <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
-            style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-            Unirse
-          </a>
-        </nav>
-
-        <a href="/blog" className="block px-4 sm:px-6 pb-2 max-w-5xl mx-auto text-xs" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-        <article className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-20 sm:pb-24">
-
-          <p className="text-xs mb-6 font-bold" style={{ color: '#666' }}>
-            <a href="/" className="hover:text-[#8A6D0F] transition-colors">XPEAK</a> › <a href="/contratar-dj" className="hover:text-[#8A6D0F] transition-colors">Contratar DJ</a> › <span>Fiesta privada</span>
-          </p>
-
-          <div className="flex items-center gap-2 mb-4">
-            <TrendingUp size={14} style={{ color: '#D4AF37' }} />
-            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#D4AF37' }}>Blog · Guía de precios</span>
-          </div>
-          <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            DJ para fiesta privada: precios y qué incluye en España (2027)
-          </h1>
-          <p className="text-sm mb-8" style={{ color: '#555' }}>XPEAK · Actualizado el 26 de diciembre de 2026 · 4 min de lectura</p>
-
-          <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
-            Contratar un DJ para una fiesta privada es una de las decisiones que más impacto tienen en el ambiente del evento, y también una de las que más dudas genera: <strong style={{ color: '#111' }}>¿cuánto cobran? ¿tienen que llevar su propio equipo? ¿aceptan peticiones?</strong> Esta guía responde todas esas preguntas con precios publicados y su fuente.
-          </p>
-
-          <div className="p-4 rounded-xl mb-8" style={{ background: 'rgba(212,175,55,0.06)', border: '1px solid rgba(212,175,55,0.15)' }}>
-            <p className="text-sm font-bold mb-1" style={{ color: '#D4AF37' }}>Resumen rápido</p>
-            <p className="text-sm leading-relaxed" style={{ color: '#333' }}>
-              Solo el DJ para 4 horas sale por <strong style={{ color: '#111' }}>{rangoHoras(4)}</strong>, según la tarifa que publican los DJs en XPEAK.
-              El precio sube según las horas, el equipo incluido y la experiencia del DJ.
-            </p>
-          </div>
-
-          <h2 className="text-xl font-black mb-4">Precio de un DJ para fiesta privada por horas</h2>
-          <p className="text-base mb-5 leading-relaxed" style={{ color: '#222' }}>
-            Lo que más cambia el presupuesto son las horas y si el DJ tiene que traer el equipo:
-          </p>
-          <div className="mb-10"><PreciosDj filas={PRECIOS} fuentes={['xpeak', 'disco', 'cronoshare']} /></div>
-
-          <h2 className="text-xl font-black mb-4">¿Qué debe incluir el presupuesto del DJ?</h2>
-          <p className="text-base mb-4 leading-relaxed" style={{ color: '#222' }}>
-            Antes de firmar, confirma por escrito qué está incluido:
-          </p>
-          <ul className="space-y-3 mb-10">
-            {[
-              { label: 'Equipo de sonido', text: 'Altavoces, subwoofer y mesa de mezclas. Muchos DJs emergentes no lo llevan y hay que alquilarlo aparte.' },
-              { label: 'Iluminación básica', text: 'Algunos DJs incluyen focos LED o strobe. Para fiestas grandes conviene contratar un técnico de iluminación separado.' },
-              { label: 'Desplazamiento', text: 'Si la fiesta es lejos, puede haber un suplemento. Pídelo cerrado antes de firmar.' },
-              { label: 'Horas de prueba de sonido', text: 'El montaje y prueba suele tardar 1-2 horas antes del evento. Confirma si eso está incluido o se cobra aparte.' },
-            ].map(item => (
-              <li key={item.label} className="flex gap-3">
-                <Star size={13} className="flex-shrink-0 mt-0.5" style={{ color: '#D4AF37' }} />
-                <div>
-                  <span className="text-xs font-bold">{item.label}: </span>
-                  <span className="text-xs" style={{ color: '#222' }}>{item.text}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          <BlogDJEquipoPrecio contexto="fiesta-privada" tituloClass="text-xl font-black mb-5" />
-
-          <WarmUpAcademyBanner variante="tira" origen="blog:dj-para-fiesta-privada-precio" className="mb-10" />
-
-          <p className="text-sm mb-8 p-4 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(212,175,55,0.3)', color: '#333' }}>
-            ¿Aún no sabes dónde buscar? <a href="/blog/mejores-plataformas-contratar-dj-espana" className="font-bold underline decoration-dotted underline-offset-4" style={{ color: '#8B6A00' }}>Dónde contratar un DJ para tu fiesta: plataformas y opciones comparadas</a>.
-          </p>
-
-          <h2 className="text-xl font-black mb-5">Preguntas frecuentes</h2>
-          <div className="space-y-4 mb-12">
-            {FAQ.map(faq => (
-              <div key={faq.q} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
-                <p className="text-sm font-bold mb-2">{faq.q}</p>
-                <p className="text-sm leading-relaxed" style={{ color: '#444' }}>{faq.a}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="rounded-2xl overflow-hidden mb-2" style={{ border: '1px solid rgba(212,175,55,0.2)' }}>
-            <div className="p-8" style={{ background: 'linear-gradient(135deg,#0e0e14 0%,#181410 100%)', color: '#fff', borderBottom: '1px solid rgba(212,175,55,0.15)' }}>
-              <span className="text-[0.75rem] font-black uppercase tracking-widest px-2.5 py-1 rounded-full mb-3 inline-block"
-                style={{ background: 'rgba(212,175,55,0.12)', color: '#D4AF37', border: '1px solid rgba(212,175,55,0.25)' }}>
-                ¿Eres DJ?
-              </span>
-              <h2 className="text-xl font-black mb-2 leading-snug">Publica tu tarifa y recibe bookings para fiestas privadas</h2>
-              <p className="text-base mb-5 leading-relaxed" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                Activa Flash Booking y aparece en el directorio de DJs disponibles en tu ciudad.
-              </p>
-              <a href="/auth?mode=register&role=dj"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105"
-                style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-                <Zap size={15} /> Crear mi perfil DJ
-              </a>
-            </div>
-            <div className="p-6 flex flex-col sm:flex-row items-center justify-between gap-4" style={{ background: 'rgba(0,0,0,0.02)' }}>
-              <div>
-                <p className="text-sm font-black mb-0.5">¿Buscas DJ para tu fiesta?</p>
-                <p className="text-xs" style={{ color: '#333' }}>Directorio con tarifas públicas · Flash Booking disponible</p>
-              </div>
-              <a href="/contratar-dj"
-                className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-xs transition-all hover:scale-105"
-                style={{ background: 'rgba(212,175,55,0.1)', color: '#D4AF37', border: '1px solid rgba(212,175,55,0.25)', whiteSpace: 'nowrap' }}>
-                Ver DJs disponibles →
-              </a>
-              <EnlacesDjCiudad />
-            </div>
-          </div>
-
-          <div className="mt-12">
-            <h2 className="text-lg font-black mb-5" style={{ color: '#111' }}>Artículos relacionados</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {[
-                { href: '/blog/cuanto-cobra-un-dj-en-espana', tag: 'DJ', title: '¿Cuánto cobra un DJ en España? Tarifas 2027', desc: 'Guía completa de precios de DJs por experiencia y ciudad.' },
-                { href: '/blog/dj-para-cumpleanos-precio', tag: 'DJ', title: 'DJ para cumpleaños: precios 2027', desc: 'Qué cuesta el DJ para un cumpleaños y qué debe incluir.' },
-                { href: '/blog/dj-para-eventos-corporativos-precio', tag: 'Eventos', title: 'DJ para eventos corporativos: precio 2027', desc: 'Qué DJ contratar para una fiesta de empresa o presentación.' },
-              ].map(p => (
-                <a key={p.href} href={p.href}
-                  className="block p-5 rounded-2xl transition-all hover:scale-[1.02]"
-                  style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.08)' }}>
-                  <span className="inline-block text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded mb-2"
-                    style={{ background: 'rgba(212,175,55,0.1)', color: '#D4AF37', border: '1px solid rgba(212,175,55,0.18)' }}>{p.tag}</span>
-                  <p className="text-sm font-black leading-snug mb-1">{p.title}</p>
-                  <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{p.desc}</p>
-                </a>
-              ))}
-            </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-          <DJResourcesAffiliate role="dj" />
-        </article>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 mb-12"><KomvoBanner origen="blog" /></div>
-        <BlogRelatedPosts currentSlug='/blog/dj-para-fiesta-privada-precio' tag='DJ' />
-        <FooterPublic />
-        <BlogScrollCTA role="dj" storageKey="xpeak_scrollcta_dj_fiesta_privada" articlePath="/blog/dj-para-fiesta-privada-precio" />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ fiesta privada: precio y qué incluye 2027" h1="DJ para una fiesta privada: cuánto cuesta en 2027 y hasta qué hora puede sonar"
+      metaDesc={`Un DJ para una fiesta privada cuesta ${rangoHoras(4)} las 4 horas, y ${rangoDiscoMovil(4)} si trae el equipo. Qué incluye, qué preguntar y cómo no acabar con el vecino en la puerta.`}
+      entradilla="Al DJ le pagas tú. Que la fiesta llegue a las dos depende del vecino de abajo."
+      publicada="2026-05-23" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }}
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Fiesta privada' }]}
+      foto={foto('fiestapriv-1', 'Una pareja vestida de fiesta se hace una foto con el móvil delante de una cortina de tiras brillantes', '45% 30%')} color={C}
+      pieza={<ElVecinoDeAbajo articulo={path} />}
+      indice={[{ id: 'pieza', label: 'El vecino de abajo' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'equipo', label: 'Con altavoces o sin ellos' }, { id: 'ruido', label: 'Hasta qué hora' }]}
+      pregunta="¿Das la fiesta o la pinchas?"
+      caminos={[
+        { id: 'fiesta', titulo: 'Doy la fiesta', Icon: PartyPopper, color: C, indice: [{ id: 'cerrar', label: 'Lo que hay que dejar hablado' }], contenido: <>
+          <H2 id="cerrar">Lo que hay que dejar hablado</H2>
+          <Lista color={C} filas={[
+            { que: 'Las horas', como: 'De qué hora a qué hora, y cuánto cuesta una más. A la una y media nadie negocia bien.' },
+            { que: 'El equipo', como: 'Si trae altavoces, luces y micro. Mándale una foto del sitio y del enchufe.' },
+            { que: 'El viaje', como: 'Si vienes de otra ciudad, pide el precio con la gasolina dentro.' },
+            { que: 'El montaje', como: 'Pregunta cuánto tarda. Que no esté tirando cables cuando llegue la gente.' },
+            { que: 'La música', como: 'Tres canciones que sí y tres que ni hablar. Con eso trabaja mejor que con una lista de cien.' },
+          ]} />
+          <P>Escríbelo en un mensaje y que te conteste que sí. No hace falta más papel que ese para una fiesta en casa.</P>
+          <Invitacion color={C} titulo="Encuentra DJ para tu fiesta" texto="Con su precio por hora, su ciudad y sus sesiones." boton="Ver DJs" href="/contratar-dj" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#9A3412', indice: [{ id: 'casa', label: 'Pinchar en una casa' }], contenido: <>
+          <H2 id="casa">Pinchar en una casa</H2>
+          <P>Lleva el equipo pequeño. En un salón de treinta metros dos altavoces de diez pulgadas sobran, y el grave gordo es justo lo que baja por el techo del vecino.</P>
+          <P>Pregunta antes tres cosas: qué piso es, si hay ascensor y quién vive debajo. Y lleva una alfombrilla para poner el altavoz encima. Parece una tontería hasta que lo pruebas.</P>
+          <P>Cuando sean las once, baja los graves tú, sin que te lo pidan. El dueño de la casa se da cuenta de quién le ha salvado la noche.</P>
+          <Invitacion color="#9A3412" titulo="Que te encuentren para la próxima" boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una fiesta privada?', a: `${soloDjTexto(4)}. Si no hay sonido en el sitio, ${discoMovilTexto(4)}.` },
+        { q: '¿El DJ tiene que llevar su propio equipo?', a: 'Depende de lo que acordéis. Muchos llevan solo su mesa y cuentan con que haya altavoces. Si en el sitio no hay nada, pide una disco móvil o un DJ con equipo, y pregunta qué trae exactamente.' },
+        { q: '¿Con cuánta antelación hay que contratar el DJ?', a: 'Para un sábado de mayo a octubre, un mes o mes y medio. El resto del año suele bastar con dos semanas. Si es para este fin de semana, manda la solicitud igual: siempre hay alguien a quien se le ha caído una fecha.' },
+        { q: '¿El DJ acepta peticiones de canciones?', a: 'En una fiesta privada, casi todos. Dale antes las que no pueden faltar y las que no quieres oír, y deja que él elija el momento.' },
+        { q: '¿Hasta qué hora se puede poner música en casa?', a: 'Lo decide cada ayuntamiento. La norma estatal del ruido cuenta la noche de 23:00 a 7:00, y a partir de esa hora los límites son más estrictos. Mira la ordenanza de tu ciudad antes de prometer una fiesta hasta las tres.' },
+      ]}
+      sigue={<>Si es un cumpleaños, mira <A href="/blog/dj-para-cumpleanos-precio">lo que cuesta el DJ para un cumple</A>. Y si no sabes dónde buscarlo, <A href="/blog/mejores-plataformas-contratar-dj-espana">aquí están las cinco maneras</A>.</>} tag="DJ"
+    >
+      <Cifra n={rangoHoras(4)} color={C}>cobra un DJ por cuatro horas. Es la mitad central de lo que publican {TARIFAS.djs} DJs en XPEAK ({TARIFAS.fecha}).</Cifra>
+      <H2 id="precio">Cuánto cuesta</H2>
+      <Lista color={C} filas={[
+        { que: 'Tres horas', como: <>{rangoHoras(3)}. Una cena que acaba en baile.</> },
+        { que: 'Cuatro horas', como: <>{rangoHoras(4)}. Lo que dura casi cualquier fiesta en casa.</> },
+        { que: 'Cinco horas', como: <>{rangoHoras(5)}. Para un local o una casa de campo, sin nadie debajo.</> },
+        { que: 'Con altavoces', como: <>{rangoDiscoMovil(4)} las cuatro horas. Es el precio de una disco móvil, que trae todo.</> },
+      ]} />
+      <P>Las tres primeras son solo el DJ. En <A href="https://www.cronoshare.com/servicios/djs-profesionales">Cronoshare</A> la horquilla habitual en España, para cualquier evento, es de 350-500 €.</P>
+      <H2 id="equipo">Con altavoces o sin ellos</H2>
+      <P>Hay un truco para saberlo. Si sois menos de veinte y estáis en un salón, el altavoz bueno que ya tienes vale, y el DJ se conecta. Si sois cuarenta en un local vacío, no vale.</P>
+      <P>Pide luces aunque te parezcan de más. <S>Con la lámpara del techo encendida no baila nadie</S>. Dos focos de color apuntando a la pared hacen más por la pista que cien euros de sonido.</P>
+      <FotoGrande foto={foto('fiestapriv-2', 'Dos vecinos asomados de noche a una ventana, mirando a la calle', '45% 25%')} pie="Avísales antes y estarán de tu parte. O por lo menos en la cama." />
+      <H2 id="ruido">Hasta qué hora</H2>
+      <P>La <A href={LEY_RUIDO}>norma estatal del ruido</A> parte el día en tres: de siete a siete es de día, hasta las once es la tarde y de once a siete es de noche. De noche el límite baja. Luego cada ayuntamiento pone su ordenanza y sus multas, así que mira la del tuyo.</P>
+      <P>Lo que funciona en un piso es más sencillo. Una nota en el ascensor tres días antes, con tu teléfono. A las once, ventanas cerradas y graves abajo. A la una, música de estar sentados.</P>
+      <P>Y si quieres baile hasta las cuatro, no lo hagas en casa. Alquila un local y duerme tranquilo tú también.</P>
+    </GuiaRevista>
   );
 }

@@ -94,6 +94,16 @@ const CREDITOS = {
   'cantante-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/handheld-microphone', licencia: 'licencia libre' },
   'saxo-1': { autor: 'Pianmango', url: 'https://commons.wikimedia.org/wiki/File:Rafa_playero.jpg', licencia: 'CC BY-SA 4.0' },
   'saxo-2': { autor: 'Biblioteca del Congreso de EE. UU.', url: 'https://commons.wikimedia.org/wiki/File:20190919SM716_(48765040941).jpg', licencia: 'CC0' },
+  'fiestapriv-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/couple-taking-a-selfie-at-a-party', licencia: 'licencia libre' },
+  'fiestapriv-2': { autor: 'Patrick Nielsen Hayden', url: 'https://commons.wikimedia.org/wiki/File:A_couple_of_citizens_leaning_out_a_window_(13431876083).jpg', licencia: 'CC BY 2.0' },
+  'corp-1': { autor: 'Manfred Werner (Tsui)', url: 'https://commons.wikimedia.org/wiki/File:Claudia_L%C3%B6sch_Sporthilfe-Gala_2017.jpg', licencia: 'CC BY-SA 4.0' },
+  'corp-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/dj-in-blue-light', licencia: 'licencia libre' },
+  'techno-1': { autor: 'BigSus', url: 'https://commons.wikimedia.org/wiki/File:Megatr%C3%B3n_en_discoteca_Fabrik.jpg', licencia: 'CC BY 2.5' },
+  'techno-2': { autor: 'Loic Bonnet', url: 'https://commons.wikimedia.org/wiki/File:COIL_in_front_off_1000_ravers.jpg', licencia: 'CC BY-SA 4.0' },
+  'plataformas-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/friends-cheers-with-shot-glasses-in-bar', licencia: 'licencia libre' },
+  'plataformas-2': { autor: 'Coin76', url: 'https://commons.wikimedia.org/wiki/File:Carlos_Salazar_como_Dj_residente.jpg', licencia: 'CC BY-SA 4.0' },
+  'cumple-1': { autor: 'Cananer', url: 'https://commons.wikimedia.org/wiki/File:%D0%90%D0%BD%D0%B8%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%8B_%D0%BD%D0%B0_%D0%B4%D0%B5%D1%82%D1%81%D0%BA%D0%BE%D0%BC_%D0%BF%D1%80%D0%B0%D0%B7%D0%B4%D0%BD%D0%B8%D0%BA%D0%B5.jpg', licencia: 'CC BY-SA 4.0' },
+  'cumple-2': { autor: 'Mary Carson', url: 'https://commons.wikimedia.org/wiki/File:Balloon_man.JPG', licencia: 'CC BY-SA 2.5' },
 } satisfies Record<string, Credito>;
 
 export type IdFoto = keyof typeof CREDITOS;

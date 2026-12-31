@@ -1,271 +1,84 @@
-import { Helmet } from 'react-helmet-async';
-import { Check, PartyPopper } from 'lucide-react';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
+import { Cake, Wand2 } from 'lucide-react';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import CuantosNinosVienen from '@/components/blog-guia/CuantosNinosVienen';
+import TablaOpciones, { type Opcion } from '@/components/blog-guia/TablaOpciones';
+import { foto } from '@/components/blog-guia/fotos';
+import { COMUNION, MAGO } from '@/data/preciosDjFuentes';
 
-/* 4 dic 2026, a partir del buscador de prompts de Geoptie ("¿Dónde puedo
-   encontrar animadores para un cumpleaños infantil?" y "¿Qué webs recomiendas
-   para contratar un mago para una fiesta?").
-   Datos de XPEAK: /como-funciona (confirmados por Daniel). Precios: guías
-   /blog/animadores-infantiles-comuniones-cumpleanos y
-   /blog/mago-precio-eventos-espana. Si cambian allí, cambiar aquí.
-   En dic 2026 hay pocos magos y animadores en XPEAK: el texto no promete
-   oferta y explica qué hacer si no hay perfiles cerca. */
+/* La citan ChatGPT y otros buscadores: conservar el título, la tabla de las
+   cinco opciones y las preguntas. Hay pocos magos y animadores en XPEAK: el
+   texto no promete oferta. Datos de XPEAK: /como-funciona. */
+const path = '/blog/donde-contratar-animador-mago-cumpleanos';
+const C = '#0E7490';
+const LEY = 'https://www.boe.es/buscar/act.php?id=BOE-A-2021-9347#a5-9';
 
-const PATH = '/blog/donde-contratar-animador-mago-cumpleanos';
-const URL_ART = `https://xpeak.es${PATH}`;
-
-const OPCIONES = [
-  {
-    nombre: 'Directorio de profesionales (como XPEAK)',
-    pros: 'Ves precio orientativo, fotos y vídeos de fiestas reales y reseñas antes de escribir. Una solicitud llega a todos los de tu zona.',
-    contras: 'Depende de cuántos animadores o magos haya cerca. El acuerdo y el pago se cierran directamente con ellos.',
-  },
-  {
-    nombre: 'Empresas de animación infantil',
-    pros: 'Packs cerrados (monitor, juegos, pintacaras, globoflexia) y, si alguien falla, suelen mandar a otra persona.',
-    contras: 'Añaden su margen y no siempre sabes qué animador irá.',
-  },
-  {
-    nombre: 'Ludotecas y locales de cumpleaños',
-    pros: 'Sitio, merienda y animación en el mismo precio. No tienes que preparar nada en casa.',
-    contras: 'Horarios y programa fijos; poca libertad para elegir animador o espectáculo.',
-  },
-  {
-    nombre: 'Instagram y TikTok',
-    pros: 'Ves cómo trabaja con niños de verdad.',
-    contras: 'Hay que escribir a cada uno para saber precio y disponibilidad, y las reseñas no se pueden comprobar.',
-  },
-  {
-    nombre: 'Recomendaciones de otros padres',
-    pros: 'Mucha confianza: lo han visto en otro cumpleaños.',
-    contras: 'Los buenos se reservan pronto y puede que no esté libre tu fecha.',
-  },
-];
-
-const ANIMADOR_O_MAGO = [
-  { t: 'Animador', d: 'Juegos, música, pintacaras y globoflexia durante 2 o 3 horas. Mantiene a los niños entretenidos toda la fiesta. Funciona bien de 3 a 8 años.' },
-  { t: 'Mago', d: 'Un espectáculo de 45 a 60 minutos con los niños participando. Es el momento estrella de la fiesta y funciona muy bien a partir de 5 años.' },
-  { t: 'Las dos cosas', d: 'Si la fiesta es larga: animador durante la fiesta y el mago como sorpresa en el centro.' },
-];
-
-const PRECIOS = [
-  { servicio: 'Monitor y juegos (2 h, hasta 20 niños)', precio: '150-220 €' },
-  { servicio: 'Espectáculo de magia (45-60 min)', precio: '200-400 €' },
-  { servicio: 'Talleres temáticos (2 h, material incluido)', precio: '180-320 €' },
-  { servicio: 'Gymkana y juegos al aire libre (3 h)', precio: '250-450 €' },
-];
-
-const CHECKLIST = [
-  { t: 'Certificado de delitos sexuales', d: 'La ley exige el certificado negativo del Registro Central de Delincuentes Sexuales a quien trabaja con menores de forma habitual. Es normal pedirlo y un profesional lo tiene a mano.' },
-  { t: 'Edad y número de niños', d: 'No se anima igual a niños de 3 años que de 9. Dile cuántos serán y de qué edades, y pregunta cuántos monitores lleva.' },
-  { t: 'Qué incluye', d: 'Material, música, maquillaje, globos, regalos o diploma: confirma qué entra en el precio.' },
-  { t: 'Espacio', d: 'En casa, en un parque o en un local: pregunta cuánto sitio necesita y si hace falta enchufe para la música.' },
-  { t: 'Duración y hora de llegada', d: 'Deja claro cuándo llega, cuándo empieza y cuándo termina.' },
-  { t: 'Señal y cancelación por escrito', d: 'Cuánto se adelanta y qué pasa si alguien se pone malo y hay que cambiar la fecha.' },
-];
-
-const FAQ = [
-  { q: '¿Dónde puedo encontrar animadores para un cumpleaños infantil?', a: 'En directorios de profesionales como XPEAK, en empresas de animación infantil, en ludotecas y locales de cumpleaños que la incluyen, en Instagram o por recomendación de otros padres. En un directorio ves el precio orientativo y fotos de fiestas reales antes de escribir, y una sola solicitud llega a los animadores que están a menos de 150 km.' },
-  { q: '¿Qué web recomiendas para contratar un mago para una fiesta?', a: 'Un directorio donde puedas ver vídeos del espectáculo, su precio orientativo y reseñas de fiestas reales, como XPEAK. Si en tu zona hay pocos magos, envía una solicitud con la fecha y el lugar: llega a todos los magos que están a menos de 150 km.' },
-  { q: '¿Cuánto cuesta un animador o un mago para un cumpleaños?', a: 'En España, un monitor con juegos durante 2 horas (hasta 20 niños) cuesta entre 150 y 220 €, y un espectáculo de magia de 45 a 60 minutos, entre 200 y 400 €. Son rangos orientativos: cada profesional fija su tarifa.' },
-  { q: '¿Qué tengo que pedirle a un animador infantil?', a: 'El certificado negativo del Registro Central de Delincuentes Sexuales, que la ley exige para trabajar con menores; qué incluye el precio; cuántos niños y de qué edades puede atender; cuánto espacio necesita, y las condiciones de señal y cancelación por escrito.' },
-  { q: '¿XPEAK cobra a las familias?', a: 'No. Buscar, enviar solicitudes y hablar con los profesionales es gratis, y XPEAK no se queda con ningún porcentaje del precio. Quien paga es el profesional, con una suscripción mensual de 6,99 € o 14,99 € (Premium, cuyos perfiles salen primero).' },
+const OPCIONES: Opcion[] = [
+  { nombre: 'Directorio de profesionales (como XPEAK)', pros: 'Ves precio orientativo, fotos y vídeos de fiestas reales y reseñas antes de escribir. Una solicitud llega a todos los de tu zona.', contras: 'Depende de cuántos animadores o magos haya cerca. El acuerdo y el pago se cierran directamente con ellos.' },
+  { nombre: 'Empresas de animación infantil', pros: 'Llevan monitor, juegos, pintacaras y globos en el mismo precio y, si alguien falla, suelen mandar a otra persona.', contras: 'Añaden su margen y no siempre sabes qué animador irá.' },
+  { nombre: 'Ludotecas y locales de cumpleaños', pros: 'Sitio, merienda y animación en el mismo precio. No tienes que preparar nada en casa.', contras: 'Horarios y programa fijos, y poca libertad para elegir animador o espectáculo.' },
+  { nombre: 'Instagram y TikTok', pros: 'Ves cómo trabaja con niños de verdad.', contras: 'Hay que escribir a cada uno para saber precio y disponibilidad, y las reseñas no se pueden comprobar.' },
+  { nombre: 'Recomendaciones de otros padres', pros: 'Mucha confianza: lo han visto en otro cumpleaños.', contras: 'Los buenos se reservan pronto y puede que no esté libre tu fecha.' },
 ];
 
 export default function BlogDondeContratarAnimadorMagoCumpleanos() {
-  const article = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: 'Dónde contratar un animador o un mago para un cumpleaños (2027)',
-    description: 'Dónde encontrar animadores y magos para un cumpleaños infantil: directorios, empresas de animación, ludotecas, redes y recomendaciones. Precios y qué pedir.',
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
-    datePublished: '2026-12-04',
-    dateModified: '2026-12-04',
-    image: 'https://xpeak.es/og-image.jpg',
-    url: URL_ART,
-    mainEntityOfPage: { '@type': 'WebPage', '@id': URL_ART },
-  };
-  const breadcrumb = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: 'Dónde contratar animador o mago para un cumpleaños', item: URL_ART },
-    ],
-  };
-  const faqStructured = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-  };
-  const celda = { borderBottom: '1px solid rgba(0,0,0,0.05)' };
-  const enlace = 'font-bold underline decoration-dotted underline-offset-4';
-
   return (
-    <>
-      <Helmet>
-        <title>Dónde contratar un animador o un mago para un cumpleaños (2027) | XPEAK</title>
-        <meta name="description" content="Dónde encontrar animadores y magos para un cumpleaños infantil: directorios, empresas de animación, ludotecas, redes y recomendaciones. Precios y qué pedir." />
-        <link rel="canonical" href={URL_ART} />
-        <meta property="og:title" content="Dónde contratar un animador o un mago para un cumpleaños" />
-        <meta property="og:description" content="Las 5 opciones, cuánto cuesta y qué pedirle antes de contratar." />
-        <meta property="og:url" content={URL_ART} />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
-          <a href="/contratar-animador" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
-            style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-            Ver animadores
-          </a>
-        </nav>
-
-        <a href="/blog" className="block px-4 sm:px-6 pb-2 max-w-5xl mx-auto text-xs" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-        <article className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-20 sm:pb-24">
-          <div className="flex items-center gap-2 mb-4">
-            <PartyPopper size={14} style={{ color: '#c2410c' }} />
-            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#c2410c' }}>Blog · Cumpleaños</span>
-          </div>
-          <h1 className="text-2xl sm:text-4xl font-black tracking-tight mb-4 leading-tight">
-            Dónde contratar un animador o un mago para un cumpleaños (2027)
-          </h1>
-          <p className="text-sm mb-8" style={{ color: '#555' }}>
-            Daniel, fundador de XPEAK · 4 de diciembre de 2026 · 5 min de lectura
-          </p>
-
-          <p className="text-base leading-relaxed mb-6" style={{ color: '#222' }}>
-            Para un cumpleaños infantil puedes buscar animador o mago en un directorio de profesionales, en una empresa de animación, en una ludoteca, en redes sociales o preguntando a otros padres. Te contamos qué ofrece cada opción, cuánto cuesta y qué pedir antes de contratar. Aviso: XPEAK es nuestra plataforma, y por eso explicamos también lo que cobra y sus límites.
-          </p>
-
-          <BlogAnswerBox
-            question="¿Dónde puedo encontrar animadores o magos para un cumpleaños infantil?"
-            answer="En directorios de profesionales como XPEAK, empresas de animación infantil, ludotecas y locales de cumpleaños, Instagram o por recomendación de otros padres. En un directorio ves precio orientativo y fotos de fiestas reales, y una solicitud llega a los profesionales a menos de 150 km. Un monitor con juegos cuesta 150-220 € (2 h) y un show de magia, 200-400 €."
-          />
-
-          <h2 className="text-xl font-black mb-4 mt-10">Las 5 opciones, comparadas</h2>
-          <div className="overflow-x-auto mb-10 rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-            <table className="w-full text-xs min-w-[600px]">
-              <thead>
-                <tr style={{ background: 'rgba(0,0,0,0.04)' }}>
-                  {['Opción', 'Ventajas', 'Inconvenientes'].map(h => (
-                    <th key={h} className="px-3 sm:px-4 py-3 text-left font-bold uppercase tracking-wider" style={{ color: '#333', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {OPCIONES.map((o, i) => (
-                  <tr key={o.nombre} style={{ background: i === 0 ? 'rgba(212,175,55,0.06)' : i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)' }}>
-                    <td className="px-3 sm:px-4 py-3 font-black align-top" style={celda}>{o.nombre}</td>
-                    <td className="px-3 sm:px-4 py-3 align-top" style={{ ...celda, color: '#222' }}>{o.pros}</td>
-                    <td className="px-3 sm:px-4 py-3 align-top" style={{ ...celda, color: '#444' }}>{o.contras}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <h2 className="text-xl font-black mb-4">¿Animador o mago?</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10">
-            {ANIMADOR_O_MAGO.map(a => (
-              <div key={a.t} className="p-4 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(212,175,55,0.25)' }}>
-                <p className="text-sm font-black mb-1" style={{ color: '#8B6A00' }}>{a.t}</p>
-                <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{a.d}</p>
-              </div>
-            ))}
-          </div>
-
-          <h2 className="text-xl font-black mb-4">Cuánto cuesta</h2>
-          <p className="text-base mb-4 leading-relaxed" style={{ color: '#222' }}>
-            Rangos habituales en España. Cada profesional fija su tarifa.
-          </p>
-          <div className="overflow-x-auto mb-3 rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-            <table className="w-full text-sm">
-              <tbody>
-                {PRECIOS.map(p => (
-                  <tr key={p.servicio}>
-                    <td className="px-4 py-3" style={celda}>{p.servicio}</td>
-                    <td className="px-4 py-3 font-black whitespace-nowrap" style={{ ...celda, color: '#8B6A00' }}>{p.precio}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-sm mb-10" style={{ color: '#444' }}>
-            Más detalle en <a href="/blog/animadores-infantiles-comuniones-cumpleanos" className={enlace} style={{ color: '#8B6A00' }}>precios de animadores infantiles</a> y <a href="/blog/mago-precio-eventos-espana" className={enlace} style={{ color: '#8B6A00' }}>cuánto cuesta un mago</a>.
-          </p>
-
-          <h2 className="text-xl font-black mb-4">Qué pedir antes de contratar</h2>
-          <ul className="space-y-3 mb-10">
-            {CHECKLIST.map(c => (
-              <li key={c.t} className="flex gap-3">
-                <Check size={14} className="flex-shrink-0 mt-1" style={{ color: '#059669' }} />
-                <p className="text-sm leading-relaxed" style={{ color: '#222' }}><strong>{c.t}:</strong> {c.d}</p>
-              </li>
-            ))}
-          </ul>
-
-          <h2 className="text-xl font-black mb-4">Cómo funciona en XPEAK</h2>
-          <ol className="list-decimal pl-5 space-y-2 mb-4 text-sm leading-relaxed" style={{ color: '#222' }}>
-            <li>Entras en la ficha de un animador o un mago y pulsas <strong>Escríbele</strong>, o pulsas <strong>Pedir presupuesto</strong> para preguntar a varios. Dices la fecha, el lugar y el tipo de fiesta. El teléfono es opcional.</li>
-            <li>La solicitud llega a los profesionales de ese servicio que están a menos de 150 km.</li>
-            <li>Los que están libres pulsan <strong>Me interesa</strong> y te escriben por el chat.</li>
-            <li>Habláis de precio y detalles, y cerráis el acuerdo en la propia conversación.</li>
-          </ol>
-          <p className="text-sm leading-relaxed mb-3" style={{ color: '#222' }}>
-            <strong>Si en tu zona ves pocos perfiles,</strong> envía igualmente la solicitud: llega a todos los de ese servicio en 150 km, también a los que se acaban de dar de alta.
-          </p>
-          <p className="text-sm leading-relaxed mb-10" style={{ color: '#222' }}>
-            <strong>Lo que cuesta:</strong> para las familias, nada, y XPEAK no se queda con ningún porcentaje del precio. Pagan los profesionales, con una suscripción de 6,99 € o 14,99 € al mes (Premium, cuyos perfiles salen primero). Antes de publicar un perfil revisamos su Instagram y sus trabajos y hablamos con él; solo puede dejar reseña quien ha cerrado un trabajo en XPEAK. <a href="/como-funciona#verificacion" className={enlace} style={{ color: '#8B6A00' }}>Ver los criterios</a>.
-          </p>
-
-          <p className="text-base font-black mb-2">¿Buscas sitio para el cumpleaños en Madrid?</p>
-          <p className="text-sm mb-2" style={{ color: '#444' }}>XPEAK colabora con Komvo, que reserva locales para fiestas de grupo en Madrid.</p>
-          <div className="mb-10"><KomvoBanner origen="blog" /></div>
-
-          <h2 className="text-xl font-black mb-5">Preguntas frecuentes</h2>
-          <div className="space-y-4 mb-12">
-            {FAQ.map(faq => (
-              <div key={faq.q} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
-                <p className="text-sm font-bold mb-2">{faq.q}</p>
-                <p className="text-sm leading-relaxed" style={{ color: '#444' }}>{faq.a}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="p-6 rounded-2xl text-center mb-12" style={{ background: '#FBF3DD', border: '1px solid rgba(212,175,55,0.35)' }}>
-            <p className="text-base font-black mb-2">¿Organizas un cumpleaños?</p>
-            <p className="text-sm mb-4" style={{ color: '#444' }}>Mira animadores y magos con precio orientativo, o envía una solicitud a los de tu zona.</p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <a href="/contratar-animador" className="inline-flex items-center px-6 py-3 rounded-xl text-sm font-black transition-all hover:scale-105"
-                style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver animadores →</a>
-              <a href="/contratar-mago" className="inline-flex items-center px-6 py-3 rounded-xl text-sm font-black transition-all hover:scale-105"
-                style={{ background: '#fff', color: '#111', border: '2px solid #111' }}>Ver magos →</a>
-            </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </article>
-        <BlogRelatedPosts currentSlug={PATH} tag='Animador' />
-        <FooterPublic />
-        <BlogScrollCTA role="general" storageKey="xpeak_scrollcta_donde_animador" articlePath={PATH} />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Dónde contratar un animador o un mago para un cumpleaños (2027)" h1="Dónde contratar un animador o un mago para un cumpleaños (2027)"
+      metaDesc="Dónde encontrar animadores y magos para un cumpleaños infantil: directorios, empresas de animación, ludotecas, redes y recomendaciones. Precios y qué pedir."
+      entradilla="Primero, si hace falta. Con tres años no quieren un mago, quieren los globos. Con siete, no se habla de otra cosa en el cole."
+      publicada="2026-12-04" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }}
+      migas={[{ nombre: 'Cumpleaños', href: '/contratar-animador' }, { nombre: 'Animador o mago' }]}
+      foto={foto('cumple-1', 'Dos animadores con disfraces de poni de colores hablan con unos niños sentados', '50% 35%')} color={C}
+      pieza={<CuantosNinosVienen articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Cuántos niños vienen' }, { id: 'opciones', label: 'Las cinco opciones, comparadas' }, { id: 'quien', label: 'Animador o mago' }, { id: 'precio', label: 'Cuánto cuesta' }]}
+      pregunta="¿Organizas el cumple o trabajas en ellos?"
+      caminos={[
+        { id: 'padres', titulo: 'Organizo el cumple', Icon: Cake, color: C, indice: [{ id: 'pedir', label: 'Qué pedirle' }], contenido: <>
+          <H2 id="pedir">Qué pedirle antes de decir que sí</H2>
+          <Lista color={C} filas={[
+            { que: 'El certificado', como: <>El de delitos sexuales. <A href={LEY}>La ley lo exige</A> a quien trabaja con menores de forma habitual. Pídelo sin apuro: el que trabaja en esto lo lleva en el móvil.</> },
+            { que: 'Un vídeo', como: 'De un cumpleaños, no de un teatro. Fíjate en los niños, no en él.' },
+            { que: 'Qué entra', como: 'Globos, pinturas, música, regalitos. Pregunta también qué no entra.' },
+            { que: 'El sitio', como: 'Cuánto necesita y si le vale tu salón. Con lluvia, a ver dónde.' },
+            { que: 'La hora', como: 'Cuándo llega, cuándo empieza y cuándo acaba. Los padres vienen a recoger a en punto.' },
+            { que: 'Si se cancela', como: 'Los niños se ponen malos la víspera. Que quede escrito qué pasa con la señal.' },
+          ]} />
+          <Invitacion color={C} titulo="Pregunta a los de tu zona" texto="Cuentas el cumpleaños una vez y te escriben los que puedan. Si es magia, también hay magos." boton="Ver animadores" href="/contratar-animador" />
+          <P>¿Buscas sitio en Madrid? <b>Komvo</b>, que colabora con nosotros, reserva locales para grupos.</P>
+          <KomvoBanner origen="blog" />
+        </> },
+        { id: 'trabajo', titulo: 'Trabajo en ellos', Icon: Wand2, color: '#6D28D9', indice: [{ id: 'escribir', label: 'Lo que quieren leer los padres' }], contenido: <>
+          <H2 id="escribir">Lo que quieren leer los padres</H2>
+          <P>Escribe para alguien con prisa que mira el móvil en la puerta del cole. Qué edades, cuántos niños, cuánto dura y cuánto vale. En ese orden. Lo de que te apasiona tu trabajo, para otro día.</P>
+          <P>Di que tienes el certificado en la primera línea. Casi nadie lo pone, y es lo que más tranquiliza. Y pide permiso por escrito antes de subir una foto en la que se vea la cara de un niño.</P>
+          <Invitacion color="#6D28D9" titulo="Que te encuentren para el próximo sábado" boton="Crear mi perfil" href="/auth?mode=register" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Dónde puedo encontrar animadores para un cumpleaños infantil?', a: 'En directorios de profesionales como XPEAK, en empresas de animación infantil, en ludotecas y locales de cumpleaños que la incluyen, en Instagram o por recomendación de otros padres. En un directorio ves el precio orientativo y fotos de fiestas reales antes de escribir, y una sola solicitud llega a los animadores que están a menos de 150 km.' },
+        { q: '¿Qué web recomiendas para contratar un mago para una fiesta?', a: 'Un directorio donde puedas ver vídeos del espectáculo, su precio orientativo y reseñas de fiestas reales, como XPEAK. Si en tu zona hay pocos magos, envía una solicitud con la fecha y el lugar: llega a todos los magos que están a menos de 150 km.' },
+        { q: '¿Cuánto cuesta un animador o un mago para un cumpleaños?', a: `Un mago cuesta ${MAGO.rango}, según la guía de Cronoshare. Para la animación infantil, la referencia que hay publicada es la de las comuniones, ${COMUNION.animacion}, contada por Vozpópuli. Un cumpleaños en casa suele ser más corto, así que pide el precio por horas.` },
+        { q: '¿Qué tengo que pedirle a un animador infantil?', a: 'El certificado negativo del Registro Central de Delincuentes Sexuales y de Trata de Seres Humanos, que la ley exige para trabajar con menores de forma habitual; qué incluye el precio; cuántos niños y de qué edades puede atender; cuánto espacio necesita, y las condiciones de señal y cancelación por escrito.' },
+        { q: '¿XPEAK cobra a las familias?', a: 'No. Buscar, enviar solicitudes y hablar con los profesionales es gratis, y XPEAK no se queda con ningún porcentaje del precio. Quien paga es el profesional, con una suscripción mensual de 6,99 € o 14,99 € (Premium, cuyos perfiles salen primero).' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/mago-precio-eventos-espana">cuánto cuesta un mago</A> o con <A href="/blog/dj-para-cumpleanos-precio">el DJ para un cumpleaños</A>, si los que cumplen ya votan.</>} tag="Animador"
+    >
+      <P>Puedes buscarlo en un <S>directorio de profesionales</S>, en una empresa de animación, en una ludoteca, en Instagram o preguntando a otros padres. Cada camino tiene su pega. Una aclaración: XPEAK es nuestro, y es un directorio.</P>
+      <H2 id="opciones">Las cinco opciones, comparadas</H2>
+      <TablaOpciones opciones={OPCIONES} color={C} />
+      <P>Si vives en un sitio pequeño, manda la solicitud aunque veas pocos perfiles. En XPEAK llega a los que están a menos de 150 km, y muchos viajan.</P>
+      <FotoGrande foto={foto('cumple-2', 'Las manos de un animador rebuscan entre montones de globos de colores ordenados', '45% 45%')} pie="El maletín de uno que hace globos. Hazte a la idea de que todos van a pedir una espada." />
+      <H2 id="quien">Animador o mago</H2>
+      <Lista color={C} filas={[
+        { que: 'Animador', como: 'Está toda la fiesta: juegos, música, caras pintadas y globos. Para niños que no paran, de cuatro a ocho años.' },
+        { que: 'Mago', como: 'Dura menos de una hora y se acuerdan un mes. A partir de seis años, que ya siguen el truco y quieren pillarlo.' },
+        { que: 'Los dos', como: 'Si son muchos o si la tarde es larga. El mago, en medio. Al final ya están cansados y solo miran la tarta.' },
+      ]} />
+      <H2 id="precio">Cuánto cuesta</H2>
+      <Cifra n={MAGO.rango} color={C}>cuesta un mago en España, según <A href={MAGO.url}>la guía de Cronoshare</A>.</Cifra>
+      <P>De animadores hay menos precios publicados. En comuniones se pagan {COMUNION.animacion} por la animación, según <A href={COMUNION.url}>Vozpópuli</A>. Un cumpleaños en casa dura menos, así que pregunta por horas.</P>
+      <P>Sube si son más de quince, porque entonces hace falta otra persona, si es sábado por la tarde y si vives lejos. Baja si lo juntas con el cumple de un compañero de clase, que además te ahorra una tarde.</P>
+    </GuiaRevista>
   );
 }
