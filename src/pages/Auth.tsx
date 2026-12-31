@@ -11,7 +11,7 @@ import { SombreroBruja } from '@/components/halloween/HalloweenHero';
 import { sugerirCorreo } from '@/lib/emailErrata';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { Mail, Lock, User, Eye, EyeOff, Zap, ShieldCheck, Users, FileText, MapPin, Target, BadgeCheck, Search, Wallet, Sparkles, Building2, PartyPopper, type LucideIcon } from 'lucide-react';
+import { Mail, Lock, User, Eye, EyeOff, ShieldCheck, FileText, MapPin, Target, BadgeCheck, Search, Wallet, Sparkles, Building2, PartyPopper, type LucideIcon } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { recuperacionPendiente, cerrarRecuperacion, pedirRecuperacion } from '@/integrations/supabase/recuperacion';
 import { toast } from 'sonner';
@@ -1620,19 +1620,15 @@ const Auth = () => {
                   pestañas de arriba y se quitó (18 nov 2026). */}
               {!isLogin && <div className="mt-6"><PortadaDjs /></div>}
 
-              {/* Trust signals */}
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
-                <div className="flex items-center gap-1.5">
-                  <ShieldCheck size={13} style={{ color: 'rgba(0,0,0,0.5)' }} />
-                  <span className="text-xs whitespace-nowrap" style={{ color: 'rgba(0,0,0,0.6)' }}>Datos seguros</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Zap size={13} style={{ color: 'rgba(0,0,0,0.5)' }} />
-                  <span className="text-xs whitespace-nowrap" style={{ color: 'rgba(0,0,0,0.6)' }}>Sin spam</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Users size={13} style={{ color: 'rgba(0,0,0,0.5)' }} />
-                  <span className="text-xs whitespace-nowrap" style={{ color: 'rgba(0,0,0,0.6)' }}>Comunidad verificada</span>
+              {/* Solo datos comprobables (31 dic 2026): antes "Datos seguros · Sin spam ·
+                  Comunidad verificada", y no todos los perfiles están verificados. */}
+              <div className="mt-4 flex items-center gap-3 rounded-xl px-4 py-3" style={{ background: '#FFFDF7', border: '1px solid rgba(139,106,0,0.35)' }}>
+                <ShieldCheck size={26} strokeWidth={1.8} className="shrink-0" style={{ color: '#8B6A00' }} aria-hidden="true" />
+                <div>
+                  <p className="text-sm font-black" style={{ color: '#111' }}>Tu cuenta, protegida</p>
+                  <p className="text-xs mt-0.5" style={{ color: '#444' }}>
+                    Conexión cifrada, base de datos en la UE y sin spam. <Link to="/privacidad" className="underline">Cómo cuidamos tus datos</Link>
+                  </p>
                 </div>
               </div>
 

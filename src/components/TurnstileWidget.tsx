@@ -73,6 +73,8 @@ export default function TurnstileWidget({ onVerify, onExpire, onStall, onStallCl
       if (!el) return;
       widgetIdRef.current = window.turnstile.render(el, {
         sitekey: SITE_KEY,
+        // Fijo en claro: con el Mac en modo oscuro salía un recuadro negro en una página blanca.
+        theme: 'light',
         callback: (token: string) => { clearTimeout(stallTimer); setStalled(false); onVerify(token); },
         'expired-callback': onExpire,
         'error-callback': (code?: unknown) => { if (!cancelled) { setStalled(true); onStall?.(); track('auth_turnstile_stalled', { reason: 'error', code: String(code ?? '?'), retry: retryKey }); } },
