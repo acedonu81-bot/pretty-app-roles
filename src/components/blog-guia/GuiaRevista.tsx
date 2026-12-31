@@ -26,6 +26,8 @@ export interface GuiaProps {
   pregunta: string; caminos: [Camino, Camino];
   faqs: { q: string; a: string }[];
   sigue: ReactNode; tag: string;
+  /** Día de la última revisión del texto, si no es el del lanzamiento de las guías. */
+  revisada?: { iso: string; texto: string };
 }
 
 const LICENCIAS: Record<string, string> = {
@@ -77,6 +79,7 @@ export const Invitacion = ({ titulo, texto, boton, href, color, alPulsar }: { ti
 
 export default function GuiaRevista(g: GuiaProps) {
   const [camino, setCamino] = useState(g.caminos[0].id);
+  const { iso, texto } = g.revisada ?? { iso: '2026-12-30', texto: '30 de diciembre de 2026' };
   const url = `https://xpeak.es${g.path}`;
   const imagen = `https://xpeak.es${g.foto.src}`;
   const irA = (id: string, c?: string) => {
@@ -87,7 +90,7 @@ export default function GuiaRevista(g: GuiaProps) {
     '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.metaDesc,
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
-    datePublished: g.publicada, dateModified: '2026-12-30', url, image: imagen, mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    datePublished: g.publicada, dateModified: iso, url, image: imagen, mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   };
   const faqDatos = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
   const migasDatos = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -138,7 +141,7 @@ export default function GuiaRevista(g: GuiaProps) {
             <p className="text-xs font-bold mb-5"><a href="/">XPEAK</a>{g.migas.map(m => <span key={m.nombre}> › {m.href ? <a href={m.href}>{m.nombre}</a> : m.nombre}</span>)}</p>
             <h1 className="text-3xl sm:text-4xl xl:text-5xl font-black tracking-tight leading-[1.1] mb-5">{g.h1}</h1>
             <p className="text-lg sm:text-xl leading-snug mb-6 max-w-xl">{g.entradilla}</p>
-            <p className="text-sm font-bold">Por Daniel, fundador de XPEAK · Actualizado el <time dateTime="2026-12-30">30 de diciembre de 2026</time></p>
+            <p className="text-sm font-bold">Por Daniel, fundador de XPEAK · Actualizado el <time dateTime={iso}>{texto}</time></p>
           </div>
           <figure className="relative order-first lg:order-none lg:min-h-[32rem]">
             <img src={g.foto.src} alt={g.foto.alt} className="block w-full h-80 sm:h-[30rem] lg:absolute lg:inset-0 lg:h-full object-cover" style={{ objectPosition: g.foto.pos }} />

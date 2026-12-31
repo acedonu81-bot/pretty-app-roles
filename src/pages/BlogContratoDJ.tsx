@@ -1,208 +1,87 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, PartyPopper } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import FirmaSinLeer from '@/components/blog-guia/FirmaSinLeer';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
+import { CONVENIO_DJ } from '@/data/preciosDjFuentes';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Contrato para DJ: qué debe incluir y cómo redactarlo (2027)', description: 'Guía completa sobre qué cláusulas debe tener un contrato de DJ para eventos. Checklist legal, errores frecuentes y cómo protegerte antes del evento.', datePublished: '2026-05-27', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/contrato-dj-que-debe-incluir' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Es obligatorio hacer un contrato con el DJ?', acceptedAnswer: { '@type': 'Answer', text: 'No es obligatorio legalmente, pero sí es muy recomendable. Un contrato protege a ambas partes: al organizador le garantiza que el DJ cumple lo acordado, y al DJ le protege ante cancelaciones de última hora. Sin contrato, cualquier incumplimiento es mucho más difícil de reclamar.' } },
-  { '@type': 'Question', name: '¿Qué señal o anticipo se paga al contratar un DJ?', acceptedAnswer: { '@type': 'Answer', text: 'La que pactéis: no hay un porcentaje fijado por ley. Sirve para reservar la fecha. Poned por escrito cuánto es, cuándo se paga el resto y qué pasa con la señal si alguien cancela.' } },
-  { '@type': 'Question', name: '¿Qué pasa si tengo que cancelar la actuación del DJ?', acceptedAnswer: { '@type': 'Answer', text: 'Lo que diga el contrato. No hay una norma fija, así que acordad antes de firmar qué parte se paga según los días que falten. Cuanto más cerca de la fecha, más difícil es que el DJ encuentre otro trabajo, y lo normal es que la parte a pagar suba.' } },
-  { '@type': 'Question', name: '¿El contrato debe incluir el IVA e IRPF?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Si el DJ actúa como autónomo, debe emitir factura con IVA al 21% y, si quien paga es una empresa o un profesional, retención de IRPF del 15% (7% el año de alta y los dos siguientes). El precio del contrato debe especificar si es antes o después de impuestos. XPEAK genera automáticamente el contrato con todos los datos fiscales correctos.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Contrato DJ qué debe incluir', item: 'https://xpeak.es/blog/contrato-dj-que-debe-incluir' }] };
-
-const CLAUSULAS = [
-  { clausula: 'Datos de las partes', detalle: 'Nombre completo o razón social, DNI/NIF y domicilio del DJ y del organizador' },
-  { clausula: 'Fecha, hora y lugar', detalle: 'Dirección exacta del evento, hora de inicio y hora de fin: incluyendo montaje y desmontaje' },
-  { clausula: 'Duración del servicio', detalle: 'Horas exactas de actuación. ¿Qué pasa si el evento se alarga? ¿Hay coste por hora extra?' },
-  { clausula: 'Caché total e impuestos', detalle: 'Precio base, IVA (21%) y, si paga una empresa, IRPF. Forma de pago: señal y resto' },
-  { clausula: 'Equipo incluido', detalle: 'Lista del material que lleva el DJ: CDJs, altavoces, subwoofer, luces, micro inalámbrico, etc.' },
-  { clausula: 'Cláusula de cancelación', detalle: 'Porcentaje del caché según días de antelación: >30 días, 15-30 días, <15 días' },
-  { clausula: 'Lista negra / preferencias', detalle: 'Canciones que no se quieren bajo ningún concepto y canciones obligatorias' },
-  { clausula: 'Fuerza mayor', detalle: 'Qué pasa si el DJ no puede actuar por causas ajenas: enfermedad, accidente, etc.' },
-  { clausula: 'Rider técnico', detalle: 'Requerimientos del DJ: enchufes, espacio de montaje, iluminación, temperatura de la sala' },
-];
-
-const ERRORES = [
-  { error: 'No especificar las horas de montaje', consecuencia: 'El DJ llega 2h antes y tú pagas por ese tiempo, o no llega con tiempo suficiente y hay retrasos' },
-  { error: 'Precio "cerrado" sin especificar IVA', consecuencia: 'Al facturar, el DJ añade el 21% y el precio real sube un 21%' },
-  { error: 'No incluir equipo de luces en el contrato', consecuencia: 'El día del evento el DJ llega sin iluminación porque "no estaba acordado"' },
-  { error: 'Sin cláusula de horas extra', consecuencia: 'La fiesta se alarga, el DJ para en seco o exige un pago no acordado en el momento' },
-  { error: 'Sin cláusula de sustitución', consecuencia: 'El DJ enferma y no hay obligación de buscar reemplazo' },
-];
+const path = '/blog/contrato-dj-que-debe-incluir';
+const C = '#9A3412';
+/** Real Decreto 607/2026, de 22 de julio, art. 5. En vigor el 25 may 2027; hasta entonces, RD 1435/1985, art. 3. */
+const RD_ARTISTAS = 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-16173';
 
 export default function BlogContratoDJ() {
   return (
-    <>
-      <Helmet>
-        <title>Contrato DJ: qué debe incluir 2027 | XPEAK</title>
-        <meta name="description" content="Qué cláusulas debe tener un contrato de DJ para eventos. Checklist legal completo, errores frecuentes y cómo protegerte antes de firmar. Guía 2027." />
-        <link rel="canonical" href="https://xpeak.es/blog/contrato-dj-que-debe-incluir" />
-        <meta property="og:title" content="Contrato DJ: qué debe incluir 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Checklist legal para contratos de DJ. Cláusulas obligatorias y errores que cuestan dinero." />
-        <meta property="og:url" content="https://xpeak.es/blog/contrato-dj-que-debe-incluir" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('dj-1', 'Las manos de un DJ sobre la mesa de mezclas')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Contrato para DJ: qué debe incluir y cómo redactarlo (2027)</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Un contrato mal redactado es la causa número uno de conflictos entre DJs y organizadores. Esta guía cubre todas las cláusulas que deben estar y los errores que cuestan dinero.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>6 julio 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Qué debe incluir un contrato de DJ?"
-              answer="Un contrato de DJ debe incluir: fecha, horario y lugar del evento; equipo de sonido e iluminación detallado; precio total y forma de pago con la señal; cláusula de cancelación para ambas partes; y penalizaciones por retraso o no presentación. Sin estos elementos el contrato no protege a ninguna de las dos partes."
-            />
-            <picture>
-              <source srcSet="/images/blog/contrato-dj-clausulas-modelo.webp" type="image/webp" />
-              <img
-                src="/images/blog/contrato-dj-clausulas-modelo.jpg"
-                alt="Controladora de DJ profesional en evento: modelo de contrato DJ con cláusulas legales 2027"
-                className="w-full rounded-xl my-6 object-cover"
-                style={{ maxHeight: 320, filter: 'brightness(0.9)' }}
-                loading="lazy"
-                width={800}
-                height={450}
-              />
-            </picture>
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Cláusulas obligatorias en un contrato de DJ</h2>
-              <div className="space-y-3">
-                {CLAUSULAS.map((c, i) => (
-                  <div key={c.clausula} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <div className="flex items-start gap-2 mb-1">
-                      <span style={{ color: '#8B6A00', fontWeight: 900, fontSize: '0.75rem', marginTop: 1 }}>{i + 1}.</span>
-                      <p className="text-xs font-bold">{c.clausula}</p>
-                    </div>
-                    <p className="text-xs pl-4" style={{ color: '#3d3d4e' }}>{c.detalle}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <FotoGrande foto={foto('disco-2', 'Un DJ anima al público')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Errores frecuentes que cuestan dinero</h2>
-              <div className="space-y-3">
-                {ERRORES.map((e, i) => (
-                  <div key={e.error} className="p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.02)', border: '1px solid rgba(0,0,0,0.05)' }}>
-                    <div className="flex items-start gap-2 mb-1">
-                      <span style={{ color: '#ff5f56', fontWeight: 900, fontSize: '0.75rem', marginTop: 1 }}>✗</span>
-                      <p className="text-xs font-bold" style={{ color: '#111' }}>{e.error}</p>
-                    </div>
-                    <p className="text-xs pl-4" style={{ color: '#444' }}>{e.consecuencia}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-3">Cómo funciona el contrato digital de XPEAK</h2>
-              <p className="text-base leading-relaxed mb-3" style={{ color: '#222' }}>
-                Cuando contratas un DJ a través de XPEAK, el contrato se genera automáticamente con todos los datos fiscales correctos: nombre, NIF, fecha, duración, caché, señal, IVA e IRPF. Ambas partes lo firman digitalmente desde el móvil. Sin PDFs, sin imprimir, sin ir al notario.
-                Si quieres una plantilla editable en Word para usar fuera de la plataforma, descarga nuestra{' '}
-                <a href="/plantilla-contrato-dj" style={{ color: '#8B6A00' }}>plantilla de contrato DJ</a>.
-                Antes de firmar cualquier contrato, asegúrate de conocer{' '}
-                <a href="/blog/cuanto-cobra-un-dj-en-espana" style={{ color: '#8B6A00' }}>cuánto cobra un DJ en España</a>{' '}
-                para no pagar de más.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {[
-                  { paso: '1. Solicita', desc: 'Envías la oferta al DJ. El sistema genera el contrato automáticamente.' },
-                  { paso: '2. Firma digital', desc: 'Ambas partes firman desde el móvil. Queda registro con fecha y hora.' },
-                  { paso: '3. Pago protegido', desc: 'La señal queda retenida hasta el evento. Si algo falla, está cubierto.' },
-                ].map(p => (
-                  <div key={p.paso} className="p-4 rounded-xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.1)' }}>
-                    <p className="text-xs font-black mb-1" style={{ color: '#8B6A00' }}>{p.paso}</p>
-                    <p className="text-xs" style={{ color: '#333' }}>{p.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="mt-8 mb-8">
-              <h2 className="text-base font-black mb-3">Contratar DJ por ciudad</h2>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  { label: 'DJ Madrid', href: '/contratar-dj/madrid' },
-                  { label: 'DJ Barcelona', href: '/contratar-dj/barcelona' },
-                  { label: 'DJ Valencia', href: '/contratar-dj/valencia' },
-                  { label: 'DJ Sevilla', href: '/contratar-dj/sevilla' },
-                  { label: 'DJ Ibiza', href: '/contratar-dj/ibiza' },
-                  { label: 'DJ Málaga', href: '/contratar-dj/malaga' },
-                ].map(c => (
-                  <a key={c.href} href={c.href}
-                    className="px-3 py-1.5 rounded-lg text-xs font-bold transition-all hover:scale-105"
-                    style={{ background: 'rgba(212,175,55,0.08)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.2)' }}>
-                    {c.label}
-                  </a>
-                ))}
-              </div>
-            </section>
-
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
-                  { href: '/blog/10-errores-contratar-dj-boda', cat: 'Guía', title: '10 errores al contratar DJ para tu boda' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                  { href: '/blog/dj-para-bodas-vs-discoteca', cat: 'DJ', title: 'DJ bodas vs discoteca: diferencias 2027' },
-                  { href: '/blog/musica-para-bodas-guia', cat: 'Bodas', title: 'Música para bodas: DJ, banda o playlist 2027' },
-                  { href: '/blog/dj-boda-civil-precio-canciones', cat: 'Bodas', title: 'DJ boda civil: precio y canciones 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">Contrata con contrato digital opcional</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>En XPEAK el contrato se genera solo: fechas, precio, IVA, IRPF y cláusulas de cancelación. Firma digital desde el móvil. Sin papeleo.</p>
-              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Contratar DJ con contrato digital →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/contrato-dj-que-debe-incluir' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Contrato DJ: qué debe incluir 2027" h1="Contrato para DJ: qué debe incluir y cómo redactarlo (2027)"
+      metaDesc="Qué debe llevar un contrato de DJ: horas, equipo, IVA, señal, cancelación y suplente. Con frases para copiar, cuándo es obligatorio por ley y una plantilla."
+      entradilla="Casi todas las peleas con un DJ vienen de algo que nadie dijo. Firma este contrato sin mirarlo mucho y verás qué pasa a las ocho de la tarde."
+      publicada="2026-05-27" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }}
+      migas={[{ nombre: 'DJs', href: '/contratar-dj' }, { nombre: 'Contrato de DJ' }]}
+      foto={foto('contrato-1', 'Una pluma sobre un contrato todavía sin firmar')} color={C}
+      pieza={<FirmaSinLeer articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Firma sin leer' }, { id: 'copiar', label: 'Ocho líneas para copiar' }, { id: 'ley', label: '¿Es obligatorio?' }, { id: 'cancelar', label: 'Si alguien cancela' }]}
+      pregunta="¿A qué lado de la mesa estás?"
+      caminos={[
+        { id: 'contrato', titulo: 'Contrato a un DJ', Icon: PartyPopper, color: C, indice: [{ id: 'leer', label: 'Qué mirar antes de firmar' }], contenido: <>
+          <H2 id="leer">Qué mirar antes de firmar</H2>
+          <Lista color={C} filas={[
+            { que: 'El precio final', como: 'Busca la palabra IVA. Si no sale, pregunta: puede que falte sumar un 21 %.' },
+            { que: 'Las luces', como: '«Equipo completo» no significa nada. Que ponga cuántos altavoces, qué luces y si hay micro.' },
+            { que: 'La hora de montar', como: 'Con hora de llegada, y con el permiso del sitio para entrar a esa hora.' },
+            { que: 'Quién viene', como: 'El nombre del DJ que has elegido. Si puede mandar a otro, que te avise antes y tú digas que sí.' },
+          ]} />
+          <Invitacion color={C} titulo="Primero el DJ, luego el papel" texto="Escucha sus sesiones, mira su tarifa y cierra las condiciones hablando con él." boton="Ver DJs" href="/contratar-dj" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#1E3A8A', indice: [{ id: 'cubrir', label: 'Lo que te protege a ti' }], contenido: <>
+          <H2 id="cubrir">Lo que te protege a ti</H2>
+          <P>Mándalo tú, siempre, aunque sea para un cumpleaños. Quien recibe un contrato claro piensa que trabaja con alguien serio. Y a ti te ahorra discutir a las dos de la mañana.</P>
+          <Lista color="#1E3A8A" filas={[
+            { que: 'La señal', como: 'Sin señal no hay fecha guardada. Escríbelo así, tal cual.' },
+            { que: 'La hora de más', como: 'Con su precio y con quién puede pedirla. Si no, te la pide el primo del novio.' },
+            { que: 'Un enchufe', como: 'Y sombra, y techo si llueve. Si se moja la mesa, no la paga la fiesta.' },
+            { que: 'Las canciones', como: 'Pide la lista de las que no quieren una semana antes, no durante el baile.' },
+          ]} />
+          <P>Si te contrata una sala y no facturas tú, hay mínimos: el convenio de discotecas marca {CONVENIO_DJ.bolo} por una actuación suelta y {CONVENIO_DJ.djDia} al día para un DJ, en bruto, en las <A href={CONVENIO_DJ.url}>tablas de 2026</A>.</P>
+          <Invitacion color="#1E3A8A" titulo="Que te escriban sabiendo ya tu tarifa" boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Es obligatorio hacer un contrato con el DJ?', a: 'Si lo contratas como trabajador, sí, y por escrito: lo exige la norma de los artistas. Si es autónomo y te hace factura, la ley no te obliga a un papel, pero sin él es muy difícil reclamar nada. Hacedlo siempre.' },
+        { q: '¿Qué señal o anticipo se paga al contratar un DJ?', a: 'La que pactéis: no hay un porcentaje fijado por ley. Sirve para reservar la fecha. Poned por escrito cuánto es, cuándo se paga el resto y qué pasa con la señal si alguien cancela.' },
+        { q: '¿Qué pasa si tengo que cancelar la actuación del DJ?', a: 'Lo que diga el contrato. No hay una norma fija, así que acordad antes de firmar qué parte se paga según los días que falten. Cuanto más cerca de la fecha, más difícil es que el DJ encuentre otro trabajo, y lo normal es que la parte a pagar suba.' },
+        { q: '¿El contrato debe incluir el IVA e IRPF?', a: 'Sí. Un DJ autónomo hace factura con IVA, normalmente del 21 %. Si paga una empresa o un profesional, lleva también retención de IRPF: 15 %, o 7 % el año de alta y los dos siguientes. Escribid si el precio es antes o después de impuestos.' },
+        { q: '¿Vale un acuerdo por WhatsApp?', a: 'Sirve como prueba de lo que hablasteis y es mucho mejor que nada. Pero los mensajes se pierden y se malinterpretan. Junta lo importante en una hoja, mándala y que la otra persona conteste que está de acuerdo.' },
+      ]}
+      sigue={<>Descarga la <A href="/plantilla-contrato-dj">plantilla de contrato en Word</A> o sigue con <A href="/blog/10-errores-contratar-dj-boda">los errores al contratar un DJ de boda</A>.</>} tag="DJ"
+    >
+      <Cifra n="21 % más" color={C}>es lo que sube el precio el día de la factura si en el contrato nadie escribió que el IVA iba aparte.</Cifra>
+      <P>Un contrato no es desconfianza. Es ponerse de acuerdo un martes por la tarde para no tener que hacerlo un sábado de madrugada. <S>Cabe en una hoja</S>.</P>
+      <H2 id="copiar">Ocho líneas para copiar</H2>
+      <P>Rellena los huecos y cambia lo que haga falta. Lo importante es que no quede nada en «ya lo hablamos».</P>
+      <Lista color={C} filas={[
+        { que: 'Quiénes', como: '«Nombre, DNI o NIF y dirección de los dos. Y un teléfono que alguien coja esa noche.»' },
+        { que: 'Dónde y cuándo', como: '«Finca tal, carretera tal, kilómetro 12. Sábado 12 de junio. Montaje a las 18:00.»' },
+        { que: 'Cuántas horas', como: '«Toca de 21:00 a 1:00. Cada hora más cuesta ___ y la pide solo Marta.»' },
+        { que: 'Cuánto', como: '«___ más ___ de IVA. Total: ___. Viaje y montaje incluidos.»' },
+        { que: 'Cómo se paga', como: '«___ al firmar, por transferencia. El resto, el mismo día antes de empezar.»' },
+        { que: 'Qué trae', como: '«Dos altavoces, mesa de mezclas, cuatro focos y un micro sin cable.»' },
+        { que: 'Qué necesita', como: '«Un enchufe para él solo, una mesa de dos metros y techo si llueve.»' },
+        { que: 'Si no puede venir', como: '«Avisa en cuanto lo sepa, devuelve la señal y propone a otro DJ. Decide el cliente.»' },
+      ]} />
+      <P>Si quieres el documento entero ya montado, está en la <A href="/plantilla-contrato-dj">plantilla de contrato para DJ</A>.</P>
+      <FotoGrande foto={foto('contrato-2', 'Un DJ en plena sesión, con luces de colores sobre la mesa de mezclas')} pie="A esta hora nadie quiere hablar de si la una y media estaba incluida." />
+      <H2 id="ley">¿Es obligatorio por ley?</H2>
+      <P>Depende de cómo le pagas. Si el DJ es autónomo y te hace factura, no hay una ley que te obligue a firmar un papel. Si lo contratas como trabajador, por ejemplo en una sala, sí: el contrato de un artista tiene que ir siempre por escrito.</P>
+      <P>Esa norma cambia en 2027. El <A href={RD_ARTISTAS}>Real Decreto 607/2026</A> sustituye a la de 1985 a partir del 25 de mayo y lo deja más claro: por escrito siempre, dure lo que dure. Aunque sea una noche.</P>
+      <H2 id="cancelar">Si alguien cancela</H2>
+      <P>No hay un porcentaje legal. Lo que escribáis es lo que vale, así que hacedlo por tramos y con días contados:</P>
+      <Lista color={C} filas={[
+        { que: 'Con meses', como: 'El DJ puede llenar esa fecha. Es razonable perder la señal y nada más.' },
+        { que: 'Con dos semanas', como: 'Ya es difícil que le salga otro trabajo. Lo habitual es pactar una parte del precio.' },
+        { que: 'El mismo día', como: 'Ha rechazado otras fiestas por la tuya. Contad con pagar todo o casi todo.' },
+        { que: 'Si cancela él', como: 'Lo mismo al revés. Devuelve la señal y ayuda a buscar a otro. Muchos contratos se olvidan de esta parte.' },
+      ]} />
+      <P>Si quien cancela es una empresa o hay mucho dinero por medio, que lo lea un abogado antes. Esta guía te sirve para no llegar en blanco, no para sustituirlo.</P>
+    </GuiaRevista>
   );
 }

@@ -21,7 +21,7 @@ export default function CamposPersonasHorario({ personas, horario, onPersonas, o
     <div className="grid grid-cols-2 gap-3">
       <div>
         <label htmlFor={`${uid}-personas`} className={etiqueta} style={{ color: '#222' }}>Personas (aprox.){marca}</label>
-        <select id={`${uid}-personas`} value={personas} onChange={e => onPersonas(e.target.value)} required={!opcional}
+        <select data-campo="personas" id={`${uid}-personas`} value={personas} onChange={e => onPersonas(e.target.value)} required={!opcional}
           className="w-full px-3 py-2.5 rounded-xl text-base outline-none appearance-none" style={estilo}>
           <option value="">Elige</option>
           {PERSONAS_OPCIONES.map(o => <option key={o} value={o}>{o}</option>)}
@@ -29,7 +29,7 @@ export default function CamposPersonasHorario({ personas, horario, onPersonas, o
       </div>
       <div>
         <label htmlFor={`${uid}-horario`} className={etiqueta} style={{ color: '#222' }}>Horario{marca}</label>
-        <input id={`${uid}-horario`} value={horario} onChange={e => onHorario(e.target.value)} placeholder="De 22:00 a 03:00" required={!opcional} maxLength={40}
+        <input data-campo="horario" id={`${uid}-horario`} value={horario} onChange={e => onHorario(e.target.value)} placeholder="De 22:00 a 03:00" required={!opcional} maxLength={40}
           className="w-full px-3 py-2.5 rounded-xl text-base outline-none" style={estilo} />
       </div>
     </div>

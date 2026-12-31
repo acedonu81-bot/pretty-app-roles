@@ -11,6 +11,7 @@ import { logEvent } from '@/lib/track';
 import NotaDesplazamiento from '@/components/NotaDesplazamiento';
 import { esTraficoAds, origenAds } from '@/lib/traficoAds';
 import { guardarBorrador } from '@/lib/borradorSolicitud';
+import { alQuitarCopia, marcaEscrito, recogerEscrito } from '@/lib/escritoTemprano';
 import { invitacionesAnunciadas } from '@/invitaciones/activo';
 import { ofertaEscondida } from '@/invitaciones/oferta';
 import AvisoInvitacion from '@/invitaciones/venta/AvisoInvitacion';
@@ -186,6 +187,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
   const cerrar = () => { if (status !== 'done') medir(`cierra paso=${paso}`); onClose(); };
 
   const set = (k: string, v: string) => { if (k !== 'website') { medirUna(`campo=${k}`); if (k === 'service') medirUna(`servicio elegido=${v}`); } setTocado(true); setForm(f => ({ ...f, [k]: v })); };
+  const elegirMusica = (e: string) => { medirUna('campo=musica'); setTocado(true); setMusica(m => alternarEstilo(m, e)); };
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
   const ciudadOk = /\p{L}{3}/u.test(form.location.trim());
   // El WhatsApp es opcional (9 dic 2026): vacío vale; si lo escribe, tiene que ser válido.
@@ -227,14 +229,15 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
     }
   }
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => { e.preventDefault(); void enviar(e.currentTarget); };
+
+  async function enviar(formEl: HTMLFormElement) {
     // Al pasar al 2 el aviso vuelve a esperar a que escriba: si no, salía "Falta tu nombre" nada más llegar.
     if (paso === 1) {
-      if (paso1Listo) { medirUna('paso2'); setPaso(2); setTocado(false); } else irAlQueFalta(e.currentTarget);
+      if (paso1Listo) { medirUna('paso2'); setPaso(2); setTocado(false); } else irAlQueFalta(formEl);
       return;
     }
-    if (!listo) { irAlQueFalta(e.currentTarget); return; }
+    if (!listo) { irAlQueFalta(formEl); return; }
     // Honeypot: campo oculto que un humano nunca rellena, pero un bot sí.
     if (form.website.trim()) { onClose(); return; }
     setStatus('sending');
@@ -274,6 +277,26 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
       (window as any).gtag?.('event', 'conversion', { send_to: 'AW-18308337697/QIu_CKfawcUdEKGgjJpE', value: 20, currency: 'EUR' });
     }
   }
+
+  // Lo que se escribió, eligió o pulsó en la copia ya pintada, antes de que cargara la app (31 dic 2026).
+  const formRef = useRef<HTMLFormElement>(null);
+  const enviarAhora = useRef(enviar);
+  enviarAhora.current = enviar;
+  const [pulsado, setPulsado] = useState(false);
+  useEffect(() => {
+    if (!enLinea) return;
+    return recogerEscrito((campo, valor) => {
+      if (campo === 'enviar') setPulsado(true);
+      else if (campo === 'musica') elegirMusica(valor);
+      else if (campo === 'mas') formRef.current?.querySelector('details')?.toggleAttribute('open', !!valor);
+      else set(campo, campo === 'message' ? valor.slice(0, 600) : valor);
+    });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Pulsó el botón antes de tiempo: es el mismo envío, en cuanto se ve este formulario.
+  useEffect(() => {
+    if (!pulsado) return;
+    return alQuitarCopia(() => { setPulsado(false); if (formRef.current) void enviarAhora.current(formRef.current); });
+  }, [pulsado]);
 
   // Mensaje de error que la función quiso enseñar al usuario (400/429), si lo hay.
   async function motivoDeError(fnError: unknown, res: { error?: string } | null): Promise<string | null> {
@@ -447,9 +470,9 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
           // noValidate: lo que falta lo dice el aviso de abajo («Falta…») y el botón no se
           // activa sin ello. La validación del navegador no puede señalar un campo que
           // está dentro del desplegable cerrado y bloqueaba el envío sin avisar (10 dic 2026).
-          <form onSubmit={handleSubmit} noValidate>
+          <form ref={formRef} onSubmit={handleSubmit} noValidate {...(enLinea ? marcaEscrito() : {})}>
             {/* Honeypot anti-bot: invisible para humanos, los bots lo rellenan */}
-            <input type="text" name="website" value={form.website} onChange={e => set('website', e.target.value)}
+            <input type="text" name="website" data-campo="website" value={form.website} onChange={e => set('website', e.target.value)}
               tabIndex={-1} autoComplete="off" aria-hidden="true"
               style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
             <div className="flex items-center gap-2 mb-1">
@@ -598,7 +621,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                     {ESTILOS_MUSICA.map(e => {
                       const activo = musica.includes(e);
                       return (
-                        <button key={e} type="button" aria-pressed={activo} onClick={() => { medirUna('campo=musica'); setTocado(true); setMusica(m => alternarEstilo(m, e)); }}
+                        <button key={e} type="button" aria-pressed={activo} data-musica={e} onClick={() => elegirMusica(e)}
                           className="px-3 py-2 rounded-full text-xs font-bold"
                           style={{ background: activo ? '#D4AF37' : '#FFFFFF', color: '#111', border: `1.5px solid ${activo ? '#8B6A00' : 'rgba(0,0,0,0.15)'}` }}>
                           {e}
@@ -613,7 +636,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 onPersonas={v => set('personas', v)} onHorario={v => set('horario', v)} />
                   <div>
                     <label htmlFor={idDe('budget')} className={labelCls} style={{ color: '#222' }}>Presupuesto aproximado</label>
-                    <select id={idDe('budget')} value={form.budget} onChange={e => set('budget', e.target.value)}
+                    <select data-campo="budget" id={idDe('budget')} value={form.budget} onChange={e => set('budget', e.target.value)}
                       className={`${inputCls} appearance-none`}>
                       <option value="">Sin indicar</option>
                       {BUDGETS.map(b => <option key={b} value={b}>{b}</option>)}
@@ -621,7 +644,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                   </div>
                   <div>
                     <label htmlFor={idDe('message')} className={labelCls} style={{ color: '#222' }}>Algo más</label>
-                    <textarea id={idDe('message')} value={form.message} onChange={e => set('message', e.target.value.slice(0, 600))}
+                    <textarea data-campo="message" id={idDe('message')} value={form.message} onChange={e => set('message', e.target.value.slice(0, 600))}
                       rows={3} placeholder="Número de invitados, horario, estilo de música..."
                       className={`${inputCls} resize-none`} />
                   </div>
