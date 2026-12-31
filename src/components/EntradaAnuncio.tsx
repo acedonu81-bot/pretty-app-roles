@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { fotoOptimizada } from '@/lib/imagen';
 import { logEvent } from '@/lib/track';
+import { marcaPedir } from '@/lib/toqueTemprano';
 import { Ficha3dFoto } from '@/components/Ficha3d';
 import BotonSesion from '@/components/BotonSesion';
 import { ficha3dAnuncio, JONNY_ID, MARCOS_ID, ALVANY_ID } from '@/lib/ficha3d';
@@ -57,7 +58,7 @@ export default function EntradaAnuncio({ ciudad, djs, onElegir }: { ciudad: stri
       <p className="text-sm mt-1.5 mb-4" style={{ color: '#4b5563' }}>Toca una y pide DJ en {ciudad}. Es gratis.</p>
       <div className="grid grid-cols-2 gap-3 max-w-md">
         {OPCIONES.map(o => (
-          <button key={o.evento} type="button" className="h-20 rounded-2xl font-black text-base active:scale-95 transition-transform"
+          <button key={o.evento} type="button" {...marcaPedir(`ciudad:evento:${o.evento}`)} className="h-20 rounded-2xl font-black text-base active:scale-95 transition-transform"
             style={{ background: '#fff', border: '2px solid #D4AF37', color: '#111' }}
             onClick={() => { void logEvent('cta_click', location.pathname, `anuncio celebra=${o.evento}`); onElegir(o.evento); }}>
             {o.texto}

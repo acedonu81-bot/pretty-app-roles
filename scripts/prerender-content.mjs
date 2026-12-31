@@ -233,9 +233,10 @@ for (const catSlug of routedCitySlugs) {
     dynamicCount++;
   }
 }
-// Páginas de región entera (Andalucía, Galicia): no son una ciudad de CITIES.
+// Páginas de región entera (Andalucía, Galicia) y Torrejón: no son una ciudad de CITIES. Torrejón se
+// quedaba fuera y se publicaba vacía (31 dic 2026).
 for (const [slug, pag] of Object.entries(PAGINAS_REGION)) {
-  if (pag.regional) routes.push({ routePath: `/contratar-dj/${slug}`, file: 'CityLanding.tsx', routePattern: '/contratar-dj/:ciudad' });
+  if (pag.regional || !CITIES[slug]) routes.push({ routePath: `/contratar-dj/${slug}`, file: 'CityLanding.tsx', routePattern: '/contratar-dj/:ciudad' });
 }
 console.log(`  → ${dynamicCount} rutas ciudad/categoría dinámicas añadidas al prerender de contenido`);
 

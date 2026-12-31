@@ -3,6 +3,7 @@
 // Wikimedia Commons con licencia libre; el crédito tiene que verse siempre.
 import { ArrowRight, Camera, MapPin, Music, PartyPopper, Speaker, Truck, UtensilsCrossed, Users, Volume2, type LucideIcon } from 'lucide-react';
 import { logEvent } from '@/lib/track';
+import { marcaPedir } from '@/lib/toqueTemprano';
 import { enlacesRegion, type PaginaRegion } from '@/lib/paginasRegion';
 import { FOTOS_REGION, type Foto } from './fotosRegion';
 
@@ -172,7 +173,7 @@ export function PideTambien({ slug, onPedir }: { slug: string; onPedir: (servici
         <p className="text-sm sm:text-base mt-2 mb-5">Toca lo que te falta y di tu fecha. Es gratis, y si hay alguien que pueda ir, te contesta.</p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {TAMBIEN.map(({ s, t, I }) => (
-            <button key={s} type="button" onClick={() => { void logEvent('cta_click', window.location.pathname, `pide_tambien ${s}`); onPedir(s); }}
+            <button key={s} type="button" {...marcaPedir(`ciudad:servicio:${s}`)} onClick={() => { void logEvent('cta_click', window.location.pathname, `pide_tambien ${s}`); onPedir(s); }}
               className="an-tarjeta flex items-center gap-2 text-left p-3 sm:p-4 min-h-[56px] rounded-2xl bg-white font-black text-sm" style={{ color: '#111' }}>
               <I size={20} className="shrink-0" style={{ color: tema.etiqueta }} /> {t}
             </button>
