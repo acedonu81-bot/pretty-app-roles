@@ -4,7 +4,7 @@ import { ocultarContacto } from '../_shared/ocultarContacto.ts';
 import { comprobarEmail } from '../_shared/comprobarEmail.ts';
 import { leerEstilos, nivelEstilo, VARIADA } from '../_shared/musicaSolicitud.ts';
 import { coordenadas } from '../_shared/coordenadas.ts';
-import { claveLugar,elegirDestinatarios, esDeLaZona, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, visibleEnDirectorio } from '../_shared/repartoCercania.ts';
+import { claveLugar, DIAS_INACTIVO, elegirDestinatarios, esDeLaZona, esPremium, filtroOficios, oficioPedido, premiumSinPrioridad, visibleEnDirectorio } from '../_shared/repartoCercania.ts';
 import { firmarAcceso, firmarRespuesta } from '../_shared/accesoParticular.ts';
 import { cuentaParticular, datosCuenta } from '../_shared/cuentaParticular.ts';
 import { MAX_ACTIVOS, MAX_SIN_CONFIRMAR, MAX_SUPLENTES, VENTAJA_PREMIUM_MS, planReparto } from '../_shared/repartoEscalonado.ts';
@@ -366,6 +366,16 @@ async function ignoranUltimas(admin: any, ids: string[]): Promise<Set<string>> {
   return out;
 }
 
+// Los que llevan DIAS_INACTIVO sin entrar (31 dic 2026): los últimos en recibir. Si la consulta
+// falla no se marca a nadie y el reparto sale como siempre.
+// deno-lint-ignore no-explicit-any
+async function sinEntrar(admin: any, ids: string[]): Promise<Set<string>> {
+  if (!ids.length) return new Set();
+  const { data, error } = await admin.rpc('profesionales_sin_entrar', { p_users: ids, p_dias: DIAS_INACTIVO });
+  if (error) { console.warn('[particular-solicitud] sin_entrar', error); return new Set(); }
+  return new Set(((data ?? []) as { user_id: string }[]).map(r => r.user_id));
+}
+
 // DJs de Madrid en nivel base (1 dic 2026): ven la solicitud pero solo contestan con plan.
 // deno-lint-ignore no-explicit-any
 async function soloConPlan(admin: any, ids: string[]): Promise<Set<string>> {
@@ -453,8 +463,8 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
     const coords = await coordenadas(admin, [location, ...candidatos.flatMap(p => [p.city_ref, p.zone])]);
     const lugar = coords.get(claveLugar(location)) ?? null;
     const ids = candidatos.map(p => p.user_id);
-    const [ritmo, ignora, sinPlan] = await Promise.all([
-      ritmoDeRespuesta(admin, ids), ignoranUltimas(admin, ids), soloConPlan(admin, ids),
+    const [ritmo, ignora, sinPlan, inactivos] = await Promise.all([
+      ritmoDeRespuesta(admin, ids), ignoranUltimas(admin, ids), soloConPlan(admin, ids), sinEntrar(admin, ids),
     ]);
     const cands = candidatos.map(p => ({
       user_id: p.user_id,
@@ -464,6 +474,7 @@ async function repartir(admin: any, d: Datos, sinConfirmar = false): Promise<Res
       premium: esPremium(p.subscription_tier),
       ritmo: ritmo.get(p.user_id) ?? 0.5,
       ignora: ignora.has(p.user_id),
+      inactivo: inactivos.has(p.user_id),
       azar: Math.random(),
       // 15 dic 2026: los food trucks viajan mucho; no se les filtra por distancia (Daniel).
       // Siguen detrás de los de la zona: solo ocupan los huecos que queden.
