@@ -1,169 +1,69 @@
-import { Helmet } from 'react-helmet-async';
-import CtaProfesional from '@/components/CtaProfesional';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
+import { Building2, ChefHat } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import RelojDelHambre from '@/components/blog-guia/RelojDelHambre';
+import { foto } from '@/components/blog-guia/fotos';
+import { CAFE_EMPRESA } from '@/data/cateringEmpresa';
+import { MENU_EMPRESA } from '@/data/preciosDjFuentes';
 
-const FORMATOS = [
-  { formato: 'Coffee break', precio: '8€-18€/persona', cuando: 'Reuniones y formaciones de media jornada' },
-  { formato: 'Cóctel / Finger food', precio: '20€-45€/persona', cuando: 'Presentaciones de producto, inauguraciones' },
-  { formato: 'Almuerzo de trabajo (bufé)', precio: '25€-50€/persona', cuando: 'Teambuilding, jornadas de empresa de día' },
-  { formato: 'Cena de gala sentada', precio: '55€-120€/persona', cuando: 'Premios, celebraciones anuales, fin de año' },
-  { formato: 'Barra libre premium', precio: '20€-40€/persona/hora', cuando: 'Fiestas de empresa y eventos nocturnos' },
-  { formato: 'Food trucks / Street food', precio: '15€-35€/persona', cuando: 'Teambuilding outdoor, festivales corporativos' },
-];
-
-const FAQ = [
-  { q: '¿Con cuánta antelación debo contratar el catering para un evento de empresa?', a: 'Para eventos de hasta 50 personas, con 1-2 semanas es suficiente si usas Flash Booking. Para eventos de más de 100 personas, lo recomendable es 4-8 semanas. Los grandes eventos corporativos (más de 300 personas) requieren 3-6 meses de planificación.' },
-  { q: '¿El catering corporativo incluye personal de sala?', a: 'Depende del proveedor. Muchos servicios de catering incluyen camareros y personal de sala, mientras que otros solo proveen la comida y bebida. En XPEAK cada perfil especifica exactamente qué está incluido en el precio por persona. Siempre compruébalo antes de firmar.' },
-  { q: '¿Puedo pedir opciones vegetarianas o sin gluten para eventos de empresa?', a: 'Sí. Todos los proveedores de catering en XPEAK ofrecen menús adaptados a restricciones alimentarias: vegetariano, vegano, sin gluten, sin lactosa y alergias específicas. Especifícalo en tu solicitud indicando el porcentaje aproximado de asistentes con cada restricción.' },
-];
+/* Precios: solo cafés de empresa y menús de Navidad publicados. De cócteles y
+   barras libres no hay tarifa pública que citar, y se dice (31 dic 2026). */
+const path = '/blog/catering-para-eventos-de-empresa';
+const C = '#92400E';
 
 export default function BlogCateringEmpresas() {
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: 'Catering para eventos de empresa en España: tipos y precios 2027',
-    description: 'Guía completa de catering corporativo en España 2027: formatos, precios por persona y cómo elegir el servicio para tu evento de empresa.',
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-05-03',
-    dateModified: '2026-10-26',
-    url: 'https://xpeak.es/blog/catering-para-eventos-de-empresa',
-    mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/catering-para-eventos-de-empresa' },
-  };
-
-  const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Catering para eventos de empresa en España: tipos y precios 2027', item: 'https://xpeak.es/blog/catering-para-eventos-de-empresa' },
-  ],
-};
-
-const faqStructured = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-  };
-
-  const th = { padding: '10px 14px', textAlign: 'left' as const, fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase' as const, letterSpacing: '0.5px', color: '#B45309', borderBottom: '1px solid rgba(180,83,9,0.25)', background: 'rgba(180,83,9,0.04)' };
-  const td = { padding: '10px 14px', borderBottom: '1px solid rgba(0,0,0,0.05)', color: '#111', fontSize: '0.87rem', verticalAlign: 'top' as const };
-
   return (
-    <>
-      <Helmet>
-        <title>Catering eventos empresa: tipos y precios 2027 | XPEAK</title>
-        <meta name="description" content="Guía completa de catering corporativo en España 2027: coffee breaks, cócteles, cenas de gala y food trucks. Precios por persona y cuándo contratar." />
-        <meta name="keywords" content="catering eventos empresa España, catering corporativo Madrid, precio catering empresa, contratar catering evento empresa" />
-        <link rel="canonical" href="https://xpeak.es/blog/catering-para-eventos-de-empresa" />
-        <meta property="og:title" content="Catering para eventos de empresa: precios 2027" />
-        <meta property="og:description" content="Formatos, precios por persona y cómo elegir el catering para tu evento corporativo." />
-        <meta property="og:url" content="https://xpeak.es/blog/catering-para-eventos-de-empresa" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Catering para eventos de empresa: precios 2027" />
-        <meta name="twitter:description" content="Coffee breaks, cócteles, cenas de gala y food trucks. Precios por persona en España." />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#B45309' }}>XPEAK</a>
-          <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
-            style={{ background: 'linear-gradient(90deg,#B45309,#B8941E)', color: '#000' }}>
-            Unirse
-          </a>
-        </nav>
-        <a href="/blog" className="block px-4 sm:px-6 pb-2 max-w-5xl mx-auto text-xs" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-
-        <article className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-20 sm:pb-24">
-          <header className="mb-10">
-            <time className="text-[0.75rem] font-bold uppercase tracking-wider" style={{ color: '#3d3d4e' }}>3 may 2026</time>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight mt-2 mb-4 leading-tight">
-              Catering para eventos de empresa en España: tipos y precios 2027
-            </h1>
-            <p className="text-base leading-relaxed" style={{ color: '#222' }}>
-              El catering es uno de los elementos que más recuerdan los asistentes a un evento corporativo. Esta guía te ayuda a elegir el formato correcto y saber cuánto presupuestar.
-            </p>
-          </header>
-
-          <section className="mb-10">
-            <h2 className="text-lg font-black mb-4">Formatos y precios por persona</h2>
-            <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-              <table className="w-full" style={{ borderCollapse: 'collapse' }}>
-                <thead><tr><th style={th}>Formato</th><th style={th}>Precio/persona</th><th style={th}>Ideal para</th></tr></thead>
-                <tbody>
-                  {FORMATOS.map(r => (
-                    <tr key={r.formato}>
-                      <td style={{ ...td, fontWeight: 600 }}>{r.formato}</td>
-                      <td style={{ ...td, color: '#B45309', fontWeight: 700 }}>{r.precio}</td>
-                      <td style={td}>{r.cuando}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <section className="mb-10">
-            <h2 className="text-lg font-black mb-4">Cómo elegir el formato correcto</h2>
-            <div className="space-y-3">
-              {[
-                { titulo: 'Duración del evento', desc: 'Para eventos de menos de 2 horas, un coffee break o cóctel es suficiente. Eventos de medio día necesitan almuerzo completo. Jornadas de día completo requieren coffee break + almuerzo + merienda.' },
-                { titulo: 'Objetivo del evento', desc: 'Eventos de networking: formato cóctel favorece las conversaciones. Presentaciones formales: bufé de pie o almuerzo sentado. Celebraciones: cena de gala o barra libre.' },
-                { titulo: 'Presupuesto por persona', desc: 'Regla práctica: coffee break (10€), cóctel (30€), almuerzo (40€), cena de gala (80€). Multiplica por el número de asistentes y añade 15-20% para imprevistos.' },
-                { titulo: 'Restricciones del espacio', desc: 'Si el venue no tiene cocina propia, opta por catering en frío o food trucks. Si tienes cocina disponible, puedes negociar servicio más completo a menor coste.' },
-              ].map(item => (
-                <div key={item.titulo} className="p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                  <p className="text-sm font-bold mb-1" style={{ color: '#B45309' }}>{item.titulo}</p>
-                  <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="mb-10">
-            <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-            <div className="space-y-4">
-              {FAQ.map(f => (
-                <div key={f.q} className="p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                  <p className="text-sm font-bold mb-2">{f.q}</p>
-                  <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.a}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(180,83,9,0.05)', border: '1px solid rgba(180,83,9,0.15)' }}>
-            <p className="text-sm font-black mb-1">Compara proveedores de catering en España</p>
-            <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Perfiles verificados, tarifas públicas y contratos digitales.</p>
-            <a href="/contratar-catering" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black transition-all hover:scale-105"
-              style={{ background: 'linear-gradient(90deg,#B45309,#B8941E)', color: '#000' }}>
-              Ver catering →
-            </a>
-          </div>
-          <DJResourcesAffiliate role="catering" />
-          <BlogAuthor />
-          <BlogShare />
-        </article>
-          <BlogEmailCapture variant="presupuestos" intent="contratar-staff" articlePath="/blog/catering-para-eventos-de-empresa" />
-      <BlogRelatedPosts currentSlug='/blog/catering-para-eventos-de-empresa' tag='Catering' />
-        <CtaProfesional slug="catering" origen="blog" />
-        <FooterPublic />
-      <BlogScrollCTA role="general" storageKey="xpeak_scrollcta_catering_empresas" articlePath="/blog/catering-para-eventos-de-empresa" />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Catering para eventos de empresa en España: tipos y precios 2027" h1="Catering para eventos de empresa en España: tipos y precios 2027"
+      metaDesc="Qué catering pedir para un evento de empresa según la hora: café, comida, cóctel o cena. Precios publicados por persona y qué tiene que venir en el presupuesto."
+      entradilla="De la presentación no se va a acordar nadie. De que a las dos y media no había comida, todos."
+      publicada="2026-05-03" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }}
+      migas={[{ nombre: 'Catering', href: '/contratar-catering' }, { nombre: 'Eventos de empresa' }]}
+      foto={foto('cateringemp-1', 'Una mano coge un bocado de una mesa blanca llena de bandejas de canapés', '35% 50%')} color={C}
+      pieza={<RelojDelHambre articulo={path} />}
+      indice={[{ id: 'pieza', label: 'El reloj del hambre' }, { id: 'precios', label: 'Cuánto cuesta' }, { id: 'formatos', label: 'Qué formato pedir' }]}
+      pregunta="¿Lo encargas o lo sirves?"
+      caminos={[
+        { id: 'encargo', titulo: 'Lo encargo', Icon: Building2, color: C, indice: [{ id: 'presupuesto', label: 'Leer el presupuesto' }], contenido: <>
+          <H2 id="presupuesto">Leer el presupuesto</H2>
+          <P>Te llegan tres y parece que uno es mucho más barato. Mira esto antes de alegrarte:</P>
+          <Lista color={C} filas={[
+            { que: 'El IVA', como: 'Dentro o fuera. En comida es un 10 %, y en cien personas se nota.' },
+            { que: 'Los camareros', como: 'Cuántos y cuántas horas. Si pone «servicio de entrega», lo recoges tú.' },
+            { que: 'La vajilla', como: 'Loza o cartón. Y quién se lleva la basura, que en una oficina no cabe en el ascensor.' },
+            { que: 'El mínimo', como: 'Muchos no salen por menos de treinta o cincuenta. Si sois veinte, pregúntalo antes de hablar del menú.' },
+            { que: 'Las bajas', como: 'Hasta qué día puedes quitar gente sin pagarla. Siempre falta un diez por ciento, sobre todo si llueve.' },
+          ]} />
+          <Invitacion color={C} titulo="Manda la hora y cuántos sois" texto="Con eso ya te pueden decir qué harían y cuánto cuesta." boton="Ver caterings" href="/contratar-catering" />
+        </> },
+        { id: 'sirvo', titulo: 'Tengo un catering', Icon: ChefHat, color: '#0F766E', indice: [{ id: 'empresa', label: 'Cómo compra una empresa' }], contenido: <>
+          <H2 id="empresa">Cómo compra una empresa</H2>
+          <P>Quien te escribe casi nunca es quien paga. Tiene que enseñárselo a alguien, así que mándale un PDF de una página que se entienda sin ti: qué comen, cuánto por persona, qué incluye y hasta cuándo vale el precio.</P>
+          <P>Si le contestas en el día, con el IVA aparte y sin «consúltanos», ya vas por delante de la mitad. Y al terminar pregunta cuándo es el siguiente: las empresas repiten fecha todos los años.</P>
+          <Invitacion color="#0F766E" titulo="Que te encuentren las empresas de tu zona" boton="Crear mi perfil" href="/auth?mode=register" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta el catering para un evento de empresa?', a: `Una pausa de café en un hotel cuesta ${CAFE_EMPRESA.rango} por persona, según las tarifas de 2026 de Only You y Silken. Un menú de empresa sentado, ${MENU_EMPRESA.madrid} en Madrid y ${MENU_EMPRESA.barcelona} en Barcelona en la Navidad de 2026. Para un cóctel no hay tarifas públicas que sirvan para comparar: pide dos presupuestos con la misma hora y el mismo número de personas.` },
+        { q: '¿Con cuánta antelación debo contratar el catering?', a: 'Para menos de cincuenta personas, un par de semanas. Para más de cien, de uno a dos meses. Y para un viernes de diciembre, desde septiembre.' },
+        { q: '¿El catering incluye camareros?', a: 'A veces. Hay quien lleva la comida, la monta y se va, y quien se queda a servir y recoger. Que ponga cuántas personas y cuántas horas.' },
+        { q: '¿Cómo pido opciones vegetarianas o sin gluten?', a: 'Con nombres, no con porcentajes. Pregunta en la inscripción y pasa la lista. Lo de sin gluten tiene que venir separado y marcado, no «esto creo que no lleva».' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/como-organizar-fiesta-de-empresa">cómo organizar la fiesta de empresa</A> o con <A href="/blog/cuanto-cuesta-un-food-truck-para-evento">lo que cuesta un food truck</A>.</>} tag="Catering"
+    >
+      <P>Antes de pedir precio, mira el reloj. El catering de empresa se decide <S>por la hora a la que empieza y acaba</S>, y no por si os gustan más las croquetas o el sushi.</P>
+      <H2 id="precios">Cuánto cuesta</H2>
+      <Cifra n={CAFE_EMPRESA.rango} color={C}>por persona cuesta una pausa de café en un hotel, con las tarifas de 2026 de <A href={CAFE_EMPRESA.urls.silken}>Silken</A> y <A href={CAFE_EMPRESA.urls.only}>Only You</A>.</Cifra>
+      <P>Fuera de los hoteles hay de todo: la <A href={CAFE_EMPRESA.urls.upf}>Universitat Pompeu Fabra</A> tiene pausas desde {CAFE_EMPRESA.desde} más IVA. Un menú sentado en un restaurante va de {MENU_EMPRESA.madrid} en <A href={MENU_EMPRESA.urlMadrid}>Madrid</A> y de {MENU_EMPRESA.barcelona} en <A href={MENU_EMPRESA.urlBarcelona}>Barcelona</A>, con precios de la Navidad de 2026.</P>
+      <P>De cócteles y barras libres no te damos cifra. Nadie publica una que sirva para comparar, y las que circulan por ahí no dicen de dónde salen.</P>
+      <FotoGrande foto={foto('cateringemp-2', 'Una bandeja blanca con un canapé de jamón y pepinillo y otro de gamba', '50% 60%')} pie="Calcula entre ocho y doce de estos por persona si el cóctel hace de cena." />
+      <H2 id="formatos">Qué formato pedir</H2>
+      <Lista color={C} filas={[
+        { que: 'Café', como: 'Para reuniones de media jornada. Que haya algo salado, que a las once ya nadie quiere otro cruasán.' },
+        { que: 'Comida de pie', como: 'Si solo tenéis una hora. Se habla más que sentados y se tarda la mitad.' },
+        { que: 'Cóctel', como: 'De siete a nueve. Pasadas las nueve es una cena, y la gente lo sabe.' },
+        { que: 'Cena sentada', como: 'Premios y aniversarios. Es lo más caro y lo más largo. Discursos entre plato y plato, no antes del primero.' },
+        { que: 'Food truck', como: 'Al aire libre y con ganas de mancharse. Con más de cien personas, dos camiones.' },
+      ]} />
+    </GuiaRevista>
   );
 }

@@ -1,124 +1,76 @@
-import { Helmet } from 'react-helmet-async';
-import CtaProfesional from '@/components/CtaProfesional';
-import { Camera, Headphones, UtensilsCrossed, Wine } from 'lucide-react';
+import { Headphones, House } from 'lucide-react';
 import PreciosDj from '@/components/PreciosDj';
-import { rangoDiscoMovil, soloDjTexto, STAFF } from '@/data/preciosDjFuentes';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import HastaDondeLlega from '@/components/blog-guia/HastaDondeLlega';
+import { foto } from '@/components/blog-guia/fotos';
+import { STAFF, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
 import { rangoHoras } from '@/data/tarifasDj';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Cómo organizar una fiesta privada en una villa de Ibiza: permisos, ruido y proveedores",
-  "description": "Cómo organizar una fiesta en una villa de Ibiza: qué preguntar al dueño y al ayuntamiento por el ruido, a quién contratar y cuánto cuesta la música.",
-  "author": { "@type": "Person", "name": "Daniel" },
-  "publisher": { "@type": "Organization", "name": "XPEAK", "url": "https://xpeak.es" },
-  "datePublished": "2026-06-10",
-  "dateModified": "2026-12-27",
-  "url": "https://xpeak.es/blog/fiesta-privada-villa-ibiza"
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Cuál es la normativa de ruido para una fiesta privada en villa en Ibiza?', acceptedAnswer: { '@type': 'Answer', text: 'La pone cada ayuntamiento, y en Ibiza se vigila. Por la noche es mucho más estricta que por el día. Pregunta en el ayuntamiento de la villa qué límite hay y hasta qué hora, y al dueño si permite fiestas. Si va a durar, mete la música dentro.' } },
-    { '@type': 'Question', name: '¿Cuánto cuesta organizar una fiesta en una villa de Ibiza?', acceptedAnswer: { '@type': 'Answer', text: `Depende de la villa, la comida y la fecha. ${soloDjTexto(4)}. El personal de sala cobra ${STAFF.rango} la hora, según los ${STAFF.n} que publican tarifa en XPEAK. En julio y agosto pide precio con tiempo, porque la isla está llena.` } },
-    { '@type': 'Question', name: '¿Qué proveedores necesito para una fiesta en villa?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ, alguien que sirva, comida o una barra de cócteles y, si quieres recuerdo, un fotógrafo. Pregunta a todos si el desplazamiento por la isla va incluido.' } },
-  ],
-};
+const path = '/blog/fiesta-privada-villa-ibiza';
+const C = '#155E75';
+const DIPEF = 'https://lavozdeibiza.com/sociedad/cuanto-cobra-un-dj-por-pinchar-en-ibiza-las-cifras-reales-que-sorprenden-a-muchos/';
 
 export default function BlogFiestaVillaIbiza() {
   return (
-    <>
-      <Helmet>
-        <title>Fiesta Privada en Villa de Ibiza: Permisos, DJ y Proveedores 2027 | XPEAK</title>
-        <meta name="description" content="Cómo organizar una fiesta en una villa de Ibiza: qué preguntar al dueño y al ayuntamiento por el ruido, a quién contratar y cuánto cuesta la música." />
-        <link rel="canonical" href="https://xpeak.es/blog/fiesta-privada-villa-ibiza" />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-      </Helmet>
-      <div style={{ background: '#ffffff', color: '#111', minHeight: '100vh' }}>
-        <div className="max-w-5xl mx-auto px-4 py-12">
-          <a href="/blog" style={{ color: '#8B6A00', fontSize: '0.8rem', fontWeight: 700 }}>← Blog XPEAK</a>
-          <article className="mt-6">
-            <span style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.2)', borderRadius: 6, padding: '3px 10px', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1 }}>Ibiza · Fiestas Privadas</span>
-            <h1 className="text-3xl font-black mt-4 mb-4 leading-tight">Cómo organizar una fiesta privada en una villa de Ibiza: permisos, ruido y proveedores</h1>
-            <p style={{ color: '#444', fontSize: '0.85rem' }}>Por Daniel · XPEAK · 27 diciembre 2026</p>
-
-            <p className="mt-6 mb-4" style={{ color: '#222', lineHeight: 1.8 }}>
-              Lo que más fiestas estropea en una villa no es la música: es el ruido, los vecinos y no haber preguntado al dueño. Empieza por ahí.
-            </p>
-
-            <h2 className="text-xl font-black mt-8 mb-3">Normativa de ruido en Ibiza para fiestas privadas</h2>
-            <p style={{ color: '#222', lineHeight: 1.8, marginBottom: '1rem' }}>
-              La norma la pone cada ayuntamiento, y no todas las villas permiten fiestas. Antes de pagar nada, haz tres cosas:
-            </p>
-            <ul style={{ color: '#222', lineHeight: 1.8, paddingLeft: '1.2rem', marginBottom: '1.5rem', listStyle: 'disc' }}>
-              <li><strong style={{ color: '#111' }}>Pregunta al dueño</strong> si se puede hacer una fiesta y que te lo ponga por escrito.</li>
-              <li><strong style={{ color: '#111' }}>Llama al ayuntamiento</strong> de la villa: qué límite de ruido hay y hasta qué hora se puede poner música fuera.</li>
-              <li><strong style={{ color: '#111' }}>Piensa en la noche.</strong> De madrugada, la música dentro y con las puertas cerradas.</li>
-            </ul>
-
-            <h2 className="text-xl font-black mt-8 mb-3">Proveedores que necesitas para tu fiesta en villa</h2>
-            {[
-              { icon: Headphones, title: 'DJ villa Ibiza', desc: 'Que haya pinchado en fiestas privadas, no solo en discotecas. En una villa hay menos gente y se nota más si no conecta.', link: '/contratar-dj/ibiza' },
-              { icon: UtensilsCrossed, title: 'Camareros Ibiza', desc: 'Si sois más de una mesa, contrata a alguien que sirva y recoja. Si no, te pasas la fiesta en la cocina.', link: '/contratar-camareros/ibiza' },
-              { icon: Wine, title: 'Catering villa Ibiza', desc: 'Picoteo, cena o barra de cócteles. Pregunta si traen su cocina, su vajilla y su hielo.', link: '/contratar-catering/ibiza' },
-              { icon: Camera, title: 'Fotógrafo / videógrafo', desc: 'Dile antes si alguien no quiere salir en las fotos y dónde se pueden publicar.', link: '/contratar-fotografo/ibiza' },
-            ].map(p => (
-              <div key={p.title} className="flex gap-3 mb-4 p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
-                <p.icon size={20} style={{ color: '#8B6A00', flexShrink: 0, marginTop: 3 }} />
-                <div>
-                  <p className="font-black"><a href={p.link} style={{ color: '#8B6A00' }}>{p.title}</a></p>
-                  <p style={{ color: '#333', fontSize: '0.88rem', lineHeight: 1.7, marginTop: 4 }}>{p.desc}</p>
-                </div>
-              </div>
-            ))}
-
-            <h2 className="text-xl font-black mt-8 mb-3">Cuánto cuesta la música y el servicio</h2>
-            <PreciosDj
-              filas={[
-                { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
-                { que: 'Solo el DJ, 6 horas', precio: rangoHoras(6) },
-                { que: 'Disco móvil, el DJ con su equipo, 6 horas', precio: rangoDiscoMovil(6) },
-                { que: 'Camarero o personal de sala, por hora', precio: STAFF.rango },
-              ]}
-              fuentes={['xpeak', 'disco', 'staff', 'ibiza']}
-            />
-            <p className="mt-4" style={{ color: '#222', lineHeight: 1.8 }}>Son tarifas de toda España. En Ibiza, un DJ local cobra rara vez más de 300 € por sesión en una sala, según la asociación DIPEF, pero en verano y en una fiesta privada pide siempre el precio cerrado, con el viaje incluido.</p>
-
-            <section className="mt-8">
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <div className="mt-8 p-5 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.06)', border: '1px solid rgba(212,175,55,0.2)' }}>
-              <p className="font-black text-lg mb-2">Contrata DJ, camareros y catering para tu villa en Ibiza</p>
-              <p style={{ color: '#444', fontSize: '0.9rem', marginBottom: '1rem' }}>Mira perfiles y escríbeles con tu fecha, también si es para pronto.</p>
-              <a href="/contratar-dj/ibiza" className="inline-block px-6 py-3 rounded-xl font-black text-sm transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs en Ibiza →</a>
-            </div>
-
-            <BlogAuthor />
-            <BlogShare />
-          </article>
-        </div>
-        <div className="max-w-5xl mx-auto px-4"><BlogRelatedPosts currentSlug='/blog/fiesta-privada-villa-ibiza' tag='DJ' /></div>
-        <CtaProfesional slug="dj" origen="blog" />
-        <FooterPublic />
-        <BlogScrollCTA role="empresario" storageKey="xpeak_scrollcta_villa_ibiza" articlePath="/blog/fiesta-privada-villa-ibiza" />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Fiesta privada en una villa de Ibiza: ruido, permisos y proveedores 2027" h1="Cómo organizar una fiesta privada en una villa de Ibiza: permisos, ruido y proveedores"
+      metaDesc="Cómo organizar una fiesta en una villa de Ibiza: qué preguntar al dueño y al ayuntamiento por el ruido, a quién contratar y cuánto cuesta la música."
+      entradilla="La villa está en mitad del campo y no se ve a nadie. Eso no quiere decir que nadie te oiga."
+      publicada="2026-06-10" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }}
+      migas={[{ nombre: 'DJ en Ibiza', href: '/contratar-dj/ibiza' }, { nombre: 'Fiesta en una villa' }]}
+      foto={foto('villa-1', 'Atardecer sobre la bahía de Cala Vedella, en Ibiza', '50% 55%')} color={C}
+      pieza={<HastaDondeLlega articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Hasta dónde llega tu música' }, { id: 'ruido', label: 'El ruido y los permisos' }, { id: 'quien', label: 'A quién contratar' }, { id: 'cuesta', label: 'Cuánto cuesta' }]}
+      pregunta="¿La fiesta es tuya o pinchas tú?"
+      caminos={[
+        { id: 'mia', titulo: 'La fiesta es mía', Icon: House, color: C, indice: [{ id: 'dia', label: 'Hazla de día' }], contenido: <>
+          <H2 id="dia">Hazla de día</H2>
+          <P>De cinco a once. Tienes luz, piscina y el atardecer, que en Ibiza es medio espectáculo. A las once bajas la música, cenáis y el que quiera más se va a una discoteca, que para eso estáis donde estáis.</P>
+          <P>Contrata un coche para bajar. Los caminos del norte no tienen luz, y los taxis en agosto no vienen.</P>
+          <Invitacion color={C} titulo="Pregunta a DJs de la isla" texto="Di el día, la zona y si la villa tiene altavoces." boton="Ver DJs en Ibiza" href="/contratar-dj/ibiza" />
+        </> },
+        { id: 'pincho', titulo: 'Pincho yo', Icon: Headphones, color: '#5B21B6', indice: [{ id: 'villa', label: 'Antes de decir que sí' }], contenido: <>
+          <H2 id="villa">Antes de decir que sí</H2>
+          <Lista color="#5B21B6" filas={[
+            { que: '¿Lo sabe el dueño?', como: 'Pide verlo escrito. Si viene la policía, tú eres el que está al lado del altavoz.' },
+            { que: '¿Cómo se llega?', como: 'Pide la ubicación, no la dirección. Y pregunta si sube una furgoneta.' },
+            { que: '¿Hasta qué hora?', como: 'Con hora de bajar y hora de parar. Que no te toque a ti ser el malo.' },
+          ]} />
+          <Invitacion color="#5B21B6" titulo="Que te encuentren para fiestas privadas" boton="Crear mi perfil" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuál es la normativa de ruido para una fiesta privada en villa en Ibiza?', a: 'La pone cada ayuntamiento, y en la isla hay cinco. Por la noche es mucho más estricta que por el día. Pregunta en el de tu villa qué límite hay y hasta qué hora, y al dueño si permite fiestas. Si va a durar, mete la música dentro.' },
+        { q: '¿Cuánto cuesta organizar una fiesta en una villa de Ibiza?', a: `Depende de la villa, la comida y la fecha. ${soloDjTexto(4)}. El personal de sala cobra ${STAFF.rango} la hora, según los ${STAFF.n} que publican tarifa en XPEAK. Son tarifas de toda España: en julio y agosto pide precio cerrado, con el viaje incluido.` },
+        { q: '¿Qué proveedores necesito para una fiesta en villa?', a: 'Un DJ, alguien que sirva y comida o una barra. Si quieres recuerdo, un fotógrafo. Pregunta a todos si moverse por la isla va incluido.' },
+        { q: '¿Puedo hacer una fiesta en una villa de alquiler?', a: 'Solo si el dueño te lo deja, y que te lo ponga por escrito. Muchos contratos de vacaciones lo prohíben y se quedan la fianza. Pregunta por el número de personas: a veces puedes invitar a diez y no a cuarenta.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/dj-bodas-ibiza">DJ para bodas en Ibiza</A> o con <A href="/blog/precio-catering-ibiza">cuánto cuesta un catering en la isla</A>.</>} tag="DJ"
+    >
+      <P>En una villa todo es fácil menos una cosa. <S>El ruido decide a qué hora se acaba tu fiesta</S>, y lo decide alguien que no está invitado.</P>
+      <H2 id="ruido">El ruido y los permisos</H2>
+      <Lista color={C} filas={[
+        { que: 'Al dueño', como: '¿Se pueden hacer fiestas? ¿Cuántos podemos ser? ¿Ha habido quejas? Todo por escrito, antes de pagar la señal.' },
+        { que: 'Al ayuntamiento', como: 'Qué límite de ruido hay en esa zona y hasta qué hora. Ibiza, Sant Antoni, Sant Josep, Santa Eulària y Sant Joan: cada uno tiene el suyo.' },
+        { que: 'Al vecino', como: 'Ve la víspera con una botella y tu teléfono. Si algo le molesta, te llamará a ti primero.' },
+        { que: 'Al DJ', como: 'Que ponga los altavoces mirando a la casa y no al valle. No cuesta nada y se nota muchísimo.' },
+      ]} />
+      <FotoGrande foto={foto('villa-2', 'El sol se pone en el mar visto desde un barco frente a la costa de Ibiza', '50% 55%')} pie="En junio se pone pasadas las nueve. Baja la música un rato, que esto no lo ha elegido el DJ." />
+      <H2 id="quien">A quién contratar</H2>
+      <Lista color={C} filas={[
+        { que: 'DJ', como: <>Que haya pinchado en casas, no solo en discotecas. Con treinta personas se nota enseguida si no conecta. <A href="/contratar-dj/ibiza">DJs en Ibiza</A>.</> },
+        { que: 'Camareros', como: <>Si sois más de una mesa. Si no, te pasas la fiesta en la cocina. <A href="/contratar-camareros/ibiza">Camareros en Ibiza</A>.</> },
+        { que: 'Comida', como: <>Pregunta si traen cocina, vajilla y hielo. Sobre todo hielo. <A href="/contratar-catering/ibiza">Catering en Ibiza</A>.</> },
+        { que: 'Fotos', como: <>Dile antes quién no quiere salir. <A href="/contratar-fotografo/ibiza">Fotógrafos en Ibiza</A>.</> },
+      ]} />
+      <H2 id="cuesta">Cuánto cuesta</H2>
+      <Cifra n={rangoHoras(4)} color={C}>cuesta solo el DJ durante 4 horas, con las tarifas que publican los DJs de XPEAK en toda España.</Cifra>
+      <div className="mb-8"><PreciosDj filas={[
+        { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
+        { que: 'El DJ con su equipo, 4 horas', precio: rangoDiscoMovil(4) },
+        { que: 'Camarero o personal de sala, por hora', precio: STAFF.rango },
+      ]} fuentes={['xpeak', 'disco', 'staff']} /></div>
+      <P>¿Y en Ibiza es más caro? No siempre. Un DJ local cobra rara vez más de 300 € por sesión en una sala, según la asociación DIPEF, <A href={DIPEF}>en La Voz de Ibiza</A>. Una fiesta privada en agosto es otra cosa: pide el precio cerrado y con el viaje dentro.</P>
+    </GuiaRevista>
   );
 }

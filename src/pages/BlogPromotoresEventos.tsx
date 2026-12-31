@@ -1,171 +1,65 @@
-import { Helmet } from 'react-helmet-async';
+import { Building2, Megaphone } from 'lucide-react';
 import SueldosConvenio from '@/components/SueldosConvenio';
-import { calleConvenio, rrppConvenio } from '@/data/convenioDiscoteca';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
+import GuiaRevista, { A, Cifra, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import DeParteDeQuien from '@/components/blog-guia/DeParteDeQuien';
+import { foto } from '@/components/blog-guia/fotos';
+import { CONVENIO, URL_CONVENIO, calleConvenio, rrppConvenio } from '@/data/convenioDiscoteca';
 
-const PERFILES = [
-  { perfil: 'Promotor de calle', kpi: 'Personas captadas, flyers distribuidos' },
-  { perfil: 'RRPP con lista propia', kpi: 'Reservas, taquilla atribuida, lista VIP' },
-  { perfil: 'Promotor digital', kpi: 'Seguidores, alcance, ventas de entradas online' },
-  { perfil: 'Brand ambassador', kpi: 'Interacciones, contenido generado, leads' },
-  { perfil: 'Promotor de festival', kpi: 'Entradas vendidas, campings, acreditaciones' },
-];
-
-const FAQ = [
-  { q: '¿Cuánto cobra un promotor de discoteca en España?', a: `${rrppConvenio}. ${calleConvenio}. Si va a comisión, el precio lo pacta con la sala: no hay cifras oficiales.` },
-  { q: '¿Qué diferencia hay entre un promotor y un relaciones públicas?', a: 'El promotor trabaja principalmente en captación: flyers, redes sociales, grupos de WhatsApp y presencia en calle. El RRPP gestiona relaciones: listas de invitados, reservas de mesa VIP, comunicación con clientes premium y fidelización. Hay quien hace las dos cosas.' },
-  { q: '¿Cómo mido el rendimiento de un promotor contratado?', a: 'Decidid antes de la primera noche qué se va a contar: gente que entra por su lista, reservas cerradas o entradas vendidas con su código. Apuntadlo cada noche y revisadlo juntos. Si añades un incentivo, escribe a partir de qué número se cobra.' },
-];
+const path = '/blog/promotores-de-eventos-que-hacen';
+const C = '#065F46';
 
 export default function BlogPromotoresEventos() {
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: 'Promotores de eventos: qué hacen y cuánto cobran en España (2027)',
-    description: 'Qué hace un promotor de eventos, tipos que hay, cuánto cobra en una discoteca según el convenio de 2026 y qué dejar por escrito al contratarlo.',
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-05-03',
-    dateModified: '2026-12-27',
-    url: 'https://xpeak.es/blog/promotores-de-eventos-que-hacen',
-    mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://xpeak.es/blog/promotores-de-eventos-que-hacen' },
-  };
-
-  const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Promotores de eventos: qué hacen y cuánto cobran en España (2027)', item: 'https://xpeak.es/blog/promotores-de-eventos-que-hacen' },
-  ],
-};
-
-const faqStructured = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-  };
-
-  const th = { padding: '10px 14px', textAlign: 'left' as const, fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase' as const, letterSpacing: '0.5px', color: '#059669', borderBottom: '1px solid rgba(5,150,105,0.25)', background: 'rgba(5,150,105,0.04)' };
-  const td = { padding: '10px 14px', borderBottom: '1px solid rgba(0,0,0,0.05)', color: '#111', fontSize: '0.87rem', verticalAlign: 'top' as const };
-
   return (
-    <>
-      <Helmet>
-        <title>Promotores de eventos: funciones y precio 2027 | XPEAK</title>
-        <meta name="description" content="Qué hace un promotor de eventos, tipos que hay, cuánto cobra en una discoteca según el convenio de 2026 y qué dejar por escrito al contratarlo." />
-        <meta name="keywords" content="promotor eventos España, cuánto cobra promotor discoteca, contratar promotor sala, RRPP eventos nocturnos España" />
-        <link rel="canonical" href="https://xpeak.es/blog/promotores-de-eventos-que-hacen" />
-        <meta property="og:title" content="Promotores de eventos: funciones y tarifas 2027" />
-        <meta property="og:description" content="Qué hace un promotor de eventos, tipos que hay, cuánto cobra en una discoteca según el convenio de 2026 y qué dejar por escrito al contratarlo." />
-        <meta property="og:url" content="https://xpeak.es/blog/promotores-de-eventos-que-hacen" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Promotores de eventos: funciones y tarifas 2027" />
-        <meta name="twitter:description" content="Qué hace un promotor de eventos, tipos que hay, cuánto cobra en una discoteca según el convenio de 2026 y qué dejar por escrito al contratarlo." />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#059669' }}>XPEAK</a>
-          <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
-            style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>
-            Unirse
-          </a>
-        </nav>
-        <a href="/blog" className="block px-4 sm:px-6 pb-2 max-w-5xl mx-auto text-xs" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-
-        <article className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-20 sm:pb-24">
-          <header className="mb-10">
-            <time className="text-[0.75rem] font-bold uppercase tracking-wider" style={{ color: '#3d3d4e' }}>27 diciembre 2026</time>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight mt-2 mb-4 leading-tight">
-              Promotores de eventos: qué hacen y cuánto cobran en España (2027)
-            </h1>
-            <p className="text-base leading-relaxed" style={{ color: '#222' }}>
-              Un buen promotor puede marcar la diferencia entre una noche vacía y un sold out. Esta guía explica los tipos de promotores, sus funciones reales y cómo fijar las métricas correctas en el contrato.
-            </p>
-          </header>
-
-          <section className="mb-10">
-            <h2 className="text-lg font-black mb-4">Tipos de promotores y qué medir en cada uno</h2>
-            <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-              <table className="w-full" style={{ borderCollapse: 'collapse' }}>
-                <thead><tr><th style={th}>Perfil</th><th style={th}>Qué medir</th></tr></thead>
-                <tbody>
-                  {PERFILES.map(r => (
-                    <tr key={r.perfil}>
-                      <td style={{ ...td, fontWeight: 600 }}>{r.perfil}</td>
-                      <td style={td}>{r.kpi}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <section className="mb-10">
-            <h2 className="text-lg font-black mb-4">Cuánto cobra un promotor de discoteca</h2>
-            <SueldosConvenio puestos={['rrpp', 'animadorSala', 'calle']} />
-            <p className="text-sm leading-relaxed mt-4" style={{ color: '#222' }}>Para promotores digitales, de festival o de marca no hemos encontrado ninguna tabla oficial, así que no te damos cifra. Pide presupuesto a dos o tres con el mismo encargo y compara.</p>
-          </section>
-
-          <section className="mb-10">
-            <h2 className="text-lg font-black mb-4">Cómo estructurar el contrato con un promotor</h2>
-            <div className="space-y-3">
-              {[
-                { punto: 'Define el mínimo garantizado', desc: 'Fija el número mínimo de asistentes o reservas que el promotor debe cumplir. Decid también qué pasa si no se llega.' },
-                { punto: 'Añade incentivos por objetivos', desc: 'Un fijo más una parte por resultados os conviene a los dos: el promotor tiene la noche asegurada y gana más si llena. Escribe desde qué número empieza a contar.' },
-                { punto: 'Especifica el territorio', desc: 'Define si el promotor trabaja exclusivamente para tu sala o puede trabajar también con la competencia. La exclusividad de zona tiene un coste adicional.' },
-                { punto: 'Sistema de seguimiento', desc: 'Acordad cómo se mide la atribución: código de descuento propio, nombre en lista, QR personalizado o seguimiento por reservas. Sin seguimiento, no hay forma de medir.' },
-              ].map(item => (
-                <div key={item.punto} className="p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                  <p className="text-sm font-bold mb-1" style={{ color: '#059669' }}>{item.punto}</p>
-                  <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="mb-10">
-            <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-            <div className="space-y-4">
-              {FAQ.map(f => (
-                <div key={f.q} className="p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                  <p className="text-sm font-bold mb-2">{f.q}</p>
-                  <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.a}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.05)', border: '1px solid rgba(5,150,105,0.15)' }}>
-            <p className="text-sm font-black mb-1">Encuentra promotores para tu sala</p>
-            <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Mira perfiles y escríbeles, también si te hace falta alguien para esta semana.</p>
-            <a href="/contratar-promotores" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-black transition-all hover:scale-105"
-              style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>
-              Ver promotores →
-            </a>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </article>
-          <BlogEmailCapture variant="guia" intent="ser-profesional" articlePath="/blog/promotores-de-eventos-que-hacen" />
-      <BlogRelatedPosts currentSlug='/blog/promotores-de-eventos-que-hacen' tag='Staff' />
-        <FooterPublic />
-      <BlogScrollCTA role="staff_pro" storageKey="xpeak_scrollcta_promotores_eventos_v2" articlePath="/blog/promotores-de-eventos-que-hacen" />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Promotores de eventos: qué hacen y cuánto cobran en España (2027)" h1="Promotores de eventos: qué hacen y cuánto cobran en España (2027)"
+      metaDesc="Qué hace un promotor de eventos, qué tipos hay, cuánto cobra en una discoteca según el convenio de 2026 y cómo contar de verdad a quién ha traído cada uno."
+      entradilla="Todos dicen que la sala estaba llena gracias a ellos. Si sumas lo que cuenta cada uno, no cabría la gente."
+      publicada="2026-05-03" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }}
+      migas={[{ nombre: 'Promotores', href: '/contratar-promotores' }, { nombre: 'Qué hacen' }]}
+      foto={foto('promotores-1', 'Fachada de una discoteca de pueblo con «Disco» pintado en grandes letras azules', '30% 50%')} color={C}
+      pieza={<DeParteDeQuien articulo={path} />}
+      indice={[{ id: 'pieza', label: '¿De parte de quién?' }, { id: 'tipos', label: 'Qué hace cada uno' }, { id: 'cobra', label: 'Cuánto cobran' }]}
+      pregunta="¿Buscas promotor o lo eres?"
+      caminos={[
+        { id: 'busco', titulo: 'Busco promotor', Icon: Building2, color: C, indice: [{ id: 'escrito', label: 'Qué dejar por escrito' }], contenido: <>
+          <H2 id="escrito">Qué dejar por escrito</H2>
+          <Lista color={C} filas={[
+            { que: 'Qué se cuenta', como: 'Gente que entra con su lista, entradas con su código o mesas reservadas. Una cosa. Con tres, cada noche es una discusión.' },
+            { que: 'Quién cuenta', como: 'Alguien de la sala, en la puerta, con un contador. No el promotor, y tampoco el portero, que bastante tiene.' },
+            { que: 'Hasta qué hora', como: 'El que entra a las cuatro por su cuenta no lo ha traído nadie. Ponedle hora a la lista.' },
+            { que: 'Qué cobra si llueve', como: 'Un fijo pequeño o nada. Pero que lo sepa el lunes, y no el sábado a las seis de la mañana.' },
+            { que: 'La lista, de quién es', como: 'Los teléfonos de la gente llevan permiso. Si se los queda el promotor, cuando se vaya se va la sala con él.' },
+          ]} />
+          <Invitacion color={C} titulo="Pregunta a los de tu ciudad" texto="Di qué noches abres y a quién quieres llenar la sala." boton="Ver promotores" href="/contratar-promotores" />
+        </> },
+        { id: 'soy', titulo: 'Soy promotor', Icon: Megaphone, color: '#9D174D', indice: [{ id: 'demuestra', label: 'Demuestra que eran tuyos' }], contenido: <>
+          <H2 id="demuestra">Demuestra que eran tuyos</H2>
+          <P>Pide un código propio desde la primera noche. Un «vienen de mi parte» dicho en la puerta se pierde en cuanto hay cola. El código sale en un papel el lunes.</P>
+          <P>Y apúntalo tú también. Fecha, sala, cuántos y qué tiempo hacía. Con tres meses de eso entras a negociar en otra sala con números, y casi nadie los lleva.</P>
+          <Invitacion color="#9D174D" titulo="Que te encuentren las salas" boton="Crear mi perfil" href="/auth?mode=register" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cobra un promotor de discoteca en España?', a: `${rrppConvenio}. ${calleConvenio}. Si va a comisión, el precio lo pacta con la sala: no hay cifras oficiales.` },
+        { q: '¿Qué diferencia hay entre un promotor y un relaciones públicas?', a: 'El promotor trae gente: calle, redes, grupos de WhatsApp. El relaciones públicas cuida a la que ya viene: listas, mesas, clientes de siempre. Hay quien hace las dos cosas.' },
+        { q: '¿Cómo mido el rendimiento de un promotor contratado?', a: 'Decidid antes de la primera noche qué se va a contar: gente que entra por su lista, reservas cerradas o entradas vendidas con su código. Apuntadlo cada noche y revisadlo juntos. Si añades un incentivo, escribe a partir de qué número se cobra.' },
+        { q: '¿Qué tipos de promotor hay?', a: 'De calle, con flyers cerca de la sala; de lista, con su propia gente; digital, que vende entradas con código; embajador de marca, en eventos y promociones, y de festival, que vende abonos en su ciudad.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/como-ser-promotor-eventos">cómo empezar de promotor</A> o con <A href="/blog/que-hace-un-promotor-de-eventos">una noche entera en la puerta</A>.</>} tag="Staff"
+    >
+      <P>Un promotor hace <S>que venga gente que no iba a venir</S>. Lo difícil no es encontrar uno, es saber cuántos eran suyos.</P>
+      <H2 id="tipos">Qué hace cada uno</H2>
+      <Lista color={C} filas={[
+        { que: 'De calle', como: 'Está a doscientos metros de la puerta con flyers y buena cara. Se mide por los que llegan con el papel en la mano, no por los papeles que reparte.' },
+        { que: 'De lista', como: 'Tiene su gente y la mueve. Vale por los que repiten.' },
+        { que: 'Digital', como: 'Vende entradas con un código desde el sofá. Es el más fácil de contar y el que más promete.' },
+        { que: 'De marca', como: 'Reparte muestras y habla con la gente en un evento. Aquí lo importante es que sepa explicar el producto.' },
+        { que: 'De festival', como: 'Vende abonos en su ciudad durante meses. En agosto ya ha terminado su trabajo.' },
+      ]} />
+      <H2 id="cobra">Cuánto cobran</H2>
+      <Cifra n={CONVENIO.rrpp.dia} color={C}>brutos por día suelto es el mínimo de un relaciones públicas contratado por la sala, según <A href={URL_CONVENIO}>el convenio estatal de discotecas</A>.</Cifra>
+      <P>El de calle, {CONVENIO.calle.dia}. Son mínimos con contrato. La mayoría trabaja a comisión, y de eso no hay tabla: se pacta con cada sala.</P>
+      <SueldosConvenio puestos={['rrpp', 'calle', 'control']} />
+    </GuiaRevista>
   );
 }
