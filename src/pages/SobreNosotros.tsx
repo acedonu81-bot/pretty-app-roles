@@ -16,7 +16,7 @@ const jsonLd = {
   "description": "Directorio de profesionales para cumpleaños, bodas, fiestas y eventos en España: DJs, magos, animadores, fotógrafos, catering y más, con trato directo.",
   "contactPoint": {
     "@type": "ContactPoint",
-    "email": "info@xpeak.site",
+    "email": "info@xpeak.es",
     "contactType": "customer support",
     "availableLanguage": "Spanish"
   },
@@ -180,7 +180,7 @@ const SobreNosotros = () => {
             <div className="space-y-2">
               <div className="flex items-center gap-2">
                 <span style={{ color: '#374151' }}>Email:</span>
-                <a href="mailto:info@xpeak.site" className="font-bold transition-all hover:opacity-80" style={{ color: '#8B6A00' }}>info@xpeak.site</a>
+                <a href="mailto:info@xpeak.es" className="font-bold transition-all hover:opacity-80" style={{ color: '#8B6A00' }}>info@xpeak.es</a>
               </div>
               <div className="flex items-center gap-2">
                 <span style={{ color: '#374151' }}>Web:</span>

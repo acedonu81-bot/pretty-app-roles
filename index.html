@@ -93,7 +93,7 @@
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer support",
-        "email": "info@xpeak.site",
+        "email": "info@xpeak.es",
         "availableLanguage": "Spanish"
       },
       "sameAs": ["https://www.instagram.com/xpeaksite", "https://www.tiktok.com/@xpeak30", "https://www.linkedin.com/in/xpeak-site-79a8a3436/"]
@@ -348,6 +348,7 @@
     window.__xpeakClarity(prefs);
     });</script>
     <!-- Toques en «Pedir presupuesto» antes de que cargue la app: src/lib/toqueTemprano.ts -->
+    <script id="escrito-temprano">(function(){var cola=window.__escrito=[],d=document;function f(e){return e.target.closest&&e.target.closest('form[data-temprano]')}function di(c,v){window.__alEscribir?window.__alEscribir(c,v):cola.push([c,v])}function campo(e){var c=f(e)&&e.target.getAttribute('data-campo');if(c)di(c,e.target.value)}d.addEventListener('input',campo);d.addEventListener('change',campo);d.addEventListener('toggle',function(e){if(f(e))di('mas',e.target.open?'1':'')},true);d.addEventListener('click',function(e){var b=f(e)&&e.target.closest('[data-musica]');if(b){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.style.background=on?'#D4AF37':'#FFFFFF';return di('musica',b.getAttribute('data-musica'))}var a=d.activeElement;if(!f(e)&&a&&a.closest('form[data-temprano]'))a.blur()});d.addEventListener('submit',function(e){if(!f(e))return;e.preventDefault();var b=e.target.querySelector('[type=submit]'),a=d.activeElement;if(b){b.setAttribute('aria-busy','true');b.style.opacity='0.7'}if(a&&a.blur)a.blur();di('enviar','')})})();</script>
     <script id="toque-temprano">document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pedir]');if(!b)return;var s=b.getAttribute('data-pedir');if(window.__abrirPedir)return window.__abrirPedir(s);window.__pedirPendiente=s;b.setAttribute('aria-busy','true');b.style.opacity='0.7';});</script>
   </head>
 

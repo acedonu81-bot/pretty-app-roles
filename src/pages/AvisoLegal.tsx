@@ -28,8 +28,8 @@ const AvisoLegal = () => (
         <p><span className="font-bold text-[#111]">Denominación:</span> XPEAK</p>
         <p><span className="font-bold text-[#111]">Titular:</span> Daniel Acedo Núñez</p>
         <p><span className="font-bold text-[#111]">NIF:</span> 53022503M</p>
-        <p><span className="font-bold text-[#111]">Email:</span> info@xpeak.site</p>
-        <p><span className="font-bold text-[#111]">Contacto legal:</span> info@xpeak.site</p>
+        <p><span className="font-bold text-[#111]">Email:</span> info@xpeak.es</p>
+        <p><span className="font-bold text-[#111]">Contacto legal:</span> info@xpeak.es</p>
         <p><span className="font-bold text-[#111]">Web:</span> https://xpeak.es</p>
       </Section>
 
@@ -42,7 +42,7 @@ const AvisoLegal = () => (
       <Section title="3. Propiedad intelectual e industrial">
         <p>El diseño, código fuente, logotipos, marcas y contenidos propios de XPEAK están protegidos por la legislación española e internacional sobre propiedad intelectual e industrial (Real Decreto Legislativo 1/1996, Ley de Marcas 17/2001).</p>
         <p>Los contenidos generados por los usuarios (mezclas, fotografías, vídeos, textos) son responsabilidad exclusiva de quien los publica. XPEAK no asume responsabilidad sobre posibles infracciones de derechos de terceros realizadas por los usuarios.</p>
-        <p>Para notificaciones de infracción de derechos de autor: <span className="font-bold text-[#111]">info@xpeak.site</span> (procedimiento de notificación y retirada conforme al artículo 16 del Reglamento (UE) 2022/2065 y al Real Decreto Legislativo 1/1996 de Propiedad Intelectual).</p>
+        <p>Para notificaciones de infracción de derechos de autor: <span className="font-bold text-[#111]">info@xpeak.es</span> (procedimiento de notificación y retirada conforme al artículo 16 del Reglamento (UE) 2022/2065 y al Real Decreto Legislativo 1/1996 de Propiedad Intelectual).</p>
       </Section>
 
       <Section title="4. Protección de datos personales">
@@ -51,7 +51,7 @@ const AvisoLegal = () => (
         <p>Para más información consulta nuestra{' '}
           <Link to="/privacidad" className="underline font-bold" style={{ color: '#8B6A00' }}>Política de Privacidad</Link>.
         </p>
-        <p><span className="font-bold text-[#111]">Contacto para ejercicio de derechos RGPD:</span> info@xpeak.site</p>
+        <p><span className="font-bold text-[#111]">Contacto para ejercicio de derechos RGPD:</span> info@xpeak.es</p>
       </Section>
 
       <Section title="5. Cookies">
