@@ -97,7 +97,7 @@ const ENCENDIDA = Date.parse('2026-12-30T15:50:43Z');
 /**
  * «Tu fiesta» para un botón de WhatsApp mandado antes de que existiera: llevaba a los chats
  * (31 dic 2026, Bianca pulsó el del día anterior). Los de después ya eligen al mandarse, y los
- * de correo van al chat a propósito. Caducan a los 7 días: se puede quitar desde el 7 ene 2027.
+ * de correo van al chat a propósito. Caducan a los 30 días: se puede quitar desde el 30 ene 2027.
  */
 // deno-lint-ignore no-explicit-any
 export async function fiestaDeEnlaceViejo(admin: any, d: DatosAcceso, normalizar: Normalizar): Promise<string | null> {
