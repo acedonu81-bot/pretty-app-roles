@@ -27,6 +27,9 @@ export const oficioPedido = (p: { role: string; roles?: string[] | null }, pedid
  */
 export const visibleEnDirectorio = (p: { is_public?: boolean | null }): boolean => p.is_public !== false;
 
+/** Sin entrar en XPEAK estos días, las solicitudes le llegan el último (31 dic 2026, Daniel). */
+export const DIAS_INACTIVO = 60;
+
 export type Coords = { lat: number; lng: number };
 
 /** Clave de búsqueda de un lugar: minúsculas, sin tildes ni "(Provincia)". */
@@ -49,6 +52,7 @@ export type Candidato = {
   premium?: boolean;         // plan Premium: le llega antes que a nadie (dentro del radio)
   ritmo: number;             // proporción de solicitudes que contesta (0,5 sin historial)
   ignora?: boolean;          // dejó sin contestar sus 2 últimas solicitudes: al final de la cola
+  inactivo?: boolean;        // lleva DIAS_INACTIVO sin entrar: el último de todos
   azar: number;              // desempate
   viajaFuera?: boolean;      // marcó en Ajustes que se desplaza fuera de su comunidad
 };
@@ -87,6 +91,8 @@ export const premiumSinPrioridad = (cands: Candidato[], lugar: Coords | null): s
  * - Después, en los huecos que queden, los de más lejos que se desplazan fuera
  *   de su comunidad (11 dic 2026). Nunca por delante de uno de la zona.
  * - Los que dicen claramente otro estilo (nivel 0) nunca, salvo Premium.
+ * - Quien lleva DIAS_INACTIVO sin entrar va detrás de todos, también de los de fuera: sigue
+ *   recibiendo si sobra sitio, y al volver a entrar recupera el suyo. Premium no: paga por ir primero.
  * - Orden: los que dejaron sin contestar sus 2 últimas solicitudes, al final
  *   (aunque sean Premium, y se les avisa); luego Premium primero; luego encaja
  *   el estilo > sin estilos > otro estilo; luego cercanía; luego los que contestan.
@@ -97,9 +103,11 @@ export function elegirDestinatarios(cands: Candidato[], lugar: Coords | null, ma
     .map(c => ({ c, km: kmAlEvento(c, lugar), fuera: true }));
   const pool = [...locales.map(x => ({ ...x, fuera: false })), ...deFuera];
   // Cercanía por tramos de 25 km: dentro del tramo manda quien contesta.
+  const dormido = (c: Candidato) => !!c.inactivo && !c.premium;
   const tramo = (k: number | null) => Math.floor((k ?? 0) / 25);
   return pool
-    .sort((a, b) => (Number(a.fuera) - Number(b.fuera))
+    .sort((a, b) => (Number(dormido(a.c)) - Number(dormido(b.c)))
+      || (Number(a.fuera) - Number(b.fuera))
       || (Number(!!a.c.ignora) - Number(!!b.c.ignora))
       || (Number(!!b.c.premium) - Number(!!a.c.premium))
       || (b.c.nivelEstilo - a.c.nivelEstilo)
