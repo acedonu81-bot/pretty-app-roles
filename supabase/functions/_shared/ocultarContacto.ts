@@ -11,6 +11,7 @@ export function ocultarContacto(texto: string): string {
     .replace(/(?:https?:\/\/|www\.)\S+/gi, ' ')                          // enlaces
     .replace(/(?:instagram|ig|insta)\.com\/\S*/gi, ' ')
     .replace(/\b(?:wa\.me|(?:api\.|web\.)?whatsapp\.com|t\.me|telegram\.me|m\.me)\/\S*/gi, ' ')  // enlaces de contacto sin https
+    .replace(/(?<=(?<!\d)\/)(?:\+|00)?\d(?:[\s.\-()]*\d){8,}(?!\d)/g, ' ')  // tel/698 765 432
     .replace(/(?<=\/)(?:\+|00)?\d{9,}(?!\d)/g, ' ')                       // tel/698765432
     .replace(/(?<![\w@])@[\w.]{2,}/g, ' ')                               // @usuario
     .replace(/(?<![\d/])(?:\+|00)?\d(?:[\s.\-()]*\d){8,}(?!\d)/g, ' ');  // teléfonos (9+ cifras)
