@@ -4,7 +4,7 @@ import { normalizarTelefono } from '../_shared/whatsapp.ts';
 import { esPremium } from '../_shared/repartoCercania.ts';
 import { entrar, type EnCola } from '../_shared/repartoEntrar.ts';
 import {
-  CONFIRMADOS, MOTIVOS_NINGUNO, archivoCalendario, citaDe, condiciones, estadoAcuerdo, estadoFiesta, euros, fiestaVale, leerFiesta, leerPeticion, mismoServicio,
+  CONFIRMADOS, MOTIVOS_NINGUNO, archivoCalendario, citaDe, condiciones, estadoAcuerdo, estadoFiesta, euros, fiestaVale, hilo, leerFiesta, leerPeticion, mismoServicio,
   preciosEnTexto, textoAjuste, textoDuda, tocaAvisarSinConfirmar, ultimoMensaje, type DatosFiesta, type Mensaje,
 } from '../_shared/tuFiesta.ts';
 
@@ -199,7 +199,7 @@ async function ver(x: Ctx, repetir = true): Promise<Record<string, unknown>> {
       otraFecha: hecho ? (f.event_date !== d.f ? f.event_date : null) : situacion === 'propone' && a.condiciones && a.condiciones.fecha !== d.f ? a.condiciones.fecha : null,
       otraCiudad: hecho ? (otraCiudad(f.event_location ?? '', base) ? f.event_location : null) : situacion === 'propone' && a.condiciones && otraCiudad(a.condiciones.ciudad, f) ? a.condiciones.ciudad : null,
       tarda: situacion === 'elegido' && !!a.desde && tocaAvisarSinConfirmar(a.desde, d.f),
-      mensaje: ultimo,
+      mensaje: ultimo, hilo: hilo(msgs, d.u),
       otrosPrecios: ultimo?.de === 'pro' && precio && situacion !== 'confirmado' ? preciosEnTexto(ultimo.texto, precio) : [],
       apartado: !!f.descartada_at,
       cubierto: !hecho && confirmada(f),

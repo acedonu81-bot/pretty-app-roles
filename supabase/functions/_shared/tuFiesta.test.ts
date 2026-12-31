@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { leerAcuerdo, leerCondiciones, estadoAcepto as estadoWeb, mensajeAcepto } from '../../../src/lib/acuerdoChat';
 import {
   caducaFiesta, condiciones, estadoAcuerdo, estadoFiesta, firmarFiesta, horasEntre, leerFiesta, leerPeticion, mismoServicio,
-  preciosEnTexto, textoAjuste, textoDuda, textoOferta, tocaAvisarSinConfirmar, ultimoMensaje, fechaValida,
+  hilo, preciosEnTexto, textoAjuste, textoDuda, textoOferta, tocaAvisarSinConfirmar, ultimoMensaje, fechaValida,
 } from './tuFiesta';
 
 const U = '11111111-1111-4111-8111-111111111111';
@@ -113,6 +113,10 @@ describe('en qué punto está cada profesional', () => {
     expect(ultimoMensaje(msgs, U)).toEqual({ de: 'cliente', texto: '¿Y si se alarga?' });
     expect(ultimoMensaje([msgs[0]], U)).toBeNull();
     expect(ultimoMensaje([...msgs, m('5', 'pro', 'Sin problema, 60 € la hora', 4)], U)).toEqual({ de: 'pro', texto: 'Sin problema, 60 € la hora' });
+  });
+  it('la conversación sale entera, sin acuerdos ni borrados', () => {
+    const l = [m('1', 'pro', 'Hola'), m('2', 'pro', 'Me explicas la fiesta', 1), m('3', 'pro', '[[acuerdo:aceptado|ACUERDO|x]]', 2), m('4', U, 'Somos 40', 3), { ...m('5', 'pro', 'mal', 4), deleted_at: 'x' }, m('6', 'pro', 'Sí, puedo. Mi precio: desde 95 €', 5)];
+    expect(hilo(l, U)).toEqual([{ de: 'pro', texto: 'Hola' }, { de: 'pro', texto: 'Me explicas la fiesta' }, { de: 'cliente', texto: 'Somos 40' }]);
   });
 });
 

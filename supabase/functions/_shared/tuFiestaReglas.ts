@@ -98,6 +98,11 @@ export function ultimoMensaje(msgs: Mensaje[], cliente: string): { de: 'cliente'
   return m ? { de: m.sender_id === cliente ? 'cliente' : 'pro', texto: m.content.trim().slice(0, 600) } : null;
 }
 
+/** La conversación entera, sin lo que escribe XPEAK solo (31 dic 2026: antes solo se veía el último). */
+export const hilo = (msgs: Mensaje[], cliente: string): { de: 'cliente' | 'pro'; texto: string }[] =>
+  msgs.filter(x => !x.deleted_at && !x.content.startsWith('[[') && !AUTOMATICO.test(x.content)).slice(-30)
+    .map(m => ({ de: m.sender_id === cliente ? 'cliente' : 'pro', texto: m.content.trim().slice(0, 1000) }));
+
 /** Precios que propone por escrito («te lo dejo en 250 €»). Se ignoran los de extras, muy por debajo. */
 export function preciosEnTexto(texto: string, actual: number): number[] {
   const vistos = [...texto.matchAll(/(?<![\d.,])(\d{1,3}(?:\.\d{3})+|\d{2,6})(?:,\d{1,2})?\s*(?:€|euros?\b)/gi)].map(m => Number(m[1].replace(/\./g, '')));

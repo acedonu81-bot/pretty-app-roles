@@ -101,7 +101,7 @@ await pruebas([
     // sin cola: a XPEAK, una vez
     const quien = `Marta${id().slice(0, 4)}`, o = await caso(quien); await Promise.all([fiesta(o.t, 'ninguno', { motivos: ['estilo'] }), fiesta(o.t, 'ninguno', { motivos: ['estilo'] })]);
     const av = salida('correo', x => x.subject.includes(`${quien} no ha elegido`));
-    ok(av.length === 1 && av[0].to === 'info@xpeak.site' && /busca otro estilo/.test(av[0].html), 'sin nadie en la cola: un aviso a XPEAK', av.map(x => x.to));
+    ok(av.length === 1 && av[0].to === 'info@xpeak.es' && /busca otro estilo/.test(av[0].html), 'sin nadie en la cola: un aviso a XPEAK', av.map(x => x.to));
   }],
   ['sin confirmar', async () => {
     const T = tel(), con = await caso('Ana', { tel: T }), sin = await caso('Sara');

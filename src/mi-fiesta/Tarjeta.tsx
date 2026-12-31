@@ -61,6 +61,7 @@ export function Tarjeta({ p, activa, sonando, cargando, falla, ocupado, unico, e
   const fuente = fuenteDe(p);
   const hecho = p.situacion === 'confirmado' || p.situacion === 'elegido';
   const largo = p.nombre.length;
+  const suyos = p.hilo?.filter(m => m.de === 'pro').length ?? 1;
   const linea = p.situacion === 'propone'
     ? [p.otraFecha && `Te propone el ${fechaLarga(p.otraFecha)}`, p.otraCiudad && `${p.otraFecha ? 'en' : 'Te propone'} ${p.otraCiudad}`].filter(Boolean).join(' ') || 'Es su propuesta para ti'
     : trae(p);
@@ -73,7 +74,7 @@ export function Tarjeta({ p, activa, sonando, cargando, falla, ocupado, unico, e
         {p.precio ? <p className="pre"><b>{euros(p.precio)} €</b><span>{p.situacion !== 'propone' ? trasPrecio(p) : p.otraFecha || p.otraCiudad ? 'precio total' : 'te propone'}</span></p>
           : <p className="pre"><span>Aún no ha puesto precio</span></p>}
         {linea && <Trae texto={linea.endsWith('.') || p.situacion !== 'propone' ? linea : `${linea}.`} />}
-        {p.mensaje?.de === 'pro' && !hecho && <button className="dice" onClick={() => a.duda(p)}><b>Te ha escrito</b><span>{p.mensaje.texto}</span></button>}
+        {p.mensaje?.de === 'pro' && !hecho && <button className="dice" onClick={() => a.duda(p)}><b>{suyos > 1 ? `Te ha escrito ${suyos} mensajes` : 'Te ha escrito'}</b><span>{p.mensaje.texto}</span></button>}
         {fuente ? (
           <div className={`play${sonando ? ' on' : ''}`}>
             <button className="pulsa" aria-label={sonando ? `Parar la sesión de ${p.nombre}` : undefined} onClick={() => a.suena(p)}>
