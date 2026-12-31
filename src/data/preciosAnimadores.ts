@@ -20,3 +20,13 @@ export const ANIMARIUS = { url: 'https://animarius.com/animadores-barcelona-fies
 /** Superanimaciones: el maquillaje de fantasía pide como poco cinco minutos por niño. */
 export const MINUTOS_CARA = { n: 5, url: 'https://www.superanimaciones.com/precios-fiestas-infantiles/' };
 export const conIva = (n: number) => Math.round(n * 1.21);
+
+/** Castillos Hinchables Madrid, IVA incluido y un día: recogerlo tú, con transporte y montaje, y con monitor 2 o 3 h. */
+export const HINCHABLES = {
+  url: 'https://castilloshinchablesmadrid.es/alquiler-castillos-hinchables-baratos-madrid/',
+  mediano: [70, 110, 170, 200], tobogan: [90, 140, 200, 230], combo: [190, 270, 330, 360],
+};
+/** Animación Infantil Valencia, página de comuniones: hinchable acuático mediano y una animadora, tres horas. «Desde». No aclara el IVA. */
+export const HINCHABLE_Y_ANIMADORA = { url: 'https://animacioninfantilvalencia.es/animacion-infantil-comuniones-valencia/', tresHoras: 265 };
+/** OCU, «Los peligros de los castillos hinchables». */
+export const OCU_HINCHABLES = { url: 'https://www.ocu.org/consumo-familia/bebes/noticias/castillos-hinchables', viento: 38, monitores: 2 };
