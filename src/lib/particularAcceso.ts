@@ -52,3 +52,10 @@ export function destinoPanel(destino: unknown): string {
     ? destino
     : '/dashboard?view=messages';
 }
+
+/** Ruta de «Tu fiesta» si acceso-particular la manda (WhatsApp anterior al 30 dic 2026), o null. */
+export function rutaFiesta(enlace: unknown): string | null {
+  if (typeof enlace !== 'string') return null;
+  const t = /^https:\/\/xpeak\.es\/mi-fiesta\?t=([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.exec(enlace)?.[1];
+  return t ? `/mi-fiesta?t=${t}` : null;
+}

@@ -1,6 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { accesoVale, leerAcceso } from '../_shared/accesoParticular.ts';
+import { fiestaDeEnlaceViejo } from '../_shared/tuFiesta.ts';
 import { normalizarTelefono } from '../_shared/whatsapp.ts';
 
 const cors = {
@@ -38,7 +39,9 @@ serve(async (req) => {
     // (verifyOtp en el navegador). El enlace pasaba por auth.xpeak.es y volvía con
     // la sesión en el fragmento (#access_token), que el cliente PKCE rechazaba:
     // 3 de 4 visitas a /acceso acabaron en el login. El enlace queda para webs en caché.
-    return json({ ok: true, url, token_hash: enlace.data?.properties?.hashed_token ?? null, destino: d.d });
+    return json({ ok: true, url, token_hash: enlace.data?.properties?.hashed_token ?? null, destino: d.d,
+      // Con propuestas para elegir, un WhatsApp antiguo abre «Tu fiesta». El token va igual, para webs en caché.
+      fiesta: await fiestaDeEnlaceViejo(admin, d, normalizarTelefono) });
   } catch (err) {
     console.error('[acceso-particular]', err);
     return json({ error: 'Error' }, 500);

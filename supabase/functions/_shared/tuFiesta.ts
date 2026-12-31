@@ -1,7 +1,7 @@
 // «Tu fiesta» (30 dic 2026): reglas de la página donde el cliente elige a su profesional desde el
 // WhatsApp o el correo. Aquí el enlace firmado; las reglas están en tuFiestaReglas.ts y los cambios
 // los hace la base (tu_fiesta_*).
-import { accesoVale, huellaTelefono } from './accesoParticular.ts';
+import { accesoVale, huellaTelefono, type DatosAcceso } from './accesoParticular.ts';
 import { caducaFiesta, fechaValida } from './tuFiestaReglas.ts';
 export * from './tuFiestaReglas.ts';
 
@@ -89,6 +89,26 @@ export async function enlaceFiesta(
     return t && `https://xpeak.es/mi-fiesta?t=${t}`;
   } catch (e) {
     console.warn('[tuFiesta] sin enlace:', e);
+    return null;
+  }
+}
+
+const ENCENDIDA = Date.parse('2026-12-30T15:50:43Z');
+/**
+ * «Tu fiesta» para un botón de WhatsApp mandado antes de que existiera: llevaba a los chats
+ * (31 dic 2026, Bianca pulsó el del día anterior). Los de después ya eligen al mandarse, y los
+ * de correo van al chat a propósito. Caducan a los 7 días: se puede quitar desde el 7 ene 2027.
+ */
+// deno-lint-ignore no-explicit-any
+export async function fiestaDeEnlaceViejo(admin: any, d: DatosAcceso, normalizar: Normalizar): Promise<string | null> {
+  if (d.c !== 'w' || !d.f || d.iat >= ENCENDIDA || !/view=messages/.test(d.d)) return null;
+  try {
+    const { data } = await admin.from('alert_preferences').select('whatsapp_phone').eq('user_id', d.u).maybeSingle();
+    const numero = data?.whatsapp_phone ? normalizar(data.whatsapp_phone) : null;
+    if (!numero || await huellaTelefono(numero) !== d.f) return null;
+    return await enlaceFiesta(admin, d.u, { con: /[?&]con=([0-9a-f-]{36})/.exec(d.d)?.[1], tel: { numero, normalizar } });
+  } catch (e) {
+    console.warn('[tuFiesta] enlace viejo:', e);
     return null;
   }
 }

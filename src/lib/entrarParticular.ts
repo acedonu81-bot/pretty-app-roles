@@ -1,5 +1,6 @@
 import { supabase } from '@/integrations/supabase/client';
-import { destinoPanel, leerRespuestaConfirmar, type ResultadoConfirmar } from '@/lib/particularAcceso';
+import { isNative } from '@/lib/capacitor';
+import { destinoPanel, leerRespuestaConfirmar, rutaFiesta, type ResultadoConfirmar } from '@/lib/particularAcceso';
 
 export type ResultadoEntrar = { tipo: 'dentro'; destino: string } | { tipo: 'redirigiendo' } | { tipo: 'error' };
 
@@ -16,6 +17,9 @@ export type ResultadoEntrar = { tipo: 'dentro'; destino: string } | { tipo: 'red
 export async function entrarParticular(t: string): Promise<ResultadoEntrar> {
   const { data, error } = await supabase.functions.invoke('acceso-particular', { body: { t } });
   if (error || !data?.ok) return { tipo: 'error' };
+  // Página aparte, fuera de React. En la app instalada no existe: ahí, a sus mensajes.
+  const fiesta = isNative ? null : rutaFiesta(data.fiesta);
+  if (fiesta) { window.location.assign(fiesta); return { tipo: 'redirigiendo' }; }
   if (typeof data.token_hash === 'string' && data.token_hash) {
     const { error: e } = await supabase.auth.verifyOtp({ token_hash: data.token_hash, type: 'magiclink' });
     return e ? { tipo: 'error' } : { tipo: 'dentro', destino: destinoPanel(data.destino) };

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { leerRespuestaConfirmar, tokenDeAcceso, destinoPanel } from './particularAcceso';
+import { leerRespuestaConfirmar, tokenDeAcceso, destinoPanel, rutaFiesta } from './particularAcceso';
 import { avisoPendiente } from '@/components/ParticularRequestModal';
 
 describe('leerRespuestaConfirmar', () => {
@@ -40,6 +40,14 @@ describe('tokenDeAcceso', () => {
     expect(tokenDeAcceso('https://xpeak.es/acceso?t=<script>')).toBeNull();
     expect(tokenDeAcceso(null)).toBeNull();
     expect(tokenDeAcceso('no es url')).toBeNull();
+  });
+});
+
+describe('rutaFiesta', () => {
+  it('solo la página «Tu fiesta» de xpeak.es', () => {
+    expect(rutaFiesta('https://xpeak.es/mi-fiesta?t=abc_-1.XYZ-_9')).toBe('/mi-fiesta?t=abc_-1.XYZ-_9');
+    for (const malo of [null, undefined, '', 'https://evil.es/mi-fiesta?t=a.b', 'https://xpeak.es/acceso?t=a.b', 'https://xpeak.es/mi-fiesta?t=<x>', 'javascript:alert(1)'])
+      expect(rutaFiesta(malo)).toBeNull();
   });
 });
 
