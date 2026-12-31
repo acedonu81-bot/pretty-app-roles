@@ -7,6 +7,7 @@ import { dia25nActivo } from '@/lib/dia25n';
 import { navidadActiva, faseNavidad } from '@/lib/navidad';
 import { HeroNavidad, Estrella } from '@/components/navidad/Navidad';
 import { logEvent } from '@/lib/track';
+import { marcaPedir, atenderToquesTempranos } from '@/lib/toqueTemprano';
 import { FranjaPasos } from '@/components/portada/PasosPortada';
 import { PedirTrasResenas, primeroQuienContrata } from '@/components/portada/PedirPortada';
 import { usePrecioReal } from '@/lib/precioReal';
@@ -574,10 +575,11 @@ const Landing = () => {
   const navidad = navidadActiva();
   const navigate = useNavigate();
   const [showParticular, setShowParticular] = useState(false);
-  const pedir = (sitio: 'navidad' | 'pasos' | 'resenas' | 'cierre') => {
+  const pedir = useCallback((sitio: string) => {
     void logEvent('cta_click', '/', `portada_pedir sitio=${sitio}`);
     setShowParticular(true);
-  };
+  }, []);
+  useEffect(() => atenderToquesTempranos(pedir), [pedir]);
   const { user, loading: authLoading } = useAuth();
   const [demoOpen, setDemoOpen] = useState(false);
   const [cityValue, setCityValue] = useState('');
@@ -957,11 +959,12 @@ const Landing = () => {
               {/* Particular: sin registro, solo email. Va a XPEAK como lead
                   genérico (Ficha XDS 73,6, aprobada 11 oct 2026). */}
               <motion.button
+                {...marcaPedir('particular')}
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => {
                   (window as any).gtag?.('event', 'select_content', { content_type: 'landing_perfil', item_id: 'particular' });
-                  setShowParticular(true);
+                  pedir('particular');
                 }}
                 className="relative flex flex-col items-start justify-center gap-1 px-5 py-6 rounded-2xl text-left transition-all overflow-hidden"
                 // 9 dic 2026: la demanda es de particulares (0 empresarios desde el

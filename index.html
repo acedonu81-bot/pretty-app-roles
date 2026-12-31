@@ -347,7 +347,8 @@
     try { prefs = JSON.parse(localStorage.getItem('xpeak-cookie-consent')); } catch (e) {}
     window.__xpeakClarity(prefs);
     });</script>
-
+    <!-- Toques en «Pedir presupuesto» antes de que cargue la app: src/lib/toqueTemprano.ts -->
+    <script id="toque-temprano">document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pedir]');if(!b)return;var s=b.getAttribute('data-pedir');if(window.__abrirPedir)return window.__abrirPedir(s);window.__pedirPendiente=s;b.setAttribute('aria-busy','true');b.style.opacity='0.7';});</script>
   </head>
 
   <body>

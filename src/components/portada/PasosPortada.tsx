@@ -37,6 +37,6 @@ export const FranjaPasos = ({ onPedir }: { onPedir: () => void }) => (
       </a>
     </div>
     <Pasos />
-    <div className="mt-5 md:mt-7 text-center"><BotonPedir onPedir={onPedir} /></div>
+    <div className="mt-5 md:mt-7 text-center"><BotonPedir onPedir={onPedir} sitio="pasos" /></div>
   </section>
 );

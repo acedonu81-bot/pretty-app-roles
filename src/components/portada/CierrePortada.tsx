@@ -6,6 +6,7 @@ import { BadgeCheck, BarChart3, Crown, Headphones, MessageCircle, PartyPopper, S
 import MesDePrueba from '@/components/MesDePrueba';
 import UnEvento from '@/components/UnEvento';
 import { Foto, Lateral } from '@/components/portada/Laterales';
+import { marcaPedir } from '@/lib/toqueTemprano';
 import { subscriptionPlans } from '@/lib/subscriptions';
 
 export type Pregunta = { q: string; a: string; enlace?: { href: string; texto: string } };
@@ -137,7 +138,7 @@ export const CierrePortada = ({ ir, onPedir }: { ir: Ir; onPedir: () => void }) 
       <p className="mt-4 mb-8 text-sm max-w-sm mx-auto" style={{ color: '#333' }}>Los organizadores ven tu perfil, tu tarifa y te contactan directamente.</p>
       <div className="flex flex-col sm:flex-row justify-center gap-3">
         <button type="button" onClick={() => ir(ALTA_PROFESIONAL)} className={BOTON} style={{ background: 'linear-gradient(135deg,#D4AF37,#B8941E)', color: '#000', boxShadow: '0 8px 30px rgba(212,175,55,0.25)' }}><Headphones size={16} aria-hidden="true" /> Soy profesional</button>
-        <button type="button" onClick={onPedir} className={BOTON} style={{ background: '#fff', border: '1px solid rgba(22,20,18,0.15)', color: '#222' }}><PartyPopper size={16} aria-hidden="true" /> Organizo un evento</button>
+        <button type="button" {...marcaPedir('cierre')} onClick={onPedir} className={BOTON} style={{ background: '#fff', border: '1px solid rgba(22,20,18,0.15)', color: '#222' }}><PartyPopper size={16} aria-hidden="true" /> Organizo un evento</button>
       </div>
     </div>
   </section>
