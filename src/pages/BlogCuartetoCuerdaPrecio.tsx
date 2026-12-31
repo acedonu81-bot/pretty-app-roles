@@ -1,215 +1,77 @@
-import { Helmet } from 'react-helmet-async';
-import CtaProfesional from '@/components/CtaProfesional';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Heart, Music } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import LaUltimaFila from '@/components/blog-guia/LaUltimaFila';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
+import { EN_VIVO } from '@/data/preciosDjFuentes';
 
-const article = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Cuánto cuesta contratar un cuarteto de cuerda para boda en España 2027',
-  description: 'Precios reales de cuartetos de cuerda para bodas en España. Solo ceremonia, ceremonia y cóctel o evento completo. Cuándo reservarlo y alternativas.',
-  datePublished: '2026-06-14',
-  dateModified: '2026-10-26',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
-  image: 'https://xpeak.es/og-image.jpg',
-  url: 'https://xpeak.es/blog/cuarteto-cuerda-boda-precio',
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: '¿Cuánto cuesta un cuarteto de cuerda para una boda?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Un cuarteto de cuerda para boda en España cuesta entre 350€ y 600€ para solo la ceremonia (45-60 min), entre 600€ y 1.000€ para ceremonia más cóctel (2-3h) y entre 800€ y 1.500€ para un evento completo incluyendo recepción. El precio varía según la ciudad, la duración y si se necesita equipo de sonido.' }
-    },
-    {
-      '@type': 'Question',
-      name: '¿Con cuánta antelación hay que contratar un cuarteto de cuerda?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Lo recomendable es reservar el cuarteto con 6-9 meses de antelación, especialmente si la boda es en temporada alta (mayo-octubre). Los cuartetos con buena reputación se agotan rápido los fines de semana de junio y septiembre. Para fechas entre noviembre y marzo, 3-4 meses suele ser suficiente.' }
-    },
-    {
-      '@type': 'Question',
-      name: '¿Qué incluye el servicio de un cuarteto de cuerda?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Normalmente incluye el repertorio acordado (clásico, pop adaptado o mezcla), los instrumentos, el desplazamiento hasta un radio habitual de 50-100 km, y el montaje y desmontaje. En espacios con mucho ruido ambiente o al aire libre puede ser necesario contratar amplificación aparte, lo que suma 100-200€ adicionales.' }
-    },
-    {
-      '@type': 'Question',
-      name: '¿Es mejor un cuarteto, un trío o un dúo para una boda?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Depende del presupuesto y del espacio. Un cuarteto (2 violines, viola y cello) ofrece el sonido más completo y es ideal para ceremonias en iglesia o espacios grandes. Un trío (violín, viola y cello) suena muy bien en espacios medianos con un coste un 20-30% menor. El dúo de violín y piano o violín y guitarra es la opción más económica y funciona bien en ceremonias íntimas.' }
-    },
-  ],
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Cuarteto de cuerda boda precio', item: 'https://xpeak.es/blog/cuarteto-cuerda-boda-precio' },
-  ],
-};
-
-const PRECIOS = [
-  { formato: 'Solo ceremonia (45-60 min)', precio: '350-600€', para: 'Entrada, firma, salida de la iglesia o sala' },
-  { formato: 'Ceremonia + cóctel (2-3h)', precio: '600-1.000€', para: 'El formato más contratado para bodas' },
-  { formato: 'Evento completo (4-5h)', precio: '800-1.500€', para: 'Ceremonia, cóctel y parte de la recepción' },
-  { formato: 'Dúo acústico', precio: '200-400€', para: 'Alternativa íntima y económica' },
-  { formato: 'Trío de cuerda', precio: '350-700€', para: 'Equilibrio entre coste y sonido completo' },
-  { formato: 'Cuarteto con amplificación', precio: '+100-200€', para: 'Exteriores o espacios con ruido ambiente' },
-];
+const path = '/blog/cuarteto-cuerda-boda-precio';
+const C = '#14532D';
+/** Deamare, Madrid. Precios publicados en su web, leídos el 31 dic 2026. */
+const DEAMARE = 'https://www.deamare.es/cuarteto-de-cuerda';
 
 export default function BlogCuartetoCuerdaPrecio() {
   return (
-    <>
-      <Helmet>
-        <title>Cuarteto de cuerda para boda: precios 2027 España | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta contratar un cuarteto de cuerda para boda en España. Precios por duración, cuándo reservarlo y alternativas como dúo o trío." />
-        <link rel="canonical" href="https://xpeak.es/blog/cuarteto-cuerda-boda-precio" />
-        <meta property="og:title" content="Cuarteto de cuerda para boda: precios 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precios reales de cuartetos de cuerda para bodas en España. Solo ceremonia, ceremonia y cóctel o evento completo." />
-        <meta property="og:url" content="https://xpeak.es/blog/cuarteto-cuerda-boda-precio" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('planner-3', 'Mesa de boda montada al aire libre')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Música · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cuánto cuesta contratar un cuarteto de cuerda para boda en España (2027)</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El cuarteto de cuerda es uno de los elementos que más elevan el nivel de una boda. Precios reales por formato, cuándo reservarlo y qué alternativas existen si el presupuesto es ajustado.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-          <div className="space-y-10">
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Qué incluye el servicio de un cuarteto de cuerda</h2>
-              <p className="text-base leading-relaxed mb-4" style={{ color: '#222' }}>
-                Un cuarteto de cuerda profesional está formado por dos violinistas, una viola y un cello. El servicio estándar incluye el repertorio acordado con los novios, el desplazamiento hasta un radio habitual de 50-100 km desde su sede y el montaje y desmontaje del material.
-              </p>
-              <p className="text-base leading-relaxed" style={{ color: '#222' }}>
-                Muchos grupos ofrecen mezcla de repertorio: obras clásicas para la entrada y firma, versiones instrumentales de canciones pop o bandas sonoras para el cóctel. Es importante aclarar con el grupo qué piezas pueden interpretar y si cobran extra por aprender piezas nuevas fuera de su repertorio habitual.
-              </p>
-              <div className="mt-4 p-4 rounded-xl text-sm" style={{ background: 'rgba(219,39,119,0.06)', border: '1px solid rgba(219,39,119,0.15)', color: '#222' }}>
-                En espacios al aire libre o con mucho ruido ambiente, algunos cuartetos requieren amplificacion. Esto suma entre 100€ y 200€ al precio final. Consúltalo antes de firmar el contrato.
-              </div>
-            </section>
-            <FotoGrande foto={foto('boda-2', 'Dos novios bromean el día de su boda')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios según duración y formato</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead>
-                    <tr style={{ background: 'rgba(219,39,119,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
-                      <th className="text-left px-4 py-3 font-bold">Formato</th>
-                      <th className="px-4 py-3 font-bold text-right">Precio orientativo</th>
-                      <th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Cuando usarlo</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {PRECIOS.map((row, i) => (
-                      <tr key={row.formato} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}>
-                        <td className="px-4 py-3 font-medium">{row.formato}</td>
-                        <td className="px-4 py-3 text-right font-bold" style={{ color: '#DB2777' }}>{row.precio}</td>
-                        <td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.para}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Precios orientativos para España. Pueden variar según ciudad, grupo y desplazamiento.</p>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Cuándo reservar el cuarteto de cuerda</h2>
-              <p className="text-base leading-relaxed mb-4" style={{ color: '#222' }}>
-                Los cuartetos con buena reputación tienen agenda muy limitada en temporada alta. La norma general es reservar con <strong style={{ color: '#111' }}>6-9 meses de antelación</strong> si la boda es entre mayo y octubre.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {[
-                  { mes: 'Noviembre - Marzo', tiempo: '3-4 meses', nota: 'Temporada baja, más disponibilidad' },
-                  { mes: 'Abril - Junio', tiempo: '6-9 meses', nota: 'Temporada alta, muy demandado' },
-                  { mes: 'Julio - Octubre', tiempo: '6-8 meses', nota: 'Bodas en fincas y exteriores' },
-                ].map(r => (
-                  <div key={r.mes} className="p-4 rounded-xl text-center" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <p className="text-xs font-bold mb-1">{r.mes}</p>
-                    <p className="text-base font-black mb-1" style={{ color: '#DB2777' }}>{r.tiempo}</p>
-                    <p className="text-[0.75rem]" style={{ color: '#3d3d4e' }}>{r.nota}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Alternativas al cuarteto de cuerda</h2>
-              <p className="text-base leading-relaxed mb-4" style={{ color: '#222' }}>
-                Si el presupuesto no llega a un cuarteto completo o el espacio es reducido, estas opciones ofrecen un resultado excelente con un coste menor:
-              </p>
-              <div className="space-y-3">
-                {[
-                  { nombre: 'Trío de cuerda', desc: 'Violin, viola y cello. Sonido muy completo. Un 20-30% más económico que el cuarteto.', precio: '350-700€' },
-                  { nombre: 'Dúo de violín y piano', desc: 'Ideal para ceremonias íntimas en interiores. Elegante y emocionante con menos músicos.', precio: '200-450€' },
-                  { nombre: 'Violín y guitarra clásica', desc: 'Opción cálida y versátil, funciona muy bien en exteriores sin necesitar amplificación.', precio: '180-380€' },
-                  { nombre: 'Saxofón y piano', desc: 'Para quienes prefieren un sonido más jazzístico en el cóctel. Muy popular en eventos de empresa.', precio: '250-500€' },
-                ].map(a => (
-                  <div key={a.nombre} className="flex items-start gap-4 p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <div className="flex-1">
-                      <p className="text-sm font-black mb-1">{a.nombre}</p>
-                      <p className="text-sm leading-relaxed" style={{ color: '#3d3d4e' }}>{a.desc}</p>
-                    </div>
-                    <p className="text-sm font-bold flex-shrink-0" style={{ color: '#DB2777' }}>{a.precio}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(faq => (
-                  <div key={faq.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)' }}>
-                    <p className="text-sm font-bold mb-2">{faq.name}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#444' }}>{faq.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="rounded-2xl p-6 sm:p-8 text-center" style={{ background: 'rgba(219,39,119,0.05)', border: '1px solid rgba(219,39,119,0.15)' }}>
-              <p className="text-base font-black mb-2">Encuentra grupos musicales para tu boda</p>
-              <p className="text-xs mb-5" style={{ color: '#444' }}>Cuartetos, tríos, grupos de jazz y música en vivo. Perfiles verificados con precio público.</p>
-              <a href="/directorio/grupo-musical"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-black text-sm transition-all hover:scale-105"
-                style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>
-                Ver grupos musicales
-              </a>
-            </section>
-
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogRelatedPosts currentSlug='/blog/cuarteto-cuerda-boda-precio' tag='Bodas' />
-        <CtaProfesional slug="grupo-musical" origen="blog" />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Cuarteto de cuerda para boda: precio 2027" h1="Cuánto cuesta un cuarteto de cuerda para una boda en 2027"
+      metaDesc="Un cuarteto de cuerda para boda sale desde 1.205 € la ceremonia y 1.660 € con el cóctel, según una web de Madrid. Cuándo hace falta altavoz y qué pedir."
+      entradilla="Dos violines, una viola y un violonchelo, sin un solo cable. En una iglesia llenan la sala. En un jardín, según dónde te sientes. Compruébalo."
+      publicada="2026-06-14" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }}
+      migas={[{ nombre: 'Bodas', href: '/bodas' }, { nombre: 'Cuarteto de cuerda' }]}
+      foto={foto('cuarteto-1', 'Un cuarteto de cuerda sentado en el escenario, con los atriles delante', '50% 60%')} color={C}
+      pieza={<LaUltimaFila articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Siéntate en la última fila' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'altavoz', label: '¿Hace falta altavoz?' }, { id: 'menos', label: 'Si es mucho dinero' }]}
+      pregunta="¿Te casas o tocas?"
+      caminos={[
+        { id: 'boda', titulo: 'Me caso', Icon: Heart, color: C, indice: [{ id: 'pedir', label: 'Qué decirles al escribir' }], contenido: <>
+          <H2 id="pedir">Qué decirles en el primer mensaje</H2>
+          <P>Con estos cinco datos te dan un precio de verdad, no un «desde».</P>
+          <Lista color={C} filas={[
+            { que: 'Dónde se sientan', como: 'Coro, altar, césped o grava. En el césped las sillas se hunden y el violonchelo también. Que haya una tarima o una alfombra.' },
+            { que: 'A la sombra', como: 'Un violín de madera al sol de agosto se desafina, y algunos músicos directamente no tocan. Pon una sombrilla en el plano de la finca.' },
+            { que: 'Tres canciones', como: 'La de entrar, la de los anillos y la de salir. El resto déjaselo a ellos.' },
+            { que: 'La canción rara', como: 'Si quieres algo que no tienen, pregunta si lo preparan y cuánto cuesta. Hay cuartetos que meten dos canciones nuevas sin cobrarlas aparte.' },
+            { que: 'Cuánto camináis', como: 'Mide el pasillo andando despacio. Si son veinte segundos y la canción dura cuatro minutos, tienen que saber dónde cortar.' },
+          ]} />
+          <Invitacion color={C} titulo="Pon música a tu boda" texto="Mira los grupos que hay y escríbeles con la fecha y el sitio." boton="Ver grupos y músicos" href="/directorio/grupo-musical" />
+        </> },
+        { id: 'musico', titulo: 'Toco en un cuarteto', Icon: Music, color: '#1E3A8A', indice: [{ id: 'vender', label: 'Que os elijan sin oíros en vivo' }], contenido: <>
+          <H2 id="vender">Que os elijan sin oíros en vivo</H2>
+          <P>Los novios no distinguen un buen cuarteto de uno normal por la afinación. Lo distinguen porque en el vídeo se imaginan entrando. Grabad un minuto de una boda real, desde la mitad del pasillo, con el ruido de la gente.</P>
+          <P>Publicad el precio, aunque sea «desde». Casi nadie lo hace y por eso os llegan mensajes de gente que buscaba algo de trescientos euros. Y poned tres listas cortas: para entrar, para el cóctel y canciones de ahora. Nadie se lee un PDF con doscientas obras.</P>
+          <P>Si también hacéis sesiones con cantante o con saxo, mirad <A href="/blog/musica-en-vivo-para-bodas">la guía de música en directo para bodas</A>.</P>
+          <Invitacion color="#1E3A8A" titulo="Un vídeo y vuestro precio, en la misma página" boton="Crear nuestro perfil" href="/auth?mode=register" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un cuarteto de cuerda para una boda?', a: 'Pocos lo publican. Un cuarteto de Madrid pone en su web desde 1.205 € solo la ceremonia, desde 1.660 € ceremonia y cóctel, y desde 2.000 € si también tocan en el banquete. Leído el 31 de diciembre de 2026. Fuera de su zona se suma el viaje.' },
+        { q: '¿Con cuánta antelación hay que contratar un cuarteto de cuerda?', a: 'En cuanto tengas fecha y hora, sobre todo si es un sábado de primavera o de otoño. Solo pueden tocar en una boda a la vez, y son cuatro agendas que cuadrar.' },
+        { q: '¿Qué incluye el servicio de un cuarteto de cuerda?', a: 'Lo normal es que vengan los cuatro músicos con sus instrumentos y atriles y toquen lo que habéis hablado. Pregunta aparte por el altavoz, el viaje, las canciones que no tienen y cuánto rato esperan si la novia llega tarde.' },
+        { q: '¿Es mejor un cuarteto, un trío o un dúo para una boda?', a: 'Para una iglesia grande o una boda con mucha gente, cuarteto. Para treinta personas en un patio, un dúo se oye igual y cuesta menos. Mira primero el sitio y luego el número de músicos.' },
+        { q: '¿Un cuarteto de cuerda necesita altavoces?', a: 'En una iglesia o en un salón cerrado casi nunca. Al aire libre o en un cóctel con mucha gente hablando, un micro y un altavoz pequeño se agradecen. Decidlo antes, porque alguien tiene que llevarlo y hace falta un enchufe.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-en-vivo-para-bodas">música en vivo para bodas</A> o con <A href="/blog/cantante-para-bodas-precio">cuánto cuesta un cantante</A>.</>} tag="Bodas"
+    >
+      <Cifra n="1.205 €" color={C}>es el precio de salida por tocar solo en la ceremonia. Lo publica <A href={DEAMARE}>un cuarteto de Madrid</A> en su web.</Cifra>
+      <P>Si has leído por ahí que un cuarteto sale por 350 €, echa la cuenta. Son cuatro personas, vestidas, con el viaje, la prueba y media tarde ocupada. <S>A 350 € tocan a 87 € cada una</S>. Nosotros también lo teníamos puesto, sin decir de dónde salía, y lo hemos quitado.</P>
+      <H2 id="precio">Cuánto cuesta según el rato que se quedan</H2>
+      <Lista color={C} filas={[
+        { que: 'Solo la ceremonia', como: <>Desde 1.205 €. Entrada, lecturas, anillos y salida.</> },
+        { que: 'Y el cóctel', como: <>Desde 1.660 €. Aquí es donde mejor sale: ya están allí, vestidos y afinados.</> },
+        { que: 'Y el banquete', como: <>Desde 2.000 €. Piénsalo dos veces. Con cien personas cenando se oyen los cubiertos.</> },
+      ]} />
+      <P>Los tres precios son del <A href={DEAMARE}>mismo cuarteto</A>, mirados el 31 de diciembre de 2026. Es uno, no una media: te sirve para saber por dónde van los tiros. Pide otros dos con el mismo encargo.</P>
+      <FotoGrande foto={foto('cuarteto-2', 'El pasillo de una iglesia pequeña, con bancos de madera y luz al fondo', '50% 45%')} pie="Techo alto, piedra y madera. Aquí cuatro instrumentos suenan como veinte." />
+      <H2 id="altavoz">¿Hace falta altavoz?</H2>
+      <P>Es lo que nadie te avisa y lo que más se nota ese día. El propio cuarteto de los precios dice que en la mayoría de ceremonias y cócteles no es necesario, y que lo valoran en sitios muy amplios o al aire libre.</P>
+      <P>La prueba es fácil. Ponte donde van a tocar, que alguien se siente en la última silla y habla sin levantar la voz. Si te entiende, también oirá el violín. Si te pide que lo repitas, pregunta por el altavoz. Y por el enchufe, que en medio de un olivar no suele haber.</P>
+      <H2 id="menos">Si es mucho dinero</H2>
+      <P>Baja músicos antes que calidad. En una ceremonia corta, un violín y una guitarra emocionan igual. Estos son precios de música en directo de una <A href={EN_VIVO.url}>guía de Musiqua</A>, para cualquier estilo, no solo cuerda:</P>
+      <Lista color={C} filas={[
+        { que: 'Uno solo', como: <>{EN_VIVO.solista}. Un violín o un violonchelo para entrar y salir.</> },
+        { que: 'Dos', como: <>{EN_VIVO.duo}. Violín y piano, o violín y guitarra. Lo mejor para menos de cincuenta personas.</> },
+        { que: 'Tres', como: <>{EN_VIVO.trio}. Ya suena lleno. Es casi lo que cuesta un cuarteto, así que compara los dos.</> },
+      ]} />
+      <P>Otra idea: cuarteto en la ceremonia y DJ para todo lo demás. Te ahorras el segundo grupo y el que pone la música ya trae el altavoz que te hacía falta en el jardín.</P>
+    </GuiaRevista>
   );
 }

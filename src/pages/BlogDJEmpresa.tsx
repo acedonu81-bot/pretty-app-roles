@@ -1,127 +1,83 @@
-import { Helmet } from 'react-helmet-async';
-import PreciosDj from '@/components/PreciosDj';
-import { rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
-import { rangoHoras } from '@/data/tarifasDj';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
-import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
+import { Briefcase, Headphones } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import TeOyesHablar from '@/components/blog-guia/TeOyesHablar';
 import FichasRealesTira from '@/components/FichasRealesTira';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogDJEquipoPrecio from '@/components/BlogDJEquipoPrecio';
+import PreciosDj from '@/components/PreciosDj';
+import { foto } from '@/components/blog-guia/fotos';
+import { rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
+import { TARIFAS, rangoHoras } from '@/data/tarifasDj';
 
-const slug = 'dj-empresa-precio';
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para un evento de empresa?', acceptedAnswer: { '@type': 'Answer', text: `${soloDjTexto(4)}. Si el sitio no tiene sonido, el equipo suma. Pide el precio con el equipo y el desplazamiento incluidos.` } },
-  { '@type': 'Question', name: '¿Qué tipo de música pone un DJ en una fiesta de empresa?', acceptedAnswer: { '@type': 'Answer', text: 'En eventos corporativos el DJ adapta el repertorio al público: música de fondo durante la cena (pop, soul, jazz), música ambiental durante el cocktail y sesión más movida (pop, electrónica suave, éxitos de distintas décadas) para la pista de baile. El objetivo es que bailen todas las generaciones.' } },
-  { '@type': 'Question', name: '¿Puede el DJ hacer el papel de animador o presentador?', acceptedAnswer: { '@type': 'Answer', text: 'Algunos sí: presentan a los ponentes, dan paso a los premios o hacen la cuenta atrás de Año Nuevo. No todos lo hacen, así que dilo al pedir presupuesto y pregunta si va aparte.' } },
-  { '@type': 'Question', name: '¿Qué necesita el DJ para montar en el venue de empresa?', acceptedAnswer: { '@type': 'Answer', text: 'Normalmente necesita: espacio mínimo de 2x1,5m para la mesa de mezclas, 2-4 enchufes cerca del área DJ, acceso 1h antes para montaje y autorización del venue. Si el evento es en un hotel, confirma con el hotel si permiten DJs externos o tienen lista de proveedores.' } },
-] };
-
-const PRECIOS = [
-  { que: 'Cóctel o cena: solo el DJ, 4 horas', precio: rangoHoras(4) },
-  { que: 'Fiesta de empresa: solo el DJ, 6 horas', precio: rangoHoras(6) },
-  { que: 'Disco móvil con su equipo, 4 horas', precio: rangoDiscoMovil(4) },
-  { que: 'DJ para cualquier evento, lo habitual en España', precio: '350-500 €' },
-];
+const path = '/blog/dj-empresa-precio';
+const C = '#3730A3';
 
 export default function BlogDJEmpresa() {
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: "DJ para eventos de empresa: precio y cómo contratar 2027",
-    description: "Cuánto cuesta un DJ para un evento corporativo o fiesta de empresa. Precios 2027, qué incluye, qué música pone y cómo elegir el perfil correcto.",
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-06-07',
-    dateModified: '2026-12-26',
-    url: "https://xpeak.es/blog/dj-empresa-precio",
-    mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/dj-empresa-precio" },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: "DJ para eventos de empresa: precio y cómo contratar 2027", item: "https://xpeak.es/blog/dj-empresa-precio" },
-    ],
-  };
-
   return (
-    <>
-      <Helmet>
-        <title>DJ para eventos de empresa: precio y cómo contratar 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para un evento corporativo o fiesta de empresa. Precios 2027, qué incluye, qué música pone y cómo elegir el perfil correcto." />
-        <link rel="canonical" href={`https://xpeak.es/blog/${slug}`} />
-        <meta property="og:title" content="DJ para eventos de empresa: precio 2027 | XPEAK" />
-        <meta property="og:description" content="Precios y guía para contratar DJ en eventos corporativos. Fiesta de empresa, cocktail, cena de Navidad." />
-        <meta property="og:url" content={`https://xpeak.es/blog/${slug}`} />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('local-3', 'Brindis en una fiesta')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Empresas · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para eventos de empresa: precio y cómo contratar en 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Desde la cena de Navidad hasta el team building o el incentive de fin de año: el DJ corporativo cambia el ambiente de la noche. Te explicamos precios, qué pedir y cómo elegir el perfil correcto. Si ya tienes fecha en la capital, mira <a href="/contratar-dj/madrid" className="underline font-semibold" style={{ color: '#8B6A00' }}>DJs para eventos en Madrid</a> con su tarifa publicada.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para eventos de empresa (2027)</h2>
-              <PreciosDj filas={PRECIOS} fuentes={['xpeak', 'disco', 'cronoshare']} />
-            </section>
-            <FotoGrande foto={foto('dj-1', 'Las manos de un DJ sobre la mesa de mezclas')} />
-
-            <BlogDJEquipoPrecio contexto="empresa" tituloClass="text-lg font-black mb-4" className="" />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <FichasRealesTira roles={['dj', 'disco-movil']} titulo="DJs que ya están en XPEAK" articlePath="/blog/dj-empresa-precio" />
-
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/como-contratar-un-dj', cat: 'Guía', title: 'Cómo contratar un DJ: guía completa 2027' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                  { href: '/blog/como-organizar-evento-corporativo', cat: 'Empresa', title: 'Cómo organizar un evento corporativo 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-empresa-precio' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ para eventos de empresa: precio 2027" h1="DJ para eventos de empresa: precio y cómo contratar en 2027"
+      metaDesc={`Un DJ para una fiesta de empresa sale por ${rangoHoras(4)} las cuatro horas, según lo que publican ${TARIFAS.djs} DJs. A qué volumen va cada momento y qué preguntar.`}
+      entradilla="En una boda la gente viene a bailar. En una cena de empresa, primero hay que dejarles hablar. Coge el volumen y prueba."
+      publicada="2026-06-07" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }}
+      migas={[{ nombre: 'DJs', href: '/contratar-dj' }, { nombre: 'DJ para empresas' }]}
+      foto={foto('empresa-1', 'Un hombre con pajarita sirve champán a una invitada en una fiesta', '45% 40%')} color={C}
+      pieza={<TeOyesHablar articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Ponte tú de DJ' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'equipo', label: '¿Quién pone los altavoces?' }, { id: 'noche', label: 'La noche, hora a hora' }]}
+      pregunta="¿Organizas la fiesta o pinchas en ella?"
+      caminos={[
+        { id: 'organizo', titulo: 'Organizo la fiesta', Icon: Briefcase, color: C, indice: [{ id: 'elegir', label: 'Cinco preguntas al DJ' }], contenido: <>
+          <H2 id="elegir">Cinco preguntas antes de decir que sí</H2>
+          <Lista color={C} filas={[
+            { que: '¿Has hecho cenas de empresa?', como: 'No es lo mismo que una sala. Aquí hay gente de veinte y de sesenta, y el lunes se ven las caras.' },
+            { que: '¿Traes micro?', como: 'Siempre hay un discurso que nadie había avisado. Que sea sin cable y con pilas nuevas.' },
+            { que: '¿Cuándo montas?', como: 'Si la cena es a las nueve, los altavoces tienen que estar puestos antes de que llegue el primero.' },
+            { que: '¿Me haces factura?', como: 'Tu empresa la va a pedir. Y pregunta si el precio lleva ya el IVA.' },
+            { que: '¿Qué no vas a poner?', como: 'Dile tú los temas que en tu empresa sobran. Hay canciones que en una boda hacen gracia y aquí acaban en una reunión.' },
+          ]} />
+          <FichasRealesTira roles={['dj', 'disco-movil']} titulo="DJs que ya están en XPEAK" articlePath={path} />
+          <Invitacion color={C} titulo="Di el día, la ciudad y cuántos sois" texto="Ves la tarifa de cada DJ y hablas con él directamente." boton="Ver DJs" href="/contratar-dj" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#9A3412', indice: [{ id: 'repetir', label: 'Que te llamen el año que viene' }], contenido: <>
+          <H2 id="repetir">Que te llamen también el año que viene</H2>
+          <P>Lo bueno de las empresas es que hacen fiesta todos los años. Quien te contrata no busca al mejor mezclando: busca a alguien que no le dé un susto delante de su jefe.</P>
+          <Lista color="#9A3412" filas={[
+            { que: 'Llega antes', como: 'Con el equipo puesto y vestido cuando entra el primero. Eso lo cuentan más que la sesión.' },
+            { que: 'Baja la música', como: 'Durante la cena, casi nada. Si alguien se acerca a pedirte que bajes, ya vas tarde.' },
+            { que: 'Pide el guion', como: 'A qué hora habla quién y cómo se llama. Y prueba el micro con la sala vacía.' },
+            { que: 'Manda la factura al día siguiente', como: 'En una empresa pagan por orden de llegada. Pregunta también si te piden número de pedido.' },
+          ]} />
+          <P>Para facturar tienes que estar de alta. Está explicado paso a paso en <A href="/blog/darse-de-alta-como-dj-autonomo">cómo darse de alta como DJ</A>.</P>
+          <Invitacion color="#9A3412" titulo="Enseña que sabes estar en una cena" boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para un evento de empresa?', a: `${soloDjTexto(4)}. Si el sitio no tiene sonido, el equipo suma. Pide el precio con el equipo y el desplazamiento incluidos.` },
+        { q: '¿Qué tipo de música pone un DJ en una fiesta de empresa?', a: 'Depende del rato. Algo suave en el cóctel, casi de fondo en la cena y canciones que conozca todo el mundo cuando se abre el baile. Con edades tan mezcladas funciona mejor saltar de década que quedarse en un estilo.' },
+        { q: '¿Puede el DJ hacer el papel de animador o presentador?', a: 'Algunos sí: presentan a los ponentes, dan paso a los premios o hacen la cuenta atrás de Año Nuevo. No todos lo hacen, así que dilo al pedir presupuesto y pregunta si cambia el precio.' },
+        { q: '¿Qué necesita el DJ para montar en un local o en la oficina?', a: 'Un hueco para la mesa, un enchufe que no comparta con la cafetera y poder entrar antes que los invitados. Si es una oficina, avisa a seguridad y pregunta hasta qué hora se puede hacer ruido.' },
+        { q: '¿Cuántas horas de DJ hacen falta?', a: 'Si solo quieres baile, dos o tres. Si quieres música desde que entra la gente, cuenta desde el cóctel: salen cinco o seis. Pon la hora de fin por escrito y cuánto cuesta alargar.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/ideas-eventos-empresa-originales">ideas para eventos de empresa</A> o con <A href="/blog/como-organizar-evento-corporativo">cómo organizar uno entero</A>.</>} tag="DJ"
+    >
+      <Cifra n={rangoHoras(4)} color={C}>por cuatro horas de DJ, sin equipo. Sale de la tarifa que publican {TARIFAS.djs} DJs en XPEAK, quitando los más baratos y los más caros.</Cifra>
+      <P>Es el mismo precio que para otra fiesta. No hemos encontrado a nadie que publique tarifas solo para empresas, así que <S>si te cobran más «por ser empresa», pregunta qué lleva de más</S>. A veces hay motivo: montar a las tres de la tarde, esperar toda la cena o llevar micros para los premios.</P>
+      <H2 id="precio">Cuánto cuesta</H2>
+      <PreciosDj filas={[
+        { que: 'Cóctel o cena: solo el DJ, 4 horas', precio: rangoHoras(4) },
+        { que: 'La noche entera: solo el DJ, 6 horas', precio: rangoHoras(6) },
+        { que: 'Disco móvil con su equipo, 4 horas', precio: rangoDiscoMovil(4) },
+        { que: 'DJ para cualquier evento, lo habitual en España', precio: '350-500 €' },
+      ]} fuentes={['xpeak', 'disco', 'cronoshare']} />
+      <H2 id="equipo">¿Quién pone los altavoces?</H2>
+      <P>Es la pregunta que más cambia el precio. En un hotel o en un salón de bodas suele haber sonido y el DJ va solo a pinchar. En la oficina, en una terraza o en una nave vacía lo tiene que llevar él, y descargarlo, y recogerlo a las tres de la mañana.</P>
+      <P>Llama al sitio y pregunta tres cosas: si tienen altavoces, si dejan usarlos y hasta qué hora. Con esa respuesta, cualquier DJ te da el precio en el mismo mensaje.</P>
+      <FotoGrande foto={foto('empresa-2', 'Cuatro personas vestidas de fiesta charlan con una copa junto a unos globos', '60% 50%')} pie="Primera hora. Todavía hablan de trabajo. Música bajita y paciencia." />
+      <H2 id="noche">La noche, hora a hora</H2>
+      <Lista color={C} filas={[
+        { que: 'El cóctel', como: 'La gente llega a goteo y no sabe con quién ponerse. Un poco de música tapa ese silencio incómodo.' },
+        { que: 'La cena', como: 'Lo más bajo de la noche. En las mesas se han sentado juntos los que nunca se hablan: deja que lo hagan.' },
+        { que: 'El discurso', como: 'Silencio y micro abierto. Pactad una seña, porque el jefe siempre se levanta cinco minutos antes.' },
+        { que: 'El baile', como: 'La primera canción la tiene que conocer todo el mundo, desde el becario hasta quien se jubila. Si se vacía la pista en ese momento, piden el abrigo.' },
+        { que: 'El final', como: 'Acaba arriba. Mejor cortar con la pista llena que ver cómo se va quedando solo el de contabilidad.' },
+      ]} />
+    </GuiaRevista>
   );
 }

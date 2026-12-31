@@ -70,6 +70,16 @@ const CREDITOS = {
   'ibiza-1': { autor: 'A. Savin', url: 'https://commons.wikimedia.org/wiki/File:Ibiza_sunset_at_Es_Vedr%C3%A0_asv2023-04_img3.jpg', licencia: 'Arte Libre' },
   'hosteleria-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/plates-being-prepared-for-service-in-a-restaurant-kitchen', licencia: 'licencia libre' },
   'hosteleria-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/empty-restaurant-awaiting-guests', licencia: 'licencia libre' },
+  'cuarteto-1': { autor: 'Gerda Arendt', url: 'https://commons.wikimedia.org/wiki/File:Casals_Forum,_Arensky_string_quartet_encore.jpg', licencia: 'CC BY-SA 4.0' },
+  'cuarteto-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/small-chapel-interior', licencia: 'licencia libre' },
+  'empresa-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/formal-party-pouring-champagne', licencia: 'licencia libre' },
+  'empresa-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/formal-party-friends', licencia: 'licencia libre' },
+  'alta-1': { autor: 'Burst', url: 'https://burst.shopify.com/photos/view-from-above-as-person-sits-at-white-desktop', licencia: 'licencia libre' },
+  'alta-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/handful-of-euros-currency', licencia: 'licencia libre' },
+  'contrato-1': { autor: 'Blogtrepreneur', url: 'https://commons.wikimedia.org/wiki/File:Legal_Contract_%26_Signature_-_Warm_Tones.jpg', licencia: 'CC BY 2.0' },
+  'contrato-2': { autor: 'Burst', url: 'https://burst.shopify.com/photos/party-dj-in-action', licencia: 'licencia libre' },
+  'camareros-1': { autor: 'World Travel & Tourism Council', url: 'https://commons.wikimedia.org/wiki/File:WTTC_-_Members_%26_VIP_Dinner_-_28_September_2025_GS_Rome_(54819454023).jpg', licencia: 'CC BY 4.0' },
+  'camareros-2': { autor: 'World Travel & Tourism Council', url: 'https://commons.wikimedia.org/wiki/File:WTTC_-_1JB08117_(54054182923).jpg', licencia: 'CC BY 2.0' },
 } satisfies Record<string, Credito>;
 
 export type IdFoto = keyof typeof CREDITOS;
