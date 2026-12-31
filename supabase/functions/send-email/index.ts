@@ -4,6 +4,7 @@ import { enlaceFiesta, estadoAcuerdo, leerFiesta, type Mensaje } from '../_share
 import { enlaceContestar, taparLlaves } from '../_shared/contestar.ts';
 import { ocultarContacto } from '../_shared/ocultarContacto.ts';
 import { saleAunqueEsteDeBaja } from '../_shared/saleAunqueEsteDeBaja.ts';
+import { queSolicitud } from '../_shared/respuestaSolicitud.ts';
 import { SMTPClient } from 'https://deno.land/x/denomailer@1.6.0/mod.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
@@ -1822,7 +1823,9 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
   // este botón, así no llegan pruebas ni emails falsos a los profesionales.
   // Solo con clave de servicio y solo con enlaces a xpeak.es.
   particular_confirmar: (d) => ({
-    subject: d.profesional
+    // neutro (31 dic 2026): a quien está de baja, sin nada de lo escrito en el formulario,
+    // que puede haberlo rellenado otra persona con su correo.
+    subject: d.neutro ? 'Confirma tu solicitud en XPEAK' : d.profesional
       ? `${esc(d.name)}, confirma tu solicitud a ${esc(d.profesional)}`
       : `${esc(d.name)}, confirma tu solicitud de ${esc(d.oficio ?? 'profesional')}`,
     to: d.email,
@@ -1830,7 +1833,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     html: base(`
       <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Confirma y se la mandamos</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 10px">
-        Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, has pedido <strong style="color:#0a0908">${esc(d.oficio ?? '')}</strong>${d.profesional ? ` a <strong style="color:#0a0908">${esc(d.profesional)}</strong>` : ''} para el <strong style="color:#0a0908">${esc(d.fecha ?? '')}</strong> en <strong style="color:#0a0908">${esc(d.ciudad ?? '')}</strong>.
+        ${d.neutro ? `Alguien ha pedido un profesional en XPEAK con este correo para el <strong style="color:#0a0908">${esc(d.fecha ?? '')}</strong>.` : `Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, has pedido <strong style="color:#0a0908">${esc(d.oficio ?? '')}</strong>${d.profesional ? ` a <strong style="color:#0a0908">${esc(d.profesional)}</strong>` : ''} para el <strong style="color:#0a0908">${esc(d.fecha ?? '')}</strong> en <strong style="color:#0a0908">${esc(d.ciudad ?? '')}</strong>.`}
       </p>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">
         ${d.profesional
@@ -3672,6 +3675,9 @@ async function atender(req: Request): Promise<Response> {
     const tmpl = TEMPLATES[type];
     if (!tmpl) return new Response(JSON.stringify({ error: `Unknown type: ${type}` }), { status: 400, headers: corsHeaders });
 
+    // Tal como está en la solicitud, antes de ponerla legible: la usa la comprobación de bajas.
+    const fechaSolicitud = String(data?.fecha ?? data?.event_date ?? '') || null;
+
     // Fecha del evento legible (4 dic 2026): "2027-01-09" o "09/01/2027" salían
     // tal cual en el correo; ahora "sábado 9 de enero de 2027".
     if (data && typeof data.event_date === 'string') {
@@ -3874,7 +3880,14 @@ async function atender(req: Request): Promise<Response> {
       const resolvedUserId = data?.user_id ?? data?.professional_user_id ?? null;
       const { data: optedOut } = await optOutClient
         .rpc('email_opted_out', { p_user_id: resolvedUserId, p_email: to });
-      if (optedOut) {
+      // De baja, pero es la respuesta a una solicitud que hizo después: esa sí le llega.
+      // En un mensaje o una propuesta, el profesional es quien llama; nunca un dato del correo.
+      const cual = optedOut ? queSolicitud(type, {
+        fecha: fechaSolicitud, modo: data?.modo, servidor: isTrusted,
+        profesional: callerId ?? (type === 'booking_status_update' ? data?.professional_user_id ?? null : null),
+      }) : null;
+      const { data: laEspera } = cual ? await optOutClient.rpc('correo_de_solicitud_permitida', { p_email: to, ...cual }) : { data: false };
+      if (optedOut && laEspera !== true) {
         return new Response(JSON.stringify({ ok: true, skipped: 'opt_out' }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
       }
     }

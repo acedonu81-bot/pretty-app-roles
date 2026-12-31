@@ -25,7 +25,7 @@ export const LineaAlta = ({ rol }: { rol: string }) => {
   return (
     <>
       Solo 30 segundos. Si eres DJ o disco móvil en Madrid, Barcelona o Andalucía, se entra con un plan
-      {isNative ? '.' : <>: <strong style={{ color: '#111' }}>desde {PRECIO}&nbsp;€ al mes, con el primer mes de prueba</strong>.</>}
+      {isNative ? '.' : <>: <strong style={{ color: '#111' }}>desde {PRECIO}&nbsp;€ al mes, con el primer mes de prueba</strong>. Sin permanencia: cancelas cuando quieras.</>}
     </>
   );
 };
@@ -41,7 +41,7 @@ export const AvisoPlanCiudad = ({ rol, ciudad }: { rol: string; ciudad: string }
         <p className="font-black" style={{ color: '#065f46' }}>¿Eres DJ o disco móvil? En {zona} se entra con un plan</p>
         {isNative
           ? <p className="mt-1">Lo eliges después de crear tu cuenta. Sin permanencia.</p>
-          : <p className="mt-1">Desde {PRECIO}&nbsp;€ al mes. El primer mes es de prueba: pones la tarjeta y hoy pagas 0&nbsp;€. Si cancelas antes de que acabe, no se cobra nada.</p>}
+          : <p className="mt-1">Desde {PRECIO}&nbsp;€ al mes. El primer mes es de prueba: pones la tarjeta y hoy pagas 0&nbsp;€. Si cancelas antes de que acabe, no se cobra nada. Sin permanencia: cancelas cuando quieras.</p>}
         <p className="mt-1" style={{ color: '#4b5563' }}>Los demás oficios entran sin plan.</p>
       </div>
     </div>
