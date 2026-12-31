@@ -3,6 +3,7 @@ import { firmarAcceso, firmarRespuesta, firmarValoracion } from '../_shared/acce
 import { enlaceFiesta, estadoAcuerdo, leerFiesta, type Mensaje } from '../_shared/tuFiesta.ts';
 import { enlaceContestar, taparLlaves } from '../_shared/contestar.ts';
 import { ocultarContacto } from '../_shared/ocultarContacto.ts';
+import { saleAunqueEsteDeBaja } from '../_shared/saleAunqueEsteDeBaja.ts';
 import { SMTPClient } from 'https://deno.land/x/denomailer@1.6.0/mod.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
@@ -3861,8 +3862,8 @@ async function atender(req: Request): Promise<Response> {
     }
 
     // Check email opt-out (skip for admin-only emails sent to XPEAK)
-    // El aviso de un cobro próximo llega siempre, aunque haya baja de correos.
-    if (!esBuzonXpeak(to) && type !== 'premium_primer_cobro' && type !== 'prueba_no_valida' && !String(type).startsWith('invitacion_')) {
+    // Los que salen siempre, con el porqué, en _shared/saleAunqueEsteDeBaja.ts.
+    if (!esBuzonXpeak(to) && !saleAunqueEsteDeBaja(type)) {
       const optOutClient = createClient(
         Deno.env.get('SUPABASE_URL') ?? '',
         Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
