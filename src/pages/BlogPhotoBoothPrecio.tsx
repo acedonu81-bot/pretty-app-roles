@@ -1,10 +1,12 @@
 import { Helmet } from 'react-helmet-async';
 import CtaProfesional from '@/components/CtaProfesional';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
 
 const article = {
   '@context': 'https://schema.org',
@@ -124,26 +126,7 @@ export default function BlogPhotoBoothPrecio() {
       </Helmet>
 
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#4F46E5' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a
-              href="/auth?mode=register"
-              className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
-              style={{ background: 'linear-gradient(90deg,#4F46E5,#B8941E)', color: '#000' }}
-            >
-              Unirse
-            </a>
-          </div>
-        </nav>
-
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>
-            ← Todos los artículos
-          </a>
-
-          <div className="mb-8">
+        <PortadaRevista foto={foto('cabina-1', 'Amigas celebran con champán')}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Bodas · Eventos · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">
               Cuánto cuesta un photo booth para boda o evento en España 2027
@@ -152,7 +135,8 @@ export default function BlogPhotoBoothPrecio() {
               El photo booth se ha convertido en uno de los elementos más solicitados en bodas y eventos en España. Da igual si buscas el clásico con impresión, el moderno 360° o la elegante mirror booth: en esta guía encontrarás los precios reales y todo lo que incluye cada modalidad.
             </p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
-          </div>
+        </PortadaRevista>
+        <CuerpoRevista>
 
           <div className="space-y-10">
             {/* TIPOS */}
@@ -180,6 +164,7 @@ export default function BlogPhotoBoothPrecio() {
                 ))}
               </div>
             </section>
+            <FotoGrande foto={foto('cabina-2', 'Equipo de fotografía montado en casa')} />
 
             {/* PRECIOS RESUMEN */}
             <section>
@@ -303,12 +288,13 @@ export default function BlogPhotoBoothPrecio() {
           </div>
           <BlogAuthor />
           <BlogShare />
-        </main>
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <BlogRelatedPosts currentSlug='/blog/photobooth-precio-boda-evento' tag='Fotografía' />
         <CtaProfesional slug="photo-booth" origen="blog" />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="general" storageKey="xpeak_scrollcta_photo_booth_precio" articlePath="/blog/photobooth-precio-boda-evento" />
       </div>
     </>
   );

@@ -1,14 +1,12 @@
 import { Helmet } from 'react-helmet-async';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
-import BlogTopCTA from '@/components/BlogTopCTA';
 
 const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Contrato para DJ: qué debe incluir y cómo redactarlo (2027)', description: 'Guía completa sobre qué cláusulas debe tener un contrato de DJ para eventos. Checklist legal, errores frecuentes y cómo protegerte antes del evento.', datePublished: '2026-05-27', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/contrato-dj-que-debe-incluir' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
@@ -60,22 +58,13 @@ export default function BlogContratoDJ() {
       </Helmet>
 
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Unirse</a>
-          </div>
-        </nav>
-
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-
-          <div className="mb-8">
+        <PortadaRevista foto={foto('dj-1', 'Las manos de un DJ sobre la mesa de mezclas')}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Contrato para DJ: qué debe incluir y cómo redactarlo (2027)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Un contrato mal redactado es la causa número uno de conflictos entre DJs y organizadores. Esta guía cubre todas las cláusulas que deben estar y los errores que cuestan dinero.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>6 julio 2026</time>
+        </PortadaRevista>
+        <CuerpoRevista>
             <BlogAnswerBox
               question="¿Qué debe incluir un contrato de DJ?"
               answer="Un contrato de DJ debe incluir: fecha, horario y lugar del evento; equipo de sonido e iluminación detallado; precio total y forma de pago con la señal; cláusula de cancelación para ambas partes; y penalizaciones por retraso o no presentación. Sin estos elementos el contrato no protege a ninguna de las dos partes."
@@ -92,7 +81,6 @@ export default function BlogContratoDJ() {
                 height={450}
               />
             </picture>
-          </div>
 
           <div className="space-y-10">
             <section>
@@ -109,11 +97,7 @@ export default function BlogContratoDJ() {
                 ))}
               </div>
             </section>
-
-            <DJResourcesAffiliate role="dj" />
-
-            <BlogEmailCapture variant="plantilla" intent="contratar-dj" articlePath="/blog/contrato-dj-que-debe-incluir" />
-            <BlogInlineCTA role="dj" variant="upgrade" articlePath="/blog/contrato-dj-que-debe-incluir" />
+            <FotoGrande foto={foto('disco-2', 'Un DJ anima al público')} />
 
             <section>
               <h2 className="text-lg font-black mb-4">Errores frecuentes que cuestan dinero</h2>
@@ -211,12 +195,13 @@ export default function BlogContratoDJ() {
               <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Contratar DJ con contrato digital →</a>
             </div>
           </div>
-</main>
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BlogAuthor />
         <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/contrato-dj-que-debe-incluir' tag='DJ' />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="dj" storageKey="xpeak_scrollcta_contrato_dj" articlePath="/blog/contrato-dj-que-debe-incluir" />
       </div>
     </>
   );

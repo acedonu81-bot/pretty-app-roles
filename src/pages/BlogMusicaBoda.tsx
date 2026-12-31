@@ -2,11 +2,11 @@ import { Helmet } from 'react-helmet-async';
 import { EN_VIVO, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
 import { rangoHoras } from '@/data/tarifasDj';
 import PreciosDj from '@/components/PreciosDj';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
@@ -99,23 +99,7 @@ export default function BlogMusicaBoda() {
       </Helmet>
 
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
-              style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-              Unirse
-            </a>
-          </div>
-        </nav>
-
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>
-            ← Todos los artículos
-          </a>
-
-          <div className="mb-8">
+        <PortadaRevista foto={foto('boda-2', 'Dos novios bromean el día de su boda')}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>Bodas · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">
               Música para bodas: DJ, banda en directo o lista de reproducción, guía 2027
@@ -124,6 +108,8 @@ export default function BlogMusicaBoda() {
               La música es lo que hace bailar a tus invitados a las 3 de la mañana. Te comparamos las cuatro opciones, con su precio y cuándo elegir cada una.
             </p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
+        </PortadaRevista>
+        <CuerpoRevista>
             <BlogAnswerBox
               question="¿Qué música poner en una boda?"
               answer="Una boda tiene cuatro momentos musicales: ceremonia (música clásica o acústica), cóctel (jazz o lounge suave), cena (ambiente discreto de fondo) y baile (pop, latino o el género favorito de los novios). Puedes resolver los cuatro con un DJ, o poner música en directo al principio y DJ para el baile."
@@ -140,10 +126,6 @@ export default function BlogMusicaBoda() {
                 height={450}
               />
             </picture>
-          </div>
-
-          <BlogEmailCapture variant="presupuestos" intent="contratar-dj" articlePath="/blog/musica-para-bodas-guia" />
-          <BlogInlineCTA role="dj" variant="upgrade" articlePath="/blog/musica-para-bodas-guia" />
 
           <div className="space-y-10">
             <section>
@@ -189,6 +171,7 @@ export default function BlogMusicaBoda() {
                 />
               </div>
             </section>
+            <FotoGrande foto={foto('grupo-2', 'Una persona toca la guitarra acústica')} />
 
             <section>
               <h2 className="text-lg font-black mb-3">La combinación perfecta: DJ + cuarteto</h2>
@@ -278,12 +261,13 @@ export default function BlogMusicaBoda() {
               </a>
             </div>
           </div>
-        </main>
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <BlogAuthor />
       <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/musica-para-bodas-guia' tag='DJ' />
+        </div>
         <FooterPublic />
-      <BlogScrollCTA role="dj" storageKey="xpeak_scrollcta_musica_boda" articlePath="/blog/musica-para-bodas-guia" />
       </div>
     </>
   );

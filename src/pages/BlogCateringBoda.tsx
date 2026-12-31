@@ -1,12 +1,12 @@
 import { Helmet } from 'react-helmet-async';
 import CtaProfesional from '@/components/CtaProfesional';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
 const article = { '@context': 'https://schema.org', '@type': 'Article', headline: '¿Cuánto cuesta el catering de una boda? Precio por persona en España (2027)', description: 'Guía de precios del catering para bodas en España. Coste por persona según menú, formato y número de invitados. Todo lo que incluye y cómo negociar.', datePublished: '2026-05-04',
   dateModified: '2026-10-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/catering-boda-precio-por-persona' };
@@ -44,21 +44,13 @@ export default function BlogCateringBoda() {
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
       </Helmet>
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#B45309' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#B45309,#B8941E)', color: '#000' }}>Unirse</a>
-          </div>
-        </nav>
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-          <div className="mb-8">
+        <PortadaRevista foto={foto('planner-1', 'Mesa de boda decorada con flores')}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#B45309' }}>Catering · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">¿Cuánto cuesta el catering de una boda? Precio por persona en España (2027)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El catering es la partida más grande del presupuesto de una boda. Aquí tienes los precios reales por formato, qué incluye cada paquete y cómo no llevarte sorpresas el día del evento.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
-          </div>
+        </PortadaRevista>
+        <CuerpoRevista>
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Precios de catering de boda por formato (2027)</h2>
@@ -69,6 +61,7 @@ export default function BlogCateringBoda() {
                 </table>
               </div>
             </section>
+            <FotoGrande foto={foto('catering-1', 'Platos preparados en una cocina')} />
             <section>
               <h2 className="text-lg font-black mb-3">¿Qué factores disparan (o reducen) el precio?</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -117,15 +110,14 @@ export default function BlogCateringBoda() {
               <a href="/contratar-camareros" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#B45309,#B8941E)', color: '#000' }}>Ver camareros en XPEAK →</a>
             </div>
           </div>
-                  <BlogEmailCapture variant="presupuestos" intent="contratar-staff" articlePath="/blog/catering-boda-precio-por-persona" />
-</main>
-        <DJResourcesAffiliate role="catering" />
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 my-10"><KomvoBanner origen="blog" /></div>
         <BlogAuthor />
         <BlogShare />
         <CtaProfesional slug="catering" origen="blog" />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="general" storageKey="xpeak_scrollcta_catering_boda" articlePath="/blog/catering-boda-precio-por-persona" />
       </div>
     </>
   );

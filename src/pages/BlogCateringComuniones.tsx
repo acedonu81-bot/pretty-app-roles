@@ -3,13 +3,13 @@ import CtaProfesional from '@/components/CtaProfesional';
 import PreciosDj from '@/components/PreciosDj';
 import { COMUNION, rangoDiscoMovil } from '@/data/preciosDjFuentes';
 import { euros } from '@/data/tarifasDj';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
 const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Catering para comuniones en España: precio por persona y qué incluye (2027)', description: 'Cuánto cuesta el catering de una comunión: 90 € el cubierto de media, la cuenta según tus invitados, qué formato elegir y cómo gastar menos.', datePublished: '2026-05-07',
   dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/catering-comuniones-precio-persona' };
@@ -49,18 +49,13 @@ export default function BlogCateringComuniones() {
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
       </Helmet>
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#B45309' }}>XPEAK</a>
-          <div className="flex items-center gap-3"><a href="/blog" className="text-xs font-bold" style={{ color: '#3d3d4e' }}>Blog</a><a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#B45309,#B8941E)', color: '#000' }}>Unirse</a></div>
-        </nav>
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-          <div className="mb-8">
+        <PortadaRevista foto={foto('comunion-2', 'Mesa de dulces al aire libre')}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#B45309' }}>Catering · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Catering para comuniones en España: precio por persona y qué incluye (2027)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El catering es la partida más importante del presupuesto de una comunión. Aquí tienes cuánto sale el cubierto, la cuenta según tus invitados y qué preguntar.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-          </div>
+        </PortadaRevista>
+        <CuerpoRevista>
           <div className="space-y-10">
 
             <section>
@@ -70,6 +65,7 @@ export default function BlogCateringComuniones() {
                 fuentes={['comunion']}
               />
             </section>
+            <FotoGrande foto={foto('catering-2', 'Mesa con comida para compartir')} />
 
             <section>
               <h2 className="text-lg font-black mb-4">Qué formato elegir</h2>
@@ -166,15 +162,14 @@ export default function BlogCateringComuniones() {
               </div>
             </section>
           </div>
-                  <BlogEmailCapture variant="presupuestos" intent="contratar-staff" articlePath="/blog/catering-comuniones-precio-persona" />
-</main>
-        <DJResourcesAffiliate role="catering" />
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BlogAuthor />
         <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/catering-comuniones-precio-persona' tag='Catering' />
         <CtaProfesional slug="catering" origen="blog" />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="general" storageKey="xpeak_scrollcta_catering_comuniones" articlePath="/blog/catering-comuniones-precio-persona" />
       </div>
     </>
   );

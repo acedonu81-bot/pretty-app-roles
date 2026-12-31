@@ -3,10 +3,11 @@ import CtaProfesional from '@/components/CtaProfesional';
 import PreciosDj from '@/components/PreciosDj';
 import { MENU_EMPRESA, rangoDiscoMovil, STAFF } from '@/data/preciosDjFuentes';
 import { rangoHoras } from '@/data/tarifasDj';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 
@@ -44,21 +45,13 @@ export default function BlogFiestaEmpresa() {
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
       </Helmet>
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#6D28D9' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#6D28D9,#B8941E)', color: '#000' }}>Unirse</a>
-          </div>
-        </nav>
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-          <div className="mb-8">
+        <PortadaRevista foto={foto('disco-1', 'Pista de baile llena entre luces y humo')}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#6D28D9' }}>Eventos · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo organizar una fiesta de empresa: checklist completo y proveedores (2027)</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Si te ha tocado organizarla a ti, aquí tienes qué hacer cada mes y cuánto cuesta cada cosa.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-          </div>
+        </PortadaRevista>
+        <CuerpoRevista>
           <div className="space-y-10">
 
             <section>
@@ -79,6 +72,7 @@ export default function BlogFiestaEmpresa() {
                 ))}
               </div>
             </section>
+            <FotoGrande foto={foto('local-3', 'Brindis en una fiesta')} />
 
             <section>
               <h2 className="text-lg font-black mb-4">Cuánto cuesta cada cosa</h2>
@@ -128,14 +122,14 @@ export default function BlogFiestaEmpresa() {
               </div>
             </div>
           </div>
-                  <BlogEmailCapture variant="presupuestos" intent="contratar-dj" articlePath="/blog/como-organizar-fiesta-empresa" />
-</main>
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BlogAuthor />
         <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/como-organizar-fiesta-empresa' tag='Eventos' />
         <CtaProfesional slug="" origen="blog" />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="empresario" storageKey="xpeak_scrollcta_fiesta_empresa" articlePath="/blog/como-organizar-fiesta-empresa" />
       </div>
     </>
   );

@@ -1,13 +1,13 @@
 import { Helmet } from 'react-helmet-async';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
+import { fotoCiudad } from '@/data/fotosCiudad';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import BlogShare from '@/components/BlogShare';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaComparar, respuestaOficio } from '@/data/preciosOficios';
 
@@ -37,28 +37,23 @@ export default function BlogMaquillajeMarbella() {
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
       </Helmet>
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#DB2777' }}>XPEAK</a>
-          <div className="flex items-center gap-3"><a href="/blog" className="text-xs font-bold " style={{ color: '#3d3d4e' }}>Blog</a><a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>Unirse</a></div>
-        </nav>
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-          <div className="mb-8">
+        <PortadaRevista foto={fotoCiudad('marbella')!}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Marbella · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Marbella: guía 2027</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Marbella tiene uno de los mercados de maquillaje de novia más exclusivos de España, con bodas en villas de la Milla de Oro y hoteles 5 estrellas para clientela internacional de alto poder adquisitivo.</p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
+        </PortadaRevista>
+        <CuerpoRevista>
             <BlogAnswerBox
               question="¿Cuánto cobra una maquilladora en Marbella?"
               answer={respuestaOficio('maquillaje', 'Marbella')}
             />
-          </div>
-          <BlogInlineCTA role="makeup" variant="upgrade" articlePath="/blog/maquillaje-eventos-marbella" />
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Marbella</h2>
               <PreciosOficio oficio="maquillaje" />
             </section>
+            <FotoGrande foto={foto('maquillaje-2', 'Aplicación de maquillaje con un pincel')} />
             <section>
               <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Marbella</h2>
               <div className="space-y-2">{['Villas privadas de la Milla de Oro: maquillaje de novia para bodas de alto presupuesto','Hoteles 5 estrellas del entorno: bodas y eventos de lujo con clientela internacional','Puerto Banús: maquillaje para eventos de marca y presentaciones exclusivas','Temporada alta (junio-septiembre): pico de demanda con la máxima afluencia turística'].map((item,i) => (<div key={i} className="flex items-start gap-3 p-3 rounded-lg" style={{ background: 'rgba(0,0,0,0.02)' }}><span className="text-xs font-black shrink-0 mt-0.5" style={{ color: '#DB2777' }}>✓</span><p className="text-xs" style={{ color: '#111' }}>{item}</p></div>))}</div>
@@ -86,14 +81,13 @@ export default function BlogMaquillajeMarbella() {
               <a href="/contratar-maquillaje/marbella" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>Ver maquilladoras en Marbella →</a>
             </div>
           </div>
-          <BlogEmailCapture variant="presupuestos" intent="contratar-makeup" articlePath="/blog/maquillaje-eventos-marbella" />
-        </main>
-        <DJResourcesAffiliate role="maquillaje" />
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BlogAuthor />
         <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/maquillaje-eventos-marbella' tag='Maquillaje' />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="makeup_pro" storageKey="xpeak_scrollcta_maquillaje_marbella_v2" articlePath="/blog/maquillaje-eventos-marbella" />
       </div>
     </>
   );

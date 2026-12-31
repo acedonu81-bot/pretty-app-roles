@@ -1,14 +1,13 @@
 import { Helmet } from 'react-helmet-async';
+import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
+import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { foto } from '@/components/blog-guia/fotos';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogInlineCTA from '@/components/BlogInlineCTA';
-import BlogScrollCTA from '@/components/BlogScrollCTA';
-import BlogEmailCapture from '@/components/BlogEmailCapture';
 import BlogAnswerBox from '@/components/BlogAnswerBox';
 import BlogAuthor from '@/components/BlogAuthor';
 import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
 import BlogShare from '@/components/BlogShare';
-import DJResourcesAffiliate from '@/components/DJResourcesAffiliate';
 
 const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Código de buenas prácticas del DJ profesional (2027)', description: 'Las normas de conducta profesional que todo DJ de eventos debería seguir, basadas en el decálogo de AEDYP y estándares de asociaciones internacionales como USDJA.', datePublished: '2026-10-06', dateModified: '2026-10-25', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/codigo-buenas-practicas-dj' };
 const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
@@ -87,18 +86,7 @@ export default function BlogCodigoBuenasPracticasDJ() {
       </Helmet>
 
       <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
-          <a href="/" className="text-lg font-black tracking-tight" style={{ color: '#8B6A00' }}>XPEAK</a>
-          <div className="flex items-center gap-3">
-            <a href="/blog" className="text-xs font-bold hidden sm:block" style={{ color: '#3d3d4e' }}>Blog</a>
-            <a href="/auth?mode=register" className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Unirse</a>
-          </div>
-        </nav>
-
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-          <a href="/blog" className="inline-flex items-center gap-1 text-xs mb-6 transition-opacity hover:opacity-70" style={{ color: '#3d3d4e' }}>← Todos los artículos</a>
-
-          <div className="mb-8">
+        <PortadaRevista foto={foto('dj-2', 'Unos auriculares bajo luz naranja')}>
             <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · XPEAK Blog</p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Código de buenas prácticas del DJ profesional</h1>
             <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
@@ -112,11 +100,12 @@ export default function BlogCodigoBuenasPracticasDJ() {
               </a>. Esta guía reúne las 9 normas en las que coinciden.
             </p>
             <time className="text-xs mt-3 block" style={{ color: '#666' }}>25 octubre 2026</time>
+        </PortadaRevista>
+        <CuerpoRevista>
             <BlogAnswerBox
               question="¿Qué es el código de buenas prácticas de un DJ?"
               answer="Es el conjunto de normas de conducta profesional que rigen el trabajo de un DJ de eventos: uso legal de música y equipo, cumplimiento fiscal, puntualidad, trato al cliente, respeto entre profesionales y condiciones de trabajo adecuadas. En España, la referencia más citada es el Decálogo de Buenas Prácticas de AEDYP."
             />
-          </div>
 
           <div className="space-y-10">
             <section>
@@ -134,11 +123,7 @@ export default function BlogCodigoBuenasPracticasDJ() {
                 ))}
               </div>
             </section>
-
-            <DJResourcesAffiliate role="dj" />
-
-            <BlogEmailCapture variant="plantilla" intent="contratar-dj" articlePath="/blog/codigo-buenas-practicas-dj" />
-            <BlogInlineCTA role="dj" variant="upgrade" articlePath="/blog/codigo-buenas-practicas-dj" />
+            <FotoGrande foto={foto('dj-1', 'Las manos de un DJ sobre la mesa de mezclas')} />
 
             <section>
               <h2 className="text-lg font-black mb-3">Por qué importa esto si contratas un DJ</h2>
@@ -154,7 +139,6 @@ export default function BlogCodigoBuenasPracticasDJ() {
             </section>
 
             <WarmUpAcademyBanner variante="tira" paraDJs origen="blog:codigo-buenas-practicas-dj" />
-
 
             <section>
               <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
@@ -213,12 +197,13 @@ export default function BlogCodigoBuenasPracticasDJ() {
               <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Buscar DJ en XPEAK →</a>
             </div>
           </div>
-</main>
+        </CuerpoRevista>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BlogAuthor />
         <BlogShare />
         <BlogRelatedPosts currentSlug='/blog/codigo-buenas-practicas-dj' tag='DJ' />
+        </div>
         <FooterPublic />
-        <BlogScrollCTA role="dj" storageKey="xpeak_scrollcta_codigo_buenas_practicas_dj" articlePath="/blog/codigo-buenas-practicas-dj" />
       </div>
     </>
   );
