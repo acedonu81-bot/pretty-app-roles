@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X, ArrowRight } from 'lucide-react';
+import { marcaPedir } from '@/lib/toqueTemprano';
 import { Pasos } from '@/components/portada/PasosPortada';
 
 // Estrella dorada de cinco puntas (SVG, sin figuras): va sobre la X del logo.
@@ -35,7 +36,7 @@ const FASES = {
 
 const Botones = ({ onPedir, fase }: { onPedir: () => void; fase: string }) => (
   <div className="mt-4 md:mt-6 flex flex-wrap items-center justify-center gap-2 md:gap-3">
-    <button onClick={() => { medir(`portada_${fase}_pedir`); onPedir(); }} className="rounded-xl px-3 md:px-6 py-3 text-[13px] sm:text-sm md:text-base font-black transition-transform hover:scale-[1.03]"
+    <button {...marcaPedir('navidad')} onClick={() => { medir(`portada_${fase}_pedir`); onPedir(); }} className="rounded-xl px-3 md:px-6 py-3 text-[13px] sm:text-sm md:text-base font-black transition-transform hover:scale-[1.03]"
       style={{ background: 'linear-gradient(90deg,#F3D774,#D4AF37 55%,#B8941E)', color: '#1a1208', boxShadow: '0 10px 28px rgba(212,175,55,0.35)' }}>
       Pedir presupuesto
     </button>
