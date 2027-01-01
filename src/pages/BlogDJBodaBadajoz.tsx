@@ -1,70 +1,82 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import DosRelojes from '@/components/blog-guia/DosRelojes';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
-const slug = 'dj-bodas-badajoz'; const ciudad = 'Badajoz';
-const ZONAS = [{ zona: 'Badajoz capital', fincas: 'Fincas y haciendas en el entorno', nota: 'Muchas fincas cerca' },{ zona: 'Mérida', fincas: 'Teatro Romano, Parador, fincas históricas', nota: 'Patrimonio único' },{ zona: 'Tierra de Barros', fincas: 'Dehesas entre viñedos y olivos', nota: 'Paisaje extremeño auténtico' },{ zona: 'Sierra de Tentudía', fincas: 'Cortijos de sierra, frescos en verano', nota: 'Natural e íntimo' }];
-const faq = [{ q: `¿Cuánto cuesta un DJ para una boda en ${ciudad}?`, a: respuestaPrecioBoda('badajoz') },{ q: `¿Mérida es un buen destino para bodas con DJ?`, a: `Sí. El conjunto arqueológico de Mérida (Patrimonio UNESCO) tiene un Parador y varios espacios únicos para bodas. El Teatro Romano no es accesible para bodas privadas, pero el entorno sí tiene opciones exclusivas.` },{ q: `¿Cuándo es la mejor época para bodas en ${ciudad}?`, a: `Abril-junio y septiembre-octubre. El verano extremeño es brutal (45°C en Badajoz es habitual). Para bodas al exterior, los meses de primavera y otoño son los únicos viables.` }];
-const faqPageSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: `DJs para bodas en Badajoz`, description: `Encuentra y contrata DJs verificados para bodas y eventos en Badajoz. Contrato digital opcional.`, serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Badajoz' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: `https://xpeak.es/blog/dj-bodas-badajoz` };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=4452&k=ext';
+const ELVAS = 'https://es.wikipedia.org/wiki/Elvas';
+
+const path = '/blog/dj-bodas-badajoz';
+const C = '#14532D';
+
 export default function BlogDJBodaBadajoz() {
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: "DJ para bodas en Badajoz: precio 2027",
-    description: respuestaPrecioBoda('badajoz'),
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-06-07',
-    dateModified: '2026-12-27',
-    url: "https://xpeak.es/blog/dj-bodas-badajoz",
-    mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/dj-bodas-badajoz" },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: "DJ para bodas en Badajoz: precio 2027", item: "https://xpeak.es/blog/dj-bodas-badajoz" },
-    ],
-  };
-
-        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-  return (<><Helmet><title>DJ para bodas en Badajoz: precio 2027 | XPEAK</title><meta name="description" content={`Cuánto cuesta un DJ para una boda en ${ciudad}. Precios 2027, dehesas extremeñas, Mérida y cómo contratar el mejor DJ.`} /><link rel="canonical" href={`https://xpeak.es/blog/${slug}`} /><meta property="og:title" content={`DJ bodas ${ciudad} 2027 | XPEAK`} /><meta property="og:url" content={`https://xpeak.es/blog/${slug}`} /><meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" /><meta name="twitter:card" content="summary_large_image" /><script type="application/ld+json">{JSON.stringify(serviceSchema)}</script><script type="application/ld+json">{JSON.stringify(articleSchema)}</script><script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script><script type="application/ld+json">{JSON.stringify(faqPageSchema)}</script></Helmet>
-  <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-    <PortadaRevista foto={fotoCiudad('badajoz')!}>
-        <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · {ciudad} · XPEAK Blog</p>
-        <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en {ciudad}: precio y cómo contratar en 2027</h1>
-        <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Extremadura tiene algunos de los sitios más especiales de España: dehesas con encinas centenarias, Mérida con su legado romano y haciendas con historia. Guía 2027.</p>
-        <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-    </PortadaRevista>
-    <CuerpoRevista>
-        <BlogAnswerBox question={`¿Cuánto cuesta un DJ para una boda en ${ciudad}?`} answer={respuestaPrecioBoda('badajoz')} />
-      <div className="space-y-10">
-        <section><h2 className="text-lg font-black mb-4">Precios DJ boda en {ciudad} (2027)</h2><PreciosBodaCiudad ciudad="badajoz" /></section>
-        <FotoGrande foto={foto('dj-1', 'Las manos de un DJ sobre la mesa de mezclas')} />
-        <section><h2 className="text-lg font-black mb-4">Zonas de boda en Extremadura</h2><div className="space-y-3">{ZONAS.map((z,i)=>(<div key={z.zona} className="p-4 rounded-xl" style={{background:i%2===0?'rgba(0,0,0,0.025)':'rgba(0,0,0,0.015)',border:'1px solid rgba(0,0,0,0.04)'}}><div className="flex items-start justify-between mb-1"><p className="text-xs font-bold">{z.zona}</p><span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{background:'rgba(212,175,55,0.1)',color: '#8B6A00'}}>{z.nota}</span></div><p className="text-xs" style={{color:'#3d3d4e'}}>{z.fincas}</p></div>))}</div></section>
-        <section><h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2><div className="space-y-4">{faq.map(f=>(<div key={f.q} className="p-5 rounded-xl" style={{background:'rgba(0,0,0,0.03)',border:'1px solid rgba(0,0,0,0.06)'}}><h3 className="text-sm font-bold mb-2">{f.q}</h3><p className="text-sm leading-relaxed" style={{color:'#222'}}>{f.a}</p></div>))}</div></section>
-        <div className="p-6 rounded-2xl text-center" style={{background:'rgba(212,175,55,0.04)',border:'1px solid rgba(212,175,55,0.12)'}}><p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en {ciudad}?</p><p className="text-xs mb-4" style={{color:'#3d3d4e'}}>Di la fecha y el lugar de la boda, y te contestan los DJs que pueden ir. Contrato digital opcional.</p><a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black" style={{background:'linear-gradient(90deg,#D4AF37,#B8941E)',color:'#000'}}>Ver DJs →</a></div>
-      </div>
-
-    </CuerpoRevista>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <BlogAuthor />
-    <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-badajoz' tag='DJ' />
-    </div>
-        <FooterPublic />
-  </div></>);
+  return (
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Badajoz: precio 2027, calor y Portugal" h1="DJ para bodas en Badajoz: cuánto cuesta y qué hora es en Elvas"
+      metaDesc="Cuánto cuesta un DJ para una boda en Badajoz en 2027, cómo no liarse con la hora si vienen invitados de Portugal y a qué hora empezar con este calor."
+      entradilla="Al otro lado del puente es una hora menos. Si viene gente de Elvas, ponedlo en la invitación."
+      publicada="2026-06-07" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Badajoz' }]}
+      foto={fotoCiudad('badajoz')!} color={C}
+      pieza={<DosRelojes articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Dos relojes' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'portugal', label: 'Invitados de Portugal' }, { id: 'calor', label: 'El calor manda' }, { id: 'sitio', label: 'Ciudad, Mérida o dehesa' }, { id: 'fechas', label: 'Las fechas' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'A qué hora empieza con sol', como: 'Si te propone montar a las cuatro en julio, que te diga dónde está la sombra.' },
+            { que: 'Qué canciones portuguesas lleva', como: 'Pídele tres. Con una que canten ellos, la mesa de Elvas es la primera en levantarse.' },
+            { que: 'Cómo enfría el equipo', como: 'Los amplificadores se apagan solos si se calientan. Sombra y aire por detrás.' },
+            { que: 'Qué hora usa', como: 'Todo en hora española, escrito. También si él vive al otro lado.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Pedir precio a DJs" href="/pedir" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#7C2D12', indice: [{ id: 'calor-dj', label: 'Montar con cuarenta grados' }], contenido: <>
+          <H2 id="calor-dj">Montar con cuarenta grados</H2>
+          <P>Descarga a primera hora y vuelve por la tarde. Lo que dejes en la furgoneta al sol se recalienta, y el ordenador es lo primero que falla.</P>
+          <P>Si cruzas a tocar a Portugal, pregunta antes qué papeles hacen falta para facturar allí y quién paga los derechos de la música. No es igual que aquí.</P>
+          <Invitacion color="#7C2D12" titulo="Que te escriban las parejas de Badajoz" texto="Tu tarifa, tus sesiones y si también tocas en Portugal." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Badajoz?', a: respuestaPrecioBoda('badajoz') },
+        { q: '¿Qué diferencia de hora hay entre Badajoz y Portugal?', a: 'Una hora menos en Portugal, todo el año. Cuando en Badajoz son las 18:00, en Elvas son las 17:00.' },
+        { q: '¿Qué hora se pone en la invitación?', a: 'Las dos si vienen portugueses: «a las 18:00, las 17:00 en Portugal». Y en el autobús, la hora del sitio de donde sale.' },
+        { q: '¿A qué hora se celebra una boda de verano en Badajoz?', a: 'A partir de las ocho, con el sol bajando. En julio la máxima media es de 34,8 grados.' },
+        { q: '¿Qué música se pone si vienen portugueses?', a: 'Pop portugués que se baile y las de siempre en español, que allí se conocen. El fado, para la cena y bajito.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/dj-bodas-salamanca">cómo se hace en Salamanca</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Badajoz</H2>
+      <PreciosBodaCiudad ciudad="badajoz" grande>
+        <P>Son tarifas de toda España, porque todavía no hay bastantes DJs de Badajoz con el precio publicado. <S>Las fincas quedan lejos unas de otras: pide que el viaje venga ya sumado.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="portugal">Invitados de Portugal</H2>
+      <P><A href={ELVAS}>Elvas</A> está a diez kilómetros en línea recta. Los teléfonos cambian de hora solos cerca de la frontera, y a veces se equivocan de antena. Fiaos del papel.</P>
+      <Lista color={C} filas={[
+        { que: 'La invitación', como: 'Las dos horas juntas. Ocupa una línea y evita que media familia llegue con la novia ya dentro.' },
+        { que: 'El autobús', como: 'Un cartel en el cristal con la hora de salida y «hora española» al lado.' },
+        { que: 'Los discursos', como: 'Dos frases en portugués bastan. Ensayadlas con alguien de allí.' },
+        { que: 'La música', como: 'Una tanda de tres canciones suyas a mitad de noche. Mejor juntas que repartidas.' },
+      ]} />
+      <FotoGrande foto={foto('djbad-2', 'La Puerta de Palmas de Badajoz, con sus dos torres redondas de piedra', '50% 50%')} pie="Puerta de Palmas, en Badajoz. Por aquí se salía hacia Portugal." />
+      <H2 id="calor">El calor manda</H2>
+      <P>En julio se ve el cielo despejado 20 días y casi no llueve. También se llega a 34,8 grados de máxima media, según <A href={CLIMA}>AEMET</A>, y eso es la media: hay tardes mucho peores.</P>
+      <P>La noche se queda en 17,3 y es una maravilla. Así que todo se corre: ceremonia a las ocho, cena a las diez y media y baile hasta donde deje la finca.</P>
+      <H2 id="sitio">Ciudad, Mérida o dehesa</H2>
+      <Lista color={C} filas={[
+        { que: 'Badajoz y alrededores', como: 'Fincas a pocos minutos y buena carretera. Lo más cómodo si viene gente de los dos lados.' },
+        { que: 'Mérida', como: 'Piedra romana para las fotos. Para tocar cerca de un monumento hace falta permiso: se pide con meses.' },
+        { que: 'Tierra de Barros', como: 'Viñas, olivos y naves grandes. Polvo en verano: el equipo, en alto y tapado.' },
+        { que: 'Tentudía y la sierra', como: 'Más fresco y más curvas. Que nadie tenga que volver conduciendo.' },
+      ]} />
+      <H2 id="fechas">Las fechas</H2>
+      <P>Mayo y octubre son los cómodos: 25,7 y 24,1 grados de máxima. En octubre ya llueve, 7 días de media. Septiembre sigue siendo verano, con 30,5.</P>
+      <P>En enero hay niebla 10 días. Si os casáis entonces, la ceremonia a mediodía y los coches con tiempo.</P>
+    </GuiaRevista>
+  );
 }

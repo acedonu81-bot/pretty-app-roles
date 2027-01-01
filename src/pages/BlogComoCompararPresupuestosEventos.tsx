@@ -1,146 +1,78 @@
-import { Helmet } from 'react-helmet-async';
-import CtaProfesional from '@/components/CtaProfesional';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { ClipboardList, PencilLine } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import ElBaratoYElCaro from '@/components/blog-guia/ElBaratoYElCaro';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
 
-const article = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Cómo comparar presupuestos de proveedores de eventos sin perder días (2027)',
-  description: 'Método práctico para comparar presupuestos de DJ, catering, fotógrafo y staff sin perder tiempo en llamadas y correos cruzados.',
-  datePublished: '2026-07-16',
-  dateModified: '2026-10-26',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
-  image: 'https://xpeak.es/og-image.jpg',
-  url: 'https://xpeak.es/blog/comparar-presupuestos-proveedores-eventos',
-};
+const LEY = 'https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555#a60';
 
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Cuántos presupuestos hay que pedir por cada servicio?', acceptedAnswer: { '@type': 'Answer', text: 'Como mínimo 3 por partida importante (catering, DJ, fotógrafo). Con menos de 3 no tienes referencia real de mercado; con más de 5 el proceso se alarga sin aportar información nueva relevante.' } },
-    { '@type': 'Question', name: '¿Qué debe incluir siempre un presupuesto de evento?', acceptedAnswer: { '@type': 'Answer', text: 'Precio con y sin IVA, qué incluye exactamente (horas, equipo, desplazamiento), condiciones de cancelación y forma de pago (señal + resto). Un presupuesto sin estos 4 puntos suele generar sorpresas después.' } },
-    { '@type': 'Question', name: '¿El precio más barato es siempre la mejor opción?', acceptedAnswer: { '@type': 'Answer', text: 'No necesariamente. Hay que comparar qué incluye cada presupuesto: un precio más alto que incluye equipo de sonido, iluminación y horas extra puede salir más barato que uno bajo al que luego hay que añadir extras.' } },
-    { '@type': 'Question', name: '¿Cómo evitar perder tiempo con proveedores que no responden?', acceptedAnswer: { '@type': 'Answer', text: 'Prioriza plataformas donde el precio ya es público (evita el ida y vuelta de "cuánto cobras") y donde puedas contactar a varios proveedores a la vez desde el mismo sitio, en lugar de gestionar conversaciones sueltas por WhatsApp o email.' } },
-  ],
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Comparar presupuestos de eventos', item: 'https://xpeak.es/blog/comparar-presupuestos-proveedores-eventos' },
-  ],
-};
+const path = '/blog/comparar-presupuestos-proveedores-eventos';
+const C = '#0F4C5C';
 
 export default function BlogComoCompararPresupuestosEventos() {
   return (
-    <>
-      <Helmet>
-        <title>Cómo comparar presupuestos de proveedores de eventos (2027) | XPEAK</title>
-        <meta name="description" content="Método práctico para comparar presupuestos de DJ, catering, fotógrafo y staff sin perder días en llamadas y correos cruzados." />
-        <link rel="canonical" href="https://xpeak.es/blog/comparar-presupuestos-proveedores-eventos" />
-        <meta property="og:title" content="Cómo comparar presupuestos de proveedores de eventos | XPEAK Blog" />
-        <meta property="og:description" content="Método práctico para comparar presupuestos de eventos sin perder tiempo en gestiones sueltas." />
-        <meta property="og:url" content="https://xpeak.es/blog/comparar-presupuestos-proveedores-eventos" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('software-1', 'Una persona toma notas a mano')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#0D9488' }}>Organizadores · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo comparar presupuestos de proveedores de eventos sin perder días</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
-              Pedir presupuestos por WhatsApp a diez proveedores distintos y esperar respuesta es el mayor cuello de botella al organizar un evento. Este es el método para comparar rápido y sin sorpresas después.
-            </p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Por qué el proceso habitual es lento</h2>
-              <p className="text-base leading-relaxed mb-3" style={{ color: '#222' }}>
-                El flujo típico buscar en Instagram, mandar mensaje, esperar respuesta, negociar precio por privado puede tardar días por cada proveedor. Si necesitas comparar DJ, catering, fotógrafo y staff, el proceso completo fácilmente supera las dos semanas solo en la fase de presupuestos.
-              </p>
-              <p className="text-base leading-relaxed" style={{ color: '#222' }}>
-                El problema no es solo el tiempo: al negociar precio en privado con cada uno, es difícil saber si estás pagando de más, porque no tienes ninguna referencia pública de mercado.
-              </p>
-            </section>
-            <FotoGrande foto={foto('local-1', 'Salón de bodas montado')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Qué comparar en cada presupuesto (no solo el precio)</h2>
-              <div className="space-y-3">
-                {[
-                  { item: 'Precio con IVA incluido', desc: 'Muchos autónomos dan el precio sin IVA. Pide siempre el total final para comparar de forma justa.' },
-                  { item: 'Qué incluye exactamente', desc: 'Horas de servicio, equipo (sonido, luces, cámara extra), desplazamiento y montaje/desmontaje.' },
-                  { item: 'Condiciones de cancelación', desc: 'Qué porcentaje se pierde según cuándo canceles: protege tanto a ti como al proveedor.' },
-                  { item: 'Forma de pago', desc: 'Señal habitual del 30-50% al reservar, resto antes o después del evento según lo acordado.' },
-                ].map((row, i) => (
-                  <div key={row.item} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-black mb-1">{row.item}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{row.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Cómo acelerar el proceso</h2>
-              <p className="text-base leading-relaxed" style={{ color: '#222' }}>
-                Usar un directorio donde el precio ya es público desde el principio elimina el paso más lento (preguntar "¿cuánto cobras?" y esperar respuesta). Poder comparar varios perfiles de la misma categoría en una sola pantalla, con tarifa visible, reduce el proceso de comparación de presupuestos de días a minutos.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map((f) => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <p className="text-sm font-black mb-2">{f.name}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(13,148,136,0.04)', border: '1px solid rgba(13,148,136,0.12)' }}>
-              <p className="text-sm font-black mb-2">Compara presupuestos con tarifas públicas desde el minuto uno</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>
-                En XPEAK cada perfil muestra su precio antes de contactar. Sin negociación a ciegas.
-              </p>
-              <a href="/organizar-eventos" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#0D9488,#B8941E)', color: '#000' }}>
-                Ver panel de organización →
-              </a>
-            </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <BlogRelatedPosts currentSlug='/blog/comparar-presupuestos-proveedores-eventos' tag='Eventos' />
-        <CtaProfesional slug="" origen="blog" />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Comparar presupuestos de un evento: qué mirar en 2027" h1="Cómo comparar presupuestos de un evento sin llevarte sorpresas"
+      metaDesc="Cómo comparar presupuestos de DJ, catering o fotógrafo para un evento: qué preguntar, cuándo desconfiar y cómo saber cuál sale más barato de verdad."
+      entradilla="El barato se convierte en el caro cuando preguntas lo que no ponía. Pregúntalo antes."
+      publicada="2026-07-16" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="Organizar"
+      migas={[{ nombre: 'Guías', href: '/blog' }, { nombre: 'Comparar presupuestos' }]}
+      foto={foto('presu-1', 'Una pareja hace cuentas en la mesa con papeles y una calculadora', '50% 40%')} color={C}
+      pieza={<ElBaratoYElCaro articulo={path} />}
+      indice={[{ id: 'pieza', label: 'El barato y el caro' }, { id: 'pedir', label: 'Pedir lo mismo a todos' }, { id: 'mirar', label: 'Qué tiene que poner' }, { id: 'ley', label: 'El IVA, desde el principio' }, { id: 'senal', label: 'La señal' }, { id: 'elegir', label: 'Elegir' }]}
+      pregunta="¿Pides presupuestos o los haces?"
+      caminos={[
+        { id: 'pido', titulo: 'Organizo un evento', Icon: ClipboardList, color: C, indice: [{ id: 'mensaje', label: 'El mensaje que mandar' }], contenido: <>
+          <H2 id="mensaje">El mensaje que mandar</H2>
+          <P>Copia esto, cambia los datos y mándalo igual a todos. Si las preguntas son las mismas, las respuestas se pueden comparar.</P>
+          <P><S>«Hola. Es un cumpleaños para 60 personas el sábado 12 de junio en Getafe, de 20:00 a 01:00. ¿Me dices el precio total con IVA, viaje y montaje? ¿Cuánto cuesta una hora más? ¿Qué señal pides y qué pasa si cancelo?»</S></P>
+          <Invitacion color={C} titulo="Un mensaje y varias respuestas" texto="Cuenta qué día es, dónde y cuánta gente. Te contestan los profesionales que pueden ir." boton="Pedir presupuestos" href="/pedir" />
+        </> },
+        { id: 'hago', titulo: 'Los hago yo', Icon: PencilLine, color: '#7C2D12', indice: [{ id: 'hoja', label: 'Un presupuesto que se entiende' }], contenido: <>
+          <H2 id="hoja">Un presupuesto que se entiende</H2>
+          <P>Pon el total arriba y grande, con IVA. Debajo, qué incluye en cuatro líneas y qué no. El cliente que no tiene que preguntarte nada te contesta antes.</P>
+          <P>Escribe también cuándo caduca. Quince días está bien. Así sabes si guardas la fecha o la sueltas.</P>
+          <Invitacion color="#7C2D12" titulo="Que te pidan precio a ti" texto="Tu tarifa y tu trabajo en una página, con los avisos de quien busca en tu zona." boton="Crear mi perfil" href="/auth?mode=register" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuántos presupuestos hay que pedir?', a: 'Tres por cada cosa importante. Con uno no sabes si es caro y con ocho no acabas nunca.' },
+        { q: '¿El precio tiene que llevar el IVA?', a: 'Si eres un particular, sí. La ley de consumidores pide que te den el precio final completo, con impuestos. Si te contestan «más IVA», pide el total.' },
+        { q: '¿Qué debe incluir un presupuesto de evento?', a: 'Fecha, horas, qué trae, viaje, montaje, precio total con IVA, lo que cuesta una hora más, la señal y qué pasa si se cancela.' },
+        { q: '¿Por qué un presupuesto es mucho más barato que otro?', a: 'Casi siempre porque incluye menos. Otras veces porque quien lo hace está empezando. Las dos cosas se averiguan preguntando.' },
+        { q: '¿Es normal pagar una señal?', a: 'Sí, para guardar la fecha. Pagadla por transferencia o con tarjeta, con el acuerdo por escrito antes, y que ponga qué pasa si falla cualquiera de las dos partes.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/contrato-dj-que-debe-incluir">qué debe llevar el contrato</A> o mira <A href="/blog/como-organizar-fiesta-empresa">cómo se organiza una fiesta de empresa</A>.</>}
+    >
+      <H2 id="pedir">Pedir lo mismo a todos</H2>
+      <P>Un DJ te ha contestado por seis horas y otro por cuatro. Un catering cuenta la bebida y otro no. Eso no son tres precios, son tres cosas distintas. Antes de mirar cifras, iguala la pregunta.</P>
+      <Lista color={C} filas={[
+        { que: 'El mismo día y el mismo sitio', como: 'Con la dirección. Un pueblo a una hora cambia el viaje y a veces la noche de hotel.' },
+        { que: 'Las mismas horas', como: 'De principio a fin, diciendo cuándo se puede entrar a montar.' },
+        { que: 'La misma gente', como: 'El número aproximado. Para sesenta vale un equipo que para doscientos se queda corto.' },
+      ]} />
+      <H2 id="mirar">Qué tiene que poner</H2>
+      <P>Haz una tabla con una fila por presupuesto y estas columnas. Donde quede un hueco, tienes una pregunta.</P>
+      <Lista color={C} filas={[
+        { que: 'Total con IVA', como: 'La única cifra que se compara. Todo lo demás son trozos de ella.' },
+        { que: 'Viaje y montaje', como: 'Dentro o fuera, con el importe.' },
+        { que: 'Una hora más', como: 'Te la van a pedir. Conviene saber hoy lo que cuesta.' },
+        { que: 'Qué no incluye', como: 'Un proveedor que lo escribe sin que se lo pidas suele ser de fiar.' },
+        { que: 'Quién viene', como: 'El que has visto en el vídeo u otro del equipo. Las dos cosas valen si lo sabes.' },
+      ]} />
+      <FotoGrande foto={foto('presu-2', 'Unas manos revisan unos documentos junto a una calculadora', '50% 50%')} pie="Con las tres hojas delante se ve rápido lo que falta en cada una." />
+      <H2 id="ley">El IVA, desde el principio</H2>
+      <P>La ley de consumidores obliga a darte, antes de contratar, <A href={LEY}>el precio final completo, incluidos los impuestos</A>. También los gastos que se sumen. Así que pedir el total no es desconfiar.</P>
+      <P>La cuenta es fácil: 450 € más el 21 % son 544,50 €. Casi cien euros que en el primer mensaje no estaban. Si quien contrata es una empresa, el IVA se suele hablar aparte porque luego se descuenta.</P>
+      <H2 id="senal">La señal</H2>
+      <P>Sirve para guardar la fecha y la paga quien reserva. Lo que importa es lo que la rodea:</P>
+      <Lista color={C} filas={[
+        { que: 'Primero el papel', como: 'Un correo con lo acordado vale. Sin eso, no mandes dinero.' },
+        { que: 'Qué pasa si cancelas', como: 'Cuánto pierdes si avisas con tres meses y cuánto con una semana.' },
+        { que: 'Qué pasa si falla él', como: 'Que devuelva la señal y, mejor todavía, que mande a alguien de su nivel.' },
+      ]} />
+      <H2 id="elegir">Elegir</H2>
+      <P>Quita el que no contesta a lo que preguntas. De los que quedan, mira el total y cuánto ha tardado en responder, porque el mes antes del evento va a tardar lo mismo.</P>
+      <P>Si dos empatan, llama. En cinco minutos sabes con cuál quieres pasar ese día. Y avisa a los otros de que ya tienes a alguien: se agradece y deja su fecha libre.</P>
+    </GuiaRevista>
   );
 }

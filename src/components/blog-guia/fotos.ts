@@ -238,6 +238,15 @@ const CREDITOS = {
   'marbella-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/makeup-palette-kit-1121110/', licencia: 'licencia libre' },
   'mclien-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/bridal-makeup-application-on-wedding-day-32427369/', licencia: 'licencia libre' },
   'mclien-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/set-of-various-cosmetic-products-arranged-on-table-in-beauty-salon-6044488/', licencia: 'licencia libre' },
+  'djmad-2': { autor: 'Javier Perez Montes', url: 'https://commons.wikimedia.org/wiki/File:Fiesta_de_San_Isidro_2026_-_Chulapos_bailando_-_Plaza_de_la_villa_-_Madrid_01.jpg', licencia: 'CC BY-SA 4.0' },
+  'djlog-2': { autor: 'Zarateman', url: 'https://commons.wikimedia.org/wiki/File:Aldeanueva_de_Ebro_-_viñedos_1.jpg', licencia: 'CC0' },
+  'djlpa-2': { autor: 'Matthias Bethke', url: 'https://commons.wikimedia.org/wiki/File:20230211_2569-DSC_Playa_Las_Canteras_,_Las_Palmas_de_Gran_Canaria.jpg', licencia: 'CC BY-SA 4.0' },
+  'djbur-2': { autor: 'Rafa Esteve', url: 'https://commons.wikimedia.org/wiki/File:Burgos_-_Catedral_de_Santa_María_-_2026-08-20_02.jpg', licencia: 'CC BY-SA 4.0' },
+  'djbad-2': { autor: 'Diego Delso', url: 'https://commons.wikimedia.org/wiki/File:Puerta_de_Palmas,_Badajoz,_España,_2020-07-22,_DD_82.jpg', licencia: 'CC BY-SA 4.0' },
+  'djali-2': { autor: 'ConchiArroyo', url: 'https://commons.wikimedia.org/wiki/File:Filá-andaluces.jpg', licencia: 'CC BY-SA 4.0' },
+  'presu-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/couple-calculating-all-their-bills-6964107/', licencia: 'licencia libre' },
+  'presu-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/a-person-examining-documents-8296970/', licencia: 'licencia libre' },
+  'djpam-2': { autor: 'Yiorsito', url: 'https://commons.wikimedia.org/wiki/File:Gigantes_pamplona_ayuntamiento_jorge_urdanoz.jpg', licencia: 'CC BY-SA 4.0' },
 } satisfies Record<string, Credito>;
 
 export type IdFoto = keyof typeof CREDITOS;

@@ -1,70 +1,82 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import SubeSobreLaNube from '@/components/blog-guia/SubeSobreLaNube';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
-const slug = 'dj-bodas-las-palmas'; const ciudad = 'Las Palmas de Gran Canaria';
-const ZONAS = [{ zona: 'Las Palmas capital', fincas: 'Vegueta histórico, hoteles urbanos', nota: 'Ciudad viva todo el año' },{ zona: 'Sur de Gran Canaria', fincas: 'Maspalomas, resorts de lujo, fincas dunares', nota: 'Turismo internacional masivo' },{ zona: 'Cumbre / Tejeda', fincas: 'Fincas en el corazón de la isla, vistas espectaculares', nota: 'Íntimo y único' },{ zona: 'Valle de Agaete', fincas: 'Fincas entre palmeras y mar', nota: 'Verde y atlántico' }];
-const faq = [{ q: `¿Cuánto cuesta un DJ para una boda en ${ciudad}?`, a: respuestaPrecioBoda('las-palmas') },{ q: `¿Gran Canaria es buen destino para bodas de destino internacionales?`, a: `Sí. Los resorts de Maspalomas y la Playa del Inglés reciben miles de bodas de parejas del norte de Europa cada año. Los DJs de la zona trabajan habitualmente con bodas en inglés, alemán y escandinavo.` },{ q: `¿Hay que preocuparse por la lluvia en Gran Canaria?`, a: `No en el sur. El sur de la isla tiene un clima desértico con lluvia casi inexistente. El norte y la cumbre sí tienen lluvia y niebla. Para bodas al exterior en verano, el sur de la isla es prácticamente infalible.` }];
-const faqPageSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: `DJs para bodas en Las Palmas de Gran Canaria`, description: `Encuentra y contrata DJs verificados para bodas y eventos en Las Palmas de Gran Canaria. Contrato digital opcional.`, serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Las Palmas de Gran Canaria' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: `https://xpeak.es/blog/dj-bodas-las-palmas` };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=C649I&k=coo';
+const ALISIO = 'https://es.wikipedia.org/wiki/Clima_de_Canarias';
+const PICO = 'https://es.wikipedia.org/wiki/Pico_de_las_Nieves';
+
+const path = '/blog/dj-bodas-las-palmas';
+const C = '#1E4E79';
+
 export default function BlogDJBodaLasPalmas() {
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: "DJ para bodas en Las Palmas Gran Canaria: precio 2027",
-    description: respuestaPrecioBoda('las-palmas'),
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-06-07',
-    dateModified: '2026-12-27',
-    url: "https://xpeak.es/blog/dj-bodas-las-palmas",
-    mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/dj-bodas-las-palmas" },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: "DJ para bodas en Las Palmas Gran Canaria: precio 2027", item: "https://xpeak.es/blog/dj-bodas-las-palmas" },
-    ],
-  };
-
-        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-  return (<><Helmet><title>DJ para bodas en Las Palmas Gran Canaria: precio 2027 | XPEAK</title><meta name="description" content={`Cuánto cuesta un DJ para una boda en ${ciudad}. Precios 2027, Maspalomas, bodas de destino y cómo contratar el mejor DJ.`} /><link rel="canonical" href={`https://xpeak.es/blog/${slug}`} /><meta property="og:title" content={`DJ bodas Las Palmas 2027 | XPEAK`} /><meta property="og:url" content={`https://xpeak.es/blog/${slug}`} /><meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" /><meta name="twitter:card" content="summary_large_image" /><script type="application/ld+json">{JSON.stringify(serviceSchema)}</script><script type="application/ld+json">{JSON.stringify(articleSchema)}</script><script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script><script type="application/ld+json">{JSON.stringify(faqPageSchema)}</script></Helmet>
-  <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-    <PortadaRevista foto={fotoCiudad('las-palmas')!}>
-        <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · {ciudad} · XPEAK Blog</p>
-        <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Las Palmas de Gran Canaria: precio 2027</h1>
-        <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Gran Canaria es uno de los destinos de boda internacional más populares de España, con sol garantizado y resorts de primer nivel en el sur. Guía de precios para bodas en 2027.</p>
-        <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-    </PortadaRevista>
-    <CuerpoRevista>
-        <BlogAnswerBox question={`¿Cuánto cuesta un DJ para una boda en ${ciudad}?`} answer={respuestaPrecioBoda('las-palmas')} />
-      <div className="space-y-10">
-        <section><h2 className="text-lg font-black mb-4">Precios DJ boda en Gran Canaria (2027)</h2><PreciosBodaCiudad ciudad="las-palmas" /></section>
-        <FotoGrande foto={foto('local-1', 'Salón de bodas montado')} />
-        <section><h2 className="text-lg font-black mb-4">Zonas de boda en Gran Canaria</h2><div className="space-y-3">{ZONAS.map((z,i)=>(<div key={z.zona} className="p-4 rounded-xl" style={{background:i%2===0?'rgba(0,0,0,0.025)':'rgba(0,0,0,0.015)',border:'1px solid rgba(0,0,0,0.04)'}}><div className="flex items-start justify-between mb-1"><p className="text-xs font-bold">{z.zona}</p><span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{background:'rgba(212,175,55,0.1)',color: '#8B6A00'}}>{z.nota}</span></div><p className="text-xs" style={{color:'#3d3d4e'}}>{z.fincas}</p></div>))}</div></section>
-        <section><h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2><div className="space-y-4">{faq.map(f=>(<div key={f.q} className="p-5 rounded-xl" style={{background:'rgba(0,0,0,0.03)',border:'1px solid rgba(0,0,0,0.06)'}}><h3 className="text-sm font-bold mb-2">{f.q}</h3><p className="text-sm leading-relaxed" style={{color:'#222'}}>{f.a}</p></div>))}</div></section>
-        <div className="p-6 rounded-2xl text-center" style={{background:'rgba(212,175,55,0.04)',border:'1px solid rgba(212,175,55,0.12)'}}><p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Gran Canaria?</p><p className="text-xs mb-4" style={{color:'#3d3d4e'}}>XPEAK conecta con DJs verificados en Canarias. Contrato digital opcional.</p><a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black" style={{background:'linear-gradient(90deg,#D4AF37,#B8941E)',color:'#000'}}>Ver DJs de bodas en Gran Canaria →</a></div>
-      </div>
-
-    </CuerpoRevista>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <BlogAuthor />
-    <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-las-palmas' tag='DJ' />
-    </div>
-        <FooterPublic />
-  </div></>);
+  return (
+    <GuiaRevista
+      path={path} titulo="DJ en Gran Canaria para bodas y eventos: precio 2027" h1="DJ en Gran Canaria para bodas y eventos: cuánto cuesta y dónde montar"
+      metaDesc="Cuánto cuesta un DJ en Gran Canaria en 2027 para una boda, un cumpleaños o una fiesta de empresa, y qué cambia entre la playa, las medianías y la cumbre."
+      entradilla="En la misma isla y a la misma hora puede haber sol, niebla y otra vez sol. Mira en cuál os casáis."
+      publicada="2026-06-07" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Las Palmas' }]}
+      foto={fotoCiudad('las-palmas')!} color={C}
+      pieza={<SubeSobreLaNube articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Sube sobre la nube' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'sitio', label: 'Playa, medianías o cumbre' }, { id: 'viento', label: 'El viento' }, { id: 'eventos', label: 'Si no es una boda' }, { id: 'fechas', label: 'Las fechas' }]}
+      pregunta="¿Buscas DJ o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Si vive en la isla', como: 'Si viene de otra o de la Península, el avión, el hotel y el equipo alquilado van en la cuenta.' },
+            { que: 'Cómo sujeta el equipo', como: 'Trípodes con peso y nada colgado a lo alto. En el sur sopla muchas tardes.' },
+            { que: 'Qué idiomas habla', como: 'Si la mitad viene de fuera, que presente en español y en inglés sin leer.' },
+            { que: 'Dónde enchufa', como: 'En fincas altas la corriente llega justa. Que pregunte la potencia y pida un generador a tiempo.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Pedir precio a DJs" href="/pedir" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#9A3412', indice: [{ id: 'salitre', label: 'Cuidar el equipo del salitre' }], contenido: <>
+          <H2 id="salitre">Cuidar el equipo del salitre</H2>
+          <P>Lo que montes junto al mar se limpia esa misma noche. Un paño apenas húmedo, secar bien y conectores al aire antes de cerrar las cajas.</P>
+          <P>Si subes a la cumbre, deja el equipo cerrado hasta que se temple. Y calcula el doble de tiempo que dice el mapa: son curvas.</P>
+          <Invitacion color="#9A3412" titulo="Que te escriban en Gran Canaria" texto="Tu tarifa, tus sesiones y si llevas equipo propio en la isla." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Gran Canaria?', a: respuestaPrecioBoda('las-palmas') },
+        { q: '¿Y un DJ para un cumpleaños o una fiesta de empresa?', a: 'La tarifa por hora es la misma que la de una boda. Cambian las horas: con tres o cuatro basta, así que el total baja.' },
+        { q: '¿Se puede poner música en la playa?', a: 'Con permiso. Preguntad en el ayuntamiento antes de contratar a nadie y tened un sitio cerrado de reserva. Los hoteles de costa suelen tener su propia zona.' },
+        { q: '¿Hace falta plan para la lluvia?', a: 'En la costa, casi nunca en verano. En el norte y en la zona de nubes lo que moja es la niebla: una carpa con lados lo arregla.' },
+        { q: '¿Puede venir un DJ de la Península?', a: 'Sí, y alquilar allí los altavoces. Sale a cuenta si es alguien que queréis mucho. Si no, buscad en la isla.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/dj-bodas-mallorca">cómo se hace en Mallorca</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ en Gran Canaria</H2>
+      <PreciosBodaCiudad ciudad="las-palmas" grande>
+        <P>Son tarifas de toda España, porque todavía no hay bastantes DJs de Gran Canaria con el precio publicado. <S>Para un evento de tres o cuatro horas, divide: la tarifa va por hora.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="sitio">Playa, medianías o cumbre</H2>
+      <P>El alisio llega húmedo y se queda atascado contra la montaña. Por eso hay más humedad <A href={ALISIO}>entre los 600 y los 1.200 metros</A>, y por encima se abre. El <A href={PICO}>Pico de las Nieves</A> está a 1.949.</P>
+      <Lista color={C} filas={[
+        { que: 'Las Palmas y Vegueta', como: 'Patios y hoteles. Vecinos al lado: pedid por escrito hasta qué hora se puede en el patio.' },
+        { que: 'Maspalomas y Meloneras', como: 'Jardines de hotel y sol casi seguro. Muchos hoteles tienen su técnico; que hable con vuestro DJ.' },
+        { que: 'Agaete y el noroeste', como: 'Fincas con palmeras frente al mar. El viento entra de lado y se lleva los papeles del discurso.' },
+        { que: 'Tejeda y la cumbre', como: 'La vista más bonita de la isla y la noche más fría. Estufas, mantas y cena dentro.' },
+      ]} />
+      <FotoGrande foto={foto('djlpa-2', 'Atardecer en la playa de Las Canteras, con el sol entre nubes sobre el mar', '50% 60%')} pie="Atardecer en Las Canteras. Para la ceremonia, media hora antes de esta luz." />
+      <H2 id="viento">El viento</H2>
+      <P>Es lo que más equipos tira. Ni pancartas ni telones altos, los altavoces con peso en la base y la mesa del DJ pegada a una pared.</P>
+      <P>El micrófono de la ceremonia, con espuma. Haced la prueba a la misma hora el día de antes: a las cinco y a las siete no sopla igual.</P>
+      <H2 id="eventos">Si no es una boda</H2>
+      <Lista color={C} filas={[
+        { que: 'Cumpleaños en casa', como: 'Dos altavoces y cuatro horas. Avisad a los vecinos y acabad cuando dijisteis.' },
+        { que: 'Fiesta de empresa', como: 'Música baja mientras se habla y media hora fuerte al final. Que el micro lo pruebe quien va a dar el discurso.' },
+        { que: 'Hotel o terraza', como: 'Música de tarde, sin cortes y sin gritar por el micro. Cerrad con el local quién paga los derechos de autor.' },
+      ]} />
+      <H2 id="fechas">Las fechas</H2>
+      <P>En la costa da igual el mes: la máxima media va de 20,8 grados en enero a 27,5 en agosto, y en junio, julio y agosto no llueve casi nunca. Son datos de <A href={CLIMA}>AEMET</A>, en el aeropuerto.</P>
+      <P>La noche más fresca del año baja a 15 grados de media junto al mar. Por eso en enero se puede cenar fuera con una chaqueta, mientras en la Península ni se plantea.</P>
+    </GuiaRevista>
+  );
 }

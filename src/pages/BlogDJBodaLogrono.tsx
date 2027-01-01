@@ -1,70 +1,82 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import PisaLaUva from '@/components/blog-guia/PisaLaUva';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
-const slug = 'dj-bodas-logrono'; const ciudad = 'Logroño';
-const ZONAS = [{ zona: 'Logroño capital', fincas: 'Palacios y hoteles históricos', nota: 'Ciudad compacta, buen acceso' },{ zona: 'Rioja Alta / Haro', fincas: 'Bodegas centenarias con salas de eventos', nota: 'El corazón del vino Rioja' },{ zona: 'Rioja Baja', fincas: 'Fincas en un paisaje árido y bello', nota: 'Calor en verano' },{ zona: 'Sierra de la Demanda', fincas: 'Fincas de montaña con robledales', nota: 'Fresco y natural' }];
-const faq = [{ q: `¿Cuánto cuesta un DJ para una boda en ${ciudad}?`, a: respuestaPrecioBoda('logrono') },{ q: `¿Cuándo es la mejor época para bodas en La Rioja?`, a: `Abril-junio y septiembre-octubre son los meses más populares. La vendimia de septiembre es el período más buscado para bodas en bodega: los viñedos están en su máximo esplendor. Reserva con 12-15 meses de antelación para fechas de septiembre.` },{ q: `¿Todas las bodegas de La Rioja permiten celebrar bodas?`, a: `No todas. Muchas bodegas familiares no tienen espacio habilitado. Las grandes (Marqués de Murrieta, CVNE, Campo Viejo) tienen salones de eventos. Confirma siempre la capacidad, el catering permitido y si aceptan DJ externo.` }];
-const faqPageSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: `DJs para bodas en Logroño`, description: `Encuentra y contrata DJs verificados para bodas y eventos en Logroño. Contrato digital opcional.`, serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Logroño' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: `https://xpeak.es/blog/dj-bodas-logrono` };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=9170&k=rio';
+const MATEO = 'https://es.wikipedia.org/wiki/Fiestas_de_San_Mateo_(Logro%C3%B1o)';
+
+const path = '/blog/dj-bodas-logrono';
+const C = '#4A1942';
+
 export default function BlogDJBodaLogrono() {
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: "DJ para bodas en Logroño: precio 2027",
-    description: respuestaPrecioBoda('logrono'),
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-06-07',
-    dateModified: '2026-12-27',
-    url: "https://xpeak.es/blog/dj-bodas-logrono",
-    mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/dj-bodas-logrono" },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: "DJ para bodas en Logroño: precio 2027", item: "https://xpeak.es/blog/dj-bodas-logrono" },
-    ],
-  };
-
-        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-  return (<><Helmet><title>DJ para bodas en Logroño: precio 2027 | XPEAK</title><meta name="description" content={`Cuánto cuesta un DJ para una boda en ${ciudad}. Precios 2027, bodegas Rioja, fincas y cómo contratar el mejor DJ.`} /><link rel="canonical" href={`https://xpeak.es/blog/${slug}`} /><meta property="og:title" content={`DJ bodas ${ciudad} 2027 | XPEAK`} /><meta property="og:url" content={`https://xpeak.es/blog/${slug}`} /><meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" /><meta name="twitter:card" content="summary_large_image" /><script type="application/ld+json">{JSON.stringify(serviceSchema)}</script><script type="application/ld+json">{JSON.stringify(articleSchema)}</script><script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script><script type="application/ld+json">{JSON.stringify(faqPageSchema)}</script></Helmet>
-  <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-    <PortadaRevista foto={fotoCiudad('logrono')!}>
-        <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · {ciudad} · XPEAK Blog</p>
-        <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en {ciudad}: precio y cómo contratar en 2027</h1>
-        <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>La Rioja es la región vinícola por excelencia de España. Casarse en una bodega entre viñedos es el sueño de muchas parejas. {ciudad} ofrece sitios únicos. Guía 2027.</p>
-        <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-    </PortadaRevista>
-    <CuerpoRevista>
-        <BlogAnswerBox question={`¿Cuánto cuesta un DJ para una boda en ${ciudad}?`} answer={respuestaPrecioBoda('logrono')} />
-      <div className="space-y-10">
-        <section><h2 className="text-lg font-black mb-4">Precios DJ boda en {ciudad} (2027)</h2><PreciosBodaCiudad ciudad="logrono" /></section>
-        <FotoGrande foto={foto('disco-1', 'Pista de baile llena entre luces y humo')} />
-        <section><h2 className="text-lg font-black mb-4">Zonas de boda en La Rioja</h2><div className="space-y-3">{ZONAS.map((z,i)=>(<div key={z.zona} className="p-4 rounded-xl" style={{background:i%2===0?'rgba(0,0,0,0.025)':'rgba(0,0,0,0.015)',border:'1px solid rgba(0,0,0,0.04)'}}><div className="flex items-start justify-between mb-1"><p className="text-xs font-bold">{z.zona}</p><span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{background:'rgba(212,175,55,0.1)',color: '#8B6A00'}}>{z.nota}</span></div><p className="text-xs" style={{color:'#3d3d4e'}}>{z.fincas}</p></div>))}</div></section>
-        <section><h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2><div className="space-y-4">{faq.map(f=>(<div key={f.q} className="p-5 rounded-xl" style={{background:'rgba(0,0,0,0.03)',border:'1px solid rgba(0,0,0,0.06)'}}><h3 className="text-sm font-bold mb-2">{f.q}</h3><p className="text-sm leading-relaxed" style={{color:'#222'}}>{f.a}</p></div>))}</div></section>
-        <div className="p-6 rounded-2xl text-center" style={{background:'rgba(212,175,55,0.04)',border:'1px solid rgba(212,175,55,0.12)'}}><p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en {ciudad}?</p><p className="text-xs mb-4" style={{color:'#3d3d4e'}}>Di la fecha y el lugar de la boda, y te contestan los DJs que pueden ir. Contrato digital opcional.</p><a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black" style={{background:'linear-gradient(90deg,#D4AF37,#B8941E)',color:'#000'}}>Ver DJs →</a></div>
-      </div>
-
-    </CuerpoRevista>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <BlogAuthor />
-    <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-logrono' tag='DJ' />
-    </div>
-        <FooterPublic />
-  </div></>);
+  return (
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Logroño: precio 2027, bodegas y vendimia" h1="DJ para bodas en Logroño: cuánto cuesta y a qué ritmo empezar"
+      metaDesc="Cuánto cuesta un DJ para una boda en Logroño en 2027, a qué ritmo abrir la pista y qué cambia en una bodega de La Rioja cuando coincide la vendimia."
+      entradilla="La uva se pisa a un ritmo y la pista también. Encuentra el vuestro con los pies."
+      publicada="2026-06-07" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Logroño' }]}
+      foto={fotoCiudad('logrono')!} color={C}
+      pieza={<PisaLaUva articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Pisa la uva' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'ritmo', label: 'De lento a rápido' }, { id: 'sitio', label: 'Haro, ciudad o sierra' }, { id: 'vendimia', label: 'Si coincide la vendimia' }, { id: 'fechas', label: 'Las fechas' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Con qué ritmo abre', como: 'Que te diga tres canciones para empezar. Si son de las rápidas, la pista se cansa antes de llenarse.' },
+            { que: 'Si puede sonar en la sala de barricas', como: 'Hay bodegas que no quieren graves junto al vino. Se pregunta a la bodega, no al DJ.' },
+            { que: 'Cuándo para', como: 'Un descanso corto para la recena hace que la gente vuelva con hambre de bailar.' },
+            { que: 'Qué lleva de repuesto', como: 'Otro ordenador y otro cable. Que te los nombre sin pensarlo.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Pedir precio a DJs" href="/pedir" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#3F5212', indice: [{ id: 'pulso', label: 'Subir sin que se note' }], contenido: <>
+          <H2 id="pulso">Subir sin que se note</H2>
+          <P>De una canción a la siguiente, tres o cuatro golpes por minuto más. Nadie lo nota y en una hora has pasado de la rumba al house.</P>
+          <P>Cuando veas sillas ocupadas, baja diez de golpe con una que se cante. Descansan de pie, que es lo que quieres.</P>
+          <Invitacion color="#3F5212" titulo="Que te escriban las parejas de La Rioja" texto="Tu tarifa, tus sesiones y los estilos que tocas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Logroño?', a: respuestaPrecioBoda('logrono') },
+        { q: '¿A qué ritmo se empieza la fiesta de una boda?', a: 'Entre 100 y 115 golpes por minuto va muy bien: rumba, funk y pop conocido. Lo rápido se guarda para la segunda mitad.' },
+        { q: '¿Se puede bailar dentro de una bodega?', a: 'Muchas tienen una sala para eso y otra para el vino. Preguntad en cuál se puede poner música, a qué volumen y hasta qué hora.' },
+        { q: '¿Conviene casarse en San Mateo?', a: 'Si os gusta el jaleo, sí. La semana del 21 de septiembre Logroño está en fiestas y los hoteles se llenan. Reservad habitaciones antes que nada.' },
+        { q: '¿Hace frío por la noche en verano?', a: 'Refresca: en julio la mínima media es de 15,6 grados. Una chaqueta y el baile dentro o bajo carpa.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/dj-bodas-pamplona">cómo se hace en Pamplona</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Logroño</H2>
+      <PreciosBodaCiudad ciudad="logrono" grande>
+        <P>Son tarifas de toda España, porque todavía no hay bastantes DJs de Logroño con el precio publicado. <S>Si la bodega ya tiene sonido, pide las dos cifras: con equipo y sin él.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="ritmo">De lento a rápido</H2>
+      <P>Una noche que sale bien sube poco a poco. Así suele ir, con números para que os entendáis con el DJ:</P>
+      <Lista color={C} filas={[
+        { que: 'El primer baile, 60 a 85', como: 'Balada o vals. Con dos minutos sobra, que mirando de pie se hace largo.' },
+        { que: 'La primera hora, 95 a 115', como: 'Rumba, pop de siempre y algo de reguetón. Entran los padres y los tíos.' },
+        { que: 'El centro, 118 a 128', como: 'Lo que se salta y se canta. Aquí cabe también la petición del testigo.' },
+        { que: 'El final, lo que pida la sala', como: 'Tres rápidas, una abrazados y la última que habéis elegido vosotros.' },
+      ]} />
+      <FotoGrande foto={foto('djlog-2', 'Hileras de viñas verdes con montes al fondo en Aldeanueva de Ebro', '50% 60%')} pie="Viñas de Aldeanueva de Ebro, en La Rioja. Para las fotos, la última hora de sol." />
+      <H2 id="sitio">Haro, ciudad o sierra</H2>
+      <Lista color={C} filas={[
+        { que: 'Haro y la Rioja Alta', como: 'Bodegas con sala propia. Entrad a verla con el DJ: la acústica de una nave de piedra engaña.' },
+        { que: 'Logroño capital', como: 'Se va andando de la iglesia al hotel. El aperitivo por la calle Laurel, para pocos y avisando.' },
+        { que: 'Calahorra y la Rioja Baja', como: 'Más calor y más distancia entre casas. Buen sitio para alargar la música fuera.' },
+        { que: 'La Demanda', como: 'Robles, fresco y carreteras lentas. Que el equipo llegue de día y se quede a dormir.' },
+      ]} />
+      <H2 id="vendimia">Si coincide la vendimia</H2>
+      <P>Las fiestas de San Mateo son la semana del 21 de septiembre y su acto central es <A href={MATEO}>el pisado de la uva</A>, con la ofrenda del primer mosto. En 2027 ese día cae en martes.</P>
+      <P>Para una boda es la época más bonita y la más ocupada. Tractores por el camino, la bodega trabajando y el aparcamiento lleno de remolques. Preguntad por dónde entran los invitados y quién riega el polvo.</P>
+      <H2 id="fechas">Las fechas</H2>
+      <P>Agosto es el mes más seco del verano, con 3,4 días de lluvia. Mayo es el más mojado de los que se eligen para casarse, con 8. Los datos son de <A href={CLIMA}>AEMET</A>, en el aeropuerto.</P>
+      <P>Julio llega a 30,1 grados de máxima media y trae 4 días de tormenta. Una carpa reservada sin haberla pagado entera os deja dormir tranquilos.</P>
+    </GuiaRevista>
+  );
 }
