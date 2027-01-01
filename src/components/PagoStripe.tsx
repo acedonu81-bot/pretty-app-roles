@@ -1,16 +1,18 @@
 import { Lock } from 'lucide-react';
 import stripeLogo from '@/assets/stripe.svg';
+import { isNative } from '@/lib/capacitor';
 
 // Quién cobra los planes, a la vista antes de pulsar (31 dic 2026, opción B elegida
 // por Daniel con Stripe de protagonista). Logo del kit oficial de Stripe, sin retocar.
-// Solo en la web: en la app de iPhone cobra Apple y esta pantalla no enseña planes.
+// Sale en Mi plan, la portada, /precios y /para-djs (1 ene 2027). Solo en la web: en la app
+// de iPhone cobra Apple.
 // En la pastilla, el margen negativo evita que el logo la haga más alta que un renglón.
 const LogoStripe = ({ alto }: { alto: number }) => (
   <img src={stripeLogo} alt="Stripe" width={alto * 2.4} height={alto} style={{ height: alto, width: alto * 2.4, margin: alto < 40 ? '-3px 0' : undefined }} />
 );
 
 /** Bajo el botón de cada plan. */
-export const PagoConStripe = () => (
+export const PagoConStripe = () => isNative ? null : (
   <p className="self-center inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold" style={{ background: '#fff', color: '#1d1a12' }}>
     <Lock size={13} strokeWidth={2.4} aria-hidden="true" /> Pago seguro con <LogoStripe alto={24} />
   </p>
@@ -31,7 +33,7 @@ const Mastercard = () => (
 );
 
 /** Bajo las tarjetas de los planes. */
-export const BloqueStripe = ({ className = '' }: { className?: string }) => (
+export const BloqueStripe = ({ className = '' }: { className?: string }) => isNative ? null : (
   <section aria-label="Pago seguro con Stripe" className={`rounded-2xl p-5 md:px-7 md:py-6 flex flex-col md:flex-row md:items-center gap-4 md:gap-7 ${className}`}
     style={{ background: '#fff', border: '1.5px solid rgba(99,91,255,.45)' }}>
     <LogoStripe alto={64} />

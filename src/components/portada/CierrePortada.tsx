@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { BadgeCheck, BarChart3, Crown, Headphones, MessageCircle, PartyPopper, Star } from 'lucide-react';
 import MesDePrueba from '@/components/MesDePrueba';
 import UnEvento from '@/components/UnEvento';
+import { BloqueStripe } from '@/components/PagoStripe';
 import { Foto, Lateral } from '@/components/portada/Laterales';
 import { marcaPedir } from '@/lib/toqueTemprano';
 import { subscriptionPlans } from '@/lib/subscriptions';
@@ -92,6 +93,7 @@ export const PlanesPortada = ({ ir }: { ir: Ir }) => (
           );
         })}
       </div>
+      <BloqueStripe className="mt-4" />
       <p className="text-center mt-4">
         <a href="/precios" className="inline-block py-3 px-2 text-sm font-bold underline decoration-dotted underline-offset-4" style={{ color: '#333' }}>Ver qué incluye cada plan →</a>
       </p>

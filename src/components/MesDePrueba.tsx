@@ -1,6 +1,8 @@
 // Aviso del mes de prueba en la portada, Precios y la página para DJs (30 dic 2026).
 // Sin fecha de fin (Daniel, 30 dic 2026). En Mi plan y en el alta lo dice cada tarjeta.
 
+import { PagoConStripe } from '@/components/PagoStripe';
+
 const MesDePrueba = ({ onElegir, className = '' }: { onElegir: () => void; className?: string }) => {
   return (
     <section aria-label="Mes de prueba" className={`rounded-[1.75rem] p-5 md:p-7 text-center ${className}`}
@@ -15,6 +17,7 @@ const MesDePrueba = ({ onElegir, className = '' }: { onElegir: () => void; class
         style={{ background: '#065f46', color: '#ECFDF5', boxShadow: '0 12px 22px -8px rgba(6,95,70,.8)' }}>
         Empezar mi mes de prueba
       </button>
+      <div className="mt-3 flex justify-center"><PagoConStripe /></div>
       <p className="mt-2 text-xs" style={{ color: '#14532d' }}>IVA incluido. Solo si nunca has tenido un plan.</p>
     </section>
   );

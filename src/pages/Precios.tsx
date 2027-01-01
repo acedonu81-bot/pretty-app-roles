@@ -7,6 +7,7 @@ import { subscriptionPlans, PRECIOS_ANUALES } from '@/lib/subscriptions';
 import AvisoBlackFriday from '@/components/AvisoBlackFriday';
 import MesDePrueba from '@/components/MesDePrueba';
 import UnEvento from '@/components/UnEvento';
+import { BloqueStripe } from '@/components/PagoStripe';
 import { TablaComparativaPlanes, NotasPlanes } from '@/components/NotasPlanes';
 
 type PlanPublico = {
@@ -264,6 +265,7 @@ export default function Precios() {
           {LANZADO ? (
             <>
               <div id="planes" className="scroll-mt-6"><PlanesNuevos planes={PLANES} /></div>
+              <BloqueStripe className="max-w-3xl mx-auto mt-6 mb-8" />
               <BloqueAmigos />
               <div className="mb-16" />
             </>

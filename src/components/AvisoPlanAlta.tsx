@@ -24,7 +24,7 @@ const puedeSerDj = (rol: string) => !SIN_PLAN.includes(rol);
 // reservado, para que el formulario no dé un salto. En móvil va con el aviso de la ciudad; en
 // ordenador, en la columna de la izquierda.
 const DesayunoPlan = lazy(() => import('@/components/DesayunoPlan'));
-const Desayuno = ({ sitio }: { sitio: 'ciudad' | 'lateral' }) => (
+export const Desayuno = ({ sitio }: { sitio: 'ciudad' | 'lateral' | 'para_djs' }) => (
   <div style={{ aspectRatio: '308 / 300' }}>
     <Suspense fallback={null}><DesayunoPlan sitio={sitio} /></Suspense>
   </div>

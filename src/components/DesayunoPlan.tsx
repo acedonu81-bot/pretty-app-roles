@@ -15,7 +15,7 @@ const Ojos = ({ n }: { n: string }) => (
   <div data-n={n}><div className="ojo"><i /></div><div className="ojo" style={{ left: 19 }}><i /></div></div>
 );
 
-const DesayunoPlan = ({ sitio }: { sitio: 'ciudad' | 'lateral' }) => {
+const DesayunoPlan = ({ sitio }: { sitio: 'ciudad' | 'lateral' | 'para_djs' }) => {
   const ref = useRef<HTMLButtonElement>(null);
   const repetir = useRef<() => void>(() => {});
 
