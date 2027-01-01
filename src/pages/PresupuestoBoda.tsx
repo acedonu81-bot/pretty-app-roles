@@ -4,7 +4,7 @@ import {
   Zap, Plus, Minus, X, ShoppingCart, CheckCircle, Clock, ChevronDown, ChevronUp,
   Camera, Headphones, UtensilsCrossed, Users, Video, Music, Mic2, Sparkles, Wine,
   Disc3, ClipboardList, MapPin, TableProperties, Share2, RotateCcw, Link2,
-  TrendingDown, Lightbulb, Euro, Send, AlertTriangle, CalendarDays, Heart,
+  Lightbulb, Euro, Send, AlertTriangle, CalendarDays, Heart,
   BookOpen, ArrowRight,
 } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
@@ -168,14 +168,6 @@ const SERVICES: ServiceDef[] = [
     hasQuantity: false, hasHours: false, hasPersons: false,
     bookWhen: '3-4 meses antes',
   },
-  {
-    id: 'flores', title: 'Florista y decoración', subtitle: 'Ramo, mesas y ceremonia',
-    note: 'Centros de mesa, ramo nupcial y arco',
-    href: '/bodas',
-    priceType: 'fixed', priceMin: 800, priceMax: 3500,
-    hasQuantity: false, hasHours: false, hasPersons: false,
-    bookWhen: '6 meses antes',
-  },
 ];
 
 /* ─── Checklist ───────────────────────────────────────────────────────────── */
@@ -195,11 +187,9 @@ const ALL_TASKS = CHECKLIST_PHASES.flatMap((p, pi) => p.tasks.map((t, ti) => ({ 
 
 const FUN_FACTS = [
   { text: 'La boda media en España dura 11 horas.' },
-  { text: 'El 78% de los novios dice que el DJ es el proveedor que más disfrutaron.' },
   { text: 'Las fotos son lo que más lamentan no haber invertido más los recién casados.' },
   { text: 'Cada invitado bebe de media 1,5 botellas de vino + 3 cañas durante la boda.' },
   { text: 'Junio y septiembre son los meses más demandados. Reserva 14 meses antes en temporada alta.' },
-  { text: 'Las parejas que contratan sin intermediarios ahorran de media un 18% en proveedores.' },
 ];
 
 /* ─── Icons ───────────────────────────────────────────────────────────────── */
@@ -212,7 +202,6 @@ const SERVICE_ICONS: Record<string, React.ReactNode> = {
   barman: <Wine size={18} />, discomovil: <Disc3 size={18} />,
   coordinadora: <ClipboardList size={18} />, saxo: <Music size={18} />,
   peluqueria: <Sparkles size={18} />, photobooth: <Camera size={18} />,
-  flores: <Sparkles size={18} />,
 };
 
 /* ─── Helpers ─────────────────────────────────────────────────────────────── */
@@ -267,7 +256,7 @@ function Counter({ label, value, min = 1, onInc, onDec }: { label: string; value
 
 const LS_KEY = 'xpeak_boda_v2';
 
-/** Servicio de la calculadora -> lo que admite el formulario. Los demás (flores, maquillaje…) no se reparten desde él. */
+/** Servicio de la calculadora -> lo que admite el formulario. Los demás (maquillaje, photo booth…) no se reparten desde él. */
 const SERVICIO_FORM: Record<string, string> = {
   dj: 'DJ', discomovil: 'Disco móvil', catering: 'Catering', fotografo: 'Fotógrafo / vídeo', videografo: 'Fotógrafo / vídeo',
   camareros: 'Camareros', musica: 'Música en directo', saxo: 'Música en directo',
@@ -315,7 +304,8 @@ export default function PresupuestoBoda() {
       const raw = localStorage.getItem(LS_KEY);
       if (raw) {
         const data = JSON.parse(raw);
-        if (data.cart) setCart(data.cart);
+        // Un presupuesto guardado puede traer servicios que ya no están (las flores, 1 ene 2027).
+        if (data.cart) setCart(data.cart.filter((c: CartItem) => SERVICES.some(s => s.id === c.id)));
         if (data.guests) setGuests(data.guests);
         if (data.weddingDate) setWeddingDate(data.weddingDate);
         if (data.cityKey) setCityKey(data.cityKey);
@@ -339,7 +329,6 @@ export default function PresupuestoBoda() {
   const totalMin = cartWithDef.reduce((a, c) => a + c.pMin, 0);
   const totalMax = cartWithDef.reduce((a, c) => a + c.pMax, 0);
   const perGuestMin = guests > 0 ? Math.round(totalMin / guests) : 0;
-  const ahorro = Math.round(totalMin * 0.17);
 
   const doneCount = checkedTasks.size;
   const totalCount = ALL_TASKS.length;
@@ -682,24 +671,7 @@ export default function PresupuestoBoda() {
                         <span className="font-black" style={{ color: '#8B6A00' }}>{fmt(perGuestMin)}</span> por invitado
                       </p>
                     </div>
-                    {/* Ahorro XPEAK */}
-                    <div className="flex items-center gap-2 mt-1.5">
-                      <TrendingDown size={12} style={{ color: '#059669', flexShrink: 0 }} />
-                      <p className="text-xs" style={{ color: '#6b7280' }}>
-                        Ahorras <span className="font-black" style={{ color: '#059669' }}>~{fmt(ahorro)}</span> vs agencia con XPEAK
-                      </p>
-                    </div>
                     <p className="text-xs mt-1" style={{ color: '#9ca3af' }}>Orientativo · unos precios llevan IVA y otros no</p>
-                  </div>
-
-                  {/* Ahorro breakdown */}
-                  <div className="rounded-xl p-4" style={{ background: 'rgba(39,174,96,0.05)', border: '1px solid rgba(39,174,96,0.15)' }}>
-                    <p className="text-xs font-black mb-2 flex items-center gap-1.5" style={{ color: '#059669' }}><TrendingDown size={12} /> ¿Cuánto ahorras contratando directo?</p>
-                    <div className="space-y-1 text-xs" style={{ color: '#4b5563' }}>
-                      <div className="flex justify-between"><span>Con agencia tradicional (~17%)</span><span className="font-bold" style={{ color: '#e74c3c' }}>+{fmt(ahorro)}</span></div>
-                      <div className="flex justify-between"><span>Con XPEAK</span><span className="font-bold" style={{ color: '#059669' }}>0 €</span></div>
-                    </div>
-                    <p className="text-xs mt-2" style={{ color: '#6b7280' }}>Tu ahorro estimado: <strong style={{ color: '#059669' }}>{fmt(ahorro)}</strong></p>
                   </div>
 
                   <a href="#pedir" className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-black text-sm" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
