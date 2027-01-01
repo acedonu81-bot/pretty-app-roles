@@ -2,6 +2,7 @@ import { Headphones, PartyPopper } from 'lucide-react';
 import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
 import ElVecinoDeAbajo from '@/components/blog-guia/ElVecinoDeAbajo';
 import { foto } from '@/components/blog-guia/fotos';
+import { presupuestosDjTexto } from '@/data/presupuestosDj';
 import { discoMovilTexto, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
 import { TARIFAS, rangoHoras } from '@/data/tarifasDj';
 
@@ -15,7 +16,7 @@ export default function BlogDJFiestaPrivada() {
       path={path} titulo="DJ fiesta privada: precio y qué incluye 2027" h1="DJ para una fiesta privada: cuánto cuesta en 2027 y hasta qué hora puede sonar"
       metaDesc={`Un DJ para una fiesta privada cuesta ${rangoHoras(4)} las 4 horas, y ${rangoDiscoMovil(4)} si trae el equipo. Qué incluye, qué preguntar y cómo no acabar con el vecino en la puerta.`}
       entradilla="Al DJ le pagas tú. Que la fiesta llegue a las dos depende del vecino de abajo."
-      publicada="2026-05-23" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }}
+      publicada="2026-05-23" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }}
       migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Fiesta privada' }]}
       foto={foto('fiestapriv-1', 'Una pareja vestida de fiesta se hace una foto con el móvil delante de una cortina de tiras brillantes', '45% 30%')} color={C}
       pieza={<ElVecinoDeAbajo articulo={path} />}
@@ -43,7 +44,7 @@ export default function BlogDJFiestaPrivada() {
         </> },
       ]}
       faqs={[
-        { q: '¿Cuánto cuesta un DJ para una fiesta privada?', a: `${soloDjTexto(4)}. Si no hay sonido en el sitio, ${discoMovilTexto(4)}.` },
+        { q: '¿Cuánto cuesta un DJ para una fiesta privada?', a: `${soloDjTexto(4)}. Si no hay sonido en el sitio, ${discoMovilTexto(4)}. ${presupuestosDjTexto}.` },
         { q: '¿El DJ tiene que llevar su propio equipo?', a: 'Depende de lo que acordéis. Muchos llevan solo su mesa y cuentan con que haya altavoces. Si en el sitio no hay nada, pide una disco móvil o un DJ con equipo, y pregunta qué trae exactamente.' },
         { q: '¿Con cuánta antelación hay que contratar el DJ?', a: 'Para un sábado de mayo a octubre, un mes o mes y medio. El resto del año suele bastar con dos semanas. Si es para este fin de semana, manda la solicitud igual: siempre hay alguien a quien se le ha caído una fecha.' },
         { q: '¿El DJ acepta peticiones de canciones?', a: 'En una fiesta privada, casi todos. Dale antes las que no pueden faltar y las que no quieres oír, y deja que él elija el momento.' },
@@ -59,6 +60,7 @@ export default function BlogDJFiestaPrivada() {
         { que: 'Cinco horas', como: <>{rangoHoras(5)}. Para un local o una casa de campo, sin nadie debajo.</> },
         { que: 'Con altavoces', como: <>{rangoDiscoMovil(4)} las cuatro horas. Es el precio de una disco móvil, que trae todo.</> },
       ]} />
+      <P><S>Lo que han pedido de verdad.</S> {presupuestosDjTexto}.</P>
       <P>Las tres primeras son solo el DJ. En <A href="https://www.cronoshare.com/servicios/djs-profesionales">Cronoshare</A> la horquilla habitual en España, para cualquier evento, es de 350-500 €.</P>
       <H2 id="equipo">Con altavoces o sin ellos</H2>
       <P>Hay un truco para saberlo. Si sois menos de veinte y estáis en un salón, el altavoz bueno que ya tienes vale, y el DJ se conecta. Si sois cuarenta en un local vacío, no vale.</P>
