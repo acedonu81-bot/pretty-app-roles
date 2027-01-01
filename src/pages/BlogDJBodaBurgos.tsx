@@ -1,70 +1,82 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import ElPapamoscas from '@/components/blog-guia/ElPapamoscas';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
-const slug = 'dj-bodas-burgos'; const ciudad = 'Burgos';
-const ZONAS = [{ zona: 'Burgos capital', fincas: 'Paradores históricos, palacios medievales', nota: 'Junto a la Catedral' },{ zona: 'Ribera del Duero burgalesa', fincas: 'Bodegas en Aranda, Peñaranda', nota: 'Vino y gastronomía' },{ zona: 'Merindades / norte', fincas: 'Torres medievales, fincas montañosas', nota: 'Paisaje de Las Merindades' },{ zona: 'La Lora / páramos', fincas: 'Masías amplias, espacios diáfanos', nota: 'Tranquilo' }];
-const faq = [{ q: `¿Cuánto cuesta un DJ para una boda en ${ciudad}?`, a: respuestaPrecioBoda('burgos') },{ q: `¿Cuándo es la mejor época para casarse en ${ciudad}?`, a: `Junio y septiembre son los meses más populares. El invierno en Burgos es muy frío (puede nevar) y el verano tiene temperaturas agradables. Las bodas al aire libre se concentran en mayo-octubre.` },{ q: `¿La Catedral de Burgos ofrece servicios para bodas religiosas?`, a: `Sí, hay ceremonia religiosa posible en la Catedral para bodas católicas. El servicio de DJ entra a partir del cóctel y la cena en el venue elegido para la celebración posterior.` }];
-const faqPageSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: `DJs para bodas en Burgos`, description: `Encuentra y contrata DJs verificados para bodas y eventos en Burgos. Contrato digital opcional.`, serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Burgos' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: `https://xpeak.es/blog/dj-bodas-burgos` };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=2331&k=cle';
+const PAPA = 'https://es.wikipedia.org/wiki/Papamoscas_de_Burgos';
+
+const path = '/blog/dj-bodas-burgos';
+const C = '#6B2D1A';
+
 export default function BlogDJBodaBurgos() {
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: "DJ para bodas en Burgos: precio 2027",
-    description: respuestaPrecioBoda('burgos'),
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-06-07',
-    dateModified: '2026-12-27',
-    url: "https://xpeak.es/blog/dj-bodas-burgos",
-    mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/dj-bodas-burgos" },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: "DJ para bodas en Burgos: precio 2027", item: "https://xpeak.es/blog/dj-bodas-burgos" },
-    ],
-  };
-
-        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-  return (<><Helmet><title>DJ para bodas en Burgos: precio 2027 | XPEAK</title><meta name="description" content={`Cuánto cuesta un DJ para una boda en ${ciudad}. Precios 2027, castillos medievales, Ribera del Duero y cómo contratar.`} /><link rel="canonical" href={`https://xpeak.es/blog/${slug}`} /><meta property="og:title" content={`DJ bodas ${ciudad} 2027 | XPEAK`} /><meta property="og:url" content={`https://xpeak.es/blog/${slug}`} /><meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" /><meta name="twitter:card" content="summary_large_image" /><script type="application/ld+json">{JSON.stringify(serviceSchema)}</script><script type="application/ld+json">{JSON.stringify(articleSchema)}</script><script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script><script type="application/ld+json">{JSON.stringify(faqPageSchema)}</script></Helmet>
-  <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-    <PortadaRevista foto={fotoCiudad('burgos')!}>
-        <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · {ciudad} · XPEAK Blog</p>
-        <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en {ciudad}: precio y cómo contratar en 2027</h1>
-        <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>{ciudad} es una de las ciudades más históricas de España, con su catedral gótica y paradores únicos. Las bodegas de la Ribera del Duero burgalesa añaden una opción vinícola de primer nivel. Guía de precios 2027.</p>
-        <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-    </PortadaRevista>
-    <CuerpoRevista>
-        <BlogAnswerBox question={`¿Cuánto cuesta un DJ para una boda en ${ciudad}?`} answer={respuestaPrecioBoda('burgos')} />
-      <div className="space-y-10">
-        <section><h2 className="text-lg font-black mb-4">Precios DJ boda en {ciudad} (2027)</h2><PreciosBodaCiudad ciudad="burgos" /></section>
-        <FotoGrande foto={foto('disco-2', 'Un DJ anima al público')} />
-        <section><h2 className="text-lg font-black mb-4">Zonas de boda en {ciudad}</h2><div className="space-y-3">{ZONAS.map((z,i)=>(<div key={z.zona} className="p-4 rounded-xl" style={{background:i%2===0?'rgba(0,0,0,0.025)':'rgba(0,0,0,0.015)',border:'1px solid rgba(0,0,0,0.04)'}}><div className="flex items-start justify-between mb-1"><p className="text-xs font-bold">{z.zona}</p><span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{background:'rgba(212,175,55,0.1)',color: '#8B6A00'}}>{z.nota}</span></div><p className="text-xs" style={{color:'#3d3d4e'}}>{z.fincas}</p></div>))}</div></section>
-        <section><h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2><div className="space-y-4">{faq.map(f=>(<div key={f.q} className="p-5 rounded-xl" style={{background:'rgba(0,0,0,0.03)',border:'1px solid rgba(0,0,0,0.06)'}}><h3 className="text-sm font-bold mb-2">{f.q}</h3><p className="text-sm leading-relaxed" style={{color:'#222'}}>{f.a}</p></div>))}</div></section>
-        <div className="p-6 rounded-2xl text-center" style={{background:'rgba(212,175,55,0.04)',border:'1px solid rgba(212,175,55,0.12)'}}><p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en {ciudad}?</p><p className="text-xs mb-4" style={{color:'#3d3d4e'}}>Di la fecha y el lugar de la boda, y te contestan los DJs que pueden ir. Contrato digital opcional.</p><a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black" style={{background:'linear-gradient(90deg,#D4AF37,#B8941E)',color:'#000'}}>Ver DJs →</a></div>
-      </div>
-
-    </CuerpoRevista>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <BlogAuthor />
-    <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-burgos' tag='DJ' />
-    </div>
-        <FooterPublic />
-  </div></>);
+  return (
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Burgos: precio 2027 y hora de cierre" h1="DJ para bodas en Burgos: cuánto cuesta y cómo pactar la hora"
+      metaDesc="Cuánto cuesta un DJ para una boda en Burgos en 2027, cómo dejar cerrada la hora de fin y qué hacer con el frío de noche, también en pleno agosto."
+      entradilla="En Burgos la hora la da un señor de madera con la boca abierta. En vuestra boda, mejor por escrito."
+      publicada="2026-06-07" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Burgos' }]}
+      foto={fotoCiudad('burgos')!} color={C}
+      pieza={<ElPapamoscas articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Cuenta las campanadas' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'hora', label: 'Pactar la hora' }, { id: 'frio', label: 'El frío, también en agosto' }, { id: 'sitio', label: 'Ribera, ciudad o norte' }, { id: 'fechas', label: 'Las fechas' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'A qué hora apaga', como: 'Que lo ponga el contrato con un número, no con «hasta el final». Y a qué hora ha recogido.' },
+            { que: 'Cuánto vale otra hora', como: 'Pregúntalo ahora. A las tres de la mañana nadie negocia bien.' },
+            { que: 'Quién decide alargar', como: 'Una sola persona, con nombre. Si no, lo decide el primo más animado.' },
+            { que: 'Qué hace si entra frío', como: 'Que tenga pensado cómo pasar el baile de fuera adentro sin parar la música.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Pedir precio a DJs" href="/pedir" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#1E3A5F', indice: [{ id: 'aviso', label: 'Avisar sin cortar' }], contenido: <>
+          <H2 id="aviso">Avisar sin cortar el rollo</H2>
+          <P>Di la hora tres veces: cuando quede una hora, al novio; cuando queden treinta minutos, a la finca; cuando quede una canción, a todos.</P>
+          <P>Al micro no digas que se acaba. Di cuál es la última y por quién suena. Se van cantando y no mirando el reloj.</P>
+          <Invitacion color="#1E3A5F" titulo="Que te escriban las parejas de Burgos" texto="Tu tarifa, tus sesiones y lo que cobras por alargar." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Burgos?', a: respuestaPrecioBoda('burgos') },
+        { q: '¿Cuándo sale el Papamoscas?', a: 'A las horas en punto: abre la boca y toca la campana. A las doce del mediodía lo hace doce veces. Si os casáis en la catedral, avisad a los invitados para que levanten la cabeza.' },
+        { q: '¿Qué se pone en el contrato sobre la hora?', a: 'La hora de inicio, la de fin, la de recogida y el precio de cada hora de más. Y quién puede pedirla.' },
+        { q: '¿Se puede hacer la fiesta al aire libre en Burgos?', a: 'De día, sí. De noche se pasa dentro incluso en agosto, con 11,5 grados de mínima media.' },
+        { q: '¿Hasta qué hora puede sonar la música?', a: 'Depende de la licencia del sitio y de si hay casas cerca. Que la finca os lo escriba, y dad ese papel al DJ.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/dj-bodas-valladolid">cómo se hace en Valladolid</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Burgos</H2>
+      <PreciosBodaCiudad ciudad="burgos" grande>
+        <P>Son tarifas de toda España, porque todavía no hay bastantes DJs de Burgos con el precio publicado. <S>Pregunta en el mismo mensaje cuánto cuesta una hora más.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="hora">Pactar la hora</H2>
+      <P>El <A href={PAPA}>Papamoscas</A> lleva desde el siglo XVIII abriendo la boca a cada hora en la catedral. Da la misma hora para todos y nadie se la discute. En una boda hay cuatro horas distintas, y conviene escribirlas.</P>
+      <Lista color={C} filas={[
+        { que: 'La de la música', como: 'Cuando suena la última canción. La pone la licencia del sitio, no el DJ.' },
+        { que: 'La de las luces', como: 'Un cuarto de hora después. Da tiempo a buscar el bolso y despedirse.' },
+        { que: 'La del autobús', como: 'Que salga diez minutos después de las luces. Si sale antes, se lleva media pista.' },
+        { que: 'La de la furgoneta', como: 'Una hora para recoger. Preguntad si la finca la cobra.' },
+      ]} />
+      <FotoGrande foto={foto('djbur-2', 'La catedral de Burgos iluminada de noche', '50% 45%')} pie="La catedral de Burgos de noche, en agosto de 2026. Las fotos aquí, con abrigo." />
+      <H2 id="frio">El frío, también en agosto</H2>
+      <P>En agosto se llega a 27,5 grados de máxima media y se baja a 11,5 de mínima, según <A href={CLIMA}>AEMET</A>. Son dieciséis grados de diferencia en el mismo día.</P>
+      <P>El aperitivo fuera, la cena dentro y el baile también. Si queréis una copa al aire libre, estufas y un cesto de mantas junto a la puerta.</P>
+      <H2 id="sitio">Ribera, ciudad o norte</H2>
+      <Lista color={C} filas={[
+        { que: 'Burgos capital', como: 'Hoteles cerca de la catedral. Poco sitio para la furgoneta: que el DJ descargue antes de comer.' },
+        { que: 'Aranda y la Ribera', como: 'Bodegas y asador. La comida manda y se alarga, así que el baile empieza tarde.' },
+        { que: 'Las Merindades', como: 'Torres y casas de piedra entre montes. Mirad la cobertura y el camino de noche.' },
+        { que: 'La Lora y los páramos', como: 'Espacio de sobra, viento de sobra. Carpa bien anclada o dentro.' },
+      ]} />
+      <H2 id="fechas">Las fechas</H2>
+      <P>Julio y agosto, con 3 días y medio de lluvia cada uno. Mayo tiene más de 9 y todavía puede helar alguna noche. En septiembre se está bien de día, con 23,3 grados.</P>
+      <P>En enero hiela 18 noches de media. Una boda de invierno aquí es chimenea, cordero y pista pequeña. Y sale muy bien, porque nadie se va al jardín.</P>
+    </GuiaRevista>
+  );
 }

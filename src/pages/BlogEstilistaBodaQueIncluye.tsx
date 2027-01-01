@@ -1,129 +1,88 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Heart, Scissors } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import AbrochaLosBotones from '@/components/blog-guia/AbrochaLosBotones';
+import PreciosDj from '@/components/PreciosDj';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
+import { ASESORIA, COMPRAS } from '@/data/estilistas';
 
-const article = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Estilista de boda: qué incluye el servicio y cuándo contratarlo',
-  description: 'Qué hace un estilista de boda, con cuánta antelación contratarlo y qué diferencia hay entre asesoramiento de imagen y personal shopper.',
-  datePublished: '2026-07-16',
-  dateModified: '2026-07-16',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
-  image: 'https://xpeak.es/og-image.jpg',
-  url: 'https://xpeak.es/blog/estilista-de-boda-que-incluye',
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Con cuánta antelación hay que contratar al estilista de boda?', acceptedAnswer: { '@type': 'Answer', text: 'Lo habitual es contactar con el estilista entre 3 y 6 meses antes de la boda, sobre todo si el servicio incluye búsqueda y prueba de vestido o traje, que requiere varias visitas previas.' } },
-    { '@type': 'Question', name: '¿El estilista acompaña a comprar el vestido o el traje?', acceptedAnswer: { '@type': 'Answer', text: 'Muchos servicios de estilismo integral incluyen acompañamiento a tiendas para elegir vestido, traje y complementos, además del asesoramiento de imagen general para toda la ceremonia.' } },
-    { '@type': 'Question', name: '¿Qué incluye el estilismo del séquito (padrinos, damas de honor)?', acceptedAnswer: { '@type': 'Answer', text: 'Suele incluir coordinación de colores y estilos entre todo el grupo, para que el conjunto sea armónico sin que cada persona vaya por libre, además de recomendaciones individuales según el tipo de cuerpo.' } },
-    { '@type': 'Question', name: '¿Se puede contratar solo para el día de la boda?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, hay estilistas que ofrecen solo ajustes de última hora el día del evento (revisar el ajuste del vestido, retoques de última hora) sin el proceso completo de asesoramiento previo.' } },
-  ],
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Estilista de boda: qué incluye', item: 'https://xpeak.es/blog/estilista-de-boda-que-incluye' },
-  ],
-};
-
-const SERVICIOS = [
-  { servicio: 'Asesoramiento de imagen', detalle: 'Recomendaciones de estilo, colores y siluetas adaptadas al tipo de cuerpo y al estilo de la boda.' },
-  { servicio: 'Acompañamiento en compras', detalle: 'El estilista acude a las pruebas de vestido/traje y ayuda a decidir entre las opciones de la tienda.' },
-  { servicio: 'Coordinación del séquito', detalle: 'Armoniza colores y estilos entre padrinos, damas de honor y demás acompañantes principales.' },
-  { servicio: 'Ajustes el día del evento', detalle: 'Retoques de última hora: planchado, ajustes de tela, solución de imprevistos con el vestuario.' },
-];
+const path = '/blog/estilista-de-boda-que-incluye';
+const C = '#831843';
 
 export default function BlogEstilistaBodaQueIncluye() {
   return (
-    <>
-      <Helmet>
-        <title>Estilista de boda: qué incluye el servicio (2027) | XPEAK</title>
-        <meta name="description" content="Qué hace un estilista de boda, con cuánta antelación contratarlo y qué diferencia hay entre asesoramiento y personal shopper." />
-        <link rel="canonical" href="https://xpeak.es/blog/estilista-de-boda-que-incluye" />
-        <meta property="og:title" content="Estilista de boda: qué incluye el servicio | XPEAK Blog" />
-        <meta property="og:description" content="Qué hace un estilista de boda y con cuánta antelación contratarlo." />
-        <meta property="og:url" content="https://xpeak.es/blog/estilista-de-boda-que-incluye" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('estilista-4', 'El corsé de un vestido de novia atado por la espalda')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#BE185D' }}>Vestuario · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Estilista de boda: qué incluye el servicio</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
-              Desde el asesoramiento de imagen hasta los ajustes de última hora: así se reparten en la práctica los servicios de un estilista de boda.
-            </p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>16 julio 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Qué puede incluir el servicio</h2>
-              <div className="space-y-3">
-                {SERVICIOS.map((s, i) => (
-                  <div key={s.servicio} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-black mb-1" style={{ color: '#BE185D' }}>{s.servicio}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{s.detalle}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <FotoGrande foto={foto('peluqueria-4', 'Un recogido visto de cerca')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map((f) => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <p className="text-sm font-black mb-2">{f.name}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(190,24,93,0.04)', border: '1px solid rgba(190,24,93,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas estilista para tu boda?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>
-                Compara perfiles verificados y tarifas públicas.
-              </p>
-              <a href="/directorio/vestuario" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#BE185D,#B8941E)', color: '#000' }}>
-                Ver directorio de estilistas →
-              </a>
-            </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <BlogRelatedPosts currentSlug='/blog/estilista-de-boda-que-incluye' tag='Vestuario' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Estilista de boda: qué incluye, cuánto cuesta y cuándo llamar" h1="Estilista de boda: qué hace y cuándo llamarla"
+      metaDesc="Qué hace una estilista de boda, cuánto cuesta en 2027, con cuántos meses se contrata y qué lleva en la maleta el día de la ceremonia."
+      entradilla="Encontrar el vestido es la mitad. La otra mitad es cerrarlo en una habitación con doce personas dentro."
+      publicada="2026-07-16" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="Estilismo"
+      migas={[{ nombre: 'Estilistas', href: '/contratar-vestuario' }, { nombre: 'Estilista de boda' }]}
+      foto={foto('estbod-1', 'Una mujer vestida de blanco coloca el velo a una novia delante de un espejo', '50% 40%')} color={C}
+      pieza={<AbrochaLosBotones articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Abrocha el vestido' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'hace', label: 'Qué hace' }, { id: 'meses', label: 'Mes a mes' }, { id: 'dia', label: 'El día' }, { id: 'maleta', label: 'La maleta' }]}
+      pregunta="¿Te casas o eres estilista?"
+      caminos={[
+        { id: 'caso', titulo: 'Me caso', Icon: Heart, color: C, indice: [{ id: 'preguntar', label: 'Qué preguntarle' }], contenido: <>
+          <H2 id="preguntar">Qué preguntarle</H2>
+      <Lista color={C} filas={[
+        { que: '¿Cobras comisión de las tiendas?', como: 'Puede ser que sí, y no pasa nada si lo dice. Lo raro es que se calle.' },
+        { que: '¿Cuántas salidas entran?', como: 'Dos tardes de tiendas y una prueba es lo normal. Pregunta qué cuesta la siguiente.' },
+        { que: '¿Vienes el día?', como: 'Muchas acaban en la última prueba. Si la quieres abrochando botones, dilo.' },
+        { que: '¿Vistes también a mi madre?', como: 'O a tu pareja. Sale mejor de precio hacerlo todo junto.' },
+      ]} />
+          <Invitacion color={C} titulo="Cuenta cuándo es y qué necesitas" texto="Ves a quien trabaja en tu zona y le escribes." boton="Ver estilistas" href="/contratar-vestuario" />
+        </> },
+        { id: 'soy', titulo: 'Soy estilista', Icon: Scissors, color: '#1E3A5F', indice: [{ id: 'parte', label: 'Pon el día de la boda aparte' }], contenido: <>
+          <H2 id="parte">Pon el día de la boda aparte</H2>
+          <P>Buscar el vestido son semanas sueltas. El día de la boda es un sábado entero, de ocho de la mañana a la ceremonia. Son dos trabajos: ponles dos precios.</P>
+          <P>Y enseña fotos de manos. Un corchete, un bajo cosido de pie, un velo con el viento. El vestido bonito ya lo enseña la tienda.</P>
+          <Invitacion color={"#1E3A5F"} titulo="Que te escriban las parejas" texto="Qué haces, dónde y desde cuánto." boton="Crear mi perfil" href="/auth?mode=register&role=vestuario" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta una estilista para una boda?', a: `No hay una tarifa oficial de boda. Como referencia, ir de compras contigo unas dos horas cuesta ${COMPRAS}, y una asesoría completa en tu casa, ${ASESORIA.domicilio} €, en las webs que publican precio. El día de la boda se pide aparte.` },
+        { q: '¿Con cuánto tiempo la contrato?', a: 'Con ocho o nueve meses si hay que buscar vestido, porque muchos se cosen por encargo y luego vienen los arreglos. Si solo la quieres para el día, con tres meses basta.' },
+        { q: '¿Qué diferencia hay con una personal shopper?', a: 'La personal shopper te ayuda a comprar. La estilista de boda piensa también en la hora, el sitio, las fotos y lo que llevan los demás. Muchas hacen las dos cosas.' },
+        { q: '¿Viste también a los invitados?', a: 'Lo normal es la pareja, los padrinos y las madres. Para los demás basta una frase en la invitación que diga cómo hay que ir y si el suelo es de hierba.' },
+        { q: '¿Puedo llamarla solo para el día de la boda?', a: 'Sí. Plancha, abrocha, arregla lo que se rompa y coloca la cola antes de entrar. Que vaya antes a la última prueba: así aprende cómo se cierra.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/cuanto-cobra-un-estilista-de-eventos">cuánto cobra un estilista</A> o con <A href="/blog/maquillaje-nupcial-precio-guia">el maquillaje de novia</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta</H2>
+      <PreciosDj grande fuentes={['estilista']} filas={[
+        { que: 'Ir de compras contigo, unas dos horas', precio: COMPRAS },
+        { que: 'Asesoría completa, en su estudio', precio: `${ASESORIA.estudio} €` },
+        { que: 'Asesoría completa, en tu casa', precio: `${ASESORIA.domicilio} €` },
+        { que: 'Por internet', precio: `${ASESORIA.online} €` },
+      ]}>
+        <P>Son asesorías normales, no de boda: casi nadie publica precio de boda. <S>La ropa va aparte, siempre, y los arreglos también.</S></P>
+      </PreciosDj>
+      <H2 id="hace">Qué hace</H2>
+      <Lista color={C} filas={[
+        { que: 'Te quita opciones', como: 'Llegas con ochenta fotos guardadas y sales con tres. Es lo más útil que hace.' },
+        { que: 'Va contigo a las pruebas', como: 'Y pregunta lo que da vergüenza: cuánto cuesta el arreglo, si se puede sentar, si pica.' },
+        { que: 'Junta lo de todos', como: 'Que la madre no vaya del color del mantel. Que los padrinos no parezcan camareros.' },
+        { que: 'Piensa en el suelo', como: 'Hierba, arena o adoquín. El tacón se elige por ahí, no por la foto.' },
+      ]} />
+      <FotoGrande foto={foto('estbod-2', 'Una mujer retoca el pelo y el velo a una novia sentada', '50% 40%')} pie="Aquí ya no se decide nada. Solo se sujeta." />
+      <H2 id="meses">Mes a mes</H2>
+      <Lista color={C} filas={[
+        { que: 'Nueve meses antes', como: 'Presupuesto y estilo. Si el vestido se hace por encargo, se elige ya.' },
+        { que: 'Cinco', como: 'Traje de la pareja, zapatos y lo que llevan las madres.' },
+        { que: 'Tres', como: 'Primera prueba con los zapatos y la ropa interior del día. Sin ellos no sirve.' },
+        { que: 'Uno', como: 'Última prueba. Alguien graba en vídeo cómo se abrocha.' },
+        { que: 'La víspera', como: 'El vestido, colgado alto y fuera de la funda. La plancha, lejos de los niños.' },
+      ]} />
+      <H2 id="dia">El día</H2>
+      <P>Cuenta con media hora para vestirse, sin nadie más que quien ayuda y quien hace fotos. En la pieza de arriba has abrochado doce botones con el dedo. Con los veinticuatro de la foto, uñas recién hechas y una hermana metiendo prisa, es otra cosa.</P>
+      <P>Después sigue cerca: coloca la cola en la puerta, la recoge para el baile y sabe dónde está el baño más grande.</P>
+      <H2 id="maleta">La maleta</H2>
+      <Lista color={C} filas={[
+        { que: 'Ganchillo', como: 'Para los botones de presilla. Cuesta muy poco y ahorra diez minutos.' },
+        { que: 'Aguja, hilo blanco y marfil', como: 'No son el mismo color, y a la luz del jardín se nota.' },
+        { que: 'Cinta de doble cara', como: 'Para escotes, bajos y el forro del padrino.' },
+        { que: 'Tiza blanca', como: 'Tapa una mancha pequeña hasta que acaben las fotos.' },
+        { que: 'Zapatos planos', como: 'De tu número. A las dos de la mañana valen más que el vestido.' },
+      ]} />
+    </GuiaRevista>
   );
 }

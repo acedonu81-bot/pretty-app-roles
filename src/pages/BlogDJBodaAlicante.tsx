@@ -1,129 +1,82 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import ParteElTurron from '@/components/blog-guia/ParteElTurron';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Alicante: precio y cómo contratar en 2027', description: 'Cuánto cuesta un DJ para una boda en Alicante. Precios reales, Costa Blanca, zonas y cómo contratar el mejor DJ.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-alicante' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Alicante?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('alicante') } },
-  { '@type': 'Question', name: '¿Alicante tiene muchas bodas de extranjeros?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. La Costa Blanca Norte (Jávea, Moraira, Altea, Calpe) es uno de los destinos de boda internacional más activos de España. Muchos clientes son británicos, alemanes y escandinavos residentes en la zona. Los DJs de esta área deben tener capacidad de actuar como MC en inglés.' } },
-  { '@type': 'Question', name: '¿Cuándo es la temporada alta de bodas en Alicante?', acceptedAnswer: { '@type': 'Answer', text: 'Mayo-junio y septiembre-octubre son los meses preferidos. El clima de Alicante permite bodas al aire libre prácticamente todo el año, aunque julio y agosto son muy calurosos. La Costa Blanca Norte tiene demanda sostenida durante los 12 meses por los residentes extranjeros.' } },
-  { '@type': 'Question', name: '¿Debo contratar un DJ local de Alicante o puede venir de fuera?', acceptedAnswer: { '@type': 'Answer', text: 'Ambas opciones funcionan. Los DJs locales conocen las fincas y tienen red de contactos en la zona (sonido, luces, catering), lo que facilita la coordinación. Un DJ de fuera puede venir si se cubren el desplazamiento y el alojamiento: pídelo en el presupuesto.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Alicante', item: 'https://xpeak.es/blog/dj-bodas-alicante' }] };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=8025&k=val';
+const ALCOY = 'https://es.wikipedia.org/wiki/Moros_y_Cristianos_de_Alcoy';
 
-const ZONAS = [
-  { zona: 'Alicante capital', fincas: 'Masías y fincas en el interior, castillo de Santa Bárbara', nota: 'Fácil acceso' },
-  { zona: 'Costa Blanca Norte', fincas: 'Jávea, Altea, Moraira, Calpe', nota: 'Bodas internacionales' },
-  { zona: 'Costa Blanca Sur', fincas: 'Torrevieja, Guardamar, Benidorm', nota: 'Ambiente más festivo' },
-  { zona: 'L\'Alcoià / interior', fincas: 'Alcoy, Villena, Elda: fincas amplias', nota: 'Económico y privado' },
-];
-
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Alicante', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Alicante. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Alicante' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-alicante' };
+const path = '/blog/dj-bodas-alicante';
+const C = '#92400E';
 
 export default function BlogDJBodaAlicante() {
   return (
-    <>
-      <Helmet>
-        <title>DJ para bodas en Alicante: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una boda en Alicante. Precios reales, Costa Blanca, bodas internacionales y cómo contratar el mejor DJ." />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-bodas-alicante" />
-        <meta property="og:title" content="DJ para bodas en Alicante: precio 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precios reales de DJs de boda en Alicante. Costa Blanca Norte y cómo elegir el perfil correcto." />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-bodas-alicante" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('alicante')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Alicante · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Alicante: precio y cómo contratar en 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>La Costa Blanca es uno de los destinos de boda internacionales más importantes de España. Alicante combina bodas locales en masías del interior con bodas de lujo para clientes extranjeros en Jávea, Altea y Moraira. Aquí tienes los precios, con su fuente.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cuesta un DJ para una boda en Alicante?"
-              answer={respuestaPrecioBoda('alicante')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Alicante (2027)</h2>
-              <PreciosBodaCiudad ciudad="alicante" />
-            </section>
-            <FotoGrande foto={foto('boda-2', 'Dos novios bromean el día de su boda')} />
-            <section>
-              <h2 className="text-lg font-black mb-4">Zonas de boda en Alicante</h2>
-              <div className="space-y-3">
-                {ZONAS.map((z, i) => (
-                  <div key={z.zona} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <div className="flex items-start justify-between mb-1">
-                      <p className="text-xs font-bold">{z.zona}</p>
-                      <span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00' }}>{z.nota}</span>
-                    </div>
-                    <p className="text-xs" style={{ color: '#3d3d4e' }}>{z.fincas}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/dj-bodas-valencia', cat: 'SEO Local', title: 'DJ para bodas en Valencia: precio 2027' },
-                  { href: '/blog/dj-bodas-murcia', cat: 'SEO Local', title: 'DJ para bodas en Murcia: precio 2027' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Alicante?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs especializados en bodas en Alicante y la Costa Blanca. Perfiles verificados, contrato digital opcional.</p>
-              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en Alicante →</a>
-            </div>
-          </div>
-
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-alicante' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Alicante: precio 2027, costa e interior" h1="DJ para bodas en Alicante: cuánto cuesta y cómo repartir la música"
+      metaDesc="Cuánto cuesta un DJ para una boda en Alicante en 2027, cómo repartir la noche entre familias de varios países y qué cambia entre la costa y Alcoy."
+      entradilla="Repartir una tableta entre doce es difícil. Repartir la música entre tres familias, también."
+      publicada="2026-06-03" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Alicante' }]}
+      foto={fotoCiudad('alicante')!} color={C}
+      pieza={<ParteElTurron articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Parte el turrón' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'repartir', label: 'Repartir la noche' }, { id: 'entrada', label: 'Entrar como una filà' }, { id: 'sitio', label: 'Costa, ciudad o interior' }, { id: 'fechas', label: 'Las fechas' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Cómo reparte las canciones', como: 'Si hay dos familias o dos países, que te diga cuántas de cada uno y en qué orden.' },
+            { que: 'Si presenta en inglés', como: 'Pídele que te diga en voz alta cómo anunciaría la tarta. Se nota en diez segundos.' },
+            { que: 'Si lleva equipo para la ceremonia', como: 'En la Costa Blanca suele ser en un sitio y la cena en otro. Son dos montajes.' },
+            { que: 'A qué hora baja el volumen', como: 'En las urbanizaciones los vecinos llaman pronto. Que te cuente qué hace entonces.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Ver DJs en Alicante" href="/contratar-dj/alicante" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#155E75', indice: [{ id: 'trozos', label: 'Trozos de tres canciones' }], contenido: <>
+          <H2 id="trozos">Trozos de tres canciones</H2>
+          <P>Una canción suelta de cada país no llena nada. Tres seguidas sí: la primera los levanta, la segunda los junta y en la tercera ya baila la otra mesa.</P>
+          <P>Apunta qué grupo ha tenido ya su turno. A las dos de la mañana nadie se acuerda, y siempre hay alguien que lleva la cuenta.</P>
+          <Invitacion color="#155E75" titulo="Que te escriban las parejas de Alicante" texto="Tu tarifa, tus sesiones y los idiomas en que presentas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Alicante?', a: respuestaPrecioBoda('alicante') },
+        { q: '¿Hace falta un DJ que hable inglés?', a: 'Si vienen invitados de fuera, sí. En Jávea, Altea o Moraira es lo habitual. Basta con que presente los momentos importantes con claridad.' },
+        { q: '¿Mejor un DJ de Alicante o de fuera?', a: 'Uno de la zona conoce las fincas y no suma hotel. Si queréis a alguien de fuera, pedid viaje y noche en el mismo presupuesto.' },
+        { q: '¿Cuándo es mejor casarse en Alicante?', a: 'Junio, por la tarde. Hace 27,8 grados de máxima media y llueve menos de 2 días. En septiembre aún hace calor, pero pueden caer tormentas fuertes.' },
+        { q: '¿Se puede entrar con una banda de moros y cristianos?', a: 'Sí, hay bandas que tocan marchas en bodas. El DJ se calla, la banda entra con vosotros y la música grabada vuelve cuando se sienta todo el mundo.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/dj-bodas-castellon">cómo se hace en Castellón</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Alicante</H2>
+      <PreciosBodaCiudad ciudad="alicante" grande>
+        <P>Son tarifas de toda España, porque todavía no hay bastantes DJs de Alicante con el precio publicado. <S>Si la ceremonia es en la playa y la cena en la finca, pregunta por los dos montajes.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="repartir">Repartir la noche</H2>
+      <P>Pensad en la noche como en la tableta. Primero en dos mitades, antes y después de la recena. Luego cada mitad en trozos parecidos, uno por grupo.</P>
+      <Lista color={C} filas={[
+        { que: 'La familia de aquí', como: 'Pasodoble y lo que sonaba en las fiestas del pueblo. Al principio, que luego se van.' },
+        { que: 'Los que vienen de fuera', como: 'Tres canciones que conozcan en su país. Preguntádselo al hermano, no a internet.' },
+        { que: 'Los amigos', como: 'Lo que bailabais a los veinte. Es el trozo que más guerra da y el que más gritan.' },
+        { que: 'Vosotros dos', como: 'Cinco canciones que suenan sí o sí. Escritas y dadas al DJ una semana antes.' },
+      ]} />
+      <H2 id="entrada">Entrar como una filà</H2>
+      <P>En <A href={ALCOY}>Alcoy</A> los moros y cristianos salen del 22 al 24 de abril, y el 22 es el día de las entradas. Una marcha mora con los novios delante y los amigos del brazo detrás pone la piel de gallina.</P>
+      <FotoGrande foto={foto('djali-2', 'Una fila de festeros con traje desfila hombro con hombro detrás de su cabo en Alcoy', '50% 45%')} pie="La filà Andaluces en Alcoy. Van despacio y pegados: ese es todo el secreto." />
+      <P>Ensayadlo una vez. Se camina muy lento, hombro con hombro, y cuesta más de lo que parece. Con ocho amigos basta.</P>
+      <H2 id="sitio">Costa, ciudad o interior</H2>
+      <Lista color={C} filas={[
+        { que: 'Jávea, Altea y Moraira', como: 'Villas con vistas y vecinos exigentes. Preguntad el límite de ruido de la urbanización.' },
+        { que: 'Alicante capital', como: 'Hoteles y fincas cercanas. Para San Juan, el 24 de junio, la ciudad arde: no es buena fecha para descargar una furgoneta.' },
+        { que: 'Costa sur', como: 'Salones grandes acostumbrados a bodas de trescientos. Comprobad que el sonido de la casa cubre el fondo.' },
+        { que: 'Alcoy, Villena y el interior', como: 'Masías amplias y noches más frescas. Más metros por el mismo dinero.' },
+      ]} />
+      <H2 id="fechas">Las fechas</H2>
+      <P>Julio es lo más seco, 0,6 días de lluvia, y agosto lo más caluroso, con 30,8 grados de máxima y 21,2 de mínima. Lo dice <A href={CLIMA}>AEMET</A>. Con esa noche, agua cerca de la pista.</P>
+      <P>En septiembre caen 56 litros, el mes que más llueve del verano, y casi todos en pocas horas. Un plan bajo techo para todos los invitados, no solo para la mesa del DJ.</P>
+    </GuiaRevista>
   );
 }

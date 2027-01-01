@@ -1,250 +1,102 @@
-import { Helmet } from 'react-helmet-async';
-import { Camera, ClipboardList, Flower2, Music, Sparkles, UtensilsCrossed } from 'lucide-react';
+import { Heart, Sparkles } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import CuelgaLasLuces from '@/components/blog-guia/CuelgaLasLuces';
 import PreciosDj from '@/components/PreciosDj';
-import { BODA_TOTAL, discoMovilTexto, EN_VIVO, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
-import { rangoHoras } from '@/data/tarifasDj';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
+import { BODA_TOTAL, rangoDiscoMovil, STAFF } from '@/data/preciosDjFuentes';
+import { MENU_BODA } from '@/data/menusBoda';
+import { rangoHoras } from '@/data/tarifasDj';
 
-const slug = 'boda-low-cost-checklist-completo';
-
-const articleSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Boda low cost: checklist completo de todo lo que necesitas contratar',
-  description: 'Boda con poco presupuesto: checklist de qué contratar, dónde se puede ahorrar de verdad y cuánto cuesta la música, con precios de DJs reales.',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-  datePublished: '2026-06-07',
-  dateModified: '2026-12-27',
-  url: `https://xpeak.es/blog/${slug}`,
-  mainEntityOfPage: { '@type': 'WebPage', '@id': `https://xpeak.es/blog/${slug}` },
-};
-
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Boda low cost: checklist completo', item: `https://xpeak.es/blog/${slug}` },
-  ],
-};
-
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: '¿Cuánto cuesta una boda low cost en España?',
-      acceptedAnswer: { '@type': 'Answer', text: `No hay una cifra oficial. Como referencia, la boda media sale por ${BODA_TOTAL.media}, según una encuesta de Raisin a 1.500 personas. Para bajar de ahí, lo que más ayuda es invitar a menos gente, evitar el sábado de verano y comparar dos o tres presupuestos iguales.` },
-    },
-    {
-      '@type': 'Question',
-      name: '¿En qué servicios de boda puedo ahorrar más?',
-      acceptedAnswer: { '@type': 'Answer', text: `En el catering, porque se paga por persona. En la música también: ${soloDjTexto(6)}, y una banda de versiones completa va de ${EN_VIVO.banda}, según Musiqua. Las flores de temporada y las invitaciones digitales también ayudan.` },
-    },
-    {
-      '@type': 'Question',
-      name: '¿Cómo contratar todo lo necesario para una boda sin intermediarios?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Habla directamente con cada profesional. En XPEAK ves perfiles, precios y trabajos, les escribes y cerráis entre vosotros. Si quieres, podéis firmar un contrato digital.' },
-    },
-    {
-      '@type': 'Question',
-      name: '¿Qué no puede faltar en una boda low cost?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Los intocables en cualquier presupuesto: fotógrafo (los recuerdos son para siempre), DJ o música (marca el ritmo de toda la noche) y catering (la comida es lo más comentado). En estas partidas, bajar la calidad afecta directamente a la experiencia. El resto, flores, decoración, invitaciones, tiene mucho margen de optimización.' },
-    },
-  ],
-};
-
-const CHECKLIST = [
-  { categoria: 'Música', icon: Music, items: [
-    { servicio: 'DJ para el baile', ahorro: 'Si el sitio ya tiene altavoces y luces, contrata solo al DJ. Si no, una disco móvil trae el equipo.' },
-    { servicio: 'Música de la ceremonia', ahorro: 'Pregunta al DJ si puede ponerla él antes de contratar a otra persona.' },
-    { servicio: 'Horas', ahorro: 'Cierra las horas justas y pregunta cuánto cuesta alargar. Lo caro es decidirlo esa noche.' },
-  ] },
-  { categoria: 'Foto y vídeo', icon: Camera, items: [
-    { servicio: 'Fotógrafo', ahorro: 'Pide ver una boda entera, no solo las diez mejores fotos. Ahí se nota si es regular.' },
-    { servicio: 'Álbum', ahorro: 'Pídelo aparte. Puedes imprimirlo más adelante, sin prisa.' },
-    { servicio: 'Vídeo', ahorro: 'Si hay que quitar algo, quita el vídeo antes que las fotos.' },
-  ] },
-  { categoria: 'Comida', icon: UtensilsCrossed, items: [
-    { servicio: 'Menú', ahorro: 'Quita entrantes antes que calidad. Nadie se queja de que haya dos menos.' },
-    { servicio: 'Tarta', ahorro: 'Pregunta en la pastelería de tu barrio, sin decir de entrada que es para una boda.' },
-    { servicio: 'Barra libre', ahorro: 'Ponle hora de cierre desde el principio.' },
-  ] },
-  { categoria: 'Maquillaje y peluquería', icon: Sparkles, items: [
-    { servicio: 'Prueba', ahorro: 'Pregunta si va incluida o se cobra aparte.' },
-    { servicio: 'Desplazamiento', ahorro: 'Si va a tu casa o a la finca, pide el precio total por escrito.' },
-  ] },
-  { categoria: 'Flores y decoración', icon: Flower2, items: [
-    { servicio: 'Ramo y centros', ahorro: 'Elige flor de temporada y mézclala con velas o eucalipto.' },
-    { servicio: 'Arco de la ceremonia', ahorro: 'Hay floristas que lo alquilan. Pregunta antes de comprarlo.' },
-  ] },
-  { categoria: 'Personal', icon: ClipboardList, items: [
-    { servicio: 'Camareros', ahorro: 'Mira si ya van dentro del catering para no pagarlos dos veces.' },
-    { servicio: 'Alguien que coordine', ahorro: 'Un amigo tranquilo con el horario impreso puede bastar en una boda pequeña.' },
-  ] },
-];
+const path = '/blog/boda-low-cost-checklist-completo';
+const C = '#1E3A5F';
 
 export default function BlogBodaLowCost() {
   return (
-    <>
-      <Helmet>
-        <title>Boda low cost: checklist completo de todo lo que necesitas contratar | XPEAK</title>
-        <meta name="description" content="Boda con poco presupuesto: checklist de qué contratar, dónde se puede ahorrar de verdad y cuánto cuesta la música, con precios de DJs reales." />
-        <link rel="canonical" href={`https://xpeak.es/blog/${slug}`} />
-        <meta property="og:title" content="Boda low cost: checklist completo 2027 | XPEAK" />
-        <meta property="og:description" content="Boda con poco presupuesto: checklist de qué contratar, dónde se puede ahorrar de verdad y cuánto cuesta la música, con precios de DJs reales." />
-        <meta property="og:url" content={`https://xpeak.es/blog/${slug}`} />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-
-        {/* Nav */}
-        <PortadaRevista foto={foto('boda-2', 'Dos novios bromean el día de su boda')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Bodas · Presupuesto · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">
-              Boda low cost: checklist completo de todo lo que necesitas contratar
-            </h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
-              Organizar una boda bonita sin arruinarse es posible. La clave está en saber exactamente qué contratar, en qué orden y dónde está el margen real de ahorro en cada partida.
-            </p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cuesta una boda low cost en España?"
-              answer={faqSchema.mainEntity[0].acceptedAnswer.text}
-            />
-            <picture>
-              <source srcSet="/images/blog/boda-low-cost-presupuesto-completo.webp" type="image/webp" />
-              <img
-                src="/images/blog/boda-low-cost-presupuesto-completo.jpg"
-                alt="Copas de cóctel en boda: guía boda low cost presupuesto completo España 2027"
-                className="w-full rounded-xl my-6 object-cover"
-                style={{ maxHeight: 320, filter: 'brightness(0.9)' }}
-                loading="lazy"
-                width={800}
-                height={450}
-              />
-            </picture>
-
-          <section className="mb-10">
-            <h2 className="text-lg font-black mb-2">Cuánto cuesta la música, que es donde podemos ayudarte</h2>
-            <p className="text-base leading-relaxed mb-5" style={{ color: '#222' }}>Un DJ llena la pista por mucho menos que una banda. Estos son los precios que podemos demostrar.</p>
-            <PreciosDj
-              filas={[
-                { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
-                { que: 'Solo el DJ, 6 horas', precio: rangoHoras(6) },
-                { que: 'Disco móvil, el DJ con su equipo, 6 horas', precio: rangoDiscoMovil(6) },
-                { que: 'Solista para la ceremonia', precio: EN_VIVO.solista },
-                { que: 'Banda de versiones, cinco o más músicos', precio: EN_VIVO.banda },
-              ]}
-              fuentes={['xpeak', 'disco', 'vivo']}
-            />
-          </section>
-          <FotoGrande foto={foto('boda-1', 'Mesa de dulces en una boda')} />
-
-          <section className="mb-10">
-            <h2 className="text-lg font-black mb-6">Checklist: qué contratar y dónde ahorrar</h2>
-            <div className="space-y-8">
-              {CHECKLIST.map(cat => (
-                <div key={cat.categoria}>
-                  <p className="flex items-center gap-2 text-base font-black mb-3"><cat.icon size={18} style={{ color: '#DB2777' }} />{cat.categoria}</p>
-                  <ul className="space-y-2">
-                    {cat.items.map(item => (
-                      <li key={item.servicio} className="pl-4 text-sm leading-relaxed" style={{ color: '#333', borderLeft: '2px solid rgba(219,39,119,0.25)' }}>
-                        <strong style={{ color: '#111' }}>{item.servicio}.</strong> {item.ahorro}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="mb-10">
-            <h2 className="text-lg font-black mb-4">Lo que de verdad baja la cuenta</h2>
-            <ol className="list-decimal pl-5 space-y-3 text-base leading-relaxed" style={{ color: '#222' }}>
-              <li><strong>Menos invitados.</strong> Baja a la vez la comida, el sitio y el personal.</li>
-              <li><strong>Otro día.</strong> Un viernes, un domingo o un mes frío tienen menos demanda, y ahí se puede negociar.</li>
-              <li><strong>El mismo encargo a dos o tres.</strong> Si cada uno te presupuesta cosas distintas, no estás comparando.</li>
-              <li><strong>DJ en vez de banda.</strong> Es la diferencia de precio más clara de toda la lista.</li>
-              <li><strong>Todo por escrito.</strong> Horario, precio, qué incluye y qué pasa con la señal si se cancela.</li>
-            </ol>
-          </section>
-
-          {/* FAQ */}
-          <section className="mb-10">
-            <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-            <div className="space-y-3">
-              {faqSchema.mainEntity.map(f => (
-                <div key={f.name} className="p-5 rounded-xl"
-                  style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                  <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                  <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{f.acceptedAnswer.text}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Artículos relacionados */}
-          <section className="mt-8">
-            <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-            <div className="space-y-2">
-              {[
-                { href: '/blog/cuanto-cuesta-una-boda-en-espana', cat: 'Bodas', title: 'Cuánto cuesta una boda en España 2027: desglose completo' },
-                { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: '¿Cuánto cobra un DJ en España? Precios 2027' },
-                { href: '/blog/fotografo-boda', cat: 'Foto', title: 'Contratar fotógrafo de bodas: guía y precios' },
-                { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-              ].map(link => (
-                <a key={link.href} href={link.href}
-                  className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80"
-                  style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                  <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0"
-                    style={{ background: 'rgba(219,39,119,0.1)', color: '#DB2777', border: '1px solid rgba(219,39,119,0.15)' }}>{link.cat}</span>
-                  <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                </a>
-              ))}
-            </div>
-          </section>
-
-          {/* CTA final */}
-          <div className="mt-8 p-6 rounded-2xl text-center" style={{ background: 'rgba(219,39,119,0.04)', border: '1px solid rgba(219,39,119,0.12)' }}>
-            <p className="text-sm font-black mb-2">Contrata DJ, fotógrafo y catering directamente</p>
-            <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Mira perfiles y precios, escríbeles y cerrad entre vosotros. El contrato digital es opcional.</p>
-            <a href="/auth?mode=register&role=empresario"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105"
-              style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>
-              Buscar profesionales →
-            </a>
-          </div>
-
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <BlogAuthor />
-
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/boda-low-cost-checklist-completo' tag='Bodas' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Boda low cost 2027: lista completa y dónde se ahorra de verdad" h1="Boda low cost: dónde se ahorra de verdad y dónde no"
+      metaDesc="Lista completa para una boda barata en 2027: qué contratar, cuánto cuesta cada cosa con su fuente, qué recortar sin que se note y qué no tocar."
+      entradilla="Nadie recuerda el camino de mesa. Todos recuerdan si hacía frío, si había cola y si se bailó."
+      publicada="2026-06-07" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="Bodas"
+      migas={[{ nombre: 'Bodas', href: '/bodas' }, { nombre: 'Boda low cost' }]}
+      foto={foto('lowco-1', 'Mesa de madera al aire libre con flores y velas para una boda', '50% 55%')} color={C}
+      pieza={<CuelgaLasLuces articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Enciende la cena' }, { id: 'precio', label: 'Cuánto cuesta cada cosa' }, { id: 'gente', label: 'Menos gente' }, { id: 'dia', label: 'Otro día' }, { id: 'recorta', label: 'Qué recortar' }, { id: 'no', label: 'Qué no tocar' }, { id: 'lista', label: 'La lista' }]}
+      pregunta="¿Os casáis o trabajas en bodas?"
+      caminos={[
+        { id: 'caso', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pedir', label: 'Pide precio bien' }], contenido: <>
+          <H2 id="pedir">Pide precio bien</H2>
+      <Lista color={C} filas={[
+        { que: 'El mismo mensaje a tres', como: 'Día, sitio, cuántos sois y qué necesitáis. Así podéis comparar.' },
+        { que: 'Decid lo que tenéis', como: 'Sin rodeos. Un profesional prefiere ajustar el trabajo a adivinar.' },
+        { que: 'Preguntad qué quitaría él', como: 'Una hora menos, un solo altavoz, sin álbum. Sabe mejor que nadie lo que sobra.' },
+        { que: 'Un viernes o noviembre', como: 'Preguntad si cambia el precio. Muchas veces, sí.' },
+      ]} />
+          <Invitacion color={C} titulo="Contadlo una vez" texto="Os contestan los que están libres, con su precio." boton="Pedir precios" href="/pedir" />
+        </> },
+        { id: 'trabajo', titulo: 'Trabajo en bodas', Icon: Sparkles, color: '#7C2D12', indice: [{ id: 'pequenas', label: 'Las bodas pequeñas también son bodas' }], contenido: <>
+          <H2 id="pequenas">Las bodas pequeñas también son bodas</H2>
+          <P>Una pareja con poco dinero suele tener un viernes, treinta invitados y pocas manías. Un precio para tres horas, claro y a la vista, te llena huecos que hoy están vacíos.</P>
+          <P>No bajes el precio de lo mismo: ofrece menos cosas. Menos horas, menos equipo, el mismo cuidado. Así nadie siente que pierde.</P>
+          <Invitacion color={"#7C2D12"} titulo="Enseña tu precio para bodas pequeñas" texto="Qué haces, dónde y desde cuánto." boton="Crear mi perfil" href="/auth?mode=register" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta una boda barata en España?', a: `No hay una cifra oficial. La boda media sale por ${BODA_TOTAL.media} con unos ${BODA_TOTAL.invitados} invitados, según una encuesta de Raisin. Con la mitad de gente, un viernes y menú sin barra libre, baja mucho, porque casi todo se paga por persona.` },
+        { q: '¿En qué se ahorra más?', a: 'En invitados. Cada persona es un cubierto, una silla, una copa y un trozo de tarta. Después, en el día: un viernes o un mes de invierno suelen salir mejor.' },
+        { q: '¿Qué no conviene recortar?', a: 'La comida, la música y las fotos. De la comida se habla al día siguiente, la música decide a qué hora se van y las fotos son lo único que queda.' },
+        { q: '¿Puedo poner la música yo con una lista?', a: 'En un cóctel, sí. En el baile se nota: nadie mira si la pista se vacía y alguien acaba toda la noche al lado del ordenador. Si el sitio tiene altavoces, un DJ solo sale bastante mejor de precio que con equipo.' },
+        { q: '¿Es mala idea que los amigos ayuden?', a: 'Es muy buena, si es antes. Montar luces, hacer carteles, traer flores. El mismo día no: quien trabaja no está en la boda.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/cuanto-cuesta-una-boda-en-espana">cuánto cuesta una boda en España</A> o haz tus cuentas con <A href="/presupuesto-boda">la calculadora</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta cada cosa</H2>
+      <PreciosDj grande filas={[
+        { que: 'Cubierto sin barra libre', precio: MENU_BODA.sinBarra },
+        { que: 'Cubierto con barra', precio: MENU_BODA.conBarra },
+        { que: 'DJ solo, 4 horas', precio: rangoHoras(4) },
+        { que: 'DJ con altavoces y luces, 4 horas', precio: rangoDiscoMovil(4) },
+        { que: 'Camarero, la hora', precio: STAFF.rango },
+      ]} fuentes={['menusBoda', 'xpeak', 'disco', 'staff']}>
+        <P>Multiplica el cubierto por los invitados antes de mirar nada más. <S>Esa cifra decide el resto de la boda.</S></P>
+      </PreciosDj>
+      <H2 id="gente">Menos gente</H2>
+      <P>Es el único recorte que baja todo a la vez. Haced la lista y quitad a quien no habéis llamado en dos años. Después, a los que invitáis porque os invitaron.</P>
+      <P>Si os cuesta, separad: comida con cuarenta y fiesta con todos a partir de las diez. Una barra, algo de picar y el DJ. A nadie le parece mal venir solo a lo divertido.</P>
+      <H2 id="dia">Otro día</H2>
+      <Lista color={C} filas={[
+        { que: 'Viernes', como: 'La gente sale del trabajo y va directa. Empezad a las siete y nadie lo nota.' },
+        { que: 'Domingo a mediodía', como: 'Comida larga y baile hasta las nueve. Con niños funciona mejor que una noche.' },
+        { que: 'De noviembre a marzo', como: 'Salón cerrado, velas y sitio en todas partes. Menos en Navidad.' },
+        { que: 'Con poco tiempo', como: 'A un mes vista, un sábado libre ya es un hueco que alguien quiere llenar. Preguntad.' },
+      ]} />
+      <FotoGrande foto={foto('lowco-2', 'Mesa larga en un jardín, con ramas encima y bombillas colgadas', '50% 50%')} pie="Bombillas, ramas y sillas iguales. Lo caro de esta foto es el árbol." />
+      <H2 id="recorta">Qué recortar sin que se note</H2>
+      <Lista color={C} filas={[
+        { que: 'Las invitaciones en papel', como: 'Una digital con mapa se pierde menos. Imprimid seis para los abuelos.' },
+        { que: 'El detalle para invitados', como: 'La mitad se queda en la mesa. Mejor media hora más de música.' },
+        { que: 'Las flores de fuera de temporada', como: 'Decid a la florista cuánto tenéis y que elija ella. Siempre acierta.' },
+        { que: 'El coche', como: 'Son diez minutos. Alguien de la familia tiene uno bonito o muy viejo.' },
+        { que: 'La mesa dulce', como: 'Con tarta y café basta. A esa hora ya se está bailando.' },
+      ]} />
+      <H2 id="no">Qué no tocar</H2>
+      <Lista color={C} filas={[
+        { que: 'La comida', como: 'Menos platos, pero que haya para repetir.' },
+        { que: 'La luz', como: 'Por eso la pieza de arriba. Un jardín sin luz vacía la mesa a las once.' },
+        { que: 'La música', como: 'Alguien que mire a la gente. La lista del móvil no sabe que se ha vaciado la pista.' },
+        { que: 'El autobús', como: 'Si el sitio está lejos, es lo primero que se paga. Y lo que permite brindar.' },
+      ]} />
+      <H2 id="lista">La lista</H2>
+      <P>En este orden, porque cada cosa depende de la anterior.</P>
+      <Lista color={C} filas={[
+        { que: '1. Cuántos sois', como: 'Número cerrado, no «unos ochenta».' },
+        { que: '2. Día y sitio', como: 'Dos fechas posibles y tres sitios visitados.' },
+        { que: '3. Comida', como: 'Precio por persona con impuestos y bebida incluida.' },
+        { que: '4. Música y fotos', como: 'Lo que antes se agota en sábado.' },
+        { que: '5. Papeles', como: 'Si es por lo civil, el expediente tarda. Empezad pronto.' },
+        { que: '6. Ropa', como: 'Contad los arreglos en el precio.' },
+        { que: '7. Luces, flores y carteles', como: 'Aquí entran los amigos y una tarde de sábado.' },
+        { que: '8. Un sobre para imprevistos', como: 'Algo saldrá. Mejor tenerlo apartado.' },
+      ]} />
+    </GuiaRevista>
   );
 }

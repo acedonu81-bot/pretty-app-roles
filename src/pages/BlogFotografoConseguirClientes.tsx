@@ -1,123 +1,84 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Camera, Search } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import EncuadraLaFoto from '@/components/blog-guia/EncuadraLaFoto';
+import PreciosDj from '@/components/PreciosDj';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
 import { FOTO } from '@/data/contratosGuias';
 import { COMUNION_FOTO, MEDIA_ESPANA } from '@/data/preciosFotografo';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo conseguir clientes como fotógrafo de eventos en España: guía 2027', description: 'Guía práctica para fotógrafos freelance que quieren conseguir más clientes en bodas, comuniones y eventos. Portfolio, redes sociales, plataformas y precios.', datePublished: '2026-06-02', dateModified: '2026-09-21', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/fotografo-como-conseguir-clientes' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto puede ganar un fotógrafo de eventos freelance en España?', acceptedAnswer: { '@type': 'Answer', text: `Depende de cuántos trabajos cierres. Como referencia, una boda se paga de media a ${MEDIA_ESPANA} (boda.es), un reportaje de comunión a ${COMUNION_FOTO.cronoshare.espana} (Cronoshare) y una noche o un acto a ${FOTO.rango} (contratos públicos). De ahí salen la edición, el equipo, los viajes y los impuestos.` } },
-  { '@type': 'Question', name: '¿Necesito estudios de fotografía para trabajar en eventos?', acceptedAnswer: { '@type': 'Answer', text: 'No son imprescindibles, pero sí necesitas dominar la técnica: exposición, ISO, enfoque en movimiento, flash de boda y edición (Lightroom/Capture One). Muchos fotógrafos de bodas son autodidactas con portafolio sólido. Lo que sí valoran los clientes es el estilo consistente y las referencias de eventos anteriores.' } },
-  { '@type': 'Question', name: '¿Cómo fijo el precio como fotógrafo de eventos?', acceptedAnswer: { '@type': 'Answer', text: 'Calcula: horas de shooting + horas de edición (ratio aproximado 1:3) + coste de equipo + desplazamiento + impuestos. Para una boda de 8h de shooting, son 24h de edición adicionales. A 30€/hora de trabajo real, son 960€ de coste antes de beneficio. Suma seguro de equipo, copia de seguridad y IRPF: el precio de mercado no es solo "lo que dura la boda".' } },
-  { '@type': 'Question', name: '¿Merece la pena especializarse en bodas o ser generalista?', acceptedAnswer: { '@type': 'Answer', text: 'Especializarse ayuda a que te elijan. Los novios buscan estilos muy concretos y confían más en alguien que solo hace bodas. Lo mismo aplica para comuniones, eventos corporativos o fotografía nocturna.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Fotógrafo conseguir clientes', item: 'https://xpeak.es/blog/fotografo-como-conseguir-clientes' }] };
-
-const ESTRATEGIAS = [
-  { num: '01', titulo: 'Portfolio online bien curado', desc: 'Tu web o perfil de plataforma es lo primero que ven los clientes. Muestra 20-30 fotos máximo por tipo de evento, de distintos momentos y condiciones de luz. Menos es más: mejor 20 fotos perfectas que 100 mediocres.' },
-  { num: '02', titulo: 'Instagram como escaparate activo', desc: 'Publica de forma consistente: un feed con tu estilo propio, stories de making-of y reels con antes/después de edición. Los novios pasan horas en Instagram buscando el estilo que quieren para su boda. Si tu perfil tiene coherencia visual, te encontrarán.' },
-  { num: '03', titulo: 'Plataformas especializadas en eventos', desc: 'XPEAK conecta fotógrafos con organizadores de bodas, comuniones y eventos corporativos. Tu perfil incluye portfolio, reseñas verificadas y disponibilidad. Los clientes que entran a buscar ya tienen intención de contratar.' },
-  { num: '04', titulo: 'Google My Business para fotógrafo local', desc: '"Fotógrafo de bodas en Madrid" genera miles de búsquedas al mes. Un perfil de Google Business con fotos de bodas reales, reseñas y ubicación te coloca en el mapa de los que buscan local. Tarda 1 hora en configurar.' },
-  { num: '05', titulo: 'Networking con wedding planners y venues', desc: 'Las fincas y los wedding planners son proveedores de referencia para los novios. Si estás en su lista de recomendados, tienes un flujo constante sin hacer marketing. Ofrece una sesión en una finca nueva a cambio de figurar en su web.' },
-  { num: '06', titulo: 'Reseñas y testimonios en cada proyecto', desc: 'Tras cada boda, pide a los novios que dejen reseña en Google y en tu perfil de plataforma. Una reseña auténtica con fotos del evento vale más que cualquier anuncio de pago. Automatiza el pedido de reseña con un email automático 2 semanas después de la entrega.' },
-  { num: '07', titulo: 'Precios claros y paquetes definidos', desc: 'Los clientes odian pedir presupuesto sin saber el rango. Publica tus precios desde en tu web o perfil: "desde X€" elimina la fricción y filtra clientes que no son tu cliente ideal. La transparencia de precios es un diferenciador en fotografía.' },
-];
+const path = '/blog/fotografo-como-conseguir-clientes';
+const C = '#1E3A5F';
 
 export default function BlogFotografoConseguirClientes() {
   return (
-    <>
-      <Helmet>
-        <title>Cómo conseguir clientes como fotógrafo de eventos 2027 | XPEAK</title>
-        <meta name="description" content="7 estrategias para que fotógrafos freelance consigan más clientes en bodas, comuniones y eventos en España. Portfolio, Instagram, plataformas y precios." />
-        <link rel="canonical" href="https://xpeak.es/blog/fotografo-como-conseguir-clientes" />
-        <meta property="og:title" content="Cómo conseguir clientes como fotógrafo de eventos 2027 | XPEAK" />
-        <meta property="og:description" content="Guía práctica para fotógrafos freelance de bodas y eventos. Portfolio, Instagram, plataformas y precios." />
-        <meta property="og:url" content="https://xpeak.es/blog/fotografo-como-conseguir-clientes" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('video-1', 'Cámara y objetivos sobre una mesa')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#4F46E5' }}>Para Fotógrafos · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo conseguir clientes como fotógrafo de eventos en España: guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El mercado de fotografía de eventos en España crece cada año, pero también crece la competencia. Estas 7 estrategias marcan la diferencia entre un fotógrafo que lucha por conseguir clientes y uno con agenda llena de mayo a octubre.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>21 septiembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-
-          <div className="space-y-10">
-            <section>
-              <div className="space-y-4">
-                {ESTRATEGIAS.map((e, i) => (
-                  <div key={e.num} className="p-5 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.05)' }}>
-                    <div className="flex items-start gap-4">
-                      <span className="text-2xl font-black shrink-0 leading-none mt-0.5" style={{ color: 'rgba(79,70,229,0.3)' }}>{e.num}</span>
-                      <div>
-                        <p className="text-sm font-black mb-1.5">{e.titulo}</p>
-                        <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{e.desc}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <FotoGrande foto={foto('video-2', 'Los novios se ponen los anillos')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/fotografos-eventos', cat: 'Hub Foto', title: 'Fotógrafos para eventos: guía completa 2027' },
-                  { href: '/blog/videografo-bodas-precio', cat: 'Fotografía', title: 'Videógrafo bodas: precio y qué incluye 2027' },
-                  { href: '/blog/trabajo-de-dj-en-espana', cat: 'Para DJs', title: 'Cómo conseguir bolos como DJ 2027' },
-                  { href: '/blog/contrato-dj-que-debe-incluir', cat: 'Guía', title: 'Contrato para profesionales: qué debe incluir' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(79,70,229,0.1)', color: '#4F46E5', border: '1px solid rgba(79,70,229,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(79,70,229,0.04)', border: '1px solid rgba(79,70,229,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Eres fotógrafo y buscas más clientes?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Crea tu perfil en XPEAK. Organizadores de bodas y comuniones en tu zona ven tu portfolio, leen tus reseñas y te contratan directamente.</p>
-              <a href="/auth?role=fotografo" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#4F46E5,#B8941E)', color: '#000' }}>Crear mi perfil de fotógrafo →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/fotografo-como-conseguir-clientes' tag='Fotografía' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Cómo conseguir clientes como fotógrafo de eventos en 2027" h1="Cómo conseguir clientes como fotógrafo de eventos"
+      metaDesc="Cómo conseguir bodas, comuniones y actos de empresa siendo fotógrafo: qué fotos enseñar, a quién escribir, cuánto se paga y cómo contestar al primer mensaje."
+      entradilla="Todos tienen la foto de los novios. A ti te llaman por la otra."
+      publicada="2026-06-02" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="Fotografía"
+      migas={[{ nombre: 'Fotógrafos', href: '/contratar-fotografo' }, { nombre: 'Conseguir clientes' }]}
+      foto={foto('fotcli-1', 'Un fotógrafo de espaldas mira en la pantalla de su cámara la foto que acaba de hacer', '50% 45%')} color={C}
+      pieza={<EncuadraLaFoto articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Elige tres fotos' }, { id: 'pagan', label: 'Cuánto se paga' }, { id: 'porfolio', label: 'Qué enseñar' }, { id: 'vienen', label: 'De dónde vienen' }, { id: 'mensaje', label: 'El primer mensaje' }, { id: 'invierno', label: 'Enero y febrero' }]}
+      pregunta="¿Haces fotos o las necesitas?"
+      caminos={[
+        { id: 'soy', titulo: 'Soy fotógrafo', Icon: Camera, color: C, indice: [{ id: 'perfil', label: 'Un perfil que se contesta solo' }], contenido: <>
+          <H2 id="perfil">Un perfil que se contesta solo</H2>
+      <Lista color={C} filas={[
+        { que: 'Doce fotos', como: 'De tres eventos distintos. Con cuarenta, la gente mira las seis primeras y cierra.' },
+        { que: 'Una boda con lluvia', como: 'O un restaurante oscuro. Es lo que les da miedo, y casi nadie lo enseña.' },
+        { que: 'Un precio de partida', como: '«Desde» y qué incluye. Sin precio escriben los curiosos. Con precio, los que pueden.' },
+        { que: 'Tu zona', como: 'Y cuánto cobras por salir de ella. Ahorra tres mensajes.' },
+      ]} />
+          <Invitacion color={C} titulo="Que te vean cuando buscan" texto="Tus fotos, tu zona y desde cuánto." boton="Crear mi perfil" href="/auth?mode=register&role=fotografo" />
+        </> },
+        { id: 'busco', titulo: 'Busco fotógrafo', Icon: Search, color: '#7C2D12', indice: [{ id: 'elegir', label: 'Cómo reconocer a uno bueno' }], contenido: <>
+          <H2 id="elegir">Cómo reconocer a uno bueno</H2>
+          <P>Pídele un reportaje entero, no las mejores. Cualquiera tiene diez fotos buenas en cinco años. Lo que quieres ver es cómo resuelve el baile, el salón feo y el discurso del tío.</P>
+          <P>Y pregúntale cuándo te entrega. Si contesta con un número de semanas, bien. Si contesta «depende», que lo ponga en el contrato.</P>
+          <Invitacion color={"#7C2D12"} titulo="Mira sus fotos antes de escribir" texto="Ves el trabajo de cada uno y su zona." boton="Ver fotógrafos" href="/contratar-fotografo" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto se paga a un fotógrafo de eventos?', a: `Una boda sale de media por ${MEDIA_ESPANA}, según boda.es. Un reportaje de comunión, ${COMUNION_FOTO.cronoshare.espana}, según Cronoshare. Y una noche o un acto público, ${FOTO.rango}, según los contratos que hemos mirado. De ahí salen la edición, el equipo, el coche y los impuestos.` },
+        { q: '¿Cómo consigo la primera boda si no tengo ninguna?', a: 'Ve de segundo con alguien que ya las haga. Cobras menos, aprendes lo que no sale en los vídeos y, si lo acordáis antes, te llevas algunas fotos para tu porfolio.' },
+        { q: '¿Cuántas fotos pongo en el porfolio?', a: 'Doce o quince, y que se parezcan entre ellas. Quien las vea tiene que poder decir cómo es tu estilo sin leer nada.' },
+        { q: '¿Hace falta haber estudiado fotografía?', a: 'No lo pide nadie. Sí te van a pedir factura, copia de seguridad y que sepas trabajar con poca luz sin molestar.' },
+        { q: '¿Puedo publicar las fotos de una boda?', a: 'Con permiso por escrito de los novios, y mejor si va en el contrato. Con niños, el permiso es de los padres. Si alguien te pide que quites una, se quita.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/fotografo-boda">qué esperan de un fotógrafo de boda</A> o con <A href="/blog/videografo-bodas-precio">cuánto cobra un videógrafo</A>.</>}
+    >
+      <H2 id="pagan">Cuánto se paga</H2>
+      <PreciosDj grande filas={[
+        { que: 'Una comunión', precio: COMUNION_FOTO.cronoshare.espana },
+        { que: 'Un concierto', precio: FOTO.concierto },
+        { que: 'Una cena de gala o una entrega de premios', precio: FOTO.gala },
+        { que: 'Una fiesta larga, de noche', precio: FOTO.fiesta },
+      ]} fuentes={['fotoComunion', 'fotoNoche']}>
+        <P>Antes de decir que sí, cuenta las horas de ordenador. <S>Un acto de tres horas es un día entero de trabajo, entre ir, volver, elegir y editar.</S></P>
+      </PreciosDj>
+      <H2 id="porfolio">Qué enseñar</H2>
+      <P>En la pieza de arriba hay seis historias en la misma foto. Un cliente decide igual que tú has decidido: mira dos segundos y se queda con una cara.</P>
+      <Lista color={C} filas={[
+        { que: 'Una que cuente el sitio', como: 'Para que sepan que te orientas: la finca, la luz, la gente pequeña.' },
+        { que: 'Una cara', como: 'Alguien que no sabe que le miran. La más difícil y la que más se guarda.' },
+        { que: 'Una de noche', como: 'Con la pista llena y sin convertir a todos en fantasmas blancos.' },
+        { que: 'Ninguna de relleno', como: 'Zapatos, anillos y menú: una de cada, si son buenas. Si no, fuera.' },
+      ]} />
+      <FotoGrande foto={foto('fotcli-2', 'Una mano sostiene una cámara en cuya pantalla se ve a una pareja de novios', '50% 50%')} pie="La foto que has hecho ya está. La pregunta es qué había a tu izquierda." />
+      <H2 id="vienen">De dónde vienen los clientes</H2>
+      <Lista color={C} filas={[
+        { que: 'De otra boda', como: 'En cada mesa hay alguien que se casa el año que viene. Ten una tarjeta en el bolsillo y no la repartas: dala cuando te la pidan.' },
+        { que: 'De los otros proveedores', como: 'Manda a la finca, a la florista y al DJ cinco fotos de lo suyo, el lunes. Es lo que mejor funciona y lo hace muy poca gente.' },
+        { que: 'De quien busca en tu ciudad', como: 'Un perfil en Google con dirección, reseñas y fotos nuevas cada mes.' },
+        { que: 'De las empresas', como: 'Congresos, cenas, inauguraciones. Pagan a treinta o sesenta días, pero repiten.' },
+      ]} />
+      <H2 id="mensaje">El primer mensaje</H2>
+      <P>Te escriben a cuatro a la vez. Gana el que contesta primero y pregunta algo. «¿Dónde es la ceremonia?» vale más que un dossier de veinte páginas.</P>
+      <P>Da un precio o una horquilla en la primera respuesta. Y cierra con un día: «¿Hablamos el jueves a las siete?». Sin día, la conversación se muere sola.</P>
+      <H2 id="invierno">Enero y febrero</H2>
+      <P>Son los meses flojos y los que deciden el verano, porque es cuando las parejas comparan. Ten el porfolio cambiado antes de Reyes.</P>
+      <P>El resto del tiempo, retratos, producto, actos de empresa entre semana. Una cámara parada tres meses cuesta lo mismo que una que trabaja.</P>
+    </GuiaRevista>
   );
 }

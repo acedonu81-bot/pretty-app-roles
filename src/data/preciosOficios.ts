@@ -47,6 +47,14 @@ export const MAQUILLAJE = {
   urls: { Madrid: 'https://www.fresha.com/lp/en/tt/bridal-makeup/in/es-madrid', Barcelona: 'https://www.fresha.com/lp/en/tt/bridal-makeup/in/es-barcelona', Valencia: 'https://www.fresha.com/lp/en/tt/bridal-makeup/in/es-valencia' },
 };
 
+/** Maquillaje en Marbella y Fuengirola: cuatro salones con precio en Fresha, leído el
+ *  1 ene 2027. Novia 120, 120, 130 y 250 €; prueba 50 y 150 €; dama de honor 80 y 120 €. */
+export const MARBELLA = {
+  novia: '120-250 €', prueba: '50-150 €', invitada: '80-120 €',
+  url: 'https://www.fresha.com/lp/en/tt/bridal-makeup/in/es-marbella',
+};
+export const respuestaMarbella = `El maquillaje de novia cuesta de ${MARBELLA.novia.replace('-', ' a ')} en los cuatro salones de Marbella y su zona que publican precio en Fresha. Es en el salón. La prueba va aparte, de ${MARBELLA.prueba.replace('-', ' a ')}, y el maquillaje de dama de honor, de ${MARBELLA.invitada.replace('-', ' a ')}. A domicilio pregunta por el desplazamiento.`;
+
 /** "87-143 €": horas (de una persona o sumadas de un equipo) por la tarifa publicada. */
 export const rangoPersonal = (horas: number) => `${euros(Math.round(horas * STAFF_HORA.p25))}-${euros(Math.round(horas * STAFF_HORA.p75))} €`;
 

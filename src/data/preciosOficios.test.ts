@@ -18,7 +18,7 @@ describe('guías de camareros, azafatas y maquillaje: ningún precio sin fuente'
     let s = readFileSync(`src/pages/${f}`, 'utf8');
     for (const c of NACIONALES[f] ?? []) s = s.split(c).join('');
     expect(s.match(/\d ?€|€ ?\d|\d ?euros|bodas\.net|cronoshare|media nacional|más baratas?|más caras? (de|que) /gi)).toBeNull();
-    expect(s).toContain('<PreciosOficio');
+    expect(s).toMatch(/<Precios(Oficio|Dj)/); // las dos tablas llevan sus fuentes debajo
   });
 
   it('las cifras calculadas salen como se espera', () => {

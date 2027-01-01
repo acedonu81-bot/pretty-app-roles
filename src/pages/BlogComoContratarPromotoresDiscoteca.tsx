@@ -1,149 +1,83 @@
-import { Helmet } from 'react-helmet-async';
-import CtaProfesional from '@/components/CtaProfesional';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { DoorOpen, Megaphone } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import LaListaYLaPuerta from '@/components/blog-guia/LaListaYLaPuerta';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
+import SueldosConvenio from '@/components/SueldosConvenio';
+import { calleConvenio, rrppConvenio } from '@/data/convenioDiscoteca';
 
-const article = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Cómo contratar promotores para tu discoteca o sala',
-  description: 'Guía práctica para salas y discotecas: cómo elegir promotores, qué acuerdo de pago conviene según el tipo de noche y errores comunes al gestionar un equipo de promotores.',
-  datePublished: '2026-07-16',
-  dateModified: '2026-10-26',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
-  image: 'https://xpeak.es/og-image.jpg',
-  url: 'https://xpeak.es/blog/como-contratar-promotores-discoteca',
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Cuántos promotores necesita una discoteca por noche?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del aforo y del tipo de noche. Para una sala mediana, entre 2 y 5 promotores suele ser suficiente en noches normales; eventos grandes o fechas señaladas pueden requerir un equipo más amplio coordinado por un promotor principal.' } },
-    { '@type': 'Question', name: '¿Es mejor pagar fijo o a comisión?', acceptedAnswer: { '@type': 'Answer', text: 'El fijo da previsibilidad de coste pero no incentiva traer más público. La comisión incentiva el resultado pero puede disparar el coste en noches muy exitosas. Muchas salas combinan un fijo bajo con comisión por encima de un umbral de entradas.' } },
-    { '@type': 'Question', name: '¿Cómo se controla que el promotor cumple con lo acordado?', acceptedAnswer: { '@type': 'Answer', text: 'Llevando un registro claro de la lista asociada a cada promotor (nombre o código identificable en la puerta) y revisando periódicamente el ratio de conversión entre invitados en lista y asistentes reales.' } },
-    { '@type': 'Question', name: '¿Qué pasa si un promotor no cumple varias noches seguidas?', acceptedAnswer: { '@type': 'Answer', text: 'Lo habitual es dejar claro desde el principio un mínimo de aportación esperado y revisar el acuerdo si no se cumple de forma sostenida, en vez de esperar a que se acumule el problema durante meses.' } },
-  ],
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Cómo contratar promotores para tu discoteca', item: 'https://xpeak.es/blog/como-contratar-promotores-discoteca' },
-  ],
-};
-
-const PASOS = [
-  { paso: '1. Define el público objetivo de la noche', detalle: 'No es lo mismo un promotor especializado en universitarios que uno con red de contactos de público más adulto o VIP. Elige perfiles alineados con el tipo de evento.' },
-  { paso: '2. Decide el modelo de pago', detalle: 'Fijo, comisión por entrada, o un mix de ambos. El modelo debe ser claro y estar por escrito antes de la primera noche.' },
-  { paso: '3. Prueba con una noche de menor exigencia', detalle: 'Antes de dar fechas clave (fin de semana grande, evento especial) a un promotor nuevo, es razonable probar su rendimiento en una noche de menor presión.' },
-  { paso: '4. Coordina con la puerta desde el primer día', detalle: 'El equipo de acceso debe saber identificar la lista de cada promotor para evitar conflictos y confusiones la noche del evento.' },
-];
-
-const ERRORES = [
-  { error: 'No dejar el acuerdo de pago por escrito', consecuencia: 'Malentendidos sobre qué se cobra y cuándo, que generan fricción constante con el equipo de promotores.' },
-  { error: 'Contratar solo por número de seguidores en redes', consecuencia: 'Seguidores no es lo mismo que red de contactos activa dispuesta a asistir a un evento concreto.' },
-  { error: 'No revisar el ratio lista/asistencia real', consecuencia: 'Seguir pagando a un promotor que trae menos gente de la que factura en su lista.' },
-];
+const path = '/blog/como-contratar-promotores-discoteca';
+const C = '#134E4A';
 
 export default function BlogComoContratarPromotoresDiscoteca() {
   return (
-    <>
-      <Helmet>
-        <title>Cómo contratar promotores para tu discoteca (2027) | XPEAK</title>
-        <meta name="description" content="Guía práctica para salas: cómo elegir promotores, qué modelo de pago conviene y errores comunes al gestionar un equipo de promotores." />
-        <link rel="canonical" href="https://xpeak.es/blog/como-contratar-promotores-discoteca" />
-        <meta property="og:title" content="Cómo contratar promotores para tu discoteca | XPEAK Blog" />
-        <meta property="og:description" content="Guía práctica para salas: cómo elegir promotores y qué modelo de pago conviene." />
-        <meta property="og:url" content="https://xpeak.es/blog/como-contratar-promotores-discoteca" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('promotor-2', 'Letrero de neón de un cabaret')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#D97706' }}>Promotores · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo contratar promotores para tu discoteca</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
-              Guía para salas y discotecas: cómo elegir perfiles, qué modelo de pago conviene según el tipo de noche y los errores que más fricción generan al gestionar un equipo de promotores.
-            </p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Pasos para contratar bien</h2>
-              <div className="space-y-3">
-                {PASOS.map((p, i) => (
-                  <div key={p.paso} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-black mb-1" style={{ color: '#D97706' }}>{p.paso}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{p.detalle}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <FotoGrande foto={foto('promotor-1', 'Manos en alto en una discoteca')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Errores más comunes</h2>
-              <div className="space-y-3">
-                {ERRORES.map((e, i) => (
-                  <div key={e.error} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-black mb-1">{e.error}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{e.consecuencia}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map((f) => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <p className="text-sm font-black mb-2">{f.name}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(217,119,6,0.04)', border: '1px solid rgba(217,119,6,0.12)' }}>
-              <p className="text-sm font-black mb-2">Encuentra promotores verificados para tu sala</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>
-                Compara perfiles, tarifas públicas y contacta directamente.
-              </p>
-              <a href="/directorio/promotores" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D97706,#B8941E)', color: '#000' }}>
-                Ver directorio de promotores →
-              </a>
-            </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <BlogRelatedPosts currentSlug='/blog/como-contratar-promotores-discoteca' tag='Promotores' />
-        <CtaProfesional slug="promotores" origen="blog" />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Cómo contratar promotores para tu discoteca o sala (2027)" h1="Cómo contratar promotores para tu discoteca"
+      metaDesc="Cómo elegir promotores o RRPP para tu sala en 2027: qué preguntarles, cómo probarlos una noche, qué cobran como mínimo y cómo contar a quién traen."
+      entradilla="Una lista larga queda muy bien el viernes. El sábado solo cuenta quién cruza la puerta."
+      publicada="2026-07-16" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="Promotores"
+      migas={[{ nombre: 'Promotores', href: '/contratar-promotores' }, { nombre: 'Cómo contratar promotores' }]}
+      foto={foto('prodis-1', 'Gente bailando en una discoteca con luces de colores', '50% 55%')} color={C}
+      pieza={<LaListaYLaPuerta articulo={path} />}
+      indice={[{ id: 'pieza', label: 'La lista y la puerta' }, { id: 'elegir', label: 'A quién elegir' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'prueba', label: 'Probarlo una noche' }, { id: 'contar', label: 'Contar bien' }, { id: 'cortar', label: 'Cuándo dejarlo' }]}
+      pregunta="¿Llevas una sala o eres promotor?"
+      caminos={[
+        { id: 'sala', titulo: 'Llevo una sala', Icon: DoorOpen, color: C, indice: [{ id: 'oferta', label: 'El primer mensaje' }], contenido: <>
+          <H2 id="oferta">El primer mensaje</H2>
+          <Lista color={C} filas={[
+            { que: 'Qué noche y qué música', como: '«Jueves de reguetón, de doce a cuatro». Con eso ya sabe si su gente va.' },
+            { que: 'Qué público te falta', como: 'Edad y de dónde. Si ya llenas de universitarios, busca otra cosa.' },
+            { que: 'Cuánto y cuándo pagas', como: 'En el primer mensaje. Los buenos no contestan a «ya lo hablamos».' },
+            { que: 'Qué le das para trabajar', como: 'Cartel, vídeo, lista abierta hasta una hora y alguien que le coja el teléfono.' },
+          ]} />
+          <Invitacion color={C} titulo="Mira quién mueve gente en tu ciudad" texto="Su público, su experiencia y su tarifa, si la publica." boton="Ver promotores" href="/contratar-promotores" />
+        </> },
+        { id: 'soy', titulo: 'Soy promotor', Icon: Megaphone, color: '#831843', indice: [{ id: 'ensenar', label: 'Qué enseñar a una sala' }], contenido: <>
+          <H2 id="ensenar">Qué enseñar a una sala</H2>
+          <P>Noches, no seguidores. «En octubre llevé a 38, 41 y 29 a tal sitio» se entiende a la primera. Y da el teléfono de quien estaba en la puerta, que es a quien van a llamar.</P>
+          <P>Di también qué no haces. Si no mueves los jueves, dilo. Una noche floja por no avisar se recuerda más que cinco buenas.</P>
+          <Invitacion color="#831843" titulo="Que te llamen las salas" texto="Tu ciudad, tu público y las noches que has llevado." boton="Crear mi perfil de promotor" href="/auth?mode=register&role=promotor" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un promotor de discoteca?', a: `${rrppConvenio}. ${calleConvenio}. A eso se suma la Seguridad Social. A comisión, lo que pactéis: no hay una cifra oficial.` },
+        { q: '¿Cuántos promotores necesita una sala?', a: 'Empieza con dos o tres de públicos distintos. Con más de cinco se pisan: llaman a la misma gente y discuten en la puerta de quién es cada uno.' },
+        { q: '¿Es mejor pagar fijo o a comisión?', a: 'Un fijo pequeño más algo por persona a partir de un número suele ir bien a los dos. Solo fijo no empuja, y solo comisión hace que se vayan en enero.' },
+        { q: '¿Cómo sé cuánta gente ha traído cada uno?', a: 'Con un código o un enlace por promotor y la puerta apuntando quién entra. La lista que manda el viernes no sirve para pagar.' },
+        { q: '¿Qué hago si no trae a nadie?', a: 'Habla a la segunda noche floja, no a la sexta. A veces falla la música o la hora y no la persona. Si a la cuarta sigue igual, despedíos bien.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/cuanto-cobra-un-promotor-rrpp">cuánto cobra un promotor</A> o con <A href="/blog/como-trabajar-de-rrpp-discoteca">cómo se trabaja de RRPP</A>.</>}
+    >
+      <H2 id="elegir">A quién elegir</H2>
+      <Lista color={C} filas={[
+        { que: 'Al que conoce a su gente', como: 'Pregúntale por cinco personas de su lista. Si sabe cómo se llaman y dónde cenan, es buena señal.' },
+        { que: 'Al que trae lo que no tienes', como: 'Dos promotores de la misma facultad son uno y medio.' },
+        { que: 'Al que te pregunta', como: 'A qué hora se llena, qué suena, cuánto vale la copa. Lo necesita para venderlo.' },
+        { que: 'Al que ya ha venido', como: 'Si no ha estado nunca en tu sala, invítalo antes de hablar de dinero.' },
+      ]} />
+      <P><S>Los seguidores dicen cuánta gente lo mira.</S> Lo que pagas es otra cosa: a cuántos saca de casa un jueves.</P>
+      <H2 id="precio">Cuánto cuesta</H2>
+      <div className="mb-6"><SueldosConvenio puestos={['rrpp', 'calle', 'control']} color={C} /></div>
+      <P>Son mínimos si lo contratas tú. La comisión por persona o por mesa la decidís entre los dos. Antes de ofrecerla, calcula cuánto deja de media cada cliente y parte de ahí.</P>
+      <H2 id="prueba">Probarlo una noche</H2>
+      <P>Una noche normal, ni un puente ni la fiesta de la universidad. En una fecha grande llena cualquiera y no aprendes nada.</P>
+      <Lista color={C} filas={[
+        { que: 'La víspera', como: 'Que te mande la lista a las ocho de la tarde. Apunta cuántos hay y no digas nada.' },
+        { que: 'Esa noche', como: 'La puerta marca quién entra con su nombre y a qué hora.' },
+        { que: 'El lunes', como: 'Compara los dos números con esa persona delante. Si entró la mitad, está muy bien.' },
+        { que: 'A los quince días', como: 'Repetid. La segunda vez ya no viene la familia por hacerle un favor.' },
+      ]} />
+      <FotoGrande foto={foto('prodis-2', 'Una pista de baile llena de gente en una discoteca', '50% 50%')} pie="Una sala a medias en enero dice más de un promotor que esta foto en un puente." />
+      <H2 id="contar">Contar bien</H2>
+      <P>Casi todas las peleas empiezan en la puerta. Se evitan con tres cosas: un código por persona, una hora límite y que la cuenta se vea esa misma noche.</P>
+      <P>Si alguien da dos nombres, cuenta para el primero. Decididlo antes y que lo sepan todos, también quien está en la puerta.</P>
+      <P>Ojo con los datos de la gente. Una lista con nombres y teléfonos no es para reenviarla por WhatsApp ni para guardarla años. Pide solo lo que haga falta para entrar y bórrala después.</P>
+      <H2 id="cortar">Cuándo dejarlo</H2>
+      <Lista color={C} filas={[
+        { que: 'La lista crece y la sala no', como: 'Está apuntando nombres para quedar bien. Pregunta antes de enfadarte.' },
+        { que: 'Discute cada cuenta', como: 'Una vez, puede tener razón. Todas las semanas, no.' },
+        { que: 'Promete lo que no es suyo', como: 'Copas, mesas, entrar sin cola. Si lo promete, lo pagas tú en la puerta.' },
+        { que: 'Trae problemas', como: 'Treinta personas que acaban en pelea cuestan más que una noche vacía.' },
+      ]} />
+    </GuiaRevista>
   );
 }

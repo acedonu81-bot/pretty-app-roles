@@ -1,140 +1,88 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Sprout, TrendingUp } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import TusTresFotos from '@/components/blog-guia/TusTresFotos';
+import PreciosDj from '@/components/PreciosDj';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
+import { MAQUILLAJE, respuestaMaquillaje } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo conseguir trabajo de maquilladora en España: guía 2027', description: 'Guía práctica para maquilladoras freelance que quieren conseguir más clientes en bodas, comuniones y eventos. Portfolio, redes sociales, precios y plataformas.', datePublished: '2026-06-02', dateModified: '2026-10-05', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquilladora-conseguir-clientes' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora freelance en España?', acceptedAnswer: { '@type': 'Answer', text: 'Una maquilladora freelance cobra entre 80€ y 300€ por servicio según el tipo de evento y la ciudad. Maquillaje de novia completo (prueba + día del evento): 150-350€. Maquillaje de comunión (niña): 50-100€. Maquillaje para evento o gala: 70-150€. En Madrid y Barcelona los precios son un 20-30% más altos. Con 3-4 servicios al fin de semana en temporada alta se superan fácilmente los 1.500€ mensuales.' } },
-  { '@type': 'Question', name: '¿Necesito título oficial para trabajar de maquilladora?', acceptedAnswer: { '@type': 'Answer', text: 'No hay título obligatorio para ejercer, pero sí se valoran las certificaciones: FP de Estética (Grado Medio o Superior), cursos homologados de maquillaje nupcial, artístico o aerógrafo. Las marcas como MAC, Charlotte Tilbury o Armani ofrecen formaciones que también abren puertas. Lo que más cuenta para los clientes es el portfolio y las reseñas.' } },
-  { '@type': 'Question', name: '¿Cómo fijo el precio como maquilladora de bodas?', acceptedAnswer: { '@type': 'Answer', text: 'Calcula: tiempo de servicio (maquillaje de novia 1.5-2h, prueba 1h) + desplazamiento + materiales consumibles + IRPF. Muchas maquilladoras cobran la prueba por separado (50-80€) y el servicio el día de la boda (120-220€). Para paquetes con damas de honor o familiares, descuento del 10-15% por persona adicional.' } },
-  { '@type': 'Question', name: '¿Cómo consigo mis primeras clientas de boda?', acceptedAnswer: { '@type': 'Answer', text: 'Empieza con sesiones a precio reducido a cambio de fotos de calidad para tu portfolio. Contacta fotógrafos de bodas para hacer shootings colaborativos: ellos también necesitan maquilladoras para sus proyectos. Regístrate en plataformas como XPEAK donde novias y organizadores buscan maquilladoras verificadas. Instagram bien trabajado con antes/después es tu mejor herramienta de captación.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquilladora conseguir clientes', item: 'https://xpeak.es/blog/maquilladora-conseguir-clientes' }] };
-
-const ESTRATEGIAS = [
-  { num: '01', titulo: 'Instagram con before & after reales', desc: 'El maquillaje es el contenido más viral de Instagram. Un reel de transformación de 15 segundos puede conseguirte más clientas que un anuncio de 500€. Muestra tu trabajo real, con luz natural, sin filtros exagerados. Las novias quieren ver cómo quedará en las fotos, no en un estudio de producto.' },
-  { num: '02', titulo: 'Portfolio físico y digital impecable', desc: 'Lleva siempre un portfolio en iPad o móvil a las reuniones presenciales. Organiza por tipo de evento: novias, comuniones, galas, maquillaje artístico. Incluye fotos de fotógrafo profesional si puedes: la calidad de la foto también vende tu trabajo.' },
-  { num: '03', titulo: 'Colabora con fotógrafos y wedding planners', desc: 'Un fotógrafo de bodas con quien trabajas bien es una fuente constante de referencias. Los wedding planners tienen listas de proveedores recomendados que usan con cada boda. Una relación sólida con 2-3 de cada puede darte la agenda llena sin hacer marketing adicional.' },
-  { num: '04', titulo: 'Regístrate en plataformas especializadas', desc: 'XPEAK conecta maquilladoras con novias, organizadores de comuniones y coordinadoras de eventos que buscan profesionales verificadas. Tu perfil incluye portfolio, reseñas y zonas de trabajo. Las clientas que entran ya tienen intención de contratar.' },
-  { num: '05', titulo: 'Ofrece prueba antes de la boda', desc: 'La prueba de maquillaje es un servicio de pago (no gratis) que reduce la ansiedad de la novia y asegura que el look del gran día esté definido. Las maquilladoras que ofrecen prueba tienen mayor tasa de conversión y menos cancelaciones el día del evento.' },
-  { num: '06', titulo: 'Especialízate para cobrar más', desc: 'Maquillaje de novia, maquillaje artístico, airbrush, efectos especiales FX, maquillaje oncológico... cada especialización te permite acceder a un segmento con menor competencia y mayor disposición a pagar. Dos cursos avanzados pueden doblar tus tarifas en 12 meses.' },
-];
+const path = '/blog/maquilladora-conseguir-clientes';
+const C = '#86198F';
 
 export default function BlogMaquilladoraConseguirClientes() {
   return (
-    <>
-      <Helmet>
-        <title>Cómo conseguir trabajo de maquilladora en España 2027 | XPEAK</title>
-        <meta name="description" content="Guía práctica para maquilladoras freelance. Cómo conseguir clientas de bodas, comuniones y eventos. Portfolio, Instagram, plataformas y precios." />
-        <link rel="canonical" href="https://xpeak.es/blog/maquilladora-conseguir-clientes" />
-        <meta property="og:title" content="Cómo conseguir trabajo de maquilladora en España 2027 | XPEAK" />
-        <meta property="og:description" content="Estrategias para maquilladoras freelance que quieren conseguir más clientas en bodas y eventos. Portfolio, Instagram y plataformas." />
-        <meta property="og:url" content="https://xpeak.es/blog/maquilladora-conseguir-clientes" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('maquillaje-3', 'Pinceles de maquillaje vistos de cerca')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Para Maquilladoras · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo conseguir trabajo de maquilladora en España: guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El mercado de maquillaje para bodas y eventos en España mueve más de 300 millones de euros al año. Las maquilladoras freelance con buena presencia online y buen portfolio tienen agenda llena de mayo a octubre. Aquí están las 6 estrategias que marcan la diferencia.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>5 octubre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Tarifas orientativas</h2>
-              <div className="space-y-2">
-                {[
-                  { servicio: 'Maquillaje novia (prueba)', precio: '50-90€' },
-                  { servicio: 'Maquillaje novia (día del evento)', precio: '120-250€' },
-                  { servicio: 'Maquillaje dama de honor / familiar', precio: '60-120€' },
-                  { servicio: 'Maquillaje comunión (niña)', precio: '50-90€' },
-                  { servicio: 'Maquillaje gala / evento corporativo', precio: '70-150€' },
-                ].map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#DB2777' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Tarifas orientativas para España. Madrid y Barcelona un 20-30% más. Sin IVA.</p>
-            </section>
-            <FotoGrande foto={foto('maquillaje-1', 'Una maquilladora trabaja sobre el rostro de una mujer')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">6 estrategias para conseguir más clientas</h2>
-              <div className="space-y-4">
-                {ESTRATEGIAS.map((e, i) => (
-                  <div key={e.num} className="p-5 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.05)' }}>
-                    <div className="flex items-start gap-4">
-                      <span className="text-2xl font-black shrink-0 leading-none mt-0.5" style={{ color: 'rgba(219,39,119,0.3)' }}>{e.num}</span>
-                      <div>
-                        <p className="text-sm font-black mb-1.5">{e.titulo}</p>
-                        <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{e.desc}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/maquillaje-nupcial-precio-guia', cat: 'Maquillaje', title: 'Maquillaje nupcial: precios y cómo elegir tu maquilladora' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/fotografo-como-conseguir-clientes', cat: 'Para Fotógrafos', title: 'Cómo conseguir clientes como fotógrafo 2027' },
-                  { href: '/blog/trabajo-de-dj-en-espana', cat: 'Para DJs', title: 'Cómo conseguir bolos como DJ 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(219,39,119,0.1)', color: '#DB2777', border: '1px solid rgba(219,39,119,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(219,39,119,0.04)', border: '1px solid rgba(219,39,119,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Eres maquilladora y quieres más clientas?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Crea tu perfil en XPEAK. Novias y organizadores de eventos en tu zona ven tu portfolio, leen tus reseñas y te contactan directamente.</p>
-              <a href="/auth?role=maquillaje" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>Crear mi perfil de maquilladora →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/maquilladora-conseguir-clientes' tag='Maquillaje' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Maquilladora: cómo conseguir clientas para bodas en 2027" h1="Maquilladora: cómo conseguir clientas sin bajar el precio"
+      metaDesc="Cómo conseguir clientas si eres maquilladora: qué tres fotos poner primero, cuánto cobrar, qué contestar al primer mensaje y quién te puede recomendar."
+      entradilla="Una novia decide en tres fotos si te escribe o pasa a la siguiente. Elige las tuyas."
+      publicada="2026-06-02" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="Maquillaje"
+      migas={[{ nombre: 'Maquillaje', href: '/contratar-maquillaje' }, { nombre: 'Conseguir clientas' }]}
+      foto={foto('mclien-1', 'Una maquilladora retoca con una brocha a una novia sentada junto a la ventana', '50% 30%')} color={C}
+      pieza={<TusTresFotos articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Tus tres fotos' }, { id: 'precio', label: 'Cuánto cobrar' }, { id: 'mensaje', label: 'El primer mensaje' }, { id: 'recomiendan', label: 'Quién te recomienda' }, { id: 'meses', label: 'Los meses flojos' }, { id: 'fotos', label: 'Hacer las fotos' }]}
+      pregunta="¿Empiezas o ya tienes clientas?"
+      caminos={[
+        { id: 'empiezo', titulo: 'Estoy empezando', Icon: Sprout, color: C, indice: [{ id: 'primeras', label: 'Las diez primeras' }], contenido: <>
+          <H2 id="primeras">Las diez primeras</H2>
+          <Lista color={C} filas={[
+            { que: 'Maquilla a gente que no sea modelo', como: 'Tu vecina de cincuenta y cinco, tu prima con rojeces, una amiga con gafas. Son las caras que te van a llegar.' },
+            { que: 'Pide permiso para las fotos', como: 'Por escrito, aunque sea tu hermana. Así las puedes enseñar sin sustos.' },
+            { que: 'Empieza por invitadas', como: 'Menos nervios que una novia y salen del salón a una boda llena de posibles clientas.' },
+            { que: 'Lleva el reloj', como: 'Apunta cuánto tardas de verdad. Hasta que no lo sepas, no puedes decir cuántas caben en una mañana.' },
+          ]} />
+          <Invitacion color={C} titulo="Pon tus tres fotos donde las buscan" texto="Tus trabajos, tu tarifa y hasta dónde vas." boton="Crear mi perfil" href="/auth?mode=register" />
+        </> },
+        { id: 'tengo', titulo: 'Ya tengo clientas', Icon: TrendingUp, color: '#9A3412', indice: [{ id: 'mas', label: 'Ganar más por boda' }], contenido: <>
+          <H2 id="mas">Ganar más en la misma boda</H2>
+          <P>Ya estás allí, con la maleta abierta. Ofrece a la madre y a dos amigas antes de que lo pidan, con precio cerrado para el grupo. Son tres maquillajes sin otro viaje.</P>
+          <P>Añade el retoque: quedarte hasta después de las fotos, o volver antes del baile. Hay quien lo paga encantada, y nadie lo pide si no sabe que existe.</P>
+          <Invitacion color="#9A3412" titulo="Enseña las bodas que ya has hecho" texto="Una página con tus trabajos y lo que opinan de ti." boton="Crear mi perfil" href="/auth?mode=register" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cómo consigo mis primeras clientas como maquilladora?', a: 'Con caras normales bien fotografiadas y tres personas que te recomienden: una peluquera, una tienda de vestidos y una fotógrafa. Son las que hablan con novias antes que tú.' },
+        { q: '¿Cuánto cobra una maquilladora por una novia?', a: respuestaMaquillaje },
+        { q: '¿Cobro la prueba?', a: 'Sí. Es una hora larga de trabajo, producto y a veces viaje. Hay quien la descuenta si luego cierran la boda. Lo importante es decirlo antes de que venga.' },
+        { q: '¿Cuánto pido de señal?', a: 'Lo suficiente para que no te dejen plantada en junio. Un tercio es razonable. Manda un recibo y escribe qué pasa si cambian la fecha.' },
+        { q: '¿Tengo que darme de alta como autónoma?', a: 'Si cobras por maquillar de forma habitual, sí. Habla con una gestoría antes de la temporada: te dirá qué alta necesitas y qué puedes descontar.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/maquillaje-nupcial-precio-guia">la guía del maquillaje de novia</A>, que es lo que leen ellas, o mira <A href="/blog/fotografo-como-conseguir-clientes">cómo lo hacen los fotógrafos</A>.</>}
+    >
+      <H2 id="precio">Cuánto cobrar</H2>
+      <div className="mb-8"><PreciosDj grande
+        filas={[
+          { que: 'Novia, sin prueba', precio: MAQUILLAJE.novia },
+          { que: 'Prueba', precio: MAQUILLAJE.prueba },
+          { que: 'Invitada o madrina', precio: MAQUILLAJE.invitada },
+        ]}
+        fuentes={['fresha']}
+      /></div>
+      <P>Eso es lo que cobran salones con la clienta sentada en su silla. Tú vas a su casa: suma el viaje, el aparcamiento y la hora de montar y recoger. <S>Si cobras lo mismo que un salón, estás poniendo dinero.</S></P>
+      <H2 id="mensaje">El primer mensaje</H2>
+      <P>«Hola, ¿cuánto cobras?» no es una falta de educación. Es que ha escrito a seis. La primera que contesta con una cifra y una pregunta suele quedarse la boda.</P>
+      <Lista color={C} filas={[
+        { que: 'Da el precio', como: '«Novia con prueba, tanto. Invitadas, tanto cada una. El viaje a tu zona va dentro». Sin «depende».' },
+        { que: 'Haz una sola pregunta', como: 'El día. Si lo tienes ocupado, os ahorráis las dos media hora.' },
+        { que: 'Manda una foto', como: 'Una, de una novia que se le parezca. Veinte no las va a mirar.' },
+        { que: 'Si no contesta', como: 'Un mensaje más a los tres días y ya. Insistir no llena la agenda.' },
+      ]} />
+      <FotoGrande foto={foto('mclien-2', 'Brochas, frascos y paletas de maquillaje ordenados sobre una mesa', '50% 50%')} pie="Ordenada queda preciosa. Pero enséñala la cuarta, no la primera." />
+      <H2 id="recomiendan">Quién te recomienda</H2>
+      <Lista color={C} filas={[
+        { que: 'La peluquera', como: 'La que más. Ve a novias todos los sábados y muchas no maquillan. Propónle ir juntas.' },
+        { que: 'La tienda de vestidos', como: 'Habla con ellas un año antes de la boda. Déjales fotos impresas, no tarjetas.' },
+        { que: 'La fotógrafa', como: 'Si le pones la cara fácil, te nombra. Pregúntale qué brillos le molestan.' },
+        { que: 'La novia de la semana pasada', como: 'Escríbele el lunes, cuando todavía está contenta. Pídele dos líneas de opinión, no cinco estrellas.' },
+      ]} />
+      <H2 id="meses">Los meses flojos</H2>
+      <P>De noviembre a marzo casi no hay bodas, pero hay cenas de empresa, sesiones de fotos, comuniones por cerrar y gente que quiere aprender a pintarse sola. Una clase de dos horas para cuatro amigas llena una tarde de enero.</P>
+      <P>Y es cuando se hacen las pruebas del verano. Si en febrero no apareces en ningún sitio, en junio tampoco.</P>
+      <H2 id="fotos">Hacer las fotos</H2>
+      <Lista color={C} filas={[
+        { que: 'Con ventana', como: 'De lado y sin flash. El móvil de ahora sobra.' },
+        { que: 'Una de cerca', como: 'Que se vea la piel. Sin filtros: se notan, y la novia piensa que escondes algo.' },
+        { que: 'Una a las cinco horas', como: 'Es la que no tiene nadie. Demuestra que aguanta mejor que cualquier frase.' },
+        { que: 'Edades distintas', como: 'La madre también elige maquilladora. Si solo ve chicas de veinte, no se ve ella.' },
+      ]} />
+    </GuiaRevista>
   );
 }

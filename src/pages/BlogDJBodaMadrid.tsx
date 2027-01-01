@@ -1,161 +1,88 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import SinSalirDelLadrillo from '@/components/blog-guia/SinSalirDelLadrillo';
+import PreciosDj from '@/components/PreciosDj';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import { DISCO_MOVIL, rangoDiscoMovil } from '@/data/preciosDjFuentes';
+import { rangoDiscoMovil, DISCO_MOVIL } from '@/data/preciosDjFuentes';
 import { TARIFAS_MADRID } from '@/data/tarifasDj';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Madrid: precio y cómo contratar en 2027', description: 'Cuánto cuesta un DJ para una boda en Madrid. Precios reales, zonas de celebración y cómo elegir el mejor DJ para tu boda en la Comunidad de Madrid.', datePublished: '2026-05-28', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-madrid' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Madrid?', acceptedAnswer: { '@type': 'Answer', text: `Depende de lo que contrates. Solo el DJ para 6 horas de fiesta sale entre ${6 * TARIFAS_MADRID.p25} y ${6 * TARIFAS_MADRID.p75} €, según las tarifas que publican los DJs de Madrid en XPEAK. Con su equipo, una disco móvil sale por ${rangoDiscoMovil(6)} las 6 horas, según las ${DISCO_MOVIL.n} de toda España que publican precio en XPEAK. La ceremonia, el cóctel y el desplazamiento pueden ir aparte.` } },
-  { '@type': 'Question', name: '¿Dónde se celebran más bodas en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más populares para bodas en Madrid son: fincas en la Sierra Norte y Sierra de Guadarrama (Cercedilla, El Escorial, Miraflores), fincas al sur (Aranjuez, Chinchón) y espacios en la ciudad (palacios, hoteles de lujo, azoteas).' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación reservar el DJ de una boda en Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Madrid tiene una altísima demanda de DJs de bodas en primavera y otoño. Para bodas en sábados de mayo, junio, septiembre u octubre, reserva con mínimo 10-12 meses de antelación. Para bodas en julio, agosto o entre semana, 6-8 meses suelen ser suficientes.' } },
-  { '@type': 'Question', name: '¿El DJ cobra desplazamiento en fincas fuera de Madrid capital?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del DJ y de la distancia: unos lo incluyen y otros lo cobran aparte. Si la finca está en la Sierra, Toledo o Segovia, di la dirección al pedir precio y pregunta si el desplazamiento va incluido.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Madrid', item: 'https://xpeak.es/blog/dj-bodas-madrid' }] };
-
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=3195&k=mad';
+const CHOTIS = 'https://es.wikipedia.org/wiki/Chotis';
 const PRECIOS = [
-  { servicio: 'Solo el DJ, 4 horas de fiesta', precio: `${4 * TARIFAS_MADRID.p25}-${4 * TARIFAS_MADRID.p75} €` },
-  { servicio: 'Solo el DJ, 6 horas de fiesta', precio: `${6 * TARIFAS_MADRID.p25}-${6 * TARIFAS_MADRID.p75} €` },
-  { servicio: 'Solo el DJ, 8 horas, con ceremonia y cóctel', precio: `${8 * TARIFAS_MADRID.p25}-${8 * TARIFAS_MADRID.p75} €` },
-  { servicio: 'Disco móvil, el DJ con su equipo, 6 horas', precio: rangoDiscoMovil(6) },
+  { que: 'Solo el DJ, 4 horas', precio: `${4 * TARIFAS_MADRID.p25}-${4 * TARIFAS_MADRID.p75} €` },
+  { que: 'Solo el DJ, 6 horas', precio: `${6 * TARIFAS_MADRID.p25}-${6 * TARIFAS_MADRID.p75} €` },
+  { que: 'Disco móvil, el DJ con su equipo, 6 horas', precio: rangoDiscoMovil(6) },
 ];
+const RESPUESTA = `Solo el DJ, para 6 horas de fiesta, sale entre ${6 * TARIFAS_MADRID.p25} y ${6 * TARIFAS_MADRID.p75} €, según la tarifa que publican ${TARIFAS_MADRID.djs} DJs de Madrid en XPEAK. Con su equipo, una disco móvil sale por ${rangoDiscoMovil(6)} las 6 horas, según las ${DISCO_MOVIL.n} de toda España que publican precio. La ceremonia, el cóctel y el viaje pueden ir aparte.`;
 
-const ZONAS = [
-  { zona: 'Sierra Norte / Guadarrama', fincas: 'El Escorial, Cercedilla, Miraflores', nota: 'Rústicas con jardín, muy demandadas' },
-  { zona: 'Sur de Madrid', fincas: 'Aranjuez, Chinchón, Valdemoro', nota: 'Más accesibles en precio' },
-  { zona: 'Corredor del Henares', fincas: 'Alcalá, Guadalajara (limítrofe)', nota: 'Buena relación calidad-precio' },
-  { zona: 'Madrid capital', fincas: 'Palacios, hoteles 5*, azoteas', nota: 'Las más caras, muy exclusivas' },
-];
-
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Madrid', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Madrid. Contratos digitales.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Madrid' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-madrid' };
+const path = '/blog/dj-bodas-madrid';
+const C = '#7F1D1D';
 
 export default function BlogDJBodaMadrid() {
   return (
-    <>
-      <Helmet>
-        <title>DJ para bodas en Madrid: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una boda en Madrid. Precios reales, zonas de celebración y cómo contratar el mejor DJ en la Comunidad de Madrid." />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-bodas-madrid" />
-        <meta property="og:title" content="DJ para bodas en Madrid: precio 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precios reales de DJs de boda en Madrid. Zonas, desplazamiento y cómo elegir el perfil correcto." />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-bodas-madrid" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('madrid')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Madrid · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Madrid: precio y cómo contratar en 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Lo que más cambia el precio es si contratas solo al DJ o al DJ con su equipo de sonido y luces. Te contamos cuánto cuesta cada cosa.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cuesta un DJ para una boda en Madrid?"
-              answer={`Depende de lo que contrates. Solo el DJ para 6 horas de fiesta sale entre ${6 * TARIFAS_MADRID.p25} y ${6 * TARIFAS_MADRID.p75} €, según las tarifas que publican los DJs de Madrid en XPEAK. Con su equipo, una disco móvil sale por ${rangoDiscoMovil(6)} las 6 horas, según las ${DISCO_MOVIL.n} de toda España que publican precio en XPEAK. La ceremonia, el cóctel y el desplazamiento pueden ir aparte.`}
-            />
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Madrid (2027)</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.servicio} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.servicio}</p>
-                    <span className="text-xs font-bold ml-4 shrink-0" style={{ color: '#8B6A00' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Solo el DJ: horas por la tarifa de los {TARIFAS_MADRID.djs} DJs de Madrid que publican su precio en XPEAK ({TARIFAS_MADRID.fecha}), sin desplazamiento ni equipo extra. La ceremonia y el cóctel suman horas y, a veces, un segundo equipo.</p>
-              <p className="text-xs mt-2" style={{ color: '#3d3d4e' }}>Disco móvil: la tarifa por hora de las {DISCO_MOVIL.n} de toda España que publican precio en XPEAK, redondeada a decenas. Son pocas: tómalo como orientación.</p>
-            </section>
-            <FotoGrande foto={foto('local-1', 'Salón de bodas montado')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Zonas de boda en Madrid y el DJ</h2>
-              <div className="space-y-3">
-                {ZONAS.map((z, i) => (
-                  <div key={z.zona} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <div className="flex items-start justify-between mb-1">
-                      <p className="text-xs font-bold">{z.zona}</p>
-                      <span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00' }}>{z.nota}</span>
-                    </div>
-                    <p className="text-xs" style={{ color: '#3d3d4e' }}>{z.fincas}</p>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Verifica siempre con el DJ el coste de desplazamiento si la finca está a más de 40 km de Madrid capital.</p>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-3">Qué diferencia a un DJ de bodas en Madrid</h2>
-              <p className="text-base leading-relaxed mb-3" style={{ color: '#222' }}>
-                Madrid tiene un mercado de bodas exigente. Los DJs especializados en bodas en la Comunidad suelen tener experiencia en fincas con limitaciones de horario (muchas cierran a la 1:00 o 2:00), conocimiento de las particularidades acústicas de espacios con piedra o bóveda, y rodaje en coordinación con caterings de alto nivel.
-              </p>
-              <p className="text-base leading-relaxed" style={{ color: '#222' }}>
-                Para una finca con muchos invitados, pregunta qué altavoces lleva y si bastan para el espacio y el número de personas.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa 2027' },
-                  { href: '/blog/musica-para-bodas-guia', cat: 'Bodas', title: 'Música para bodas: DJ, banda o playlist 2027' },
-                  { href: '/blog/contrato-dj-que-debe-incluir', cat: 'Guía', title: 'Contrato DJ: qué debe incluir 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Madrid?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs especializados en bodas en Madrid y toda la Comunidad. Perfiles verificados, portfolios reales y contrato digital opcional.</p>
-              <a href="/contratar-dj/madrid" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en Madrid →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-madrid' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Madrid: precio 2027 por horas y zonas" h1="DJ para bodas en Madrid: cuánto cuesta y qué cambia según la zona"
+      metaDesc="Cuánto cuesta un DJ para una boda en Madrid en 2027 con tarifas de DJs de aquí, qué cambia entre la sierra, el sur y la capital, y qué preguntar antes."
+      entradilla="Para un chotis basta un ladrillo. Para vuestra boda, algo más de pista y un DJ que sepa cuándo ponerlo."
+      publicada="2026-05-28" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Madrid' }]}
+      foto={fotoCiudad('madrid')!} color={C}
+      pieza={<SinSalirDelLadrillo articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Baila en un ladrillo' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'sitio', label: 'Sierra, sur o capital' }, { id: 'chotis', label: 'Poner un chotis' }, { id: 'hora', label: 'La hora de cierre' }, { id: 'fechas', label: 'Las fechas' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Cuánto tarda en llegar', como: 'Un sábado por la tarde, salir de Madrid hacia la sierra lleva lo suyo. Que llegue con dos horas de margen, no con una.' },
+            { que: 'Qué hace si cierran a la una', como: 'Que te enseñe cómo reparte la noche: qué quita, qué adelanta y cuál es la última canción.' },
+            { que: 'Si conoce la finca', como: 'Muchas tienen limitador. Si ya ha trabajado allí, sabe a qué volumen salta.' },
+            { que: 'Qué pone a los abuelos', como: 'Un pasodoble, un chotis o una rumba. Si no tiene ninguno, pregúntale qué piensa hacer con ellos.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Ver DJs en Madrid" href="/contratar-dj/madrid" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#1E40AF', indice: [{ id: 'ruta', label: 'La furgoneta y la M-30' }], contenido: <>
+          <H2 id="ruta">La furgoneta y la M-30</H2>
+          <P>En la capital lo difícil es aparcar para descargar. Pide al hotel la puerta de servicio, el ancho del montacargas y el teléfono de quien abre.</P>
+          <P>Mira también las normas de circulación por el centro antes de dar el sí. Una multa se come la mitad de lo que has cobrado por el cóctel.</P>
+          <Invitacion color="#1E40AF" titulo="Que te escriban las parejas de Madrid" texto="Tu tarifa, tus sesiones y hasta qué pueblo vas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Madrid?', a: RESPUESTA },
+        { q: '¿Con cuánta antelación se reserva un DJ en Madrid?', a: 'Para un sábado de junio o septiembre, en cuanto tengáis la finca. Entre semana o en invierno hay más margen.' },
+        { q: '¿El DJ cobra el viaje a la sierra?', a: 'Unos sí y otros no. Dad el nombre de la finca al pedir precio y que el total lo lleve ya dentro.' },
+        { q: '¿Se puede bailar en una azotea de Madrid?', a: 'A veces con música baja y hasta una hora temprana. Preguntad al local qué le permite su licencia y dejad el baile fuerte para un salón interior.' },
+        { q: '¿Cómo se baila un chotis?', a: 'Él gira sobre las puntas con los pies juntos y ella baila alrededor. Después, unos pasos adelante y otros atrás. Con dos parejas mayores que sepan, el resto se anima.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/dj-bodas-burgos">cómo se hace en Burgos</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Madrid</H2>
+      <PreciosDj grande filas={PRECIOS} fuentes={['madrid', 'disco']}>
+        <P>Las dos primeras filas son tarifas de DJs de Madrid. <S>La diferencia grande está en si trae él los altavoces o los pone la finca.</S></P>
+      </PreciosDj>
+      <H2 id="sitio">Sierra, sur o capital</H2>
+      <Lista color={C} filas={[
+        { que: 'El Escorial y Guadarrama', como: 'Jardines preciosos y noches frescas hasta en julio. Tened el baile preparado bajo techo.' },
+        { que: 'Aranjuez y Chinchón', como: 'Calor de verdad en verano. La ceremonia, tarde; la pista, a la sombra hasta que caiga el sol.' },
+        { que: 'Alcalá y el Henares', como: 'Fincas grandes cerca de la autovía y también cerca de casas. Preguntad por el límite de ruido.' },
+        { que: 'Madrid capital', como: 'Hoteles y palacetes con hora fija y montacargas pequeño. El equipo, cuanto más compacto, mejor.' },
+      ]} />
+      <H2 id="chotis">Poner un chotis</H2>
+      <P>El dicho es que <A href={CHOTIS}>no hace falta más que un ladrillo</A> para bailarlo. Funciona al final del aperitivo o justo después del primer baile, cuando los mayores todavía tienen los zapatos puestos.</P>
+      <FotoGrande foto={foto('djmad-2', 'Una pareja vestida de chulapos baila agarrada en la plaza de la Villa de Madrid', '50% 35%')} pie="Chulapos en la plaza de la Villa, San Isidro de 2026. Él apenas mueve los pies del sitio." />
+      <P>Uno y no más. Dura unos tres minutos y detrás tiene que entrar algo que conozcan todos, para que la pista que acaban de llenar los abuelos no se vacíe.</P>
+      <H2 id="hora">La hora de cierre</H2>
+      <P>Cada finca tiene la suya y muchas no perdonan ni diez minutos. Si cierran a las dos y la cena acaba a las doce y media, quedan hora y media de baile.</P>
+      <Lista color={C} filas={[
+        { que: 'Adelantad la ceremonia', como: 'Media hora antes por la tarde es media hora más de fiesta. Es lo más barato que se puede comprar.' },
+        { que: 'Acortad los discursos', como: 'Dos, y de tres minutos. El tercero siempre lo pide quien no se había preparado nada.' },
+        { que: 'Escribid la última canción', como: 'Que el DJ sepa cuál es y a qué minuto entra. Nada de terminar a media estrofa.' },
+      ]} />
+      <H2 id="fechas">Las fechas</H2>
+      <P>En julio la máxima media es de 32,1 grados y en enero de 9,8, según <A href={CLIMA}>AEMET</A>, en el Retiro. Julio y agosto son los meses más secos, con menos de 2 días de lluvia cada uno.</P>
+      <P>Mayo engaña: es agradable, con 22,2 grados, y llueve 7 días de media. San Isidro cae el 15, así que ese fin de semana la ciudad está de fiesta y las habitaciones suben.</P>
+    </GuiaRevista>
   );
 }
