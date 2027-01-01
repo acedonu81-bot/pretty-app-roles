@@ -1054,7 +1054,8 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     subject: `Confirma tu reseña de ${esc(d.profesional)}`,
     to: d.email,
     html: base(`
-      <h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#0a0908">Solo falta confirmarla</h2>
+      ${/^[0-9a-f-]{36}$/.test(String(d.p)) ? `<img src="https://xpeak.es/api/valorar-imagen?p=${d.p}" width="472" alt="¿Qué tal fue?" style="display:block;width:100%;height:auto;margin:0 0 26px;border:0;border-radius:16px;background:#F0D27A;box-shadow:0 2px 4px rgba(74,50,0,0.16),0 16px 30px rgba(110,78,0,0.28)">` : ''}
+      <h2 style="font-size:24px;font-weight:900;margin:0 0 10px;color:#0a0908">Solo falta confirmarla</h2>
       <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">
         Alguien ha escrito una reseña de <strong style="color:#0a0908">${esc(d.profesional)}</strong> en XPEAK con este correo. Si has sido tú, pulsa el botón para verla y confirmarla.
       </p>

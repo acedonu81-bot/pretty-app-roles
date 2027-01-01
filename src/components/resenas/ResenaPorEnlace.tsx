@@ -2,29 +2,21 @@ import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { DIAS_MAX, TIPOS_EVENTO } from '../../../supabase/functions/_shared/resenaEnlace';
 import { MAX_COMENTARIO } from '../../../supabase/functions/_shared/valoracionParticular';
-import { CAMPO, ESTILO_CAMPO, ETIQUETA, Estrellas, Opcional, PreguntasOpcionales, PRIMARIO, SIN_RESPUESTAS } from './CamposValoracion';
+import { CAMPO, ESTILO_CAMPO, ETIQUETA, Estrellas, EstrellasPuestas, Opcional, PreguntasOpcionales, SIN_RESPUESTAS } from './CamposValoracion';
+import Pase, { Aviso, Hoja, subir, type Pro } from './Pase';
 
 /**
  * Enlace «Pide tu reseña» (1 ene 2027). Dos pasos en la misma dirección:
  *  /valorar?p=<profesional>  el cliente escribe la reseña, sin cuenta
  *  /valorar?c=<firma>        la confirma desde su correo (con un botón, nunca al abrir)
  */
-type Pro = { nombre: string; foto?: string | null; oficio?: string | null; zona?: string | null };
 type PorConfirmar = Pro & { rating: number; comment: string | null; ya: boolean };
 
 const llamar = (body: Record<string, unknown>) => supabase.functions.invoke('resena-enlace', { body });
 const dia = (menos: number) => new Date(Date.now() - menos * 86400_000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
 
-const Foto = ({ pro }: { pro: Pro }) => (pro.foto
-  ? <img src={pro.foto} alt={pro.nombre} className="w-20 h-20 rounded-full object-cover mx-auto mb-4" /> : null);
-
-const NoSirve = () => (
-  <div>
-    <h1 className="text-xl font-black mb-3">Este enlace ya no sirve</h1>
-    <p className="text-sm" style={{ color: '#374151' }}>Pídele otro al profesional o escríbenos a info@xpeak.es.</p>
-  </div>
-);
-const Cargando = () => <p className="text-sm" style={{ color: '#374151' }}>Cargando…</p>;
+const NoSirve = () => <Aviso titulo="Este enlace ya no sirve">Pídele otro al profesional o escríbenos a info@xpeak.es.</Aviso>;
+const Cargando = () => <Aviso>Cargando…</Aviso>;
 
 export function EscribirResena({ p }: { p: string }) {
   const [pro, setPro] = useState<Pro | null>(null);
@@ -62,26 +54,26 @@ export function EscribirResena({ p }: { p: string }) {
     });
     if (error || !data?.ok) { setAviso(data?.aviso ?? 'No se ha podido enviar. Prueba otra vez en un momento.'); setEstado('formulario'); return; }
     setEstado('hecho');
+    subir();
   };
 
   if (estado === 'error') return <NoSirve />;
   if (!pro) return <Cargando />;
   if (estado === 'hecho') return (
-    <div>
-      <h1 className="text-xl font-black mb-3">Falta un paso: mira tu correo</h1>
-      <p className="text-sm mb-3" style={{ color: '#374151' }}>Hemos escrito a <strong className="break-all">{email.trim()}</strong>. Pulsa el botón del correo para confirmar tu reseña de {pro.nombre}.</p>
-      <p className="text-sm" style={{ color: '#6B7280' }}>¿No lo ves? Mira en la carpeta de spam.</p>
-    </div>
+    <>
+      <Pase pro={pro} titulo="Falta un paso: mira tu correo"><EstrellasPuestas valor={rating} /></Pase>
+      <Hoja>
+        <p className="text-[15px] leading-relaxed mb-3" style={{ color: '#374151' }}>Hemos escrito a <strong className="break-all">{email.trim()}</strong>. Pulsa el botón del correo para confirmar tu reseña de {pro.nombre}.</p>
+        <p className="text-sm" style={{ color: '#6B7280' }}>¿No lo ves? Mira en la carpeta de spam.</p>
+      </Hoja>
+    </>
   );
 
   return (
-    <div>
-      <Foto pro={pro} />
-      <form onSubmit={enviar} onChange={() => setAviso('')} noValidate className="text-left">
-        <h1 className="text-xl font-black mb-1 text-center">¿Qué tal con {pro.nombre}?</h1>
-        <p className="text-sm mb-4 text-center" style={{ color: '#6B7280' }}>Tu opinión ayuda a otros a elegir. Es un minuto y sin registrarte.</p>
-        <Estrellas valor={rating} onChange={setRating} />
-        {rating > 0 && (
+    <form onSubmit={enviar} onChange={() => setAviso('')} noValidate>
+      <Pase pro={pro} titulo={`¿Qué tal con ${pro.nombre}?`}><Estrellas valor={rating} onChange={setRating} /></Pase>
+      {rating === 0 ? <p className="text-sm font-semibold mt-7" style={{ color: '#4A3600' }}>Es un minuto y sin registrarte.</p> : (
+      <Hoja>
           <div className="space-y-4">
             <div>
               <label className={ETIQUETA} htmlFor="comentario">Cuéntalo en dos líneas<Opcional /></label>
@@ -116,15 +108,13 @@ export function EscribirResena({ p }: { p: string }) {
               </div>
             </details>
           </div>
-        )}
         {aviso && <p role="alert" className="text-sm mt-3 font-bold" style={{ color: '#B45309' }}>{aviso}</p>}
-        {rating > 0 && (
-          <button type="submit" disabled={estado === 'enviando'} className="w-full mt-4 px-6 py-4 rounded-xl text-base font-black disabled:opacity-60" style={PRIMARIO}>
-            {estado === 'enviando' ? 'Enviando…' : 'Enviar mi reseña'}
-          </button>
-        )}
-      </form>
-    </div>
+        <button type="submit" disabled={estado === 'enviando'} className="pase-boton mt-5">
+          {estado === 'enviando' ? 'Enviando…' : 'Enviar mi reseña'}
+        </button>
+      </Hoja>
+      )}
+    </form>
   );
 }
 
@@ -147,29 +137,29 @@ export function ConfirmarResena({ c }: { c: string }) {
     const { data, error } = await llamar({ c, accion: 'confirmar' });
     if (error || !data?.ok) { setAviso('No se ha podido confirmar. Prueba otra vez en un momento.'); setEstado('listo'); return; }
     setEstado('hecho');
+    subir();
   };
 
   if (estado === 'error') return <NoSirve />;
   if (!info) return <Cargando />;
-  if (estado === 'hecho') return (
-    <div>
-      <h1 className="text-xl font-black mb-3">Gracias, tu reseña está confirmada</h1>
-      <p className="text-sm" style={{ color: '#374151' }}>La revisamos y saldrá en la ficha de {info.nombre}.</p>
-    </div>
-  );
+  const hecho = estado === 'hecho';
   return (
-    <div>
-      <Foto pro={info} />
-      <h1 className="text-xl font-black mb-4">Tu reseña de {info.nombre}</h1>
-      <div className="rounded-xl p-4 mb-5" style={{ background: '#FBF3DD', border: '1px solid #E8D9A6' }}>
-        <p className="text-lg" aria-label={`${info.rating} de 5`} style={{ color: '#B8941E' }}>{'★'.repeat(info.rating)}{'☆'.repeat(5 - info.rating)}</p>
-        {info.comment && <p className="text-sm mt-1 break-words" style={{ color: '#374151' }}>{info.comment}</p>}
-      </div>
-      <button type="button" onClick={confirmar} disabled={estado === 'enviando'} className="w-full px-6 py-4 rounded-xl text-base font-black disabled:opacity-60" style={PRIMARIO}>
-        {estado === 'enviando' ? 'Confirmando…' : 'Confirmar mi reseña'}
-      </button>
-      {aviso && <p role="alert" className="text-sm mt-3 font-bold" style={{ color: '#B45309' }}>{aviso}</p>}
-      <p className="text-xs mt-4" style={{ color: '#6B7280' }}>Si no la has escrito tú, cierra esta página y no se publicará nada.</p>
-    </div>
+    <>
+      <Pase pro={info} titulo={hecho ? 'Gracias, tu reseña está confirmada' : `Tu reseña de ${info.nombre}`} sello={hecho}>
+        <EstrellasPuestas valor={info.rating} />
+      </Pase>
+      <Hoja>
+        {info.comment && <p className="text-[17px] leading-relaxed break-words mb-5" style={{ color: '#1F1804' }}>«{info.comment}»</p>}
+        {hecho ? <p className="text-sm" style={{ color: '#374151' }}>La revisamos y saldrá en la ficha de {info.nombre}.</p> : (
+          <>
+            <button type="button" onClick={confirmar} disabled={estado === 'enviando'} className="pase-boton">
+              {estado === 'enviando' ? 'Confirmando…' : 'Confirmar mi reseña'}
+            </button>
+            {aviso && <p role="alert" className="text-sm mt-3 font-bold" style={{ color: '#B45309' }}>{aviso}</p>}
+            <p className="text-xs mt-4 text-center" style={{ color: '#6B7280' }}>Si no la has escrito tú, cierra esta página y no se publicará nada.</p>
+          </>
+        )}
+      </Hoja>
+    </>
   );
 }

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 
-const perfil = { role: 'dj' };
+const perfil = { role: 'dj', display_name: 'Segunda ficha', photo_url: null, allProfiles: [{ display_name: 'DJ Principal', photo_url: null, is_primary: true }] };
 const sesion = { user: { id: 'yo' } };
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => sesion }));
 vi.mock('@/hooks/useProfile', () => ({ useProfile: () => perfil }));
@@ -42,6 +42,7 @@ describe('ResenasView', () => {
     render(<ResenasView />);
     const wa = await screen.findByRole('link', { name: /Pedir por WhatsApp/ });
     expect(decodeURIComponent(wa.getAttribute('href')!)).toContain('https://xpeak.es/valorar?p=yo');
+    expect(screen.getByText('¿Qué tal con DJ Principal?')).toBeTruthy(); // la ficha que abre el enlace
   });
 
   it('a quien organiza no se le ofrece', async () => {

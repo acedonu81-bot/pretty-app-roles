@@ -102,7 +102,7 @@ Deno.serve(async (req) => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${service}`, 'x-internal-secret': Deno.env.get('INTERNAL_SECRET') ?? '' },
       body: JSON.stringify({ type: 'confirmar_resena', data: {
-        email, profesional: pro.nombre, enlace: await firmarResena(fila.id),
+        email, p: body.p, profesional: pro.nombre, enlace: await firmarResena(fila.id),
       } }),
     });
     if (!envio.ok) {

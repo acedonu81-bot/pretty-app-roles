@@ -1,0 +1,75 @@
+/* «Pide tu reseña»: el pase de evento que cuelga de su cinta (1 ene 2027). Es el mismo objeto en la
+   página del cliente, en la imagen del enlace (api/valorar-imagen.js) y en el correo. */
+.pase-escena {
+  position: relative; min-height: 100vh; overflow: hidden; color: #1F1804;
+  background:
+    radial-gradient(620px 520px at 50% 210px, rgba(255, 253, 240, .96), rgba(255, 248, 220, 0) 72%),
+    linear-gradient(180deg, #F0D27A 0%, #F8E6AC 220px, #FDF6DF 560px, #FFFDF7 900px);
+}
+.pase { position: relative; width: 100%; max-width: 316px; margin: 0 auto; transform-origin: 50% -180px; animation: pase-cuelga 1.9s cubic-bezier(.3, .1, .3, 1) both; }
+.pase-cinta {
+  position: absolute; left: 50%; bottom: calc(100% - 20px); width: 30px; height: 420px; margin-left: -15px;
+  background: linear-gradient(90deg, #8B6A00, #E9C866 30%, #D4AF37 62%, #8B6A00); box-shadow: 0 10px 22px rgba(70, 48, 0, .32);
+}
+.pase-cuerpo {
+  position: relative; padding: 12px 16px 16px; border-radius: 28px; text-align: center;
+  background: linear-gradient(140deg, #FFF6CF 0%, #ECCF6C 20%, #CFA231 44%, #F5E09A 64%, #D9B23C 84%, #FFF1BE 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -2px 3px rgba(110, 78, 0, .28), 0 2px 4px rgba(74, 50, 0, .22), 0 16px 28px rgba(74, 50, 0, .26), 0 40px 70px rgba(74, 50, 0, .3);
+}
+.pase-ranura { display: block; width: 68px; height: 11px; margin: 0 auto 6px; border-radius: 8px; background: #8B6A00; box-shadow: inset 0 3px 4px rgba(40, 26, 0, .6), 0 1px 0 rgba(255, 255, 255, .55); }
+.pase-marca { display: inline-block; padding: 4px 12px; font-size: 14px; font-weight: 800; letter-spacing: .04em; color: #4A3600; }
+.pase-foto { position: relative; height: 212px; margin-top: 4px; border-radius: 14px; background: linear-gradient(150deg, #FFF6D8, #EFD589 60%, #D9B24A); box-shadow: 0 1px 0 rgba(255, 255, 255, .6), 0 -1px 0 rgba(110, 78, 0, .35); }
+.pase-foto img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; object-position: 50% 28%; }
+.pase-foto::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 3px 10px rgba(40, 26, 0, .45), inset 0 0 0 1px rgba(74, 50, 0, .25); }
+.pase-titulo { margin: 12px 0 0; font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; color: #1F1804; }
+.pase-dato { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: #3A2B00; }
+.pase-sello {
+  position: absolute; z-index: 1; right: -10px; bottom: -14px; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(145deg, #10B981, #047857); border: 4px solid #FFF8E1; box-shadow: 0 10px 20px rgba(4, 90, 64, .4);
+  animation: pase-sella .5s .25s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+
+/* Las estrellas están grabadas en el metal y se encienden al puntuar. */
+.nota { display: flex; justify-content: center; }
+.nota-estrella { padding: 6px 5px; border-radius: 12px; cursor: pointer; transition: transform .18s; }
+.nota-estrella:active { transform: scale(.9); }
+.nota-estrella:focus-visible { outline: 3px solid #1F1804; outline-offset: -2px; }
+.nota svg { display: block; fill: rgba(96, 68, 0, .26); stroke: #6E5200; stroke-width: 1.3; transition: fill .2s, stroke .2s, filter .2s; }
+.nota svg.llena { fill: #FFFEF8; stroke: #8B6A00; filter: drop-shadow(0 3px 4px rgba(74, 50, 0, .45)) drop-shadow(0 0 8px rgba(255, 255, 255, .8)); }
+.nota-palabra { min-height: 20px; font-size: 14px; font-weight: 800; color: #3A2B00; }
+
+.pase-hoja {
+  position: relative; margin-top: 28px; padding: 22px 20px; border-radius: 22px; text-align: left; background: #fff;
+  border: 1px solid rgba(212, 175, 55, .3); box-shadow: 0 1px 2px rgba(74, 50, 0, .08), 0 12px 24px rgba(110, 78, 0, .1), 0 32px 60px rgba(110, 78, 0, .14);
+}
+.pase-hoja input, .pase-hoja textarea, .pase-hoja select { box-shadow: inset 0 2px 4px rgba(74, 50, 0, .06); }
+.pase-hoja :is(input, textarea, select):focus { outline: 2px solid #B8941E; outline-offset: 1px; }
+.pase-boton {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 56px; padding: 0 20px; border-radius: 16px; font-size: 16px; font-weight: 800; color: #1F1804;
+  background: linear-gradient(180deg, #F7DF8C 0%, #DDB53C 55%, #CB9E27 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 -2px 0 rgba(110, 78, 0, .22), 0 10px 20px rgba(160, 115, 10, .34); transition: transform .15s, box-shadow .15s;
+}
+.pase-boton:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 4px 8px rgba(160, 115, 10, .34); }
+.pase-boton:focus-visible { outline: 3px solid #1F1804; outline-offset: 2px; }
+.pase-boton:disabled { opacity: .65; }
+
+/* Tarjeta del panel y vista previa del enlace tal como llega por WhatsApp. */
+.pide {
+  position: relative; display: grid; gap: 22px; margin-bottom: 24px; padding: 22px 18px; border-radius: 24px; color: #1F1804;
+  background: radial-gradient(420px 320px at 88% 18%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 70%), linear-gradient(135deg, #FFF9E8 0%, #FAE9B4 52%, #EACB6B 100%);
+  border: 1px solid rgba(180, 138, 24, .4); box-shadow: inset 0 1px 0 #fff, 0 2px 4px rgba(74, 50, 0, .08), 0 14px 28px rgba(110, 78, 0, .14), 0 34px 60px rgba(110, 78, 0, .14);
+}
+.pide-titulo { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+.pide-wa { color: #fff; background: linear-gradient(180deg, #0F8A5F, #06694A); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 10px 20px rgba(4, 90, 64, .3); }
+.pide-copiar { color: #1F1804; background: #fff; border: 1px solid rgba(139, 106, 0, .4); box-shadow: 0 4px 10px rgba(110, 78, 0, .12); }
+.pide-burbuja { max-width: 360px; width: 100%; margin: 0 auto; padding: 5px; border-radius: 16px 4px 16px 16px; text-align: left; background: #E1F7D2; box-shadow: 0 2px 3px rgba(40, 60, 20, .16), 0 16px 30px rgba(74, 50, 0, .24); }
+.pide-vista { overflow: hidden; border-radius: 12px 2px 10px 10px; background: #D0EBBE; }
+.pide-imagen { position: relative; aspect-ratio: 1200 / 630; overflow: hidden; }
+.pide-imagen > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* El hueco del marco, en las mismas medidas que api/valorar-imagen.js. */
+.pide-imagen > .pide-foto { left: 64.4%; top: 20.2%; width: 26.5%; height: 54.9%; object-fit: cover; object-position: 50% 28%; transform: rotate(6deg); }
+@media (min-width: 1024px) { .pide { grid-template-columns: 1fr 360px; align-items: center; gap: 32px; padding: 30px 32px; } }
+
+@keyframes pase-cuelga { 0% { transform: rotate(4.5deg); } 30% { transform: rotate(-2.6deg); } 55% { transform: rotate(1.4deg); } 78% { transform: rotate(-.5deg); } 100% { transform: none; } }
+@keyframes pase-sella { from { opacity: 0; transform: scale(1.9) rotate(-18deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pase, .pase-sello { animation: none; } .nota-estrella, .nota svg, .pase-boton { transition: none; } }
