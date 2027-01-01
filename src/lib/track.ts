@@ -317,8 +317,8 @@ export function logPageView(path: string = location.pathname, search: string = l
   const detalle = path === '/auth' && search ? search.replace(/^\?/, '')
     : genero ? `genero=${genero}`
     : q.get('utm_source') ? `origen=${origen}` : undefined;
-  void logEvent('page_view', path, detalle);
-  void registrarRegionSesion();
+  const guardada = logEvent('page_view', path, detalle);
+  void registrarRegionSesion(guardada);
 }
 
 const REGION_KEY = 'xpeak_region_ok';
@@ -329,17 +329,26 @@ const REGION_KEY = 'xpeak_region_ok';
  * IP; aquí solo se manda la comunidad. Si algo falla, la visita cuenta igual:
  * se reintenta en la siguiente página.
  */
-async function registrarRegionSesion() {
+async function registrarRegionSesion(visitaGuardada: Promise<void>) {
   if (esBot()) return;
   try {
     if (sessionStorage.getItem(REGION_KEY)) return;
     const r = await fetch('/api/geo', { cache: 'no-store' });
     if (!r.ok) return;
-    const { region, visitante } = (await r.json()) as { region: string | null; visitante?: string | null };
+    const { region, visitante, servidor } = (await r.json()) as { region: string | null; visitante?: string | null; servidor?: boolean };
     const { supabase } = await import('@/integrations/supabase/client');
     const sb = supabase as unknown as {
       rpc: (fn: string, args: Record<string, unknown>) => Promise<{ error: { message: string } | null }>;
     };
+    // Robot disfrazado de Chrome normal, desde un proveedor de servidores (1 ene 2027): se marca
+    // la sesión y deja de contar. Antes se espera a que esté guardada la visita, para que también
+    // se quite; si no, las dos peticiones se cruzan.
+    if (servidor) {
+      await visitaGuardada;
+      const m = await sb.rpc('marcar_sesion_servidor', { p_session_id: sessionId() });
+      if (!m.error) sessionStorage.setItem(REGION_KEY, '1');
+      return;
+    }
     // Huella diaria del aparato (sin IP): une las pestañas de una misma persona en "Online ahora".
     // Con await: el cliente de Supabase no envía nada hasta que se espera la respuesta.
     // Con "void" no se guardó ni una huella del 30 nov al 13 dic.

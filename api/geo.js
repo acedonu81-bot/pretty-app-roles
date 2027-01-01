@@ -7,7 +7,11 @@
 // La IP no se guarda ni se devuelve; con la huella el panel cuenta como una
 // sola persona las varias pestañas del mismo aparato. Sin VISITANTE_SAL no se
 // calcula (null) y cada pestaña sigue contando aparte.
+//
+// 1 ene 2027: `servidor` es true si la IP es de un proveedor de servidores
+// (Alibaba, Tencent, Amazon…): son robots que se presentan como un Chrome normal.
 import { createHash } from 'node:crypto';
+import { esIpDeServidor } from './_redes-servidores.js';
 
 // Códigos de provincia (ISO 3166-2:ES) y de comunidad -> nombre de comunidad.
 const REGIONES = {
@@ -64,7 +68,7 @@ export default function handler(req, res) {
   let visitante = null;
   const sal = process.env.VISITANTE_SAL;
   // IP puesta por Vercel (sobrescribe la que mande el navegador); x-forwarded-for solo de respaldo.
-    const ip = String(req.headers['x-real-ip'] || req.headers['x-vercel-forwarded-for'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const ip = String(req.headers['x-real-ip'] || req.headers['x-vercel-forwarded-for'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim();
   if (sal && ip) {
     const dia = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
     const ua = String(req.headers['user-agent'] || '');
@@ -72,5 +76,5 @@ export default function handler(req, res) {
   }
 
   res.setHeader('Cache-Control', 'no-store');
-  res.status(200).json({ region, visitante });
+  res.status(200).json({ region, visitante, servidor: esIpDeServidor(ip) });
 }

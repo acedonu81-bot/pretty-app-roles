@@ -49,3 +49,21 @@ describe('logPageView: huella del visitante', () => {
     await vi.waitFor(() => expect(enviadas).toContain('registrar_visitante_sesion'));
   });
 });
+
+describe('logPageView: robots que entran desde un servidor', () => {
+  it('marca la sesión después de guardar la visita, y no manda ni huella ni comunidad', async () => {
+    vi.stubGlobal('location', new URL('https://xpeak.es/') as unknown as Location);
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ region: 'Fuera de España', visitante: '0123456789abcdef', servidor: true }) }));
+    Object.defineProperty(navigator, 'userAgent', { configurable: true, value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/154.0.0.0' });
+    sessionStorage.clear();
+    const terminadas: string[] = [];
+    rpc.mockImplementation(async (fn: string) => {
+      if (fn === 'log_analytics_event') await new Promise(r => setTimeout(r, 30));
+      terminadas.push(fn);
+      return { error: null };
+    });
+    logPageView('/p/alguien', '');
+    await vi.waitFor(() => expect(sessionStorage.getItem('xpeak_region_ok')).toBe('1'));
+    expect(terminadas).toEqual(['log_analytics_event', 'marcar_sesion_servidor']);
+  });
+});
