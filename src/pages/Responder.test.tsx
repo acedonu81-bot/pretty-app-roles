@@ -1,8 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 
-vi.mock('@/integrations/supabase/client', () => ({ supabase: { functions: { invoke: vi.fn() } } }));
+const { invoke } = vi.hoisted(() => ({ invoke: vi.fn(async () => ({ data: { ok: true }, error: null })) }));
+vi.mock('@/integrations/supabase/client', () => ({ supabase: { functions: { invoke } } }));
 
 import Responder from './Responder';
 
@@ -13,5 +14,16 @@ describe('Cancelar la solicitud', () => {
     render(<HelmetProvider><Responder /></HelmetProvider>);
     expect(screen.getByText('¿Cancelamos tu solicitud?')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Sí, cancelar' })).toBeTruthy();
+    expect(screen.queryByText(/Nos cuentas por qué/)).toBeNull();
+  });
+
+  it('pregunta el motivo solo cuando ya está cancelada, y lo manda con un toque', async () => {
+    window.history.pushState({}, '', '/responder?r=resuelto&t=abc.def');
+    render(<HelmetProvider><Responder /></HelmetProvider>);
+    fireEvent.click(screen.getByRole('button', { name: 'Sí, cancelar' }));
+    expect(await screen.findByText('Solicitud cancelada')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Solo estaba probando' }));
+    expect(invoke).toHaveBeenLastCalledWith('particular-responder', { body: { t: 'abc.def', accion: 'motivo_cancelar', motivo: 'probando' } });
+    expect(screen.getByText('Gracias, nos ayuda a mejorar.')).toBeTruthy();
   });
 });

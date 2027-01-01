@@ -27,6 +27,8 @@ describe('juntarPeticiones', () => {
 describe('estados', () => {
   it('cancelada solo si lo están todas; si no, a ese se le pasó el turno', () => {
     expect(resumenEstado([{ detalle: 'cancelled' }])).toBe('cancelada');
+    expect(resumenEstado([{ detalle: 'cancelled|probando' }, { detalle: 'cancelled|probando' }])).toBe('cancelada: estaba probando');
+    expect(resumenEstado([{ detalle: 'cancelled|raro' }])).toBe('cancelada');
     expect(resumenEstado([{ detalle: 'cancelled' }, { detalle: 'disponible' }])).toBe('1 disponible · 1 se pasó el turno');
   });
   it('reconoce al particular en la solicitud y en el alta', () => {

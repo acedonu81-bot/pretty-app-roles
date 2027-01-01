@@ -31,7 +31,18 @@ export const esDeParticular = (f: FilaActividad): boolean =>
  * pasó el turno y la petición sigue viva con otros.
  */
 export const canceladaEntera = (filas: { detalle: string | null }[]): boolean =>
-  filas.length > 0 && filas.every(f => f.detalle === 'cancelled');
+  filas.length > 0 && filas.every(f => estaCancelada(f.detalle));
+
+/** «cancelled|probando»: el motivo que dio el cliente al cancelar va detrás del estado (1 ene 2027). */
+const MOTIVO_CANCELAR: Record<string, string> = {
+  probando: 'estaba probando', cambio_planes: 'cambio de planes', ya_tengo: 'ya tiene a alguien',
+  sin_respuesta: 'no le contestaba nadie', otro: 'otro motivo',
+};
+export const estaCancelada = (detalle: string | null): boolean => detalle?.split('|')[0] === 'cancelled';
+export const textoCancelada = (filas: { detalle: string | null }[]): string => {
+  const motivo = filas.map(f => MOTIVO_CANCELAR[f.detalle?.split('|')[1] ?? '']).find(Boolean);
+  return motivo ? `cancelada: ${motivo}` : 'cancelada';
+};
 
 const ESTADOS: [string[], string][] = [
   [['confirmed', 'completed', 'aceptada'], 'aceptada'],
@@ -43,10 +54,10 @@ const ESTADOS: [string[], string][] = [
 
 /** «2 sin responder · 1 disponible»; con un solo profesional, solo el estado. */
 export function resumenEstado(filas: { detalle: string | null }[]): string {
-  if (canceladaEntera(filas)) return 'cancelada';
+  if (canceladaEntera(filas)) return textoCancelada(filas);
   const cuenta = new Map<string, number>();
   for (const { detalle } of filas) {
-    const texto = ESTADOS.find(([claves]) => claves.includes(detalle ?? ''))?.[1] ?? detalle ?? 'sin estado';
+    const texto = ESTADOS.find(([claves]) => claves.includes(detalle?.split('|')[0] ?? ''))?.[1] ?? detalle ?? 'sin estado';
     cuenta.set(texto, (cuenta.get(texto) ?? 0) + 1);
   }
   const orden = ESTADOS.map(e => e[1]);

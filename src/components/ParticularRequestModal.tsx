@@ -364,10 +364,14 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
               <NotaDesplazamiento nombre={profesional?.nombre} />
             )}
 
-            {form.eventType === 'Cumpleaños' && (paso === 2 || enLinea) && (
+            {/* En todos los eventos y justo antes de enviar (1 ene 2027; antes, solo cumpleaños). En vez de
+                una ventana de «¿seguro?»: dice qué trabajo empieza al enviar, sin añadir un paso. */}
+            {form.service && !organiza && (paso === 2 || enLinea) && (
               <p className="text-xs mt-4 rounded-lg px-3 py-2 leading-relaxed" style={{ background: '#FBF3DD', color: '#5c4500' }}>
-                <strong>Al otro lado hay personas</strong> que miran su agenda y preparan un precio para ti.
-                Si vas a celebrarlo, adelante; y si cambian los planes, solo avísales. ¡Gracias!
+                <strong>{profesional
+                  ? `${profesional.nombre} mirará su agenda y te preparará un precio.`
+                  : 'Los profesionales que la reciban mirarán su agenda y te prepararán un precio.'}</strong>{' '}
+                Si cambian los planes, {profesional ? 'avísale por el chat.' : 'puedes cancelarla desde el correo que te enviamos.'}
               </p>
             )}
 

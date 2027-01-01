@@ -258,17 +258,17 @@ describe('Dibujado en la página: siempre se puede enviar', () => {
   });
 });
 
-// 25 dic 2026: en cumpleaños se pide que la solicitud sea real y que se conteste.
-describe('Aviso de solicitud real', () => {
+// 1 ene 2027: en todos los eventos se dice qué trabajo empieza al enviar (antes, solo en cumpleaños).
+describe('Aviso del trabajo de los profesionales', () => {
   const abre = (eventType: string) => render(<ParticularRequestModal onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType, date: '2099-01-10' }} />);
 
-  it('sale en cumpleaños', () => {
-    abre('Cumpleaños');
-    expect(screen.getByText(/Al otro lado hay personas/)).toBeTruthy();
+  it.each(['Cumpleaños', 'Boda', 'Fiesta privada'])('sale en %s', eventType => {
+    abre(eventType);
+    expect(screen.getByText(/mirarán su agenda y te prepararán un precio/)).toBeTruthy();
   });
 
-  it('no sale en otras fiestas', () => {
-    abre('Boda');
-    expect(screen.queryByText(/Al otro lado hay personas/)).toBeNull();
+  it('no sale si lo organiza nuestro equipo: ahí no hay profesionales buscando precio', () => {
+    render(<ParticularRequestModal onClose={() => {}} inicial={{ service: 'Que lo organice XPEAK', location: 'Madrid', eventType: 'Boda', date: '2099-01-10' }} />);
+    expect(screen.queryByText(/mirarán su agenda/)).toBeNull();
   });
 });
