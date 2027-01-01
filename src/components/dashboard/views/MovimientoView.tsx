@@ -25,7 +25,7 @@ const rpc = (fn: string, args?: Record<string, unknown>) =>
 // Lo que contesta movimiento_apuntarme cuando no deja apuntarse.
 const MOTIVO_APUNTE: Record<string, string> = {
   sin_plazas: 'Ya se han apuntado 3 profesionales a esta solicitud.',
-  cerrada: 'Esta solicitud ya tiene suficientes respuestas.',
+  cerrada: 'Esta solicitud ya está cerrada.',
 };
 const ERROR_APUNTE = 'No se ha podido apuntarte. Inténtalo de nuevo en un momento.';
 
