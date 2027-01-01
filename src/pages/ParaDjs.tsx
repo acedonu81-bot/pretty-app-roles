@@ -93,8 +93,9 @@ const ESTILOS = ['House', 'Reggaetón', 'Techno', 'Latino', 'Comercial', 'Rememb
 
 // 27 dic 2026 (Daniel): nombrar solo las tres zonas de pago echaba a los DJs de otras ciudades.
 // La regla está en lib/altaDePago.ts. No se dice que estén «completas»: siguen entrando DJs.
-const ZONAS = 'En Madrid, Barcelona y Andalucía, donde ya hay más DJs, tu ficha se publica al activar un plan. En el resto de España se publica sin plan, y lo activas cuando quieras contestar solicitudes.';
-const PRUEBA = 'En esas tres zonas, el primer mes es de prueba en los dos planes: hoy pagas 0 €.';
+// 1 ene 2027: la ficha se publica sin plan en toda España; el plan se pide al contestar.
+const ZONAS = 'Publicas tu ficha sin tarjeta. El plan lo activas cuando quieras contestar solicitudes.';
+const PRUEBA = 'En Madrid, Barcelona y Andalucía, el primer mes es de prueba en los dos planes.';
 
 const PASOS = [
   { icon: UserPlus, t: 'Crea tu ficha', d: 'Foto, estilos, tarifa y tus sesiones, desde cualquier ciudad de España.' },
@@ -106,7 +107,7 @@ const PREGUNTAS = [
   { q: '¿Puedo entrar si no soy de Madrid, Barcelona o Andalucía?', a: `Sí, desde cualquier ciudad de España. ${ZONAS}` },
   { q: '¿Hay permanencia?', a: 'No. Pagas mes a mes y te das de baja cuando quieras desde tu cuenta, sin llamadas ni penalizaciones.' },
   { q: '¿Qué estilos de música aceptáis?', a: 'Todos. House, reggaetón, techno, latino, comercial, remember, flamenco, open format… Lo que ponga el cliente en su solicitud es lo que pincharás tú.' },
-  { q: '¿Cuánto cuesta?', a: `Para contestar solicitudes hace falta un plan, en cualquier ciudad. En Madrid, Barcelona y Andalucía también para que tu ficha se publique. ${plan('starter').name} cuesta ${euros(plan('starter').monthlyPrice)} al mes (IVA incluido) y ${plan('business').name} ${euros(plan('business').monthlyPrice)} al mes.` },
+  { q: '¿Cuánto cuesta?', a: `Para contestar solicitudes hace falta un plan, en cualquier ciudad. Tu ficha se publica sin él. ${plan('starter').name} cuesta ${euros(plan('starter').monthlyPrice)} al mes (IVA incluido) y ${plan('business').name} ${euros(plan('business').monthlyPrice)} al mes.` },
   { q: '¿Cuántas solicitudes recibiré?', a: 'Depende de tu ciudad, de tu tarifa y de la época del año. No prometemos un número: te enseñamos las solicitudes reales cuando llegan y tú eliges.' },
   { q: '¿Cómo cobro mis bolos?', a: 'Acuerdas el precio y las condiciones con quien organiza la fiesta y cobras directamente del contratante.' },
 ];

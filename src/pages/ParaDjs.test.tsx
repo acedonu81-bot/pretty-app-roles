@@ -17,6 +17,8 @@ describe('/para-djs', () => {
     const meta = readFileSync('scripts/prerender-meta.mjs', 'utf8').split('\n').find(l => l.includes("path: '/para-djs'")) ?? '';
     expect(meta).toContain('toda España');
     expect(meta).not.toMatch(/Barcelona|Andalucía/);
-    expect(pagina).toContain('En el resto de España se publica sin plan');
+    // 1 ene 2027: se publica sin plan en todas partes; no puede volver la frase de antes.
+    expect(pagina).toContain('Publicas tu ficha sin tarjeta');
+    expect(pagina).not.toMatch(/se publica al activar un plan/);
   });
 });

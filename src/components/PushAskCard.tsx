@@ -3,14 +3,13 @@ import { Bell, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { isPushSupported, isPushSubscribed, requestPushPermission } from '@/lib/pushNotifications';
-import { PUSH_ASK_EVENT, askForPush, type PushAskMotivo } from '@/lib/pushAsk';
+import { PUSH_ASK_EVENT, PUSH_ASK_SESION as SESSION_KEY, askForPush, type PushAskMotivo } from '@/lib/pushAsk';
 import { useInstallPrompt } from '@/hooks/useInstallPrompt';
 import IosInstallSheet from '@/components/IosInstallSheet';
 import { isNative } from '@/lib/capacitor';
 import { track } from '@/lib/track';
 
 const SNOOZE_KEY = 'xpeak_push_ask_snooze_until';
-const SESSION_KEY = 'xpeak_push_ask_shown';
 const SNOOZE_DAYS = 14;
 
 const COPY: Record<PushAskMotivo, { title: string; body: string }> = {

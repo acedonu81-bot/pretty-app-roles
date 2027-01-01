@@ -13,6 +13,9 @@ import { useOfertasMes } from '@/hooks/useOfertasMes';
 import { soloConPlan, MENSAJE_SOLICITUDES_SIN_PLAN } from '@/lib/ofertasMes';
 import { track } from '@/lib/track';
 import ConsejoRespuesta from './ConsejoRespuesta';
+import PlanParaContestar from './PlanParaContestar';
+import { cobrosActivos } from '@/lib/pagos';
+import { isNative } from '@/lib/capacitor';
 import OfertaParticular, { precioValido, resumenOferta, type Oferta, type OfertaGuardada } from './OfertaParticular';
 
 interface Solicitud extends OfertaGuardada {
@@ -90,6 +93,7 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
   // El bloqueo real lo pone la BD (guarda_estado_flash_profesional); esto solo cambia el botón.
   const sinPlan = soloConPlan(useOfertasMes(user?.id));
   const vistoSinPlan = useRef(false);
+  const [eligiendoPlan, setEligiendoPlan] = useState<Solicitud | null>(null);
   const profile = useProfile();
   const [items, setItems] = useState<Solicitud[]>([]);
   const [loading, setLoading] = useState(true);
@@ -491,7 +495,13 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
                       {sinPlan ? (
                         <a href="/dashboard?view=subscription"
                           ref={el => { if (el && !vistoSinPlan.current) { vistoSinPlan.current = true; track('plan_base_aviso_visto', { estado: 'madrid_solicitud' }); } }}
-                          onClick={() => track('plan_base_ver_planes', { origen: 'madrid_solicitud' })}
+                          onClick={e => {
+                            track('plan_base_ver_planes', { origen: 'madrid_solicitud' });
+                            // En las apps cobra Apple o Google: se sigue yendo a Mi plan.
+                            if (isNative || !cobrosActivos()) return;
+                            e.preventDefault();
+                            setEligiendoPlan(s);
+                          }}
                           className="flex items-center gap-1.5 px-5 py-2 rounded-lg text-sm font-black transition-all hover:scale-105"
                           style={{ background: 'linear-gradient(135deg,#E0BC4B,#B8941E)', color: '#0a0908', boxShadow: '0 4px 14px rgba(212,175,55,0.45)' }}>
                           <CheckCircle size={14} /> Contestar con un plan
@@ -652,6 +662,15 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
             precioNeto: contractFor.agreed_price != null ? String(contractFor.agreed_price) : '',
           } satisfies ContractPrefill}
           onClose={() => setContractFor(null)}
+        />
+      )}
+
+      {eligiendoPlan && (
+        <PlanParaContestar
+          solicitud={{ requester_name: eligiendoPlan.requester_name, fecha: eligiendoPlan.event_date ? fmt(eligiendoPlan.event_date) : null, event_location: eligiendoPlan.event_location }}
+          roles={profile.roles?.length ? profile.roles : [profile.role ?? 'dj']}
+          ciudad={profile.zone}
+          onClose={() => setEligiendoPlan(null)}
         />
       )}
 
