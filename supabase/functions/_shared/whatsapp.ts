@@ -133,6 +133,22 @@ async function enlaceDelAviso(admin: Cliente, userId: string, telefono: string, 
   }
 }
 
+/** de: el profesional que escribe o da precio. mensaje_id: el mensaje del chat, si lo es. */
+export interface AvisoWhatsApp { user_id: string; title: string; body: string; url?: string; tag?: string; de?: string | null; mensaje_id?: string | null }
+
+/** Cada cuánto puede avisar un mismo profesional al mismo cliente. */
+export const ESPERA_MISMO_PRO_MS = 10 * 60_000;
+// El «Sí, puedo. Mi precio…» que pone XPEAK en el chat: de ese precio ya salió su aviso.
+const TEXTO_AUTOMATICO = /^Sí, puedo\. Mi precio: /;
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+/** De quién es el aviso: lo dice el chat, o el enlace «con=» cuando da precio. */
+export function deQuienEs(aviso: { de?: string | null; url?: string | null; body: string }): string | null {
+  if (TEXTO_AUTOMATICO.test(aviso.body)) return null;
+  const de = aviso.de ?? /[?&]con=([^&#]+)/.exec(aviso.url ?? '')?.[1] ?? '';
+  return UUID.test(de) ? de : null;
+}
+
 /**
  * Envío real. Sin WHATSAPP_TOKEN / WHATSAPP_PHONE_ID no hace nada, así que es
  * seguro desplegarlo antes de que Meta apruebe el número y las plantillas.
@@ -140,7 +156,7 @@ async function enlaceDelAviso(admin: Cliente, userId: string, telefono: string, 
  */
 export async function enviarWhatsApp(
   admin: Cliente,
-  aviso: { user_id: string; title: string; body: string; url?: string; tag?: string },
+  aviso: AvisoWhatsApp,
   tipoForzado?: TipoAviso,
 ): Promise<{ enviado: boolean; motivo?: string }> {
   try {
@@ -162,14 +178,24 @@ export async function enviarWhatsApp(
       telefono: pref.whatsapp_phone, particular: perfil.role === 'pending' || perfil.role === 'particular',
     });
     if (!d.enviar) return { enviado: false, motivo: d.motivo };
-    // Al cliente se le pasa lo que diga el profesional, pero sin ametrallarle: uno cada 10 minutos.
+    // Al cliente le llega todo lo que le digan (Daniel, 1 ene 2027). Los 10 minutos son por profesional:
+    // otro que escriba o dé precio avisa al momento, y lo que el mismo escriba seguido sale junto después.
     let turno: number | null = null;
     if (!esPremium(perfil.subscription_tier)) {
+      const de = deQuienEs(aviso);
       const { data, error } = await admin.rpc('whatsapp_turno', {
-        p_user: aviso.user_id, p_tipo: tipo, p_desde: new Date(Date.now() - 600_000).toISOString(),
+        p_user: aviso.user_id, p_tipo: tipo, p_desde: new Date(Date.now() - ESPERA_MISMO_PRO_MS).toISOString(), p_de: de,
       });
       if (error) console.warn('[whatsapp] sin turno:', error);
-      else if (!data) return { enviado: false, motivo: 'reciente' };
+      else if (!data) {
+        if (!de) return { enviado: false, motivo: 'reciente' };
+        const { error: eAplazar } = await admin.rpc('whatsapp_aplazar', {
+          p_user: aviso.user_id, p_tipo: tipo, p_de: de, p_mensaje: aviso.mensaje_id ?? null,
+          p_aviso: { title: aviso.title, body: aviso.body, url: aviso.url, tag: aviso.tag },
+        });
+        if (eAplazar) console.warn('[whatsapp] no se ha podido aplazar:', eAplazar);
+        return { enviado: false, motivo: eAplazar ? 'reciente' : 'aplazado' };
+      }
       turno = data ?? null;
     }
 
@@ -182,6 +208,25 @@ export async function enviarWhatsApp(
   } catch (err) {
     console.warn('[whatsapp] fallo no crítico:', err);
     return { enviado: false, motivo: 'excepcion' };
+  }
+}
+
+/** Manda lo que esperaba a que pasaran los 10 minutos. Lo llama el cron de particular-comparativa. Nunca lanza. */
+export async function soltarAplazados(admin: Cliente): Promise<number> {
+  try {
+    // Sin credenciales no se cogen: cogerlos los borra.
+    if (!Deno.env.get('WHATSAPP_TOKEN') || !Deno.env.get('WHATSAPP_PHONE_ID')) return 0;
+    const { data, error } = await admin.rpc('whatsapp_aplazados_listos', { p_desde: new Date(Date.now() - ESPERA_MISMO_PRO_MS).toISOString() });
+    if (error) { console.warn('[whatsapp] aplazados:', error); return 0; }
+    let n = 0;
+    for (const a of (data ?? []) as { user_id: string; tipo: TipoAviso; de: string; mensaje_id: string | null; aviso: { title: string; body: string; url?: string; tag?: string } }[]) {
+      const r = await enviarWhatsApp(admin, { ...a.aviso, user_id: a.user_id, de: a.de, mensaje_id: a.mensaje_id }, a.tipo);
+      if (r.enviado) n++;
+    }
+    return n;
+  } catch (err) {
+    console.warn('[whatsapp] aplazados:', err);
+    return 0;
   }
 }
 

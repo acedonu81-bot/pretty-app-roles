@@ -35,10 +35,10 @@ await pruebas([
     const T = tel(), con = await caso('Eva', { tel: T }); await contestan(con);
     const suyos = correos(con.c.u);
     ok(suyos.length === 2 && suyos.every(x => (x.html.match(/mi-fiesta\?t=/g) ?? []).length >= 1 && !/responder\?r=si/.test(x.html)), 'correos (el primero y los demás): un botón, su página', suyos.map(x => x.subject));
-    ok(wa(T).length === 1 && boton(wa(T)[0]).startsWith('mi-fiesta?t='), 'un solo WhatsApp aunque contesten tres: su página', wa(T).map(boton));
+    ok(wa(T).length === 3 && wa(T).every(w => boton(w).startsWith('mi-fiesta?t=')), 'contestan tres: tres WhatsApp, uno por profesional, y a su página', wa(T).map(boton));
     const [m] = await q('select content from messages where sender_id=$1', [con.a.u]);
     ok(m?.content === 'Sí, puedo. Mi precio: 300 € por 4 horas.', 'el chat dice el precio total', m);
-    await funcion('particular-comparativa'); ok(correos(con.c.u).length === 2 && wa(T).length === 1, 'segundo pase: nada repetido');
+    await funcion('particular-comparativa'); ok(correos(con.c.u).length === 2 && wa(T).length === 3, 'segundo pase: nada repetido');
     // Diez a la vez y sin nada reciente: sale uno.
     const T3 = tel(), muchos = await usuario({ nombre: 'Rosa', rol: 'pending', tel: T3 });
     const turnos = await Promise.all(Array.from({ length: 10 }, () => q("select whatsapp_turno($1,'mensaje',now()-interval '10 min') t", [muchos.u])));
@@ -50,6 +50,56 @@ await pruebas([
     ok(boton(wa(T2)[0]).startsWith('acceso?t='), 'apagado: el WhatsApp de siempre', wa(T2).map(boton));
     ok((await fiesta(sin.t, 'ver')).motivo === 'apagado', 'apagado: la página lo sabe');
     await interruptor(true);
+  }],
+  ['diez minutos por profesional', async () => {
+    const texto = w => JSON.stringify(w.template.components[0]);
+    const pasan = (u, min) => q("update whatsapp_envios set created_at = created_at - make_interval(mins => $2) where user_id=$1", [u, min]);
+    const esperando = async u => (await q('select * from whatsapp_aplazados where user_id=$1', [u])).length;
+    // Con los precios de la muestra ya avisados: así solo se cuenta lo que pasa después.
+    const nueva = async () => { const T = tel(), x = await caso('Bea', { tel: T }); await funcion('particular-comparativa'); await espera(500); await q('delete from whatsapp_envios where user_id=$1', [x.c.u]); return { n: wa(T).length, T, ...x }; };
+    const van = x => wa(x.T).slice(x.n);
+    // tres mensajes seguidos del mismo: uno al momento y otro a los 10 minutos con lo último
+    let x = await nueva();
+    for (const m of ['Hola', '¿Qué tal?', 'Hago cumpleaños']) { await escribe(x.a, x.c, m); await espera(300); }
+    await espera(400);
+    ok(van(x).length === 1 && await esperando(x.c.u) === 1, 'tres seguidos del mismo: sale uno y lo demás espera', van(x).length);
+    await funcion('particular-comparativa'); ok(van(x).length === 1, 'antes de 10 minutos no sale');
+    // otro profesional a la vez: al momento
+    await escribe(x.b, x.c, 'Yo también puedo'); await espera(600);
+    ok(van(x).length === 2 && /Yo también puedo/.test(texto(van(x)[1])), 'otro profesional: avisa al momento', van(x).map(texto));
+    await pasan(x.c.u, 11); await funcion('particular-comparativa');
+    ok(van(x).length === 3 && /Hago cumpleaños/.test(texto(van(x)[2])) && await esperando(x.c.u) === 0, 'a los 10 minutos sale lo que faltaba', van(x).map(texto));
+    await pasan(x.c.u, 11); await funcion('particular-comparativa'); ok(van(x).length === 3, 'y no se repite');
+    // ya lo ha leído, o lo ha visto en «Tu fiesta»
+    x = await nueva(); await escribe(x.a, x.c, 'Uno'); await espera(300); await escribe(x.a, x.c, 'Dos'); await espera(600);
+    await q('update messages set read=true where sender_id=$1', [x.a.u]); await pasan(x.c.u, 11); await funcion('particular-comparativa');
+    ok(van(x).length === 1 && await esperando(x.c.u) === 0, 'si ya lo ha leído, no se le avisa');
+    x = await nueva(); await escribe(x.a, x.c, 'Uno'); await espera(300); await escribe(x.a, x.c, 'Dos'); await espera(600);
+    await fiesta(x.t, 'ver'); await pasan(x.c.u, 11); await funcion('particular-comparativa');
+    ok(van(x).length === 1, 'si ha abierto «Tu fiesta», tampoco');
+    // escribe y a los 2 minutos da precio: el precio sale aunque lea el chat
+    x = await nueva(); await q("update flash_bookings set status='pending', disponible_at=null where id=$1", [x.r.a]);
+    await escribe(x.a, x.c, 'Ahora te digo precio'); await espera(400);
+    await como(x.a.u, `flash_bookings?id=eq.${x.r.a}`, { status: 'disponible' }, 'PATCH'); await espera(600);
+    await q('update messages set read=true where sender_id=$1', [x.a.u]); await pasan(x.c.u, 11); await funcion('particular-comparativa');
+    ok(van(x).length === 2, 'mensaje y luego precio del mismo: el precio no se pierde', van(x).map(texto));
+    // si vuelve a escribir pasado el rato, ese aviso ya cubre el que esperaba
+    x = await nueva(); await escribe(x.a, x.c, 'Uno'); await espera(300); await escribe(x.a, x.c, 'Dos'); await espera(600);
+    await pasan(x.c.u, 11); await escribe(x.a, x.c, 'Tres'); await espera(600); await pasan(x.c.u, 11); await funcion('particular-comparativa');
+    ok(van(x).length === 2, 'el que sale después cubre al que esperaba', van(x).map(texto));
+    // lo antiguo se borra sin avisar
+    x = await nueva(); await escribe(x.a, x.c, 'Uno'); await espera(300); await escribe(x.a, x.c, 'Dos'); await espera(600);
+    await q("update whatsapp_aplazados set created_at=now()-interval '25 hours' where user_id=$1", [x.c.u]); await pasan(x.c.u, 11); await funcion('particular-comparativa');
+    ok(van(x).length === 1 && await esperando(x.c.u) === 0, 'de hace más de un día: no sale');
+    // se da de baja mientras esperaba
+    x = await nueva(); await escribe(x.a, x.c, 'Uno'); await espera(300); await escribe(x.a, x.c, 'Dos'); await espera(600);
+    await q('update alert_preferences set whatsapp_activo=false where user_id=$1', [x.c.u]); await pasan(x.c.u, 11); await funcion('particular-comparativa');
+    ok(van(x).length === 1, 'si se da de baja, no sale');
+    // dos pases del cron a la vez
+    x = await nueva(); await escribe(x.a, x.c, 'Uno'); await espera(300); await escribe(x.a, x.c, 'Dos'); await espera(600);
+    await pasan(x.c.u, 11); await Promise.all([funcion('particular-comparativa'), funcion('particular-comparativa')]);
+    ok(van(x).length === 2, 'dos pases a la vez: sale una vez', van(x).length);
+    ok((await como(x.c.u, 'rpc/whatsapp_aplazados_listos', { p_desde: new Date().toISOString() })).datos?.code === '42501', 'un usuario no puede llamar a la función de la base');
   }],
   ['duda y ajuste', async () => {
     const { t, c, a, r } = await caso();

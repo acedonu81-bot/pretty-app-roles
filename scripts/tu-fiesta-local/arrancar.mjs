@@ -30,7 +30,7 @@ await bd.initialise(); await bd.start(); await bd.createDatabase('xpeak');
 const URL_BD = `postgres://postgres:local@127.0.0.1:${P.bd}/xpeak`;
 const sql = new pg.Client(URL_BD); await sql.connect();
 await sql.query(fs.readFileSync(path.join(AQUI, 'base.sql'), 'utf8'));
-for (const m of ['20261230200000_tu_fiesta', '20261231170000_contestar_sin_entrar', '20261231200000_plan_solo_djs', '20261231210000_plan_segun_lo_que_piden']) await sql.query(fs.readFileSync(path.join(RAIZ, `supabase/migrations/${m}.sql`), 'utf8'));
+for (const m of ['20261230200000_tu_fiesta', '20261231170000_contestar_sin_entrar', '20261231200000_plan_solo_djs', '20261231210000_plan_segun_lo_que_piden', '20270102120000_whatsapp_por_profesional']) await sql.query(fs.readFileSync(path.join(RAIZ, `supabase/migrations/${m}.sql`), 'utf8'));
 
 const lib = fs.readdirSync(path.join(AQUI, 'node_modules/@embedded-postgres')).map(d => path.join(AQUI, 'node_modules/@embedded-postgres', d, 'native/lib'))[0];
 lanza(path.join(AQUI, 'postgrest'), [], { DYLD_LIBRARY_PATH: lib, PGRST_DB_URI: `postgres://authenticator:local@127.0.0.1:${P.bd}/xpeak`, PGRST_DB_SCHEMAS: 'public', PGRST_DB_ANON_ROLE: 'anon', PGRST_JWT_SECRET: SECRETO, PGRST_SERVER_PORT: String(P.rest), PGRST_SERVER_HOST: '127.0.0.1' }, 'rest');
