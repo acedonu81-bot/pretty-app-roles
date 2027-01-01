@@ -7,6 +7,7 @@
 // - Un único recordatorio 24 h después de la última comparativa (12 h si el
 //   evento es en menos de 7 días).
 // - Nada si el particular ya contestó a alguno o el evento ya pasó.
+// - Si sigue sin contestar: segundo recordatorio y cierre, en cierreSolicitud.ts.
 //
 // Reparto escalonado (4 dic 2026, ficha XDS 77,0), con su interruptor. Desde el
 // 18 dic 2026 (Daniel: "al que contesta antes hay que premiarle"): el PRIMERO
@@ -47,7 +48,7 @@ export function eventoPasado(fecha: string | null, ahora: number): boolean {
   return ms !== null && ms < ahora;
 }
 
-export function decidir(filas: FilaComparativa[], opts: { ahora: number; contesto: boolean; fecha: string | null; escalonado?: boolean }): Decision {
+export function decidir(filas: FilaComparativa[], opts: { ahora: number; contesto: boolean; fecha: string | null; escalonado?: boolean; recordarPrimero?: boolean }): Decision {
   const { ahora, contesto, fecha, escalonado } = opts;
   if (contesto) return { tipo: 'nada', motivo: 'ya contestó' };
   const evento = msEvento(fecha);
@@ -60,12 +61,15 @@ export function decidir(filas: FilaComparativa[], opts: { ahora: number; contest
   const ultima = enviadas.length ? Math.max(...enviadas) : null;
   const nuevos = disp.filter(f => !f.comparativa_at);
 
-  if (nuevos.length) {
+  // El primero ya le llegó solo: no es nuevo. Contarlo mandaba a las 24 h un «ya son 3» sin nadie nuevo (1 ene 2027).
+  const sinVer = ultima === null ? nuevos : nuevos.filter(f => !f.aviso_premium_at);
+  if (sinVer.length) {
     if (ultima === null && escalonado) {
       // El primero ya salió solo (aviso_premium_at); aquí van los demás.
       if (!disp.some(f => f.aviso_premium_at)) return { tipo: 'nada', motivo: 'el primero sale solo' };
       const resto = nuevos.filter(f => !f.aviso_premium_at);
-      if (!resto.length) return { tipo: 'nada', motivo: 'sin más disponibles' };
+      // Un solo precio: antes no se recordaba nunca (1 ene 2027).
+      if (!resto.length) return tocaRecordar(disp, avisado(disp), evento, ahora, !!opts.recordarPrimero) ?? { tipo: 'nada', motivo: 'sin más disponibles' };
       const primeroResto = Math.min(...resto.map(f => t(f.disponible_at)).filter(Number.isFinite));
       if (resto.length >= 2 || (Number.isFinite(primeroResto) && ahora - primeroResto >= ESPERA_ESCALONADO_MS)) {
         return { tipo: 'comparativa', actualizacion: false, ids: resto.map(f => f.id) };
@@ -81,17 +85,23 @@ export function decidir(filas: FilaComparativa[], opts: { ahora: number; contest
       return { tipo: 'nada', motivo: 'esperando a más disponibles' };
     }
     if (ahora - ultima >= 24 * HORA) {
-      return { tipo: 'comparativa', actualizacion: true, ids: nuevos.map(f => f.id) };
+      return { tipo: 'comparativa', actualizacion: true, ids: sinVer.map(f => f.id) };
     }
   }
 
-  if (ultima !== null && !disp.some(f => f.comparativa_recordatorio_at)) {
-    const pronto = evento !== null && evento - ahora < 7 * 24 * HORA;
-    if (ahora - ultima >= (pronto ? 12 : 24) * HORA) {
-      return { tipo: 'recordatorio', ids: disp.map(f => f.id) };
-    }
-  }
-  return { tipo: 'nada', motivo: 'no toca' };
+  return tocaRecordar(disp, ultima, evento, ahora, true) ?? { tipo: 'nada', motivo: 'no toca' };
+}
+
+function tocaRecordar(disp: FilaComparativa[], ultima: number | null, evento: number | null, ahora: number, activo: boolean): Decision | null {
+  if (!activo || ultima === null || disp.some(f => f.comparativa_recordatorio_at)) return null;
+  const pronto = evento !== null && evento - ahora < 7 * 24 * HORA;
+  return ahora - ultima >= (pronto ? 12 : 24) * HORA ? { tipo: 'recordatorio', ids: disp.map(f => f.id) } : null;
+}
+
+/** Cuándo le llegó al cliente el último precio, salga solo o en la comparativa. null si aún no le ha llegado ninguno. */
+export function avisado(filas: { comparativa_at: string | null; aviso_premium_at?: string | null }[]): number | null {
+  const ms = filas.flatMap(f => [t(f.comparativa_at), t(f.aviso_premium_at ?? null)]).filter(Number.isFinite);
+  return ms.length ? Math.max(...ms) : null;
 }
 
 /** "[Música: A, B] … evento de tipo Cumpleaños." → { estilos, tipo } */

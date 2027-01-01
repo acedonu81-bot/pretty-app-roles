@@ -2855,8 +2855,12 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     const nombres = tarjetas.map(c => String(c.nombre ?? '')).filter(Boolean);
     // 'premium' (4 dic 2026, ficha XDS 77,0): el precio del Premium en cuanto lo
     // da, en un correo solo para él; los demás llegan después en la comparativa.
+    // Segundo recordatorio (1 ene 2027): dice qué día se cierra la solicitud.
+    const cierra = modo === 'recordatorio' && d.cierra ? esc(d.cierra) : '';
     const subject = modo === 'premium'
       ? `${esc(d.name)}, ${esc(nombres[0] ?? 'un profesional')} ya te ha dado precio para ${que}`
+      : cierra
+      ? `${esc(d.name)}, ¿sigues buscando para ${que}?`
       : modo === 'recordatorio'
       ? `${esc(nombres.slice(0, 2).join(' y '))}${n > 2 ? ' y más' : ''} ${n === 1 ? 'sigue' : 'siguen'} esperando tu respuesta`
       : modo === 'actualizacion'
@@ -2922,6 +2926,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       html: base(`
         <h2 style="font-size:21px;font-weight:900;margin:0 0 10px;color:#0a0908">${titulo}</h2>
         <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">${intro}</p>
+        ${cierra ? `<p style="background:#FBF3DD;border-radius:10px;padding:12px 14px;margin:0 0 20px;color:#1F2937;font-size:14px;line-height:1.6">Si no contestas antes del <strong>${cierra}</strong>, cerramos la solicitud y ${n === 1 ? 'le decimos que no guarde' : 'les decimos que no guarden'} la fecha.</p>` : ''}
         ${fiesta ? `<div style="margin:0 0 20px">${btn(n === 1 ? 'Ver su propuesta' : 'Ver las propuestas y elegir', fiesta)}</div>` : ''}
         ${tarjetas.map(tarjeta).join('')}
         ${pendientes && modo !== 'recordatorio' && modo !== 'premium' ? `<p style="color:#6B7280;font-size:13px;line-height:1.6;margin:4px 0 0">${pendientes === 1 ? 'Otro profesional aún no ha contestado' : `Otros ${pendientes} profesionales aún no han contestado`}. Si dicen que sí, te los mandamos en un solo correo.</p>` : ''}
@@ -2946,6 +2951,25 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       ${btn(Number(d.otros) > 0 ? 'Ver a los demás' : 'Ver mi fiesta', enlaceDeFiesta(d.fiesta_url) ?? 'https://xpeak.es/auth?acceso=1')}`,
       'Puedes esperar o elegir a otro'),
   }),
+
+  // El cliente no contestó a los precios en el plazo (1 ene 2027): al profesional que dijo que sí.
+  solicitud_cerrada: (d) => {
+    const fecha = /^\d{4}-\d{2}-\d{2}$/.test(String(d.fecha ?? ''))
+      ? new Date(`${d.fecha}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' }) : '';
+    return {
+      subject: `${esc(d.cliente)} no ha contestado: solicitud cerrada`,
+      to: d.email,
+      replyTo: 'info@xpeak.es',
+      html: base(`
+      <h2 style="font-size:21px;font-weight:900;margin:0 0 10px;color:#0a0908">Solicitud cerrada</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 14px">
+        Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, le mandamos tu precio a <strong style="color:#0a0908">${esc(d.cliente)}</strong> y se lo recordamos, pero no ha contestado. La cerramos${fecha ? ` para que no tengas que guardar el ${esc(fecha)}` : ''}.
+      </p>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">Si más adelante te elige, te avisamos y decides tú. No tienes que hacer nada.</p>
+      ${btn('Ver mis solicitudes', 'https://xpeak.es/dashboard?view=flashbooking&tab=solicitudes')}`,
+        fecha ? `Ya no hace falta que guardes el ${fecha}` : 'Ya no hace falta que guardes la fecha'),
+    };
+  },
 
   // Al profesional que dijo que puede a un particular sin poner precio (antes
   // del 30 nov 2026 era opcional): que lo añada para salir con precio en la
@@ -3669,7 +3693,7 @@ async function atender(req: Request): Promise<Response> {
       }
 
       // La comparativa solo va a cuentas creadas por el formulario del particular.
-      if ((type === 'precio_pendiente' || type === 'fiesta_sin_confirmar') && !(isInternal || isService)) {
+      if ((type === 'precio_pendiente' || type === 'fiesta_sin_confirmar' || type === 'solicitud_cerrada') && !(isInternal || isService)) {
         return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403, headers: corsHeaders });
       }
       if (type === 'particular_comparativa' && (!(isInternal || isService) || userData?.user?.user_metadata?.particular !== 'true')) {

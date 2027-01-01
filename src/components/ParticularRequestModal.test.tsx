@@ -75,6 +75,30 @@ describe('Paso 2 corto', () => {
   });
 });
 
+// 1 ene 2027: el número solo se usa si marca la casilla.
+describe('Casilla del WhatsApp', () => {
+  it('sale al escribir el número, sin marcar, y sin ella no se envía', async () => {
+    const { supabase } = await import('@/integrations/supabase/client');
+    const invoke = supabase.functions.invoke as unknown as ReturnType<typeof vi.fn>;
+    invoke.mockReset(); invoke.mockResolvedValue({ data: { ok: true, verificar: true }, error: null });
+    render(<ParticularRequestModal onClose={() => {}} inicial={{ service: 'DJ', location: 'Madrid', eventType: 'Cumpleaños', date: '2099-01-10' }} />);
+    fireEvent.change(screen.getByPlaceholderText('Nombre'), { target: { value: 'Carmen' } });
+    fireEvent.change(screen.getByPlaceholderText('tu@email.com'), { target: { value: 'carmen@prueba.invalid' } });
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    fireEvent.change(screen.getByPlaceholderText('600 000 000'), { target: { value: '600 123 456' } });
+    const casilla = screen.getByRole('checkbox', { name: /Quiero recibir por WhatsApp.*ningún DJ sin tu permiso/ }) as HTMLInputElement;
+    expect(casilla.checked).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: /Enviar/ }));
+    expect(invoke).not.toHaveBeenCalled();
+    expect(screen.getByText('Marca la casilla del WhatsApp o deja el número en blanco.')).toBeTruthy();
+    expect(document.activeElement).toBe(casilla);
+    fireEvent.click(casilla);
+    fireEvent.click(screen.getByRole('button', { name: /Enviar/ }));
+    await screen.findByText(/Último paso/);
+    expect(invoke.mock.calls[0][1].body).toMatchObject({ acepta_whatsapp: true, canal: 'whatsapp', phone: '600 123 456' });
+  });
+});
+
 describe('Medición', () => {
   it('registra apertura, campo tocado (una vez, sin su valor) y cierre', () => {
     logEvent.mockClear();

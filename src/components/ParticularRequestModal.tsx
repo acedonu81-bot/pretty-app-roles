@@ -84,7 +84,7 @@ const BUDGETS = ['Menos de 300 €', '300 a 600 €', '600 a 1.000 €', 'Más d
 // "Falta…" corto para la barra fija del botón: con 9 datos obligatorios la frase
 // entera ocupaba media pantalla. Y si no falta ningún dato pero el email o el
 // teléfono no valen, lo dice (antes el botón seguía gris sin explicar por qué).
-export function avisoPendiente(faltan: string[], ok: { email: boolean; ciudad: boolean; telefono: boolean }): string {
+export function avisoPendiente(faltan: string[], ok: { email: boolean; ciudad: boolean; telefono: boolean; casilla?: boolean }): string {
   if (faltan.length > 2) {
     const resto = faltan.length - 2;
     return `Falta ${faltan.slice(0, 2).join(', ')} y ${resto} ${resto === 1 ? 'dato' : 'datos'} más.`;
@@ -93,6 +93,7 @@ export function avisoPendiente(faltan: string[], ok: { email: boolean; ciudad: b
   if (!ok.email) return 'Revisa tu email: falta algo (por ejemplo, @gmail.com).';
   if (!ok.ciudad) return 'Escribe la ciudad del evento.';
   if (!ok.telefono) return 'Revisa el WhatsApp (9 cifras) o déjalo en blanco.';
+  if (ok.casilla === false) return 'Marca la casilla del WhatsApp o deja el número en blanco.';
   return '';
 }
 
@@ -132,6 +133,8 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
   });
   // Estilos de música que pide (obligatorio para el DJ: se reparte por estilo y ciudad).
   const [musica, setMusica] = useState<string[]>([]);
+  // Casilla del WhatsApp (1 ene 2027): nunca viene marcada.
+  const [aceptaWa, setAceptaWa] = useState(false);
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
   const [enviadas, setEnviadas] = useState<number | null>(null);
   // La función pide confirmar el email antes de repartir (18 oct 2026).
@@ -192,6 +195,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
   const ciudadOk = /\p{L}{3}/u.test(form.location.trim());
   // El WhatsApp es opcional (9 dic 2026): vacío vale; si lo escribe, tiene que ser válido.
   const phoneOk = form.phone.trim() === '' || normalizarTelefono(form.phone) !== null;
+  const casillaOk = form.phone.trim() === '' || aceptaWa;
   // Sin todos los datos no se manda nada a nadie (20 oct 2026): oficio, tipo de evento, fecha
   // futura, ciudad, nombre real y email válido.
   const faltan = [
@@ -200,7 +204,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
   ];
   const organiza = form.service === SERVICIO_ORGANIZA;
   if (organiza && ciudadOk && !/madrid/i.test(form.location)) faltan.push('que el evento sea en Madrid (de momento)');
-  const listo = faltan.length === 0 && ciudadOk && emailOk && phoneOk;
+  const listo = faltan.length === 0 && ciudadOk && emailOk && phoneOk && casillaOk;
   // Paso 1 corto (7 dic 2026): oficio, fecha, tipo y ciudad. Música, personas y horario
   // siguen siendo obligatorios, pero se piden en el 2.
   const DEL_PASO_2 = ['tu nombre', 'un email o teléfono válido'];
@@ -216,7 +220,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
     const pendiente: [boolean, string][] = [
       [!form.service, 'service'], [!form.date || faltan.includes('la fecha del evento'), 'date'],
       [!ciudadOk, 'location'], [faltan.includes('el tipo de evento'), 'eventType'],
-      [faltan.includes('tu nombre'), 'name'], [!emailOk, 'email'], [!phoneOk, 'phone'],
+      [faltan.includes('tu nombre'), 'name'], [!emailOk, 'email'], [!phoneOk, 'phone'], [!casillaOk, 'acepta_whatsapp'],
     ];
     for (const [falta, campo] of pendiente) {
       const el = falta ? formEl.querySelector<HTMLElement>(`[data-campo="${campo}"]`) : null;
@@ -244,7 +248,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
 
     const tipo = form.eventType;
     const { data: res, error: fnError } = await supabase.functions.invoke('particular-solicitud', {
-      body: { ...form, canal: form.phone.trim() ? 'whatsapp' : 'email', eventType: tipo, musica: musica.join('|'), profesional_id: profesional?.userId, origen: origenAds() },
+      body: { ...form, canal: form.phone.trim() ? 'whatsapp' : 'email', acepta_whatsapp: aceptaWa, eventType: tipo, musica: musica.join('|'), profesional_id: profesional?.userId, origen: origenAds() },
     });
 
     if (fnError || !res?.ok) {
@@ -355,6 +359,14 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 <input id={idDe('phone')} type="tel" data-campo="phone" value={form.phone} onChange={e => set('phone', e.target.value)}
                   placeholder="600 000 000" autoComplete="tel" inputMode="tel" className={inputCls} />
                 {!phoneOk && <p className="text-[0.75rem] mt-1" style={{ color: '#B45309' }}>Escribe un número válido, por ejemplo 600 000 000, o déjalo en blanco.</p>}
+                {form.phone.trim() !== '' && (
+                  <label className="flex items-start gap-2.5 mt-2 py-1 cursor-pointer text-xs leading-snug" style={{ color: '#374151' }}>
+                    <input type="checkbox" data-campo="acepta_whatsapp" checked={aceptaWa}
+                      onChange={e => { medirUna('campo=acepta_whatsapp'); setTocado(true); setAceptaWa(e.target.checked); }}
+                      className="mt-0.5 w-5 h-5 flex-shrink-0 accent-[#B8941E]" />
+                    <span>Quiero recibir por WhatsApp los avisos de XPEAK sobre mi evento. Tu número no se compartirá con {form.service === 'DJ' ? 'ningún DJ' : 'ningún profesional'} sin tu permiso.</span>
+                  </label>
+                )}
               </div>
   );
 
@@ -405,7 +417,7 @@ export default function ParticularRequestModal({ onClose, onEnviado, inicial, en
                 <p className="text-xs mb-2 text-center font-bold" style={{ color: '#B45309' }}>
                   {paso === 1
                     ? avisoPendiente(faltan1, { email: true, ciudad: ciudadOk, telefono: true })
-                    : avisoPendiente(faltan2, { email: emailOk, ciudad: ciudadOk, telefono: phoneOk })}
+                    : avisoPendiente(faltan2, { email: emailOk, ciudad: ciudadOk, telefono: phoneOk, casilla: casillaOk })}
                 </p>
               )}
               <button type="submit" disabled={status === 'sending'}
