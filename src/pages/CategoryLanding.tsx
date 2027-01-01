@@ -7,7 +7,7 @@ import CtaProfesional from '@/components/CtaProfesional';
 import { ciudadesConOferta } from '@/lib/ciudadesConOferta';
 import DjNacionalBloques, { useDjsNacional } from '@/components/DjNacionalBloques';
 import { usePrecioReal, esPreguntaPrecio } from '@/lib/precioReal';
-import { REFERENCIA, referenciaDe, respuestaPrecioOficio, valorPrecioOficio } from '@/data/precioOficio';
+import { referenciaDe, respuestaPrecioOficio, valorPrecioOficio } from '@/data/precioOficio';
 import { ROLE_MAP } from '@/lib/rolesPorCategoria';
 import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
 
@@ -304,7 +304,7 @@ export const CATEGORY_DATA: Record<string, {
     ],
     roles: ['Hamburguesas gourmet', 'Tacos y cocina mexicana', 'Pizza al horno', 'Barbacoa y brasa', 'Cocina argentina', 'Cocina asiática', 'Vegano y vegetariano', 'Café y coffee truck', 'Postres, crepes y helados', 'Barra móvil y cócteles'],
     faqs: [
-      { q: '¿Cuánto cuesta alquilar un food truck para un evento?', a: REFERENCIA['food-truck'].texto },
+      { q: '¿Cuánto cuesta alquilar un food truck para un evento?', a: 'El final depende del menú, los invitados, las horas y el desplazamiento.' },
       { q: '¿El food truck cobra por hora o por evento?', a: 'Casi siempre por evento: un precio cerrado que incluye el vehículo, el personal de cocina y el menú pactado para un número de comensales y unas horas de servicio. El desplazamiento suele ir aparte si el evento está lejos de su base. En XPEAK cada food truck publica su precio desde por evento.' },
       { q: '¿Qué necesita un food truck para montar en mi evento?', a: 'Acceso para el vehículo, una zona llana de unos 4x3 metros y, según el camión, una toma de corriente o espacio para su generador. Si el evento es en una finca o un recinto privado, confirma con el espacio que permite vehículos de cocina. En la ficha de cada food truck verás sus requisitos.' },
       { q: '¿Food truck o catering tradicional?', a: 'Para eventos informales o de menos de 100 personas el food truck suele salir más económico y crea ambiente. Para un banquete sentado con varios platos y servicio en mesa, encaja mejor un catering. En bodas grandes es habitual combinar los dos: catering para la cena y food truck para el recena.' },

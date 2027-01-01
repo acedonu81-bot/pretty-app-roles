@@ -84,3 +84,9 @@ it('ninguna página pública cita a Bodas.net', () => {
   ['src/pages/BlogFoodTruckPrecio.tsx', 'src/pages/BlogFotografoBoda.tsx', 'src/pages/CategoryLanding.tsx', 'src/components/blog-foodtruck/Piezas.tsx']
     .forEach(f => expect(leer(f), f).not.toMatch(/bodas\.net/i));
 });
+
+it('CATEGORY_DATA no usa constantes: prerender-meta.mjs lo lee como texto y sin ellas no se construye la web', () => {
+  const src = leer('src/pages/CategoryLanding.tsx'), i = src.indexOf('export const CATEGORY_DATA');
+  const literal = src.slice(src.indexOf('{', src.indexOf('=', i)), src.indexOf('\n};', i) + 2);
+  expect(() => new Function(`return (${literal})`)()).not.toThrow();
+});
