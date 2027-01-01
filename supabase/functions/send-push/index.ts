@@ -17,6 +17,9 @@ interface PushPayload {
   body: string;
   url?: string;
   tag?: string;
+  // Solo para el WhatsApp: quién escribe y qué mensaje es.
+  de?: string;
+  mensaje_id?: string;
 }
 
 // --- APNs (iOS nativo) -------------------------------------------------
@@ -195,7 +198,7 @@ serve(async (req) => {
   }
 
   try {
-    const { user_id, title, body, url, tag } = (await req.json()) as PushPayload;
+    const { user_id, title, body, url, tag, de, mensaje_id } = (await req.json()) as PushPayload;
     if (!user_id || !title || !body) {
       return new Response(JSON.stringify({ error: 'Missing user_id, title or body' }), { status: 400, headers: corsHeaders });
     }
@@ -207,7 +210,7 @@ serve(async (req) => {
 
     // WhatsApp (solo Premium con opt-in). Va antes del return de "sin push":
     // un Premium puede querer WhatsApp sin tener push activado. Nunca lanza.
-    await enviarWhatsApp(adminClient, { user_id, title, body, url, tag });
+    await enviarWhatsApp(adminClient, { user_id, title, body, url, tag, de, mensaje_id });
 
     const { data: subs, error: subsError } = await adminClient
       .from('push_subscriptions')

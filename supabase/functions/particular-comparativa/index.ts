@@ -6,7 +6,7 @@ import { decidir, eventoPasado, generosQueEncajan, leerDescripcion, type FilaCom
 import { enlaceFiesta, sinApartados, textoOferta } from '../_shared/tuFiesta.ts';
 import { vigilarElegidos } from '../_shared/tuFiestaAvisos.ts';
 import { esPremium } from '../_shared/repartoCercania.ts';
-import { enviarWhatsAppCliente, normalizarTelefono, resumenOfertas, tocaAvisarCliente } from '../_shared/whatsapp.ts';
+import { enviarWhatsAppCliente, normalizarTelefono, resumenOfertas, soltarAplazados, tocaAvisarCliente } from '../_shared/whatsapp.ts';
 
 // Solo solicitudes desde que existe el aviso: nada de WhatsApp a clientes antiguos.
 const WHATSAPP_CLIENTE_DESDE = '2026-12-13T00:00:00Z';
@@ -77,7 +77,8 @@ serve(async (req) => {
     }
   }
   const elegidos = await vigilarElegidos(admin, url, key);
-  return json({ ok: true, resultado, elegidos });
+  const aplazados = await soltarAplazados(admin);
+  return json({ ok: true, resultado, elegidos, aplazados });
 });
 
 // deno-lint-ignore no-explicit-any
