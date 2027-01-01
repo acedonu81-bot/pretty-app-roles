@@ -1,3 +1,4 @@
+import { relExterno } from '@/lib/relExterno';
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Music, Search } from 'lucide-react';
@@ -242,7 +243,7 @@ export default function BlogGrupoMusicalBoda() {
                 {DUOS.map(d => (
                   <div key={d.quien} className="py-3 flex justify-between gap-4 items-center" style={{ borderBottom: '1px solid #E7E2D6' }}>
                     <div>
-                      <a href={d.href} target="_blank" rel="noopener" className="font-black underline">{d.quien}</a>
+                      <a href={d.href} target="_blank" rel={relExterno(d.href)} className="font-black underline">{d.quien}</a>
                       <span className="block text-xs" style={{ color: '#4b5563' }}>{d.que}</span>
                     </div>
                     <strong className="whitespace-nowrap" style={{ color: '#C2410C' }}>{d.precio}</strong>

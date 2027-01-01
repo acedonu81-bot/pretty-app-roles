@@ -1,3 +1,4 @@
+import { relExterno } from '@/lib/relExterno';
 import { useState, type ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
 import type { LucideIcon } from 'lucide-react';
@@ -42,7 +43,7 @@ const LICENCIAS: Record<string, string> = {
   CC0: 'https://creativecommons.org/publicdomain/zero/1.0/', 'Arte Libre': 'https://artlibre.org/licence/lal/es/',
 };
 export const A = ({ href, children }: { href: string; children: ReactNode }) => (
-  <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="font-bold underline underline-offset-4">{children}</a>
+  <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: relExterno(href) } : {})} className="font-bold underline underline-offset-4">{children}</a>
 );
 export const Firma = ({ c }: { c: Credito }) => (
   <>Foto: <A href={c.url}>{c.autor}</A>{LICENCIAS[c.licencia] ? <>, <A href={LICENCIAS[c.licencia]}>{c.licencia}</A></> : `, ${c.licencia}`}.</>
