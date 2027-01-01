@@ -21,6 +21,12 @@ describe('/api/geo: visitas desde servidores', () => {
     ['principio de la tabla', '0.0.0.0'], ['final de la tabla', '255.255.255.255'],
   ])('%s cuenta como persona', (_n, ip) => expect(pedir(ip).servidor).toBe(false));
 
+  it('desde España cuenta siempre, aunque salga por una red de servidores', () => {
+    expect(pedir('89.60.38.243', 'ES').servidor).toBe(false);
+    expect(pedir('162.120.232.170', 'ES').servidor).toBe(false);
+    expect(pedir('47.245.82.213', 'ES').servidor).toBe(false);
+  });
+
   it('no cambia la comunidad ni devuelve la IP', () => {
     const r = pedir('80.58.61.250');
     expect(r.region).toBe('Madrid');

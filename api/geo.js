@@ -75,6 +75,10 @@ export default function handler(req, res) {
     visitante = createHash('sha256').update(`${sal}|${dia}|${ip}|${ua}`).digest('hex').slice(0, 16);
   }
 
+  // Desde España cuenta siempre: hay gente que sale por la VPN de Google o por redes de
+  // Amazon (un Android y un iPhone que venía de Instagram, el 28 dic 2026).
+  const servidor = pais !== 'ES' && esIpDeServidor(ip);
+
   res.setHeader('Cache-Control', 'no-store');
-  res.status(200).json({ region, visitante, servidor: esIpDeServidor(ip) });
+  res.status(200).json({ region, visitante, servidor });
 }
