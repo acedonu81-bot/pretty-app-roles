@@ -61,7 +61,7 @@ export const djEnZonaDePago = (rol: string, ciudad: string): boolean =>
 /**
  * ¿El plan se paga al darse de alta? No desde el 1 ene 2027 (Daniel): se pide al contestar la
  * primera solicitud, que tarda 43 días de mediana, más que el mes de prueba. Para volver a
- * cobrar en la entrada: true aquí y deshacer la migración 20270102120000.
+ * cobrar en la entrada: true aquí y deshacer la migración 20270102123000.
  */
 export const PLAN_AL_ENTRAR: boolean = false;
 export const altaEntraPagando = (rol: string, ciudad: string): boolean => PLAN_AL_ENTRAR && djEnZonaDePago(rol, ciudad);
