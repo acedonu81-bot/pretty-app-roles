@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { CreditCard } from 'lucide-react';
 import { isNative } from '@/lib/capacitor';
 import { cobrosActivos } from '@/lib/pagos';
@@ -19,6 +20,26 @@ const PRECIO = subscriptionPlans.find(p => p.id === 'starter')!.monthlyPrice
 const SIN_PLAN = ['staff', 'azafata', 'peluqueria', 'empresario'];
 const puedeSerDj = (rol: string) => !SIN_PLAN.includes(rol);
 
+// El dibujo del desayuno lleva el precio: en las apps no sale. Se carga aparte y con el alto ya
+// reservado, para que el formulario no dé un salto. En móvil va con el aviso de la ciudad; en
+// ordenador, en la columna de la izquierda.
+const DesayunoPlan = lazy(() => import('@/components/DesayunoPlan'));
+const Desayuno = ({ sitio }: { sitio: 'ciudad' | 'lateral' }) => (
+  <div style={{ aspectRatio: '308 / 300' }}>
+    <Suspense fallback={null}><DesayunoPlan sitio={sitio} /></Suspense>
+  </div>
+);
+
+export const DesayunoLateral = ({ rol }: { rol: string }) => {
+  if (isNative || !puedeSerDj(rol) || !cobrosActivos()) return null;
+  return (
+    <div className="mt-8">
+      <p className="text-xs font-bold mb-2" style={{ color: 'rgba(0,0,0,0.6)' }}>Si eres DJ o disco móvil en Madrid, Barcelona o Andalucía</p>
+      <Desayuno sitio="lateral" />
+    </div>
+  );
+};
+
 export const LineaAlta = ({ rol }: { rol: string }) => {
   if (rol === 'empresario') return <>Solo 30 segundos · Sin tarjeta de crédito</>;
   if (!puedeSerDj(rol) || !cobrosActivos()) return <>Solo 30 segundos</>;
@@ -34,6 +55,8 @@ export const AvisoPlanCiudad = ({ rol, ciudad }: { rol: string; ciudad: string }
   const zona = zonaDePago(ciudad);
   if (!zona || !puedeSerDj(rol) || !cobrosActivos()) return null;
   return (
+    <>
+    {!isNative && <div className="mb-3 md:hidden"><Desayuno sitio="ciudad" /></div>}
     <div role="status" className="flex items-start gap-2.5 rounded-xl px-3.5 py-3 text-sm leading-snug"
       style={{ background: '#F1FAF5', border: '1px solid rgba(5,150,105,0.35)', color: '#1f2937' }}>
       <CreditCard size={17} aria-hidden="true" className="mt-0.5 shrink-0" style={{ color: '#047857' }} />
@@ -45,5 +68,6 @@ export const AvisoPlanCiudad = ({ rol, ciudad }: { rol: string; ciudad: string }
         <p className="mt-1" style={{ color: '#4b5563' }}>Los demás oficios entran sin plan.</p>
       </div>
     </div>
+    </>
   );
 };

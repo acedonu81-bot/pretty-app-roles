@@ -25,7 +25,7 @@ import { isInAppBrowser as detectInAppBrowser, openInExternalBrowser } from '@/l
 import { useMedirPermanencia } from '@/hooks/useMedirPermanencia';
 import PortadaDjs from '@/components/PortadaDjs';
 import CiudadBuscador from '@/components/CiudadBuscador';
-import { AvisoPlanCiudad, LineaAlta } from '@/components/AvisoPlanAlta';
+import { AvisoPlanCiudad, DesayunoLateral, LineaAlta } from '@/components/AvisoPlanAlta';
 
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 import { REGISTRO_PENDIENTE_META } from '@/components/CookieBanner';
@@ -1023,6 +1023,7 @@ const Auth = () => {
                     <span className="text-sm font-medium" style={{ color: '#222' }}>Contratos digitales incluidos</span>
                   </div>
                 </div>
+                {!isLogin && <DesayunoLateral rol={roleParam} />}
               </div>
 
               {/* Social proof bottom */}

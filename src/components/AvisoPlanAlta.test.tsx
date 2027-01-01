@@ -5,7 +5,7 @@ const entorno = vi.hoisted(() => ({ nativo: false, cobros: true }));
 vi.mock('@/lib/capacitor', () => ({ get isNative() { return entorno.nativo; } }));
 vi.mock('@/lib/pagos', () => ({ cobrosActivos: () => entorno.cobros }));
 
-import { LineaAlta, AvisoPlanCiudad } from './AvisoPlanAlta';
+import { LineaAlta, AvisoPlanCiudad, DesayunoLateral } from './AvisoPlanAlta';
 
 describe('Registro: el plan se cuenta antes de crear la cuenta', () => {
   beforeEach(() => { entorno.nativo = false; entorno.cobros = true; });
@@ -40,5 +40,17 @@ describe('Registro: el plan se cuenta antes de crear la cuenta', () => {
     const { container } = render(<><LineaAlta rol="dj" /><AvisoPlanCiudad rol="dj" ciudad="Madrid" /></>);
     expect(container.textContent).toMatch(/plan/);
     expect(container.textContent).not.toMatch(/€|prueba/);
+  });
+
+  it('el dibujo del desayuno sale con el precio del plan en las zonas de pago', async () => {
+    render(<AvisoPlanCiudad rol="profesional" ciudad="Madrid" />);
+    expect(await screen.findByRole('button', { name: /desayuno cuesta 6,99\s€.*XPEAK cuesta 6,99\s€/ })).toBeInTheDocument();
+  });
+
+  it('el dibujo no sale en las apps, ni a otros oficios, ni sin cobros', () => {
+    const vacio = (rol: string) => expect(render(<DesayunoLateral rol={rol} />).container.innerHTML).toBe('');
+    vacio('staff'); vacio('empresario');
+    entorno.cobros = false; vacio('dj');
+    entorno.cobros = true; entorno.nativo = true; vacio('dj');
   });
 });
