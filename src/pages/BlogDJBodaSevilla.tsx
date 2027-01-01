@@ -1,135 +1,76 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import NoLaCortes from '@/components/blog-guia/NoLaCortes';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Sevilla: precio y cómo contratar en 2027', description: 'Cuánto cuesta un DJ para una boda en Sevilla. Precios reales, zonas de celebración y cómo contratar el mejor DJ en Andalucía.', datePublished: '2026-06-02', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-sevilla' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('sevilla') } },
-  { '@type': 'Question', name: '¿Cuándo es la temporada alta de bodas en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'En Sevilla la temporada alta es primavera tardía y otoño: octubre, noviembre, marzo y abril. El verano sevillano (julio-agosto) es muy caluroso y muchas parejas lo evitan. Septiembre tiene mucha demanda. Para bodas en octubre o noviembre, reserva con 10-12 meses de antelación.' } },
-  { '@type': 'Question', name: '¿Qué zonas son más populares para bodas en Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más populares son: fincas de la campiña sevillana (Carmona, Écija, Utrera), cortijos con jardín en la Sierra Norte (Cazalla, Constantina), haciendas en el Aljarafe (Castilleja, Bollullos) y palacios y hoteles en el centro de Sevilla. Las haciendas son el formato más tradicional y demandado.' } },
-  { '@type': 'Question', name: '¿El DJ cobra desplazamiento en fincas fuera de Sevilla?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del DJ y de la distancia: unos lo incluyen y otros lo cobran aparte. Di la dirección de la finca al pedir precio y pregunta si el desplazamiento va incluido.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Sevilla', item: 'https://xpeak.es/blog/dj-bodas-sevilla' }] };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=5783&k=and';
 
-const ZONAS = [
-  { zona: 'Campiña sevillana', fincas: 'Carmona, Écija, Utrera, Marchena', nota: 'Haciendas tradicionales' },
-  { zona: 'Aljarafe', fincas: 'Castilleja, Bollullos, Albaida', nota: 'Cerca de Sevilla, muy demandado' },
-  { zona: 'Sierra Norte', fincas: 'Cazalla, Constantina, Guadalcanal', nota: 'Cortijos en entorno natural' },
-  { zona: 'Sevilla capital', fincas: 'Palacios, hoteles 5*, patios', nota: 'Las más exclusivas' },
-];
-
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Sevilla', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Sevilla. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Sevilla' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-sevilla' };
+const path = '/blog/dj-bodas-sevilla';
+const C = '#9A3412';
 
 export default function BlogDJBodaSevilla() {
   return (
-    <>
-      <Helmet>
-        <title>DJ para bodas en Sevilla: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una boda en Sevilla. Precios reales, zonas (haciendas, campiña, Aljarafe) y cómo contratar el mejor DJ en Andalucía." />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-bodas-sevilla" />
-        <meta property="og:title" content="DJ para bodas en Sevilla: precio 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precios reales de DJs de boda en Sevilla. Haciendas, campiña y cómo elegir el perfil correcto." />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-bodas-sevilla" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('sevilla')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Sevilla · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Sevilla: precio y cómo contratar en 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Sevilla es la capital de la boda andaluza. Haciendas, cortijos y patios coloniales concentran algunos de los eventos más espectaculares de España. Te contamos cuánto cuesta y cómo elegir bien.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cuesta un DJ para una boda en Sevilla?"
-              answer={respuestaPrecioBoda('sevilla')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Sevilla (2027)</h2>
-              <PreciosBodaCiudad ciudad="sevilla" />
-            </section>
-            <FotoGrande foto={foto('dj-1', 'Las manos de un DJ sobre la mesa de mezclas')} />
-            <section>
-              <h2 className="text-lg font-black mb-4">Zonas de boda en Sevilla</h2>
-              <div className="space-y-3">
-                {ZONAS.map((z, i) => (
-                  <div key={z.zona} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <div className="flex items-start justify-between mb-1">
-                      <p className="text-xs font-bold">{z.zona}</p>
-                      <span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00' }}>{z.nota}</span>
-                    </div>
-                    <p className="text-xs" style={{ color: '#3d3d4e' }}>{z.fincas}</p>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>Las haciendas de la campiña suelen cerrar a la 1:00-2:00. Confirma el horario con el venue antes de contratar el DJ.</p>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-3">Qué diferencia a un DJ de bodas en Sevilla</h2>
-              <p className="text-base leading-relaxed mb-3" style={{ color: '#222' }}>Las bodas sevillanas tienen una estructura muy marcada: ceremonia (muchas veces religiosa en iglesia histórica), cóctel en el jardín de la hacienda y cena con pista de baile hasta la madrugada. El DJ entra en el cóctel y lleva la noche hasta el cierre. La música en Sevilla mezcla copla, flamenco pop, comercial español y música latina en proporciones que varían mucho según el perfil de los novios.</p>
-              <p className="text-base leading-relaxed" style={{ color: '#222' }}>El calor es un factor crítico: muchas haciendas no tienen climatización en la pista exterior, por lo que el DJ debe saber gestionar el ritmo de la noche según la temperatura. Los meses de otoño (octubre-noviembre) son los más cómodos y los más demandados.</p>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/dj-bodas-madrid', cat: 'SEO Local', title: 'DJ para bodas en Madrid: precio 2027' },
-                  { href: '/blog/dj-bodas-malaga', cat: 'SEO Local', title: 'DJ para bodas en Málaga: precio 2027' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Sevilla?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs especializados en bodas en Sevilla, haciendas y toda Andalucía. Perfiles verificados, portfolios reales y contrato digital opcional.</p>
-              <a href="/contratar-dj/sevilla" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en Sevilla →</a>
-            </div>
-          </div>
-
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-sevilla' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Sevilla: precio 2027 y cuándo van las sevillanas" h1="DJ para bodas en Sevilla: cuánto cuesta y cuándo van las sevillanas"
+      metaDesc="Cuánto cuesta un DJ para una boda en Sevilla en 2027, cuándo poner las sevillanas sin vaciar la pista y a qué hora se puede bailar en una hacienda."
+      entradilla="Un DJ de fuera pone sevillanas. Uno que sabe, las deja acabar. Prueba tú."
+      publicada="2026-06-02" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Sevilla' }]}
+      foto={fotoCiudad('sevilla')!} color={C}
+      pieza={<NoLaCortes articulo={path} />}
+      indice={[{ id: 'pieza', label: 'No la cortes' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'sevillanas', label: 'Cuándo van las sevillanas' }, { id: 'calor', label: 'La hora del baile' }, { id: 'sitio', label: 'Hacienda, centro o Aljarafe' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Qué sevillanas pondría', como: 'Si te nombra tres sin pensar, va bien. Si te dice «las típicas», pídele una lista.' },
+            { que: 'Qué hace cuando se vacía la pista', como: 'La respuesta buena es una canción, no una explicación.' },
+            { que: 'Si trae sonido para el cóctel', como: 'En una hacienda el patio y el salón están lejos. Hace falta un segundo equipo, aunque sea pequeño.' },
+            { que: 'Cómo se turna con el coro o el grupo', como: 'Si contratáis flamenco en directo, que hablen entre ellos antes. Lo peor es un hueco de diez minutos cambiando cables.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Escuchas cómo pinchan, ves su precio y eliges." boton="Ver DJs en Sevilla" href="/contratar-dj/sevilla" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#1E3A8A', indice: [{ id: 'cambio', label: 'De las palmas al bombo' }], contenido: <>
+          <H2 id="cambio">De las palmas al bombo</H2>
+          <P>Las sevillanas van en tres y casi todo lo demás en cuatro, así que no se pueden mezclar por el ritmo. No lo intentes: usa el remate. Corte seco, medio segundo de silencio y entra el siguiente con un principio que se reconozca.</P>
+          <P>Lleva tandas de cuatro preparadas, de la primera a la cuarta. Quien baila las espera en ese orden.</P>
+          <Invitacion color="#1E3A8A" titulo="Que te escriban las parejas de Sevilla" texto="Tu tarifa, tus sesiones y hasta dónde vas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Sevilla?', a: respuestaPrecioBoda('sevilla') },
+        { q: '¿Cuándo se ponen las sevillanas en una boda?', a: 'Al principio del baile o al final del cóctel, cuando los mayores siguen en pie. Una tanda de cuatro basta. Si la pista pide más, se pone otra más tarde.' },
+        { q: '¿A qué hora empieza el baile en verano?', a: 'Con una máxima media de 36 grados en julio, no antes de las doce de la noche. Ceremonia hacia las ocho y media, cóctel con la última luz y cena larga.' },
+        { q: '¿Conviene contratar flamenco en directo además del DJ?', a: 'Queda muy bien en el cóctel, con media hora o tres cuartos. Para el baile, DJ. Que el grupo te diga si trae su sonido o usa el del DJ.' },
+        { q: '¿Qué fechas se llenan antes?', a: 'Mayo, septiembre y octubre, que son las que mejor tiempo tienen. Evita los días de Feria y de Semana Santa: ni hotel, ni taxi, ni músicos.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/10-errores-contratar-dj-boda">los diez errores al contratar DJ</A> o mira <A href="/blog/dj-bodas-cordoba">las bodas en Córdoba</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Sevilla</H2>
+      <PreciosBodaCiudad ciudad="sevilla" grande>
+        <P>Son tarifas de DJs andaluces, no solo de Sevilla. <S>Lo que más mueve la cuenta son las horas</S>, y aquí las bodas son largas.</P>
+      </PreciosBodaCiudad>
+      <H2 id="sevillanas">Cuándo van las sevillanas</H2>
+      <Lista color={C} filas={[
+        { que: 'Al salir de la iglesia', como: 'Si hay coro rociero, el DJ no toca nada. Es su momento.' },
+        { que: 'Al final del cóctel', como: 'La gente ya ha bebido algo y todavía no se ha sentado. Una tanda y se corre la voz.' },
+        { que: 'Para abrir el baile', como: 'Después del vuestro. Saca a la pista a tres generaciones a la vez, y eso no lo hace otra música.' },
+        { que: 'De madrugada', como: 'Solo si las piden. A esa hora ya mandan las rumbas.' },
+      ]} />
+      <FotoGrande foto={foto('djsev-2', 'Una mujer con una flor roja en el pelo y traje negro de flamenca en la plaza de España', '50% 22%')} pie="Si va alguien vestido así a tu boda, ya sabes qué canción toca." />
+      <H2 id="calor">La hora del baile</H2>
+      <P>En julio y agosto la máxima media pasa de 35 grados, según <A href={CLIMA}>AEMET</A>. En mayo se queda en 27 y en octubre en 26. Por eso en primavera se baila al atardecer y en verano, de madrugada.</P>
+      <P>Pide sombra para la mesa del DJ desde que monta. El equipo aguanta peor el sol que los invitados.</P>
+      <H2 id="sitio">Hacienda, centro o Aljarafe</H2>
+      <Lista color={C} filas={[
+        { que: 'Hacienda', como: 'Hacia Carmona, Utrera o Dos Hermanas. Patio grande y salón aparte. Cuenta dos equipos de sonido y un autobús de vuelta.' },
+        { que: 'Centro', como: 'Casas palacio con vecinos pared con pared. Pregunta la hora a la que se cierra el patio, que no es la misma que la del salón.' },
+        { que: 'Aljarafe', como: 'Cerca y con aire por la noche. Mira hacia dónde apuntan los altavoces: hay urbanizaciones al lado.' },
+      ]} />
+    </GuiaRevista>
   );
 }

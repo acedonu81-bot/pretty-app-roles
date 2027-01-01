@@ -1,97 +1,76 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
-import { foto } from '@/components/blog-guia/fotos';
-import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
+import { Users, Wallet } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import PanConTomate from '@/components/blog-guia/PanConTomate';
 import PreciosOficio from '@/components/PreciosOficio';
-import { respuestaOficio } from '@/data/preciosOficios';
+import { foto } from '@/components/blog-guia/fotos';
+import { respuestaComparar, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Barcelona: guía 2027', description: 'Cuánto cobran los camareros y bartenders para bodas, eventos corporativos y fiestas privadas en Barcelona. Precios con su fuente y su fecha.', datePublished: '2026-05-10', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-barcelona' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('camareros', 'Barcelona') } },
-  { '@type': 'Question', name: '¿Dónde hay más demanda de camareros para eventos en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'Las masías y fincas del Penedès, el Maresme y el Garraf concentran gran parte de las bodas de la provincia. En la ciudad, el distrito 22@ y la zona del Fòrum mueven mucho personal para eventos corporativos y presentaciones de producto durante todo el año.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación reservar camareros para una boda en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en masías del Penedès en temporada alta (mayo-septiembre) reserva con 2-3 meses de antelación. Muchas fincas tienen proveedores de catering propios, así que confirma si necesitas contratar personal aparte o si va incluido en el paquete.' } },
-  { '@type': 'Question', name: '¿Cuántos camareros necesito para una boda en Barcelona?', acceptedAnswer: { '@type': 'Answer', text: 'La proporción estándar es 1 camarero por cada 10 invitados en cena sentada y 1 por cada 15-20 en formato cóctel. Para una boda de 100 invitados en una masía catalana, lo habitual es contar con 7-10 camareros más 1-2 bartenders.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Camareros Barcelona', item: 'https://xpeak.es/blog/camareros-eventos-barcelona' }] };
+const ALERGENOS = 'https://www.boe.es/buscar/doc.php?id=BOE-A-2015-2293';
+
+const path = '/blog/camareros-eventos-barcelona';
+const C = '#B91C1C';
 
 export default function BlogCamarerosBarcelona() {
   return (
-    <>
-      <Helmet>
-        <title>Precio camareros para eventos en Barcelona 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran los camareros y bartenders para bodas y eventos corporativos en Barcelona. Precios con su fuente y su fecha." />
-        <link rel="canonical" href="https://xpeak.es/blog/camareros-eventos-barcelona" />
-        <meta property="og:title" content="Precio camareros eventos Barcelona 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Tarifas de camareros y bartenders para bodas y eventos corporativos en Barcelona." />
-        <meta property="og:url" content="https://xpeak.es/blog/camareros-eventos-barcelona" />
-        <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('barcelona')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Staff · Barcelona · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Barcelona: guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Barcelona reparte la demanda de camareros entre las masías de bodas del entorno rural y un centro de negocios muy activo en eventos corporativos.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cobran los camareros de eventos en Barcelona?"
-              answer={respuestaOficio('camareros', 'Barcelona')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Cuánto cuesta un camarero en Barcelona</h2>
-              <PreciosOficio oficio="camareros" />
-            </section>
-            <FotoGrande foto={foto('camarero-3', 'Un camarero mide una copa en la barra')} />
-            <section>
-              <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Barcelona</h2>
-              <div className="space-y-2">{['Masías y fincas del Penedès, Maresme y Garraf: la gran mayoría de bodas de la provincia','Distrito 22@ y zona del Fòrum: eventos corporativos y presentaciones de producto tecnológico','Hoteles del centro y Diagonal: congresos y cenas de gala con servicio de sala formal','Espacios con encanto del Barrio Gótico y Born: cócteles privados y celebraciones pequeñas'].map((item,i) => (<div key={i} className="flex items-start gap-3 p-3 rounded-lg" style={{ background: 'rgba(0,0,0,0.02)' }}><span className="text-xs font-black shrink-0 mt-0.5" style={{ color: '#2563EB' }}>✓</span><p className="text-xs" style={{ color: '#111' }}>{item}</p></div>))}</div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">{faqStructured.mainEntity.map(f => (<div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}><h3 className="text-sm font-bold mb-2">{f.name}</h3><p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p></div>))}</div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
-                  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', cat: 'Nacional', title: 'Cuánto cobra un camarero de eventos en España 2027' },
-                  { href: '/blog/cuantos-camareros-necesito-para-mi-boda', cat: 'Bodas', title: 'Cuántos camareros necesito para mi boda' },
-                  { href: '/blog/contratar-barman-evento-privado', cat: 'Staff', title: 'Barman evento privado: precio 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(37,99,235,0.1)', color: '#2563EB', border: '1px solid rgba(37,99,235,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(37,99,235,0.04)', border: '1px solid rgba(37,99,235,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Necesitas camareros para tu evento en Barcelona?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Barcelona. Contrato digital opcional.</p>
-              <a href="/contratar-staff/barcelona" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#2563EB,#B8941E)', color: '#000' }}>Ver camareros en Barcelona →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/camareros-eventos-barcelona' tag='Camareros' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Camareros para eventos en Barcelona: precio 2027 y cuántos" h1="Camareros para eventos en Barcelona: cuánto cuestan y cuántos hacen falta"
+      metaDesc="Cuánto cobra un camarero de eventos en Barcelona en 2027, cuántos hacen falta para tu cóctel o tu boda y qué trabajo no se ve hasta que falta gente."
+      entradilla="Lo que se ve es servir. Lo que se paga es todo lo de antes. Empieza por el pan con tomate."
+      publicada="2026-05-10" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="Camareros"
+      migas={[{ nombre: 'Camareros', href: '/contratar-camareros' }, { nombre: 'Barcelona' }]}
+      foto={foto('cambcn-1', 'Una camarera ofrece una bandeja de pizarra con canapés junto a una pared antigua', '60% 60%')} color={C}
+      pieza={<PanConTomate articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Frota el tomate' }, { id: 'precio', label: 'Cuánto cuestan' }, { id: 'cuantos', label: 'Cuántos hacen falta' }, { id: 'sitio', label: 'Terraza, masía o nave' }, { id: 'dia', label: 'El día del evento' }]}
+      pregunta="¿Buscas camareros o lo eres?"
+      caminos={[
+        { id: 'busco', titulo: 'Busco camareros', Icon: Users, color: C, indice: [{ id: 'pedir', label: 'Qué contarles' }], contenido: <>
+          <H2 id="pedir">Qué contarles</H2>
+          <Lista color={C} filas={[
+            { que: 'De qué hora a qué hora', como: 'Desde que se monta hasta que se recoge. Si solo cuentas la fiesta, te faltarán dos horas en la factura.' },
+            { que: 'Qué se sirve', como: 'No es lo mismo pasar bandejas que servir vino en mesa o llevar una barra de combinados.' },
+            { que: 'Cómo se entra', como: 'En el Gòtic o en el Born, di a qué hora puede parar la furgoneta y cuántos escalones hay.' },
+            { que: 'En qué idioma', como: 'Si vienen de un congreso, pide inglés para la mitad del equipo. No hace falta que lo hablen todos.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y cuántos sois" texto="Quien esté libre te contesta con su precio." boton="Ver camareros en Barcelona" href="/contratar-camareros/barcelona" />
+        </> },
+        { id: 'soy', titulo: 'Trabajo de camarero', Icon: Wallet, color: '#1E40AF', indice: [{ id: 'extra', label: 'Coger extras' }], contenido: <>
+          <H2 id="extra">Coger extras en Barcelona</H2>
+          <P>El año se reparte solo: congresos en febrero y marzo, bodas de mayo a octubre y cenas de empresa en diciembre. Si dices que haces las tres cosas, trabajas los doce meses.</P>
+          <P>Pide siempre tres datos por escrito: hora de entrada, hora de salida y quién te da de alta. Y pregunta por la vuelta. Un extra que acaba a las tres en una masía sin transporte te cuesta un taxi.</P>
+          <Invitacion color="#1E40AF" titulo="Que te llamen a ti" texto="Tu experiencia, tu tarifa y los días que puedes." boton="Crear mi perfil" href="/auth?mode=register" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cobra un camarero de eventos en Barcelona?', a: respuestaOficio('camareros', 'Barcelona') },
+        { q: '¿Cuántos camareros necesito para 100 invitados?', a: 'Para un cóctel de pie, cinco o seis, uno de ellos en la barra. Para una cena servida en mesa, ocho o nueve. Es una cuenta de partida: si hay escaleras o la cocina está lejos, suma uno.' },
+        { q: '¿Es más caro que en otras ciudades?', a: respuestaComparar('Barcelona') },
+        { q: '¿Quién da de alta a los camareros?', a: 'Quien los contrata. Si es una empresa de catering o una agencia, lo hace ella. Si los contratas tú, te toca a ti, aunque sea un solo día. Un autónomo te hace factura y se paga lo suyo.' },
+        { q: '¿Tienen que saber de alérgenos?', a: 'Sí. Quien sirve comida sin envasar tiene que poder decir qué alérgenos lleva cada cosa. Dales la lista impresa antes de que salga la primera bandeja.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/cuanto-cobra-un-camarero-de-eventos">los precios en toda España</A> o mira <A href="/contratar-camareros/barcelona">los camareros de Barcelona</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuestan los camareros en Barcelona</H2>
+      <PreciosOficio oficio="camareros" ciudad="Barcelona" grande />
+      <P>Son tarifas de toda España, porque aún no hay bastantes de Barcelona publicadas. <S>Multiplica por las horas de verdad: montar y recoger también se pagan.</S></P>
+      <H2 id="cuantos">Cuántos hacen falta</H2>
+      <Lista color={C} filas={[
+        { que: 'Cóctel de pie', como: 'Uno por cada veinte invitados. Si las bandejas salen de una cocina lejana, uno por cada quince.' },
+        { que: 'Cena en mesa', como: 'Uno por cada doce. Con uno por cada veinte, el último plato llega frío.' },
+        { que: 'Barra de copas', como: 'Uno por cada cincuenta, más alguien que reponga hielo y recoja vasos.' },
+        { que: 'Antes de que llegue nadie', como: 'Dos personas dos horas: mesas, mantelería, copas y el pan con tomate.' },
+      ]} />
+      <P>Son las cuentas que usamos para empezar a hablar, no una norma. Quien conoce el sitio las ajusta.</P>
+      <FotoGrande foto={foto('cambcn-3', 'Varias manos terminan platos iguales alineados en una mesa de cocina', '55% 55%')} pie="Aquí es donde se gana o se pierde el tiempo de toda la cena." />
+      <H2 id="sitio">Terraza, masía o nave</H2>
+      <Lista color={C} filas={[
+        { que: 'Una terraza del Eixample', como: 'Ascensor pequeño y vecinos. Todo sube en cajas y a partir de cierta hora no se arrastra una mesa.' },
+        { que: 'Una masía', como: 'En el Maresme, el Vallès o el Penedès. Cocina lejos del jardín: más gente llevando bandejas y un autobús para el equipo.' },
+        { que: 'Una nave del Poblenou', como: 'Espacio de sobra y nada dentro. Ni nevera, ni agua a veces. Cuenta el hielo y las barras aparte.' },
+        { que: 'Fira o CCIB', como: 'Acreditación, zapatos cómodos y puntualidad de aeropuerto. Los nombres del equipo se dan días antes.' },
+      ]} />
+      <H2 id="dia">El día del evento</H2>
+      <P>Junta a todos cinco minutos antes de abrir. Quién lleva qué zona, qué no puede comer la mesa seis y dónde está el baño, que es lo que más les van a preguntar.</P>
+      <P>La lista de <A href={ALERGENOS}>alérgenos es obligatoria</A> también en un evento privado con comida sin envasar si la sirve una empresa. Y guarda cena para el equipo: un camarero que ha comido sonríe a la una de la mañana.</P>
+    </GuiaRevista>
   );
 }

@@ -1,132 +1,78 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import BajaSinQueSeNote from '@/components/blog-guia/BajaSinQueSeNote';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Bilbao: precio y cómo contratar en 2027', description: 'Cuánto cuesta un DJ para una boda en Bilbao. Precios reales, zonas del País Vasco y cómo contratar el mejor DJ en Euskadi.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-bilbao' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('bilbao') } },
-  { '@type': 'Question', name: '¿Cuándo es temporada alta de bodas en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'Bilbao y el País Vasco tienen bodas durante todo el año gracias al clima templado y lluvioso que evita el calor extremo de verano. Los meses más demandados son junio, septiembre y octubre. Diciembre también tiene bodas en caseríos con ambiente muy especial. Para sábados de junio y septiembre, reserva con 10-12 meses de antelación.' } },
-  { '@type': 'Question', name: '¿Qué tipo de venues hay para bodas en Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'Bilbao tiene una mezcla única de venues: caseríos vascos (caserío = granja tradicional con mucho encanto), palacios históricos en el casco viejo, hoteles de lujo (Gran Hotel Domine, López de Haro) y fincas en la costa (Getxo, Algorta, Sopelana con vistas al Cantábrico). Los caseríos son el venue más auténtico y demandado en Euskadi.' } },
-  { '@type': 'Question', name: '¿El DJ cobra desplazamiento para bodas fuera de Bilbao?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del DJ y de la distancia: unos lo incluyen y otros lo cobran aparte. Di la dirección de la finca al pedir precio y pregunta si el desplazamiento va incluido.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Bilbao', item: 'https://xpeak.es/blog/dj-bodas-bilbao' }] };
-const ZONAS = [
-  { zona: 'Gran Bilbao', fincas: 'Getxo, Algorta, Sopelana', nota: 'Vistas al Cantábrico' },
-  { zona: 'Interior Bizkaia', fincas: 'Durango, Amorebieta, Gernika', nota: 'Caseríos tradicionales' },
-  { zona: 'Gipuzkoa', fincas: 'San Sebastián, Zarautz, Tolosa', nota: 'Bodas de alto standing' },
-  { zona: 'Álava / Rioja Alavesa', fincas: 'Vitoria, Laguardia, Elciego', nota: 'Bodegas con encanto' },
-];
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Bilbao', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Bilbao. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Bilbao' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-bilbao' };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=1082&k=pva';
+
+const path = '/blog/dj-bodas-bilbao';
+const C = '#166534';
 
 export default function BlogDJBodaBilbao() {
   return (
-    <>
-      <Helmet>
-        <title>DJ para bodas en Bilbao: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una boda en Bilbao. Precios reales, caseríos vascos, costa y bodegas de Rioja Alavesa. Cómo contratar en Euskadi." />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-bodas-bilbao" />
-        <meta property="og:title" content="DJ para bodas en Bilbao: precio 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precios reales DJs boda Bilbao. Caseríos, costa y bodegas. Cómo elegir en Euskadi." />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-bodas-bilbao" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('bilbao')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Bilbao · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Bilbao: precio y cómo contratar en 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El País Vasco tiene uno de los mercados de bodas más activos y exigentes de España. Caseríos centenarios, palacios urbanos y bodegas de la Rioja Alavesa: te contamos cuánto cuesta el DJ y cómo elegir bien en Euskadi.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cuesta un DJ para una boda en Bilbao?"
-              answer={respuestaPrecioBoda('bilbao')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Bilbao (2027)</h2>
-              <PreciosBodaCiudad ciudad="bilbao" />
-            </section>
-            <FotoGrande foto={foto('dj-1', 'Las manos de un DJ sobre la mesa de mezclas')} />
-            <section>
-              <h2 className="text-lg font-black mb-4">Zonas de boda en el País Vasco</h2>
-              <div className="space-y-3">
-                {ZONAS.map((z, i) => (
-                  <div key={z.zona} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <div className="flex items-start justify-between mb-1">
-                      <p className="text-xs font-bold">{z.zona}</p>
-                      <span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00' }}>{z.nota}</span>
-                    </div>
-                    <p className="text-xs" style={{ color: '#3d3d4e' }}>{z.fincas}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-3">Qué diferencia a un DJ de bodas en Bilbao</h2>
-              <p className="text-base leading-relaxed mb-3" style={{ color: '#222' }}>Las bodas en el País Vasco tienen una duración media mayor que en el resto de España: es habitual que empiecen al mediodía y terminen de madrugada. El DJ debe gestionar bien el arco musical de muchas horas: aperitivo, cena larga con vino txakoli y sobremesa, y pista de baile intensa al final.</p>
-              <p className="text-base leading-relaxed" style={{ color: '#222' }}>Los caseríos suelen tener acústica complicada: madera, piedra y espacios de techos bajos. Los DJs con experiencia en el País Vasco conocen cómo configurar el sonido para que no haya rebotes ni distorsión en estos espacios tan particulares.</p>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/dj-bodas-madrid', cat: 'SEO Local', title: 'DJ para bodas en Madrid: precio 2027' },
-                  { href: '/blog/dj-bodas-barcelona', cat: 'SEO Local', title: 'DJ para bodas en Barcelona: precio 2027' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Bilbao?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Di la fecha y el lugar de la boda, y te contestan los DJs que pueden ir. Contrato digital opcional.</p>
-              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs →</a>
-            </div>
-          </div>
-
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-bilbao' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Bilbao: precio 2027 y el momento del aurresku" h1="DJ para bodas en Bilbao: cuánto cuesta y qué hace en el aurresku"
+      metaDesc="Cuánto cuesta un DJ para una boda en Bilbao en 2027, cómo se prepara el momento del aurresku y en qué se diferencia un caserío de un salón junto a la ría."
+      entradilla="En una boda vasca, lo mejor que hace el DJ es callarse a tiempo. Prueba a bajar tú la música."
+      publicada="2026-06-03" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Bilbao' }]}
+      foto={fotoCiudad('bilbao')!} color={C}
+      pieza={<BajaSinQueSeNote articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Baja la música' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'aurresku', label: 'El aurresku' }, { id: 'sitio', label: 'Caserío, ría o costa' }, { id: 'musica', label: 'Qué suena después' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Si ha estado en una boda con aurresku', como: 'Que te cuente qué hace mientras tanto. Si te dice que pone algo de fondo, dile que no.' },
+            { que: 'Si presenta en euskera', como: 'Aunque sean dos frases. Si no lo habla, que lo haga alguien de la familia y él le abre el micro.' },
+            { que: 'Qué pone para los amigos de la cuadrilla', como: 'Cada cuadrilla tiene su canción. Pásasela antes, con el minuto en el que entra lo bueno.' },
+            { que: 'Hasta dónde va', como: 'De Bilbao a un caserío de Urdaibai hay curvas. Pregunta por el viaje y por la hora de montaje.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Pedir precio a DJs" href="/pedir" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#9A3412', indice: [{ id: 'silencio', label: 'Trabajar el silencio' }], contenido: <>
+          <H2 id="silencio">Trabajar el silencio</H2>
+          <P>Habla con el txistulari cuando llegue, no cuando empiece. Pregúntale por dónde entra, cuánto dura y qué gesto hace al acabar. Con eso sabes cuándo bajar y cuándo volver.</P>
+          <P>Baja en catorce o quince segundos, sin tocar los graves de golpe. Y al terminar, deja los aplausos enteros. La música entra cuando empiezan a caer, no encima.</P>
+          <Invitacion color="#9A3412" titulo="Que te escriban las parejas de Bizkaia" texto="Tu tarifa, tus sesiones y hasta dónde vas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Bilbao?', a: respuestaPrecioBoda('bilbao') },
+        { q: '¿Cuándo se baila el aurresku en una boda?', a: 'Lo más habitual es al salir de la ceremonia, delante de los novios. También puede ir a la entrada del banquete. Decididlo con el dantzari y decídselo al DJ y al fotógrafo.' },
+        { q: '¿El DJ pone la música del aurresku?', a: 'No hace falta: lo toca un txistulari en directo, con txistu y tamboril. El DJ deja la sala en silencio y, si el sitio es muy grande, le ofrece un micro.' },
+        { q: '¿Qué hacemos si llueve?', a: 'Un plan dentro desde el primer día. En julio llueve de media 7 días y en mayo más de 10, según AEMET. Que el montaje pueda cambiar de sitio en una hora.' },
+        { q: '¿Con cuánta antelación se reserva?', a: 'Para un sábado de junio a septiembre, entre seis meses y un año. Para un viernes o para el invierno, con dos o tres meses se encuentra.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/10-errores-contratar-dj-boda">los diez errores al contratar DJ</A> o mira <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Bilbao</H2>
+      <PreciosBodaCiudad ciudad="bilbao" grande>
+        <P>Son tarifas de toda España, porque todavía no hay bastantes DJs de Bilbao con el precio publicado. <S>Compara siempre con las mismas horas y con el mismo equipo.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="aurresku">El aurresku, minuto a minuto</H2>
+      <P>Es un baile de honor. Un dantzari baila delante de los novios mientras un músico toca el txistu y el tamboril, <A href="https://es.wikipedia.org/wiki/Aurresku">a modo de reverencia</A>. La gente se pone en pie y calla.</P>
+      <Lista color={C} filas={[
+        { que: 'Un cuarto de hora antes', como: 'El DJ sabe por dónde entran y deja libre un pasillo. Los cables, fuera del suelo.' },
+        { que: 'Quince segundos antes', como: 'La música empieza a bajar. Sin aviso por el micro: el silencio ya avisa.' },
+        { que: 'Durante', como: 'Nada. Ni fondo, ni luces de colores. Una luz blanca fija si es de noche.' },
+        { que: 'Al acabar', como: 'Aplausos enteros y, cuando bajan, la música del cóctel.' },
+      ]} />
+      <FotoGrande foto={foto('djbil-2', 'Las manos de un DJ sobre la mesa de mezclas, con luz azul', '55% 50%')} pie="Bajar un mando despacio parece fácil hasta que lo haces con cien personas delante." />
+      <H2 id="sitio">Caserío, ría o costa</H2>
+      <Lista color={C} filas={[
+        { que: 'Un caserío', como: 'En Urdaibai, el Duranguesado o las Encartaciones. Techos de madera que suenan bien y poca potencia de luz: pregunta antes de llevar focos.' },
+        { que: 'Un salón junto a la ría', como: 'Todo a mano y con vecinos. Suelen tener limitador, así que el DJ no decide el volumen.' },
+        { que: 'La costa', como: 'Getxo, Bakio o Bermeo. Viento de cara al atardecer. Los altavoces, de espaldas al mar y sujetos.' },
+      ]} />
+      <P>En julio llueve de media 7 días, y en mayo más de 10, según <A href={CLIMA}>AEMET</A>. El plan de interior no es el plan B, es la mitad del plan.</P>
+      <H2 id="musica">Qué suena después</H2>
+      <P>Tras el banquete, primero lo que cantan las dos familias. El rock en euskera y los clásicos de verbena funcionan muy bien juntos si van en tandas cortas.</P>
+      <P>Dejad una hora para las cuadrillas al final. Y si alguien quiere sacar la trikitixa, que el DJ tenga un micro preparado y ganas de escuchar.</P>
+    </GuiaRevista>
   );
 }

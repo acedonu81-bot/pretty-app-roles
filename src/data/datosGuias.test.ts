@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { CACHES_HUMOR, CASOS_HUMOR, HUMOR } from './cachesHumor';
+import { BAILE } from './clasesDeBaile';
 import { AZAFATA_ACTO, CASOS_FOTO, FOTO, FOTO_NOCHE } from './contratosGuias';
 import { MENU_COMUNION, MENUS_COMUNION, totalComunion } from './menusComunion';
+import { BARRA, cuentaBarra, MENU_BODA, MENUS_BODA, textoMenuBoda } from './menusBoda';
+import { alosDiecisiete, NUMEROS_UNO } from './numerosUno';
 import { plusNoche } from './preciosOficios';
 
 describe('cachés de humor', () => {
@@ -36,4 +39,31 @@ describe('contratos de fotos y azafatas', () => {
   it('cada caso enlaza a su contrato', () => {
     [...CASOS_FOTO, ...AZAFATA_ACTO.casos, { url: AZAFATA_ACTO.urlArco }].forEach(c => expect(c.url).toMatch(/^https:\/\/contractaciopublica\.cat\/ca\/detall-publicacio\/[0-9a-f-]{36}\/\d+$/));
   });
+});
+
+describe('menús de boda', () => {
+  it('las horquillas salen de los folletos', () => {
+    expect(MENU_BODA).toEqual({ sinBarra: '92-110 €', conBarra: '125-140 €', granHotel: '170-190 €', ibiza: '120-150 €' });
+    MENUS_BODA.forEach(m => expect(m.url).toMatch(/^https:\/\/.+\.pdf$/));
+    expect(textoMenuBoda).toContain('de 12.500 a 14.000 €');
+  });
+  it('la barra compara cien invitados con tacos de diez', () => {
+    expect(cuentaBarra(100, 2, 1)).toEqual({ libre: 2000, tickets: 1650 });
+    expect(cuentaBarra(25, 1, 1)).toEqual({ libre: 500, tickets: 30 * (BARRA.combinado + BARRA.cerveza) });
+  });
+});
+
+describe('precios de baile', () => {
+  it('cada precio por sesión es el total entre las sesiones', () => {
+    [BAILE.hora, BAILE.taller, BAILE.magistral].forEach(b => expect(`${Math.round(b.total / b.sesiones)} €`).toBe(b.precio));
+  });
+});
+
+describe('números uno por año', () => {
+  it('hay uno por año, sin huecos ni repetidos', () => {
+    const anios = Object.keys(NUMEROS_UNO).map(Number);
+    expect(anios).toEqual(Array.from({ length: 52 }, (_, i) => 1974 + i));
+    expect(new Set(Object.values(NUMEROS_UNO).map(([c]) => c)).size).toBe(52);
+  });
+  it('quien cumple 40 en 2027 tenía 17 en 2004', () => expect(alosDiecisiete(40)).toMatchObject({ anio: 2004, artista: 'O-Zone' }));
 });

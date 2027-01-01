@@ -1,70 +1,77 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import DaUnaPalmada from '@/components/blog-guia/DaUnaPalmada';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
-const slug = 'dj-bodas-santiago'; const ciudad = 'Santiago de Compostela';
-const ZONAS = [{ zona: 'Santiago capital', fincas: 'Pazos del casco histórico, conventos rehabilitados', nota: 'Patrimonio UNESCO, muy demandado' },{ zona: 'Ulla / Barbanza', fincas: 'Pazos entre bosques atlánticos', nota: 'Verde e íntimo' },{ zona: 'Costa da Morte', fincas: 'Fincas con vistas al Atlántico', nota: 'Bodas espectaculares' },{ zona: 'Melide / interior', fincas: 'Casas rurales, fincas amplias', nota: 'Auténtico' }];
-const faq = [{ q: `¿Cuánto cuesta un DJ para una boda en ${ciudad}?`, a: respuestaPrecioBoda('santiago') },{ q: `¿Se pueden celebrar bodas en el casco histórico de Santiago?`, a: `Sí. Hay varios pazos y casas señoriales dentro o cerca del casco histórico (Patrimonio UNESCO). Son espacios únicos pero con restricciones de ruido. Confirma los horarios y el límite de decibelios antes de contratar el DJ.` },{ q: `¿El Camino de Santiago atrae bodas especiales?`, a: `Sí. Cada vez más parejas eligen casarse en Santiago como punto final de un Camino que han realizado juntos. Estas bodas suelen ser más íntimas y emotivas. Los DJs locales están acostumbrados a estas celebraciones.` }];
-const faqPageSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: `DJs para bodas en Santiago de Compostela`, description: `Encuentra y contrata DJs verificados para bodas y eventos en Santiago de Compostela. Contrato digital opcional.`, serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Santiago de Compostela' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: `https://xpeak.es/blog/dj-bodas-santiago` };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=1428&k=gal';
+
+const path = '/blog/dj-bodas-santiago';
+const C = '#14532D';
+
 export default function BlogDJBodaSantiago() {
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: "DJ para bodas en Santiago de Compostela: precio 2027",
-    description: respuestaPrecioBoda('santiago'),
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-06-07',
-    dateModified: '2026-12-27',
-    url: "https://xpeak.es/blog/dj-bodas-santiago",
-    mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/dj-bodas-santiago" },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: "DJ para bodas en Santiago de Compostela: precio 2027", item: "https://xpeak.es/blog/dj-bodas-santiago" },
-    ],
-  };
-
-        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-  return (<><Helmet><title>DJ para bodas en Santiago de Compostela: precio 2027 | XPEAK</title><meta name="description" content={`Cuánto cuesta un DJ para una boda en ${ciudad}. Precios 2027, pazos gallegos, casco histórico UNESCO y cómo contratar.`} /><link rel="canonical" href={`https://xpeak.es/blog/${slug}`} /><meta property="og:title" content={`DJ bodas ${ciudad} 2027 | XPEAK`} /><meta property="og:url" content={`https://xpeak.es/blog/${slug}`} /><meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" /><meta name="twitter:card" content="summary_large_image" /><script type="application/ld+json">{JSON.stringify(serviceSchema)}</script><script type="application/ld+json">{JSON.stringify(articleSchema)}</script><script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script><script type="application/ld+json">{JSON.stringify(faqPageSchema)}</script></Helmet>
-  <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-    <PortadaRevista foto={fotoCiudad('santiago')!}>
-        <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · {ciudad} · XPEAK Blog</p>
-        <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en {ciudad}: precio y cómo contratar en 2027</h1>
-        <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>{ciudad} es uno de los destinos de boda más especiales de España, con su casco histórico Patrimonio UNESCO y pazos únicos. Guía completa de precios para bodas en 2027.</p>
-        <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-    </PortadaRevista>
-    <CuerpoRevista>
-        <BlogAnswerBox question={`¿Cuánto cuesta un DJ para una boda en ${ciudad}?`} answer={respuestaPrecioBoda('santiago')} />
-      <div className="space-y-10">
-        <section><h2 className="text-lg font-black mb-4">Precios DJ boda en {ciudad} (2027)</h2><PreciosBodaCiudad ciudad="santiago" /></section>
-        <FotoGrande foto={foto('disco-1', 'Pista de baile llena entre luces y humo')} />
-        <section><h2 className="text-lg font-black mb-4">Zonas de boda en {ciudad}</h2><div className="space-y-3">{ZONAS.map((z,i)=>(<div key={z.zona} className="p-4 rounded-xl" style={{background:i%2===0?'rgba(0,0,0,0.025)':'rgba(0,0,0,0.015)',border:'1px solid rgba(0,0,0,0.04)'}}><div className="flex items-start justify-between mb-1"><p className="text-xs font-bold">{z.zona}</p><span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{background:'rgba(212,175,55,0.1)',color: '#8B6A00'}}>{z.nota}</span></div><p className="text-xs" style={{color:'#3d3d4e'}}>{z.fincas}</p></div>))}</div></section>
-        <section><h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2><div className="space-y-4">{faq.map(f=>(<div key={f.q} className="p-5 rounded-xl" style={{background:'rgba(0,0,0,0.03)',border:'1px solid rgba(0,0,0,0.06)'}}><h3 className="text-sm font-bold mb-2">{f.q}</h3><p className="text-sm leading-relaxed" style={{color:'#222'}}>{f.a}</p></div>))}</div></section>
-        <div className="p-6 rounded-2xl text-center" style={{background:'rgba(212,175,55,0.04)',border:'1px solid rgba(212,175,55,0.12)'}}><p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en {ciudad}?</p><p className="text-xs mb-4" style={{color:'#3d3d4e'}}>XPEAK conecta con DJs verificados en Galicia. Contrato digital opcional.</p><a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black" style={{background:'linear-gradient(90deg,#D4AF37,#B8941E)',color:'#000'}}>Ver DJs de bodas en {ciudad} →</a></div>
-      </div>
-
-    </CuerpoRevista>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <BlogAuthor />
-    <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-santiago' tag='DJ' />
-    </div>
-        <FooterPublic />
-  </div></>);
+  return (
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Santiago de Compostela: precio 2027" h1="DJ para bodas en Santiago: cuánto cuesta y cómo suena la piedra"
+      metaDesc="Cuánto cuesta un DJ para una boda en Santiago de Compostela en 2027, cómo suena la música en un claustro, un pazo o una carballeira y qué hacer si llueve."
+      entradilla="En Santiago te casas entre piedra. Queda precioso y suena raro. Da una palmada y verás por qué."
+      publicada="2026-06-07" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Santiago' }]}
+      foto={fotoCiudad('santiago')!} color={C}
+      pieza={<DaUnaPalmada articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Da una palmada' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'piedra', label: 'Bailar entre piedra' }, { id: 'lluvia', label: 'Si llueve' }, { id: 'musica', label: 'De la gaita al reguetón' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Si ha pinchado en ese sitio', como: 'Y si no, si puede ir a verlo un día. En un pazo cambia mucho dónde se ponen los altavoces.' },
+            { que: 'Qué hace si llueve', como: 'Quieres oír un plan, no un «ya veremos». Dónde se mueve la mesa y cuánto tarda.' },
+            { que: 'Quién pone la luz', como: 'En una casa antigua, la caldera, la cocina del catering y los altavoces tiran del mismo cuadro. Que hable con la casa.' },
+            { que: 'Hasta qué hora', como: 'Cada pazo tiene la suya. Cierra también el precio de la hora extra.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Pedir precio a DJs" href="/pedir" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#7C2D12', indice: [{ id: 'claustro', label: 'Pinchar en un claustro' }], contenido: <>
+          <H2 id="claustro">Pinchar en un claustro</H2>
+          <P>Cuatro altavoces pequeños repartidos suenan mejor que dos grandes en una punta. Cada uno llega a su gente a poco volumen y la piedra devuelve menos.</P>
+          <P>Baja los graves antes que el volumen. Y elige temas con pocos instrumentos: entre bóvedas, una producción muy cargada se vuelve una bola.</P>
+          <Invitacion color="#7C2D12" titulo="Que te escriban las parejas de Galicia" texto="Tu tarifa, tus sesiones y hasta dónde vas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Santiago?', a: respuestaPrecioBoda('santiago') },
+        { q: '¿Se puede poner un DJ en un claustro o un pazo?', a: 'Casi siempre en el pazo, y en un claustro depende de quien lo gestiona. Pregunta tres cosas antes de firmar: hasta qué hora hay música, a qué volumen y por dónde se descarga el equipo.' },
+        { q: '¿Qué mes llueve menos en Santiago?', a: 'Agosto, con una media de 5 o 6 días de lluvia, y julio casi igual. En mayo son casi 13 y en octubre 14, según AEMET.' },
+        { q: '¿Puede el DJ coordinarse con un gaiteiro?', a: 'Sí. Dile a qué hora entra la gaita y por dónde. Mientras toca, el DJ calla del todo: las gaitas van afinadas a su manera y no casan con música debajo.' },
+        { q: '¿Cuántas horas de DJ hacen falta?', a: 'Con ceremonia, cóctel y baile, entre seis y ocho. Si solo queréis el baile, cuatro. Contad también la hora larga que tarda en montar.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/10-errores-contratar-dj-boda">los diez errores al contratar DJ</A> o mira <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Santiago</H2>
+      <PreciosBodaCiudad ciudad="santiago" grande>
+        <P>Son tarifas de toda España, porque todavía no hay bastantes DJs de Santiago con el precio publicado. <S>Si el DJ viene de Coruña o de Vigo, pregunta por el viaje antes de comparar.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="piedra">Bailar entre piedra</H2>
+      <P>La piedra no se traga el sonido, lo devuelve. Una canción de baile lleva un golpe cada medio segundo. Si el eco dura cuatro, cuando suena uno todavía oyes los ocho anteriores.</P>
+      <Lista color={C} filas={[
+        { que: 'En la ceremonia', como: 'Voz con micro y música lenta. Un violín o una gaita llenan la iglesia sin ayuda.' },
+        { que: 'En el claustro', como: 'Ideal para el cóctel. Música tranquila, altavoces pequeños y que se pueda hablar.' },
+        { que: 'Para el baile', como: 'Una sala con techo bajo, cortinas y gente. Si es de piedra, telas en una pared y alfombra bajo la mesa del DJ ayudan más que otro altavoz.' },
+      ]} />
+      <FotoGrande foto={foto('djsan-2', 'Galería de un claustro gótico con el sol entrando entre los arcos', '50% 60%')} pie="Un sitio así pide un cóctel, no una discoteca." />
+      <H2 id="lluvia">Si llueve</H2>
+      <P>En agosto llueve 5 o 6 días de media; en mayo, casi 13, según <A href={CLIMA}>los datos de AEMET</A> del aeropuerto. Con esos números no se espera a ver qué pasa: se decide antes.</P>
+      <Lista color={C} filas={[
+        { que: 'Una hora límite', como: 'Las doce del mediodía, por ejemplo. Si a esa hora pinta mal, se monta dentro y nadie lo discute.' },
+        { que: 'Una carpa con suelo', como: 'El techo salva a los invitados. El suelo salva los zapatos y los cables.' },
+        { que: 'El equipo, siempre a cubierto', como: 'Aunque no llueva. El orballo no se oye y moja igual.' },
+      ]} />
+      <H2 id="musica">De la gaita al reguetón</H2>
+      <P>Una muiñeira al salir de la iglesia, algo tranquilo en el cóctel y, en el baile, primero lo que conocen todos. Dejad las canciones de vuestra pandilla para la última hora, cuando ya se han ido los tíos.</P>
+      <P>Si queréis una queimada, que el DJ lo sepa: hay que apagar luces, bajar la música y dejarle el micro a quien lee el conxuro.</P>
+    </GuiaRevista>
+  );
 }
