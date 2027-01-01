@@ -713,6 +713,35 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     };
   },
 
+  // Aviso a los profesionales de «Pide tu reseña» (1 ene 2027). Solo envío interno. El botón abre
+  // WhatsApp con el mensaje escrito (el mismo de PideTuResena.tsx), sin pasar por el panel.
+  pide_tu_resena: (d) => {
+    const nombre = String(d.name ?? '').trim();
+    const p = /^[0-9a-f-]{36}$/.test(String(d.user_id)) ? d.user_id : '';
+    const mensaje = `¡Gracias por contar conmigo! ¿Me dejas una reseña en XPEAK? Me ayuda mucho: https://xpeak.es/valorar?p=${p}`;
+    return {
+      subject: 'Pide reseña a tus clientes de diciembre',
+      to: d.email,
+      html: base(`
+        <img src="https://xpeak.es/api/valorar-imagen?p=${p}" width="472" alt="¿Qué tal fue?" style="display:block;width:100%;height:auto;margin:0 0 28px;border:0;border-radius:16px;background:#F0D27A;box-shadow:0 2px 4px rgba(74,50,0,0.16),0 16px 30px rgba(110,78,0,0.28)">
+        <h2 style="font-size:24px;line-height:1.25;font-weight:900;margin:0 0 14px;color:#0a0908">Pide reseña a tus clientes de diciembre</h2>
+        <p style="color:#374151;font-size:15px;line-height:1.7;margin:0 0 14px">
+          ${nombre ? `Hola, <strong style="color:#0a0908">${esc(nombre)}</strong>. ` : ''}Ya tienes tu enlace para que tus clientes te valoren en XPEAK, aunque te contrataran por fuera. ${d.con_foto ? 'Les llega esta imagen, con tu foto.' : 'Les llega esta imagen; si subes tu foto, saldrá en ella.'}
+        </p>
+        <p style="color:#374151;font-size:15px;line-height:1.7;margin:0 0 4px">
+          Solo vale para trabajos de los <strong style="color:#0a0908">últimos 30 días</strong>: a los de principios de diciembre se les acaba el plazo.
+        </p>
+        ${btn('Pedir reseña por WhatsApp', `https://wa.me/?text=${encodeURIComponent(mensaje)}`)}
+        <p style="color:#4B5563;font-size:13px;line-height:1.6;margin:14px 0 0;text-align:center">
+          Se abre WhatsApp con el mensaje escrito y tú eliges a quién. El enlace también está en tu panel, en «Reseñas».
+        </p>
+        <p style="color:#4B5563;font-size:13px;line-height:1.6;margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(212,175,55,0.3)">
+          Tu cliente confirma su correo, XPEAK la revisa y sale en tu ficha. Se publican las buenas y las malas, y no se puede dar nada a cambio.
+        </p>
+      `, 'Mándales tu enlace por WhatsApp: el mensaje ya está escrito'),
+    };
+  },
+
   // 2c. La oferta se cubrió — aviso a quien se apuntó y no salió elegido.
   //
   // 13 oct 2026: la oferta de Burguerfest (DJ en Seseña, 16 y 17 oct) avisó a 43
