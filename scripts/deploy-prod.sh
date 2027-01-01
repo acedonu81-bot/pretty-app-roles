@@ -60,7 +60,7 @@ echo "🚀 Desplegando $SHA a producción..."
 # Sin TTY la CLI escribe JSON en stdout, así que la URL se saca del log entero
 # (línea "Production  https://pretty-app-roles-<hash>-...vercel.app").
 npx vercel --prod --force --yes < /dev/null > "$LOG" 2>&1 || true
-URL=$(grep -E "Production" "$LOG" | grep -oE 'https://pretty-app-roles-[a-z0-9]+-acedonu81-bots-projects\.vercel\.app' | tail -1)
+URL=$(grep -E "Production" "$LOG" | grep -oE 'https://pretty-app-roles-[a-z0-9]+-acedonu81-bots-projects\.vercel\.app' | tail -1 || true) # sin «|| true», si no hay URL se corta aquí sin enseñar el error
 case "$URL" in
   https://*) ;;
   *) echo "❌ vercel no devolvió una URL de deploy: '$URL'"; tail -20 "$LOG"; exit 1 ;;
