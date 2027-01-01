@@ -48,13 +48,13 @@ const DJS_VISIBLES = 6;
 
 
 // Primero los que tienen precio y estilos: es lo que vino a ver quien contrata. Luego
-// el orden comercial (Alvany 1.ª, Luceral 5.º y los de mejores fotos, ver lib/podio.ts)
+// el orden comercial (Luceral 5.º y los de mejores fotos, ver lib/podio.ts)
 // y solo se enseñan DJS_VISIBLES. El prerender pasa la lista y esto la ordena igual en
 // el servidor y en el navegador.
 export function elegirDjs<T extends { id: string; precioHora?: number | null; estilos?: string[] | null }>(profs: T[]): T[] {
   const completo = (p: T) => Number(precioValido(p.precioHora) && !!p.estilos?.length);
   const ordenados = [...profs].sort((a, b) => completo(b) - completo(a) || encajaFiesta(b.estilos) - encajaFiesta(a.estilos));
-  return fijarDestacadosDj(ordenados, p => p.id, { alvanyPrimera: true }).slice(0, DJS_VISIBLES);
+  return fijarDestacadosDj(ordenados, p => p.id).slice(0, DJS_VISIBLES);
 }
 
 type Faq = { q: string; a: string };

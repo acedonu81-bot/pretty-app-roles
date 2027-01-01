@@ -32,7 +32,7 @@ export function elegirDjsPortada(filas: DjPortada[], fecha = new Date()): DjPort
     .filter(p => !vistos.has(p.user_id) && !!vistos.add(p.user_id))
     .sort((a, b) => compararDirectorio(a, b, fecha));
   if (validos.length < MIN_DJS) return [];
-  return fijarDestacadosDj(validos, p => p.user_id, { alvanyPrimera: true }).slice(0, MAX_DJS_PORTADA);
+  return fijarDestacadosDj(validos, p => p.user_id).slice(0, MAX_DJS_PORTADA);
 }
 
 export const precioDj = (p?: number | null) => (precioValido(p) ? `desde ${Math.round(p)} €/h` : 'A consultar');

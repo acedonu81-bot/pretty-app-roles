@@ -1051,8 +1051,8 @@ export default function CityLanding() {
 
   const canonicalBase = `/contratar-${categorySlug}/${cityData.slug}`;
   const { profs: profsCiudad, suggestions: profSuggestions, loaded: profsLoaded, fallo: profsFallo, region: djsRegion } = useCityProfessionals(cityData.ciudad, categorySlug, deRegion);
-  // En DJs, orden comercial: Alvany 1.ª, Luceral 5.º y los de mejores fotos repartidos (lib/podio.ts).
-  const professionals = categorySlug === 'dj' ? fijarDestacadosDj(profsCiudad, p => p.id, { alvanyPrimera: true }) : profsCiudad;
+  // En DJs, orden comercial: Luceral 5.º y los de mejores fotos repartidos (lib/podio.ts).
+  const professionals = categorySlug === 'dj' ? fijarDestacadosDj(profsCiudad, p => p.id) : profsCiudad;
   const completa = !!deRegion || esPaginaCompleta(categorySlug, cityData.ciudad);
   // Desde el 31 dic 2026 se puede pedir en todas las páginas de oficio, no solo en las de DJ completas: su
   // botón principal era «Publicar oferta» y llevaba al registro de empresa (117 visitas en 30 días, 0
