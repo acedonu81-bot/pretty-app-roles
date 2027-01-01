@@ -65,7 +65,7 @@ export function GraficoMagia({ fuente }: { fuente: string }) {
         ))}
       </ul>
       <p className="text-xs mt-4" style={{ color: '#4b5563' }}>
-        Fuente: <a href={fuente} target="_blank" rel="noopener" className="underline">Cronoshare, guía de precios de magos (enero de 2026)</a>. Son precios orientativos.
+        Fuente: <a href={fuente} target="_blank" rel="nofollow noopener" className="underline">Cronoshare, guía de precios de magos (enero de 2026)</a>. Son precios orientativos.
       </p>
     </figure>
   );
