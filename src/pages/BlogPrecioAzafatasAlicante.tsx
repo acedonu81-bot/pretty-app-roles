@@ -1,96 +1,79 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
-import { foto } from '@/components/blog-guia/fotos';
-import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
+import { IdCard, Search } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import ComoSeLlamaba from '@/components/blog-guia/ComoSeLlamaba';
 import PreciosOficio from '@/components/PreciosOficio';
 import { respuestaOficio } from '@/data/preciosOficios';
+import { foto } from '@/components/blog-guia/fotos';
+import { fotoCiudad } from '@/data/fotosCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de azafatas para eventos en Alicante: guía 2027', description: 'Cuánto cobran las azafatas para eventos, bodas en la Costa Blanca y ferias en Alicante. Precios con su fuente y su fecha.', datePublished: '2026-06-14', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/precio-azafatas-alicante' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobran las azafatas de eventos en Alicante?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('azafatas', 'Alicante') } },
-  { '@type': 'Question', name: '¿Dónde se concentran los eventos en Alicante?', acceptedAnswer: { '@type': 'Answer', text: 'La Costa Blanca concentra gran parte de la demanda: fincas y villas para bodas en el interior, clubes de playa y beach clubs en la costa para eventos de temporada, y el centro de Alicante capital para congresos y eventos corporativos durante todo el año.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación reservar azafatas para una boda en la Costa Blanca?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en fincas de la Costa Blanca en temporada alta (abril-octubre) reserva con 2-3 meses de antelación. Fuera de temporada, con 2-3 semanas suele ser suficiente para eventos corporativos puntuales en Alicante capital.' } },
-  { '@type': 'Question', name: '¿Qué perfil de azafata se pide más en Alicante?', acceptedAnswer: { '@type': 'Answer', text: 'El perfil bilingüe (inglés) tiene mucha demanda por el turismo europeo de la Costa Blanca, especialmente en bodas y eventos de playa. También hay demanda estable de azafatas de protocolo para eventos corporativos en el centro de Alicante.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Azafatas Alicante', item: 'https://xpeak.es/blog/precio-azafatas-alicante' }] };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=8025&k=val';
+
+const path = '/blog/precio-azafatas-alicante';
+const C = '#9A3412';
 
 export default function BlogPrecioAzafatasAlicante() {
   return (
-    <>
-      <Helmet>
-        <title>Precio azafatas para eventos en Alicante 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran las azafatas para eventos, bodas y ferias en Alicante y la Costa Blanca. Precios con su fuente y su fecha." />
-        <link rel="canonical" href="https://xpeak.es/blog/precio-azafatas-alicante" />
-        <meta property="og:title" content="Precio azafatas eventos Alicante 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Tarifas de azafatas para bodas en la Costa Blanca y eventos corporativos en Alicante." />
-        <meta property="og:url" content="https://xpeak.es/blog/precio-azafatas-alicante" />
-        <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('alicante')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Staff · Alicante · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de azafatas para eventos en Alicante: guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Alicante combina un centro de negocios activo con la fuerte temporada de bodas y eventos de playa de la Costa Blanca, entre abril y octubre.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cobran las azafatas en Alicante?"
-              answer={respuestaOficio('azafatas', 'Alicante')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Cuánto cuesta una azafata en Alicante</h2>
-              <PreciosOficio oficio="azafatas" />
-            </section>
-            <FotoGrande foto={foto('local-4', 'Sala con mesas largas vista desde arriba')} />
-            <section>
-              <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Alicante</h2>
-              <div className="space-y-2">{['Fincas y villas del interior de la Costa Blanca: bodas en temporada abril-octubre','Beach clubs y clubes de playa de la costa: eventos de marca y fiestas de temporada','Centro de Alicante capital: congresos y eventos corporativos durante todo el año','Zonas turísticas de Benidorm y alrededores: eventos de empresa y presentaciones'].map((item,i) => (<div key={i} className="flex items-start gap-3 p-3 rounded-lg" style={{ background: 'rgba(0,0,0,0.02)' }}><span className="text-xs font-black shrink-0 mt-0.5" style={{ color: '#059669' }}>✓</span><p className="text-xs" style={{ color: '#111' }}>{item}</p></div>))}</div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">{faqStructured.mainEntity.map(f => (<div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}><h3 className="text-sm font-bold mb-2">{f.name}</h3><p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p></div>))}</div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
-                  { href: '/blog/precio-azafatas-eventos-espana', cat: 'Nacional', title: 'Precio azafatas para eventos en España: guía 2027' },
-                  { href: '/blog/personal-de-imagen-ferias-y-congresos', cat: 'Staff', title: 'Personal de imagen para ferias y congresos' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(5,150,105,0.1)', color: '#059669', border: '1px solid rgba(5,150,105,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Necesitas azafatas para tu evento en Alicante?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Alicante. Contrato digital opcional.</p>
-              <a href="/contratar-staff/alicante" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>Ver staff en Alicante →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/precio-azafatas-alicante' tag='Staff' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Azafatas para eventos en Alicante: precio 2027 y cuántas pedir" h1="Azafatas para eventos en Alicante: cuánto cuestan y qué pedirles"
+      metaDesc="Cuánto cuesta una azafata para eventos, ferias y bodas en Alicante en 2027, qué idiomas pedir en la costa, cuántas hacen falta y cómo aguantar el calor."
+      entradilla="Recibir bien es acordarse de la gente. Prueba con cinco caras y siete segundos."
+      publicada="2026-06-14" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="Azafatas"
+      migas={[{ nombre: 'Azafatas', href: '/contratar-azafata' }, { nombre: 'Alicante' }]}
+      foto={fotoCiudad('alicante')!} color={C}
+      pieza={<ComoSeLlamaba articulo={path} />}
+      indice={[{ id: 'pieza', label: '¿Cómo se llamaba?' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'nombre', label: 'Recibir por el nombre' }, { id: 'donde', label: 'Feria, hotel o boda' }, { id: 'idiomas', label: 'Los idiomas' }, { id: 'calor', label: 'El calor' }]}
+      pregunta="¿Buscas azafatas o lo eres?"
+      caminos={[
+        { id: 'busco', titulo: 'Busco azafatas', Icon: Search, color: C, indice: [{ id: 'encargo', label: 'El encargo, en cuatro líneas' }], contenido: <>
+          <H2 id="encargo">El encargo, en cuatro líneas</H2>
+      <Lista color={C} filas={[
+        { que: 'Qué hacen', como: 'Recibir, repartir, acompañar o vender. Son trabajos distintos y no todo el mundo vale para todos.' },
+        { que: 'Dónde están de pie', como: 'A la sombra, al sol o con aire acondicionado. Cambia la ropa y los descansos.' },
+        { que: 'Quién es importante', como: 'Cinco fotos con nombre y cargo, la víspera. Que no le pidan la invitación al alcalde.' },
+        { que: 'Cuándo descansan', como: 'Diez minutos cada dos horas, por turnos. Se nota en la cara a las seis de la tarde.' },
+      ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Ves a quien trabaja por la zona y les escribes." boton="Ver personal en Alicante" href="/contratar-staff/alicante" />
+        </> },
+        { id: 'soy', titulo: 'Soy azafata', Icon: IdCard, color: '#0E5A6B', indice: [{ id: 'memoria', label: 'Un truco para los nombres' }], contenido: <>
+          <H2 id="memoria">Un truco para los nombres</H2>
+          <P>Repite el nombre en voz alta nada más oírlo: «Encantada, Vicent». Y únelo a algo que veas, las gafas o la barba. Con eso sube mucho lo que recuerdas al rato.</P>
+          <P>Pide la lista con fotos el día antes y estúdiatela en el autobús. Cuando saludas por su nombre a alguien que no te conoce, el cliente pregunta quién eres.</P>
+          <Invitacion color={"#0E5A6B"} titulo="Enseña los idiomas que hablas" texto="Tu tarifa, tu zona y los días libres." boton="Crear mi perfil" href="/auth?mode=register&role=azafata" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cobran las azafatas de eventos en Alicante?', a: respuestaOficio('azafatas', 'Alicante') },
+        { q: '¿Cuántas azafatas hacen falta?', a: 'Una por cada setenta u ochenta invitados que lleguen a la vez, y siempre dos como mínimo. Si una se va al baño, la puerta no se queda sola.' },
+        { q: '¿Qué idiomas conviene pedir?', a: 'Inglés para casi todo. En actos con residentes de la costa, también francés, alemán o neerlandés. Y valenciano si el acto es del ayuntamiento o de la Generalitat.' },
+        { q: '¿Quién pone el uniforme?', a: 'Lo normal es que lo ponga quien contrata si quiere uno concreto. Si vale con ir de negro, dilo y cada una trae lo suyo.' },
+        { q: '¿Con cuánto tiempo las reservo?', a: 'Tres o cuatro semanas. Para Hogueras, en junio, y para los sábados de verano, dos meses.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/precio-azafatas-eventos-espana">los precios de azafatas en toda España</A> o mira <A href="/blog/como-trabajar-de-azafata-de-eventos">cómo trabajar de azafata de eventos</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta una azafata en Alicante</H2>
+      <div className="mb-8"><PreciosOficio oficio="azafatas" grande /></div>
+      <P>Son tarifas de toda España, porque de Alicante aún no hay bastantes publicadas. <S>Pregunta si el precio cambia en domingo o de noche.</S></P>
+      <H2 id="nombre">Recibir por el nombre</H2>
+      <P>Nadie pide que se aprendan doscientos. Con diez basta: quien paga, quien habla, quien viene de lejos y quien se enfada si no le reconocen.</P>
+      <Lista color={C} filas={[
+        { que: 'Una hoja con fotos', como: 'Cara, nombre, cargo y qué mesa. Una sola hoja, que quepa en la mano.' },
+        { que: 'Cómo se pronuncia', como: 'Los apellidos extranjeros, escritos como suenan. Evita el momento de mirar la tarjeta y callarse.' },
+        { que: 'Quién avisa', como: 'Cuando llega el importante, una acompaña y otra escribe al organizador.' },
+      ]} />
+      <FotoGrande foto={foto('azali-2', 'Acreditaciones de un congreso colgadas de sus cordones azules', '50% 50%')} pie="La tarjeta es para los demás. Quien recibe ya debería saberse el nombre." />
+      <H2 id="donde">Feria, hotel o boda</H2>
+      <Lista color={C} filas={[
+        { que: 'En la feria', como: 'El recinto está junto al aeropuerto, ya en término de Elche. Sin coche se llega mal, así que arregla el transporte.' },
+        { que: 'En un hotel de la playa', como: 'Hay huéspedes que no son de tu acto. Hace falta una persona en el ascensor, no solo en la sala.' },
+        { que: 'En el puerto o un barco', como: 'Suela de goma y una lista impresa. Una vez que zarpa, ya no llega nadie.' },
+        { que: 'En una boda', como: 'Entrada, abanicos y autobús de vuelta. Con dos personas se arregla.' },
+      ]} />
+      <H2 id="idiomas">Los idiomas</H2>
+      <P>En la costa viven miles de personas de media Europa. Un acto de una inmobiliaria o de una clínica puede tener más invitados de fuera que de aquí. Mira la lista antes de pedir «inglés» por costumbre.</P>
+      <P>Y pruébalo. Una llamada de dos minutos en ese idioma, explicando cómo llegar al baño y a qué hora es el café, aclara más que cualquier título.</P>
+      <H2 id="calor">El calor</H2>
+      <P>Julio y agosto pasan de 30 grados de máxima media, con noches de 21, según <A href={CLIMA}>AEMET</A>. De pie al sol con chaqueta nadie sonríe más de una hora.</P>
+      <P>Sombra en la puerta, agua a mano y turnos de media hora si están fuera. Septiembre y octubre son mucho más amables: 28 y 25 grados. Llueve poco, unos 37 días en todo el año.</P>
+    </GuiaRevista>
   );
 }

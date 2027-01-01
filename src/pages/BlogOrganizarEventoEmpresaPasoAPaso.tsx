@@ -1,175 +1,90 @@
-import { Helmet } from 'react-helmet-async';
-import CtaProfesional from '@/components/CtaProfesional';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Briefcase, ClipboardList } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import CambiaLaHora from '@/components/blog-guia/CambiaLaHora';
+import PreciosDj from '@/components/PreciosDj';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
+import { rangoHoras } from '@/data/tarifasDj';
+import { EN_VIVO, MAGO, STAFF, rangoDiscoMovil } from '@/data/preciosDjFuentes';
 
-const article = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Cómo organizar un evento de empresa paso a paso (2027)',
-  description: 'Checklist completo para organizar un evento corporativo en España: presupuesto, proveedores, timeline y errores más comunes a evitar.',
-  datePublished: '2026-07-16',
-  dateModified: '2026-10-26',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
-  image: 'https://xpeak.es/og-image.jpg',
-  url: 'https://xpeak.es/blog/organizar-evento-empresa-paso-a-paso',
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Con cuánta antelación hay que empezar a organizar un evento de empresa?', acceptedAnswer: { '@type': 'Answer', text: 'Para eventos de más de 50 personas, entre 2 y 4 meses de antelación. Para cenas o presentaciones pequeñas, 3-4 semanas suelen ser suficientes. La antelación depende sobre todo de si necesitas reservar espacio y catering, que son los proveedores que antes se agotan en fechas populares.' } },
-    { '@type': 'Question', name: '¿Qué porcentaje del presupuesto se destina a cada partida?', acceptedAnswer: { '@type': 'Answer', text: 'Como orientación: catering 35-40%, espacio/alquiler 20-25%, entretenimiento (DJ, música en vivo) 10-15%, staff y azafatas 10%, producción audiovisual y decoración 10-15%. Varía según el tipo de evento: una gala de premios pesa más en producción, un team building pesa más en actividades.' } },
-    { '@type': 'Question', name: '¿Qué proveedores hay que contratar primero?', acceptedAnswer: { '@type': 'Answer', text: 'El espacio y el catering son los que se agotan antes y condicionan la fecha, así que se reservan primero. Después DJ o música en vivo, y por último staff, fotografía y decoración, que suelen tener más disponibilidad de última hora.' } },
-    { '@type': 'Question', name: '¿Se puede organizar un evento de empresa sin agencia?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, especialmente para eventos de hasta 100-150 personas. Con un buen checklist y comparando proveedores directamente (sin intermediarios), es perfectamente viable gestionarlo internamente y ahorrar la comisión de agencia, que suele ser del 10-20% del presupuesto total.' } },
-  ],
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Organizar evento de empresa paso a paso', item: 'https://xpeak.es/blog/organizar-evento-empresa-paso-a-paso' },
-  ],
-};
-
-const FASES = [
-  { fase: '8-12 semanas antes', tareas: ['Definir objetivo, aforo y presupuesto total', 'Reservar espacio o local', 'Contactar catering y pedir 2-3 presupuestos'] },
-  { fase: '4-8 semanas antes', tareas: ['Cerrar DJ, música en vivo o entretenimiento', 'Confirmar staff y personal de sala', 'Definir producción audiovisual (pantallas, sonido, iluminación)'] },
-  { fase: '2-4 semanas antes', tareas: ['Firmar contratos con todos los proveedores', 'Confirmar número final de asistentes al catering', 'Preparar timing detallado del evento (minuto a minuto)'] },
-  { fase: 'Última semana', tareas: ['Briefing final con cada proveedor', 'Confirmar horarios de montaje y acceso al espacio', 'Tener un plan B para imprevistos (lluvia, bajas de última hora)'] },
-];
-
-const ERRORES = [
-  { error: 'No pedir varios presupuestos por partida', consecuencia: 'Pagar hasta un 30-40% más de lo necesario sin saberlo, especialmente en catering y espacio.' },
-  { error: 'Cerrar el DJ o la música al final', consecuencia: 'Los mejores perfiles en fechas populares (jueves-sábado, primavera y otoño) se agotan antes que el espacio.' },
-  { error: 'No especificar horarios de montaje en el contrato', consecuencia: 'El proveedor llega tarde o cobra horas extra que no estaban acordadas.' },
-  { error: 'No tener un único punto de contacto por proveedor', consecuencia: 'Mensajes cruzados entre varias personas del equipo generan errores y duplicidad de gestiones.' },
-];
+const path = '/blog/organizar-evento-empresa-paso-a-paso';
+const C = '#14532D';
 
 export default function BlogOrganizarEventoEmpresaPasoAPaso() {
   return (
-    <>
-      <Helmet>
-        <title>Cómo organizar un evento de empresa paso a paso (2027) | XPEAK</title>
-        <meta name="description" content="Checklist completo para organizar un evento corporativo en España: presupuesto por partidas, timeline de contratación y errores más comunes a evitar." />
-        <link rel="canonical" href="https://xpeak.es/blog/organizar-evento-empresa-paso-a-paso" />
-        <meta property="og:title" content="Cómo organizar un evento de empresa paso a paso | XPEAK Blog" />
-        <meta property="og:description" content="Checklist completo: presupuesto por partidas, timeline y errores a evitar al organizar un evento corporativo." />
-        <meta property="og:url" content="https://xpeak.es/blog/organizar-evento-empresa-paso-a-paso" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('azafata-2', 'Salón de actos preparado antes de abrir puertas')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#0D9488' }}>Organizadores · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo organizar un evento de empresa paso a paso</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
-              Un checklist realista, sin florituras: qué contratar primero, cuánto presupuesto asignar a cada partida y qué errores cuestan más tiempo y dinero cuando organizas un evento corporativo sin agencia.
-            </p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Timeline: qué hacer y cuándo</h2>
-              <div className="space-y-3">
-                {FASES.map((f, i) => (
-                  <div key={f.fase} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-black mb-2" style={{ color: '#0D9488' }}>{f.fase}</p>
-                    <ul className="space-y-1">
-                      {f.tareas.map(t => (
-                        <li key={t} className="text-sm leading-relaxed" style={{ color: '#333' }}>• {t}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <FotoGrande foto={foto('software-2', 'Varias personas toman notas en una reunión')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Presupuesto: cómo repartirlo por partidas</h2>
-              <p className="text-base leading-relaxed mb-4" style={{ color: '#222' }}>
-                No hay una regla fija, pero esta distribución orientativa evita que una partida se coma el presupuesto de las demás:
-              </p>
-              <div className="space-y-2">
-                {[
-                  { partida: 'Catering', pct: '35-40%' },
-                  { partida: 'Espacio / alquiler', pct: '20-25%' },
-                  { partida: 'Entretenimiento (DJ, música en vivo)', pct: '10-15%' },
-                  { partida: 'Staff y azafatas', pct: '10%' },
-                  { partida: 'Producción audiovisual y decoración', pct: '10-15%' },
-                ].map((row, i) => (
-                  <div key={row.partida} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.partida}</p>
-                    <span className="text-xs font-black ml-4 shrink-0" style={{ color: '#0D9488' }}>{row.pct}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Errores que más cuestan (tiempo y dinero)</h2>
-              <div className="space-y-3">
-                {ERRORES.map((e, i) => (
-                  <div key={e.error} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-black mb-1">{e.error}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{e.consecuencia}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map((f) => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <p className="text-sm font-black mb-2">{f.name}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(13,148,136,0.04)', border: '1px solid rgba(13,148,136,0.12)' }}>
-              <p className="text-sm font-black mb-2">Organiza tu evento sin hojas de cálculo sueltas</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>
-                Compara proveedores, firma contratos digitales y controla el presupuesto de cada partida desde un único panel.
-              </p>
-              <a href="/organizar-eventos" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#0D9488,#B8941E)', color: '#000' }}>
-                Ver panel de organización →
-              </a>
-            </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <BlogRelatedPosts currentSlug='/blog/organizar-evento-empresa-paso-a-paso' tag='Eventos' />
-        <CtaProfesional slug="" origen="blog" />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Cómo organizar un evento de empresa paso a paso en 2027" h1="Cómo organizar un evento de empresa paso a paso"
+      metaDesc="Qué decidir primero, a quién llamar y cuándo, cuánto cuestan el DJ, la música y el personal en 2027, y una hoja con horarios para que nadie se pierda."
+      entradilla="El plan aguanta hasta que alguien cambia la hora. Ahí se ve quién lo llevaba."
+      publicada="2026-07-16" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="Empresas"
+      migas={[{ nombre: 'Eventos de empresa', href: '/organizar-eventos' }, { nombre: 'Paso a paso' }]}
+      foto={foto('orgpas-1', 'Un hombre habla de pie ante un local lleno de gente sentada a las mesas', '50% 50%')} color={C}
+      pieza={<CambiaLaHora articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Cambia la hora' }, { id: 'antes', label: 'Antes de llamar a nadie' }, { id: 'calendario', label: 'Qué hacer y cuándo' }, { id: 'precio', label: 'Cuánto cuesta cada cosa' }, { id: 'hoja', label: 'La hoja de la noche' }, { id: 'falla', label: 'Lo que suele fallar' }]}
+      pregunta="¿Lo organizas o trabajas en ellos?"
+      caminos={[
+        { id: 'organizo', titulo: 'Me ha tocado a mí', Icon: ClipboardList, color: C, indice: [{ id: 'jefe', label: 'Lo que tienes que sacarle a tu jefe' }], contenido: <>
+          <H2 id="jefe">Lo que tienes que sacarle a tu jefe</H2>
+      <Lista color={C} filas={[
+        { que: 'Un número', como: 'Cuánto hay, con impuestos. «Algo apañado» no es un presupuesto.' },
+        { que: 'Para qué es', como: 'Dar las gracias, vender o presentar algo. Si son las tres, no saldrá ninguna.' },
+        { que: 'Quién decide', como: 'Una persona. Con cinco opinando, las servilletas duran dos semanas.' },
+        { que: 'Si va a hablar', como: 'Y cuánto. Ponlo en el horario con cinco minutos de más, que los usará.' },
+      ]} />
+          <Invitacion color={C} titulo="Pide varios oficios a la vez" texto="Di el día, el sitio y a quién necesitas. Te contesta quien esté libre." boton="Pedir profesionales" href="/pedir" />
+        </> },
+        { id: 'trabajo', titulo: 'Trabajo en eventos', Icon: Briefcase, color: '#1E3A5F', indice: [{ id: 'facil', label: 'Pónselo fácil a quien organiza' }], contenido: <>
+          <H2 id="facil">Pónselo fácil a quien organiza</H2>
+          <P>Casi nunca es su trabajo. Le ha caído encima y tiene miedo de olvidarse de algo. Mándale una lista corta: qué necesitas, a qué hora llegas y qué enchufe usas.</P>
+          <P>Presupuesto con impuestos, factura rápida y un teléfono que se coja. En empresas repiten cada año, y repiten con quien no dio trabajo.</P>
+          <Invitacion color={"#1E3A5F"} titulo="Que te encuentren las empresas" texto="Tu oficio, tu zona y lo que cobras." boton="Crear mi perfil" href="/auth?mode=register&role=event_manager" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Con cuánto tiempo se organiza un evento de empresa?', a: 'Tres meses para cien personas, sin agobios. En seis semanas también sale, si no es diciembre ni junio. Lo primero que se agota es el sitio, después el DJ y el catering.' },
+        { q: '¿Cuánto cuesta el personal de un evento de empresa?', a: `Un camarero o una azafata piden ${STAFF.rango} la hora, según los ${STAFF.n} que publican su tarifa en XPEAK. Un DJ solo, 4 horas, ${rangoHoras(4)}. Con su equipo, ${rangoDiscoMovil(4)}.` },
+        { q: '¿Hace falta una agencia?', a: 'Para una cena de ochenta personas, no. Para trescientas con escenario, pantallas y autobuses, te ahorra dinero además de sueño.' },
+        { q: '¿Cómo se reparte el presupuesto?', a: 'Empieza por lo que no se puede quitar: sitio y comida. Lo que queda es para música, personal y detalles. Guarda una parte sin asignar, porque siempre aparece algo.' },
+        { q: '¿Qué hago si algo cambia el mismo día?', a: 'Un solo mensaje, igual para todos, con la hora nueva. Y pide que contesten «visto». Quien no conteste en diez minutos, llamada.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/ideas-eventos-empresa-originales">ideas para eventos de empresa</A> o con <A href="/blog/como-contratar-personal-para-un-evento">cómo contratar al personal</A>.</>}
+    >
+      <H2 id="antes">Antes de llamar a nadie</H2>
+      <P>Tres datos: cuántos sois, qué día y cuánto hay. Con eso cualquiera te da precio en una tarde. Sin eso te mandan un catálogo.</P>
+      <P>Si el día no está decidido, da dos opciones. Un jueves suele tener más sitios libres que un viernes, y el lunes la gente viene a trabajar con buena cara.</P>
+      <H2 id="calendario">Qué hacer y cuándo</H2>
+      <Lista color={C} filas={[
+        { que: 'Tres meses antes', como: 'El sitio y la fecha. Visítalo a la misma hora del evento, para ver la luz, el ruido y el aparcamiento.' },
+        { que: 'Dos meses antes', como: 'Comida, música y sonido. Pregunta qué trae cada uno, que los altavoces a veces no los trae nadie.' },
+        { que: 'Un mes antes', como: 'Invitaciones, con las alergias en la misma respuesta. Y autobús, si se va a beber.' },
+        { que: 'Dos semanas antes', como: 'Camareros, azafatas y fotógrafo cerrados. Número de invitados casi definitivo.' },
+        { que: 'La semana antes', como: 'Una llamada a cada uno para repasar la hora. Cinco minutos por llamada.' },
+        { que: 'El día después', como: 'Las gracias, las fotos y las facturas. Apunta qué harías distinto, que el año que viene no te acordarás.' },
+      ]} />
+      <FotoGrande foto={foto('orgpas-2', 'Dos mujeres buscan una acreditación en la mesa de registro', '50% 40%')} pie="Las acreditaciones, puestas la tarde anterior. Por la mañana ya no da tiempo." />
+      <H2 id="precio">Cuánto cuesta cada cosa</H2>
+      <PreciosDj grande filas={[
+        { que: 'Camarero o azafata, por hora', precio: STAFF.rango },
+        { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
+        { que: 'Disco móvil, el DJ con su equipo, 4 horas', precio: rangoDiscoMovil(4) },
+        { que: 'Un músico en directo', precio: EN_VIVO.solista },
+        { que: 'Una banda', precio: EN_VIVO.banda },
+        { que: 'Mago', precio: MAGO.rango },
+      ]} fuentes={['staff', 'xpeak', 'disco', 'vivo', 'mago']}>
+        <P>La comida y el sitio cambian demasiado de una ciudad a otra para darte una cifra seria. <S>Pide tres presupuestos con el mismo texto, o no podrás compararlos.</S></P>
+      </PreciosDj>
+      <H2 id="hoja">La hoja de la noche</H2>
+      <P>Una cara de folio. Hora, qué pasa, quién lo hace y su teléfono. La tienen todos: la cocina, el DJ, la puerta y el director.</P>
+      <Lista color={C} filas={[
+        { que: '19:00', como: 'Llegan DJ y técnico. Prueba de sonido y del micrófono.' },
+        { que: '20:30', como: 'Personal en su sitio. Música baja.' },
+        { que: '21:00', como: 'Entran los invitados. Una copa en la mano antes de cinco minutos.' },
+        { que: '21:30', como: 'Discurso. Antes de la cena, nunca entre platos.' },
+        { que: '21:45', como: 'Cena. El DJ no sube el volumen hasta el postre.' },
+        { que: '00:00', como: 'Baile. El primer autobús sale a la una y media.' },
+      ]} />
+      <H2 id="falla">Lo que suele fallar</H2>
+      <P>El micrófono, porque nadie lo probó con la sala llena. El ordenador de la presentación, que no tiene el cable que hace falta. Y el vegetariano, que avisó y nadie lo apuntó.</P>
+      <P>Las tres se arreglan con una persona que no tenga otra cosa que hacer esa noche. No puedes ser tú si además das la bienvenida.</P>
+    </GuiaRevista>
   );
 }

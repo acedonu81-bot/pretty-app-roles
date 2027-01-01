@@ -268,6 +268,17 @@ const CREDITOS = {
   'djciv-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/elegant-wedding-floral-arch-in-sunlit-garden-32994470/', licencia: 'licencia libre' },
   'perso-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/waiter-carrying-tray-with-snacks-15761595/', licencia: 'licencia libre' },
   'perso-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/portrait-of-man-in-apron-20185223/', licencia: 'licencia libre' },
+  'camgij-2': { autor: 'Manuel Antonio García Pérez', url: 'https://commons.wikimedia.org/wiki/File:Cul%C3%ADn_de_sidra.jpeg', licencia: 'dominio público' },
+  'saxof-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/a-man-playing-the-saxophone-9002884/', licencia: 'licencia libre' },
+  'saxof-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/person-holding-saxophone-in-gray-scale-photography-164934/', licencia: 'licencia libre' },
+  'azsan-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/person-arranging-name-tags-with-laces-on-a-desk-7648472/', licencia: 'licencia libre' },
+  'azali-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/close-up-shot-of-identification-badges-for-the-participants-8761297/', licencia: 'licencia libre' },
+  'orgpas-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/speaker-engaging-audience-in-packed-venue-35755223/', licencia: 'licencia libre' },
+  'orgpas-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/women-party-technology-event-7648051/', licencia: 'licencia libre' },
+  'musbod-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/joyful-wedding-dance-floor-celebration-38661371/', licencia: 'licencia libre' },
+  'musbod-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/laughing-newlyweds-on-wedding-18364139/', licencia: 'licencia libre' },
+  'maqbenid-2': { autor: 'Comakut', url: 'https://commons.wikimedia.org/wiki/File:Benidorm_paseo_mar%C3%ADtimo.jpg', licencia: 'CC BY 2.5' },
+  'maqbarna-2': { autor: 'Massimo Catarinella', url: 'https://commons.wikimedia.org/wiki/File:CasaBatllo.jpg', licencia: 'CC BY 3.0' },
 } satisfies Record<string, Credito>;
 
 export type IdFoto = keyof typeof CREDITOS;
