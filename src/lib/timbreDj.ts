@@ -55,34 +55,48 @@ export function prepararAudio(): AudioContext | null {
   return audio;
 }
 
-const VOZ = '/sounds/admin/cuidadin.mp3';
-let voz: Promise<AudioBuffer> | null = null;
-/** Baja la frase una sola vez; si falla la red, se vuelve a intentar en el siguiente aviso. */
-function cargarVoz(ctx: AudioContext): Promise<AudioBuffer> {
-  voz ??= fetch(VOZ)
+const VOZ_SOLICITUD = '/sounds/admin/cuidadin.mp3';
+const VOZ_ALTA = '/sounds/admin/tomaa.mp3';
+const voces = new Map<string, Promise<AudioBuffer>>();
+/** Baja cada frase una sola vez; si falla la red, se vuelve a intentar en el siguiente aviso. */
+function cargarVoz(ctx: AudioContext, url: string): Promise<AudioBuffer> {
+  const ya = voces.get(url);
+  if (ya) return ya;
+  const nueva = fetch(url)
     .then(r => { if (!r.ok) throw new Error(`voz ${r.status}`); return r.arrayBuffer(); })
     .then(b => ctx.decodeAudioData(b))
-    .catch(e => { voz = null; throw e; });
-  return voz;
+    .catch(e => { voces.delete(url); throw e; });
+  voces.set(url, nueva);
+  return nueva;
 }
 
-let sonando = false;
+const pedidas = new Set<string>();
+let turno: Promise<void> = Promise.resolve();
 /** Devuelve si ha sonado: una pestaña donde nadie ha tocado nada no tiene permiso para sonar. */
-export async function sonarTimbre(): Promise<boolean> {
+async function sonar(url: string): Promise<boolean> {
   const ctx = prepararAudio();
   if (!ctx) return false;
-  if (sonando) return true; // sin pisarse si se pulsa «Probar» varias veces
-  sonando = true;
+  if (pedidas.has(url)) return true; // sin pisarse si se pulsa «Probar» varias veces
+  pedidas.add(url);
+  // Una solicitud y un alta a la vez: la segunda frase espera a que acabe la primera.
+  const anterior = turno;
+  let soltar = () => {};
+  turno = new Promise(r => { soltar = r; });
+  const fin = () => { pedidas.delete(url); soltar(); };
   try {
-    const voz = await cargarVoz(ctx);
+    const voz = await cargarVoz(ctx, url);
+    await anterior;
     // Sin gesto previo, resume() no termina nunca: se espera medio segundo y se deja estar.
     if (ctx.state !== 'running') await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 500))]);
-    if ((ctx.state as string) !== 'running') { sonando = false; return false; }
+    if ((ctx.state as string) !== 'running') { fin(); return false; }
     const fuente = ctx.createBufferSource();
     fuente.buffer = voz;
-    fuente.onended = () => { sonando = false; };
+    fuente.onended = fin;
     fuente.connect(ctx.destination);
     fuente.start();
     return true;
-  } catch { sonando = false; return false; /* sin voz: queda el aviso escrito */ }
+  } catch { fin(); return false; /* sin voz: queda el aviso escrito */ }
 }
+export const sonarTimbre = () => sonar(VOZ_SOLICITUD);
+/** «¡Tomaaa! ¡Alta nueva!» (1 ene 2027). */
+export const sonarAlta = () => sonar(VOZ_ALTA);

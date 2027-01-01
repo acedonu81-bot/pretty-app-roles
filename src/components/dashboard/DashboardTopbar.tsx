@@ -10,6 +10,7 @@ import GigWonPopup from '@/components/GigWonPopup';
 import { useIsAdmin } from '@/hooks/useIsAdmin';
 import { useAvisoCobros, useJackpotCobro } from '@/hooks/useAvisoCobros';
 import { useTimbreDj } from '@/hooks/useTimbreDj';
+import { useAvisoAltas } from '@/hooks/useAvisoAltas';
 import BilletesEuro from './BilletesEuro';
 import BandejaAvisos from './avisos/BandejaAvisos';
 import { tarjetasDe, type Aviso, type AvisoBD } from './avisos/avisos';
@@ -36,6 +37,7 @@ const DashboardTopbar = ({ onMenuToggle, isMobile, onSearch, searchQuery = '', o
   const { hayCobro } = useAvisoCobros(isAdmin);
   useJackpotCobro(isAdmin);
   useTimbreDj(isAdmin);
+  useAvisoAltas(isAdmin);
   // En móvil el campo de texto competía por ancho con logo, menú, campana y
   // avatar y el placeholder se cortaba a mitad de palabra ("Q" + letra suelta
   // reportado por el usuario). En vez de seguir acortando texto: solo lupa
