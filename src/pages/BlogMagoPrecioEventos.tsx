@@ -165,7 +165,7 @@ export default function BlogMagoPrecioEventos() {
               <p className="text-5xl sm:text-6xl font-black whitespace-nowrap mb-3 sm:mb-0" style={{ color: '#5B21B6' }}>150-250 €</p>
               <div>
                 <p className="text-sm font-black mb-1">¿Cuánto cobra un mago en España en 2027?</p>
-                <p className="text-lg leading-snug">Es el <Subrayado>precio medio de un mago</Subrayado> según <a href={CRONOSHARE} target="_blank" rel="noopener" className="underline">Cronoshare</a>. Bodas y empresas suelen pagar más.</p>
+                <p className="text-lg leading-snug">Es el <Subrayado>precio medio de un mago</Subrayado> según <a href={CRONOSHARE} target="_blank" rel="nofollow noopener" className="underline">Cronoshare</a>. Bodas y empresas suelen pagar más.</p>
               </div>
             </div>
 
@@ -213,7 +213,7 @@ export default function BlogMagoPrecioEventos() {
               <table className="w-full text-sm sm:text-base mb-3">
                 <tbody>{CUMPLES.map(c => (
                   <tr key={c.quien} style={{ borderBottom: '1px solid #E7E2D6' }}>
-                    <td className="py-3 pr-2"><a href={c.href} target="_blank" rel="noopener" className="font-black underline">{c.quien}</a><span className="block text-xs" style={{ color: '#4b5563' }}>{c.que}</span></td>
+                    <td className="py-3 pr-2"><a href={c.href} target="_blank" rel={c.href === CRONOSHARE ? 'nofollow noopener' : 'noopener'} className="font-black underline">{c.quien}</a><span className="block text-xs" style={{ color: '#4b5563' }}>{c.que}</span></td>
                     <td className="py-3 text-right font-black" style={{ color: '#5B21B6' }}>{c.precio}</td>
                   </tr>
                 ))}</tbody>

@@ -292,7 +292,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
           ['Evento', d.eventType || '—'],
           ['Valoración', `${'★'.repeat(d.rating)}${'☆'.repeat(5 - d.rating)}`],
         ])}
-        <p style="color:#0a0908;font-size:13px;line-height:1.6;margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(10,9,8,0.05)">"${esc(d.comment)}"</p>
+        <p style="color:#0a0908;font-size:13px;line-height:1.6;margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(10,9,8,0.05)">${d.comment ? `"${esc(d.comment)}"` : 'Sin comentario, solo estrellas'}</p>
       </div>
       ${btn('Revisar en el Panel Admin →', 'https://xpeak.es/dashboard?view=admin')}
     `),
@@ -713,6 +713,35 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     };
   },
 
+  // Aviso a los profesionales de «Pide tu reseña» (1 ene 2027). Solo envío interno. El botón abre
+  // WhatsApp con el mensaje escrito (el mismo de PideTuResena.tsx), sin pasar por el panel.
+  pide_tu_resena: (d) => {
+    const nombre = String(d.name ?? '').trim();
+    const p = /^[0-9a-f-]{36}$/.test(String(d.user_id)) ? d.user_id : '';
+    const mensaje = `¡Gracias por contar conmigo! ¿Me dejas una reseña en XPEAK? Me ayuda mucho: https://xpeak.es/valorar?p=${p}`;
+    return {
+      subject: 'Pide reseña a tus clientes de diciembre',
+      to: d.email,
+      html: base(`
+        <img src="https://xpeak.es/api/valorar-imagen?p=${p}" width="472" alt="¿Qué tal fue?" style="display:block;width:100%;height:auto;margin:0 0 28px;border:0;border-radius:16px;background:#F0D27A;box-shadow:0 2px 4px rgba(74,50,0,0.16),0 16px 30px rgba(110,78,0,0.28)">
+        <h2 style="font-size:24px;line-height:1.25;font-weight:900;margin:0 0 14px;color:#0a0908">Pide reseña a tus clientes de diciembre</h2>
+        <p style="color:#374151;font-size:15px;line-height:1.7;margin:0 0 14px">
+          ${nombre ? `Hola, <strong style="color:#0a0908">${esc(nombre)}</strong>. ` : ''}Ya tienes tu enlace para que tus clientes te valoren en XPEAK, aunque te contrataran por fuera. ${d.con_foto ? 'Les llega esta imagen, con tu foto.' : 'Les llega esta imagen; si subes tu foto, saldrá en ella.'}
+        </p>
+        <p style="color:#374151;font-size:15px;line-height:1.7;margin:0 0 4px">
+          Solo vale para trabajos de los <strong style="color:#0a0908">últimos 30 días</strong>: a los de principios de diciembre se les acaba el plazo.
+        </p>
+        ${btn('Pedir reseña por WhatsApp', `https://wa.me/?text=${encodeURIComponent(mensaje)}`)}
+        <p style="color:#4B5563;font-size:13px;line-height:1.6;margin:14px 0 0;text-align:center">
+          Se abre WhatsApp con el mensaje escrito y tú eliges a quién. El enlace también está en tu panel, en «Reseñas».
+        </p>
+        <p style="color:#4B5563;font-size:13px;line-height:1.6;margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(212,175,55,0.3)">
+          Tu cliente confirma su correo, XPEAK la revisa y sale en tu ficha. Se publican las buenas y las malas, y no se puede dar nada a cambio.
+        </p>
+      `, 'Mándales tu enlace por WhatsApp: el mensaje ya está escrito'),
+    };
+  },
+
   // 2c. La oferta se cubrió — aviso a quien se apuntó y no salió elegido.
   //
   // 13 oct 2026: la oferta de Burguerfest (DJ en Seseña, 16 y 17 oct) avisó a 43
@@ -1044,6 +1073,26 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         Si no conoces a esta persona o no trabajó en tu evento, ignora este correo y no se confirmará nada.
       </p>
     `, `Confirma el evento de ${esc(d.profesional)}`),
+  }),
+
+  // Enlace «Pide tu reseña» (1 ene 2027): el cliente confirma que el correo es suyo. La
+  // página pide pulsar un botón: abrir el correo no confirma nada. Solo lo manda resena-enlace.
+  // Sin nombre, nota ni comentario: el correo lo puede haber puesto otra persona y nadie debe
+  // poder mandar su texto con nuestra marca. Lo escrito se ve en la página, con el enlace firmado.
+  confirmar_resena: (d) => ({
+    subject: `Confirma tu reseña de ${esc(d.profesional)}`,
+    to: d.email,
+    html: base(`
+      ${/^[0-9a-f-]{36}$/.test(String(d.p)) ? `<img src="https://xpeak.es/api/valorar-imagen?p=${d.p}" width="472" alt="¿Qué tal fue?" style="display:block;width:100%;height:auto;margin:0 0 26px;border:0;border-radius:16px;background:#F0D27A;box-shadow:0 2px 4px rgba(74,50,0,0.16),0 16px 30px rgba(110,78,0,0.28)">` : ''}
+      <h2 style="font-size:24px;font-weight:900;margin:0 0 10px;color:#0a0908">Solo falta confirmarla</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">
+        Alguien ha escrito una reseña de <strong style="color:#0a0908">${esc(d.profesional)}</strong> en XPEAK con este correo. Si has sido tú, pulsa el botón para verla y confirmarla.
+      </p>
+      ${btn('Ver y confirmar mi reseña', enlaceSeguro(d.enlace, 'https://xpeak.es'))}
+      <p style="color:#6B7280;font-size:13px;line-height:1.6;margin:20px 0 0;text-align:center">
+        El botón vale 7 días. Si no has sido tú, ignora este correo y no se publicará nada.
+      </p>
+    `, 'Pulsa el botón para confirmar tu reseña'),
   }),
 
   // Trayectoria verificada (22 nov 2026): a los 3 días del evento se pregunta a
@@ -2336,8 +2385,8 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       ])}
       ${d.solo_con_plan === true
         // DJ base de Madrid (1 dic 2026): la ve, pero para contestar necesita un plan.
-        ? `<p style="color:#0a0908;font-size:14px;line-height:1.6;text-align:center;background:#FBF3DD;border-radius:10px;padding:12px;margin:0 0 14px">Este cliente está buscando DJ ahora. <strong>En Madrid, para contestar a los clientes necesitas un plan.</strong> Con Profesional contestas a todas las solicitudes que te lleguen.</p>
-      ${btn('Ver planes y contestar →', 'https://xpeak.es/dashboard?view=subscription')}`
+        ? `<p style="color:#0a0908;font-size:14px;line-height:1.6;text-align:center;background:#FBF3DD;border-radius:10px;padding:12px;margin:0 0 14px">Este cliente está buscando DJ ahora. <strong>Para contestarle necesitas un plan.</strong> Con Profesional contestas a todas las solicitudes que te lleguen.</p>
+      ${btn('Ver la solicitud y contestar →', 'https://xpeak.es/dashboard?view=flashbooking&tab=solicitudes')}`
         : d.contestar_url
         // Sin contraseña (31 dic 2026): el botón abre solo esta solicitud.
         ? `${btn('Poner precio y contestar →', String(d.contestar_url))}
@@ -2565,9 +2614,9 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       ${d.valorar_url
         ? btn('Valorar y ver mi reseña →', enlaceSeguro(d.valorar_url, 'https://xpeak.es'))
         : btn('Ver mi reseña →', 'https://xpeak.es/dashboard')}
-      <p style="color:#4b5563;font-size:13px;line-height:1.75;margin:20px 0 0;text-align:center">
+      ${d.reviewer_user_id ? `<p style="color:#4b5563;font-size:13px;line-height:1.75;margin:20px 0 0;text-align:center">
         ¿Por qué no dejas tú también la tuya? Ayudas a que la comunidad de XPEAK siga creciendo con confianza real entre organizadores y profesionales.
-      </p>
+      </p>` : ''}
     `),
   }),
 
@@ -2806,8 +2855,12 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
     const nombres = tarjetas.map(c => String(c.nombre ?? '')).filter(Boolean);
     // 'premium' (4 dic 2026, ficha XDS 77,0): el precio del Premium en cuanto lo
     // da, en un correo solo para él; los demás llegan después en la comparativa.
+    // Segundo recordatorio (1 ene 2027): dice qué día se cierra la solicitud.
+    const cierra = modo === 'recordatorio' && d.cierra ? esc(d.cierra) : '';
     const subject = modo === 'premium'
       ? `${esc(d.name)}, ${esc(nombres[0] ?? 'un profesional')} ya te ha dado precio para ${que}`
+      : cierra
+      ? `${esc(d.name)}, ¿sigues buscando para ${que}?`
       : modo === 'recordatorio'
       ? `${esc(nombres.slice(0, 2).join(' y '))}${n > 2 ? ' y más' : ''} ${n === 1 ? 'sigue' : 'siguen'} esperando tu respuesta`
       : modo === 'actualizacion'
@@ -2873,6 +2926,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       html: base(`
         <h2 style="font-size:21px;font-weight:900;margin:0 0 10px;color:#0a0908">${titulo}</h2>
         <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">${intro}</p>
+        ${cierra ? `<p style="background:#FBF3DD;border-radius:10px;padding:12px 14px;margin:0 0 20px;color:#1F2937;font-size:14px;line-height:1.6">Si no contestas antes del <strong>${cierra}</strong>, cerramos la solicitud y ${n === 1 ? 'le decimos que no guarde' : 'les decimos que no guarden'} la fecha.</p>` : ''}
         ${fiesta ? `<div style="margin:0 0 20px">${btn(n === 1 ? 'Ver su propuesta' : 'Ver las propuestas y elegir', fiesta)}</div>` : ''}
         ${tarjetas.map(tarjeta).join('')}
         ${pendientes && modo !== 'recordatorio' && modo !== 'premium' ? `<p style="color:#6B7280;font-size:13px;line-height:1.6;margin:4px 0 0">${pendientes === 1 ? 'Otro profesional aún no ha contestado' : `Otros ${pendientes} profesionales aún no han contestado`}. Si dicen que sí, te los mandamos en un solo correo.</p>` : ''}
@@ -2897,6 +2951,25 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       ${btn(Number(d.otros) > 0 ? 'Ver a los demás' : 'Ver mi fiesta', enlaceDeFiesta(d.fiesta_url) ?? 'https://xpeak.es/auth?acceso=1')}`,
       'Puedes esperar o elegir a otro'),
   }),
+
+  // El cliente no contestó a los precios en el plazo (1 ene 2027): al profesional que dijo que sí.
+  solicitud_cerrada: (d) => {
+    const fecha = /^\d{4}-\d{2}-\d{2}$/.test(String(d.fecha ?? ''))
+      ? new Date(`${d.fecha}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' }) : '';
+    return {
+      subject: `${esc(d.cliente)} no ha contestado: solicitud cerrada`,
+      to: d.email,
+      replyTo: 'info@xpeak.es',
+      html: base(`
+      <h2 style="font-size:21px;font-weight:900;margin:0 0 10px;color:#0a0908">Solicitud cerrada</h2>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 14px">
+        Hola <strong style="color:#0a0908">${esc(d.name)}</strong>, le mandamos tu precio a <strong style="color:#0a0908">${esc(d.cliente)}</strong> y se lo recordamos, pero no ha contestado. La cerramos${fecha ? ` para que no tengas que guardar el ${esc(fecha)}` : ''}.
+      </p>
+      <p style="color:#4b5563;font-size:14px;line-height:1.7;margin:0 0 20px">Si más adelante te elige, te avisamos y decides tú. No tienes que hacer nada.</p>
+      ${btn('Ver mis solicitudes', 'https://xpeak.es/dashboard?view=flashbooking&tab=solicitudes')}`,
+        fecha ? `Ya no hace falta que guardes el ${fecha}` : 'Ya no hace falta que guardes la fecha'),
+    };
+  },
 
   // Al profesional que dijo que puede a un particular sin poner precio (antes
   // del 30 nov 2026 era opcional): que lo añada para salir con precio en la
@@ -3620,7 +3693,7 @@ async function atender(req: Request): Promise<Response> {
       }
 
       // La comparativa solo va a cuentas creadas por el formulario del particular.
-      if ((type === 'precio_pendiente' || type === 'fiesta_sin_confirmar') && !(isInternal || isService)) {
+      if ((type === 'precio_pendiente' || type === 'fiesta_sin_confirmar' || type === 'solicitud_cerrada') && !(isInternal || isService)) {
         return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403, headers: corsHeaders });
       }
       if (type === 'particular_comparativa' && (!(isInternal || isService) || userData?.user?.user_metadata?.particular !== 'true')) {

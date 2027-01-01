@@ -3,8 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import {
   Zap, Plus, Minus, X, ShoppingCart, CheckCircle, Clock, ChevronDown, ChevronUp,
   Camera, Headphones, UtensilsCrossed, Users, Video, Music, Mic2, Sparkles, Wine,
-  Disc3, ClipboardList, MapPin, TableProperties, Share2, RotateCcw, Link2,
-  Lightbulb, Euro, Send, AlertTriangle, CalendarDays, Heart,
+  Disc3, ClipboardList, MapPin, TableProperties, Share2, RotateCcw, Link2, Euro, Send, AlertTriangle, CalendarDays, Heart,
   BookOpen, ArrowRight,
 } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
@@ -184,13 +183,6 @@ const CHECKLIST_PHASES = [
 const ALL_TASKS = CHECKLIST_PHASES.flatMap((p, pi) => p.tasks.map((t, ti) => ({ id: `${pi}-${ti}`, text: t, color: p.color, phase: p.phase })));
 
 /* ─── Fun facts ───────────────────────────────────────────────────────────── */
-
-const FUN_FACTS = [
-  { text: 'La boda media en España dura 11 horas.' },
-  { text: 'Las fotos son lo que más lamentan no haber invertido más los recién casados.' },
-  { text: 'Cada invitado bebe de media 1,5 botellas de vino + 3 cañas durante la boda.' },
-  { text: 'Junio y septiembre son los meses más demandados. Reserva 14 meses antes en temporada alta.' },
-];
 
 /* ─── Icons ───────────────────────────────────────────────────────────────── */
 
@@ -592,19 +584,6 @@ export default function PresupuestoBoda() {
                     <p className="text-xs mt-1" style={{ color: '#6b7280' }}>mesas de {tableSize} para {guests} invitados</p>
                     <p className="text-xs mt-0.5" style={{ color: '#9ca3af' }}>Última mesa: {guests - (tablesCount - 1) * tableSize} personas</p>
                   </div>
-                </div>
-              </div>
-
-              {/* Fun facts */}
-              <div className="mt-6 rounded-2xl p-5" style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
-                <div className="flex items-center gap-2 mb-4"><Lightbulb size={16} style={{ color: '#8B6A00' }} /><p className="text-sm font-black" style={{ color: '#8B6A00' }}>¿Sabías que…?</p></div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {FUN_FACTS.map((f, i) => (
-                    <div key={i} className="flex items-start gap-2.5 p-3 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
-                      <span className="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-1.5" style={{ background: '#D4AF37' }} />
-                      <p className="text-xs leading-relaxed" style={{ color: '#4b5563' }}>{f.text}</p>
-                    </div>
-                  ))}
                 </div>
               </div>
             </div>

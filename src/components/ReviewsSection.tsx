@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { COMO_COMPROBAMOS, textoOrigen } from '@/components/resenas/origenResena';
 import { canSubmitReview, YesNoToggle } from '@/components/ReviewQuestions';
 
 // Reseñas de un profesional: lista, reporte y formulario para quien le
@@ -18,7 +19,8 @@ interface Review {
   reviewer_role: string;
   event_type: string | null;
   rating: number;
-  comment: string;
+  comment: string | null;
+  origen: string | null;
   created_at: string;
   approved: boolean;
   llego_puntual: boolean | null;
@@ -92,7 +94,7 @@ export const ReviewsSection = ({ professionalUserId, professionalName, googleRev
     if (!professionalUserId) return;
     supabase
       .from('reviews')
-      .select('id, reviewer_name, reviewer_role, event_type, rating, comment, created_at, approved, llego_puntual, cumplio_acordado, volveria_contratar')
+      .select('id, reviewer_name, reviewer_role, event_type, rating, comment, created_at, approved, llego_puntual, cumplio_acordado, volveria_contratar, origen')
       .eq('reviewed_user_id', professionalUserId)
       .eq('approved', true)
       .order('created_at', { ascending: false })
@@ -248,20 +250,11 @@ export const ReviewsSection = ({ professionalUserId, professionalName, googleRev
         </div>
       )}
 
-      {/* Solo puede valorar quien contrató de verdad (booking completado con
-          este profesional) — evita reseñas falsas de gente que nunca contrató.
-          Este aviso solo tiene sentido cuando SÍ hay algo que valorar/ver: con
-          0 reseñas, mostrar "solo puede valorar quien..." + "sé el primero"
-          juntos subraya la falta de tracción en vez de ocultarla. */}
-      {reviews.length > 0 && !user && (
-        <p className="text-xs mb-3" style={{ color: '#666' }}>
-          Solo pueden valorar quienes hayan trabajado con {professionalName} a través de XPEAK.
-        </p>
-      )}
-      {reviews.length > 0 && user && eligibleBooking === null && (
-        <p className="text-xs mb-3" style={{ color: '#666' }}>
-          Solo pueden valorar quienes hayan trabajado con {professionalName} a través de XPEAK.
-        </p>
+      {reviews.length > 0 && (
+        <details className="text-xs mb-3" style={{ color: '#555' }}>
+          <summary className="cursor-pointer font-bold underline decoration-dotted underline-offset-4 py-1">Cómo comprobamos las reseñas</summary>
+          <p className="mt-1.5 leading-relaxed">{COMO_COMPROBAMOS}</p>
+        </details>
       )}
 
       {reviews.length > 0 && questionStats.length > 0 && (
@@ -281,6 +274,7 @@ export const ReviewsSection = ({ professionalUserId, professionalName, googleRev
                   <p className="text-xs" style={{ color: '#444' }}>
                     {r.reviewer_role}{r.event_type ? ` · ${r.event_type}` : ''}
                   </p>
+                  <p className="text-xs" style={{ color: '#6B7280' }}>{textoOrigen(r.origen)}</p>
                 </div>
                 <div className="flex flex-col items-end gap-1">
                   <StarRating value={r.rating} />
@@ -289,7 +283,7 @@ export const ReviewsSection = ({ professionalUserId, professionalName, googleRev
                   </span>
                 </div>
               </div>
-              <p className="text-sm leading-relaxed" style={{ color: '#333' }}>"{r.comment}"</p>
+              {r.comment && <p className="text-sm leading-relaxed" style={{ color: '#333' }}>"{r.comment}"</p>}
               {user && (
                 <button
                   onClick={() => setReportingReviewId(r.id)}

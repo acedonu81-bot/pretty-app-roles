@@ -22,7 +22,7 @@ describe('enlace para contestar', () => {
   it('ni tocado, ni con otro contenido, ni las llaves de otras páginas', async () => {
     const [a, f] = (await firmarContestar(U, B))!.split('.');
     const otro = btoa(JSON.stringify({ u: U, b: U, iat: Date.now(), c: 'e' })).replace(/=+$/, '');
-    for (const t of ['', 'x', a, `${a}.`, `${otro}.${f}`, `${a}.${f.slice(0, -2)}AA`, (await firmarFiesta(U, '2027-01-16'))!, new URL((await firmarAcceso(U, '/dashboard'))!).searchParams.get('t')!])
+    for (const t of ['', 'x', a, `${a}.`, `${otro}.${f}`, `${a}.${f[0] === 'A' ? 'B' : 'A'}${f.slice(1)}`, (await firmarFiesta(U, '2027-01-16'))!, new URL((await firmarAcceso(U, '/dashboard'))!).searchParams.get('t')!])
       expect(await leerContestar(t)).toBeNull();
   });
   it('deja de valer si cambia el correo o el WhatsApp', async () => {

@@ -4,6 +4,7 @@ import { COMUNION, discoMovilTexto, rangoDiscoMovil, soloDjTexto } from '@/data/
 import { rangoHoras } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
+import BlogAuthor from '@/components/BlogAuthor';
 
 const ARTICLES = [
   { href: '/blog/cuanto-cuesta-una-comunion-en-espana', tag: 'Presupuesto', title: '¿Cuánto cuesta una comunión en España 2027?', desc: 'Desglose por partidas: catering, DJ, fotógrafo, animación y decoración.' },
@@ -109,6 +110,7 @@ export default function HubComuniones() {
               <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs, fotógrafos, animadores y camareros para comuniones en toda España. Flash Booking para urgencias.</p>
               <a href="/auth?mode=register&role=empresario" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#6D28D9,#B8941E)', color: '#000' }}>Buscar profesionales para mi comunión →</a>
             </div>
+            <BlogAuthor />
           </div>
         </main>
         <BlogRelatedPosts currentSlug='/blog/comuniones-guia-completa' tag='Eventos' />

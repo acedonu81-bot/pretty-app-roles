@@ -1,3 +1,4 @@
+import { relExterno } from '@/lib/relExterno';
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Scissors, Search, Zap } from 'lucide-react';
@@ -181,7 +182,7 @@ export default function BlogPeluqueriaEventos() {
               <p className="text-5xl sm:text-6xl font-black whitespace-nowrap mb-3 sm:mb-0" style={{ color: '#DB2777' }}>120 €</p>
               <div>
                 <p className="text-sm font-black mb-1">¿Cuánto cuesta peinar a una novia a domicilio?</p>
-                <p className="text-lg leading-snug">El peinado de la novia <Subrayado>parte de 120 €</Subrayado>; el de una invitada, de 60 €. Cronoshare sitúa el servicio de peluquería de boda <a href={CRONOSHARE} target="_blank" rel="noopener noreferrer" className="underline">entre 100 y 150 €</a>.</p>
+                <p className="text-lg leading-snug">El peinado de la novia <Subrayado>parte de 120 €</Subrayado>; el de una invitada, de 60 €. Cronoshare sitúa el servicio de peluquería de boda <a href={CRONOSHARE} target="_blank" rel={relExterno(CRONOSHARE)} className="underline">entre 100 y 150 €</a>.</p>
               </div>
             </div>
 
@@ -247,7 +248,7 @@ export default function BlogPeluqueriaEventos() {
             </div>
 
             <p className="text-xs mt-6 leading-relaxed" style={{ color: '#4b5563' }}>
-              Precios de partida: una peluquera profesional de bodas a domicilio. Referencia externa: <a href={CRONOSHARE} target="_blank" rel="noopener noreferrer" className="underline">Cronoshare, peluquería para bodas</a>.
+              Precios de partida: una peluquera profesional de bodas a domicilio. Referencia externa: <a href={CRONOSHARE} target="_blank" rel={relExterno(CRONOSHARE)} className="underline">Cronoshare, peluquería para bodas</a>.
               Fotos con licencia CC0: rawpixel (recogido y ondas), Alvin Mahmudov y Anne Edgar en <a href="https://stocksnap.io" target="_blank" rel="noopener noreferrer" className="underline">StockSnap</a> (trenza y flores).
             </p>
             <BlogAuthor />

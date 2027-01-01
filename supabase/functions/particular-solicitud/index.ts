@@ -271,7 +271,8 @@ serve(async (req) => {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return json({ error: 'Email no válido' }, 400);
     // Teléfono opcional: vacío vale; si viene, tiene que ser un número real.
     // Si pide los presupuestos por WhatsApp, es obligatorio.
-    const telRaw = limpio(body.phone, 30);
+    // Sin marcar la casilla (1 ene 2027) el número no se usa ni se guarda. Las webs antiguas y ChatGPT no la mandan.
+    const telRaw = body.acepta_whatsapp === false ? '' : limpio(body.phone, 30);
     // Con teléfono, los presupuestos van por WhatsApp; sin él, por correo.
     d.canal = telRaw ? 'whatsapp' : 'email';
     if (telRaw) {

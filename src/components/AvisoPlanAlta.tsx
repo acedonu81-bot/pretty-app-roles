@@ -5,6 +5,8 @@ import { cobrosActivos } from '@/lib/pagos';
 import { zonaDePago } from '@/lib/altaDePago';
 import { subscriptionPlans } from '@/lib/subscriptions';
 
+// Desde el 1 ene 2027 la ficha se publica sin plan en toda España y el plan se pide al contestar
+// a un cliente (PLAN_AL_ENTRAR en lib/altaDePago.ts). Se sigue contando desde el principio.
 // El plan se cuenta ANTES de crear la cuenta (31 dic 2026). El registro decía «Sin tarjeta de
 // crédito» y, un minuto después, el DJ de Madrid, Barcelona o Andalucía se encontraba con los
 // planes y la tarjeta: de 7 que los vieron, ninguno terminó el pago.
@@ -45,8 +47,8 @@ export const LineaAlta = ({ rol }: { rol: string }) => {
   if (!puedeSerDj(rol) || !cobrosActivos()) return <>Solo 30 segundos</>;
   return (
     <>
-      Solo 30 segundos. Si eres DJ o disco móvil en Madrid, Barcelona o Andalucía, se entra con un plan
-      {isNative ? '.' : <>: <strong style={{ color: '#111' }}>desde {PRECIO}&nbsp;€ al mes, con el primer mes de prueba</strong>. Sin permanencia: cancelas cuando quieras.</>}
+      Solo 30 segundos, sin tarjeta. Si eres DJ o disco móvil, para contestar a los clientes necesitas un plan
+      {isNative ? '.' : <>: <strong style={{ color: '#111' }}>desde {PRECIO}&nbsp;€ al mes</strong>. En Madrid, Barcelona y Andalucía, el primer mes es de prueba. Sin permanencia.</>}
     </>
   );
 };
@@ -61,11 +63,11 @@ export const AvisoPlanCiudad = ({ rol, ciudad }: { rol: string; ciudad: string }
       style={{ background: '#F1FAF5', border: '1px solid rgba(5,150,105,0.35)', color: '#1f2937' }}>
       <CreditCard size={17} aria-hidden="true" className="mt-0.5 shrink-0" style={{ color: '#047857' }} />
       <div>
-        <p className="font-black" style={{ color: '#065f46' }}>¿Eres DJ o disco móvil? En {zona} se entra con un plan</p>
+        <p className="font-black" style={{ color: '#065f46' }}>¿Eres DJ o disco móvil? Publicas tu ficha sin tarjeta</p>
         {isNative
-          ? <p className="mt-1">Lo eliges después de crear tu cuenta. Sin permanencia.</p>
-          : <p className="mt-1">Desde {PRECIO}&nbsp;€ al mes. El primer mes es de prueba: pones la tarjeta y hoy pagas 0&nbsp;€. Si cancelas antes de que acabe, no se cobra nada. Sin permanencia: cancelas cuando quieras.</p>}
-        <p className="mt-1" style={{ color: '#4b5563' }}>Los demás oficios entran sin plan.</p>
+          ? <p className="mt-1">Para contestar a los clientes necesitas un plan. Lo eliges cuando te llegue una solicitud. Sin permanencia.</p>
+          : <p className="mt-1">Cuando te llegue una solicitud, para contestarla necesitas un plan, desde {PRECIO}&nbsp;€ al mes. En {zona} el primer mes es de prueba: si cancelas antes de que acabe, no se cobra nada. Sin permanencia.</p>}
+        <p className="mt-1" style={{ color: '#4b5563' }}>Los demás oficios contestan sin plan.</p>
       </div>
     </div>
     </>

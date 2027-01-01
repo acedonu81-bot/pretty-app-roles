@@ -1,3 +1,4 @@
+import { relExterno } from '@/lib/relExterno';
 import { useEffect, useState } from 'react';
 import { COMUNION, MAGO } from '@/data/preciosDjFuentes';
 import { useMezcla } from './useMezcla';
@@ -40,7 +41,7 @@ export default function CuantosNinosVienen({ articulo }: { articulo: string }) {
             {c.precio && <p className="text-xl font-black mt-2">{c.precio}</p>}
           </div>
           <div className="mt-3"><button type="button" onClick={() => (suena ? callar() : void poner([{ id: 'ninos', src: '/sounds/guias/cumple-ninos.mp3', volumen: fuerza }]))} className="px-7 py-3.5 text-lg font-black" style={{ background: '#fff', color: '#161412' }}>{suena ? 'Silencio' : 'Oír cómo será la tarde'}</button></div>
-          <p className="text-xs leading-relaxed mt-5">Precios orientativos: magos, de la <a className="underline" href={MAGO.url} target="_blank" rel="noopener noreferrer">guía de Cronoshare</a>; animación, lo que se paga en una comunión según <a className="underline" href={COMUNION.url} target="_blank" rel="noopener noreferrer">Vozpópuli</a>. El consejo es nuestro. Niños de verdad grabados por Engangskameraten en Freesound (CC0). Foto: <a className="underline" href="https://commons.wikimedia.org/wiki/File:Back_view_of_a_kid_blowing_candles_at_birthday_party.jpg" target="_blank" rel="noopener noreferrer">Shixart1985</a>, CC BY 2.0.</p>
+          <p className="text-xs leading-relaxed mt-5">Precios orientativos: magos, de la <a className="underline" href={MAGO.url} target="_blank" rel={relExterno(MAGO.url)}>guía de Cronoshare</a>; animación, lo que se paga en una comunión según <a className="underline" href={COMUNION.url} target="_blank" rel="noopener noreferrer">Vozpópuli</a>. El consejo es nuestro. Niños de verdad grabados por Engangskameraten en Freesound (CC0). Foto: <a className="underline" href="https://commons.wikimedia.org/wiki/File:Back_view_of_a_kid_blowing_candles_at_birthday_party.jpg" target="_blank" rel="noopener noreferrer">Shixart1985</a>, CC BY 2.0.</p>
         </div>
       </div>
     </section>

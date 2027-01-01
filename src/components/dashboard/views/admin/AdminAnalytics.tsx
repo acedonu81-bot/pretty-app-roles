@@ -31,6 +31,14 @@ type Negocio = { dia: string; altas: number; solicitudes: number; mensajes: numb
 type Busqueda = { termino: string; veces: number; sin_resultados: number };
 type Afiliado = { producto: string; clics: number; desde: string };
 type ClicRed = { cuando: string; red: string; origen: string; profesional: string | null; profesional_user_id: string | null; quien: string | null; session_id: string | null; device: string | null };
+/** «app cabina» → «App, cabina». El destino va detrás del origen desde el 1 ene 2027. */
+const nombreOrigen = (o?: string | null) => {
+  const [sitio, ...destino] = (o ?? '').split(' ');
+  const nombre = sitio === 'app' ? 'App' : sitio === 'publica' ? 'Pública' : sitio || 'sin origen';
+  const d = destino.join(' ').replace('cero', 'curso desde cero').replace('avanzado', 'curso avanzado');
+  return d ? `${nombre}, ${d}` : nombre;
+};
+
 type ClicBanner = { cuando: string; banner: string; origen: string | null; path: string; device: string | null; session_id: string | null; quien: string | null };
 type Blog = { articulo: string; visitas: number; sesiones: number; desde_buscador: number };
 type Lectura = { articulo: string; lecturas: number; mediana_seg: number; pct_mitad: number };
@@ -831,7 +839,7 @@ export default function AdminAnalytics() {
                     </span>
                     <span className="text-[0.6rem] font-bold px-1.5 py-0.5 rounded-full flex-shrink-0"
                       style={{ background: 'rgba(10,9,8,0.05)', color: 'rgba(10,9,8,0.5)' }}>
-                      {origen === 'app' ? 'App' : origen === 'publica' ? 'Pública' : origen || 'sin origen'}
+                      {nombreOrigen(origen)}
                     </span>
                     <span className="text-[0.65rem] flex-shrink-0" style={{ color: 'rgba(10,9,8,0.45)' }}>
                       {personas} {personas === 1 ? 'persona' : 'personas'}
@@ -850,7 +858,7 @@ export default function AdminAnalytics() {
                   </span>
                   <span className="flex-1 truncate" style={{ color: 'rgba(10,9,8,0.75)' }}>{c.quien || 'Sin sesión'}</span>
                   <span className="flex-shrink-0" style={{ color: 'rgba(10,9,8,0.45)' }}>
-                    {c.origen === 'app' ? 'App' : c.origen === 'publica' ? 'Pública' : c.origen}{c.device ? ` · ${c.device}` : ''}
+                    {nombreOrigen(c.origen)}{c.device ? ` · ${c.device}` : ''}
                   </span>
                 </div>
               ))}

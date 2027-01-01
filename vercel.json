@@ -301,6 +301,7 @@
       "continue": true
     },
 
+    { "src": "^/valorar/?$", "has": [{ "type": "query", "key": "p" }], "dest": "/api/valorar" },
     { "handle": "filesystem" },
 
     {

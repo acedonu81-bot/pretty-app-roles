@@ -23,7 +23,8 @@ import { otrasCiudades } from '@/lib/ciudadesConOferta';
 import { guiasDeOficio, tieneOferta } from '@/lib/enlacesOficio';
 import EnlacesChips from '@/components/EnlacesChips';
 import { ROLE_MAP } from '@/lib/rolesPorCategoria';
-import { estadisticasPrecio, precioValido, usePrecioReal, esPreguntaPrecio, respuestaPrecio, valorPrecio, type EstadPrecio } from '@/lib/precioReal';
+import { estadisticasPrecio, precioValido, usePrecioReal, esPreguntaPrecio, valorPrecio, type EstadPrecio } from '@/lib/precioReal';
+import { referenciaDe, respuestaPrecioOficio, valorPrecioOficio } from '@/data/precioOficio';
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 import { servicioDePagina } from '@/lib/servicioDeRol';
@@ -1070,7 +1071,8 @@ export default function CityLanding() {
   const st = stBd ?? estadisticasPrecio(conTarifa.map(p => p.precioHora));
   const faqs = completa
     ? faqsCompletas(cityData.ciudad, st, ambito)
-    : catData.faqs(cityData.ciudad, '').map(f => esPreguntaPrecio(f.q) ? { ...f, a: respuestaPrecio(catData.keyword, cityData.ciudad, st) } : f);
+    : catData.faqs(cityData.ciudad, '').map(f => esPreguntaPrecio(f.q) ? { ...f, a: respuestaPrecioOficio(categorySlug, catData.keyword, cityData.ciudad, st) } : f);
+  const guiaPrecio = completa ? undefined : referenciaDe(categorySlug, cityData.ciudad)?.guia;
   const dirKeyword = dirSlug === categorySlug ? catData.keyword : (CATEGORIES[dirSlug]?.keyword ?? catData.keyword);
   // El equipo se alquila, no se contrata: "Contratar Alquiler de Equipos" no
   // se dice. Esa categoría usa su label como título y "alquilar" como verbo.
@@ -1304,7 +1306,7 @@ export default function CityLanding() {
             {[
               st
                 ? { label: `Precio por hora en ${ambito}`, value: valorPrecio(st), icon: <Star size={16} />, tono: '#8B6A00' }
-                : { label: `Precio ${catData.keyword} en ${cityData.ciudad}`, value: completa ? 'Te lo dicen por el chat' : valorPrecio(st), icon: <Star size={16} />, tono: '#8B6A00' },
+                : { label: guiaPrecio ? 'Precio orientativo' : `Precio ${catData.keyword} en ${cityData.ciudad}`, value: completa ? 'Te lo dicen por el chat' : valorPrecioOficio(categorySlug, cityData.ciudad, st), icon: <Star size={16} />, tono: '#8B6A00' },
               // "Flash Booking" no le dice nada a quien busca un DJ para su fiesta.
               completa
                 ? { label: 'Cómo funciona', value: 'Te contestan los DJs libres', icon: <Zap size={16} />, tono: '#2563EB' }
@@ -1424,6 +1426,9 @@ export default function CityLanding() {
               <div key={faq.q} className="cv-caja cv-pregunta p-5 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
                 <p className="text-sm font-bold mb-2">{faq.q}</p>
                 <p className="text-xs leading-relaxed" style={{ color: '#5b6472' }}>{faq.a}</p>
+                {esPreguntaPrecio(faq.q) && !st && guiaPrecio && (
+                  <Link to={guiaPrecio} className="inline-block mt-2 text-xs font-bold underline underline-offset-4" style={{ color: '#8B6A00' }}>De dónde sale este precio</Link>
+                )}
               </div>
             ))}
           </div>

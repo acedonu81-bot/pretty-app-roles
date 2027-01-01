@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
 import { fetchPendingReviewTargets } from '@/hooks/usePendingReviewsCount';
+import PideTuResena from '@/components/resenas/PideTuResena';
 import { ReviewModal, type Booking } from '@/components/dashboard/views/empresario/HistorialTab';
 
 interface Recibida {
@@ -36,7 +37,9 @@ const Estrellas = ({ valor }: { valor: number }) => (
 // que dicen de ella.
 const ResenasView = () => {
   const { user } = useAuth();
-  const { role } = useProfile();
+  const { role, display_name, photo_url, allProfiles } = useProfile();
+  // El enlace abre siempre la ficha principal, aunque ahora esté con otra.
+  const ficha = allProfiles.find(p => p.is_primary) ?? { display_name, photo_url };
   const [cargando, setCargando] = useState(true);
   const [pendientes, setPendientes] = useState<Booking[]>([]);
   const [recibidas, setRecibidas] = useState<Recibida[]>([]);
@@ -87,6 +90,8 @@ const ResenasView = () => {
       <p className="text-xs mb-4" style={{ color: 'rgba(0,0,0,0.6)' }}>
         Valora a quien ha trabajado contigo y mira lo que dicen de ti.
       </p>
+
+      {user && role && !['empresario', 'pending'].includes(role) && <PideTuResena userId={user.id} nombre={ficha.display_name} foto={ficha.photo_url} />}
 
       {/* Pendientes de valorar */}
       <section className="mb-5" aria-labelledby="resenas-pendientes">

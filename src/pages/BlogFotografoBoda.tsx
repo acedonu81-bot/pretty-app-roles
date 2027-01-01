@@ -1,3 +1,4 @@
+import { relExterno } from '@/lib/relExterno';
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Camera, Search } from 'lucide-react';
@@ -24,7 +25,7 @@ const DATOSDE = 'https://datosde.com/un-fotografo-de-boda';
 const FDB = 'https://fotografos-de-boda.net/consejos-para-novios/precio-medio-de-un-fotografo-de-bodas-en-espana/';
 const HACIENDA = 'https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/7-otras-obligaciones-fiscales-retenciones.html';
 
-// Medias de Bodas.net por provincia, recogidas por boda.es (octubre 2026).
+// Medias por provincia que publica boda.es (octubre 2026).
 const PROVINCIAS = [
   { nombre: 'Madrid', media: 1574 },
   { nombre: 'Barcelona', media: 1546 },
@@ -173,7 +174,7 @@ export default function BlogFotografoBoda() {
               <p className="text-5xl sm:text-6xl font-black whitespace-nowrap mb-3 sm:mb-0" style={{ color: '#0F766E' }}>1.500 €</p>
               <div>
                 <p className="text-sm font-black mb-1">¿Cuánto cuesta un fotógrafo de boda?</p>
-                <p className="text-lg leading-snug">Es la <Subrayado>media en España según Bodas.net</Subrayado>, recogida por <a href={BODA_ES} target="_blank" rel="noopener" className="underline">boda.es</a>. Cambia bastante según la provincia y las horas.</p>
+                <p className="text-lg leading-snug">Es la <Subrayado>media en España</Subrayado> que publica <a href={BODA_ES} target="_blank" rel="noopener" className="underline">boda.es</a>. Cambia bastante según la provincia y las horas.</p>
               </div>
             </div>
 
@@ -195,7 +196,7 @@ export default function BlogFotografoBoda() {
                   </li>
                 ))}
               </ul>
-              <p className="text-xs mt-4" style={{ color: '#4b5563' }}>Fuente: medias de Bodas.net recogidas por <a href={BODA_ES} target="_blank" rel="noopener" className="underline">boda.es (octubre de 2026)</a>. Orientativas.</p>
+              <p className="text-xs mt-4" style={{ color: '#4b5563' }}>Fuente: medias que publica <a href={BODA_ES} target="_blank" rel="noopener" className="underline">boda.es (octubre de 2026)</a>. Orientativas.</p>
             </figure>
 
             <h2 className="text-2xl sm:text-3xl font-black mt-12 mb-3">Por qué ves precios tan distintos</h2>
@@ -204,7 +205,7 @@ export default function BlogFotografoBoda() {
               {FUENTES.map(f => (
                 <div key={f.quien} className="py-3 flex justify-between gap-4 items-center" style={{ borderBottom: '1px solid #E7E2D6' }}>
                   <div>
-                    <a href={f.href} target="_blank" rel="noopener" className="font-black underline">{f.quien}</a>
+                    <a href={f.href} target="_blank" rel={relExterno(f.href)} className="font-black underline">{f.quien}</a>
                     <span className="block text-xs" style={{ color: '#4b5563' }}>{f.que}</span>
                   </div>
                   <strong className="whitespace-nowrap" style={{ color: '#0F766E' }}>{f.precio}</strong>

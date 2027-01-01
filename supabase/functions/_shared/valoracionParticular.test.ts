@@ -11,14 +11,16 @@ describe('validarValoracion', () => {
   it('rechaza notas fuera de 1-5 o no enteras', () => {
     for (const rating of [0, 6, 3.5, 'x', null]) expect(validarValoracion({ ...ok, rating }).ok).toBe(false);
   });
-  it('pide comentario de 5 caracteres y no más de 1.000', () => {
-    expect(validarValoracion({ ...ok, comment: 'ok' }).ok).toBe(false);
-    expect(validarValoracion({ ...ok, comment: 'a'.repeat(1001) }).ok).toBe(false);
-    expect(validarValoracion({ ...ok, comment: 'a'.repeat(1000) }).ok).toBe(true);
+  it('solo las estrellas son obligatorias', () => {
+    expect(validarValoracion({ rating: 4 })).toEqual({ ok: true, valor: { rating: 4, comment: null, llego_puntual: null, cumplio_acordado: null, volveria_contratar: null } });
+    expect(validarValoracion({ comment: 'Genial' }).ok).toBe(false);
   });
-  it('exige las 3 preguntas como sí/no reales', () => {
-    expect(validarValoracion({ ...ok, llego_puntual: undefined }).ok).toBe(false);
-    expect(validarValoracion({ ...ok, volveria_contratar: 'true' }).ok).toBe(false);
+  it('el comentario no pasa de lo que admite la base (600)', () => {
+    expect(validarValoracion({ ...ok, comment: 'a'.repeat(601) }).ok).toBe(false);
+    expect(validarValoracion({ ...ok, comment: 'a'.repeat(600) }).ok).toBe(true);
+  });
+  it('una respuesta que no es sí/no real cuenta como sin contestar', () => {
+    expect(validarValoracion({ ...ok, volveria_contratar: 'true' })).toEqual({ ok: true, valor: { ...ok, volveria_contratar: null } });
   });
 });
 

@@ -1,3 +1,4 @@
+import { COMO_COMPROBAMOS } from '@/components/resenas/origenResena';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import AmbientBackground from '@/components/AmbientBackground';
@@ -92,7 +93,7 @@ const ComoFunciona = () => {
                 ['Instagram revisado', 'comprobamos que el perfil de Instagram enlazado es real, está activo y es de quien dice ser.'],
                 ['Trabajos reales', 'cada ficha muestra fotos, vídeos o sesiones de eventos que el profesional ha hecho de verdad.'],
                 ['Contacto comprobado', 'antes de aprobar el perfil hablamos con el profesional por el chat de XPEAK.'],
-                ['Reseñas ligadas a trabajos reales', 'solo se puede valorar después de un trabajo cerrado en XPEAK (contratación confirmada en la plataforma, o las dos partes confirman que el servicio se hizo). El organizador valora al profesional y el profesional al organizador. Cada reseña la revisa el equipo antes de publicarse.'],
+                ['De dónde salen las reseñas', COMO_COMPROBAMOS],
               ].map(([t, d]) => (
                 <li key={t} className="flex items-start gap-3">{dot}<span><strong style={{ color: '#111' }}>{t}:</strong> {d}</span></li>
               ))}

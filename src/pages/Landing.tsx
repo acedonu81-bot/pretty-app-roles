@@ -470,10 +470,10 @@ const communityReviewsPromise: Promise<{ data: any[] | null }> = reseñasVivasPr
   : homeDataPromise.then(h => h?.reviews
   ? { data: h.reviews }
   : supabase.from('reviews')
-      .select('id, reviewer_name, reviewer_role, reviewer_avatar, comment, rating, event_type, event_date')
+      .select('id, reviewer_name, reviewer_role, reviewer_avatar, comment, rating, event_type, event_date, origen')
       // event_date = fecha de la reserva real en XPEAK; si no consta, la
       // tarjeta sale sin esa línea (todas las aprobadas son reales, 3 nov 2026).
-      .eq('approved', true).order('created_at', { ascending: false }).limit(30)));
+      .eq('approved', true).not('comment', 'is', null).order('created_at', { ascending: false }).limit(30)));
 
 const freshRolesPromise: Promise<{ data: any[] | null }> = homeDataPromise.then(h => {
   if (h?.freshRoles) {
@@ -586,7 +586,7 @@ const Landing = () => {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterDone, setNewsletterDone] = useState(false);
   const [newsletterLoading, setNewsletterLoading] = useState(false);
-  const [communityReviews, setCommunityReviews] = useState<{ id: string; reviewer_name: string; reviewer_role: string; reviewer_avatar: string | null; comment: string; rating: number | null; event_type: string | null; event_date?: string | null }[]>([]);
+  const [communityReviews, setCommunityReviews] = useState<{ id: string; reviewer_name: string; reviewer_role: string; reviewer_avatar: string | null; comment: string; rating: number | null; event_type: string | null; event_date?: string | null; origen?: string | null }[]>([]);
   // Testimonios: 3 al principio y "Ver más reseñas" suma 3 cada vez.
   const [reviewsVisible, setReviewsVisible] = useState(3);
   const [freshRoles, setFreshRoles] = useState<Set<string>>(new Set());
@@ -644,7 +644,7 @@ const Landing = () => {
   }, [user, authLoading, navigate]);
 
   useEffect(() => {
-    communityReviewsPromise.then(({ data }) => { if (data && data.length > 0) setCommunityReviews(primeroQuienContrata(data as { id: string; reviewer_name: string; reviewer_role: string; reviewer_avatar: string | null; comment: string; rating: number | null; event_type: string | null; event_date?: string | null }[])); });
+    communityReviewsPromise.then(({ data }) => { if (data && data.length > 0) setCommunityReviews(primeroQuienContrata(data as { id: string; reviewer_name: string; reviewer_role: string; reviewer_avatar: string | null; comment: string; rating: number | null; event_type: string | null; event_date?: string | null; origen?: string | null }[])); });
   }, []);
 
   useEffect(() => {
@@ -1240,7 +1240,7 @@ const Landing = () => {
                 (organizador → profesional) y SolicitudesTab.tsx (profesional →
                 organizador); todas entran con approved:false. */}
             <p className="mt-4 max-w-[640px] mx-auto text-sm leading-relaxed" style={{ color: 'rgba(0,0,0,0.65)' }}>
-              Solo se puede valorar después de un trabajo cerrado en XPEAK: el organizador valora al profesional que contrató y el profesional, al organizador que le contrató. El equipo revisa cada reseña antes de publicarla.{' '}
+              Valoran quienes han cerrado un trabajo en XPEAK y los clientes que entran con el enlace del profesional y confirman su correo. Cada reseña dice de cuál viene y el equipo la revisa antes de publicarla.{' '}
               <a href="/como-funciona#verificacion" className="font-bold underline decoration-dotted underline-offset-4" style={{ color: '#8B6A00' }}>Cómo verificamos perfiles y reseñas</a>
             </p>
           </FadeIn>
@@ -1250,6 +1250,7 @@ const Landing = () => {
               avatar: r.reviewer_avatar ?? r.reviewer_name.charAt(0).toUpperCase(),
               text: r.comment,
               rating: r.rating ?? 5,
+              fuera: r.origen === 'fuera',
               // Sin event_type real todavía no se inventa uno: se cae a la
               // referencia genérica "trabajo contratado en XPEAK" para que la
               // tarjeta nunca quede en el aire sin decir a qué se refiere.
@@ -1258,7 +1259,7 @@ const Landing = () => {
               // devolvería una función del prototipo y rompería la portada.
               contexto: (() => {
                 const k = typeof r.event_type === 'string' ? r.event_type.trim() : '';
-                return (k && (Object.prototype.hasOwnProperty.call(NAV_LABELS, k) ? NAV_LABELS[k] : k)) || 'trabajo contratado en XPEAK';
+                return (k && (Object.prototype.hasOwnProperty.call(NAV_LABELS, k) ? NAV_LABELS[k] : k)) || (r.origen === 'fuera' ? 'trabajo fuera de XPEAK' : 'trabajo contratado en XPEAK');
               })(),
               fecha: fechaEvento(r.event_date),
             })).map((t, i) => (
@@ -1286,7 +1287,7 @@ const Landing = () => {
                   </p>
                   {t.fecha && (
                     <p className="text-[0.75rem] -mt-2" style={{ color: 'rgba(0,0,0,0.55)' }}>
-                      Reserva en XPEAK, evento del {t.fecha}
+                      {t.fuera ? 'Fuera de XPEAK, correo confirmado. Evento' : 'Reserva en XPEAK, evento'} del {t.fecha}
                     </p>
                   )}
                   <div className="flex items-center gap-2 mt-auto pt-3" style={{ borderTop: '1px solid rgba(0,0,0,0.08)' }}>

@@ -2083,6 +2083,60 @@ export type Database = {
         }
         Relationships: []
       }
+      resenas_por_confirmar: {
+        Row: {
+          comment: string | null
+          confirmado_at: string | null
+          created_at: string
+          cumplio_acordado: boolean | null
+          email: string
+          email_normalizado: string
+          event_date: string
+          event_type: string | null
+          id: string
+          llego_puntual: boolean | null
+          nombre: string
+          rating: number
+          review_id: string | null
+          reviewed_user_id: string
+          volveria_contratar: boolean | null
+        }
+        Insert: {
+          comment?: string | null
+          confirmado_at?: string | null
+          created_at?: string
+          cumplio_acordado?: boolean | null
+          email: string
+          email_normalizado: string
+          event_date: string
+          event_type?: string | null
+          id?: string
+          llego_puntual?: boolean | null
+          nombre: string
+          rating: number
+          review_id?: string | null
+          reviewed_user_id: string
+          volveria_contratar?: boolean | null
+        }
+        Update: {
+          comment?: string | null
+          confirmado_at?: string | null
+          created_at?: string
+          cumplio_acordado?: boolean | null
+          email?: string
+          email_normalizado?: string
+          event_date?: string
+          event_type?: string | null
+          id?: string
+          llego_puntual?: boolean | null
+          nombre?: string
+          rating?: number
+          review_id?: string | null
+          reviewed_user_id?: string
+          volveria_contratar?: boolean | null
+        }
+        Relationships: []
+      }
       reviews: {
         Row: {
           approved: boolean
@@ -2093,6 +2147,7 @@ export type Database = {
           event_type: string | null
           id: string
           llego_puntual: boolean | null
+          origen: string
           rating: number
           rejected_at: string | null
           reviewed_user_id: string | null
@@ -2112,6 +2167,7 @@ export type Database = {
           event_type?: string | null
           id?: string
           llego_puntual?: boolean | null
+          origen?: string
           rating: number
           rejected_at?: string | null
           reviewed_user_id?: string | null
@@ -2131,6 +2187,7 @@ export type Database = {
           event_type?: string | null
           id?: string
           llego_puntual?: boolean | null
+          origen?: string
           rating?: number
           rejected_at?: string | null
           reviewed_user_id?: string | null

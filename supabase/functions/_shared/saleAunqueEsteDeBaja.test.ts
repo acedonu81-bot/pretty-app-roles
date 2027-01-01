@@ -4,6 +4,7 @@ import { saleAunqueEsteDeBaja } from './saleAunqueEsteDeBaja';
 describe('saleAunqueEsteDeBaja', () => {
   it('la confirmación de la solicitud sale siempre: sin ella la solicitud no se envía', () => {
     expect(saleAunqueEsteDeBaja('particular_confirmar')).toBe(true);
+    expect(saleAunqueEsteDeBaja('confirmar_resena')).toBe(true);
   });
   it('siguen saliendo los de cobros y las invitaciones', () => {
     for (const t of ['premium_primer_cobro', 'prueba_no_valida', 'invitacion_panel']) expect(saleAunqueEsteDeBaja(t)).toBe(true);

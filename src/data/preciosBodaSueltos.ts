@@ -4,6 +4,8 @@
 export const VIDEO_BODA = [480, 2900];
 /** Un maestro de ceremonias de Madrid, 50 € más en dos idiomas: /blog/maestro-de-ceremonias-boda-precio-guia. */
 export const CEREMONIA_MC = [400, 450];
+/** Presentador de actos de empresa, según Enric Company (mayo de 2026): /blog/cuanto-cobra-un-speaker-de-eventos. */
+export const PRESENTADOR = '1.500-6.000 €';
 /** Por hora, un coctelero de Barcelona: /blog/contratar-barman-evento-privado. */
 export const BARRA_COCTELERO = [30, 45];
 /** Solo el día, Asociación Profesional de Bodas de España: /blog/wedding-planner-precio-espana. */

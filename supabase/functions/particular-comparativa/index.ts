@@ -3,10 +3,11 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { esLlamadaInterna, noAutorizado } from '../_shared/soloInterno.ts';
 import { enlaceWhatsApp, firmarAcceso, firmarRespuesta } from '../_shared/accesoParticular.ts';
 import { decidir, eventoPasado, generosQueEncajan, leerDescripcion, type FilaComparativa } from '../_shared/comparativa.ts';
+import { cierreDesde, vigilarCierre } from '../_shared/cierreSolicitud.ts';
 import { enlaceFiesta, sinApartados, textoOferta } from '../_shared/tuFiesta.ts';
 import { vigilarElegidos } from '../_shared/tuFiestaAvisos.ts';
 import { esPremium } from '../_shared/repartoCercania.ts';
-import { enviarWhatsAppCliente, normalizarTelefono, resumenOfertas, tocaAvisarCliente } from '../_shared/whatsapp.ts';
+import { enviarWhatsAppCliente, normalizarTelefono, resumenOfertas, soltarAplazados, tocaAvisarCliente } from '../_shared/whatsapp.ts';
 
 // Solo solicitudes desde que existe el aviso: nada de WhatsApp a clientes antiguos.
 const WHATSAPP_CLIENTE_DESDE = '2026-12-13T00:00:00Z';
@@ -36,6 +37,8 @@ interface Fila extends FilaComparativa {
   incluye: string[] | null;
   descartada_at: string | null;
   aviso_premium_at: string | null;
+  recordatorio2_at: string | null;
+  cerrada_at: string | null;
 }
 
 serve(async (req) => {
@@ -51,9 +54,10 @@ serve(async (req) => {
   // momento y comparativa con 3 precios o a las 4 h 30 min.
   const { data: sw } = await admin.from('interruptores').select('activo').eq('clave', 'reparto_premium_relevo').maybeSingle();
   const escalonado = sw?.activo === true;
+  const cierre = await cierreDesde(admin);
 
   const { data, error } = await admin.from('flash_bookings')
-    .select('id, status, disponible_at, comparativa_at, comparativa_recordatorio_at, aviso_premium_at, created_by, created_at, event_date, event_location, event_description, requester_name, professional_user_id, professional_name, precio_orientativo, professional_note, precio_total, precio_horas, incluye, descartada_at')
+    .select('id, status, disponible_at, comparativa_at, comparativa_recordatorio_at, aviso_premium_at, created_by, created_at, event_date, event_location, event_description, requester_name, professional_user_id, professional_name, precio_orientativo, professional_note, precio_total, precio_horas, incluye, descartada_at, recordatorio2_at, cerrada_at')
     .eq('source', 'particular').in('status', ['pending', 'disponible'])
     .not('created_by', 'is', null).not('professional_user_id', 'is', null)
     .gte('created_at', new Date(Date.now() - 30 * 86_400_000).toISOString());
@@ -70,18 +74,19 @@ serve(async (req) => {
   const resultado: Record<string, string> = {};
   for (const [k, filas] of grupos) {
     try {
-      resultado[k] = await procesar(admin, url, key, filas, escalonado);
+      resultado[k] = await procesar(admin, url, key, filas, escalonado, cierre);
     } catch (e) {
       console.error('[particular-comparativa]', k, e);
       resultado[k] = 'error';
     }
   }
   const elegidos = await vigilarElegidos(admin, url, key);
-  return json({ ok: true, resultado, elegidos });
+  const aplazados = await soltarAplazados(admin);
+  return json({ ok: true, resultado, elegidos, aplazados });
 });
 
 // deno-lint-ignore no-explicit-any
-async function procesar(admin: any, url: string, key: string, todas: Fila[], escalonado: boolean): Promise<string> {
+async function procesar(admin: any, url: string, key: string, todas: Fila[], escalonado: boolean, cierre: number | null): Promise<string> {
   // Tras «No me convence ninguno», los nuevos se avisan como si fuera el principio.
   const filas = sinApartados(todas);
   if (!filas.length) return 'todos apartados';
@@ -126,8 +131,15 @@ async function procesar(admin: any, url: string, key: string, todas: Fila[], esc
     }
   }
 
-  const d = decidir(filas, { ahora: Date.now(), contesto, fecha: filas[0].event_date, escalonado });
-  if (d.tipo === 'nada') return primeroEnviado ? 'primero solo' : d.motivo;
+  const conCierre = cierre !== null && Date.parse(desde) >= cierre;
+  // Cerrada y sin nadie nuevo: nada que decirle.
+  if (filas.some(f => f.cerrada_at) && !filas.some(f => f.status === 'disponible' && !f.cerrada_at)) return 'cerrada';
+  const d = decidir(filas, { ahora: Date.now(), contesto, fecha: filas[0].event_date, escalonado, recordarPrimero: conCierre });
+  if (d.tipo === 'nada') {
+    const r = conCierre && !primeroEnviado ? await vigilarCierre(admin, url, key, filas, contesto, (ids, cierra) =>
+      enviarCorreo(admin, url, key, filas, filas.filter(f => ids.includes(f.id)), convDe, 'recordatorio', null, cierra)) : null;
+    return r ?? (primeroEnviado ? 'primero solo' : d.motivo);
+  }
 
   // Se marca ANTES de enviar y solo lo que sigue sin marcar: si el cron se
   // solapa, el segundo no encuentra nada y no duplica el correo.
@@ -213,7 +225,7 @@ async function escribirOfertasEnChat(admin: any, u: string, ofertas: Fila[], con
 async function enviarCorreo(
   // deno-lint-ignore no-explicit-any
   admin: any, url: string, key: string, filas: Fila[], disponibles: Fila[], convDe: Map<string, string>,
-  modo: 'primera' | 'actualizacion' | 'recordatorio' | 'premium', premiumIds: Set<string> | null,
+  modo: 'primera' | 'actualizacion' | 'recordatorio' | 'premium', premiumIds: Set<string> | null, cierra?: string,
 ): Promise<boolean> {
   const u = filas[0].created_by;
   const { data: auth } = await admin.auth.admin.getUserById(u);
@@ -282,6 +294,7 @@ async function enviarCorreo(
         tarjetas,
         pendientes: filas.filter(f => f.status === 'pending').length,
         modo,
+        cierra,
         resuelto_t: resueltoT,
         action_url: await firmarAcceso(u, '/dashboard?view=messages'),
         fiesta_url: await enlaceFiesta(admin, u, { fecha: filas[0].event_date }),

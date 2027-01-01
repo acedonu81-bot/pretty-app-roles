@@ -26,7 +26,7 @@ describe('enlace firmado', () => {
     const t = (await firmarFiesta(U, '2027-01-16'))!;
     const [a, b] = t.split('.');
     const otro = btoa(JSON.stringify({ u: U, f: '2027-02-16', iat: antes })).replace(/=+$/, '');
-    for (const malo of ['', 'x', a, `${a}.`, `${otro}.${b}`, `${a}.${b.slice(0, -3)}AAA`, '%%%.%%%'])
+    for (const malo of ['', 'x', a, `${a}.`, `${otro}.${b}`, `${a}.${b[0] === 'A' ? 'B' : 'A'}${b.slice(1)}`, '%%%.%%%'])
       expect(await leerFiesta(malo, antes)).toEqual({ ok: false, motivo: 'invalido' });
   });
   it('por WhatsApp lleva la huella del teléfono, no el número; por correo no lleva nada', async () => {

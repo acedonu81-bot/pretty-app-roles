@@ -2,12 +2,12 @@
 // Madrid, Barcelona y Andalucía que nunca han tenido plan. Tarjeta el primer día, 0 € hoy y la
 // cuota mensual a los 30 días. Sustituye a la oferta «Premium 2 meses por 6,99 €». Sin fecha de
 // fin. Mismos días que en supabase/functions/_shared/stripePlanes.ts, que es donde se decide el cobro.
-import { altaEntraPagando } from './altaDePago';
+import { djEnZonaDePago } from './altaDePago';
 
 export const DIAS_PRUEBA = 30;
 
 export const tocaPrueba = (roles: (string | null | undefined)[], ciudad: string | null | undefined, yaTuvoPlan: boolean): boolean =>
-  !yaTuvoPlan && roles.some(r => !!r && altaEntraPagando(r, ciudad ?? ''));
+  !yaTuvoPlan && roles.some(r => !!r && djEnZonaDePago(r, ciudad ?? ''));
 
 /** Día del primer cobro si se empieza hoy. */
 export const fechaPrimerCobro = (ahora = new Date()): string =>

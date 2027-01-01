@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { cuenta200Gramos, cuentaAsturias } from './foodTruck';
 import { FOTOMATON } from './fotomaton';
+import { REFERENCIA, respuestaPrecioOficio } from './precioOficio';
+import { presupuestosDjTexto } from './presupuestosDj';
 import { CUCHUFLETA, MUSICALES } from './preciosAnimadores';
 import { MAGIA_SALON } from './preciosBodaSueltos';
 import { BODA_TOTAL, MAGO, rangoDiscoMovil } from './preciosDjFuentes';
@@ -48,4 +51,42 @@ describe('sin precios escritos a mano', () => {
     const a_mano = leer(`src/pages/${p}.tsx`).match(/\d[\d.]* ?€/g) ?? [];
     expect(a_mano.filter(x => x !== '30€' && x !== '960€')).toEqual([]);
   });
+});
+
+describe('páginas de contratar: el precio sale de las guías', () => {
+  it('cada referencia lleva cifra y una guía que existe', () => {
+    const rutas = leer('src/App.tsx');
+    Object.entries(REFERENCIA).forEach(([oficio, r]) => {
+      expect(r.valor, oficio).toMatch(/\d.*€/);
+      expect(r.texto, oficio).not.toMatch(/undefined|NaN|\.\./);
+      expect(rutas, oficio).toContain(`path="${r.guia}"`);
+    });
+  });
+  it('mago en Madrid: el mismo precio que la guía y dice que no es de la ciudad', () => {
+    const r = respuestaPrecioOficio('mago', 'Mago', 'Madrid', null);
+    expect(r).toContain(MAGO.rango);
+    expect(r).toContain('aún no hay bastantes tarifas de Madrid');
+  });
+  it('con cinco tarifas manda la de la ciudad; sin fuente no hay cifra', () => {
+    const st = { n: 6, min: 50, max: 200, p25: 60, p75: 90, tipico: 75 };
+    expect(respuestaPrecioOficio('mago', 'Mago', 'Madrid', st)).toContain('60 y 90 €');
+    expect(respuestaPrecioOficio('vestuario', 'Estilista', 'Madrid', null)).not.toMatch(/\d/);
+  });
+  it('presupuestos reales de DJ: llms.txt dice lo mismo que la guía', () => {
+    expect(llms).toContain(presupuestosDjTexto);
+  });
+  it('food truck: las cuentas salen de la tarifa', () => {
+    expect([cuenta200Gramos(50), cuenta200Gramos(100), cuentaAsturias(100)]).toEqual([1220, 1770, 1500]);
+  });
+});
+
+it('ninguna página pública cita a Bodas.net', () => {
+  ['src/pages/BlogFoodTruckPrecio.tsx', 'src/pages/BlogFotografoBoda.tsx', 'src/pages/CategoryLanding.tsx', 'src/components/blog-foodtruck/Piezas.tsx']
+    .forEach(f => expect(leer(f), f).not.toMatch(/bodas\.net/i));
+});
+
+it('CATEGORY_DATA no usa constantes: prerender-meta.mjs lo lee como texto y sin ellas no se construye la web', () => {
+  const src = leer('src/pages/CategoryLanding.tsx'), i = src.indexOf('export const CATEGORY_DATA');
+  const literal = src.slice(src.indexOf('{', src.indexOf('=', i)), src.indexOf('\n};', i) + 2);
+  expect(() => new Function(`return (${literal})`)()).not.toThrow();
 });

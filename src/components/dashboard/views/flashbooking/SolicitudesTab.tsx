@@ -13,6 +13,9 @@ import { useOfertasMes } from '@/hooks/useOfertasMes';
 import { soloConPlan, MENSAJE_SOLICITUDES_SIN_PLAN } from '@/lib/ofertasMes';
 import { track } from '@/lib/track';
 import ConsejoRespuesta from './ConsejoRespuesta';
+import PlanParaContestar from './PlanParaContestar';
+import { cobrosActivos } from '@/lib/pagos';
+import { isNative } from '@/lib/capacitor';
 import OfertaParticular, { precioValido, resumenOferta, type Oferta, type OfertaGuardada } from './OfertaParticular';
 
 interface Solicitud extends OfertaGuardada {
@@ -34,6 +37,8 @@ interface Solicitud extends OfertaGuardada {
   professional_role?: string | null;
   // El cliente ya le ha dicho que sí a este precio: no se cambia por debajo.
   quiero_at?: string | null;
+  // XPEAK la cerró porque el cliente no contestó a los precios (1 ene 2027).
+  cerrada_at?: string | null;
   // 'request' = viene de event_request_responses (13 sep 2026): esta tabla
   // no tiene pending/reject (la respuesta ya nace "sent" y solo pasa a
   // hired_at o se queda así), así que no tiene sentido mostrarle a este tipo
@@ -60,6 +65,11 @@ const STATUS: Record<string, { label: string; color: string; bg: string }> = {
   rejected:  { label: 'Rechazada',  color: '#ff5f56', bg: 'rgba(255,95,86,0.08)' },
   open:      { label: 'Abierta',    color: '#60a5fa', bg: 'rgba(96,165,250,0.08)' },
 };
+
+/** Cerrada sin respuesta, salvo que después el cliente le haya elegido. */
+export const cerradaSinRespuesta = (s: { status: string | null; cerrada_at?: string | null; quiero_at?: string | null }) =>
+  !!s.cerrada_at && !s.quiero_at && ['disponible', 'cancelled'].includes(s.status ?? '');
+const CERRADA = { label: 'Cerrada', color: '#4b5563', bg: 'rgba(0,0,0,0.05)' };
 
 // La dirección exacta solo se revela con el trato ya cerrado. Mientras la
 // solicitud está pendiente (o se rechazó/canceló) el profesional ve únicamente
@@ -90,6 +100,7 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
   // El bloqueo real lo pone la BD (guarda_estado_flash_profesional); esto solo cambia el botón.
   const sinPlan = soloConPlan(useOfertasMes(user?.id));
   const vistoSinPlan = useRef(false);
+  const [eligiendoPlan, setEligiendoPlan] = useState<Solicitud | null>(null);
   const profile = useProfile();
   const [items, setItems] = useState<Solicitud[]>([]);
   const [loading, setLoading] = useState(true);
@@ -133,7 +144,7 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
         // agreed_price hace falta para el contrato: sin él, ContractModal arrancaba
         // con su default de 500 € y el profesional podía firmar un importe que
         // nadie habia pactado.
-        .select('id, requester_name, created_by, event_date, event_location, exact_address, event_description, status, created_at, agreed_price, origen:source, professional_role, precio_orientativo, precio_total, precio_horas, incluye, professional_note, quiero_at')
+        .select('id, requester_name, created_by, event_date, event_location, exact_address, event_description, status, created_at, agreed_price, origen:source, professional_role, precio_orientativo, precio_total, precio_horas, incluye, professional_note, quiero_at, cerrada_at')
         .eq('professional_user_id', user.id)
         .order('created_at', { ascending: false })
         .limit(50),
@@ -414,7 +425,8 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
       {!loading && items.length > 0 && (
         <div className="space-y-3">
           {items.map(s => {
-            const st = STATUS[s.status ?? ''] ?? { label: s.status ?? '—', color: '#3d3d4e', bg: 'rgba(0,0,0,0.04)' };
+            const cerrada = cerradaSinRespuesta(s);
+            const st = cerrada ? CERRADA : STATUS[s.status ?? ''] ?? { label: s.status ?? '—', color: '#3d3d4e', bg: 'rgba(0,0,0,0.04)' };
             const isPending = s.status === 'pending';
             return (
               <div key={s.id} className="glass-panel p-4"
@@ -491,7 +503,13 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
                       {sinPlan ? (
                         <a href="/dashboard?view=subscription"
                           ref={el => { if (el && !vistoSinPlan.current) { vistoSinPlan.current = true; track('plan_base_aviso_visto', { estado: 'madrid_solicitud' }); } }}
-                          onClick={() => track('plan_base_ver_planes', { origen: 'madrid_solicitud' })}
+                          onClick={e => {
+                            track('plan_base_ver_planes', { origen: 'madrid_solicitud' });
+                            // En las apps cobra Apple o Google: se sigue yendo a Mi plan.
+                            if (isNative || !cobrosActivos()) return;
+                            e.preventDefault();
+                            setEligiendoPlan(s);
+                          }}
                           className="flex items-center gap-1.5 px-5 py-2 rounded-lg text-sm font-black transition-all hover:scale-105"
                           style={{ background: 'linear-gradient(135deg,#E0BC4B,#B8941E)', color: '#0a0908', boxShadow: '0 4px 14px rgba(212,175,55,0.45)' }}>
                           <CheckCircle size={14} /> Contestar con un plan
@@ -532,7 +550,7 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
                           botón dorado grande y parpadeante abre el chat de XPEAK. No
                           sale en los autorregistros (created_by === yo) ni si falta
                           el organizador. */}
-                      {onMessage && (s.status === 'disponible' || s.status === 'confirmed') && s.created_by && s.created_by !== user?.id && (
+                      {onMessage && (s.status === 'disponible' || s.status === 'confirmed') && !cerrada && s.created_by && s.created_by !== user?.id && (
                         <button
                           onClick={() => onMessage(s.created_by!, s.requester_name || 'Cliente')}
                           className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-black transition-all hover:scale-105 animate-pulse motion-reduce:animate-none"
@@ -542,7 +560,7 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
                       )}
                       {/* Con 'disponible' aún no hay trato: sin contrato ni valoración
                           hasta que cerréis fecha, sitio y precio en el chat. */}
-                      {s.status === 'disponible' && s.origen === 'particular' && (!s.precio_orientativo || cambiando === s.id ? (
+                      {s.status === 'disponible' && s.origen === 'particular' && !cerrada && (!s.precio_orientativo || cambiando === s.id ? (
                         <div className="w-full max-w-sm">
                           <OfertaParticular descripcion={s.event_description} rol={s.professional_role ?? null} precioFicha={precioFicha} guardada={s}
                             ocupado={updating === s.id} boton="Guardar precio" onEnviar={o => guardarOferta(s.id, o)}
@@ -565,6 +583,10 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
                             <Star size={11} /> Valorar
                           </button>
                         ) : null
+                      ) : cerrada ? (
+                        <p className="text-xs text-right max-w-xs leading-snug" style={{ color: '#374151' }}>
+                          El cliente no ha contestado. Ya no hace falta que guardes la fecha. Si más adelante te elige, te avisamos.
+                        </p>
                       ) : s.status === 'disponible' ? (
                         <p className="text-[0.75rem] text-muted-foreground text-right max-w-xs">
                           Proponed fecha, sitio y precio en el chat. Cuando el otro pulse ACEPTO, pasa a tu calendario.
@@ -652,6 +674,15 @@ const SolicitudesTab = ({ onMessage }: { onMessage?: (userId: string, name: stri
             precioNeto: contractFor.agreed_price != null ? String(contractFor.agreed_price) : '',
           } satisfies ContractPrefill}
           onClose={() => setContractFor(null)}
+        />
+      )}
+
+      {eligiendoPlan && (
+        <PlanParaContestar
+          solicitud={{ requester_name: eligiendoPlan.requester_name, fecha: eligiendoPlan.event_date ? fmt(eligiendoPlan.event_date) : null, event_location: eligiendoPlan.event_location }}
+          roles={profile.roles?.length ? profile.roles : [profile.role ?? 'dj']}
+          ciudad={profile.zone}
+          onClose={() => setEligiendoPlan(null)}
         />
       )}
 
