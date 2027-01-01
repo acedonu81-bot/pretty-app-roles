@@ -6,6 +6,10 @@ import FooterPublic from '@/components/FooterPublic';
 import CtaProfesional from '@/components/CtaProfesional';
 import { ciudadesConOferta } from '@/lib/ciudadesConOferta';
 import DjNacionalBloques, { useDjsNacional } from '@/components/DjNacionalBloques';
+import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
+import BarraPedirMovil from '@/components/BarraPedirMovil';
+import { servicioDePagina } from '@/lib/servicioDeRol';
+import { irAlFormulario, NOTA_OFICIOS } from '@/lib/formularioEnPagina';
 import { usePrecioReal, esPreguntaPrecio } from '@/lib/precioReal';
 import { referenciaDe, respuestaPrecioOficio, valorPrecioOficio } from '@/data/precioOficio';
 import { ROLE_MAP } from '@/lib/rolesPorCategoria';
@@ -933,6 +937,10 @@ export default function CategoryLanding() {
     return null;
   }
 
+  // A estas páginas llega la gente de los artículos de precios y no había dónde pedir: solo «Ver
+  // profesionales» y «Crear perfil». El formulario va debajo del título (1 ene 2027).
+  const servicio = servicioDePagina(data.slug);
+
   // Solo ciudades con profesionales: las demás son páginas vacías que Google no indexa.
   // Si un oficio aún no tiene ninguna, se queda la lista fija.
   const conOferta = ciudadesConOferta(data.slug);
@@ -989,7 +997,7 @@ export default function CategoryLanding() {
         <script type="application/ld+json">{JSON.stringify(breadcrumbData)}</script>
       </Helmet>
 
-      <div className="min-h-screen" style={{ background: '#FFFFFF', color: '#111' }}>
+      <div className={`min-h-screen ${servicio ? 'pb-24 sm:pb-0' : ''}`} style={{ background: '#FFFFFF', color: '#111' }}>
 
         {/* Nav mínima */}
         <nav className="flex items-center justify-between px-4 sm:px-6 py-4 max-w-5xl mx-auto">
@@ -997,16 +1005,16 @@ export default function CategoryLanding() {
           <div className="flex items-center gap-3 sm:gap-4">
             <a href="/blog" className="text-xs font-bold hidden sm:block transition-opacity hover:opacity-70" style={{ color: '#374151' }}>Blog</a>
             <a href="/precios" className="text-xs font-bold hidden sm:block transition-opacity hover:opacity-70" style={{ color: '#374151' }}>Precios</a>
-            <a href="/auth?mode=register"
+            <a href={servicio ? '#pedir' : '/auth?mode=register'}
               className="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all hover:scale-105"
               style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-              Unirse
+              {servicio ? (esDj ? 'Pedir DJ' : 'Pedir presupuesto') : 'Unirse'}
             </a>
           </div>
         </nav>
 
         {/* Hero */}
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-12 sm:pb-16">
+        <section className={`max-w-5xl mx-auto px-4 sm:px-6 ${servicio ? 'pt-4' : 'pt-10'} sm:pt-14 pb-12 sm:pb-16`}>
           <div className="flex items-center gap-2 mb-4">
             <div className="w-8 h-8 rounded-lg flex items-center justify-center"
               style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00' }}>
@@ -1019,6 +1027,11 @@ export default function CategoryLanding() {
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">
             {data.h1}
           </h1>
+          {servicio && (
+            <div id="pedir" className="mb-8 scroll-mt-4">
+              <ParticularRequestModal key={data.slug} enLinea onClose={() => {}} inicial={{ service: servicio }} />
+            </div>
+          )}
           <p className="text-sm sm:text-lg mb-3 max-w-2xl leading-relaxed" style={{ color: '#4b5563' }}>
             {data.intro}
           </p>
@@ -1031,8 +1044,8 @@ export default function CategoryLanding() {
           <div className="flex flex-col sm:flex-row gap-3">
             <a href={`/directorio/${dirSlug}`}
               className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105"
-              style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-              Ver profesionales disponibles <ArrowRight size={14} />
+              style={servicio ? { background: '#FFFFFF', border: '1.5px solid #D4AF37', color: '#6b5200' } : { background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
+              {servicio ? 'Ver fichas' : 'Ver profesionales disponibles'} <ArrowRight size={14} />
             </a>
             <a href="/auth?mode=register&role=profesional"
               className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105"
@@ -1193,18 +1206,19 @@ export default function CategoryLanding() {
           <div className="rounded-2xl p-7 sm:p-10" style={{ background: 'linear-gradient(135deg,#FFFDF7,#FBF3DD)', border: '1px solid rgba(212,175,55,0.35)' }}>
             <h2 className="text-xl sm:text-3xl font-black mb-3">¿Buscas {data.keyword} para tu evento?</h2>
             <p className="text-sm mb-6" style={{ color: '#5b6472' }}>
-              Contacta directamente, sin registro, respuesta directa del profesional.
+              {servicio ? 'Di qué día es y dónde, y te contestan los que tengan la fecha libre. Es gratis y sin registro.' : 'Contacta directamente, sin registro, respuesta directa del profesional.'}
             </p>
-            <a href={`/directorio/${dirSlug}`}
+            <a href={servicio ? '#pedir' : `/directorio/${dirSlug}`}
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-black text-sm transition-all hover:scale-105"
               style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-              Ver profesionales disponibles <ArrowRight size={14} />
+              {servicio ? (esDj ? 'Pedir DJ' : 'Pedir presupuesto') : 'Ver profesionales disponibles'} <ArrowRight size={14} />
             </a>
           </div>
         </section>
 
         <FooterPublic />
       </div>
+      {servicio && <BarraPedirMovil texto={esDj ? 'Pedir DJ' : 'Pedir presupuesto'} nota={esDj ? undefined : NOTA_OFICIOS} onPedir={() => { irAlFormulario(); }} />}
     </>
   );
 }

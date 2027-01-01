@@ -28,6 +28,17 @@ export const TEMA_REGION: Record<string, Tema> = {
   vigo: { fondo: degradado('#FFEDE2', '#E4F3FA'), ola: '#FFEDE2', fuerte: '#9A2C0B', etiqueta: '#BE2A4B', suave: '#FFD5BF' },
   santiago: { fondo: degradado('#FBF1DC', '#EAF4EC'), ola: '#FBF1DC', fuerte: '#7A4A06', etiqueta: '#A84A0A', suave: '#F5DFB3' },
   ourense: { fondo: degradado('#F6EAF6', '#EAF6EC'), ola: '#F6EAF6', fuerte: '#6B1F5C', etiqueta: '#8E2A6B', suave: '#E9CDE8' },
+  alicante: { fondo: degradado('#E3F3FF', '#FFF3D6'), ola: '#E3F3FF', fuerte: '#0B4F7A', etiqueta: '#C2410C', suave: '#C6E6FB' },
+  murcia: { fondo: degradado('#FFF0DC', '#E9F7EA'), ola: '#FFF0DC', fuerte: '#8A3B0C', etiqueta: '#A8320A', suave: '#FFDDB3' },
+  castellon: { fondo: degradado('#EAF7E4', '#FFF0DE'), ola: '#EAF7E4', fuerte: '#2F5E12', etiqueta: '#B4410E', suave: '#D2EDC4' },
+  sitges: { fondo: degradado('#E2F4FB', '#FDEBF3'), ola: '#E2F4FB', fuerte: '#0A4F73', etiqueta: '#BE185D', suave: '#C4E7F6' },
+  tarragona: { fondo: degradado('#FFF2DA', '#E4F3FA'), ola: '#FFF2DA', fuerte: '#7A4A06', etiqueta: '#0B6076', suave: '#FBE0AC' },
+  alcorcon: { fondo: degradado('#FBEAEA', '#FFF6E3'), ola: '#FBEAEA', fuerte: '#8A1C2B', etiqueta: '#B4232A', suave: '#F6CFD0' },
+  toledo: { fondo: degradado('#F7EFE0', '#EFEBFA'), ola: '#F7EFE0', fuerte: '#6B3E0B', etiqueta: '#8A2C0D', suave: '#EBD8B4' },
+  guadalajara: { fondo: degradado('#F0EAFB', '#FFF6DD'), ola: '#F0EAFB', fuerte: '#50288A', etiqueta: '#7A2E8E', suave: '#DCCFF5' },
+  salamanca: { fondo: degradado('#FFF3D3', '#FBEBE3'), ola: '#FFF3D3', fuerte: '#7A4A00', etiqueta: '#A3420B', suave: '#FCE0A0' },
+  gijon: { fondo: degradado('#E1F4F0', '#FFF4DC'), ola: '#E1F4F0', fuerte: '#0A5348', etiqueta: '#0F6B52', suave: '#C2E8DF' },
+  laspalmas: { fondo: degradado('#E0F5FB', '#FFF1CF'), ola: '#E0F5FB', fuerte: '#0A5570', etiqueta: '#C0390B', suave: '#BFE8F4' },
   valencia: { fondo: degradado('#FFEFDC', '#E6F4FB'), ola: '#FFEFDC', fuerte: '#9A3412', etiqueta: '#C2410C', suave: '#FFD9B0' },
 };
 
@@ -63,8 +74,8 @@ export function PortadaRegion({ slug, titulo, lema, baja = false }: { slug: stri
   const tema = TEMA_REGION[slug];
   const foto = FOTOS_REGION[slug].portada;
   return (
-    <header className={`relative overflow-hidden ${baja ? 'h-[220px] sm:h-[380px]' : 'h-[400px] sm:h-[520px]'}`} style={{ background: tema.fuerte }}>
-      <img src={`${RUTA}${foto.f}.jpg`} alt={foto.sitio} className="an-foto absolute inset-0 w-full h-full object-cover" style={baja ? { objectPosition: '50% 18%' } : undefined} />
+    <header className={`relative overflow-hidden ${baja ? 'h-[220px] sm:h-[380px]' : slug === 'barcelona' ? 'h-[400px] sm:h-[520px]' : 'h-[340px] sm:h-[520px]'}`} style={{ background: tema.fuerte }}>
+      <img src={`${RUTA}${foto.f}.jpg`} alt={foto.sitio} className="an-foto absolute inset-0 w-full h-full object-cover" style={{ objectPosition: baja ? '50% 18%' : foto.pos }} />
       <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(20,10,0,.05) 25%, rgba(20,10,0,.74) 100%)' }} />
       <div aria-hidden="true" className="absolute right-5 top-6 flex gap-3">
         {['#FFD84D', '#FF4F81', '#FFFFFF'].map((c, i) => (
@@ -137,6 +148,7 @@ export function CierreRegion({ slug }: { slug: string }) {
 
 export function EnlacesRegion({ slug, region }: { slug: string; region: string }) {
   const tema = TEMA_REGION[slug];
+  if (!enlacesRegion(slug).length) return null;
   return (
     <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-4 pb-8">
       <h2 className="text-xl sm:text-2xl font-black mb-5">Más sitios de {region}</h2>
