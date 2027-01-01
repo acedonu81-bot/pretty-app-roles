@@ -7,32 +7,34 @@ import BlogShare from '@/components/BlogShare';
 import BlogAuthor from '@/components/BlogAuthor';
 import { DatoCurioso, FotoAncha, Subrayado, VideoLigero } from '@/components/blog-dj/Piezas';
 import Plancha from '@/components/blog-foodtruck/Plancha';
-import { GraficoProvincias, TrucksXpeak } from '@/components/blog-foodtruck/Piezas';
+import { CuentaInvitados, TrucksXpeak } from '@/components/blog-foodtruck/Piezas';
 import { logEvent } from '@/lib/track';
+import { DOSCIENTOS_GRAMOS as G, SOLO_FURGONETA, TRUCK_ASTURIAS as T, cuenta200Gramos, cuentaAsturias } from '@/data/foodTruck';
+import { eur } from '@/data/preciosAnimadores';
+import { REFERENCIA } from '@/data/precioOficio';
 
 /**
  * Precio de un food truck, rehecho con el molde de revista (25 dic 2026).
- * Todos los precios salen de Bodas.net y llevan enlace; se quitaron los rangos sin fuente.
+ * Los precios son los que publica cada empresa en su web (src/data/foodTruck.ts), con enlace.
  */
 const RUTA = '/blog/cuanto-cuesta-un-food-truck-para-evento';
-const FICHAS = 'https://www.bodas.net/food-truck-y-mesas-dulces';
 const medir = (que: string) => void logEvent('cta_click', RUTA, `blog_foodtruck ${que}`);
 
 type Camino = 'busco' | 'soy';
 
 const PUBLICADOS = [
-  { nombre: 'Glotón', que: 'Hamburguesas smash', zona: 'Barcelona', desde: '650 €', invitados: '25 a 600', href: `${FICHAS}/gloton--e254937` },
-  { nombre: 'Delicias y Sueños', que: 'Caravana y catering', zona: 'Madrid', desde: '400 €', invitados: 'No lo indica', href: `${FICHAS}/delicias-y-suenos-catering--e85112` },
-  { nombre: 'AristoTrucks', que: 'Food truck', zona: 'Madrid', desde: '300 €', invitados: '50 a 600', href: `${FICHAS}/aristotrucks--e274015` },
-  { nombre: 'La Canalla', que: 'Food truck', zona: 'Málaga', desde: '300 €', invitados: 'No lo indica', href: `${FICHAS}/la-canalla-foodtruck--e77723` },
-  { nombre: 'Eventos con Sabor', que: 'Food truck', zona: 'Madrid', desde: '250 €', invitados: '50 a 800', href: `${FICHAS}/eventos-con-sabor--e282193` },
+  { nombre: G.nombre, que: 'Entrantes, hamburguesa y papas', zona: G.sitio, precio: '13,50 €', unidad: 'por persona', nota: `Más ${G.fijo} € fijos. Mínimo ${G.minimo} €`, href: G.url },
+  { nombre: G.nombre, que: 'Solo hamburguesa y papas', zona: G.sitio, precio: eur(G.menuCorto), unidad: 'por persona', nota: `Más ${G.fijo} € fijos. Mínimo ${G.minimo} €`, href: G.url },
+  { nombre: T.nombre, que: 'Comida, montaje y servicio', zona: T.sitio, precio: eur(T.persona), unidad: 'por persona, desde', nota: 'Más IVA', href: T.url },
+  { nombre: SOLO_FURGONETA.nombre, que: 'Solo la furgoneta equipada', zona: SOLO_FURGONETA.sitio, precio: eur(SOLO_FURGONETA.dia), unidad: 'al día', nota: 'Mínimo dos días', href: SOLO_FURGONETA.url },
+  { nombre: T.nombre, que: 'Solo el food truck', zona: T.sitio, precio: eur(T.dia), unidad: 'al día, desde', nota: 'Más IVA. Mínimo tres días y fianza', href: T.urlAlquiler },
 ];
 
 const FAQ = [
-  { q: '¿Cuánto cuesta un food truck para un evento?', a: 'En bodas, la media que publica Bodas.net es de 789 € en Madrid, 799 € en Barcelona, 820 € en Sevilla y 595 € en Valencia, contando food trucks y mesas dulces. Los precios de partida de los food trucks consultados van de 250 a 650 €. El final depende del menú, los invitados, las horas y el desplazamiento.' },
-  { q: '¿Cuánto cuesta un food truck para una boda de 100 invitados?', a: 'No hay una tarifa única. Como referencia, Glotón, un food truck de hamburguesas de Barcelona, parte de 650 € y trabaja de 25 a 600 invitados. Ese «desde» no es el precio para 100 personas: pide un presupuesto cerrado con tu número de invitados y tu menú.' },
-  { q: '¿El food truck cobra por hora o por evento?', a: 'Lo habitual es un precio cerrado por servicio o un precio por persona. Las horas de más pueden ir aparte: Eventos con Sabor, por ejemplo, publica 30 € por hora extra. Pregunta cuántas horas entran antes de comparar.' },
-  { q: '¿El desplazamiento está incluido?', a: 'Depende de cada food truck y de la distancia. Delicias y Sueños publica un transporte desde 50 € y Rousse52 cobra 350 € fuera de Barcelona, Tarragona y Gerona. Pide que aparezca en el presupuesto.' },
+  { q: '¿Cuánto cuesta un food truck para un evento?', a: `${REFERENCIA['food-truck'].texto} El final depende del menú, los invitados, las horas y el desplazamiento.` },
+  { q: '¿Cuánto cuesta un food truck para una boda de 100 invitados?', a: `Con las tarifas publicadas, ${eur(cuenta200Gramos(100))} en ${G.nombre} (Canarias, con impuesto y dos horas de cocineros) y desde ${eur(cuentaAsturias(100))} más IVA en ${T.nombre}. Pide un presupuesto cerrado con tu número de invitados y tu menú.` },
+  { q: '¿El food truck cobra por hora o por evento?', a: `Lo habitual es un precio por persona, a veces con un fijo aparte por el viaje y el montaje. Las horas de más suelen ir aparte: ${G.nombre} publica ${G.horaExtra} por hora extra. Pregunta cuántas horas entran antes de comparar.` },
+  { q: '¿El desplazamiento está incluido?', a: `Depende de cada food truck y de la distancia. ${G.nombre} lo mete en un fijo de ${G.fijo} €, junto con el montaje y los cocineros. Pide que aparezca en el presupuesto.` },
   { q: '¿Hace falta permiso para poner un food truck en mi evento?', a: 'Si es en la calle o en un espacio público, pregunta al ayuntamiento, porque cada municipio pone sus normas. En una finca o un jardín privado, confirma con el dueño que deja entrar el vehículo. En los dos casos, pide al food truck su registro sanitario y su seguro de responsabilidad civil.' },
   { q: '¿Un food truck o varios?', a: 'Con muchos invitados comiendo a la vez, dos food trucks reparten la cola y dan variedad. Si solo contratas uno, pregúntale cuántas raciones saca por hora.' },
 ];
@@ -40,7 +42,7 @@ const FAQ = [
 const INDICE: { id: string; label: string; camino?: Camino }[] = [
   { id: 'plancha', label: 'Dales la vuelta' },
   { id: 'precio', label: 'El precio, en una cifra' },
-  { id: 'ciudades', label: 'Por provincias' },
+  { id: 'cuenta', label: 'La cuenta por invitados' },
   { id: 'tarifas', label: 'Cinco tarifas publicadas' },
   { id: 'elegir', label: 'Qué preguntar antes', camino: 'busco' },
   { id: 'soy', label: 'Si tienes un food truck', camino: 'soy' },
@@ -64,12 +66,12 @@ export default function BlogFoodTruckPrecio() {
   const url = `https://xpeak.es${RUTA}`;
   const foto = 'https://xpeak.es/images/blog/foodtruck/portada.jpg';
   const titulo = '¿Cuánto cuesta un food truck para tu evento? Precios 2027';
-  const descripcion = 'Cuánto cuesta un food truck para una boda o un evento: 789 € de media en Madrid y 595 € en Valencia. Precios con su fuente y qué se paga aparte.';
+  const descripcion = 'Cuánto cuesta un food truck para una boda o un evento: desde 13,50 € por persona con comida y servicio. Precios con su fuente, la cuenta para 100 y qué se paga aparte.';
   const structuredData = {
     '@context': 'https://schema.org', '@type': 'Article', headline: titulo, description: descripcion, image: foto,
     author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
     publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-09-24', dateModified: '2026-12-25', url, mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    datePublished: '2026-09-24', dateModified: '2027-01-01', url, mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   };
   const breadcrumb = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -135,7 +137,7 @@ export default function BlogFoodTruckPrecio() {
             <p className="text-lg sm:text-xl leading-snug mb-6 max-w-xl" style={{ color: '#161412' }}>
               La cocina llega sobre ruedas, huele desde la entrada y todo el mundo acaba en la cola. Aquí tienes lo que se paga y lo que casi nadie pregunta.
             </p>
-            <p className="text-sm font-bold" style={{ color: '#161412' }}>Por Daniel, fundador de XPEAK · 25 de diciembre de 2026 · 5 min</p>
+            <p className="text-sm font-bold" style={{ color: '#161412' }}>Por Daniel, fundador de XPEAK · Actualizado el 1 de enero de 2027 · 5 min</p>
           </div>
           <img src="/images/blog/foodtruck/portada.jpg" alt="Una cocinera atiende a la gente desde la ventana de un food truck azul con bombillas" width={1600} height={1066}
             className="w-full h-64 lg:h-full lg:min-h-[30rem] object-cover order-first lg:order-none" />
@@ -150,39 +152,39 @@ export default function BlogFoodTruckPrecio() {
             </p>
 
             <div id="precio" className="sm:flex items-center gap-8 py-8 mb-12 scroll-mt-4" style={{ borderTop: '4px solid #161412', borderBottom: '4px solid #161412' }}>
-              <p className="text-7xl sm:text-8xl font-black tracking-tight leading-none whitespace-nowrap mb-4 sm:mb-0" style={{ color: '#DC2626' }}>789 €</p>
+              <p className="text-7xl sm:text-8xl font-black tracking-tight leading-none whitespace-nowrap mb-4 sm:mb-0" style={{ color: '#DC2626' }}>{eur(cuenta200Gramos(100))}</p>
               <div>
                 <p className="text-sm font-black mb-1">¿Cuánto cuesta un food truck?</p>
-                <p className="text-lg leading-snug">Es <Subrayado>la media en una boda en Madrid</Subrayado>, según <a href="https://www.bodas.net/bodas/proveedores/food-truck-y-mesas-dulces/madrid" target="_blank" rel="noopener noreferrer nofollow" className={enlace}>Bodas.net</a>, que cuenta juntos food trucks y mesas dulces. El precio va de 191 a 1.766 €.</p>
+                <p className="text-lg leading-snug">Es <Subrayado>lo que sale para 100 invitados</Subrayado> con la <a href={G.url} target="_blank" rel="noopener noreferrer nofollow" className={enlace}>tarifa de {G.nombre}</a>, en Canarias: hamburguesa, entrantes, montaje y dos horas de cocineros. En <a href={T.url} target="_blank" rel="noopener noreferrer nofollow" className={enlace}>Asturias</a>, otra empresa parte de {eur(cuentaAsturias(100))} más IVA.</p>
               </div>
             </div>
 
             <div className="lg:hidden">{indice}</div>
 
-            <GraficoProvincias />
+            <CuentaInvitados />
 
             <FotoAncha src="/images/blog/foodtruck/furgoneta.jpg" alt="Furgoneta Citroën HY convertida en food truck de hamburguesas junto a una playa" pie="Una Citroën HY, la furgoneta clásica de los food trucks, vendiendo hamburguesas junto al mar en Dinard (Francia)." />
 
             <h2 id="tarifas" className="text-2xl sm:text-4xl font-black mt-14 mb-3 scroll-mt-4">Cinco tarifas publicadas</h2>
-            <p className="text-lg leading-relaxed mb-6" style={{ color: '#222' }}>Son precios de partida que cada empresa enseña en su ficha. <Subrayado>«Desde» no es lo que vas a pagar</Subrayado>: es donde empieza la conversación.</p>
+            <p className="text-lg leading-relaxed mb-6" style={{ color: '#222' }}>Tres llevan la comida y dos son solo el vehículo, para quien pone su cocina. <Subrayado>«Desde» no es lo que vas a pagar</Subrayado>: es donde empieza la conversación.</p>
             <ul style={{ borderTop: '2px solid #161412' }}>
               {PUBLICADOS.map(p => (
-                <li key={p.nombre} className="flex items-center justify-between gap-4 py-4" style={{ borderBottom: '1px solid #E7E2D6' }}>
+                <li key={p.nombre + p.que} className="flex items-center justify-between gap-4 py-4" style={{ borderBottom: '1px solid #E7E2D6' }}>
                   <div className="min-w-0">
                     <a href={p.href} target="_blank" rel="noopener noreferrer nofollow" className="text-lg sm:text-xl font-black hover:underline underline-offset-4" style={{ color: '#161412' }}>{p.nombre}</a>
-                    <p className="text-sm sm:text-base" style={{ color: '#4b5563' }}>{p.que}, {p.zona} · Invitados: {p.invitados}</p>
+                    <p className="text-sm sm:text-base" style={{ color: '#4b5563' }}>{p.que}, {p.zona}. {p.nota}</p>
                   </div>
-                  <p className="text-right whitespace-nowrap"><span className="block text-xs font-bold" style={{ color: '#4b5563' }}>desde</span><span className="text-2xl sm:text-4xl font-black" style={{ color: '#C2410C' }}>{p.desde}</span></p>
+                  <p className="text-right whitespace-nowrap"><span className="block text-xs font-bold" style={{ color: '#4b5563' }}>{p.unidad}</span><span className="text-2xl sm:text-4xl font-black" style={{ color: '#C2410C' }}>{p.precio}</span></p>
                 </li>
               ))}
             </ul>
-            <p className="text-xs mt-4" style={{ color: '#4b5563' }}>Fuente: fichas de cada empresa en Bodas.net, consultadas entre octubre y diciembre de 2026. No indican si el precio lleva IVA.</p>
+            <p className="text-xs mt-4" style={{ color: '#4b5563' }}>Fuente: la web de cada empresa, leída el 1 de enero de 2027. La tarifa de {G.nombre} es un documento de 2022 que sigue colgado en su web, así que confírmala. Lleva IGIC, el impuesto de Canarias.</p>
 
             <DatoCurioso titulo="Ojo con los kilómetros" color="#DC2626">
-              Traer el camión puede sumar 50 € o 350 €. Pregúntalo antes que el menú.
+              Llevarlo y montarlo se paga, vengan 30 invitados o 200. Pregúntalo antes que el menú.
             </DatoCurioso>
             <p className="text-base leading-relaxed" style={{ color: '#222' }}>
-              <a href={`${FICHAS}/delicias-y-suenos-catering--e85112`} target="_blank" rel="noopener noreferrer nofollow" className={enlace}>Delicias y Sueños</a> publica un transporte desde 50 €. <a href={`${FICHAS}/rousse52--e238202`} target="_blank" rel="noopener noreferrer nofollow" className={enlace}>Rousse52</a> cobra 350 € si sale de Barcelona, Tarragona y Gerona. Y la hora extra también cuenta: <a href={`${FICHAS}/eventos-con-sabor--e282193`} target="_blank" rel="noopener noreferrer nofollow" className={enlace}>Eventos con Sabor</a> la pone a 30 €.
+              {G.nombre} mete el viaje, el montaje y los cocineros en un fijo de {eur(G.fijo)}. Ese fijo se paga igual con 60 invitados que con 150. Y la hora extra también cuenta: la pone a {G.horaExtra}.
             </p>
           </article>
           <aside className="hidden lg:block pt-12">

@@ -3,6 +3,7 @@ import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/compo
 import LosDiecisiete from '@/components/blog-guia/LosDiecisiete';
 import PreciosDj from '@/components/PreciosDj';
 import { foto } from '@/components/blog-guia/fotos';
+import { presupuestosDjTexto } from '@/data/presupuestosDj';
 import { discoMovilTexto, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
 import { rangoHoras } from '@/data/tarifasDj';
 
@@ -15,7 +16,7 @@ export default function BlogDJCumpleanos() {
       path={path} titulo="DJ para cumpleaños: precio 2027 por horas y qué incluye" h1="DJ para un cumpleaños: cuánto cuesta y qué lleva"
       metaDesc="Cuánto cuesta un DJ para un cumpleaños en 2027: precio por horas, solo o con altavoces y luces, qué preguntar y en qué orden va la música de la noche."
       entradilla="El precio por horas, con equipo y sin él. Y antes, un truco para que baile todo el mundo: las edades."
-      publicada="2026-05-03" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="DJ"
+      publicada="2026-05-03" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
       migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Cumpleaños' }]}
       foto={foto('djcum-1', 'Tres amigos con gorros de fiesta ríen junto a una tarta de chocolate con velas y bengalas', '50% 40%')} color={C}
       pieza={<LosDiecisiete articulo={path} />}
@@ -36,7 +37,7 @@ export default function BlogDJCumpleanos() {
         </> },
       ]}
       faqs={[
-        { q: '¿Cuánto cuesta un DJ para un cumpleaños?', a: `${soloDjTexto(4)}. Con altavoces y luces, ${discoMovilTexto(4)}.` },
+        { q: '¿Cuánto cuesta un DJ para un cumpleaños?', a: `${soloDjTexto(4)}. Con altavoces y luces, ${discoMovilTexto(4)}. ${presupuestosDjTexto}.` },
         { q: '¿Cuántas horas se contrata?', a: 'Cuatro horas cubren una fiesta normal: una de llegada con música suave y tres de baile. Si hay cena, que llegue para los postres y te ahorras dos horas.' },
         { q: '¿El DJ trae los altavoces?', a: 'Unos sí y otros no. Quien solo pincha cobra menos y usa el equipo del local. Pregúntalo en el primer mensaje, porque cambia el precio.' },
         { q: '¿Con cuánta antelación hay que reservarlo?', a: 'Un mes va bien para un sábado normal. En diciembre, junio y las noches de víspera de fiesta, dos o tres. Si te queda una semana, escribe igual: siempre hay alguien con una cancelación.' },
@@ -55,6 +56,7 @@ export default function BlogDJCumpleanos() {
         ]}
         fuentes={['xpeak', 'disco']}
       />
+      <P><S>Lo que han pedido de verdad.</S> {presupuestosDjTexto}.</P>
       <P><S>Si el local ya tiene altavoces, no pagues otros.</S> Mira los DJs de <A href="/contratar-dj/madrid">Madrid</A>, <A href="/contratar-dj/barcelona">Barcelona</A>, <A href="/contratar-dj/valencia">Valencia</A> o <A href="/contratar-dj/sevilla">Sevilla</A> con su tarifa puesta.</P>
       <H2 id="equipo">Qué tiene que traer</H2>
       <Lista color={C} filas={[

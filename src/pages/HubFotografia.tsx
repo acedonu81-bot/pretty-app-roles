@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
+import BlogAuthor from '@/components/BlogAuthor';
 import { FOTO } from '@/data/contratosGuias';
 import { VIDEO_BODA } from '@/data/preciosBodaSueltos';
 import { COMUNION_FOTO, DIEZ_HORAS, EXTRAS, MEDIA_ESPANA, MEDIAS } from '@/data/preciosFotografo';
@@ -112,6 +113,7 @@ export default function HubFotografia() {
               <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene fotógrafos y videógrafos verificados para bodas, comuniones y eventos en toda España. Portfolios reales, reseñas verificadas y contrato digital opcional.</p>
               <a href="/contratar-fotografo" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#4F46E5,#B8941E)', color: '#000' }}>Ver fotógrafos en XPEAK →</a>
             </div>
+            <BlogAuthor />
           </div>
         </main>
         <BlogRelatedPosts currentSlug='/blog/fotografos-eventos' tag='Fotografía' />

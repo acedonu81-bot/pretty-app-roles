@@ -1,40 +1,39 @@
-const BODAS = 'https://www.bodas.net/bodas/proveedores/food-truck-y-mesas-dulces';
+import { DOSCIENTOS_GRAMOS as G, TRUCK_ASTURIAS as T, cuenta200Gramos, cuentaAsturias } from '@/data/foodTruck';
+import { eur } from '@/data/preciosAnimadores';
 
-/** Media y rango por provincia que publica Bodas.net, según opiniones de parejas. Consulta del 25 dic 2026. */
-export const PROVINCIAS = [
-  { nombre: 'Sevilla', media: 820, min: 298, max: 1848, href: `${BODAS}/sevilla`, color: '#EA580C' },
-  { nombre: 'Barcelona', media: 799, min: 264, max: 1683, href: `${BODAS}/barcelona`, color: '#2563EB' },
-  { nombre: 'Madrid', media: 789, min: 191, max: 1766, href: `${BODAS}/madrid`, color: '#DC2626' },
-  { nombre: 'Valencia', media: 595, min: 185, max: 1275, href: `${BODAS}/valencia`, color: '#D97706' },
-  { nombre: 'A Coruña', media: 574, min: 284, max: 900, href: `${BODAS}/a-coruna`, color: '#0891B2' },
+const GRUPOS = [50, 100, 150];
+const EMPRESAS = [
+  { nombre: `${G.nombre}, ${G.sitio}`, cuenta: cuenta200Gramos, color: '#DC2626', pie: 'con el fijo y el impuesto' },
+  { nombre: T.nombre, cuenta: cuentaAsturias, color: '#2563EB', pie: 'desde, más IVA' },
 ];
-const TOPE = 1900;
-const euros = (n: number) => `${String(n).replace(/\B(?=(\d{3})+$)/g, '.')} €`;
+const TOPE = Math.max(...EMPRESAS.map(x => x.cuenta(GRUPOS[GRUPOS.length - 1])));
 
-export function GraficoProvincias() {
+/** La misma fiesta con 50, 100 y 150 invitados, con las dos tarifas por persona que se pueden abrir. */
+export function CuentaInvitados() {
   return (
-    <figure id="ciudades" className="my-14 scroll-mt-4">
+    <figure id="cuenta" className="my-14 scroll-mt-4">
       <figcaption className="mb-6">
-        <span className="block text-2xl sm:text-4xl font-black" style={{ color: '#111' }}>Lo que se paga en cada provincia</span>
-        <span className="text-base" style={{ color: '#4b5563' }}>La barra va del más barato al más caro. El punto es la media.</span>
+        <span className="block text-2xl sm:text-4xl font-black" style={{ color: '#111' }}>La cuenta, según cuántos seáis</span>
+        <span className="text-base" style={{ color: '#4b5563' }}>Comida y servicio, con la tarifa que publican dos empresas.</span>
       </figcaption>
-      <ul className="space-y-6">
-        {PROVINCIAS.map(p => (
-          <li key={p.nombre}>
-            <div className="flex items-baseline justify-between gap-3 mb-2">
-              <a href={p.href} target="_blank" rel="noopener noreferrer nofollow" className="text-lg font-black hover:underline underline-offset-4" style={{ color: '#161412' }}>{p.nombre}</a>
-              <span className="text-2xl sm:text-3xl font-black whitespace-nowrap" style={{ color: p.color }}>{euros(p.media)}</span>
-            </div>
-            <div className="relative h-4 rounded-full" style={{ background: '#F1EEE6' }}>
-              <span className="absolute h-4 rounded-full" style={{ left: `${(p.min / TOPE) * 100}%`, width: `${((p.max - p.min) / TOPE) * 100}%`, background: p.color, opacity: 0.35 }} />
-              <span className="absolute top-1/2 w-6 h-6 rounded-full -translate-x-1/2 -translate-y-1/2" style={{ left: `${(p.media / TOPE) * 100}%`, background: p.color, border: '4px solid #fff', boxShadow: '0 2px 6px rgba(0,0,0,.3)' }} />
-            </div>
-            <p className="text-sm mt-1.5" style={{ color: '#4b5563' }}>De {euros(p.min)} a {euros(p.max)}</p>
+      <ul className="space-y-8">
+        {GRUPOS.map(n => (
+          <li key={n}>
+            <p className="text-lg font-black mb-2" style={{ color: '#161412' }}>{n} invitados</p>
+            {EMPRESAS.map(x => (
+              <div key={x.nombre} className="mb-3">
+                <div className="flex items-baseline justify-between gap-3 mb-1">
+                  <span className="text-sm sm:text-base" style={{ color: '#374151' }}>{x.nombre} <span className="hidden sm:inline">({x.pie})</span></span>
+                  <span className="text-xl sm:text-3xl font-black whitespace-nowrap" style={{ color: x.color }}>{eur(x.cuenta(n))}</span>
+                </div>
+                <span className="block h-4 rounded-full" style={{ width: `${(x.cuenta(n) / TOPE) * 100}%`, background: x.color }} />
+              </div>
+            ))}
           </li>
         ))}
       </ul>
       <p className="text-xs mt-6 leading-relaxed" style={{ color: '#4b5563' }}>
-        Fuente: <a href={BODAS} target="_blank" rel="noopener noreferrer nofollow" className="underline">Bodas.net</a>, datos de cada provincia según las opiniones de sus parejas, consultados el 25 de diciembre de 2026. Son precios de bodas y la web junta food trucks y mesas dulces, así que tómalos como referencia.
+        Fuente: <a href={G.url} target="_blank" rel="noopener noreferrer nofollow" className="underline">tarifa de {G.nombre}</a> (menú de {eur(G.menu).replace('.', ',').replace(',5 ', ',50 ')} por persona más {eur(G.fijo)} fijos, con IGIC, el impuesto de Canarias) y <a href={T.url} target="_blank" rel="noopener noreferrer nofollow" className="underline">{T.nombre}</a> (desde {eur(T.persona)} por persona, sin IVA). Leídas el 1 de enero de 2027.
       </p>
     </figure>
   );

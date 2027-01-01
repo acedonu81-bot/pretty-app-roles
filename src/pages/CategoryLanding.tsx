@@ -6,7 +6,8 @@ import FooterPublic from '@/components/FooterPublic';
 import CtaProfesional from '@/components/CtaProfesional';
 import { ciudadesConOferta } from '@/lib/ciudadesConOferta';
 import DjNacionalBloques, { useDjsNacional } from '@/components/DjNacionalBloques';
-import { usePrecioReal, esPreguntaPrecio, respuestaPrecio, valorPrecio } from '@/lib/precioReal';
+import { usePrecioReal, esPreguntaPrecio } from '@/lib/precioReal';
+import { REFERENCIA, referenciaDe, respuestaPrecioOficio, valorPrecioOficio } from '@/data/precioOficio';
 import { ROLE_MAP } from '@/lib/rolesPorCategoria';
 import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
 
@@ -303,7 +304,7 @@ export const CATEGORY_DATA: Record<string, {
     ],
     roles: ['Hamburguesas gourmet', 'Tacos y cocina mexicana', 'Pizza al horno', 'Barbacoa y brasa', 'Cocina argentina', 'Cocina asiática', 'Vegano y vegetariano', 'Café y coffee truck', 'Postres, crepes y helados', 'Barra móvil y cócteles'],
     faqs: [
-      { q: '¿Cuánto cuesta alquilar un food truck para un evento?', a: 'En bodas, la media que publica Bodas.net es de 789 € en Madrid, 799 € en Barcelona, 820 € en Sevilla y 595 € en Valencia, contando food trucks y mesas dulces (diciembre de 2026). Los precios de partida de los food trucks consultados allí van de 250 a 650 €. El final depende del menú, los invitados, las horas y el desplazamiento.' },
+      { q: '¿Cuánto cuesta alquilar un food truck para un evento?', a: REFERENCIA['food-truck'].texto },
       { q: '¿El food truck cobra por hora o por evento?', a: 'Casi siempre por evento: un precio cerrado que incluye el vehículo, el personal de cocina y el menú pactado para un número de comensales y unas horas de servicio. El desplazamiento suele ir aparte si el evento está lejos de su base. En XPEAK cada food truck publica su precio desde por evento.' },
       { q: '¿Qué necesita un food truck para montar en mi evento?', a: 'Acceso para el vehículo, una zona llana de unos 4x3 metros y, según el camión, una toma de corriente o espacio para su generador. Si el evento es en una finca o un recinto privado, confirma con el espacio que permite vehículos de cocina. En la ficha de cada food truck verás sus requisitos.' },
       { q: '¿Food truck o catering tradicional?', a: 'Para eventos informales o de menos de 100 personas el food truck suele salir más económico y crea ambiente. Para un banquete sentado con varios platos y servicio en mesa, encaja mejor un catering. En bodas grandes es habitual combinar los dos: catering para la cena y food truck para el recena.' },
@@ -924,7 +925,8 @@ export default function CategoryLanding() {
   const nacionalDj = esDj && dj.loaded && dj.profs.length >= 5;
   const cargandoDj = esDj && !dj.loaded;
 
-  const faqs = (data?.faqs ?? []).map(f => esPreguntaPrecio(f.q) ? { ...f, a: respuestaPrecio(data!.keyword, 'España', st) } : f);
+  const faqs = (data?.faqs ?? []).map(f => esPreguntaPrecio(f.q) ? { ...f, a: respuestaPrecioOficio(slug, data!.keyword, 'España', st) } : f);
+  const guiaPrecio = referenciaDe(slug, 'España')?.guia;
 
   if (!data) {
     navigate('/');
@@ -1044,7 +1046,7 @@ export default function CategoryLanding() {
         <section className="border-y" style={{ borderColor: 'rgba(122,98,22,0.14)', background: '#FBF6E8' }}>
           <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-8">
             {[
-              { label: `Precio ${data.keyword}`, value: valorPrecio(st), icon: <Star size={16} />, tono: '#8B6A00' },
+              { label: !st && guiaPrecio ? 'Precio orientativo' : `Precio ${data.keyword}`, value: valorPrecioOficio(slug, 'España', st), icon: <Star size={16} />, tono: '#8B6A00' },
               { label: 'Flash Booking', value: ['promotores', 'azafata', 'peluqueria'].includes(data.slug) ? 'Necesidades urgentes' : 'Aviso al momento', icon: <Zap size={16} />, tono: '#2563EB' },
               { label: 'Contrato', value: 'Opcional', icon: <Shield size={16} />, tono: '#059669' },
             ].map(s => (
@@ -1143,6 +1145,9 @@ export default function CategoryLanding() {
               <div key={faq.q} className="p-5 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
                 <p className="text-sm font-bold mb-2">{faq.q}</p>
                 <p className="text-xs leading-relaxed" style={{ color: '#5b6472' }}>{faq.a}</p>
+                {esPreguntaPrecio(faq.q) && !st && guiaPrecio && (
+                  <a href={guiaPrecio} className="inline-block mt-2 text-xs font-bold underline underline-offset-4" style={{ color: '#8B6A00' }}>De dónde sale este precio</a>
+                )}
               </div>
             ))}
           </div>

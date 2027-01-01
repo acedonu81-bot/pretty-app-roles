@@ -5,6 +5,7 @@ import { TARIFAS, rangoHoras } from '@/data/tarifasDj';
 import EnlacesDjCiudad from '@/components/EnlacesDjCiudad';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
+import BlogAuthor from '@/components/BlogAuthor';
 
 const ARTICLES = [
   { href: '/blog/cuanto-cobra-un-dj-en-espana', tag: 'Precios', title: '¿Cuánto cobra un DJ en España? Tarifas 2027', desc: 'Guía completa con precios por experiencia, ciudad y tipo de evento.' },
@@ -125,6 +126,7 @@ export default function HubDJ() {
               <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs disponibles en XPEAK →</a>
               <EnlacesDjCiudad />
             </div>
+            <BlogAuthor />
           </div>
         </main>
         <BlogRelatedPosts currentSlug='/blog/dj-para-eventos' tag='DJ' />

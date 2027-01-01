@@ -4,6 +4,7 @@ import { BODA_TOTAL, EN_VIVO, rangoDiscoMovil, soloDjTexto } from '@/data/precio
 import { rangoHoras } from '@/data/tarifasDj';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
+import BlogAuthor from '@/components/BlogAuthor';
 
 const ARTICLES = [
   { href: '/boda/contratar-dj', tag: 'Música', title: 'DJ para bodas: contratar DJ para tu boda', desc: 'Compara DJs con experiencia en bodas, mira precios y pide propuestas.' },
@@ -128,6 +129,7 @@ export default function HubBodas() {
               <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>En XPEAK encuentras DJs, fotógrafos, camareros y maquilladoras verificados para bodas en toda España. Flash Booking para urgencias.</p>
               <a href="/bodas" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>Ver profesionales para bodas →</a>
             </div>
+            <BlogAuthor />
           </div>
         </main>
         <BlogRelatedPosts currentSlug='/blog/profesionales-bodas' tag='Bodas' />
