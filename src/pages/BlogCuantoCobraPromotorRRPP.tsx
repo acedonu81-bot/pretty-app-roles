@@ -1,141 +1,81 @@
-import { Helmet } from 'react-helmet-async';
-import SueldosConvenio from '@/components/SueldosConvenio';
-import { CONVENIO, calleConvenio, rrppConvenio } from '@/data/convenioDiscoteca';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { DoorOpen, Megaphone } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import CuantoSaleLaHora from '@/components/blog-guia/CuantoSaleLaHora';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
+import SueldosConvenio from '@/components/SueldosConvenio';
+import { CONVENIO, URL_CONVENIO, calleConvenio, rrppConvenio } from '@/data/convenioDiscoteca';
 
-const article = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Cuánto cobra un promotor o RRPP en España (2027)',
-  description: 'Cuánto cobra un promotor o RRPP de discoteca en España: el mínimo por día y por mes del convenio de 2026 y qué pactar si vas a comisión.',
-  datePublished: '2026-07-16',
-  dateModified: '2026-12-27',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
-  image: 'https://xpeak.es/og-image.jpg',
-  url: 'https://xpeak.es/blog/cuanto-cobra-un-promotor-rrpp',
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Un promotor cobra fijo o a comisión?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del acuerdo con la sala. Los dos modelos más habituales son tarifa fija por noche (independientemente del público que traiga) y comisión por entrada vendida a través de su lista. Algunos promotores combinan ambos: una base fija más un incentivo por volumen.' } },
-    { '@type': 'Question', name: '¿Cuánto cobra un promotor o RRPP de discoteca?', acceptedAnswer: { '@type': 'Answer', text: `${rrppConvenio}. ${calleConvenio}. Si va a comisión, el precio lo pacta con la sala: no hay cifras oficiales.` } },
-    { '@type': 'Question', name: '¿Cambia el precio entre temporada alta y baja?', acceptedAnswer: { '@type': 'Answer', text: 'El mínimo del convenio es el mismo todo el año. Lo que cambia es lo que se pacta por encima: en verano y en zonas de costa hay más noches y más salas buscando gente, y ahí tienes más margen para negociar.' } },
-    { '@type': 'Question', name: '¿El promotor incluye gestión de redes sociales en su tarifa?', acceptedAnswer: { '@type': 'Answer', text: 'No siempre. Es un servicio adicional que algunos promotores ofrecen (creación de contenido, stories, difusión del evento) y que se cobra aparte si así se acuerda. Conviene preguntarlo explícitamente antes de cerrar el acuerdo.' } },
-  ],
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Cuánto cobra un promotor o RRPP', item: 'https://xpeak.es/blog/cuanto-cobra-un-promotor-rrpp' },
-  ],
-};
-
-const FACTORES = [
-  { factor: 'Red de contactos', detalle: 'Cuantas más personas puede movilizar el promotor de forma recurrente, mayor es su tarifa o su peso en la comisión.' },
-  { factor: 'Ciudad y temporada', detalle: 'En la costa en verano hay más noches y más salas buscando gente que en una ciudad de interior en invierno.' },
-  { factor: 'Tipo de sala', detalle: 'Una sala grande puede ofrecer un fijo. En una pequeña es más fácil que te propongan ir solo a comisión.' },
-  { factor: 'Servicios adicionales', detalle: 'Gestión de prensa, contenido para redes o coordinación de otros promotores incrementan la tarifa base.' },
-];
+const path = '/blog/cuanto-cobra-un-promotor-rrpp';
+const C = '#831843';
 
 export default function BlogCuantoCobraPromotorRRPP() {
   return (
-    <>
-      <Helmet>
-        <title>Cuánto cobra un promotor o RRPP en España (2027) | XPEAK</title>
-        <meta name="description" content="Cuánto cobra un promotor o RRPP de discoteca en España: el mínimo por día y por mes del convenio de 2026 y qué pactar si vas a comisión." />
-        <link rel="canonical" href="https://xpeak.es/blog/cuanto-cobra-un-promotor-rrpp" />
-        <meta property="og:title" content="Cuánto cobra un promotor o RRPP en España | XPEAK Blog" />
-        <meta property="og:description" content="Cuánto cobra un promotor o RRPP de discoteca en España: el mínimo por día y por mes del convenio de 2026 y qué pactar si vas a comisión." />
-        <meta property="og:url" content="https://xpeak.es/blog/cuanto-cobra-un-promotor-rrpp" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('promotor-1', 'Manos en alto en una discoteca')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#D97706' }}>Promotores · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cuánto cobra un promotor o RRPP en España</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
-              Tarifa fija, comisión por entrada o ambas: así se paga el trabajo de promotor en discotecas. Te contamos el mínimo que marca el convenio y qué pactar cuando cobras a comisión.
-            </p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Lo mínimo si la sala te contrata</h2>
-              <SueldosConvenio puestos={['rrpp', 'animadorSala', 'calle', 'jefeSala']} color="#B45309" />
-            </section>
-            <FotoGrande foto={foto('sala-1', 'Público en una discoteca')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Si vas a comisión</h2>
-              <p className="text-sm leading-relaxed" style={{ color: '#333' }}>Aquí no hay tabla oficial. Cada sala paga lo suyo, por entrada vendida, por persona de tu lista o por mesa reservada. Para saber si te compensa, multiplica la comisión por la gente que entra de verdad y compáralo con los {CONVENIO.rrpp.dia} brutos de una noche contratada. Y deja por escrito qué cuenta como tuyo, cómo se cuenta y qué día cobras.</p>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Qué hace subir o bajar el precio</h2>
-              <div className="space-y-3">
-                {FACTORES.map((f, i) => (
-                  <div key={f.factor} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-black mb-1">{f.factor}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{f.detalle}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map((f) => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <p className="text-sm font-black mb-2">{f.name}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(217,119,6,0.04)', border: '1px solid rgba(217,119,6,0.12)' }}>
-              <p className="text-sm font-black mb-2">Publica tu tarifa como promotor</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>
-                Crea tu perfil en XPEAK y consigue que salas y organizadores te contacten directamente.
-              </p>
-              <a href="/auth?mode=register&role=promotor" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D97706,#B8941E)', color: '#000' }}>
-                Publicar mi perfil →
-              </a>
-            </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <BlogRelatedPosts currentSlug='/blog/cuanto-cobra-un-promotor-rrpp' tag='Promotores' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Cuánto cobra un promotor o RRPP de discoteca en 2027" h1="Cuánto cobra un promotor o RRPP de discoteca"
+      metaDesc="Cuánto cobra un promotor o RRPP de discoteca en 2027: el mínimo por día y por mes que marca el convenio, cómo va la comisión y a cuánto sale la hora."
+      entradilla="La noche se paga. Las historias, los mensajes y el grupo de WhatsApp, casi nunca. Súmalo todo."
+      publicada="2026-07-16" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="Promotores"
+      migas={[{ nombre: 'Promotores', href: '/contratar-promotores' }, { nombre: 'Cuánto cobra un promotor' }]}
+      foto={foto('rrppco-1', 'Una mano graba con el móvil un concierto con luces de colores', '50% 45%')} color={C}
+      pieza={<CuantoSaleLaHora articulo={path} />}
+      indice={[{ id: 'pieza', label: 'A cuánto sale la hora' }, { id: 'precio', label: 'Cuánto cobra' }, { id: 'comision', label: 'Fijo o comisión' }, { id: 'pactar', label: 'Qué dejar escrito' }, { id: 'sube', label: 'Qué sube el precio' }]}
+      pregunta="¿Eres promotor o buscas uno?"
+      caminos={[
+        { id: 'soy', titulo: 'Soy promotor', Icon: Megaphone, color: C, indice: [{ id: 'subir', label: 'Ganar más por noche' }], contenido: <>
+          <H2 id="subir">Ganar más por noche</H2>
+          <P>Apunta cada sábado cuántos vinieron de los tuyos y guárdalo. Con ocho noches seguidas en una hoja pides más con números. Sin ella, pides por favor.</P>
+          <P>Trabaja para dos salas que no compitan entre sí: una de jueves y otra de sábado. Si una falla en enero, la otra te paga el alquiler.</P>
+          <P>Y cuenta tus horas de lunes a viernes. Si salen más de las que pasas en la puerta, sube el fijo o quita tareas.</P>
+          <Invitacion color={C} titulo="Que te encuentren las salas" texto="Tu ciudad, el público que mueves y tu tarifa." boton="Crear mi perfil de promotor" href="/auth?mode=register&role=promotor" />
+        </> },
+        { id: 'busco', titulo: 'Busco promotor', Icon: DoorOpen, color: '#1E3A8A', indice: [{ id: 'ofrecer', label: 'Qué ofrecerle' }], contenido: <>
+          <H2 id="ofrecer">Qué ofrecerle</H2>
+          <Lista color={C} filas={[
+            { que: 'Un fijo, aunque sea corto', como: 'Solo a comisión se va en cuanto otra sala le ofrezca algo seguro.' },
+            { que: 'La cuenta la misma noche', como: 'Que vea cuántos ha traído antes de irse. Es lo que más confianza da.' },
+            { que: 'Material hecho', como: 'Fotos, vídeo y el cartel el lunes. Si lo tiene que hacer, se le paga.' },
+            { que: 'Un día fijo de cobro', como: 'El martes, por ejemplo. Y que sea siempre el martes.' },
+          ]} />
+          <Invitacion color="#1E3A8A" titulo="Mira quién trabaja en tu ciudad" texto="Su público, su experiencia y lo que cobra, si lo publica." boton="Ver promotores" href="/contratar-promotores" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cobra un promotor o RRPP de discoteca?', a: `${rrppConvenio}. ${calleConvenio}. Si va a comisión, el precio lo pacta con la sala: no hay cifras oficiales.` },
+        { q: '¿Un promotor cobra fijo o a comisión?', a: 'De las dos formas, y muchas veces mezcladas: un fijo pequeño por venir y algo más por cada persona a partir de cierto número. El fijo paga tu tiempo y la comisión, tu agenda.' },
+        { q: '¿Se cobra más en verano?', a: 'El mínimo del convenio es el mismo todo el año. En la costa, en verano, hay más noches y más salas buscando gente, así que se negocia mejor.' },
+        { q: '¿Las redes sociales van incluidas?', a: 'Solo si lo has dicho tú. Hacer vídeos, contestar mensajes y llevar la cuenta de la sala es otro trabajo. Ponle precio aparte.' },
+        { q: '¿Hay que hacer factura?', a: 'Si te contratan, la sala te da de alta y cobras en nómina. Si vas por tu cuenta, haces factura y te das de alta tú. Cobrar en mano y sin papeles te deja sin nada si no te pagan.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/como-contratar-promotores-discoteca">cómo elige una sala a sus promotores</A> o con <A href="/blog/camareros-eventos-madrid">lo que cobra un camarero de eventos</A>.</>}
+    >
+      <H2 id="precio">Cuánto cobra un promotor o RRPP</H2>
+      <div className="mb-6"><SueldosConvenio puestos={['rrpp', 'calle', 'control', 'jefeAdmision']} color={C} /></div>
+      <P>Es el mínimo cuando la sala te contrata. <S>Nadie publica de forma seria cuánto se paga por persona a comisión, así que desconfía de quien te dé una cifra cerrada.</S></P>
+      <H2 id="comision">Fijo o comisión</H2>
+      <Lista color={C} filas={[
+        { que: 'Solo fijo', como: 'Cobras lo mismo con la sala llena o vacía. Duermes tranquilo y el sábado bueno no se nota.' },
+        { que: 'Solo comisión', como: 'En puente, muy bien. El segundo fin de semana de enero, mal. Y el trabajo es el mismo.' },
+        { que: 'Un fijo y comisión desde cierto número', como: 'Lo más justo para los dos. El número se pone mirando noches normales, no la de Nochevieja.' },
+        { que: 'Por mesa reservada', como: 'Menos gente y más dinero por cada una. Sirve si tu agenda es de cumpleaños y empresas.' },
+      ]} />
+      <P>Para saber si una comisión compensa, multiplícala por los que entran de verdad, no por los que te dicen que sí. Compáralo con los <strong>{CONVENIO.rrpp.dia}</strong> brutos del <A href={URL_CONVENIO}>convenio de discotecas</A>.</P>
+      <FotoGrande foto={foto('rrppco-2', 'Alguien graba con el móvil un concierto con focos azules', '50% 60%')} pie="Grabar la noche también es trabajo. Si la sala usa tus vídeos, que entren en el precio." />
+      <H2 id="pactar">Qué dejar escrito</H2>
+      <Lista color={C} filas={[
+        { que: 'Qué cuenta como tuyo', como: 'Quien dice tu nombre, quien enseña tu código o quien compra con tu enlace. Solo una de las tres.' },
+        { que: 'Hasta qué hora', como: 'Si tu lista vale hasta la una y media, el que llega a las dos no suma.' },
+        { que: 'Quién cuenta', como: 'La puerta apunta y tú lo ves esa noche. El lunes ya nadie se acuerda.' },
+        { que: 'Qué día se cobra', como: 'Con fecha. «La semana que viene» no es una fecha.' },
+        { que: 'Qué pasa si se cancela', como: 'Has trabajado toda la semana igual. Un mínimo por noche anulada.' },
+      ]} />
+      <P>No hace falta un contrato de diez hojas. Un mensaje con esas cinco líneas y un «de acuerdo» debajo ya te sirve.</P>
+      <H2 id="sube">Qué sube el precio</H2>
+      <Lista color={C} filas={[
+        { que: 'Que tu gente venga siempre', como: 'Treinta que repiten valen más que cien de una noche.' },
+        { que: 'Un público que la sala no tiene', como: 'Universitarios, gente de un deporte, un grupo de una ciudad vecina.' },
+        { que: 'Llevar equipo', como: 'Si coordinas a otros cuatro, ya no eres un promotor más. Cobra como jefe.' },
+        { que: 'Las fechas difíciles', como: 'Llenar un jueves de febrero tiene más mérito que un sábado de agosto. Dilo.' },
+      ]} />
+    </GuiaRevista>
   );
 }

@@ -1,70 +1,82 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import EnciendeElCamino from '@/components/blog-guia/EnciendeElCamino';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
-const slug = 'dj-bodas-lleida'; const ciudad = 'Lleida';
-const ZONAS = [{ zona: 'Lleida capital', fincas: 'Masías y fincas en el entorno del Segre', nota: 'Muchas masías cerca' },{ zona: 'Pirineo leridano', fincas: 'Refugios rehabilitados, masías de montaña', nota: 'Paisaje espectacular' },{ zona: 'Les Garrigues / Priorat', fincas: 'Masías entre olivos, bodegas DO', nota: 'Aceite y vino, muy auténtico' },{ zona: 'Segria / La Plana', fincas: 'Masías amplias de la llanura', nota: 'Espacioso' }];
-const faq = [{ q: `¿Cuánto cuesta un DJ para una boda en ${ciudad}?`, a: respuestaPrecioBoda('lleida') },{ q: `¿El Pirineo leridano es viable para bodas con DJ?`, a: `Sí, pero logísticamente más complejo. Las masías rehabilitadas del Pirineo tienen acceso por carretera y capacidad para bodas hasta 150 personas. El DJ normalmente suma desplazamiento al presupuesto.` },{ q: `¿Cuándo es la mejor época en ${ciudad}?`, a: `Mayo-octubre. El verano leridano es caluroso (puede llegar a 40°C) pero seco. Para bodas al exterior, las tardes de primavera y el otoño son ideales.` }];
-const faqPageSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: `DJs para bodas en Lleida`, description: `Encuentra y contrata DJs verificados para bodas y eventos en Lleida. Contrato digital opcional.`, serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Lleida' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: `https://xpeak.es/blog/dj-bodas-lleida` };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=9771C&k=cat';
+const CARACOL = 'https://ca.wikipedia.org/wiki/Aplec_del_Cargol';
+
+const path = '/blog/dj-bodas-lleida';
+const C = '#33475B';
+
 export default function BlogDJBodaLleida() {
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: "DJ para bodas en Lleida: precio 2027",
-    description: respuestaPrecioBoda('lleida'),
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-06-07',
-    dateModified: '2026-12-27',
-    url: "https://xpeak.es/blog/dj-bodas-lleida",
-    mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/dj-bodas-lleida" },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: "DJ para bodas en Lleida: precio 2027", item: "https://xpeak.es/blog/dj-bodas-lleida" },
-    ],
-  };
-
-        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-  return (<><Helmet><title>DJ para bodas en Lleida: precio 2027 | XPEAK</title><meta name="description" content={`Cuánto cuesta un DJ para una boda en ${ciudad}. Precios 2027, masías del interior, Pirineo y cómo contratar el mejor DJ.`} /><link rel="canonical" href={`https://xpeak.es/blog/${slug}`} /><meta property="og:title" content={`DJ bodas ${ciudad} 2027 | XPEAK`} /><meta property="og:url" content={`https://xpeak.es/blog/${slug}`} /><meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" /><meta name="twitter:card" content="summary_large_image" /><script type="application/ld+json">{JSON.stringify(serviceSchema)}</script><script type="application/ld+json">{JSON.stringify(articleSchema)}</script><script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script><script type="application/ld+json">{JSON.stringify(faqPageSchema)}</script></Helmet>
-  <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-    <PortadaRevista foto={fotoCiudad('lleida')!}>
-        <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · {ciudad} · XPEAK Blog</p>
-        <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en {ciudad}: precio y cómo contratar en 2027</h1>
-        <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>{ciudad} ofrece desde masías de la llanura hasta refugios del Pirineo, pasando por bodegas de Les Garrigues. Una provincia con mucha variedad para bodas. Guía 2027.</p>
-        <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-    </PortadaRevista>
-    <CuerpoRevista>
-        <BlogAnswerBox question={`¿Cuánto cuesta un DJ para una boda en ${ciudad}?`} answer={respuestaPrecioBoda('lleida')} />
-      <div className="space-y-10">
-        <section><h2 className="text-lg font-black mb-4">Precios DJ boda en {ciudad} (2027)</h2><PreciosBodaCiudad ciudad="lleida" /></section>
-        <FotoGrande foto={foto('boda-2', 'Dos novios bromean el día de su boda')} />
-        <section><h2 className="text-lg font-black mb-4">Zonas de boda en {ciudad}</h2><div className="space-y-3">{ZONAS.map((z,i)=>(<div key={z.zona} className="p-4 rounded-xl" style={{background:i%2===0?'rgba(0,0,0,0.025)':'rgba(0,0,0,0.015)',border:'1px solid rgba(0,0,0,0.04)'}}><div className="flex items-start justify-between mb-1"><p className="text-xs font-bold">{z.zona}</p><span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{background:'rgba(212,175,55,0.1)',color: '#8B6A00'}}>{z.nota}</span></div><p className="text-xs" style={{color:'#3d3d4e'}}>{z.fincas}</p></div>))}</div></section>
-        <section><h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2><div className="space-y-4">{faq.map(f=>(<div key={f.q} className="p-5 rounded-xl" style={{background:'rgba(0,0,0,0.03)',border:'1px solid rgba(0,0,0,0.06)'}}><h3 className="text-sm font-bold mb-2">{f.q}</h3><p className="text-sm leading-relaxed" style={{color:'#222'}}>{f.a}</p></div>))}</div></section>
-        <div className="p-6 rounded-2xl text-center" style={{background:'rgba(212,175,55,0.04)',border:'1px solid rgba(212,175,55,0.12)'}}><p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en {ciudad}?</p><p className="text-xs mb-4" style={{color:'#3d3d4e'}}>Di la fecha y el lugar de la boda, y te contestan los DJs que pueden ir. Contrato digital opcional.</p><a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black" style={{background:'linear-gradient(90deg,#D4AF37,#B8941E)',color:'#000'}}>Ver DJs →</a></div>
-      </div>
-
-    </CuerpoRevista>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <BlogAuthor />
-    <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-lleida' tag='DJ' />
-    </div>
-        <FooterPublic />
-  </div></>);
+  return (
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Lleida: precio 2027, niebla y fincas" h1="DJ para bodas en Lleida: cuánto cuesta y qué hacer con la niebla"
+      metaDesc="Cuánto cuesta un DJ para una boda en Lleida en 2027, cómo se organiza una fiesta con niebla y qué cambia entre la ciudad, Les Garrigues y el Pirineo."
+      entradilla="En enero hay niebla 12 días de cada 31. Con unas pocas luces bien puestas, los invitados llegan igual."
+      publicada="2026-06-07" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Lleida' }]}
+      foto={fotoCiudad('lleida')!} color={C}
+      pieza={<EnciendeElCamino articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Enciende el camino' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'niebla', label: 'Una boda con niebla' }, { id: 'sitio', label: 'Llano, olivos o Pirineo' }, { id: 'calor', label: 'Y en verano, calor' }, { id: 'fechas', label: 'Las fechas' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Cómo llega si hay niebla', como: 'Que salga con una hora de más y llegue de día. Cargar y descargar a oscuras con niebla es media tarde perdida.' },
+            { que: 'Cuánto suma subir al Pirineo', como: 'Hay pueblos a más de dos horas de la capital. Pregunta si el precio lleva ya el viaje y la noche de hotel.' },
+            { que: 'Si pincha en catalán y en castellano', como: 'Las canciones y también lo que diga al micro. Dile qué idioma habla cada lado de la familia.' },
+            { que: 'Qué hace con los mayores', como: 'Una rumba catalana a tiempo saca a bailar a más gente que tres éxitos del año.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Pedir precio a DJs" href="/pedir" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#9F1239', indice: [{ id: 'viaje', label: 'Aceptar una boda lejos' }], contenido: <>
+          <H2 id="viaje">Aceptar una boda lejos</H2>
+          <P>De Lleida a la Val d’Aran hay más de dos horas en un buen día. Pon el viaje y el hotel en el presupuesto desde la primera línea, no al final.</P>
+          <P>Pide una foto del camino de entrada y de dónde está el enchufe. En una masía de piedra, del cuadro a la pista puede haber cuarenta metros de cable.</P>
+          <Invitacion color="#9F1239" titulo="Que te escriban las parejas de Lleida" texto="Tu tarifa, tus sesiones y hasta dónde subes." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Lleida?', a: respuestaPrecioBoda('lleida') },
+        { q: '¿Me caso en invierno con la niebla que hay?', a: 'Se puede y es más fácil encontrar fecha. Poned todo en el mismo edificio, pedid un autobús para los invitados y dejad iluminada la entrada desde la carretera.' },
+        { q: '¿El DJ sube a una boda en el Pirineo?', a: 'Muchos sí, con el viaje aparte. Reservadle una habitación: nadie debería bajar un puerto a las cinco de la mañana después de trabajar.' },
+        { q: '¿Qué mes es mejor para una boda fuera?', a: 'Junio y septiembre. En junio la máxima media es de 29,8 grados y llueve 3,5 días; en septiembre, 27,8 grados y 3,8 días.' },
+        { q: '¿Coincide el Aplec del Caragol con mi boda?', a: 'Solo si es en mayo. Dura un fin de semana y llena la ciudad. Mirad la fecha de ese año antes de bloquear hoteles.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/dj-bodas-girona">cómo se hace en Girona</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Lleida</H2>
+      <PreciosBodaCiudad ciudad="lleida" grande>
+        <P>Son tarifas de toda España, porque todavía no hay bastantes DJs de Lleida con el precio publicado. <S>Si la boda es en la montaña, pide el precio con viaje y dormir incluidos.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="niebla">Una boda con niebla</H2>
+      <P>Enero tiene 12 días de niebla de media y la máxima se queda en 10 grados, según <A href={CLIMA}>AEMET</A>. Por eso hay fechas libres, y por eso hay que pensar en tres cosas.</P>
+      <Lista color={C} filas={[
+        { que: 'Luces desde la carretera', como: 'No en la puerta: en el desvío. Es donde se pierde la gente.' },
+        { que: 'Un autobús', como: 'Nadie conduce, nadie se pierde y todos llegan a la vez. Sale desde la ciudad.' },
+        { que: 'Las fotos, con niebla', como: 'Quedan muy bien y no se pueden repetir en junio. Diez minutos fuera y corriendo dentro.' },
+        { que: 'La música, desde la entrada', como: 'Un altavoz pequeño en la puerta. Con niebla, se oye la fiesta antes de verla.' },
+      ]} />
+      <H2 id="sitio">Llano, olivos o Pirineo</H2>
+      <Lista color={C} filas={[
+        { que: 'Lleida ciudad', como: 'Hoteles y salas con la Seu Vella detrás. Descarga fácil y taxis a la salida.' },
+        { que: 'El Segrià y el Pla', como: 'Masías grandes entre frutales. Mucho sitio para bailar y vecinos lejos.' },
+        { que: 'Les Garrigues', como: 'Olivos, piedra y cooperativas de aceite. Muros gruesos: dentro retumba, así que mejor volumen bajo y altavoces repartidos.' },
+        { que: 'Pallars, Ribagorça y Aran', como: 'Frío por la noche hasta en agosto. Baile dentro y el equipo, arriba la víspera.' },
+      ]} />
+      <FotoGrande foto={foto('djlle-2', 'Campos de melocotoneros en flor de color rosa en Aitona', '50% 60%')} pie="Aitona, con los melocotoneros en flor. Dura unas pocas semanas a finales del invierno." />
+      <H2 id="calor">Y en verano, calor</H2>
+      <P>El mismo llano de la niebla llega a 33 grados de máxima media en julio. La ceremonia, a partir de las siete y con sombra. El equipo del DJ también la necesita: un ordenador al sol se apaga solo.</P>
+      <P>Guardad el agua fría junto a la pista y no en la barra. Quien tiene que hacer cola para beber, se queda en la barra.</P>
+      <H2 id="fechas">Las fechas</H2>
+      <P>Julio es el mes más seco, con menos de 2 días de lluvia. Mayo tiene 25 grados, 5,5 días de lluvia y <A href={CARACOL}>el Aplec del Caragol</A>, un fin de semana junto al Segre con la ciudad entera en la calle.</P>
+      <P>Octubre se olvida mucho: 22 grados de día, fincas libres y casi 10 de noche. Con el baile dentro, es de los mejores.</P>
+    </GuiaRevista>
+  );
 }

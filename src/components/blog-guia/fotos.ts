@@ -247,6 +247,17 @@ const CREDITOS = {
   'presu-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/couple-calculating-all-their-bills-6964107/', licencia: 'licencia libre' },
   'presu-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/a-person-examining-documents-8296970/', licencia: 'licencia libre' },
   'djpam-2': { autor: 'Yiorsito', url: 'https://commons.wikimedia.org/wiki/File:Gigantes_pamplona_ayuntamiento_jorge_urdanoz.jpg', licencia: 'CC BY-SA 4.0' },
+  'djlle-2': { autor: 'Angela Llop', url: 'https://commons.wikimedia.org/wiki/File:Camps_de_Presseguers_a_Aitona,_Segrià.jpg', licencia: 'CC BY-SA 2.0' },
+  'djcad-2': { autor: 'Benjamin Smith', url: 'https://commons.wikimedia.org/wiki/File:Cádiz_-_Playa_de_la_Caleta.jpg', licencia: 'CC BY-SA 4.0' },
+  'rrppco-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/a-person-holding-a-smartphone-12074280/', licencia: 'licencia libre' },
+  'presen-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/photo-of-man-holding-mic-3321793/', licencia: 'licencia libre' },
+  'presen-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/speaker-presenting-at-indoor-event-with-audience-34774346/', licencia: 'licencia libre' },
+  'prodis-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/photo-of-people-on-nightclub-3279692/', licencia: 'licencia libre' },
+  'prodis-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/people-dancing-in-a-nightclub-19651784/', licencia: 'licencia libre' },
+  'maqtor-2': { autor: 'Jl FilpoC', url: 'https://commons.wikimedia.org/wiki/File:Playa_de_la_Carihuela,_Torremolinos.jpg', licencia: 'CC BY-SA 4.0' },
+  'maqter-2': { autor: 'Enric', url: 'https://commons.wikimedia.org/wiki/File:09_Masia_Freixa,_parc_de_Sant_Jordi_(Terrassa).jpg', licencia: 'CC BY-SA 4.0' },
+  'djvit-2': { autor: 'J. van Vliet', url: 'https://commons.wikimedia.org/wiki/File:Neerdalen_van_Celedon_over_het_plein_La_Virgen_Blanca.jpg', licencia: 'CC BY-SA 3.0' },
+  'rrppco-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/person-recording-a-video-1755086/', licencia: 'licencia libre' },
 } satisfies Record<string, Credito>;
 
 export type IdFoto = keyof typeof CREDITOS;
