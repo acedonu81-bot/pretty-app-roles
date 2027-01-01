@@ -1,70 +1,81 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import ElDuelo from '@/components/blog-guia/ElDuelo';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
-const slug = 'dj-bodas-almeria'; const ciudad = 'Almería';
-const ZONAS = [{ zona: 'Almería capital', fincas: 'Cortijos urbanos y periurbanos', nota: 'Fácil acceso' },{ zona: 'Cabo de Gata', fincas: 'Fincas junto al mar, casas de pescadores rehabilitadas', nota: 'Parque Natural único' },{ zona: 'Alpujarra almeriense', fincas: 'Cortijos blancos entre montañas', nota: 'Autenticidad y frescor' },{ zona: 'Mojácar / Vera', fincas: 'Resorts y villas costeras', nota: 'Turismo internacional' }];
-const faq = [{ q: `¿Cuánto cuesta un DJ para una boda en ${ciudad}?`, a: respuestaPrecioBoda('almeria') },{ q: `¿Cabo de Gata es buen destino para bodas?`, a: `Sí. El Parque Natural de Cabo de Gata tiene algunas de las playas más vírgenes de Europa. Hay fincas y cortijos exclusivos dentro y cerca del parque. Es muy demandado para bodas bohemias y de destino.` },{ q: `¿Cuándo es la mejor época en ${ciudad}?`, a: `Marzo-junio y septiembre-noviembre son ideales. El verano almeriense es muy caluroso (40°C habitual). Para bodas al exterior, evita julio y agosto o hazlas a partir de las 20h.` }];
-const faqPageSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: `DJs para bodas en Almería`, description: `Encuentra y contrata DJs verificados para bodas y eventos en Almería. Contrato digital opcional.`, serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Almería' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: `https://xpeak.es/blog/dj-bodas-almeria` };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=6325O&k=and';
+
+const path = '/blog/dj-bodas-almeria';
+const C = '#78350F';
+
 export default function BlogDJBodaAlmeria() {
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: "DJ para bodas en Almería: precio 2027",
-    description: respuestaPrecioBoda('almeria'),
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-06-07',
-    dateModified: '2026-12-27',
-    url: "https://xpeak.es/blog/dj-bodas-almeria",
-    mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/dj-bodas-almeria" },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: "DJ para bodas en Almería: precio 2027", item: "https://xpeak.es/blog/dj-bodas-almeria" },
-    ],
-  };
-
-        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-  return (<><Helmet><title>DJ para bodas en Almería: precio 2027 | XPEAK</title><meta name="description" content={`Cuánto cuesta un DJ para una boda en ${ciudad}. Precios 2027, Cabo de Gata, Alpujarra y cómo contratar el mejor DJ.`} /><link rel="canonical" href={`https://xpeak.es/blog/${slug}`} /><meta property="og:title" content={`DJ bodas ${ciudad} 2027 | XPEAK`} /><meta property="og:url" content={`https://xpeak.es/blog/${slug}`} /><meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" /><meta name="twitter:card" content="summary_large_image" /><script type="application/ld+json">{JSON.stringify(serviceSchema)}</script><script type="application/ld+json">{JSON.stringify(articleSchema)}</script><script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script><script type="application/ld+json">{JSON.stringify(faqPageSchema)}</script></Helmet>
-  <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-    <PortadaRevista foto={fotoCiudad('almeria')!}>
-        <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · {ciudad} · XPEAK Blog</p>
-        <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en {ciudad}: precio y cómo contratar en 2027</h1>
-        <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>{ciudad} tiene el sol más horas al año de toda Europa. Cabo de Gata, la Alpujarra y los cortijos del interior hacen de esta provincia un destino de boda cada vez más demandado. Guía 2027.</p>
-        <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-    </PortadaRevista>
-    <CuerpoRevista>
-        <BlogAnswerBox question={`¿Cuánto cuesta un DJ para una boda en ${ciudad}?`} answer={respuestaPrecioBoda('almeria')} />
-      <div className="space-y-10">
-        <section><h2 className="text-lg font-black mb-4">Precios DJ boda en {ciudad} (2027)</h2><PreciosBodaCiudad ciudad="almeria" /></section>
-        <FotoGrande foto={foto('disco-1', 'Pista de baile llena entre luces y humo')} />
-        <section><h2 className="text-lg font-black mb-4">Zonas de boda en {ciudad}</h2><div className="space-y-3">{ZONAS.map((z,i)=>(<div key={z.zona} className="p-4 rounded-xl" style={{background:i%2===0?'rgba(0,0,0,0.025)':'rgba(0,0,0,0.015)',border:'1px solid rgba(0,0,0,0.04)'}}><div className="flex items-start justify-between mb-1"><p className="text-xs font-bold">{z.zona}</p><span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{background:'rgba(212,175,55,0.1)',color: '#8B6A00'}}>{z.nota}</span></div><p className="text-xs" style={{color:'#3d3d4e'}}>{z.fincas}</p></div>))}</div></section>
-        <section><h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2><div className="space-y-4">{faq.map(f=>(<div key={f.q} className="p-5 rounded-xl" style={{background:'rgba(0,0,0,0.03)',border:'1px solid rgba(0,0,0,0.06)'}}><h3 className="text-sm font-bold mb-2">{f.q}</h3><p className="text-sm leading-relaxed" style={{color:'#222'}}>{f.a}</p></div>))}</div></section>
-        <div className="p-6 rounded-2xl text-center" style={{background:'rgba(212,175,55,0.04)',border:'1px solid rgba(212,175,55,0.12)'}}><p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en {ciudad}?</p><p className="text-xs mb-4" style={{color:'#3d3d4e'}}>Di la fecha y el lugar de la boda, y te contestan los DJs que pueden ir. Contrato digital opcional.</p><a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black" style={{background:'linear-gradient(90deg,#D4AF37,#B8941E)',color:'#000'}}>Ver DJs →</a></div>
-      </div>
-
-    </CuerpoRevista>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <BlogAuthor />
-    <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-almeria' tag='DJ' />
-    </div>
-        <FooterPublic />
-  </div></>);
+  return (
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Almería: precio 2027, cabo y desierto" h1="DJ para bodas en Almería: cuánto cuesta y cómo llevar las peticiones"
+      metaDesc="Cuánto cuesta un DJ para una boda en Almería en 2027, qué pasa con el viento en el Cabo de Gata, cómo es casarse en Tabernas y qué hacer con las peticiones."
+      entradilla="Solo llueve 25 días al año. El problema aquí es el viento, el sol y el cuñado que pide canciones."
+      publicada="2026-06-07" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Almería' }]}
+      foto={fotoCiudad('almeria')!} color={C}
+      pieza={<ElDuelo articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Duelo en la cabina' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'pide', label: 'Las peticiones' }, { id: 'sitio', label: 'Cabo, ciudad o desierto' }, { id: 'viento', label: 'Viento y arena' }, { id: 'fechas', label: 'Las fechas' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Qué hace con las peticiones', como: 'La respuesta buena es «las apunto y veo cuándo». Ni a todo que sí ni a todo que no.' },
+            { que: 'Si tenéis lista de prohibidas', como: 'Dale cinco canciones que no queréis oír. Así el «no» lo habéis dicho vosotros y no él.' },
+            { que: 'Cómo protege el equipo', como: 'Del sol, con una sombrilla. De la arena, con fundas. Del viento, con peso.' },
+            { que: 'Hasta dónde llega', como: 'De la capital a Mojácar o a Los Vélez hay un buen rato. Pregunta por el viaje.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Ver DJs en Almería" href="/contratar-dj/almeria" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#0E4F6E', indice: [{ id: 'pedir', label: 'Decir que no sin decirlo' }], contenido: <>
+          <H2 id="pedir">Decir que no sin decirlo</H2>
+          <P>Apunta la petición delante de quien la hace. Solo con eso, nueve de cada diez se van contentos. Si encaja, la pones en la media hora siguiente y le buscas con la mirada.</P>
+          <P>Coloca la mesa contra una pared o con una planta a cada lado. Si pueden rodearte, a la una tienes tres personas tocando el volumen.</P>
+          <Invitacion color="#0E4F6E" titulo="Que te escriban las parejas de Almería" texto="Tu tarifa, tus sesiones y hasta dónde vas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Almería?', a: respuestaPrecioBoda('almeria') },
+        { q: '¿El DJ tiene que poner todo lo que le piden?', a: 'No. Manda la pareja. Lo mejor es darle una lista de imprescindibles, otra de prohibidas y permiso para decidir el resto.' },
+        { q: '¿Se puede celebrar una boda en el desierto de Tabernas?', a: 'Sí, hay poblados del Oeste y fincas que hacen eventos. Pregunta por la sombra, la corriente y el camino de noche. Y cita a la gente por la tarde.' },
+        { q: '¿Y en el Cabo de Gata?', a: 'Es parque natural, así que nada de montar por tu cuenta en una playa. Mirad hoteles y cortijos con permiso y dejad que ellos os digan hasta qué hora.' },
+        { q: '¿Qué mes es mejor?', a: 'Mayo, junio y octubre. En octubre todavía hay 24,5 grados de máxima y llueve menos de 3 días.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/dj-bodas-granada">cómo se hace en Granada</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Almería</H2>
+      <PreciosBodaCiudad ciudad="almeria" grande>
+        <P>Son tarifas de DJs de Andalucía. <S>Si la finca está en Tabernas o en el Cabo, pregunta por el viaje y por el generador.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="pide">Las peticiones</H2>
+      <P>En toda boda alguien se acerca a la mesa. Unas veces trae una idea buenísima y otras, la canción que sonó hace diez minutos. Decidid antes quién manda.</P>
+      <Lista color={C} filas={[
+        { que: 'La lista del sí', como: 'Diez canciones que tienen que sonar. Más de diez y ya estáis haciendo su trabajo.' },
+        { que: 'La lista del no', como: 'Cinco. Con nombre y apellidos, para que no haya discusión a las dos de la mañana.' },
+        { que: 'Las de los invitados', como: 'Pedid una a cada uno en la invitación. Llegan pensadas y no gritadas al oído.' },
+        { que: 'El micro', como: 'No se presta. Quien quiera decir algo, lo dice en la cena.' },
+      ]} />
+      <H2 id="sitio">Cabo, ciudad o desierto</H2>
+      <Lista color={C} filas={[
+        { que: 'Cabo de Gata', como: 'Cortijos blancos y mar. Poca cobertura, mucho viento y permisos serios.' },
+        { que: 'Almería capital', como: 'Terrazas con la Alcazaba iluminada. Descarga fácil y taxis para volver.' },
+        { que: 'Tabernas', como: 'Decorado de película. De día no hay sombra y de noche refresca: la fiesta, a partir de las ocho.' },
+        { que: 'Mojácar y el Levante', como: 'Hoteles y chiringuitos que ya saben hacer bodas. Preguntad por la hora de corte.' },
+      ]} />
+      <FotoGrande foto={foto('djalm-2', 'Calle de un poblado del Oeste en Tabernas, con fachadas de madera y montañas al fondo', '50% 55%')} pie="Fort Bravo, en Tabernas. Las fachadas son decorado. El calor, no." />
+      <H2 id="viento">Viento y arena</H2>
+      <P>El equipo sufre más aquí que en otras provincias. La arena se mete en los conectores y el sol calienta una mesa negra hasta que no se puede tocar.</P>
+      <P>Ponedle sombra al DJ, aunque él diga que da igual. Y elegid el sitio de la pista a la misma hora de la boda, unos días antes: el viento de la tarde no es el de por la mañana.</P>
+      <H2 id="fechas">Las fechas</H2>
+      <P>Julio y agosto apenas ven la lluvia, con 30,5 y 31 grados de máxima media y noches de 22, según <A href={CLIMA}>AEMET</A>. Mayo tiene 24 grados y 2 días de lluvia.</P>
+      <P>Septiembre está en 28,4 y el mar sigue templado. Es el mes que más se pide, así que el buen DJ se acaba pronto.</P>
+    </GuiaRevista>
+  );
 }

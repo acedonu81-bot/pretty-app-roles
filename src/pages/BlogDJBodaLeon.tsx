@@ -1,70 +1,82 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import LevantaElPendon from '@/components/blog-guia/LevantaElPendon';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
-const slug = 'dj-bodas-leon'; const ciudad = 'León';
-const ZONAS = [{ zona: 'León capital', fincas: 'Paradores, palacios góticos, hoteles históricos', nota: 'Ciudad monumental' },{ zona: 'Bierzo', fincas: 'Bodegas y fincas junto al Sil', nota: 'Vino DO Bierzo, espectacular' },{ zona: 'Picos de Europa / Babia', fincas: 'Fincas de montaña, naturaleza impresionante', nota: 'Para bodas íntimas' },{ zona: 'Sahagún / Meseta', fincas: 'Haciendas de la llanura castellana', nota: 'Muy espacioso' }];
-const faq = [{ q: `¿Cuánto cuesta un DJ para una boda en ${ciudad}?`, a: respuestaPrecioBoda('leon') },{ q: `¿El Bierzo es un buen destino para bodas con DJ?`, a: `Sí. El Bierzo tiene bodegas como Palacios Remondo o Descendientes de J. Palacios con salas de eventos. El paisaje del cañón del Sil es espectacular para sesiones de fotos. Los DJs locales trabajan bien en estas instalaciones.` },{ q: `¿Cuándo es la mejor época en ${ciudad}?`, a: `Junio y septiembre son los meses más populares. León tiene inviernos muy fríos y veranos calurosos. La primavera y el otoño son la mejor combinación de clima y paisaje.` }];
-const faqPageSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: `DJs para bodas en León`, description: `Encuentra y contrata DJs verificados para bodas y eventos en León. Contrato digital opcional.`, serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'León' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: `https://xpeak.es/blog/dj-bodas-leon` };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=2661&k=cle';
+const PENDONES = 'https://www.diariodeleon.es/cultura/260922/2098140/pendones-concejiles-leon-san-froilan.html';
+
+const path = '/blog/dj-bodas-leon';
+const C = '#14532D';
+
 export default function BlogDJBodaLeon() {
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: "DJ para bodas en León: precio 2027",
-    description: respuestaPrecioBoda('leon'),
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-06-07',
-    dateModified: '2026-12-27',
-    url: "https://xpeak.es/blog/dj-bodas-leon",
-    mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/dj-bodas-leon" },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: "DJ para bodas en León: precio 2027", item: "https://xpeak.es/blog/dj-bodas-leon" },
-    ],
-  };
-
-        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-  return (<><Helmet><title>DJ para bodas en León: precio 2027 | XPEAK</title><meta name="description" content={`Cuánto cuesta un DJ para una boda en ${ciudad}. Precios 2027, El Bierzo, palacios góticos y cómo contratar el mejor DJ.`} /><link rel="canonical" href={`https://xpeak.es/blog/${slug}`} /><meta property="og:title" content={`DJ bodas ${ciudad} 2027 | XPEAK`} /><meta property="og:url" content={`https://xpeak.es/blog/${slug}`} /><meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" /><meta name="twitter:card" content="summary_large_image" /><script type="application/ld+json">{JSON.stringify(serviceSchema)}</script><script type="application/ld+json">{JSON.stringify(articleSchema)}</script><script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script><script type="application/ld+json">{JSON.stringify(faqPageSchema)}</script></Helmet>
-  <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-    <PortadaRevista foto={fotoCiudad('leon')!}>
-        <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · {ciudad} · XPEAK Blog</p>
-        <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en {ciudad}: precio y cómo contratar en 2027</h1>
-        <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>{ciudad} combina una catedral gótica de cristal con el Bierzo vinícola y los Picos de Europa. Una región con opciones de boda únicas. Guía 2027.</p>
-        <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-    </PortadaRevista>
-    <CuerpoRevista>
-        <BlogAnswerBox question={`¿Cuánto cuesta un DJ para una boda en ${ciudad}?`} answer={respuestaPrecioBoda('leon')} />
-      <div className="space-y-10">
-        <section><h2 className="text-lg font-black mb-4">Precios DJ boda en {ciudad} (2027)</h2><PreciosBodaCiudad ciudad="leon" /></section>
-        <FotoGrande foto={foto('disco-2', 'Un DJ anima al público')} />
-        <section><h2 className="text-lg font-black mb-4">Zonas de boda en {ciudad}</h2><div className="space-y-3">{ZONAS.map((z,i)=>(<div key={z.zona} className="p-4 rounded-xl" style={{background:i%2===0?'rgba(0,0,0,0.025)':'rgba(0,0,0,0.015)',border:'1px solid rgba(0,0,0,0.04)'}}><div className="flex items-start justify-between mb-1"><p className="text-xs font-bold">{z.zona}</p><span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{background:'rgba(212,175,55,0.1)',color: '#8B6A00'}}>{z.nota}</span></div><p className="text-xs" style={{color:'#3d3d4e'}}>{z.fincas}</p></div>))}</div></section>
-        <section><h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2><div className="space-y-4">{faq.map(f=>(<div key={f.q} className="p-5 rounded-xl" style={{background:'rgba(0,0,0,0.03)',border:'1px solid rgba(0,0,0,0.06)'}}><h3 className="text-sm font-bold mb-2">{f.q}</h3><p className="text-sm leading-relaxed" style={{color:'#222'}}>{f.a}</p></div>))}</div></section>
-        <div className="p-6 rounded-2xl text-center" style={{background:'rgba(212,175,55,0.04)',border:'1px solid rgba(212,175,55,0.12)'}}><p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en {ciudad}?</p><p className="text-xs mb-4" style={{color:'#3d3d4e'}}>Di la fecha y el lugar de la boda, y te contestan los DJs que pueden ir. Contrato digital opcional.</p><a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black" style={{background:'linear-gradient(90deg,#D4AF37,#B8941E)',color:'#000'}}>Ver DJs →</a></div>
-      </div>
-
-    </CuerpoRevista>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <BlogAuthor />
-    <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-leon' tag='DJ' />
-    </div>
-        <FooterPublic />
-  </div></>);
+  return (
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en León: precio 2027, frío y fincas" h1="DJ para bodas en León: cuánto cuesta y cómo no pasar frío en julio"
+      metaDesc="Cuánto cuesta un DJ para una boda en León en 2027, por qué hace falta chaqueta en agosto y qué cambia entre la ciudad, el Bierzo y la montaña."
+      entradilla="En julio se baja a 12 grados de madrugada. La pista, dentro, y las mantas, a mano."
+      publicada="2026-06-07" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en León' }]}
+      foto={fotoCiudad('leon')!} color={C}
+      pieza={<LevantaElPendon articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Levanta el pendón' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'frio', label: 'La noche refresca' }, { id: 'sujeto', label: 'Todo bien sujeto' }, { id: 'sitio', label: 'León, Bierzo o montaña' }, { id: 'fechas', label: 'Las fechas' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'A qué hora mete el baile dentro', como: 'Antes de que la gente pida el abrigo. En León eso es a las once, no a la una.' },
+            { que: 'Con qué sujeta los altavoces', como: 'Trípode abierto, peso abajo y cable pegado al suelo. Si es al aire libre, que lo cuente él antes de que preguntes.' },
+            { que: 'Si conoce la sala', como: 'En la ciudad hay salones con techo bajo y otros con bóveda. No suenan igual.' },
+            { que: 'Cuánto cuesta subir a la montaña', como: 'Riaño o Babia están a más de una hora. El viaje y dormir, por escrito.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Pedir precio a DJs" href="/pedir" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#7F1D1D', indice: [{ id: 'invierno', label: 'Trabajar con frío' }], contenido: <>
+          <H2 id="invierno">Trabajar con frío</H2>
+          <P>En enero hiela más de la mitad de las noches. Saca el equipo de la furgoneta una hora antes: un portátil helado que entra en una sala caliente se empapa por dentro.</P>
+          <P>Lleva tu propio alargador largo y una regleta buena. En una casa de pueblo el enchufe de la pista suele ser también el de la estufa.</P>
+          <Invitacion color="#7F1D1D" titulo="Que te escriban las parejas de León" texto="Tu tarifa, tus sesiones y si subes a la montaña." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en León?', a: respuestaPrecioBoda('leon') },
+        { q: '¿Hace frío en una boda en León en verano?', a: 'De día no: julio llega a 27 grados. De madrugada baja a 12. Unas mantas en la zona de barra y el baile a cubierto lo resuelven.' },
+        { q: '¿Qué mes es mejor para casarse en León?', a: 'Julio y agosto, con 27 grados y menos de 3 días de lluvia. Septiembre también va bien: 23 grados de día, pero 10 de noche.' },
+        { q: '¿Se puede casar uno en invierno?', a: 'Sí, y con más fechas libres. En enero la máxima media es de 7 grados y hiela 18 o 19 días. Todo en un mismo edificio y autobús para volver.' },
+        { q: '¿Qué es un pendón leonés?', a: 'Una bandera enorme del pueblo, con una vara de varios metros, que se lleva entre varios en fiestas y romerías. Algunas bodas de pueblo lo sacan a la puerta de la iglesia.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/dj-bodas-valladolid">cómo se hace en Valladolid</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en León</H2>
+      <PreciosBodaCiudad ciudad="leon" grande>
+        <P>Son tarifas de toda España, porque todavía no hay bastantes DJs de León con el precio publicado. <S>Para la montaña y el Bierzo, pide el precio con el viaje dentro.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="frio">La noche refresca</H2>
+      <P>En agosto hay 26,9 grados de máxima media y 12,3 de mínima, según <A href={CLIMA}>AEMET</A>. Son quince grados de diferencia entre el cóctel y la última canción.</P>
+      <Lista color={C} filas={[
+        { que: 'Cóctel fuera, baile dentro', como: 'Es el orden que funciona. La gente entra con ganas y no se enfría.' },
+        { que: 'Estufas en la barra', como: 'No en la pista. Quien baila no las necesita y quien mira, sí.' },
+        { que: 'Mantas en un cesto', como: 'Una por cada tres invitados. Desaparecen en veinte minutos.' },
+        { que: 'Una lenta a tiempo', como: 'Cuando la gente se abraza, nadie mira el reloj ni el termómetro.' },
+      ]} />
+      <H2 id="sujeto">Todo bien sujeto</H2>
+      <P>Los pendones de los pueblos <A href={PENDONES}>miden entre cinco y quince metros</A> y se llevan entre varios, porque una tela de ese tamaño con viento no la para uno solo. Con una carpa o una pantalla pasa lo mismo.</P>
+      <P>Dos puntos de sujeción en cada cosa alta, peso en los pies y nada colgado de una guirnalda. Si a mediodía ya mueve los manteles, los altavoces se bajan a media altura.</P>
+      <FotoGrande foto={foto('djleo-2', 'Varios pendones de colores en una romería de la provincia de León', '50% 45%')} pie="La romería de la Virgen de Castrotierra. Cada pueblo con el suyo." />
+      <H2 id="sitio">León, Bierzo o montaña</H2>
+      <Lista color={C} filas={[
+        { que: 'León capital', como: 'Hoteles y salones cerca del casco viejo. Los invitados van a pie y se despide la noche en el Húmedo.' },
+        { que: 'El Bierzo', como: 'Viñas, castaños y unos grados más. Hay bodegas y casas rurales con salón propio.' },
+        { que: 'La Bañeza y Astorga', como: 'Llano, sitio para aparcar y cocina seria. El cocido puede durar más que la ceremonia.' },
+        { que: 'Babia, Riaño y Picos', como: 'Lo más bonito y lo más frío. Duerme todo el mundo allí, también el DJ.' },
+      ]} />
+      <H2 id="fechas">Las fechas</H2>
+      <P>Junio tiene 24 grados y menos de 5 días de lluvia, con noches de 10. Mayo es traicionero: casi 9 días de lluvia y 6,6 grados de madrugada.</P>
+      <P>San Froilán, a primeros de octubre, llena la ciudad de pendones y de gente. Es un fin de semana precioso y sin un hotel libre, así que o reserváis con mucho tiempo o lo dejáis pasar.</P>
+    </GuiaRevista>
+  );
 }

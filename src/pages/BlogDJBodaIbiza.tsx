@@ -1,122 +1,81 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import AQueHoraSePone from '@/components/blog-guia/AQueHoraSePone';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Ibiza: precio y cómo contratar en 2027', description: 'Cuánto cuesta un DJ para una boda en Ibiza. Precios reales, Capital mundial de la música electrónica y el mercado de bodas de lujo internacional más exclusivo.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-ibiza' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Ibiza?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('ibiza') } },
-  { '@type': 'Question', name: '¿Cuáles son las mejores zonas para bodas en Ibiza?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más exclusivas para bodas en Ibiza son: el norte (Santa Eulalia, San Carlos, Sant Joan, las villas más exclusivas), el centro (Santa Gertrudis, Sant Miquel), el oeste (Sant Antoni, más turístico, menos bodas), y Formentera para bodas de playa muy íntimas. El norte concentra las villas de lujo más demandadas.' } },
-  { '@type': 'Question', name: '¿Cuándo es temporada alta de bodas en Ibiza?', acceptedAnswer: { '@type': 'Answer', text: 'La temporada de bodas en Ibiza es mayo-octubre, con el pico en junio, julio y septiembre. Julio y agosto son los más solicitados pese al calor porque coinciden con el pico turístico. Reserva con 12-18 meses para bodas en verano. Los DJs ibicencos con experiencia en bodas (no en clubs) se reservan con mucha antelación.' } },
-  { '@type': 'Question', name: '¿Qué tener en cuenta al contratar DJ en Ibiza?', acceptedAnswer: { '@type': 'Answer', text: 'En Ibiza hay miles de DJs, pero muy pocos especializados en bodas. La habilidad de leer el ambiente de una boda (timing, dinamismo, MC) es completamente diferente a pinchar en un club. Asegúrate de contratar un DJ con experiencia específica en bodas, no solo en clubbing. Pide referencias de bodas anteriores, no de noches de club.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Ibiza', item: 'https://xpeak.es/blog/dj-bodas-ibiza' }] };
-const ZONAS = [{ zona: 'Norte de Ibiza', fincas: 'Santa Eulalia, San Carlos, Sant Joan', nota: 'Las villas más exclusivas de Europa' }, { zona: 'Centro', fincas: 'Santa Gertrudis, Sant Miquel', nota: 'Fincas con encanto, más íntimas' }, { zona: 'Sur', fincas: 'Es Caló, Ses Salines', nota: 'Bodas de playa únicas' }, { zona: 'Formentera', fincas: 'La Savina, Es Pujols', nota: 'Para bodas muy íntimas e íntimas' }];
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Ibiza', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Ibiza. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Ibiza' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-ibiza' };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=B954&k=bal';
+
+const path = '/blog/dj-bodas-ibiza';
+const C = '#9A3412';
 
 export default function BlogDJBodaIbiza() {
   return (
-    <>
-      <Helmet>
-        <title>DJ para bodas en Ibiza: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una boda en Ibiza. Precios reales, Capital mundial de la música electrónica y el mercado de bodas de lujo internacional más exclusivo." />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-bodas-ibiza" />
-        <meta property="og:title" content="DJ para bodas en Ibiza: precio 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precios reales DJs boda Ibiza. Zonas y cómo elegir." />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-bodas-ibiza" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('ibiza')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Ibiza · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Ibiza: precio y cómo contratar en 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Ibiza es única: la capital mundial de la música electrónica es también uno de los destinos de bodas de lujo más demandados de Europa. Los presupuestos son muy altos, la clientela mayoritariamente internacional y la temporada muy concentrada (mayo-octubre). Un DJ para boda en Ibiza no es lo mismo que un DJ de club: las bodas aquí requieren versatilidad y experiencia con clientes internacionales.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cuesta un DJ para una boda en Ibiza?"
-              answer={respuestaPrecioBoda('ibiza')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Ibiza (2027)</h2>
-              <PreciosBodaCiudad ciudad="ibiza" />
-            </section>
-            <FotoGrande foto={foto('disco-2', 'Un DJ anima al público')} />
-            <section>
-              <h2 className="text-lg font-black mb-4">Zonas de boda en Ibiza</h2>
-              <div className="space-y-3">
-                {ZONAS.map((z, i) => (
-                  <div key={z.zona} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <div className="flex items-start justify-between mb-1">
-                      <p className="text-xs font-bold">{z.zona}</p>
-                      <span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00' }}>{z.nota}</span>
-                    </div>
-                    <p className="text-xs" style={{ color: '#3d3d4e' }}>{z.fincas}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/dj-bodas-mallorca', cat: 'SEO Local', title: 'DJ para bodas en Mallorca: precio 2027' },
-                  { href: '/blog/dj-bodas-malaga', cat: 'SEO Local', title: 'DJ para bodas en Málaga (Costa del Sol) 2027' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Ibiza?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Di la fecha y el lugar de la boda, y te contestan los DJs que pueden ir. Contrato digital opcional.</p>
-              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs →</a>
-            </div>
-          </div>
-
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-ibiza' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Ibiza: precio 2027, puesta de sol y villas" h1="DJ para bodas en Ibiza: cuánto cuesta y a qué hora se pone el sol"
+      metaDesc="Cuánto cuesta un DJ para una boda en Ibiza en 2027, a qué hora se pone el sol cada día, qué preguntar en una villa y cómo encajar ceremonia, cena y baile."
+      entradilla="El sol no espera al fotógrafo. Mira la hora de vuestro día y coloca lo demás alrededor."
+      publicada="2026-06-03" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Ibiza' }]}
+      foto={fotoCiudad('ibiza')!} color={C}
+      pieza={<AQueHoraSePone articulo={path} />}
+      indice={[{ id: 'pieza', label: 'A qué hora se pone' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'villa', label: 'Música en una villa' }, { id: 'sitio', label: 'Norte, sur o San Antonio' }, { id: 'sonido', label: 'Qué suena al caer el sol' }, { id: 'fechas', label: 'Las fechas' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Si vive en la isla', como: 'Si viene de fuera, suma vuelo, hotel y equipo alquilado allí. Uno de Ibiza carga la furgoneta y ya.' },
+            { que: 'Qué pone a la puesta de sol', como: 'Pídele cuarenta minutos grabados de ese rato. Ahí se ve el gusto, más que en la hora de bailar.' },
+            { que: 'Si ha trabajado en esa villa', como: 'Hay caminos de tierra, cuestas y vecinos que llaman. Quien ya ha ido lo sabe.' },
+            { que: 'Qué hace cuando hay que bajar', como: 'Seguir dentro o con auriculares. Que no lo decida a las doce con la policía en la puerta.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Ver DJs en Ibiza" href="/contratar-dj/ibiza" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#0E4F6E', indice: [{ id: 'idiomas', label: 'Bodas de fuera' }], contenido: <>
+          <H2 id="idiomas">Bodas de fuera</H2>
+          <P>Muchas parejas vienen de otro país y no van a verte antes. Ten un vídeo corto en inglés, una tarifa con el equipo incluido y contesta el mismo día.</P>
+          <P>Pide a cada familia cinco canciones de su casa. Con ingleses, alemanes y andaluces en la misma pista, eso vale más que tu mejor sesión.</P>
+          <Invitacion color="#0E4F6E" titulo="Que te escriban las parejas de Ibiza" texto="Tu tarifa, tus sesiones y los idiomas que hablas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Ibiza?', a: respuestaPrecioBoda('ibiza') },
+        { q: '¿A qué hora se pone el sol en Ibiza en verano?', a: 'A finales de junio, hacia las nueve y veinte de la noche. A mediados de septiembre ya es hacia las ocho. Arriba puedes ver la hora de vuestro día.' },
+        { q: '¿Se puede poner música en una villa de Ibiza?', a: 'Depende de la villa y del ayuntamiento. Pregunta al dueño si permite fiestas con sonido, hasta qué hora y con qué límite, y que lo ponga en el contrato del alquiler.' },
+        { q: '¿Hace falta un DJ de la isla?', a: 'No, pero sale más a cuenta. Si traes al tuyo, alquila allí el equipo y deja que llegue el día antes: los vuelos de verano se retrasan.' },
+        { q: '¿Qué mes es mejor?', a: 'Junio y septiembre, con 27 o 28 grados y mar para bañarse. Julio y agosto tienen más gente, más precio y noches de 22 grados.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/dj-bodas-mallorca">cómo se hace en Mallorca</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Ibiza</H2>
+      <PreciosBodaCiudad ciudad="ibiza" grande>
+        <P>Son tarifas de toda España, porque todavía no hay bastantes DJs de Ibiza con el precio publicado. <S>En la isla, en temporada, cuenta con que te pidan más, y con el equipo y el barco o el avión aparte si viene de fuera.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="villa">Música en una villa</H2>
+      <Lista color={C} filas={[
+        { que: 'Que sea legal', como: 'Hay casas que se alquilan para dormir y no para fiestas. Pide que el contrato diga «boda» y el número de invitados.' },
+        { que: 'El vecino', como: 'En el campo, de noche, un altavoz se oye a un kilómetro. Cuatro pequeños alrededor de la pista molestan menos que dos grandes.' },
+        { que: 'La corriente', como: 'Cocina, aire acondicionado, luces y sonido a la vez. Pregunta la potencia de la casa o alquila un generador silencioso.' },
+        { que: 'El camino', como: 'Muchas villas están al final de una pista de tierra. Autobús pequeño para los invitados y la furgoneta, de día.' },
+        { que: 'La piscina', como: 'Ningún cable cerca. Y una persona pendiente, porque alguien va a saltar.' },
+      ]} />
+      <FotoGrande foto={foto('djibi-2', 'Cielo naranja sobre el mar y un islote oscuro, desde San Antonio, Ibiza', '50% 55%')} pie="San Antonio, a la hora en que toda la isla mira al mismo sitio." />
+      <H2 id="sitio">Norte, sur o San Antonio</H2>
+      <Lista color={C} filas={[
+        { que: 'San Antonio y el oeste', como: 'El sol se pone en el mar. Es la zona buena si la foto es lo primero.' },
+        { que: 'Sant Josep y el sur', como: 'Calas, Es Vedrà enfrente y el aeropuerto cerca. Mirad los aviones antes de fijar la hora de los votos.' },
+        { que: 'Santa Eulària', como: 'Hoteles y restaurantes con jardín. El sol se va por detrás, pero hay menos atasco.' },
+        { que: 'Sant Joan y el norte', como: 'Iglesias blancas, pinos y silencio. Los invitados duermen lejos: contad con el autobús.' },
+      ]} />
+      <H2 id="sonido">Qué suena al caer el sol</H2>
+      <P>Nada de subir de golpe. Hasta que toca el agua, música sin prisa y casi sin voces. Cuando desaparece, la gente aplaude: deja tres segundos de silencio y entonces pon la vuestra.</P>
+      <P>El house de la isla llega después de cenar. Si lo pones a las nueve, a las once ya han oído lo mejor.</P>
+      <H2 id="fechas">Las fechas</H2>
+      <P>Junio tiene 26,8 grados y poco más de un día de lluvia, según <A href={CLIMA}>AEMET</A>. Agosto sube a 30,3 y de noche no baja de 22. Septiembre se queda en 27,7, con 4 días de lluvia.</P>
+      <P>Mayo y octubre, entre 23 y 24 grados, son los meses de quien quiere la isla casi vacía. En octubre el sol se pone a las siete y media: la boda empieza a la hora de comer.</P>
+    </GuiaRevista>
   );
 }

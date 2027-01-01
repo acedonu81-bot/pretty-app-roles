@@ -258,6 +258,16 @@ const CREDITOS = {
   'maqter-2': { autor: 'Enric', url: 'https://commons.wikimedia.org/wiki/File:09_Masia_Freixa,_parc_de_Sant_Jordi_(Terrassa).jpg', licencia: 'CC BY-SA 4.0' },
   'djvit-2': { autor: 'J. van Vliet', url: 'https://commons.wikimedia.org/wiki/File:Neerdalen_van_Celedon_over_het_plein_La_Virgen_Blanca.jpg', licencia: 'CC BY-SA 3.0' },
   'rrppco-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/person-recording-a-video-1755086/', licencia: 'licencia libre' },
+  'djtol-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/arch-bridge-in-toledo-947179/', licencia: 'licencia libre' },
+  'djsse-2': { autor: 'Josugoni', url: 'https://commons.wikimedia.org/wiki/File:Kontxa_eskubanda_eta_hondartza_Donostia.JPG', licencia: 'dominio público' },
+  'djleo-2': { autor: 'Rodelar', url: 'https://commons.wikimedia.org/wiki/File:Romería_Virgen_de_Castrotierra_2022_10.jpg', licencia: 'CC BY-SA 4.0' },
+  'djibi-2': { autor: 'A.Savin', url: 'https://commons.wikimedia.org/wiki/File:Ibiza_San_Antonio_sunset_at_Café_del_Mar_asv2023-04_img3.jpg', licencia: 'licencia FAL' },
+  'djgir-2': { autor: 'Zarateman', url: 'https://commons.wikimedia.org/wiki/File:Besalú_21.jpg', licencia: 'CC0' },
+  'djalm-2': { autor: 'Luis Rogelio HM', url: 'https://commons.wikimedia.org/wiki/File:Fort_Bravo_-_Cinema_Studios_(Tabernas)_-_003_(30661588696).jpg', licencia: 'CC BY-SA 2.0' },
+  'djciv-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/wedding-in-countryside-18541914/', licencia: 'licencia libre' },
+  'djciv-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/elegant-wedding-floral-arch-in-sunlit-garden-32994470/', licencia: 'licencia libre' },
+  'perso-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/waiter-carrying-tray-with-snacks-15761595/', licencia: 'licencia libre' },
+  'perso-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/portrait-of-man-in-apron-20185223/', licencia: 'licencia libre' },
 } satisfies Record<string, Credito>;
 
 export type IdFoto = keyof typeof CREDITOS;

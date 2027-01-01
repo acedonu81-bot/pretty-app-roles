@@ -1,202 +1,95 @@
-import { Helmet } from 'react-helmet-async';
-import CtaProfesional from '@/components/CtaProfesional';
+import { Briefcase, ClipboardList } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import QueVengaElInspector from '@/components/blog-guia/QueVengaElInspector';
 import PreciosDj from '@/components/PreciosDj';
-import { EN_VIVO, MAGO, rangoDiscoMovil, STAFF } from '@/data/preciosDjFuentes';
-import { rangoHoras } from '@/data/tarifasDj';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
+import { rangoHoras } from '@/data/tarifasDj';
+import { EN_VIVO, MAGO, STAFF, rangoDiscoMovil } from '@/data/preciosDjFuentes';
+import { MINIMO_JORNADA, rangoPersonal } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cómo contratar personal para un evento en España: guía completa 2027', description: 'A quién contratar para un evento, cuánto cobran los camareros y el DJ, qué contrato hace falta y diez cosas que confirmar antes de decir que sí.', datePublished: '2026-05-07',
-  dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/como-contratar-personal-para-un-evento' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta contratar personal para un evento?', acceptedAnswer: { '@type': 'Answer', text: `Un camarero o personal de sala cobra ${STAFF.rango} la hora, según los ${STAFF.n} que publican su tarifa en XPEAK. Solo el DJ, 4 horas salen por ${rangoHoras(4)}. Para fotógrafo, azafatas o coordinador, pide dos o tres presupuestos con el mismo encargo.` } },
-  { '@type': 'Question', name: '¿Con cuánta antelación hay que contratar al personal para un evento?', acceptedAnswer: { '@type': 'Answer', text: 'Para una boda en temporada alta, cuanto antes: DJ y fotógrafo con varios meses. El personal de sala se puede cerrar con unas semanas. Si vas tarde, publica la solicitud igualmente y te contesta quien tenga la fecha libre.' } },
-  { '@type': 'Question', name: '¿Qué contrato hay que hacer al personal de eventos?', acceptedAnswer: { '@type': 'Answer', text: 'Si la persona trabaja para ti, un contrato temporal y el alta en la Seguridad Social antes de empezar. El contrato por obra y servicio ya no existe desde la reforma laboral de 2022. Si es autónoma, basta con un contrato de servicios y su factura. Consulta tu caso con una gestoría.' } },
-  { '@type': 'Question', name: '¿Qué personal necesita un evento de 100 personas?', acceptedAnswer: { '@type': 'Answer', text: 'Alguien que sirva, alguien que ponga la música y, si quieres recuerdo, alguien que haga fotos. Cuántos camareros depende de si es cóctel, bufé o mesa: pídele la cuenta al catering y compárala con nuestra guía de camareros.' } },
-  { '@type': 'Question', name: '¿Puedo pagar al personal en mano, sin contrato ni factura?', acceptedAnswer: { '@type': 'Answer', text: 'No. Si pasa algo, respondes tú ante la Seguridad Social y Hacienda. Contrata a un autónomo que te haga factura o da de alta a la persona antes de que empiece.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Contratar personal para un evento', item: 'https://xpeak.es/blog/como-contratar-personal-para-un-evento' }] };
+const LISOS = 'https://www.boe.es/buscar/act.php?id=BOE-A-2000-15060';
+const ESTATUTO = 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430';
 
-const CHECKLIST = [
-  'Confirmar fecha, horario de inicio y fin (con margen de montaje y desmontaje)',
-  'Definir funciones exactas por escrito (no "lo que haga falta")',
-  'Acordar el precio y forma de pago por adelantado (señal + resto el día del evento)',
-  'Establecer condición de cancelación: cuánto se pierde si cancelas a 7, 15 o 30 días',
-  'Confirmar si el profesional aporta equipo propio o lo necesita el organizador',
-  'Pedir referencias o ver portfolio antes de confirmar',
-  'Firmar un contrato de prestación de servicios aunque sea sencillo',
-  'Compartir plano del espacio y briefing de marca/tono del evento',
-  'Establecer punto de contacto el día del evento (no cambiar de interlocutor)',
-  'Tener un plan B para cada perfil crítico (DJ, fotógrafo, catering)',
-];
+const path = '/blog/como-contratar-personal-para-un-evento';
+const C = '#1E3A5F';
 
 export default function BlogContratarPersonalEvento() {
   return (
-    <>
-      <Helmet>
-        <title>Contratar personal para un evento: guía 2027 | XPEAK</title>
-        <meta name="description" content="A quién contratar para un evento, cuánto cobran los camareros y el DJ, qué contrato hace falta y diez cosas que confirmar antes de decir que sí." />
-        <link rel="canonical" href="https://xpeak.es/blog/como-contratar-personal-para-un-evento" />
-        <meta property="og:title" content="Cómo contratar personal para un evento | XPEAK Blog" />
-        <meta property="og:description" content="A quién contratar para un evento, cuánto cobran los camareros y el DJ, qué contrato hace falta y diez cosas que confirmar antes de decir que sí." />
-        <meta property="og:url" content="https://xpeak.es/blog/como-contratar-personal-para-un-evento" />
-        <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('hosteleria-2', 'Mesas de un restaurante puestas antes de abrir')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#059669' }}>Eventos · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo contratar personal para un evento en España: guía completa 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Camareros, DJ, fotógrafo, azafatas… contratar el equipo equivocado puede arruinar un evento perfecto. Te contamos a quién necesitas, cuánto cuesta y qué dejar por escrito.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-          <div className="space-y-10">
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Cuánto cuesta cada profesional</h2>
-              <PreciosDj
-                filas={[
-                  { que: 'Camarero o personal de sala, por hora', precio: STAFF.rango },
-                  { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
-                  { que: 'Disco móvil, el DJ con su equipo, 4 horas', precio: rangoDiscoMovil(4) },
-                  { que: 'Solista en directo', precio: EN_VIVO.solista },
-                  { que: 'Mago', precio: MAGO.rango },
-                ]}
-                fuentes={['staff', 'xpeak', 'disco', 'vivo', 'mago']}
-              />
-              <p className="text-base leading-relaxed mt-4" style={{ color: '#222' }}>Para azafatas, fotógrafo, maquillaje o coordinador no te damos cifra, porque no tenemos una fuente que podamos enseñarte. Pide dos o tres presupuestos con el mismo encargo.</p>
-            </section>
-            <FotoGrande foto={foto('camarero-1', 'Una mano sirve champán en una copa que sujeta otra persona')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">¿Qué personal necesita mi evento?</h2>
-              <p className="text-base leading-relaxed mb-4" style={{ color: '#3d3d4e' }}>El número de profesionales depende de tres factores: número de invitados, formato del evento y nivel de servicio esperado.</p>
-              <div className="grid sm:grid-cols-3 gap-3">
-                {[
-                  { tipo: 'Evento pequeño (hasta 50 pax)', personal: '2 camareros · 1 DJ (opcional) · 1 fotógrafo' },
-                  { tipo: 'Evento mediano (50-150 pax)', personal: '4-6 camareros · 1 DJ · 1 fotógrafo · 1-2 azafatas' },
-                  { tipo: 'Evento grande (+150 pax)', personal: '8+ camareros · 1 DJ + asistente · 1-2 fotógrafos · 3+ azafatas · coordinador' },
-                ].map(e => (
-                  <div key={e.tipo} className="p-4 rounded-xl" style={{ background: 'rgba(5,150,105,0.04)', border: '1px solid rgba(5,150,105,0.12)' }}>
-                    <p className="text-xs font-bold mb-2" style={{ color: '#059669' }}>{e.tipo}</p>
-                    <p className="text-xs mb-3" style={{ color: '#3d3d4e' }}>{e.personal}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Cómo contratar: paso a paso</h2>
-              <div className="space-y-4">
-                {[
-                  { n: '01', title: 'Define el briefing del evento', desc: 'Fecha, ubicación, número de invitados, tipo de evento (boda, corporativo, cumpleaños) y tono (formal, informal, temático). Sin un briefing claro, los presupuestos serán imprecisos.' },
-                  { n: '02', title: 'Identifica qué perfiles necesitas', desc: 'Distingue entre perfiles imprescindibles (camareros, DJ) y mejoras opcionales (azafatas, maquilladora). Prioriza según presupuesto.' },
-                  { n: '03', title: 'Busca y compara profesionales', desc: 'Plataformas como XPEAK permiten ver perfiles, tarifas y portafolios antes de contactar. Pide siempre 2-3 presupuestos para comparar. Para eventos urgentes, usa Flash Booking.' },
-                  { n: '04', title: 'Negocia y confirma por escrito', desc: 'Precio, horario, funciones y condiciones de cancelación. Aunque sea informal, pide confirmación por email o mensaje. Lo que solo se habla se olvida.' },
-                  { n: '05', title: 'Coordina el día del evento', desc: 'Comparte el plan del día con todos los proveedores. Define quién es el punto de contacto único. Un coordinador de sala ahorra problemas en eventos medianos y grandes.' },
-                ].map(step => (
-                  <div key={step.n} className="flex gap-4 p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.02)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <span className="text-2xl font-black flex-shrink-0" style={{ color: 'rgba(5,150,105,0.2)' }}>{step.n}</span>
-                    <div>
-                      <p className="text-sm font-bold mb-1">{step.title}</p>
-                      <p className="text-sm leading-relaxed" style={{ color: '#3d3d4e' }}>{step.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Checklist: 10 cosas que debes confirmar antes de firmar</h2>
-              <div className="space-y-2">
-                {CHECKLIST.map((item, i) => (
-                  <div key={i} className="flex items-start gap-3 p-3 rounded-lg" style={{ background: 'rgba(0,0,0,0.02)', border: '1px solid rgba(0,0,0,0.05)' }}>
-                    <span className="w-5 h-5 rounded-full flex items-center justify-center text-[0.6rem] font-black flex-shrink-0 mt-0.5" style={{ background: 'rgba(5,150,105,0.12)', color: '#059669' }}>{i + 1}</span>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{item}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">¿Agencia o freelance?</h2>
-              <div className="grid sm:grid-cols-2 gap-4">
-                {[
-                  { tipo: 'Freelance / Autónomo', pros: ['Precio más ajustado', 'Trato directo', 'Mayor flexibilidad', 'Puedes ver sus trabajos antes'], contras: ['Sin sustituto si enferma', 'Menos garantía formal', 'Tienes que coordinar a cada uno'] },
-                  { tipo: 'Agencia de eventos', pros: ['Bolsa de sustitutos', 'Un solo interlocutor', 'Gestión de contratos incluida', 'Seguros de responsabilidad'], contras: ['Precio más alto', 'Menos personalización', 'Menor control del perfil asignado'] },
-                ].map(op => (
-                  <div key={op.tipo} className="p-4 rounded-xl" style={{ background: 'rgba(0,0,0,0.02)', border: '1px solid rgba(0,0,0,0.07)' }}>
-                    <p className="text-sm font-black mb-3" style={{ color: '#059669' }}>{op.tipo}</p>
-                    <p className="text-[0.75rem] font-bold uppercase tracking-wider mb-1.5" style={{ color: '#22c55e' }}>Ventajas</p>
-                    <ul className="space-y-1 mb-3">{op.pros.map(p => <li key={p} className="text-xs flex items-start gap-1.5"><span style={{ color: '#22c55e' }}>✓</span> <span style={{ color: '#3d3d4e' }}>{p}</span></li>)}</ul>
-                    <p className="text-[0.75rem] font-bold uppercase tracking-wider mb-1.5" style={{ color: '#ff5f56' }}>Inconvenientes</p>
-                    <ul className="space-y-1 mb-3">{op.contras.map(c => <li key={c} className="text-xs flex items-start gap-1.5"><span style={{ color: '#ff5f56' }}>·</span> <span style={{ color: '#3d3d4e' }}>{c}</span></li>)}</ul>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-3">
-                {faqStructured.mainEntity.map(q => (
-                  <details key={q.name} className="group rounded-xl overflow-hidden" style={{ border: '1px solid rgba(0,0,0,0.07)' }}>
-                    <summary className="flex items-center justify-between px-4 py-3.5 cursor-pointer text-sm font-bold list-none" style={{ background: 'rgba(0,0,0,0.02)' }}>
-                      {q.name}
-                      <span className="text-xs ml-3 flex-shrink-0" style={{ color: '#059669' }}>+</span>
-                    </summary>
-                    <div className="px-4 py-3 text-base leading-relaxed" style={{ color: '#3d3d4e', background: 'rgba(0,0,0,0.2)' }}>
-                      {q.acceptedAnswer.text}
-                    </div>
-                  </details>
-                ))}
-              </div>
-            </section>
-
-            <section className="rounded-2xl p-6 text-center" style={{ background: 'rgba(5,150,105,0.06)', border: '1px solid rgba(5,150,105,0.2)' }}>
-              <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#059669' }}>Encuentra personal verificado en XPEAK</p>
-              <h3 className="text-xl font-black mb-3">DJs, camareros, fotógrafos, azafatas y más</h3>
-              <p className="text-sm mb-5" style={{ color: '#3d3d4e' }}>Perfiles reales con portfolio, tarifas visibles y contacto directo.</p>
-              <a href="/auth?mode=register&role=empresario" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#059669,#B8941E)', color: '#000' }}>
-                Ver profesionales disponibles →
-              </a>
-            </section>
-
-            <section>
-              <h2 className="text-base font-black mb-4" style={{ color: '#333' }}>Artículos relacionados</h2>
-              <div className="grid sm:grid-cols-2 gap-3">
-                {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
-                  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', title: 'Cuánto cobra un camarero de eventos' },
-                  { href: '/blog/precio-azafatas-eventos-espana', title: 'Precio de azafatas para eventos en España' },
-                  { href: '/blog/fotografo-boda', title: 'Cómo contratar un fotógrafo de bodas' },
-                  { href: '/blog/como-organizar-evento-corporativo', title: 'Cómo organizar un evento corporativo' },
-                ].map(a => (
-                  <a key={a.href} href={a.href} className="p-3 rounded-lg text-sm font-medium transition-all hover:scale-[1.01]" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.07)', color: '#222' }}>
-                    {a.title} →
-                  </a>
-                ))}
-              </div>
-            </section>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/como-contratar-personal-para-un-evento' tag='Staff' />
-        <CtaProfesional slug="staff" origen="blog" />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Cómo contratar personal para un evento en 2027: coste y papeles" h1="Cómo contratar personal para un evento"
+      metaDesc="A quién necesitas para un evento, cuánto cobran camareros y DJ en 2027, cuándo hace falta contrato y alta, y qué dejar por escrito antes del día."
+      entradilla="Encontrar gente es la parte fácil. Lo que se olvida es el alta, y se olvida siempre en viernes."
+      publicada="2026-05-07" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="Staff"
+      migas={[{ nombre: 'Personal para eventos', href: '/directorio/staff' }, { nombre: 'Cómo contratar' }]}
+      foto={foto('perso-1', 'Un camarero lleva una bandeja con canapés entre los invitados', '45% 55%')} color={C}
+      pieza={<QueVengaElInspector articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Que venga el inspector' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'papeles', label: 'Empleado, autónomo o empresa' }, { id: 'cuantos', label: 'A cuánta gente necesitas' }, { id: 'escrito', label: 'Qué dejar por escrito' }, { id: 'dia', label: 'El día del evento' }]}
+      pregunta="¿Buscas gente o trabajo?"
+      caminos={[
+        { id: 'busco', titulo: 'Organizo un evento', Icon: ClipboardList, color: C, indice: [{ id: 'orden', label: 'Por dónde empezar' }], contenido: <>
+          <H2 id="orden">Por dónde empezar</H2>
+          <Lista color={C} filas={[
+            { que: 'El sitio y la hora', como: 'Sin eso nadie puede darte precio. Con hora de montar y de recoger, mejor.' },
+            { que: 'Quien se agota antes', como: 'DJ y fotógrafo, los primeros. En mayo, junio y septiembre, con meses.' },
+            { que: 'La comida', como: 'Muchos caterings traen ya a sus camareros. Pregunta antes de contratar dos veces.' },
+            { que: 'El resto', como: 'Azafatas, animación o magia se cierran con unas semanas.' },
+          ]} />
+          <Invitacion color={C} titulo="Pídelo una vez" texto="Di el día, el sitio y a quién buscas. Te contesta quien tiene la fecha libre." boton="Pedir profesionales" href="/pedir" />
+        </> },
+        { id: 'trabajo', titulo: 'Trabajo en eventos', Icon: Briefcase, color: '#14532D', indice: [{ id: 'llamen', label: 'Que te llamen otra vez' }], contenido: <>
+          <H2 id="llamen">Que te llamen otra vez</H2>
+          <P>Pide el contrato o manda tu factura antes de ir, no después. Quien te pone pegas a eso el jueves te pondrá pegas para pagarte el lunes.</P>
+          <P>Llega quince minutos antes, pregunta quién manda y apúntate su teléfono. Al acabar, un mensaje corto: «Todo recogido. Gracias, hasta la próxima». Casi nadie lo hace.</P>
+          <Invitacion color="#14532D" titulo="Que te encuentren" texto="Tu oficio, tu zona y lo que cobras por hora." boton="Crear mi perfil" href="/auth?mode=register&role=staff" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta contratar personal para un evento?', a: `Un camarero o personal de sala pide ${STAFF.rango} la hora, según los ${STAFF.n} que publican su tarifa en XPEAK. Cinco horas salen por ${rangoPersonal(5)}. Solo el DJ, 4 horas, ${rangoHoras(4)}.` },
+        { q: '¿Qué contrato hay que hacer?', a: 'Si la persona trabaja para ti, un contrato temporal y el alta en la Seguridad Social antes de que empiece. El de obra y servicio ya no existe. Si es autónoma de verdad, basta con un acuerdo y su factura.' },
+        { q: '¿Puedo pagar en mano, sin contrato ni factura?', a: 'No. Si alguien se cae con una bandeja, respondes tú. Y no dar de alta antes de empezar es una falta grave, con multa por cada trabajador.' },
+        { q: '¿Con cuánto tiempo hay que contratar?', a: 'DJ y fotógrafo, con varios meses si es temporada de bodas. Camareros y azafatas, con dos o tres semanas. Si vas tarde, pregunta igual: siempre hay cancelaciones.' },
+        { q: '¿Una agencia o directamente?', a: 'Con agencia pagas más y tienes sustituto y papeles hechos. Directamente pagas menos y eliges a la persona, pero el plan B lo pones tú.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/personal-extra-hosteleria-temporada">personal extra para hostelería</A> o mira <A href="/blog/cuanto-cobra-un-camarero-de-eventos">cuánto cobra un camarero de eventos</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta</H2>
+      <PreciosDj grande filas={[
+        { que: 'Camarero o personal de sala, por hora', precio: STAFF.rango },
+        { que: 'El mismo, 5 horas', precio: rangoPersonal(5) },
+        { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
+        { que: 'Disco móvil, el DJ con su equipo, 4 horas', precio: rangoDiscoMovil(4) },
+        { que: 'Un músico en directo', precio: EN_VIVO.solista },
+        { que: 'Mago', precio: MAGO.rango },
+      ]} fuentes={['staff', 'xpeak', 'disco', 'vivo', 'mago']}>
+        <P>Si contratas tú con nómina, el mínimo legal de 2027 es de <A href={MINIMO_JORNADA.url}>{MINIMO_JORNADA.a2027} por jornada</A>. <S>A eso súmale la Seguridad Social, que la pagas tú.</S></P>
+      </PreciosDj>
+      <H2 id="papeles">Empleado, autónomo o empresa</H2>
+      <P>La pregunta que lo aclara casi todo es quién da las órdenes. Si pones tú el horario, la ropa y el jefe, trabaja para ti, aunque te haga factura. Lo dice el <A href={ESTATUTO}>Estatuto de los Trabajadores</A>.</P>
+      <Lista color={C} filas={[
+        { que: 'Trabaja para ti', como: 'Contrato temporal y alta antes de empezar. Una gestoría lo hace la víspera por poco dinero.' },
+        { que: 'Es autónomo', como: 'Trae su equipo, decide cómo lo hace y tiene más clientes. Un DJ o un mago suelen ir así. Acuerdo escrito y factura.' },
+        { que: 'Viene con una empresa', como: 'Ella contrata y ella da de alta. Tú pides la copia del alta y una factura.' },
+      ]} />
+      <P>No dar de alta antes de empezar es <A href={LISOS}>falta grave</A>, y la multa va por persona. Con tres camareros sin papeles ya no es un susto, es el presupuesto del año que viene.</P>
+      <FotoGrande foto={foto('perso-2', 'Un camarero con delantal de cuero mira a un lado', '50% 25%')} pie="Una buena persona en la barra vale por dos. Y se la llevan pronto." />
+      <H2 id="cuantos">A cuánta gente necesitas</H2>
+      <Lista color={C} filas={[
+        { que: 'Hasta 50 invitados', como: 'Dos personas para servir y alguien con la música. Las fotos, si queréis recuerdo.' },
+        { que: 'De 50 a 150', como: 'Cuatro a seis camareros, DJ, fotógrafo y una persona en la puerta.' },
+        { que: 'Más de 150', como: 'Ocho o más en sala, técnico de sonido y alguien que solo coordine. Ese alguien no eres tú.' },
+      ]} />
+      <P>Un cóctel de pie pide menos manos que un menú servido en mesa. Enséñale el número al catering y que te lo discuta: sabe cuántos platos salen por la puerta.</P>
+      <H2 id="escrito">Qué dejar por escrito</H2>
+      <Lista color={C} filas={[
+        { que: 'Las horas', como: 'De entrada, de salida y cuánto cuesta la hora de más. Siempre hay una hora de más.' },
+        { que: 'La tarea', como: '«Servir, recoger y dejar la barra limpia». Lo de «lo que haga falta» acaba en discusión.' },
+        { que: 'El dinero', como: 'Cuánto, cuándo y cómo. La señal, con recibo.' },
+        { que: 'Si se cancela', como: 'Qué pasa si falla uno u otro, y con cuántos días.' },
+        { que: 'Quién trae qué', como: 'Uniforme, equipo, comida y aparcamiento.' },
+      ]} />
+      <H2 id="dia">El día del evento</H2>
+      <P>Una hoja con los nombres, los teléfonos y la hora de cada uno, pegada en la cocina. Y una sola persona que resuelva, que no sea quien se casa ni quien da el discurso.</P>
+      <P>Guarda un plato caliente para el equipo. Cuesta poco y se nota en cómo tratan a tu gente a partir de las doce.</P>
+    </GuiaRevista>
   );
 }

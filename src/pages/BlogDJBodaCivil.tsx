@@ -1,131 +1,84 @@
-import { Helmet } from 'react-helmet-async';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import CaminaPorElPasillo from '@/components/blog-guia/CaminaPorElPasillo';
 import PreciosDj from '@/components/PreciosDj';
-import { discoMovilTexto, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
-import { rangoHoras } from '@/data/tarifasDj';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
-import BlogDJEquipoPrecio from '@/components/BlogDJEquipoPrecio';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
+import { rangoHoras } from '@/data/tarifasDj';
+import { rangoDiscoMovil, soloDjTexto, discoMovilTexto } from '@/data/preciosDjFuentes';
 
-const PRECIO = `${soloDjTexto(6)}. Con su equipo, ${discoMovilTexto(6)}. La música de la ceremonia puede ir aparte.`;
+const CODIGO = 'https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para boda civil: precio y qué canciones poner en cada momento (2027)', description: 'Guía completa de música para boda civil: cuánto cuesta el DJ, canciones para la entrada, firma y fiesta. Precios con su fuente.', datePublished: '2026-05-04',
-  dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-boda-civil-precio-canciones' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda civil en España?', acceptedAnswer: { '@type': 'Answer', text: PRECIO } },
-  { '@type': 'Question', name: '¿Qué canciones se ponen en la entrada de la novia en una boda civil?', acceptedAnswer: { '@type': 'Answer', text: 'Las más elegidas para entrada de novia en boda civil: "A Thousand Years" (Christina Perri), "Canon in D" (Pachelbel versión contemporánea), "La vie en rose" (versión jazz), "Perfect" (Ed Sheeran versión instrumental), "Thinking Out Loud" (Ed Sheeran). La ventaja de la boda civil es que no hay restricciones religiosas.' } },
-  { '@type': 'Question', name: '¿El DJ cubre también la ceremonia civil?', acceptedAnswer: { '@type': 'Answer', text: 'Muchos sí. Hace falta un equipo pequeño para la ceremonia y una lista de canciones para la entrada, la firma y la salida. Unos lo incluyen y otros lo cobran aparte, así que pregúntalo al pedir presupuesto.' } },
-  { '@type': 'Question', name: '¿Se puede poner reggaeton o música urbana en una boda civil?', acceptedAnswer: { '@type': 'Answer', text: 'En una boda civil puedes poner absolutamente cualquier música: no hay restricciones religiosas. Lo habitual es combinar estilos: música suave o romántica para ceremonia y cóctel, y pasar a música más animada (pop, urbano, años 80-90) a medida que avanza la noche.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ boda civil precio', item: 'https://xpeak.es/blog/dj-boda-civil-precio-canciones' }] };
-
-const MOMENTOS = [
-  { momento: 'Llegada de invitados', estilo: 'Lounge, jazz suave, acústico', ejemplo: 'Norah Jones, Jack Johnson, bossa nova' },
-  { momento: 'Entrada de la novia', estilo: 'Emotivo, romántico, instrumental', ejemplo: 'A Thousand Years, Canon in D, La vie en rose' },
-  { momento: 'Firma del acta', estilo: 'Fondo suave, sin letra', ejemplo: 'Instrumentales, ambient, cuerdas' },
-  { momento: 'Salida de la pareja', estilo: 'Alegre, celebración', ejemplo: 'Signed, Sealed, Delivered; Happy; Crazy in Love' },
-  { momento: 'Cóctel de bienvenida', estilo: 'Dinámico pero no muy alto', ejemplo: 'Pop actual, indie, funky house' },
-  { momento: 'Cena', estilo: 'Ambiente, conversación posible', ejemplo: 'Nu jazz, lounge, pop internacional' },
-  { momento: 'Vals / primer baile', estilo: 'La canción de los novios', ejemplo: 'La que elijáis: es vuestro momento' },
-  { momento: 'Pista de baile', estilo: 'Progresivo, lecturas del ambiente', ejemplo: 'Pop, años 80/90, urbano, electrónica según invitados' },
-];
+const path = '/blog/dj-boda-civil-precio-canciones';
+const C = '#3F6212';
 
 export default function BlogDJBodaCivil() {
   return (
-    <>
-      <Helmet>
-        <title>DJ boda civil: precio y canciones 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para boda civil en España y qué canciones poner en la entrada, firma, cóctel y fiesta. Guía completa 2027." />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-boda-civil-precio-canciones" />
-        <meta property="og:title" content="DJ para boda civil: precio y canciones 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precio del DJ para boda civil y guía de canciones por momento: entrada, firma, cóctel y pista de baile." />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-boda-civil-precio-canciones" />
-        <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('boda-2', 'Dos novios bromean el día de su boda')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>Bodas · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para boda civil: precio y qué canciones poner en cada momento (2027)</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>En una boda civil tienes libertad total con la música. Te contamos cuánto cuesta el DJ y qué poner en cada momento para que fluya perfectamente.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cuesta un DJ para una boda civil en España?"
-              answer={`${PRECIO} La boda civil no tiene límites con la música: elegís vosotros.`}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Guía musical: qué poner en cada momento de la boda civil</h2>
-              <div className="space-y-3">{MOMENTOS.map((m, i) => (<div key={m.momento} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}><div className="flex items-start justify-between mb-1"><p className="text-xs font-bold">{m.momento}</p><span className="text-[0.75rem] font-bold px-2 py-0.5 rounded-full ml-2 shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00' }}>{m.estilo}</span></div><p className="text-xs" style={{ color: '#3d3d4e' }}>{m.ejemplo}</p></div>))}</div>
-            </section>
-            <FotoGrande foto={foto('dj-1', 'Las manos de un DJ sobre la mesa de mezclas')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-3">Precio del DJ para boda civil según servicio contratado</h2>
-              <PreciosDj
-                filas={[
-                  { que: 'Solo el DJ, 4 horas (la fiesta)', precio: rangoHoras(4) },
-                  { que: 'Solo el DJ, 6 horas (cóctel y fiesta)', precio: rangoHoras(6) },
-                  { que: 'Solo el DJ, 8 horas (de la ceremonia al baile)', precio: rangoHoras(8) },
-                  { que: 'Disco móvil, el DJ con su equipo, 6 horas', precio: rangoDiscoMovil(6) },
-                ]}
-                fuentes={['xpeak', 'disco']}
-              >
-                El precio cambia mucho de una provincia a otra. Míralo en la guía de la tuya, al final de <a href="/boda/contratar-dj" className="font-bold underline" style={{ color: '#8B6A00' }}>DJs para bodas</a>.
-              </PreciosDj>
-            </section>
-            <BlogDJEquipoPrecio contexto="boda-civil" tituloClass="text-lg font-black mb-4" className="" />
-            <WarmUpAcademyBanner variante="tira" origen="blog:dj-boda-civil-precio-canciones" className="" />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">{faqStructured.mainEntity.map(f => (<div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}><h3 className="text-sm font-bold mb-2">{f.name}</h3><p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p></div>))}</div>
-            </section>
-            
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                  { href: '/blog/musica-para-bodas-guia', cat: 'Bodas', title: 'Música para bodas: DJ, banda o playlist 2027' },
-                  { href: '/blog/10-errores-contratar-dj-boda', cat: 'DJ', title: '10 errores al contratar DJ para tu boda' },
-                  { href: '/blog/cuanto-cuesta-una-boda-en-espana', cat: 'Bodas', title: 'Cuánto cuesta una boda en España 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda civil?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs especializados en bodas en toda España. Compara perfiles, lee reseñas y contrata, con contrato digital opcional.</p>
-              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en XPEAK →</a>
-            </div>
-          </div>
-
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <BlogAuthor />
-      <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-boda-civil-precio-canciones' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ para boda civil: precio y canciones por momento en 2027" h1="DJ para boda civil: cuánto cuesta y qué canciones poner"
+      metaDesc="Cuánto cuesta un DJ para una boda civil en 2027 y qué canción poner en la entrada, la firma, la salida y el cóctel. Mide cuánto tardáis en el pasillo."
+      entradilla="Una canción dura cuatro minutos y el pasillo, treinta segundos. Empieza por ahí."
+      publicada="2026-05-04" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Boda civil' }]}
+      foto={foto('djciv-1', 'Una pareja de espaldas ante un arco de flores, con los invitados sentados y montañas al fondo', '50% 45%')} color={C}
+      pieza={<CaminaPorElPasillo articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Camina por el pasillo' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'canciones', label: 'Qué poner en cada momento' }, { id: 'sonido', label: 'Que se oigan los votos' }, { id: 'donde', label: 'Ayuntamiento, juzgado o finca' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Si la ceremonia va incluida', como: 'Es otro equipo, en otro sitio y dos horas antes. Unos lo meten en el precio y otros no.' },
+            { que: 'Cuántos micros lleva', como: 'Uno para quien os casa, uno para quien lee y uno de repuesto. Con un solo micro pasando de mano en mano, todo se alarga.' },
+            { que: 'Quién le avisa de que salís', como: 'Alguien que os vea a vosotros y a él. Si espera a veros, llega tarde.' },
+            { que: 'Qué hace si os paráis', como: 'A mitad de pasillo siempre hay un abrazo. Que tenga la canción larga y corte él.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Pedir precio a DJs" href="/pedir" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#7C2D12', indice: [{ id: 'ceremonia', label: 'Cobrar la ceremonia' }], contenido: <>
+          <H2 id="ceremonia">Cobrar la ceremonia</H2>
+          <P>Ponla en tu tarifa como una línea aparte, con lo que incluye: altavoz con batería, dos micros y estar allí una hora antes. Así nadie piensa que es «darle al play».</P>
+          <P>Ensaya la entrada con alguien de la familia andando por el pasillo. Dos minutos, y ya sabes en qué segundo bajas la música.</P>
+          <Invitacion color="#7C2D12" titulo="Enseña una ceremonia tuya" texto="Un vídeo de treinta segundos con un «sí, quiero» que se oiga bien." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda civil?', a: `${soloDjTexto(6)}. Con su equipo, ${discoMovilTexto(6)}. La música de la ceremonia puede ir aparte.` },
+        { q: '¿Qué canción se pone en la entrada de una boda civil?', a: 'La que queráis. Funcionan bien las lentas y sin mucha letra: «A Thousand Years», «La vie en rose» en versión jazz o el «Canon» de Pachelbel. Elegid el trozo que mejor suena, no el principio.' },
+        { q: '¿El DJ se ocupa también de la ceremonia?', a: 'Muchos sí. Hace falta un altavoz pequeño, micros y cuatro canciones: llegada, entrada, firma y salida. Preguntadlo al pedir precio.' },
+        { q: '¿Hay música prohibida en una boda civil?', a: 'No. En una iglesia puede decidir el párroco. En una civil decidís vosotros, y quien la oficia solo os pedirá que no se alargue.' },
+        { q: '¿Cuánto dura una ceremonia civil?', a: 'En un juzgado o un ayuntamiento, unos quince o veinte minutos. En una finca, con lecturas y votos, media hora. Más de cuarenta minutos al sol no lo aguanta nadie.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/10-errores-contratar-dj-boda">los errores al contratar DJ</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta</H2>
+      <PreciosDj grande filas={[
+        { que: 'Solo el DJ, 4 horas: la fiesta', precio: rangoHoras(4) },
+        { que: 'Solo el DJ, 6 horas: cóctel y fiesta', precio: rangoHoras(6) },
+        { que: 'Solo el DJ, 8 horas: desde la ceremonia', precio: rangoHoras(8) },
+        { que: 'Disco móvil, el DJ con su equipo, 6 horas', precio: rangoDiscoMovil(6) },
+      ]} fuentes={['xpeak', 'disco']}>
+        <P><S>La ceremonia es lo que más cambia de un presupuesto a otro.</S> Pide que venga en una línea aparte.</P>
+      </PreciosDj>
+      <H2 id="canciones">Qué poner en cada momento</H2>
+      <Lista color={C} filas={[
+        { que: 'Llegada', como: 'Veinte minutos de música suave y sin estribillos: bossa, jazz, guitarra. La gente habla y se busca sitio.' },
+        { que: 'Entrada', como: 'Una canción por persona que entra, o la misma para los dos. «A Thousand Years», «La vie en rose», el «Canon».' },
+        { que: 'Firma', como: 'Instrumental. Dura más de lo que parece, entre testigos y fotos: dejad preparados cinco minutos.' },
+        { que: 'Salida', como: 'Alegre desde el primer segundo. «Signed, Sealed, Delivered» empieza arriba y no hay que esperar.' },
+        { que: 'Cóctel', como: 'Pop conocido en versiones tranquilas. Si alguien tiene que levantar la voz, está alta.' },
+        { que: 'Primer baile', como: 'La vuestra. Dos minutos bastan, y a la mitad que entren los amigos.' },
+      ]} />
+      <FotoGrande foto={foto('djciv-2', 'Arco de flores rojas y telas lilas al final de un pasillo de boda', '50% 45%')} pie="El altavoz, detrás de las flores y apuntando a los invitados, no al arco." />
+      <H2 id="sonido">Que se oigan los votos</H2>
+      <Lista color={C} filas={[
+        { que: 'Micro de solapa o de pie', como: 'En la mano tiembla, y las manos las necesitáis para los anillos.' },
+        { que: 'Espuma en el micro', como: 'Al aire libre, una brisa suena como un camión.' },
+        { que: 'El altavoz, a un lado', como: 'Delante de quien habla y nunca detrás. Detrás, pita.' },
+        { que: 'Una prueba con voz', como: 'Diez segundos, con alguien sentado en la última fila que levante el pulgar.' },
+      ]} />
+      <H2 id="donde">Ayuntamiento, juzgado o finca</H2>
+      <P>En el ayuntamiento y en el juzgado hay turno, y detrás de vosotros espera otra pareja. Preguntad si dejan poner música y llevad un altavoz pequeño con las canciones ya en orden.</P>
+      <P>En una finca puede casaros el alcalde o un concejal en quien delegue, si acepta ir, o un notario en su zona. Lo dice el <A href={CODIGO}>Código Civil</A>. Si no puede ser, se firma entre semana y el sábado se hace la ceremonia con quien queráis: nadie va a notar la diferencia.</P>
+    </GuiaRevista>
   );
 }
