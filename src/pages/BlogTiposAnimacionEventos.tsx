@@ -1,129 +1,88 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { PartyPopper, Sparkles } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import HazMalabares from '@/components/blog-guia/HazMalabares';
+import PreciosDj from '@/components/PreciosDj';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
+import { ANIMACION_CALLE } from '@/data/animacionCalle';
+import { CUCHUFLETA, eur, MUSICALES } from '@/data/preciosAnimadores';
 
-const article = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Tipos de animación para eventos: cuál elegir según el público',
-  description: 'Animación infantil, de circo, mimo o team building: qué tipo de animador encaja mejor según el evento y el público al que va dirigido.',
-  datePublished: '2026-07-16',
-  dateModified: '2026-07-16',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
-  image: 'https://xpeak.es/og-image.jpg',
-  url: 'https://xpeak.es/blog/tipos-de-animacion-para-eventos',
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Qué tipo de animación funciona mejor en un cumpleaños infantil?', acceptedAnswer: { '@type': 'Answer', text: 'Para niños pequeños (hasta 8 años), lo más habitual es magia sencilla, globoflexia y juegos participativos. Para niños más mayores funcionan bien los talleres y las gymkanas.' } },
-    { '@type': 'Question', name: '¿Qué es la animación de circo?', acceptedAnswer: { '@type': 'Answer', text: 'Incluye zancudos, malabaristas, acróbatas y artistas de fuego. Es habitual en eventos corporativos, festivales y bodas que buscan un componente visual llamativo.' } },
-    { '@type': 'Question', name: '¿Puedo contratar animación para un evento de empresa?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Los formatos más demandados en eventos corporativos son team building dinamizado, animación de circo y mimos o actores de calle para recibir a los invitados.' } },
-    { '@type': 'Question', name: '¿Cuánto dura una sesión de animación infantil?', acceptedAnswer: { '@type': 'Answer', text: 'Lo habitual son sesiones de 60 a 90 minutos, aunque para eventos largos (bodas, comuniones con sobremesa extensa) se puede contratar por bloques de varias horas.' } },
-  ],
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Tipos de animación para eventos', item: 'https://xpeak.es/blog/tipos-de-animacion-para-eventos' },
-  ],
-};
-
-const TIPOS = [
-  { tipo: 'Animación infantil', detalle: 'Magia sencilla, globoflexia, cuentacuentos y juegos participativos. El formato más habitual en cumpleaños y comuniones.' },
-  { tipo: 'Animación de circo', detalle: 'Zancudos, malabaristas, acróbatas y artistas de fuego. Aporta un componente visual fuerte, habitual en festivales y bodas.' },
-  { tipo: 'Mimo y estatuas humanas', detalle: 'Personajes que interactúan sin hablar, ideales para recibir invitados o ambientar espacios durante eventos corporativos y bodas.' },
-  { tipo: 'Team building dinamizado', detalle: 'Juegos y dinámicas de grupo diseñadas para eventos de empresa, con un animador que guía la actividad de principio a fin.' },
-];
+const path = '/blog/tipos-de-animacion-para-eventos';
+const C = '#5B21B6';
 
 export default function BlogTiposAnimacionEventos() {
   return (
-    <>
-      <Helmet>
-        <title>Tipos de animación para eventos: cuál elegir (2027) | XPEAK</title>
-        <meta name="description" content="Animación infantil, de circo, mimo o team building: qué tipo de animador encaja mejor según el evento y el público." />
-        <link rel="canonical" href="https://xpeak.es/blog/tipos-de-animacion-para-eventos" />
-        <meta property="og:title" content="Tipos de animación para eventos | XPEAK Blog" />
-        <meta property="og:description" content="Qué tipo de animador elegir según el evento y el público objetivo." />
-        <meta property="og:url" content="https://xpeak.es/blog/tipos-de-animacion-para-eventos" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('cabina-1', 'Amigas celebran con champán')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#EA580C' }}>Animador · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Tipos de animación para eventos</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
-              Infantil, circo, mimo o team building: cada formato encaja con un tipo de evento y público distinto. Así se elige el adecuado.
-            </p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>16 julio 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Formatos de animación</h2>
-              <div className="space-y-3">
-                {TIPOS.map((t, i) => (
-                  <div key={t.tipo} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-black mb-1" style={{ color: '#EA580C' }}>{t.tipo}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{t.detalle}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <FotoGrande foto={foto('mago-1', 'Cartas de baraja amontonadas')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map((f) => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <p className="text-sm font-black mb-2">{f.name}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(234,88,12,0.04)', border: '1px solid rgba(234,88,12,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas animador para tu evento?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>
-                Compara perfiles verificados y tarifas públicas.
-              </p>
-              <a href="/directorio/animador" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#EA580C,#B8941E)', color: '#000' }}>
-                Ver directorio de animadores →
-              </a>
-            </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <BlogRelatedPosts currentSlug='/blog/tipos-de-animacion-para-eventos' tag='Animador' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Tipos de animación para eventos: cuál elegir y cuánto cuesta" h1="Tipos de animación para eventos: cuál elegir y cuánto cuesta cada uno"
+      metaDesc="Animadores infantiles, zancos, circo, mimos o juegos de empresa: qué hace cada uno, para quién sirve y cuánto cuesta en 2027, con contratos reales."
+      entradilla="Mantener tres cosas en el aire y sonreír. Prueba tú primero y luego elegimos."
+      publicada="2026-07-16" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="Animación"
+      migas={[{ nombre: 'Animadores', href: '/contratar-animador' }, { nombre: 'Tipos de animación' }]}
+      foto={foto('animac-1', 'Cientos de personas en un prado lanzan a la vez mazas, aros y pelotas de malabares al cielo', '50% 60%')} color={C}
+      pieza={<HazMalabares articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Que no se caiga' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'tipos', label: 'Los tipos' }, { id: 'publico', label: 'Según quién viene' }, { id: 'sitio', label: 'Lo que necesita cada uno' }]}
+      pregunta="¿Buscas animación o te dedicas a esto?"
+      caminos={[
+        { id: 'busco', titulo: 'Busco animación', Icon: PartyPopper, color: C, indice: [{ id: 'pedir', label: 'Qué preguntar' }], contenido: <>
+          <H2 id="pedir">Qué preguntar antes de cerrar</H2>
+          <Lista color={C} filas={[
+            { que: 'Cuánto rato de verdad', como: 'Dos horas de zancos son dos pases de media hora con descanso. Pregunta los minutos en marcha.' },
+            { que: 'Cuántas personas vienen', como: 'Con niños, un animador por cada diez o doce. Uno solo con treinta no anima, vigila.' },
+            { que: 'Un vídeo de una fiesta entera', como: 'El de los mejores momentos lo tienen todos. Pide uno donde se vea al público.' },
+            { que: 'Qué pasa si llueve', como: 'Fuego, zancos y malabares no salen con agua. Que haya un plan de interior y esté escrito.' },
+          ]} />
+          <Invitacion color={C} titulo="Cuenta qué celebras" texto="Cuántos sois, qué edades y dónde." boton="Ver animadores" href="/directorio/animador" />
+        </> },
+        { id: 'soy', titulo: 'Soy animador', Icon: Sparkles, color: '#0F766E', indice: [{ id: 'ofrecer', label: 'Cómo ofrecerte' }], contenido: <>
+          <H2 id="ofrecer">Cómo ofrecerte</H2>
+          <P>Di una cosa, no siete. «Zancos y burbujas para recibir» se entiende en un segundo. «Animación integral de eventos» no dice nada.</P>
+          <P>Pon cuánto dura cada pase, qué necesitas en el suelo y cuántos metros de alto. Quien organiza lo agradece más que una rebaja.</P>
+          <Invitacion color="#0F766E" titulo="Que te encuentren por lo que haces" texto="Tus vídeos, tu zona y tu tarifa." boton="Crear mi perfil de animador" href="/auth?mode=register&role=animador" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Qué tipos de animación hay para eventos?', a: 'Las más pedidas son cinco: animadores para niños, zancos y pasacalles, circo, mimos o estatuas, y juegos de grupo para empresas. Cada una pide un espacio y un público distintos.' },
+        { q: '¿Cuánto cuesta la animación de un evento?', a: `Para niños, dos horas con un animador cuestan ${eur(MUSICALES.dosHoras[0])} en dos empresas de Madrid, sin IVA. Con dos animadores, entre ${eur(MUSICALES.dosHoras[1])} y ${eur(CUCHUFLETA.horas[2][1])}. Los zancos que contrataron varios ayuntamientos costaron ${ANIMACION_CALLE.zancos}, y un espectáculo de circo, ${ANIMACION_CALLE.circo}, con IVA.` },
+        { q: '¿Qué animación va bien en una boda?', a: 'La que no interrumpe. Un mimo o unos zancos mientras llega la gente, magia de cerca en el cóctel. Y si hay niños, un animador para ellos en otra zona durante la cena.' },
+        { q: '¿Y en una fiesta de empresa?', a: 'Algo donde nadie tenga que salir solo delante de todos. Juegos por mesas o por equipos de seis, con alguien que lleve el ritmo y sepa parar a tiempo.' },
+        { q: '¿Con cuánta antelación se reserva?', a: 'Un mes para un cumpleaños. Dos o tres para una boda de mayo a septiembre. Para Navidad y Reyes, en octubre ya quedan pocos.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/animadores-infantiles-comuniones-cumpleanos">los precios de animadores infantiles</A> o con <A href="/blog/como-elegir-mago-para-tu-evento">cómo elegir un mago</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta cada una</H2>
+      <PreciosDj grande fuentes={['animadores', 'calle']} filas={[
+        { que: 'Un animador para niños, 2 horas', precio: eur(MUSICALES.dosHoras[0]) },
+        { que: 'Dos animadores, 2 horas', precio: `${MUSICALES.dosHoras[1]}-${eur(CUCHUFLETA.horas[2][1])}` },
+        { que: 'Mago para niños, media hora', precio: eur(CUCHUFLETA.mago30) },
+        { que: 'Zancos, una actuación en la calle', precio: ANIMACION_CALLE.zancos },
+        { que: 'Espectáculo de circo', precio: ANIMACION_CALLE.circo },
+      ]}>
+        <P>La horquilla de los zancos depende de cuántos vayan: el contrato más alto era de cuatro. <S>Pide el precio por persona y por pase, y así comparas.</S></P>
+      </PreciosDj>
+      <H2 id="tipos">Los tipos</H2>
+      <Lista color={C} filas={[
+        { que: 'Animador infantil', como: 'Juegos, pintacaras, globos y mucha voz. Lleva el grupo de principio a fin para que los mayores coman.' },
+        { que: 'Zancos y pasacalles', como: 'Se ven desde lejos y hacen que la gente mire hacia la puerta. Para recibir, para una calle, para una inauguración.' },
+        { que: 'Circo', como: 'Malabares, acrobacia, equilibrios. Es un espectáculo: tiene principio, final y necesita que la gente se siente.' },
+        { que: 'Mimos y estatuas', como: 'No hablan y no molestan. En un cóctel crean un rincón donde todos se hacen la foto.' },
+        { que: 'Juegos de grupo', como: 'Para empresas y familias grandes. Aquí lo que pagas es a quien los dirige, no el material.' },
+        { que: 'Burbujas', como: 'Parecen poca cosa y paran a un parque entero. Sin viento y sobre hierba, mejor.' },
+      ]} />
+      <FotoGrande foto={foto('animac-3', 'Una artista con zancos y sombrero hace pompas gigantes rodeada de niños que miran hacia arriba', '50% 45%')} pie="Zancos y pompas a la vez. Veinte niños quietos mirando hacia arriba." />
+      <H2 id="publico">Según quién viene</H2>
+      <Lista color={C} filas={[
+        { que: 'Menos de 5 años', como: 'Media hora y cerca de sus padres. Música, pompas y nada que dé susto.' },
+        { que: 'De 6 a 11', como: 'La edad perfecta para todo. Necesitan moverse: que haya juegos de correr y un rato de sentarse.' },
+        { que: 'De 12 a 16', como: 'El payaso, no. Karaoke, baile, un taller de malabares donde aprendan ellos.' },
+        { que: 'Adultos', como: 'Nada de sacarlos al centro a la fuerza. Que lo que pasa esté cerca y cada uno decida si entra.' },
+      ]} />
+      <FotoGrande foto={foto('animac-2', 'Un hombre y una mujer se pasan mazas azules subidos a dos muros, con el cielo detrás', '50% 50%')} pie="Pasarse mazas entre dos pide unos cuatro metros libres por arriba." />
+      <H2 id="sitio">Lo que necesita cada uno</H2>
+      <Lista color={C} filas={[
+        { que: 'Altura', como: 'Los zancos y los malabares no caben en un salón de techo bajo. Mide antes, lámparas incluidas.' },
+        { que: 'Suelo', como: 'Liso y seco para zancos. La hierba recién regada es lo peor.' },
+        { que: 'Luz y sonido', como: 'Un espectáculo para cien personas necesita micro. Pregunta si lo traen o lo pones tú.' },
+        { que: 'Un sitio para cambiarse', como: 'Con llave y espejo. Maquillarse en el coche les quita media hora.' },
+      ]} />
+    </GuiaRevista>
   );
 }

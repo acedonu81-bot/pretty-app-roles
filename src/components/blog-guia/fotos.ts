@@ -215,6 +215,19 @@ const CREDITOS = {
   'djvig-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/15964967/', licencia: 'licencia libre' },
   'djmur-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/newlyweds-dancing-in-a-crowd-at-night-15964956/', licencia: 'licencia libre' },
   'camelc-palmas': { autor: 'Jcca76', url: "https://commons.wikimedia.org/wiki/File:Elche,_L'Alborada_2010.jpg", licencia: 'CC BY-SA 4.0' },
+  'djmal-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/outdoor-garden-wedding-ceremony-setup-with-guests-35546907/', licencia: 'licencia libre' },
+  'djzar-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/historic-public-square-in-zaragoza-spain-34271804/', licencia: 'licencia libre' },
+  'animac-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/people-throwing-pins-433452/', licencia: 'licencia libre' },
+  'animac-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/man-and-woman-juggling-together-8895422/', licencia: 'licencia libre' },
+  'animac-3': { autor: 'Pexels', url: 'https://www.pexels.com/photo/a-magician-blowing-big-bubbles-in-an-event-9315591/', licencia: 'licencia libre' },
+  'estil-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/woman-styling-a-model-8396301/', licencia: 'licencia libre' },
+  'estil-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/a-tailor-measuring-a-client-using-a-tape-measure-6766382/', licencia: 'licencia libre' },
+  'magele-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/photo-of-a-man-doing-a-card-magic-trick-6254939/', licencia: 'licencia libre' },
+  'magele-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/photo-of-a-person-s-hands-holding-a-playing-card-6254940/', licencia: 'licencia libre' },
+  'djcom-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/smiling-girl-in-first-communion-dress-outdoors-40658491/', licencia: 'licencia libre' },
+  'djcom-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/joyful-children-playing-with-bubbles-outdoors-30388483/', licencia: 'licencia libre' },
+  'djjae-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/expansive-olive-groves-under-a-clear-sky-30747573/', licencia: 'licencia libre' },
+  'djgra-2': { autor: 'Palickap', url: 'https://commons.wikimedia.org/wiki/File:Granada,_Cuesta_del_Chapiz.jpg', licencia: 'CC BY-SA 4.0' },
 } satisfies Record<string, Credito>;
 
 export type IdFoto = keyof typeof CREDITOS;

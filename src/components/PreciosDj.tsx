@@ -1,5 +1,8 @@
 import { BAILE } from '@/data/clasesDeBaile';
+import { CIRCO, ZANCOS } from '@/data/animacionCalle';
+import { ESTILISTAS, SESION_FOTOS } from '@/data/estilistas';
 import { CONTRATOS_FOTOMATON, TARIFAS_FOTOMATON } from '@/data/fotomaton';
+import { CUCHUFLETA, MUSICALES } from '@/data/preciosAnimadores';
 import { MENUS_BODA } from '@/data/menusBoda';
 import type { ReactNode } from 'react';
 import { BODA_TOTAL, COMUNION, CONSUEGRA, CONVENIO_DJ, DISCO_MOVIL, EN_VIVO, MAGO, MENU_EMPRESA, STAFF, TUREGANO } from '@/data/preciosDjFuentes';
@@ -42,6 +45,9 @@ const FUENTES = {
   menusBoda: <>Cubierto: lo que publican tres hoteles en su folleto de bodas, IVA incluido, leído el 31 de diciembre de 2026: {MENUS_BODA.map((m, i) => <span key={m.url}>{i ? ', ' : ''}<A href={m.url}>{m.nombre}, {m.sitio}</A> ({m.anio})</span>)}.</>,
   baile: <>Clase por horas, talleres y actuaciones: contratos de ayuntamientos de Cataluña, con IVA: {[BAILE.hora, BAILE.taller, BAILE.magistral, BAILE.gala, BAILE.fiesta].map((b, i) => <span key={b.url}>{i ? ', ' : ''}<A href={b.url}>{b.que}</A></span>)}. Escuelas: las de Barcelona que recoge <A href={BAILE.urlEscuelas}>Barcelona Urbana</A>, diciembre de 2026.</>,
   fotomaton: <>Tarifas: lo que publican en su web {TARIFAS_FOTOMATON.map((t, i) => <span key={t.url}>{i ? ', ' : ''}<A href={t.url}>{t.nombre}</A> ({t.sitio})</span>)}, leído el 1 de enero de 2027. Pregunta si llevan IVA. Actos públicos: contratos de Cataluña de 2025 y 2026, con IVA: {CONTRATOS_FOTOMATON.map((c, i) => <span key={c.url}>{i ? ', ' : ''}<A href={c.url}>{c.que}</A></span>)}.</>,
+  estilista: <>De compras y asesoría: lo que publican en su web {ESTILISTAS.map((t, i) => <span key={t.url}>{i ? ', ' : ''}<A href={t.url}>{t.nombre}</A> ({t.sitio})</span>)}, leído el 1 de enero de 2027. Son tres: tómalo como orientación. Sesión de fotos: dos contratos públicos de Cataluña de 2025, con IVA: {SESION_FOTOS.map((t, i) => <span key={t.url}>{i ? ', ' : ''}<A href={t.url}>{t.que}</A></span>)}.</>,
+  calle: <>Zancos: lo que pagaron ayuntamientos de Cataluña en 2025 y 2026, con IVA: {ZANCOS.map((t, i) => <span key={t.url}>{i ? ', ' : ''}<A href={t.url}>{t.que}</A></span>)}. Circo: espectáculos que contrató Esparreguera entre 2024 y 2026, con IVA: {CIRCO.map((t, i) => <span key={t.url}>{i ? ', ' : ''}<A href={t.url}>{t.que}</A></span>)}.</>,
+  animadores: <>Animadores y magia para niños: lo que publican <A href={MUSICALES.url}>Animaciones Infantiles Musicales</A> y <A href={CUCHUFLETA.url}>Cuchufleta</A>, en Madrid, leído el 31 de diciembre de 2026. Sin IVA.</>,
   mago: <>Mago: lo habitual según <A href={MAGO.url}>Cronoshare</A>, para cualquier evento.</>,
 };
 

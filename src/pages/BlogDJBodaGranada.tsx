@@ -1,122 +1,79 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import SubeElEquipo from '@/components/blog-guia/SubeElEquipo';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Granada: precio y cómo contratar en 2027', description: 'Cuánto cuesta un DJ para una boda en Granada. Precios reales, La Alhambra, la Vega y la Sierra Nevada como backdrop único en España.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-granada' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Granada?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('granada') } },
-  { '@type': 'Question', name: '¿Cuáles son las mejores zonas para bodas en Granada?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más populares para bodas en Granada son: los cortijos de la Vega granadina (La Zubia, Ogíjares, Dílar), las haciendas del Valle de Lecrín (sur de Granada), las fincas del Altiplano (Guadix, Baza) y los hoteles históricos del centro (Palacio de los Córdoba).' } },
-  { '@type': 'Question', name: '¿Cuándo es temporada alta de bodas en Granada?', acceptedAnswer: { '@type': 'Answer', text: 'Granada tiene temporada alta en primavera (abril-junio) y otoño (septiembre-octubre). El verano granadino en el interior es muy caluroso. Para bodas en sábados de mayo o junio, reserva con 8-10 meses. La Semana Santa granadina es muy especial pero ocupa muchos DJs: evita las semanas de procesiones si quieres opciones.' } },
-  { '@type': 'Question', name: '¿Qué tener en cuenta al contratar DJ en Granada?', acceptedAnswer: { '@type': 'Answer', text: 'La Universidad de Granada genera una escena musical activa: hay muchos DJs jóvenes. Para bodas de alto standing cerca de la Alhambra, busca DJs con experiencia en espacios históricos con restricciones de ruido y horario. Los jardines de los hoteles del Albaicín cierran a la 1:00.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Granada', item: 'https://xpeak.es/blog/dj-bodas-granada' }] };
-const ZONAS = [{ zona: 'Vega granadina', fincas: 'La Zubia, Ogíjares, Dílar, Armilla', nota: 'Cortijos con jardín, los más demandados' }, { zona: 'Valle de Lecrín', fincas: 'Vélez de Benaudalla, Padul', nota: 'Fincas entre naranjos y olivos' }, { zona: 'Sierra Nevada / Alpujarras', fincas: 'Capileira, Trevélez, Órgiva', nota: 'Para bodas íntimas en entorno único' }, { zona: 'Granada capital', fincas: 'Alhambra, hoteles históricos', nota: 'Máxima exclusividad, restricciones horario' }];
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Granada', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Granada. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Granada' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-granada' };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=5530E&k=and';
+const ORDENANZA = 'https://www.granada.org/inet/wordenanz.nsf/xtod/DD6619F422B09A77C1257C9A00298415';
+
+const path = '/blog/dj-bodas-granada';
+const C = '#8A3B12';
 
 export default function BlogDJBodaGranada() {
   return (
-    <>
-      <Helmet>
-        <title>DJ para bodas en Granada: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una boda en Granada. Precios reales, La Alhambra, la Vega y la Sierra Nevada como backdrop único en España." />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-bodas-granada" />
-        <meta property="og:title" content="DJ para bodas en Granada: precio 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precios reales DJs boda Granada. Zonas y cómo elegir." />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-bodas-granada" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('granada')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Granada · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Granada: precio y cómo contratar en 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Granada tiene uno de los mercados de bodas más especiales de España: la proximidad de la Alhambra, los cortijos de la Vega granadina y el parque natural de Sierra Nevada crean una oferta única.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cuesta un DJ para una boda en Granada?"
-              answer={respuestaPrecioBoda('granada')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Granada (2027)</h2>
-              <PreciosBodaCiudad ciudad="granada" />
-            </section>
-            <FotoGrande foto={foto('boda-2', 'Dos novios bromean el día de su boda')} />
-            <section>
-              <h2 className="text-lg font-black mb-4">Zonas de boda en Granada</h2>
-              <div className="space-y-3">
-                {ZONAS.map((z, i) => (
-                  <div key={z.zona} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <div className="flex items-start justify-between mb-1">
-                      <p className="text-xs font-bold">{z.zona}</p>
-                      <span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00' }}>{z.nota}</span>
-                    </div>
-                    <p className="text-xs" style={{ color: '#3d3d4e' }}>{z.fincas}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/dj-bodas-malaga', cat: 'SEO Local', title: 'DJ para bodas en Málaga: precio 2027' },
-                  { href: '/blog/dj-bodas-sevilla', cat: 'SEO Local', title: 'DJ para bodas en Sevilla: precio 2027' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Granada?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs especializados en bodas en Granada y alrededores. Perfiles verificados y contrato digital opcional.</p>
-              <a href="/contratar-dj/granada" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en Granada →</a>
-            </div>
-          </div>
-
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-granada' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Granada: precio 2027 y cómo llegar arriba" h1="DJ para bodas en Granada: cuánto cuesta y cómo se sube el equipo"
+      metaDesc="Cuánto cuesta un DJ para una boda en Granada en 2027, cómo se sube el equipo a un carmen del Albaicín y por qué hace falta una chaqueta en septiembre."
+      entradilla="El sitio con las mejores vistas no tiene dónde aparcar. Sube tú el equipo y entenderás el presupuesto."
+      publicada="2026-06-03" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Granada' }]}
+      foto={fotoCiudad('granada')!} color={C}
+      pieza={<SubeElEquipo articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Sube el equipo' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'carmen', label: 'En un carmen' }, { id: 'sitio', label: 'Otros sitios' }, { id: 'noche', label: 'Calor de día, frío de noche' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Si conoce el sitio', como: 'Dile la dirección exacta, no «en el Albaicín». De una calle a otra cambia si llega la furgoneta.' },
+            { que: 'Cuántos vienen a montar', como: 'Una persona sola no sube un subgrave de 47 kilos. Si viene solo, traerá menos equipo.' },
+            { que: 'A qué hora necesita entrar', como: 'Con cuesta, una hora y media antes de lo normal. Avisa al carmen.' },
+            { que: 'Qué equipo llevaría', como: 'Para ochenta personas en un patio sobran dos altavoces buenos. Menos peso y menos líos con el volumen.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Ver DJs en Granada" href="/contratar-dj/granada" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#1E3A8A', indice: [{ id: 'cuesta', label: 'Trabajar en cuesta' }], contenido: <>
+          <H2 id="cuesta">Trabajar en cuesta</H2>
+          <P>Ve antes con el móvil y haz el camino a pie, grabando. Cuenta los escalones y mira el suelo: en el empedrado las ruedas pequeñas se clavan. Un carro de ruedas grandes con aire lo cambia todo.</P>
+          <P>Cobra la subida. Escríbelo aparte: «porte a pie, dos personas». Quien se casa lo entiende a la primera si ve la línea; si lo metes dentro, solo ve que eres más caro.</P>
+          <Invitacion color="#1E3A8A" titulo="Que te escriban las parejas de Granada" texto="Tu tarifa, tus sesiones y hasta dónde vas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Granada?', a: respuestaPrecioBoda('granada') },
+        { q: '¿Puede entrar la furgoneta en el Albaicín?', a: 'El Albaicín bajo tiene el paso restringido y cámaras que leen matrículas. Pregunta al carmen si tramita la autorización y con cuántos días. Si no, hay que subir a pie.' },
+        { q: '¿Hasta qué hora se puede poner música en un carmen?', a: 'Lo decide la licencia de cada sitio y suele ser pronto, porque hay vecinos pared con pared. Pide la hora por escrito y pensad dónde sigue la fiesta.' },
+        { q: '¿Hace frío por la noche?', a: 'En septiembre la mínima media es de 12,8 grados, con casi 30 de día. Mantas en una cesta y una estufa cerca de la barra.' },
+        { q: '¿Qué fechas se llenan antes?', a: 'Los sábados de mayo, junio y septiembre. Evita el Corpus, que es la feria de Granada: hoteles llenos y calles cortadas.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/dj-bodas-malaga">cómo se hace en Málaga</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Granada</H2>
+      <PreciosBodaCiudad ciudad="granada" grande>
+        <P>Son tarifas de DJs de Andalucía. <S>Si hay que subir el equipo a pie, cuenta con una persona más y dos o tres horas de trabajo que no se ven.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="carmen">En un carmen</H2>
+      <P>Una casa con huerto y la Alhambra enfrente. Es la foto que quiere todo el mundo y el sitio más difícil de montar de la ciudad.</P>
+      <Lista color={C} filas={[
+        { que: 'El acceso', como: <>El ayuntamiento controla el paso al <A href={ORDENANZA}>Albaicín bajo</A> con cámaras. Pregunta por la autorización con un mes de margen.</> },
+        { que: 'El volumen', como: 'Patios abiertos y vecinos a dos metros. Muchos piden auriculares a partir de cierta hora: una fiesta silenciosa aquí tiene sentido.' },
+        { que: 'El espacio', como: 'Terrazas a distintas alturas. Un altavoz pequeño en cada una suena mejor que dos grandes abajo.' },
+        { que: 'La bajada', como: 'A las tres de la mañana, con tacones y empedrado. Que haya taxis avisados y zapatos planos en la puerta.' },
+      ]} />
+      <FotoGrande foto={foto('djgra-2', 'Un ciclista sube la Cuesta del Chapiz, entre casas blancas, con la Alhambra al fondo', '50% 70%')} pie="La Cuesta del Chapiz. Por esta sí pasan coches; por muchas de al lado, no." />
+      <H2 id="sitio">Otros sitios</H2>
+      <Lista color={C} filas={[
+        { que: 'La Vega', como: 'Cortijos en llano, con aparcamiento. Todo lo que el Albaicín no tiene. Mosquitos en junio.' },
+        { que: 'Un hotel del centro', como: 'Montacargas y sala cerrada: se puede bailar hasta tarde. Reserva hueco en la calle para descargar.' },
+        { que: 'La costa', como: 'Almuñécar y Salobreña están a una hora. Otro clima: allí de noche no hace falta chaqueta.' },
+        { que: 'Sierra Nevada', como: 'Preciosa y complicada. Mira el tiempo tres días antes y ten a mano una sala.' },
+      ]} />
+      <H2 id="noche">Calor de día, frío de noche</H2>
+      <P>En el aeropuerto de Granada la máxima media de julio es de 34,8 grados y la mínima de 15,7, según <A href={CLIMA}>AEMET</A>. Casi veinte grados de diferencia entre la ceremonia y el baile.</P>
+      <P>El equipo también lo nota: con el fresco de la madrugada se moja todo lo que está fuera. Una funda sobre la mesa cuando no se usa y los cables, lejos de la hierba.</P>
+    </GuiaRevista>
   );
 }

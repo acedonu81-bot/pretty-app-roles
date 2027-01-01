@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { ANIMACION_CALLE, CIRCO, ZANCOS } from './animacionCalle';
 import { CACHES_HUMOR, CASOS_HUMOR, HUMOR } from './cachesHumor';
 import { BAILE } from './clasesDeBaile';
 import { AZAFATA_ACTO, CASOS_FOTO, FOTO, FOTO_NOCHE } from './contratosGuias';
 import { DIECIOCHO, MARGEN, TEMAS_ARROZ } from './temasArroz';
+import { ORDEN_CANTO, silabas, VERSOS } from './coplaJota';
+import { COMPRAS, SESION } from './estilistas';
 import { CONTRATOS_FOTOMATON, FOTOMATON } from './fotomaton';
 import { MENU_COMUNION, MENUS_COMUNION, totalComunion } from './menusComunion';
 import { BARRA, cuentaBarra, MENU_BODA, MENUS_BODA, textoMenuBoda } from './menusBoda';
@@ -85,5 +88,25 @@ describe('dieciocho minutos de arroz', () => {
     let clavadas = 0;
     for (let m = 1; m < 1 << TEMAS_ARROZ.length; m++) if (TEMAS_ARROZ.reduce((s, t, i) => s + (m >> i & 1 ? t.s : 0), -DIECIOCHO) ** 2 <= MARGEN ** 2) clavadas++;
     expect(clavadas).toBeGreaterThan(10);
+  });
+});
+
+describe('copla de jota', () => {
+  const junto = (t: string) => t.toLowerCase().replace(/[^a-záéíóúñü]/g, '');
+  it('los cortes reproducen el verso y cada hueco tiene dos versos de ocho', () => {
+    VERSOS.forEach(h => { h.forEach(v => expect(junto(v.cortes)).toBe(junto(v.texto))); expect(h.filter(v => silabas(v) === 8)).toHaveLength(2); });
+  });
+  it('se empieza con algo que arreglar y hay dos rimas que funcionan', () => {
+    VERSOS.forEach(h => expect(silabas(h[0])).not.toBe(8));
+    expect(VERSOS[1].filter(v => silabas(v) === 8).map(v => v.rima).sort()).toEqual(VERSOS[3].filter(v => silabas(v) === 8).map(v => v.rima).sort());
+    expect(ORDEN_CANTO).toHaveLength(7);
+  });
+});
+
+describe('zancos, circo y estilismo', () => {
+  it('las horquillas salen de los contratos y las tarifas', () => {
+    [ZANCOS, CIRCO].forEach(l => expect(l.map(x => x.precio)).toEqual([...l.map(x => x.precio)].sort((a, b) => a - b)));
+    expect(ANIMACION_CALLE).toEqual({ zancos: '605-2.178 €', circo: '871-3.300 €' });
+    expect([COMPRAS, SESION]).toEqual(['158-180 €', '653-666 €']);
   });
 });

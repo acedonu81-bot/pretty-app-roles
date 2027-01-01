@@ -1,129 +1,82 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Scissors, Shirt } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import CambiaLaCorbata from '@/components/blog-guia/CambiaLaCorbata';
+import PreciosDj from '@/components/PreciosDj';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
+import { ASESORIA, COMPRAS, SESION } from '@/data/estilistas';
 
-const article = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Cuánto cobra un estilista o profesional de vestuario en España (2027)',
-  description: 'Precios reales de estilistas para bodas, producciones audiovisuales y personal shopper de eventos en España.',
-  datePublished: '2026-07-16',
-  dateModified: '2026-07-16',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
-  image: 'https://xpeak.es/og-image.jpg',
-  url: 'https://xpeak.es/blog/cuanto-cobra-un-estilista-de-eventos',
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Cuánto cuesta un estilista integral para una boda?', acceptedAnswer: { '@type': 'Answer', text: 'Un estilista integral que asesora a novia, novio y séquito suele cobrar entre 300€ y 1.500€ según el alcance del servicio (número de personas, si incluye compra de ropa o solo asesoramiento).' } },
-    { '@type': 'Question', name: '¿Cuánto cobra un coordinador de vestuario en un rodaje?', acceptedAnswer: { '@type': 'Answer', text: 'La tarifa por jornada de un coordinador de vestuario en producciones audiovisuales varía según el tipo de proyecto (videoclip, anuncio, cortometraje) y suele calcularse por día de rodaje, no por hora.' } },
-    { '@type': 'Question', name: '¿Qué es un personal shopper de eventos y cuánto cuesta?', acceptedAnswer: { '@type': 'Answer', text: 'Un personal shopper ayuda a elegir el outfit adecuado para un evento concreto (gala, boda, presentación). La tarifa habitual es de 80€ a 200€ por sesión de 2-3 horas.' } },
-    { '@type': 'Question', name: '¿El estilista se desplaza al domicilio el día del evento?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del servicio contratado. Muchos estilistas ofrecen ajustes de última hora a domicilio el mismo día del evento como servicio adicional; conviene confirmarlo al contratar.' } },
-  ],
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Cuánto cobra un estilista de eventos', item: 'https://xpeak.es/blog/cuanto-cobra-un-estilista-de-eventos' },
-  ],
-};
-
-const PRECIOS = [
-  { concepto: 'Estilista integral boda (novia + novio + séquito)', precio: '300€-1.500€' },
-  { concepto: 'Asesoramiento de imagen individual', precio: '80€-200€ / sesión' },
-  { concepto: 'Coordinación de vestuario en rodaje', precio: 'Por jornada, según producción' },
-  { concepto: 'Personal shopper para evento puntual', precio: '80€-200€' },
-];
+const path = '/blog/cuanto-cobra-un-estilista-de-eventos';
+const C = '#134E4A';
 
 export default function BlogCuantoCobraEstilistaEventos() {
   return (
-    <>
-      <Helmet>
-        <title>Cuánto cobra un estilista de eventos (2027) | XPEAK</title>
-        <meta name="description" content="Precios reales de estilistas para bodas, producciones audiovisuales y personal shopper de eventos en España." />
-        <link rel="canonical" href="https://xpeak.es/blog/cuanto-cobra-un-estilista-de-eventos" />
-        <meta property="og:title" content="Cuánto cobra un estilista de eventos | XPEAK Blog" />
-        <meta property="og:description" content="Precios reales de estilistas y profesionales de vestuario para eventos." />
-        <meta property="og:url" content="https://xpeak.es/blog/cuanto-cobra-un-estilista-de-eventos" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('estilista-2', 'Una mano elige entre prendas colgadas')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#BE185D' }}>Vestuario · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cuánto cobra un estilista de eventos</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
-              Estilismo de boda, coordinación de vestuario en rodajes o personal shopper para un evento puntual: así varían los precios según el servicio.
-            </p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>16 julio 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios orientativos</h2>
-              <div className="space-y-2">
-                {PRECIOS.map((row, i) => (
-                  <div key={row.concepto} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-medium">{row.concepto}</p>
-                    <span className="text-xs font-black ml-4 shrink-0" style={{ color: '#BE185D' }}>{row.precio}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <FotoGrande foto={foto('estilista-1', 'Trajes de fiesta colgados')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map((f) => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <p className="text-sm font-black mb-2">{f.name}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(190,24,93,0.04)', border: '1px solid rgba(190,24,93,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas estilista para tu evento?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>
-                Compara perfiles verificados y tarifas públicas.
-              </p>
-              <a href="/directorio/vestuario" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#BE185D,#B8941E)', color: '#000' }}>
-                Ver directorio de estilistas →
-              </a>
-            </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <BlogRelatedPosts currentSlug='/blog/cuanto-cobra-un-estilista-de-eventos' tag='Vestuario' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Cuánto cobra un estilista de eventos en 2027" h1="Cuánto cobra un estilista de eventos"
+      metaDesc="Lo que cuesta un estilista en 2027: ir de compras contigo, una asesoría completa, vestir una sesión de fotos y qué subir o bajar del presupuesto."
+      entradilla="Un estilista te ahorra tres tardes de probador. Mira lo que hace un solo cambio y luego vamos a los precios."
+      publicada="2026-07-16" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="Vestuario"
+      migas={[{ nombre: 'Vestuario', href: '/directorio/vestuario' }, { nombre: 'Cuánto cobra un estilista' }]}
+      foto={foto('estil-1', 'Una estilista le prueba unas gafas de sol a una mujer junto a un perchero lleno de ropa de colores', '60% 40%')} color={C}
+      pieza={<CambiaLaCorbata articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Cambia la corbata' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'incluye', label: 'Qué incluye' }, { id: 'sube', label: 'Qué sube el precio' }, { id: 'sola', label: 'Si lo haces sin ayuda' }]}
+      pregunta="¿Buscas estilista o lo eres?"
+      caminos={[
+        { id: 'busco', titulo: 'Busco estilista', Icon: Shirt, color: C, indice: [{ id: 'pedir', label: 'Qué contarle' }], contenido: <>
+          <H2 id="pedir">Qué contarle el primer día</H2>
+          <Lista color={C} filas={[
+            { que: 'El presupuesto de la ropa', como: 'Aparte de lo que cobra. Si tienes 200 euros para todo, dilo: se trabaja de otra forma, pero se trabaja.' },
+            { que: 'Lo que dice la invitación', como: 'Hora, sitio y si pone algo de etiqueta. Mándale una foto.' },
+            { que: 'Lo que no te pones nunca', como: 'Tacones, manga corta, un color. Te ahorras media tarde.' },
+            { que: 'Tres prendas que te encantan', como: 'De tu armario. Ahí ve tu talla, tu corte y cómo te gusta verte.' },
+          ]} />
+          <Invitacion color={C} titulo="Cuenta qué necesitas vestir" texto="El día, el sitio y para cuántas personas." boton="Ver vestuario y estilismo" href="/directorio/vestuario" />
+        </> },
+        { id: 'soy', titulo: 'Soy estilista', Icon: Scissors, color: '#9D174D', indice: [{ id: 'tarifa', label: 'Poner tu tarifa' }], contenido: <>
+          <H2 id="tarifa">Poner tu tarifa</H2>
+          <P>Cuenta todas las horas: la llamada, mirar tiendas antes, el día de compras y las devoluciones. Cuatro horas con la clienta suelen ser ocho de trabajo.</P>
+          <P>Cobra por servicio cerrado, no por hora. «Dos horas de tiendas» asusta menos que una tarifa por hora sin final. Y deja claro quién devuelve lo que no se queda.</P>
+          <Invitacion color="#9D174D" titulo="Enseña cómo vistes a la gente" texto="Tus trabajos, lo que ofreces y tu zona." boton="Crear mi perfil de estilista" href="/auth?mode=register&role=vestuario" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cobra un estilista por ir de compras?', a: `Entre ${COMPRAS} por una tarde o un par de horas, según lo que publican en su web tres asesoras de Madrid y Barcelona. La ropa se paga aparte.` },
+        { q: '¿Cuánto cuesta vestir una sesión de fotos?', a: `Dos entidades públicas de Cataluña pagaron ${SESION} por el estilismo de una sesión en 2025, con IVA. Si hay varios looks o varias personas, sube.` },
+        { q: '¿Qué diferencia hay entre estilista y personal shopper?', a: 'El personal shopper compra contigo o por ti. El estilista piensa el conjunto entero: ropa, zapatos, pelo y complementos, y a veces está el día del evento para que todo siga en su sitio.' },
+        { q: '¿Con cuánta antelación se contrata?', a: 'Para una boda, dos o tres meses, por si hay que arreglar algo. Para una sesión o una gala, dos semanas bastan si la talla es estándar.' },
+        { q: '¿Se puede hacer por videollamada?', a: `Sí, y sale más barato: una asesoría en línea ronda los ${ASESORIA.online} €. Va bien para decidir colores y montar una lista de compra. Para arreglos, mejor en persona.` },
+      ]}
+      sigue={<>Sigue con <A href="/blog/estilista-de-boda-que-incluye">qué incluye una estilista de boda</A> o con <A href="/blog/como-trabajar-de-estilista-en-bodas-y-eventos">cómo trabajar de estilista</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un estilista</H2>
+      <PreciosDj grande fuentes={['estilista']} filas={[
+        { que: 'Ir de compras contigo, unas dos horas', precio: COMPRAS },
+        { que: 'Asesoría completa, en su estudio', precio: `${ASESORIA.estudio} €` },
+        { que: 'Asesoría completa, en tu casa', precio: `${ASESORIA.domicilio} €` },
+        { que: 'Revisar tu armario, 3 horas', precio: `${ASESORIA.armario} €` },
+        { que: 'Asesoría por internet', precio: `${ASESORIA.online} €` },
+        { que: 'Vestir una sesión de fotos', precio: SESION },
+      ]}>
+        <P>La ropa nunca va incluida. <S>Pregunta también cuántas vueltas a la tienda entran en el precio: la segunda suele cobrarse.</S></P>
+      </PreciosDj>
+      <H2 id="incluye">Qué incluye</H2>
+      <Lista color={C} filas={[
+        { que: 'Una charla antes', como: 'Media hora para saber dónde vas, qué te gusta y cuánto quieres gastar.' },
+        { que: 'Una primera selección', como: 'Llega al probador con las tiendas pensadas. Tú te pruebas, no buscas.' },
+        { que: 'Los complementos', como: 'Zapatos, bolso, corbata, medias. Lo que siempre se deja para el último día.' },
+        { que: 'Los arreglos', como: 'Te dice qué hay que meter o subir. La modista se paga aparte.' },
+        { que: 'El día del evento', como: 'Solo si lo contratas. Plancha, alfileres y alguien que vea si se te ha torcido el cuello.' },
+      ]} />
+      <FotoGrande foto={foto('estil-2', 'Un sastre ajusta el chaleco de un cliente en su taller, junto a un maniquí con traje', '50% 45%')} pie="Un arreglo de veinte euros cambia más que una chaqueta de doscientos." />
+      <H2 id="sube">Qué sube el precio</H2>
+      <Lista color={C} filas={[
+        { que: 'Más gente', como: 'Vestir a una familia entera para una boda no es multiplicar: hay que hacer que combinen entre ellos.' },
+        { que: 'El fin de semana', como: 'Algunos cobran un suplemento los sábados. Entre semana, además, las tiendas están vacías.' },
+        { que: 'Las prisas', como: 'Con menos de dos semanas no da tiempo a pedir tallas ni a arreglar. Se compra lo que hay.' },
+        { que: 'Traer ropa prestada', como: 'Para fotos o vídeo se pide a marcas y tiendas. Recoger y devolver también son horas.' },
+      ]} />
+      <H2 id="sola">Si lo haces sin ayuda</H2>
+      <P>Haz tres fotos de cuerpo entero, con la misma luz y a tres metros. Míralas al día siguiente. En el espejo ves detalles; en la foto ves el conjunto, que es lo que van a ver los demás.</P>
+      <P>Y elige primero los zapatos. Con los pies doliendo no hay traje que aguante hasta el baile.</P>
+    </GuiaRevista>
   );
 }

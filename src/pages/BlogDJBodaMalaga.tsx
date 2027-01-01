@@ -1,129 +1,82 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import EntreDosAviones from '@/components/blog-guia/EntreDosAviones';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Málaga: precio y cómo contratar en 2027', description: 'Cuánto cuesta un DJ para una boda en Málaga. Precios reales, zonas de celebración (Costa del Sol, Serranía, Antequera) y cómo contratar el mejor DJ.', datePublished: '2026-06-02', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-malaga' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Málaga?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('malaga') } },
-  { '@type': 'Question', name: '¿Cuándo es temporada alta de bodas en Málaga?', acceptedAnswer: { '@type': 'Answer', text: 'En Málaga la temporada alta es mayo-junio y septiembre-octubre. El clima permite bodas prácticamente todo el año, aunque julio y agosto son muy calurosos en el interior. La Costa del Sol tiene demanda también en invierno por bodas de extranjeros residentes. Los sábados de septiembre y octubre se reservan con 12-14 meses de antelación.' } },
-  { '@type': 'Question', name: '¿Qué diferencia hay entre contratar un DJ en Marbella vs Málaga capital?', acceptedAnswer: { '@type': 'Answer', text: 'Marbella y la Costa del Sol tienen un mercado de bodas de lujo con clientes internacionales y presupuestos muy altos. Si tu boda es en Marbella, busca DJs con experiencia en bodas internacionales y con capacidad para adaptar el repertorio a distintas culturas.' } },
-  { '@type': 'Question', name: '¿El DJ habla inglés para bodas internacionales en la Costa del Sol?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, muchos DJs de la Costa del Sol tienen experiencia con bodas de clientes extranjeros (ingleses, escandinavos, alemanes) y pueden hacer el MC en inglés o bilingüe. Es un diferencial importante en esa zona: especifica en tu búsqueda que necesitas DJ con inglés si es tu caso.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Málaga', item: 'https://xpeak.es/blog/dj-bodas-malaga' }] };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=6155A&k=and';
+const AENA = 'https://www.aena.es/es/prensa/el-aeropuerto-de-malaga-costa-del-sol-cierra-agosto-con-mas-de-3-millones---de-pasajeros-tras-crecer-un-66.html';
 
-const ZONAS = [
-  { zona: 'Costa del Sol Occidental', fincas: 'Marbella, Estepona, Benahavís', nota: 'Bodas de lujo e internacionales' },
-  { zona: 'Costa del Sol Oriental', fincas: 'Nerja, Torrox, Frigiliana', nota: 'Más auténtico, vistas al mar' },
-  { zona: 'Serranía de Ronda', fincas: 'Ronda, Gaucín, Benaoján', nota: 'Fincas con paisaje espectacular' },
-  { zona: 'Antequera / interior', fincas: 'Antequera, Archidona, Loja', nota: 'Cortijos amplios' },
-];
-
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Málaga', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Málaga. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Málaga' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-malaga' };
+const path = '/blog/dj-bodas-malaga';
+const C = '#7C2D12';
 
 export default function BlogDJBodaMalaga() {
   return (
-    <>
-      <Helmet>
-        <title>DJ para bodas en Málaga: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una boda en Málaga. Precios reales, Costa del Sol, Serranía de Ronda y cómo contratar el mejor DJ en la provincia." />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-bodas-malaga" />
-        <meta property="og:title" content="DJ para bodas en Málaga: precio 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precios reales de DJs de boda en Málaga. Costa del Sol, Ronda y cómo elegir el perfil correcto." />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-bodas-malaga" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('malaga')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Málaga · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Málaga: precio y cómo contratar en 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Málaga tiene dos mercados de bodas muy distintos: la Costa del Sol internacional y de lujo, y el interior con cortijos y fincas tradicionales más accesibles. Te explicamos los precios y cómo elegir el DJ correcto para cada tipo de boda.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cuesta un DJ para una boda en Málaga?"
-              answer={respuestaPrecioBoda('malaga')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Málaga (2027)</h2>
-              <PreciosBodaCiudad ciudad="malaga" />
-            </section>
-            <FotoGrande foto={foto('dj-1', 'Las manos de un DJ sobre la mesa de mezclas')} />
-            <section>
-              <h2 className="text-lg font-black mb-4">Zonas de boda en Málaga</h2>
-              <div className="space-y-3">
-                {ZONAS.map((z, i) => (
-                  <div key={z.zona} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <div className="flex items-start justify-between mb-1">
-                      <p className="text-xs font-bold">{z.zona}</p>
-                      <span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00' }}>{z.nota}</span>
-                    </div>
-                    <p className="text-xs" style={{ color: '#3d3d4e' }}>{z.fincas}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/dj-bodas-sevilla', cat: 'SEO Local', title: 'DJ para bodas en Sevilla: precio 2027' },
-                  { href: '/blog/dj-bodas-madrid', cat: 'SEO Local', title: 'DJ para bodas en Madrid: precio 2027' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Málaga?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs especializados en bodas en Málaga, Costa del Sol y Andalucía. Perfiles verificados con experiencia en bodas nacionales e internacionales.</p>
-              <a href="/contratar-dj/malaga" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en Málaga →</a>
-            </div>
-          </div>
-
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-malaga' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Málaga: precio 2027 y qué hacer con los aviones" h1="DJ para bodas en Málaga: cuánto cuesta y cómo se salva la ceremonia"
+      metaDesc="Cuánto cuesta un DJ para una boda en Málaga en 2027, cómo hacer la ceremonia en una finca cerca del aeropuerto y qué cambia entre costa, sierra y ciudad."
+      entradilla="Muchas fincas de Málaga están a un paso del aeropuerto. Prueba a decir «sí, quiero» entre avión y avión."
+      publicada="2026-06-02" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Málaga' }]}
+      foto={fotoCiudad('malaga')!} color={C}
+      pieza={<EntreDosAviones articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Entre dos aviones' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'ruido', label: 'Cerca del aeropuerto' }, { id: 'sitio', label: 'Costa, sierra o ciudad' }, { id: 'fuera', label: 'Invitados de fuera' }, { id: 'calor', label: 'El calor y el terral' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Si ha pinchado en esa finca', como: 'Si dice que sí, que te cuente a qué hora cortan la música y dónde se enchufa. Ahí se nota.' },
+            { que: 'Cuántos micros lleva', como: 'Uno para quien oficia, otro para quien lee y uno de repuesto. Con pinza si hay brisa.' },
+            { que: 'Si presenta en inglés', como: 'Si la mitad de los invitados viene de fuera, no basta con poner música. Pídele un vídeo hablando.' },
+            { que: 'Qué hace cuando pasa un avión', como: 'La respuesta buena es «me callo y espero». Subir el volumen no arregla nada.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Ver DJs en Málaga" href="/contratar-dj/malaga" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#1D4ED8', indice: [{ id: 'hueco', label: 'Trabajar con ruido' }], contenido: <>
+          <H2 id="hueco">Trabajar con ruido</H2>
+          <P>Ve el día antes a la hora de la ceremonia y cuenta cuánto tarda en pasar el siguiente. Con eso ya sabes si cabe una lectura entera o hay que partirla.</P>
+          <P>Habla con quien oficia. Un gesto con la mano significa «para» y otro «sigue». Parece una tontería hasta que lo necesitas.</P>
+          <Invitacion color="#1D4ED8" titulo="Que te escriban las parejas de Málaga" texto="Tu tarifa, tus sesiones y los idiomas que hablas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Málaga?', a: respuestaPrecioBoda('malaga') },
+        { q: '¿Se puede hacer la ceremonia al lado del aeropuerto?', a: 'Sí. Ve antes a la finca el mismo día de la semana y a la misma hora y escucha. Si los aviones pasan cada pocos minutos, haced la ceremonia corta y con pausas.' },
+        { q: '¿Hace falta un DJ que hable inglés?', a: 'Si vienen más de diez o quince invitados que no entienden español, sí. Los avisos importantes se dan en los dos idiomas: la cena, el primer baile y los autobuses.' },
+        { q: '¿A qué hora conviene casarse en verano?', a: 'En julio y agosto, a partir de las ocho de la tarde. La máxima media pasa de 30 grados y el sol de las seis todavía castiga.' },
+        { q: '¿Qué meses se llenan antes?', a: 'Mayo, junio, septiembre y octubre. En la costa se casa gente también en invierno, y ahí hay más donde elegir.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/dj-bodas-granada">cómo se hace en Granada</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Málaga</H2>
+      <PreciosBodaCiudad ciudad="malaga" grande>
+        <P>Son tarifas de DJs de Andalucía. <S>Pregunta si el viaje va incluido: de la capital a Ronda o a Nerja hay una hora.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="ruido">Cerca del aeropuerto</H2>
+      <P>En agosto de 2026 el aeropuerto de Málaga movió 20.312 vuelos, según <A href={AENA}>Aena</A>. Salen unos 655 al día: si se repartieran por igual, uno cada dos minutos y pico. De día van más seguidos.</P>
+      <Lista color={C} filas={[
+        { que: 'Id a escuchar', como: 'Un sábado a la hora de la ceremonia. Diez minutos callados en el jardín dicen más que el folleto.' },
+        { que: 'Pregunta por dónde salen', como: 'Según el viento, despegan hacia un lado u otro. Un día no oyes nada y al siguiente pasan por encima.' },
+        { que: 'Textos cortos', como: 'Dos lecturas de un minuto aguantan mejor que una de tres. Y deja un respiro entre frases.' },
+        { que: 'La música, debajo', como: 'Una pieza suave mientras pasa el avión tapa el silencio raro. Se baja cuando se ha ido.' },
+      ]} />
+      <FotoGrande foto={foto('djmal-2', 'Invitados sentados a los dos lados de un pasillo de hierba, delante de un arco con telas', '50% 60%')} pie="Al aire libre, el altavoz va a media altura y a los lados. Nunca detrás de quien habla." />
+      <H2 id="sitio">Costa, sierra o ciudad</H2>
+      <Lista color={C} filas={[
+        { que: 'Marbella y Estepona', como: 'Hoteles y villas con horario y limitador. Pide el papel donde ponga hasta qué hora se puede bailar fuera.' },
+        { que: 'Nerja y Frigiliana', como: 'Calles con escalones y poca sombra para aparcar. Cuenta con media hora más de montaje.' },
+        { que: 'Ronda y su sierra', como: 'Por la noche refresca aunque sea agosto. Mantas para la gente y cuidado con la humedad en los cables.' },
+        { que: 'Málaga capital', como: 'Salones y terrazas. Hay que reservar sitio para descargar y suele haber sonido propio: que el DJ lo pruebe antes.' },
+      ]} />
+      <H2 id="fuera">Invitados de fuera</H2>
+      <P>Si hay gente de tres países, no intentes que cada uno tenga su hora. Mezcla desde el principio: una que conozcan los de allí, una que conozcan los de aquí. A la tercera ya están juntos.</P>
+      <P>Pasa al DJ tres canciones por país. Las elige la familia, no internet. Una canción de verbena irlandesa a las dos de la mañana vale por toda la boda.</P>
+      <H2 id="calor">El calor y el terral</H2>
+      <P>La máxima media en el aeropuerto es de 30,5 grados en julio y 30,8 en agosto, según <A href={CLIMA}>AEMET</A>. En mayo y octubre ronda los 24. En julio apenas llueve; en octubre, algo más de 4 días.</P>
+      <P>Lo que no sale en la media es el terral: viento seco de tierra que sube la temperatura de golpe. Si lo anuncian para ese día, retrasad la ceremonia una hora y poned agua en cada silla.</P>
+    </GuiaRevista>
   );
 }

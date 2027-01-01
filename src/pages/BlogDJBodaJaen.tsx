@@ -1,69 +1,80 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import VareaAlRitmo from '@/components/blog-guia/VareaAlRitmo';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
-const slug = 'dj-bodas-jaen'; const ciudad = 'Jaén';
-const ZONAS = [{ zona: 'Jaén capital', fincas: 'Cortijos y haciendas en el entorno', nota: 'Olivares y sierra cerca' },{ zona: 'Úbeda / Baeza', fincas: 'Palacios renacentistas, paradores UNESCO', nota: 'Patrimonio único' },{ zona: 'Sierra Mágina', fincas: 'Cortijos entre olivos milenarios', nota: 'Auténtico y rural' },{ zona: 'Cazorla / Sierra', fincas: 'Fincas en el Parque Natural', nota: 'Naturaleza impresionante' }];
-const faq = [{ q: `¿Cuánto cuesta un DJ para una boda en ${ciudad}?`, a: respuestaPrecioBoda('jaen') },{ q: `¿Úbeda y Baeza son buenos destinos para bodas?`, a: `Absolutamente. El conjunto renacentista de Úbeda y Baeza (Patrimonio UNESCO) tiene paradores, palacios privados y casas señoriales. Hay un mercado de bodas de calidad con parejas que buscan historia y elegancia.` },{ q: `¿Las haciendas olivareras tienen servicio de catering propio?`, a: `Algunas sí. Las haciendas olivareras más desarrolladas ofrecen paquetes completos con aceite propio y gastronomía provincial. El DJ entra como proveedor externo: confirma si tienen lista de proveedores.` }];
-const faqPageSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: `DJs para bodas en Jaén`, description: `Encuentra y contrata DJs verificados para bodas y eventos en Jaén. Contrato digital opcional.`, serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Jaén' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: `https://xpeak.es/blog/dj-bodas-jaen` };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=5270B&k=and';
+
+const path = '/blog/dj-bodas-jaen';
+const C = '#3F5212';
+
 export default function BlogDJBodaJaen() {
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: "DJ para bodas en Jaén: precio 2027",
-    description: respuestaPrecioBoda('jaen'),
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-06-07',
-    dateModified: '2026-12-27',
-    url: "https://xpeak.es/blog/dj-bodas-jaen",
-    mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/dj-bodas-jaen" },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: "DJ para bodas en Jaén: precio 2027", item: "https://xpeak.es/blog/dj-bodas-jaen" },
-    ],
-  };
-
-  return (<><Helmet><title>DJ para bodas en Jaén: precio 2027 | XPEAK</title><meta name="description" content={`Cuánto cuesta un DJ para una boda en ${ciudad}. Precios 2027, haciendas olivareras, Úbeda y cómo contratar el mejor DJ.`} /><link rel="canonical" href={`https://xpeak.es/blog/${slug}`} /><meta property="og:title" content={`DJ bodas ${ciudad} 2027 | XPEAK`} /><meta property="og:url" content={`https://xpeak.es/blog/${slug}`} /><meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" /><meta name="twitter:card" content="summary_large_image" /><script type="application/ld+json">{JSON.stringify(serviceSchema)}</script><script type="application/ld+json">{JSON.stringify(articleSchema)}</script><script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script><script type="application/ld+json">{JSON.stringify(faqPageSchema)}</script></Helmet>
-  <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-    <PortadaRevista foto={fotoCiudad('jaen')!}>
-        <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · {ciudad} · XPEAK Blog</p>
-        <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en {ciudad}: precio y cómo contratar en 2027</h1>
-        <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>{ciudad} combina haciendas entre olivos milenarios con los palacios renacentistas de Úbeda y Baeza. Una de las opciones más auténticas de Andalucía para bodas. Guía 2027.</p>
-        <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-    </PortadaRevista>
-    <CuerpoRevista>
-        <BlogAnswerBox question={`¿Cuánto cuesta un DJ para una boda en ${ciudad}?`} answer={respuestaPrecioBoda('jaen')} />
-      <div className="space-y-10">
-        <section><h2 className="text-lg font-black mb-4">Precios DJ boda en {ciudad} (2027)</h2><PreciosBodaCiudad ciudad="jaen" /></section>
-        <FotoGrande foto={foto('boda-2', 'Dos novios bromean el día de su boda')} />
-        <section><h2 className="text-lg font-black mb-4">Zonas de boda en {ciudad}</h2><div className="space-y-3">{ZONAS.map((z,i)=>(<div key={z.zona} className="p-4 rounded-xl" style={{background:i%2===0?'rgba(0,0,0,0.025)':'rgba(0,0,0,0.015)',border:'1px solid rgba(0,0,0,0.04)'}}><div className="flex items-start justify-between mb-1"><p className="text-xs font-bold">{z.zona}</p><span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{background:'rgba(212,175,55,0.1)',color: '#8B6A00'}}>{z.nota}</span></div><p className="text-xs" style={{color:'#3d3d4e'}}>{z.fincas}</p></div>))}</div></section>
-        <section><h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2><div className="space-y-4">{faq.map(f=>(<div key={f.q} className="p-5 rounded-xl" style={{background:'rgba(0,0,0,0.03)',border:'1px solid rgba(0,0,0,0.06)'}}><h3 className="text-sm font-bold mb-2">{f.q}</h3><p className="text-sm leading-relaxed" style={{color:'#222'}}>{f.a}</p></div>))}</div></section>
-        <div className="p-6 rounded-2xl text-center" style={{background:'rgba(212,175,55,0.04)',border:'1px solid rgba(212,175,55,0.12)'}}><p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en {ciudad}?</p><p className="text-xs mb-4" style={{color:'#3d3d4e'}}>Di la fecha y el lugar de la boda, y te contestan los DJs que pueden ir. Contrato digital opcional.</p><a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black" style={{background:'linear-gradient(90deg,#D4AF37,#B8941E)',color:'#000'}}>Ver DJs →</a></div>
-      </div>
-
-    </CuerpoRevista>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <BlogAuthor />
-    <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-jaen' tag='DJ' />
-    </div>
-        <FooterPublic />
-  </div></>);
+  return (
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Jaén: precio 2027 y cómo llevar la pista" h1="DJ para bodas en Jaén: cuánto cuesta y cómo se lleva una pista"
+      metaDesc="Cuánto cuesta un DJ para una boda en Jaén en 2027, por qué no se puede ir a tope seis horas y qué cambia entre un cortijo, Úbeda, Baeza o la capital."
+      entradilla="Varear y pinchar se parecen: si aprietas todo el rato, te quedas sin brazos. Coge la vara."
+      publicada="2026-06-07" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Jaén' }]}
+      foto={fotoCiudad('jaen')!} color={C}
+      pieza={<VareaAlRitmo articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Varea al ritmo' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'pista', label: 'Cómo se lleva la pista' }, { id: 'cortijo', label: 'Una boda en un cortijo' }, { id: 'calor', label: 'El calor' }, { id: 'fechas', label: 'Bodas y aceituna' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Cómo reparte la noche', como: 'Que te cuente por qué estilo empieza y cuándo aprieta. Si dice «según vea», que te ponga un ejemplo.' },
+            { que: 'Si trae generador', como: 'En un cortijo la luz llega justa. Cocina, cámara y altavoces a la vez pueden con ella.' },
+            { que: 'Cuánto cable lleva', como: 'Del cuadro de luz a la pista puede haber cincuenta metros.' },
+            { que: 'Si el viaje va aparte', como: 'De la capital a Cazorla o a Segura hay un buen rato de curvas, y a la vuelta son las seis.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Pedir precio a DJs" href="/pedir" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#9A3412', indice: [{ id: 'tandas', label: 'Pinchar por tandas' }], contenido: <>
+          <H2 id="tandas">Pinchar por tandas</H2>
+          <P>Cuatro o cinco canciones arriba y una para respirar. En esa la gente va a la barra, se sienta un momento y vuelve. Si no se la das, se la toma igual y ya no vuelve.</P>
+          <P>Mira los zapatos. Cuando ves a tres descalzas en un lateral, es hora de bajar.</P>
+          <Invitacion color="#9A3412" titulo="Que te escriban las parejas de Jaén" texto="Tu tarifa, tus sesiones y hasta dónde vas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Jaén?', a: respuestaPrecioBoda('jaen') },
+        { q: '¿Cuántas horas de DJ se contratan?', a: 'Seis de fiesta es lo normal. Si pone también la ceremonia y el cóctel, serán nueve o diez.' },
+        { q: '¿Hace falta generador en un cortijo?', a: 'Depende de la luz contratada. Pídele al dueño los kilovatios y al DJ lo que consume, y que hablen entre ellos. Si va justo, un generador pequeño solo para la música.' },
+        { q: '¿A qué hora conviene casarse en verano?', a: 'A las ocho y media de la tarde. En julio la máxima media es de 33,7 grados y por la noche no baja de 21, así que se cena fuera sin chaqueta.' },
+        { q: '¿Qué meses son mejores?', a: 'Mayo, junio, septiembre y principios de octubre. Desde noviembre, la aceituna ocupa a media provincia y los fines de semana también se trabaja.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/dj-bodas-granada">cómo se hace en Granada</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Jaén</H2>
+      <PreciosBodaCiudad ciudad="jaen" grande>
+        <P>Son tarifas de DJs de Andalucía. <S>Muchos vendrán de Granada o de Córdoba: pregunta por el viaje antes de comparar.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="pista">Cómo se lleva la pista</H2>
+      <Lista color={C} filas={[
+        { que: 'La primera media hora', como: 'Canciones que sabe todo el mundo. Aquí no se luce nadie, se llena la pista.' },
+        { que: 'De una a tres', como: 'El tramo fuerte. Tandas de cuatro o cinco y un respiro. Reguetón, verbena y algo de house.' },
+        { que: 'El bajón de las tres', como: 'Se van los mayores. Sale comida, baja el volumen diez minutos y se vuelve a empezar.' },
+        { que: 'La última hora', como: 'Quedan treinta y lo quieren todo. Ahora sí se puede apretar sin parar.' },
+      ]} />
+      <H2 id="cortijo">Una boda en un cortijo</H2>
+      <Lista color={C} filas={[
+        { que: 'El camino', como: 'De tierra y sin luz. Manda la ubicación exacta y una foto de la entrada, al DJ y al autobús.' },
+        { que: 'El suelo', como: 'Patio empedrado o albero. Una pista de madera de seis por seis cambia la noche y salva tacones.' },
+        { que: 'Los vecinos', como: 'Aunque estén lejos, en el campo el bombo viaja. Los graves, mirando hacia la casa y no hacia el valle.' },
+        { que: 'El polvo', como: 'El equipo se tapa hasta que empieza. Un plástico encima durante el cóctel es lo normal.' },
+      ]} />
+      <FotoGrande foto={foto('djjae-2', 'Cerros cubiertos de olivos en hileras hasta el horizonte, en la provincia de Jaén', '50% 70%')} pie="Olivos hasta donde llega la vista. El bombo también llega hasta ahí." />
+      <H2 id="calor">El calor</H2>
+      <P>La máxima media en Jaén es de 33,7 grados en julio y 32,9 en agosto, según <A href={CLIMA}>AEMET</A>. En mayo se queda en 23 y en septiembre en casi 28. En julio no llueve prácticamente nunca; en mayo y octubre, unos 6 días.</P>
+      <P>Un portátil a pleno sol se apaga solo. Si la prueba de sonido es a las seis de la tarde, el DJ necesita sombra antes que los invitados.</P>
+      <H2 id="fechas">Bodas y aceituna</H2>
+      <P>De noviembre a enero, media provincia está en el campo. Si tu familia recoge, ya lo sabes: o te casas antes, o la mitad llega tarde y con las manos negras.</P>
+      <P>A cambio, es la época con más DJs libres y con salones que bajan el precio. Una boda en Úbeda o en Baeza un sábado de enero, con chimenea, no se parece a ninguna otra.</P>
+    </GuiaRevista>
+  );
 }
