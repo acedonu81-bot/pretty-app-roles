@@ -84,7 +84,7 @@ const TIPS: Record<string, { title: string; tips: [string, string][] }> = {
   dj: {
     title: 'Tu perfil de DJ está listo',
     tips: [
-      ['Añade tu foto', 'Los DJs con foto reciben 3× más contactos'],
+      ['Añade tu foto', 'Sin foto no sales en el directorio'],
       ['Sube tu mix', 'Un link de SoundCloud o Mixcloud en tu ficha'],
       ['Escribe tu bio', 'Cuéntales tu estilo y dónde has actuado'],
     ],
@@ -848,7 +848,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                       <p className="text-xs font-bold" style={{ color: '#222' }}>
                         {uploadingPhoto ? 'Subiendo...' : photoUrl ? 'Foto subida ✓' : 'Toca aquí para añadir tu foto (obligatoria)'}
                       </p>
-                      <p className="text-xs" style={{ color: '#333' }}>Los perfiles con foto reciben 3× más contactos</p>
+                      <p className="text-xs" style={{ color: '#333' }}>Sin foto no sales en el directorio</p>
                     </div>
                   </motion.button>
 
@@ -967,8 +967,12 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                     </div>
                     {tarifaAlta && (
                       <p role="alert" className="text-[0.75rem] mt-1 font-semibold" style={{ color: '#dc2626' }}>
-                        {AVISO_TARIFA} Puedes seguir: si no lo cambias, saldrá «A consultar».
+                        {AVISO_TARIFA} Puedes seguir: si no lo cambias, saldrá {profile.hourly_rate ? `«desde ${profile.hourly_rate} €/h»` : '«A consultar»'}.
                       </p>
+                    )}
+                    {/* La cuenta nace con 40 €/h si se entra con Google: que no se publique sin saberlo (1 ene 2027). */}
+                    {!priceOnRequest && !hourlyRate && !!profile.hourly_rate && !['alquiler', 'food-truck'].includes(selectedRole) && (
+                      <p className="text-xs mt-1" style={{ color: '#333' }}>Si lo dejas vacío, en tu ficha saldrá «desde {profile.hourly_rate} €/h».</p>
                     )}
                     <label className="flex items-center gap-2 mt-2 cursor-pointer">
                       <input type="checkbox" checked={priceOnRequest}

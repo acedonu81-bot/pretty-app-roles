@@ -1027,7 +1027,7 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
               <div className="mb-3">
                 <label className="text-xs text-muted-foreground font-bold uppercase tracking-wider">
                   {profile.role === 'alquiler' ? 'Precio de alquiler por día' : profile.role === 'food-truck' ? 'Precio por evento (desde)' : 'Caché / Tarifa por hora'}
-                  <span className="ml-2 normal-case tracking-normal font-normal" style={{ color: '#333' }}> · solo visible para empresarios
+                  <span className="ml-2 normal-case tracking-normal font-normal" style={{ color: '#333' }}> · se ve en tu ficha
                   </span>
                 </label>
                 <div className="relative mt-1">
@@ -1042,7 +1042,7 @@ const ProfileView = ({ onNavigate }: { onNavigate?: (view: string) => void } = {
                   />
                 </div>
                 <p className="text-xs mt-1.5" style={{ color: '#333' }}>
-                  ¿Tu precio varía según el evento? Actívalo en Ajustes → Privacidad → "Mostrar tarifa en mi ficha".
+                  ¿Tu precio varía según el evento? Apaga «Mostrar tarifa en mi ficha» en Ajustes → Privacidad y saldrá «A consultar».
                 </p>
               </div>
             )}
