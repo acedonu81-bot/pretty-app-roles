@@ -1,5 +1,5 @@
 // Fotos de Wikimedia Commons de las páginas de DJ por región, con autor y licencia.
-export type Foto = { f: string; sitio: string; autor: string; lic: string; pag: string };
+export type Foto = { f: string; sitio: string; autor: string; lic: string; pag: string; pos?: string };
 export type FotosCiudad = { portada: Foto; tira: Foto[]; cierre: Foto };
 
 const CIUDADES: Record<string, FotosCiudad> = {
@@ -136,6 +136,107 @@ const CIUDADES: Record<string, FotosCiudad> = {
       { f: "valencia/valencia-4", sitio: "Playa de la Malvarrosa", autor: "Manuel Martín Vicente", lic: "CC BY 2.0", pag: "Playa_de_la_Malvarrosa_(Valencia)_01.jpg" },
     ],
     cierre: { f: "valencia/valencia-cierre", sitio: "Barcas en la Albufera, Valencia", autor: "Dorieo", lic: "CC BY-SA 4.0", pag: "Atardecer_en_la_Albufera_01.jpg" },
+  },
+  murcia: {
+    portada: { f: "portadas/murcia", sitio: "Catedral de Murcia", autor: "Fernando", lic: "CC BY-SA 4.0", pag: "Murcia_2022_-_West_facade_1.jpg", pos: "50% 40%" },
+    tira: [
+      { f: "murcia/murcia-1", sitio: "El Puente Viejo sobre el Segura", autor: "Gregorico", lic: "CC BY-SA 3.0", pag: "Elpuenteviejo.JPG" },
+      { f: "murcia/murcia-2", sitio: "Plaza de Santo Domingo", autor: "H.Helmlechner", lic: "CC BY-SA 4.0", pag: "Murcia_Santo_Domingo_02_modified.jpg" },
+      { f: "murcia/murcia-3", sitio: "Pasarela Jorge Manrique", autor: "Gregorico", lic: "CC BY-SA 3.0", pag: "Pasarelajorgemanriquedemurcia.JPG" },
+    ],
+    cierre: { f: "murcia/murcia-cierre", sitio: "El Segura y la torre de la catedral, Murcia", autor: "Gregorico", lic: "CC BY-SA 3.0", pag: "Puentenuevodemurcia.JPG" },
+  },
+  alicante: {
+    portada: { f: "portadas/alicante", sitio: "Explanada de España, Alicante", autor: "YaGeek", lic: "CC BY-SA 3.0", pag: "Esplanade_d'Espagne_-_Alicante.jpg", pos: "50% 70%" },
+    tira: [
+      { f: "alicante/alicante-1", sitio: "Una calle en Hogueras", autor: "Zelkova", lic: "CC BY-SA 3.0", pag: "Hoguera_carolinas_altas_2006_alicante.jpg" },
+      { f: "alicante/alicante-2", sitio: "Playa de San Juan", autor: "JPOK", lic: "CC0", pag: "Playa_de_San_Juan,_Alicante.jpg" },
+      { f: "alicante/alicante-3", sitio: "Playa del Postiguet", autor: "Diego Delso", lic: "CC BY-SA 3.0", pag: "Playa_del_Postiguet,_Alicante,_España,_2014-07-04,_DD_47.JPG" },
+    ],
+    cierre: { f: "alicante/alicante-cierre", sitio: "El puerto desde el castillo, Alicante", autor: "Diego Delso", lic: "CC BY-SA 3.0", pag: "Vista_de_Alicante,_España,_2014-07-04,_DD_49.JPG" },
+  },
+  castellon: {
+    portada: { f: "portadas/castellon", sitio: "El Fadrí, Castellón", autor: "Fernando Pascullo", lic: "CC BY-SA 4.0", pag: "Castelló_Cocathedral_2022_-_Fadri_tower.jpg", pos: "50% 22%" },
+    tira: [
+      { f: "castellon/castellon-1", sitio: "Plaza de la Paz", autor: "Castellónenred", lic: "CC BY-SA 3.0", pag: "Plazadelapazcs.JPG" },
+      { f: "castellon/castellon-2", sitio: "Un puente de Castellón", autor: "zejijunto", lic: "CC BY 3.0", pag: "Castellón_de_la_Plana,_Castellón,_Spain_-_panoramio_(51).jpg" },
+      { f: "castellon/castellon-3", sitio: "Playa del Serradal", autor: "JavierMunozF", lic: "CC BY 4.0", pag: "Playa_El_Serradal_Castellon_-_2.jpg" },
+    ],
+    cierre: { f: "castellon/castellon-cierre", sitio: "Parque Ribalta, Castellón", autor: "Castellónenred", lic: "CC BY-SA 4.0", pag: "Parqueribalta.jpg" },
+  },
+  sitges: {
+    portada: { f: "portadas/sitges", sitio: "Iglesia de Sant Bartomeu, Sitges", autor: "Kent Wang", lic: "CC BY 4.0", pag: "Sant_Bartomeu_i_Santa_Tecla_de_Sitges_02.jpg", pos: "50% 45%" },
+    tira: [
+      { f: "sitges/sitges-1", sitio: "Agosto en la playa", autor: "Mike McBey", lic: "CC BY 2.0", pag: "Sitges_in_summer_-_51602633539.jpg" },
+      { f: "sitges/sitges-2", sitio: "Sitges desde arriba", autor: "Mike McBey", lic: "CC BY 2.0", pag: "Sitges,_Spain_-_50070080061.jpg" },
+      { f: "sitges/sitges-3", sitio: "Playa de la Ribera", autor: "Pere López Brosa", lic: "CC BY-SA 4.0", pag: "Platja_de_la_Ribera_-_Sitges_-_P1040241.jpg" },
+    ],
+    cierre: { f: "sitges/sitges-cierre", sitio: "Playa de Sant Sebastià, Sitges", autor: "Enric", lic: "CC BY 4.0", pag: "003_Platja_de_Sant_Sebastià_(Sitges),_des_del_baluard_de_Vidal_i_Quadras.jpg" },
+  },
+  tarragona: {
+    portada: { f: "portadas/tarragona", sitio: "Catedral de Tarragona", autor: "Fernando", lic: "CC BY-SA 4.0", pag: "FP_Tarragona_Cathedral_2026_-_West_Façade.jpg", pos: "50% 45%" },
+    tira: [
+      { f: "tarragona/tarragona-1", sitio: "Plaça de la Font", autor: "Enfo", lic: "CC BY-SA 3.0", pag: "476_Ajuntament,_plaça_de_la_Font.jpg" },
+      { f: "tarragona/tarragona-2", sitio: "Rambla Nova", autor: "Zarateman", lic: "CC0", pag: "Tarragona_-_Rambla_Nova_04.jpg" },
+      { f: "tarragona/tarragona-3", sitio: "Tarragona y el mar", autor: "Vmenkov", lic: "CC BY-SA 3.0", pag: "E5320-Vista-de-Tarragona.jpg" },
+    ],
+    cierre: { f: "tarragona/tarragona-cierre", sitio: "El Balcón del Mediterráneo, Tarragona", autor: "CARLOS TEIXIDOR CADENAS", lic: "CC BY-SA 4.0", pag: "Barandilla_del_\"Balcón_del_Mediterráneo\",_Tarragona,_España.jpg" },
+  },
+  toledo: {
+    portada: { f: "portadas/toledo", sitio: "Alcázar de Toledo", autor: "Fernando", lic: "CC BY-SA 4.0", pag: "FP_Toledo_Alcazar_2025_-_Views.jpg", pos: "50% 50%" },
+    tira: [
+      { f: "toledo/toledo-1", sitio: "Plaza de Zocodover", autor: "MartinPutz", lic: "CC BY-SA 3.0", pag: "Toledo_Plaza_Zocodover_1.jpg" },
+      { f: "toledo/toledo-2", sitio: "El Tajo y la ciudad", autor: "christopher_brown", lic: "CC BY 2.0", pag: "Toledo_(15720184538).jpg" },
+      { f: "toledo/toledo-3", sitio: "Una calle del casco", autor: "Roy Lindman", lic: "CC BY-SA 3.0", pag: "RoyLindmanToledo_019.jpg" },
+    ],
+    cierre: { f: "toledo/toledo-cierre", sitio: "El Alcázar sobre el Tajo, Toledo", autor: "Jocelyn Erskine-Kellie", lic: "CC BY 2.0", pag: "Toledo_Reflections.jpg" },
+  },
+  guadalajara: {
+    portada: { f: "portadas/guadalajara", sitio: "Palacio del Infantado, Guadalajara", autor: "Pavlemadrid", lic: "CC BY-SA 2.5", pag: "Palacio_del_Infantado2.jpg", pos: "50% 50%" },
+    tira: [
+      { f: "guadalajara/guadalajara-1", sitio: "Plaza Mayor", autor: "Zarateman", lic: "CC0", pag: "Guadalajara_-_Plaza_Mayor_2.jpg" },
+      { f: "guadalajara/guadalajara-2", sitio: "El Ayuntamiento", autor: "Pavlemadrid", lic: "CC BY-SA 2.5", pag: "Ayuntamiento_Guadalajara.jpg" },
+      { f: "guadalajara/guadalajara-3", sitio: "Calle Mayor", autor: "Zarateman", lic: "CC0", pag: "Guadalajara_-_Calle_Mayor_2.jpg" },
+    ],
+    cierre: { f: "guadalajara/guadalajara-cierre", sitio: "Concatedral de Santa María, Guadalajara", autor: "David de Obregon Sierra", lic: "CC BY-SA 4.0", pag: "Concatedral_de_Guadalajara.jpg" },
+  },
+  alcorcon: {
+    portada: { f: "portadas/alcorcon", sitio: "Castillos de Valderas, Alcorcón", autor: "Delgatus.es", lic: "CC BY-SA 4.0", pag: "Castillos_de_Valderas,_Alcorcón,_Spain.jpg", pos: "50% 60%" },
+    tira: [
+      { f: "alcorcon/alcorcon-1", sitio: "Parque de las Comunidades", autor: "Xauxa Håkan Svensson", lic: "CC BY-SA 3.0", pag: "Alcorcon_Parque_de_las_Comunidades.jpg" },
+      { f: "alcorcon/alcorcon-2", sitio: "Parque de la Ribota", autor: "Zarateman", lic: "CC BY-SA 4.0", pag: "Alcorcón_-_Parque_de_La_Ribota_08.jpg" },
+      { f: "alcorcon/alcorcon-3", sitio: "Santa María la Blanca", autor: "Zarateman", lic: "CC BY-SA 3.0", pag: "Alcorcón_-_Iglesia_de_Santa_María_la_Blanca_1.jpg" },
+    ],
+    cierre: { f: "alcorcon/alcorcon-cierre", sitio: "Almendros en el parque de las Presillas, Alcorcón", autor: "Olga Berrios", lic: "CC BY 2.0", pag: "Parque_de_las_presillas_(10).jpg" },
+  },
+  salamanca: {
+    portada: { f: "portadas/salamanca", sitio: "Catedral Nueva de Salamanca", autor: "Julián Rejas De Castro", lic: "CC BY-SA 2.0", pag: "WLM14ES_-_Catedral_Nueva_de_Salamanca._-_julianrdc_edited.jpg", pos: "50% 45%" },
+    tira: [
+      { f: "salamanca/salamanca-1", sitio: "Plaza Mayor", autor: "Marmontel", lic: "CC BY 2.0", pag: "Plaza_Mayor_(51467366657).jpg" },
+      { f: "salamanca/salamanca-2", sitio: "Puente Romano", autor: "manuel m. v", lic: "CC BY 2.0", pag: "Puente_romano_-_Salamanca.jpg" },
+      { f: "salamanca/salamanca-3", sitio: "Las catedrales en el Tormes", autor: "Santiagova", lic: "CC BY-SA 3.0 es", pag: "Reflejos_de_la_Catedrales_de_Salamanca.jpg" },
+    ],
+    cierre: { f: "salamanca/salamanca-cierre", sitio: "La Catedral Nueva de noche, Salamanca", autor: "Jörn Wendland", lic: "Public domain", pag: "Cimborrio_de_la_Catedral_Nueva_de_Salamanca_de_noche.jpg" },
+  },
+  gijon: {
+    portada: { f: "portadas/gijon", sitio: "Cimadevilla, Gijón", autor: "Torres05", lic: "CC BY-SA 4.0", pag: "Vista_elevada_de_Cimadevilla_y_el_Cerro_de_Santa_Catalina,_Gijón.jpg", pos: "50% 65%" },
+    tira: [
+      { f: "gijon/gijon-1", sitio: "Playa de San Lorenzo", autor: "Jorgechp", lic: "CC BY-SA 3.0", pag: "Playa_san_lorenzo_desembocadura_piles.JPG" },
+      { f: "gijon/gijon-2", sitio: "Palacio de Revillagigedo", autor: "Enric", lic: "CC BY-SA 4.0", pag: "024_Plaza_del_Marqués_(Gijón),_amb_el_Palacio_de_Revillagigedo_i_la_Fuente_de_Pelayo_edited.jpg" },
+      { f: "gijon/gijon-3", sitio: "Elogio del Horizonte", autor: "Roberto Sueiras Revuelta", lic: "CC BY-SA 3.0", pag: "Elogio_chillida_gijon_2.jpg" },
+      { f: "gijon/gijon-4", sitio: "La Laboral", autor: "Claudio85", lic: "CC BY-SA 3.0", pag: "Universidad_Laboral_gijon_(cropped).jpg" },
+    ],
+    cierre: { f: "gijon/gijon-cierre", sitio: "San Lorenzo y Cimadevilla, Gijón", autor: "Labé", lic: "CC BY-SA 3.0", pag: "Gijon-playa_san_lorenzo_y_Cimadevilla.JPG" },
+  },
+  laspalmas: {
+    portada: { f: "portadas/laspalmas", sitio: "Catedral de Santa Ana, Las Palmas", autor: "Alejandroclemente", lic: "CC BY-SA 3.0", pag: "Catedral_Santa_Ana.jpg", pos: "50% 40%" },
+    tira: [
+      { f: "laspalmas/laspalmas-1", sitio: "Casas de colores", autor: "Bengt Nyman", lic: "CC BY 2.0", pag: "Las_Palmas_EM1B9828_(39203091734).jpg" },
+      { f: "laspalmas/laspalmas-2", sitio: "Noche de concierto", autor: "Alavisan", lic: "Public domain", pag: "8-2-08_Noche_de_la_Salsa_con_Óscar_de_León.JPG" },
+      { f: "laspalmas/laspalmas-3", sitio: "Auditorio Alfredo Kraus", autor: "Bengt Nyman", lic: "CC BY 2.0", pag: "Alfredo_Kraus_auditorium_D81_5105_(39597837581)_(cropped).jpg" },
+      { f: "laspalmas/laspalmas-4", sitio: "Las Canteras", autor: "Pepelopex", lic: "CC BY-SA 3.0", pag: "Canteras_Beach-La_Puntilla-Gran_Canaria.jpg" },
+    ],
+    cierre: { f: "laspalmas/laspalmas-cierre", sitio: "Playa de Las Canteras, Las Palmas", autor: "CARLOS TEIXIDOR CADENAS", lic: "CC BY-SA 4.0", pag: "Playa_de_las_Canteras,_Las_Palmas_de_Gran_Canaria,_España.jpg" },
   },
 };
 

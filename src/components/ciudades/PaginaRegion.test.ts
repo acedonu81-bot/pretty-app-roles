@@ -16,6 +16,8 @@ const COORDS: Record<string, { lat: number; lng: number }> = {
   Madrid: { lat: 40.417, lng: -3.704 }, Toledo: { lat: 39.863, lng: -4.027 }, Guadalajara: { lat: 40.633, lng: -3.167 }, Salamanca: { lat: 40.970, lng: -5.664 },
   'Torrejón de Ardoz': { lat: 40.459, lng: -3.478 },
   'A Coruña': { lat: 43.362, lng: -8.412 }, Ourense: { lat: 42.336, lng: -7.864 }, Vigo: { lat: 42.241, lng: -8.721 }, 'Santiago de Compostela': { lat: 42.878, lng: -8.545 },
+  Murcia: { lat: 37.992, lng: -1.131 }, Sitges: { lat: 41.237, lng: 1.806 }, Alcorcón: { lat: 40.349, lng: -3.824 },
+  Gijón: { lat: 43.532, lng: -5.661 }, 'Las Palmas': { lat: 28.124, lng: -15.430 },
 };
 const dj = (id: string, city_ref: string | null, zone = city_ref) => ({ id, city_ref, zone });
 const TODOS = [dj('g', 'Granada'), dj('s1', 'Sevilla'), dj('m', 'Málaga'), dj('s2', 'Sevilla', 'Dos Hermanas')];
@@ -35,7 +37,7 @@ describe('páginas de DJ por región', () => {
   });
 
   it('las ciudades cercanas son justo las que reciben la solicitud (a menos de 150 km)', () => {
-    const conDjs = ['Sevilla', 'Málaga', 'Granada', 'Valencia', 'Castellón', 'Alicante', 'Barcelona', 'Tarragona', 'Madrid', 'Toledo', 'Guadalajara', 'Salamanca', 'A Coruña', 'Ourense'];
+    const conDjs = ['Sevilla', 'Málaga', 'Granada', 'Valencia', 'Castellón', 'Alicante', 'Barcelona', 'Tarragona', 'Madrid', 'Toledo', 'Guadalajara', 'Salamanca', 'A Coruña', 'Ourense', 'Murcia', 'Gijón', 'Las Palmas'];
     for (const slug of slugs.filter(s => !paginaRegion('dj', s)!.regional)) {
       const p = paginaRegion('dj', slug)!;
       const cerca = conDjs.filter(c => c !== p.ciudad && distanciaKm(COORDS[c], COORDS[p.ciudad]) <= RADIO_MAX_KM);
@@ -70,12 +72,25 @@ describe('páginas de DJ por región', () => {
     expect(inventario.regionIndexable(TODOS.slice(0, 3), cadiz)).toBe(true);
   });
 
+  it('con un solo DJ en la ciudad y nadie cerca, la página lo dice y entra en Google', () => {
+    for (const [slug, ciudad] of [['gijon', 'Gijón'], ['salamanca', 'Salamanca'], ['laspalmas', 'Las Palmas']]) {
+      const p = paginaRegion('dj', slug)!;
+      expect(p.intro).toContain(`le llega al DJ de ${ciudad}`);
+      expect(p.desc).toMatch(/^DJ en /);
+      expect(inventario.regionIndexable(djsDePagina([dj('x', ciudad), ...TODOS], p), p)).toBe(true);
+      expect(enlacesRegion(slug)).toEqual([]);
+    }
+  });
+
   it('título y descripción caben en Google y no se repiten', () => {
     const ps = slugs.map(s => paginaRegion('dj', s)!);
     for (const p of ps) { expect(p.titulo.length).toBeLessThanOrEqual(60); expect(p.desc.length, p.ciudad).toBeLessThanOrEqual(160); }
     expect(new Set(ps.map(p => p.titulo)).size).toBe(ps.length);
     expect(enlacesRegion('cadiz').some(e => e.slug === 'cadiz')).toBe(false);
-    expect(enlacesRegion('valencia').map(e => e.slug)).toEqual(['alicante', 'castellon']);
+    expect(enlacesRegion('valencia').map(e => e.slug)).toEqual(['castellon', 'alicante']);
+    // Madrid y Barcelona se están midiendo: sus enlaces no cambian (1 ene 2027).
+    expect(enlacesRegion('madrid').map(e => e.slug)).toEqual(['torrejon-de-ardoz', 'alcorcon', 'toledo', 'guadalajara']);
+    expect(enlacesRegion('barcelona').map(e => e.slug)).toEqual(['sitges', 'tarragona']);
   });
 
   it('solo cambia las páginas de DJ', () => {

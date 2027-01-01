@@ -53,6 +53,7 @@ const CookieBanner = () => {
   const { pathname } = useLocation();
   const enRegistro = pathname.startsWith('/auth');
   // Páginas de contratar (14 dic 2026): el aviso tapaba el botón del formulario. Más bajo y arriba.
+  // Desde el 1 ene 2027, en una sola fila de menos de 60 px: con dos tapaba también el botón «Pedir DJ» de la cabecera.
   const compacto = pathname.includes('contratar') || pathname.startsWith('/pedir');
   const [prefs, setPrefs] = useState<CookiePrefs>({ necessary: true, analytics: false, marketing: false, personalization: false });
 
@@ -147,7 +148,7 @@ const CookieBanner = () => {
           transition={{ type: 'spring', damping: 26, stiffness: 200 }}
           className={`aviso-cookies fixed left-3 right-3 z-[9999] max-w-xl mx-auto ${enPanel
             ? 'bottom-[calc(var(--mobile-nav-space)+var(--reproductor-h,0px)+0.5rem)] md:bottom-[max(1rem,calc(var(--sab)+var(--reproductor-h,0px)))]'
-            : compacto ? 'top-2' : 'bottom-[max(0.75rem,calc(var(--sab)+var(--reproductor-h,0px)))]'}`}
+            : compacto ? 'top-1' : 'bottom-[max(0.75rem,calc(var(--sab)+var(--reproductor-h,0px)))]'}`}
         >
           <div style={{
             background: 'rgba(255,253,247,0.98)',
@@ -155,13 +156,33 @@ const CookieBanner = () => {
             border: '1px solid rgba(212,175,55,0.25)',
             borderRadius: 16,
             boxShadow: '0 -8px 40px rgba(122,98,22,0.18)'}}>
-            <div className={`flex items-start gap-2.5 px-4 ${compacto ? 'pt-2 pb-0.5' : 'pt-3 pb-2'}`}>
+            {compacto ? (
+              <div className="flex items-center gap-2 pl-3 pr-2 py-1.5">
+                <p className="flex-1 text-[11px] leading-[14px]" style={{ color: '#374151' }}>
+                  Cookies para funcionar y, si aceptas, medir.{' '}
+                  <Link to="/cookies" className="underline font-semibold" style={{ color: '#8B6A00' }}>Más información</Link>{' '}
+                  <button type="button" onClick={() => setExpanded(e => !e)} aria-expanded={expanded} className="underline font-semibold" style={{ color: '#8B6A00' }}>
+                    {expanded ? 'Cerrar' : 'Configurar'}
+                  </button>
+                </p>
+                <button type="button" onClick={expanded ? saveCustom : rejectAll} className="w-[76px] min-h-[40px] rounded-lg text-xs font-bold"
+                  style={{ background: '#ffffff', border: '1px solid rgba(139,106,0,0.35)', color: '#1f2937' }}>
+                  {expanded ? 'Guardar' : 'Rechazar'}
+                </button>
+                <button type="button" onClick={acceptAll} className="w-[76px] min-h-[40px] rounded-lg text-xs font-bold"
+                  style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#111' }}>
+                  Aceptar
+                </button>
+              </div>
+            ) : (
+            <div className="flex items-start gap-2.5 px-4 pt-3 pb-2">
               <Cookie size={16} style={{ color: '#8B6A00', flexShrink: 0, marginTop: 2 }} />
               <p className="text-xs leading-snug" style={{ color: '#374151' }}>
-                {compacto ? 'Cookies para funcionar y, si aceptas, medir.' : 'Usamos cookies para que XPEAK funcione y, si aceptas, para medir y mejorar.'}{' '}
+                Usamos cookies para que XPEAK funcione y, si aceptas, para medir y mejorar.{' '}
                 <Link to="/cookies" className="underline font-semibold" style={{ color: '#8B6A00' }}>Más información</Link>
               </p>
             </div>
+            )}
 
             {/* Categorías al pulsar "Configurar" */}
             <AnimatePresence>
@@ -208,7 +229,7 @@ const CookieBanner = () => {
               )}
             </AnimatePresence>
 
-            <div className={`px-3 flex items-center gap-2 ${compacto ? 'pb-2 pt-0.5 [&>button]:!min-h-[32px]' : 'pb-3 pt-1'}`}>
+            {!compacto && <div className="px-3 flex items-center gap-2 pb-3 pt-1">
               <button
                 type="button"
                 onClick={() => setExpanded(e => !e)}
@@ -237,7 +258,7 @@ const CookieBanner = () => {
                 style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#111' }}>
                 Aceptar
               </button>
-            </div>
+            </div>}
           </div>
         </motion.div>
       )}

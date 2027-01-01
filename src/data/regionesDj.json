@@ -118,8 +118,7 @@
       "nombre": "la Comunidad Valenciana",
       "todas": ["Valencia", "Castellón", "Alicante"],
       "enlaces": [
-        { "slug": "alicante", "ciudad": "Alicante" },
-        { "slug": "castellon", "ciudad": "Castellón" }
+        { "slug": "alicante", "ciudad": "Alicante" }
       ],
       "paginas": {
         "valencia": {
@@ -136,16 +135,70 @@
             { "t": "Verano junto al mar", "d": "De la Malvarrosa a Gandia, los sábados de julio y agosto son los más pedidos. Pregunta al local hasta qué hora deja poner música." },
             { "t": "Si el DJ viene de Castellón o Alicante", "d": "Son una o dos horas de carretera. Pregunta si el desplazamiento va incluido y a qué hora puede llegar a montar." }
           ]
+        },
+        "castellon": {
+          "ciudad": "Castellón",
+          "cambio": "2027-01-01",
+          "cerca": ["Valencia"],
+          "titulo": "Contratar DJ en Castellón para bodas, cumpleaños y fiestas",
+          "desc": "DJ para tu boda, cumpleaños o fiesta en Castellón, Benicàssim o Vila-real. Tu petición llega a los DJs de Castellón y Valencia. Pedir es gratis.",
+          "intro": "¿Buscas DJ en Castellón, Benicàssim, Vila-real, Burriana o Peñíscola? Tu petición les llega al DJ de Castellón y a los de Valencia, que están a una hora. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "Playa, naranjos y Magdalena",
+          "tituloPropio": "Una fiesta en Castellón tiene sus cosas",
+          "propio": [
+            { "t": "En la Magdalena, pide con meses", "d": "La semana grande cae entre febrero y marzo, según la Cuaresma, y la ciudad entera está en la calle. Si tu fiesta es esos días, cierra el DJ pronto." },
+            { "t": "Benicàssim y Oropesa en verano", "d": "Julio y agosto se llenan de gente y de festivales. Un sábado de verano se pide con tiempo, y conviene mirar antes dónde se aparca para descargar." },
+            { "t": "Masías y Maestrat", "d": "Hacia Morella y el interior hay cuestas, curvas y noches frescas. Manda la ubicación exacta y mira si hay enchufes cerca de la pista." },
+            { "t": "Si el DJ viene de Valencia", "d": "Es cerca de una hora de coche. Pregunta si el desplazamiento va incluido y a qué hora puede llegar a montar." }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Alicante y Murcia",
+      "todas": ["Alicante", "Murcia", "Valencia"],
+      "enlaces": [
+        { "slug": "valencia", "ciudad": "Valencia" }
+      ],
+      "paginas": {
+        "alicante": {
+          "ciudad": "Alicante",
+          "cambio": "2027-01-01",
+          "cerca": ["Murcia", "Valencia"],
+          "titulo": "Contratar DJ en Alicante para bodas, cumpleaños y fiestas",
+          "desc": "DJs para tu boda, cumpleaños o fiesta en Alicante, Elche, Benidorm o Dénia. Mira quiénes son, di tu fecha y te contestan los que puedan ir.",
+          "intro": "¿Buscas DJ en Alicante, Elche, Benidorm, Torrevieja u Orihuela? Tu petición les llega a los DJs de Alicante y a los de Murcia y Valencia. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "Hogueras, playa y mascletà",
+          "tituloPropio": "Una fiesta en Alicante tiene sus cosas",
+          "propio": [
+            { "t": "En Hogueras, pide con meses", "d": "Del 20 al 24 de junio Alicante está de fiesta y hay calles cortadas. Si celebras algo esos días, cierra el DJ pronto y habla de por dónde se entra a montar." },
+            { "t": "Villas de la Costa Blanca", "d": "En Jávea, Altea o Calpe muchas casas están en urbanizaciones con normas de ruido. Pregunta hasta qué hora se puede poner música antes de pedir el equipo." },
+            { "t": "Fiestas en la playa", "d": "En la arena hace falta permiso del ayuntamiento. Un chiringuito o una terraza con licencia te quita ese problema." },
+            { "t": "Si el DJ viene de Murcia o Valencia", "d": "De Murcia es una hora escasa de coche y de Valencia, cerca de dos. Pregunta si el desplazamiento va incluido." }
+          ]
+        },
+        "murcia": {
+          "ciudad": "Murcia",
+          "cambio": "2027-01-01",
+          "cerca": ["Alicante"],
+          "titulo": "Contratar DJ en Murcia para bodas, cumpleaños y fiestas",
+          "desc": "DJ para tu boda, cumpleaños o fiesta en Murcia, Cartagena, Lorca o el Mar Menor. Tu petición llega a los DJs de Murcia y Alicante. Pedir es gratis.",
+          "intro": "¿Buscas DJ en Murcia, Cartagena, Molina de Segura, Lorca o San Javier? Tu petición les llega al DJ de Murcia y a los de Alicante, que están cerca. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "Huerta, sardina y fiesta larga",
+          "tituloPropio": "Una fiesta en Murcia tiene sus cosas",
+          "propio": [
+            { "t": "Semana de Fiestas de Primavera", "d": "Después de Semana Santa llegan el Bando de la Huerta y el Entierro de la Sardina. Si tu fiesta cae esa semana, cierra el DJ con meses." },
+            { "t": "El calor manda", "d": "De junio a septiembre, mejor empezar el baile cuando cae el sol. El equipo también sufre: busca un sitio con sombra para montarlo." },
+            { "t": "Fiestas en la huerta", "d": "En una casa de campo mira si la luz aguanta altavoces, luces y cocina a la vez, y si hay vecinos cerca." },
+            { "t": "Mar Menor y Cartagena", "d": "Están a menos de una hora de la capital. Di el pueblo exacto y pregunta si el desplazamiento va aparte." }
+          ]
         }
       }
     },
     {
       "nombre": "Cataluña",
       "todas": ["Barcelona", "Tarragona", "Girona", "Lleida"],
-      "enlaces": [
-        { "slug": "sitges", "ciudad": "Sitges" },
-        { "slug": "tarragona", "ciudad": "Tarragona" }
-      ],
+      "enlaces": [],
       "paginas": {
         "barcelona": {
           "ciudad": "Barcelona",
@@ -162,17 +215,45 @@
             { "t": "Azoteas y terrazas", "d": "Mira si hay ascensor, un enchufe cerca y un plan por si llueve. Con eso el DJ sabe cuánto tarda en montar." },
             { "t": "Masías y fincas", "d": "En el Penedès, el Maresme o el Vallès, pregunta si el desplazamiento va incluido y hasta qué hora deja la finca poner música." }
           ]
+        },
+        "sitges": {
+          "ciudad": "Sitges",
+          "cambio": "2027-01-01",
+          "cerca": ["Barcelona", "Tarragona"],
+          "titulo": "Contratar DJ en Sitges para bodas, cumpleaños y fiestas",
+          "desc": "DJs para tu boda, cumpleaños o fiesta en Sitges y el Garraf. Mira fotos y estilos, di tu fecha y te contestan los que puedan ir. Pedir es gratis.",
+          "intro": "¿Buscas DJ en Sitges, Vilanova i la Geltrú o Sant Pere de Ribes? Tu petición les llega a los DJs de Sitges, Barcelona y Tarragona. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "Mar, villas y Carnaval",
+          "tituloPropio": "Una fiesta en Sitges tiene sus cosas",
+          "propio": [
+            { "t": "Carnaval y Fiesta Mayor", "d": "Sitges se llena en Carnaval y alrededor del 24 de agosto, por Sant Bartomeu. Si tu fecha cae ahí, pide con meses y reserva sitio para descargar." },
+            { "t": "Villas y terrazas", "d": "En muchas casas hay vecinos muy cerca. Pregunta al dueño hasta qué hora deja poner música y qué volumen admite." },
+            { "t": "Calles estrechas en el centro", "d": "En el casco antiguo no siempre se puede entrar con la furgoneta. Dile al DJ dónde está la puerta y cuánto hay que andar con el equipo." },
+            { "t": "Si el DJ viene de Barcelona", "d": "Son unos 40 minutos por la autopista. Pregunta si el viaje de vuelta de madrugada cambia el precio." }
+          ]
+        },
+        "tarragona": {
+          "ciudad": "Tarragona",
+          "cambio": "2027-01-01",
+          "cerca": ["Barcelona"],
+          "titulo": "Contratar DJ en Tarragona para bodas, cumpleaños y fiestas",
+          "desc": "DJs para tu boda, cumpleaños o fiesta en Tarragona, Reus, Salou o Cambrils. Tu petición llega a los DJs de Tarragona y Barcelona. Pedir es gratis.",
+          "intro": "¿Buscas DJ en Tarragona, Reus, Salou, Cambrils o Valls? Tu petición les llega al DJ de Tarragona y a los de Barcelona que puedan ir. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "Costa Dorada con buena música",
+          "tituloPropio": "Una fiesta en Tarragona tiene sus cosas",
+          "propio": [
+            { "t": "Santa Tecla, en septiembre", "d": "La fiesta mayor gira alrededor del 23 de septiembre, con castells y bestiario en la calle. Esos días cuesta entrar al centro con el equipo." },
+            { "t": "Salou y Cambrils en verano", "d": "La costa se llena en julio y agosto. Para un sábado, pide con tiempo y pregunta al local a qué hora hay que bajar el volumen." },
+            { "t": "Masías y bodegas", "d": "En el Priorat o el Alt Camp mira si hay potencia de luz para el equipo y manda la ubicación exacta: la última parte suele ser camino." },
+            { "t": "Si el DJ viene de Barcelona", "d": "Es algo más de una hora de coche. Pregunta si el desplazamiento va incluido y a qué hora puede estar montado." }
+          ]
         }
       }
     },
     {
       "nombre": "Madrid y alrededores",
       "todas": ["Madrid", "Toledo", "Guadalajara"],
-      "enlaces": [
-        { "slug": "alcorcon", "ciudad": "Alcorcón" },
-        { "slug": "toledo", "ciudad": "Toledo" },
-        { "slug": "guadalajara", "ciudad": "Guadalajara" }
-      ],
+      "enlaces": [],
       "paginas": {
         "madrid": {
           "ciudad": "Madrid",
@@ -193,48 +274,72 @@
         "torrejon-de-ardoz": {
           "ciudad": "Torrejón de Ardoz",
           "cambio": "2026-12-29",
-          "cerca": [
-            "Madrid",
-            "Guadalajara",
-            "Toledo"
-          ],
+          "cerca": ["Madrid", "Guadalajara", "Toledo"],
           "titulo": "Contratar DJ en Torrejón de Ardoz: precios y fotos",
           "desc": "DJs de Madrid y Alcalá que llegan a Torrejón, con foto y precio por hora. Para cumpleaños, fiestas privadas y bodas. Pedirlo es gratis.",
           "intro": "Elige DJ para tu cumpleaños, fiesta o boda en Torrejón de Ardoz entre los de Madrid, Alcalá y alrededores. Mira su foto, su precio por hora y sus sesiones. Di dónde y cuándo es: pedirlo es gratis y habláis por el chat de XPEAK.",
           "lema": "Fiesta a un paso de Alcalá",
           "tituloPropio": "Antes de montar una fiesta en Torrejón",
           "propio": [
-            {
-              "t": "Di si es piso, chalé o local",
-              "d": "Cambia el equipo que hace falta. Cuenta cuánta gente va y a qué hora empieza para que el DJ lleve lo justo."
-            },
-            {
-              "t": "Junio se llena",
-              "d": "En junio coinciden las Fiestas Populares, las comuniones y las primeras bodas. Si tu fiesta cae esos días, pide con más tiempo."
-            },
-            {
-              "t": "Pregunta por el desplazamiento",
-              "d": "El DJ puede venir desde Alcalá o desde Madrid. Antes de cerrar, pregunta si el viaje va incluido en el precio."
-            },
-            {
-              "t": "Equipo de sonido y luces",
-              "d": "No todos lo llevan. Si el sitio no tiene altavoces, dilo al pedirlo y confírmalo en el chat."
-            }
+            { "t": "Di si es piso, chalé o local", "d": "Cambia el equipo que hace falta. Cuenta cuánta gente va y a qué hora empieza para que el DJ lleve lo justo." },
+            { "t": "Junio se llena", "d": "En junio coinciden las Fiestas Populares, las comuniones y las primeras bodas. Si tu fiesta cae esos días, pide con más tiempo." },
+            { "t": "Pregunta por el desplazamiento", "d": "El DJ puede venir desde Alcalá o desde Madrid. Antes de cerrar, pregunta si el viaje va incluido en el precio." },
+            { "t": "Equipo de sonido y luces", "d": "No todos lo llevan. Si el sitio no tiene altavoces, dilo al pedirlo y confírmalo en el chat." }
+          ]
+        },
+        "alcorcon": {
+          "ciudad": "Alcorcón",
+          "cambio": "2027-01-01",
+          "cerca": ["Madrid", "Toledo", "Guadalajara"],
+          "titulo": "Contratar DJ en Alcorcón para bodas, cumpleaños y fiestas",
+          "desc": "DJs para tu cumpleaños, boda o fiesta en Alcorcón y el sur de Madrid. Mira fotos y sesiones, di tu fecha y te contestan los que puedan ir.",
+          "intro": "¿Buscas DJ en Alcorcón, Móstoles, Leganés o Villaviciosa de Odón? Tu petición les llega a los DJs de Alcorcón, de Madrid y de los alrededores. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "Fiesta al sur de Madrid",
+          "tituloPropio": "Una fiesta en Alcorcón tiene sus cosas",
+          "propio": [
+            { "t": "Fiestas de septiembre", "d": "Las fiestas patronales son a primeros de septiembre. Si celebras algo esos días cerca del recinto, cuenta con más ruido y menos sitio para aparcar." },
+            { "t": "Locales y salas de alquiler", "d": "En el sur hay muchas salas para cumpleaños. Pregunta si ya tienen altavoces: así sabes si el DJ lleva todo o solo la mesa." },
+            { "t": "Fiesta en casa o en la comunidad", "d": "En un piso o en un local comunitario manda el horario de los vecinos. Dile al DJ cuánta gente va y a qué hora hay que bajar la música." },
+            { "t": "El DJ viene de cerca", "d": "Desde Madrid son unos 20 minutos sin atasco. Un viernes por la tarde, queda con margen para que llegue a montar." }
+          ]
+        },
+        "toledo": {
+          "ciudad": "Toledo",
+          "cambio": "2027-01-01",
+          "cerca": ["Madrid", "Guadalajara"],
+          "titulo": "Contratar DJ en Toledo para bodas, cumpleaños y fiestas",
+          "desc": "DJs para tu boda, cumpleaños o fiesta en Toledo, Talavera o Illescas. Tu petición llega a los DJs de Toledo, Madrid y Guadalajara. Pedir es gratis.",
+          "intro": "¿Buscas DJ en Toledo, Illescas, Talavera de la Reina o Torrijos? Tu petición les llega al DJ de Toledo y a los de Madrid y Guadalajara. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "Cigarrales, murallas y baile",
+          "tituloPropio": "Una fiesta en Toledo tiene sus cosas",
+          "propio": [
+            { "t": "El casco no es para furgonetas", "d": "Las calles son estrechas y hay accesos restringidos. Pregunta al local por dónde se descarga y díselo al DJ antes del día." },
+            { "t": "Bodas en cigarrales y fincas", "d": "Son sitios al aire libre con vistas y, muchas veces, con límite de ruido. Pide la hora de cierre de la música por escrito." },
+            { "t": "Semana del Corpus", "d": "Cae entre mayo y junio y la ciudad se llena. Si tu fecha es esa, pide pronto." },
+            { "t": "Si el DJ viene de Madrid", "d": "Es una hora de coche. Pregunta si el desplazamiento va incluido y quién paga si la fiesta se alarga." }
+          ]
+        },
+        "guadalajara": {
+          "ciudad": "Guadalajara",
+          "cambio": "2027-01-01",
+          "cerca": ["Madrid", "Toledo"],
+          "titulo": "Contratar DJ en Guadalajara para bodas y cumpleaños",
+          "desc": "DJs para tu boda, cumpleaños o fiesta en Guadalajara y Azuqueca. Tu petición llega a los DJs de Guadalajara, Madrid y Toledo. Pedir es gratis.",
+          "intro": "¿Buscas DJ en Guadalajara, Azuqueca de Henares, Cabanillas o Sigüenza? Tu petición les llega al DJ de Guadalajara y a los de Madrid y Toledo. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "De la Alcarria a la pista",
+          "tituloPropio": "Una fiesta en Guadalajara tiene sus cosas",
+          "propio": [
+            { "t": "Ferias de septiembre", "d": "A mediados de septiembre la ciudad está de ferias y las peñas piden música. Si celebras algo esa semana, cierra el DJ con tiempo." },
+            { "t": "Julio, en Brihuega", "d": "Con la lavanda en flor se llenan los alojamientos y las fincas de la zona. Reserva pronto si tu fiesta es por allí." },
+            { "t": "Pueblos de la sierra", "d": "Hacia Sigüenza o Molina hay distancias largas y noches frías hasta en verano. Di el pueblo exacto y pregunta por el viaje." },
+            { "t": "Si el DJ viene de Madrid", "d": "Es algo menos de una hora por la A-2. Un viernes por la tarde cuenta con atasco." }
           ]
         }
       }
     },
     {
       "nombre": "Galicia",
-      "todas": [
-        "A Coruña",
-        "Ourense",
-        "Vigo",
-        "Santiago de Compostela",
-        "Pontevedra",
-        "Lugo",
-        "Ferrol"
-      ],
+      "todas": ["A Coruña", "Ourense", "Vigo", "Santiago de Compostela", "Pontevedra", "Lugo", "Ferrol"],
       "enlaces": [],
       "paginas": {
         "galicia": {
@@ -247,145 +352,144 @@
           "lema": "De la romería a la playa",
           "tituloPropio": "Lo que cambia al montar una fiesta en Galicia",
           "propio": [
-            {
-              "t": "Ten un plan por si llueve",
-              "d": "Aunque sea julio. Si es al aire libre, mira dónde se puede montar a cubierto y díselo al DJ: el equipo no puede mojarse."
-            },
-            {
-              "t": "Bodas en pazos y casas rurales",
-              "d": "Pregunta hasta qué hora dejan poner música y si hay enchufes cerca de la pista. Muchas casas tienen vecinos más cerca de lo que parece."
-            },
-            {
-              "t": "En verano hay fiesta en cada pueblo",
-              "d": "Entre julio y septiembre coinciden muchas verbenas y bodas. Para un sábado de esos meses, pide con tiempo."
-            },
-            {
-              "t": "El viaje se habla antes",
-              "d": "De A Coruña a Vigo u Ourense hay más de una hora y media de coche. Pregunta si el desplazamiento va incluido y a qué hora puede montar."
-            }
+            { "t": "Ten un plan por si llueve", "d": "Aunque sea julio. Si es al aire libre, mira dónde se puede montar a cubierto y díselo al DJ: el equipo no puede mojarse." },
+            { "t": "Bodas en pazos y casas rurales", "d": "Pregunta hasta qué hora dejan poner música y si hay enchufes cerca de la pista. Muchas casas tienen vecinos más cerca de lo que parece." },
+            { "t": "En verano hay fiesta en cada pueblo", "d": "Entre julio y septiembre coinciden muchas verbenas y bodas. Para un sábado de esos meses, pide con tiempo." },
+            { "t": "El viaje se habla antes", "d": "De A Coruña a Vigo u Ourense hay más de una hora y media de coche. Pregunta si el desplazamiento va incluido y a qué hora puede montar." }
           ],
           "regional": true
         },
         "coruna": {
           "ciudad": "A Coruña",
           "cambio": "2026-12-25",
-          "cerca": [
-            "Ourense"
-          ],
+          "cerca": ["Ourense"],
           "titulo": "Contratar DJ en A Coruña para bodas, cumpleaños y fiestas",
           "desc": "DJs de A Coruña para tu boda, cumpleaños o fiesta, también en Ferrol, Oleiros o Betanzos. Mira quiénes son, di tu fecha y te contestan los que puedan ir.",
           "intro": "¿Buscas DJ en A Coruña, Oleiros, Arteixo, Betanzos o Ferrol? Tu petición les llega a los DJs de A Coruña y a los de Ourense. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
           "lema": "Noche de San Juan todo el año",
           "tituloPropio": "Una fiesta en A Coruña tiene sus cosas",
           "propio": [
-            {
-              "t": "San Juan se pide con meses",
-              "d": "La noche del 23 de junio la ciudad se va a las hogueras de Riazor y el Orzán. Si tu fiesta es esa noche, cierra el DJ pronto y confirma por dónde se llega."
-            },
-            {
-              "t": "El viento también cuenta",
-              "d": "En una terraza o cerca del mar, el sonido se va y las luces se mueven. Dile al DJ si el sitio está resguardado."
-            },
-            {
-              "t": "Pisos y locales del centro",
-              "d": "Con vecinos al lado, mejor empezar pronto. Di los metros, la planta y si hay ascensor para que lleve el equipo justo."
-            },
-            {
-              "t": "Bodas en As Mariñas",
-              "d": "En Bergondo, Sada u Oleiros hay fincas y pazos. Pregunta si el desplazamiento va incluido y hasta qué hora hay música."
-            }
+            { "t": "San Juan se pide con meses", "d": "La noche del 23 de junio la ciudad se va a las hogueras de Riazor y el Orzán. Si tu fiesta es esa noche, cierra el DJ pronto y confirma por dónde se llega." },
+            { "t": "El viento también cuenta", "d": "En una terraza o cerca del mar, el sonido se va y las luces se mueven. Dile al DJ si el sitio está resguardado." },
+            { "t": "Pisos y locales del centro", "d": "Con vecinos al lado, mejor empezar pronto. Di los metros, la planta y si hay ascensor para que lleve el equipo justo." },
+            { "t": "Bodas en As Mariñas", "d": "En Bergondo, Sada u Oleiros hay fincas y pazos. Pregunta si el desplazamiento va incluido y hasta qué hora hay música." }
           ]
         },
         "vigo": {
           "ciudad": "Vigo",
           "cambio": "2026-12-25",
-          "cerca": [
-            "Ourense",
-            "A Coruña"
-          ],
+          "cerca": ["Ourense", "A Coruña"],
           "titulo": "Contratar DJ en Vigo para bodas, cumpleaños y fiestas",
           "desc": "DJ para tu boda, cumpleaños o fiesta en Vigo y las Rías Baixas. Tu petición llega a los DJs de Ourense y A Coruña y te contestan los que puedan ir.",
           "intro": "¿Buscas DJ en Vigo, Nigrán, Baiona, Cangas o Pontevedra? Tu petición les llega a los DJs de Ourense y A Coruña, y te contestan los que puedan ir a tu fecha. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
           "lema": "Luces, ría y fiesta",
           "tituloPropio": "Una fiesta en Vigo tiene sus cosas",
           "propio": [
-            {
-              "t": "En Navidad, cuenta con el atasco",
-              "d": "Con las luces encendidas el centro se llena, sobre todo los fines de semana. Queda antes con el DJ y dile dónde puede descargar."
-            },
-            {
-              "t": "Cuestas y calles estrechas",
-              "d": "Avisa de si el coche llega hasta la puerta. Subir altavoces por el Casco Vello lleva su tiempo."
-            },
-            {
-              "t": "Bodas en las Rías Baixas",
-              "d": "Entre Baiona, Cangas y O Salnés, los sábados de verano se piden pronto. Pregunta a la finca hasta qué hora hay música."
-            },
-            {
-              "t": "El DJ viene de fuera",
-              "d": "Todavía no tenemos DJs con base en Vigo. Pregunta por el desplazamiento y por la hora a la que puede llegar a montar."
-            }
+            { "t": "En Navidad, cuenta con el atasco", "d": "Con las luces encendidas el centro se llena, sobre todo los fines de semana. Queda antes con el DJ y dile dónde puede descargar." },
+            { "t": "Cuestas y calles estrechas", "d": "Avisa de si el coche llega hasta la puerta. Subir altavoces por el Casco Vello lleva su tiempo." },
+            { "t": "Bodas en las Rías Baixas", "d": "Entre Baiona, Cangas y O Salnés, los sábados de verano se piden pronto. Pregunta a la finca hasta qué hora hay música." },
+            { "t": "El DJ viene de fuera", "d": "Todavía no tenemos DJs con base en Vigo. Pregunta por el desplazamiento y por la hora a la que puede llegar a montar." }
           ]
         },
         "santiago": {
           "ciudad": "Santiago de Compostela",
           "cambio": "2026-12-25",
-          "cerca": [
-            "A Coruña",
-            "Ourense"
-          ],
+          "cerca": ["A Coruña", "Ourense"],
           "titulo": "Contratar DJ en Santiago de Compostela: bodas y fiestas",
           "desc": "DJ para tu boda, cumpleaños o graduación en Santiago de Compostela. Tu petición llega a los DJs de A Coruña y Ourense. Pedir presupuesto es gratis.",
           "intro": "¿Buscas DJ en Santiago, Ames, Teo o Lalín? Tu petición les llega a los DJs de A Coruña y Ourense, y te contestan los que puedan ir a tu fecha. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
           "lema": "Donde acaba el Camino, empieza la fiesta",
           "tituloPropio": "Una fiesta en Santiago tiene sus cosas",
           "propio": [
-            {
-              "t": "El Apóstol, en julio",
-              "d": "En torno al 25 de julio la ciudad está de fiesta y llena de gente. Si tu celebración cae esos días, pide con tiempo."
-            },
-            {
-              "t": "El casco histórico es de piedra y a pie",
-              "d": "A muchas calles no llega el coche. Dile al DJ dónde puede parar a descargar y a qué hora."
-            },
-            {
-              "t": "Graduaciones y fiestas de estudiantes",
-              "d": "Es ciudad universitaria y mayo y junio vienen cargados. Junta fecha, número de gente y local antes de pedir."
-            },
-            {
-              "t": "El DJ viene de fuera",
-              "d": "Todavía no tenemos DJs con base en Santiago. Pregunta por el desplazamiento y por la hora a la que puede llegar a montar."
-            }
+            { "t": "El Apóstol, en julio", "d": "En torno al 25 de julio la ciudad está de fiesta y llena de gente. Si tu celebración cae esos días, pide con tiempo." },
+            { "t": "El casco histórico es de piedra y a pie", "d": "A muchas calles no llega el coche. Dile al DJ dónde puede parar a descargar y a qué hora." },
+            { "t": "Graduaciones y fiestas de estudiantes", "d": "Es ciudad universitaria y mayo y junio vienen cargados. Junta fecha, número de gente y local antes de pedir." },
+            { "t": "El DJ viene de fuera", "d": "Todavía no tenemos DJs con base en Santiago. Pregunta por el desplazamiento y por la hora a la que puede llegar a montar." }
           ]
         },
         "ourense": {
           "ciudad": "Ourense",
           "cambio": "2026-12-25",
-          "cerca": [
-            "A Coruña"
-          ],
+          "cerca": ["A Coruña"],
           "titulo": "Contratar DJ en Ourense para bodas, cumpleaños y fiestas",
           "desc": "DJ en Ourense para tu boda, cumpleaños o fiesta, también en O Carballiño, Allariz o Verín. Mira quién es, di tu fecha y te contestan los que puedan ir.",
           "intro": "¿Buscas DJ en Ourense, O Carballiño, Allariz, Celanova o Verín? Tu petición les llega al DJ de Ourense y a los de A Coruña. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.",
           "lema": "Termas, vino y verbena",
           "tituloPropio": "Una fiesta en Ourense tiene sus cosas",
           "propio": [
-            {
-              "t": "En Entroido, pide pronto",
-              "d": "El carnaval se vive en toda la provincia. Si tu fiesta cae esos días, cierra el DJ con tiempo."
-            },
-            {
-              "t": "En verano aprieta el calor",
-              "d": "Ourense es de los sitios más calurosos de Galicia. Mejor empezar el baile cuando baja el sol y buscar sombra para el equipo."
-            },
-            {
-              "t": "Bodegas del Ribeiro y la Ribeira Sacra",
-              "d": "Hay carreteras estrechas y con curvas. Manda la ubicación exacta y pregunta si el viaje va incluido."
-            },
-            {
-              "t": "Si el DJ viene de A Coruña",
-              "d": "Es más de hora y media de coche. Pregunta a qué hora puede llegar a montar."
-            }
+            { "t": "En Entroido, pide pronto", "d": "El carnaval se vive en toda la provincia. Si tu fiesta cae esos días, cierra el DJ con tiempo." },
+            { "t": "En verano aprieta el calor", "d": "Ourense es de los sitios más calurosos de Galicia. Mejor empezar el baile cuando baja el sol y buscar sombra para el equipo." },
+            { "t": "Bodegas del Ribeiro y la Ribeira Sacra", "d": "Hay carreteras estrechas y con curvas. Manda la ubicación exacta y pregunta si el viaje va incluido." },
+            { "t": "Si el DJ viene de A Coruña", "d": "Es más de hora y media de coche. Pregunta a qué hora puede llegar a montar." }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Salamanca",
+      "todas": ["Salamanca"],
+      "enlaces": [],
+      "paginas": {
+        "salamanca": {
+          "ciudad": "Salamanca",
+          "cambio": "2027-01-01",
+          "cerca": [],
+          "titulo": "Contratar DJ en Salamanca para bodas, cumpleaños y fiestas",
+          "desc": "DJ en Salamanca para tu boda, cumpleaños o fiesta, también en Béjar o Ciudad Rodrigo. Mira su ficha, di tu fecha y habláis por el chat. Pedir es gratis.",
+          "intro": "¿Buscas DJ en Salamanca, Santa Marta de Tormes, Béjar o Ciudad Rodrigo? Tu petición le llega al DJ de Salamanca, y si puede ese día te contesta. Miras su ficha, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "Noches de piedra dorada",
+          "tituloPropio": "Una fiesta en Salamanca tiene sus cosas",
+          "propio": [
+            { "t": "Ferias y fiestas de septiembre", "d": "Alrededor del 8 de septiembre la ciudad está de ferias. Para una fiesta esos días, pide con meses." },
+            { "t": "Fiestas de estudiantes", "d": "En diciembre y al final de curso coinciden muchas. Di cuánta gente va y si el local pone el equipo de sonido." },
+            { "t": "Montar en el centro", "d": "El casco histórico tiene calles peatonales y horarios para entrar con coche. Pregunta al local a qué hora se puede descargar." },
+            { "t": "Hoy hay un DJ con base aquí", "d": "Pide con margen: si ese día ya lo tiene cogido, te da tiempo a buscar a alguien que viaje desde otra ciudad." }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Asturias",
+      "todas": ["Gijón"],
+      "enlaces": [],
+      "paginas": {
+        "gijon": {
+          "ciudad": "Gijón",
+          "cambio": "2027-01-01",
+          "cerca": [],
+          "titulo": "Contratar DJ en Gijón para bodas, cumpleaños y fiestas",
+          "desc": "DJ en Gijón para tu boda, cumpleaños o fiesta, también en Oviedo o Avilés. Mira su ficha, di tu fecha y habláis por el chat. Pedir es gratis.",
+          "intro": "¿Buscas DJ en Gijón, Oviedo, Avilés, Villaviciosa o Ribadesella? Tu petición le llega al DJ de Gijón, y si puede ese día te contesta. Miras su ficha, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "Sidra, mar y verbena",
+          "tituloPropio": "Una fiesta en Gijón tiene sus cosas",
+          "propio": [
+            { "t": "La Semana Grande", "d": "En torno al 15 de agosto Gijón se llena y hay música en la calle cada noche. Para esos días, pide con meses." },
+            { "t": "Ten un plan para la lluvia", "d": "Aunque sea julio. Si la fiesta es en un prado o en una terraza, busca un techo para el equipo antes que para la gente." },
+            { "t": "Espichas y llagares", "d": "En un llagar se habla y se canta mucho. Pregunta a qué hora puede empezar el baile y dónde se pone la mesa de sonido." },
+            { "t": "Hoy hay un DJ con base aquí", "d": "Pide con margen: si ese día ya lo tiene cogido, te da tiempo a buscar a alguien que viaje desde otra ciudad." }
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Gran Canaria",
+      "todas": ["Las Palmas"],
+      "enlaces": [],
+      "paginas": {
+        "laspalmas": {
+          "ciudad": "Las Palmas",
+          "cambio": "2027-01-01",
+          "cerca": [],
+          "titulo": "Contratar DJ en Las Palmas para bodas, cumpleaños y fiestas",
+          "desc": "DJ en Las Palmas para tu boda, cumpleaños o fiesta en Gran Canaria. Mira su ficha, di tu fecha y habláis por el chat. Pedir es gratis.",
+          "intro": "¿Buscas DJ en Las Palmas, Telde, Maspalomas o Mogán? Tu petición le llega al DJ de Las Palmas, y si puede ese día te contesta. Miras su ficha, habláis por el chat y decides. Pedirlo es gratis.",
+          "lema": "Verano todo el año",
+          "tituloPropio": "Una fiesta en Las Palmas tiene sus cosas",
+          "propio": [
+            { "t": "Carnaval, la fecha más pedida", "d": "Entre enero y marzo la ciudad vive para el Carnaval. Si tu fiesta cae ahí, cierra el DJ con meses." },
+            { "t": "San Juan en Las Canteras", "d": "La noche del 23 de junio la playa se llena. Si tu local está cerca, pide que el equipo llegue por la mañana." },
+            { "t": "Villas y hoteles del sur", "d": "En Maspalomas o Mogán suelen pedir bajar la música pronto al aire libre. Pregúntalo antes de contratar las horas." },
+            { "t": "Viento y humedad", "d": "En terrazas y azoteas junto al mar, busca un rincón resguardado para la mesa y los altavoces." }
           ]
         }
       }

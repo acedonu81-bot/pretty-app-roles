@@ -28,7 +28,7 @@ import { referenciaDe, respuestaPrecioOficio, valorPrecioOficio } from '@/data/p
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
 import { servicioDePagina } from '@/lib/servicioDeRol';
-import { irAlFormulario, marcaPrincipal, NOTA_OFICIOS } from '@/lib/formularioEnPagina';
+import { irAlFormulario, NOTA_OFICIOS } from '@/lib/formularioEnPagina';
 import { logEvent } from '@/lib/track';
 import { marcaPedir, atenderToquesTempranos } from '@/lib/toqueTemprano';
 import BarraPedirMovil from '@/components/BarraPedirMovil';
@@ -356,12 +356,12 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
     desc: (c) => {
       if (c === 'Ibiza') return 'DJ villa Ibiza, DJ fiesta privada Ibiza, DJ pool party Ibiza. DJs verificados disponibles en temporada. Flash Booking para urgencias. Contratos digitales..';
       if (c === 'Palma') return 'DJ villa Mallorca, DJ pool party Palma, DJ fiestas privadas Mallorca. Temporada mayo-octubre. Flash Booking para urgencias..';
-      return `DJs verificados en ${c}: Tech House, Techno, Comercial y más. Flash Booking para urgencias. Contrato digital opcional.`;
+      return `DJ en ${c} para bodas, cumpleaños y fiestas. Di tu fecha y te contestan los que puedan ir. Pedirlo es gratis.`;
     },
     intro: (c, venues) => {
       if (c === 'Ibiza') return 'Ibiza es el destino número uno para DJs y eventos privados en Europa. Villas, yates, pool parties y clubs de clase mundial como Amnesia, Pacha o DC-10. XPEAK conecta organizadores con DJs verificados disponibles en Ibiza para fiestas privadas, eventos en villa y clubs. Temporada activa de mayo a octubre.';
       if (c === 'Palma') return 'Mallorca concentra cientos de eventos privados en finca, villa y yate de mayo a octubre. XPEAK conecta organizadores con DJs verificados en Palma y toda Mallorca: desde pool parties en villas hasta bodas en finca y eventos corporativos en hotel resort.';
-      return `${c} concentra una de las escenas de eventos y entretenimiento más activas de España. Desde clubs hasta eventos privados, XPEAK conecta salas, promotoras y organizadores con DJs verificados disponibles ahora mismo.`;
+      return `¿Buscas DJ en ${c}? Di qué día es y dónde, y te contestan los que puedan ir. Miras quiénes son, habláis por el chat y decides. Pedirlo es gratis.`;
     },
     faqs: (c, precio) => [
       { q: `¿Cuánto cuesta contratar un DJ en ${c}?`, a: c === 'Ibiza'
@@ -996,6 +996,9 @@ function BloquesCompletos({ ciudad, profs, st, onPedir, ambito = ciudad, regiona
   );
 }
 
+// En ordenador, el formulario a la izquierda y el texto al lado, para no dejar medio ancho vacío.
+const DOS_COLUMNAS = 'lg:grid lg:grid-cols-[28rem_1fr] lg:gap-12 lg:items-start';
+
 export default function CityLanding() {
   const { ciudad } = useParams<{ ciudad: string }>();
   const { pathname } = useLocation();
@@ -1133,6 +1136,9 @@ export default function CityLanding() {
   const hasInventory = professionals.length > 0;
   const otras = otrasCiudades(categorySlug, cityData.slug);
   const guias = guiasDeOficio(categorySlug, cityData.slug);
+  // El formulario va antes que el texto: en el móvil era un botón que no se veía sin bajar (1 ene 2027).
+  // Madrid abre con «¿Qué celebras?» y Barcelona no se toca hasta mediados de enero, que se mide.
+  const formArriba = !entradaAnuncio && !!servicioForm && canonicalBase !== '/contratar-dj/barcelona';
   const intro = (
           <p className="text-sm sm:text-lg mb-8 max-w-2xl leading-relaxed" style={{ color: '#4b5563' }}>
             {deRegion ? deRegion.intro : completa
@@ -1221,18 +1227,20 @@ export default function CityLanding() {
         {conFoto && !entradaAnuncio && <PortadaFiesta>{h1}</PortadaFiesta>}
 
         <section className={`max-w-5xl mx-auto px-4 sm:px-6 ${esIbiza ? 'pt-4 pb-6' : entradaAnuncio ? 'pb-10' : deRegion ? 'pt-6 pb-10' : conFoto ? 'relative z-10 -mt-5 pb-12 sm:pb-16' : 'pt-6 sm:pt-8 pb-6'}`}>
-          {!conFoto && intro}
+          {!conFoto && !formArriba && intro}
           {entradaAnuncio && <EntradaAnuncio ciudad={cityData.ciudad} djs={professionals} onElegir={ev => { setEventoAnuncio(ev); setPedir(true); }} />}
           {entradaAnuncio && !ads && <div className="mt-8">{intro}</div>}
           {completa && !entradaAnuncio && (
-            <div className="mb-3">
+            <div className={`mb-3 ${formArriba ? DOS_COLUMNAS : ''}`}>
+              <div>
               <ParticularRequestModal enLinea onClose={() => {}} inicial={{ service: 'DJ', location: lugarInicial }} />
-              {conFoto && <div className="mt-6">{intro}</div>}
               <a href="#djs"
                 className="inline-flex items-center gap-2 mt-4 px-6 py-3 rounded-xl font-bold text-sm"
                 style={{ background: '#FFFFFF', border: '1.5px solid #2563EB', color: '#2563EB' }}>
                 {st ? 'Ver los DJs y sus precios' : 'Ver los DJs'} <ArrowRight size={14} />
               </a>
+              </div>
+              {formArriba && <div className="mt-6 lg:mt-2">{intro}</div>}
             </div>
           )}
           {completa ? (
@@ -1245,21 +1253,20 @@ export default function CityLanding() {
             )
           ) : (
           <>
+          {sePide && (
+            <div className={`mb-5 ${DOS_COLUMNAS}`}>
+              <ParticularRequestModal key={canonicalBase} enLinea onClose={() => {}} inicial={{ service: servicioForm!, location: cityData.ciudad }} />
+              <div className="mt-6 lg:mt-2">{intro}</div>
+            </div>
+          )}
           <div className="flex flex-col sm:flex-row gap-3">
-            {sePide && (
-            <button type="button" {...marcaPedir('ciudad:principal')} {...marcaPrincipal} onClick={pedirAqui}
-              className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105"
-              style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-              <Zap size={15} /> Pedir presupuesto
-            </button>
-            )}
             <a href={`/directorio/${dirSlug}`}
               className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105"
               style={sePide ? { background: '#FFFFFF', border: '1.5px solid #2563EB', color: '#2563EB' } : { background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
               {sePide ? 'Ver fichas' : 'Ver fichas y pedir presupuesto'} <ArrowRight size={14} />
             </a>
           </div>
-          <p className="text-xs mt-3" style={{ color: '#4b5563' }}>Gratis y sin registro.</p>
+          {!sePide && <p className="text-xs mt-3" style={{ color: '#4b5563' }}>Gratis y sin registro.</p>}
           {!ads && (
           <p className="text-xs mt-3" style={{ color: '#4b5563' }}>
             ¿Eres sala o empresa? <a href="/auth?mode=register&role=empresario" style={{ color: '#8B6A00', fontWeight: 700 }}>Publica una oferta</a>
@@ -1344,12 +1351,12 @@ export default function CityLanding() {
             {professionals.length > 0 ? (
               <>
                 <h2 className="text-xl sm:text-2xl font-black mb-2">
-                  {deRegion && deLaCiudad < professionals.length && !deRegion?.regional ? `${professionals.length} DJs para tu fiesta en ${cityData.ciudad}` : completa ? `Los ${professionals.length} DJs de ${cityData.ciudad} en XPEAK` : `${catData.keyword} disponibles en ${cityData.ciudad}`}
+                  {deRegion && deLaCiudad < professionals.length && !deRegion?.regional ? `${professionals.length} DJs para tu fiesta en ${cityData.ciudad}` : completa ? (professionals.length === 1 ? `El DJ de ${cityData.ciudad} en XPEAK` : `Los ${professionals.length} DJs de ${cityData.ciudad} en XPEAK`) : `${catData.keyword} en ${cityData.ciudad}`}
                 </h2>
                 <p className="text-sm mb-6" style={{ color: '#5b6472' }}>
                   {deRegion && !deRegion?.regional && deLaCiudad < professionals.length
                     ? `${deLaCiudad ? `Primero los de ${cityData.ciudad} y después los de cerca.` : `Tienen su base en ${deRegion.cerca.join(', ').replace(/, ([^,]*)$/, ' y $1')}.`} Te contestan los que puedan ir.`
-                    : 'Profesionales verificados activos en XPEAK. Contacto directo, sin intermediarios.'}
+                    : professionals.length === 1 ? 'Toca su ficha para ver sus fotos y sus trabajos.' : 'Toca una ficha para ver sus fotos y sus trabajos.'}
                 </p>
                 <ProfGrid profs={completa && !verTodos ? professionals.slice(0, DJS_VISIBLES) : professionals} detalle={completa} />
                 {completa && !verTodos && professionals.length > DJS_VISIBLES && (
