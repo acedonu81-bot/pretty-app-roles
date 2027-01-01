@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { CACHES_HUMOR, CASOS_HUMOR, HUMOR } from './cachesHumor';
 import { BAILE } from './clasesDeBaile';
 import { AZAFATA_ACTO, CASOS_FOTO, FOTO, FOTO_NOCHE } from './contratosGuias';
+import { DIECIOCHO, MARGEN, TEMAS_ARROZ } from './temasArroz';
+import { CONTRATOS_FOTOMATON, FOTOMATON } from './fotomaton';
 import { MENU_COMUNION, MENUS_COMUNION, totalComunion } from './menusComunion';
 import { BARRA, cuentaBarra, MENU_BODA, MENUS_BODA, textoMenuBoda } from './menusBoda';
 import { alosDiecisiete, NUMEROS_UNO } from './numerosUno';
@@ -66,4 +68,22 @@ describe('números uno por año', () => {
     expect(new Set(Object.values(NUMEROS_UNO).map(([c]) => c)).size).toBe(52);
   });
   it('quien cumple 40 en 2027 tenía 17 en 2004', () => expect(alosDiecisiete(40)).toMatchObject({ anio: 2004, artista: 'O-Zone' }));
+});
+
+describe('fotomatón', () => {
+  it('las horquillas salen de las tarifas publicadas', () => {
+    expect(FOTOMATON).toEqual({ dos: '250-396 €', tres: '300-490 €', giro: '400-490 €', extra: '50-94 €', publicos: '424-800 €' });
+  });
+  it('los contratos van de menos a más y enlazan al registro', () => {
+    expect([...CONTRATOS_FOTOMATON].sort((a, b) => a.precio - b.precio)).toEqual(CONTRATOS_FOTOMATON);
+    CONTRATOS_FOTOMATON.forEach(c => expect(c.url).toMatch(/^https:\/\/contractaciopublica\.cat\/ca\/detall-publicacio\/[0-9a-f-]{36}\/\d+$/));
+  });
+});
+
+describe('dieciocho minutos de arroz', () => {
+  it('hay varias formas de clavarlo', () => {
+    let clavadas = 0;
+    for (let m = 1; m < 1 << TEMAS_ARROZ.length; m++) if (TEMAS_ARROZ.reduce((s, t, i) => s + (m >> i & 1 ? t.s : 0), -DIECIOCHO) ** 2 <= MARGEN ** 2) clavadas++;
+    expect(clavadas).toBeGreaterThan(10);
+  });
 });

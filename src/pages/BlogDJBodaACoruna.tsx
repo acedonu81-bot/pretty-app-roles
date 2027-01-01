@@ -1,128 +1,76 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import ElVientoEnElMicro from '@/components/blog-guia/ElVientoEnElMicro';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en A Coruña: precio y cómo contratar en 2027', description: 'Cuánto cuesta un DJ para una boda en A Coruña. Precios reales, pazos, fincas gallegas y cómo contratar el mejor DJ en Galicia.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-a-coruna' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en A Coruña?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('a-coruna') } },
-  { '@type': 'Question', name: '¿Cuándo es la mejor época para casarse en A Coruña?', acceptedAnswer: { '@type': 'Answer', text: 'Junio, julio y agosto son los meses preferidos por mejor clima. Galicia tiene lluvia frecuente en otoño e invierno, así que para bodas al exterior los meses de verano son los más seguros. Septiembre puede ser bueno si el tiempo acompaña. Las bodas de interior en pazos o salones funcionan todo el año.' } },
-  { '@type': 'Question', name: '¿Qué son los pazos y son buenos para bodas?', acceptedAnswer: { '@type': 'Answer', text: 'Los pazos son casas nobiliarias gallegas, muchas del siglo XVII-XVIII, con jardines, capilla y gran capacidad. Son los venues de boda más demandados en Galicia. Algunos son hoteles rurales o tienen servicio de catering propio. Suelen pedir una lista de proveedores aprobados: comprueba que tu DJ puede trabajar allí.' } },
-  { '@type': 'Question', name: '¿Los DJs gallegos conocen la música tradicional para la gaita en bodas?', acceptedAnswer: { '@type': 'Answer', text: 'La mayoría de bodas gallegas incluyen gaita en la ceremonia o el cóctel, con un gaiteiro (músico de gaita), no con el DJ. El DJ toma el relevo en la cena y pista. Algunos DJs locales saben integrar música celta o fusión gallega en sus sesiones si el cliente lo pide.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas A Coruña', item: 'https://xpeak.es/blog/dj-bodas-a-coruna' }] };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=1387&k=gal';
 
-const ZONAS = [
-  { zona: 'A Coruña capital', fincas: 'Casas de indianos, fincas en el entorno urbano', nota: 'Buen acceso, variedad de venues' },
-  { zona: 'Rías Altas', fincas: 'Pazos en Betanzos, Ferrol, Pontedeume', nota: 'Entorno verde e histórico' },
-  { zona: 'Costa da Morte', fincas: 'Fincas con vistas al Atlántico', nota: 'Íntimo y espectacular' },
-  { zona: 'Interior: Terra de Soneira', fincas: 'Casas rurales y fincas agropecuarias', nota: 'Mucho espacio' },
-];
-
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en A Coruña', description: 'Encuentra y contrata DJs verificados para bodas y eventos en A Coruña. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'A Coruña' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-a-coruna' };
+const path = '/blog/dj-bodas-a-coruna';
+const C = '#155E75';
 
 export default function BlogDJBodaACoruna() {
   return (
-    <>
-      <Helmet>
-        <title>DJ para bodas en A Coruña: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una boda en A Coruña. Precios reales, pazos gallegos, fincas y cómo contratar el mejor DJ en Galicia." />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-bodas-a-coruna" />
-        <meta property="og:title" content="DJ para bodas en A Coruña: precio 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precios reales de DJs de boda en A Coruña. Pazos gallegos y cómo elegir el perfil correcto." />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-bodas-a-coruna" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('coruna')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · A Coruña · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en A Coruña: precio y cómo contratar en 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Galicia tiene una tradición de bodas muy arraigada con los pazos como venue estrella. A Coruña combina venues históricos, fincas atlánticas y una escena de DJs activa. Estos son los precios y las claves para contratar en 2027.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cuesta un DJ para una boda en A Coruña?"
-              answer={respuestaPrecioBoda('a-coruna')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en A Coruña (2027)</h2>
-              <PreciosBodaCiudad ciudad="a-coruna">Algunos pazos tienen lista de proveedores aprobados: verifica antes de contratar.</PreciosBodaCiudad>
-            </section>
-            <FotoGrande foto={foto('disco-2', 'Un DJ anima al público')} />
-            <section>
-              <h2 className="text-lg font-black mb-4">Zonas de boda en A Coruña</h2>
-              <div className="space-y-3">
-                {ZONAS.map((z, i) => (
-                  <div key={z.zona} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <div className="flex items-start justify-between mb-1">
-                      <p className="text-xs font-bold">{z.zona}</p>
-                      <span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00' }}>{z.nota}</span>
-                    </div>
-                    <p className="text-xs" style={{ color: '#3d3d4e' }}>{z.fincas}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/dj-bodas-bilbao', cat: 'SEO Local', title: 'DJ para bodas en Bilbao: precio 2027' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en A Coruña?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con DJs verificados en toda Galicia. Contrato digital opcional.</p>
-              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en A Coruña →</a>
-            </div>
-          </div>
-
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-a-coruna' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en A Coruña: precio 2027 y qué hacer con el viento" h1="DJ para bodas en A Coruña: cuánto cuesta y cómo se pelea con el viento"
+      metaDesc="Cuánto cuesta un DJ para una boda en A Coruña en 2027, cómo evitar que el viento se coma la ceremonia y qué cambia entre un pazo, la costa y la ciudad."
+      entradilla="En A Coruña el viento viene sin invitación. Escucha lo que le hace a una lectura y cómo se arregla."
+      publicada="2026-06-03" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en A Coruña' }]}
+      foto={fotoCiudad('coruna')!} color={C}
+      pieza={<ElVientoEnElMicro articulo={path} />}
+      indice={[{ id: 'pieza', label: 'El viento en el micro' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'ceremonia', label: 'La ceremonia fuera' }, { id: 'sitio', label: 'Pazo, costa o ciudad' }, { id: 'lluvia', label: 'Si llueve' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Qué micro lleva para fuera', como: 'Quieres oír «con funda». Y cuántos: uno para quien oficia y otro para quien lee.' },
+            { que: 'Si hace ceremonia y fiesta', como: 'Son dos equipos en dos sitios. Pregunta si monta los dos o si hay que moverlo con los invitados delante.' },
+            { que: 'Cómo sujeta los altavoces', como: 'Un trípode con una racha se cae. Pesos en la base o altavoz al suelo.' },
+            { que: 'Hasta dónde va', como: 'De la ciudad a la Costa da Morte hay hora y pico. Cierra el viaje en el precio.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Pedir precio a DJs" href="/pedir" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#9A3412', indice: [{ id: 'maleta', label: 'La maleta del norte' }], contenido: <>
+          <H2 id="maleta">La maleta del norte</H2>
+          <P>Dos fundas de pelo, cinta americana, bridas, una lona y cuatro pesos. Cabe en una bolsa y te salva tres bodas al año.</P>
+          <P>Prueba el micro donde va a estar quien lee, de cara al viento, no donde estás tú. Y corta los graves de la voz: por debajo de cien hercios ahí solo hay soplido.</P>
+          <Invitacion color="#9A3412" titulo="Que te escriban las parejas de A Coruña" texto="Tu tarifa, tus sesiones y hasta dónde vas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en A Coruña?', a: respuestaPrecioBoda('a-coruna') },
+        { q: '¿Cómo se evita el ruido del viento en la ceremonia?', a: 'Con una funda de pelo en el micro, de espaldas al viento y cerca de la boca. Subir el volumen no sirve: sube también el ruido.' },
+        { q: '¿Qué probabilidad hay de que llueva en verano?', a: 'En julio y en agosto llueve de media algo más de 5 días al mes, según AEMET. En mayo son 11 y en octubre, casi 13. Con lona o sala reservada se duerme mejor.' },
+        { q: '¿Cuántas horas se contratan?', a: 'Lo normal son seis de fiesta. Si queréis música en la ceremonia y en el cóctel, serán nueve o diez, y conviene cerrarlo desde el principio.' },
+        { q: '¿Con cuánta antelación se reserva?', a: 'Para un sábado de junio a septiembre, entre seis meses y un año. Para un viernes o para el invierno, con dos o tres meses se encuentra.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/dj-bodas-santiago">cómo suena una boda entre piedra, en Santiago</A> o mira <A href="/blog/dj-bodas-vigo">la guía de Vigo</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en A Coruña</H2>
+      <PreciosBodaCiudad ciudad="a-coruna" grande>
+        <P>Son tarifas de toda España, porque todavía no hay bastantes DJs de A Coruña con el precio publicado. <S>Compara siempre con las mismas horas y con el mismo equipo.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="ceremonia">La ceremonia fuera</H2>
+      <Lista color={C} filas={[
+        { que: 'De cara a tierra', como: 'Que quien lee dé la espalda al mar. El cuerpo tapa el viento y detrás quedan las fotos buenas.' },
+        { que: 'Los votos, en cartulina', como: 'Un folio se dobla y tiembla. Una tarjeta gruesa se sujeta con una mano.' },
+        { que: 'El micro, cerca', como: 'A cuatro dedos de la boca. Que alguien se lo enseñe a quien lee antes de empezar, no delante de todos.' },
+        { que: 'La música, corta', como: 'Entrada, firmas y salida. Entre medias, silencio y mar.' },
+      ]} />
+      <FotoGrande foto={foto('djcor-2', 'Una ceremonia al anochecer bajo una carpa abierta, con los novios al fondo frente al mar', '50% 60%')} pie="Una carpa abierta quita la lluvia, pero no el viento. Pide laterales que se puedan bajar." />
+      <H2 id="sitio">Pazo, costa o ciudad</H2>
+      <Lista color={C} filas={[
+        { que: 'Un pazo', como: 'En las Mariñas o hacia Betanzos. Muros que paran el viento y una instalación eléctrica con años: pregunta cuánta luz hay.' },
+        { que: 'La costa', como: 'De Sada a Malpica. Las mejores vistas y las peores rachas. El altavoz, pegado a una pared y mirando a la gente.' },
+        { que: 'La ciudad', como: 'Salones y hoteles con limitador de sonido. El volumen no lo decide el DJ, así que pregunta a qué hora baja.' },
+      ]} />
+      <H2 id="lluvia">Si llueve</H2>
+      <P>En A Coruña llueve de media 5,5 días en julio y 5,7 en agosto, según <A href={CLIMA}>AEMET</A>. Pocos, pero nadie te dice cuáles. Y la máxima media de agosto no llega a 23 grados: por la noche se baila con chaqueta.</P>
+      <P>Elegid el plan de dentro el mismo día que elegís el de fuera, y poned una hora para decidir. A las doce del mediodía se mira el cielo y ya no se cambia más.</P>
+    </GuiaRevista>
   );
 }

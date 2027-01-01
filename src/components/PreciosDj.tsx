@@ -1,4 +1,5 @@
 import { BAILE } from '@/data/clasesDeBaile';
+import { CONTRATOS_FOTOMATON, TARIFAS_FOTOMATON } from '@/data/fotomaton';
 import { MENUS_BODA } from '@/data/menusBoda';
 import type { ReactNode } from 'react';
 import { BODA_TOTAL, COMUNION, CONSUEGRA, CONVENIO_DJ, DISCO_MOVIL, EN_VIVO, MAGO, MENU_EMPRESA, STAFF, TUREGANO } from '@/data/preciosDjFuentes';
@@ -40,6 +41,7 @@ const FUENTES = {
   fotoComunion: <>Reportaje de comunión: lo habitual según <A href={COMUNION_FOTO.cronoshare.url}>Cronoshare</A>. Gasto medio en fotos: <A href={COMUNION_FOTO.bankinter.url}>Bankinter</A>.</>,
   menusBoda: <>Cubierto: lo que publican tres hoteles en su folleto de bodas, IVA incluido, leído el 31 de diciembre de 2026: {MENUS_BODA.map((m, i) => <span key={m.url}>{i ? ', ' : ''}<A href={m.url}>{m.nombre}, {m.sitio}</A> ({m.anio})</span>)}.</>,
   baile: <>Clase por horas, talleres y actuaciones: contratos de ayuntamientos de Cataluña, con IVA: {[BAILE.hora, BAILE.taller, BAILE.magistral, BAILE.gala, BAILE.fiesta].map((b, i) => <span key={b.url}>{i ? ', ' : ''}<A href={b.url}>{b.que}</A></span>)}. Escuelas: las de Barcelona que recoge <A href={BAILE.urlEscuelas}>Barcelona Urbana</A>, diciembre de 2026.</>,
+  fotomaton: <>Tarifas: lo que publican en su web {TARIFAS_FOTOMATON.map((t, i) => <span key={t.url}>{i ? ', ' : ''}<A href={t.url}>{t.nombre}</A> ({t.sitio})</span>)}, leído el 1 de enero de 2027. Pregunta si llevan IVA. Actos públicos: contratos de Cataluña de 2025 y 2026, con IVA: {CONTRATOS_FOTOMATON.map((c, i) => <span key={c.url}>{i ? ', ' : ''}<A href={c.url}>{c.que}</A></span>)}.</>,
   mago: <>Mago: lo habitual según <A href={MAGO.url}>Cronoshare</A>, para cualquier evento.</>,
 };
 

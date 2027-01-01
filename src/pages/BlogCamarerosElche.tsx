@@ -1,97 +1,78 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Users, Wallet } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import LaNocheDeLAlba from '@/components/blog-guia/LaNocheDeLAlba';
+import PreciosOficio from '@/components/PreciosOficio';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
-import PreciosOficio from '@/components/PreciosOficio';
-import { respuestaOficio } from '@/data/preciosOficios';
+import { respuestaComparar, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Elche: guía 2027', description: 'Cuánto cobran los camareros y bartenders para bodas y eventos corporativos en Elche. Precios con su fuente y su fecha.', datePublished: '2026-05-12', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-elche' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Elche?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('camareros', 'Elche') } },
-  { '@type': 'Question', name: '¿Dónde hay más demanda de camareros para eventos en Elche?', acceptedAnswer: { '@type': 'Answer', text: 'Las fincas de bodas del término municipal, muy extenso y con zonas de huerta tradicional, concentran buena parte de la demanda en temporada alta. El centro histórico, junto al Palmeral de Elche, acoge bodas urbanas y eventos vinculados al Misteri d\'Elx en agosto.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación reservar camareros para una boda en Elche?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en temporada alta (mayo-septiembre) reserva con 2-3 meses de antelación. Si tu evento coincide con las fechas del Misteri d\'Elx en agosto, conviene anticiparse un poco más porque hay mucho personal ocupado en el evento cultural.' } },
-  { '@type': 'Question', name: '¿Cuántos camareros necesito para una boda en Elche?', acceptedAnswer: { '@type': 'Answer', text: 'La proporción estándar es 1 camarero por cada 10 invitados en cena sentada y 1 por cada 15-20 en formato cóctel. Para una boda de 100 invitados en una finca de la zona, lo habitual es contar con 7-9 camareros más 1 bartender.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Camareros Elche', item: 'https://xpeak.es/blog/camareros-eventos-elche' }] };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=8019&k=val';
+const PALMERAL = 'https://whc.unesco.org/es/list/930';
+
+const path = '/blog/camareros-eventos-elche';
+const C = '#5B21B6';
 
 export default function BlogCamarerosElche() {
   return (
-    <>
-      <Helmet>
-        <title>Precio camareros para eventos en Elche 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran los camareros y bartenders para bodas y eventos corporativos en Elche. Precios con su fuente y su fecha." />
-        <link rel="canonical" href="https://xpeak.es/blog/camareros-eventos-elche" />
-        <meta property="og:title" content="Precio camareros eventos Elche 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Tarifas de camareros y bartenders para bodas y eventos en Elche." />
-        <meta property="og:url" content="https://xpeak.es/blog/camareros-eventos-elche" />
-        <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('elche')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Staff · Elche · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Elche: guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Elche combina un extenso término municipal con fincas de huerta tradicional para bodas y un centro histórico junto al Palmeral, Patrimonio de la Humanidad.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cobran los camareros de eventos en Elche?"
-              answer={respuestaOficio('camareros', 'Elche')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Cuánto cuesta un camarero en Elche</h2>
-              <PreciosOficio oficio="camareros" />
-            </section>
-            <FotoGrande foto={foto('hosteleria-2', 'Mesas de un restaurante puestas antes de abrir')} />
-            <section>
-              <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Elche</h2>
-              <div className="space-y-2">{['Fincas de bodas en el término municipal y zonas de huerta tradicional','Centro histórico y entorno del Palmeral de Elche: bodas urbanas y eventos institucionales','Misteri d\'Elx (agosto): eventos privados y celebraciones vinculadas al evento cultural','Polígonos y naves del sector del calzado: comidas de empresa y eventos corporativos'].map((item,i) => (<div key={i} className="flex items-start gap-3 p-3 rounded-lg" style={{ background: 'rgba(0,0,0,0.02)' }}><span className="text-xs font-black shrink-0 mt-0.5" style={{ color: '#2563EB' }}>✓</span><p className="text-xs" style={{ color: '#111' }}>{item}</p></div>))}</div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">{faqStructured.mainEntity.map(f => (<div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}><h3 className="text-sm font-bold mb-2">{f.name}</h3><p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p></div>))}</div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
-                  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', cat: 'Nacional', title: 'Cuánto cobra un camarero de eventos en España 2027' },
-                  { href: '/blog/cuantos-camareros-necesito-para-mi-boda', cat: 'Bodas', title: 'Cuántos camareros necesito para mi boda' },
-                  { href: '/blog/contratar-barman-evento-privado', cat: 'Staff', title: 'Barman evento privado: precio 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(37,99,235,0.1)', color: '#2563EB', border: '1px solid rgba(37,99,235,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(37,99,235,0.04)', border: '1px solid rgba(37,99,235,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Necesitas camareros para tu evento en Elche?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Elche. Contrato digital opcional.</p>
-              <a href="/contratar-staff/elche" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#2563EB,#B8941E)', color: '#000' }}>Ver camareros en Elche →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/camareros-eventos-elche' tag='Camareros' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Camareros para eventos en Elche: precio 2027 y la Nit de l’Albà" h1="Camareros para eventos en Elche: cuánto cuestan y la noche más difícil"
+      metaDesc="Cuánto cobra un camarero de eventos en Elche en 2027, cuántos hacen falta y cómo se organiza una cena la noche del 13 de agosto, hora a hora."
+      entradilla="Hay una noche al año en la que en Elche se deja de servir a las doce menos cinco. Mueve el reloj."
+      publicada="2026-05-12" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="Camareros"
+      migas={[{ nombre: 'Camareros', href: '/contratar-camareros' }, { nombre: 'Elche' }]}
+      foto={fotoCiudad('elche')!} color={C}
+      pieza={<LaNocheDeLAlba articulo={path} />}
+      indice={[{ id: 'pieza', label: 'La Nit de l’Albà' }, { id: 'precio', label: 'Cuánto cuestan' }, { id: 'cuantos', label: 'Cuántos hacen falta' }, { id: 'sitio', label: 'Huerto, playa o nave' }, { id: 'agosto', label: 'Agosto' }]}
+      pregunta="¿Buscas camareros o lo eres?"
+      caminos={[
+        { id: 'busco', titulo: 'Busco camareros', Icon: Users, color: C, indice: [{ id: 'pedir', label: 'Qué contarles' }], contenido: <>
+          <H2 id="pedir">Qué contarles</H2>
+          <Lista color={C} filas={[
+            { que: 'Qué día cae', como: 'Si es entre el 13 y el 15 de agosto, dilo en la primera frase. Lo demás ya se hablará.' },
+            { que: 'Dónde está la cocina', como: 'En muchos huertos está en otro edificio. Cada viaje cuenta.' },
+            { que: 'Si hay arroz', como: 'Sale todo a la vez y no espera. Hacen falta más manos durante veinte minutos que en el resto de la comida.' },
+            { que: 'Cómo se vuelve', como: 'Si acaba de madrugada en el campo o en Arenales, pregunta quién lleva al equipo.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y cuántos sois" texto="Quien esté libre te contesta con su precio." boton="Ver camareros en Elche" href="/contratar-camareros/elche" />
+        </> },
+        { id: 'soy', titulo: 'Trabajo de camarero', Icon: Wallet, color: '#0F766E', indice: [{ id: 'agosto-tuyo', label: 'Cobrar bien agosto' }], contenido: <>
+          <H2 id="agosto-tuyo">Cobrar bien agosto</H2>
+          <P>La noche del 13 todo el mundo quiere estar en una azotea, tú también. Si trabajas, que se note en la tarifa y que esté hablado en junio, no el día antes.</P>
+          <P>El resto del año, Elche vive de bodas en huertos, comuniones y comidas de empresa. Apunta qué sabes hacer: sala, barra o arroces. El que sabe emplatar un arroz para cien repite.</P>
+          <Invitacion color="#0F766E" titulo="Que te encuentren antes del verano" texto="Tu experiencia, tu tarifa y los días que puedes." boton="Crear mi perfil" href="/auth?mode=register" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cobra un camarero de eventos en Elche?', a: respuestaOficio('camareros', 'Elche') },
+        { q: '¿Cuántos camareros necesito para 100 invitados?', a: 'Para un cóctel de pie, cinco o seis. Para una comida en mesa, ocho o nueve. Si hay arroz, pide uno más solo para el pase.' },
+        { q: '¿Cobran distinto que en otras ciudades?', a: respuestaComparar('Elche') },
+        { q: '¿Se puede dar una cena la noche de la Nit de l’Albà?', a: 'Sí, y es preciosa si acaba pronto. Cena terminada a las once, mesas limpias a las once y cuarto y nadie sirviendo a medianoche. Evita manteles de papel y toldos abiertos: caen restos de cohetes.' },
+        { q: '¿Cuándo hay que reservar para agosto?', a: 'Antes de mayo para la semana del 13 al 15. Para el resto del verano, con dos meses se encuentra gente buena.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/cuanto-cobra-un-camarero-de-eventos">los precios en toda España</A> o mira <A href="/contratar-camareros/elche">los camareros de Elche</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuestan los camareros en Elche</H2>
+      <PreciosOficio oficio="camareros" ciudad="Elche" grande />
+      <P>Son tarifas de toda España, porque aún no hay bastantes de Elche publicadas. <S>La noche del 13 de agosto no se paga como un martes: pregúntalo aparte.</S></P>
+      <H2 id="cuantos">Cuántos hacen falta</H2>
+      <Lista color={C} filas={[
+        { que: 'Cóctel de pie', como: 'Uno por cada veinte invitados y uno fijo en la barra.' },
+        { que: 'Comida en mesa', como: 'Uno por cada doce. Con niños, pide que salgan antes sus platos.' },
+        { que: 'Un arroz', como: 'Cuenta dos personas por paella grande: una sirve y otra lleva. En diez minutos tiene que estar todo el mundo comiendo.' },
+        { que: 'La recogida', como: 'Dos personas una hora. En una terraza con fuegos, hora y media.' },
+      ]} />
+      <P>Son las cuentas que usamos para empezar a hablar, no una norma.</P>
+      <FotoGrande foto={foto('camelc-palmas', 'Palmeras de fuego blancas sobre el palmeral y los edificios de Elche', '60% 50%')} pie="La Nit de l’Albà de 2010, con el palmeral a oscuras debajo." />
+      <H2 id="sitio">Huerto, playa o nave</H2>
+      <Lista color={C} filas={[
+        { que: 'Un huerto del palmeral', como: 'Sombra, tierra en el suelo y dátiles que caen. Ruedas grandes en los carros y nada de tacón fino.' },
+        { que: 'Arenales o La Marina', como: 'Viento de tarde. Copas bajas, servilletas de tela y pinzas en los manteles.' },
+        { que: 'Una nave o un polígono', como: 'Aparcas en la puerta y no molestas a nadie. A cambio hay que llevarlo todo, hasta el agua.' },
+      ]} />
+      <P>El <A href={PALMERAL}>palmeral es Patrimonio de la Humanidad</A>. En algunos huertos no se puede clavar, atar ni encender nada. Pregunta antes de encargar las antorchas.</P>
+      <H2 id="agosto">Agosto</H2>
+      <P>La máxima media es de 30,7 grados y llueve menos de un día en todo el mes, según los datos de <A href={CLIMA}>AEMET en el aeropuerto</A>. Puedes montar fuera casi sin mirar el cielo.</P>
+      <P>Lo que falta en agosto no es sol, es gente. Cierra primero al equipo, luego la hora y lo último la decoración.</P>
+    </GuiaRevista>
   );
 }

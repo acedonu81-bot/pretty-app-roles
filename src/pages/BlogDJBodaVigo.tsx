@@ -1,70 +1,76 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import TocaLasVieiras from '@/components/blog-guia/TocaLasVieiras';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
-const slug = 'dj-bodas-vigo'; const ciudad = 'Vigo';
-const ZONAS = [{ zona: 'Vigo capital', fincas: 'Fincas con vistas a la Ría de Vigo', nota: 'Vistas espectaculares' },{ zona: 'Islas Cíes / Rías Bajas', fincas: 'Pazos con acceso a la costa', nota: 'Bodas de ensueño junto al mar' },{ zona: 'Interior Pontevedra', fincas: 'Pazos gallegos entre camelias', nota: 'Clásico y elegante' },{ zona: 'Baixo Miño', fincas: 'Fincas fronterizas con Portugal', nota: 'Espacioso' }];
-const faq = [{ q: `¿Cuánto cuesta un DJ para una boda en ${ciudad}?`, a: respuestaPrecioBoda('vigo') },{ q: `¿Cuándo es la mejor época para bodas en ${ciudad}?`, a: `Julio y agosto son los más seguros climáticamente. Las Rías Bajas tienen clima más suave que el norte de Galicia, con menos lluvia en verano.` },{ q: `¿Los pazos de Vigo tienen su propia lista de DJs?`, a: `Algunos pazos tienen proveedores recomendados, pero la mayoría permiten DJ externo. Confirma con el venue antes de cerrar el DJ y pregunta si hay restricciones de horario o decibelios.` }];
-const faqPageSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: `DJs para bodas en Vigo`, description: `Encuentra y contrata DJs verificados para bodas y eventos en Vigo. Contrato digital opcional.`, serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Vigo' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: `https://xpeak.es/blog/dj-bodas-vigo` };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=1495&k=gal';
+
+const path = '/blog/dj-bodas-vigo';
+const C = '#0F766E';
+
 export default function BlogDJBodaVigo() {
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: "DJ para bodas en Vigo: precio 2027",
-    description: respuestaPrecioBoda('vigo'),
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-06-07',
-    dateModified: '2026-12-27',
-    url: "https://xpeak.es/blog/dj-bodas-vigo",
-    mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/dj-bodas-vigo" },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: "DJ para bodas en Vigo: precio 2027", item: "https://xpeak.es/blog/dj-bodas-vigo" },
-    ],
-  };
-
-        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-  return (<><Helmet><title>DJ para bodas en Vigo: precio 2027 | XPEAK</title><meta name="description" content={`Cuánto cuesta un DJ para una boda en ${ciudad}. Precios 2027, pazos gallegos, Rías Bajas y cómo contratar.`} /><link rel="canonical" href={`https://xpeak.es/blog/${slug}`} /><meta property="og:title" content={`DJ bodas ${ciudad} 2027 | XPEAK`} /><meta property="og:url" content={`https://xpeak.es/blog/${slug}`} /><meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" /><meta name="twitter:card" content="summary_large_image" /><script type="application/ld+json">{JSON.stringify(serviceSchema)}</script><script type="application/ld+json">{JSON.stringify(articleSchema)}</script><script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script><script type="application/ld+json">{JSON.stringify(faqPageSchema)}</script></Helmet>
-  <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-    <PortadaRevista foto={fotoCiudad('vigo')!}>
-        <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · {ciudad} · XPEAK Blog</p>
-        <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en {ciudad}: precio y cómo contratar en 2027</h1>
-        <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>{ciudad} ofrece bodas con vistas a la Ría más impresionante de España, con pazos centenarios y un clima atlántico perfecto en verano. Guía completa de precios 2027.</p>
-        <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-    </PortadaRevista>
-    <CuerpoRevista>
-        <BlogAnswerBox question={`¿Cuánto cuesta un DJ para una boda en ${ciudad}?`} answer={respuestaPrecioBoda('vigo')} />
-      <div className="space-y-10">
-        <section><h2 className="text-lg font-black mb-4">Precios DJ boda en {ciudad} (2027)</h2><PreciosBodaCiudad ciudad="vigo" /></section>
-        <FotoGrande foto={foto('dj-1', 'Las manos de un DJ sobre la mesa de mezclas')} />
-        <section><h2 className="text-lg font-black mb-4">Zonas de boda en {ciudad}</h2><div className="space-y-3">{ZONAS.map((z,i)=>(<div key={z.zona} className="p-4 rounded-xl" style={{background:i%2===0?'rgba(0,0,0,0.025)':'rgba(0,0,0,0.015)',border:'1px solid rgba(0,0,0,0.04)'}}><div className="flex items-start justify-between mb-1"><p className="text-xs font-bold">{z.zona}</p><span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{background:'rgba(212,175,55,0.1)',color: '#8B6A00'}}>{z.nota}</span></div><p className="text-xs" style={{color:'#3d3d4e'}}>{z.fincas}</p></div>))}</div></section>
-        <section><h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2><div className="space-y-4">{faq.map(f=>(<div key={f.q} className="p-5 rounded-xl" style={{background:'rgba(0,0,0,0.03)',border:'1px solid rgba(0,0,0,0.06)'}}><h3 className="text-sm font-bold mb-2">{f.q}</h3><p className="text-sm leading-relaxed" style={{color:'#222'}}>{f.a}</p></div>))}</div></section>
-        <div className="p-6 rounded-2xl text-center" style={{background:'rgba(212,175,55,0.04)',border:'1px solid rgba(212,175,55,0.12)'}}><p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en {ciudad}?</p><p className="text-xs mb-4" style={{color:'#3d3d4e'}}>XPEAK conecta con DJs verificados en Galicia y las Rías Bajas. Contrato digital opcional.</p><a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black" style={{background:'linear-gradient(90deg,#D4AF37,#B8941E)',color:'#000'}}>Ver DJs de bodas en {ciudad} →</a></div>
-      </div>
-
-    </CuerpoRevista>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <BlogAuthor />
-    <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-vigo' tag='DJ' />
-    </div>
-        <FooterPublic />
-  </div></>);
+  return (
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Vigo: precio 2027, pazos y rías" h1="DJ para bodas en Vigo: cuánto cuesta y cuándo salen las pandeteras"
+      metaDesc="Cuánto cuesta un DJ para una boda en Vigo en 2027, cómo se mezcla con gaitas y pandeteras y qué cambia entre un pazo, la ría y un salón."
+      entradilla="En una boda de Vigo siempre hay alguien que sabe tocar. Pon la base y coge tú las conchas."
+      publicada="2026-06-07" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Vigo' }]}
+      foto={fotoCiudad('vigo')!} color={C}
+      pieza={<TocaLasVieiras articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Toca las vieiras' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'pandereta', label: 'Cuando tocan los invitados' }, { id: 'sitio', label: 'Pazo, ría o salón' }, { id: 'lluvia', label: 'La lluvia, con números' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Si deja tocar a la gente', como: 'Hay quien no suelta el micro. Mejor saberlo antes de que llegue la tía con la pandereta.' },
+            { que: 'Qué lleva de música gallega', como: 'Que te ponga dos ejemplos. Con «algo de gaitas» no basta.' },
+            { que: 'Si ha estado en ese pazo', como: 'Dónde se enchufa, por dónde se entra y a qué hora se quejan los vecinos.' },
+            { que: 'Qué hace si llueve', como: 'Quieres un plan con hora y sitio.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Pedir precio a DJs" href="/pedir" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#9D174D', indice: [{ id: 'juntos', label: 'Pinchar con pandereteiras' }], contenido: <>
+          <H2 id="juntos">Pinchar con pandereteiras</H2>
+          <P>Una muiñeira va en seis por ocho y tu sesión en cuatro por cuatro. No las mezcles: para, déjalas solas y vuelve cuando acaben.</P>
+          <P>Si quieren tocar encima de ti, baja a una base sencilla, sin voces y sin demasiados platos. Un micro a un metro, abierto poco a poco. El resto lo hacen ellas.</P>
+          <Invitacion color="#9D174D" titulo="Que te escriban las parejas de Vigo" texto="Tu tarifa, tus sesiones y hasta dónde vas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Vigo?', a: respuestaPrecioBoda('vigo') },
+        { q: '¿Se puede combinar DJ con gaiteros?', a: 'Sí, y se reparten bien: gaitas a la salida de la ceremonia y en la entrada al banquete, DJ desde el café. Que los dos sepan a qué hora acaba uno y empieza el otro.' },
+        { q: '¿Llueve mucho en Vigo en verano?', a: 'En julio y agosto, unos 5 días al mes de media, según AEMET. En mayo son más de 12 y en octubre, 13. Un plan de interior hace falta todo el año.' },
+        { q: '¿Hasta qué hora puede haber música?', a: 'Lo marca la licencia del sitio. En un pazo con casas cerca, pregunta a qué hora hay que bajar y a qué hora hay que apagar: no es la misma.' },
+        { q: '¿Con cuánta antelación se reserva?', a: 'Para un sábado de junio a septiembre, entre seis meses y un año. Para un viernes o para el invierno, con dos o tres meses se encuentra.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/dj-bodas-a-coruna">la boda con viento, en A Coruña</A> o mira <A href="/blog/10-errores-contratar-dj-boda">los diez errores al contratar DJ</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Vigo</H2>
+      <PreciosBodaCiudad ciudad="vigo" grande>
+        <P>Son tarifas de toda España, porque todavía no hay bastantes DJs de Vigo con el precio publicado. <S>Compara siempre con las mismas horas y con el mismo equipo.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="pandereta">Cuando tocan los invitados</H2>
+      <P>Las <A href="https://gl.wikipedia.org/wiki/Cunchas_(instrumento_musical)">conchas</A> son un instrumento de verdad en Galicia: dos vieiras que se frotan por las estrías. Ocupan un bolsillo y hacen ruido de sobra para una sala.</P>
+      <Lista color={C} filas={[
+        { que: 'Un cesto en la entrada', como: 'Veinte pares de conchas limpias y dos panderetas. Mejor recuerdo que una bolsa de peladillas.' },
+        { que: 'Un momento pactado', como: 'Después del postre y antes de abrir la pista. Diez minutos y a mano el micro.' },
+        { que: 'Alguien que empiece', como: 'Una prima que sepa. Cuando una persona toca bien, las demás la siguen.' },
+      ]} />
+      <FotoGrande foto={foto('djvig-2', 'Una fiesta de boda de noche al aire libre, con bombillas, músicos y los invitados alrededor', '50% 60%')} pie="Con los músicos a la misma altura que la gente, la pista se hace sola alrededor." />
+      <H2 id="sitio">Pazo, ría o salón</H2>
+      <Lista color={C} filas={[
+        { que: 'Un pazo', como: 'Hacia Nigrán, Mos o el Condado. Piedra, jardín y una sala donde no siempre caben todos: pregunta cuántos entran dentro si llueve.' },
+        { que: 'Frente a la ría', como: 'De Cangas a Baiona. Humedad por la noche: el equipo, tapado, y una caja con mantas junto a la pista.' },
+        { que: 'Un salón', como: 'Fácil para montar y con luz de sobra. Pide verlo de noche, que es como lo vais a usar.' },
+      ]} />
+      <H2 id="lluvia">La lluvia, con números</H2>
+      <P>En el aeropuerto de Vigo llueve de media 5 días en julio y 4,7 en agosto. En mayo son 12,4 y en octubre 13,1, según <A href={CLIMA}>AEMET</A>. Dos de cada cinco días en primavera.</P>
+      <P>Una carpa con suelo y laterales os deja decidir el mismo día. Una sin suelo, sobre césped mojado, acaba con los zapatos en la mano.</P>
+    </GuiaRevista>
+  );
 }

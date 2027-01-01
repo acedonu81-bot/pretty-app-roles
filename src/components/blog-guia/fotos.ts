@@ -204,6 +204,17 @@ const CREDITOS = {
   'djbil-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/dj-hands-on-sound-mixer-14536020/', licencia: 'licencia libre' },
   'maqval-ojo': { autor: 'Pexels', url: 'https://www.pexels.com/photo/a-close-up-shot-of-an-eyes-with-colorful-eyeshadow-7290125/', licencia: 'licencia libre' },
   'cambcn-pan': { autor: 'Pexels', url: 'https://www.pexels.com/photo/close-up-of-rustic-sourdough-bread-slice-33988128/', licencia: 'licencia libre' },
+  'fotoma-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/candid-men-using-photobooth-props-6519361/', licencia: 'licencia libre' },
+  'fotoma-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/1603844/', licencia: 'licencia libre' },
+  'camcor-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/charming-courtyard-with-white-walls-and-blue-door-40269137/', licencia: 'licencia libre' },
+  'camcor-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/gourmet-meal-served-on-outdoor-patio-39388300/', licencia: 'licencia libre' },
+  'djcor-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/9714792/', licencia: 'licencia libre' },
+  'contra-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/a-person-signing-a-document-in-close-up-shot-8730987/', licencia: 'licencia libre' },
+  'contra-3': { autor: 'Pexels', url: 'https://www.pexels.com/photo/8465071/', licencia: 'licencia libre' },
+  'djval-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/joyful-outdoor-night-party-with-string-lights-30505259/', licencia: 'licencia libre' },
+  'djvig-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/15964967/', licencia: 'licencia libre' },
+  'djmur-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/newlyweds-dancing-in-a-crowd-at-night-15964956/', licencia: 'licencia libre' },
+  'camelc-palmas': { autor: 'Jcca76', url: "https://commons.wikimedia.org/wiki/File:Elche,_L'Alborada_2010.jpg", licencia: 'CC BY-SA 4.0' },
 } satisfies Record<string, Credito>;
 
 export type IdFoto = keyof typeof CREDITOS;

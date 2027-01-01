@@ -1,97 +1,77 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
-import { foto } from '@/components/blog-guia/fotos';
-import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
+import { Users, Wallet } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import QueVinoLeSirves from '@/components/blog-guia/QueVinoLeSirves';
 import PreciosOficio from '@/components/PreciosOficio';
-import { respuestaOficio } from '@/data/preciosOficios';
+import { foto } from '@/components/blog-guia/fotos';
+import { respuestaComparar, respuestaOficio } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de camareros para eventos en Córdoba: guía 2027', description: 'Cuánto cobran los camareros y bartenders para bodas en cortijos y eventos en Córdoba. Precios con su fuente y su fecha.', datePublished: '2026-03-20', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/camareros-eventos-cordoba' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra un camarero de eventos en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('camareros', 'Córdoba') } },
-  { '@type': 'Question', name: '¿Dónde hay más demanda de camareros para eventos en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'Los cortijos del entorno de Córdoba concentran gran parte de la demanda de bodas en primavera y otoño. El Festival de los Patios en mayo genera un pico puntual de eventos y actividad turística en el casco histórico, y el centro de negocios mueve personal para eventos corporativos moderados.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación reservar camareros para una boda en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas en cortijos en temporada alta (primavera y otoño) reserva con 2-3 meses de antelación. Durante el Festival de los Patios en mayo, la disponibilidad de personal es más ajustada por el pico turístico, así que conviene reservar con más margen.' } },
-  { '@type': 'Question', name: '¿Cuántos camareros necesito para una boda en Córdoba?', acceptedAnswer: { '@type': 'Answer', text: 'La proporción estándar es 1 camarero por cada 10 invitados en cena sentada y 1 por cada 15-20 en formato cóctel. Para una boda de 100 invitados en un cortijo, lo habitual es contar con 7-10 camareros más 1 bartender para la barra libre.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Camareros Córdoba', item: 'https://xpeak.es/blog/camareros-eventos-cordoba' }] };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=5402&k=and';
+const VINOS = 'https://www.montillamoriles.es/vinos/';
+
+const path = '/blog/camareros-eventos-cordoba';
+const C = '#9A3412';
 
 export default function BlogCamarerosCordoba() {
   return (
-    <>
-      <Helmet>
-        <title>Precio camareros para eventos en Córdoba 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cobran los camareros y bartenders para bodas en cortijos y eventos en Córdoba. Precios con su fuente y su fecha." />
-        <link rel="canonical" href="https://xpeak.es/blog/camareros-eventos-cordoba" />
-        <meta property="og:title" content="Precio camareros eventos Córdoba 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Tarifas de camareros y bartenders para bodas en cortijos y eventos en Córdoba." />
-        <meta property="og:url" content="https://xpeak.es/blog/camareros-eventos-cordoba" />
-        <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('cordoba')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#2563EB' }}>Staff · Córdoba · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de camareros para eventos en Córdoba: guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Córdoba tiene un mercado estable de bodas en cortijos del entorno rural, con un pico de actividad turística en mayo gracias al Festival de los Patios.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cobran los camareros de eventos en Córdoba?"
-              answer={respuestaOficio('camareros', 'Córdoba')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Cuánto cuesta un camarero en Córdoba</h2>
-              <PreciosOficio oficio="camareros" />
-            </section>
-            <FotoGrande foto={foto('camarero-1', 'Una mano sirve champán en una copa que sujeta otra persona')} />
-            <section>
-              <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Córdoba</h2>
-              <div className="space-y-2">{['Cortijos del entorno de Córdoba: bodas en primavera y otoño','Festival de los Patios (mayo): pico de eventos culturales y turísticos','Casco histórico y entorno de la Mezquita-Catedral: celebraciones y actos privados','Centro de negocios: eventos corporativos moderados todo el año'].map((item,i) => (<div key={i} className="flex items-start gap-3 p-3 rounded-lg" style={{ background: 'rgba(0,0,0,0.02)' }}><span className="text-xs font-black shrink-0 mt-0.5" style={{ color: '#2563EB' }}>✓</span><p className="text-xs" style={{ color: '#111' }}>{item}</p></div>))}</div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">{faqStructured.mainEntity.map(f => (<div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}><h3 className="text-sm font-bold mb-2">{f.name}</h3><p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p></div>))}</div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/staff-para-eventos', cat: 'Hub Staff', title: 'Staff para eventos: guía completa 2027' },
-                  { href: '/blog/cuanto-cobra-un-camarero-de-eventos', cat: 'Nacional', title: 'Cuánto cobra un camarero de eventos en España 2027' },
-                  { href: '/blog/cuantos-camareros-necesito-para-mi-boda', cat: 'Bodas', title: 'Cuántos camareros necesito para mi boda' },
-                  { href: '/blog/contratar-barman-evento-privado', cat: 'Staff', title: 'Barman evento privado: precio 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(37,99,235,0.1)', color: '#2563EB', border: '1px solid rgba(37,99,235,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(37,99,235,0.04)', border: '1px solid rgba(37,99,235,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Necesitas camareros para tu evento en Córdoba?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con staff profesional verificado en Córdoba. Contrato digital opcional.</p>
-              <a href="/contratar-staff/cordoba" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#2563EB,#B8941E)', color: '#000' }}>Ver camareros en Córdoba →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/camareros-eventos-cordoba' tag='Camareros' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Camareros para eventos en Córdoba: precio 2027" h1="Camareros para eventos en Córdoba: cuánto cuestan y qué deben saber"
+      metaDesc="Cuánto cobra un camarero de eventos en Córdoba en 2027, cuántos hacen falta para servir en un patio y por qué mayo hay que reservarlo con meses."
+      entradilla="En Córdoba te van a pedir un fino. Mira si sabrías con qué servirlo y luego vemos los precios."
+      publicada="2026-03-20" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="Camareros"
+      migas={[{ nombre: 'Camareros', href: '/contratar-camareros' }, { nombre: 'Córdoba' }]}
+      foto={foto('camcor-1', 'Un patio de Córdoba con paredes encaladas, una puerta azul y una pared cubierta de flores', '40% 60%')} color={C}
+      pieza={<QueVinoLeSirves articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Plato y copa' }, { id: 'precio', label: 'Cuánto cuestan' }, { id: 'patio', label: 'Servir en un patio' }, { id: 'mayo', label: 'Mayo entero' }, { id: 'calor', label: 'Con casi 37 grados' }]}
+      pregunta="¿Buscas camareros o lo eres?"
+      caminos={[
+        { id: 'busco', titulo: 'Busco camareros', Icon: Users, color: C, indice: [{ id: 'pedir', label: 'Qué contarles' }], contenido: <>
+          <H2 id="pedir">Qué contarles</H2>
+          <Lista color={C} filas={[
+            { que: 'Cuántos sois y si es de pie', como: 'Un cóctel en un patio y una cena sentada no llevan la misma gente.' },
+            { que: 'Hasta dónde llega la furgoneta', como: 'En la Judería hay calles donde no cabe. Di los metros que hay que andar con las cajas.' },
+            { que: 'Quién pone el hielo', como: 'En verano se va el doble. Que quede claro quién lo trae y dónde se guarda.' },
+            { que: 'La carta de vinos', como: 'Mándasela unos días antes. Con dos frases por vino, contestan sin ir a preguntar.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y cuántos sois" texto="Quien esté libre te contesta con su precio." boton="Ver camareros en Córdoba" href="/contratar-camareros/cordoba" />
+        </> },
+        { id: 'soy', titulo: 'Trabajo de camarero', Icon: Wallet, color: '#1D4ED8', indice: [{ id: 'venencia', label: 'Aprender de vinos' }], contenido: <>
+          <H2 id="venencia">Lo que te diferencia aquí</H2>
+          <P>Saber de Montilla-Moriles te pone por delante. No hace falta ser sumiller: qué es cada uno, con qué va y a qué temperatura sale.</P>
+          <P>Si además sabes escanciar con venencia, dilo lo primero y enseña un vídeo. Para una boda o una visita de empresa, eso se contrata aparte.</P>
+          <Invitacion color="#1D4ED8" titulo="Que te llamen en mayo" texto="Tu experiencia, tu tarifa y los días que puedes." boton="Crear mi perfil" href="/auth?mode=register" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cobra un camarero de eventos en Córdoba?', a: respuestaOficio('camareros', 'Córdoba') },
+        { q: '¿Cuántos camareros necesito para 100 invitados?', a: 'Para un cóctel de pie, cinco o seis, con uno en la barra. Para una cena en mesa, ocho o nueve. En un patio con escalones o con la cocina en otra planta, suma uno.' },
+        { q: '¿Cobran distinto que en otras ciudades?', a: respuestaComparar('Córdoba') },
+        { q: '¿A qué temperatura se sirve un fino?', a: 'Muy frío, entre 5 y 7 grados. Un amontillado o un palo cortado, entre 12 y 14. Son las del Consejo de Jerez, que cría los mismos tipos de vino.' },
+        { q: '¿Cuándo hay que reservar para mayo?', a: 'En enero o febrero. Cruces, patios, feria, bodas y comuniones caen en las mismas semanas y son los mismos camareros.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/cuantos-camareros-necesito-para-mi-boda">cuántos camareros necesitas</A> o mira <A href="/contratar-camareros/cordoba">los camareros de Córdoba</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuestan los camareros en Córdoba</H2>
+      <PreciosOficio oficio="camareros" ciudad="Córdoba" grande />
+      <P>Son tarifas de toda España, porque aún no hay bastantes de Córdoba publicadas. <S>Cuenta también las horas de montar y recoger, que en un patio son más.</S></P>
+      <H2 id="patio">Servir en un patio</H2>
+      <Lista color={C} filas={[
+        { que: 'El suelo', como: 'Chino cordobés, macetas y un pozo en medio. Bandejas pequeñas y zapato plano con suela de goma.' },
+        { que: 'El paso', como: 'Muchos patios tienen una sola puerta. Por ahí entra el invitado y sale la bandeja: pon un camarero fijo en la entrada.' },
+        { que: 'El eco', como: 'Entre cuatro paredes, cien personas suenan como doscientas. El equipo se coloca para verse, no para llamarse.' },
+        { que: 'Las plantas', como: 'No se apoya nada en los arriates ni se vacían cubiteras en las macetas. Parece obvio hasta la una de la mañana.' },
+      ]} />
+      <FotoGrande foto={foto('camcor-2', 'Un camarero deja una bandeja con varios platos en un soporte plegable, en una terraza', '50% 60%')} pie="Un soporte plegable en cada esquina ahorra media noche de viajes a cocina." />
+      <H2 id="mayo">Mayo entero</H2>
+      <P>Cruces, patios y feria seguidos, con las comuniones y las bodas encima. Es el mes en el que falta gente de sala en toda la ciudad.</P>
+      <P>Si tu fecha cae ahí, reserva al equipo antes que el menú. Y si puedes mover el día, un viernes de junio te lo pone mucho más fácil.</P>
+      <H2 id="calor">Con casi 37 grados</H2>
+      <P>La máxima media en Córdoba es de 36,9 grados en julio y de 36,5 en agosto, según <A href={CLIMA}>AEMET</A>. En mayo ronda los 27. Un evento de verano aquí empieza a las nueve y media de la noche.</P>
+      <Lista color={C} filas={[
+        { que: 'Agua antes que vino', como: 'Una mesa con agua fría en la entrada. La gente llega andando desde donde ha podido aparcar.' },
+        { que: 'El vino, en tandas', como: 'Las copas de fino se sirven a medias y se rellenan. Llena se calienta antes de que la acaben.' },
+        { que: 'Relevos', como: 'Diez minutos a la sombra cada hora para quien monta por la tarde. Y camisa de repuesto.' },
+      ]} />
+      <P>En la bodega y en la mesa, los <A href={VINOS}>vinos de Montilla-Moriles</A> son media conversación. Un equipo que sabe hablar de ellos se nota más que un centro de flores.</P>
+    </GuiaRevista>
   );
 }

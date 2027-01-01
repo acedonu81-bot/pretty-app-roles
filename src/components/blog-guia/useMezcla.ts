@@ -55,6 +55,16 @@ export function useMezcla(articulo: string, pieza: string) {
     const c = canales.current[id];
     if (c && ctx.current) c.ganancia.gain.setTargetAtTime(v, ctx.current.currentTime, 0.05);
   }, []);
+  /** Un golpe suelto encima de la mezcla; `en` son segundos desde que arrancó. Sin `en`, suena ya. */
+  const golpe = useCallback(async (src: string, v = 1, en?: number) => {
+    const c = ctx.current;
+    if (!c) return;
+    const audio = await (datos.current[src] ??= fetch(src).then(r => r.arrayBuffer()).then(b => c.decodeAudioData(b)));
+    const fuente = c.createBufferSource(), ganancia = c.createGain();
+    fuente.buffer = audio; ganancia.gain.value = v;
+    fuente.connect(ganancia).connect(c.destination);
+    fuente.start(en === undefined ? 0 : Math.max(c.currentTime, inicio.current + en));
+  }, []);
   /** Segundos desde que arrancaron las pistas. */
   const segundos = useCallback(() => (ctx.current ? Math.max(0, ctx.current.currentTime - inicio.current) : 0), []);
 
@@ -64,5 +74,5 @@ export function useMezcla(articulo: string, pieza: string) {
     return () => { obs.disconnect(); parar(); void ctx.current?.close(); ctx.current = null; datos.current = {}; };
   }, [callar]);
 
-  return { zona, poner, volumen, callar, segundos, suena };
+  return { zona, poner, volumen, callar, segundos, suena, golpe };
 }

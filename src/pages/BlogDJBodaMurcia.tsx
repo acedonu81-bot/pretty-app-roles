@@ -1,129 +1,76 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import LanzaElRamo from '@/components/blog-guia/LanzaElRamo';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Murcia: precio y cómo contratar en 2027', description: 'Cuánto cuesta un DJ para una boda en Murcia. Precios reales, zonas de celebración y cómo contratar el mejor DJ en la Región de Murcia.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-murcia' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Murcia?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('murcia') } },
-  { '@type': 'Question', name: '¿Cuándo es temporada alta de bodas en Murcia?', acceptedAnswer: { '@type': 'Answer', text: 'En Murcia la temporada alta es abril-junio y septiembre-octubre. Los meses de julio y agosto se evitan por el calor extremo en el interior. El Mar Menor y la costa permiten bodas al aire libre también en verano si hay brisa. Los sábados de primavera se reservan con 10-12 meses de antelación.' } },
-  { '@type': 'Question', name: '¿Qué zonas de Murcia tienen más bodas?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más demandadas son: Murcia capital y su huerta (fincas entre limoneros y naranjos), Cartagena y La Manga para bodas con vistas al mar, y el Valle del Ricote con cortijos de interior. La Manga Club es el venue internacional de referencia en la región.' } },
-  { '@type': 'Question', name: '¿Los DJs de Murcia tienen experiencia en bodas gitanas?', acceptedAnswer: { '@type': 'Answer', text: 'Sí. Murcia y la Región tienen una gran tradición de bodas gitanas y ceremonias con mezcla de géneros (flamenco, rumbas, sesiones de baile). Muchos DJs locales tienen experiencia en este formato y saben gestionar la transición entre estilos durante la misma noche.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Murcia', item: 'https://xpeak.es/blog/dj-bodas-murcia' }] };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=7178I&k=mur';
 
-const ZONAS = [
-  { zona: 'Murcia capital y Huerta', fincas: 'Fincas entre cítricos, cortijos tradicionales', nota: 'Ambiente auténtico murciano' },
-  { zona: 'Cartagena y Mar Menor', fincas: 'La Manga Club, resorts de costa', nota: 'Bodas con vistas al mar' },
-  { zona: 'Valle del Ricote', fincas: 'Cortijos de sierra, paisaje volcánico', nota: 'Intimidad y naturaleza' },
-  { zona: 'Lorca y comarca', fincas: 'Haciendas con historia, fincas amplias', nota: 'Bodas grandes' },
-];
-
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Murcia', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Murcia. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Murcia' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-murcia' };
+const path = '/blog/dj-bodas-murcia';
+const C = '#9D174D';
 
 export default function BlogDJBodaMurcia() {
   return (
-    <>
-      <Helmet>
-        <title>DJ para bodas en Murcia: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una boda en Murcia. Precios reales, Cartagena, Mar Menor y cómo contratar el mejor DJ en la Región de Murcia." />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-bodas-murcia" />
-        <meta property="og:title" content="DJ para bodas en Murcia: precio 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precios reales de DJs de boda en Murcia. Costa Cálida, Huerta y cómo elegir el perfil correcto." />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-bodas-murcia" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('murcia')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Murcia · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Murcia: precio y cómo contratar en 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Murcia tiene una de las temporadas de bodas más activas del sureste español, con fincas en la huerta, haciendas en Lorca y resorts en la Costa Cálida. Te explicamos los precios y qué buscar en un DJ para boda en la Región.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cuesta un DJ para una boda en Murcia?"
-              answer={respuestaPrecioBoda('murcia')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Murcia (2027)</h2>
-              <PreciosBodaCiudad ciudad="murcia" />
-            </section>
-            <FotoGrande foto={foto('disco-2', 'Un DJ anima al público')} />
-            <section>
-              <h2 className="text-lg font-black mb-4">Zonas de boda en Murcia</h2>
-              <div className="space-y-3">
-                {ZONAS.map((z, i) => (
-                  <div key={z.zona} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <div className="flex items-start justify-between mb-1">
-                      <p className="text-xs font-bold">{z.zona}</p>
-                      <span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00' }}>{z.nota}</span>
-                    </div>
-                    <p className="text-xs" style={{ color: '#3d3d4e' }}>{z.fincas}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/dj-bodas-sevilla', cat: 'SEO Local', title: 'DJ para bodas en Sevilla: precio 2027' },
-                  { href: '/blog/dj-bodas-malaga', cat: 'SEO Local', title: 'DJ para bodas en Málaga: precio 2027' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Murcia?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK tiene DJs especializados en bodas en Murcia y la Costa Cálida. Perfiles verificados, contrato digital opcional.</p>
-              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs de bodas en Murcia →</a>
-            </div>
-          </div>
-
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-murcia' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Murcia: precio 2027 y el momento del ramo" h1="DJ para bodas en Murcia: cuánto cuesta y cómo se clava un momento"
+      metaDesc="Cuánto cuesta un DJ para una boda en Murcia en 2027, cómo se cuadra la música con el ramo o la entrada y a qué hora se puede estar fuera en julio."
+      entradilla="El ramo, la entrada, la tarta. Todo queda mejor si cae con la música. Prueba a clavarlo."
+      publicada="2026-06-03" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Murcia' }]}
+      foto={fotoCiudad('murcia')!} color={C}
+      pieza={<LanzaElRamo articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Lanza el ramo' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'momentos', label: 'Cuadrar los momentos' }, { id: 'calor', label: 'A qué hora, con 34 grados' }, { id: 'sitio', label: 'Huerta, costa o ciudad' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Quién da la señal', como: 'Alguien tiene que levantar la mano. Que sea el DJ o el fotógrafo, pero uno solo.' },
+            { que: 'Si corta las canciones', como: 'Para la entrada no necesitas cuatro minutos. Necesitas que lo bueno llegue cuando se abre la puerta.' },
+            { que: 'Cómo protege el equipo del sol', como: 'Un ordenador a pleno sol en julio se apaga. Sombra propia, no la de un árbol.' },
+            { que: 'Hasta dónde va', como: 'Del centro a Águilas o a La Manga hay una hora. Pregunta si el viaje va incluido.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Pedir precio a DJs" href="/pedir" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#166534', indice: [{ id: 'cuenta', label: 'La cuenta atrás' }], contenido: <>
+          <H2 id="cuenta">La cuenta atrás</H2>
+          <P>Prepara una subida de ocho segundos y otra de dieciséis para cada momento. Si la novia tarda en colocarse, repites la larga. Si ya está lista, tiras de la corta.</P>
+          <P>Da la señal un segundo antes del golpe, no en el golpe. Lo que hace una persona siempre llega tarde: el ramo cae, la puerta pesa, el cañón de confeti tiene retardo.</P>
+          <Invitacion color="#166534" titulo="Que te escriban las parejas de Murcia" texto="Tu tarifa, tus sesiones y hasta dónde vas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Murcia?', a: respuestaPrecioBoda('murcia') },
+        { q: '¿Qué música se pone para lanzar el ramo?', a: 'Una que tenga una subida clara y un golpe que todo el mundo reconozca. Importa menos la canción que empezar en el segundo correcto: pásale al DJ el minuto exacto.' },
+        { q: '¿A qué hora conviene casarse en verano?', a: 'Con máximas medias de 34 grados en julio y agosto, la ceremonia al aire libre pide las ocho de la tarde. El cóctel sale ya con sombra y la cena, con fresco.' },
+        { q: '¿Cuántas horas de DJ se contratan?', a: 'Seis de fiesta es lo normal. Con ceremonia y cóctel serán nueve o diez. Es más barato cerrarlo junto que pedir horas sueltas esa noche.' },
+        { q: '¿Qué fechas se llenan antes?', a: 'Los sábados de mayo, junio, septiembre y octubre. En primavera, evita la semana de las Fiestas: con el Bando de la Huerta la ciudad se llena y cuesta encontrar hotel.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/10-errores-contratar-dj-boda">los diez errores al contratar DJ</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Murcia</H2>
+      <PreciosBodaCiudad ciudad="murcia" grande>
+        <P>Son tarifas de toda España, porque todavía no hay bastantes DJs de Murcia con el precio publicado. <S>Compara siempre con las mismas horas y con el mismo equipo.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="momentos">Cuadrar los momentos</H2>
+      <Lista color={C} filas={[
+        { que: 'La entrada al banquete', como: 'El golpe, cuando se abre la puerta, no cuando os ven en el pasillo. Alguien mira y avisa.' },
+        { que: 'La tarta', como: 'Corta y alegre. Las bengalas duran menos de un minuto y la música tiene que acabar con ellas.' },
+        { que: 'El ramo', como: 'Quien lanza cuenta hasta tres y suelta en el dos. Las que esperan ya están mirando arriba.' },
+        { que: 'El primer baile', como: 'Dos minutos y medio. Después, una segunda canción que meta a todo el mundo en la pista.' },
+      ]} />
+      <FotoGrande foto={foto('djmur-2', 'Unos recién casados bailan de noche rodeados de invitados, bajo hileras de bombillas', '50% 65%')} pie="Invitados en círculo y cerca. Si la pista es muy grande, acercad las mesas." />
+      <H2 id="calor">A qué hora, con 34 grados</H2>
+      <P>La máxima media de Murcia es de 34 grados en julio y 34,2 en agosto, según <A href={CLIMA}>AEMET</A>. En mayo y en octubre se queda entre 25 y 27. En julio llueve menos de un día: el enemigo es el sol.</P>
+      <P>Septiembre engaña. Baja el calor, pero llueve 3 días de media y cuando cae, cae de golpe. Tened una sala o una carpa apalabrada.</P>
+      <H2 id="sitio">Huerta, costa o ciudad</H2>
+      <Lista color={C} filas={[
+        { que: 'Una finca en la huerta', como: 'Limoneros, acequia y mosquitos. Espacio para todo y vecinos lejos, pero comprueba cuánta luz hay contratada.' },
+        { que: 'El Mar Menor o Cartagena', como: 'Brisa por la tarde y humedad de noche. El equipo, sobre tarima y con funda.' },
+        { que: 'La ciudad', como: 'El Casino, hoteles y salones. Carga y descarga con horario y limitador de volumen casi siempre.' },
+      ]} />
+    </GuiaRevista>
   );
 }
