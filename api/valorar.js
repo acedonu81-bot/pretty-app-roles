@@ -7,7 +7,7 @@ let pagina = null; // el HTML no cambia dentro de un mismo despliegue
 
 export function ponerVista(html, pro, p, origen) {
   if (!pro) return html;
-  const titulo = escapar(`¿Qué tal con ${pro.nombre}?`), texto = 'Déjale tu reseña en XPEAK. Es un minuto y sin registrarte.';
+  const titulo = escapar(`¿Qué tal con ${pro.nombre}?`), texto = 'Déjale tu reseña en XPEAK. Tu opinión ayuda a otros a elegir.';
   const valor = { robots: 'noindex', 'og:title': titulo, 'twitter:title': titulo, 'og:description': texto, 'twitter:description': texto, description: texto,
     'og:image': `${origen}/api/valorar-imagen?p=${p}`, 'twitter:image': `${origen}/api/valorar-imagen?p=${p}`, 'og:image:alt': titulo, 'og:url': `${origen}/valorar?p=${p}` };
   return html

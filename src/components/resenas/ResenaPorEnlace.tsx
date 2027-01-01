@@ -72,7 +72,7 @@ export function EscribirResena({ p }: { p: string }) {
   return (
     <form onSubmit={enviar} onChange={() => setAviso('')} noValidate>
       <Pase pro={pro} titulo={`¿Qué tal con ${pro.nombre}?`}><Estrellas valor={rating} onChange={setRating} /></Pase>
-      {rating === 0 ? <p className="text-sm font-semibold mt-7" style={{ color: '#4A3600' }}>Es un minuto y sin registrarte.</p> : (
+      {rating === 0 ? <p className="text-sm font-semibold mt-7" style={{ color: '#4A3600' }}>Tu opinión ayuda a otros a elegir.</p> : (
       <Hoja>
           <div className="space-y-4">
             <div>

@@ -5,7 +5,7 @@ import { LogoWhatsApp } from '@/components/IconosMarcas';
 import { logEvent } from '@/lib/track';
 import './pase.css';
 
-const TEXTO = '¡Gracias por contar conmigo! ¿Me dejas una reseña en XPEAK? Es un minuto y no hace falta registrarse:';
+const TEXTO = '¡Gracias por contar conmigo! ¿Me dejas una reseña en XPEAK? Me ayuda mucho:';
 
 /** Tarjeta del panel del profesional: su enlace para que le valoren, con el mensaje escrito. */
 export default function PideTuResena({ userId, nombre, foto }: { userId: string; nombre: string; foto: string | null }) {
@@ -27,7 +27,7 @@ export default function PideTuResena({ userId, nombre, foto }: { userId: string;
       <div className="min-w-0">
         <h3 id="pide-tu-resena" className="pide-titulo">Pide tu reseña</h3>
         <p className="text-[15px] leading-relaxed mt-1 mb-5" style={{ color: '#3A2B00' }}>
-          Manda tu enlace a los clientes con los que hayas trabajado en los últimos 30 días, aunque te contrataran fuera de XPEAK. No necesitan cuenta.
+          Manda tu enlace a los clientes con los que hayas trabajado en los últimos 30 días, aunque te contrataran fuera de XPEAK.
         </p>
         <div className="flex flex-wrap gap-2.5">
           <a href={`https://wa.me/?text=${encodeURIComponent(mensaje)}`} target="_blank" rel="noopener noreferrer"
@@ -55,7 +55,7 @@ export default function PideTuResena({ userId, nombre, foto }: { userId: string;
             </div>
             <div className="px-3 py-2">
               <p className="text-[14px] font-bold leading-snug break-words" style={{ color: '#111' }}>¿Qué tal con {nombre}?</p>
-              <p className="text-[12px] leading-snug mt-0.5" style={{ color: '#3F4B38' }}>Déjale tu reseña en XPEAK. Es un minuto y sin registrarte.</p>
+              <p className="text-[12px] leading-snug mt-0.5" style={{ color: '#3F4B38' }}>Déjale tu reseña en XPEAK. Tu opinión ayuda a otros a elegir.</p>
               <p className="text-[12px] mt-0.5" style={{ color: '#3F4B38' }}>xpeak.es</p>
             </div>
           </div>
