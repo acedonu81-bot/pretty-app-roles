@@ -1,132 +1,81 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Sparkles, Wand2 } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import QueHaCambiado from '@/components/blog-guia/QueHaCambiado';
+import PreciosDj from '@/components/PreciosDj';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
+import { MAGO } from '@/data/preciosDjFuentes';
 
-const article = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Cómo elegir mago para tu evento: tipos de magia y qué preguntar',
-  description: 'Guía para elegir mago de eventos: diferencias entre magia de cerca, de escenario e infantil, y qué preguntar antes de contratar.',
-  datePublished: '2026-07-16',
-  dateModified: '2026-07-16',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
-  image: 'https://xpeak.es/og-image.jpg',
-  url: 'https://xpeak.es/blog/como-elegir-mago-para-tu-evento',
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Qué diferencia hay entre magia de cerca y magia de escenario?', acceptedAnswer: { '@type': 'Answer', text: 'La magia de cerca (close-up) se hace mesa por mesa o en pequeños grupos, ideal para cócteles y bodas. La magia de escenario es un show para todo el público a la vez, con más producción y necesita un espacio y sonido adecuados.' } },
-    { '@type': 'Question', name: '¿Qué debo preguntar antes de contratar un mago?', acceptedAnswer: { '@type': 'Answer', text: 'Cuánto dura el show, si incluye desplazamiento, si necesita equipo de sonido propio o del local, y si tiene experiencia con el tipo de público de tu evento (infantil, adulto, corporativo).' } },
-    { '@type': 'Question', name: '¿Es lo mismo un mago para niños que para adultos?', acceptedAnswer: { '@type': 'Answer', text: 'No necesariamente. La magia infantil suele incluir participación de los niños, humor sencillo y globoflexia. La magia para adultos (bodas, eventos corporativos) suele ser más sutil, con mentalismo o magia de cerca sofisticada.' } },
-    { '@type': 'Question', name: '¿Cuánto dura un show de magia típico?', acceptedAnswer: { '@type': 'Answer', text: 'Un show de escenario suele durar entre 30 y 60 minutos. La magia de cerca en formato de mesas puede extenderse durante todo un cóctel, rotando entre grupos.' } },
-  ],
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Cómo elegir mago para tu evento', item: 'https://xpeak.es/blog/como-elegir-mago-para-tu-evento' },
-  ],
-};
-
-const TIPOS = [
-  { tipo: 'Magia de cerca (close-up)', detalle: 'Mesa por mesa o en pequeños grupos. Ideal para cócteles, bodas y recepciones donde el público está sentado o de pie en grupos.' },
-  { tipo: 'Magia de escenario', detalle: 'Show completo para todo el público a la vez. Necesita espacio, a veces micrófono, y suele durar entre 30-60 minutos.' },
-  { tipo: 'Mentalismo', detalle: 'Enfocado en lectura de pensamiento y predicciones. Muy demandado en eventos corporativos y bodas con público adulto.' },
-  { tipo: 'Magia infantil', detalle: 'Combina trucos sencillos con participación de los niños, humor y a veces globoflexia. Formato habitual en cumpleaños y comuniones.' },
-];
+const path = '/blog/como-elegir-mago-para-tu-evento';
+const C = '#3730A3';
 
 export default function BlogComoElegirMagoEventos() {
   return (
-    <>
-      <Helmet>
-        <title>Cómo elegir mago para tu evento (2027) | XPEAK</title>
-        <meta name="description" content="Guía para elegir mago de eventos: diferencias entre magia de cerca, de escenario e infantil, y qué preguntar antes de contratar." />
-        <link rel="canonical" href="https://xpeak.es/blog/como-elegir-mago-para-tu-evento" />
-        <meta property="og:title" content="Cómo elegir mago para tu evento | XPEAK Blog" />
-        <meta property="og:description" content="Tipos de magia y qué preguntar antes de contratar un mago para tu evento." />
-        <meta property="og:url" content="https://xpeak.es/blog/como-elegir-mago-para-tu-evento" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('mago-3', 'Una mano corta la baraja')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#7C3AED' }}>Mago · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo elegir mago para tu evento</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
-              Magia de cerca, de escenario, mentalismo o show infantil: cada formato encaja con un tipo de evento distinto. Así se elige bien.
-            </p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>16 julio 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Tipos de magia según el evento</h2>
-              <div className="space-y-3">
-                {TIPOS.map((t, i) => (
-                  <div key={t.tipo} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-black mb-1" style={{ color: '#7C3AED' }}>{t.tipo}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{t.detalle}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <FotoGrande foto={foto('mago-1', 'Cartas de baraja amontonadas')} />
-
-            <p className="text-sm mb-8 p-4 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(212,175,55,0.3)', color: '#333' }}>
-              ¿Aún no sabes dónde buscar? <a href="/blog/donde-contratar-animador-mago-cumpleanos" className="font-bold underline decoration-dotted underline-offset-4" style={{ color: '#8B6A00' }}>Dónde contratar un mago o un animador para un cumpleaños: las 5 opciones y qué pedir</a>.
-            </p>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map((f) => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <p className="text-sm font-black mb-2">{f.name}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(124,58,237,0.04)', border: '1px solid rgba(124,58,237,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas mago para tu evento?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>
-                Compara perfiles verificados y tarifas públicas.
-              </p>
-              <a href="/directorio/mago" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#7C3AED,#B8941E)', color: '#000' }}>
-                Ver directorio de magos →
-              </a>
-            </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <BlogRelatedPosts currentSlug='/blog/como-elegir-mago-para-tu-evento' tag='Mago' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Cómo elegir un mago para tu evento, de adultos o de empresa" h1="Cómo elegir un mago para tu evento"
+      metaDesc="Qué mago va mejor en una boda, una cena de empresa o un cumpleaños, qué preguntarle antes de contratarlo y cómo saber por el vídeo si es bueno."
+      entradilla="Un buen mago no es más rápido que tú. Hace que mires a otro lado. Compruébalo en esta mesa."
+      publicada="2026-07-16" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="Magia"
+      migas={[{ nombre: 'Magos', href: '/contratar-mago' }, { nombre: 'Cómo elegir' }]}
+      foto={foto('magele-1', 'Un mago con sombrero y chaleco mostaza enseña una baraja roja en primer plano', '60% 45%')} color={C}
+      pieza={<QueHaCambiado articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Qué ha cambiado' }, { id: 'cual', label: 'Cuál para qué evento' }, { id: 'empresa', label: 'Empresa y adultos' }, { id: 'video', label: 'Cómo mirar su vídeo' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'momento', label: 'En qué momento' }]}
+      pregunta="¿Buscas mago o lo eres?"
+      caminos={[
+        { id: 'busco', titulo: 'Busco mago', Icon: Wand2, color: C, indice: [{ id: 'pedir', label: 'Qué preguntarle' }], contenido: <>
+          <H2 id="pedir">Qué preguntarle</H2>
+          <Lista color={C} filas={[
+            { que: '¿Para cuánta gente a la vez?', como: 'De cerca, grupos de seis a diez. Para cien personas sentadas necesita escenario y micro.' },
+            { que: '¿Sacas a gente?', como: 'Que te cuente cómo. Lo que quieres oír es que nunca deja mal a nadie.' },
+            { que: '¿Qué necesitas del sitio?', como: 'Una mesa, luz, una pared detrás. Si dice que nada, pregunta otra vez.' },
+            { que: '¿Cuánto dura un pase?', como: 'Media hora en escenario suele sobrar. De cerca, una hora y media con descansos.' },
+          ]} />
+          <Invitacion color={C} titulo="Mira cómo reacciona la gente" texto="Vídeos, zona y tarifa de cada uno." boton="Ver magos" href="/directorio/mago" />
+        </> },
+        { id: 'soy', titulo: 'Soy mago', Icon: Sparkles, color: '#9A3412', indice: [{ id: 'video-tuyo', label: 'El vídeo que vende' }], contenido: <>
+          <H2 id="video-tuyo">El vídeo que vende</H2>
+          <P>Graba las caras, no las manos. Quien te va a contratar ya se imagina el truco. Lo que no sabe es si sus invitados se van a reír.</P>
+          <P>Di para quién es cada pase. Un «para empresas, 40 minutos, sin sacar a nadie a la fuerza» quita la duda que tiene todo el que organiza una cena.</P>
+          <Invitacion color="#9A3412" titulo="Que te escriban por tu estilo" texto="Tu vídeo, tus formatos y tu zona." boton="Crear mi perfil de mago" href="/auth?mode=register&role=mago" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Qué mago va bien para un evento de empresa con adultos?', a: 'Uno de cerca durante el cóctel, que vaya por grupos, o un mentalista de media hora antes del postre. Pide un vídeo grabado en una empresa: el humor no es el mismo que en una boda.' },
+        { q: '¿Cuánto cuesta un mago?', a: `Lo habitual está en ${MAGO.rango}, según Cronoshare. Una gala con escenario o un mentalista para una empresa cuesta más: pide presupuesto cerrado, con desplazamiento.` },
+        { q: '¿Qué diferencia hay entre magia de cerca y de escenario?', a: 'En la de cerca pasa todo en tus manos y a un metro, para grupos pequeños. La de escenario es para todos a la vez y necesita luz, sonido y que la gente esté sentada.' },
+        { q: '¿Sirve el mismo mago para niños y para adultos?', a: 'Pocos hacen bien las dos cosas. Si hay niños y mayores en la misma fiesta, pide un pase para cada grupo, no uno mezclado.' },
+        { q: '¿Con cuánta antelación se reserva?', a: 'Un mes para una fiesta en casa, tres para una boda. Para una cena de Navidad de empresa, en septiembre.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/mago-precio-eventos-espana">cuánto cuesta un mago</A> o con <A href="/blog/tipos-de-animacion-para-eventos">otros tipos de animación</A>.</>}
+    >
+      <H2 id="cual">Cuál para qué evento</H2>
+      <Lista color={C} filas={[
+        { que: 'De cerca', como: 'Cartas, monedas y cosas que te pide prestadas. Va de grupo en grupo. Para cócteles, bodas y ferias.' },
+        { que: 'Mentalista', como: 'Adivina, predice, acierta. Es magia para gente que dice que no le gusta la magia. Cenas de empresa y adultos.' },
+        { que: 'De escenario', como: 'Un espectáculo con música y luces. Para galas, teatros y plazas, con todos mirando al mismo sitio.' },
+        { que: 'Infantil', como: 'Los niños gritan, ayudan y se equivocan con él. El truco es lo de menos.' },
+      ]} />
+      <H2 id="empresa">Empresa y adultos</H2>
+      <P>El miedo de quien organiza es siempre el mismo: que saquen al jefe y pase vergüenza. Dilo tal cual en la primera llamada. Un profesional te explica a quién elige y cómo.</P>
+      <Lista color={C} filas={[
+        { que: 'Dale contexto', como: 'Cuántos sois, si os conocéis y si hay gente de fuera. Con eso cambia la mitad del repertorio.' },
+        { que: 'No pidas chistes de la empresa', como: 'Una mención al principio, bien. Diez suenan a encargo.' },
+        { que: 'Ponle un final', como: 'Que acabe en alto y presente lo siguiente. Si se apaga poco a poco, la sala también.' },
+      ]} />
+      <FotoGrande foto={foto('magele-2', 'Las manos de un mago sujetan un ocho de picas', '50% 50%')} pie="De cerca se ve todo. Por eso funciona." />
+      <H2 id="video">Cómo mirar su vídeo</H2>
+      <Lista color={C} filas={[
+        { que: 'Quita el sonido', como: 'Si sin música ya no pasa nada, la emoción la ponía la canción.' },
+        { que: 'Mira a la gente', como: 'Busca a alguien que se gira hacia el de al lado. Ese gesto no se puede fingir.' },
+        { que: 'Cuenta los cortes', como: 'Un plano seguido de un minuto vale más que treinta momentos sueltos.' },
+        { que: 'Fíjate en el sitio', como: 'Si todo es teatro y tú tienes una terraza, pregunta si también trabaja así.' },
+      ]} />
+      <H2 id="precio">Cuánto cuesta</H2>
+      <PreciosDj grande fuentes={['mago']} filas={[{ que: 'Mago para un evento, lo habitual', precio: MAGO.rango }]}>
+        <P>Es una orientación para cualquier evento. <S>En bodas y empresas cambia mucho según los minutos y el viaje.</S> Lo tienes por tipo de evento en <A href="/blog/mago-precio-eventos-espana">precios de magos</A>.</P>
+      </PreciosDj>
+      <H2 id="momento">En qué momento</H2>
+      <P>En el cóctel, cuando la gente aún no se conoce. En la cena, entre el segundo y el postre. Nunca mientras se sirve: los camareros pasan por delante y se pierde la mitad.</P>
+      <P>Y nunca justo antes del baile. La gente se sienta para verlo y luego cuesta levantarla.</P>
+    </GuiaRevista>
   );
 }

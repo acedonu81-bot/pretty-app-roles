@@ -1,122 +1,85 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import EscribeLaCopla from '@/components/blog-guia/EscribeLaCopla';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Zaragoza: precio y cómo contratar en 2027', description: 'Cuánto cuesta un DJ para una boda en Zaragoza. Precios reales, Aragón, la ribera del Ebro y los palacios mudéjares de la capital aragonesa.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-zaragoza' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Zaragoza?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('zaragoza') } },
-  { '@type': 'Question', name: '¿Cuáles son las mejores zonas para bodas en Zaragoza?', acceptedAnswer: { '@type': 'Answer', text: 'Las zonas más populares son: el entorno del Canal Imperial y la Ribera del Ebro (fincas con jardines junto al agua), las Cinco Villas (masías aragonesas en el norte), el Prepirineo (fincas rurales en Huesca limítrofe) y el casco histórico de Zaragoza (palacios y salones en La Aljafería). Las masías tienen mucha demanda en primavera.' } },
-  { '@type': 'Question', name: '¿Cuándo es temporada alta de bodas en Zaragoza?', acceptedAnswer: { '@type': 'Answer', text: 'En Zaragoza la temporada alta es mayo-junio y septiembre-octubre. Los sábados de estos meses se reservan con 8-10 meses de antelación. Julio y agosto son menos populares por el calor extremo del Valle del Ebro. En diciembre y enero hay menos bodas.' } },
-  { '@type': 'Question', name: '¿Qué tener en cuenta al contratar DJ en Zaragoza?', acceptedAnswer: { '@type': 'Answer', text: 'El lugar y el horario. Di la dirección de la finca al pedir precio, sobre todo si está en Huesca, Teruel o La Rioja, y pregunta si el desplazamiento va incluido y hasta qué hora se permite la música.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Zaragoza', item: 'https://xpeak.es/blog/dj-bodas-zaragoza' }] };
-const ZONAS = [{ zona: 'Valle del Ebro / Canal Imperial', fincas: 'Utebo, La Muela, Épila', nota: 'Fincas con jardines junto al agua' }, { zona: 'Cinco Villas', fincas: 'Ejea, Sos del Rey Católico', nota: 'Masías aragonesas tradicionales' }, { zona: 'Prepirineo aragonés', fincas: 'Huesca limítrofe, Monzón', nota: 'Fincas rurales espectaculares' }, { zona: 'Zaragoza capital', fincas: 'Aljafería, hoteles 5*', nota: 'Palacios históricos y modernos' }];
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Zaragoza', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Zaragoza. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Zaragoza' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-zaragoza' };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=9434&k=arn';
+const JOTA = 'https://es.wikipedia.org/wiki/Jota_aragonesa';
+
+const path = '/blog/dj-bodas-zaragoza';
+const C = '#8A1538';
 
 export default function BlogDJBodaZaragoza() {
   return (
-    <>
-      <Helmet>
-        <title>DJ para bodas en Zaragoza: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una boda en Zaragoza. Precios reales, Aragón, la ribera del Ebro y los palacios mudéjares de la capital aragonesa." />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-bodas-zaragoza" />
-        <meta property="og:title" content="DJ para bodas en Zaragoza: precio 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precios reales DJs boda Zaragoza. Zonas y cómo elegir." />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-bodas-zaragoza" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('zaragoza')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Zaragoza · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Zaragoza: precio y cómo contratar en 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Zaragoza es una ciudad grande con muchas bodas. Los venues más demandados son las masías aragonesas en los alrededores, el Canal Imperial y los palacios del casco histórico.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cuesta un DJ para una boda en Zaragoza?"
-              answer={respuestaPrecioBoda('zaragoza')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Zaragoza (2027)</h2>
-              <PreciosBodaCiudad ciudad="zaragoza" />
-            </section>
-            <FotoGrande foto={foto('boda-2', 'Dos novios bromean el día de su boda')} />
-            <section>
-              <h2 className="text-lg font-black mb-4">Zonas de boda en Zaragoza</h2>
-              <div className="space-y-3">
-                {ZONAS.map((z, i) => (
-                  <div key={z.zona} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <div className="flex items-start justify-between mb-1">
-                      <p className="text-xs font-bold">{z.zona}</p>
-                      <span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00' }}>{z.nota}</span>
-                    </div>
-                    <p className="text-xs" style={{ color: '#3d3d4e' }}>{z.fincas}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/dj-bodas-madrid', cat: 'SEO Local', title: 'DJ para bodas en Madrid: precio 2027' },
-                  { href: '/blog/dj-bodas-barcelona', cat: 'SEO Local', title: 'DJ para bodas en Barcelona: precio 2027' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Zaragoza?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Di la fecha y el lugar de la boda, y te contestan los DJs que pueden ir. Contrato digital opcional.</p>
-              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs →</a>
-            </div>
-          </div>
-
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-zaragoza' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Zaragoza: precio 2027 y una jota para los novios" h1="DJ para bodas en Zaragoza: cuánto cuesta y cómo meter una jota"
+      metaDesc="Cuánto cuesta un DJ para una boda en Zaragoza en 2027, cómo escribir y colocar una jota para los novios y qué hacer con el cierzo en la ceremonia."
+      entradilla="En una boda de aquí siempre hay alguien que canta. Escríbele la copla y que la saque después de la tarta."
+      publicada="2026-06-03" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Zaragoza' }]}
+      foto={fotoCiudad('zaragoza')!} color={C}
+      pieza={<EscribeLaCopla articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Escribe una jota' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'cuando', label: 'Cuándo se canta' }, { id: 'cierzo', label: 'El cierzo' }, { id: 'sitio', label: 'Ciudad, viñas o pueblo' }, { id: 'fechas', label: 'Las fechas' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Si ha trabajado con rondalla', como: 'Bandurria, laúd y guitarra necesitan micro cada uno. Si lleva dos entradas, no llega.' },
+            { que: 'Cómo entra después de la jota', como: 'El momento está arriba. Lo siguiente tiene que ser para bailar todos, no un tema suave.' },
+            { que: 'Qué hace con viento', como: 'Pesos en los trípodes y funda en el micro. Si no lo menciona él, pregúntaselo.' },
+            { que: 'Hasta dónde va', como: 'Cariñena, Calatayud o el Moncayo son viaje. Que esté dentro del precio o que lo diga.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Pedir precio a DJs" href="/pedir" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#0F766E', indice: [{ id: 'rondalla', label: 'Con una rondalla' }], contenido: <>
+          <H2 id="rondalla">Con una rondalla al lado</H2>
+          <P>Pregunta cuántos son y si cantan con micro. Prueba el volumen con ellos tocando, no hablando: una bandurria corta mucho más que una voz.</P>
+          <P>Baja las luces de color mientras cantan y deja una fija. Cuando acaben, tres segundos de aplauso y entras. Ni antes ni después.</P>
+          <Invitacion color="#0F766E" titulo="Que te escriban las parejas de Zaragoza" texto="Tu tarifa, tus sesiones y hasta dónde vas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Zaragoza?', a: respuestaPrecioBoda('zaragoza') },
+        { q: '¿Cuándo se canta la jota en una boda?', a: 'Al salir de la iglesia o después de la tarta. En la salida es corta, una o dos coplas. Después de cenar caben tres o cuatro, y se acaba con una rápida.' },
+        { q: '¿Cómo se escribe una copla de jota?', a: 'Cuatro versos de ocho sílabas y rima en el segundo y el cuarto, aunque solo coincidan las vocales. Al cantarla se convierte en siete frases, porque se repiten versos.' },
+        { q: '¿Se puede hacer la ceremonia fuera con cierzo?', a: 'Sí, si hay un muro o una fila de árboles detrás. Poned a la gente de espaldas al viento y nada de arcos con tela sin anclar.' },
+        { q: '¿Qué fechas hay que evitar?', a: 'La semana del Pilar, alrededor del 12 de octubre. Los hoteles se llenan y los músicos están todos ocupados.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/10-errores-contratar-dj-boda">los diez errores al contratar DJ</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Zaragoza</H2>
+      <PreciosBodaCiudad ciudad="zaragoza" grande>
+        <P>Son tarifas de toda España, porque todavía no hay bastantes DJs de Zaragoza con el precio publicado. <S>La rondalla va aparte: pide precio a los dos a la vez.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="cuando">Cuándo se canta</H2>
+      <P>La copla son cuatro versos, pero <A href={JOTA}>cantada son siete frases</A>: lo normal es empezar por el segundo verso y repetir al final el cuarto y el primero. Por eso una copla de cuatro líneas dura más de medio minuto.</P>
+      <Lista color={C} filas={[
+        { que: 'A la salida', como: 'Una copla, sin micro, con la gente en corro. Que sea antes del arroz, no durante.' },
+        { que: 'Después de la tarta', como: 'El mejor sitio. Todos sentados, copa en la mano y el móvil preparado.' },
+        { que: 'Para abrir el baile', como: 'Solo si alguno de los dos baila jota de verdad. Si no, queda forzado.' },
+        { que: 'A las tres de la mañana', como: 'La canta el tío sin que nadie se lo pida. El DJ baja la música y le deja el micro.' },
+      ]} />
+      <FotoGrande foto={foto('djzar-2', 'La plaza del Pilar de Zaragoza casi vacía, con la torre de La Seo al fondo', '50% 60%')} pie="La plaza del Pilar. Si os hacéis las fotos aquí, que alguien sujete el velo." />
+      <H2 id="cierzo">El cierzo</H2>
+      <P>Sopla del noroeste, seco y seguido. No hace falta que sea fuerte para tirar un altavoz en un trípode o llevarse las servilletas. En la finca, pregunta de qué lado viene antes de decidir dónde va el altar.</P>
+      <Lista color={C} filas={[
+        { que: 'El altar', como: 'Con una pared detrás. El viento da en la pared y no en los micros.' },
+        { que: 'Los altavoces', como: 'Bajos y con peso. Si hay que elegir, mejor dos pequeños cerca que uno grande lejos.' },
+        { que: 'Los papeles', como: 'Las lecturas, en carpeta rígida. Un folio suelto acaba en Huesca.' },
+      ]} />
+      <H2 id="sitio">Ciudad, viñas o pueblo</H2>
+      <Lista color={C} filas={[
+        { que: 'Zaragoza ciudad', como: 'Hoteles y salones con buen acceso. Casi todos con limitador: pregunta a qué nivel está puesto.' },
+        { que: 'Bodegas de Cariñena o Campo de Borja', como: 'Naves con eco y suelo de cemento. Las alfombras y la gente arreglan la mitad.' },
+        { que: 'Un pueblo', como: 'Pabellón o plaza. Aquí el DJ trae todo, luces incluidas. Hablad con el ayuntamiento de la luz y de la hora.' },
+      ]} />
+      <H2 id="fechas">Las fechas</H2>
+      <P>La máxima media de Zaragoza es de 32,4 grados en julio y 27,1 en septiembre, según <A href={CLIMA}>AEMET</A>. Mayo es muy agradable, pero llueve 6,4 días de media y hay tormenta en 4.</P>
+      <P>Septiembre gana casi siempre: llueve la mitad que en mayo y todavía se cena fuera.</P>
+    </GuiaRevista>
   );
 }

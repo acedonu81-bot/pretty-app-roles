@@ -1,168 +1,77 @@
-import { Helmet } from 'react-helmet-async';
+import { Church, Headphones } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import SeLaPonemos from '@/components/blog-guia/SeLaPonemos';
 import PreciosDj from '@/components/PreciosDj';
+import { foto } from '@/components/blog-guia/fotos';
 import { discoMovilTexto, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
 import { rangoHoras } from '@/data/tarifasDj';
-import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
-import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
-import BlogDJEquipoPrecio from '@/components/BlogDJEquipoPrecio';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para comunión: precio y qué incluye el servicio en España (2027)', description: 'Cuánto cuesta contratar un DJ para una comunión en España. Precios por horas, diferencias con la disco móvil y qué música se pone.', datePublished: '2026-05-27', dateModified: '2026-12-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-para-comunion-precio' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una comunión?', acceptedAnswer: { '@type': 'Answer', text: `${soloDjTexto(4)}. Si tiene que traer el equipo, ${discoMovilTexto(4)}. Si el restaurante ya tiene sonido, te basta con el DJ.` } },
-  { '@type': 'Question', name: '¿Qué música se pone en una comunión?', acceptedAnswer: { '@type': 'Answer', text: 'Lo habitual es dividir la pista en dos momentos: durante el banquete se pone música de fondo suave o pop actual para los adultos; al final de la comida, cuando empieza el baile, se mezclan hits infantiles y juveniles (reggaeton, hits del momento) con música de los 80-90 para que bailen los mayores también.' } },
-  { '@type': 'Question', name: '¿DJ o disco móvil para una comunión?', acceptedAnswer: { '@type': 'Answer', text: 'Depende del sitio. Si el restaurante tiene altavoces y te deja usarlos, basta con el DJ. Si no hay nada montado, pide una disco móvil: es el DJ con el sonido y las luces. La pantalla, el karaoke o el humo no van siempre incluidos: pregúntalo.' } },
-  { '@type': 'Question', name: '¿Cuántas horas necesito al DJ en una comunión?', acceptedAnswer: { '@type': 'Answer', text: 'Lo mínimo para una comunión es 3 horas: el cóctel de bienvenida (opcional, fondo suave), el banquete (música de fondo) y la pista de baile (2-3 horas). Si quieres cubrir también la salida de la iglesia o ceremonia civil, añade 30-60 minutos extra.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ para comunión precio', item: 'https://xpeak.es/blog/dj-para-comunion-precio' }] };
-
-const PRECIOS = [
-  { que: 'Solo el DJ, 3 horas', precio: rangoHoras(3) },
-  { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
-  { que: 'Disco móvil, 3 horas', precio: rangoDiscoMovil(3) },
-  { que: 'Disco móvil, 4 horas', precio: rangoDiscoMovil(4) },
-];
-
-const EXTRAS = [
-  'Pantalla con videoclips',
-  'Micrófono inalámbrico para los discursos',
-  'Máquina de humo o de espuma',
-  'Photocall',
-  'Karaoke para los niños',
-];
+const path = '/blog/dj-para-comunion-precio';
+const C = '#075985';
 
 export default function BlogDJComunion() {
   return (
-    <>
-      <Helmet>
-        <title>DJ para comunión: precio y qué incluye 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una comunión en España. Precios por horas, diferencias con la disco móvil y qué música poner para niños y adultos." />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-para-comunion-precio" />
-        <meta property="og:title" content="DJ para comunión: precio y qué incluye 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precios de DJ para comuniones en España. Disco móvil vs DJ y qué música se pone." />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-para-comunion-precio" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('comunion-1', 'Dos niños vestidos de fiesta de la mano, de espaldas')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para comunión: precio y qué incluye el servicio en España (2027)</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>La música es lo que hace que los niños sigan bailando a las 5 de la tarde y los abuelos aguanten hasta las 7. Te contamos cuánto cuesta y qué elegir para tu comunión.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precio de DJ para comunión por horas</h2>
-              <PreciosDj filas={PRECIOS} fuentes={['xpeak', 'disco']} />
-            </section>
-            <FotoGrande foto={foto('dj-2', 'Unos auriculares bajo luz naranja')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-3">¿DJ o disco móvil para una comunión?</h2>
-              <p className="text-base leading-relaxed mb-4" style={{ color: '#222' }}>
-                La diferencia es el equipo. Una disco móvil es un DJ que trae el sonido y las luces. Si el restaurante ya tiene altavoces y te deja usarlos, puedes contratar solo al DJ y ahorrarte esa parte.
-              </p>
-              <p className="text-base leading-relaxed" style={{ color: '#222' }}>
-                En los dos casos, pregunta si ha hecho comuniones. Tiene que poner música para niños y para mayores en la misma tarde, y eso se nota más que el equipo.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-2">Extras que puedes pedir</h2>
-              <p className="text-base leading-relaxed mb-4" style={{ color: '#222' }}>No todos los DJs los tienen. Pide el precio de cada uno por separado para comparar bien.</p>
-              <div className="space-y-2">
-                {EXTRAS.map((item, i) => (
-                  <p key={item} className="p-4 rounded-xl text-sm font-medium" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>{item}</p>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-3">Qué música se pone en una comunión</h2>
-              <div className="space-y-3">
-                {[
-                  { momento: 'Cóctel de bienvenida', musica: 'Pop suave, fondo sin letra, lounge: para que los adultos conversen' },
-                  { momento: 'Durante el banquete', musica: 'Pop actual a volumen bajo, éxitos reconocibles, sin reggaeton todavía' },
-                  { momento: 'Primer baile / tarta', musica: 'La canción que elija el/la protagonista. Momento especial' },
-                  { momento: 'Pista de baile (inicio)', musica: 'Hits del momento, género mixto: para enganchar a los primeros' },
-                  { momento: 'Pista de baile (pleno)', musica: 'Reggaeton, pop latino, TikTok hits: los niños se vuelven locos' },
-                  { momento: 'Cierre', musica: 'Clásicos de los 80-90 para que bailen también los mayores' },
-                ].map((m, i) => (
-                  <div key={m.momento} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-bold mb-1">{m.momento}</p>
-                    <p className="text-xs" style={{ color: '#3d3d4e' }}>{m.musica}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <BlogDJEquipoPrecio contexto="comunion" tituloClass="text-lg font-black mb-4" className="" />
-
-            <WarmUpAcademyBanner variante="tira" origen="blog:dj-para-comunion-precio" className="" />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
-                  { href: '/blog/comuniones-guia-completa', cat: 'Hub Comuniones', title: 'Comuniones en España: guía completa 2027' },
-                  { href: '/blog/disco-movil-para-comuniones', cat: 'DJ', title: 'Disco móvil comuniones: precio y qué incluye' },
-                  { href: '/blog/cuanto-cuesta-una-comunion-en-espana', cat: 'Comuniones', title: 'Cuánto cuesta una comunión en España 2027' },
-                  { href: '/blog/animadores-infantiles-comuniones-cumpleanos', cat: 'Animación', title: 'Animadores infantiles: precios 2027 España' },
-                  { href: '/blog/catering-comuniones-precio-persona', cat: 'Catering', title: 'Catering comuniones: precio por persona 2027' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas DJ para la comunión?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>En XPEAK encuentras DJs especializados en comuniones y eventos familiares en toda España. Flash Booking para urgencias.</p>
-              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs para comuniones →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 mb-12"><KomvoBanner origen="blog" /></div>
-        <BlogRelatedPosts currentSlug='/blog/dj-para-comunion-precio' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ para comunión: precio 2027 y qué música poner" h1="DJ para una comunión: cuánto cuesta y qué música se pone"
+      metaDesc="Cuánto cuesta un DJ para una comunión en 2027, cuántas horas hacen falta y qué hacer cuando los niños piden canciones con la letra subida de tono."
+      entradilla="Los niños van a pedir canciones toda la tarde. Algunas no se pueden poner con la abuela delante."
+      publicada="2026-05-27" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Comuniones' }]}
+      foto={foto('djcom-1', 'Una niña con vestido de comunión y corona de flores sonríe en un jardín', '50% 30%')} color={C}
+      pieza={<SeLaPonemos articulo={path} />}
+      indice={[{ id: 'pieza', label: '¿Se la ponemos?' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'tarde', label: 'La tarde, hora a hora' }, { id: 'equipo', label: 'DJ o disco móvil' }, { id: 'lista', label: 'La lista de la familia' }]}
+      pregunta="¿Organizas la comunión o pinchas?"
+      caminos={[
+        { id: 'familia', titulo: 'Es la de mi hijo', Icon: Church, color: C, indice: [{ id: 'decir', label: 'Qué decirle al DJ' }], contenido: <>
+          <H2 id="decir">Qué decirle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Dónde está tu límite', como: '«Nada con aviso de letra explícita» es una frase que entiende y cumple.' },
+            { que: 'Cuántos niños y de qué edad', como: 'Con ocho de tu hijo y dos bebés la pista es otra que con treinta de su clase.' },
+            { que: 'Hasta qué hora os dejan', como: 'Muchos restaurantes doblan la sala. Si hay cena detrás, a las siete se acaba.' },
+            { que: 'Dos canciones que no pueden faltar', como: 'La del niño y la de los abuelos. El resto, que lo lleve él.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y cuántos sois" texto="Los DJs que están libres te contestan con su precio." boton="Pedir precio a DJs" href="/pedir" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#9D174D', indice: [{ id: 'ninos', label: 'Pinchar para niños' }], contenido: <>
+          <H2 id="ninos">Pinchar para niños</H2>
+          <P>Ten hecha una carpeta con versiones limpias y otra con instrumentales de lo que bailan en el móvil. Cuando pidan la que no puede ser, tienes salida sin decir que no.</P>
+          <P>Canciones cortas: a los dos minutos ya quieren otra. Y un juego cada media hora, con la música parando de golpe. No falla.</P>
+          <Invitacion color="#9D174D" titulo="Que te llamen en mayo" texto="Di que haces comuniones y desde cuánto." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una comunión?', a: `${soloDjTexto(4)}. Si tiene que traer el equipo, ${discoMovilTexto(4)}. Si el restaurante ya tiene sonido, te basta con el DJ.` },
+        { q: '¿Cuántas horas hacen falta?', a: 'Tres o cuatro. Desde los postres hasta que os echen. En el cóctel y la comida vale con una lista suave por los altavoces del restaurante.' },
+        { q: '¿Qué música se pone en una comunión?', a: 'Primero los niños, con lo que bailan ellos, media hora. Luego una tanda para todos: verbena, los 80 y los 90. Y se vuelve a los niños antes de que se aburran.' },
+        { q: '¿Cómo sé si una canción tiene la letra fuerte?', a: 'Deezer, Apple Music y Spotify la marcan con una E o con la palabra explícito. Ojo: si no lleva marca, la letra todavía puede ir con segundas.' },
+        { q: '¿DJ o animador?', a: 'Si la mayoría tiene menos de ocho años, animador. Si tienen de nueve para arriba, DJ. Con muchos niños y presupuesto, los dos: uno en el jardín y otro dentro.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/disco-movil-para-comuniones">disco móvil para comuniones</A> o con <A href="/blog/cuanto-cuesta-una-comunion-en-espana">cuánto cuesta una comunión entera</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ para una comunión</H2>
+      <PreciosDj grande fuentes={['xpeak', 'disco']} filas={[
+        { que: 'Solo el DJ, 3 horas', precio: rangoHoras(3) },
+        { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
+        { que: 'Disco móvil, 3 horas', precio: rangoDiscoMovil(3) },
+        { que: 'Disco móvil, 4 horas', precio: rangoDiscoMovil(4) },
+      ]}>
+        <P>Las comuniones se concentran en los sábados y domingos de mayo. <S>Quien tenga libre el tuyo en abril será quien quede, no quien quieras.</S> Resérvalo en enero o febrero.</P>
+      </PreciosDj>
+      <H2 id="tarde">La tarde, hora a hora</H2>
+      <Lista color={C} filas={[
+        { que: '14:00, llegan', como: 'Música bajita, sin letra o en otro idioma. Se están saludando.' },
+        { que: '15:00, comen', como: 'Igual de baja. Los niños acaban en veinte minutos y ya están de pie.' },
+        { que: '16:30, tarta', como: 'Una sola canción, la que elija el protagonista. Luces apagadas y todos mirando.' },
+        { que: '17:00, pista', como: 'Ahora sí. Media hora seguida para ellos y luego una para que salgan las tías.' },
+        { que: '19:00, últimas', como: 'Tres canciones conocidas y se avisa. Acabar arriba evita los lloros.' },
+      ]} />
+      <FotoGrande foto={foto('djcom-2', 'Tres niños pequeños corren y gritan entre pompas de jabón en la calle', '50% 55%')} pie="Una máquina de pompas junto a la pista cuesta poco y salva la primera media hora." />
+      <H2 id="equipo">DJ o disco móvil</H2>
+      <P>Si el restaurante tiene altavoces buenos y te deja usarlos, basta con el DJ. Si el sonido es el del hilo musical, pide una disco móvil: es el DJ con su equipo y sus luces.</P>
+      <P>Pregunta al restaurante tres cosas: si hay limitador, dónde está el enchufe y si se puede poner humo. Lo del humo casi siempre es que no, por los detectores.</P>
+      <H2 id="lista">La lista de la familia</H2>
+      <P>Haced una lista entre todos con diez canciones, no con cien. El DJ la usa de guía y rellena. Con cien ya no hay DJ, hay un reproductor.</P>
+      <P>Y una segunda lista, más corta, con las que no. Ahí va la que le recuerda a alguien que ya no está, la del divorcio y la que os tiene aburridos desde hace tres veranos.</P>
+    </GuiaRevista>
   );
 }
