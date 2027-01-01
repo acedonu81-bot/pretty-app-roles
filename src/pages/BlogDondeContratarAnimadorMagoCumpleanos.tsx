@@ -79,6 +79,7 @@ export default function BlogDondeContratarAnimadorMagoCumpleanos() {
       <Cifra n={MAGO.rango} color={C}>cuesta un mago en España, según <A href={MAGO.url}>la guía de Cronoshare</A>.</Cifra>
       <P>De animadores hay menos precios publicados. En comuniones se pagan {COMUNION.animacion} por la animación, según <A href={COMUNION.url}>Vozpópuli</A>. Un cumpleaños en casa dura menos, así que pregunta por horas.</P>
       <P>Sube si son más de quince, porque entonces hace falta otra persona, si es sábado por la tarde y si vives lejos. Baja si lo juntas con el cumple de un compañero de clase, que además te ahorra una tarde.</P>
+      <P>Para saber si pasáis de quince, manda una <A href="/invitaciones/cumpleanos">invitación de cumpleaños gratis por WhatsApp</A>. Las familias dicen si vienen y a ti te sale la lista.</P>
     </GuiaRevista>
   );
 }

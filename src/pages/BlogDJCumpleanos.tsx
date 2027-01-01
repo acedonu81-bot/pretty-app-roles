@@ -65,6 +65,7 @@ export default function BlogDJCumpleanos() {
         { que: 'Al aire libre', como: 'Más altavoz del que crees, porque el sonido se va. Y un enchufe que no sea el de la nevera.' },
         { que: 'Un micro', como: 'Para la tarta y para quien quiera decir algo. Inalámbrico, que si no hay tirones.' },
       ]} />
+      <P>¿Aún no sabes cuántos vais a ser? Manda una <A href="/invitaciones/cumpleanos">invitación de cumpleaños por WhatsApp</A>. Es gratis: cada uno dice si viene y a ti te sale la lista.</P>
       <FotoGrande foto={foto('djcum-3', 'Una tarta con velas sobre una mesa en el jardín y tres amigos charlando detrás', '50% 60%')} pie="La tarta, cuando la pista está llena. Si la sacas al principio, la fiesta se sienta." />
       <H2 id="noche">El orden de la noche</H2>
       <Lista color={C} filas={[

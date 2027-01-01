@@ -73,6 +73,7 @@ export default function BlogAnimadoresInfantiles() {
         { que: 'Más de 25', como: 'Tres. O dos grupos por edades, que se pelean menos.' },
         { que: 'Menos de 4 años', como: 'Rebaja esos números y que se quede algún padre. A esa edad hay quien llora solo de ver una nariz roja.' },
       ]} />
+      <P>¿Aún no sabes cuántos vienen? Manda una <A href="/invitaciones/cumpleanos">invitación de cumpleaños infantil por WhatsApp</A>. Es gratis: cada familia contesta y a ti te sale la lista.</P>
       <FotoGrande foto={foto('animadores-3', 'Una niña con una mariposa pintada en la cara sonríe con las manos en las mejillas', '45% 40%')} pie="Una mariposa así no se hace en dos minutos." />
       <H2 id="comunion">Qué cambia en una comunión</H2>
       <P>En un cumpleaños los niños vienen a jugar. En una comunión vienen a comer con sus padres, y hay que sacarlos de la mesa. Cambian tres cosas:</P>
