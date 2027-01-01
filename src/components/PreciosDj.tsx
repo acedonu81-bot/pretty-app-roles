@@ -1,3 +1,4 @@
+import { relExterno } from '@/lib/relExterno';
 import { BAILE } from '@/data/clasesDeBaile';
 import { CIRCO, ZANCOS } from '@/data/animacionCalle';
 import { ESTILISTAS, SESION_FOTOS } from '@/data/estilistas';
@@ -14,7 +15,7 @@ import { MENUS_COMUNION } from '@/data/menusComunion';
 import { TARIFAS, TARIFAS_MADRID } from '@/data/tarifasDj';
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" className="font-bold underline" style={{ color: '#8B6A00' }}>{children}</a>
+  <a href={href} target="_blank" rel={relExterno(href)} className="font-bold underline" style={{ color: '#8B6A00' }}>{children}</a>
 );
 
 const FUENTES = {

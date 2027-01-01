@@ -251,7 +251,7 @@ const faqStructured = {
             </p>
             <p className="text-base leading-relaxed mb-8" style={{ color: '#222' }}>
               <strong>¿Y fuera de XPEAK?</strong> Para una boda, otras guías dan cifras parecidas: de 200 a 675 € por un DJ solo, para 3 o 4 horas, según{' '}
-              <a href="https://www.cronoshare.com/cuanto-cuesta/musica-boda" target="_blank" rel="noopener noreferrer" className="underline">Cronoshare</a>,
+              <a href="https://www.cronoshare.com/cuanto-cuesta/musica-boda" target="_blank" rel="nofollow noopener noreferrer" className="underline">Cronoshare</a>,
               y de 150 a 600 € según <a href="https://donporque.com/djs-profesionales-para-bodas/" target="_blank" rel="noopener noreferrer" className="underline">Don Porqué</a>.
               Son orientaciones, no tarifas oficiales. Una boda con luces, equipo propio y ceremonia suele quedarse en la parte alta.
             </p>

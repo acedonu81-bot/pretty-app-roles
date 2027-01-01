@@ -1,3 +1,4 @@
+import { relExterno } from '@/lib/relExterno';
 import { useState } from 'react';
 import { EN_VIVO, MAGO, MENU_EMPRESA, rangoDiscoMovil } from '@/data/preciosDjFuentes';
 import MarcoPieza from './MarcoPieza';
@@ -23,7 +24,7 @@ const PLANES: { nombre: string; van: Persona[]; precio?: string; nota: string }[
   { nombre: 'Comida con música en directo', van: ['jefa', 'conta', 'padre', 'rodilla', 'remoto', 'nobebe', 'becario'], precio: `Un dúo: ${EN_VIVO.duo}`, nota: 'Cómodo para todos. A la nueva le falta algo que la mezcle: siéntala tú.' },
   { nombre: 'Concurso de cocina', van: ['becario', 'nueva', 'nobebe', 'conta', 'padre', 'remoto', 'jefa'], nota: 'Te comes lo que haces y se habla con las manos ocupadas. Pide que haya taburetes.' },
 ];
-const enlace = (href: string, t: string) => <a className="underline" href={href} target="_blank" rel="noopener noreferrer">{t}</a>;
+const enlace = (href: string, t: string) => <a className="underline" href={href} target="_blank" rel={relExterno(href)}>{t}</a>;
 
 /** Eliges un plan de empresa y ves quién de la oficina se apunta y quién se busca una excusa. */
 export default function QuienSeApunta({ articulo }: { articulo: string }) {

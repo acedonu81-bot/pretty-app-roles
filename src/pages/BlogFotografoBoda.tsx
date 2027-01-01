@@ -1,3 +1,4 @@
+import { relExterno } from '@/lib/relExterno';
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Camera, Search } from 'lucide-react';
@@ -204,7 +205,7 @@ export default function BlogFotografoBoda() {
               {FUENTES.map(f => (
                 <div key={f.quien} className="py-3 flex justify-between gap-4 items-center" style={{ borderBottom: '1px solid #E7E2D6' }}>
                   <div>
-                    <a href={f.href} target="_blank" rel="noopener" className="font-black underline">{f.quien}</a>
+                    <a href={f.href} target="_blank" rel={relExterno(f.href)} className="font-black underline">{f.quien}</a>
                     <span className="block text-xs" style={{ color: '#4b5563' }}>{f.que}</span>
                   </div>
                   <strong className="whitespace-nowrap" style={{ color: '#0F766E' }}>{f.precio}</strong>
