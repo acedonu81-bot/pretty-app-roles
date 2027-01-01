@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Phone, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { canceladaEntera, clavePeticion, estaCancelada, textoCancelada } from '@/lib/actividadAdmin';
 
 // Vista "Solicitudes" de Actividad en tres columnas (30 nov 2026).
 //
@@ -25,15 +26,16 @@ export interface FilaSolicitud {
   user_id?: string | null;
 }
 
-type Estado = 'disponible' | 'pendiente' | 'cerrada' | 'rechazada';
+type Estado = 'disponible' | 'pendiente' | 'cerrada' | 'rechazada' | 'cancelada';
 
 // Lo que devuelve panel_admin_activity en `detalle` para las solicitudes.
 const estadoDe = (detalle: string | null): Estado => {
+  if (estaCancelada(detalle)) return 'cancelada';
   switch (detalle) {
     case 'disponible': return 'disponible';
     case 'sin responder': return 'pendiente';
     case 'aceptada': case 'confirmed': case 'completed': return 'cerrada';
-    default: return 'rechazada'; // rechazada, cancelled…
+    default: return 'rechazada';
   }
 };
 
@@ -42,6 +44,7 @@ const ETIQUETA_ESTADO: Record<Estado, { texto: string; fondo: string; color: str
   pendiente:  { texto: 'sin responder', fondo: '#fde4c8', color: '#9a3412' },
   cerrada:    { texto: 'aceptada',      fondo: '#d1fae5', color: '#065f46' },
   rechazada:  { texto: 'no puede',      fondo: '#eeeeee', color: '#555555' },
+  cancelada:  { texto: 'se pasó el turno', fondo: '#eeeeee', color: '#555555' },
 };
 
 interface Peticion {
@@ -129,7 +132,7 @@ const AdminSolicitudesColumnas = ({ filas, cargando, onBorrar }: Props) => {
   const peticiones = useMemo<Peticion[]>(() => {
     const mapa = new Map<string, FilaSolicitud[]>();
     for (const f of filas) {
-      const clave = [f.quien, f.contacto ?? '', f.cuando_evento ?? '', f.que_pide ?? ''].join('|');
+      const clave = clavePeticion(f);
       mapa.set(clave, [...(mapa.get(clave) ?? []), f]);
     }
     return Array.from(mapa.entries()).map(([clave, fs]) => {
@@ -174,6 +177,7 @@ const AdminSolicitudesColumnas = ({ filas, cargando, onBorrar }: Props) => {
       p.cerradas > 0 ? { texto: 'Aceptada', fondo: '#d1fae5', color: '#065f46' }
       : p.disponibles > 0 ? { texto: `${p.disponibles} dijeron que sí`, fondo: '#d1fae5', color: '#065f46' }
       : p.pendientes > 0 ? { texto: `${p.pendientes} de ${total} sin responder`, fondo: '#fde4c8', color: '#9a3412' }
+      : canceladaEntera(p.filas) ? { texto: textoCancelada(p.filas).replace(/^c/, 'C'), fondo: '#eeeeee', color: '#555555' }
       : { texto: 'Ningún profesional puede', fondo: '#eeeeee', color: '#555555' };
     const destacada = p.columna === 'tuya';
     const abiertaAhora = abierta === p.clave;
@@ -219,7 +223,7 @@ const AdminSolicitudesColumnas = ({ filas, cargando, onBorrar }: Props) => {
         {abiertaAhora && (
           <ul className="mt-2 space-y-1">
             {p.filas.map(f => {
-              const e = ETIQUETA_ESTADO[estadoDe(f.detalle)];
+              const e = canceladaEntera(p.filas) ? { ...ETIQUETA_ESTADO.cancelada, texto: 'cancelada' } : ETIQUETA_ESTADO[estadoDe(f.detalle)];
               return (
                 <li key={f.ref} className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5" style={{ background: 'rgba(0,0,0,0.03)' }}>
                   {f.user_id ? (

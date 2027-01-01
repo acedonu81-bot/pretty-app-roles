@@ -58,6 +58,19 @@ export default function Responder() {
     ['otro', 'Otro motivo'],
   ];
 
+  // Tras cancelar (1 ene 2027): mismo toque opcional. Nunca antes de cancelar: no se le pone pega para irse.
+  const MOTIVOS_CANCELAR: [string, string][] = [
+    ['probando', 'Solo estaba probando'],
+    ['cambio_planes', 'Han cambiado los planes'],
+    ['ya_tengo', 'Ya tengo a alguien'],
+    ['sin_respuesta', 'No me contestaba nadie'],
+    ['otro', 'Otro motivo'],
+  ];
+  const enviarMotivoCancelar = async (motivo: string) => {
+    setMotivoEnviado(true);
+    await supabase.functions.invoke('particular-responder', { body: { t, accion: 'motivo_cancelar', motivo } }).catch(() => undefined);
+  };
+
   const verChat = info?.chat && /^https:\/\/xpeak\.es\/acceso\?t=/.test(info.chat) ? info.chat : '/auth?acceso=1';
   const primario = { background: '#D4AF37', color: '#111' };
   const secundario = { background: '#FFFFFF', border: '1px solid #E5E7EB', color: '#374151' };
@@ -80,6 +93,19 @@ export default function Responder() {
                   <p className="text-sm" style={{ color: '#374151' }}>
                     Hemos avisado a los profesionales para que no te esperen. Gracias por usar XPEAK.
                   </p>
+                  {motivoEnviado ? (
+                    <p className="text-sm font-bold mt-8" style={{ color: '#374151' }}>Gracias, nos ayuda a mejorar.</p>
+                  ) : (
+                    <div className="mt-8">
+                      <p className="text-sm font-bold mb-3" style={{ color: '#111' }}>¿Nos cuentas por qué? Un toque y listo</p>
+                      <div className="flex flex-col gap-2">
+                        {MOTIVOS_CANCELAR.map(([k, texto]) => (
+                          <button key={k} type="button" onClick={() => enviarMotivoCancelar(k)}
+                            className="w-full px-4 py-3 rounded-xl text-sm font-bold" style={secundario}>{texto}</button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </>
               ) : resuelto === 'error' ? (
                 <>

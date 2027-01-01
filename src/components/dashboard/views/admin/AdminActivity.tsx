@@ -1,11 +1,12 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useMemo, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAdminActivityAlert } from '@/hooks/useAdminActivityAlert';
-import { UserPlus, CalendarClock, UserMinus, Star, Phone, RefreshCw, AlertTriangle, X, HelpCircle, Mail, CheckCheck, Megaphone, Hand, UserCheck, Handshake } from 'lucide-react';
+import { UserPlus, CalendarClock, UserMinus, Star, Phone, RefreshCw, AlertTriangle, X, HelpCircle, Mail, CheckCheck, Megaphone, Hand, UserCheck, Handshake, User } from 'lucide-react';
 import { toast } from 'sonner';
 import { ciudadReal } from '@/lib/ciudadAsistente';
+import { esDeParticular, juntarPeticiones, textoAlta, type Agrupada } from '@/lib/actividadAdmin';
 import AdminSolicitudesColumnas from './AdminSolicitudesColumnas';
 
 // Línea temporal de TODO lo que pasa en XPEAK, en un solo sitio.
@@ -200,7 +201,10 @@ const AdminActivity = () => {
   // apaga al instante) y además hay un botón "Marcar como visto" explícito.
   const { marcarVisto } = useAdminActivityAlert(true);
   const navigate = useNavigate();
-  const [items, setItems] = useState<Movimiento[]>([]);
+  const [filas, setItems] = useState<Movimiento[]>([]);
+  // Una línea por petición, no una por profesional avisado (1 ene 2027).
+  const items = useMemo(() => juntarPeticiones(filas), [filas]);
+  const nombrePro = useMemo(() => new Map(filas.filter(f => f.tipo === 'alta').map(f => [f.user_id, f.quien])), [filas]);
   // Nombre de canal único por instancia: con uno fijo, dos montajes a la vez
   // rompen con "cannot add postgres_changes callbacks after subscribe()" y
   // tumban el dashboard entero a pantalla en blanco.
@@ -225,6 +229,7 @@ const AdminActivity = () => {
     }
     setItems(prev => prev.filter(i => !(i.tipo === m.tipo && i.ref === m.ref)));
   };
+  const borrarTodas = async (m: Agrupada<Movimiento>) => { for (const f of m.filas) await borrar(f); };
 
   const cargar = async () => {
     setCargando(true);
@@ -327,7 +332,7 @@ const AdminActivity = () => {
           const n = f.id === 'nuevo' ? nuevos.length
             : f.id === 'todo' ? items.length
             : f.id === 'pendiente' ? pendientes.length
-            : f.id === 'solicitud' ? new Set(items.filter(i => i.tipo.startsWith('solicitud')).map(i => [i.quien, i.contacto ?? '', i.cuando_evento ?? '', i.que_pide ?? ''].join('|'))).size
+            : f.id === 'solicitud' ? items.filter(i => i.tipo.startsWith('solicitud')).length
             : f.id === 'oferta' ? items.filter(i => ['oferta_evento', 'oferta_flash', 'respuesta_oferta', 'eleccion_oferta', 'contratacion'].includes(i.tipo)).length
             : items.filter(i => i.tipo === 'alta').length;
           const activo = filtro === f.id;
@@ -348,7 +353,7 @@ const AdminActivity = () => {
 
       {filtro === 'solicitud' ? (
         <AdminSolicitudesColumnas
-          filas={visibles}
+          filas={filas.filter(f => f.tipo.startsWith('solicitud'))}
           cargando={cargando}
           onBorrar={async f => { await borrar(f as Movimiento); }}
         />
@@ -382,14 +387,21 @@ const AdminActivity = () => {
             // de fallar al querer "ver dónde está esto" rápido (6 oct 2026).
             // Los controles internos (borrar, tooltip de emails, llamar/email)
             // paran la propagación para no disparar también la navegación.
-            const irAFicha = m.user_id
+            // En una solicitud user_id es el profesional avisado, no el cliente: su tarjeta lleva
+            // a «Solicitudes», y los profesionales van abajo con su nombre (1 ene 2027).
+            const esSolicitud = m.tipo.startsWith('solicitud');
+            const particular = esDeParticular(m);
+            const detalle = m.tipo === 'alta' ? textoAlta(m.detalle) : m.detalle;
+            const irAFicha = esSolicitud
+              ? () => setFiltro('solicitud')
+              : m.user_id
               ? () => window.open(`/p/${m.user_id}`, '_blank', 'noopener,noreferrer')
               : undefined;
             return (
               <li
                 key={`${m.tipo}-${m.ref}`}
                 onClick={irAFicha}
-                role={irAFicha ? 'link' : undefined}
+                role={irAFicha ? (esSolicitud ? 'button' : 'link') : undefined}
                 tabIndex={irAFicha ? 0 : undefined}
                 onKeyDown={irAFicha ? (ev => { if (ev.key === 'Enter') irAFicha(); }) : undefined}
                 className={`flex items-start gap-3 px-3.5 py-3 rounded-xl${irAFicha ? ' cursor-pointer hover:brightness-[0.97] transition-[filter]' : ''}`}
@@ -413,8 +425,8 @@ const AdminActivity = () => {
                 {m.tipo !== 'alta' && (
                   <button
                     type="button"
-                    onClick={ev => { ev.stopPropagation(); borrar(m); }}
-                    disabled={borrando === m.ref}
+                    onClick={ev => { ev.stopPropagation(); void borrarTodas(m); }}
+                    disabled={m.filas.some(f => f.ref === borrando)}
                     title="Borrar del historial"
                     className="order-last flex-shrink-0 w-6 h-6 rounded-lg flex items-center justify-center transition-all hover:bg-black/10 disabled:opacity-40"
                     style={{ color: '#999' }}
@@ -428,13 +440,18 @@ const AdminActivity = () => {
                     <span className="text-[0.65rem] font-black uppercase tracking-wider" style={{ color: e.color }}>
                       {e.etiqueta}
                     </span>
+                    {particular && (
+                      <span className="self-center inline-flex items-center gap-1 text-[0.7rem] font-bold px-2 py-0.5 rounded-full" style={{ background: '#ede9fe', color: '#5b21b6' }}>
+                        <User size={11} strokeWidth={2.5} /> Particular
+                      </span>
+                    )}
                     {/* El nombre nunca llevaba a ningún sitio — había que ir a
                         buscar al usuario a mano en otra pestaña del admin para
                         ver su ficha (reportado por el usuario, 5 oct 2026).
                         _blank + mismo patrón que AdminUserManagement/
                         AdminBusinesses/AdminNewProfileAlert: no pierde el
                         panel de actividad al mirar la ficha. */}
-                    {m.user_id ? (
+                    {m.user_id && !esSolicitud ? (
                       <a
                         href={`/p/${m.user_id}`}
                         target="_blank"
@@ -448,8 +465,8 @@ const AdminActivity = () => {
                     ) : (
                       <span className="text-sm font-bold truncate">{m.quien}</span>
                     )}
-                    {m.user_id && <EmailsTooltip userId={m.user_id} />}
-                    {m.detalle && <span className="text-xs" style={{ color: '#555' }}>· {m.detalle}</span>}
+                    {m.user_id && !esSolicitud && <EmailsTooltip userId={m.user_id} />}
+                    {detalle && <span className="text-xs" style={{ color: '#555' }}>· {detalle}</span>}
                     {m.lugar && m.lugar !== '—' && <span className="text-xs" style={{ color: '#777' }}>· {ciudadReal(m.lugar) ?? 'sin ciudad'}</span>}
                     {/* La fecha del evento es el dato que decide si esto corre
                         prisa o no, así que va arriba y en negrita, no perdida
@@ -463,6 +480,19 @@ const AdminActivity = () => {
                       qué quiere y tener que llamarle para preguntárselo. */}
                   {m.que_pide && (
                     <p className="text-xs mt-1 italic" style={{ color: '#666' }}>«{m.que_pide}»</p>
+                  )}
+
+                  {esSolicitud && m.filas.some(f => f.user_id) && (
+                    <p className="text-xs mt-1 flex items-center gap-x-2 gap-y-1 flex-wrap" style={{ color: '#555' }}>
+                      Enviada a
+                      {m.filas.filter(f => f.user_id).map(f => (
+                        <span key={f.ref} className="inline-flex items-center gap-1">
+                          <a href={`/p/${f.user_id}`} target="_blank" rel="noopener noreferrer" onClick={ev => ev.stopPropagation()}
+                            className="font-bold hover:underline" style={{ color: '#111' }}>{nombrePro.get(f.user_id) ?? 'Profesional'}</a>
+                          <EmailsTooltip userId={f.user_id!} />
+                        </span>
+                      ))}
+                    </p>
                   )}
 
                   <div className="flex items-center gap-2 flex-wrap mt-1">

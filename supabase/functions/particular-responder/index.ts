@@ -14,6 +14,7 @@ const json = (body: unknown, status = 200) =>
 //   { t, accion: 'ver' }                    → quién le ha contestado
 //   { t, accion: 'responder', r: 'si'|'no' } → deja el mensaje en el chat
 //   { t, accion: 'resuelto' }               → cierra su solicitud y avisa a los profesionales
+//   { t, accion: 'motivo_cancelar', motivo } → por qué canceló (1 ene 2027): sale en Actividad del panel
 //   { t, accion: 'motivo', motivo }         → por qué dijo "No, gracias" (18 dic 2026): solo se mide
 // Desde la comparativa (30 nov 2026, ficha XDS 81,7) el profesional puede no
 // haberle escrito aún: si no hay conversación, se abre al responder.
@@ -26,6 +27,7 @@ export const TEXTOS = {
 } as const;
 
 export const MOTIVOS_NO = ['ya_tengo', 'precio', 'cambio_planes', 'no_convence', 'otro'];
+export const MOTIVOS_CANCELAR = ['probando', 'cambio_planes', 'ya_tengo', 'sin_respuesta', 'otro'];
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
@@ -46,6 +48,11 @@ serve(async (req) => {
     if (!await accesoVale(admin, { u: d.u, iat: d.iat, c: 'e' }, () => null)) return json({ error: 'El enlace ha caducado' }, 400);
 
     if (accion === 'resuelto') return await resolver(admin, d.u);
+    if (accion === 'motivo_cancelar') {
+      if (typeof motivo !== 'string' || !MOTIVOS_CANCELAR.includes(motivo)) return json({ error: 'Motivo no válido' }, 400);
+      await admin.from('analytics_events').insert({ event_name: 'particular_responde_correo', user_id: d.u, detalle: `motivo_cancelar|${motivo}`, path: '/responder' });
+      return json({ ok: true });
+    }
     // Por qué no (un toque tras "No, gracias"). No se le dice al profesional: es para
     // aprender, no para presionar. detalle = motivo_no|<motivo>|<profesional>.
     if (accion === 'motivo') {

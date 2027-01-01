@@ -24,6 +24,27 @@ export function oficioPedido(detalle: string | null): string | null {
   return oficio && oficio !== 'ninguno' && oficio !== 'Presupuesto' ? oficio : null; // «Presupuesto» = rol sin nombre propio
 }
 
+/**
+ * Con XPEAK abierto en dos pestañas, las dos miran: se apunta aquí qué visitas ya han avisado para
+ * que solo lo haga una (1 ene 2027). Devuelve las que nadie había cogido todavía.
+ */
+export function cogerAvisos(tipo: 'voz' | 'texto', visitas: string[]): string[] {
+  const clave = `xpeak_timbre_${tipo}`;
+  try {
+    const ya: string[] = JSON.parse(localStorage.getItem(clave) ?? '[]');
+    const libres = [...new Set(visitas)].filter(v => !ya.includes(v));
+    if (libres.length) localStorage.setItem(clave, JSON.stringify([...ya, ...libres].slice(-100)));
+    return libres;
+  } catch { return visitas; }
+}
+export function soltarVoz(visitas: string[]) {
+  const clave = 'xpeak_timbre_voz';
+  try {
+    const quedan = (JSON.parse(localStorage.getItem(clave) ?? '[]') as string[]).filter(v => !visitas.includes(v));
+    if (quedan.length) localStorage.setItem(clave, JSON.stringify(quedan)); else localStorage.removeItem(clave);
+  } catch { /* sin almacenamiento */ }
+}
+
 let audio: AudioContext | null = null;
 /** El navegador solo deja sonar si el audio se abre tras un gesto del usuario. */
 export function prepararAudio(): AudioContext | null {
@@ -46,15 +67,22 @@ function cargarVoz(ctx: AudioContext): Promise<AudioBuffer> {
 }
 
 let sonando = false;
-export async function sonarTimbre(): Promise<void> {
+/** Devuelve si ha sonado: una pestaña donde nadie ha tocado nada no tiene permiso para sonar. */
+export async function sonarTimbre(): Promise<boolean> {
   const ctx = prepararAudio();
-  if (!ctx || sonando) return; // sin pisarse si se pulsa «Probar» varias veces
+  if (!ctx) return false;
+  if (sonando) return true; // sin pisarse si se pulsa «Probar» varias veces
   sonando = true;
   try {
+    const voz = await cargarVoz(ctx);
+    // Sin gesto previo, resume() no termina nunca: se espera medio segundo y se deja estar.
+    if (ctx.state !== 'running') await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 500))]);
+    if ((ctx.state as string) !== 'running') { sonando = false; return false; }
     const fuente = ctx.createBufferSource();
-    fuente.buffer = await cargarVoz(ctx);
+    fuente.buffer = voz;
     fuente.onended = () => { sonando = false; };
     fuente.connect(ctx.destination);
     fuente.start();
-  } catch { sonando = false; /* sin voz: queda el aviso escrito */ }
+    return true;
+  } catch { sonando = false; return false; /* sin voz: queda el aviso escrito */ }
 }
