@@ -1,124 +1,85 @@
-import { Helmet } from 'react-helmet-async';
-import CtaProfesional from '@/components/CtaProfesional';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { ChefHat, Heart } from 'lucide-react';
+import GuiaRevista, { A, Cifra, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import BarraOTickets from '@/components/blog-guia/BarraOTickets';
+import PreciosDj from '@/components/PreciosDj';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
+import { HORA_EXTRA, MENU_BODA, textoMenuBoda } from '@/data/menusBoda';
+import { BODA_TOTAL } from '@/data/preciosDjFuentes';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: '¿Cuánto cuesta el catering de una boda? Precio por persona en España (2027)', description: 'Guía de precios del catering para bodas en España. Coste por persona según menú, formato y número de invitados. Todo lo que incluye y cómo negociar.', datePublished: '2026-05-04',
-  dateModified: '2026-10-26', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/catering-boda-precio-por-persona' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta el catering de una boda por persona?', acceptedAnswer: { '@type': 'Answer', text: 'En España el precio medio del catering de boda oscila entre 60€ y 150€ por persona. Un cóctel de bienvenida más banquete de 3 platos ronda los 75-100€/persona. Los menús premium con maridaje de vinos y postres elaborados pueden superar los 120-150€/persona. Las bodas rurales o en finca propia suelen ser más económicas (50-80€/persona).' } },
-  { '@type': 'Question', name: '¿Qué incluye el precio del catering de boda?', acceptedAnswer: { '@type': 'Answer', text: 'Normalmente incluye: cóctel de bienvenida (canapés, bebidas), menú de banquete (entrantes, principal, postre), bebidas durante la cena (vino, agua, refrescos), personal de sala, menaje (vajilla, cubertería, cristalería) y montaje/desmontaje. La tarta nupcial, barra libre nocturna y decoración floral se presupuestan aparte.' } },
-  { '@type': 'Question', name: '¿Cuándo se paga el catering de la boda?', acceptedAnswer: { '@type': 'Answer', text: 'Lo habitual es una señal del 20-30% al firmar el contrato (6-12 meses antes), otro pago del 30-40% un mes antes de la boda y el resto el mismo día o dentro de los 15 días siguientes. Nunca pagues el 100% por adelantado.' } },
-  { '@type': 'Question', name: '¿Cuántos camareros necesito para el catering de mi boda?', acceptedAnswer: { '@type': 'Answer', text: 'El ratio estándar es 1 camarero por cada 8-10 invitados en servicio a mesa. Para el cóctel de pie, 1 por cada 12-15 personas es suficiente. En una boda de 100 personas necesitarás entre 8 y 12 camareros para el banquete, más 1-2 barmans para la barra libre.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Catering boda precio por persona', item: 'https://xpeak.es/blog/catering-boda-precio-por-persona' }] };
-
-const PRECIOS = [
-  { formato: 'Cóctel de pie (2h)', precio: '25-45€/persona', incluye: 'Canapés, bebidas, 1-2 camareros/20 pax' },
-  { formato: 'Banquete 3 platos (sin alcohol)', precio: '45-70€/persona', incluye: 'Menú completo, agua y refrescos' },
-  { formato: 'Banquete con vino y cava', precio: '65-100€/persona', incluye: 'Lo anterior + vino mesa + cava para el brindis' },
-  { formato: 'Menú premium + maridaje', precio: '100-150€/persona', incluye: 'Vinos seleccionados, quesos, postres elaborados' },
-  { formato: 'Barra libre nocturna (3h)', precio: '15-30€/persona', incluye: 'Combinados, cervezas, refrescos, 1 barman/50 pax' },
-  { formato: 'Todo incluido (cóctel + banquete + barra)', precio: '90-180€/persona', incluye: 'El paquete más contratado en bodas españolas' },
-];
+const path = '/blog/catering-boda-precio-por-persona';
+const C = '#1E3A8A';
 
 export default function BlogCateringBoda() {
   return (
-    <>
-      <Helmet>
-        <title>Catering boda: precio por persona 2027 | XPEAK</title>
-        <meta name="description" content="¿Cuánto cuesta el catering de una boda en España? Precios por persona según menú y formato. Qué incluye, cuándo pagar y cómo negociar con el proveedor." />
-        <link rel="canonical" href="https://xpeak.es/blog/catering-boda-precio-por-persona" />
-        <meta property="og:title" content="Catering boda: precio por persona 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precios reales del catering de boda en España. Por persona, por formato y todo lo que incluye." />
-        <meta property="og:url" content="https://xpeak.es/blog/catering-boda-precio-por-persona" />
-        <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('planner-1', 'Mesa de boda decorada con flores')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#B45309' }}>Catering · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">¿Cuánto cuesta el catering de una boda? Precio por persona en España (2027)</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>El catering es la partida más grande del presupuesto de una boda. Aquí tienes los precios reales por formato, qué incluye cada paquete y cómo no llevarte sorpresas el día del evento.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios de catering de boda por formato (2027)</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead><tr style={{ background: 'rgba(180,83,9,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}><th className="text-left px-4 py-3 font-bold">Formato</th><th className="px-4 py-3 font-bold text-right">Precio/persona</th><th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Qué incluye</th></tr></thead>
-                  <tbody>{PRECIOS.map((row, i) => (<tr key={row.formato} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}><td className="px-4 py-3 font-medium">{row.formato}</td><td className="px-4 py-3 text-right font-bold" style={{ color: '#B45309' }}>{row.precio}</td><td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.incluye}</td></tr>))}</tbody>
-                </table>
-              </div>
-            </section>
-            <FotoGrande foto={foto('catering-1', 'Platos preparados en una cocina')} />
-            <section>
-              <h2 className="text-lg font-black mb-3">¿Qué factores disparan (o reducen) el precio?</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {[
-                  { t: 'Encarece el catering', puntos: ['Menú con productos de temporada premium', 'Boda en temporada alta (mayo-septiembre)', 'Ciudad grande (Madrid, Barcelona, Sevilla)', 'Equipo propio de catering en finca exclusiva', 'Servicio a mesa vs buffet libre'], c: '#ff5f56' },
-                  { t: 'Abarata el catering', puntos: ['Buffet o servicio mixto en lugar de menú cerrado', 'Boda entre semana o en temporada baja', 'Finca con cocina propia integrada', 'Menú de temporada sin carta de vinos seleccionados', 'Menos de 80 invitados (economía de escala)'], c: '#22c55e' },
-                ].map(d => (
-                  <div key={d.t} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.025)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-xs font-bold mb-3" style={{ color: d.c }}>{d.t}</h3>
-                    <ul className="space-y-1.5">{d.puntos.map(p => <li key={p} className="text-xs flex items-start gap-2" style={{ color: '#222' }}><span style={{ color: d.c }}>→</span>{p}</li>)}</ul>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-3">Lo que nunca incluye el precio por persona</h2>
-              <div className="p-5 rounded-xl space-y-2" style={{ background: 'rgba(255,95,86,0.04)', border: '1px solid rgba(255,95,86,0.15)' }}>
-                {['Tarta nupcial (se presupuesta aparte: 150-600€)', 'Decoración floral de las mesas', 'Sillas o carpas si el espacio no las tiene', 'Transporte del personal si la finca está fuera de ciudad', 'Propinas al personal (no obligatorias pero habituales: 10-15€/camarero)'].map(item => (
-                  <p key={item} className="text-xs flex items-start gap-2" style={{ color: '#222' }}>
-                    <span style={{ color: '#ff5f56' }}>✗</span>{item}
-                  </p>
-                ))}
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">{faqStructured.mainEntity.map(f => (<div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}><h3 className="text-sm font-bold mb-2">{f.name}</h3><p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p></div>))}</div>
-            </section>
-            
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(180,83,9,0.1)', color: '#B45309', border: '1px solid rgba(180,83,9,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(180,83,9,0.04)', border: '1px solid rgba(180,83,9,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas camareros para tu boda?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta con camareros de eventos verificados en toda España. Presupuesto sin compromiso y contrato digital.</p>
-              <a href="/contratar-camareros" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#B45309,#B8941E)', color: '#000' }}>Ver camareros en XPEAK →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 my-10"><KomvoBanner origen="blog" /></div>
-        <BlogAuthor />
-        <BlogShare />
-        <CtaProfesional slug="catering" origen="blog" />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Precio del banquete de boda por persona en 2027, con ejemplos" h1="Catering de boda: precio por persona en 2027"
+      metaDesc="Cuánto cuesta el banquete de una boda por persona, con el precio que publican tres hoteles, lo que incluye cada menú y cuándo compensa la barra libre."
+      entradilla="Tres hoteles con el precio puesto en su folleto, y una cuenta que conviene hacer antes de firmar: la de la barra."
+      publicada="2026-05-04" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="Catering"
+      migas={[{ nombre: 'Catering', href: '/contratar-catering' }, { nombre: 'Precio por persona' }]}
+      foto={foto('catbod-1', 'Mesa redonda de boda vista desde arriba, con platos dorados y flores en el centro', '50% 50%')} color={C}
+      pieza={<BarraOTickets articulo={path} />}
+      indice={[{ id: 'pieza', label: 'La cuenta de la barra' }, { id: 'precio', label: 'Precio por persona' }, { id: 'incluye', label: 'Qué entra y qué no' }, { id: 'ahorrar', label: 'Dónde se ahorra' }, { id: 'contrato', label: 'Antes de firmar' }]}
+      pregunta="¿Os casáis o cocináis?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'prueba', label: 'La prueba del menú' }], contenido: <>
+          <H2 id="prueba">El día de la prueba</H2>
+          <Lista color={C} filas={[
+            { que: 'Id con hambre y con un bolígrafo', como: 'A la cuarta croqueta todo sabe igual. Apuntad nota según salen.' },
+            { que: 'Pedid ver la ración', como: 'Que os la saquen como el día de la boda, no en versión degustación.' },
+            { que: 'Probad el vino con el plato', como: 'Y preguntad qué pasa si se acaba: si abren más botellas o las cobran aparte.' },
+            { que: 'Contad los minutos', como: 'Entre plato y plato. En la boda será el doble: habrá cien personas más.' },
+          ]} />
+          <Invitacion color={C} titulo="¿Os falta gente para servir?" texto="Di el día, el sitio y cuántos sois. Os contestan con su precio." boton="Pedir precio" href="/pedir" />
+        </> },
+        { id: 'catering', titulo: 'Tengo un catering', Icon: ChefHat, color: '#9A3412', indice: [{ id: 'precio-web', label: 'Pon el precio' }], contenido: <>
+          <H2 id="precio-web">Pon el precio en tu web</H2>
+          <P>Para escribir esta guía hemos buscado menús de boda con el precio a la vista y hay muy pocos. Los que salen aquí están porque lo publican. Un «desde» y lo que incluye bastan para que una pareja sepa si le encajas.</P>
+          <P>Dilo con el IVA dentro. Quien compara tres folletos se fía del que no le cambia el número al final.</P>
+          <Invitacion color="#9A3412" titulo="Que os encuentren las parejas" texto="Vuestros menús, vuestro precio y hasta dónde vais." boton="Crear perfil de catering" href="/auth?mode=register" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta el catering de una boda por persona?', a: textoMenuBoda },
+        { q: '¿Cuánto se gasta de media en el banquete?', a: `La media es de ${BODA_TOTAL.catering} para ${BODA_TOTAL.invitados} invitados, según una encuesta de Raisin de 2026. Sale más bajo que un hotel porque ahí caben también bodas de restaurante, de finca con catering y de casa del pueblo.` },
+        { q: '¿Compensa la barra libre?', a: 'Con los precios de 2027 del hotel de Pinto, a partir de tres combinados por persona en dos horas. Si la mayoría bebe uno o conduce, salen mejor los tickets.' },
+        { q: '¿Los niños pagan lo mismo?', a: 'No. El mismo hotel cobra 35 € por el menú infantil en su folleto de 2026. Pregunta hasta qué edad y si cuentan para el mínimo de invitados.' },
+        { q: '¿Cuándo se dice el número final de invitados?', a: 'Entre una y dos semanas antes. A partir de ahí se paga lo confirmado, vengan o no. Deja margen para subir, que es más fácil que bajar.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/cuanto-cuesta-una-boda-en-espana">lo que cuesta una boda entera</A> o mira <A href="/contratar-camareros">camareros para el día</A>.</>}
+    >
+      <H2 id="precio">Precio por persona, con nombre y apellidos</H2>
+      <PreciosDj grande
+        filas={[
+          { que: 'Pinto, Madrid, 2027. Cóctel, menú y vino', precio: MENU_BODA.sinBarra },
+          { que: 'El mismo hotel, 2026. Con 3 horas de barra libre', precio: MENU_BODA.conBarra },
+          { que: 'Gran hotel en Madrid, 2026. Con 2 horas de barra', precio: MENU_BODA.granHotel },
+          { que: 'Ibiza, junto al mar, 2025. Con vino, sin barra', precio: MENU_BODA.ibiza },
+          { que: 'Una hora más de barra libre', precio: HORA_EXTRA },
+        ]}
+        fuentes={['menusBoda']}
+      />
+      <P>Son tres hoteles, no una media de España. Sirven para saber en qué escalón estás. <S>Un precio por persona sin decir qué lleva dentro no se puede comparar con nada.</S></P>
+      <Cifra n={BODA_TOTAL.catering} color={C}>Es lo que se gasta de media en el banquete, para {BODA_TOTAL.invitados} invitados, según <A href={BODA_TOTAL.url}>una encuesta de Raisin</A> de 2026.</Cifra>
+      <H2 id="incluye">Qué entra y qué no</H2>
+      <Lista color={C} filas={[
+        { que: 'El cóctel', como: 'Pregunta cuántos aperitivos salen y cuánto dura. Una hora y cuarto se hace corta si hay fotos de familia.' },
+        { que: 'El corte de jamón', como: 'Suele ir aparte: el cortador, las piezas o las dos cosas.' },
+        { que: 'La recena', como: 'Si la barra pasa de tres horas, hace falta. Mira si entra o si es un extra por persona.' },
+        { que: 'El salón', como: 'En unos sitios va con el menú. En otros se alquila, y más si vais pocos.' },
+        { que: 'La vajilla y las mesas', como: 'En una finca con catering de fuera, a veces no hay ni sillas. Pide la lista de lo que traen.' },
+      ]} />
+      <FotoGrande foto={foto('catbod-3', 'Mesa de bufé en un jardín, con calentadores de acero y platos apilados', '50% 60%')} pie="Un bufé ahorra camareros y gasta más comida. Pide las dos cuentas." />
+      <H2 id="ahorrar">Dónde se ahorra de verdad</H2>
+      <Lista color={C} filas={[
+        { que: 'En la lista', como: 'Diez invitados menos bajan la cuenta más que cambiar de vino. Es lo único que se multiplica en todas las partidas.' },
+        { que: 'En el día', como: 'Un viernes o un domingo, o de noviembre a marzo. Pide el mismo menú en dos fechas y compara.' },
+        { que: 'En un plato', como: 'Con un cóctel largo, de los dos principales sobra uno. Nadie lo echa de menos.' },
+        { que: 'En la barra, no', como: 'Quitar la barra libre a las dos de la mañana vacía la pista. Mejor tickets que cerrarla.' },
+      ]} />
+      <H2 id="contrato">Antes de firmar</H2>
+      <P>Que ponga por escrito el precio con IVA, el mínimo de invitados que pagas aunque falten, qué día se cierra el número y qué pasa si cambias la fecha. Y cuántos camareros habrá: es la diferencia entre comer caliente y esperar.</P>
+      <P>Pregunta también por el sonido. Muchos salones dejan un altavoz para el cóctel y nada para el baile. Si lleváis <A href="/contratar-dj">un DJ</A>, que os digan hasta qué hora puede tocar.</P>
+    </GuiaRevista>
   );
 }

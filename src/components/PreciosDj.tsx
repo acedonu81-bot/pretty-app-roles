@@ -1,3 +1,5 @@
+import { BAILE } from '@/data/clasesDeBaile';
+import { MENUS_BODA } from '@/data/menusBoda';
 import type { ReactNode } from 'react';
 import { BODA_TOTAL, COMUNION, CONSUEGRA, CONVENIO_DJ, DISCO_MOVIL, EN_VIVO, MAGO, MENU_EMPRESA, STAFF, TUREGANO } from '@/data/preciosDjFuentes';
 import { MAQUILLAJE, MINIMO_JORNADA, NOVIA, NOVIA_MADRID } from '@/data/preciosOficios';
@@ -36,6 +38,8 @@ const FUENTES = {
   fotoNoche: <>Fotografía: {FOTO_NOCHE.length} encargos de una sola noche o un solo acto que pagaron universidades, ayuntamientos y centros de cultura de Cataluña entre 2023 y 2026, <A href={REGISTRO_CATALUNA}>registro de contratos de la Generalitat</A>. Con IVA. El primer precio es la mitad central.</>,
   azafataActo: <>Una azafata para un acto: tres contratos públicos de Cataluña de 2026, con agencia e IVA: {AZAFATA_ACTO.casos.map((c, i) => <span key={c.url}>{i ? ', ' : ''}<A href={c.url}>{c.que}</A></span>)}.</>,
   fotoComunion: <>Reportaje de comunión: lo habitual según <A href={COMUNION_FOTO.cronoshare.url}>Cronoshare</A>. Gasto medio en fotos: <A href={COMUNION_FOTO.bankinter.url}>Bankinter</A>.</>,
+  menusBoda: <>Cubierto: lo que publican tres hoteles en su folleto de bodas, IVA incluido, leído el 31 de diciembre de 2026: {MENUS_BODA.map((m, i) => <span key={m.url}>{i ? ', ' : ''}<A href={m.url}>{m.nombre}, {m.sitio}</A> ({m.anio})</span>)}.</>,
+  baile: <>Clase por horas, talleres y actuaciones: contratos de ayuntamientos de Cataluña, con IVA: {[BAILE.hora, BAILE.taller, BAILE.magistral, BAILE.gala, BAILE.fiesta].map((b, i) => <span key={b.url}>{i ? ', ' : ''}<A href={b.url}>{b.que}</A></span>)}. Escuelas: las de Barcelona que recoge <A href={BAILE.urlEscuelas}>Barcelona Urbana</A>, diciembre de 2026.</>,
   mago: <>Mago: lo habitual según <A href={MAGO.url}>Cronoshare</A>, para cualquier evento.</>,
 };
 

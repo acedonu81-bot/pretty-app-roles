@@ -1,209 +1,79 @@
-import { Helmet } from 'react-helmet-async';
-import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
-import EnlacesDjCiudad from '@/components/EnlacesDjCiudad';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Cake, Headphones } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import LosDiecisiete from '@/components/blog-guia/LosDiecisiete';
+import PreciosDj from '@/components/PreciosDj';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import WarmUpAcademyBanner from '@/components/WarmUpAcademyBanner';
-import BlogDJEquipoPrecio from '@/components/BlogDJEquipoPrecio';
-import { TARIFAS, rangoHoras } from '@/data/tarifasDj';
+import { discoMovilTexto, rangoDiscoMovil, soloDjTexto } from '@/data/preciosDjFuentes';
+import { rangoHoras } from '@/data/tarifasDj';
 
-const article = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'DJ para cumpleaños: precios y qué incluye el servicio en España (2027)',
-  description: 'Cuánto cuesta contratar un DJ para un cumpleaños en España. Precios por horas, qué incluye y cómo elegir el perfil correcto.',
-  datePublished: '2026-05-03',
-  dateModified: '2026-12-26',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
-  image: 'https://xpeak.es/og-image.jpg',
-  url: 'https://xpeak.es/blog/dj-para-cumpleanos-precio',
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Cuánto cuesta un DJ para un cumpleaños?', acceptedAnswer: { '@type': 'Answer', text: `Para una fiesta de 4 horas, entre ${4 * TARIFAS.p25} y ${4 * TARIFAS.p75} €, según las tarifas que publican ${TARIFAS.djs} DJs en XPEAK (${TARIFAS.fecha}). Es el precio del DJ por horas: si tiene que traer altavoces, luces o desplazarse, pregunta cuánto suma.` } },
-    { '@type': 'Question', name: '¿Qué diferencia hay entre un DJ de discoteca y uno para cumpleaños?', acceptedAnswer: { '@type': 'Answer', text: 'El DJ de cumpleaños gestiona una variedad musical mucho más amplia: necesita adaptarse al gusto de distintas generaciones presentes, leer el ambiente y saber cuándo poner temas más comerciales o más nostálgicos. Un DJ de discoteca suele ceñirse a un género específico.' } },
-    { '@type': 'Question', name: '¿Necesito local con licencia musical para contratar un DJ?', acceptedAnswer: { '@type': 'Answer', text: 'Si el evento es en un local privado (tu casa, finca alquilada) no necesitas licencia especial. Si es en un local público, este ya debería estar dado de alta en la SGAE. En cualquier caso, la responsabilidad de la licencia recae sobre el titular del local, no sobre el DJ.' } },
-    { '@type': 'Question', name: '¿Con cuánta antelación reservar el DJ del cumpleaños?', acceptedAnswer: { '@type': 'Answer', text: 'Para cumpleaños de fin de semana, reserva con al menos 4-8 semanas de antelación. Para fechas especiales (Nochevieja, puentes, verano) puede ser necesario reservar con 3-6 meses.' } },
-  ],
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'DJ para cumpleaños precio', item: 'https://xpeak.es/blog/dj-para-cumpleanos-precio' },
-  ],
-};
-
-const PRECIOS_HORAS = [
-  { horas: '2 horas', precio: rangoHoras(2), uso: 'Aperitivo o cierre de fiesta' },
-  { horas: '3 horas', precio: rangoHoras(3), uso: 'Cumpleaños informal, terraza' },
-  { horas: '4 horas', precio: rangoHoras(4), uso: 'Lo más habitual en cumpleaños' },
-  { horas: '5 horas', precio: rangoHoras(5), uso: 'Fiesta larga con cena y baile' },
-];
-
-const EQUIPOS = [
-  { item: 'Altavoces y mesa', incluye: 'Lo básico para que suene. En casa o en un jardín, casi siempre los lleva el DJ' },
-  { item: 'Luces', incluye: 'Cambian mucho la fiesta en cuanto se hace de noche' },
-  { item: 'Micrófono inalámbrico', incluye: 'Para la tarta, los discursos o el karaoke' },
-  { item: 'Pantalla o proyector', incluye: 'Para fotos, vídeos y karaoke' },
-  { item: 'Máquina de humo', incluye: 'Pregunta antes al local si la deja usar' },
-  { item: 'Subwoofer', incluye: 'Merece la pena en espacios grandes' },
-];
+const path = '/blog/dj-para-cumpleanos-precio';
+const C = '#6D28D9';
 
 export default function BlogDJCumpleanos() {
   return (
-    <>
-      <Helmet>
-        <title>DJ para cumpleaños: precio y qué incluye 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta contratar un DJ para un cumpleaños en España. Precios por horas, tipo de equipo y cómo elegir el DJ correcto para tu fiesta." />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-para-cumpleanos-precio" />
-        <meta property="og:title" content="DJ para cumpleaños: precios 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Cuánto cuesta contratar un DJ para un cumpleaños en España. Precios por horas y qué incluye el servicio." />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-para-cumpleanos-precio" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="DJ para cumpleaños: precios 2027 | XPEAK Blog" />
-        <meta name="twitter:description" content="Cuánto cuesta contratar un DJ para un cumpleaños en España." />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('cabina-1', 'Amigas celebran con champán')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">
-              DJ para cumpleaños: precios y qué incluye el servicio en España (2027)
-            </h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
-              Un DJ marca la diferencia entre una fiesta de cumpleaños memorable y una con el Bluetooth del móvil. Te contamos cuánto cuesta y qué debes pedir.
-            </p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precio de DJ para cumpleaños según horas de servicio</h2>
-              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(0,0,0,0.08)' }}>
-                <table className="w-full text-xs">
-                  <thead>
-                    <tr style={{ background: 'rgba(212,175,55,0.08)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
-                      <th className="text-left px-4 py-3 font-bold">Duración</th>
-                      <th className="px-4 py-3 font-bold text-center">Precio habitual</th>
-                      <th className="px-4 py-3 font-bold text-left hidden sm:table-cell">Uso típico</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {PRECIOS_HORAS.map((row, i) => (
-                      <tr key={row.horas} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)', borderBottom: '1px solid rgba(0,0,0,0.04)' }}>
-                        <td className="px-4 py-3 font-medium">{row.horas}</td>
-                        <td className="px-4 py-3 text-center font-bold" style={{ color: '#8B6A00' }}>{row.precio}</td>
-                        <td className="px-4 py-3 hidden sm:table-cell" style={{ color: '#3d3d4e' }}>{row.uso}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-xs mt-3" style={{ color: '#3d3d4e' }}>La mitad de los {TARIFAS.djs} DJs que publican su precio en XPEAK cobra entre {TARIFAS.p25} y {TARIFAS.p75} € la hora ({TARIFAS.fecha}). La tabla es esa tarifa por las horas. Sin IVA, desplazamiento ni equipo extra.</p>
-            </section>
-            <FotoGrande foto={foto('disco-2', 'Un DJ anima al público')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Qué equipo preguntar antes de cerrar el precio</h2>
-              <div className="space-y-2">
-                {EQUIPOS.map((item, i) => (
-                  <div key={item.item} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <div>
-                      <p className="text-xs font-bold">{item.item}</p>
-                      <p className="text-[0.75rem] mt-0.5" style={{ color: '#3d3d4e' }}>{item.incluye}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black mb-3">¿DJ de discoteca o DJ de eventos privados para mi cumpleaños?</h2>
-              <p className="text-base leading-relaxed mb-3" style={{ color: '#222' }}>
-                Para un cumpleaños privado, el perfil ideal es un DJ con experiencia en eventos sociales, no un techno-DJ de sala. La diferencia es la gestión de peticiones y el rango musical.
-              </p>
-              <p className="text-base leading-relaxed" style={{ color: '#222' }}>
-                Un DJ de eventos privados sabe cómo manejar peticiones en directo, adaptar el ritmo a la edad de los invitados y dar paso a momentos especiales (soplar las velas, discursos). Un DJ de discoteca está entrenado para mantener un piso de baile durante horas con un género definido: muy diferente.
-              </p>
-            </section>
-
-            <BlogDJEquipoPrecio contexto="cumpleanos" tituloClass="text-lg font-black mb-4" className="" />
-
-            <WarmUpAcademyBanner variante="tira" origen="blog:dj-para-cumpleanos-precio" className="" />
-
-            <p className="text-sm mb-8 p-4 rounded-xl" style={{ background: '#FFFDF7', border: '1px solid rgba(212,175,55,0.3)', color: '#333' }}>
-              ¿Aún no sabes dónde buscar? <a href="/blog/mejores-plataformas-contratar-dj-espana" className="font-bold underline decoration-dotted underline-offset-4" style={{ color: '#8B6A00' }}>Dónde contratar un DJ para tu fiesta: plataformas y opciones comparadas</a>.
-            </p>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                  { href: '/blog/dj-para-fiesta-privada-precio', cat: 'DJ', title: 'DJ fiesta privada: precio y qué incluye 2027' },
-                  { href: '/blog/animadores-infantiles-comuniones-cumpleanos', cat: 'Infantil', title: 'Animadores infantiles: precios 2027 España' },
-                  { href: '/blog/disco-movil-para-comuniones', cat: 'DJ', title: 'Disco móvil comuniones: precio y qué incluye' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas DJ para tu cumpleaños?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>En XPEAK encuentras DJs verificados para eventos privados en toda España. Flash Booking para urgencias.</p>
-              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105"
-                style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-                Ver DJs en XPEAK →
-              </a>
-              <EnlacesDjCiudad />
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <BlogAuthor />
-      <BlogShare />
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 mb-12"><KomvoBanner origen="blog" /></div>
-        <BlogRelatedPosts currentSlug='/blog/dj-para-cumpleanos-precio' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ para cumpleaños: precio 2027 por horas y qué incluye" h1="DJ para un cumpleaños: cuánto cuesta y qué lleva"
+      metaDesc="Cuánto cuesta un DJ para un cumpleaños en 2027: precio por horas, solo o con altavoces y luces, qué preguntar y en qué orden va la música de la noche."
+      entradilla="El precio por horas, con equipo y sin él. Y antes, un truco para que baile todo el mundo: las edades."
+      publicada="2026-05-03" revisada={{ iso: '2026-12-31', texto: '31 de diciembre de 2026' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Cumpleaños' }]}
+      foto={foto('djcum-1', 'Tres amigos con gorros de fiesta ríen junto a una tarta de chocolate con velas y bengalas', '50% 40%')} color={C}
+      pieza={<LosDiecisiete articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Las edades de tu fiesta' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'equipo', label: 'Qué tiene que traer' }, { id: 'noche', label: 'El orden de la noche' }, { id: 'casa', label: 'En casa o en un local' }]}
+      pregunta="¿Cumples tú o pinchas?"
+      caminos={[
+        { id: 'cumplo', titulo: 'Busco DJ', Icon: Cake, color: C, indice: [{ id: 'pedir', label: 'Qué escribirle' }], contenido: <>
+          <H2 id="pedir">Qué escribirle</H2>
+          <P>Con cinco datos te puede dar un precio cerrado a la primera: qué día, en qué sitio, de qué hora a qué hora, cuántos sois y si necesitas que lleve los altavoces.</P>
+          <P>Añade una frase sobre la gente. «Cuarenta personas, casi todos de cuarenta, y mis padres» le dice más que una lista de canciones.</P>
+          <Invitacion color={C} titulo="Pide precio para tu cumpleaños" texto="Escribes una vez y te contestan los DJs que tienen ese día libre." boton="Pedir precio" href="/pedir" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#0F766E', indice: [{ id: 'repetir', label: 'Que te repitan' }], contenido: <>
+          <H2 id="repetir">Que te repitan</H2>
+          <P>En un cumpleaños todos se conocen. Si sale bien, en esa sala están tus tres próximos encargos. Pregunta el nombre de quien cumple, dilo bien por el micro y ten su canción lista para después de la tarta.</P>
+          <P>Lleva un altavoz pequeño que puedas subir por una escalera. Muchas fiestas son en un piso o en un bar sin equipo, y ahí no cabe una torre.</P>
+          <Invitacion color="#0F766E" titulo="Que te escriban para el próximo" texto="Tu tarifa, tus sesiones y tu ciudad." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para un cumpleaños?', a: `${soloDjTexto(4)}. Con altavoces y luces, ${discoMovilTexto(4)}.` },
+        { q: '¿Cuántas horas se contrata?', a: 'Cuatro horas cubren una fiesta normal: una de llegada con música suave y tres de baile. Si hay cena, que llegue para los postres y te ahorras dos horas.' },
+        { q: '¿El DJ trae los altavoces?', a: 'Unos sí y otros no. Quien solo pincha cobra menos y usa el equipo del local. Pregúntalo en el primer mensaje, porque cambia el precio.' },
+        { q: '¿Con cuánta antelación hay que reservarlo?', a: 'Un mes va bien para un sábado normal. En diciembre, junio y las noches de víspera de fiesta, dos o tres. Si te queda una semana, escribe igual: siempre hay alguien con una cancelación.' },
+        { q: '¿Se puede poner un DJ en casa?', a: 'Sí, con dos cuidados: avisar a los vecinos y bajar los graves a partir de las once, que es lo que atraviesa la pared. Tu ayuntamiento marca el horario y el ruido permitido.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/tipos-de-animacion-para-eventos">qué más animar en una fiesta</A> o mira <A href="/blog/mejores-plataformas-contratar-dj-espana">dónde contratar un DJ</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ para un cumpleaños</H2>
+      <PreciosDj grande
+        filas={[
+          { que: 'Solo el DJ, 2 horas', precio: rangoHoras(2) },
+          { que: 'Solo el DJ, 3 horas', precio: rangoHoras(3) },
+          { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
+          { que: 'Con altavoces y luces, 3 horas', precio: rangoDiscoMovil(3) },
+          { que: 'Con altavoces y luces, 4 horas', precio: rangoDiscoMovil(4) },
+        ]}
+        fuentes={['xpeak', 'disco']}
+      />
+      <P><S>Si el local ya tiene altavoces, no pagues otros.</S> Mira los DJs de <A href="/contratar-dj/madrid">Madrid</A>, <A href="/contratar-dj/barcelona">Barcelona</A>, <A href="/contratar-dj/valencia">Valencia</A> o <A href="/contratar-dj/sevilla">Sevilla</A> con su tarifa puesta.</P>
+      <H2 id="equipo">Qué tiene que traer</H2>
+      <Lista color={C} filas={[
+        { que: 'Hasta 40 personas', como: 'Dos altavoces y la mesa. En un salón o un bar pequeño no hace falta más.' },
+        { que: 'De 40 a 100', como: 'Los mismos dos, más grandes, y un subwoofer si hay pista. Aquí las luces ya se notan.' },
+        { que: 'Al aire libre', como: 'Más altavoz del que crees, porque el sonido se va. Y un enchufe que no sea el de la nevera.' },
+        { que: 'Un micro', como: 'Para la tarta y para quien quiera decir algo. Inalámbrico, que si no hay tirones.' },
+      ]} />
+      <FotoGrande foto={foto('djcum-3', 'Una tarta con velas sobre una mesa en el jardín y tres amigos charlando detrás', '50% 60%')} pie="La tarta, cuando la pista está llena. Si la sacas al principio, la fiesta se sienta." />
+      <H2 id="noche">El orden de la noche</H2>
+      <Lista color={C} filas={[
+        { que: 'La llegada', como: 'Una hora de música que deje hablar. Todavía falta gente y nadie quiere ser el primero en bailar.' },
+        { que: 'La primera tanda', como: 'Lo que conocen los mayores. Bailan antes que los demás y arrastran.' },
+        { que: 'La tarta', como: 'A mitad del baile. Baja la música, luces fuera, y justo después la canción de quien cumple.' },
+        { que: 'Tu gente', como: 'La última hora es para lo que os gusta a los de siempre. Ya no hay que convencer a nadie.' },
+      ]} />
+      <H2 id="casa">En casa o en un local</H2>
+      <P>En casa ahorras la sala y pierdes la hora: a medianoche toca bajar. En un local puedes seguir, pero pregunta si te dejan llevar a tu propio DJ y si cobran por ello.</P>
+      <P>Si la fiesta es en una terraza o un jardín, ten pensado dónde meter la mesa si llueve. Con diez minutos de margen basta.</P>
+    </GuiaRevista>
   );
 }
