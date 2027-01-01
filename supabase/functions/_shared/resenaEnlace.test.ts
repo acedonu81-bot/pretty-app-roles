@@ -23,7 +23,7 @@ describe('validarResena', () => {
     for (const event_date of ['', 'ayer', '2026-13-40', undefined]) expect(error({ event_date })).toMatch(/qué día/);
   });
   it('rechaza correos y nombres que no lo son', () => {
-    for (const email of ['', 'lucia', 'a@b', 'a b@c.es', '<x>@c.es', 'dj..poly@gmail.com', '.poly@gmail.com', 'poly.@gmail.com', 'po(ly)@gmail.com', 'polý@gmail.com', 'poly@gmail.com.', 'poly@gmail..com']) expect(error({ email })).toMatch(/correo/);
+    for (const email of ['', 'lucia', 'a@b', 'a b@c.es', '<x>@c.es', 'dj..poly@gmail.com', '.poly@gmail.com', 'poly.@gmail.com', 'po(ly)@gmail.com', 'polý@gmail.com', 'poly@gmail.com.', 'poly@gmail..com', `poly+${'a'.repeat(64)}@gmail.com`]) expect(error({ email })).toMatch(/correo/);
     for (const email of ['ana.maria+boda@gmail.com', 'a_b-c@sub.empresa.es', 'X1@bodas-madrid.events']) expect(error({ email })).toBeNull();
     for (const nombre of ['', 'L', 'www.spam.com', '@lucia', '12']) expect(error({ nombre })).toMatch(/nombre/);
   });

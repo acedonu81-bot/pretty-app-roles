@@ -8,9 +8,9 @@ import { validarValoracion, type ValoracionValida } from './valoracionParticular
 export const DIAS_MAX = 30;
 export const TIPOS_EVENTO = ['Cumpleaños', 'Boda', 'Comunión', 'Fiesta privada', 'Evento de empresa', 'Inauguración', 'Festival', 'Sala o local'];
 const CADUCA_MS = 7 * 24 * 3600_000;
-// Solo lo que un servidor de correo acepta (sin puntos seguidos ni al borde): si pasara algo que
+// Solo lo que un servidor de correo acepta (sin puntos seguidos ni al borde, 64 caracteres antes de la arroba): si pasara algo que
 // luego no se puede enviar, ese error distinto delataría cuál es el correo del profesional.
-const CORREO = /^[a-z0-9_%+-]+(\.[a-z0-9_%+-]+)*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/;
+const CORREO = /^(?=[^@]{1,64}@)[a-z0-9_+-]+(\.[a-z0-9_+-]+)*@([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
 const FECHA = /^\d{4}-\d{2}-\d{2}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export const esUuid = (x: unknown): x is string => typeof x === 'string' && UUID.test(x);
