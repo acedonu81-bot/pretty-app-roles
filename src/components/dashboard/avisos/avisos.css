@@ -1,0 +1,40 @@
+.avisos-boton{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;height:44px;min-width:44px;padding:0 14px;border-radius:22px;font-size:14px;font-weight:800;color:#fff;background:linear-gradient(180deg,#0B7D55,#06694A);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 16px rgba(4,90,64,.28);transition:filter .15s,transform .15s}
+.avisos-boton:hover{filter:brightness(1.07)}
+.avisos-boton:active{transform:scale(.96)}
+.avisos-boton.al-dia{color:#06694A;background:#E2F5EC;box-shadow:inset 0 0 0 1px rgba(6,105,74,.16)}
+.avisos-boton:focus-visible,.avisos-panel button:focus-visible{outline:3px solid #1F1804;outline-offset:2px}
+.avisos-velo{position:fixed;inset:0;z-index:10010;background:rgba(74,50,0,.34);animation:avisos-aparece .2s ease}
+.avisos-panel{position:fixed;z-index:10011;top:0;right:0;bottom:0;width:410px;max-width:100vw;display:flex;flex-direction:column;color:#1F1804;background:linear-gradient(180deg,#F8E6AC 0,#FDF6DF 130px,#FFFDF7 260px);box-shadow:-20px 0 60px rgba(74,50,0,.28);padding-top:env(safe-area-inset-top);animation:avisos-entra .28s cubic-bezier(.2,.8,.3,1)}
+.avisos-panel:focus{outline:none}
+.avisos-velo[data-state=closed]{animation:avisos-aparece .18s ease reverse forwards}
+.avisos-panel[data-state=closed]{animation:avisos-sale .2s ease forwards}
+.avisos-cab{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px 20px}
+.avisos-titulo{font-size:24px;line-height:1.2;font-weight:800}
+.avisos-cerrar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 4px 10px rgba(74,50,0,.14)}
+.avisos-temas{display:flex;flex:none;gap:4px;padding:0 14px 12px;overflow-x:auto;scrollbar-width:none}
+.avisos-temas::-webkit-scrollbar{display:none}
+.avisos-temas button{flex:none;min-height:44px;padding:0 13px;border-radius:22px;font-size:13px;font-weight:700;color:#4A3600}
+.avisos-temas button[aria-pressed=true]{background:#fff;box-shadow:0 1px 2px rgba(74,50,0,.1),0 6px 12px rgba(110,78,0,.16)}
+.avisos-lista{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px;align-content:start}
+.avisos-tarjeta{display:flex;gap:12px;padding:14px;border-radius:18px;background:#fff;border:1px solid rgba(212,175,55,.28);box-shadow:0 1px 2px rgba(74,50,0,.06),0 8px 18px rgba(110,78,0,.1)}
+.avisos-icono{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 7px rgba(74,50,0,.14)}
+.avisos-icono.dorado{color:#7A5A00;background:linear-gradient(145deg,#FFF3C9,#EBCB68)}
+.avisos-icono.verde{color:#04603F;background:linear-gradient(145deg,#DDF7EA,#9FE0C2)}
+.avisos-icono.azul{color:#1D4FC4;background:linear-gradient(145deg,#E3ECFF,#B4CBFF)}
+.avisos-icono.arena{color:#5d5540;background:linear-gradient(145deg,#F5F0E1,#DFD5B8)}
+.avisos-cuerpo{flex:1;min-width:0;overflow-wrap:anywhere}
+.avisos-cuerpo h3{font-family:Inter,sans-serif;font-size:14px;font-weight:700;line-height:1.3;letter-spacing:normal}
+.avisos-cuerpo p{font-size:13px;line-height:1.4;color:#4b4534;margin-top:2px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.avisos-cuerpo small{display:block;font-size:12px;color:#6d654f;margin-top:4px}
+.avisos-cuerpo button{margin-top:9px;min-height:44px;padding:0 16px;border-radius:13px;font-size:13px;font-weight:800;color:#06694A;background:#E2F5EC;transition:background .15s}
+.avisos-cuerpo button:hover{background:#CDEEDF}
+.avisos-vacio{display:grid;justify-items:center;gap:10px;padding:56px 20px;text-align:center;font-size:14px;color:#4b4534}
+.avisos-vacio svg{color:#06694A}
+.avisos-pie{flex:none;padding:8px 16px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #F1E9D0;background:#FFFDF7;display:flex;justify-content:center}
+.avisos-pie button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font-size:13.5px;font-weight:700;color:#6E5200}
+@media (max-width:767px){.avisos-palabra{display:none}.avisos-boton{gap:6px;padding:0 11px}.avisos-panel{width:100%}}
+@media (max-width:389px){.avisos-temas{gap:2px;padding:0 12px 12px}.avisos-temas button{padding:0 10px}}
+@keyframes avisos-aparece{from{opacity:0}}
+@keyframes avisos-entra{from{transform:translateX(100%)}}
+@keyframes avisos-sale{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.avisos-velo,.avisos-panel,.avisos-velo[data-state=closed],.avisos-panel[data-state=closed]{animation:none}.avisos-boton{transition:none}}
