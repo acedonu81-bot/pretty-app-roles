@@ -50,6 +50,7 @@ export function PrivacidadContent() {
           <Item t="Solicitudes">si pides un profesional: tu nombre, correo, tipo de evento, servicio, fecha, ciudad y los detalles que añadas. El teléfono es opcional y se guarda cifrado. Lo que vas escribiendo en ese formulario se guarda aunque no llegues a enviarlo, para poder ayudarte con tu solicitud; solo lo ve XPEAK y se borra a los 90 días.</Item>
           <Item t="Mensajes del chat">lo que escribes y envías (texto, fotos y vídeos). Si decides compartir en el chat tu teléfono, tu correo o tus redes, lo haces porque quieres: XPEAK no los pide ni los pasa por ti, y solo los guarda para mostrar la conversación a quienes participan en ella.</Item>
           <Item t="Contratos y valoraciones">los datos que pongas en un contrato generado en XPEAK (nombre, DNI/NIF, empresa, fecha y precio del servicio) y las valoraciones que hagas o recibas.</Item>
+          <Item t="Reseñas desde el enlace de un profesional">si valoras a alguien sin tener cuenta: tu nombre de pila, tu correo, la fecha y el tipo de evento, y lo que escribas.</Item>
           <Item t="Ubicación">aproximada, para enseñarte eventos y profesionales cerca.</Item>
           <Item t="Asistentes">si usas el asistente de voz, lo que le cuentas; si usas el chat de soporte, tus preguntas.</Item>
           <Item t="ChatGPT, Claude y otros asistentes de IA">si nos pides un profesional desde uno, los mismos datos que en el formulario, después de que los confirmes allí. De lo que el asistente busca en XPEAK guardamos el oficio, la ciudad, el presupuesto y los datos del evento, sin tu nombre, tu correo ni tu mensaje, para saber qué se pide.</Item>
@@ -68,6 +69,7 @@ export function PrivacidadContent() {
           <Item t="Teléfono de la solicitud">solo para avisarte si un profesional te espera y no has visto su mensaje. No se lo damos a los profesionales. Base: tu consentimiento al dejarlo.</Item>
           <Item t="Seguridad y normas">evitar bots, spam y abusos, y revisar de forma automática las fotos del perfil y del portfolio. Base: interés legítimo (art. 6.1.f). Si una revisión automática te afecta, puedes pedir que la mire una persona.</Item>
           <Item t="Mejorar la web y medir campañas">solo si aceptas la analítica o el marketing en el banner de cookies (art. 6.1.a).</Item>
+          <Item t="Reseñas sin cuenta">comprobar que el correo es tuyo y publicar tu reseña con tu nombre de pila. El correo no se publica ni se le da al profesional. Base: tu consentimiento al confirmarla (art. 6.1.a); puedes pedirnos que la borremos cuando quieras.</Item>
           <Item t="Concurso DJ">gestionarlo y entregar el premio. Base: las bases del concurso que aceptas al inscribirte.</Item>
           <Item t="Invitaciones digitales">publicar tu invitación, mandarte el acceso a tu panel y enseñarte quién va. Base: el contrato, para quien la crea, y el interés legítimo de que quien organiza sepa quién va, para los invitados. No usamos estos datos para publicidad ni escribimos a los invitados. Para evitar abusos contamos los intentos con un resumen cifrado de la IP y del correo que se borra a diario.</Item>
           <Item t="Cumplir la ley">atender requerimientos de las autoridades (art. 6.1.c).</Item>
@@ -116,7 +118,7 @@ export function PrivacidadContent() {
 
       <section>
         <h2 className={h2} style={oro}>8. Cuánto tiempo los guardamos</h2>
-        <p>Mientras tengas la cuenta. Si la eliminas desde <em>Ajustes → Eliminar cuenta</em>, se borran tu perfil, tus conversaciones y mensajes, tus contratos y tus valoraciones. Los datos del asistente de voz se borran a los 30 días. El registro de búsquedas hechas desde asistentes de IA, a los 12 meses. Las invitaciones digitales y sus listas de invitados, 30 días después de la fiesta, o antes si las borra quien las creó desde su panel. Los del concurso, al terminar; los del ganador, al entregar el premio. Lo que la ley obligue a guardar se guarda bloqueado el tiempo que marque.<PrivacidadConservacionPago /></p>
+        <p>Mientras tengas la cuenta. Si la eliminas desde <em>Ajustes → Eliminar cuenta</em>, se borran tu perfil, tus conversaciones y mensajes, tus contratos y tus valoraciones. Las reseñas dejadas sin cuenta, mientras estén publicadas o hasta que nos pidas borrarlas; las que nadie confirma se borran pasados 30 días. Los datos del asistente de voz se borran a los 30 días. El registro de búsquedas hechas desde asistentes de IA, a los 12 meses. Las invitaciones digitales y sus listas de invitados, 30 días después de la fiesta, o antes si las borra quien las creó desde su panel. Los del concurso, al terminar; los del ganador, al entregar el premio. Lo que la ley obligue a guardar se guarda bloqueado el tiempo que marque.<PrivacidadConservacionPago /></p>
       </section>
 
       <section>

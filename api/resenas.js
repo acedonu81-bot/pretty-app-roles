@@ -10,7 +10,7 @@ const CLAVE = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_
 export default async function handler(req, res) {
   try {
     const r = await fetch(
-      `${URL_SB}/rest/v1/reviews?select=id,reviewer_name,reviewer_role,reviewer_avatar,comment,rating,event_type,event_date&approved=eq.true&order=created_at.desc&limit=30`,
+      `${URL_SB}/rest/v1/reviews?select=id,reviewer_name,reviewer_role,reviewer_avatar,comment,rating,event_type,event_date,origen&approved=eq.true&comment=not.is.null&order=created_at.desc&limit=30`,
       { headers: { apikey: CLAVE, Authorization: `Bearer ${CLAVE}` }, signal: AbortSignal.timeout(8000) },
     );
     if (!r.ok) throw new Error(String(r.status));

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Star, CheckCircle, XCircle, MessageSquare } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { textoOrigen } from '@/components/resenas/origenResena';
 
 interface PendingReview {
   id: string;
@@ -9,9 +10,13 @@ interface PendingReview {
   reviewer_role: string;
   event_type: string | null;
   rating: number;
-  comment: string;
+  comment: string | null;
   created_at: string;
   reviewed_user_id: string;
+  event_date?: string | null;
+  origen?: string | null;
+  /** Correo que confirmó el cliente, solo en las del enlace «Pide tu reseña». */
+  correo?: string;
   professional_name?: string;
 }
 
@@ -44,7 +49,10 @@ function ReviewCard({ r, bg, border, actions }: {
           ))}
         </div>
       </div>
-      <p className="text-sm mb-3 leading-relaxed" style={{ color: '#222' }}>"{r.comment}"</p>
+      <p className="text-xs mb-2 break-words" style={{ color: '#555' }}>
+        {[textoOrigen(r.origen), r.correo, r.event_date && /^\d{4}-\d{2}-\d{2}$/.test(r.event_date) ? `evento del ${r.event_date.split('-').reverse().join('/')}` : null].filter(Boolean).join(' · ')}
+      </p>
+      <p className="text-sm mb-3 leading-relaxed" style={{ color: '#222' }}>{r.comment ? `"${r.comment}"` : 'Sin comentario, solo estrellas'}</p>
       <div className="flex gap-2">{actions}</div>
     </div>
   );
@@ -103,13 +111,19 @@ const AdminReviews = () => {
       const nameMap = new Map((profiles ?? []).map(p => [p.user_id, p.display_name]));
       rows.forEach(r => { r.professional_name = nameMap.get(r.reviewed_user_id) || 'Desconocido'; });
     }
+    const delEnlace = rows.map(r => r.id);
+    if (delEnlace.length > 0) {
+      const { data: correos } = await supabase.from('resenas_por_confirmar').select('review_id, email').in('review_id', delEnlace);
+      const correoDe = new Map((correos ?? []).map(c => [c.review_id, c.email]));
+      rows.forEach(r => { r.correo = correoDe.get(r.id); });
+    }
     return rows;
   };
 
   const fetchPending = async () => {
     const { data, error } = await supabase
       .from('reviews')
-      .select('id, reviewer_name, reviewer_role, event_type, rating, comment, created_at, reviewed_user_id')
+      .select('id, reviewer_name, reviewer_role, event_type, rating, comment, created_at, reviewed_user_id, event_date, origen')
       .eq('approved', false)
       .is('rejected_at', null)
       .order('created_at', { ascending: true });
@@ -120,7 +134,7 @@ const AdminReviews = () => {
   const fetchApproved = async () => {
     const { data, error } = await supabase
       .from('reviews')
-      .select('id, reviewer_name, reviewer_role, event_type, rating, comment, created_at, reviewed_user_id')
+      .select('id, reviewer_name, reviewer_role, event_type, rating, comment, created_at, reviewed_user_id, event_date, origen')
       .eq('approved', true)
       .order('created_at', { ascending: false })
       .limit(50);
@@ -131,7 +145,7 @@ const AdminReviews = () => {
   const fetchRejected = async () => {
     const { data, error } = await supabase
       .from('reviews')
-      .select('id, reviewer_name, reviewer_role, event_type, rating, comment, created_at, reviewed_user_id')
+      .select('id, reviewer_name, reviewer_role, event_type, rating, comment, created_at, reviewed_user_id, event_date, origen')
       .not('rejected_at', 'is', null)
       .order('created_at', { ascending: false })
       .limit(50);

@@ -33,9 +33,24 @@ vi.mock('@/components/dashboard/views/empresario/HistorialTab', () => ({
 
 import ResenasView from '../ResenasView';
 
-beforeEach(() => { pendientesIds = []; recibidas = []; });
+vi.mock('@/lib/track', () => ({ logEvent: vi.fn() }));
+
+beforeEach(() => { pendientesIds = []; recibidas = []; perfil.role = 'dj'; });
 
 describe('ResenasView', () => {
+  it('el profesional tiene su enlace para pedir reseñas, con el mensaje de WhatsApp escrito', async () => {
+    render(<ResenasView />);
+    const wa = await screen.findByRole('link', { name: /Pedir por WhatsApp/ });
+    expect(decodeURIComponent(wa.getAttribute('href')!)).toContain('https://xpeak.es/valorar?p=yo');
+  });
+
+  it('a quien organiza no se le ofrece', async () => {
+    perfil.role = 'empresario';
+    render(<ResenasView />);
+    await screen.findByText('No tienes valoraciones pendientes');
+    expect(screen.queryByText('Pide tu reseña')).toBeNull();
+  });
+
   it('sin nada pendiente ni reseñas, lo dice claro en los dos bloques', async () => {
     render(<ResenasView />);
     expect(await screen.findByText('No tienes valoraciones pendientes')).toBeTruthy();

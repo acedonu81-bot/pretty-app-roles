@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
 import { fetchPendingReviewTargets } from '@/hooks/usePendingReviewsCount';
+import PideTuResena from '@/components/resenas/PideTuResena';
 import { ReviewModal, type Booking } from '@/components/dashboard/views/empresario/HistorialTab';
 
 interface Recibida {
@@ -87,6 +88,8 @@ const ResenasView = () => {
       <p className="text-xs mb-4" style={{ color: 'rgba(0,0,0,0.6)' }}>
         Valora a quien ha trabajado contigo y mira lo que dicen de ti.
       </p>
+
+      {user && role && !['empresario', 'pending'].includes(role) && <PideTuResena userId={user.id} />}
 
       {/* Pendientes de valorar */}
       <section className="mb-5" aria-labelledby="resenas-pendientes">

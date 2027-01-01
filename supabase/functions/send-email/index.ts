@@ -292,7 +292,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
           ['Evento', d.eventType || '—'],
           ['Valoración', `${'★'.repeat(d.rating)}${'☆'.repeat(5 - d.rating)}`],
         ])}
-        <p style="color:#0a0908;font-size:13px;line-height:1.6;margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(10,9,8,0.05)">"${esc(d.comment)}"</p>
+        <p style="color:#0a0908;font-size:13px;line-height:1.6;margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(10,9,8,0.05)">${d.comment ? `"${esc(d.comment)}"` : 'Sin comentario, solo estrellas'}</p>
       </div>
       ${btn('Revisar en el Panel Admin →', 'https://xpeak.es/dashboard?view=admin')}
     `),
@@ -1044,6 +1044,26 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
         Si no conoces a esta persona o no trabajó en tu evento, ignora este correo y no se confirmará nada.
       </p>
     `, `Confirma el evento de ${esc(d.profesional)}`),
+  }),
+
+  // Enlace «Pide tu reseña» (1 ene 2027): el cliente confirma que el correo es suyo. La
+  // página pide pulsar un botón: abrir el correo no confirma nada. Solo lo manda resena-enlace.
+  confirmar_resena: (d) => ({
+    subject: `Confirma tu reseña de ${esc(d.profesional)}`,
+    to: d.email,
+    html: base(`
+      <p style="color:#0a0908;font-size:14px;line-height:1.7;margin:0 0 16px">
+        Hola ${esc(d.nombre)}, has escrito una reseña de <strong>${esc(d.profesional)}</strong> en XPEAK. Solo falta que nos confirmes que este correo es tuyo.
+      </p>
+      <div style="background:#FBF3DD;border:1px solid #E8D9A6;border-radius:10px;padding:16px;margin:0 0 20px">
+        <p style="color:#8B6A00;font-size:18px;margin:0">${'★'.repeat(Number(d.rating) || 0)}${'☆'.repeat(5 - (Number(d.rating) || 0))}</p>
+        ${d.comment ? `<p style="color:#0a0908;font-size:14px;line-height:1.6;margin:8px 0 0">${esc(d.comment)}</p>` : ''}
+      </div>
+      ${btn('Confirmar mi reseña', enlaceSeguro(d.enlace, 'https://xpeak.es'))}
+      <p style="color:#6B7280;font-size:12px;margin-top:20px">
+        El enlace vale 7 días. Si no la has escrito tú, ignora este correo y no se publicará nada.
+      </p>
+    `, `Un clic y se la mandamos a XPEAK para revisarla`),
   }),
 
   // Trayectoria verificada (22 nov 2026): a los 3 días del evento se pregunta a
@@ -2565,9 +2585,9 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       ${d.valorar_url
         ? btn('Valorar y ver mi reseña →', enlaceSeguro(d.valorar_url, 'https://xpeak.es'))
         : btn('Ver mi reseña →', 'https://xpeak.es/dashboard')}
-      <p style="color:#4b5563;font-size:13px;line-height:1.75;margin:20px 0 0;text-align:center">
+      ${d.reviewer_user_id ? `<p style="color:#4b5563;font-size:13px;line-height:1.75;margin:20px 0 0;text-align:center">
         ¿Por qué no dejas tú también la tuya? Ayudas a que la comunidad de XPEAK siga creciendo con confianza real entre organizadores y profesionales.
-      </p>
+      </p>` : ''}
     `),
   }),
 

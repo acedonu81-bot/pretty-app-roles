@@ -59,6 +59,11 @@ verify_jwt = false
 # firma HMAC propia (firmarValoracion en _shared/accesoParticular.ts).
 verify_jwt = false
 
+[functions.resena-enlace]
+# Enlace «Pide tu reseña»: lo abre el cliente del profesional, sin sesión. La reseña no cuenta
+# hasta que confirma su correo (firma propia, _shared/resenaEnlace.ts) y la aprueba el admin.
+verify_jwt = false
+
 [functions.stripe-webhook]
 # Lo llama Stripe directamente, sin sesión de usuario. Lo que da paso es la
 # firma del evento (STRIPE_WEBHOOK_SECRET), comprobada en la propia función.

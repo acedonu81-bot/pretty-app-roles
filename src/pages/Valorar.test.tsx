@@ -30,13 +30,23 @@ describe('Valorar', () => {
     expect(invoke.mock.calls[0][1].body.accion).toBe('ver');
   });
 
-  it('no deja enviar sin nota, comentario y las 3 preguntas', async () => {
+  it('no deja enviar sin estrellas', async () => {
     invoke.mockResolvedValue({ data: { ok: true, nombre: 'DJ Poly', ya: false }, error: null });
     abrir();
     fireEvent.click(await screen.findByRole('button', { name: 'Sí, quiero valorarlo' }));
     fireEvent.click(screen.getByRole('button', { name: 'Enviar mi valoración' }));
     expect(screen.getByText('Elige cuántas estrellas le das.')).toBeTruthy();
     expect(invoke.mock.calls.map((c) => c[1].body.accion)).toEqual(['ver', 'contrate']);
+  });
+
+  it('con solo las estrellas ya se puede enviar', async () => {
+    invoke.mockResolvedValue({ data: { ok: true, nombre: 'DJ Poly', ya: false }, error: null });
+    abrir();
+    fireEvent.click(await screen.findByRole('button', { name: 'Sí, quiero valorarlo' }));
+    fireEvent.click(screen.getByRole('radio', { name: '4 estrellas' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar mi valoración' }));
+    await waitFor(() => expect(screen.getByText('Gracias por valorar')).toBeTruthy());
+    expect(invoke.mock.calls[2][1].body).toMatchObject({ rating: 4, comment: '', llego_puntual: null });
   });
 
   it('envía la valoración completa una vez', async () => {
@@ -47,7 +57,7 @@ describe('Valorar', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Sí, quiero valorarlo' }));
     fireEvent.click(screen.getByRole('radio', { name: '5 estrellas' }));
     for (const b of screen.getAllByRole('button', { name: 'Sí' })) fireEvent.click(b);
-    fireEvent.change(screen.getByLabelText('Cuéntalo en dos líneas'), { target: { value: 'Todo genial' } });
+    fireEvent.change(screen.getByLabelText(/Cuéntalo en dos líneas/), { target: { value: 'Todo genial' } });
     fireEvent.click(screen.getByRole('button', { name: 'Enviar mi valoración' }));
     await waitFor(() => expect(screen.getByText('Gracias por valorar')).toBeTruthy());
     expect(invoke.mock.calls[2][1].body).toEqual({
@@ -63,8 +73,8 @@ describe('Valorar', () => {
     await waitFor(() => expect(invoke.mock.calls[1][1].body.accion).toBe('contrate'));
     fireEvent.click(screen.getByRole('radio', { name: '4 estrellas' }));
     for (const b of screen.getAllByRole('button', { name: 'Sí' })) fireEvent.click(b);
-    fireEvent.change(screen.getByLabelText('¿Cuánto pagaste al final? (opcional)'), { target: { value: '390' } });
-    fireEvent.change(screen.getByLabelText('Cuéntalo en dos líneas'), { target: { value: 'Muy bien' } });
+    fireEvent.change(screen.getByLabelText(/¿Cuánto pagaste al final\?/), { target: { value: '390' } });
+    fireEvent.change(screen.getByLabelText(/Cuéntalo en dos líneas/), { target: { value: 'Muy bien' } });
     fireEvent.click(screen.getByRole('button', { name: 'Enviar mi valoración' }));
     await waitFor(() => expect(invoke.mock.calls[2][1].body.precio).toBe('390'));
   });
@@ -86,7 +96,7 @@ describe('Valorar', () => {
     expect(screen.queryByText('Una maravilla, atenta')).toBeNull();
     fireEvent.click(screen.getByRole('radio', { name: '5 estrellas' }));
     for (const b of screen.getAllByRole('button', { name: 'Sí' })) fireEvent.click(b);
-    fireEvent.change(screen.getByLabelText('Cuéntalo en dos líneas'), { target: { value: 'Todo genial' } });
+    fireEvent.change(screen.getByLabelText(/Cuéntalo en dos líneas/), { target: { value: 'Todo genial' } });
     fireEvent.click(screen.getByRole('button', { name: 'Enviar mi valoración' }));
     expect(await screen.findByText('Una maravilla, atenta')).toBeTruthy();
     expect(screen.getByText('Lo que Alvany ha escrito de ti')).toBeTruthy();

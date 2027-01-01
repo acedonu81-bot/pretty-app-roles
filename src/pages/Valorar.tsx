@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Star } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-import { YesNoToggle } from '@/components/ReviewQuestions';
+import { CAMPO, ESTILO_CAMPO, ETIQUETA, Estrellas, Opcional, PreguntasOpcionales, PRIMARIO, SIN_RESPUESTAS } from '@/components/resenas/CamposValoracion';
+import { ConfirmarResena, EscribirResena } from '@/components/resenas/ResenaPorEnlace';
+import { MAX_COMENTARIO } from '../../supabase/functions/_shared/valoracionParticular';
 
 /**
  * Valoración del particular desde el correo del día después (18 dic 2026), sin entrar.
@@ -10,19 +11,16 @@ import { YesNoToggle } from '@/components/ReviewQuestions';
  * (POST), para que un antivirus que abra el enlace no valore por el cliente. La reseña
  * entra sin aprobar: pasa por moderación como todas.
  */
-type Suya = { rating: number; comment: string };
+type Suya = { rating: number; comment: string | null };
 type Info = { nombre: string; foto?: string | null; oficio?: string | null; zona?: string | null; ya: boolean; suya?: Suya | null };
 type Estado = 'cargando' | 'pregunta' | 'formulario' | 'enviando' | 'hecho' | 'no' | 'ya' | 'error';
 
-export default function Valorar() {
-  const t = new URLSearchParams(window.location.search).get('t');
+function ValorarReserva({ t }: { t: string | null }) {
   const [info, setInfo] = useState<Info | null>(null);
   const [estado, setEstado] = useState<Estado>('cargando');
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState('');
-  const [llegoPuntual, setLlegoPuntual] = useState<boolean | null>(null);
-  const [cumplioAcordado, setCumplioAcordado] = useState<boolean | null>(null);
-  const [volveria, setVolveria] = useState<boolean | null>(null);
+  const [respuestas, setRespuestas] = useState(SIN_RESPUESTAS);
   const [precio, setPrecio] = useState('');
   const [suya, setSuya] = useState<Suya | null>(null);
   const [aviso, setAviso] = useState('');
@@ -51,31 +49,20 @@ export default function Valorar() {
   const enviar = async (e: React.FormEvent) => {
     e.preventDefault();
     if (rating < 1) { setAviso('Elige cuántas estrellas le das.'); return; }
-    if (comment.trim().length < 5) { setAviso('Escribe un comentario breve (mínimo 5 caracteres).'); return; }
-    if (llegoPuntual === null || cumplioAcordado === null || volveria === null) { setAviso('Responde las 3 preguntas.'); return; }
     setAviso('');
     setEstado('enviando');
     const { data, error } = await supabase.functions.invoke('particular-valorar', {
-      body: { t, accion: 'enviar', rating, comment, llego_puntual: llegoPuntual, cumplio_acordado: cumplioAcordado, volveria_contratar: volveria, ...(precio.trim() ? { precio: precio.trim() } : {}) },
+      body: { t, accion: 'enviar', rating, comment, ...respuestas, ...(precio.trim() ? { precio: precio.trim() } : {}) },
     });
     if (error || !data?.ok) { setAviso('No se ha podido enviar. Prueba otra vez en un momento.'); setEstado('formulario'); return; }
     setSuya(data.suya ?? null);
     setEstado(data.ya ? 'ya' : 'hecho');
   };
 
-  const primario = { background: '#D4AF37', color: '#111' };
   const secundario = { background: '#FFFFFF', border: '1px solid #E5E7EB', color: '#374151' };
 
   return (
-    <>
-      <Helmet>
-        <title>Valorar | XPEAK</title>
-        <meta name="robots" content="noindex" />
-      </Helmet>
-      <div className="min-h-screen flex items-center justify-center px-4 py-10" style={{ background: '#FFFFFF', color: '#111' }}>
-        <div className="w-full max-w-sm text-center">
-          <a href="/" className="inline-block text-lg font-black tracking-tight mb-8" style={{ color: '#8B6A00' }}>XPEAK</a>
-
+        <>
           {estado === 'cargando' && <p className="text-sm" style={{ color: '#374151' }}>Cargando…</p>}
 
           {info && (estado === 'pregunta' || estado === 'formulario' || estado === 'enviando') && (
@@ -86,7 +73,7 @@ export default function Valorar() {
                   <h1 className="text-xl font-black mb-1">¿Contaste con {info.nombre}?</h1>
                   {(info.oficio || info.zona) && <p className="text-sm mb-6" style={{ color: '#6B7280' }}>{[info.oficio, info.zona].filter(Boolean).join(' · ')}</p>}
                   <div className="flex flex-col gap-3 mt-6">
-                    <button type="button" onClick={siContrate} className="w-full px-6 py-4 rounded-xl text-base font-black" style={primario}>
+                    <button type="button" onClick={siContrate} className="w-full px-6 py-4 rounded-xl text-base font-black" style={PRIMARIO}>
                       Sí, quiero valorarlo
                     </button>
                     <button type="button" onClick={noContrate} className="w-full px-6 py-3 rounded-xl text-sm font-bold" style={secundario}>
@@ -98,28 +85,19 @@ export default function Valorar() {
                 <form onSubmit={enviar} noValidate className="text-left">
                   <h1 className="text-xl font-black mb-1 text-center">¿Qué tal con {info.nombre}?</h1>
                   <p className="text-sm mb-5 text-center" style={{ color: '#6B7280' }}>Tu opinión ayuda a otros a elegir.</p>
-                  <div className="flex justify-center gap-1 mb-5" role="radiogroup" aria-label="Nota">
-                    {[1, 2, 3, 4, 5].map(n => (
-                      <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n} ${n === 1 ? 'estrella' : 'estrellas'}`}
-                        onClick={() => setRating(n)} className="p-1">
-                        <Star size={34} fill={n <= rating ? '#D4AF37' : 'none'} stroke={n <= rating ? '#B8941E' : '#9CA3AF'} />
-                      </button>
-                    ))}
-                  </div>
-                  <YesNoToggle label="¿Llegó puntual?" value={llegoPuntual} onChange={setLlegoPuntual} />
-                  <YesNoToggle label="¿Cumplió lo acordado?" value={cumplioAcordado} onChange={setCumplioAcordado} />
-                  <YesNoToggle label="¿Volverías a contratarlo/a?" value={volveria} onChange={setVolveria} />
-                  <label className="text-xs font-bold block mb-1.5 mt-2" style={{ color: '#333' }} htmlFor="precio">¿Cuánto pagaste al final? (opcional)</label>
-                  <div className="flex items-center gap-2 mb-3">
+                  <Estrellas valor={rating} onChange={setRating} />
+                  <label className={ETIQUETA} htmlFor="comentario">Cuéntalo en dos líneas<Opcional /></label>
+                  <textarea id="comentario" value={comment} onChange={e => setComment(e.target.value)} rows={3} maxLength={MAX_COMENTARIO}
+                    className={`${CAMPO} mb-3`} style={ESTILO_CAMPO} />
+                  <PreguntasOpcionales valor={respuestas} onChange={setRespuestas} />
+                  <label className={ETIQUETA} htmlFor="precio">¿Cuánto pagaste al final?<Opcional /></label>
+                  <div className="flex items-center gap-2">
                     <input id="precio" type="text" inputMode="decimal" value={precio} onChange={e => setPrecio(e.target.value)} maxLength={9}
-                      className="w-28 rounded-lg p-3 text-base" style={{ border: '1px solid #D1D5DB', color: '#111' }} />
+                      className="w-28 rounded-lg p-3 text-base" style={ESTILO_CAMPO} />
                     <span className="text-sm" style={{ color: '#374151' }}>€</span>
                   </div>
-                  <label className="text-xs font-bold block mb-1.5 mt-2" style={{ color: '#333' }} htmlFor="comentario">Cuéntalo en dos líneas</label>
-                  <textarea id="comentario" value={comment} onChange={e => setComment(e.target.value)} rows={3} maxLength={1000}
-                    className="w-full rounded-lg p-3 text-base" style={{ border: '1px solid #D1D5DB', color: '#111' }} />
                   {aviso && <p className="text-xs mt-2 font-bold" style={{ color: '#B45309' }}>{aviso}</p>}
-                  <button type="submit" disabled={estado === 'enviando'} className="w-full mt-4 px-6 py-4 rounded-xl text-base font-black disabled:opacity-60" style={primario}>
+                  <button type="submit" disabled={estado === 'enviando'} className="w-full mt-4 px-6 py-4 rounded-xl text-base font-black disabled:opacity-60" style={PRIMARIO}>
                     {estado === 'enviando' ? 'Enviando…' : 'Enviar mi valoración'}
                   </button>
                 </form>
@@ -165,6 +143,24 @@ export default function Valorar() {
               <p className="text-sm" style={{ color: '#374151' }}>Si quieres valorar, escríbenos a info@xpeak.es y lo hacemos juntos.</p>
             </div>
           )}
+        </>
+  );
+}
+
+/** Un solo marco para los tres enlaces: el del correo (t), el del profesional (p) y el de confirmar (c). */
+export default function Valorar() {
+  const q = new URLSearchParams(window.location.search);
+  const p = q.get('p'), c = q.get('c');
+  return (
+    <>
+      <Helmet>
+        <title>Valorar | XPEAK</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
+      <div className="min-h-screen flex items-center justify-center px-4 py-10" style={{ background: '#FFFFFF', color: '#111' }}>
+        <div className="w-full max-w-sm text-center">
+          <a href="/" className="inline-block text-lg font-black tracking-tight mb-8" style={{ color: '#8B6A00' }}>XPEAK</a>
+          {c ? <ConfirmarResena c={c} /> : p ? <EscribirResena p={p} /> : <ValorarReserva t={q.get('t')} />}
         </div>
       </div>
     </>

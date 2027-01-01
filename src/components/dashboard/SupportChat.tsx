@@ -357,7 +357,7 @@ const KB: KBEntry[] = [
   {
     id: 'reviews',
     patterns: [/reseña|reseñas|valoración|valoracion|opiniones|rating|puntuación|puntuacion|estrella|calificación|calificacion|cómo.*valoro|como.*valoro/i],
-    answer: 'XPEAK está implementando el sistema de **reseñas verificadas**.\n\n**Cómo funcionará:**\n• Solo usuarios que han contratado a un profesional pueden dejar reseña\n• Valoración de 1 a 5 estrellas + comentario (20-500 caracteres)\n• Tipo de evento: boda, corporativo, festival, privado...\n• Las reseñas se muestran en la ficha pública del profesional\n\n**Para profesionales:**\n• Las reseñas positivas mejoran tu posición en el directorio\n• El rating aparece en tu tarjeta en los resultados de búsqueda\n• Puedes responder a las reseñas públicamente\n\n**Disponibilidad:** El sistema de reseñas estará disponible próximamente. Si tienes valoraciones de clientes anteriores, menciónalas en tu bio mientras tanto.',
+    answer: 'Las **reseñas** salen en la ficha pública del profesional.\n\n**Cómo conseguirlas:**\n• En tu panel, entra en **Reseñas** y manda tu enlace a tus clientes por WhatsApp\n• Vale para trabajos de los últimos 30 días, también los cerrados fuera de XPEAK\n• Tu cliente no necesita cuenta: pone las estrellas y confirma su correo\n\n**Antes de publicarse:**\n• El equipo de XPEAK lee cada reseña, sea buena o mala\n• Cada una dice si el trabajo se cerró en XPEAK o fuera',
     followUps: ['¿Cómo mejoro mi posición en el directorio?', '¿Cómo contacto soporte?'],
   },
 
