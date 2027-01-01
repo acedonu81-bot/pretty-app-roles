@@ -16,7 +16,7 @@
 .avisos-temas button{flex:none;min-height:44px;padding:0 13px;border-radius:22px;font-size:13px;font-weight:700;color:#4A3600}
 .avisos-temas button[aria-pressed=true]{background:#fff;box-shadow:0 1px 2px rgba(74,50,0,.1),0 6px 12px rgba(110,78,0,.16)}
 .avisos-lista{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px;align-content:start}
-.avisos-tarjeta{display:flex;gap:12px;padding:14px;border-radius:18px;background:#fff;border:1px solid rgba(212,175,55,.28);box-shadow:0 1px 2px rgba(74,50,0,.06),0 8px 18px rgba(110,78,0,.1)}
+.avisos-tarjeta{position:relative;cursor:pointer;transition:box-shadow .15s,border-color .15s;display:flex;gap:12px;padding:14px;border-radius:18px;background:#fff;border:1px solid rgba(212,175,55,.28);box-shadow:0 1px 2px rgba(74,50,0,.06),0 8px 18px rgba(110,78,0,.1)}
 .avisos-icono{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 7px rgba(74,50,0,.14)}
 .avisos-icono.dorado{color:#7A5A00;background:linear-gradient(145deg,#FFF3C9,#EBCB68)}
 .avisos-icono.verde{color:#04603F;background:linear-gradient(145deg,#DDF7EA,#9FE0C2)}
@@ -27,7 +27,10 @@
 .avisos-cuerpo p{font-size:13px;line-height:1.4;color:#4b4534;margin-top:2px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .avisos-cuerpo small{display:block;font-size:12px;color:#6d654f;margin-top:4px}
 .avisos-cuerpo button{margin-top:9px;min-height:44px;padding:0 16px;border-radius:13px;font-size:13px;font-weight:800;color:#06694A;background:#E2F5EC;transition:background .15s}
-.avisos-cuerpo button:hover{background:#CDEEDF}
+/* El botón ocupa toda la tarjeta: se puede pulsar en cualquier punto del aviso. */
+.avisos-cuerpo button::after{content:'';position:absolute;inset:0;border-radius:18px}
+.avisos-tarjeta:hover{border-color:rgba(160,120,10,.5);box-shadow:0 2px 4px rgba(74,50,0,.08),0 12px 24px rgba(110,78,0,.16)}
+.avisos-tarjeta:hover button{background:#CDEEDF}
 .avisos-vacio{display:grid;justify-items:center;gap:10px;padding:56px 20px;text-align:center;font-size:14px;color:#4b4534}
 .avisos-vacio svg{color:#06694A}
 .avisos-pie{flex:none;padding:8px 16px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #F1E9D0;background:#FFFDF7;display:flex;justify-content:center}
