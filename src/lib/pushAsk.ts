@@ -10,6 +10,10 @@
 // también sale con los avisos bloqueados, para explicar cómo desbloquearlos.
 export type PushAskMotivo = 'alta' | 'mensaje' | 'solicitud' | 'instalada';
 
+/** Una vez por sesión: lo comparten la tarjeta y la última pantalla del alta. */
+export const PUSH_ASK_SESION = 'xpeak_push_ask_shown';
+export const marcarAvisosPedidos = () => { try { sessionStorage.setItem(PUSH_ASK_SESION, '1'); } catch { /* sin almacenamiento */ } };
+
 export const PUSH_ASK_EVENT = 'xpeak:push-ask';
 
 export function askForPush(motivo: PushAskMotivo) {

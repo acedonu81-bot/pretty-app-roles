@@ -2385,8 +2385,8 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string; to:
       ])}
       ${d.solo_con_plan === true
         // DJ base de Madrid (1 dic 2026): la ve, pero para contestar necesita un plan.
-        ? `<p style="color:#0a0908;font-size:14px;line-height:1.6;text-align:center;background:#FBF3DD;border-radius:10px;padding:12px;margin:0 0 14px">Este cliente está buscando DJ ahora. <strong>En Madrid, para contestar a los clientes necesitas un plan.</strong> Con Profesional contestas a todas las solicitudes que te lleguen.</p>
-      ${btn('Ver planes y contestar →', 'https://xpeak.es/dashboard?view=subscription')}`
+        ? `<p style="color:#0a0908;font-size:14px;line-height:1.6;text-align:center;background:#FBF3DD;border-radius:10px;padding:12px;margin:0 0 14px">Este cliente está buscando DJ ahora. <strong>Para contestarle necesitas un plan.</strong> Con Profesional contestas a todas las solicitudes que te lleguen.</p>
+      ${btn('Ver la solicitud y contestar →', 'https://xpeak.es/dashboard?view=flashbooking&tab=solicitudes')}`
         : d.contestar_url
         // Sin contraseña (31 dic 2026): el botón abre solo esta solicitud.
         ? `${btn('Poner precio y contestar →', String(d.contestar_url))}

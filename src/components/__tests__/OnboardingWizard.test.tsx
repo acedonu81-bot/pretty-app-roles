@@ -19,7 +19,22 @@ vi.mock('@/lib/asistenteAlta', () => ({ logAsistente: () => {}, resumenAsistente
 vi.mock('@/lib/image', () => ({ MAX_RAW_IMAGE_MB: 25, compressImage: async (f: File) => f }));
 vi.mock('sonner', () => ({ toast: { error: () => {}, success: () => {} } }));
 
+// El plan al entrar está apagado (1 ene 2027): los tests de ese camino lo encienden.
+const muro = vi.hoisted(() => ({ on: false }));
+vi.mock('@/lib/altaDePago', async orig => {
+  const real = await orig<typeof import('@/lib/altaDePago')>();
+  return { ...real, altaEntraPagando: (r: string, c: string) => muro.on && real.djEnZonaDePago(r, c) };
+});
+const avisos = vi.hoisted(() => ({ faltan: false }));
+vi.mock('@/components/AvisosAlta', () => ({
+  useFaltanAvisos: () => () => avisos.faltan,
+  default: ({ rol, ciudad, onTelefono, onFin }: { rol: string; ciudad: string; onTelefono?: unknown; onFin: () => void }) =>
+    <button onClick={onFin}>avisos {rol} {ciudad} {onTelefono ? 'con teléfono' : 'sin teléfono'}</button>,
+}));
+
 import OnboardingWizard from '@/components/OnboardingWizard';
+
+const CABECERA = /Foto y ciudad para aparecer|con eso apareces en el directorio/;
 
 // El asistente exige foto para guardar: se sube como lo haría una persona.
 const subirFoto = async () => {
@@ -40,6 +55,7 @@ describe('OnboardingWizard', () => {
     updateField.mockClear();
     estado.role = 'pending'; estado.loading = false; estado.zone = 'España'; estado.tier = 'free';
     localStorage.clear();
+    muro.on = false; avisos.faltan = false;
     window.history.replaceState({}, '', '/dashboard');
   });
 
@@ -52,20 +68,22 @@ describe('OnboardingWizard', () => {
   });
 
   it('DJ o disco móvil de Madrid no tienen "Lo haré después" (16 dic 2026)', async () => {
+    muro.on = true;
     estado.role = 'dj';
     estado.zone = 'Madrid';
     montar();
-    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    await screen.findByText(CABECERA, {}, { timeout: 3000 });
     expect(screen.queryByRole('button', { name: 'Lo haré después' })).toBeNull();
     expect(screen.getByPlaceholderText('+34 600 000 000')).toBeTruthy();
     estado.zone = 'España';
   });
 
   it('DJ de Barcelona tampoco: elige plan y se le dice su ciudad (20 dic 2026)', async () => {
+    muro.on = true;
     estado.role = 'dj';
     estado.zone = 'Barcelona';
     montar();
-    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    await screen.findByText(CABECERA, {}, { timeout: 3000 });
     expect(screen.queryByRole('button', { name: 'Lo haré después' })).toBeNull();
     expect(screen.getByPlaceholderText('+34 600 000 000')).toBeTruthy();
     expect(screen.getByText(/Elige tu plan/)).toBeTruthy();
@@ -73,14 +91,16 @@ describe('OnboardingWizard', () => {
   });
 
   it('con plan ya no se le piden ni planes ni teléfono', async () => {
+    muro.on = true;
     estado.role = 'dj'; estado.zone = 'Madrid'; estado.tier = 'starter';
     montar();
-    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    await screen.findByText(CABECERA, {}, { timeout: 3000 });
     expect(screen.queryByText(/Elige tu plan/)).toBeNull();
     expect(screen.queryByPlaceholderText('+34 600 000 000')).toBeNull();
   });
 
   it('si vuelve sin pagar se le dice, y solo puede cerrar sesión', async () => {
+    muro.on = true;
     estado.role = 'disco-movil'; estado.zone = 'Barcelona';
     render(<OnboardingWizard onClose={() => {}} onNavigate={() => {}} pagoCancelado />);
     await screen.findByText(/No has completado el pago/, {}, { timeout: 3000 });
@@ -88,10 +108,41 @@ describe('OnboardingWizard', () => {
     expect(screen.getByRole('button', { name: /cerrar sesión/ })).toBeTruthy();
   });
 
+  it('DJ de Madrid sin plan: ni planes ni teléfono en la ficha, y puede salir (1 ene 2027)', async () => {
+    estado.role = 'dj'; estado.zone = 'Madrid';
+    montar();
+    await screen.findByText(CABECERA, {}, { timeout: 3000 });
+    expect(screen.queryByText(/Elige tu plan/)).toBeNull();
+    expect(screen.queryByPlaceholderText('+34 600 000 000')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Lo haré después' })).toBeTruthy();
+  });
+
+  it('al guardar, si faltan avisos los pide antes de salir, y ya cuenta como terminado', async () => {
+    avisos.faltan = true;
+    estado.role = 'dj'; estado.zone = 'Madrid';
+    const onClose = montar();
+    await screen.findByText(CABECERA, {}, { timeout: 3000 });
+    fireEvent.click(await subirFoto());
+    const pantalla = await screen.findByText('avisos dj Madrid con teléfono');
+    expect(onClose).not.toHaveBeenCalled();
+    expect(localStorage.getItem('xpeak_onboarded_u1')).toBe('1');
+    fireEvent.click(pantalla);
+    expect(onClose).toHaveBeenCalled();
+  });
+
+  it('con los avisos ya activos sale directamente', async () => {
+    estado.role = 'mago'; estado.zone = 'Madrid';
+    const onClose = montar();
+    await screen.findByText(CABECERA, {}, { timeout: 3000 });
+    fireEvent.click(await subirFoto());
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(screen.queryByText(/^avisos/)).toBeNull();
+  });
+
   it('ningún profesional sale sin elegir ciudad (25 dic 2026)', async () => {
     estado.role = 'mago';
     montar();
-    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    await screen.findByText(CABECERA, {}, { timeout: 3000 });
     await waitFor(() => expect(screen.queryByText('¿Cuál es tu perfil?')).toBeNull());
     expect(screen.queryByRole('button', { name: 'Lo haré después' })).toBeNull();
   });
@@ -99,7 +150,7 @@ describe('OnboardingWizard', () => {
   it('la ciudad se guarda al elegirla, sin pulsar guardar', async () => {
     estado.role = 'mago';
     montar();
-    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    await screen.findByText(CABECERA, {}, { timeout: 3000 });
     fireEvent.click(screen.getByText('Elige tu ciudad'));
     fireEvent.click(await screen.findByText('Madrid'));
     await waitFor(() => expect(updateField).toHaveBeenCalledWith({ zone: 'Madrid' }));
@@ -109,7 +160,7 @@ describe('OnboardingWizard', () => {
   it('con oficio guardado salta a foto y ciudad, y sigue la salida', async () => {
     estado.role = 'mago'; estado.zone = 'Madrid';
     const onClose = montar();
-    expect(await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 })).toBeTruthy();
+    expect(await screen.findByText(CABECERA, {}, { timeout: 3000 })).toBeTruthy();
     await waitFor(() => expect(screen.queryByText('¿Cuál es tu perfil?')).toBeNull());
     fireEvent.click(screen.getByRole('button', { name: 'Lo haré después' }));
     expect(onClose).toHaveBeenCalled();
@@ -118,7 +169,7 @@ describe('OnboardingWizard', () => {
   it('los arranques de bio rellenan el campo y siguen siendo opcionales', async () => {
     estado.role = 'dj';
     montar();
-    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    await screen.findByText(CABECERA, {}, { timeout: 3000 });
     const campo = document.getElementById('asistente-bio') as HTMLTextAreaElement;
     expect(campo.value).toBe('');
     fireEvent.click(screen.getByRole('button', { name: /\+ Mi estilo/ }));
@@ -132,7 +183,7 @@ describe('OnboardingWizard', () => {
   it('el Instagram va arriba de la foto y se guarda al salir del campo, sin pulsar guardar', async () => {
     estado.role = 'dj';
     montar();
-    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    await screen.findByText(CABECERA, {}, { timeout: 3000 });
     const campo = document.getElementById('asistente-instagram') as HTMLInputElement;
     const foto = screen.getByText(/añadir tu foto/);
     expect(campo.compareDocumentPosition(foto) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -145,7 +196,7 @@ describe('OnboardingWizard', () => {
   it('un Instagram con espacios no se guarda y avisa', async () => {
     estado.role = 'dj';
     montar();
-    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    await screen.findByText(CABECERA, {}, { timeout: 3000 });
     const campo = document.getElementById('asistente-instagram') as HTMLInputElement;
     fireEvent.change(campo, { target: { value: 'dj kevin oficial' } });
     fireEvent.blur(campo);
@@ -156,7 +207,7 @@ describe('OnboardingWizard', () => {
   it('la bio se guarda al salir del campo solo si es real y de 40 caracteres o más', async () => {
     estado.role = 'dj';
     montar();
-    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    await screen.findByText(CABECERA, {}, { timeout: 3000 });
     const campo = document.getElementById('asistente-bio') as HTMLTextAreaElement;
     fireEvent.change(campo, { target: { value: 'Mi estilo: ' } });
     fireEvent.blur(campo);
@@ -172,21 +223,21 @@ describe('OnboardingWizard', () => {
   it('sin ciudad guardada pide la ciudad', async () => {
     estado.role = 'dj';
     montar();
-    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    await screen.findByText(CABECERA, {}, { timeout: 3000 });
     expect(screen.getByText('Elige tu ciudad')).toBeTruthy();
   });
 
   it('con la ciudad del registro ya elegida no la vuelve a pedir', async () => {
     estado.role = 'dj'; estado.zone = 'Madrid';
     montar();
-    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    await screen.findByText(CABECERA, {}, { timeout: 3000 });
     expect(screen.queryByText('Elige tu ciudad')).toBeNull();
   });
 
   it('una ciudad que no está en la lista llega en el campo libre de "Otra ciudad"', async () => {
     estado.role = 'dj'; estado.zone = 'Pueblo de Prueba';
     montar();
-    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    await screen.findByText(CABECERA, {}, { timeout: 3000 });
     const libre = screen.getByPlaceholderText('Escribe tu ciudad') as HTMLInputElement;
     expect(libre.value).toBe('Pueblo de Prueba');
   });
@@ -195,7 +246,7 @@ describe('OnboardingWizard', () => {
   it('una tarifa disparatada avisa en español y no frena el alta', async () => {
     estado.role = 'mago'; estado.zone = 'Madrid';
     montar();
-    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    await screen.findByText(CABECERA, {}, { timeout: 3000 });
     const guardar = await subirFoto();
     const precio = screen.getByLabelText('Tu tarifa');
     fireEvent.change(precio, { target: { value: '600123456' } });
@@ -209,7 +260,7 @@ describe('OnboardingWizard', () => {
   it('una tarifa normal se guarda en euros enteros', async () => {
     estado.role = 'mago'; estado.zone = 'Madrid';
     montar();
-    await screen.findByText(/Foto y ciudad para aparecer/, {}, { timeout: 3000 });
+    await screen.findByText(CABECERA, {}, { timeout: 3000 });
     const guardar = await subirFoto();
     fireEvent.change(screen.getByLabelText('Tu tarifa'), { target: { value: '80.5' } });
     expect(screen.queryByRole('alert')).toBeNull();

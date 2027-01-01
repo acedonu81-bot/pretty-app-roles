@@ -10,10 +10,11 @@ import { LineaAlta, AvisoPlanCiudad, DesayunoLateral } from './AvisoPlanAlta';
 describe('Registro: el plan se cuenta antes de crear la cuenta', () => {
   beforeEach(() => { entorno.nativo = false; entorno.cobros = true; });
 
-  it('al profesional no se le dice «sin tarjeta» y se le avisa del plan', () => {
+  it('al profesional se le dice que entra sin tarjeta y que contestar pide plan', () => {
     const { container } = render(<LineaAlta rol="profesional" />);
-    expect(container.textContent).not.toMatch(/sin tarjeta/i);
-    expect(container.textContent).toMatch(/Madrid, Barcelona o Andalucía/);
+    expect(container.textContent).toMatch(/sin tarjeta/i);
+    expect(container.textContent).toMatch(/para contestar a los clientes necesitas un plan/);
+    expect(container.textContent).toMatch(/Madrid, Barcelona y Andalucía/);
     expect(container.textContent).toMatch(/6,99\s€ al mes/);
   });
 
@@ -26,7 +27,7 @@ describe('Registro: el plan se cuenta antes de crear la cuenta', () => {
     render(<AvisoPlanCiudad rol="profesional" ciudad={ciudad} />);
     const t = screen.getByRole('status').textContent ?? '';
     expect(t).toMatch(/6,99\s€ al mes/);
-    expect(t).toMatch(/hoy pagas 0\s€/);
+    expect(t).toMatch(/primer mes es de prueba/);
     expect(t).toMatch(/tarjeta/);
   });
 

@@ -1,6 +1,7 @@
 import { NotasPlanes } from '@/components/NotasPlanes';
 import { listaVentajas, listaBase, proximamente, noIncluye, oficiosDe, planDe, ventajasAnual, CUENTA_XPEAK_ID } from '@/lib/ventajasPlan';
 import { useMiPlan } from '@/hooks/useMiPlan';
+import { CONTESTAR_TRAS_PAGO } from '@/components/dashboard/views/flashbooking/PlanParaContestar';
 import { useNavigate } from 'react-router-dom';
 import TarjetaReferidos from '@/components/dashboard/TarjetaReferidos';
 import { PagoConStripe, BloqueStripe } from '@/components/PagoStripe';
@@ -227,6 +228,14 @@ const SubscriptionView = () => {
   const pruebaRechazada = venta && sinPagar && sus?.estado === 'canceled' && !!sus.prueba_rechazada_at && !sus.primer_pago_at;
   const pagoOk = venta && vuelta === 'ok' && !pruebaRechazada;
   const pagoCancelado = venta && vuelta === 'cancelado';
+  // Venía de la solicitud de un cliente (PlanParaContestar): se le devuelve a ella.
+  const [contestarDespues] = useState(() => {
+    try { return vuelta === 'ok' && sessionStorage.getItem(CONTESTAR_TRAS_PAGO) === '1'; } catch { return false; }
+  });
+  useEffect(() => {
+    if (!vuelta) return;
+    try { sessionStorage.removeItem(CONTESTAR_TRAS_PAGO); } catch { /* sin almacenamiento */ }
+  }, [vuelta]);
 
   return (
     <Fondo activo={!!venta}>
@@ -240,6 +249,11 @@ const SubscriptionView = () => {
         {esFundador && <p className="text-sm font-bold" style={{ color: '#8B6A00' }}>Eres fundador: tienes Profesional sin pagar{gratisHasta ? ` hasta el ${new Date(gratisHasta).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' })}` : ''}.</p>}
         {pruebaRechazada && <p role="status" className="text-sm font-bold" style={{ color: '#8B6A00' }}>Tu mes de prueba no se ha activado: esa tarjeta ya se usó en otra cuenta. No se te ha cobrado nada.</p>}
         {pagoOk && <p className="text-sm font-bold" style={{ color: '#059669' }}>Pago recibido. Tu plan se activa en unos segundos.</p>}
+        {venta && tier !== 'free' && contestarDespues && (
+          <a href="/dashboard?view=flashbooking&tab=solicitudes" className="mt-3 inline-block rounded-xl px-5 py-3 text-sm font-black" style={{ background: '#047857', color: '#fff' }}>
+            Contestar al cliente que te espera
+          </a>
+        )}
         {pagoCancelado && <p className="text-sm font-bold" style={{ color: '#8B6A00' }}>No has completado el pago. No se te ha cobrado nada.</p>}
         {sus?.cancela_al_final && sus.periodo_fin && (
           <p className="text-sm" style={{ color: '#8B6A00' }}>Tu plan termina el {new Date(sus.periodo_fin).toLocaleDateString('es-ES')}. {fundadorVigente ? 'Después sigues con tu Profesional de fundador.' : 'Después pierdes las ventajas del plan.'}</p>

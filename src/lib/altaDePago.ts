@@ -54,8 +54,17 @@ export const esZonaAndalucia = (ciudad: string): boolean => {
 export const zonaDePago = (ciudad: string): 'Madrid' | 'Barcelona' | 'Andalucía' | null =>
   esCiudadMadrid(ciudad) ? 'Madrid' : esCiudadBarcelona(ciudad) ? 'Barcelona' : esZonaAndalucia(ciudad) ? 'Andalucía' : null;
 
-export const altaEntraPagando = (rol: string, ciudad: string): boolean =>
+/** DJ o disco móvil de una zona de pago: le toca el mes de prueba al activar su primer plan. */
+export const djEnZonaDePago = (rol: string, ciudad: string): boolean =>
   (rol === 'dj' || rol === 'disco-movil') && zonaDePago(ciudad) !== null;
+
+/**
+ * ¿El plan se paga al darse de alta? No desde el 1 ene 2027 (Daniel): se pide al contestar la
+ * primera solicitud, que tarda 43 días de mediana, más que el mes de prueba. Para volver a
+ * cobrar en la entrada: true aquí y deshacer la migración 20270102120000.
+ */
+export const PLAN_AL_ENTRAR: boolean = false;
+export const altaEntraPagando = (rol: string, ciudad: string): boolean => PLAN_AL_ENTRAR && djEnZonaDePago(rol, ciudad);
 
 // Mismo criterio que Ajustes: 7 a 15 dígitos.
 export const telefonoValido = (tel: string): boolean =>

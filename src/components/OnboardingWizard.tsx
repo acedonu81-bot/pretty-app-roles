@@ -18,9 +18,11 @@ import { normalizarInstagram, esUsuarioInstagram } from '@/lib/instagramUsuario'
 import { ciudadInicial, ciudadReal } from '@/lib/ciudadAsistente';
 import { AVISO_TARIFA, TARIFA_MAX, tarifaParaGuardar, tarifaPasada } from '@/lib/tarifaHora';
 import { cobrosActivos, iniciarPago, leerMiSuscripcion } from '@/lib/pagos';
-import { tocaPrueba, fechaPrimerCobro } from '@/lib/mesDePrueba';
+import { tocaPrueba } from '@/lib/mesDePrueba';
 import { altaEntraPagando, telefonoValido, zonaDePago } from '@/lib/altaDePago';
-import { listaVentajas, oficiosDe, NOMBRE_PLAN, type Plan } from '@/lib/ventajasPlan';
+import AvisosAlta, { useFaltanAvisos } from '@/components/AvisosAlta';
+import PlanesDj from '@/components/PlanesDj';
+import { NOMBRE_PLAN, type Plan } from '@/lib/ventajasPlan';
 import { esBlackFriday } from '@/lib/subscriptions';
 import { isNative } from '@/lib/capacitor';
 import { track } from '@/lib/track';
@@ -444,6 +446,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
   const [priceOnRequest, setPriceOnRequest] = useState(false);
   const tarifaAlta = !priceOnRequest && tarifaPasada(hourlyRate);
   const [savingQuick, setSavingQuick] = useState(false);
+  const faltanAvisos = useFaltanAvisos();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Medición (13 oct 2026, ver asistenteAlta.ts): un evento por paso visto y
@@ -557,6 +560,16 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
       await iniciarPago(planElegido, 'mensual', conPrueba);
       return;
     }
+    // La ficha ya está guardada: si cierra en la pantalla de avisos, el asistente no vuelve.
+    if (faltanAvisos()) {
+      if (user) localStorage.setItem(`xpeak_onboarded_${user.id}`, '1');
+      setStep(2);
+      return;
+    }
+    terminar();
+  };
+
+  const terminar = () => {
     if (markDone()) return;
     onNavigate(selectedRole === 'empresario' ? 'empresario' : 'profile');
   };
@@ -672,11 +685,15 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
       >
         {/* Progress bar */}
         <div className="h-1 w-full flex-shrink-0" style={{ background: 'rgba(0,0,0,0.06)' }}>
-          <motion.div className="h-full" animate={{ width: step === 0 ? '50%' : '100%' }}
+          <motion.div className="h-full" animate={{ width: step === 0 ? '33%' : step === 1 ? '66%' : '100%' }}
             transition={{ duration: 0.4 }}
             style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)' }} />
         </div>
 
+        {step === 2 && user ? (
+          <AvisosAlta userId={user.id} rol={selectedRole} ciudad={effectiveCity} onFin={terminar}
+            onTelefono={selectedRole === 'dj' || selectedRole === 'disco-movil' ? tel => profile.updateField({ phone: tel }) : undefined} />
+        ) : (<>
         {/* El botón principal vive en un footer fijo fuera del área con
             scroll: antes estaba al final de cada paso y en móvil, con
             formularios largos (foto+ciudad+tarifa), quedaba fuera de la
@@ -768,11 +785,11 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                   {/* Que se paga se dice antes de rellenar nada (26 dic 2026): el texto
                       prometía «aparecer ya» a quien no iba a salir sin plan. */}
                   <p className="text-xs" style={{ color: '#333' }}>
-                    {!cobrosActivos() || conPlan || (selectedRole !== 'dj' && selectedRole !== 'disco-movil') || (effectiveCity && !entraPagando)
-                      ? 'Foto y ciudad para aparecer ya en el directorio. El resto puedes completarlo después.'
-                      : entraPagando
-                        ? `En ${zonaDePago(effectiveCity)} tu ficha se publica al activar un plan, desde 6,99 €/mes y sin permanencia.`
-                        : 'En Madrid, Barcelona y Andalucía la ficha se publica al activar un plan, desde 6,99 €/mes y sin permanencia. En el resto de España se publica sin plan.'}
+                    {entraPagando && cobrosActivos()
+                      ? `En ${zonaDePago(effectiveCity)} tu ficha se publica al activar un plan, desde 6,99 €/mes y sin permanencia.`
+                      : conPlan
+                        ? 'Foto y ciudad para aparecer en el directorio. El resto puedes completarlo después.'
+                        : 'Foto, ciudad y un par de frases sobre ti: con eso apareces en el directorio.'}
                   </p>
                   <button type="button" onClick={() => { cambioManual.current = true; setStep(0); }}
                     className="mt-1 min-h-[40px] px-2 text-xs font-semibold underline" style={{ color: '#8B6A00' }}>
@@ -895,34 +912,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                       )}
                       <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>Elige tu plan <span className="font-normal" style={{ color: '#555' }}>(sin permanencia, IVA incluido)</span></p>
                       <p className="text-xs font-bold mb-2" style={{ color: '#065f46' }}>Con un solo evento de {NOCHE.total} € pagas el año entero, en cualquiera de los dos. Y te sobra.</p>
-                      <div className="space-y-2">
-                        {([['starter', '6,99'], ['business', '14,99']] as [Plan, string][]).map(([plan, precio]) => {
-                          const activo = planElegido === plan;
-                          const ventajas = listaVentajas(plan, oficiosDe([selectedRole]), { cobros: true }).slice(0, plan === 'starter' ? 5 : 6);
-                          return (
-                            <button key={plan} type="button" onClick={() => setPlanElegido(plan)} aria-pressed={activo}
-                              className="w-full text-left rounded-xl p-3 transition-all"
-                              style={{ background: activo ? 'rgba(212,175,55,0.12)' : 'rgba(0,0,0,0.03)', border: activo ? '2px solid #B8941E' : '1px solid rgba(0,0,0,0.12)' }}>
-                              <div className="flex items-baseline justify-between mb-1.5">
-                                <span className="text-sm font-black" style={{ color: '#111' }}>{NOMBRE_PLAN[plan]}</span>
-                                <span className="text-sm font-black" style={{ color: '#111' }}>{precio} €<span className="text-xs font-semibold" style={{ color: '#555' }}>/mes</span></span>
-                              </div>
-                              {conPrueba && (
-                                <p className="mb-1.5 rounded-lg px-2 py-1 text-xs font-bold" style={{ background: '#D1FAE5', color: '#065f46' }}>
-                                  Un mes de prueba. Hoy pagas 0 €; el {fechaPrimerCobro()} empieza la cuota de {precio} €/mes. Si cancelas antes, no se cobra nada.
-                                </p>
-                              )}
-                              <ul className="space-y-1">
-                                {ventajas.map(v => (
-                                  <li key={v} className="flex gap-1.5 text-[0.75rem] leading-snug" style={{ color: '#222' }}>
-                                    <CheckCircle size={13} className="flex-shrink-0 mt-0.5" style={{ color: '#16a34a' }} />{v}
-                                  </li>
-                                ))}
-                              </ul>
-                            </button>
-                          );
-                        })}
-                      </div>
+                      <PlanesDj roles={[selectedRole]} elegido={planElegido} onElegir={setPlanElegido} conPrueba={conPrueba} />
                       <a href="/precios" target="_blank" rel="noopener noreferrer" className="inline-block mt-1.5 text-xs font-bold underline" style={{ color: '#222' }}
                         onClick={() => track('plan_base_alta_ver_planes', { origen: 'madrid_alta' })}>
                         Ver todo lo que incluye cada plan, y el pago anual
@@ -985,7 +975,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
                   </div>
 
                   <div className="px-1">
-                    <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>Cuéntanos sobre ti <span className="font-normal" style={{ color: '#888' }}>(opcional)</span></p>
+                    <p className="text-xs font-bold mb-1.5" style={{ color: '#222' }}>Cuéntanos sobre ti <span className="font-normal" style={{ color: '#555' }}>{conPlan || entraPagando ? '(opcional)' : bio.trim().length >= 40 ? '(listo)' : `(${bio.trim().length}/40 letras para salir en el directorio)`}</span></p>
                     <textarea
                       id="asistente-bio"
                       value={bio}
@@ -1169,6 +1159,7 @@ const OnboardingWizard = ({ onClose, onNavigate, pagoCancelado = false }: Props)
             </button>
           )}
         </div>
+        </>)}
       </motion.div>
     </div>
   );
