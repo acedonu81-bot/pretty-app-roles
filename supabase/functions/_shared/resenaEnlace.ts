@@ -1,7 +1,7 @@
 // Enlace «Pide tu reseña» (1 ene 2027): xpeak.es/valorar?p=<user_id del profesional>. Lo abre
 // cualquiera, así que la reseña no pasa a moderación hasta que quien la escribe confirma su
 // correo con un enlace firmado. La usan la función resena-enlace y Vitest.
-import { esCorreoPropio, normalizarEmail } from './trayectoria.ts';
+import { normalizarEmail } from './trayectoria.ts';
 import { validarValoracion, type ValoracionValida } from './valoracionParticular.ts';
 
 // Art. 20.4 de la Ley de Consumidores: la reseña habla de algo usado en los últimos 30 días naturales.
@@ -17,8 +17,8 @@ const dias = (desde: string, hasta: string) => Math.round((Date.parse(`${hasta}T
 
 export type ResenaValida = ValoracionValida & { nombre: string; email: string; email_normalizado: string; event_date: string; event_type: string | null };
 
-/** hoy: AAAA-MM-DD en Madrid. propios: correos de la cuenta del profesional. */
-export function validarResena(b: Record<string, unknown>, hoy: string, propios: string[]): { ok: true; valor: ResenaValida } | { ok: false; error: string } {
+/** hoy: AAAA-MM-DD en Madrid. */
+export function validarResena(b: Record<string, unknown>, hoy: string): { ok: true; valor: ResenaValida } | { ok: false; error: string } {
   const v = validarValoracion(b);
   if (!v.ok) return { ok: false, error: (v as { error: string }).error };
   // Solo el nombre de pila: es lo que se publica.
@@ -27,7 +27,6 @@ export function validarResena(b: Record<string, unknown>, hoy: string, propios: 
   const email = String(b.email ?? '').trim().toLowerCase();
   const email_normalizado = normalizarEmail(email);
   if (email.length > 200 || !CORREO.test(email) || !email_normalizado) return { ok: false, error: 'Revisa el correo: no está bien escrito.' };
-  if (esCorreoPropio(email, propios)) return { ok: false, error: 'Ese es el correo del profesional. La reseña tiene que dejarla su cliente.' };
   const event_date = String(b.event_date ?? '');
   const hace = FECHA.test(event_date) ? dias(event_date, hoy) : NaN;
   if (Number.isNaN(hace)) return { ok: false, error: 'Pon qué día fue.' };

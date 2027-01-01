@@ -9,7 +9,7 @@ import { comprobarEmail } from '../_shared/comprobarEmail.ts';
 import { hoyMadrid } from '../_shared/invitacionReglas.ts';
 import { hayCupo, origenDe } from '../_shared/invitacionServidor.ts';
 import { esUuid, firmarResena, leerResena, validarResena } from '../_shared/resenaEnlace.ts';
-import { correosDelUsuario } from '../_shared/trayectoria.ts';
+import { correosDelUsuario, esCorreoPropio } from '../_shared/trayectoria.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -66,14 +66,9 @@ Deno.serve(async (req) => {
     if (body.accion === 'ver') return json({ ok: true, ...pro });
     if (body.accion !== 'enviar') return json({ error: 'Acción no válida' }, 400);
 
-    const { data: cuenta } = await db.auth.admin.getUserById(body.p);
-    const v = validarResena(body, hoyMadrid(), correosDelUsuario(cuenta?.user ?? {}));
+    const v = validarResena(body, hoyMadrid());
     if (!v.ok) return aviso(v.error);
     const { email, email_normalizado } = v.valor;
-
-    const { data: previa } = await db.from('resenas_por_confirmar').select('id')
-      .eq('reviewed_user_id', body.p).eq('email_normalizado', email_normalizado).not('confirmado_at', 'is', null).limit(1).maybeSingle();
-    if (previa) return aviso(`Ya has valorado a ${pro.nombre} con ese correo.`);
 
     // Topes: por conexión, por conexión y profesional (que nadie se escriba las suyas desde
     // casa), por buzón (que nadie llene el de otra persona), por profesional y en total.
@@ -91,6 +86,19 @@ Deno.serve(async (req) => {
 
     const buzon = await comprobarEmail(db, email);
     if (!buzon.ok) return aviso(buzon.error);
+
+    // Con el correo del profesional o uno que ya le valoró no se guarda ni se manda nada, pero
+    // se contesta igual (y tras una espera parecida): si no, probando correos se sabría cuál es
+    // el suyo o quién le contrató. La página avisa de los dos casos sin decir cuál es.
+    const [{ data: cuenta }, { data: previa }] = await Promise.all([
+      db.auth.admin.getUserById(body.p),
+      db.from('resenas_por_confirmar').select('id')
+        .eq('reviewed_user_id', body.p).eq('email_normalizado', email_normalizado).not('confirmado_at', 'is', null).limit(1).maybeSingle(),
+    ]);
+    if (previa || esCorreoPropio(email, correosDelUsuario(cuenta?.user ?? {}))) {
+      await new Promise((r) => setTimeout(r, 1000 + Math.random() * 1500));
+      return json({ ok: true });
+    }
 
     // Las que nadie confirmó en 30 días se borran: no hay motivo para guardar ese correo.
     await db.from('resenas_por_confirmar').delete().is('confirmado_at', null).lt('created_at', new Date(Date.now() - 30 * 86400_000).toISOString());

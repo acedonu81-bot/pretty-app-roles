@@ -64,7 +64,7 @@ export function EscribirResena({ p }: { p: string }) {
       <Pase pro={pro} titulo="Falta un paso: mira tu correo"><EstrellasPuestas valor={rating} /></Pase>
       <Hoja>
         <p className="text-[15px] leading-relaxed mb-3" style={{ color: '#374151' }}>Hemos escrito a <strong className="break-all">{email.trim()}</strong>. Pulsa el botón del correo para confirmar tu reseña de {pro.nombre}.</p>
-        <p className="text-sm" style={{ color: '#6B7280' }}>¿No lo ves? Mira en la carpeta de spam.</p>
+        <p className="text-sm" style={{ color: '#6B7280' }}>¿No lo ves? Mira en la carpeta de spam. No llega si ya le habías valorado con ese correo o si es el del propio profesional.</p>
       </Hoja>
     </>
   );
