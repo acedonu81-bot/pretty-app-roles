@@ -18,7 +18,7 @@ export default function ArticuloFotografo({ path, ciudad, slug, comunion = false
       foto={foto} color={color} pieza={pieza} indice={indice} pregunta="¿De qué lado de la cámara estás?"
       caminos={[
         { id: 'busco', titulo: 'Busco fotógrafo', Icon: Heart, color, indice: busco.indice, contenido: <>{busco.contenido}
-          <Invitacion color={color} titulo={busco.titulo} texto={busco.texto} boton={`Ver fotógrafos en ${ciudad}`} href={`/contratar-fotografo/${slug}`} /></> },
+          <Invitacion color={color} titulo={busco.titulo} texto={busco.texto} boton={`Ver fotógrafos en ${ciudad}`} href={`/contratar-fotografo/${slug === 'mallorca' ? 'palma' : slug}`} /></> },
         { id: 'soy', titulo: 'Soy fotógrafo', Icon: Camera, color: '#9A3412', indice: soy.indice, contenido: <>{soy.contenido}
           <Invitacion color="#9A3412" titulo={soy.titulo} texto={soy.texto} boton="Crear mi perfil de fotógrafo" href="/auth?mode=register&role=fotografo" /></> },
       ]}

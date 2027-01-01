@@ -1,5 +1,7 @@
 import { BLOG_POSTS } from '@/data/blogPosts';
 import { siguientes } from '@/lib/ciudadesConOferta';
+import { enlacesDeArticulo } from '@/lib/enlacesOficio';
+import EnlacesChips from '@/components/EnlacesChips';
 import KomvoBanner from '@/components/dashboard/views/KomvoBanner';
 
 // Banner XPEAK × Komvo en el blog (5 dic 2026): sale en todos los artículos
@@ -48,7 +50,8 @@ export default function BlogRelatedPosts({ currentSlug, tag }: BlogRelatedPostsP
   // Páginas de boda (DJ por ciudad, coste, música): empujan la landing "DJ para bodas".
   const esBoda = currentSlug.includes('boda') || tag === 'Bodas';
   const komvo = muestraKomvo(currentSlug);
-  if (related.length === 0 && !esBoda && !komvo) return null;
+  const enlaces = enlacesDeArticulo(currentSlug, Math.max(0, BLOG_POSTS.findIndex(p => p.slug === currentSlug)));
+  if (related.length === 0 && !esBoda && !komvo && enlaces.length === 0) return null;
 
   return (
     <>
@@ -75,6 +78,12 @@ export default function BlogRelatedPosts({ currentSlug, tag }: BlogRelatedPostsP
         ))}
       </div>
     </section>
+    )}
+    {enlaces.length > 0 && (
+      <section className="my-10">
+        <h2 className="text-lg font-black mb-4" style={{ color: '#161412' }}>Encuentra a quien buscas</h2>
+        <EnlacesChips enlaces={enlaces} />
+      </section>
     )}
     </>
   );

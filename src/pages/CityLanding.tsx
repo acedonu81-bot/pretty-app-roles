@@ -20,6 +20,8 @@ import { fotoOptimizada } from '@/lib/imagen';
 import { datosDePagina } from '@/lib/datosPagina';
 import { ordenarFichas, profDeFila } from '@/lib/fichasCiudad';
 import { otrasCiudades } from '@/lib/ciudadesConOferta';
+import { guiasDeOficio, tieneOferta } from '@/lib/enlacesOficio';
+import EnlacesChips from '@/components/EnlacesChips';
 import { ROLE_MAP } from '@/lib/rolesPorCategoria';
 import { estadisticasPrecio, precioValido, usePrecioReal, esPreguntaPrecio, respuestaPrecio, valorPrecio, type EstadPrecio } from '@/lib/precioReal';
 import { ajustarFotoCaptura } from '@/lib/fotoCaptura';
@@ -1128,6 +1130,7 @@ export default function CityLanding() {
   const tema = temaOficio(categorySlug);
   const hasInventory = professionals.length > 0;
   const otras = otrasCiudades(categorySlug, cityData.slug);
+  const guias = guiasDeOficio(categorySlug, cityData.slug);
   const intro = (
           <p className="text-sm sm:text-lg mb-8 max-w-2xl leading-relaxed" style={{ color: '#4b5563' }}>
             {deRegion ? deRegion.intro : completa
@@ -1426,21 +1429,24 @@ export default function CityLanding() {
           </div>
         </section>
 
-        {/* Otras categorías en la misma ciudad — enlazado interno cruzado */}
-        {!deRegion?.regional && CITIES[cityData.slug] && <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-12 sm:pb-14">
-          <h2 className="text-xl sm:text-2xl font-black mb-6">Otros profesionales en {cityData.ciudad}</h2>
+        {/* Otros oficios: primero los que tienen profesionales en la ciudad y después el resto, a su
+            página de toda España. Antes todos iban a la ciudad, aunque estuviera vacía (1 ene 2027). */}
+        {!deRegion?.regional && CITIES[cityData.slug] && [
+          { titulo: `Otros profesionales en ${cityData.ciudad}`, aqui: true },
+          { titulo: 'Más profesionales en toda España', aqui: false },
+        ].map(g => ({ ...g, oficios: Object.keys(CATEGORIES).filter(slug => slug !== categorySlug && slug !== 'monologos' && tieneOferta(slug, cityData.slug) === g.aqui) }))
+          .filter(g => g.oficios.length > 0).map(g => <section key={g.titulo} className="max-w-5xl mx-auto px-4 sm:px-6 pb-12 sm:pb-14">
+          <h2 className="text-xl sm:text-2xl font-black mb-6">{g.titulo}</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {Object.keys(CATEGORIES)
-              .filter(slug => slug !== categorySlug && slug !== 'monologos')
-              .map(slug => (
-                <a key={slug} href={`/contratar-${slug}/${cityData.slug}`}
+            {g.oficios.map(slug => (
+                <a key={slug} href={g.aqui ? `/contratar-${slug}/${cityData.slug}` : `/contratar-${slug}`}
                   className="cv-enlace flex items-center gap-2 p-4 rounded-xl font-bold text-sm transition-all hover:scale-105"
                   style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
                   {CATEGORIES[slug].keyword}
                 </a>
               ))}
           </div>
-        </section>}
+        </section>)}
 
         {/* El mismo oficio en otras ciudades con profesionales (22 dic 2026): cada página de
             ciudad recibe enlaces de sus hermanas, y quien busca cerca tiene a dónde ir. */}
@@ -1454,6 +1460,11 @@ export default function CityLanding() {
               </a>
             ))}
           </div>
+        </section>}
+
+        {!ads && guias.length > 0 && <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-12 sm:pb-14">
+          <h2 className="text-xl sm:text-2xl font-black mb-5">Antes de contratar</h2>
+          <EnlacesChips enlaces={guias} />
         </section>}
 
         {viva ? <CierreOficio oficio={categorySlug}>{invitacion}</CierreOficio> : (

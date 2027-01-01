@@ -451,7 +451,8 @@ export default function OccasionLanding() {
           <h2 className="text-xl sm:text-2xl font-black mb-6">Otros profesionales para {occ.labelLong}</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {otrosRoles.map(slug => (
-              <a key={slug} href={`/${occ.slug}/contratar-${slug}`}
+              // Las de locales por ocasión están vacías y cerradas a Google: a la de toda España.
+              <a key={slug} href={slug === 'locales-eventos' ? '/contratar-locales-eventos' : `/${occ.slug}/contratar-${slug}`}
                 className="cv-enlace flex items-center gap-2 p-4 rounded-xl font-bold text-sm transition-all hover:scale-105"
                 style={{ background: '#FFFDF7', border: '1px solid rgba(122,98,22,0.16)' }}>
                 {CATEGORIES[slug]?.keyword ?? slug}

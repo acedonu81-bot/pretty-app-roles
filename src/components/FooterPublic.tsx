@@ -51,6 +51,8 @@ const FOOTER_LINKS = {
   xpeak: [
     { label: 'Cómo funciona', href: '/como-funciona' },
     { label: 'Precios', href: '/precios' },
+    { label: 'Comunidad', href: '/comunidad' },
+    { label: 'Invitaciones', href: '/invitaciones' },
     { label: 'Únete', href: '/auth?mode=register' },
     { label: 'Sobre nosotros', href: '/sobre-nosotros' },
   ],

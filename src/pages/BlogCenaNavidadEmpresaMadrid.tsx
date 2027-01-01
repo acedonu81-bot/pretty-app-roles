@@ -42,7 +42,7 @@ export default function BlogCenaNavidadEmpresaMadrid() {
         { q: '¿Con cuánta antelación hay que reservar?', a: 'Para los viernes de diciembre, desde septiembre. Con una o dos semanas aún hay profesionales libres, sobre todo entre semana. Si vas tarde, cambia el día y pregunta a varios a la vez.' },
         { q: '¿Hace falta contratar camareros si la cena es en la oficina?', a: 'Si sois más de una mesa, sí. Alguien tiene que servir, reponer y recoger, y no debería ser nadie del equipo. Pregunta al catering si los lleva incluidos.' },
       ]}
-      sigue={<>Sigue con <A href="/blog/humorista-cena-empresa-como-elegir">cómo elegir un humorista para la cena</A> o con <A href="/blog/papa-noel-para-empresas">un Papá Noel para la empresa</A>.</>} tag="Navidad"
+      sigue={<>Sigue con <A href="/blog/humorista-cena-empresa-como-elegir">cómo elegir un humorista para la cena</A> o con <A href="/navidad">un Papá Noel para la empresa</A>.</>} tag="Navidad"
     >
       <P>Lo que contrates tiene un trabajo: <S>que hablen entre ellos los que no se hablan en todo el año</S>. Con eso en la cabeza, elegir es más fácil.</P>
       <H2 id="segun">Qué contratar según tu cena</H2>
