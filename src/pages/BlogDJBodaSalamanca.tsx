@@ -1,70 +1,79 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import LaTunaSinEnchufe from '@/components/blog-guia/LaTunaSinEnchufe';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
-const slug = 'dj-bodas-salamanca'; const ciudad = 'Salamanca';
-const ZONAS = [{ zona: 'Salamanca capital', fincas: 'Palacios renacentistas, conventos, plazas históricas', nota: 'Patrimonio UNESCO' },{ zona: 'Sierra de Béjar / Gredos', fincas: 'Fincas de montaña, paisajes de sierra', nota: 'Fresco y natural' },{ zona: 'Campo Charro', fincas: 'Dehesas con encinas, fincas de ganadería', nota: 'Bodas rurales, muy amplias' },{ zona: 'Alba de Tormes', fincas: 'Castillos y fincas junto al río Tormes', nota: 'Histórico y romántico' }];
-const faq = [{ q: `¿Cuánto cuesta un DJ para una boda en ${ciudad}?`, a: respuestaPrecioBoda('salamanca') },{ q: `¿Cuándo es la temporada alta en ${ciudad}?`, a: `Junio y septiembre-octubre son los meses más demandados. La primavera salmantina es suave y perfecta para bodas al exterior. El verano puede ser muy caluroso en la meseta.` },{ q: `¿Los venues del casco histórico de Salamanca permiten música hasta tarde?`, a: `Los espacios dentro del casco histórico (Patrimonio UNESCO) tienen restricciones de ruido. Para bodas con pista de baile hasta las 3-4 de la madrugada, elige fincas en el extrarradio o el Campo Charro.` }];
-const faqPageSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: `DJs para bodas en Salamanca`, description: `Encuentra y contrata DJs verificados para bodas y eventos en Salamanca. Contrato digital opcional.`, serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Salamanca' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: `https://xpeak.es/blog/dj-bodas-salamanca` };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=2867&k=cle';
+
+const path = '/blog/dj-bodas-salamanca';
+const C = '#7F1D1D';
+
 export default function BlogDJBodaSalamanca() {
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: "DJ para bodas en Salamanca: precio 2027",
-    description: respuestaPrecioBoda('salamanca'),
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-06-07',
-    dateModified: '2026-12-27',
-    url: "https://xpeak.es/blog/dj-bodas-salamanca",
-    mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/dj-bodas-salamanca" },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: "DJ para bodas en Salamanca: precio 2027", item: "https://xpeak.es/blog/dj-bodas-salamanca" },
-    ],
-  };
-
-        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-  return (<><Helmet><title>DJ para bodas en Salamanca: precio 2027 | XPEAK</title><meta name="description" content={`Cuánto cuesta un DJ para una boda en ${ciudad}. Precios 2027, palacios renacentistas, dehesas y cómo contratar el mejor DJ.`} /><link rel="canonical" href={`https://xpeak.es/blog/${slug}`} /><meta property="og:title" content={`DJ bodas ${ciudad} 2027 | XPEAK`} /><meta property="og:url" content={`https://xpeak.es/blog/${slug}`} /><meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" /><meta name="twitter:card" content="summary_large_image" /><script type="application/ld+json">{JSON.stringify(serviceSchema)}</script><script type="application/ld+json">{JSON.stringify(articleSchema)}</script><script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script><script type="application/ld+json">{JSON.stringify(faqPageSchema)}</script></Helmet>
-  <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-    <PortadaRevista foto={fotoCiudad('salamanca')!}>
-        <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · {ciudad} · XPEAK Blog</p>
-        <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en {ciudad}: precio y cómo contratar en 2027</h1>
-        <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>{ciudad} es una de las ciudades más bellas de España, con su piedra dorada y palacios renacentistas. Una boda aquí es un evento único. Guía completa de precios para 2027.</p>
-        <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-    </PortadaRevista>
-    <CuerpoRevista>
-        <BlogAnswerBox question={`¿Cuánto cuesta un DJ para una boda en ${ciudad}?`} answer={respuestaPrecioBoda('salamanca')} />
-      <div className="space-y-10">
-        <section><h2 className="text-lg font-black mb-4">Precios DJ boda en {ciudad} (2027)</h2><PreciosBodaCiudad ciudad="salamanca" /></section>
-        <FotoGrande foto={foto('dj-1', 'Las manos de un DJ sobre la mesa de mezclas')} />
-        <section><h2 className="text-lg font-black mb-4">Zonas de boda en {ciudad}</h2><div className="space-y-3">{ZONAS.map((z,i)=>(<div key={z.zona} className="p-4 rounded-xl" style={{background:i%2===0?'rgba(0,0,0,0.025)':'rgba(0,0,0,0.015)',border:'1px solid rgba(0,0,0,0.04)'}}><div className="flex items-start justify-between mb-1"><p className="text-xs font-bold">{z.zona}</p><span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{background:'rgba(212,175,55,0.1)',color: '#8B6A00'}}>{z.nota}</span></div><p className="text-xs" style={{color:'#3d3d4e'}}>{z.fincas}</p></div>))}</div></section>
-        <section><h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2><div className="space-y-4">{faq.map(f=>(<div key={f.q} className="p-5 rounded-xl" style={{background:'rgba(0,0,0,0.03)',border:'1px solid rgba(0,0,0,0.06)'}}><h3 className="text-sm font-bold mb-2">{f.q}</h3><p className="text-sm leading-relaxed" style={{color:'#222'}}>{f.a}</p></div>))}</div></section>
-        <div className="p-6 rounded-2xl text-center" style={{background:'rgba(212,175,55,0.04)',border:'1px solid rgba(212,175,55,0.12)'}}><p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en {ciudad}?</p><p className="text-xs mb-4" style={{color:'#3d3d4e'}}>XPEAK conecta con DJs verificados en Castilla y León. Contrato digital opcional.</p><a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black" style={{background:'linear-gradient(90deg,#D4AF37,#B8941E)',color:'#000'}}>Ver DJs de bodas en {ciudad} →</a></div>
-      </div>
-
-    </CuerpoRevista>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <BlogAuthor />
-    <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-salamanca' tag='DJ' />
-    </div>
-        <FooterPublic />
-  </div></>);
+  return (
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Salamanca: precio 2027 y qué hacer con la tuna" h1="DJ para bodas en Salamanca: cuánto cuesta y cómo dar paso a la tuna"
+      metaDesc="Cuánto cuesta un DJ para una boda en Salamanca en 2027, cómo bajar la música cuando entra la tuna y qué cambia entre la ciudad, la sierra y una finca."
+      entradilla="Veinte personas cantando sin micro contra un altavoz. Baja tú la música a tiempo."
+      publicada="2026-06-07" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Salamanca' }]}
+      foto={fotoCiudad('salamanca')!} color={C}
+      pieza={<LaTunaSinEnchufe articulo={path} />}
+      indice={[{ id: 'pieza', label: 'La tuna no lleva enchufe' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'tuna', label: 'Cuándo entra la tuna' }, { id: 'sitio', label: 'Ciudad, finca o sierra' }, { id: 'frio', label: 'La noche refresca' }, { id: 'fechas', label: 'Las fechas' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Cómo recibe a la tuna', como: 'Bajando la música antes de que abran la puerta. Si dice «les pongo un micro», que lo pruebe antes con ellos.' },
+            { que: 'Qué pone cuando se van', como: 'Algo que siga arriba. Después de «Clavelitos» no puede venir un tema de discoteca sin avisar.' },
+            { que: 'Si conoce el centro', como: 'Hay calles sin coches. Que sepa por dónde entra la furgoneta y a qué hora.' },
+            { que: 'Si tiene luz cálida', como: 'La piedra de Villamayor es dorada. Un foco azul la deja gris en todas las fotos.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Ver DJs en Salamanca" href="/contratar-dj/salamanca" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#1E3A8A', indice: [{ id: 'dejar', label: 'Dejarles sitio' }], contenido: <>
+          <H2 id="dejar">Dejarles sitio</H2>
+          <P>Pide el teléfono del que manda en la tuna y acuerda una canción de entrada y una de salida. Así sabes cuándo volver sin que nadie te haga gestos.</P>
+          <P>Mientras tocan, no apagues el equipo: solo baja el canal. Si cantan en un salón grande, un micro de ambiente delante de las voces ayuda. Uno por cabeza es un lío.</P>
+          <Invitacion color="#1E3A8A" titulo="Que te escriban las parejas de Salamanca" texto="Tu tarifa, tus sesiones y hasta dónde vas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Salamanca?', a: respuestaPrecioBoda('salamanca') },
+        { q: '¿Cuánto rato se queda la tuna en una boda?', a: 'Tres o cuatro canciones, unos quince minutos. Más, y la gente vuelve a hablar. Es mejor que se vayan con los invitados pidiendo otra.' },
+        { q: '¿Hay que ponerle micro a la tuna?', a: 'En un patio o un salón pequeño, no. Con más de cien personas en una sala grande, uno o dos micros delante del grupo. Se prueban antes, nunca delante de todos.' },
+        { q: '¿Puede ser sorpresa?', a: 'Para la pareja, sí. Para el DJ y para la finca, nunca. Si no lo saben, entrarán cantando con la música puesta.' },
+        { q: '¿Qué fechas hay que evitar?', a: 'Los fines de semana de graduaciones, en mayo y junio. La ciudad se llena de familias y cuesta encontrar hotel. También las ferias de septiembre.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/dj-bodas-valladolid">cómo se hace en Valladolid</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Salamanca</H2>
+      <PreciosBodaCiudad ciudad="salamanca" grande>
+        <P>Son tarifas de toda España, porque todavía no hay bastantes DJs de Salamanca con el precio publicado. <S>La tuna se paga aparte y se habla con ella. Al DJ solo hay que decirle la hora.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="tuna">Cuándo entra la tuna</H2>
+      <Lista color={C} filas={[
+        { que: 'Al salir de la iglesia', como: 'Queda precioso en la calle, pero la gente está saludando y nadie escucha. Una canción y andando.' },
+        { que: 'En el aperitivo', como: 'Van de corro en corro. No hay que parar nada, solo apagar la música del jardín.' },
+        { que: 'Entre el postre y el baile', como: 'El mejor sitio. Están todos sentados, hay silencio y después la pista se abre sola.' },
+        { que: 'A mitad del baile', como: 'Como en el vídeo de arriba. Funciona si el DJ baja poco a poco y vuelve con una que se cante.' },
+      ]} />
+      <FotoGrande foto={foto('djsal-2', 'La tuna con capas y cintas rodea a una pareja de novios en la Plaza Mayor de Salamanca', '50% 55%')} pie="En la Plaza Mayor, a una pareja de recién casados. Aquí pasa sin que lo encargues." />
+      <H2 id="sitio">Ciudad, finca o sierra</H2>
+      <Lista color={C} filas={[
+        { que: 'El centro', como: 'Hoteles y salones en edificios antiguos. Techos altos, mucho eco y vecinos: graves bajos y ventanas cerradas a partir de las doce.' },
+        { que: 'Fincas del Campo Charro', como: 'Espacio de sobra y nadie cerca. A cambio, generador o una línea de luz justa: pregunta cuánta potencia hay.' },
+        { que: 'La Alberca y la sierra', como: 'Calles empedradas donde la furgoneta no entra. Equipo ligero y dos viajes a pie.' },
+        { que: 'Ciudad Rodrigo', como: 'Una hora de viaje desde la capital. Que el presupuesto lleve la vuelta de madrugada o una noche de hotel.' },
+      ]} />
+      <H2 id="frio">La noche refresca</H2>
+      <P>En julio la máxima media es de 30 grados y la mínima, de 12,9, según <A href={CLIMA}>AEMET</A>. Son diecisiete grados menos entre la ceremonia y el baile.</P>
+      <P>Cenad fuera y bailad dentro. Y si la tuna entra a medianoche en el jardín, que sea de pie y cerca: con frío, los dedos en la guitarra van más lentos.</P>
+      <H2 id="fechas">Las fechas</H2>
+      <P>Julio y agosto son los más secos. En mayo llueve casi 8 días de media y en septiembre, 4. Septiembre, pasadas las ferias, es el mes en el que menos cosas salen mal.</P>
+    </GuiaRevista>
+  );
 }

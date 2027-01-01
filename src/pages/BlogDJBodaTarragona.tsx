@@ -1,70 +1,86 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import LevantaElCastell from '@/components/blog-guia/LevantaElCastell';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
-const slug = 'dj-bodas-tarragona'; const ciudad = 'Tarragona';
-const ZONAS = [{ zona: 'Tarragona capital', fincas: 'Anfiteatro romano, palacios históricos', nota: 'Patrimonio UNESCO' },{ zona: 'Costa Daurada', fincas: 'Resorts en Salou, Cambrils, villas costeras', nota: 'Costa mediterránea accesible' },{ zona: 'Priorat / Montsant', fincas: 'Bodegas DO Priorat, paisaje volcánico', nota: 'Vino y exclusividad' },{ zona: 'Delta del Ebro', fincas: 'Fincas arroceras, naturaleza única', nota: 'Muy singular' }];
-const faq = [{ q: `¿Cuánto cuesta un DJ para una boda en ${ciudad}?`, a: respuestaPrecioBoda('tarragona') },{ q: `¿El Priorat es buen destino para bodas?`, a: `El Priorat es una de las DO más exclusivas de España, con paisajes de pizarra únicos. Las bodegas de Gratallops y Porrera tienen espacios para bodas íntimas de alta gama. Muy demandado por parejas con presupuesto alto.` },{ q: `¿La Costa Daurada tiene buenos venues para bodas grandes?`, a: `Sí. Los resorts de Salou y Cambrils tienen salones para bodas de hasta 500 personas. Son más asequibles que la Costa Brava y tienen mejor acceso desde toda Cataluña y el sur de España.` }];
-const faqPageSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: `DJs para bodas en Tarragona`, description: `Encuentra y contrata DJs verificados para bodas y eventos en Tarragona. Contrato digital opcional.`, serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Tarragona' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: `https://xpeak.es/blog/dj-bodas-tarragona` };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=0016A&k=cat';
+const CONCURS = 'https://www.catalannews.com/things-to-do/item/catalonias-biggest-human-tower-competition-returns-this-weekend';
+
+const path = '/blog/dj-bodas-tarragona';
+const C = '#991B1B';
+
 export default function BlogDJBodaTarragona() {
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: "DJ para bodas en Tarragona: precio 2027",
-    description: respuestaPrecioBoda('tarragona'),
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-06-07',
-    dateModified: '2026-12-27',
-    url: "https://xpeak.es/blog/dj-bodas-tarragona",
-    mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/dj-bodas-tarragona" },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: "DJ para bodas en Tarragona: precio 2027", item: "https://xpeak.es/blog/dj-bodas-tarragona" },
-    ],
-  };
-
-        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-  return (<><Helmet><title>DJ para bodas en Tarragona: precio 2027 | XPEAK</title><meta name="description" content={`Cuánto cuesta un DJ para una boda en ${ciudad}. Precios 2027, Priorat, Costa Daurada y cómo contratar el mejor DJ.`} /><link rel="canonical" href={`https://xpeak.es/blog/${slug}`} /><meta property="og:title" content={`DJ bodas ${ciudad} 2027 | XPEAK`} /><meta property="og:url" content={`https://xpeak.es/blog/${slug}`} /><meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" /><meta name="twitter:card" content="summary_large_image" /><script type="application/ld+json">{JSON.stringify(serviceSchema)}</script><script type="application/ld+json">{JSON.stringify(articleSchema)}</script><script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script><script type="application/ld+json">{JSON.stringify(faqPageSchema)}</script></Helmet>
-  <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-    <PortadaRevista foto={fotoCiudad('tarragona')!}>
-        <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · {ciudad} · XPEAK Blog</p>
-        <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en {ciudad}: precio y cómo contratar en 2027</h1>
-        <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>{ciudad} combina el legado romano (Patrimonio UNESCO), la exclusividad del Priorat y la Costa Daurada mediterránea. Precios más accesibles que Barcelona con venues igual de espectaculares. Guía 2027.</p>
-        <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-    </PortadaRevista>
-    <CuerpoRevista>
-        <BlogAnswerBox question={`¿Cuánto cuesta un DJ para una boda en ${ciudad}?`} answer={respuestaPrecioBoda('tarragona')} />
-      <div className="space-y-10">
-        <section><h2 className="text-lg font-black mb-4">Precios DJ boda en {ciudad} (2027)</h2><PreciosBodaCiudad ciudad="tarragona" /></section>
-        <FotoGrande foto={foto('boda-2', 'Dos novios bromean el día de su boda')} />
-        <section><h2 className="text-lg font-black mb-4">Zonas de boda en la provincia de {ciudad}</h2><div className="space-y-3">{ZONAS.map((z,i)=>(<div key={z.zona} className="p-4 rounded-xl" style={{background:i%2===0?'rgba(0,0,0,0.025)':'rgba(0,0,0,0.015)',border:'1px solid rgba(0,0,0,0.04)'}}><div className="flex items-start justify-between mb-1"><p className="text-xs font-bold">{z.zona}</p><span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{background:'rgba(212,175,55,0.1)',color: '#8B6A00'}}>{z.nota}</span></div><p className="text-xs" style={{color:'#3d3d4e'}}>{z.fincas}</p></div>))}</div></section>
-        <section><h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2><div className="space-y-4">{faq.map(f=>(<div key={f.q} className="p-5 rounded-xl" style={{background:'rgba(0,0,0,0.03)',border:'1px solid rgba(0,0,0,0.06)'}}><h3 className="text-sm font-bold mb-2">{f.q}</h3><p className="text-sm leading-relaxed" style={{color:'#222'}}>{f.a}</p></div>))}</div></section>
-        <div className="p-6 rounded-2xl text-center" style={{background:'rgba(212,175,55,0.04)',border:'1px solid rgba(212,175,55,0.12)'}}><p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en {ciudad}?</p><p className="text-xs mb-4" style={{color:'#3d3d4e'}}>XPEAK conecta con DJs verificados en Cataluña. Contrato digital opcional.</p><a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black" style={{background:'linear-gradient(90deg,#D4AF37,#B8941E)',color:'#000'}}>Ver DJs de bodas en {ciudad} →</a></div>
-      </div>
-
-    </CuerpoRevista>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <BlogAuthor />
-    <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-tarragona' tag='DJ' />
-    </div>
-        <FooterPublic />
-  </div></>);
+  return (
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Tarragona: precio 2027 y castellers" h1="DJ para bodas en Tarragona: cuánto cuesta y cómo encajar un castell"
+      metaDesc="Cuánto cuesta un DJ para una boda en Tarragona en 2027, qué necesita una colla castellera en vuestra boda y qué cambia entre costa, Priorat y ciudad."
+      entradilla="Un castell se hace sin prisa y se acaba abajo. Con la música de una boda pasa lo mismo."
+      publicada="2026-06-07" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Tarragona' }]}
+      foto={fotoCiudad('tarragona')!} color={C}
+      pieza={<LevantaElCastell articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Levanta el castell' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'colla', label: 'Una colla en la boda' }, { id: 'subir', label: 'Subir la noche por pisos' }, { id: 'sitio', label: 'Costa, Priorat o ciudad' }, { id: 'fechas', label: 'Las fechas' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Cómo empieza la noche', como: 'Si te dice que de golpe con lo más fuerte, mala señal. Que te cuente la primera media hora.' },
+            { que: 'Si ha trabajado con gralles', como: 'Son cortas, agudas y no llevan enchufe. El DJ se calla y no pone nada debajo.' },
+            { que: 'A qué hora recoge', como: 'El contrato acaba cuando el equipo está cargado. Pregunta si la finca cobra esa hora.' },
+            { que: 'En qué idiomas presenta', como: 'Catalán, castellano o los dos. Y si vienen de fuera, un tercero.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Ver DJs en Tarragona" href="/contratar-dj/tarragona" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#1E40AF', indice: [{ id: 'silencio', label: 'Mientras suben' }], contenido: <>
+          <H2 id="silencio">Mientras suben</H2>
+          <P>La colla no quiere música: quiere oír a quien manda desde el suelo. Baja a cero en cuanto se junte la pinya y no toques nada hasta que el último esté abajo.</P>
+          <P>Entonces sí. Aplausos, tres segundos y una que conozcan todos. Lleva el equipo lejos de la base: cuando se abre, ocupa mucho más de lo que parece.</P>
+          <Invitacion color="#1E40AF" titulo="Que te escriban las parejas de Tarragona" texto="Tu tarifa, tus sesiones y los idiomas en que presentas." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Tarragona?', a: respuestaPrecioBoda('tarragona') },
+        { q: '¿Se puede llevar una colla castellera a una boda?', a: 'Sí, muchas colles hacen actuaciones para fuera de las fiestas. Escribidles con meses, diciendo el sitio y la hora. Necesitan suelo firme y llano y espacio alrededor.' },
+        { q: '¿Cuándo se hace el castell en una boda?', a: 'Al salir de la ceremonia o al empezar el aperitivo. Con luz de día y antes de la barra. Después de cenar, ni hablar.' },
+        { q: '¿Pueden subir los novios?', a: 'En la base, sí, si la colla quiere y os dice cómo poneros. Más arriba no: es gente que ensaya todo el año.' },
+        { q: '¿Qué mes es mejor para casarse en Tarragona?', a: 'Junio y septiembre. En julio hay 2 días de lluvia de media y en octubre, 6. En mayo se está bien, con 22 grados de máxima.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/dj-bodas-castellon">cómo se hace en Castellón</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Tarragona</H2>
+      <PreciosBodaCiudad ciudad="tarragona" grande>
+        <P>Son tarifas de toda España, porque todavía no hay bastantes DJs de Tarragona con el precio publicado. <S>La colla se habla aparte y directamente con ella: cada una tiene sus condiciones.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="colla">Una colla en la boda</H2>
+      <P>Aquí el castell no es un adorno. En Tarragona se celebra cada dos años, el primer fin de semana de octubre, <A href={CONCURS}>el mayor concurso de castells</A>. La última edición fue en 2026, así que 2027 es un año con otoño más tranquilo.</P>
+      <Lista color={C} filas={[
+        { que: 'El suelo', como: 'Llano y firme. Césped mojado, grava o adoquín suelto no sirven. Mandadles una foto.' },
+        { que: 'El sitio libre', como: 'Arriba, sin ramas ni cables. Abajo, un corro grande: la base crece cuando los invitados ayudan.' },
+        { que: 'La hora', como: 'Una fija, y se respeta. Llegan juntos, calientan y suben. No pueden esperar a que acaben las fotos.' },
+        { que: 'La música', como: 'Ninguna. Solo las gralles, que avisan a los de abajo de en qué momento va el castell.' },
+      ]} />
+      <FotoGrande foto={foto('djtar-2', 'Castell visto de cerca con los castellers agarrados por los hombros y la pinya debajo', '50% 45%')} pie="Concurs de Tarragona de 2026. Fíjate en la base: los de abajo son tan importantes como la niña de arriba." />
+      <H2 id="subir">Subir la noche por pisos</H2>
+      <Lista color={C} filas={[
+        { que: 'La base', como: 'Aperitivo y cena con música que nadie nota. Si alguien pregunta qué suena, está demasiado alta.' },
+        { que: 'El tronco', como: 'La primera media hora de baile es para los mayores. Son los que se van antes y los que más agradecen.' },
+        { que: 'Arriba', como: 'Lo más fuerte, entre la una y las tres. Media hora seguida sin hablar por el micro.' },
+        { que: 'Bajar', como: 'Tres canciones para ir aflojando y una última que se cante abrazados. Cortar en lo más alto deja a la gente enfadada en el aparcamiento.' },
+      ]} />
+      <H2 id="sitio">Costa, Priorat o ciudad</H2>
+      <Lista color={C} filas={[
+        { que: 'Salou y Cambrils', como: 'Hoteles con gente durmiendo encima. La fiesta larga va en sala cerrada, no en la terraza.' },
+        { que: 'Priorat y Montsant', como: 'Bodegas y masías en cuesta. Poca cobertura y carretera estrecha: autobús para los invitados.' },
+        { que: 'Delta del Ebro', como: 'Horizonte y mosquitos. Repelente en las mesas y focos lejos de la comida.' },
+        { que: 'Tarragona capital', como: 'Piedra romana y calles cortadas. Pregunta a qué hora puede entrar la furgoneta.' },
+      ]} />
+      <H2 id="fechas">Las fechas</H2>
+      <P>La máxima media en el aeropuerto de Reus es de 29,4 grados en agosto y 26,3 en septiembre, según <A href={CLIMA}>AEMET</A>. En mayo y en octubre, 22.</P>
+      <P>Evitad los días alrededor del 23 de septiembre si os casáis en la capital: son las fiestas de Santa Tecla y las colles tienen la agenda llena.</P>
+    </GuiaRevista>
+  );
 }

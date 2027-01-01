@@ -1,94 +1,86 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Brush, Sparkles } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import TuBaseEnAgosto from '@/components/blog-guia/TuBaseEnAgosto';
+import PreciosDj from '@/components/PreciosDj';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
-import PreciosOficio from '@/components/PreciosOficio';
-import { respuestaComparar, respuestaOficio } from '@/data/preciosOficios';
+import { MARBELLA, respuestaMarbella } from '@/data/preciosOficios';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Precio de maquilladora para eventos en Marbella: guía 2027', description: 'Cuánto cobra una maquilladora para bodas de lujo en villas y hoteles 5* de Marbella. Guía 2027.', datePublished: '2026-04-26', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/maquillaje-eventos-marbella' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cobra una maquilladora para eventos en Marbella?', acceptedAnswer: { '@type': 'Answer', text: respuestaOficio('maquillaje', 'Marbella') } },
-  { '@type': 'Question', name: '¿Dónde se concentra la demanda de maquilladoras en Marbella?', acceptedAnswer: { '@type': 'Answer', text: 'Las villas privadas de la Milla de Oro y los hoteles 5 estrellas concentran gran parte de las bodas de alto presupuesto, especialmente en verano. Puerto Banús también genera demanda de maquillaje para eventos de marca dirigidos a clientela internacional durante toda la temporada.' } },
-  { '@type': 'Question', name: '¿Con cuánta antelación reservar maquilladora para una boda en Marbella?', acceptedAnswer: { '@type': 'Answer', text: 'En Marbella, temporada alta de bodas (junio-septiembre), reserva con 3-4 meses de antelación, especialmente si quieres prueba de maquillaje previa. Las maquilladoras con experiencia en bodas de lujo internacionales se agotan primero.' } },
-  { '@type': 'Question', name: '¿Se cobra más en Marbella que en otras ciudades?', acceptedAnswer: { '@type': 'Answer', text: respuestaComparar('Marbella') } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'Maquillaje Marbella', item: 'https://xpeak.es/blog/maquillaje-eventos-marbella' }] };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=6155A&k=and';
+
+const path = '/blog/maquillaje-eventos-marbella';
+const C = '#7C3A1D';
 
 export default function BlogMaquillajeMarbella() {
   return (
-    <>
-      <Helmet>
-        <title>Precio maquilladora para eventos en Marbella 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cobra una maquilladora para bodas de lujo en villas y hoteles 5* de Marbella. Guía 2027." />
-        <link rel="canonical" href="https://xpeak.es/blog/maquillaje-eventos-marbella" />
-        <meta property="og:title" content="Precio maquilladora eventos Marbella 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Tarifas de maquilladoras para bodas de lujo en Marbella." />
-        <meta property="og:url" content="https://xpeak.es/blog/maquillaje-eventos-marbella" />
-        <meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('marbella')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#DB2777' }}>Maquillaje · Marbella · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Precio de maquilladora para eventos en Marbella: guía 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Marbella tiene uno de los mercados de maquillaje de novia más exclusivos de España, con bodas en villas de la Milla de Oro y hoteles 5 estrellas para clientela internacional de alto poder adquisitivo.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cobra una maquilladora en Marbella?"
-              answer={respuestaOficio('maquillaje', 'Marbella')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Cuánto cuesta el maquillaje en Marbella</h2>
-              <PreciosOficio oficio="maquillaje" />
-            </section>
-            <FotoGrande foto={foto('maquillaje-2', 'Aplicación de maquillaje con un pincel')} />
-            <section>
-              <h2 className="text-lg font-black mb-3">Dónde se concentra la demanda en Marbella</h2>
-              <div className="space-y-2">{['Villas privadas de la Milla de Oro: maquillaje de novia para bodas de alto presupuesto','Hoteles 5 estrellas del entorno: bodas y eventos de lujo con clientela internacional','Puerto Banús: maquillaje para eventos de marca y presentaciones exclusivas','Temporada alta (junio-septiembre): pico de demanda con la máxima afluencia turística'].map((item,i) => (<div key={i} className="flex items-start gap-3 p-3 rounded-lg" style={{ background: 'rgba(0,0,0,0.02)' }}><span className="text-xs font-black shrink-0 mt-0.5" style={{ color: '#DB2777' }}>✓</span><p className="text-xs" style={{ color: '#111' }}>{item}</p></div>))}</div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">{faqStructured.mainEntity.map(f => (<div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}><h3 className="text-sm font-bold mb-2">{f.name}</h3><p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p></div>))}</div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/maquillaje-nupcial-precio-guia', cat: 'Bodas', title: 'Maquillaje nupcial: precios y guía 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(219,39,119,0.1)', color: '#DB2777', border: '1px solid rgba(219,39,119,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(219,39,119,0.04)', border: '1px solid rgba(219,39,119,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Necesitas maquilladora para tu evento en Marbella?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>XPEAK conecta organizadores con maquilladoras profesionales verificadas en Marbella. Contrato digital opcional.</p>
-              <a href="/contratar-maquillaje/marbella" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#DB2777,#B8941E)', color: '#000' }}>Ver maquilladoras en Marbella →</a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/maquillaje-eventos-marbella' tag='Maquillaje' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Maquillaje para eventos en Marbella: precio 2027 y la prueba" h1="Maquilladora en Marbella: cuánto cuesta y por qué la prueba de junio engaña"
+      metaDesc="Cuánto cuesta una maquilladora en Marbella en 2027, con precios de salones de la zona, cómo acertar el tono si vas a tomar el sol y qué aguanta el calor."
+      entradilla="La base que te queda perfecta en la prueba puede no servir el día de la boda. Compruébalo en este cuello."
+      publicada="2026-04-26" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="Maquillaje"
+      migas={[{ nombre: 'Maquillaje', href: '/contratar-maquillaje' }, { nombre: 'Marbella' }]}
+      foto={fotoCiudad('marbella')!} color={C}
+      pieza={<TuBaseEnAgosto articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Encuentra tu base' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'tono', label: 'Acertar con el tono' }, { id: 'calor', label: 'Que aguante el calor' }, { id: 'sitio', label: 'Hotel, villa o playa' }, { id: 'fuera', label: 'Si vienes de fuera' }]}
+      pregunta="¿Buscas maquilladora o lo eres?"
+      caminos={[
+        { id: 'busco', titulo: 'Busco maquilladora', Icon: Sparkles, color: C, indice: [{ id: 'pedir', label: 'Qué contarle' }], contenido: <>
+          <H2 id="pedir">Qué contarle el primer día</H2>
+          <Lista color={C} filas={[
+            { que: 'Si vas a tomar el sol', como: 'Dilo sin vergüenza. Llevará dos o tres tonos y los mezclará esa mañana.' },
+            { que: 'Cuántas sois', como: 'Con más de cuatro hace falta otra persona o empezar a las nueve.' },
+            { que: 'Dónde te vistes', como: 'Nombre del hotel o de la urbanización, y cómo se entra. En muchas hay que dar la matrícula en la puerta.' },
+            { que: 'A qué hora son las fotos', como: 'Con sol alto el brillo se ve más; al atardecer, menos. Cambia el acabado.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y cuántas sois" texto="Las maquilladoras que tengan hueco te contestan con su precio." boton="Ver maquilladoras" href="/contratar-maquillaje" />
+        </> },
+        { id: 'soy', titulo: 'Soy maquilladora', Icon: Brush, color: '#1D4ED8', indice: [{ id: 'verano', label: 'El verano en la costa' }], contenido: <>
+          <H2 id="verano">El verano en la costa</H2>
+          <P>Haz la prueba cuando toque, pero apunta el tono como provisional y díselo. La semana de la boda pídele una foto del escote con luz de día. Llegas con la mezcla pensada y no con una sorpresa.</P>
+          <P>Cobra el desplazamiento por zonas y dilo antes. De Estepona a Mijas en agosto, a las once de la mañana, no se tarda lo que dice el mapa.</P>
+          <Invitacion color="#1D4ED8" titulo="Que te encuentren antes del verano" texto="Tus trabajos, tu tarifa y los idiomas que hablas." boton="Crear mi perfil" href="/auth?mode=register" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta una maquilladora en Marbella?', a: respuestaMarbella },
+        { q: '¿Cuándo hago la prueba si me caso en agosto?', a: 'Entre uno y dos meses antes, para decidir ojos, labios y estilo. El tono de la base se ajusta esa misma semana o esa mañana, cuando ya se sabe lo morena que estás.' },
+        { q: '¿Cuándo debo dejar de tomar el sol?', a: 'Una semana antes, como poco, y siempre con protección. La piel quemada se pela y no hay base que lo tape. Las marcas del bikini también salen en las fotos.' },
+        { q: '¿Qué maquillaje aguanta el calor de Marbella?', a: 'Poca base, en capas finas, fijada con polvo solo donde brilla. Máscara resistente al agua y papel secante en el bolso.' },
+        { q: '¿Puede venir al hotel o a la villa?', a: 'Muchas lo hacen. Pregunta cuánto suma el desplazamiento y pide en recepción una mesa alta junto a una ventana.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/maquillaje-nupcial-precio-guia">la guía del maquillaje de novia</A> o mira <A href="/blog/maquillaje-eventos-ibiza">cómo se hace en Ibiza</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta en Marbella</H2>
+      <div className="mb-8"><PreciosDj grande
+        filas={[
+          { que: 'Novia, en el salón', precio: MARBELLA.novia },
+          { que: 'Prueba de novia', precio: MARBELLA.prueba },
+          { que: 'Dama de honor', precio: MARBELLA.invitada },
+        ]}
+        fuentes={['freshaMarbella']}
+      /></div>
+      <P>Son precios de ir tú al salón. <S>Si va ella a tu hotel, pide el total con viaje y aparcamiento antes de decir que sí.</S></P>
+      <H2 id="tono">Acertar con el tono</H2>
+      <Lista color={C} filas={[
+        { que: 'Se prueba en el cuello', como: 'En la mano no: suele ser más oscura que la cara. Y en la cara engaña, porque hay rojeces.' },
+        { que: 'Junto a una ventana', como: 'Las luces del baño del hotel son amarillas. Lo que ahí iba bien, en la calle es naranja.' },
+        { que: 'Esperando diez minutos', como: 'Algunas bases oscurecen al secarse. Póntela, tómate un café y vuelve a mirar.' },
+        { que: 'El cuerpo también', como: 'Si la cara está más clara que los hombros, no se aclaran los hombros: se sube la cara.' },
+      ]} />
+      <FotoGrande foto={foto('marbella-2', 'Paleta de maquillaje con muchos tonos de crudo, rosa y marrón', '50% 50%')} pie="Por eso llevan tantos. El tuyo casi nunca es uno: son dos mezclados." />
+      <H2 id="calor">Que aguante el calor</H2>
+      <P>En el aeropuerto de Málaga, a media hora larga, la máxima media es de 30,8 grados en agosto, según <A href={CLIMA}>AEMET</A>. En una ceremonia a las seis, sentada al sol, se nota más.</P>
+      <P>Maquíllate con el aire acondicionado puesto y quédate diez minutos dentro antes de salir. Si sales sudando de la silla, no se fija nada.</P>
+      <H2 id="sitio">Hotel, villa o playa</H2>
+      <Lista color={C} filas={[
+        { que: 'En un hotel', como: 'Pide la habitación desde las nueve. Si entras a las tres, no da tiempo.' },
+        { que: 'En una villa', como: 'Una habitación con puerta para ti. En el salón estarán montando flores y preguntándote cosas.' },
+        { que: 'En un club de playa', como: 'Viento y arena. Nada de labial pegajoso y el pelo sujeto por delante.' },
+        { que: 'En el casco antiguo', como: 'Calles a pie. Calcula los últimos diez minutos andando, con tacones y cuesta.' },
+      ]} />
+      <H2 id="fuera">Si vienes de fuera</H2>
+      <P>Haz la primera conversación por vídeo, con luz de día y sin maquillar. Manda dos fotos de bodas que te gusten y una que no: la que no te gusta dice más.</P>
+      <P>Si llegas dos días antes, haz la prueba entonces. Es justo de tiempo, pero la piel ya es la de la boda y no hay que adivinar nada.</P>
+    </GuiaRevista>
   );
 }

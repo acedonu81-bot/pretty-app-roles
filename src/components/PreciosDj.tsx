@@ -6,7 +6,7 @@ import { CUCHUFLETA, MUSICALES } from '@/data/preciosAnimadores';
 import { MENUS_BODA } from '@/data/menusBoda';
 import type { ReactNode } from 'react';
 import { BODA_TOTAL, COMUNION, CONSUEGRA, CONVENIO_DJ, DISCO_MOVIL, EN_VIVO, MAGO, MENU_EMPRESA, STAFF, TUREGANO } from '@/data/preciosDjFuentes';
-import { MAQUILLAJE, MINIMO_JORNADA, NOVIA, NOVIA_MADRID } from '@/data/preciosOficios';
+import { MAQUILLAJE, MARBELLA, MINIMO_JORNADA, NOVIA, NOVIA_MADRID } from '@/data/preciosOficios';
 import { CACHES_HUMOR, HUMOR } from '@/data/cachesHumor';
 import { AZAFATA_ACTO, FOTO_NOCHE, REGISTRO_CATALUNA } from '@/data/contratosGuias';
 import { COMUNION_FOTO } from '@/data/preciosFotografo';
@@ -36,6 +36,7 @@ const FUENTES = {
   minimo: <>Mínimo legal: salario mínimo por jornada completa en contratos de hasta 120 días, con pagas y festivos incluidos. En 2026 eran {MINIMO_JORNADA.a2026}. Real Decreto 1013/2026, <A href={MINIMO_JORNADA.url}>BOE</A>. La Seguridad Social va aparte.</>,
   fresha: <>Lo que publican los salones en Fresha en <A href={MAQUILLAJE.urls.Madrid}>Madrid</A>, <A href={MAQUILLAJE.urls.Barcelona}>Barcelona</A> y <A href={MAQUILLAJE.urls.Valencia}>Valencia</A>, leído el 27 de diciembre de 2026. Novia: la mitad central de {NOVIA.length} salones. Prueba e invitada: de menos a más, con pocos salones.</>,
   freshaMadrid: <>Lo que publican los salones en <A href={MAQUILLAJE.urls.Madrid}>Fresha</A>, leído el 27 de diciembre de 2026. Novia: la mitad central de {NOVIA_MADRID.length} salones de Madrid. Prueba e invitada: de menos a más, con pocos salones de Madrid y Barcelona.</>,
+  freshaMarbella: <>Lo que publican cuatro salones de Marbella y su zona en <A href={MARBELLA.url}>Fresha</A>, leído el 1 de enero de 2027. Son pocos: tómalo como orientación.</>,
   humor: <>Humor: {CACHES_HUMOR.length} monólogos y actuaciones de humor que contrataron ayuntamientos y otras entidades públicas de Cataluña entre 2023 y 2026, <A href={HUMOR.url}>registro de contratos de la Generalitat</A>. Con IVA. La mitad central, sin contar teatro ni charlas.</>,
   humorMadrid: <>Madrid: <A href={HUMOR.urlMadrid}>contratos menores del Ayuntamiento</A>, con IVA.</>,
   menusComunion: <>Menús: lo que publican {MENUS_COMUNION.length} sitios en su folleto, con IVA, leído el 31 de diciembre de 2026: {MENUS_COMUNION.map((m, i) => <span key={m.id}>{i ? ', ' : ''}<A href={m.url}>{m.nombre}</A> ({m.anio})</span>)}.</>,

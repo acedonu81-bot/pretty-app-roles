@@ -228,6 +228,16 @@ const CREDITOS = {
   'djcom-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/joyful-children-playing-with-bubbles-outdoors-30388483/', licencia: 'licencia libre' },
   'djjae-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/expansive-olive-groves-under-a-clear-sky-30747573/', licencia: 'licencia libre' },
   'djgra-2': { autor: 'Palickap', url: 'https://commons.wikimedia.org/wiki/File:Granada,_Cuesta_del_Chapiz.jpg', licencia: 'CC BY-SA 4.0' },
+  'djvll-2': { autor: 'VIEX - Ernest Niedermann', url: 'https://commons.wikimedia.org/wiki/File:San_Roman_de_Hornija_Cellar_1.jpg', licencia: 'CC BY-SA 4.0' },
+  'djcas-2': { autor: 'Castellónenred', url: 'https://commons.wikimedia.org/wiki/File:Mascletanocturna.jpg', licencia: 'CC BY-SA 4.0' },
+  'djtar-2': { autor: 'Pere López Brosa', url: 'https://commons.wikimedia.org/wiki/File:Concurs_de_Castells_de_Tarragona_2026_-_20261004_163925.jpg', licencia: 'CC BY-SA 4.0' },
+  'djsal-2': { autor: 'Nicolas Vigier', url: 'https://commons.wikimedia.org/wiki/File:Salamanca_(49038774758).jpg', licencia: 'CC0' },
+  'djpmi-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/rustic-stone-house-amidst-olive-trees-in-summer-33892897/', licencia: 'licencia libre' },
+  'orgemp-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/friend-celebrating-at-the-office-6405769/', licencia: 'licencia libre' },
+  'orgemp-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/group-of-men-and-women-celebrating-christmas-in-the-office-6405675/', licencia: 'licencia libre' },
+  'marbella-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/makeup-palette-kit-1121110/', licencia: 'licencia libre' },
+  'mclien-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/bridal-makeup-application-on-wedding-day-32427369/', licencia: 'licencia libre' },
+  'mclien-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/set-of-various-cosmetic-products-arranged-on-table-in-beauty-salon-6044488/', licencia: 'licencia libre' },
 } satisfies Record<string, Credito>;
 
 export type IdFoto = keyof typeof CREDITOS;
