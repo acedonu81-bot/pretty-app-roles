@@ -1,15 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
+import { Helmet } from 'react-helmet-async';
+import { useNavigate } from 'react-router-dom';
 import { Check, X } from 'lucide-react';
 import { PLANTILLA } from '@/invitaciones/plantillas';
 import Portada from '@/invitaciones/Portada';
 import type { IdPlantilla } from '@/invitaciones/reglas';
-import { Cabecera, CamposNombre, datosDe, hacer, Resto } from './comun';
+import { invitacionesAnunciadas } from '@/invitaciones/activo';
+import { seCobra } from '@/invitaciones/cobro';
+import { Cabecera, CamposNombre, datosDe, medirCumple, preparar, Resto, RUTA, type Grupo } from './piezas';
+import '../comun.css';
+import './cumple.css';
 
 interface Fila { nombre: string; viene: boolean; mas: number }
 const LLEGAN: Fila[] = [{ nombre: 'Marta', viene: true, mas: 1 }, { nombre: 'Javi', viene: true, mas: 0 }, { nombre: 'Sofía', viene: false, mas: 0 }, { nombre: 'Los primos', viene: true, mas: 3 }];
 const MUESTRA: IdPlantilla[] = ['espejos', 'hinchable', 'papel', 'bodegon', 'arcade'];
 
-export default function OpcionC() {
+const delGrupo = (id: IdPlantilla): Grupo => (id === 'papel' || id === 'arcade' ? 'ninos' : 'adultos');
+
+/**
+ * Invitaciones de cumpleaños (opción C, elegida por Daniel el 1 ene 2027): a un lado lo que recibe
+ * el invitado y al otro la lista de quien organiza. Se contesta en uno y se ve en el otro.
+ */
+export default function CumplePage() {
+  const navigate = useNavigate();
   const [id, setId] = useState<IdPlantilla>('espejos');
   const [nombre, setNombre] = useState('');
   const [edad, setEdad] = useState('');
@@ -30,26 +43,33 @@ export default function OpcionC() {
   }, []);
   const filas = [...(mia === null ? [] : [{ nombre: 'Tú', viene: mia, mas: 0 }]), ...LLEGAN.slice(0, hay).reverse()];
   const vienen = filas.filter(f => f.viene).reduce((n, f) => n + 1 + f.mas, 0);
-  const grupo = id === 'papel' || id === 'arcade' ? 'ninos' : 'adultos';
-  const d = datosDe(id, grupo, nombre, edad);
+  const d = datosDe(id, delGrupo(id), nombre, edad);
+  const hacer = (p: IdPlantilla) => { preparar(p, nombre, edad); navigate('/invitaciones/crear'); };
+  const contestar = (viene: boolean) => { if (mia === null) medirCumple('prueba'); setMia(viene); };
+  const gratis = seCobra() ? '' : ' gratis';
   return (
     <div className="iv cumple opc">
+      <Helmet>
+        <title>{`Invitaciones de cumpleaños${gratis} para WhatsApp | XPEAK`}</title>
+        <meta name="description" content="Invitaciones de cumpleaños para adultos y niños. Pon el nombre y la edad, mándala por WhatsApp y mira quién viene. Sin instalar nada." />
+        <link rel="canonical" href={`https://xpeak.es${RUTA}`} />
+        {!invitacionesAnunciadas() && <meta name="robots" content="noindex, follow" />}
+      </Helmet>
       <div className="salon">
         <Cabecera />
         <main className="ancho">
           <div className="txt">
-            <h1>Invitaciones de cumpleaños gratis para WhatsApp</h1>
+            <h1>{`Invitaciones de cumpleaños${gratis} para WhatsApp`}</h1>
             <p className="entra">Mándala al grupo y mira quién viene, sin contar respuestas una a una.</p>
             <CamposNombre nombre={nombre} edad={edad} ponNombre={setNombre} ponEdad={setEdad} />
-            <button type="button" className="ppal" onClick={() => hacer(id, nombre, edad)}>Hacer mi invitación</button>
-            <ul className="tiras">{MUESTRA.map(x => <li key={x}><button type="button" aria-pressed={x === id} aria-label={`Ver el diseño ${PLANTILLA[x].nombre}`} onClick={() => setId(x)}><Portada plantilla={x} datos={datosDe(x, x === 'papel' || x === 'arcade' ? 'ninos' : 'adultos', nombre, edad)} /></button></li>)}</ul>
+            <button type="button" className="ppal" onClick={() => hacer(id)}>Hacer mi invitación</button>
           </div>
           <div className="par">
             <figure><figcaption>Lo que reciben</figcaption>
               <div className="movil">
                 <Portada key={id} plantilla={id} datos={d} viva />
                 <div className="vienes"><b>¿Vienes?</b>
-                  <div><button type="button" aria-pressed={mia === true} onClick={() => setMia(true)}>Sí, voy</button><button type="button" aria-pressed={mia === false} onClick={() => setMia(false)}>No puedo</button></div>
+                  <div><button type="button" aria-pressed={mia === true} onClick={() => contestar(true)}>Sí, voy</button><button type="button" aria-pressed={mia === false} onClick={() => contestar(false)}>No puedo</button></div>
                 </div>
               </div>
             </figure>
@@ -61,9 +81,10 @@ export default function OpcionC() {
               </div>
             </figure>
           </div>
+          <ul className="tiras">{MUESTRA.map(x => <li key={x}><button type="button" aria-pressed={x === id} aria-label={`Ver el diseño ${PLANTILLA[x].nombre}`} onClick={() => setId(x)}><Portada plantilla={x} datos={datosDe(x, delGrupo(x), nombre, edad)} /></button></li>)}</ul>
         </main>
       </div>
-      <Resto nombre={nombre} edad={edad} />
+      <Resto nombre={nombre} edad={edad} hacer={hacer} />
     </div>
   );
 }

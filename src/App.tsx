@@ -45,6 +45,7 @@ const Soporte = lazy(() => import("./pages/Soporte"));
 const AvisoLegal = lazy(() => import("./pages/AvisoLegal"));
 const CondicionesSuscripcion = lazy(() => import("./pages/CondicionesSuscripcion"));
 const Invitaciones = lazy(() => import("./pages/Invitaciones"));
+const InvitacionesCumple = lazy(() => import("./pages/InvitacionesCumple"));
 const InvitacionesCrear = lazy(() => import("./pages/InvitacionesCrear"));
 const InvitacionesPedir = lazy(() => import("./pages/InvitacionesPedir"));
 const InvitacionesPago = lazy(() => import("./pages/InvitacionesPago"));
@@ -537,6 +538,7 @@ const App = () => (
             {invitacionesActivas() && (
               <>
             <Route path="/invitaciones" element={<Invitaciones />} />
+            <Route path="/invitaciones/cumpleanos" element={<InvitacionesCumple />} />
             <Route path="/invitaciones/crear" element={<InvitacionesCrear />} />
             <Route path="/invitaciones/pedir" element={<InvitacionesPedir />} />
             <Route path="/invitaciones/ultimo-paso" element={<InvitacionesPago />} />

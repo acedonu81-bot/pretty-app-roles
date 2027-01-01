@@ -44,6 +44,7 @@ export default function InvitacionesPage() {
           </div>
           <section className="sec" style={{ paddingTop: 10 }}>
             <h2>Once diseños, y seguiremos sumando</h2>
+            <p style={{ margin: '-12px 0 22px' }}>¿Es un cumpleaños? <Link to="/invitaciones/cumpleanos" style={{ textDecoration: 'underline', fontWeight: 600 }}>Mira las invitaciones de cumpleaños</Link></p>
             <div className="tpls">
               {EN_LISTA.map(p => (
                 <button type="button" key={p.id} onClick={() => usar(p.id)}>

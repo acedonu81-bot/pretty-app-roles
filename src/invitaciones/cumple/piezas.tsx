@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { PLANTILLA } from '@/invitaciones/plantillas';
 import { ejemploDe } from '@/invitaciones/Formulario';
 import { guardarBorrador, leerBorrador } from '@/invitaciones/borrador';
 import Portada from '@/invitaciones/Portada';
 import { LIMITES, type DatosInvitacion, type IdPlantilla } from '@/invitaciones/reglas';
+import { seCobra } from '@/invitaciones/cobro';
+import { logEvent } from '@/lib/track';
+
+export const RUTA = '/invitaciones/cumpleanos';
+export const medirCumple = (detalle: string) => void logEvent('cta_click', RUTA, `inv_cumple ${detalle}`);
 
 export type Grupo = 'adultos' | 'ninos';
 export const DISENOS: Record<Grupo, IdPlantilla[]> = {
@@ -23,11 +29,11 @@ export function datosDe(id: IdPlantilla, grupo: Grupo, nombre = '', edad = ''): 
   return { ...base, tipo: 'Cumpleaños', hora: h ?? base.hora, nombre: nombre.trim() || n || base.nombre, edad: edad || (nombre.trim() ? '' : e || base.edad) };
 }
 
-/** Abre el creador con el diseño, el nombre y la edad ya puestos, sin borrar lo demás que hubiera. */
-export function hacer(plantilla: IdPlantilla, nombre = '', edad = '') {
+/** Deja el creador con el diseño, el nombre y la edad ya puestos, sin borrar lo demás que hubiera. */
+export function preparar(plantilla: IdPlantilla, nombre = '', edad = '') {
   const b = leerBorrador();
   guardarBorrador({ ...b, plantilla, datos: { ...b.datos, tipo: 'Cumpleaños', nombre: nombre.trim() || b.datos.nombre, edad: edad || b.datos.edad } });
-  window.top!.location.href = '/invitaciones/crear';
+  medirCumple(`diseno=${plantilla}`);
 }
 
 export const soloEdad = (v: string) => v.replace(/\D/g, '').replace(/^0+/, '').slice(0, 3);
@@ -54,14 +60,14 @@ export function CamposNombre({ nombre, edad, ponNombre, ponEdad }: { nombre: str
 }
 
 export function Cabecera() {
-  return <header className="cab"><a className="marca" href="/" target="_top">XPEAK</a><a href="/mis-invitaciones" target="_top">Mis invitaciones</a></header>;
+  return <header className="cab"><Link className="marca" to="/">XPEAK</Link>{/* Enlace normal: es otra entrada de la web, sin Google ni Meta. */}<a href="/mis-invitaciones">Mis invitaciones</a></header>;
 }
 
-function Galeria({ grupo, nombre, edad }: { grupo: Grupo; nombre: string; edad: string }) {
+function Galeria({ grupo, nombre, edad, hacer }: { grupo: Grupo; nombre: string; edad: string; hacer: (id: IdPlantilla) => void }) {
   return (
     <ul className={`gal ${grupo}`}>
       {DISENOS[grupo].map(id => (
-        <li key={id}><button type="button" onClick={() => hacer(id, nombre, edad)} aria-label={`Hacer la invitación con el diseño ${PLANTILLA[id].nombre}`}>
+        <li key={id}><button type="button" onClick={() => hacer(id)} aria-label={`Hacer la invitación con el diseño ${PLANTILLA[id].nombre}`}>
           <Perezosa id={id} datos={datosDe(id, grupo, nombre, edad)} /><b>{PLANTILLA[id].nombre}</b>
         </button></li>
       ))}
@@ -70,24 +76,23 @@ function Galeria({ grupo, nombre, edad }: { grupo: Grupo; nombre: string; edad: 
 }
 
 const PREGUNTAS = [
-  ['¿Son gratis?', 'Sí. No pedimos tarjeta. Solo tu correo, para mandarte la entrada a tu lista de invitados.'],
+  ...(seCobra() ? [] : [['¿Son gratis?', 'Sí. No pedimos tarjeta. Solo tu correo, para mandarte la entrada a tu lista de invitados.']]),
   ['¿Cómo la mando por WhatsApp?', 'Al crearla tienes un botón que abre WhatsApp con el enlace. Eliges el grupo o la persona y la envías.'],
   ['¿Mis invitados tienen que instalar algo?', 'No. Tocan el enlace, ven la invitación y dicen si vienen.'],
   ['¿Puedo cambiar la hora o el sitio después?', 'Sí. Lo cambias y el enlace que ya mandaste enseña lo nuevo.'],
   ['¿Qué pongo si es el cumpleaños de un niño?', 'Solo su nombre de pila. Los datos de los invitados se borran 30 días después de la fiesta.'],
 ];
 
-/** Lo que va debajo de la portada, igual en las tres opciones. */
-export function Resto({ nombre, edad, primero = 'adultos' }: { nombre: string; edad: string; primero?: Grupo }) {
-  const orden: Grupo[] = primero === 'ninos' ? ['ninos', 'adultos'] : ['adultos', 'ninos'];
+/** Lo que va debajo de la portada. */
+export function Resto({ nombre, edad, hacer }: { nombre: string; edad: string; hacer: (id: IdPlantilla) => void }) {
   return (
     <>
       <div className="ancho">
-        {orden.map(g => (
+        {(['adultos', 'ninos'] as const).map(g => (
           <section key={g} className="sec" aria-labelledby={`g-${g}`}>
             <h2 id={`g-${g}`}>{g === 'adultos' ? 'Invitaciones de cumpleaños para adultos' : 'Invitaciones de cumpleaños infantiles'}</h2>
             <p className="bajo">{g === 'adultos' ? 'Toca la que más te guste y cambia lo que quieras.' : 'De 1 a 11 años. Las capas del fondo del mar se abren y el robot salta.'}</p>
-            <Galeria grupo={g} nombre={nombre} edad={edad} />
+            <Galeria grupo={g} nombre={nombre} edad={edad} hacer={hacer} />
           </section>
         ))}
       </div>
@@ -103,14 +108,15 @@ export function Resto({ nombre, edad, primero = 'adultos' }: { nombre: string; e
         <h2 id="pide">¿Y quién anima la fiesta?</h2>
         <p className="bajo">Di el día y la ciudad. Te contestan con su precio y eliges tú.</p>
         <div className="dos">
-          <a href="/contratar-dj" target="_top"><b>Un DJ</b><span>Para fiestas de adultos</span></a>
-          <a href="/contratar-mago" target="_top"><b>Un mago</b><span>Para niños y mayores</span></a>
-          <a href="/contratar-animador" target="_top"><b>Un animador</b><span>Para cumpleaños infantiles</span></a>
+          <Link to="/contratar-dj" onClick={() => medirCumple('pide=dj')}><b>Un DJ</b><span>Para fiestas de adultos</span></Link>
+          <Link to="/contratar-mago" onClick={() => medirCumple('pide=mago')}><b>Un mago</b><span>Para niños y mayores</span></Link>
+          <Link to="/contratar-animador" onClick={() => medirCumple('pide=animador')}><b>Un animador</b><span>Para cumpleaños infantiles</span></Link>
         </div>
       </section>
       <section className="ancho preg" aria-labelledby="preg">
         <h2 id="preg">Preguntas</h2>
         <div>{PREGUNTAS.map(([p, r]) => <details key={p}><summary>{p}</summary><p>{r}</p></details>)}</div>
+        <p className="otra">¿Celebráis otra cosa? <Link to="/invitaciones">Mira las invitaciones para cualquier fiesta</Link></p>
       </section>
     </>
   );

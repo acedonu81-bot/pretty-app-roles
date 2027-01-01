@@ -765,6 +765,14 @@ const ROUTES = [
     ogDesc: 'Elige un diseño, mándalo por WhatsApp y mira quién viene.',
     ogType: 'website',
   }, {
+    path: '/invitaciones/cumpleanos',
+    noindex: process.env.VITE_INVITACIONES_ANUNCIADAS !== '1',
+    title: `Invitaciones de cumpleaños${process.env.VITE_INVITACIONES_COBRAR === '1' ? '' : ' gratis'} para WhatsApp | XPEAK`,
+    desc: 'Invitaciones de cumpleaños para adultos y niños. Pon el nombre y la edad, mándala por WhatsApp y mira quién viene. Sin instalar nada.',
+    ogTitle: 'Invitaciones de cumpleaños para WhatsApp',
+    ogDesc: 'Pon el nombre y la edad, mándala por WhatsApp y mira quién viene.',
+    ogType: 'website',
+  }, {
     path: '/condiciones-invitaciones',
     noindex: true,
     title: 'Condiciones de las invitaciones | XPEAK',
