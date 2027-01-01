@@ -23,10 +23,11 @@ const aviso = (texto: string) => json({ ok: false, aviso: texto });
 const DIA = 24 * 60;
 const SIN_RESENAS = ['empresario', 'pending'];
 
+// Solo fichas aprobadas, lo mismo que puede ver cualquiera sin sesión.
 // deno-lint-ignore no-explicit-any
 async function profesional(db: any, userId: string) {
   const { data } = await db.from('profiles').select('display_name, photo_url, specialty, zone, role')
-    .eq('user_id', userId).order('is_primary', { ascending: false }).limit(1).maybeSingle();
+    .eq('user_id', userId).eq('validation_status', 'approved').order('is_primary', { ascending: false }).limit(1).maybeSingle();
   if (!data || SIN_RESENAS.includes(data.role)) return null;
   return { nombre: data.display_name || 'el profesional', foto: data.photo_url, oficio: data.specialty, zona: data.zone };
 }
@@ -101,7 +102,7 @@ Deno.serve(async (req) => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${service}`, 'x-internal-secret': Deno.env.get('INTERNAL_SECRET') ?? '' },
       body: JSON.stringify({ type: 'confirmar_resena', data: {
-        email, nombre: v.valor.nombre, profesional: pro.nombre, rating: v.valor.rating, comment: v.valor.comment, enlace: await firmarResena(fila.id),
+        email, profesional: pro.nombre, enlace: await firmarResena(fila.id),
       } }),
     });
     if (!envio.ok) {

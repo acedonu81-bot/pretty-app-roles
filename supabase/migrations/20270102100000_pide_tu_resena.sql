@@ -44,6 +44,17 @@ DROP POLICY IF EXISTS "resenas_por_confirmar: solo admin" ON public.resenas_por_
 CREATE POLICY "resenas_por_confirmar: solo admin" ON public.resenas_por_confirmar
   FOR SELECT TO authenticated USING ((SELECT public.es_admin()));
 
+-- Lo mismo que normalizarEmail (_shared/trayectoria.ts): sin alias (+algo) y, en Gmail, sin puntos.
+CREATE OR REPLACE FUNCTION public.correo_normalizado(p_email text)
+RETURNS text LANGUAGE sql IMMUTABLE SET search_path = '' AS $$
+  SELECT CASE WHEN d.dominio IN ('gmail.com', 'googlemail.com') THEN replace(d.usuario, '.', '') || '@gmail.com'
+              ELSE d.usuario || '@' || d.dominio END
+  FROM (SELECT split_part(split_part(lower(btrim(p_email)), '@', 1), '+', 1) AS usuario,
+               rtrim(split_part(lower(btrim(p_email)), '@', 2), '.') AS dominio) d
+$$;
+REVOKE ALL ON FUNCTION public.correo_normalizado(text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.correo_normalizado(text) TO service_role;
+
 -- Pasa la reseña a moderación cuando el cliente confirma. Todo o nada, y un doble clic no
 -- la duplica. Devuelve: ok, ya (confirmada antes), repetida (ese correo ya valoró) o no_existe.
 CREATE OR REPLACE FUNCTION public.confirmar_resena(p_id uuid)
@@ -61,21 +72,28 @@ BEGIN
   IF NOT FOUND THEN RETURN 'no_existe'; END IF;
   IF r.confirmado_at IS NOT NULL THEN RETURN 'ya'; END IF;
 
+  -- Quien ya le valoró con su cuenta no repite por el enlace, haya o no reserva.
+  IF EXISTS (
+    SELECT 1 FROM public.reviews v JOIN auth.users u ON u.id = v.reviewer_id
+    WHERE v.reviewed_user_id = r.reviewed_user_id AND public.correo_normalizado(u.email) = r.email_normalizado
+  ) THEN RETURN 'repetida'; END IF;
+
   -- ¿Ese correo contrató a este profesional en XPEAK? Entonces la reseña es de XPEAK.
+  -- Las mismas tres vías que dejan valorar desde la ficha.
   SELECT u.id INTO v_cuenta FROM auth.users u
-  WHERE lower(u.email) = r.email AND u.id <> r.reviewed_user_id AND (
+  WHERE public.correo_normalizado(u.email) = r.email_normalizado AND u.id <> r.reviewed_user_id AND (
     EXISTS (SELECT 1 FROM public.flash_bookings fb
             WHERE fb.created_by = u.id AND fb.professional_user_id = r.reviewed_user_id
               AND fb.status IN ('accepted', 'confirmed', 'completed'))
     OR EXISTS (SELECT 1 FROM public.event_request_responses e
                JOIN public.event_requests q ON q.id = e.request_id
                WHERE q.client_user_id = u.id::text AND e.professional_user_id = r.reviewed_user_id
-                 AND e.hired_at IS NOT NULL))
+                 AND e.hired_at IS NOT NULL)
+    OR EXISTS (SELECT 1 FROM public.acuerdo_respuestas yo
+               JOIN public.acuerdo_respuestas el ON el.origen = yo.origen AND el.origen_id = yo.origen_id
+               WHERE yo.user_id = u.id AND el.user_id = r.reviewed_user_id
+                 AND yo.respuesta = 'si' AND el.respuesta = 'si'))
   LIMIT 1;
-
-  IF v_cuenta IS NOT NULL AND EXISTS (
-    SELECT 1 FROM public.reviews WHERE reviewer_id = v_cuenta AND reviewed_user_id = r.reviewed_user_id
-  ) THEN RETURN 'repetida'; END IF;
 
   INSERT INTO public.reviews (reviewer_id, reviewed_user_id, reviewer_name, reviewer_role, event_type, event_date,
     rating, comment, llego_puntual, cumplio_acordado, volveria_contratar, approved, origen)
