@@ -1,131 +1,83 @@
-import { Helmet } from 'react-helmet-async';
-import CtaProfesional from '@/components/CtaProfesional';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Mic, PartyPopper } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import TachaLosTemas from '@/components/blog-guia/TachaLosTemas';
+import PreciosDj from '@/components/PreciosDj';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogShare from '@/components/BlogShare';
+import { HUMOR } from '@/data/cachesHumor';
 
-const article = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Cómo elegir humorista para la cena de empresa',
-  description: 'Qué preguntar antes de contratar un humorista para un evento corporativo: tono del humor, personalización del guion y duración recomendada.',
-  datePublished: '2026-07-16',
-  dateModified: '2026-10-26',
-  author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-  publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } },
-  image: 'https://xpeak.es/og-image.jpg',
-  url: 'https://xpeak.es/blog/humorista-cena-empresa-como-elegir',
-};
-
-const faqStructured = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: '¿Qué tono de humor es adecuado para una cena de empresa?', acceptedAnswer: { '@type': 'Answer', text: 'Depende de la cultura de la empresa y de si asisten directivos o clientes externos. Es buena práctica pedir al humorista ver un vídeo de una actuación similar antes de confirmar, para valorar si el tono encaja.' } },
-    { '@type': 'Question', name: '¿Qué información debo darle al humorista antes del evento?', acceptedAnswer: { '@type': 'Answer', text: 'El sector de la empresa, anécdotas internas conocidas por todos, nombres de personas que se puedan mencionar (con su consentimiento) y cualquier tema sensible que se deba evitar.' } },
-    { '@type': 'Question', name: '¿Cuánto debe durar el show para no hacerse largo?', acceptedAnswer: { '@type': 'Answer', text: 'Para cenas de empresa, 20-30 minutos suele ser la duración óptima: suficiente para generar el efecto pero sin agotar la atención del público tras la cena.' } },
-    { '@type': 'Question', name: '¿Puedo pedir que el humorista no mencione ciertos temas?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, es recomendable acordar de antemano qué temas están fuera de guión (política, situaciones internas delicadas, personas concretas) para evitar sorpresas el día del evento.' } },
-  ],
-};
-
-const breadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Cómo elegir humorista para la cena de empresa', item: 'https://xpeak.es/blog/humorista-cena-empresa-como-elegir' },
-  ],
-};
-
-const PASOS = [
-  { paso: '1. Define el tono adecuado', detalle: 'Un humor más contenido para eventos con clientes externos o directivos; más desenfadado si es una cena solo de equipo interno.' },
-  { paso: '2. Pide referencias en vídeo', detalle: 'Ver una actuación anterior similar ayuda a confirmar que el estilo de humor encaja con la cultura de la empresa.' },
-  { paso: '3. Facilita contexto para personalizar', detalle: 'Sector, anécdotas conocidas por todos y nombres que se puedan mencionar hacen que el show conecte mucho mejor con el público.' },
-  { paso: '4. Acuerda los límites del guion', detalle: 'Deja claro de antemano qué temas evitar para que no haya sorpresas incómodas delante de todo el equipo.' },
-];
+const path = '/blog/humorista-cena-empresa-como-elegir';
+const C = '#7F1D1D';
 
 export default function BlogHumoristaCenaEmpresaComoElegir() {
   return (
-    <>
-      <Helmet>
-        <title>Cómo elegir humorista para la cena de empresa (2027) | XPEAK</title>
-        <meta name="description" content="Qué preguntar antes de contratar un humorista para un evento corporativo: tono, personalización y duración recomendada." />
-        <link rel="canonical" href="https://xpeak.es/blog/humorista-cena-empresa-como-elegir" />
-        <meta property="og:title" content="Cómo elegir humorista para la cena de empresa | XPEAK Blog" />
-        <meta property="og:description" content="Qué preguntar antes de contratar un humorista para tu evento corporativo." />
-        <meta property="og:url" content="https://xpeak.es/blog/humorista-cena-empresa-como-elegir" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-      </Helmet>
-
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('humorista-2', 'Una humorista en el escenario')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#D97706' }}>Humorista · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo elegir humorista para la cena de empresa</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>
-              Tono, personalización del guion y duración: los detalles que marcan la diferencia entre un show que conecta y uno que no encaja con el público.
-            </p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 octubre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Pasos para elegir bien</h2>
-              <div className="space-y-3">
-                {PASOS.map((p, i) => (
-                  <div key={p.paso} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <p className="text-xs font-black mb-1" style={{ color: '#D97706' }}>{p.paso}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{p.detalle}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <FotoGrande foto={foto('local-2', 'Un restaurante antes de abrir')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map((f) => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <p className="text-sm font-black mb-2">{f.name}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(217,119,6,0.04)', border: '1px solid rgba(217,119,6,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas humorista para tu evento?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>
-                Compara perfiles verificados y tarifas públicas.
-              </p>
-              <a href="/directorio/humorista" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D97706,#B8941E)', color: '#000' }}>
-                Ver directorio de humoristas →
-              </a>
-            </div>
-          </div>
-          <BlogAuthor />
-          <BlogShare />
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <BlogRelatedPosts currentSlug='/blog/humorista-cena-empresa-como-elegir' tag='Humorista' />
-        <CtaProfesional slug="humorista" origen="blog" />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Cómo elegir humorista para la cena de empresa: precio 2027" h1="Cómo elegir humorista para la cena de empresa"
+      metaDesc="Cuánto cuesta un humorista para una cena de empresa en 2027, qué temas vetar, qué contarle antes, cuánto debe durar y en qué momento de la cena sale."
+      entradilla="El mejor cómico del mundo no sabe que la de contabilidad se acaba de divorciar. Tú sí."
+      publicada="2026-07-16" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="Humor"
+      migas={[{ nombre: 'Humoristas', href: '/contratar-humorista' }, { nombre: 'Cena de empresa' }]}
+      foto={foto('humcena-1', 'Un hombre con americana habla por un micrófono sobre un escenario, a contraluz', '50% 35%')} color={C}
+      pieza={<TachaLosTemas articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Tacha temas' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'contar', label: 'Qué contarle' }, { id: 'momento', label: 'Cuándo sale' }, { id: 'sala', label: 'La sala' }, { id: 'video', label: 'Elegir por el vídeo' }]}
+      pregunta="¿Organizas la cena o haces reír?"
+      caminos={[
+        { id: 'busco', titulo: 'Organizo la cena', Icon: PartyPopper, color: C, indice: [{ id: 'decirle', label: 'Qué escribirle' }], contenido: <>
+          <H2 id="decirle">Qué escribirle</H2>
+      <Lista color={C} filas={[
+        { que: 'Quién va a estar', como: 'Solo el equipo, o también clientes y jefes. Cambia medio guion.' },
+        { que: 'Tres cosas de la casa', como: 'La máquina rota, la frase del director, el viaje que salió mal. Con permiso de quien salga.' },
+        { que: 'Dos que no se tocan', como: 'Por escrito. No hace falta explicar por qué.' },
+        { que: 'A qué hora sale', como: 'Y a qué hora sale de verdad, que las cenas van tarde.' },
+      ]} />
+          <Invitacion color={C} titulo="Cuenta qué día es la cena" texto="Ves a los humoristas que hay y les escribes tú." boton="Ver humoristas" href="/contratar-humorista" />
+        </> },
+        { id: 'soy', titulo: 'Soy humorista', Icon: Mic, color: '#1E3A5F', indice: [{ id: 'prepara', label: 'Antes de una cena de empresa' }], contenido: <>
+          <H2 id="prepara">Antes de una cena de empresa</H2>
+          <P>Pide una llamada de diez minutos con alguien que no sea quien paga. Esa persona te dirá de qué se ríen de verdad. Quien paga te dirá de qué le gustaría que se rieran.</P>
+          <P>Lleva diez minutos de sobra y diez que puedas quitar. El segundo plato se retrasa siempre, y el director siempre quiere decir unas palabras antes.</P>
+          <Invitacion color={"#1E3A5F"} titulo="Que te encuentren las empresas" texto="Tu vídeo, tu tono y los días que tienes libres." boton="Crear mi perfil" href="/auth?mode=register&role=humorista" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un humorista para una cena de empresa?', a: `Como referencia, las actuaciones de humor que contratan ayuntamientos y universidades de Cataluña cuestan ${HUMOR.rango}, con IVA. Quien empieza o actúa en una sala pequeña, ${HUMOR.pequeno}. Un nombre conocido de la tele es otra liga.` },
+        { q: '¿Cuánto debe durar?', a: 'Entre veinte y treinta minutos. Mejor que pidan otra a que miren el reloj. Una hora solo funciona en un teatro, con la gente sentada de frente.' },
+        { q: '¿Puedo prohibirle temas?', a: 'Sí, y lo agradecerá. Mándale la lista con una semana. Veta a personas y situaciones concretas, y déjale libre lo que es de todos.' },
+        { q: '¿Es buena idea que se meta con el jefe?', a: 'Solo si el jefe lo sabe antes y le hace gracia. Preguntadle en privado. Si duda un segundo, es que no.' },
+        { q: '¿Con cuánto tiempo se contrata?', a: 'Para un jueves o viernes de diciembre, en septiembre. El resto del año suele bastar un mes.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/cuanto-cobra-un-humorista-eventos">cuánto cobra un humorista, caso a caso</A> o con <A href="/blog/como-organizar-fiesta-de-empresa">cómo organizar la fiesta de empresa</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un humorista</H2>
+      <PreciosDj grande filas={[
+        { que: 'Lo habitual, por una actuación', precio: HUMOR.rango },
+        { que: 'La del medio', precio: HUMOR.mitad },
+        { que: 'Quien empieza, o sala pequeña', precio: HUMOR.pequeno },
+        { que: 'Un monólogo en un acto en Madrid, 2025', precio: HUMOR.madridActo },
+      ]} fuentes={['humor', 'humorMadrid']}>
+        <P>Son actos públicos, no cenas privadas, pero es lo único que está firmado y a la vista. <S>En diciembre pide precio pronto: las noches buenas se acaban antes que los cómicos.</S></P>
+      </PreciosDj>
+      <H2 id="contar">Qué contarle</H2>
+      <P>Un cómico que llega sin saber nada hace su repertorio. Está bien. Uno que sabe que la impresora del segundo lleva rota desde marzo tiene a la sala ganada en la primera frase.</P>
+      <Lista color={C} filas={[
+        { que: 'A qué os dedicáis', como: 'En una línea que entienda su madre.' },
+        { que: 'Quién se ríe de sí mismo', como: 'Un nombre, avisado. Siempre hay alguien encantado.' },
+        { que: 'Qué ha pasado este año', como: 'Lo bueno y lo malo. Si ha habido despidos, tiene que saberlo.' },
+        { que: 'Quién no habla español', como: 'Una mesa de alemanes en silencio pesa mucho. Que los salude, al menos.' },
+      ]} />
+      <FotoGrande foto={foto('humcena-2', 'Un grupo de amigas brinda con vino alrededor de una mesa puesta', '50% 45%')} pie="La cena ideal para un cómico: poca gente, cerca y con la segunda copa." />
+      <H2 id="momento">Cuándo sale</H2>
+      <P>Después del segundo plato y antes del postre. Con hambre no se ríe nadie, y con el café la gente ya se ha levantado a fumar.</P>
+      <P>Habla con la cocina: durante esos veinte minutos no entra ni sale un plato. Es la frase que más agradece cualquiera que haya cogido un micrófono en un restaurante.</P>
+      <H2 id="sala">La sala</H2>
+      <Lista color={C} filas={[
+        { que: 'Un micro de verdad', como: 'El del restaurante suele ser el de los brindis, con pilas de otra boda. Que traiga el suyo o que lo pruebe.' },
+        { que: 'Un sitio fijo', como: 'Con luz en la cara y pared detrás. Si se mueve entre las mesas, media sala le ve la nuca.' },
+        { que: 'La gente, junta', como: 'Ochenta personas repartidas en tres comedores no son un público. Son tres.' },
+        { que: 'La tele, apagada', como: 'Y el hilo musical también. Alguien tiene que saber dónde está el botón.' },
+      ]} />
+      <H2 id="video">Elegir por el vídeo</H2>
+      <P>Pide uno grabado en una cena, no en un teatro. En el teatro la gente ha pagado por reírse. En tu cena ha venido por el solomillo.</P>
+      <P>Míralo con dos compañeros de departamentos distintos. Si os reís los tres, adelante. Si solo te ríes tú, te va a gustar mucho la noche, pero solo a ti.</P>
+    </GuiaRevista>
   );
 }

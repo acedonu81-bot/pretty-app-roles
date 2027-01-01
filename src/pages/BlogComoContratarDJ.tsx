@@ -1,144 +1,88 @@
-import { Helmet } from 'react-helmet-async';
-import { rangoHoras } from '@/data/tarifasDj';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Search } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import TresDJs from '@/components/blog-guia/TresDJs';
+import PreciosDj from '@/components/PreciosDj';
 import { foto } from '@/components/blog-guia/fotos';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
+import { rangoHoras } from '@/data/tarifasDj';
+import { rangoDiscoMovil } from '@/data/preciosDjFuentes';
 
-const slug = 'como-contratar-un-dj';
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Con cuánta antelación debo contratar un DJ?', acceptedAnswer: { '@type': 'Answer', text: 'Para bodas, reserva el DJ con 8-12 meses de antelación. Para eventos corporativos o fiestas privadas, 1-3 meses es suficiente. Los sábados de mayo, junio, septiembre y octubre se agotan muy rápido.' } },
-  { '@type': 'Question', name: '¿Qué preguntas hacerle a un DJ antes de contratarlo?', acceptedAnswer: { '@type': 'Answer', text: '1) ¿Tienes experiencia en este tipo de evento? 2) ¿Qué equipo llevas incluido? 3) ¿Cuál es tu política de cancelación? 4) ¿Tienes seguro de responsabilidad civil? 5) ¿Puedes hacer una sesión de prueba o tienes mixes de referencia?' } },
-  { '@type': 'Question', name: '¿Qué diferencia hay entre un DJ de bodas y un DJ de discoteca?', acceptedAnswer: { '@type': 'Answer', text: 'Un DJ de bodas sabe gestionar el flujo emocional del evento: música de ceremonia, ambiente de cóctel, cena y pista de baile para distintas generaciones. Un DJ de discoteca está especializado en una sola noche de baile continuo. Para bodas, necesitas un perfil mixto con experiencia de eventos.' } },
-  { '@type': 'Question', name: '¿Qué incluye el precio de un DJ?', acceptedAnswer: { '@type': 'Answer', text: 'No hay un estándar. Unos dan el precio solo por pinchar y otros incluyen altavoces, micro y luces. Pregunta por el equipo, el montaje, el desplazamiento y cuánto cuesta la hora extra, y compara presupuestos que incluyan lo mismo.' } },
-] };
-
-const PASOS = [
-  { n: '1', t: 'Define el tipo de evento y presupuesto', d: `Boda, cumpleaños, fiesta de empresa o evento público tienen necesidades muy distintas. Solo el DJ, según la tarifa que publican en XPEAK, sale por ${rangoHoras(4)} para 4 horas y ${rangoHoras(6)} para 6. El equipo puede ir aparte.` },
-  { n: '2', t: 'Busca referencias y escucha mixes', d: 'Pide que te envíen grabaciones de actuaciones anteriores similares a tu evento. Un DJ de bodas debe mostrar cómo gestiona la transición de ambient a pista de baile.' },
-  { n: '3', t: 'Compara 3 presupuestos', d: 'No te quedes con el primero. Pide al menos 3 presupuestos con el mismo briefing (fecha, tipo de evento, horas, equipo requerido) para comparar en igualdad.' },
-  { n: '4', t: 'Verifica el equipo incluido', d: 'Pregunta exactamente qué trae: CDJs o controlador, altavoces (marca y potencia), subwoofer, luces, micro inalámbrico. El equipo marca una diferencia enorme en el resultado.' },
-  { n: '5', t: 'Firma un contrato con cláusulas de cancelación', d: 'Nunca contrates sin contrato. Debe incluir la señal, la cláusula de cancelación, el equipo detallado, la hora de inicio y fin, y el precio cerrado.' },
-  { n: '6', t: 'Reunión previa al evento', d: 'Con 1-2 semanas de antelación, reúnete (presencial o videollamada) para hablar de la playlist, canciones prohibidas, momentos especiales y logística del venue.' },
-];
+const path = '/blog/como-contratar-un-dj';
+const C = '#9A3412';
 
 export default function BlogComoContratarDJ() {
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: "Cómo contratar un DJ para tu evento: guía completa 2027",
-    description: "Guía paso a paso para contratar un DJ en España. Qué preguntar, qué incluye el precio, cómo comparar presupuestos y qué contrato firmar. 2027.",
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-06-07',
-    dateModified: '2026-12-26',
-    url: "https://xpeak.es/blog/como-contratar-un-dj",
-    mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/como-contratar-un-dj" },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: "Cómo contratar un DJ para tu evento: guía completa 2027", item: "https://xpeak.es/blog/como-contratar-un-dj" },
-    ],
-  };
-
   return (
-    <>
-      <Helmet>
-        <title>Cómo contratar un DJ para tu evento: guía completa 2027 | XPEAK</title>
-        <meta name="description" content="Guía paso a paso para contratar un DJ en España. Qué preguntar, qué incluye el precio, cómo comparar presupuestos y qué contrato firmar. 2027." />
-        <link rel="canonical" href={`https://xpeak.es/blog/${slug}`} />
-        <meta property="og:title" content="Cómo contratar un DJ: guía completa 2027 | XPEAK" />
-        <meta property="og:description" content="6 pasos para contratar el DJ perfecto para tu evento. Preguntas clave, precios y qué contrato firmar." />
-        <meta property="og:url" content={`https://xpeak.es/blog/${slug}`} />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify({ '@context': 'https://schema.org', '@type': 'HowTo', name: 'Cómo contratar un DJ', step: PASOS.map(p => ({ '@type': 'HowToStep', position: parseInt(p.n), name: p.t, text: p.d })) })}</script>
-        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={foto('disco-2', 'Un DJ anima al público')}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Guía · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">Cómo contratar un DJ para tu evento: guía completa 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Contratar un DJ parece sencillo pero hay muchas variables que pueden arruinar tu evento si no las controlas. Esta guía te explica los 6 pasos exactos, qué preguntar y qué errores evitar.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>26 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Los 6 pasos para contratar un DJ</h2>
-              <div className="space-y-4">
-                {PASOS.map(p => (
-                  <div key={p.n} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.025)', border: '1px solid rgba(0,0,0,0.05)' }}>
-                    <div className="flex items-start gap-3">
-                      <span className="text-lg font-black shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs" style={{ background: 'rgba(212,175,55,0.12)', color: '#8B6A00' }}>{p.n}</span>
-                      <div>
-                        <p className="text-sm font-black mb-1">{p.t}</p>
-                        <p className="text-sm leading-relaxed" style={{ color: '#333' }}>{p.d}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <FotoGrande foto={foto('dj-1', 'Las manos de un DJ sobre la mesa de mezclas')} />
-
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                  { href: '/blog/contrato-dj-que-debe-incluir', cat: 'DJ', title: 'Contrato para DJ: qué debe incluir' },
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa 2027' },
-                  { href: '/plantilla-contrato-dj', cat: 'Recurso', title: 'Plantilla contrato DJ: descarga Word' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Listo para contratar tu DJ?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Recibe 3 presupuestos de DJs verificados en 24h.</p>
-              <a href="/auth?mode=register&intent=contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>
-                Solicitar presupuestos →
-              </a>
-            </div>
-          </div>
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/como-contratar-un-dj' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="Cómo contratar un DJ en 2027: precio, preguntas y contrato" h1="Cómo contratar un DJ sin llevarte un susto"
+      metaDesc="Cómo contratar un DJ en 2027: cuánto cuesta por horas, las tres preguntas que separan a uno bueno, qué escribir en el contrato y con cuánto tiempo llamar."
+      entradilla="Todos te van a decir que son buenos. Pregunta por lo que pasa cuando algo sale mal."
+      publicada="2026-06-07" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Cómo contratar' }]}
+      foto={foto('contdj-1', 'Las manos de un DJ sobre una controladora', '50% 55%')} color={C}
+      pieza={<TresDJs articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Tres DJs' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'pasos', label: 'Paso a paso' }, { id: 'preguntas', label: 'Las preguntas que importan' }, { id: 'contrato', label: 'El contrato' }, { id: 'semana', label: 'La última semana' }]}
+      pregunta="¿Lo contratas o te contratan?"
+      caminos={[
+        { id: 'busco', titulo: 'Busco DJ', Icon: Search, color: C, indice: [{ id: 'mensaje', label: 'Qué escribirle' }], contenido: <>
+          <H2 id="mensaje">Qué escribirle</H2>
+      <Lista color={C} filas={[
+        { que: 'Día, hora y sitio', como: 'Con esas tres cosas ya puede decirte si va y cuánto.' },
+        { que: 'Cuántos sois y de qué edad', como: 'Cuarenta de treinta años no es lo mismo que ciento veinte de ocho a ochenta.' },
+        { que: 'Qué hay en el local', como: 'Altavoces, luces, enchufe. Una foto vale más que la explicación.' },
+        { que: 'Tres canciones que sí y una que no', como: 'Dice más de la fiesta que media hora de llamada.' },
+      ]} />
+          <Invitacion color={C} titulo="Escribe una vez y te contestan varios" texto="Cuentas el plan y los DJs libres te dan su precio." boton="Pedir precio a DJs" href="/pedir" />
+        </> },
+        { id: 'soy', titulo: 'Soy DJ', Icon: Headphones, color: '#1E3A5F', indice: [{ id: 'contesta', label: 'Contesta antes de que pregunten' }], contenido: <>
+          <H2 id="contesta">Contesta antes de que pregunten</H2>
+          <P>Mete en el primer mensaje quién te sustituye si enfermas y a qué hora llegas. Casi nadie lo hace, y es justo lo que el cliente no se atreve a preguntar.</P>
+          <P>Da el precio cerrado con lo que lleva dentro. «Depende» suena a que va a subir. Si de verdad depende, di de qué.</P>
+          <Invitacion color={"#1E3A5F"} titulo="Que te escriban con la fecha puesta" texto="Tu tarifa, tus sesiones y tu zona." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta contratar un DJ?', a: `Solo el DJ, ${rangoHoras(4)} por 4 horas y ${rangoHoras(6)} por 6, según la tarifa que publican los DJs en XPEAK. Con altavoces y luces, una disco móvil sale por ${rangoDiscoMovil(4)} las 4 horas.` },
+        { q: '¿Con cuánta antelación se contrata un DJ?', a: 'Para una boda en sábado de mayo a octubre, entre ocho y doce meses. Para un cumpleaños o una fiesta de empresa, de uno a tres. En diciembre, antes.' },
+        { q: '¿Hay que pagar señal?', a: 'Es lo normal, y protege a los dos. Con contrato delante, que ponga cuánto es y qué pasa con ella si cancela cada uno. Por transferencia, para que quede rastro.' },
+        { q: '¿Qué diferencia hay entre un DJ y una disco móvil?', a: 'El DJ va a pinchar. La disco móvil lleva también altavoces, luces y a veces a quien lo monta. Si tu local no tiene equipo, compara siempre precios con equipo incluido.' },
+        { q: '¿Puedo darle una lista cerrada de canciones?', a: 'Puedes, pero pierde lo mejor que tiene: mirar a la gente y cambiar. Dale diez que no pueden faltar, cinco prohibidas y déjale el resto.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/contrato-dj-que-debe-incluir">qué tiene que llevar el contrato</A> o con <A href="/blog/10-errores-contratar-dj-boda">los errores más comunes en una boda</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta</H2>
+      <PreciosDj grande filas={[
+        { que: 'Solo el DJ, 4 horas', precio: rangoHoras(4) },
+        { que: 'Solo el DJ, 6 horas', precio: rangoHoras(6) },
+        { que: 'Con altavoces y luces, 4 horas', precio: rangoDiscoMovil(4) },
+        { que: 'Con altavoces y luces, 6 horas', precio: rangoDiscoMovil(6) },
+      ]} fuentes={['xpeak', 'disco']}>
+        <P>Dos presupuestos solo se comparan si llevan lo mismo dentro. <S>Horas, equipo, luces, viaje y hora extra.</S> Pide que te los escriban en ese orden.</P>
+      </PreciosDj>
+      <H2 id="pasos">Paso a paso</H2>
+      <Lista color={C} filas={[
+        { que: 'Mira el sitio', como: 'Antes de buscar DJ. Si ya hay sonido, te sale más barato. Si cierran a la una, no pagues hasta las tres.' },
+        { que: 'Escucha a tres', como: 'Cinco minutos de una sesión de cada uno. En la mitad, no al principio: ahí se ve si sabe cambiar de tema.' },
+        { que: 'Pregunta lo mismo a los tres', como: 'Con las mismas palabras. Las diferencias saltan solas.' },
+        { que: 'Decide en una semana', como: 'Mientras lo piensas, otro está reservando tu sábado.' },
+        { que: 'Firma y paga la señal', como: 'El mismo día. Hasta entonces no tienes DJ, tienes una conversación.' },
+      ]} />
+      <FotoGrande foto={foto('contdj-2', 'Una mano apoya unos auriculares junto a una mesa de mezclas', '50% 50%')} pie="Los auriculares son para oír la canción siguiente. Un buen DJ siempre va una por delante." />
+      <H2 id="preguntas">Las preguntas que importan</H2>
+      <P>El precio lo contestan bien todos. Estas tres, no.</P>
+      <Lista color={C} filas={[
+        { que: '¿Y si te pones malo?', como: 'Buena respuesta: un nombre. Mala: «nunca me ha pasado».' },
+        { que: '¿A qué hora llegas?', como: 'Buena: dos horas antes, para probar. Mala: a la hora de empezar.' },
+        { que: '¿Qué haces si la gente no baila?', como: 'Buena: cuenta una vez que le pasó y cómo salió. Mala: «eso conmigo no pasa».' },
+      ]} />
+      <H2 id="contrato">El contrato</H2>
+      <P>Una página basta. Nombres, día, hora de empezar y de acabar, lista del equipo, precio con impuestos, señal y qué pasa si alguien cancela. Hay <A href="/plantilla-contrato-dj">una plantilla de contrato</A> para rellenar.</P>
+      <P>Añade la hora extra con su precio. A las dos de la mañana, con la pista llena, es el peor momento para negociar.</P>
+      <H2 id="semana">La última semana</H2>
+      <Lista color={C} filas={[
+        { que: 'Las canciones', como: 'Las que van sí o sí y las que no quieres oír. En un solo mensaje.' },
+        { que: 'El horario', como: 'Cuándo se come, cuándo hay discurso, cuándo sale la tarta.' },
+        { que: 'Un teléfono', como: 'De alguien que no seas tú. Ese día no vas a mirar el tuyo.' },
+        { que: 'Cómo se entra', como: 'Puerta, ascensor y dónde deja la furgoneta. Con una foto.' },
+      ]} />
+    </GuiaRevista>
   );
 }

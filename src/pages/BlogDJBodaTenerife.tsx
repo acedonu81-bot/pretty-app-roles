@@ -1,129 +1,83 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import DosAeropuertos from '@/components/blog-guia/DosAeropuertos';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
 
-const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'DJ para bodas en Tenerife: precio y cómo contratar en 2027', description: 'Cuánto cuesta un DJ para una boda en Tenerife. Precios reales, bodas en el sur y norte de la isla, venues y cómo contratar el mejor DJ.', datePublished: '2026-06-03', dateModified: '2026-12-27', author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' }, publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es', logo: { '@type': 'ImageObject', url: 'https://xpeak.es/favicon.png' } }, image: 'https://xpeak.es/og-image.jpg', url: 'https://xpeak.es/blog/dj-bodas-tenerife' };
-const faqStructured = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-  { '@type': 'Question', name: '¿Cuánto cuesta un DJ para una boda en Tenerife?', acceptedAnswer: { '@type': 'Answer', text: respuestaPrecioBoda('tenerife') } },
-  { '@type': 'Question', name: '¿Tenerife es un buen destino para bodas de destino?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, es uno de los destinos de bodas más populares de España para parejas internacionales. El sur tiene resorts de 5 estrellas con servicios de boda completos (Ritz-Carlton, Hard Rock, Bahía del Duque). El clima es excelente todo el año, más de 300 días de sol, lo que facilita planificar bodas al exterior sin riesgo de lluvia.' } },
-  { '@type': 'Question', name: '¿Los DJs de Tenerife actúan en inglés?', acceptedAnswer: { '@type': 'Answer', text: 'La mayoría de DJs del sur de la isla con experiencia en bodas internacionales actúan perfectamente en inglés o bilingüe. Es un requisito habitual para bodas con invitados de Reino Unido, Alemania o Países Bajos, que son los mercados principales de bodas de destino en Tenerife.' } },
-  { '@type': 'Question', name: '¿Hay que pagar desplazamiento al DJ si la boda es en el sur y vive en el norte?', acceptedAnswer: { '@type': 'Answer', text: 'Sí, normalmente se paga el desplazamiento si el DJ tiene que cruzar la isla (de norte a sur o viceversa son 1-1,5h de viaje). Además, si la boda acaba tarde, puede ser necesario alojamiento. Pregunta siempre qué incluye el presupuesto.' } },
-] };
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' }, { '@type': 'ListItem', position: 3, name: 'DJ bodas Tenerife', item: 'https://xpeak.es/blog/dj-bodas-tenerife' }] };
+const NORTE = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=C447A&k=coo';
+const SUR = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=C429I&k=coo';
 
-const ZONAS = [
-  { zona: 'Costa Adeje / Sur', fincas: 'Ritz-Carlton, Bahía del Duque, Hard Rock Hotel', nota: 'Bodas de destino internacionales' },
-  { zona: 'Santa Cruz / La Laguna', fincas: 'Casas coloniales, espacios urbanos', nota: 'Bodas locales' },
-  { zona: 'Puerto de la Cruz / Norte', fincas: 'Haciendas entre plataneras, villas coloniales', nota: 'Clima más fresco, más verde' },
-  { zona: 'Teide / interior', fincas: 'Fincas volcánicas con vistas únicas al Teide', nota: 'Espectacular, muy exclusivo' },
-];
-
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: 'DJs para bodas en Tenerife', description: 'Encuentra y contrata DJs verificados para bodas y eventos en Tenerife. Contrato digital opcional.', serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Tenerife' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: 'https://xpeak.es/blog/dj-bodas-tenerife' };
+const path = '/blog/dj-bodas-tenerife';
+const C = '#155E75';
 
 export default function BlogDJBodaTenerife() {
   return (
-    <>
-      <Helmet>
-        <title>DJ para bodas en Tenerife: precio 2027 | XPEAK</title>
-        <meta name="description" content="Cuánto cuesta un DJ para una boda en Tenerife. Precios reales, Costa Adeje, bodas de destino internacionales y cómo contratar el mejor DJ." />
-        <link rel="canonical" href="https://xpeak.es/blog/dj-bodas-tenerife" />
-        <meta property="og:title" content="DJ para bodas en Tenerife: precio 2027 | XPEAK Blog" />
-        <meta property="og:description" content="Precios reales de DJs de boda en Tenerife. Costa Adeje, resorts 5 estrellas y cómo elegir el perfil correcto." />
-        <meta property="og:url" content="https://xpeak.es/blog/dj-bodas-tenerife" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://xpeak.es/og-image.jpg" />
-        <meta property="og:site_name" content="XPEAK" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://xpeak.es/og-image.jpg" />
-        <script type="application/ld+json">{JSON.stringify(article)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqStructured)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
-        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
-      </Helmet>
-      <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-        <PortadaRevista foto={fotoCiudad('tenerife')!}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · Tenerife · XPEAK Blog</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en Tenerife: precio y cómo contratar en 2027</h1>
-            <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>Tenerife es uno de los destinos de boda más demandados de España, con bodas locales en el norte y bodas de destino internacionales en los grandes resorts del sur. Clima perfecto 365 días al año. Guía completa de precios para 2027.</p>
-            <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-        </PortadaRevista>
-        <CuerpoRevista>
-            <BlogAnswerBox
-              question="¿Cuánto cuesta un DJ para una boda en Tenerife?"
-              answer={respuestaPrecioBoda('tenerife')}
-            />
-          <div className="space-y-10">
-            <section>
-              <h2 className="text-lg font-black mb-4">Precios de DJ para boda en Tenerife (2027)</h2>
-              <PreciosBodaCiudad ciudad="tenerife">Los resorts del sur suelen tener lista de proveedores aprobados: confirma con ellos antes.</PreciosBodaCiudad>
-            </section>
-            <FotoGrande foto={foto('disco-1', 'Pista de baile llena entre luces y humo')} />
-            <section>
-              <h2 className="text-lg font-black mb-4">Zonas de boda en Tenerife</h2>
-              <div className="space-y-3">
-                {ZONAS.map((z, i) => (
-                  <div key={z.zona} className="p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
-                    <div className="flex items-start justify-between mb-1">
-                      <p className="text-xs font-bold">{z.zona}</p>
-                      <span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00' }}>{z.nota}</span>
-                    </div>
-                    <p className="text-xs" style={{ color: '#3d3d4e' }}>{z.fincas}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section>
-              <h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2>
-              <div className="space-y-4">
-                {faqStructured.mainEntity.map(f => (
-                  <div key={f.name} className="p-5 rounded-xl" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)' }}>
-                    <h3 className="text-sm font-bold mb-2">{f.name}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#222' }}>{f.acceptedAnswer.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <section className="mt-8">
-              <h2 className="text-base font-black mb-3" style={{ color: '#111' }}>Artículos relacionados</h2>
-              <div className="space-y-2">
-                {[
-                  { href: '/blog/dj-para-eventos', cat: 'Hub DJ', title: 'DJ para eventos: guía completa de precios 2027' },
-                  { href: '/blog/profesionales-bodas', cat: 'Hub Bodas', title: 'Profesionales para bodas: guía completa 2027' },
-                  { href: '/blog/dj-bodas-mallorca', cat: 'SEO Local', title: 'DJ para bodas en Mallorca: precio 2027' },
-                  { href: '/blog/dj-bodas-ibiza', cat: 'SEO Local', title: 'DJ para bodas en Ibiza: precio 2027' },
-                  { href: '/blog/cuanto-cobra-un-dj-en-espana', cat: 'DJ', title: 'Cuánto cobra un DJ en España: precios 2027' },
-                ].map(link => (
-                  <a key={link.href} href={link.href} className="flex items-center gap-3 p-3 rounded-xl transition-all hover:opacity-80" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.06)', textDecoration: 'none' }}>
-                    <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded shrink-0" style={{ background: 'rgba(212,175,55,0.1)', color: '#8B6A00', border: '1px solid rgba(212,175,55,0.15)' }}>{link.cat}</span>
-                    <span className="text-xs font-medium" style={{ color: '#222' }}>{link.title}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <div className="p-6 rounded-2xl text-center" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-              <p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en Tenerife?</p>
-              <p className="text-xs mb-4" style={{ color: '#3d3d4e' }}>Di la fecha y el lugar de la boda, y te contestan los DJs que pueden ir. Contrato digital opcional.</p>
-              <a href="/contratar-dj" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all hover:scale-105" style={{ background: 'linear-gradient(90deg,#D4AF37,#B8941E)', color: '#000' }}>Ver DJs →</a>
-            </div>
-          </div>
-
-        </CuerpoRevista>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlogAuthor />
-        <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-tenerife' tag='DJ' />
-        </div>
-        <FooterPublic />
-      </div>
-    </>
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Tenerife: precio 2027, norte o sur" h1="DJ para bodas en Tenerife: cuánto cuesta y qué cambia del norte al sur"
+      metaDesc="Cuánto cuesta un DJ para una boda en Tenerife en 2027, qué tiempo hace en el norte y en el sur, y cómo organizar a los invitados con dos aeropuertos."
+      entradilla="Una isla, dos climas y dos aeropuertos. Lo primero que hay que decirle al DJ es en qué lado estáis."
+      publicada="2026-06-03" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Tenerife' }]}
+      foto={fotoCiudad('tenerife')!} color={C}
+      pieza={<DosAeropuertos articulo={path} />}
+      indice={[{ id: 'pieza', label: '¿Norte o sur?' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'lados', label: 'Dos islas en una' }, { id: 'viaje', label: 'Distancias' }, { id: 'fuera', label: 'DJ de la isla o de fuera' }, { id: 'fechas', label: 'Las fechas' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'En qué lado vive', como: 'De La Orotava a Adeje hay una hora larga. Pregunta si el viaje va en el precio y si se queda a dormir.' },
+            { que: 'Si tiene el equipo en la isla', como: 'Si viene de la Península, los altavoces se alquilan aquí. Que diga a quién y quién los prueba.' },
+            { que: 'Qué hace con el viento', como: 'En la costa sur sopla. Micro con espuma, soportes con peso y nada de papeles sueltos.' },
+            { que: 'Cuántos idiomas presenta', como: 'Si media boda es inglesa, las canciones también. Dile de qué país y de qué edad son.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Ver DJs en Tenerife" href="/contratar-dj/tenerife" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#7C2D12', indice: [{ id: 'dos', label: 'Di de qué lado eres' }], contenido: <>
+          <H2 id="dos">Di de qué lado eres</H2>
+          <P>Pon en tu perfil si eres del norte o del sur, y qué cobras por cruzar. Las parejas de fuera miran el mapa y creen que todo está a diez minutos.</P>
+          <P>Si haces bodas de extranjeros, súbelo con un vídeo presentando en inglés. Veinte segundos bastan para que te escriban a ti y no al del hotel.</P>
+          <Invitacion color="#7C2D12" titulo="Que te escriban las parejas que vienen a la isla" texto="Tu tarifa, tus sesiones y en qué lado estás." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Tenerife?', a: respuestaPrecioBoda('tenerife') },
+        { q: '¿Es mejor casarse en el norte o en el sur de Tenerife?', a: 'Si queréis sol casi seguro, el sur: 15 días de lluvia al año junto al aeropuerto. Si queréis verde, viñas y casonas, el norte, con una carpa reservada y una chaqueta.' },
+        { q: '¿A qué aeropuerto tienen que volar los invitados?', a: 'Al que esté en el lado de la boda. El del norte es TFN y el del sur, TFS. Ponedlo en la invitación con las tres letras: están a 72 kilómetros.' },
+        { q: '¿Se puede traer un DJ de la Península?', a: 'Sí. Contad el vuelo, el hotel y el alquiler del equipo, y que llegue el día antes. Con un DJ de la isla os ahorráis las tres cosas.' },
+        { q: '¿Se puede celebrar una boda en el Teide?', a: 'Es parque nacional: una ceremonia o un equipo de música necesitan autorización. Lo normal es hacer allí solo las fotos, y también hay que pedir permiso.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/dj-bodas-mallorca">cómo se hace en Mallorca</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Tenerife</H2>
+      <PreciosBodaCiudad ciudad="tenerife" grande>
+        <P>Son tarifas de toda España, porque todavía no hay bastantes DJs de Tenerife con el precio publicado. <S>Di el municipio al pedir precio. «En Tenerife» no le dice nada a quien tiene que cargar la furgoneta.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="lados">Dos islas en una</H2>
+      <P>El aeropuerto del norte tiene 64 días de lluvia y 78 de niebla al año, según <A href={NORTE}>AEMET</A>. El <A href={SUR}>del sur</A>, 15 de lluvia y casi ninguno de niebla.</P>
+      <Lista color={C} filas={[
+        { que: 'El norte', como: 'La Orotava, La Laguna, Tacoronte. Casas con patio, viñas y el Teide encima. Fresco por la noche, también en agosto.' },
+        { que: 'El sur', como: 'Adeje, Arona, Granadilla. Hoteles con sonido propio y horario cerrado. Pregunta si dejan entrar a vuestro DJ.' },
+        { que: 'Masca y Teno', como: 'Carretera estrecha y con curvas. El equipo grande no sube, y los invitados suben despacio.' },
+        { que: 'Santa Cruz', como: 'Salones y terrazas con vecinos. Pedid por escrito a qué hora baja el volumen.' },
+      ]} />
+      <FotoGrande foto={foto('djten-2', 'El barranco de Masca al atardecer, con el caserío entre montañas', '50% 50%')} pie="Masca. Para una boda de veinte, un sueño. Para un camión con altavoces, no tanto." />
+      <H2 id="viaje">Distancias</H2>
+      <Lista color={C} filas={[
+        { que: 'De un aeropuerto al otro', como: '72 kilómetros y algo más de una hora, sin tráfico.' },
+        { que: 'Del norte a Adeje', como: '84 kilómetros. Casi una hora.' },
+        { que: 'Del sur a La Orotava', como: '93 kilómetros y una hora y veinte.' },
+        { que: 'Del sur a Adeje', como: '21 kilómetros. Menos de media hora.' },
+      ]} />
+      <P>A eso súmale la autopista un viernes por la tarde. Un autobús desde el hotel sale mejor que treinta coches de alquiler, y nadie conduce a la vuelta.</P>
+      <H2 id="fuera">DJ de la isla o de fuera</H2>
+      <P>Uno de aquí conoce los hoteles, sabe por dónde se descarga y tiene a quién llamar si se rompe un cable. Con uno de fuera ganáis si es amigo vuestro o si ya os conoce la música.</P>
+      <P>Si viene en avión, que lleve encima el ordenador y los auriculares, nunca en la bodega. Los altavoces, alquilados y probados la víspera.</P>
+      <H2 id="fechas">Las fechas</H2>
+      <P>En el sur, julio, agosto y septiembre rondan los 28 grados de día y los 21 de noche, casi sin lluvia. En el norte se quedan en 25 de día y 16 de noche.</P>
+      <P>Aquí no hay temporada mala, y eso tiene truco: los hoteles están llenos también en enero. En Carnaval, olvidaos de Santa Cruz salvo que queráis disfrazar a los invitados.</P>
+    </GuiaRevista>
   );
 }

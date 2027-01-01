@@ -1,70 +1,81 @@
-import { Helmet } from 'react-helmet-async';
-import { FotoGrande } from '@/components/blog-guia/GuiaRevista';
-import { CuerpoRevista, PortadaRevista } from '@/components/blog-guia/RevistaSencilla';
+import { Headphones, Heart } from 'lucide-react';
+import GuiaRevista, { A, FotoGrande, H2, Invitacion, Lista, P, S } from '@/components/blog-guia/GuiaRevista';
+import CortaElJamon from '@/components/blog-guia/CortaElJamon';
+import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { foto } from '@/components/blog-guia/fotos';
 import { fotoCiudad } from '@/data/fotosCiudad';
-import FooterPublic from '@/components/FooterPublic';
-import BlogRelatedPosts from '@/components/BlogRelatedPosts';
-import BlogShare from '@/components/BlogShare';
-import BlogAuthor from '@/components/BlogAuthor';
-import BlogAnswerBox from '@/components/BlogAnswerBox';
-import PreciosBodaCiudad from '@/components/PreciosBodaCiudad';
 import { respuestaPrecioBoda } from '@/data/preciosBodaCiudad';
-const slug = 'dj-bodas-huelva'; const ciudad = 'Huelva';
-const ZONAS = [{ zona: 'Huelva capital', fincas: 'Fincas y haciendas en el entorno urbano', nota: 'Accesible, buena oferta' },{ zona: 'Punta Umbría / Mazagón', fincas: 'Fincas entre pinos y playa', nota: 'Bodas veraniegas en la costa' },{ zona: 'Sierra de Aracena', fincas: 'Cortijos de sierra con ibérico y naturaleza', nota: 'Muy auténtico y rural' },{ zona: 'Condado / El Rocío', fincas: 'Haciendas de campiña, ambiente andaluz', nota: 'Festivo y tradicional' }];
-const faq = [{ q: `¿Cuánto cuesta un DJ para una boda en ${ciudad}?`, a: respuestaPrecioBoda('huelva') },{ q: `¿Es popular El Rocío como destino de bodas?`, a: `La zona del Condado y las marismas del Parque Nacional de Doñana tienen haciendas con un ambiente muy andaluz y festivo. Son especialmente populares para bodas grandes con fuerte componente familiar y musical.` },{ q: `¿Los DJs de Huelva están acostumbrados a sesiones largas?`, a: `Sí. Las bodas onubenses son conocidas por sus largas celebraciones (hasta las 6-7 de la mañana). Los DJs locales están preparados para sesiones de 8-10 horas, algo inusual en otras regiones.` }];
-const faqPageSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
-const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: `DJs para bodas en Huelva`, description: `Encuentra y contrata DJs verificados para bodas y eventos en Huelva. Contrato digital opcional.`, serviceType: 'DJ para bodas y eventos', areaServed: { '@type': 'City', name: 'Huelva' }, provider: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' }, url: `https://xpeak.es/blog/dj-bodas-huelva` };
+const CLIMA = 'https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=4642E&k=and';
+
+const path = '/blog/dj-bodas-huelva';
+const C = '#7C2D12';
+
 export default function BlogDJBodaHuelva() {
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: "DJ para bodas en Huelva: precio 2027",
-    description: respuestaPrecioBoda('huelva'),
-    author: { '@type': 'Person', name: 'Daniel', jobTitle: 'Fundador de XPEAK', url: 'https://xpeak.es/autor/daniel' },
-    publisher: { '@type': 'Organization', name: 'XPEAK', url: 'https://xpeak.es' },
-    datePublished: '2026-06-07',
-    dateModified: '2026-12-27',
-    url: "https://xpeak.es/blog/dj-bodas-huelva",
-    mainEntityOfPage: { '@type': 'WebPage', '@id': "https://xpeak.es/blog/dj-bodas-huelva" },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://xpeak.es' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://xpeak.es/blog' },
-      { '@type': 'ListItem', position: 3, name: "DJ para bodas en Huelva: precio 2027", item: "https://xpeak.es/blog/dj-bodas-huelva" },
-    ],
-  };
-
-        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-  return (<><Helmet><title>DJ para bodas en Huelva: precio 2027 | XPEAK</title><meta name="description" content={`Cuánto cuesta un DJ para una boda en ${ciudad}. Precios 2027, Sierra de Aracena, Costa de la Luz y cómo contratar.`} /><link rel="canonical" href={`https://xpeak.es/blog/${slug}`} /><meta property="og:title" content={`DJ bodas ${ciudad} 2027 | XPEAK`} /><meta property="og:url" content={`https://xpeak.es/blog/${slug}`} /><meta property="og:type" content="article" /><meta property="og:image" content="https://xpeak.es/og-image.jpg" /><meta property="og:site_name" content="XPEAK" /><meta name="twitter:card" content="summary_large_image" /><script type="application/ld+json">{JSON.stringify(serviceSchema)}</script><script type="application/ld+json">{JSON.stringify(articleSchema)}</script><script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script><script type="application/ld+json">{JSON.stringify(faqPageSchema)}</script></Helmet>
-  <div className="min-h-screen" style={{ background: '#ffffff', color: '#111' }}>
-    <PortadaRevista foto={fotoCiudad('huelva')!}>
-        <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#8B6A00' }}>DJ · {ciudad} · XPEAK Blog</p>
-        <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-4">DJ para bodas en {ciudad}: precio y cómo contratar en 2027</h1>
-        <p className="text-base leading-relaxed" style={{ color: '#3d3d4e' }}>{ciudad} ofrece bodas entre pinos en la costa, haciendas en el Condado y cortijos de sierra en Aracena. Guía 2027.</p>
-        <time className="text-xs mt-3 block" style={{ color: '#666' }}>27 diciembre 2026</time>
-    </PortadaRevista>
-    <CuerpoRevista>
-        <BlogAnswerBox question={`¿Cuánto cuesta un DJ para una boda en ${ciudad}?`} answer={respuestaPrecioBoda('huelva')} />
-      <div className="space-y-10">
-        <section><h2 className="text-lg font-black mb-4">Precios DJ boda en {ciudad} (2027)</h2><PreciosBodaCiudad ciudad="huelva" /></section>
-        <FotoGrande foto={foto('local-1', 'Salón de bodas montado')} />
-        <section><h2 className="text-lg font-black mb-4">Zonas de boda en {ciudad}</h2><div className="space-y-3">{ZONAS.map((z,i)=>(<div key={z.zona} className="p-4 rounded-xl" style={{background:i%2===0?'rgba(0,0,0,0.025)':'rgba(0,0,0,0.015)',border:'1px solid rgba(0,0,0,0.04)'}}><div className="flex items-start justify-between mb-1"><p className="text-xs font-bold">{z.zona}</p><span className="text-[0.75rem] font-bold px-2 py-0.5 rounded ml-3 shrink-0" style={{background:'rgba(212,175,55,0.1)',color: '#8B6A00'}}>{z.nota}</span></div><p className="text-xs" style={{color:'#3d3d4e'}}>{z.fincas}</p></div>))}</div></section>
-        <section><h2 className="text-lg font-black mb-4">Preguntas frecuentes</h2><div className="space-y-4">{faq.map(f=>(<div key={f.q} className="p-5 rounded-xl" style={{background:'rgba(0,0,0,0.03)',border:'1px solid rgba(0,0,0,0.06)'}}><h3 className="text-sm font-bold mb-2">{f.q}</h3><p className="text-sm leading-relaxed" style={{color:'#222'}}>{f.a}</p></div>))}</div></section>
-        <div className="p-6 rounded-2xl text-center" style={{background:'rgba(212,175,55,0.04)',border:'1px solid rgba(212,175,55,0.12)'}}><p className="text-sm font-black mb-2">¿Buscas DJ para tu boda en {ciudad}?</p><p className="text-xs mb-4" style={{color:'#3d3d4e'}}>XPEAK conecta con DJs verificados en Huelva y Andalucía. Contrato digital opcional.</p><a href="/contratar-dj/huelva" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black" style={{background:'linear-gradient(90deg,#D4AF37,#B8941E)',color:'#000'}}>Ver DJs de bodas en {ciudad} →</a></div>
-      </div>
-
-    </CuerpoRevista>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <BlogAuthor />
-    <BlogShare />
-        <BlogRelatedPosts currentSlug='/blog/dj-bodas-huelva' tag='DJ' />
-    </div>
-        <FooterPublic />
-  </div></>);
+  return (
+    <GuiaRevista
+      path={path} titulo="DJ para bodas en Huelva: precio 2027, playa y sierra" h1="DJ para bodas en Huelva: cuánto cuesta y qué poner mientras cortan jamón"
+      metaDesc="Cuánto cuesta un DJ para una boda en Huelva en 2027, qué música va en el cóctel del jamón y qué cambia entre la costa, el Condado y la sierra."
+      entradilla="En el cóctel manda el cortador. El DJ está para que nadie note que hay cola."
+      publicada="2026-06-07" revisada={{ iso: '2027-01-01', texto: '1 de enero de 2027' }} tag="DJ"
+      migas={[{ nombre: 'Contratar DJ', href: '/contratar-dj' }, { nombre: 'Bodas en Huelva' }]}
+      foto={fotoCiudad('huelva')!} color={C}
+      pieza={<CortaElJamon articulo={path} />}
+      indice={[{ id: 'pieza', label: 'Corta una loncha' }, { id: 'precio', label: 'Cuánto cuesta' }, { id: 'coctel', label: 'El cóctel del jamón' }, { id: 'sitio', label: 'Costa, Condado o sierra' }, { id: 'rumba', label: 'Sevillanas y rumbas' }, { id: 'fechas', label: 'Las fechas' }]}
+      pregunta="¿Os casáis o pinchas?"
+      caminos={[
+        { id: 'pareja', titulo: 'Nos casamos', Icon: Heart, color: C, indice: [{ id: 'pregunta', label: 'Qué preguntarle al DJ' }], contenido: <>
+          <H2 id="pregunta">Qué preguntarle al DJ</H2>
+          <Lista color={C} filas={[
+            { que: 'Dónde pone el altavoz del cóctel', como: 'Lejos del cortador. Alrededor del jamón se junta la gente y se habla mucho.' },
+            { que: 'Si sabe de sevillanas', como: 'No basta con tener una lista. Son cuatro y se bailan seguidas: que no corte en la tercera.' },
+            { que: 'Qué hace con la arena', como: 'En la costa se mete en todo. Mesa tapada hasta el último momento y cables por alto.' },
+            { que: 'Si sube a la sierra', como: 'A Aracena hay hora y media desde la capital. Pregunta por el viaje y por la cama.' },
+          ]} />
+          <Invitacion color={C} titulo="Di el día y el sitio" texto="Los DJs que pueden ir te contestan con su precio." boton="Ver DJs en Huelva" href="/contratar-dj/huelva" />
+        </> },
+        { id: 'dj', titulo: 'Soy DJ', Icon: Headphones, color: '#155E75', indice: [{ id: 'sevillanas', label: 'Aprende a pinchar sevillanas' }], contenido: <>
+          <H2 id="sevillanas">Aprende a pinchar sevillanas</H2>
+          <P>Cuatro seguidas, del mismo grupo y sin mezclar por medio. Deja el silencio entre una y otra: la gente lo usa para cambiar de pareja. Un DJ de fuera lo llena con un efecto y le miran mal.</P>
+          <P>Ten también las rumbas que vienen después. Es el puente más fácil que existe entre una abuela con abanico y una pista llena de treintañeros.</P>
+          <Invitacion color="#155E75" titulo="Que te escriban las parejas de Huelva" texto="Tu tarifa, tus sesiones y si subes a la sierra." boton="Crear mi perfil de DJ" href="/auth?mode=register&role=dj" />
+        </> },
+      ]}
+      faqs={[
+        { q: '¿Cuánto cuesta un DJ para una boda en Huelva?', a: respuestaPrecioBoda('huelva') },
+        { q: '¿Qué música se pone en el cóctel de una boda?', a: 'Algo con ritmo y sin letra encima de la conversación: bossa, soul tranquilo, una guitarra. Bajita. En el cóctel se saluda a gente que no se ve desde hace años.' },
+        { q: '¿Cuándo se pone el cortador de jamón?', a: 'Que empiece a cortar media hora antes de que lleguen los invitados, con varios platos hechos. Durante el cóctel sigue a su ritmo, y la cola es parte de la gracia.' },
+        { q: '¿Se puede celebrar una boda en la playa en Huelva?', a: 'En la arena hace falta permiso, porque es dominio público. Muchas parejas se casan en un local a pie de playa, que ya tiene el suyo.' },
+        { q: '¿Hace mucho calor en verano?', a: 'Julio llega a 32,7 grados de máxima media y no baja de 19 por la noche. Junto al mar corre aire. En el Condado, ceremonia a partir de las ocho.' },
+      ]}
+      sigue={<>Sigue con <A href="/blog/musica-para-bodas-guia">la guía de música para bodas</A> o mira <A href="/blog/dj-bodas-cadiz">cómo se hace en Cádiz</A>.</>}
+    >
+      <H2 id="precio">Cuánto cuesta un DJ de boda en Huelva</H2>
+      <PreciosBodaCiudad ciudad="huelva" grande>
+        <P>Son tarifas de toda Andalucía, porque todavía no hay bastantes DJs de Huelva con el precio publicado. <S>Si queréis sonido aparte para el cóctel, pedidlo desde el principio: es otro altavoz y otra hora de montaje.</S></P>
+      </PreciosBodaCiudad>
+      <H2 id="coctel">El cóctel del jamón</H2>
+      <P>Una loncha fina no se hace con prisa. Si habéis probado arriba, ya sabéis por qué un cortador solo no da de comer a doscientos a la vez. La música puede ayudar a que no importe.</P>
+      <Lista color={C} filas={[
+        { que: 'Sin pista', como: 'Nadie baila con un plato en la mano. Temas tranquilos y sin subidones.' },
+        { que: 'Dos sitios de comida', como: 'El jamón en una punta y las gambas en la otra. La gente se reparte sola.' },
+        { que: 'Un músico cerca', como: 'Una guitarra a diez metros del cortador convierte la cola en un plan.' },
+        { que: 'Un aviso a tiempo', como: 'Diez minutos antes de la cena, el DJ baja la música y da paso. Nadie deja un plato de jamón a medias por un grito.' },
+      ]} />
+      <FotoGrande foto={foto('djhue-2', 'La playa de Matalascañas con los restos de la Torre de la Higuera dentro del agua', '50% 55%')} pie="Matalascañas y la Torre de la Higuera, tumbada en la arena. Ella sí que aguanta el viento." />
+      <H2 id="sitio">Costa, Condado o sierra</H2>
+      <Lista color={C} filas={[
+        { que: 'La costa', como: 'Punta Umbría, Isla Cristina, Matalascañas. Humedad y arena: el equipo, sobre tarima y con funda a mano.' },
+        { que: 'El Condado', como: 'Haciendas y bodegas. Patios grandes donde se baila fuera, con la hora de cierre que marque cada pueblo.' },
+        { que: 'La sierra', como: 'Aracena, Jabugo, Almonaster. Noches frescas y poca cobertura. La música, guardada.' },
+        { que: 'El Rocío', como: 'En las semanas de la romería no intentéis nada cerca. Ni carreteras, ni hoteles, ni DJs.' },
+      ]} />
+      <H2 id="rumba">Sevillanas y rumbas</H2>
+      <P>Ponedlas después del primer baile o al abrir la segunda hora, no al final. Las bailan los mayores, y los mayores se van antes que nadie.</P>
+      <P>Cuatro sevillanas, tres rumbas y de ahí a lo que queráis. Si la mitad de los invitados viene de fuera, avisad a dos primas que sepan: sacan a los demás y en diez minutos hay corro.</P>
+      <H2 id="fechas">Las fechas</H2>
+      <P>Mayo y septiembre son los mejores meses: 25 y 29 grados de máxima media, con menos de cuatro días de lluvia, según <A href={CLIMA}>AEMET</A>. Octubre todavía llega a 25, pero con seis días de agua.</P>
+      <P>En julio y agosto casi no llueve, pero la costa está llena. Reservad habitaciones para los invitados antes que el salón.</P>
+    </GuiaRevista>
+  );
 }

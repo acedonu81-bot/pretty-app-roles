@@ -279,6 +279,23 @@ const CREDITOS = {
   'musbod-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/laughing-newlyweds-on-wedding-18364139/', licencia: 'licencia libre' },
   'maqbenid-2': { autor: 'Comakut', url: 'https://commons.wikimedia.org/wiki/File:Benidorm_paseo_mar%C3%ADtimo.jpg', licencia: 'CC BY 2.5' },
   'maqbarna-2': { autor: 'Massimo Catarinella', url: 'https://commons.wikimedia.org/wiki/File:CasaBatllo.jpg', licencia: 'CC BY 3.0' },
+  'humcena-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/man-in-black-blazer-holding-a-microphone-on-a-stage-17615758/', licencia: 'licencia libre' },
+  'humcena-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/group-of-people-sitting-on-dining-table-3938891/', licencia: 'licencia libre' },
+  'fotcli-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/photographer-captures-wedding-moment-on-camera-33072063/', licencia: 'licencia libre' },
+  'fotcli-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/close-up-of-a-viewfinder-of-a-camera-photographing-bride-and-groom-17057198/', licencia: 'licencia libre' },
+  'estbod-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/bridal-preparation-with-mirror-reflection-35538645/', licencia: 'licencia libre' },
+  'estbod-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/bride-getting-ready-with-assistance-in-dressing-room-34351971/', licencia: 'licencia libre' },
+  'djten-2': { autor: 'Pablosievert', url: 'https://commons.wikimedia.org/wiki/File:Masca_al_atardecer,_Teno.jpg', licencia: 'CC BY-SA 4.0' },
+  'djsnt-2': { autor: 'MottaW', url: 'https://commons.wikimedia.org/wiki/File:M-lancha-los-reginas-santander-2023-a.jpg', licencia: 'CC BY 4.0' },
+  'djhue-2': { autor: 'Redrain', url: 'https://commons.wikimedia.org/wiki/File:Torre_de_la_Higuera_(Matalascañas,_Almonte).jpg', licencia: 'CC BY-SA 4.0' },
+  'djcac-2': { autor: 'Fernando Losada Rodríguez', url: 'https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_(nidos).101_-_Trujillo.jpg', licencia: 'CC BY-SA 4.0' },
+  'djalb-2': { autor: 'Jgilram', url: 'https://commons.wikimedia.org/wiki/File:Interior_del_Pasaje_de_Lodares.JPG', licencia: 'CC BY-SA 3.0 ES' },
+  'contdj-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/dj-playing-dj-controller-1564668/', licencia: 'licencia libre' },
+  'contdj-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/person-holding-a-black-headphone-beside-a-dj-mixer-13121371/', licencia: 'licencia libre' },
+  'lowco-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/rustic-outdoor-wedding-reception-table-decor-30539610/', licencia: 'licencia libre' },
+  'lowco-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/elegant-outdoor-garden-party-table-setting-32179372/', licencia: 'licencia libre' },
+  'bailev-1': { autor: 'Pexels', url: 'https://www.pexels.com/photo/a-group-of-young-girls-in-costumes-dancing-on-a-stage-16126271/', licencia: 'licencia libre' },
+  'bailev-2': { autor: 'Pexels', url: 'https://www.pexels.com/photo/view-of-dancers-performing-on-stage-16039776/', licencia: 'licencia libre' },
 } satisfies Record<string, Credito>;
 
 export type IdFoto = keyof typeof CREDITOS;
