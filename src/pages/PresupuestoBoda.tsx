@@ -9,6 +9,10 @@ import {
 } from 'lucide-react';
 import FooterPublic from '@/components/FooterPublic';
 import ParticularRequestModal from '@/components/ParticularRequestModalLazy';
+import { BODA_TOTAL } from '@/data/preciosDjFuentes';
+import { PARTE_CATERING, PRECIOS_BODA as P } from '@/data/presupuestoBoda';
+import { MEDIAS, MEDIA_ESPANA } from '@/data/preciosFotografo';
+import { euros, TARIFAS, TARIFAS_MADRID } from '@/data/tarifasDj';
 
 /* ─── Types ───────────────────────────────────────────────────────────────── */
 
@@ -30,87 +34,87 @@ interface ServiceDef {
 interface CartItem { id: string; quantity: number; hours: number; persons: number; }
 
 
-/* ─── City multipliers ────────────────────────────────────────────────────── */
+/* ─── Ciudades (para el formulario; los precios son de toda España) ────────────────────────────────────────────────────── */
 
 const CITIES = [
-  { value: 'nacional', label: 'España (media)', mult: 1.0 },
-  { value: 'madrid', label: 'Madrid', mult: 1.28 },
-  { value: 'barcelona', label: 'Barcelona', mult: 1.25 },
-  { value: 'ibiza', label: 'Ibiza / Baleares', mult: 1.35 },
-  { value: 'pais-vasco', label: 'País Vasco', mult: 1.18 },
-  { value: 'sevilla', label: 'Sevilla / Andalucía', mult: 0.92 },
-  { value: 'valencia', label: 'Valencia / Levante', mult: 0.95 },
-  { value: 'galicia', label: 'Galicia', mult: 0.88 },
-  { value: 'canarias', label: 'Canarias', mult: 0.90 },
-  { value: 'castilla', label: 'Castilla / Interior', mult: 0.85 },
+  { value: 'nacional', label: 'España (media)' },
+  { value: 'madrid', label: 'Madrid' },
+  { value: 'barcelona', label: 'Barcelona' },
+  { value: 'ibiza', label: 'Ibiza / Baleares' },
+  { value: 'pais-vasco', label: 'País Vasco' },
+  { value: 'sevilla', label: 'Sevilla / Andalucía' },
+  { value: 'valencia', label: 'Valencia / Levante' },
+  { value: 'galicia', label: 'Galicia' },
+  { value: 'canarias', label: 'Canarias' },
+  { value: 'castilla', label: 'Castilla / Interior' },
 ];
 
 /* ─── Catalogue ───────────────────────────────────────────────────────────── */
 
 const SERVICES: ServiceDef[] = [
   {
-    id: 'catering', title: 'Catering', subtitle: '40-45% del presupuesto total',
-    note: 'Banquete, cóctel y barra libre incluidos',
+    id: 'catering', title: 'Catering', subtitle: 'Lo que más pesa en la cuenta',
+    note: 'Cóctel, menú y vino; lo más alto, con barra libre',
     href: '/contratar-catering', dirHref: '/directorio/catering',
-    priceType: 'per-person', priceMin: 0, priceMax: 0, perPersonMin: 55, perPersonMax: 150,
+    priceType: 'per-person', priceMin: 0, priceMax: 0, perPersonMin: P.catering[0], perPersonMax: P.catering[1],
     hasQuantity: false, hasHours: false, hasPersons: true, personsLabel: 'Invitados',
     bookWhen: '9-12 meses antes', essential: true, tipPct: 5,
   },
   {
-    id: 'fotografo', title: 'Fotógrafo de boda', subtitle: '10-12% del presupuesto',
+    id: 'fotografo', title: 'Fotógrafo de boda', subtitle: 'Diez horas, entrega digital',
     note: 'Reportaje completo, entrega 4-6 semanas',
     href: '/contratar-fotografo', dirHref: '/directorio/fotografo',
-    priceType: 'fixed', priceMin: 900, priceMax: 2800,
+    priceType: 'fixed', priceMin: P.fotografo[0], priceMax: P.fotografo[1],
     hasQuantity: false, hasHours: false, hasPersons: false,
     bookWhen: '12 meses antes', essential: true, tipPct: 10,
   },
   {
-    id: 'dj', title: 'DJ de boda', subtitle: '5-10% del presupuesto',
-    note: 'Ceremonia, cóctel, cena y pista de baile',
+    id: 'dj', title: 'DJ de boda', subtitle: 'Solo el DJ, seis horas',
+    note: 'Sin equipo de sonido ni desplazamiento',
     href: '/contratar-dj', dirHref: '/directorio/dj',
-    priceType: 'fixed', priceMin: 450, priceMax: 1400,
+    priceType: 'fixed', priceMin: P.dj[0], priceMax: P.dj[1],
     hasQuantity: false, hasHours: false, hasPersons: false,
     bookWhen: '9 meses antes', essential: true, tipPct: 10,
   },
   {
-    id: 'camareros', title: 'Camareros', subtitle: '5-8% del presupuesto',
+    id: 'camareros', title: 'Camareros', subtitle: 'Por horas',
     note: '1 camarero por cada 10-12 invitados',
     href: '/contratar-camareros', dirHref: '/directorio/camareros',
-    priceType: 'per-unit-hour', priceMin: 0, priceMax: 0, unitPriceMin: 12, unitPriceMax: 22,
+    priceType: 'per-unit-hour', priceMin: 0, priceMax: 0, unitPriceMin: P.camareros[0], unitPriceMax: P.camareros[1],
     hasQuantity: true, quantityLabel: 'Camareros', quantityMin: 1,
     hasHours: true, hoursDefault: 8, hasPersons: false,
     bookWhen: '6 meses antes', essential: true, tipPct: 8,
     guestFormula: (g) => Math.max(2, Math.ceil(g / 12)),
   },
   {
-    id: 'videografo', title: 'Videógrafo', subtitle: '5-8% del presupuesto',
+    id: 'videografo', title: 'Videógrafo', subtitle: 'De la ceremonia al día completo',
     note: 'Tráiler + vídeo completo con montaje',
     href: '/blog/videografo-bodas-precio', dirHref: '/directorio/fotografo',
-    priceType: 'fixed', priceMin: 600, priceMax: 2200,
+    priceType: 'fixed', priceMin: P.videografo[0], priceMax: P.videografo[1],
     hasQuantity: false, hasHours: false, hasPersons: false,
     bookWhen: '9-12 meses antes', tipPct: 10,
   },
   {
     id: 'musica', title: 'Música en vivo', subtitle: 'Ceremonia o cóctel',
-    note: 'Cuarteto de cuerda, jazz, solista o grupo',
+    note: 'De un solista a un trío',
     href: '/blog/musica-en-vivo-para-bodas', dirHref: '/directorio/grupo-musical',
-    priceType: 'fixed', priceMin: 350, priceMax: 1400,
+    priceType: 'fixed', priceMin: P.musica[0], priceMax: P.musica[1],
     hasQuantity: false, hasHours: false, hasPersons: false,
     bookWhen: '6 meses antes', tipPct: 8,
   },
   {
     id: 'mc', title: 'Maestro de ceremonias', subtitle: 'Conduce todo el evento',
-    note: 'Dinamiza discursos, cena y pista',
+    note: 'Solo la ceremonia',
     href: '/blog/maestro-de-ceremonias-boda-precio-guia', dirHref: '/directorio/animador',
-    priceType: 'fixed', priceMin: 500, priceMax: 1500,
+    priceType: 'fixed', priceMin: P.mc[0], priceMax: P.mc[1],
     hasQuantity: false, hasHours: false, hasPersons: false,
     bookWhen: '6 meses antes', tipPct: 8,
   },
   {
-    id: 'maquillaje', title: 'Maquillaje nupcial', subtitle: '3-5% del presupuesto',
+    id: 'maquillaje', title: 'Maquillaje nupcial', subtitle: 'En el salón',
     note: 'Prueba previa + día del evento',
     href: '/contratar-maquillaje', dirHref: '/directorio/maquillaje',
-    priceType: 'per-person', priceMin: 0, priceMax: 0, perPersonMin: 150, perPersonMax: 400,
+    priceType: 'per-person', priceMin: 0, priceMax: 0, perPersonMin: P.maquillaje[0], perPersonMax: P.maquillaje[1],
     hasQuantity: false, hasHours: false, hasPersons: true, personsLabel: 'Personas',
     bookWhen: '3-4 meses antes', tipPct: 10,
   },
@@ -118,7 +122,7 @@ const SERVICES: ServiceDef[] = [
     id: 'barman', title: 'Barman / Bartender', subtitle: 'Barra libre y cócteles',
     note: '1 barman por cada 40-50 invitados',
     href: '/contratar-camareros', dirHref: '/directorio/camareros',
-    priceType: 'per-unit-hour', priceMin: 0, priceMax: 0, unitPriceMin: 15, unitPriceMax: 25,
+    priceType: 'per-unit-hour', priceMin: 0, priceMax: 0, unitPriceMin: P.barman[0], unitPriceMax: P.barman[1],
     hasQuantity: true, quantityLabel: 'Barmans', quantityMin: 1,
     hasHours: true, hoursDefault: 6, hasPersons: false,
     bookWhen: '4-6 meses antes', tipPct: 10,
@@ -126,9 +130,9 @@ const SERVICES: ServiceDef[] = [
   },
   {
     id: 'discomovil', title: 'Disco móvil', subtitle: 'Para fincas sin instalación',
-    note: 'DJ + sonido + iluminación + efectos',
+    note: 'El DJ con su equipo, seis horas',
     href: '/contratar-disco-movil', dirHref: '/directorio/dj',
-    priceType: 'fixed', priceMin: 500, priceMax: 1600,
+    priceType: 'fixed', priceMin: P.discomovil[0], priceMax: P.discomovil[1],
     hasQuantity: false, hasHours: false, hasPersons: false,
     bookWhen: '6 meses antes', tipPct: 8,
   },
@@ -136,7 +140,7 @@ const SERVICES: ServiceDef[] = [
     id: 'coordinadora', title: 'Coordinadora del día', subtitle: 'Para bodas de 80+ invitados',
     note: 'Gestiona todos los proveedores el día D',
     href: '/contratar-staff', dirHref: '/directorio/staff',
-    priceType: 'fixed', priceMin: 350, priceMax: 900,
+    priceType: 'fixed', priceMin: P.coordinadora[0], priceMax: P.coordinadora[1],
     hasQuantity: false, hasHours: false, hasPersons: false,
     bookWhen: '3 meses antes', tipPct: 5,
   },
@@ -144,28 +148,28 @@ const SERVICES: ServiceDef[] = [
     id: 'saxo', title: 'Saxofonista', subtitle: 'Para ceremonia o cóctel',
     note: 'Acompaña la entrada o ameniza el aperitivo',
     href: '/blog/saxofonista-bodas-precio', dirHref: '/directorio/grupo-musical',
-    priceType: 'fixed', priceMin: 300, priceMax: 800,
+    priceType: 'fixed', priceMin: P.saxo[0], priceMax: P.saxo[1],
     hasQuantity: false, hasHours: false, hasPersons: false,
     bookWhen: '4-6 meses antes', tipPct: 8,
   },
   {
     id: 'peluqueria', title: 'Peluquería nupcial', subtitle: 'Recogido o peinado de novia',
-    note: 'Incluye prueba previa',
+    note: 'Solo el día, sin prueba',
     href: '/contratar-maquillaje', dirHref: '/directorio/maquillaje',
-    priceType: 'per-person', priceMin: 0, priceMax: 0, perPersonMin: 100, perPersonMax: 280,
+    priceType: 'per-person', priceMin: 0, priceMax: 0, perPersonMin: P.peluqueria[0], perPersonMax: P.peluqueria[1],
     hasQuantity: false, hasHours: false, hasPersons: true, personsLabel: 'Personas',
     bookWhen: '3-4 meses antes', tipPct: 10,
   },
   {
     id: 'photobooth', title: 'Photo Booth', subtitle: 'Diversión garantizada',
-    note: 'Cabina de fotos con atrezzo y álbum digital',
+    note: 'Fotomatón clásico, tres horas',
     href: '/directorio/fotografo', dirHref: '/directorio/fotografo',
-    priceType: 'fixed', priceMin: 300, priceMax: 700,
+    priceType: 'fixed', priceMin: P.photobooth[0], priceMax: P.photobooth[1],
     hasQuantity: false, hasHours: false, hasPersons: false,
     bookWhen: '3-4 meses antes',
   },
   {
-    id: 'flores', title: 'Florista y decoración', subtitle: '8-12% del presupuesto',
+    id: 'flores', title: 'Florista y decoración', subtitle: 'Ramo, mesas y ceremonia',
     note: 'Centros de mesa, ramo nupcial y arco',
     href: '/bodas',
     priceType: 'fixed', priceMin: 800, priceMax: 3500,
@@ -213,15 +217,15 @@ const SERVICE_ICONS: Record<string, React.ReactNode> = {
 
 /* ─── Helpers ─────────────────────────────────────────────────────────────── */
 
-function calcItemPrice(s: ServiceDef, item: CartItem, mult: number): [number, number] {
+function calcItemPrice(s: ServiceDef, item: CartItem): [number, number] {
   let min = 0; let max = 0;
   if (s.priceType === 'per-unit-hour') { min = s.unitPriceMin! * item.quantity * item.hours; max = s.unitPriceMax! * item.quantity * item.hours; }
   else if (s.priceType === 'per-person') { min = s.perPersonMin! * item.persons; max = s.perPersonMax! * item.persons; }
   else { min = s.priceMin; max = s.priceMax; }
-  return [Math.round(min * mult), Math.round(max * mult)];
+  return [Math.round(min), Math.round(max)];
 }
 
-function fmt(n: number) { return n.toLocaleString('es-ES') + ' €'; }
+function fmt(n: number) { return `${euros(n)} €`; }
 
 function monthsUntil(ds: string) {
   if (!ds) return 99;
@@ -320,7 +324,6 @@ export default function PresupuestoBoda() {
     } catch {}
   }, []);
 
-  const cityMult = useMemo(() => CITIES.find(c => c.value === cityKey)?.mult ?? 1, [cityKey]);
   const monthsLeft = useMemo(() => monthsUntil(weddingDate), [weddingDate]);
   const daysLeft = useMemo(() => daysUntil(weddingDate), [weddingDate]);
   const highSeason = useMemo(() => isHighSeason(weddingDate), [weddingDate]);
@@ -329,7 +332,7 @@ export default function PresupuestoBoda() {
 
   const cartWithDef = cart.map(item => {
     const s = SERVICES.find(x => x.id === item.id)!;
-    const [pMin, pMax] = calcItemPrice(s, item, cityMult);
+    const [pMin, pMax] = calcItemPrice(s, item);
     return { ...item, s, pMin, pMax };
   });
 
@@ -397,9 +400,9 @@ export default function PresupuestoBoda() {
   const FAQS = [
     { q: '¿Con cuánta antelación hay que contratar el fotógrafo?', a: 'El fotógrafo es el proveedor que más rápido se reserva. Los buenos fotógrafos de boda en España se agotan entre 9 y 12 meses antes, especialmente para temporada alta (mayo-octubre).' },
     { q: '¿Cuántos camareros necesito para 100 personas?', a: 'Para un banquete sentado con servicio completo necesitas 1 camarero por cada 10-12 invitados: unos 8-10 para 100 personas. La calculadora lo ajusta automáticamente.' },
-    { q: '¿Cuánto cuesta una boda media en España 2027?', a: 'Entre 20.000€ y 30.000€ para 100-130 invitados. El catering representa el 40-45% del total. En Madrid y Barcelona el coste es un 20-30% superior.' },
-    { q: '¿Necesito un wedding planner?', a: 'Lo que recomiendan los expertos es contratar al menos una coordinadora del día (desde 350€). El wedding planner completo (1.500-6.000€) es ideal si no tienes tiempo.' },
-    { q: '¿Los precios cambian según la ciudad?', a: 'Sí. Madrid y Barcelona son un 20-30% más caros que la media nacional. Ibiza hasta un 35% más. El interior de Castilla, Galicia y Canarias son un 10-15% más económicos. Usa el selector de ciudad en la calculadora.' },
+    { q: '¿Cuánto cuesta una boda media en España 2027?', a: `De media, ${BODA_TOTAL.media} con ${BODA_TOTAL.invitados} invitados, según una encuesta de Raisin de 2026 a 1.500 personas. De ahí, ${BODA_TOTAL.catering} son del catering.` },
+    { q: '¿Necesito un wedding planner?', a: 'Depende del tiempo que tengas. Según la Asociación Profesional de Bodas de España, coordinar solo el día cuesta de 600 a 1.000 € y organizarla entera, de 2.500 a 6.000 €.' },
+    { q: '¿Los precios cambian según la ciudad?', a: `Un poco. Un fotógrafo de boda cuesta ${MEDIAS.Madrid} de media en Madrid y ${MEDIAS.Barcelona} en Barcelona, y unos ${MEDIA_ESPANA} en toda España, según boda.es. Un DJ cobra ${TARIFAS_MADRID.p25}-${TARIFAS_MADRID.p75} € la hora en Madrid y ${TARIFAS.p25}-${TARIFAS.p75} € en el conjunto de España, según las tarifas de XPEAK. La calculadora usa precios de toda España.` },
     { q: '¿Cómo pido presupuesto en XPEAK?', a: 'Eliges el servicio, pones la fecha y la ciudad, y avisamos a los profesionales de tu zona. Es gratis y sin registro. Te contestan los que están libres.' },
   ];
 
@@ -409,7 +412,7 @@ export default function PresupuestoBoda() {
     <>
       <Helmet>
         <title>Planificador de Boda 2027: Calculadora de Presupuesto y Checklist | XPEAK</title>
-        <meta name="description" content="Calcula el presupuesto de tu boda por ciudad, añade servicios, ve el coste por invitado, propinas y checklist interactivo. Sin registro." />
+        <meta name="description" content="Calcula el presupuesto de tu boda, añade servicios, ve el coste por invitado, propinas y checklist interactivo. Sin registro." />
         <link rel="canonical" href="https://xpeak.es/presupuesto-boda" />
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
@@ -432,7 +435,7 @@ export default function PresupuestoBoda() {
             Planifica tu boda y calcula el presupuesto
           </h1>
           <p className="text-sm max-w-2xl leading-relaxed" style={{ color: '#374151' }}>
-            Calculadora por ciudad · coste por invitado · propinas · checklist interactivo · todo se guarda automáticamente.
+            Calculadora de precios · coste por invitado · propinas · checklist interactivo · todo se guarda automáticamente.
           </p>
         </section>
 
@@ -501,7 +504,7 @@ export default function PresupuestoBoda() {
               <p className="text-xs font-bold uppercase tracking-wider flex items-center gap-1" style={{ color: '#8B6A00' }}><MapPin size={11} /> Ciudad</p>
               <select value={cityKey} onChange={e => setCityKey(e.target.value)} className="px-3 py-2 rounded-lg text-sm font-bold"
                 style={{ background: '#FBF3DD', border: '1px solid rgba(122,98,22,0.16)', color: '#8B6A00', outline: 'none', colorScheme: 'dark', minWidth: 180 }}>
-                {CITIES.map(c => <option key={c.value} value={c.value}>{c.label}{c.mult !== 1 ? ` (${c.mult > 1 ? '+' : ''}${Math.round((c.mult - 1) * 100)}%)` : ''}</option>)}
+                {CITIES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
               </select>
             </div>
             <div className="flex flex-col gap-2">
@@ -560,7 +563,7 @@ export default function PresupuestoBoda() {
                           <p className="text-xs" style={{ color: '#374151' }}>{s.note}</p>
                           <div className="flex items-center justify-between mt-0.5">
                             <p className="text-xs" style={{ color: '#6b7280' }}><Clock size={9} className="inline mr-1" style={{ color: '#8B6A00', opacity: 0.5 }} />{s.bookWhen}</p>
-                            {s.priceType === 'fixed' && <p className="text-xs font-bold" style={{ color: '#8B6A00' }}>desde {fmt(Math.round(s.priceMin * cityMult))}</p>}
+                            {s.priceType === 'fixed' && <p className="text-xs font-bold" style={{ color: '#8B6A00' }}>desde {fmt(s.priceMin)}</p>}
                           </div>
                         </div>
                       </div>
@@ -626,15 +629,6 @@ export default function PresupuestoBoda() {
                 <button onClick={() => setCart([])} className="ml-auto flex items-center gap-1 text-xs" style={{ color: '#9ca3af' }}><RotateCcw size={10} /> Vaciar</button>
               </div>
 
-              {cityKey !== 'nacional' && (
-                <div className="rounded-lg px-3 py-2 flex items-center gap-2" style={{ background: cityMult > 1 ? 'rgba(230,126,34,0.08)' : 'rgba(39,174,96,0.08)', border: `1px solid ${cityMult > 1 ? 'rgba(230,126,34,0.2)' : 'rgba(39,174,96,0.2)'}` }}>
-                  <MapPin size={11} style={{ color: cityMult > 1 ? '#e67e22' : '#059669', flexShrink: 0 }} />
-                  <p className="text-xs" style={{ color: cityMult > 1 ? '#e67e22' : '#059669' }}>
-                    {CITIES.find(c => c.value === cityKey)?.label} {cityMult > 1 ? `+${Math.round((cityMult - 1) * 100)}%` : `-${Math.round((1 - cityMult) * 100)}%`}
-                  </p>
-                </div>
-              )}
-
               {cart.length === 0 ? (
                 <div className="rounded-2xl p-8 text-center" style={{ background: '#FFFDF7', border: '1px dashed rgba(122,98,22,0.16)' }}>
                   <ShoppingCart size={24} style={{ color: '#6b7280', marginBottom: 8 }} />
@@ -664,7 +658,7 @@ export default function PresupuestoBoda() {
                             {s.hasPersons && id !== 'catering' && <Counter label={s.personsLabel!} value={persons} min={1} onInc={() => updateCart(id, 'persons', 1)} onDec={() => updateCart(id, 'persons', -1)} />}
                           </div>
                         )}
-                        {id === 'catering' && <p className="text-xs mb-2" style={{ color: '#6b7280' }}>{guests} invitados · {fmt(Math.round(s.perPersonMin! * cityMult))}-{fmt(Math.round(s.perPersonMax! * cityMult))}/p</p>}
+                        {id === 'catering' && <p className="text-xs mb-2" style={{ color: '#6b7280' }}>{guests} invitados · {fmt(s.perPersonMin!)}-{fmt(s.perPersonMax!)}/p</p>}
                         <div className="flex items-center justify-between">
                           <div className="flex-1 h-1 rounded-full mr-3 overflow-hidden" style={{ background: '#FBF3DD' }}>
                             <div className="h-full rounded-full" style={{ width: `${Math.round((pMax / Math.max(totalMax, 1)) * 100)}%`, background: 'rgba(212,175,55,0.5)' }} />
@@ -695,7 +689,7 @@ export default function PresupuestoBoda() {
                         Ahorras <span className="font-black" style={{ color: '#059669' }}>~{fmt(ahorro)}</span> vs agencia con XPEAK
                       </p>
                     </div>
-                    <p className="text-xs mt-1" style={{ color: '#9ca3af' }}>Orientativo · sin IVA</p>
+                    <p className="text-xs mt-1" style={{ color: '#9ca3af' }}>Orientativo · unos precios llevan IVA y otros no</p>
                   </div>
 
                   {/* Ahorro breakdown */}
@@ -837,22 +831,12 @@ export default function PresupuestoBoda() {
           </div>
         </section>
 
-        {/* Budget breakdown */}
+        {/* Boda media */}
         <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-12">
-          <h2 className="text-xl sm:text-2xl font-black mb-5" style={{ lineHeight: 1.15, paddingBottom: '0.1em', overflow: 'visible' }}>Distribución típica del presupuesto de boda</h2>
-          <div className="rounded-xl p-5" style={{ background: 'rgba(212,175,55,0.04)', border: '1px solid rgba(212,175,55,0.12)' }}>
-            {([['Catering (banquete + bebidas)', '40-45%', 0.42], ['Venue / Finca', '15-20%', 0.17], ['Fotografía y vídeo', '10-15%', 0.12], ['Flores y decoración', '8-12%', 0.10], ['DJ o música en vivo', '5-10%', 0.07], ['Personal de sala', '5-8%', 0.06], ['Maquillaje y peluquería', '3-5%', 0.04], ['MC y coordinación', '3-5%', 0.03]] as [string, string, number][]).map(([label, pct, ratio]) => (
-              <div key={label} className="py-2 border-b" style={{ borderColor: 'rgba(122,98,22,0.16)' }}>
-                <div className="flex justify-between text-xs mb-1" style={{ color: '#4b5563' }}>
-                  <span>{label}</span>
-                  <span className="font-bold" style={{ color: '#8B6A00' }}>{pct}</span>
-                </div>
-                <div className="w-full h-1 rounded-full overflow-hidden" style={{ background: '#FFFDF7' }}>
-                  <div className="h-full rounded-full" style={{ width: `${Math.round(ratio * 220)}%`, background: 'rgba(212,175,55,0.35)' }} />
-                </div>
-              </div>
-            ))}
-          </div>
+          <h2 className="text-xl sm:text-2xl font-black mb-3" style={{ lineHeight: 1.15, paddingBottom: '0.1em', overflow: 'visible' }}>Cuánto cuesta una boda de media</h2>
+          <p className="text-sm leading-relaxed" style={{ color: '#374151' }}>
+            Con {BODA_TOTAL.invitados} invitados, {BODA_TOTAL.media}. El catering se lleva {BODA_TOTAL.catering}, un {PARTE_CATERING} % del total. Lo dice una <a href={BODA_TOTAL.url} target="_blank" rel="noopener noreferrer" className="underline">encuesta de Raisin a 1.500 personas</a>, de 2026.
+          </p>
         </section>
 
         {/* FAQ */}

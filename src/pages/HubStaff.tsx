@@ -1,6 +1,13 @@
 import { Helmet } from 'react-helmet-async';
 import FooterPublic from '@/components/FooterPublic';
 import BlogRelatedPosts from '@/components/BlogRelatedPosts';
+import { CONVENIO } from '@/data/convenioDiscoteca';
+import { eur, MUSICALES } from '@/data/preciosAnimadores';
+import { BARRA_COCTELERO } from '@/data/preciosBodaSueltos';
+import { STAFF } from '@/data/preciosDjFuentes';
+import { rangoPersonal } from '@/data/preciosOficios';
+
+const BARRA = `${BARRA_COCTELERO[0]}-${BARRA_COCTELERO[1]} €`;
 
 const ARTICLES = [
   { href: '/blog/cuanto-cobra-un-camarero-de-eventos', tag: 'Camareros', title: 'Cuánto cobra un camarero de eventos 2027', desc: 'Precios reales para bodas, eventos de empresa y fiestas privadas.' },
@@ -15,7 +22,7 @@ const ARTICLES = [
 ];
 
 const FAQ = [
-  { q: '¿Cuánto cuesta contratar personal de sala para un evento?', a: 'Los camareros para eventos en España cobran entre 12€ y 22€/hora. Para una boda de 100 personas necesitas entre 6 y 8 camareros, lo que supone un coste estimado de 600-1.200€ para un turno de 6-8 horas. Las hostesses cuestan entre 15-22€/h y los bármanes entre 15-25€/h.' },
+  { q: '¿Cuánto cuesta contratar personal de sala para un evento?', a: `Un camarero, una azafata o una hostess cobra ${STAFF.rango} la hora, según las ${STAFF.n} personas de sala que publican su tarifa en XPEAK. Para una boda de 100 invitados, seis camareros durante seis horas salen por ${rangoPersonal(36)}. Un coctelero pide más: ${BARRA} la hora.` },
   { q: '¿Cuántos camareros necesito para mi evento?', a: 'La regla estándar: 1 camarero por cada 15 invitados en un servicio de mesa. En cócteles de pie, 1 por cada 20-25. En barras libres, 1 bartender por cada 50. Para una boda de 100 invitados con servicio de mesa: 6-7 camareros mínimo.' },
   { q: '¿Qué diferencia hay entre camarero, barman y hostess?', a: 'El camarero de sala gestiona mesas y sirve los platos y bebidas. El barman trabaja exclusivamente en la barra preparando cócteles y combinados. La hostess gestiona acceso, lista de invitados y zonas VIP. Son perfiles complementarios, no intercambiables.' },
   { q: '¿Puedo contratar personal de sala para una sola noche?', a: 'Sí. XPEAK permite contrataciones puntuales de una sola noche. El Flash Booking notifica al instante a los profesionales disponibles en tu ciudad, ideal para sustituciones de última hora o refuerzos de temporada.' },
@@ -90,12 +97,12 @@ export default function HubStaff() {
               <h2 className="text-lg font-black mb-4">Tarifas por perfil (España 2027)</h2>
               <div className="space-y-2">
                 {[
-                  { perfil: 'Camarero de sala', tarifa: '12-18€/h · 50-90€/noche' },
-                  { perfil: 'Hostess / Azafata', tarifa: '15-22€/h · 40-80€/noche' },
-                  { perfil: 'Barman / Coctelero', tarifa: '15-25€/h · 60-120€/noche' },
-                  { perfil: 'Coordinador de sala', tarifa: '20-35€/h · 80-150€/noche' },
-                  { perfil: 'Animador infantil', tarifa: '150-350€ el evento (3-4h)' },
-                  { perfil: 'Relaciones Públicas (RRPP)', tarifa: '80-300€/noche + % taquilla' },
+                  { perfil: 'Camarero de sala', tarifa: `${STAFF.rango}/h` },
+                  { perfil: 'Hostess / Azafata', tarifa: `${STAFF.rango}/h` },
+                  { perfil: 'Barman / Coctelero', tarifa: `${BARRA}/h` },
+                  { perfil: 'Animador infantil, dos horas', tarifa: `desde ${eur(MUSICALES.dosHoras[0])}` },
+                  { perfil: 'Jefe de sala, mínimo de convenio', tarifa: `${CONVENIO.jefeSala.dia}/día` },
+                  { perfil: 'Relaciones públicas, mínimo de convenio', tarifa: `${CONVENIO.rrpp.dia}/día` },
                 ].map((row, i) => (
                   <div key={row.perfil} className="flex items-center justify-between p-4 rounded-xl" style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.025)' : 'rgba(0,0,0,0.015)', border: '1px solid rgba(0,0,0,0.04)' }}>
                     <p className="text-xs font-medium">{row.perfil}</p>

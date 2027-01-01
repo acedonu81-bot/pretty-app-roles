@@ -39,7 +39,7 @@ Busca profesionales por rol, ciudad y presupuesto máximo por hora.
 ```
 3 profesionales encontrados:
 
-- Daniel Torrez (Denon DJ. Mesa propia. Monitor lateral), Madrid, 80€/hora: disponibilidad
+- Daniel Torrez (Denon DJ. Mesa propia. Monitor lateral), Madrid, 60€/hora: disponibilidad
   inmediata (Flash Booking). user_id: 8570ba10-... · perfil: https://xpeak.es/p/8570ba10-...
 - RUBEN TRIAS (CDJ-3000 + DJM-900NXS2. Monitor lateral), Madrid, 100€/hora
   user_id: 9c94a53b-... · perfil: https://xpeak.es/p/9c94a53b-...

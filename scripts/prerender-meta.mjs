@@ -973,7 +973,7 @@ const ROUTES = [
   {
     path: '/directorio/photo-booth',
     title: 'Alquilar Photo Booth para boda y eventos en España | XPEAK',
-    desc: 'Directorio de photo booth para bodas y eventos en España. Clásico, 360 y espejo glamour. Precios desde 300€, contacto directo.',
+    desc: 'Directorio de photo booth para bodas y eventos en España. Clásico, 360 y espejo glamour. Contacto directo.',
     ogTitle: 'Directorio de photo booth | XPEAK',
     ogDesc: 'Cabinas de fotos, photo booth 360 y espejos glamour para tu evento.',
     ogType: 'website',

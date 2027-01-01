@@ -136,9 +136,9 @@ export const HZ_GUIDES: HZGuide[] = [
         h2: 'Qué contratar',
         items: [
           { title: 'Espacio', text: 'Terraza, sala privada de un bar o la propia oficina si tiene una zona abierta. En la oficina es más barato, pero cuesta más desconectar.', precio: 'Según local; muchos cobran solo consumo mínimo' },
-          { title: 'Música', text: 'Un DJ que empiece suave y suba cuando la gente ya ha picado algo. Un dúo acústico también funciona si el espacio es pequeño.', precio: '300-700€ por 3 horas con equipo', matchRole: 'dj' },
+          { title: 'Música', text: 'Un DJ que empiece suave y suba cuando la gente ya ha picado algo. Un dúo acústico también funciona si el espacio es pequeño.', precio: '230-290 € por 3 horas con equipo', matchRole: 'dj' },
           { title: 'Picoteo', text: 'Raciones y cosas que se coman de pie. No hace falta cena: el afterwork termina justo cuando la gente se va a cenar a casa.', precio: '15-35€ por persona', matchRole: 'catering' },
-          { title: 'Barra', text: 'Un camarero de barra con cócteles, también sin alcohol. Hace que la gente se quede y que nadie se sienta raro por no beber.', precio: '25-45€ por hora de camarero', matchRole: 'staff' },
+          { title: 'Barra', text: 'Un camarero de barra con cócteles, también sin alcohol. Hace que la gente se quede y que nadie se sienta raro por no beber.', precio: '30-45 € por hora de coctelero', matchRole: 'staff' },
         ],
       },
       {
@@ -151,7 +151,7 @@ export const HZ_GUIDES: HZGuide[] = [
     ],
     faq: [
       { q: '¿A qué hora se hace un afterwork?', a: 'Lo más habitual es empezar entre las 17:30 y las 18:30 y terminar a las 21:00 o 21:30, para que la gente pueda cenar en casa.' },
-      { q: '¿Cuánto cuesta un afterwork de empresa para 30 personas?', a: 'Depende mucho del local, pero con picoteo, barra y DJ suele moverse entre 1.200€ y 2.500€ en Madrid. Hacerlo en la propia oficina baja bastante el coste.' },
+      { q: '¿Cuánto cuesta un afterwork de empresa para 30 personas?', a: 'Sin contar el local, tres horas con picoteo, un coctelero y un DJ con equipo salen por unos 770-1.475 €, sumando los precios de esta guía. Hacerlo en la propia oficina baja bastante el coste.' },
       { q: '¿Es mejor jueves o viernes?', a: 'El jueves suele tener más asistencia: el viernes mucha gente ya tiene planes o se va de fin de semana.' },
     ],
     directorio: [
@@ -244,7 +244,7 @@ export const HZ_GUIDES: HZGuide[] = [
           { title: 'Charla o taller práctico', text: 'Sueño, gestión del estrés, ergonomía en el puesto o nutrición. Que sea práctico: la gente quiere salir con dos o tres cosas que pueda aplicar el lunes.', precio: '300-1.200€ según ponente' },
           { title: 'Masajes express', text: 'Sesiones de 10 a 15 minutos en silla. Muy agradecido y fácil de montar en la oficina.', precio: '60-90€ por hora de masajista' },
           { title: 'Comida saludable', text: 'Catering de comida ligera, bowls, fruta de temporada, agua con sabores. Se nota mucho la diferencia con el típico catering de bandejas.', precio: '15-35€ por persona', matchRole: 'catering' },
-          { title: 'Música en directo tranquila', text: 'Un dúo acústico o un DJ con sesión chill durante la comida cambia el ambiente sin molestar.', precio: '250-600€', matchRole: 'grupo-musical' },
+          { title: 'Música en directo tranquila', text: 'Un dúo acústico o un DJ con sesión chill durante la comida cambia el ambiente sin molestar.', precio: '230-290 € un DJ con equipo, 3 horas; 600-1.000 € un dúo', matchRole: 'grupo-musical' },
         ],
       },
       {

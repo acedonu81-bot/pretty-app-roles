@@ -64,7 +64,7 @@ const ESTILOS = [
 ];
 
 const FAQ = [
-  { q: '¿Cuánto cuesta un fotógrafo de boda en España?', a: 'Según Bodas.net (cifras recogidas por boda.es en 2027), la media está en torno a 1.500 euros: 1.574 en Madrid, 1.546 en Barcelona y 1.051 en Las Palmas.' },
+  { q: '¿Cuánto cuesta un fotógrafo de boda en España?', a: 'Según los precios que recogió boda.es en octubre de 2026, la media está en torno a 1.500 euros: 1.574 en Madrid, 1.546 en Barcelona y 1.051 en Las Palmas.' },
   { q: '¿Cuántas fotos se entregan?', a: 'Según la guía de datosde.com, lo habitual son entre 400 y 800 fotos editadas. Pide que el número figure en el contrato.' },
   { q: '¿Con cuánta antelación hay que reservar?', a: 'Para bodas de mayo, junio, septiembre u octubre conviene reservar con un año o más. En temporada baja o entre semana hay más margen.' },
   { q: '¿El álbum va incluido?', a: 'Depende del paquete. Aparte suele costar entre 200 y 600 euros según datosde.com.' },
