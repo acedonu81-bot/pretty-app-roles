@@ -4,7 +4,8 @@ import path from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { DJ_OCASIONES, esDjOcasion, elegirDjs } from './DjOcasionMadrid';
-import { ALVANY_ID, LUCERAL_ID } from '@/lib/podio';
+import { LUCERAL_ID } from '@/lib/podio';
+import { ALVANY_ID } from '@/lib/ficha3d';
 import { TarjetaEjemplo } from './CumpleVivo';
 
 const textos = (o: (typeof DJ_OCASIONES)[string]) => [
@@ -78,9 +79,9 @@ describe('DJs que enseña la página de Madrid', () => {
   const dj = (id: string, estilos: string[] | null = ['Comercial'], precioHora: number | null = 80) => ({ id, estilos, precioHora });
   const normales = Array.from({ length: 10 }, (_, i) => dj(`p${i + 1}`));
 
-  it('Alvany sale la primera aunque no destaque por estilos ni precio', () => {
-    const r = elegirDjs([...normales, dj(ALVANY_ID, null, null)] as never);
-    expect(r[0].id).toBe(ALVANY_ID);
+  it('Alvany ya no tiene puesto fijo: sin precio ni estilos va detrás de los que sí tienen', () => {
+    const r = elegirDjs([dj(ALVANY_ID, null, null), ...normales] as never);
+    expect(r.map(x => x.id)).toEqual(normales.slice(0, 6).map(x => x.id));
   });
   it('Luceral sale como mucho 5º y se enseñan solo 6', () => {
     const r = elegirDjs([...normales, dj(LUCERAL_ID)] as never);

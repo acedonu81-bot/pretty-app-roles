@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Bell, BellOff } from 'lucide-react';
-import { EVENTO_TIMBRE, ponerTimbre, sonarTimbre, timbreActivo } from '@/lib/timbreDj';
+import { EVENTO_TIMBRE, ponerTimbre, sonarAlta, sonarTimbre, timbreActivo } from '@/lib/timbreDj';
 
 export default function InterruptorTimbreDj() {
   const [activo, setActivo] = useState(timbreActivo);
@@ -15,9 +15,10 @@ export default function InterruptorTimbreDj() {
         className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-black"
         style={{ background: activo ? '#D4AF37' : '#f5f4f0', color: '#111' }}>
         {activo ? <Bell size={14} /> : <BellOff size={14} />}
-        Sonido al empezar una solicitud: {activo ? 'activado' : 'apagado'}
+        Voz de solicitudes y altas: {activo ? 'activado' : 'apagado'}
       </button>
-      <button type="button" onClick={() => void sonarTimbre()} className="px-3 py-2 rounded-xl text-xs font-bold" style={{ color: '#7a6216' }}>Probar</button>
+      <button type="button" onClick={() => void sonarTimbre()} className="px-3 py-2 rounded-xl text-xs font-bold" style={{ color: '#7a6216' }}>Probar solicitud</button>
+      <button type="button" onClick={() => void sonarAlta()} className="px-3 py-2 rounded-xl text-xs font-bold" style={{ color: '#7a6216' }}>Probar alta</button>
       <p className="text-xs w-full" style={{ color: '#555' }}>Suena en este dispositivo mientras tengas XPEAK abierto.</p>
     </div>
   );

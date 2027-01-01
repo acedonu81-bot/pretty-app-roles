@@ -45,8 +45,8 @@ describe('sonarTimbre', () => {
     const baja = vi.fn(async () => ({ ok: respuestas.shift() ?? true, status: 200, arrayBuffer: async () => new ArrayBuffer(1) }));
     vi.stubGlobal('fetch', baja);
     vi.resetModules();
-    const { sonarTimbre } = await import('./timbreDj');
-    return { sonarTimbre, baja, empezadas: () => fuentes.filter(f => f.start.mock.calls.length), fuentes };
+    const { sonarTimbre, sonarAlta } = await import('./timbreDj');
+    return { sonarTimbre, sonarAlta, baja, empezadas: () => fuentes.filter(f => f.start.mock.calls.length), fuentes };
   }
 
   it('dice la frase, no se pisa mientras suena y no la baja dos veces', async () => {
@@ -65,5 +65,16 @@ describe('sonarTimbre', () => {
     expect(empezadas()).toHaveLength(0);
     await sonarTimbre();
     expect(empezadas()).toHaveLength(1);
+  });
+
+  it('solicitud y alta a la vez: la segunda espera a que acabe la primera', async () => {
+    const { sonarTimbre, sonarAlta, empezadas, fuentes } = await montar([]);
+    await sonarTimbre();
+    const alta = sonarAlta();
+    await new Promise(r => setTimeout(r, 5));
+    expect(empezadas()).toHaveLength(1);
+    fuentes[0].onended?.();
+    expect(await alta).toBe(true);
+    expect(empezadas()).toHaveLength(2);
   });
 });
